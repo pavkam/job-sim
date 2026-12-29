@@ -3,7 +3,15 @@ import { emptyScenario } from '../contract';
 import { toShocks } from '../curves/shape';
 import { FIRST_STORY } from '../curves/stories';
 import { exampleCountry, exampleRun } from '../engine/example';
-import { harderMonth, jobsGoneAt, scaledTo, smallerAt, twoWords, sentence } from './twoCountries';
+import {
+  harderMonth,
+  jobsGoneAt,
+  scaledTo,
+  smallerAt,
+  stillWorkingAt,
+  twoWords,
+  sentence,
+} from './twoCountries';
 import type { Run } from '../contract';
 
 const draft = FIRST_STORY.draft;
@@ -28,6 +36,14 @@ test('the other country is scaled to this one: amounts change, shares stay', () 
   // The nodes still add up to the total.
   const sum = scaled.people.reduce((all, node) => all + node[30]!, 0);
   expect(sum).toBeCloseTo(scaled.total, 0);
+});
+
+test('who still works and the jobs gone add up to those who had work at the start', () => {
+  const own = runOf('USA');
+  expect(stillWorkingAt(own, 0)).toBe(1);
+  for (const m of [12, 60, own.months]) {
+    expect(stillWorkingAt(own, m) * 100 + jobsGoneAt(own, m)).toBeCloseTo(100, 9);
+  }
 });
 
 test('the comparison speaks of the month in which the harder-hit economy is lowest', () => {

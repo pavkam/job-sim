@@ -229,6 +229,50 @@
   overflow-x: auto;
 }
 
+.find {
+  width: 15rem;
+  height: var(--target);
+  margin-top: var(--space-2);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-round);
+  background: none;
+  font: inherit;
+}
+
+.topics {
+  margin-top: var(--space-3);
+}
+
+.topics h3 {
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--ink);
+  font-weight: var(--weight-strong);
+}
+
+.topics details {
+  border-bottom: 1px solid var(--line);
+}
+
+.topics summary {
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.topics summary span {
+  margin-left: var(--space-1);
+  color: var(--ink-soft);
+}
+
+.topics tbody tr:last-child,
+.topics tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.topics .scroll {
+  margin: 0 0 var(--space-3);
+}
+
 .table {
   width: 100%;
   border-collapse: collapse;
@@ -319,9 +363,9 @@
   }
 }
 
-/* On a phone each effect is a paragraph: the sentence, then its range and how sure, then from where. */
+/* On a phone each effect is a paragraph: the sentence, then its range and how sure, then from where. So is each limit. */
 @media (max-width: 640px) {
-  .effects thead {
+  :is(.effects, .limits) thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -329,7 +373,7 @@
     clip-path: inset(50%);
   }
 
-  .effects tbody tr {
+  :is(.effects, .limits) tbody tr {
     display: flex;
     flex-wrap: wrap;
     gap: 0 var(--space-2);
@@ -337,23 +381,27 @@
     border-bottom: 1px solid var(--line);
   }
 
-  .effects tbody :is(th, td) {
+  :is(.effects, .limits) tbody :is(th, td) {
     min-width: 0;
     max-width: none;
     padding: 0;
     border: 0;
   }
 
-  .effects tbody :is(th, td:last-child) {
+  :is(.effects, .limits) tbody :is(th, td:last-child) {
     flex: 1 0 100%;
   }
 
-  .effects tbody td {
+  :is(.effects, .limits) tbody td {
     color: var(--ink-soft);
     font-size: var(--text-s);
   }
 
   /* The words of the head, which isn't there. */
+  .limits td::before {
+    content: 'Lost: ';
+  }
+
   .effects td[data-range='true']::before {
     content: 'It could be ';
   }

@@ -3,7 +3,7 @@ import { emptyScenario, type BeyondStudy, type Run } from '../contract';
 import { exampleHost } from '../engine/example';
 import { INPUTS } from '../engine/model/spans';
 import { dateWords } from '../stage/words';
-import { studyWords } from './studies';
+import { roughWords, studyWords } from './studies';
 
 let run: Run;
 beforeAll(async () => {
@@ -41,4 +41,31 @@ test('a fall is a fall, and every input that the engine reads has words', () => 
   for (const input of Object.keys(INPUTS)) {
     expect(say(input, 0.3, 0.2)).toContain('looked: ');
   }
+});
+
+test('the sheet of welfare costs says since when they are only rough, and why', () => {
+  const scenario = emptyScenario('USA', 2027, 2030);
+  const extreme: Run = {
+    ...run,
+    beyondAll: [
+      {
+        from: 5,
+        why: 'jobs',
+        measure: 'fall',
+        value: 0.3,
+        limit: 0.2,
+        measuredIn: 'Somewhere',
+        iso3: 'ABC',
+        years: [2008, 2013],
+      },
+    ],
+  };
+  const ask = (id: 'welfareCost' | 'gdp', month: number) =>
+    roughWords(extreme, { kind: 'simulated', scenario, figure: { of: 'metric', id }, month });
+  const { month, year } = dateWords(run, 5);
+  expect(ask('welfareCost', 4)).toBeUndefined();
+  expect(ask('welfareCost', 5)).toContain(
+    `since ${month} ${year} more jobs are missing than in any real crisis`,
+  );
+  expect(ask('gdp', 5)).toBeUndefined();
 });

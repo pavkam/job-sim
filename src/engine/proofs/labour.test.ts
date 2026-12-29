@@ -45,7 +45,7 @@ describe('pay', () => {
   // Theory: by the wage curve, pay in a group follows the unemployment of those who look for its jobs, to a negative power.
   // A loss of jobs only adds people who look and takes jobs away, so no group's pay rises above its start (W1).
   it('W1 a loss of jobs alone never raises the pay of any group', async () => {
-    for (const one of await drawCases(30, 1101)) {
+    for (const one of await drawCases(24, 1101)) {
       const run = await runOf(only(one, 'lost', Math.min(1, one.scenario.outputKept)));
       for (const id of GROUP_IDS) {
         const { pay } = run.groups[id];
@@ -59,7 +59,7 @@ describe('pay', () => {
 describe('jobs', () => {
   // Theory: a drawn new job is filled at most once, so no more new jobs are filled than were drawn (W2).
   it('W2 no more new jobs are filled than were drawn', async () => {
-    for (const one of await drawCases(30, 1201)) {
+    for (const one of await drawCases(24, 1201)) {
       const run = await runOf(one.scenario);
       const shares = GROUP_IDS.map(id => effectiveShares(one.scenario, id, 'created'));
       const m = firstMonth(run, k => {

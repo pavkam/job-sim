@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { useLoaded, useSimulator } from '../app/simulator';
 import { WORLD, type BeyondStudy, type Question, type Run } from '../contract';
 import { runFor, runInWorldFor, worldFor } from '../stage/runs';
+import { roughFrom } from '../stage/rough';
 import { dateWords } from '../stage/words';
 
 const NONE = Promise.resolve(undefined);
@@ -43,8 +44,8 @@ export function studyWords(run: Run, month: number): ReadonlyMap<string, string>
 
 const NOTHING: ReadonlyMap<string, string> = new Map();
 
-/** The sentences for the run that a number comes from. The screen has worked it out already, so this asks for nothing new. */
-export function useStudies(question: Question): ReadonlyMap<string, string> {
+/** The run that a number comes from. The screen has worked it out already, so this asks for nothing new. */
+function useRunOf(question: Question): Run | undefined {
   const simulator = useSimulator();
   const promise = useMemo(() => {
     if (question.kind !== 'simulated') {
@@ -58,9 +59,32 @@ export function useStudies(question: Question): ReadonlyMap<string, string> {
       ? runFor(simulator, scenario)
       : runInWorldFor(simulator, scenario, inWorld);
   }, [simulator, question]);
-  const { value: run } = useLoaded(promise);
+  return useLoaded(promise).value;
+}
+
+/** The sentences for the run that a number comes from. */
+export function useStudies(question: Question): ReadonlyMap<string, string> {
+  const run = useRunOf(question);
   return useMemo(
     () => (run && question.kind === 'simulated' ? studyWords(run, question.month) : NOTHING),
     [run, question],
   );
+}
+
+/** Why a number is only a rough one, or undefined while it isn't. */
+export function roughWords(run: Run, question: Question): string | undefined {
+  if (question.kind !== 'simulated' || question.figure.of !== 'metric') {
+    return undefined;
+  }
+  const from = roughFrom(run, question.figure.id, question.month);
+  if (from === undefined) {
+    return undefined;
+  }
+  const { month, year } = dateWords(run, from);
+  return `Only roughly: since ${month} ${year} more jobs are missing than in any real crisis that we compared the model with. Benefits end after a while, and nobody has measured what a state pays when so many are without work for so long.`;
+}
+
+export function useRough(question: Question): string | undefined {
+  const run = useRunOf(question);
+  return run && roughWords(run, question);
 }

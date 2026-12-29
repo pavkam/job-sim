@@ -6,6 +6,7 @@ import { namedDrafts } from '../curves/names';
 import { scenarioFor } from '../curves/useScenario';
 import { color, groupColor, groupShortName } from '../design/tokens';
 import { rangeOf } from '../stage/ranges';
+import { roughChange, roughFrom, roughMoney } from '../stage/rough';
 import { dateWords, metricChange, metricWords, timesWords } from '../stage/words';
 import { NAME } from '../app/name';
 
@@ -157,23 +158,29 @@ function chart(
   ctx.fillText(name, x, y);
   font(ctx, 600, 36);
   ctx.fillStyle = color.ink;
-  const words = id === 'gini' ? timesWords(now) : metricWords(id, now);
-  ctx.fillText(guessed?.includes(id) ? `≈ ${words}` : words, x, y + 44);
+  const isRough = roughFrom(run, id, entry) !== undefined;
+  const words = isRough ? roughMoney(now) : id === 'gini' ? timesWords(now) : metricWords(id, now);
+  const change = isRough
+    ? roughChange(now, baseline)
+    : metricChange(id, now, baseline, undefined, movesLater(values, baseline, entry));
+  ctx.fillText(!isRough && guessed?.includes(id) ? `≈ ${words}` : words, x, y + 44);
   font(ctx, 420, 22);
   ctx.fillStyle = color.inkSoft;
-  ctx.fillText(
-    `${metricChange(id, now, baseline, undefined, movesLater(values, baseline, entry))}${id === 'gini' && text.bySpending ? ', by spending' : ''}`,
-    x,
-    y + 76,
-  );
+  ctx.fillText(`${change}${id === 'gini' && text.bySpending ? ', by spending' : ''}`, x, y + 76);
   if (otherValues) {
     // Every number compares with no job losses; this one says where the run without the answer stands.
     font(ctx, 420, 20);
-    ctx.fillText(
-      `${metricChange(id, otherValues[entry]!, baseline, undefined, movesLater(otherValues, baseline, entry))} ${otherName ? 'in the other' : 'without it'}`,
-      x,
-      y + 102,
-    );
+    const said =
+      other && roughFrom(other, id, entry) !== undefined
+        ? roughChange(otherValues[entry]!, baseline)
+        : metricChange(
+            id,
+            otherValues[entry]!,
+            baseline,
+            undefined,
+            movesLater(otherValues, baseline, entry),
+          );
+    ctx.fillText(`${said} ${otherName ? 'in the other' : 'without it'}`, x, y + 102);
   }
 
   const top = otherValues ? y + 116 : y + 100;

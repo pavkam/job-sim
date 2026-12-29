@@ -79,6 +79,9 @@ export const jobsGoneAt = (run: Run, month: number) => {
   return start > 0 ? ((start - (run.metrics.employed.values[month] ?? start)) / start) * 100 : 0;
 };
 
+/** How many work, as a part of those who had work at the start: what is left beside jobsGoneAt. New jobs can bring it above 1. */
+export const stillWorkingAt = (run: Run, month: number) => 1 - jobsGoneAt(run, month) / 100;
+
 /** The month the economy of a run is lowest, and how much smaller it is then. */
 function lowest(run: Run): { readonly month: number; readonly smaller: number } {
   let month = 0;

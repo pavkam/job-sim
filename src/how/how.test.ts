@@ -227,8 +227,8 @@ test('the sheet of a comparison says how the model came to its number, and bring
 test('the sheet of an effect holds all its bands', () => {
   const own = effect({ id: 'mpc_by_band' });
   const said = groupEffects([own, own]).get('mpc_by_band')!;
-  expect(behindEffect(said, true).effects).toHaveLength(2);
-  expect(behindEffect(said, false).what).toContain('never adds it');
+  expect(behindEffect(said, 'run').effects).toHaveLength(2);
+  expect(behindEffect(said, 'none').what).toContain('doesn’t use it');
 });
 
 test('a second source that leads to another verdict is named beside it', () => {

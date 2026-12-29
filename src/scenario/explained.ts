@@ -8,7 +8,7 @@ import {
 } from '../contract';
 import { sayWhole } from '../design/values';
 import { SPAN, yearsFrom, type Answers, type Drawn } from './draw';
-import { AI_START, JUDGED, SPREAD } from './judgements';
+import { AI_START, JUDGED, MEASURED } from './judgements';
 
 /** Records behind the picture: how many people work in each occupation, and what today's AI and robots can do of it. */
 export const keysOf = ({ occupations }: Taxonomy): FactKey[] => [
@@ -66,6 +66,9 @@ export function explained(
         text: "For robots there is a published share too: how much of the working time goes to tasks that robots shown today can do, at least in a place built for them. Nobody published which tasks both AI and robots can do. So robots start with their share of the work that today's AI can't do, and nothing counts twice. Work that a robot could do needs hands, so software never gets it, also when no robots come.",
         formula: 'robots when they come = (1 - score) x published share',
       },
+      {
+        text: `How much better AI gets is your answer: ${sayWhole(answers.growth)} a year. Since 2025 it got about 77% better a year, by the tasks that people were seen using it for. Other measures say 35% or 226%. All of them count what software does. Nobody has measured how fast robots get better, so our story with robots takes the low end, 35%. This is how fast it went, not how fast it will go.`,
+      },
       step(
         `What AI and robots could do in ${SPAN.to}. Each time AI gets twice as good, it takes the same part of what is left. Work with hands is only for robots. They get better in step with AI from the year they come, because AI steers them. That is our own judgement. ${answers.robots ? 'If both got better for ever, they could do everything in the end.' : `Without robots, software can't get past ${sayWhole(ceiling)} of all work here, however good it gets.`}`,
         last(country.reach),
@@ -77,12 +80,12 @@ export function explained(
         'use = use before + part x (reach - use before); part = 1 - (1 - spread) / (1 - spread a year before); spread = 1 / (1 + (1 - start) / start x e ^ (-rate x years)); rate = ln((1 + start in the US) / start in the US) / years until half in the US',
       ),
       step(
-        `Jobs lost by then. While AI does little of a job, ${sayWhole(answers.costsJobs)} of the time saved costs jobs, as you chose. The more it does, the more of the time saved costs jobs. Where nothing is left to do, every job goes. That is our own judgement, no study has measured it. We work this out for each occupation and then add up.`,
+        `Jobs lost by then. While AI does little of a job, ${sayWhole(answers.costsJobs)} of the time saved costs jobs, as you chose. The more it does, the more of the time saved costs jobs. Where nothing is left to do, every job goes. History went both ways. Cotton and steel gained jobs while people wanted ever more of them, and lost jobs once people had enough. Firms that use AI have hardly cut jobs so far. Telephone operators vanished when machines did nearly all of their work. So we take 50% to begin with, and anything from 0% to 85% fits what was seen. No study has measured the way in between, that is our own judgement. We work this out for each occupation and then add up.`,
         last(country.lost),
         'jobs lost = use x (part + (1 - part) x use), for each occupation; part = your answer',
       ),
     ],
-    effects: [...found.effects, ...effects.filter(({ id }) => SPREAD.includes(id)), ...JUDGED],
+    effects: [...found.effects, ...effects.filter(({ id }) => MEASURED.includes(id)), ...JUDGED],
     limits:
       'This is a picture of your answers, not a forecast. The scores for AI are published, but they say how well a task suits AI, not that AI does it. Reading them as a share of the work is our own judgement. So is how much of a job needs hands. The shares for robots are published too, from the tasks of jobs in the United States: they say what a robot can do, not that it pays to buy one. That robots get better in step with AI, and that jobs go faster the less is left to do, is our own judgement. How fast things spread is known mostly from households in the United States, and for robots only as a guess. How much of the work in other countries is in firms with AI follows from an index of how ready they are, which fits rich countries best. Nobody knows how fast AI will get better or how fast companies will use it.',
   };

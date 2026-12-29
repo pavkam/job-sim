@@ -151,6 +151,8 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   use_half_years: 'How many years a new technology needs to reach half of its users',
   robots_half_years: 'How many years robots need to reach half of the firms',
   ai_use_firms_start: 'How far firms have taken up AI already',
+  ai_ability_growth: 'How fast AI gets better',
+  jobs_per_time_saved: 'How much of the time saved costs jobs',
   ai_start_per_preparedness: 'How much lower a less prepared country starts with AI',
   use_lag_years_rich: 'How many years after the US rich countries take up new technology',
   use_lag_years_upper_middle:

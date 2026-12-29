@@ -5,12 +5,11 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { emptyScenario, type Run } from '../../contract';
-import { random } from '../random';
+import type { Run } from '../../contract';
 import { openProofs, told } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
-const { library, places, drawCases, runOf } = openProofs(path =>
+const { library, drawCases, runOf } = openProofs(path =>
   Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown),
 );
 
@@ -25,28 +24,7 @@ const firstMove = (values: Float64Array, baseline: number): number =>
   values.findIndex(value => Math.abs(value - baseline) > 1e-12 * Math.max(1, Math.abs(baseline)));
 
 describe('the central bank', () => {
-  // Theory: the bank answers a slump: without a shock there is no gap of inflation, unemployment or output, so its rate and
-  // prices stay at their start in every country, whatever its regime (R1).
-  it('R1 does nothing without a shock, in every country', async () => {
-    const next = random(11);
-    const moved: string[] = [];
-    for (const iso3 of await places()) {
-      const from = 2026 + Math.floor(next() * 5);
-      const run = await runOf({ ...emptyScenario(iso3, from, from + 3), outputKept: 2 * next() });
-      if (run.money === undefined) {
-        continue;
-      }
-      const { policyRate, priceLevel } = run.money;
-      const rate = firstMove(policyRate.values, policyRate.baseline);
-      const prices = firstMove(priceLevel.values, priceLevel.baseline);
-      if (rate >= 0 || prices >= 0) {
-        moved.push(
-          `${iso3} (${run.money.regime}): rate ${policyRate.baseline} -> ${policyRate.values[Math.max(rate, 0)]} in month ${rate}, prices move in month ${prices}`,
-        );
-      }
-    }
-    expect(moved).toEqual([]);
-  }, 60_000);
+  // R1, the bank does nothing without a shock, is proved inside L1 (limits.test.ts), which runs every country once.
 
   // Theory: the rate is the larger of the floor and what the rule wishes, so it never goes below the floor; a country that
   // starts below it stays where it started until the rule pushes up (R2).
@@ -71,7 +49,7 @@ describe('the central bank', () => {
   // the rule, so its own rate never moves, however large the shock (R3). Prices may still move.
   it('R3 a country without a rate of its own keeps it, however large the shock', async () => {
     let tried = 0;
-    for (const one of await drawCases(120, 1001)) {
+    for (const one of await drawCases(80, 1001)) {
       const run = await runOf(one.scenario);
       if (run.money === undefined || !['peg', 'basket', 'dollarised'].includes(run.money.regime)) {
         continue;

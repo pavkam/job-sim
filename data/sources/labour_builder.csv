@@ -1,0 +1,14 @@
+source_id,title,publisher,url,accessed,licence
+anthropic_economic_index_2025,"The Anthropic Economic Index, first report and data (release 2025-02-10)",Anthropic,https://huggingface.co/datasets/Anthropic/EconomicIndex,2026-12-29,CC BY 4.0
+anthropic_aei_jan2026,Anthropic Economic Index report: January 2026,Anthropic,https://www.anthropic.com/research/anthropic-economic-index-january-2026-report,2026-12-29,quoted for findings
+anthropic_aei_mar2026,Anthropic Economic Index report: March 2026,Anthropic,https://www.anthropic.com/research/economic-index-march-2026-report,2026-12-29,quoted for findings
+metr_time_horizons,Measuring AI Ability to Complete Long Software Tasks (NeurIPS 2025),METR,https://arxiv.org/abs/2503.14499,2026-12-29,quoted for findings
+metr_time_horizon_11,Time Horizon 1.1,METR,https://metr.org/blog/2026-1-29-time-horizon-1-1,2026-12-29,quoted for findings
+gdpval_2025,GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks,OpenAI,https://arxiv.org/abs/2510.04374,2026-12-29,quoted for findings
+bessen_2019,"Automation and jobs: when technology boosts employment (Economic Policy 34(100), 589-626; working paper)",James Bessen,https://www.bu.edu/law/files/2017/04/autogro.pdf,2026-12-29,quoted for findings
+humlum_vestergaard_2025,"Large Language Models, Small Labor Market Effects (BFI Working Paper 2025-56)",Anders Humlum; Emilie Vestergaard,https://bfi.uchicago.edu/wp-content/uploads/2025/04/BFI_WP_2025-56.pdf,2026-12-29,quoted for findings
+koch_manuylov_smolka_2021,"Robots and Firms (Economic Journal 131(638), 2553-2584), abstract",Michael Koch; Ilya Manuylov; Marcel Smolka,https://econpapers.repec.org/RePEc:oup:econjl:v:131:y:2021:i:638:p:2553-2584.,2026-12-29,quoted for findings
+acemoglu_lelarge_restrepo_2020,"Competing with Robots: Firm-Level Evidence from France (AEA Papers and Proceedings 110, 383-388)",Daron Acemoglu; Claire Lelarge; Pascual Restrepo,https://www.bu.edu/econ/files/2020/01/competing_with_robots_nber.pdf,2026-12-29,quoted for findings
+acemoglu_restrepo_2020,"Robots and Jobs: Evidence from US Labor Markets (Journal of Political Economy 128(6)), abstract",Daron Acemoglu; Pascual Restrepo,https://dspace.mit.edu/handle/1721.1/130324,2026-12-29,quoted for findings
+dauth_2021,"The Adjustment of Labor Markets to Robots (Journal of the European Economic Association 19(6), 3104-3153), abstract",Wolfgang Dauth; Sebastian Findeisen; Jens Suedekum; Nicole Woessner,https://econpapers.repec.org/RePEc:oup:jeurec:v:19:y:2021:i:6:p:3104-3153.,2026-12-29,quoted for findings
+feigenbaum_gross_2024,"Answering the Call of Automation: How the Labor Market Adjusted to Mechanizing Telephone Operation (Quarterly Journal of Economics 139(3), 1879-1939), abstract",James Feigenbaum; Daniel P. Gross,https://econpapers.repec.org/RePEc:oup:qjecon:v:139:y:2024:i:3:p:1879-1939.,2026-12-29,quoted for findings

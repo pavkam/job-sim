@@ -1,15 +1,16 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useLocation } from 'react-router';
-import { WORLD, type EffectRecord, type SourceRecord } from '../contract';
+import { WORLD, type EffectRecord } from '../contract';
 import { comparisonOf, effectRecordsOf, useLoaded, useSimulator } from '../app/simulator';
 import { ReligionNote } from '../app/ReligionNote';
 import { InfoButton } from '../provenance/InfoButton';
 import { SourceLink } from '../provenance/SourceLink';
-import { CONFIDENCE_WORDS, shortTitle } from '../provenance/words';
+import { CONFIDENCE_WORDS } from '../provenance/words';
 import { Crises } from './Crises';
 import { behindCoverage, behindFitting, behindReal, verdictsOf, type Verdict } from './compared';
 import { COVERAGE, sayCoverage } from './coverage';
-import { behindEffect, groupEffects, placesOf, type SaidEffect } from './effects';
+import { groupEffects, placesOf, type SaidEffect } from './effects';
+import { EffectInfo, EveryEffect } from './EveryEffect';
 import { LIMITS, LINKS, SENTENCES } from './model';
 import { Picture } from './Picture';
 import styles from './How.module.css';
@@ -79,11 +80,6 @@ export function HowScreen() {
     setChosen({ sentence: own, link });
   }
 
-  const inPicture = new Set(LINKS.flatMap(link => link.effects));
-  // In the order of the picture, so that neighbours in the table belong together.
-  const inside = [...inPicture].map(id => said.get(id)).filter(effect => effect !== undefined);
-  const others = [...said.values()].filter(({ id }) => !inPicture.has(id));
-
   return (
     <main className={styles.screen}>
       <section className={styles.walk}>
@@ -132,7 +128,7 @@ export function HowScreen() {
                 <li key={effect.id}>
                   <strong>
                     {effect.sentence}
-                    <EffectInfo effect={effect} isUsed />
+                    <EffectInfo effect={effect} />
                   </strong>
                   <Certainty effect={effect} />
                 </li>
@@ -213,7 +209,7 @@ export function HowScreen() {
       <section>
         <h2>What it can’t say</h2>
         <div className={styles.scroll}>
-          <table className={styles.table}>
+          <table className={`${styles.table} ${styles.limits}`}>
             <thead>
               <tr>
                 <th scope="col">What the model makes simple</th>
@@ -240,35 +236,13 @@ export function HowScreen() {
 
       <section>
         <h2>Every effect</h2>
-        <p className={styles.soft}>
-          {[...said.values()].filter(({ ours }) => !ours).length} come from research,{' '}
-          {[...said.values()].filter(({ ours }) => ours).length} are our own judgement until a study
-          replaces them. All of them can be wrong within their range.
-        </p>
-        <EffectTable name="In the simulation" effects={inside} isUsed />
-        <EffectTable name="Only to compare with, never added" effects={others} />
+        <EveryEffect said={said} />
       </section>
 
       <Sources />
     </main>
   );
 }
-
-function EffectInfo({ effect, isUsed }: { readonly effect: SaidEffect; readonly isUsed: boolean }) {
-  return (
-    <InfoButton
-      question={NOTHING_ASKED}
-      name={effect.sentence}
-      known={() => behindEffect(effect, isUsed)}
-    />
-  );
-}
-
-/** Nine tables of one office read as nine times the same name. The (i) has every one of them. */
-const namedOnce = (sources: readonly SourceRecord[]) =>
-  sources.filter(
-    (source, index) => sources.findIndex(one => shortTitle(one) === shortTitle(source)) === index,
-  );
 
 /** "Studies found 21% to 30%, in the United States. Fairly sure. Gruber (1994)" */
 function Certainty({ effect: { range, ours, effect } }: { readonly effect: SaidEffect }) {
@@ -285,62 +259,6 @@ function Certainty({ effect: { range, ours, effect } }: { readonly effect: SaidE
           </span>
         ))}
     </span>
-  );
-}
-
-function EffectTable({
-  name,
-  effects,
-  isUsed = false,
-}: {
-  readonly name: string;
-  readonly effects: readonly SaidEffect[];
-  readonly isUsed?: boolean;
-}) {
-  if (effects.length === 0) {
-    return null;
-  }
-  return (
-    <div className={styles.scroll}>
-      <table className={`${styles.table} ${styles.effects}`}>
-        <thead>
-          <tr>
-            <th scope="col">{name}</th>
-            <th scope="col">It could be</th>
-            <th scope="col">How sure</th>
-            <th scope="col">From</th>
-          </tr>
-        </thead>
-        <tbody>
-          {effects.map(said => (
-            <tr key={said.id}>
-              <th scope="row">
-                {/* The (i) never stands alone on a line. */}
-                {said.sentence.slice(0, said.sentence.lastIndexOf(' ') + 1)}
-                <span className={styles.end}>
-                  {said.sentence.slice(said.sentence.lastIndexOf(' ') + 1)}
-                  <EffectInfo effect={said} isUsed={isUsed} />
-                </span>
-              </th>
-              <td className={styles.range} data-range={said.range !== undefined}>
-                {said.range ?? 'no range'}
-              </td>
-              <td className={styles.range}>{CONFIDENCE_WORDS[said.effect.confidence]}</td>
-              <td>
-                {said.ours
-                  ? 'Our own judgement'
-                  : namedOnce(said.effect.sources).map((source, index) => (
-                      <span key={source.id}>
-                        {index > 0 && ', '}
-                        <SourceLink source={source} short />
-                      </span>
-                    ))}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }
 

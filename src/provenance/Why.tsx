@@ -16,6 +16,8 @@ import {
 import { Beginning } from './Beginning';
 import { AnswerDifference } from './WithAnswer';
 import { HowSure, SureLine } from './HowSure';
+import { roughChange, roughMoney } from '../stage/rough';
+import { useRough } from './studies';
 import { useChain } from './useChain';
 import { useBenefits } from './useBenefits';
 import { useSpare } from './useSpare';
@@ -191,6 +193,7 @@ function wayTo(steps: readonly ChainStep[], index: number): string {
 }
 
 function Headline({ step: { question, explanation } }: { readonly step: ChainStep }) {
+  const rough = useRough(question);
   const { title, value, unit } = explanation;
   const baseline = baselineOf(explanation);
   const when = whenOf(question);
@@ -225,9 +228,11 @@ function Headline({ step: { question, explanation } }: { readonly step: ChainSte
   }
   const isShare = unit === 'share' || unit === 'share_of_gdp';
   const isNear = isAboutAsBefore(question.figure, value, baseline);
-  const [change, rest] = isNear
-    ? ['about as before', changeWords(value, baseline, isShare)]
-    : changeWords(value, baseline, isShare).split(/ (?=than|as without)/);
+  const [change, rest] = rough
+    ? [roughChange(value, baseline), `against ${roughMoney(baseline)} without the shock`]
+    : isNear
+      ? ['about as before', changeWords(value, baseline, isShare)]
+      : changeWords(value, baseline, isShare).split(/ (?=than|as without)/);
   return (
     <>
       <h2>
@@ -235,8 +240,9 @@ function Headline({ step: { question, explanation } }: { readonly step: ChainSte
       </h2>
       <p>
         {rest}, in {when}
-        {isNear && TOO_CLOSE}
+        {isNear && !rough && TOO_CLOSE}
       </p>
+      {rough && <p>{rough}</p>}
     </>
   );
 }

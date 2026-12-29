@@ -14,6 +14,7 @@ import { PolicyPill } from '../policies/PolicyPill';
 import { PolicyTable } from '../policies/PolicyTable';
 import { usePolicyHere } from '../policies/useHere';
 import { useWorldRun } from '../world/context';
+import { stillWorkingAt } from '../world/twoCountries';
 import { MapPeopleSwitch, WorldStage } from '../world/WorldStage';
 import type { Size } from '../curves/useSize';
 import { rememberView } from '../deep/memory';
@@ -444,17 +445,13 @@ function Mood({ run, clock, stacked = false }: Clocked & { readonly stacked?: bo
         <dd>
           {other?.iso3 === undefined ? (
             <Share
-              share={metric('employed') / run.total}
+              share={stillWorkingAt(run, entry)}
               about={<AboutSign run={run} id="employed" />}
               amount={formatPeople(metric('employed'), 'word', { steady: true })}
             />
           ) : (
-            <Share share={metric('employed') / run.total}>
-              {besideShare(
-                metric('employed') / run.total,
-                other,
-                other.run.metrics.employed.values[entry]! / other.run.total,
-              )}
+            <Share share={stillWorkingAt(run, entry)}>
+              {besideShare(stillWorkingAt(run, entry), other, stillWorkingAt(other.run, entry))}
             </Share>
           )}
         </dd>

@@ -14,6 +14,7 @@ import { StageClock } from './clock';
 import { ComparedWith } from './ComparedWith';
 import { MoneyChart } from './MoneyChart';
 import { OtherContext } from './other';
+import { roughChange, roughMoney } from './rough';
 import { Timeline } from './Transport';
 import { scaledTo } from '../world/twoCountries';
 import { changeWords, metricChange, metricWords } from './words';
@@ -188,7 +189,8 @@ const tooFew: BeyondLimit = {
   years: [2008, 2013],
 };
 
-test('beyond all experience, welfare costs show no direction', () => {
+// The lead, task 674: an exact amount with "too extreme to say" under it contradicted itself. Now both are said roughly.
+test('beyond all experience, welfare costs are said roughly, with a sign that is read out', () => {
   const extreme: Run = { ...run, beyondAll: [tooFew] };
   const said = (month: number) => {
     const clock = new StageClock(run.months, { calm: true });
@@ -202,8 +204,11 @@ test('beyond all experience, welfare costs show no direction', () => {
     cleanup();
     return text;
   };
-  expect(said(99)).not.toContain('too extreme to say');
-  expect(said(100)).toContain('too extreme to say');
+  const { values, baseline } = run.metrics.welfareCost;
+  expect(said(99)).not.toContain('about $');
+  expect(said(100)).toContain(roughMoney(values[100]!));
+  expect(said(100)).toContain(roughChange(values[100]!, baseline));
+  expect(said(100)).not.toContain('too extreme');
 });
 
 test('what the state owes says nothing about welfare costs', () => {
@@ -215,10 +220,11 @@ test('what the state owes says nothing about welfare costs', () => {
       <MoneyChart id="welfareCost" run={indebted} clock={clock} />
     </SheetContext>,
   );
-  expect(document.body.textContent).not.toContain('too extreme to say');
+  expect(document.body.textContent).not.toContain('about $');
+  expect(screen.queryByRole('img', { name: 'Very unsure:' })).toBeNull();
 });
 
-test('beyond all experience the other future shows no direction for welfare costs either', () => {
+test('beyond all experience the other future says its welfare costs roughly too', () => {
   const clock = new StageClock(run.months, { calm: true });
   clock.seek(100);
   const extreme: Run = { ...other, beyondAll: [tooFew] };
@@ -229,7 +235,10 @@ test('beyond all experience the other future shows no direction for welfare cost
       </OtherContext>
     </SheetContext>,
   );
-  expect(document.body.textContent).toContain('too extreme to say in the other');
+  const { values, baseline } = other.metrics.welfareCost;
+  expect(document.body.textContent).toContain(
+    `${roughChange(values[100]!, baseline)} in the other`,
+  );
 });
 
 test('the time axis shows from which month on a run is too extreme', () => {

@@ -76,8 +76,16 @@ export const startAt = (readiness: number | undefined): number =>
     : Math.min(MOST_START, AI_START * Math.exp(START_PER_READINESS * (readiness - US_READINESS)));
 /** The records of how fast technologies spread begin when 10% have them. So robots do too, in the year they come. */
 export const ROBOTS_START = 0.1;
-/** The records of data/effects behind the speed, for the (i). */
-export const SPREAD: readonly string[] = [
+/**
+ * How much better AI got each year since 2025: `ai_ability_growth` of data/effects says 0.77, from 0.35 to 2.26. The dial goes in
+ * steps of 0.05, so this is the nearest. It counts what software does. Nobody has measured robots, so they take the low end.
+ */
+export const MEASURED_GROWTH = 0.75;
+export const SLOWEST_GROWTH = 0.35;
+/** The records of data/effects behind the answers and the speed, for the (i). */
+export const MEASURED: readonly string[] = [
+  'ai_ability_growth',
+  'jobs_per_time_saved',
   'ai_use_firms_start',
   'ai_start_per_preparedness',
   'use_half_years',
@@ -141,7 +149,7 @@ const NOTHING_LEFT = ours({
   low: 0.5,
   high: 1,
   unit: 'share of jobs',
-  note: 'Our own judgement. A little help makes people faster, and companies can use the time for something else. But nobody is paid for a job in which nothing is left to do. So the more AI and robots do of a job, the more of the time saved costs jobs, up to all of it. We found no study that measured this rise. At the low end only half of these jobs would go.',
+  note: 'Our own judgement. A little help makes people faster, and companies can use the time for something else. But nobody is paid for a job in which nothing is left to do. So the more AI and robots do of a job, the more of the time saved costs jobs, up to all of it. Telephone operators vanished when machines did nearly all of their work. We found no study that measured the way there. At the low end only half of these jobs would go.',
 });
 
 export const JUDGED: readonly EffectRecord[] = [

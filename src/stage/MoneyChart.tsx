@@ -8,7 +8,6 @@ import { countsSpending } from '../app/facts';
 import { useCountry } from '../app/simulator';
 import { fifthsRatio, metricInfo, WORLD } from '../contract';
 import type { MetricId, Ranges, Run, SeriesRange, SimulatedFigure } from '../contract';
-import { isBeyondInJobs } from './beyond';
 import type { StageClock } from './clock';
 import styles from './stage.module.css';
 import { useEntry } from './useClock';
@@ -20,6 +19,7 @@ import { AboutSign } from './AboutSign';
 import { useAsked } from './asked';
 import { usePlaceIn } from './place';
 import { bandAround, extentOf, rangeInWords, rangeOf } from './ranges';
+import { roughChange, roughFrom, roughMoney } from './rough';
 import { ChangeBar, mostOf, sayLeft } from '../design/values';
 import { lettersIn } from './shares';
 import { useSpoken } from './spoken';
@@ -33,7 +33,6 @@ interface Props {
   readonly ranges?: Ranges | undefined;
 }
 
-const TOO_EXTREME = 'too extreme to say';
 const CLOSED = [0];
 const OPEN = [1];
 
@@ -41,6 +40,13 @@ const OPEN = [1];
 const PAD = 6;
 /** The scale covers at least this part of the value, so a tiny change looks tiny. */
 const LEAST_RANGE = 0.04;
+
+/** The sign of the notice at the top, where a number is only a rough one. Its (i) says why. */
+const RoughSign = () => (
+  <svg className={styles.roughSign} viewBox="0 0 16 16" role="img" aria-label="Very unsure:">
+    <path d="M8 1.6 15 14.2H1zM8 6.2v4M8 12v.2" />
+  </svg>
+);
 
 /** One series with the shock (yellow) and without it (pale). The gap between them is the message. */
 export function MoneyChart({ id, run, clock, ranges }: Props) {
@@ -76,8 +82,7 @@ export function MoneyChart({ id, run, clock, ranges }: Props) {
   /** The tile shows how many times, so that is what the (i) explains. */
   const asks: SimulatedFigure = id === 'gini' ? { of: 'gap', id: 'fifths' } : figure;
   const spoken = useSpoken(figure);
-  /** Benefits end after a while, so in a run beyond all experience the model's rule would say "no change". Nobody measured that. */
-  const isBeyond = (one: Run) => id === 'welfareCost' && isBeyondInJobs(one, entry);
+  const isRough = roughFrom(run, id, entry) !== undefined;
   const words = (amount: number) => (id === 'gini' ? timesWords(amount) : metricWords(id, amount));
   return (
     <div
@@ -109,30 +114,32 @@ export function MoneyChart({ id, run, clock, ranges }: Props) {
         }
       >
         <strong>
-          <AboutSign run={run} id={id} />
-          {words(value)}
+          {/* "about" says it already. */}
+          {!isRough && <AboutSign run={run} id={id} />}
+          {isRough ? roughMoney(value) : words(value)}
         </strong>
         {!beside && (
-          <span className={styles.tileBar} data-beyond={isBeyond(run)}>
+          <span className={styles.tileBar}>
             <ChangeBar
               now={value}
               start={baseline}
               most={most}
-              title={sayLeft(value, baseline, words)}
+              title={isRough ? roughChange(value, baseline) : sayLeft(value, baseline, words)}
             />
           </span>
         )}
         <span>
+          {isRough && <RoughSign />}
           {id === 'gini' && value >= MOST_TIMES
             ? 'lowest 20% have almost nothing'
-            : isBeyond(run)
-              ? TOO_EXTREME
+            : isRough
+              ? roughChange(value, baseline)
               : metricChange(id, value, baseline, words, entry < lastChange)}
           {id === 'gini' && isWorld(run) && (
             <span className={styles.typical}>, typical country</span>
           )}
           {/* The last tile has the Gini there, and the band of its chart shows the range. */}
-          {far && id !== 'gini' && !isBeyond(run) && ` ${far}`}
+          {far && id !== 'gini' && !isRough && ` ${far}`}
           {id === 'gini' && !isWorld(run) && (
             <Counted
               iso3={run.scenario.where}
@@ -145,8 +152,8 @@ export function MoneyChart({ id, run, clock, ranges }: Props) {
         <InOther
           said={
             // From twice as much on, changeWords tells what it was at the start, which is the same in both futures.
-            other && isBeyond(other.run)
-              ? TOO_EXTREME
+            other && roughFrom(other.run, id, entry) !== undefined
+              ? roughChange(beside[entry]!, baseline)
               : beside[entry]! >= baseline * 2
                 ? isPair
                   ? `${(beside[entry]! / baseline).toFixed(1)} times as much`

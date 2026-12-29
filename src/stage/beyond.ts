@@ -36,9 +36,9 @@ export const noLimitWords = (): string => {
 /** The first month in which any figure is outside. */
 export const beyondFrom = ({ beyondAll }: Run): number | undefined => beyondAll?.[0]?.from;
 
-/** Whether more jobs are missing in this month than in any real crisis. */
-export const isBeyondInJobs = ({ beyondAll = [] }: Run, entry: number): boolean =>
-  beyondAll.some(({ why, from }) => why === 'jobs' && entry >= from);
+/** The first month in which more jobs are missing than in any real crisis. */
+export const beyondJobsFrom = ({ beyondAll }: Run): number | undefined =>
+  beyondAll?.find(({ why }) => why === 'jobs')?.from;
 
 export interface Reason {
   readonly name: string;

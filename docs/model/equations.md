@@ -203,7 +203,7 @@ Direction and bounds of jobs, pay and benefits ([Losing and finding work](work.m
 
 The rule that sets the rate and prices ([Prices, the central bank and interest rates](money.md)). Proofs in [rate.test.ts](../../src/engine/proofs/rate.test.ts). With $i_m$ the bank's rate, $i_0$ its start, $\bar\imath$ its floor (`rate_floor`), $P_m$ prices against the start and $\omega$ the weight of the country's own slump in the rule:
 
-**R1. Without a shock the bank does nothing**: $i_m = i_0$ and $P_m = 1$ in every country, whatever its regime. The rule answers gaps of inflation, unemployment and output, all measured from the start, and without a shock there are none. Identity.
+**R1. Without a shock the bank does nothing**: $i_m = i_0$ and $P_m = 1$ in every country, whatever its regime. The rule answers gaps of inflation, unemployment and output, all measured from the start, and without a shock there are none. Identity. Proved inside L1, which runs every country once.
 
 **R2. The rate never goes below its floor**: $i_m = \max(\bar\imath, i_0 + w_m) \ge \min(\bar\imath, i_0)$. A cut wished below the floor is kept as a wish and partly done by buying bonds, never by the rate. Identity of the rule. $w_m$ is the move the rule wishes. Since 332653925 its weight on a rising unemployment grows gradually; R1 to R4 hold whatever that weight is.
 

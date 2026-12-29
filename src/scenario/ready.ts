@@ -1,5 +1,6 @@
 /** Ready-made answers. We made them up to show different ways it can go. None is a forecast. */
 import type { Answers } from './draw';
+import { MEASURED_GROWTH, SLOWEST_GROWTH } from './judgements';
 
 export type ReadyId = 'stops' | 'leap' | 'robots';
 
@@ -19,7 +20,7 @@ export const READY: readonly Ready[] = [
     name: 'AI stops improving in 2027',
     text: 'What exists by then is enough to replace many people. Companies need years to use it.',
     answers: {
-      growth: 0.25,
+      growth: MEASURED_GROWTH,
       stops: 2027,
       leap: null,
       useYears: 5,
@@ -33,7 +34,7 @@ export const READY: readonly Ready[] = [
     name: 'Slow, then a leap',
     text: 'AI gets a little better every year. In 2030 it suddenly gets three times as good.',
     answers: {
-      growth: 0.05,
+      growth: 0.1,
       stops: null,
       leap: { year: 2030, times: 3 },
       useYears: 5,
@@ -47,7 +48,7 @@ export const READY: readonly Ready[] = [
     name: 'Robots join in',
     text: 'From 2029 machines also take work in factories, transport and shops, and get better every year.',
     answers: {
-      growth: 0.1,
+      growth: SLOWEST_GROWTH,
       stops: null,
       leap: null,
       useYears: 5,

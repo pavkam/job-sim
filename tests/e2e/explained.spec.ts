@@ -382,7 +382,13 @@ test('How it works: every effect and every comparison with a real crisis has its
     .getByRole('button', { name: /really/ })
     .first()
     .waitFor({ timeout: 60_000 });
-  const rows = page.locator('section', { hasText: 'Every effect' }).last().locator('tbody tr');
+  // Every effect lies folded under its topic (task 674).
+  const topics = page.locator('section', { hasText: 'Every effect' }).last().locator('details');
+  for (const topic of await topics.all()) {
+    await topic.locator('summary').click();
+    await expect(topic.locator('tbody')).toBeVisible();
+  }
+  const rows = topics.locator('tbody tr');
   expect(await rows.count()).toBeGreaterThan(50);
   for (const row of await rows.all()) {
     await expect(row.locator(OPENERS)).toHaveCount(1);
@@ -394,6 +400,7 @@ test('How it works: every effect and every comparison with a real crisis has its
     /The model as a picture/,
     // Counts of what stands right below, and words of the limits, whose effects are in the table.
     /come from research/,
+    /^\d+ effects?$/,
     /^And \d+ more/,
     /crash like 2008/,
     /could be 30% or 80%/,

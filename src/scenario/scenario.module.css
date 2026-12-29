@@ -377,8 +377,12 @@
 
 /* A phone: the question, short answers, the picture and what moves it. The page scrolls and the two buttons stay. */
 @media (max-width: 760px) {
+  /* The page ends under the bar, so that nothing scrolls through its words. */
   .screen {
     display: block;
+    height: calc(100% - var(--bar-height));
+    margin-top: var(--bar-height);
+    padding-top: 0;
     overflow-y: auto;
   }
 

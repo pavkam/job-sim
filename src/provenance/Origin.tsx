@@ -11,7 +11,8 @@ import { RecordEntry } from './RecordEntry';
 import { RecordKindEntry } from './RecordKindEntry';
 import { Method } from './Method';
 import { richestWords } from './richest';
-import { useStudies } from './studies';
+import { roughChange, roughMoney } from '../stage/rough';
+import { useRough, useStudies } from './studies';
 import {
   baselineOf,
   changeWords,
@@ -41,7 +42,7 @@ const rangeSentence = ({ low, high }: NonNullable<Explanation['between']>) => {
 /** What the percentage beside a number is a part of, where the stage has no room to say it. */
 const WHOLE: Readonly<Partial<Record<string, string>>> = {
   employed:
-    'The percentage beside it is the share of everyone who worked or looked for work at the start.',
+    'The percentage beside it compares with those who had work at the start, so it begins at 100%. New jobs can bring it above that.',
   resentment:
     'It is a level on a scale of our own, not a share of the people. 100% is only the end of that scale.',
 };
@@ -57,6 +58,7 @@ export function Origin({ question, what, explanation }: Props) {
     .map(effect => explanation.effects.filter(one => one.id === effect))
     .filter(hasNumber);
   const beyond = useStudies(question);
+  const rough = useRough(question);
   const said = what ?? explanation.what;
   const richest = richestWords(facts);
   const when = whenOf(question);
@@ -74,7 +76,7 @@ export function Origin({ question, what, explanation }: Props) {
       {value !== undefined && unit && (
         <p className={styles.value}>
           {quality === 'estimated' && <span aria-label="Our estimate:">≈ </span>}
-          {between ? sayChance(value) : sayValue(value, unit, id)}
+          {rough ? roughMoney(value) : between ? sayChance(value) : sayValue(value, unit, id)}
         </p>
       )}
       {between && <p>{rangeSentence(between)}</p>}
@@ -84,9 +86,12 @@ export function Origin({ question, what, explanation }: Props) {
           {baseline !== undefined &&
             (id
               ? `, ${between ? sayChance(baseline) : sayValue(baseline, unit!, id)} without the shock`
-              : `, ${changeWords(value, baseline, isShare)}${isNear ? TOO_CLOSE : ''}`)}
+              : rough
+                ? `, ${roughChange(value, baseline)}`
+                : `, ${changeWords(value, baseline, isShare)}${isNear ? TOO_CLOSE : ''}`)}
         </p>
       )}
+      {rough && <p>{rough}</p>}
       {question.kind === 'simulated' &&
         question.figure.of === 'metric' &&
         WHOLE[question.figure.id] !== undefined && <p>{WHOLE[question.figure.id]}</p>}

@@ -25,6 +25,10 @@ export function EffectEntry({ parts, beyond }: Props) {
   const at = (value: number) => (most > least ? 20 + ((value - least) / (most - least)) * 60 : 50);
   const bands = joinBands(parts);
   const said = sentence(note);
+  // Each publisher once. All of what they published stands under "Exact place".
+  const publishers = sources.filter(
+    ({ publisher }, k) => sources.findIndex(one => one.publisher === publisher) === k,
+  );
   return (
     <li className={styles.effect}>
       <p>{sayEffect(parts).sentence}</p>
@@ -42,7 +46,7 @@ export function EffectEntry({ parts, beyond }: Props) {
           <>
             {CONFIDENCE_WORDS[confidence]}
             {', from '}
-            {sources.map((source, index) => (
+            {publishers.map((source, index) => (
               <span key={source.id}>
                 {index > 0 && ', '}
                 <SourceLink source={source} short />

@@ -5,6 +5,7 @@ import { scenarioFor } from '../curves/useScenario';
 import { parseCsv } from '../engine/csv';
 import { TAXONOMY } from '../engine/taxonomy';
 import { decode, encode, sameSetup } from '../share/code';
+import { DIALS } from './dials';
 import {
   closes,
   drawScenario,
@@ -19,7 +20,9 @@ import {
 import {
   AI_START,
   HANDS,
+  MEASURED_GROWTH,
   ROBOTS_START,
+  SLOWEST_GROWTH,
   START_PER_READINESS,
   startAt,
   US_READINESS,
@@ -52,7 +55,7 @@ const lost = (change: Partial<Answers>) => draw(change).country.lost;
 const rises = (values: readonly number[]) =>
   values.every((value, k) => k === 0 || value >= values[k - 1]! - 1e-12);
 
-const MANY: readonly Partial<Answers>[] = [0, 0.1, 0.6].flatMap(growth =>
+const MANY: readonly Partial<Answers>[] = [0, 0.35, 2].flatMap(growth =>
   [2027, null].flatMap(stops =>
     [null, { year: 2031, times: 5 }].flatMap(leap =>
       [null, { year: 2027, useYears: 1 }].flatMap(robots =>
@@ -174,6 +177,41 @@ describe('the curves', () => {
         expect(counted(answers.robots.useYears, ROBOTS_START)).toBeGreaterThan(slow);
         expect(counted(answers.robots.useYears, ROBOTS_START)).toBeLessThan(slowest);
       }
+    }
+  });
+
+  test('AI gets better as measured, the story with robots at the slowest that was measured, and the dial reaches both ends', () => {
+    const rows = parseCsv(readFileSync('data/effects/labour_builder.csv', 'utf8'));
+    const [growth, costs] = ['ai_ability_growth', 'jobs_per_time_saved'].map(id =>
+      rows.find(row => row.effect_id === id),
+    );
+    const dial = DIALS.find(({ id }) => id === 'growth')!;
+    expect(Math.abs(Number(growth?.default) - MEASURED_GROWTH)).toBeLessThanOrEqual(dial.by / 2);
+    expect(Number(growth?.low)).toBe(SLOWEST_GROWTH);
+    expect(dial.tick).toBe(MEASURED_GROWTH);
+    expect(READY.map(({ answers }) => answers.growth)).toEqual([
+      MEASURED_GROWTH,
+      0.1,
+      SLOWEST_GROWTH,
+    ]);
+    expect(READY.every(({ answers }) => answers.costsJobs === Number(costs?.default))).toBe(true);
+  });
+
+  test('the dial says how long it takes until AI is twice as good', () => {
+    const { meaning, min, max, by } = DIALS.find(({ id }) => id === 'growth')!;
+    const said = [0.05, 0.35, 0.5, MEASURED_GROWTH, 1, 2].map(value => meaning(value, AI_START));
+    expect(said).toEqual([
+      'Twice as good after 14 years',
+      'Twice as good after 2 years',
+      'Twice as good after 21 months',
+      'As measured since 2025: double in 15 months',
+      'Twice as good after 1 year',
+      'Twice as good after 8 months',
+    ]);
+    for (let value = min + by; value <= max; value += by) {
+      const [, time, unit] = /(?:after|in) (\d+) (month|year)/.exec(meaning(value, AI_START))!;
+      const grown = (1 + value) ** (Number(time) / (unit === 'month' ? 12 : 1));
+      expect(Math.abs(Math.log2(grown) - 1)).toBeLessThan(0.2);
     }
   });
 

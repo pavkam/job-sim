@@ -100,7 +100,7 @@ export const LINKS: readonly ModelLink[] = [
     from: 'sales',
     to: 'jobs',
     path: 'M234 366C188 300 188 140 262 70',
-    effects: ['jobs_per_sales', 'jobs_adjust_months'],
+    effects: ['jobs_per_output_first_year', 'jobs_per_output_years', 'jobs_adjust_months'],
     says: 'Companies that sell less need fewer people.',
   },
   {
@@ -298,8 +298,8 @@ export const LIMITS: readonly { readonly simple: string; readonly lost: string }
     lost: 'The choice that decides many real crises.',
   },
   {
-    simple: 'Only pay and homes get cheaper.',
-    lost: 'Cheaper goods, which would help those who still earn.',
+    simple: 'What companies save in pay doesn’t make their goods cheaper.',
+    lost: 'Lower prices, which would help those who still earn.',
   },
   {
     simple:
@@ -307,8 +307,9 @@ export const LIMITS: readonly { readonly simple: string; readonly lost: string }
     lost: 'A few of the jobs lost because people spend less. Nobody works for that rent, so the model shows slightly too few.',
   },
   {
-    simple: 'Exchange rates, interest rates and central banks are left out.',
-    lost: 'Their cushion or, for poor countries, one more shock.',
+    simple:
+      'Exchange rates stand still, and the central bank’s rate doesn’t change what home loans cost.',
+    lost: 'The cushion of a cheaper currency or, for poor countries, one more shock.',
   },
   {
     simple: 'People stand alone, not as couples or families.',

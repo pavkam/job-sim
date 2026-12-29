@@ -1,6 +1,7 @@
 /** What can be turned in each step, with the words beside it. */
 import { sayWhole } from '../design/values';
 import { SPAN, yearsFrom, type Answers } from './draw';
+import { MEASURED_GROWTH } from './judgements';
 
 export type StepId = 'ability' | 'use' | 'robots' | 'people' | 'newWork';
 
@@ -11,6 +12,8 @@ export interface DialOf {
   readonly min: number;
   readonly max: number;
   readonly by: number;
+  /** A value to find again: what was measured. It has a mark on the track. */
+  readonly tick?: number;
   /** Undefined while there is nothing to turn, such as the size of a leap that doesn't come. */
   readonly read: (answers: Answers) => number | undefined;
   readonly write: (answers: Answers, value: number) => Answers;
@@ -22,6 +25,11 @@ export interface DialOf {
 /** One place past the last year of the slider stands for "never". */
 const NEVER = SPAN.to + 1;
 const years = (value: number) => (value === 1 ? '1 year' : `${value} years`);
+/** How long it takes until AI is twice as good. In months where years would be too coarse. */
+function doubling(growth: number): string {
+  const months = Math.round((12 * Math.log(2)) / Math.log(1 + growth));
+  return months < 24 && months !== 12 ? `${months} months` : years(Math.round(months / 12));
+}
 /** Sliders count in floating point. */
 const round = (value: number) => Math.round(value * 1000) / 1000;
 
@@ -34,15 +42,18 @@ export const DIALS: readonly DialOf[] = [
     step: 'ability',
     label: 'AI gets better by',
     min: 0,
-    max: 0.6,
+    max: 2,
     by: 0.05,
+    tick: MEASURED_GROWTH,
     read: ({ growth }) => growth,
     write: (answers, value) => ({ ...answers, growth: round(value) }),
     words: value => `${sayWhole(value)} a year`,
     meaning: value =>
       value === 0
         ? 'It stays as good as today'
-        : `Twice as good after ${years(Math.max(1, Math.round(Math.log(2) / Math.log(1 + value))))}`,
+        : value === MEASURED_GROWTH
+          ? `As measured since 2025: double in ${doubling(value)}`
+          : `Twice as good after ${doubling(value)}`,
   },
   {
     id: 'stops',

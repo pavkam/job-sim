@@ -132,6 +132,7 @@ export function ScenarioScreen({
                 min={dial.min}
                 max={dial.max}
                 step={dial.by}
+                {...(dial.tick !== undefined && { tick: dial.tick })}
                 onChange={turned => onGive(dial.write(answers, turned))}
               />
             );

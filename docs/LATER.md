@@ -29,6 +29,7 @@ What we know is missing or weak, on 2026-12-29 at commit e60327d. Nothing here s
 2. At 1024 x 768 with two countries a few figures stick out of their card in the fullest months.
 3. At 390 and 768 wide the opening story isn't shown by itself. The app is made for laptops and larger.
 4. Saving a run as a picture takes 6 to 8 seconds.
+5. **A phone does without "Compare with".** Its top bar has no room for the menu, and six tiles with two numbers each need a wider screen. A shared link with a second country still opens there and shows both. To offer the choice itself, it needs a place in the menu of the phone.
 
 ## Where things are
 - The original downloads are in `data/raw/`, not in Git, 7.4 GB in all. Keep them: the OECD now refuses repeated downloads. The scripts in `scripts/data/` fetch them again.

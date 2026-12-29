@@ -224,7 +224,7 @@ export const QUESTIONS: readonly LessonQuestion[] = [
       'The United States buys less from Mexico, so companies there sell less, and let people go in turn. The other countries buy less too, so the United States itself falls a little further than in question 5.',
     term: 'spillover',
     termIs: 'Economists call this',
-    restsOn: ['jobs_per_sales'],
+    restsOn: ['jobs_per_output_first_year', 'jobs_per_output_years'],
   },
 ];
 

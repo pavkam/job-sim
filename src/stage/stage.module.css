@@ -956,8 +956,16 @@
   padding: 2px 0;
 }
 
-.tileBar[data-beyond='true'] {
-  visibility: hidden;
+.roughSign {
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+  vertical-align: -2px;
 }
 
 .why {

@@ -74,14 +74,22 @@ describe('without a shock', () => {
         );
       });
       const flows = run.flows.some(({ people }) => people.some(count => count !== 0));
-      if (moved !== undefined || flows || run.unrest.length > 0) {
+      // R1: the central bank does nothing without a shock, whatever its regime.
+      const bank = [run.money?.policyRate, run.money?.priceLevel].find(
+        series =>
+          series?.values.some(
+            value =>
+              Math.abs(value - series.baseline) > 1e-12 * Math.max(1, Math.abs(series.baseline)),
+          ) === true,
+      );
+      if (moved !== undefined || flows || bank !== undefined || run.unrest.length > 0) {
         failed.push(
-          `${iso3} ${JSON.stringify(scenario)}: ${moved ?? (flows ? 'people move' : 'unrest drawn')}`,
+          `${iso3} ${JSON.stringify(scenario)}: ${moved ?? (flows ? 'people move' : bank ? `the bank moves (${run.money?.regime})` : 'unrest drawn')}`,
         );
       }
     }
     expect(failed).toEqual([]);
-  }, 30_000);
+  }, 90_000);
 
   // Theory: as L1, for the shares of income. Fault F1, mended: the published shares are read as parts of their sum from
   // entry 0 on, so they no longer jump in the first month.

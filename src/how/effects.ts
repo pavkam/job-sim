@@ -2,6 +2,7 @@
 import type { EffectRecord, Explanation } from '../contract';
 import { effectWords } from '../provenance/words';
 import { SPENDING_EFFECTS } from './spending';
+import type { Where } from './topics';
 
 const digits = (value: number, most: number) =>
   Math.abs(value).toLocaleString('en-US', { maximumFractionDigits: most });
@@ -280,6 +281,14 @@ const SAID: Readonly<Record<string, Said>> = {
   ai_start_per_preparedness: [
     (value: number) => percent(1 - Math.exp(-0.1 * value)),
     'For each 0.1 less AI preparedness than the US, a country starts with # less of its work in firms that use AI.',
+  ],
+  ai_ability_growth: [
+    percent,
+    'In 2025 and 2026 AI got better by # a year, by the tasks that people were seen using it for.',
+  ],
+  jobs_per_time_saved: [
+    percent,
+    'While AI and robots do little of a job, # of the time they save costs jobs; companies use the rest to make more.',
   ],
   ai_use_firms_start: [percent, 'Today # of the work in US firms is in firms that already use AI.'],
   worry_output: [
@@ -709,15 +718,21 @@ export function sayEffect(parts: readonly EffectRecord[]): SaidEffect {
   };
 }
 
+const DOT = 'The dot is the value we use, the line is how far off it could be.';
+const WHERE: Readonly<Record<Where, string>> = {
+  run: `How strongly one thing moves another in the model. ${DOT}`,
+  answers: `The model uses this only in a run with an answer from “What could be done?”. ${DOT}`,
+  scenario: `This shapes how fast jobs go in the curves of a new scenario. ${DOT}`,
+  none: 'We looked this up, but the simulation doesn’t use it. No number in it moves with this one.',
+};
+
 /** For the sheet of one effect: its range, where it was measured, the study and what a second reading found. */
 export const behindEffect = (
   { sentence, ours, effect, parts }: SaidEffect,
-  isUsed: boolean,
+  where: Where,
 ): Explanation => ({
   title: sentence,
-  what: isUsed
-    ? 'How strongly one thing moves another in the model. The dot is the value we use, the line is how far off it could be.'
-    : 'We only compare with this. The model never adds it.',
+  what: WHERE[where],
   quality: ours ? 'estimated' : 'measured',
   steps: [],
   facts: [],
