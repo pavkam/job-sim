@@ -11,6 +11,11 @@ it('lends the table of the world to a country without one, and never mixes two t
   expect(withShared({ gdp: 1 }, { gdp: 9 })).toEqual({ gdp: 1 });
 });
 
+it('lends the world tables of AI and robot exposure, which no country has of its own', () => {
+  const world = { 'automation_exposure:clerks_gen': 0.6, 'robot_exposure:assemblers': 0.8, 'sector_inputs:a|b': 0.1 };
+  expect(withShared({ gdp: 1 }, world)).toEqual({ gdp: 1, ...world });
+});
+
 it('opens a place where nobody counted the working people with what is known, and invents nothing', async () => {
   const place = (iso3: string, facts: object) => ({
     iso3,

@@ -25,7 +25,7 @@ const years = (value: number) => (value === 1 ? '1 year' : `${value} years`);
 const round = (value: number) => Math.round(value * 1000) / 1000;
 
 export const FIRST_LEAP = { year: 2030, times: 3 };
-export const FIRST_ROBOTS = { year: 2029, useYears: 6 };
+export const FIRST_ROBOTS = { year: 2029, useYears: 17 };
 
 export const DIALS: readonly DialOf[] = [
   {
@@ -96,7 +96,15 @@ export const DIALS: readonly DialOf[] = [
     read: ({ useYears }) => useYears,
     write: (answers, useYears) => ({ ...answers, useYears }),
     words: years,
-    meaning: value => `Half of the rest after ${years(value)} more, and so on`,
+    // From use_half_years: phones 7.1 years from 10% to 50%, the internet 8.3, home computers 14.8. From today's 32% that is 5, 5 and 10.
+    meaning: value =>
+      value < 3
+        ? 'Faster than phones or the internet were'
+        : value < 8
+          ? 'About as fast as phones and the internet'
+          : value < 12
+            ? 'About as slow as home computers'
+            : 'Slower than home computers were',
   },
   {
     id: 'robotsYear',
@@ -124,7 +132,7 @@ export const DIALS: readonly DialOf[] = [
     step: 'robots',
     label: 'Half of them are at work after',
     min: 1,
-    max: 20,
+    max: 40,
     by: 1,
     read: ({ robots }) => robots?.useYears,
     write: (answers, useYears) => ({
@@ -132,7 +140,13 @@ export const DIALS: readonly DialOf[] = [
       robots: { year: answers.robots?.year ?? FIRST_ROBOTS.year, useYears },
     }),
     words: years,
-    meaning: () => 'Machines have to be built and paid for',
+    // From robots_half_years: 25.6 years from 10% to 50%, 14.8 at the fastest.
+    meaning: value =>
+      value < 14
+        ? 'Faster than home computers were'
+        : value < 21
+          ? 'About as fast as home computers'
+          : 'As slow as many machines before them',
   },
   {
     id: 'costsJobs',

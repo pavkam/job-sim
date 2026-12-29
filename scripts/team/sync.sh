@@ -10,7 +10,6 @@ branch=$(git branch --show-current)
 # Files are named after the branch, with any slash as a dash, so work/architect works too.
 name=$(printf %s "$branch" | tr / -)
 [ -z "$(git status --porcelain)" ] || { echo "Commit or drop your changes first." >&2; exit 2; }
-[ -d node_modules ] || npm ci --silent
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 # The newest main comes first, so that a fault which is already mended there doesn't stop this landing.
@@ -18,6 +17,7 @@ rex -S "$hub" run -s job-shock --focus=false --label "main-for-$name" --wait -c 
 rex cp "$hub:$hub_repo/.git/incoming/$name-main.bundle" "$work/newest.bundle"
 git fetch -q "$work/newest.bundle" main
 git rebase -q FETCH_HEAD || { echo "Your branch conflicts with the newest main. Settle it, git rebase --continue, then run this again." >&2; exit 1; }
+scripts/team/packages.sh
 # What every build needs, and the quick tests that new data breaks most often. A landing that breaks them stops everyone.
 scripts/team/heavy.sh sh -c 'npm run --silent data && npm run --silent format:check && npx tsc -b && npx vitest run src/how src/provenance src/sources' || { echo "This does not build, so it was not landed. Mend it first." >&2; exit 1; }
 [ -z "$(git status --porcelain)" ] || { echo "The build changed files that are in Git. Commit them first." >&2; exit 2; }

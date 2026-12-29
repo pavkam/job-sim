@@ -51,7 +51,7 @@ export const READY: readonly Ready[] = [
       stops: null,
       leap: null,
       useYears: 5,
-      robots: { year: 2029, useYears: 6 },
+      robots: { year: 2029, useYears: 17 },
       costsJobs: 0.5,
       newWork: SOME_COME_BACK,
     },

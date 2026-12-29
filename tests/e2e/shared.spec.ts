@@ -63,7 +63,7 @@ test('a shared link shows the same run in another browser', async ({ browser }) 
   const problems = watchProblems(page);
   await page.goto('/#/country/DEU/shape');
   await page.getByRole('button', { name: 'Sudden' }).click();
-  await page.getByRole('link', { name: 'Watch' }).click();
+  await page.getByRole('button', { name: 'Watch what happens' }).click();
   await page.getByRole('slider', { name: 'Month' }).waitFor({ timeout: 90_000 });
   await pause(page);
   await rangeReady(page);

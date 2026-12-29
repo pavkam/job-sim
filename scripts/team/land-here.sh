@@ -6,7 +6,9 @@ set -eu
 main_tree=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
 [ -z "$(git status --porcelain)" ] || { echo "Commit or drop your changes first." >&2; exit 2; }
 git rebase -q main
+scripts/team/packages.sh
 scripts/team/check-landing.sh HEAD
 npx tsc -b
 git -C "$main_tree" merge -q --ff-only "$(git rev-parse HEAD)"
+(cd "$main_tree" && scripts/team/packages.sh)
 git log --oneline -1

@@ -66,7 +66,7 @@ export function TourText({
             {yours && (
               <>
                 <h1>Now you.</h1>
-                <p>Guess what follows, or pick a country and draw how its jobs disappear.</p>
+                <p>Guess what follows, or pick a country and decide how AI changes its work.</p>
                 <div className={styles.buttons}>
                   <button ref={guessRef} type="button" className={styles.guess} onClick={onGuess}>
                     Guess first

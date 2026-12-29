@@ -12,6 +12,7 @@ import {
   PAY_MAX,
   rounded,
   SHARE_STEPS,
+  WEIGHT_STEPS,
   type CurveDraft,
   type GroupCurves,
   type Line,
@@ -34,6 +35,14 @@ const NUMBERED: readonly StoryId[] = ['desk', 'inTime', 'robots', 'badYear', 'dr
 const OUTPUT_KEPT = 0.8;
 const BENEFITS = 1;
 const SAME = '.';
+/** Occupations that can have a weight. Their places are their places in links that people have sent: a new one comes last. */
+const WEIGHED = (
+  'farm_market forest_fish subsistence farm_labour metal_mach craft_print food_garment ' +
+  'plant_ops assemblers build_trades elec_trades drivers labourers refuse_other sales ' +
+  'personal_serv fast_food cleaners health_pro health_assoc teachers care_personal protect ' +
+  'armed clerks_gen clerks_cust clerks_num clerks_other sci_eng ict_pro bus_pro legal_culture ' +
+  'tech_sci bus_assoc ict_tech mgr_top mgr_admin mgr_prod mgr_hosp'
+).split(' ');
 /** Behind the version: the jobs go where software can do more of the work. Without it, evenly, as in every older link. */
 const EXPOSED = '~';
 const DIGITS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
@@ -91,6 +100,16 @@ class Reader {
   }
 }
 
+const writeWeights = (weights: Readonly<Record<string, number>>): string =>
+  WEIGHED.map(id => write((weights[id] ?? 0) * WEIGHT_STEPS, 1)).join('');
+
+const readWeights = (reader: Reader): Record<string, number> =>
+  Object.fromEntries(
+    WEIGHED.map(id => [id, reader.number(1, 0, WEIGHT_STEPS) / WEIGHT_STEPS] as const).filter(
+      ([, weight]) => weight > 0,
+    ),
+  );
+
 function writeLine({ start, end, values }: Line, { from }: Span): string {
   const active = values.slice(start - from, end - from + 1);
   return [
@@ -128,11 +147,13 @@ function inFull({ draft, outputKept, benefits }: Setup): string {
     write(outputKept * DIAL_STEPS, DIAL_WIDTH),
     write(benefits * DIAL_STEPS, DIAL_WIDTH),
     ...groups.map((text, k) => (text === groups[k - 1] ? SAME : text)),
+    // Only to tell two setups apart. No link was ever sent in this format with weights.
+    draft.lossesByOccupation ? writeWeights(draft.lossesByOccupation) : '',
   ].join('');
 }
 
 /** What a link has to say besides the story. */
-const SAYS = { exposed: 1, outputKept: 2, benefits: 4, groups: 8 } as const;
+const SAYS = { exposed: 1, outputKept: 2, benefits: 4, groups: 8, weights: 16 } as const;
 /** What a group has that its story doesn't have, or that it is the same as the group before. */
 const OWN = { lost: 1, created: 2, pay: 4, asBefore: 8 } as const;
 const EACH = 0;
@@ -218,6 +239,7 @@ function pack({ draft, outputKept, benefits }: Setup, id: StoryId | undefined): 
     outputKept: rounded(outputKept, DIAL_STEPS) !== OUTPUT_KEPT,
     benefits: rounded(benefits, DIAL_STEPS) !== BENEFITS,
     groups: groups.some(text => text !== none),
+    weights: draft.lossesByOccupation !== undefined,
   };
   return [
     VERSION,
@@ -226,12 +248,14 @@ function pack({ draft, outputKept, benefits }: Setup, id: StoryId | undefined): 
       (says.exposed ? SAYS.exposed : 0) +
         (says.outputKept ? SAYS.outputKept : 0) +
         (says.benefits ? SAYS.benefits : 0) +
-        (says.groups ? SAYS.groups : 0),
+        (says.groups ? SAYS.groups : 0) +
+        (says.weights ? SAYS.weights : 0),
       1,
     ),
     story ? '' : write(draft.from - FIRST_YEAR, 1) + write(draft.to - FIRST_YEAR, 1),
     says.outputKept ? write(outputKept * DIAL_STEPS, DIAL_WIDTH) : '',
     says.benefits ? write(benefits * DIAL_STEPS, DIAL_WIDTH) : '',
+    draft.lossesByOccupation ? writeWeights(draft.lossesByOccupation) : '',
     ...(says.groups
       ? groups.map((text, k) =>
           text === groups[k - 1] && text.length > 1 && sameBefore(draft, k)
@@ -291,14 +315,14 @@ const readBenefits = (reader: Reader) =>
 
 function setupOf(
   { from, to }: Span,
-  exposed: boolean,
+  within: Pick<CurveDraft, 'lossesWithin' | 'lossesByOccupation'>,
   groups: Partial<Record<GroupId, GroupCurves>>,
   dials: Pick<Setup, 'outputKept' | 'benefits'>,
 ): Setup {
   const draft: CurveDraft = {
     from,
     to,
-    ...(exposed && { lossesWithin: 'exposure' as const }),
+    ...within,
     groups: groups as Record<GroupId, GroupCurves>,
   };
   return { draft: storyLike(draft) ?? draft, ...dials };
@@ -307,10 +331,14 @@ function setupOf(
 function unpack(reader: Reader): Setup {
   const number = reader.number(1, 0, NUMBERED.length);
   const story = STORIES.find(({ id }) => id === NUMBERED[number - 1])?.draft;
-  const says = reader.number(1, 0, 15);
+  const says = reader.number(1, 0, 31);
   const span = story ?? readYears(reader);
   const outputKept = says & SAYS.outputKept ? readOutputKept(reader) : OUTPUT_KEPT;
   const benefits = says & SAYS.benefits ? readBenefits(reader) : BENEFITS;
+  const within = {
+    ...(says & SAYS.exposed && { lossesWithin: 'exposure' as const }),
+    ...(says & SAYS.weights && { lossesByOccupation: readWeights(reader) }),
+  };
   const groups: Partial<Record<GroupId, GroupCurves>> = { ...story?.groups };
   if (says & SAYS.groups) {
     let before: GroupCurves | undefined;
@@ -326,7 +354,7 @@ function unpack(reader: Reader): Setup {
     throw new Damaged();
   }
   reader.end();
-  return setupOf(span, (says & SAYS.exposed) !== 0, groups, { outputKept, benefits });
+  return setupOf(span, within, groups, { outputKept, benefits });
 }
 
 function readInFull(reader: Reader): Setup {
@@ -349,7 +377,10 @@ function readInFull(reader: Reader): Setup {
     groups[id] = before;
   }
   reader.end();
-  return setupOf(span, exposed, groups, { outputKept, benefits });
+  return setupOf(span, exposed ? { lossesWithin: 'exposure' } : {}, groups, {
+    outputKept,
+    benefits,
+  });
 }
 
 /** The curves alone, to tell whether two are the same. */

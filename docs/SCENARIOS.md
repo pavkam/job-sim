@@ -23,12 +23,12 @@ A player no longer starts with eight curves. They answer a few questions about A
 
 **Ability and use are never one dial.** Only so can AI stop improving at the end of 2027 while people go on losing jobs for years, because companies are still catching up.
 
-The proposed form, for occupation $o$ in year $t$. The mathematician and the researcher confirm or replace it:
+The form, for occupation $o$ in year $t$:
 
 - ability $C_t$: today is 1. It grows by $g$ a year until it stops. In the year of the jump it is multiplied by $J$.
 - reach $R_{o,t}$, between 0 and 1: the share of the tasks of $o$ that AI can do at ability $C_t$. It rises with `automation_exposure` and never falls.
-- use $U_{o,t}$: $U_{o,t} = U_{o,t-1} + k\,(R_{o,t} - U_{o,t-1})$, with $k$ from the years until half is in use.
-- robots: the same two steps with their own exposure and a slower $k$, since machines have to be built.
+- use $U_{o,t}$: $U_{o,t} = U_{o,t-1} + k_t\,(R_{o,t} - U_{o,t-1})$. $k_t$ follows the spread of past technologies, slowly, then fast, then slowly: it starts from the share of work in US firms with AI today and is set so that half of the rest is in use after the years that the player chose. `docs/model/equations.md` has the formula.
+- robots: the same two steps with their own exposure and slower, since machines have to be built. They start at 10% in the year they come, which is our choice.
 - jobs lost in the year: $d\,(U_{o,t} - U_{o,t-1})$ for software and robots together, never the same task twice, where $d$ is the part of the saved time that costs jobs.
 
 The dials are the player's. Every fixed number in between has a source, or says that it is our own judgement, as everywhere.

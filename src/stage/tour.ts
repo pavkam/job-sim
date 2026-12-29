@@ -40,7 +40,8 @@ const sentences = (all: readonly (readonly [boolean, string])[]) =>
     .map(([, text]) => text)
     .join(' ');
 
-export function planTour(run: Run): TourPlan {
+/** `premise` is what the story takes for granted, such as when AI stops improving. */
+export function planTour(run: Run, premise = ''): TourPlan {
   const desk = (entry: number) =>
     DESK.reduce((all, id) => all + run.people[nodeIndex(id)]![entry]!, 0);
   // The years before the losses begin would only stand still.
@@ -56,14 +57,14 @@ export function planTour(run: Run): TourPlan {
     from,
     monthsPerSecond: played / MOVING_SECONDS,
     words: [
-      desksWords(run, start, from[2]!),
+      desksWords(run, start, from[2]!, premise),
       moneyWords(run, from[3]!),
       everyoneWords(run, from[3]!, run.months),
     ],
   };
 }
 
-function desksWords(run: Run, start: number, end: number): TourWords {
+function desksWords(run: Run, start: number, end: number, premise: string): TourWords {
   const at = (id: Parameters<typeof nodeIndex>[0], entry: number) =>
     run.people[nodeIndex(id)]![entry]!;
   const fewer = at('office', end) < at('office', start) * (1 - CLEAR);
@@ -75,8 +76,9 @@ function desksWords(run: Run, start: number, end: number): TourWords {
   const without = (entry: number) => at('benefits', entry) + at('noIncome', entry);
   const none = without(end) > without(start);
   return {
-    head: fewer ? 'Software takes over desk work.' : '',
+    head: fewer ? 'AI takes over desk work.' : '',
     text: sentences([
+      [fewer && premise !== '', premise],
       [fewer, 'The empty seats stay pale.'],
       [elsewhere && none, 'Some people find other work, some find none.'],
       [elsewhere && !none, 'People find other work.'],

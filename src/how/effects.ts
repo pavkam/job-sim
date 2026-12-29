@@ -11,6 +11,7 @@ const asPercent = (value: number) => `${digits(value, 2)}%`;
 const times = (value: number) => `${digits(value, 2)} times`;
 const months = (value: number) => `${digits(value, 0)} months`;
 const plain = (value: number) => digits(value, 2);
+const years = (value: number) => `${digits(value, 1)} years`;
 const signedDollars = (value: number) => `${value < 0 ? '-' : ''}$${Math.abs(value).toFixed(2)}`;
 const points = (value: number) => `${digits(value, 1)} point${Math.abs(value) === 1 ? '' : 's'}`;
 /** From log odds. */
@@ -247,6 +248,12 @@ const SAID: Readonly<Record<string, Said>> = {
     asPercent,
     'With each point of worry, another # of people put off a large purchase.',
   ],
+  use_half_years: [
+    years,
+    'A new technology goes from 10% to 50% of its users in # (US, since 1980).',
+  ],
+  robots_half_years: [years, 'Robots go from 10% to 50% of firms in #. A guess of ours.'],
+  ai_use_firms_start: [percent, 'Today # of the work in US firms is in firms that already use AI.'],
   worry_output: [
     percent,
     'At the highest worry about jobs, people in work make # less, and less so below it. A guess of ours.',

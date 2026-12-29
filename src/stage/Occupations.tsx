@@ -27,32 +27,48 @@ interface Props {
 
 const place = ({ x, y, width, height }: Box) => ({ left: x, top: y, width, height });
 
+const COME_BACK =
+  ' People who find work again in the group are shared over the jobs that are left, by size. Where many do, as in countries with much informal work, an occupation that machines hardly touch can end with more people than it began. That is our own rule too. Nobody has measured it.';
+
+const RULES = {
+  weights: {
+    words: 'Lost jobs shared by what AI or robots do of the work',
+    what:
+      'The curve says how many jobs the whole group loses. Within the group, an occupation loses more if AI or robots have taken over more of its work by the last year, as your answers have it. The scores for AI and for robots are published. That losses follow them is our own rule, not a finding: a job that a machine can do in part may also just change.' +
+      COME_BACK,
+    facts: ['automation_exposure', 'robot_exposure'],
+  },
+  exposure: {
+    words: 'Lost jobs shared by what AI can do of the work',
+    what:
+      'The curve says how many jobs the whole group loses. Within the group, an occupation loses more if generative AI can do more of its tasks. The scores come from the ILO. That losses follow them is our own rule, not a finding: a job that AI can do in part may also just change.' +
+      COME_BACK,
+    facts: ['automation_exposure'],
+  },
+  evenly: {
+    words: 'Lost jobs shared evenly',
+    what: 'The curve says how many jobs the whole group loses. Within the group, we let every occupation lose the same part, because the curve says nothing more. Below are the shares at the start.',
+    facts: ['employment_by_occupation'],
+  },
+} as const;
+
 /** By which rule the lost jobs of a group are shared among its occupations. */
 export function SharedBy({ run, teams }: Pick<Props, 'run' | 'teams'>) {
-  const { where, lossesWithin } = run.scenario;
+  const { where, lossesWithin = 'evenly', lossesByOccupation } = run.scenario;
+  const rule = lossesByOccupation ? 'weights' : lossesWithin;
+  const { words, what, facts } = RULES[rule];
   const all = teams.flatMap(({ ids }) => ids);
   return (
     <>
-      {lossesWithin === 'exposure'
-        ? 'Lost jobs shared by what AI can do of the work'
-        : 'Lost jobs shared evenly'}
+      {words}
       <InfoButton
         beside
         name="How the lost jobs are shared"
-        what={
-          lossesWithin === 'exposure'
-            ? 'The curve says how many jobs the whole group loses. Within the group, an occupation loses more if generative AI can do more of its tasks. The scores come from the ILO. That losses follow them is our own rule, not a finding: a job that AI can do in part may also just change.'
-            : 'The curve says how many jobs the whole group loses. Within the group, we let every occupation lose the same part, because the curve says nothing more. Below are the shares at the start.'
-        }
+        what={what}
         question={{
           kind: 'facts',
-          iso3: lossesWithin === 'exposure' ? WORLD : where,
-          keys: all.map(id =>
-            factKey(
-              lossesWithin === 'exposure' ? 'automation_exposure' : 'employment_by_occupation',
-              id,
-            ),
-          ),
+          iso3: rule === 'evenly' ? where : WORLD,
+          keys: facts.flatMap(indicator => all.map(id => factKey(indicator, id))),
         }}
       />
     </>

@@ -142,6 +142,7 @@ export function scenarioFor(
     outputKept: rounded(outputKept, DIAL_STEPS),
     benefits: rounded(benefits, DIAL_STEPS),
     ...(draft.lossesWithin && { lossesWithin: draft.lossesWithin }),
+    ...(draft.lossesByOccupation && { lossesByOccupation: draft.lossesByOccupation }),
     ...(policy && { policy }),
   };
 }

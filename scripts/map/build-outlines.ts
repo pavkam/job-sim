@@ -9,6 +9,7 @@ import { quantize } from 'topojson-client';
 import { topology } from 'topojson-server';
 import { presimplify, simplify } from 'topojson-simplify';
 import type { GeometryCollection, Topology } from 'topojson-specification';
+import { giveCrimeaBack, isInCrimea } from './crimea.ts';
 import { writeCountries } from './split.ts';
 
 const RELEASE = 'v5.1.2';
@@ -103,6 +104,7 @@ async function outlines(scale: '50m' | '10m', steps: number, smallestTriangle: n
   let topo = topology({ countries }) as unknown as Topology<{
     countries: GeometryCollection<OutlineProperties>;
   }>;
+  const crimeaBorder = giveCrimeaBack(topo);
   if (smallestTriangle > 0) {
     topo = simplify(presimplify(topo), smallestTriangle);
   }
@@ -114,24 +116,33 @@ async function outlines(scale: '50m' | '10m', steps: number, smallestTriangle: n
     '  without a code:',
     countries.features.flatMap(f => (f.properties.iso3 ? [] : f.properties.name)).join(', '),
   );
-  return { codes, topology: small };
+  return { codes, topology: small, crimeaBorder };
 }
 
 /** Borders of states and provinces, one small file for each country: lines of [x, y, dx, dy, …] in 1/1000 degree. */
-async function regions(codeByCountry: ReadonlyMap<string, string>) {
+async function regions(codeByCountry: ReadonlyMap<string, string>, crimeaBorder: number[][][]) {
   const raw = await load<
     MultiLineString | { type: 'LineString'; coordinates: number[][] },
     { ADM0_A3: string }
   >('ne_10m_admin_1_states_provinces_lines');
+  // What was a border of countries in the source is one of regions here.
+  raw.features.push({
+    type: 'Feature',
+    properties: { ADM0_A3: 'UKR' },
+    geometry: { type: 'MultiLineString', coordinates: crimeaBorder },
+  });
   const byCode = new Map<string, number[][]>();
   for (const f of raw.features) {
-    const code = codeByCountry.get(f.properties.ADM0_A3);
     // A few records have no geometry, whatever their type says.
-    if (!code || !(f.geometry as Geometry | null)) {
+    if (!(f.geometry as Geometry | null)) {
       continue;
     }
     const lines =
       f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    const code = lines.flat().every(isInCrimea) ? 'UKR' : codeByCountry.get(f.properties.ADM0_A3);
+    if (!code) {
+      continue;
+    }
     const list = byCode.get(code) ?? [];
     byCode.set(code, list);
     for (const line of lines) {
@@ -177,4 +188,5 @@ await regions(
       return code && world.codes.includes(code) ? [[f.properties.ADM0_A3, code] as const] : [];
     }),
   ),
+  fine.crimeaBorder,
 );

@@ -1,6 +1,6 @@
 import { factOf, type Country, type Taxonomy } from '../contract';
 import type { Work } from './draw';
-import { HANDS, NO_HANDS, SCORE_AS_SHARE } from './judgements';
+import { HANDS, SCORE_AS_SHARE } from './judgements';
 
 /** The occupations of a country with all that the answers need to know about them. Details are part of their parent. */
 export function workOf(
@@ -24,6 +24,9 @@ export function workOf(
     const mean =
       all > 0 ? known.reduce((sum, one) => sum + weight(one.id) * exposureOf(one.id)!, 0) / all : 0;
     const exposure = shareOfScore * (exposureOf(id) ?? mean);
-    return { id, group, people, exposure, ...(HANDS[id] ?? NO_HANDS) };
+    // Nobody published which tasks both can do. So robots get their share of what today's software can't do, and nothing counts twice.
+    const robots = (1 - exposure) * (factOf(country, 'robot_exposure', id)?.value ?? 0);
+    const hands = Math.max(robots, HANDS[id] ?? 0);
+    return { id, group, people, exposure, hands, robots };
   });
 }

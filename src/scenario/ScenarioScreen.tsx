@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { withArticle } from '../app/names';
+import { effectRecordsOf, useSimulator } from '../app/simulator';
 import { WORLD, type Country, type Taxonomy } from '../contract';
 import { Dial } from '../curves/Dial';
 import { InfoButton } from '../provenance/InfoButton';
@@ -34,6 +35,7 @@ export function ScenarioScreen({
   busy,
   onWatch,
 }: Props) {
+  const simulator = useSimulator();
   const [at, setAt] = useState(0);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const movedRef = useRef(false);
@@ -100,7 +102,9 @@ export function ScenarioScreen({
               name={`Work done by AI, ${country.iso3 === WORLD ? 'the whole world' : country.name}`}
               what="How much of all work AI and robots could do, how much of it companies let them do, and how many jobs that costs. It follows from your answers."
               question={{ kind: 'facts', iso3: country.iso3, keys: keysOf(taxonomy) }}
-              derive={found => explained(found, answers, drawn)}
+              derive={async found =>
+                explained(found, answers, drawn, await effectRecordsOf(simulator))
+              }
             />
           </h2>
           <Picture

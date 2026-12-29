@@ -4,7 +4,8 @@ import { pullLine, respanDraft, type CurveDraft } from '../curves/shape';
 import { STORIES } from '../curves/stories';
 import { scenarioFor } from '../curves/useScenario';
 import { besideIn, fromSearch, policyIn, shockIn, toSearch } from './address';
-import { decode, encode, type Setup } from './code';
+import { TAXONOMY } from '../engine/taxonomy';
+import { decode, encode, sameSetup, type Setup } from './code';
 import firstLinks from './firstLinks.json';
 
 const setup = (draft: CurveDraft): Setup => ({ draft, outputKept: 0.8, benefits: 1 });
@@ -60,6 +61,14 @@ describe('the text of a link', () => {
     expect(scenarioFor('PRT', got)).toEqual(scenarioFor('PRT', sent));
     expect(scenarioFor('PRT', got).lossesWithin).toBe('exposure');
     expect(decode(encode(setup(evenly)))!.draft.lossesWithin).toBeUndefined();
+  });
+
+  test('every occupation has its place in a link', () => {
+    const top = TAXONOMY.occupations.filter(({ parent }) => parent === undefined);
+    const weights = Object.fromEntries(top.map(({ id }, k) => [id, (k + 1) / 63]));
+    const weighed: CurveDraft = { ...STORIES[0]!.draft, lossesByOccupation: weights };
+    expect(decode(encode(setup(weighed)))!.draft.lossesByOccupation).toEqual(weights);
+    expect(sameSetup(setup(weighed), setup(STORIES[0]!.draft))).toBe(false);
   });
 
   test.each(STORIES.map(({ id, draft }) => [id, draft] as const))(

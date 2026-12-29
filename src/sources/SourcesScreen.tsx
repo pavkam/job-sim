@@ -170,8 +170,13 @@ export function SourcesScreen() {
               Natural Earth
             </a>
             <span className={styles.soft}>
-              , the outlines of countries and regions. Public domain. Its borders are no opinion of
-              ours.
+              , the outlines of countries and regions. Public domain. One change is ours: Crimea is
+              part of Ukraine, as in{' '}
+              <a href="https://digitallibrary.un.org/record/767883" {...OUTSIDE}>
+                resolution 68/262
+              </a>{' '}
+              of the General Assembly of the UN. The other borders are Natural Earth’s and no
+              opinion of ours.
             </span>
           </li>
           <li>

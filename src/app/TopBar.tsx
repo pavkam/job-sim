@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState, type RefObject } from 'react';
 import { Link, NavLink, useLocation, useMatch, useNavigate } from 'react-router';
 import { WORLD } from '../contract';
+import { useScenario } from '../curves/useScenario';
+import { answersOf } from '../scenario/useBuilder';
 import { shockIn } from '../share/address';
 import { SaveRun } from '../export/SaveRun';
 import { SAME_MONTH, useArrival } from '../share/arrival';
@@ -10,7 +12,6 @@ import { ComparedWith } from '../stage/ComparedWith';
 import { hasRoom, WELCOME } from '../stage/welcome';
 import { BackToApp } from './BackToApp';
 import { CountrySearch } from './CountrySearch';
-import { LargeText } from './LargeText';
 import { MenuIcon } from './MenuIcon';
 import { NAME } from './name';
 import { ShockIn } from './ShockIn';
@@ -21,7 +22,7 @@ import styles from './TopBar.module.css';
 const PHONE = '(max-width: 640px)';
 /** Also a laptop at 150% and more. Beside six questions the links have no room there. */
 const NARROW = '(max-width: 1023px)';
-/** Beside a country with its switch, and what it is compared with, they need more. */
+/** Beside a country with the way back to its scenario, and what it is compared with, they need more. */
 const CROWDED = '(max-width: 1279px)';
 
 /** GitHub's mark, from its own icons (Octicons, MIT licence). */
@@ -41,6 +42,13 @@ export function TopBar() {
   const iso3 = countryPath?.params.iso3;
   const country = countries.find(entry => entry.iso3 === iso3);
   const step = countryPath?.params['*'];
+  const draft = useScenario(state => state.curves.draft);
+  const goTo = (next: string) => {
+    setSearching(false);
+    void navigate(`/country/${next}${step ? `/${step}` : ''}`, {
+      state: step === 'watch' ? SAME_MONTH : null,
+    });
+  };
   const isRunning = iso3 !== undefined && !summary;
   const [isPhone, isNarrow, isCrowded] = [useMedia(PHONE), useMedia(NARROW), useMedia(CROWDED)];
   const isAbroad = step === 'abroad' || shockIn(search) !== undefined;
@@ -82,27 +90,25 @@ export function TopBar() {
             </button>
             {searching && (
               <div className={styles.search}>
-                <CountrySearch
-                  countries={countries}
-                  opens="down"
-                  autoFocus
-                  onPick={next => {
-                    setSearching(false);
-                    void navigate(`/country/${next}${step ? `/${step}` : ''}`, {
-                      state: step === 'watch' ? SAME_MONTH : null,
-                    });
-                  }}
-                />
+                <CountrySearch countries={countries} opens="down" autoFocus onPick={goTo} />
+                {iso3 !== WORLD && (
+                  <button type="button" className={styles.whole} onClick={() => goTo(WORLD)}>
+                    <MenuIcon name="globe" className="" />
+                    The whole world
+                  </button>
+                )}
               </div>
             )}
           </div>
         )}
-        {iso3 && !summary && (
-          <nav className={styles.switch} aria-label="Simulation">
-            <NavLink to={`/country/${iso3}/scenario`}>Scenario</NavLink>
-            {step === 'shape' && <NavLink to={`/country/${iso3}/shape`}>Curves</NavLink>}
-            <NavLink to={`/country/${iso3}/watch`}>Watch</NavLink>
-          </nav>
+        {/* Forward goes the yellow button, because a run has to be calculated first. Here is only the way back. */}
+        {iso3 && isRunning && step !== 'scenario' && (
+          <Link
+            className={styles.link}
+            to={`/country/${iso3}/${step === 'shape' || answersOf(draft) ? 'scenario' : 'shape'}`}
+          >
+            {step === 'shape' ? 'Back to the questions' : 'Change scenario'}
+          </Link>
         )}
         {isAbroad ? <ShockIn className={styles.wide} /> : <ComparedWith />}
         {question !== undefined && <QuestionBars id={question} />}
@@ -158,7 +164,6 @@ function More({
         {isAbroad && <ShockIn className={styles.narrow} />}
         <CopyLink className={styles.link} />
         <SaveRun className={styles.link} />
-        <LargeText />
         <NavLink to="/questions" className={styles.link}>
           <MenuIcon name="question" />
           Questions

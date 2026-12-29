@@ -48,16 +48,23 @@ export interface Reason {
   readonly real: string;
 }
 
+/** "Greece from 2008 to 2013", from "Greece, 2008 to 2013" and whatever is said behind it. */
+const crisisOf = (measuredIn: string): string =>
+  measuredIn.replace(/^(.+), (\d{4} to \d{4}).*$/, '$1 from $2');
+
 /** Why the run can't be trusted in this month: every figure that is outside, earliest first. Empty while it can. */
 export const reasonsAt = (run: Run, entry: number): readonly Reason[] =>
   (run.beyondAll ?? [])
     .filter(({ from }) => entry >= from)
-    .map(({ why, from, limit, measuredIn }, k, all) => {
+    .map(({ why, from, limit, measuredIn, within }, k, all) => {
       const { month, year } = dateWords(run, from);
       const { name, real } = FIGURES[why];
-      const isSame = k > 0 && all[k - 1]!.measuredIn === measuredIn;
-      const where = isSame ? 'There' : `In ${measuredIn.replace(', ', ' from ')}`;
-      return { name, when: `from ${month} ${year}`, real: `${where} ${real(limit)}.` };
+      const crisis = crisisOf(measuredIn);
+      const isSame = k > 0 && crisisOf(all[k - 1]!.measuredIn) === crisis;
+      const where = isSame ? 'There' : `In ${crisis}`;
+      // What builds up slowly is no crisis. Only a rise as fast as there counts.
+      const time = within === undefined ? '' : ` within ${Math.round(within / 12)} years`;
+      return { name, when: `from ${month} ${year}`, real: `${where} ${real(limit)}${time}.` };
     });
 
 interface Outside {

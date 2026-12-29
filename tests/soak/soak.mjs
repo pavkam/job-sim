@@ -89,7 +89,7 @@ while (Date.now() - started < minutes * 60000) {
       .click()
       .catch(() => undefined);
     await sample('shape ' + iso);
-    await page.getByRole('link', { name: 'Watch' }).click();
+    await page.getByRole('button', { name: 'Watch what happens' }).click();
     await page.getByRole('slider', { name: 'Month' }).waitFor({ timeout: 90000 });
     await page
       .getByRole('radio', { name: 'Fast' })

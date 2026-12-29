@@ -69,7 +69,7 @@ export const STEPS: readonly Step[] = [
       {
         name: 'They come slowly',
         text: 'From 2032, first in factories and warehouses.',
-        give: answers => ({ ...answers, robots: { year: 2032, useYears: 10 } }),
+        give: answers => ({ ...answers, robots: { year: 2032, useYears: 28 } }),
       },
       {
         name: 'They come soon',

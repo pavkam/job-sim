@@ -27,7 +27,7 @@ import { Explain } from './Explain';
 import { FigureIcon } from './FigureIcon';
 import { gridOf } from './grid';
 import { GroupSheet } from './GroupSheet';
-import { isNarrow, isUpright, LEAST_MAP, OTHER_LINE, withPassage } from './layout';
+import { isNarrow, isUpright, LEAST_MAP, OTHER_LINE, UNDER_MAP, withPassage } from './layout';
 import { NotAForecast } from './NotAForecast';
 import type { Box } from './layout';
 import { MoneyChart } from './MoneyChart';
@@ -684,7 +684,11 @@ function PeopleStage({
           className={styles.elsewhere}
           style={{
             left: layout.map.x,
-            top: layout.map.y + layout.map.height + (isPair ? ABROAD_LINE : 0),
+            top:
+              layout.map.y +
+              layout.map.height +
+              (isPair ? ABROAD_LINE : 0) +
+              (pill ? UNDER_MAP : 0),
             width: layout.map.width,
             flexDirection: 'column',
             alignItems: 'center',

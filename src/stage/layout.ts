@@ -101,8 +101,10 @@ export const OTHER_LINE = 18;
 const WORDS_ABOVE = 184;
 const MOVED_LINES = 48;
 const MOOD_BELOW = 128;
-/** The pill of "What could be done?" with its gap: the map gives up this much for it (DESIGN.md). */
-const PILL_ROOM = 48;
+/** Clear ground between the country and the pill of "What could be done?", so that no border touches it. */
+export const UNDER_MAP = 20;
+/** The pill with its gap below and this one: the map gives up this much for it (DESIGN.md). */
+const PILL_ROOM = 48 + UNDER_MAP;
 /** The short story has longer words above the country, and one line below it instead of all that. */
 const STORY_ABOVE = 208;
 /** In a narrower column the last sentence takes a line more. */
@@ -383,9 +385,9 @@ const WORDS_LINE = 16;
 const WORDS_AIR = [2, 4] as const;
 /** No row gets more room than this for nothing. */
 const MOST_AIR = 16;
-/** A letter of an occupation, and the (i) behind the last one. */
+/** A letter of an occupation on average. Behind the last one stands the (i), and names of wide letters need up to 12 more. */
 const LETTER = 6.1;
-const SIGN = 21;
+const SIGN = 21 + 12;
 const NAME_LEAST = 200;
 const NAME_MOST = 344;
 /** For the people of a row, and above them the pay of the group with "Change its curve". */

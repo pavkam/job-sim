@@ -4,9 +4,9 @@ import { NAME } from '../app/name';
 import { useCountry, useLoaded, useSimulator } from '../app/simulator';
 import type { Run } from '../contract';
 import { useSheetState } from '../provenance/openSheet';
-import { useScenario } from '../curves/useScenario';
 import { StageClock } from './clock';
-import { STORY, STORY_WHERE, storyRun } from './firstStory';
+import { useBuilder } from '../scenario/useBuilder';
+import { STORY_ANSWERS, STORY_PREMISE, STORY_WHERE, storyRun } from './firstStory';
 import { hasRoom } from './welcome';
 import { planTour, STANDING_MS, STEPS, TourContext, YOUR_TURN } from './tour';
 import type { TourPlan } from './tour';
@@ -54,7 +54,7 @@ function Sign({ d, solid = false }: { readonly d: string; readonly solid?: boole
 
 function Told({ run, place }: { readonly run: Run; readonly place: string }) {
   const navigate = useNavigate();
-  const [plan] = useState(() => planTour(run));
+  const [plan] = useState(() => planTour(run, STORY_PREMISE));
   const [clock] = useState(() => clockFor(run, plan));
   const [step, setStep] = useState(0);
   /** Someone holds the story, to ask a class what they see. */
@@ -160,14 +160,9 @@ function Told({ run, place }: { readonly run: Run; readonly place: string }) {
       onGuess: () => void navigate('/questions'),
       onChoose: () => void navigate('/'),
       onChange: () => {
-        const { curves, dispatch } = useScenario.getState();
-        // These curves are wanted, and not those of the first ready-made answers.
-        useScenario.setState({ fresh: false });
-        if (curves.draft !== STORY.draft) {
-          dispatch({ type: 'mark' });
-          dispatch({ type: 'change', change: () => STORY.draft });
-        }
-        void navigate(`/country/${STORY_WHERE}/shape`);
+        // The questions, with the answers that this story was drawn from.
+        useBuilder.getState().give(STORY_ANSWERS);
+        void navigate(`/country/${STORY_WHERE}/scenario`);
       },
     }),
     [step, place, plan, run, clock, navigate],

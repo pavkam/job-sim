@@ -92,8 +92,14 @@ function font(ctx: CanvasRenderingContext2D, weight: number, size: number) {
 
 /** The ready-made scenario that the run began with, if nobody has changed its curves. */
 function storyName({ scenario }: Run): string | undefined {
-  const asText = ({ groups, from, to, lossesWithin }: Scenario) =>
-    JSON.stringify([from, to, lossesWithin ?? '', GROUP_IDS.map(id => groups[id])]);
+  const asText = ({ groups, from, to, lossesWithin, lossesByOccupation }: Scenario) =>
+    JSON.stringify([
+      from,
+      to,
+      lossesWithin ?? '',
+      lossesByOccupation ?? '',
+      GROUP_IDS.map(id => groups[id]),
+    ]);
   const { outputKept, benefits } = scenario;
   return namedDrafts().find(
     ({ draft }) =>

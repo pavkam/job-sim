@@ -1,30 +1,34 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { effectiveShares, GROUP_IDS } from '../contract';
+import { effectiveShares, GROUP_IDS, type Country } from '../contract';
 import { scenarioFor } from '../curves/useScenario';
 import { parseCsv } from '../engine/csv';
 import { TAXONOMY } from '../engine/taxonomy';
 import { decode, encode, sameSetup } from '../share/code';
 import { closes, drawScenario, softwareReach, YEARS, type Answers, type Work } from './draw';
 import { HANDS } from './judgements';
+import { AI_START, ROBOTS_START } from './judgements';
 import { FIRST_READY, READY, readyOf } from './ready';
+import { workOf } from './workOf';
 
-const scores = new Map(
-  parseCsv(readFileSync('data/facts/labour_exposure.csv', 'utf8')).map(row => [
-    row.category!,
-    Number(row.value),
-  ]),
+const published = (file: string) =>
+  parseCsv(readFileSync(`data/facts/${file}.csv`, 'utf8')).map(
+    ({ indicator, category, value }) =>
+      [`${indicator!}:${category!}`, { value: Number(value) }] as const,
+  );
+/** All occupations with their published scores and shares, as many people in each. */
+const work: readonly Work[] = workOf(
+  {
+    facts: Object.fromEntries([
+      ...published('labour_exposure'),
+      ...published('labour_robots'),
+      ...TAXONOMY.occupations.map(
+        ({ id }) => [`employment_by_occupation:${id}`, { value: 1 }] as const,
+      ),
+    ]),
+  } as unknown as Country,
+  TAXONOMY,
 );
-/** All occupations with their published scores, as many people in each. */
-const work: readonly Work[] = TAXONOMY.occupations
-  .filter(({ parent }) => parent === undefined)
-  .map(({ id, group }) => ({
-    id,
-    group,
-    people: 1,
-    exposure: scores.get(id) ?? 0.17,
-    ...HANDS[id]!,
-  }));
 
 const plain = FIRST_READY.answers;
 const draw = (change: Partial<Answers>) => drawScenario({ ...plain, ...change }, work);
@@ -71,7 +75,47 @@ describe('the curves', () => {
   test('half of what is possible is in use after the years that were asked for', () => {
     const steady = draw({ growth: 0, stops: null, useYears: 5 }).country;
     expect(steady.use[4]! / steady.reach[4]!).toBeCloseTo(0.5);
-    expect(closes(1)).toBe(0.5);
+    for (const start of [AI_START, ROBOTS_START]) {
+      const left = Array.from({ length: 8 }, (_, k) => 1 - closes(8, start, k + 1));
+      expect(left.reduce((product, part) => product * part, 1)).toBeCloseTo(0.5);
+    }
+  });
+
+  test('it spreads slowly at first, then fast, then slowly, from where firms stand today', () => {
+    const robots = { year: 2029, useYears: 8 };
+    const [with8, without] = [draw({ robots }).country.use, draw({}).country.use];
+    const byRobots = with8.map((value, k) => value - without[k]!);
+    const yearly = byRobots.map((value, k) => value - (byRobots[k - 1] ?? 0));
+    expect(yearly.slice(0, 2)).toEqual([0, 0]);
+    const fastest = yearly.indexOf(Math.max(...yearly));
+    expect(fastest).toBeGreaterThan(3);
+    expect(yearly.at(-1)!).toBeLessThan(yearly[fastest]! / 2);
+    const today = parseCsv(readFileSync('data/effects/labour_uptake.csv', 'utf8')).find(
+      row => row.effect_id === 'ai_use_firms_start',
+    );
+    expect(Number(today?.default)).toBe(AI_START);
+  });
+
+  test('the ready-made speeds lie where past technologies were', () => {
+    const range = (id: string) => {
+      const row = parseCsv(readFileSync('data/effects/labour_uptake.csv', 'utf8')).find(
+        one => one.effect_id === id,
+      )!;
+      return [Number(row.low), Number(row.high)] as const;
+    };
+    /** From 10% to 50%, as the records count, with the same rate. */
+    const counted = (years: number, start: number) =>
+      (Math.log(9) * years) / Math.log((1 + start) / start);
+    for (const { answers } of READY) {
+      const [low, high] = range('use_half_years');
+      expect(counted(answers.useYears, AI_START)).toBeGreaterThan(low);
+      expect(counted(answers.useYears, AI_START)).toBeLessThan(high);
+      if (answers.robots) {
+        const [slow, slowest] = range('robots_half_years');
+        expect(counted(answers.robots.useYears, ROBOTS_START)).toBeGreaterThan(slow);
+        expect(counted(answers.robots.useYears, ROBOTS_START)).toBeLessThan(slowest);
+      }
+    }
   });
 
   test('people go on losing jobs for years after AI has stopped improving', () => {
@@ -92,15 +136,15 @@ describe('the curves', () => {
     expect(with3[k]!).toBeGreaterThan(without[k]!);
     const slow = { growth: 0.05, stops: null };
     const leap = { year: 2030, times: 3 };
-    expect(lost({ ...slow, leap }).at(-1)!).toBeGreaterThan(lost(slow).at(-1)! * 1.25);
+    expect(lost({ ...slow, leap }).at(-1)!).toBeGreaterThan(lost(slow).at(-1)! * 1.2);
   });
 
-  test('robots take work with hands and leave office clerks alone', () => {
+  test('robots take work with hands, and little from office clerks', () => {
     const { groups } = draw({ robots: { year: 2029, useYears: 5 } });
     const before = draw({}).groups;
     const more = (id: 'factory' | 'office') => groups[id].lost.at(-1)! - before[id].lost.at(-1)!;
     expect(more('factory')).toBeGreaterThan(0.1);
-    expect(more('office')).toBeLessThan(0.05);
+    expect(more('office')).toBeLessThan(more('factory') / 3);
   });
 
   test('without jobs lost there are none, and as many come back as were asked for', () => {
@@ -113,6 +157,29 @@ describe('the curves', () => {
   test('more people in an occupation that AI can do means more jobs lost', () => {
     const desk = work.map(one => ({ ...one, people: one.group === 'office' ? 10 : 1 }));
     expect(drawScenario(plain, desk).country.lost.at(-1)!).toBeGreaterThan(lost({}).at(-1)!);
+  });
+
+  test('inside a group an occupation loses by what AI and robots do of its work, and a link keeps that', () => {
+    const weights = (change: Partial<Answers>) => draw(change).draft.lossesByOccupation!;
+    const [alone, joined] = [weights({}), weights({ robots: { year: 2027, useYears: 1 } })];
+    // Software takes more of assembling, whose score is higher. Robots take more of running machines.
+    expect(alone.assemblers!).toBeGreaterThan(alone.plant_ops!);
+    expect(joined.plant_ops! - alone.plant_ops!).toBeGreaterThan(0);
+    for (const group of GROUP_IDS) {
+      const inGroup = work.filter(one => one.group === group).map(({ id }) => joined[id] ?? 0);
+      expect(Math.max(...inGroup)).toBe(1);
+    }
+    const setup = { draft: draw({}).draft, outputKept: 1, benefits: 1 };
+    expect(decode(encode(setup))?.draft.lossesByOccupation).toEqual(alone);
+    expect(scenarioFor('USA', setup).lossesByOccupation).toEqual(alone);
+  });
+
+  test('robots take the published share of what software leaves', () => {
+    for (const one of work) {
+      expect(one.robots).toBeLessThanOrEqual(1 - one.exposure);
+    }
+    const cooks = work.find(({ id }) => id === 'fast_food')!;
+    expect(cooks.robots).toBeCloseTo(0.924 * (1 - 0.1563), 3);
   });
 
   test('the engine and a link take them as they are', () => {

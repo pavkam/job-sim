@@ -13,7 +13,7 @@ interface Props {
   /** Shown first in the sheet, before its tabs. */
   readonly lead?: ReactNode;
   /** What the screen worked out from the records. */
-  readonly derive?: (explanation: Explanation) => Explanation;
+  readonly derive?: (explanation: Explanation) => Explanation | Promise<Explanation>;
   /** For what the screen works out itself. The simulator isn't asked then. */
   readonly known?: () => Explanation;
 }

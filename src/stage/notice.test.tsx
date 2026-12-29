@@ -73,6 +73,21 @@ test('every figure outside is named from its own month on, with what it was in t
   );
 });
 
+test('a figure that builds up says within how many years it rose in the real crisis', () => {
+  const debt = limit(20, {
+    why: 'publicDebt',
+    measure: 'rise',
+    limit: 0.7,
+    within: 60,
+    measuredIn: 'Somewhere, 2008 to 2013, a rise within 5 years',
+  });
+  const run: Run = { ...calm, beyondAll: [limit(10), debt] };
+  expect(reasonsAt(run, 20)[1]?.real).toBe('There it grew by 70% of GDP within 5 years.');
+  expect(reasonsAt({ ...run, beyondAll: [debt] }, 20)[0]?.real).toBe(
+    'In Somewhere from 2008 to 2013 it grew by 70% of GDP within 5 years.',
+  );
+});
+
 test('the notice names exactly the figures for which the engine has no limit', () => {
   expect([...NO_LIMIT_YET].sort()).toEqual(MISSING_LIMITS.map(({ why }) => why).sort());
 });

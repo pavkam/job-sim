@@ -28,9 +28,13 @@ export interface GroupCurves {
 export interface CurveDraft extends Span {
   /** Which occupations of a group lose the drawn jobs. Without it, all of them lose the same share. */
   readonly lossesWithin?: 'exposure' | undefined;
+  /** How much each occupation loses against the others of its group, 0 to 1. Goes before `lossesWithin`. */
+  readonly lossesByOccupation?: Readonly<Record<string, number>> | undefined;
   readonly groups: Readonly<Record<GroupId, GroupCurves>>;
 }
 
+/** Steps of a weight in `lossesByOccupation`: one digit in a link. */
+export const WEIGHT_STEPS = 63;
 /** New jobs may pay up to one and a half times the old ones. */
 export const PAY_MAX = 1.5;
 /** Total of a preset put on a line that is still empty. */

@@ -563,9 +563,9 @@
   line-height: 1.625rem;
 }
 
-/* The picture stands at the same place in all three lines, as long as the words have room. */
+/* The picture stands right beside its number. Short numbers take the room of "100%", so that the pictures end on one line. */
 .mood[data-stacked='true'] dd > span > span:last-child {
-  min-width: 8.25em;
+  min-width: 2.75em;
   text-align: right;
 }
 

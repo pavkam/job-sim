@@ -18,7 +18,7 @@ export interface SheetRequest {
   /** The answer, when the screen already has it. Then the simulator isn't asked. */
   readonly known?: Explanation | undefined;
   /** Adds what the screen worked out from the records, such as one number divided by another. */
-  readonly derive?: ((explanation: Explanation) => Explanation) | undefined;
+  readonly derive?: ((explanation: Explanation) => Explanation | Promise<Explanation>) | undefined;
   /** Shown first, before the tabs, with its props bound: the bill of an answer in "What could be done?". */
   readonly lead?: ReactNode;
 }

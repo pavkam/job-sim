@@ -9,15 +9,20 @@ incoming=$repo/.git/incoming
 exec >"$incoming/$name.log" 2>&1
 tree=$(mktemp -d)/land
 # The link to the installed packages goes first, so that nothing cleans up through it.
-trap 'rm -f "$tree/node_modules"; git -C "$repo" worktree remove --force "$tree" 2>/dev/null || true' EXIT
+trap 'rm -f "$tree/node_modules" 2>/dev/null || true; git -C "$repo" worktree remove --force "$tree" 2>/dev/null || true' EXIT
 git fetch -q "$incoming/$name.bundle" "$branch"
 git worktree add -q --detach "$tree" FETCH_HEAD
 git -C "$tree" rebase -q main
 (cd "$tree" && scripts/team/check-landing.sh HEAD) || exit 1
 # Two halves that each build can still break together, so the merged data is built once more.
-ln -s "$repo/node_modules" "$tree/node_modules"
+if cmp -s "$repo/package-lock.json" "$tree/package-lock.json"; then
+  ln -s "$repo/node_modules" "$tree/node_modules"
+else
+  (cd "$tree" && npm ci --silent --no-audit --no-fund) || { echo "The new packages could not be installed."; exit 1; }
+fi
 (cd "$tree" && npm run --silent data) || { echo "The merged data does not build."; exit 1; }
 # The hub's main worktree stays clean, so a fast-forward there is safe.
 git merge -q --ff-only "$(git -C "$tree" rev-parse HEAD)"
+scripts/team/packages.sh
 git bundle create -q "$incoming/main.bundle" main
 git log --oneline -1

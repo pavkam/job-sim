@@ -10,26 +10,26 @@ Every rule here has a proof in [`src/engine/proofs/`](../../src/engine/proofs/) 
 
 A rule that the code breaks is a finding: its smallest case, the theory and the place in the code go on the task board, and the architect mends the code. Until then its proof is marked as an open fault (`it.fails`), so that everything else stays green and the fault stays visible. When the code is mended, the marked proof fails and the mark comes off. No expectation is bent to fit the code.
 
-This page covers what is proved so far: counting, limits and the money block. The blocks (labour, money, society, debts, the world) follow, one landing each.
+This page covers what is proved so far: counting, limits, the money block and work and pay. The blocks (labour, money, society, debts, the world) follow, one landing each.
 
 ## Symbols
 
-Months are $m = 0, 1, dots, M$. Entry $0$ is the state before the first month. A superscript $0$ is the value at the start, which is also the baseline: without a shock nothing moves.
+Months are $m = 0, 1, \dots, M$. Entry $0$ is the state before the first month. A superscript $0$ is the value at the start, which is also the baseline: without a shock nothing moves.
 
 | Symbol | Meaning | Unit |
 | --- | --- | --- |
-| $g in G$ | the eight labour groups | |
+| $g \in G$ | the eight labour groups | |
 | $P_{n,m}$ | people in node $n$ (a group or a place) at the end of month $m$ | people |
-| $F_{a 	o b, m}$ | people who move from node $a$ to node $b$ during month $m$ | people |
+| $F_{a \to b, m}$ | people who move from node $a$ to node $b$ during month $m$ | people |
 | $N$ | everyone in the model: all who work or look for work at the start | people |
-| $E_m = sum_{g} P_{g,m}$ | people working, informal work included | people |
-| $U_m = P_{	ext{benefits},m} + P_{	ext{noIncome},m}$ | out of work and looking | people |
+| $E_m = \sum_{g} P_{g,m}$ | people working, informal work included | people |
+| $U_m = P_{\text{benefits},m} + P_{\text{noIncome},m}$ | out of work and looking | people |
 | $u_m$ | unemployment rate | share |
 | $s_{g,y}$ | share of group $g$'s starting jobs drawn as lost in year $y$, as the engine uses it (`effectiveShares`) | share a year |
 | $L_m$ | jobs lost to the drawn shock so far | people |
 | $Y_m$ | GDP | US dollars a year |
 | $W_m$ | labour income | US dollars a year |
-| $Pi_m$ | company profits, taxes on products included | US dollars a year |
+| $\Pi_m$ | company profits, taxes on products included | US dollars a year |
 | $S_m$ | subsidies to companies (only the state's help with pay when hiring is made cheaper) | US dollars a year |
 | $C_m$, $I_m$ | household spending, investment | US dollars a year |
 | $T_m$, $T^k_m$ | all taxes; taxes of kind $k$ (pay, spending, profits) | US dollars a year |
@@ -37,7 +37,7 @@ Months are $m = 0, 1, dots, M$. Entry $0$ is the state before the first month. A
 | $X_m$ | all spending of the state | US dollars a year |
 | $B_m = R_m - X_m$ | balance of the state | US dollars a year |
 | $D_m$ | public debt over the first year's GDP | share of $Y^0$ |
-| $r$, $pi^e$ | interest on the state's debt (`interest_rate_debt`), inflation expected (`inflation_expected`) | share a year |
+| $r$, $\pi^e$ | interest on the state's debt (`interest_rate_debt`), inflation expected (`inflation_expected`) | share a year |
 | $f_{q,m}$ | share of all income that goes to fifth $q$ | share |
 
 ## Counting
@@ -47,21 +47,21 @@ These are identities. They hold in every month of every run, for every country a
 **C1. Nobody appears or vanishes.** Each person is in exactly one node, as a whole person:
 
 $$
-P_{n,m} in mathbb{N}, qquad sum_n P_{n,m} = N quad 	ext{for all } m.
+P_{n,m} \in \mathbb{N}, \qquad \sum_n P_{n,m} = N \quad \text{for all } m.
 $$
 
 **C2. Stocks change by flows.** A gross flow is never negative, and a node changes by what flows in less what flows out:
 
 $$
-F_{a	o b,m} ge 0, qquad P_{n,m} = P_{n,m-1} + sum_a F_{a	o n,m} - sum_b F_{n	o b,m}.
+F_{a\to b,m} \ge 0, \qquad P_{n,m} = P_{n,m-1} + \sum_a F_{a\to n,m} - \sum_b F_{n\to b,m}.
 $$
 
-**C3. People working are the people in the groups**: $E_m = sum_g P_{g,m}$.
+**C3. People working are the people in the groups**: $E_m = \sum_g P_{g,m}$.
 
 **C4. Unemployment is out of work over the workforce.** Those who stopped looking, fell ill, live from crime or died are not in the workforce:
 
 $$
-u_m = rac{U_m}{E_m + U_m}.
+u_m = \frac{U_m}{E_m + U_m}.
 $$
 
 **C5. Parts add up to their whole.** The occupations at the top of a group add up to the group, and the people of all kinds of business add up to $E_m$.
@@ -69,7 +69,7 @@ $$
 **C6. Exactly what was drawn is lost.** At the end of year $k$ of the run, with $P_{g,0}$ the start:
 
 $$
-L_{12k} = sum_g P_{g,0} sum_{y < k} s_{g,y}
+L_{12k} = \sum_g P_{g,0} \sum_{y < k} s_{g,y}
 $$
 
 up to one person of rounding per group and month. *Exception, by design:* when the state shares the work (`shortTime`), some of those jobs are kept on shorter hours, so then $L_{12k}$ is at most the right side.
@@ -77,27 +77,27 @@ up to one person of rounding per group and month. *Exception, by design:* when t
 **C7. GDP by income.** What is produced is paid out as pay or kept as profit. A subsidy is income of companies that nobody produced, so it is taken out again, as in the national accounts (SNA 2008, GDP = compensation + operating surplus + taxes on products − subsidies):
 
 $$
-Y_m = W_m + Pi_m - S_m.
+Y_m = W_m + \Pi_m - S_m.
 $$
 
 **C8. GDP by spending.** $Y = C + I + G + X - M$. The parts of a change in GDP that the (i) shows as household spending and investment are the same numbers as those series:
 
 $$
-Delta Y_mig|_{C} = C_m - C^0, qquad Delta Y_mig|_{I} = I_m - I^0.
+\Delta Y_m\big|_{C} = C_m - C^0, \qquad \Delta Y_m\big|_{I} = I_m - I^0.
 $$
 
 The state's own purchases stay as at the start, so $G$ adds nothing.
 
-**C9. Causes add up.** Every series $Z$ is its start plus the parts that pushed it: $Z_m - Z^0 = sum_c Delta Z_{c,m}$.
+**C9. Causes add up.** Every series $Z$ is its start plus the parts that pushed it: $Z_m - Z^0 = \sum_c \Delta Z_{c,m}$.
 
-**C10. Taxes move with their kinds**: $T_m - T^0 = sum_k (T^k_m - T^{k,0})$ + the change of other income.
+**C10. Taxes move with their kinds**: $T_m - T^0 = \sum_k (T^k_m - T^{k,0})$ + the change of other income.
 
 **C11. The balance is income less spending**: $B_m = R_m - X_m$, with $X$ the sum of welfare, health, police and prisons, interest, the rest and the cost of a policy.
 
 **C12. The deficit is the change in debt.** The balance is a yearly rate, so a month adds a twelfth of its change:
 
 $$
-D_m - D_{m-1} = -rac{B_m - B^0}{12,Y^0}, qquad D_0 = D^0.
+D_m - D_{m-1} = -\frac{B_m - B^0}{12\,Y^0}, \qquad D_0 = D^0.
 $$
 
 Only the change in the balance moves the debt: the baseline is held still, so a deficit at the start is part of the start.
@@ -105,17 +105,17 @@ Only the change in the balance moves the debt: the baseline is held still, so a 
 **C13. Interest is the real rate on the new debt.** Debt at the start costs what it costs; new debt costs the real rate, because the model has no rising prices to make up for the rest of the interest:
 
 $$
-X^{	ext{interest}}_m - X^{	ext{interest},0} = r_{	ext{new}},(D_{m-1} - D^0),Y^0, qquad
-r_{	ext{new}} = rac{1 + r}{1 + pi^e} - 1  	ext{ where } pi^e 	ext{ is known, else } r.
+X^{\text{interest}}_m - X^{\text{interest},0} = r_{\text{new}}\,(D_{m-1} - D^0)\,Y^0, \qquad
+r_{\text{new}} = \frac{1 + r}{1 + \pi^e} - 1  \text{ where } \pi^e \text{ is known, else } r.
 $$
 
-The rule for $r_{	ext{new}}$ is a judgement (see [The state](state.md)); that interest follows from it is an identity.
+The rule for $r_{\text{new}}$ is a judgement (see [The state](state.md)); that interest follows from it is an identity.
 
-**C14. Fifths share all income**: $f_{q,m} ge 0$ and $sum_q f_{q,m} = 1$.
+**C14. Fifths share all income**: $f_{q,m} \ge 0$ and $\sum_q f_{q,m} = 1$.
 
-**C15. Nothing counted falls below zero.** Counts of people, GDP, spending, investment, pay, capacity, taxes on pay, spending and profits, every cost, and the losses to crime are at least 0. Unemployment, empty offices, mortgages and loans in arrears, the Gini and the chance of unrest lie in $[0, 1]$, and the chance of unrest lies within its own range. *Not here:* jobs lost as a result of others ($	ext{jobsLostKnockOn}$) are net: where customers spend more they bring jobs back, and the count falls below zero.
+**C15. Nothing counted falls below zero.** Counts of people, GDP, spending, investment, pay, capacity, taxes on pay, spending and profits, every cost, and the losses to crime are at least 0. Unemployment, empty offices, mortgages and loans in arrears, the Gini and the chance of unrest lie in $[0, 1]$, and the chance of unrest lies within its own range. *Not here:* jobs lost as a result of others ($\text{jobsLostKnockOn}$) are net: where customers spend more they bring jobs back, and the count falls below zero.
 
-**C16. Taxes are part of the state's income**: $T^0 le R^0$, so that the state's other income is not below zero.
+**C16. Taxes are part of the state's income**: $T^0 \le R^0$, so that the state's other income is not below zero.
 
 ## Limits
 
@@ -131,13 +131,13 @@ What the model must give at its edges, where the answer is known without any eff
 
 **L5. No economies of scale.** A country twice as large, with every count doubled (workforce, employment, population, GDP, firms, households paid cash) and every share, rate and amount per person the same, gives the same shares, the same averages and twice every total. Whole people round, so a count may differ by one person a group and month. Identity of a model without fixed costs.
 
-**L6. The response is smooth at the start.** With $R(arepsilon) = Delta Z(2arepsilon) / Delta Z(arepsilon)$ for an even shock $arepsilon$ a year to every group,
+**L6. The response is smooth at the start.** With $R(\varepsilon) = \Delta Z(2\varepsilon) / \Delta Z(\varepsilon)$ for an even shock $\varepsilon$ a year to every group,
 
 $$
-lim_{arepsilon 	o 0} R(arepsilon) = 2.
+\lim_{\varepsilon \to 0} R(\varepsilon) = 2.
 $$
 
-A kink at the start would leave $R$ at a distance from 2. Curvature (the wage curve is a power, taxes on pay follow pay to the power `tax_elasticity`) makes $R(arepsilon) - 2$ shrink in proportion to $arepsilon$, so the proof asks that halving $arepsilon$ nearly halves the distance. In Japan the curvature is the largest of the six countries tried: $R(0.001) = 1.95$ for GDP after three years.
+A kink at the start would leave $R$ at a distance from 2. Curvature (the wage curve is a power, taxes on pay follow pay to the power `tax_elasticity`) makes $R(\varepsilon) - 2$ shrink in proportion to $\varepsilon$, so the proof asks that halving $\varepsilon$ nearly halves the distance. In Japan the curvature is the largest of the six countries tried: $R(0.001) = 1.95$ for GDP after three years.
 
 ## Where the model ends
 
@@ -177,15 +177,27 @@ $
 
 Not an identity: a lost job takes what it made (for $k < 1$) and the pay its people spent; the pay saved becomes profit, of which owners spend $\omega\,\mu_{10}$ = 0.25 a dollar (`profit_payout` × `mpc_by_band`). If the jobless cut their spending by less than that share of their pay, spending could rise. With the effects as they are (`consumption_drop_no_income` and the rest), it holds in every case tried. If an effect changes and it fails, that is the reason to look at first.
 
-**M4. The loop settles.** Each round of the loop passes on a share below 1 of the round before, because people spend only part of a lost dollar, part of it is imported and part taxed. So after a shock that ends, every flow converges: in the last of 15 years a series moves by at most 2% of its largest change, or by less than it did five years before. Stocks are not asked to settle: debt keeps the sum of what flowed, and the balance includes interest on it, so the primary balance $B_m + (X^{	ext{interest}}_m - X^{	ext{interest},0})$ is checked instead. Where people find work slowly, pay and spending still creep a decade on: in South Africa, with twice the output kept, GDP moves by 0.0004% of the start a year after 14 years, down from 0.0015% after 9.
+**M4. The loop settles.** Each round of the loop passes on a share below 1 of the round before, because people spend only part of a lost dollar, part of it is imported and part taxed. So after a shock that ends, every flow converges: in the last of 15 years a series moves by at most 2% of its largest change, or by less than it did five years before. Stocks are not asked to settle: debt keeps the sum of what flowed, and the balance includes interest on it, so the primary balance $B_m + (X^{\text{interest}}_m - X^{\text{interest},0})$ is checked instead. Where people find work slowly, pay and spending still creep a decade on: in South Africa, with twice the output kept, GDP moves by 0.0004% of the start a year after 14 years, down from 0.0015% after 9.
+
+## Work and pay
+
+Direction and bounds of jobs, pay and benefits ([Losing and finding work](work.md), [Pay](pay.md)). Proofs in [labour.test.ts](../../src/engine/proofs/labour.test.ts). $W_{g,m}$ is pay in group $g$, $J^{\text{new}}_m$ the new jobs filled, $c_g$ the share of the group's starting jobs drawn as new.
+
+**W1. A loss of jobs alone never raises pay.** By the wage curve $W^*_h = (u_h / u^0_h)^{\beta}$ with $\beta < 0$ (`wage_curve`), pay follows the unemployment of those who look for a group's jobs. A loss only adds people who look and takes jobs away, so $u_h \ge u^0_h$ and, with output kept at most 1, $W_{g,m} \le W_{g,0}$ for every group. Evidence for the curve (Blanchflower and Oswald); the bound follows from its sign.
+
+**W2. No more new jobs are filled than were drawn**: $J^{\text{new}}_m \le \sum_g P_{g,0} \sum_{t \le m} c_{g,t}/12$, up to one person a group and month. Identity: a drawn job is filled at most once.
+
+**W3. New jobs alone never raise unemployment**: with nothing lost, $E_m \ge E^0$ and $u_m \le u^0$. They only take people who look. Identity.
+
+**W4. More generous benefits cost the state no less and lower no spending.** Benefits pay a share of the old pay, and each point replaced softens the drop in spending by `consumption_drop_per_replacement`, so for benefits $b_1 < b_2$: $X^{\text{welfare}}_m(b_2) \ge X^{\text{welfare}}_m(b_1)$ and $C_m(b_2) \ge C_m(b_1)$. Evidence (Gruber) for the sign. *What it leaves out:* the model has no effect of benefits on how hard people look for work, so it can't show that longer benefits may also keep some out of work longer.
 
 ## Open findings
 
 | | Rule | Smallest case | Where | Status |
 | --- | --- | --- | --- | --- |
-| F1 | C14, L1 | Lithuania, no shock: the fifths start at the published shares, which add up to 1.0002, and from month 1 they are divided by their sum, so they jump | `Distribution` in [distribution.ts](../../src/engine/model/distribution.ts): entry 0 is not divided by the sum | open |
-| F2 | C7 | the United States, 3% of every group a year for three years, cheaper hiring: pay + profits exceed GDP by exactly the policy's cost, 0.06% of GDP | the subsidy is counted in profits, as it should be; the pages say GDP = pay + profits | the code agrees with the national accounts; [Companies](companies.md) should say "less subsidies" |
-| F3 | C15 | Lithuania, seed 1 of the proofs: jobs lost as a result are −3 in month 2 | the series is net of jobs that customers bring back | the app should say "gained" below zero, or the series be split |
+| F1 | C14, L1 | Lithuania, no shock: the fifths start at the published shares, which add up to 1.0002, and from month 1 they are divided by their sum, so they jump | `Distribution` in [distribution.ts](../../src/engine/model/distribution.ts): entry 0 is not divided by the sum | closed by the architect: entry 0 is divided too |
+| F2 | C7 | the United States, 3% of every group a year for three years, cheaper hiring: pay + profits exceed GDP by exactly the policy's cost, 0.06% of GDP | the subsidy is counted in profits, as it should be; the pages say GDP = pay + profits | the code agrees with the national accounts; [Companies](companies.md) says "less subsidies" now: closed |
+| F3 | C15 | Lithuania, seed 1 of the proofs: jobs lost as a result are −3 in month 2 | the series is net of jobs that customers bring back | closed: the metric's words say that below zero it is jobs gained |
 | F4 | C16 | at the start, taxes by kind exceed the state's income by 68% in Costa Rica, 45% in Guinea, 41% in Bolivia, 19% in Tunisia, 15% in Morocco, 14% in Barbados and Guatemala, 5% in Togo, 3% in Jamaica | the sources of taxes by kind and of the state's income don't cover the same parts of the state; [start.ts](../../src/engine/model/start.ts) takes both as they are | closed: taxes are now counted for the same part of the state as its income, in [countries_state_taxes.csv](../../data/facts/countries_state_taxes.csv), with the commit "Facts: taxes counted for the same part of the state as its income, spending and balance" |
 | F5 | M1 | any run with the answer "the state hires" (Pakistan, seed 10 of the proofs: GDP 0.16% above capacity in month 84) | capacity counts companies only, GDP also what the state's new jobs make | the code is right; the (i) of capacity should say so |
 
@@ -194,26 +206,30 @@ Not an identity: a lost job takes what it made (for $k < 1$) and the pay its peo
 The form of `drawScenario` ([SCENARIOS.md](../SCENARIOS.md#1-one-scenario-builder)), confirmed with changes on 2026-12-29. For occupation $o$ in year $t$, $e_o$ its `automation_exposure`, $w_o$ its share of its group's jobs:
 
 $$
-C_t = C_{t-1},(1 + g)^{[t le t_{	ext{stop}}]},J^{[t = t_{	ext{jump}}]}, qquad C_{t_0} = 1
+C_t = C_{t-1}\,(1 + g)^{[t \le t_{\text{stop}}]}\,J^{[t = t_{\text{jump}}]}, \qquad C_{t_0} = 1
 $$
 
 $$
-R_{o,t} = 1 - (1 - e_o)^{C_t}, qquad
-U_{o,t} = U_{o,t-1} + k,(R_{o,t} - U_{o,t-1}), qquad k = 1 - 2^{-1/h}, qquad U_{o,t_0 - 1} = 0
+R_{o,t} = (1 - h_o)\Big(1 - \big(1 - \tfrac{e_o}{1 - h_o}\big)^{C_t}\Big), \qquad
+U_{o,t} = U_{o,t-1} + k_t\,(R_{o,t} - U_{o,t-1}), \qquad U_{o,t_0 - 1} = 0
 $$
 
 $$
-U^{	ext{all}}_{o,t} = 1 - (1 - U^{	ext{AI}}_{o,t})(1 - U^{	ext{robots}}_{o,t}), qquad
-s_{g,t} = d sum_{o in g} w_o,ig(U^{	ext{all}}_{o,t} - U^{	ext{all}}_{o,t-1}ig)
+k_t = 1 - \frac{1 - s(t)}{1 - s(t-1)}, \qquad s(t) = \frac{1}{1 + \frac{1-a}{a}\,e^{-r t}}, \qquad r = \frac{1}{h}\ln\frac{1 + a}{a}
+$$
+
+$$
+U^{\text{all}}_{o,t} = U^{\text{AI}}_{o,t} + U^{\text{robots}}_{o,t}, \qquad
+s_{g,t} = d \sum_{o \in g} w_o\,\big(U^{\text{all}}_{o,t} - U^{\text{all}}_{o,t-1}\big)
 $$
 
 - $C_t$: what AI can do, today 1. $g$: growth a year, $J$: the jump. The player's dials.
 - $R_{o,t}$: the share of the tasks of $o$ that AI can do. $h_o$: the share of its tasks that need hands, which software can't reach (our judgement, in `src/scenario/judgements.ts`). Each step of ability takes the same share of the tasks still within reach, so $R = e_o$ today for every $h_o$, it rises with ability and exposure and stays below $1 - h_o$. With $h_o = 0$ it is $1 - (1 - e_o)^{C_t}$. It needs $e_o \le 1 - h_o$, or the power of a negative number is not defined. Judgement. Proposed by the builder on 2026-12-29 and accepted: better software alone would otherwise reach half of a driver's tasks.
-- $U_{o,t}$: the share in use, beyond what the start year already has. $h$: years until half of what AI can do is in use, the player's dial. Each year closes the share $k$ of the gap, so with $R$ fixed half is reached after $h$ years. Real adoption is S-shaped (slow, fast, slow); this form is fastest in the first year. Judgement, to be replaced by a diffusion form with the same dial if the research finds one.
-- Software and robots never do the same task twice: robots reach only the tasks that need hands, at most $h_o$, so the two shares add up to at most 1.
+- $U_{o,t}$: the share in use, beyond what the start year already has. $h$: years until half of what AI can do is in use, the player's dial. Adoption is S-shaped: $s(t)$ is the logistic share of companies that use it, starting at $a$ (from data/effects/labour_uptake.csv, 0.32 for AI; 0.1 for robots, whose $t$ counts from the year they come). With $R$ fixed, $U_t = R\,\frac{s(t) - a}{1 - a}$, so exactly half is in use after $h$ years, and since $s$ rises and stays below 1, $0 < k_t < 1$: $U$ never passes $R$ and never falls while $R$ doesn't. Changed on 2026-12-29 (756c74cc) from a constant $k$, which was fastest in the first year. Judgement for the shape, evidence for $a$.
+- Robots reach $r_o = (1 - e_o)\,\rho_o$ of the tasks, with $\rho_o$ the published robot exposure, and $h_o = \max(\text{our judgement}, r_o)$. So $e_o + h_o \le 1$, and software and robots never do the same task: the two shares add up to at most 1. Changed on 2026-12-29 (7c3130a4), when the robot exposure replaced our guess.
 - The ILO score $e_o$ is read as the share of tasks that AI can do today. No published step from score to share was found; the ILO says itself that exposure is not automation. A factor on $e_o$ would be the same as a lower ability today, which the growth dial already covers. Judgement (its record is named ai score as share in `src/scenario/judgements.ts`: 1, from 0.3 to 1).
 - $d$: the part of the time saved that costs jobs, the player's dial. $s_{g,t}$ is the scenario's `lost` share.
 - The losses are work that machines now do, so the scenario keeps output: `outputKept` is at least 1. Below 1 would count the loss twice.
-- Inside a group the engine splits the losses by its own rule (`lossesWithin` set to exposure), not by $U_{o,t}$.
+- Inside a group the losses follow the use of AI: each occupation loses in proportion to its $U_{o,t}$ in the last year over the largest in its group (the scenario's lossesByOccupation), no longer by the engine's exposure rule.
 
-What its proofs will hold: $0 le U le R < 1$; $U$ and $R$ never fall; $sum_t s_{g,t} le d le 1$; with no growth after the start the losses still come but shrink every year; with $h 	o infty$ or $d = 0$ nothing is lost; the same answers give the same scenario.
+What its proofs will hold: $0 \le U \le R \le 1 - h_o$ and finite; $U$ and $R$ never fall; $\sum_t s_{g,t} \le d \le 1$; with no growth after the start the losses still come but shrink every year; with $h \to \infty$ or $d = 0$ nothing is lost; the same answers give the same scenario.

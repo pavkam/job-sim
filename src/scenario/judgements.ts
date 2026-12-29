@@ -13,59 +13,62 @@ const OURS: SourceRecord = {
   licence: 'project internal',
 };
 
-/** What is known, or judged, about the tasks of one occupation. Both are shares of all its tasks. */
-export interface Hands {
-  /** Tasks that need a body on the spot. Software alone never does them, however good it gets. */
-  readonly hands: number;
-  /** Tasks that robots could do once they are on the market. A part of `hands`, so that no task is counted twice. */
-  readonly robots: number;
-}
-
-/** By occupation of data/taxonomy/occupations.csv. IDs: ai_hands_share and ai_robot_reach, with the occupation behind a colon. */
-export const HANDS: Readonly<Record<string, Hands>> = {
-  farm_market: { hands: 0.65, robots: 0.4 },
-  forest_fish: { hands: 0.7, robots: 0.25 },
-  subsistence: { hands: 0.8, robots: 0.1 },
-  farm_labour: { hands: 0.85, robots: 0.5 },
-  metal_mach: { hands: 0.7, robots: 0.35 },
-  craft_print: { hands: 0.65, robots: 0.4 },
-  food_garment: { hands: 0.7, robots: 0.45 },
-  plant_ops: { hands: 0.7, robots: 0.5 },
-  assemblers: { hands: 0.68, robots: 0.6 },
-  build_trades: { hands: 0.75, robots: 0.2 },
-  elec_trades: { hands: 0.65, robots: 0.15 },
-  drivers: { hands: 0.75, robots: 0.5 },
-  labourers: { hands: 0.8, robots: 0.5 },
-  refuse_other: { hands: 0.7, robots: 0.35 },
-  sales: { hands: 0.4, robots: 0.2 },
-  personal_serv: { hands: 0.6, robots: 0.15 },
-  fast_food: { hands: 0.8, robots: 0.45 },
-  cleaners: { hands: 0.85, robots: 0.3 },
-  health_pro: { hands: 0.4, robots: 0.05 },
-  health_assoc: { hands: 0.5, robots: 0.1 },
-  teachers: { hands: 0.3, robots: 0.02 },
-  care_personal: { hands: 0.65, robots: 0.08 },
-  protect: { hands: 0.5, robots: 0.1 },
-  armed: { hands: 0.5, robots: 0.1 },
-  clerks_gen: { hands: 0.05, robots: 0 },
-  clerks_cust: { hands: 0.15, robots: 0.05 },
-  clerks_num: { hands: 0.25, robots: 0.15 },
-  clerks_other: { hands: 0.25, robots: 0.15 },
-  sci_eng: { hands: 0.15, robots: 0.02 },
-  ict_pro: { hands: 0.03, robots: 0 },
-  bus_pro: { hands: 0.03, robots: 0 },
-  legal_culture: { hands: 0.15, robots: 0.01 },
-  tech_sci: { hands: 0.35, robots: 0.1 },
-  bus_assoc: { hands: 0.05, robots: 0 },
-  ict_tech: { hands: 0.25, robots: 0.03 },
-  mgr_top: { hands: 0.05, robots: 0 },
-  mgr_admin: { hands: 0.05, robots: 0 },
-  mgr_prod: { hands: 0.1, robots: 0 },
-  mgr_hosp: { hands: 0.15, robots: 0.02 },
+/**
+ * Share of the tasks that need a body on the spot, by occupation of data/taxonomy/occupations.csv. Software alone never does them,
+ * however good it gets. What robots can do of it is published: `robot_exposure`.
+ */
+export const HANDS: Readonly<Record<string, number>> = {
+  farm_market: 0.65,
+  forest_fish: 0.7,
+  subsistence: 0.8,
+  farm_labour: 0.85,
+  metal_mach: 0.7,
+  craft_print: 0.65,
+  food_garment: 0.7,
+  plant_ops: 0.7,
+  assemblers: 0.68,
+  build_trades: 0.75,
+  elec_trades: 0.65,
+  drivers: 0.75,
+  labourers: 0.8,
+  refuse_other: 0.7,
+  sales: 0.4,
+  personal_serv: 0.6,
+  fast_food: 0.8,
+  cleaners: 0.85,
+  health_pro: 0.4,
+  health_assoc: 0.5,
+  teachers: 0.3,
+  care_personal: 0.65,
+  protect: 0.5,
+  armed: 0.5,
+  clerks_gen: 0.05,
+  clerks_cust: 0.15,
+  clerks_num: 0.25,
+  clerks_other: 0.25,
+  sci_eng: 0.15,
+  ict_pro: 0.03,
+  bus_pro: 0.03,
+  legal_culture: 0.15,
+  tech_sci: 0.35,
+  bus_assoc: 0.05,
+  ict_tech: 0.25,
+  mgr_top: 0.05,
+  mgr_admin: 0.05,
+  mgr_prod: 0.1,
+  mgr_hosp: 0.15,
 };
 
-/** For an occupation that the table doesn't know. */
-export const NO_HANDS: Hands = { hands: 0, robots: 0 };
+/** Share of work that is in firms with AI today: `ai_use_firms_start` of data/effects. Its spread goes on from there. */
+export const AI_START = 0.32;
+/** The records of how fast technologies spread begin when 10% have them. So robots do too, in the year they come. */
+export const ROBOTS_START = 0.1;
+/** The records of data/effects behind the speed, for the (i). */
+export const SPREAD: readonly string[] = [
+  'ai_use_firms_start',
+  'use_half_years',
+  'robots_half_years',
+];
 
 const ours = (
   record: Pick<EffectRecord, 'id' | 'cause' | 'outcome' | 'default' | 'low' | 'high' | 'note'>,
@@ -91,31 +94,16 @@ export const SCORE_AS_SHARE = ours({
   note: 'Our own judgement. The score says how well the tasks of an occupation suit AI. We take it as the share of tasks that AI could do, which is the most it can mean. The low end is a guess too.',
 });
 
-/** All of it as records for the (i). For the two tables: the middle of all occupations, and how far it goes. */
-const TABLES: readonly EffectRecord[] = (['hands', 'robots'] as const).map(which => {
-  const values = Object.values(HANDS)
-    .map(one => one[which])
-    .toSorted((a, b) => a - b);
-  const range = {
-    default: values[Math.floor(values.length / 2)]!,
-    low: values[0]!,
-    high: values.at(-1)!,
-  };
-  return which === 'hands'
-    ? ours({
-        ...range,
-        id: 'ai_hands_share',
-        cause: 'the need for hands',
-        outcome: 'what software alone can do',
-        note: 'Our own judgement for each of 39 occupations, from 3% for software developers to 85% for cleaners. No study behind it yet.',
-      })
-    : ours({
-        ...range,
-        id: 'ai_robot_reach',
-        cause: 'the arrival of robots',
-        outcome: 'what machines can do with hands',
-        note: 'Our own judgement for each of 39 occupations, from none for office clerks to 60% for assemblers. The published exposure scores say nothing about robots.',
-      });
+/** The table as one record for the (i): the middle of all occupations, and how far it goes. */
+const SHARES = Object.values(HANDS).toSorted((a, b) => a - b);
+const HANDS_SHARE = ours({
+  id: 'ai_hands_share',
+  cause: 'the need for hands',
+  outcome: 'what software alone can do',
+  default: SHARES[Math.floor(SHARES.length / 2)]!,
+  low: SHARES[0]!,
+  high: SHARES.at(-1)!,
+  note: 'Our own judgement for each of 39 occupations, from 3% for software developers to 85% for cleaners. No study behind it yet. Where robots can do more with hands than this, their published share counts.',
 });
 
-export const JUDGED: readonly EffectRecord[] = [SCORE_AS_SHARE, ...TABLES];
+export const JUDGED: readonly EffectRecord[] = [SCORE_AS_SHARE, HANDS_SHARE];
