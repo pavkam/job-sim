@@ -81,7 +81,11 @@ test('fifths are the sum of their tenths, and the highest 1 is never added', () 
   );
   expect(rows.map(row => values(row)![0])).toEqual([0.03, 0.1, 0.16, 0.23, 0.48]);
   expect(values(rows[4])![1]).toBe(2.4);
-  expect(rows[4]!.members.map(({ name }) => name)).toEqual(['81 to 90', 'Highest 10', 'Highest 1']);
+  expect(rows[4]!.members.map(({ name }) => name)).toEqual([
+    '81% to 90%',
+    'Highest 10%',
+    'Highest 1%',
+  ]);
 });
 
 test('every kind of business stands in exactly one group', () => {

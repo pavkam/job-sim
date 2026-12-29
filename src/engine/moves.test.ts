@@ -75,7 +75,7 @@ it('explains the gap by what the highest and the lowest fifth get, one divided b
   });
   const run = await host.run(scenario);
   const [, highest, lowest] = told.steps;
-  expect(told.title).toBe('Highest 20% to lowest 20%');
+  expect(told.title).toBe('Highest to lowest 20%');
   expect(told.unit).toBe('ratio');
   expect(told.value).toBeCloseTo(fifthsRatio(run)[24]!, 6);
   expect(highest!.value! / lowest!.value!).toBeCloseTo(told.value!, 6);

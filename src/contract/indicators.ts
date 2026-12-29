@@ -1127,17 +1127,17 @@ export const INCOME_IDS = ['wages', 'self_employment', 'capital', 'pensions', 'b
 /** Tenths of the people from poorest to richest. 'top1' is part of d10 and never added to the tenths. */
 /** Where people stand when they are lined up by what they have, in 100 people. */
 export const BAND_NAMES: Readonly<Record<string, string>> = {
-  d1: 'Lowest 10',
-  d2: '11 to 20',
-  d3: '21 to 30',
-  d4: '31 to 40',
-  d5: '41 to 50',
-  d6: '51 to 60',
-  d7: '61 to 70',
-  d8: '71 to 80',
-  d9: '81 to 90',
-  d10: 'Highest 10',
-  top1: 'Highest 1',
+  d1: 'Lowest 10%',
+  d2: '11% to 20%',
+  d3: '21% to 30%',
+  d4: '31% to 40%',
+  d5: '41% to 50%',
+  d6: '51% to 60%',
+  d7: '61% to 70%',
+  d8: '71% to 80%',
+  d9: '81% to 90%',
+  d10: 'Highest 10%',
+  top1: 'Highest 1%',
 };
 export const BAND_IDS = [
   'd1',

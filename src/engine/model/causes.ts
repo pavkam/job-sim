@@ -69,7 +69,14 @@ export const CAUSES = {
       down: 'Customers buy more',
       moves: 'opposite',
       from: 'gdp',
-      effects: ['jobs_per_sales', 'jobs_adjust_months', ...SPENDING_CUTS],
+      effects: [
+        'jobs_per_output_first_year',
+        'jobs_per_output_years',
+        'jobs_per_output_years_industry',
+        'jobs_per_output_years_building',
+        'jobs_adjust_months',
+        ...SPENDING_CUTS,
+      ],
     },
     {
       id: 'policy',
@@ -231,7 +238,7 @@ export const CAUSES = {
       down: 'Owners get less from profits and spend less',
       moves: 'same',
       from: 'profits',
-      effects: ['mpc_by_band', 'profit_payout', 'profit_payout_months'],
+      effects: ['profit_payout_households', 'mpc_dividends', 'profit_payout_months'],
     },
     {
       id: 'homes',

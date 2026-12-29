@@ -27,7 +27,7 @@ $$
 **Because customers buy less.** Each kind of business $s$ employs people of every group, $J_{s,g}$. If its sales $S_s$ fall below the start ($S_s = 1$), it wants fewer people:
 
 $$
-K^{*}_g = -\,\varepsilon\,\frac{R_g}{J^0_g}\sum_s J_{s,g}\,(S_s - 1)
+K^{*}_g = -\,\frac{R_g}{J^0_g}\sum_s \varepsilon_s(t_s)\,J_{s,g}\,(S_s - 1)
 $$
 
 $$
@@ -35,14 +35,14 @@ K_{g,m} = K_{g,m-1} + \frac{K^{*}_g - K_{g,m-1}}{T_J}
 $$
 
 - $K_g$: jobs lost because of sales (`lostToSales`). $K^*_g$ is where it heads.
-- $\varepsilon$: `jobs_per_sales`, per cent fewer jobs for each per cent less sales.
+- $\varepsilon_s(t_s)$: per cent fewer jobs in kind of business $s$ for each per cent less sales, after its sales have been below the start for $t_s$ months. In the first year it is `jobs_per_output_first_year` (0.36). From then on it rises in a straight line to its strength after five years, which it keeps: `jobs_per_output_years_industry` (0.61) for mining, factories, energy and water, `jobs_per_output_years_building` (0.57) for building, and `jobs_per_output_years` (0.49) for all others. The straight line between the two is ours. When sales are back at the start, $t_s$ starts again from 0.
 - $R_g / J^0_g$: the part of the group's jobs that is still there to cut (`perJob`).
 - $S_s$: sales of last month (`sales`).
 - $T_J$: `jobs_adjust_months`. A sixth of the gap closes in each month.
 
 If customers come back, these jobs come back too, but never the jobs drawn as lost: companies have learned to do without them. Companies react to what customers ask for, not to what they can produce, so a lack of hands doesn't cause a second round of cuts.
 
-**Why.** `jobs_per_sales` (0.6) and `jobs_adjust_months` (6) are our judgement. Studies agree that jobs follow output less than one for one and with a delay, but we haven't opened one that gives a number we could use here.
+**Why.** Firms keep their people at first and cut later. The strengths come from 360 yearly and 216 five-year changes of six kinds of business in six European countries from 2007 to 2016, and agree with what was found for the United States: 0.54 for the whole economy, 0.39 for local shops and services. They are measured on output, not on sales. Germany in 2009, with short-time work, lies far below, and Spain's building far above. `jobs_adjust_months` (6) is our judgement.
 
 **Because pay rose again.** Lower pay opens jobs (see [Pay](pay.md)). If pay rises again, companies want fewer people by the same rule. First go those hired only while pay was low. After that nobody is laid off: companies don't replace those who leave, until as many people are out of work as before the shock, never more. So new jobs alone harm nobody.
 
@@ -148,14 +148,14 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 | --- | --- | --- | --- | --- | --- |
 | 0 | 14,049,721 | 2,051,365 | 5,546,283 | 0 | 4.28% |
 | 1 | 13,932,641 | 2,090,239 | 5,612,470 | 11,917 | 4.34% |
-| 12 | 12,667,555 | 2,412,301 | 6,459,832 | 161,792 | 5.01% |
-| 24 | 12,717,702 | 2,318,733 | 6,495,898 | 163,035 | 4.97% |
-| 60 | 12,718,145 | 2,260,491 | 6,287,839 | 139,056 | 4.82% |
+| 12 | 12,670,303 | 2,402,454 | 6,437,850 | 157,809 | 4.99% |
+| 24 | 12,721,883 | 2,309,807 | 6,457,620 | 156,764 | 4.95% |
+| 60 | 12,709,870 | 2,282,612 | 6,367,977 | 150,113 | 4.88% |
 
 - In month 1, 117,081 office jobs end. 3% retire at once. Of the rest, 37% have a right to benefits. Basic support replaces only 6% of pay there, less than the 10% from which it counts, so the others have no income.
-- By month 12 all 1,404,972 drawn jobs are gone, but office work has only 1,382,166 fewer jobs: some of those laid off found office work again.
-- Unemployment rises by 0.7 points in the first year, less than the 0.8 points of the workforce that the drawn losses alone would make, because people find work, trade places and stop looking. After five years it is 4.82%. In this story no new jobs are drawn, so the only jobs that open are those that lower pay opens and those that customers bring back.
-- After two years 198,000 people have been out of work for a year or longer because of the shock.
+- By month 12 all 1,404,972 drawn jobs are gone, but office work has only 1,379,418 fewer jobs: some of those laid off found office work again.
+- Unemployment rises by 0.7 points in the first year, less than the 0.8 points of the workforce that the drawn losses alone would make, because people find work, trade places and stop looking. After five years it is 4.88%. In this story no new jobs are drawn, so the only jobs that open are those that lower pay opens and those that customers bring back.
+- After two years 190,000 people have been out of work for a year or longer because of the shock.
 <!-- /example -->
 
 ## What it leaves out

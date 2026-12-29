@@ -464,7 +464,7 @@ function pick(run: Run, figure: SimulatedFigure, isWorld: boolean): Picked {
       );
     case 'gap':
       return of(
-        'Highest 20% to lowest 20%',
+        'Highest to lowest 20%',
         isWorld
           ? 'How many times as much income the 20% of people with the most have as the 20% with the least, in a typical country. Between all the people of the world the gap is far wider.'
           : 'How many times as much income the 20% of people with the most have as the 20% with the least.',

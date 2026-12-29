@@ -33,6 +33,11 @@ export const EVIDENCE_ONLY: readonly string[] = [
   'rate_floor',
   'qe_points',
   'rate_on_gdp',
+  // People in work who save more out of worry: read with the next step of the spending rules.
+  'precautionary_saving',
+  'precautionary_saving_ceiling',
+  // Our old rule for jobs that follow sales, replaced by jobs_per_output_*. It leaves data/effects/model.csv.
+  'jobs_per_sales',
   // Not read by any implementation yet (docs/MONEY.md, 2.2).
   'cost_pass_through',
   'shortage_inflation',

@@ -4,7 +4,10 @@ import { clamp } from './numbers';
 
 export function readRules(effects: Effects) {
   return {
-    jobsPerSales: effects.of('jobs_per_sales'),
+    jobsFirst: effects.of('jobs_per_output_first_year'),
+    jobsLater: effects.of('jobs_per_output_years'),
+    jobsLaterIndustry: effects.of('jobs_per_output_years_industry'),
+    jobsLaterBuilding: effects.of('jobs_per_output_years_building'),
     jobsMonths: effects.of('jobs_adjust_months'),
     payMonths: effects.of('pay_adjust_months'),
     homeMonths: effects.of('house_price_adjust_months'),
@@ -32,6 +35,8 @@ export function readRules(effects: Effects) {
     dropNoIncome: effects.of('consumption_drop_no_income'),
     dropPerPay: effects.of('consumption_drop_per_replacement'),
     payout: effects.of('profit_payout'),
+    dividends: effects.of('profit_payout_households'),
+    dividendsSpent: effects.of('mpc_dividends'),
     payoutMonths: Math.max(1, effects.of('profit_payout_months')),
     wealth: effects.maybe('housing_wealth_effect') ?? 0,
     investment: effects.of('investment_response'),
@@ -89,3 +94,27 @@ export function readRules(effects: Effects) {
 }
 
 export type Rules = ReturnType<typeof readRules>;
+
+/** Kinds of business that count as industry (mining, factories, energy and water: ISIC B to E) and as building (F). */
+const INDUSTRY = /^(mining|mfg_.*|utilities)$/;
+const BUILDING = 'construction';
+/** Firms keep their people at first and cut later: the first year's strength, the strength after five years, and straight between. */
+const FIRST_YEAR = 12;
+const LATER = 60;
+
+/**
+ * How many jobs a kind of business has fewer, in %, per 1% that its sales are below the start, after its sales have been down for
+ * `monthsDown` months.
+ */
+export function jobsPerSalesOf(
+  e: Rules,
+  sectorIds: readonly string[],
+): (sector: number, monthsDown: number) => number {
+  const later = sectorIds.map(id =>
+    INDUSTRY.test(id) ? e.jobsLaterIndustry : id === BUILDING ? e.jobsLaterBuilding : e.jobsLater,
+  );
+  return (sector, monthsDown) => {
+    const share = clamp((monthsDown - FIRST_YEAR) / (LATER - FIRST_YEAR), 0, 1);
+    return e.jobsFirst + share * (later[sector]! - e.jobsFirst);
+  };
+}

@@ -123,7 +123,7 @@ export const QUESTIONS: readonly LessonQuestion[] = [
   {
     id: 'shops',
     question: '30% of office workers lose their job. What happens to pay in shops?',
-    setting: 'United States, all of them in 2027. No job in a shop goes.',
+    setting: 'United States, all of them in 2027. No shop job is among them.',
     where: 'USA',
     setup: losing(['office'], 0.3),
     groups: ['office'],
@@ -176,7 +176,7 @@ export const QUESTIONS: readonly LessonQuestion[] = [
     given: { name: 'without them', setup: losing(GROUP_IDS, 0.1, 0) },
     why: ({ line, given }) => {
       const gap = (line[MONTHS]! - given![MONTHS]!) * 100;
-      return `What counts is the gap between the two lines. Benefits replace a part of the lost pay, so people go on buying: at the end that saves ${gap.toFixed(1)}% of all spending. That spending ends about where it was has another reason. Here the companies make as much as before and pay fewer wages, and their owners spend part of the higher profits.`;
+      return `What counts is the gap between the two lines. Benefits replace a part of the lost pay, so people go on buying: at the end that saves ${gap.toFixed(1)}% of all spending. Spending still falls, though the companies make as much as before and pay fewer wages: most of the higher profits stay in the companies, and owners spend only a small part of what they get.`;
     },
     term: 'an automatic stabiliser',
     termIs: 'Economists call this',

@@ -53,7 +53,8 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const byPay =
       -(1 - setup.start.taxOnPay) *
       (payGap + (moved - extraWork) * (sumOf(setup.start.mpc) / GROUPS));
-    const byOwners = now.payoutMoved * e.payout * setup.start.mpcOwners;
+    // Of a dollar more profit, households get a part as dividends and spend a part of that.
+    const byOwners = now.payoutMoved * e.dividends * e.dividendsSpent;
     const byHomes = e.wealth * book.change('housePrices', month) * setup.start.consumption;
     const byPolicy = now.levy * setup.spentOfMore;
     // The same by who cuts it, for what each kind of business loses. Owners and everyone shared alike are buyers of their own.

@@ -26,7 +26,7 @@ import { readEffects, type Effects } from './effects';
 import { Distribution } from './distribution';
 import { definitionOf } from './define';
 import { sumOf } from './numbers';
-import { readRules } from './rules';
+import { jobsPerSalesOf, readRules } from './rules';
 import { runMonth, type PeopleNow, type Stages } from './month';
 import { beginDemand } from './demand';
 import { beginFinance } from './finance';
@@ -212,6 +212,10 @@ export function beginRun(
   );
   const sectorPeople = Array.from({ length: sectors.count }, () => new Float64Array(months + 1));
 
+  const jobsPerSales = jobsPerSalesOf(
+    e,
+    taxonomy.sectors.map(({ id }) => id),
+  );
   const labour = beginLabour({
     country,
     scenario,
@@ -230,6 +234,7 @@ export function beginRun(
     base,
     book,
     groupPay,
+    jobsPerSales,
   });
   const {
     replaced,
@@ -421,15 +426,17 @@ export function beginRun(
 
   function finish(): Run {
     // Whole people by kind of business: the jobs of each group there, moved by its own sales
+    const monthsDown = new Float64Array(sectors.count);
     for (let m = 0; m <= months; m++) {
       const weights = sectorSales.map((values, s) => {
+        monthsDown[s] = values[m]! < 1 ? monthsDown[s]! + 1 : 0;
         let there = 0;
         for (let g = 0; g < GROUPS; g++) {
           if (jobs0[g]! > 0) {
             there += (sectors.jobs[s * GROUPS + g]! * ledger.people[g]![m]!) / jobs0[g]!;
           }
         }
-        return there * Math.max(0, 1 + e.jobsPerSales * (values[m]! - 1));
+        return there * Math.max(0, 1 + jobsPerSales(s, monthsDown[s]) * (values[m]! - 1));
       });
       shareOut(weights, book.series.employed.values[m]!).forEach(
         (count, s) => (sectorPeople[s]![m] = count),

@@ -26,7 +26,6 @@ export interface Start {
   readonly spending: readonly number[];
   /** Share of a lost dollar that is no longer spent, by group. */
   readonly mpc: readonly number[];
-  readonly mpcOwners: number;
   /** Chance that someone from group g looks in group h: `looks[g][h]`. */
   readonly looks: readonly (readonly number[])[];
   readonly gdp: number;
@@ -153,7 +152,6 @@ export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy):
     taxOnPay,
     spending,
     mpc,
-    mpcOwners: effects.ofBand('mpc_by_band', 'd10'),
     looks: whereTheyLook(jobs, ratio, effects),
     gdp,
     consumption,

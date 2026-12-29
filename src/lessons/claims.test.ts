@@ -88,11 +88,13 @@ describe('the claims', () => {
     expect(causesOf('spending', 'investment')[0]!.cause.id).toBe('sales');
   });
 
-  test('shops: pay falls there, though no fewer people work there', () => {
+  test('shops: pay falls there, and about as many people work there as before', () => {
     const { line, run } = answerOf('shops');
     const people = run.people[NODE_IDS.indexOf('services')]!;
     expect(last(line)).toBeLessThanOrEqual(-0.02);
-    expect(people[MONTHS]).toBeGreaterThanOrEqual(people[0]!);
+    // No shop job is drawn. A few go because others buy less (jobs_per_output_*, Eurostat national accounts by kind of business),
+    // so shops end up a little smaller, not as large as before.
+    expect(people[MONTHS]! / people[0]! - 1).toBeGreaterThanOrEqual(-0.005);
   });
 
   test('profits: saved wages raise them, lost sales lower them, and they rise in the whole range', async () => {
@@ -112,19 +114,23 @@ describe('the claims', () => {
     expect(line[48]).toBeLessThan(line[24]!);
   });
 
-  test('benefits: without the owners, spending would fall by more than it does without benefits', () => {
+  test('benefits: spending still falls, and owners get less than half of the higher profits', () => {
     const { run, line } = answerOf('benefits');
-    const { consumption } = run.metrics;
+    const { consumption, profits } = run.metrics;
     const owners = causesAt(consumption, MONTHS).find(({ cause }) => cause.id === 'owners')!;
-    expect(last(line)).toBeGreaterThan(0);
-    expect(last(line)).toBeLessThan(0.005);
-    expect(last(line) - owners.amount / consumption.baseline).toBeLessThan(-0.01);
+    expect(last(line)).toBeLessThan(0);
+    // What owners spend is what reaches them as dividends (profit_payout_households) times what they spend of it (mpc_dividends,
+    // 0.35). That they get less than half rests on dividends against operating surplus in the national accounts.
+    const received = owners.amount / 0.35;
+    expect(owners.amount).toBeGreaterThan(0);
+    expect(received).toBeLessThan(0.5 * (profits.values[MONTHS]! - profits.baseline));
   });
 
-  test('tenfold: ten times the losses do more than fifteen times the harm', () => {
+  test('tenfold: ten times the losses do more than ten times the harm', () => {
     const { line, given } = answerOf('tenfold');
     expect(last(given!)).toBeLessThan(0);
-    expect(last(line) / last(given!)).toBeGreaterThan(15);
+    // What the question asks. How much more rests on credit_tightening and mortgage_arrears_without_work, both our judgement.
+    expect(last(line) / last(given!)).toBeGreaterThan(10);
   });
 
   test('mexico: the United States falls a little further than alone, because others buy less', async () => {

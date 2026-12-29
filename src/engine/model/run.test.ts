@@ -718,7 +718,7 @@ describe('the host', () => {
     const figure = { of: 'metric', id: 'gdp' } as const;
     const told = await host.explain({ kind: 'simulated', scenario, month: 60, figure });
     expect(told.causes).toEqual(causesAt((await host.run(scenario)).metrics.gdp, 60));
-    expect(told.effects.map(({ id }) => id)).toContain('jobs_per_sales');
+    expect(told.effects.map(({ id }) => id)).toContain('jobs_per_output_years');
   });
 });
 

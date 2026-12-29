@@ -47,6 +47,8 @@ export interface LabourInput {
   readonly book: Book;
   /** Pay of each group by month, written here. */
   readonly groupPay: readonly Float64Array[];
+  /** How many jobs follow 1% less sales of a kind of business, by how long they have been down (jobsPerSalesOf in rules.ts). */
+  readonly jobsPerSales: (sector: number, monthsDown: number) => number;
 }
 
 export function beginLabour(input: LabourInput) {
@@ -178,6 +180,9 @@ export function beginLabour(input: LabourInput) {
   /** The same if everyone competed for every kind of work. Only to tell the reasons apart. */
   let wageOverall = 1;
   const sales = new Float64Array(sectors.count).fill(1);
+  /** Months that the sales of each kind of business have been below the start, and the jobs that follow 1% of them now. */
+  const monthsDown = new Float64Array(sectors.count);
+  const followSales = new Float64Array(sectors.count);
   const ledger = new Ledger(
     [...start.jobs, start.onBenefits + support0, start.noIncome - support0, 0, 0, 0, 0],
     months,
@@ -408,10 +413,14 @@ export function beginLabour(input: LabourInput) {
       shock[g]! += ended + givenUp;
     }
 
+    for (let s = 0; s < sectors.count; s++) {
+      monthsDown[s] = sales[s]! < 1 ? monthsDown[s]! + 1 : 0;
+      followSales[s] = input.jobsPerSales(s, monthsDown[s]!);
+    }
     for (let g = 0; g < GROUPS; g++) {
       let demand = 0;
       for (let s = 0; s < sectors.count; s++) {
-        demand += sectors.jobs[s * GROUPS + g]! * (sales[s]! - 1);
+        demand += sectors.jobs[s * GROUPS + g]! * followSales[s]! * (sales[s]! - 1);
       }
       const remaining = Math.max(0, jobs[g]! + lostToSales[g]! - gainedByPay[g]! - placed[g]!);
       const perJob = jobs0[g]! > 0 ? remaining / jobs0[g]! : 0;
@@ -424,8 +433,7 @@ export function beginLabour(input: LabourInput) {
         lostToSales[g]! += refilledLess;
       }
       const forState = pushedOutByState * part;
-      const tooMany =
-        (forState - e.jobsPerSales * demand * perJob - lostToSales[g]!) / e.jobsMonths;
+      const tooMany = (forState - demand * perJob - lostToSales[g]!) / e.jobsMonths;
       // Where customers return, those on shorter hours work as before, ahead of anyone new.
       const gap = tooMany < 0 ? tooMany + takeBack(g, -tooMany) : tooMany;
       const cheaperGap =

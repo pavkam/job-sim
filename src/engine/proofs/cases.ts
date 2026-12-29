@@ -1,0 +1,111 @@
+/**
+ * Scenarios for the proofs: real countries from public/data, shocks drawn by a seeded generator.
+ *
+ * Every case carries the seed it was drawn from, so a failing proof names a case that anyone can run again with
+ * `drawCase(seed, places)`. Nothing here decides what the engine should do: that is in the proofs and in
+ * docs/model/equations.md.
+ */
+import {
+  emptyScenario,
+  GROUP_IDS,
+  POLICIES,
+  PRESET_IDS,
+  presetYears,
+  WORLD,
+  yearCount,
+  type Country,
+  type GroupShock,
+  type Run,
+  type Scenario,
+} from '../../contract';
+import { openLibrary, type Load } from '../data/library';
+import type { PackedEffect } from '../files';
+import { simulate } from '../model/run';
+import { random } from '../random';
+import { TAXONOMY } from '../taxonomy';
+
+/** The proofs, over the files of public/data that `load` reads, as the app reads them. Tests pass a reader of the disk. */
+export function openProofs(load: Load) {
+  const library = openLibrary(load);
+  let effects: Promise<readonly PackedEffect[]> | undefined;
+
+  /** Every country that can run on its own, in a fixed order. */
+  const places = async (): Promise<readonly string[]> =>
+    (await library.list()).map(({ iso3 }) => iso3).filter(iso3 => iso3 !== WORLD);
+
+  return {
+    library,
+    places,
+    /** Draws `count` cases from consecutive seeds. */
+    drawCases: async (count: number, first = 1): Promise<readonly Case[]> => {
+      const among = await places();
+      return Array.from({ length: count }, (_, k) => drawCase(first + k, among));
+    },
+    /** Runs a scenario on the country's own facts, or on the facts given. */
+    runOf: async (scenario: Scenario, country?: Country): Promise<Run> => {
+      effects ??= library.effects();
+      return simulate(
+        country ?? (await library.country(scenario.where)),
+        scenario,
+        await effects,
+        TAXONOMY,
+      );
+    },
+  };
+}
+
+export interface Case {
+  readonly seed: number;
+  readonly scenario: Scenario;
+}
+
+/** A scenario from one seed: a country, a span of years, shocks of random shape to some groups, and random dials. */
+export function drawCase(seed: number, among: readonly string[]): Case {
+  const next = random(seed);
+  const pick = <T>(list: readonly T[]): T => list[Math.floor(next() * list.length)]!;
+  const between = (low: number, high: number): number => low + (high - low) * next();
+  const year = (low: number, high: number): number => Math.floor(between(low, high + 1));
+  const from = year(2026, 2030);
+  const to = from + year(2, 12);
+  const quiet = emptyScenario(pick(among), from, to);
+  const years = yearCount(quiet);
+  const curve = (peak: number): number[] => {
+    const start = year(from, to);
+    return presetYears(pick(PRESET_IDS), quiet, start, year(start, to), peak);
+  };
+  const groups = Object.fromEntries(
+    GROUP_IDS.map((id): [string, GroupShock] => [
+      id,
+      next() < 0.6
+        ? {
+            lost: curve(between(0, 0.1)),
+            created: next() < 0.5 ? curve(between(0, 0.05)) : Array<number>(years).fill(0),
+            pay: Array.from({ length: years }, () => between(0.3, 1.5)),
+          }
+        : quiet.groups[id],
+    ]),
+  ) as Scenario['groups'];
+  const dial = (): number => pick([0, 1, 2, between(0, 2), between(0, 2)]);
+  return {
+    seed,
+    scenario: {
+      ...quiet,
+      groups,
+      outputKept: dial(),
+      benefits: dial(),
+      lossesWithin: pick(['evenly', 'exposure'] as const),
+      ...(next() < 0.3 ? { policy: pick(POLICIES).id } : {}),
+      seed: Math.floor(next() * 2 ** 31),
+    },
+  };
+}
+
+/** What a failing proof prints: the seed and the whole scenario. */
+export function told(one: Case, what: string): string {
+  return `${what}\n  seed ${one.seed}, run again with drawCase(${one.seed}, await places())\n  scenario ${JSON.stringify(one.scenario)}`;
+}
+
+/** Relative difference, measured against the larger of the two and a floor, so that zero against zero is zero. */
+export function apart(a: number, b: number, floor = 1): number {
+  return Math.abs(a - b) / Math.max(floor, Math.abs(a), Math.abs(b));
+}

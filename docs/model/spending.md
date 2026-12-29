@@ -47,12 +47,13 @@ Each month the model adds up the drop in spending of everyone touched by the sho
 **Owners.** A change in profits after tax reaches the owners little by little:
 
 $$
-P_m = P_{m-1} + \frac{\Delta\Pi_{m-1} - P_{m-1}}{T_\Pi}, \qquad \Delta C^{\text{owners}}_m = P_m\cdot \omega \cdot \mu_{10}
+P_m = P_{m-1} + \frac{\Delta\Pi_{m-1} - P_{m-1}}{T_\Pi}, \qquad \Delta C^{\text{owners}}_m = P_m\cdot \omega \cdot \mu_D
 $$
 
 - $\Delta\Pi$: change in profits after tax, last month (`keptProfits`). $P$: the part that has reached them so far (`payoutMoved`).
-- $T_\Pi$: `profit_payout_months`. $\omega$: `profit_payout`, the share of a change in profits that reaches households of owners.
-- $\mu_{10}$: `mpc_by_band` of the richest tenth (0.5).
+- $T_\Pi$: `profit_payout_months`. $\omega$: `profit_payout_households` (0.20), the share of a change in companies' profits that reaches households as dividends within two years. The rest stays in the companies or goes to owners abroad and to funds.
+- $\mu_D$: `mpc_dividends` (0.35), the share of a change in dividends that households spend.
+- So 7 cents of a dollar more profit are spent. Who gets profits in the measure of inequality still follows `profit_payout`.
 
 **Homes.** Homes worth less make their owners spend less only if research finds a `housing_wealth_effect`. Until then this link is off.
 
@@ -144,11 +145,11 @@ Household spending of the whole country, from the engine, in billions of dollars
 
 | Month | Out of work | Lower pay | Owners | Rest | All, change |
 | --- | --- | --- | --- | --- | --- |
-| 12 | −27.8 | −29.4 | +9.9 | −2.3 | −49.7 |
-| 24 | −34.1 | −63.6 | +30.7 | −0.6 | −67.5 |
-| 60 | −28.4 | −70.4 | +53.4 | −2.1 | −47.5 |
+| 12 | −27.1 | −28.7 | +2.6 | −1.7 | −54.9 |
+| 24 | −32.6 | −60.9 | +7.5 | −0.3 | −86.2 |
+| 60 | −31.3 | −74.6 | +12.5 | −0.2 | −93.6 |
 
-In month 12 lower pay weighs more, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.2% less after five years, and companies have 226,992 fewer jobs because their sales fell.
+In month 12 lower pay weighs more, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.4% less after five years, and companies have 352,505 fewer jobs because their sales fell.
 <!-- /example -->
 
 ## What it leaves out

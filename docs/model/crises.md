@@ -42,7 +42,7 @@ How many of those out of work have been so for a year or longer? Nothing was fit
 | Crisis | Before | Then, real | Then, model |
 | --- | --- | --- | --- |
 | Greece 2013 | 50.4% | 68.9% | 67.5% |
-| Spain 2013 | 21.0% | 48.4% | 47.5% |
+| Spain 2013 | 21.0% | 48.4% | 47.6% |
 | United States 2009 | 9.9% | 16.3% | 6.9% |
 <!-- /example -->
 
@@ -62,12 +62,12 @@ In percent of GDP in the first year, or in points: what really happened, the mod
 <!-- example:crises-money -->
 | Real / model / model with output kept | Greece 2008 to 2013 | Spain 2007 to 2013 | United States 2007 to 2009 | Germany 2008 to 2009 | Brazil 2014 to 2016 | Thailand 1997 to 1998 | Saudi Arabia 2016 to 2018 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| GDP, change | −27.0 / −19.5 / −7.0 | −7.7 / −13.6 / −3.8 | −2.5 / −3.2 / −1.2 | −5.6 / −0.3 / 0.0 | −6.7 / −2.0 / −0.7 | −7.6 / −1.8 / −0.1 | 4.4 / −0.6 / −0.1 |
-| Spending of households, change | −15.1 / −10.8 / −4.4 | −3.2 / −5.8 / −1.4 | −0.7 / −1.8 / −0.9 | −0.9 / −0.1 / 0.0 | −3.0 / −1.3 / −0.6 | −5.3 / −0.7 / −0.2 | −2.3 / −0.3 / −0.1 |
-| Investment, change | −14.9 / −9.3 / −4.7 | −13.6 / −8.5 / −3.6 | −4.0 / −1.4 / −0.5 | no record / −0.1 / 0.0 | no record / −0.6 / −0.2 | no record / −0.7 / 0.0 | no record / −0.3 / 0.0 |
-| Taxes and social contributions, change | −5.5 / −7.8 / −5.8 | −5.9 / −6.9 / −5.4 | −4.4 / −1.3 / −1.1 | −1.2 / −0.1 / −0.1 | −1.6 / −0.7 / −0.4 | no record / −0.3 / 0.0 | no record / −0.3 / −0.2 |
-| Public debt, change | 20.9 / 18.5 / 14.4 | 56.6 / 28.9 / 24.0 | 20.0 / 0.8 / 0.7 | 3.2 / 0.1 / 0.1 | 10.6 / 0.5 / 0.3 | 5.6 / 0.3 / 0.2 | 5.3 / 0.3 / 0.3 |
-| Inequality (Gini), change | 2.5 / 2.3 / 3.1, fitted | 2.0 / 1.3 / 2.1, fitted | −0.2 / 0.4 / 0.4 | no record / 0.0 / 0.0 | no record / 0.2 / 0.3 | no record / 0.1 / 0.1 | no record / 0.0 / 0.1 |
+| GDP, change | −27.0 / −20.6 / −8.6 | −7.7 / −14.2 / −5.6 | −2.5 / −3.4 / −1.4 | −5.6 / −0.3 / 0.0 | −6.7 / −2.2 / −0.8 | −7.6 / −1.9 / −0.2 | 4.4 / −0.7 / −0.1 |
+| Spending of households, change | −15.1 / −11.2 / −5.9 | −3.2 / −6.1 / −3.0 | −0.7 / −1.9 / −1.0 | −0.9 / −0.1 / 0.0 | −3.0 / −1.3 / −0.7 | −5.3 / −0.7 / −0.2 | −2.3 / −0.3 / −0.1 |
+| Investment, change | −14.9 / −9.7 / −5.1 | −13.6 / −8.8 / −4.4 | −4.0 / −1.4 / −0.6 | no record / −0.1 / 0.0 | no record / −0.7 / −0.2 | no record / −0.8 / 0.0 | no record / −0.4 / −0.1 |
+| Taxes and social contributions, change | −5.5 / −7.9 / −6.2 | −5.9 / −7.0 / −5.8 | −4.4 / −1.3 / −1.2 | −1.2 / −0.1 / −0.1 | −1.6 / −0.7 / −0.4 | no record / −0.3 / −0.1 | no record / −0.3 / −0.2 |
+| Public debt, change | 20.9 / 18.8 / 15.0 | 56.6 / 29.2 / 25.2 | 20.0 / 0.8 / 0.7 | 3.2 / 0.1 / 0.1 | 10.6 / 0.5 / 0.3 | 5.6 / 0.3 / 0.2 | 5.3 / 0.3 / 0.3 |
+| Inequality (Gini), change | 2.5 / 2.2 / 3.1, fitted | 2.0 / 1.2 / 2.0, fitted | −0.2 / 0.4 / 0.4 | no record / 0.0 / 0.0 | no record / 0.2 / 0.3 | no record / 0.1 / 0.1 | no record / 0.0 / 0.1 |
 | Loans not paid back, change | 25.3 / 6.8 / 6.8 | no record / 4.6 / 4.6 | no record / 1.4 / 1.4 | no record / 0.1 / 0.1 | no record / 0.5 / 0.5 | no record / 0.4 / 0.4 | no record / 0.2 / 0.2 |
 <!-- /example -->
 
@@ -81,6 +81,7 @@ In percent of GDP in the first year, or in points: what really happened, the mod
 - **Public debt** rose far more, because states rescued banks, spent against the crisis and had deficits before. The model leaves that out.
 - **Tax** falls too much in Greece (7.9 points instead of 5.5) and somewhat too much in Spain, but less than a third as much as it really did in the United States. We haven't found out why.
 - **Inequality** was far too strong at first (+19 points for Greece), because the model compared single workers and not households, and counted every dollar of profits. `household_sharing` and `profits_in_inequality` are chosen between Greece and Spain, so those two prove nothing. For Greece the target itself is unsure: inequality rose by 2.5 points at the World Bank, which divides a household's income by its members, but by only 1.4 at Eurostat, which takes into account that people who live together need less each. Both use the same survey. Eurostat names it after the year of the interviews, which ask for the income of the year before, so its 2009 to 2014 is compared with the World Bank's 2008 to 2013. The World Bank's handbook says that its year is the year of the income, and only then do the two move together from year to year. By the years as they are printed, Eurostat's rise is 1.0. In Spain the two are close (2.0 and 2.3). Measured by Eurostat's figure, the model makes inequality in Greece rise too much. No single `household_sharing` fits both countries then, so it stays at 0.15. In the United States, to which nothing was fitted, the model has a small rise where there was a small fall. Counting profits in full had another fault: when profits fell with GDP, the gap between rich and poor closed while many were still out of work. In Greece all income that isn't pay, profits among it, fell between 2008 and 2013 by 13% of the GDP of 2008 (ours, from `labour_share` and `gdp`), and published inequality still rose. One weakness: the rule was chosen in crises in which this income fell, and it also makes the gap smaller where profits rise, as in Germany.
+- **The four newer crises fit nowhere, and say little about the job rules.** None of their 18 numbers that can be compared fits. Germany lost 0.3% of its jobs and Saudi Arabia 0.7%, so the model, which moves the economy through lost jobs, has almost nothing to work with there; its misses are the channels it lacks (hours in Germany, the exchange rate in Thailand, oil in Saudi Arabia), not tests of how jobs follow sales. Brazil and Thailand, with 2.3% and 1.8% of jobs lost, say a little more: GDP fell about three to four times as much as the model gives.
 - **What is cut first can't be tested here.** Households cut restaurants, hotels and cars more than food and the doctor ([What is cut first](spending.md#what-is-cut-first)). The records of these crises have no sales or jobs by kind of business, so the only test is the slumps that the rule was read from, and that would be circular. The totals hardly move with the rule, because the jobs are made to follow the real ones.
 - **Not compared:** homes, home loans and benefits, for which records are missing. The first year's figures are used where there are some, all others are of today.
 
