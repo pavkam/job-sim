@@ -2,11 +2,13 @@
 import { formatPeople, formatValue } from '../app/format';
 import { HARD_TO_RANK, metricInfo, type Explanation, type WorldRun } from '../contract';
 import { sayValue } from '../provenance/words';
-import { LIST_FROM_WORKERS, type Steps, type WorldFact } from './facts';
+import { inForm, LIST_FROM_WORKERS, type Form, type Steps, type WorldFact } from './facts';
 
 interface Shown {
   readonly world: WorldRun;
-  readonly fact: WorldFact;
+  readonly topic: WorldFact;
+  /** Which of its two forms ranks the list. */
+  readonly form: Form;
   /** Three-letter codes in the order of the list. */
   readonly countries: readonly string[];
   readonly entry: number;
@@ -15,7 +17,10 @@ interface Shown {
   readonly nameOf: (iso3: string) => string;
 }
 
-export function behindList({ world, fact, countries, entry, when, nameOf }: Shown): Explanation {
+export function behindList(shown: Shown): Explanation {
+  const { world, topic, form, countries, entry, when, nameOf } = shown;
+  const fact = inForm(topic, form);
+  const other = fact === topic ? topic.number : topic;
   const { name, unit } = metricInfo(fact.metric);
   const series = world.series[fact.metric];
   const say = (value: number) =>
@@ -28,19 +33,22 @@ export function behindList({ world, fact, countries, entry, when, nameOf }: Show
       const c = world.countries.indexOf(iso3);
       const at = (m: number) => series[c * (world.total.months + 1) + m] ?? 0;
       const value = fact.value(world, c, entry);
-      const second = fact.second?.(world, c, entry);
-      const shown = [second, value === undefined ? undefined : fact.format(value)]
-        .filter(Boolean)
-        .join(', ');
+      const said = [fact, other].flatMap(one => {
+        const value = one?.value(world, c, entry);
+        return one && value !== undefined ? [one.format(value)] : [];
+      });
       return {
-        text: `${nameOf(iso3)}: ${shown}`,
-        formula: `${name}: ${say(at(0))} at the start, ${say(at(entry))} now`,
+        text: `${nameOf(iso3)}: ${said.join(', ')}`,
+        formula:
+          fact.id === 'outOfWork' && value !== undefined
+            ? `${say(at(entry))} of the ${formatPeople(value / at(entry))} people who work or look for work`
+            : `${name}: ${say(at(0))} at the start, ${say(at(entry))} now`,
       };
     }),
     facts: [],
     effects: [],
     causes: [],
-    limits: `Countries with fewer than ${formatPeople(LIST_FROM_WORKERS)} working people are left out, because there a few lost jobs make a large share. ${hardWords(nameOf)} For the records behind a country click it and choose “Watch this country”.`,
+    limits: `Countries with fewer than ${formatPeople(LIST_FROM_WORKERS)} working people are left out${fact.id === 'shareLost' ? ', because there a few lost jobs make a large share' : ''}. ${hardWords(nameOf)} For the records behind a country click it and choose “Watch this country”.`,
   };
 }
 
@@ -51,6 +59,10 @@ export function hardWords(nameOf: (iso3: string) => string): string {
     names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)!}` : names[0];
   return `${list} are left out: their sources disagree too much. On the map they are hatched.`;
 }
+
+/** The same and the small countries in one sentence, for the narrow column under the list. */
+export const leftOutWords = (nameOf: (iso3: string) => string): string =>
+  `Left out: countries with fewer than ${formatPeople(LIST_FROM_WORKERS)} working people, and ${HARD_TO_RANK.map(nameOf).join(' and ')}, whose sources disagree (hatched on the map).`;
 
 /** The (i) of the map's colours: what each colour means and how the steps were chosen. */
 export function behindScale({
@@ -83,6 +95,6 @@ export function behindScale({
     facts: [],
     effects: [],
     causes: [],
-    limits: `${hardWords(nameOf)}${fact.roundSteps ? ' In poorer countries many turn to informal work, which pays less. They don’t count as jobs lost.' : ''}`,
+    limits: `${hardWords(nameOf)}${fact.metric === 'employed' ? ' In poorer countries many turn to informal work, which pays less. They don’t count as jobs lost.' : ''}`,
   };
 }

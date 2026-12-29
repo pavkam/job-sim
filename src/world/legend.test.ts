@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { formatMoney } from '../app/format';
 import { stepLabels } from './legend';
 
 test('a world run’s legend names every border between two colours, short enough not to collide', () => {
@@ -13,6 +14,13 @@ test('a world run’s legend names every border between two colours, short enoug
     '$2.3k',
     '$34.0k',
   ]);
+});
+
+test('labels in different units each name their own, so 730 million never looks like more than 3.4 billion', () => {
+  const lower = (value: number) => `${formatMoney(value)} lower`;
+  expect(
+    stepLabels(lower, { lowest: 0, breaks: [55.4e6, 220e6, 730e6, 3.4e9], highest: 232e9 }),
+  ).toEqual(['$0', '$55.4m', '$220m', '$730m', '$3.4bn', '$232bn']);
 });
 
 test('the last label keeps a unit written as a word, short, as "26.8m"', () => {

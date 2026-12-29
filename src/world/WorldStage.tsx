@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
-import { formatPeople } from '../app/format';
 import { withArticle } from '../app/names';
 import { useCountries } from '../app/simulator';
 import { WORLD, type Run, type WorldRun } from '../contract';
@@ -11,52 +10,41 @@ import { OneCountry } from '../policies/OneCountry';
 import { InfoButton } from '../provenance/InfoButton';
 import type { StageClock } from '../stage/clock';
 import { NotAForecast } from '../stage/NotAForecast';
-import { useEntry, usePlaying } from '../stage/useClock';
+import { useEntry } from '../stage/useClock';
 import { dateWords } from '../stage/words';
-import {
-  ABROAD_FACT,
-  LIST_FROM_WORKERS,
-  listAt,
-  paintsAt,
-  stepsFor,
-  unrestAt,
-  WORLD_FACTS,
-} from './facts';
+import { ABROAD_FACT, inForm, mostAt, paintsAt, stepsFor, unrestAt, WORLD_FACTS } from './facts';
 import { useShockFrom } from './context';
-import type { WorldFact } from './facts';
+import type { Form, WorldFact } from './facts';
 import { useClockDriver } from './useClockDriver';
 import { INSET, LOOK, PHONE_INSET } from './look';
 import { useLowWindow, usePhone, useTablet } from './usePhone';
 import styles from './world.module.css';
 import { stepLabels } from './legend';
-import { behindList, behindScale, hardWords } from './listSheet';
+import { behindList, behindScale, leftOutWords } from './listSheet';
 
 interface Props {
   readonly world: WorldRun;
   readonly run: Run;
   readonly clock: StageClock;
-}
-
-/** The list is renewed every month while paused or at Slow, else each January, so it can be read. */
-function useListEntry(clock: StageClock, entry: number): number {
-  const { playing, speed } = usePlaying(clock);
-  // In the first year there is no January since the start yet, so the list follows the months until then.
-  return !playing || speed === 'slow' || entry < 12 ? entry : entry - (entry % 12);
+  /** Map | People. It stands in here, so that on a phone it scrolls away with the map. */
+  readonly children: ReactNode;
 }
 
 const capital = (words: string) => words.charAt(0).toUpperCase() + words.slice(1);
 
 /** The world run as a map whose colours change with the months. A click on a country opens its card. */
-export function WorldStage({ world, run, clock }: Props) {
+export function WorldStage({ world, run, clock, children }: Props) {
   const navigate = useNavigate();
   useClockDriver(clock);
   const entry = useEntry(clock);
-  const listEntry = useListEntry(clock, entry);
   const { value: countries } = useCountries();
   // With a shock in one country, the map shows what it does to the others, and that country stands outside the scale.
   const shock = useShockFrom();
   const facts = shock ? [ABROAD_FACT, ...WORLD_FACTS] : WORLD_FACTS;
-  const [fact, setFact] = useState<WorldFact>(facts[0]!);
+  const [topic, setTopic] = useState<WorldFact>(facts[0]!);
+  // Kept when a topic without a number is looked at in between. List, map and legend all follow it.
+  const [form, setForm] = useState<Form>('share');
+  const fact = inForm(topic, form);
   const [picked, setPicked] = useState<string | null>(null);
   const [hovered, setHovered] = useState<Target | null>(null);
   // The first colours fade in over 400 ms after the wait, each later month over 200 ms (DESIGN.md).
@@ -79,17 +67,18 @@ export function WorldStage({ world, run, clock }: Props) {
   }, [world, fact, steps, entry, shock]);
   // In a low window the list gives up lines, so that the sentences below it aren't cut.
   const shown = phone || !low ? 5 : shock ? 3 : 4;
-  const most = listAt(world, fact, listEntry, entry, shown, shock);
+  const most = mostAt(world, fact, entry, shown, shock);
   const { month, year } = dateWords(run, entry);
   const nameOf = (iso3: string) => countries?.find(country => country.iso3 === iso3)?.name ?? iso3;
   const indexOf = (iso3: string) => world.countries.indexOf(iso3);
-  /** Whether the shocked country has lost jobs by the month of the list. */
-  const reached = (iso3: string) =>
-    (WORLD_FACTS[0]!.value(world, indexOf(iso3), listEntry) ?? 0) > 0;
+  /** Whether the shocked country has lost jobs by this month. */
+  const reached = (iso3: string) => (WORLD_FACTS[0]!.value(world, indexOf(iso3), entry) ?? 0) > 0;
   const valueWords = (iso3: string, shown: WorldFact = fact) => {
     const value = shown.value(world, indexOf(iso3), entry);
     return value === undefined ? 'no number' : shown.format(value);
   };
+  const inList = (iso3: string, shown: WorldFact) =>
+    valueWords(iso3, shown.inList ? { ...shown, format: shown.inList } : shown);
 
   return (
     <div className={styles.world}>
@@ -124,28 +113,32 @@ export function WorldStage({ world, run, clock }: Props) {
         </div>
         {!picked && (
           <section aria-label={fact.listName}>
-            <h3 className={styles.listName}>
-              {fact.listName}{' '}
-              {most.length > 0 && (
-                <InfoButton
-                  beside
-                  name={`${fact.listName}, ${month} ${year}`}
-                  question={{ kind: 'facts', iso3: WORLD, keys: [] }}
-                  known={() =>
-                    behindList({
-                      world,
-                      fact,
-                      countries: most.map(({ iso3 }) => iso3),
-                      entry,
-                      when: `${month} ${year}`,
-                      nameOf,
-                    })
-                  }
-                />
-              )}
-            </h3>
+            <div className={styles.listHead}>
+              <h3 className={styles.listName}>
+                {fact.listName}{' '}
+                {most.length > 0 && (
+                  <InfoButton
+                    beside
+                    name={`${fact.listName}, ${month} ${year}`}
+                    question={{ kind: 'facts', iso3: WORLD, keys: [] }}
+                    known={() =>
+                      behindList({
+                        world,
+                        topic,
+                        form,
+                        countries: most.map(({ iso3 }) => iso3),
+                        entry,
+                        when: `${month} ${year}`,
+                        nameOf,
+                      })
+                    }
+                  />
+                )}
+              </h3>
+              {topic.number && <FormSwitch topic={topic} form={form} onForm={setForm} />}
+            </div>
             <ol className={styles.most}>
-              {most.map(({ iso3, value }) => (
+              {most.map(({ iso3 }) => (
                 <li key={iso3}>
                   <button
                     type="button"
@@ -155,10 +148,11 @@ export function WorldStage({ world, run, clock }: Props) {
                     }}
                   >
                     <span>{nameOf(iso3)}</span>
-                    <span>
-                      {fact.second && <small>{fact.second(world, indexOf(iso3), entry)}</small>}
-                      <strong>{fact.format(value)}</strong>
-                    </span>
+                    {/* Each form keeps its column, so that nothing jumps when the other one ranks. */}
+                    {topic.number && (
+                      <span data-ranked={form === 'number'}>{inList(iso3, topic.number)}</span>
+                    )}
+                    <span data-ranked={fact === topic}>{inList(iso3, topic)}</span>
                   </button>
                 </li>
               ))}
@@ -176,8 +170,7 @@ export function WorldStage({ world, run, clock }: Props) {
               </p>
             )}
             <p className={styles.soft} hidden={most.length === 0}>
-              Countries with fewer than {formatPeople(LIST_FROM_WORKERS)} working people are left
-              out. {hardWords(nameOf)}
+              {leftOutWords(nameOf)}
             </p>
           </section>
         )}
@@ -200,15 +193,16 @@ export function WorldStage({ world, run, clock }: Props) {
             </header>
             <p className={styles.cardFact}>
               {fact.name}: <strong>{valueWords(picked)}</strong>
+              {topic.number && `, ${valueWords(picked, fact === topic ? topic.number : topic)}`}
             </p>
             <dl>
               {facts
-                .filter(other => other.id !== fact.id)
+                .filter(other => other.id !== topic.id)
                 .slice(0, 3)
                 .map(other => (
                   <div key={other.id}>
-                    <dt>{other.name}</dt>
-                    <dd>{valueWords(picked, other)}</dd>
+                    <dt>{inForm(other, form).name}</dt>
+                    <dd>{valueWords(picked, inForm(other, form))}</dd>
                   </div>
                 ))}
             </dl>
@@ -233,17 +227,17 @@ export function WorldStage({ world, run, clock }: Props) {
           <label className={styles.topic}>
             <span className={styles.spoken}>Colour the map by</span>
             <select
-              value={fact.id}
+              value={topic.id}
               onChange={event => {
                 const next = facts.find(({ id }) => id === event.target.value);
                 if (next) {
-                  setFact(next);
+                  setTopic(next);
                 }
               }}
             >
-              {facts.map(({ id, name }) => (
-                <option key={id} value={id}>
-                  {name}
+              {facts.map(one => (
+                <option key={one.id} value={one.id}>
+                  {inForm(one, form).name}
                 </option>
               ))}
             </select>
@@ -281,7 +275,7 @@ export function WorldStage({ world, run, clock }: Props) {
             );
           })}
         </ol>
-        {fact.roundSteps && (
+        {fact.metric === 'employed' && (
           // India looks spared otherwise (UX, task 313).
           <p className={styles.soft}>
             In poorer countries many turn to informal work, which pays less. They don’t count as
@@ -320,6 +314,36 @@ export function WorldStage({ world, run, clock }: Props) {
           <span>{valueWords(hovered.iso3)}</span>
         </div>
       )}
+      {children}
+    </div>
+  );
+}
+
+interface FormProps {
+  readonly topic: WorldFact;
+  readonly form: Form;
+  readonly onForm: (form: Form) => void;
+}
+
+/** % | Number, in the head of the list: what is ranked and what colours the map. */
+function FormSwitch({ topic, form, onForm }: FormProps) {
+  return (
+    <div className={styles.forms} role="group" aria-label="Rank and colour by">
+      {(['share', 'number'] as const).map(id => {
+        const { sign, inWords } = inForm(topic, id);
+        return (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={form === id}
+            aria-label={inWords}
+            title={inWords}
+            onClick={() => onForm(id)}
+          >
+            {sign}
+          </button>
+        );
+      })}
     </div>
   );
 }

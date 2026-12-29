@@ -252,7 +252,7 @@ export function findMoments(run: Run): Moment[] {
         value('jobsLostKnockOn', entry) > start('employed') * 0.005,
     ),
     {
-      text: 'More jobs now go because people buy less than from the losses you drew.',
+      text: 'More jobs now go because people buy less than from the losses in your scenario.',
       figure: metric('jobsLostKnockOn'),
       name: 'Jobs lost as a result',
       mark: metric('consumption'),

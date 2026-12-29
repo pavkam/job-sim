@@ -16,27 +16,36 @@ const SHORT_UNIT: Readonly<Record<string, string>> = {
 };
 const UNIT_WORD = /^\s*(thousand|million|billion|trillion)\b/;
 
+/** "m" of "26.8 million", none of "697,000" or "$2.3k". */
+function unitOf(text: string): string | undefined {
+  const number = NUMBER.exec(text);
+  const word = number && UNIT_WORD.exec(text.slice(number.index + number[0].length))?.[1];
+  return word ? SHORT_UNIT[word] : undefined;
+}
+
 /**
  * Every border between two colours is named, not only both ends (task 259, N11). The heading above says what is counted
  * ("lower than without the shock"), so each label is only its number; the last keeps its unit, as "1.0%", and a low end
- * without a number, as "as before", reads "0". Short labels don't run into each other on a tablet.
+ * without a number, as "as before", reads "0". Where the units differ every label names its own, "$730m" before "$3.4bn". Short
+ * labels don't run into each other on a tablet.
  */
 export function stepLabels(
   format: (value: number) => string,
   { lowest, breaks, highest }: Steps,
 ): string[] {
-  const all = [lowest, ...breaks, highest];
-  return all.map((value, index) => {
-    const text = format(value);
+  const all = [lowest, ...breaks, highest].map(format);
+  const units = all.map(unitOf);
+  const last = all.length - 1;
+  const isMixed = new Set(units.filter(Boolean)).size > 1;
+  return all.map((text, index) => {
     const number = NUMBER.exec(text)?.[0];
     if (number === undefined) {
       return index === 0 ? '0' : text;
     }
-    if (index !== all.length - 1) {
+    if (index !== last && !isMixed) {
       return number;
     }
-    const word = UNIT_WORD.exec(text.slice(text.indexOf(number) + number.length))?.[1];
     // Short, so it doesn't run into the label before it: "26.8m".
-    return word ? `${number}${SHORT_UNIT[word]}` : text.includes('%') ? `${number}%` : number;
+    return `${number}${units[index] ?? (index === last && text.includes('%') ? '%' : '')}`;
   });
 }

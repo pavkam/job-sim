@@ -212,7 +212,8 @@ C_t = C_{t-1}\,(1 + g)^{[t \le t_{\text{stop}}]}\,J^{[t = t_{\text{jump}}]}, \qq
 $$
 
 $$
-R_{o,t} = (1 - h_o)\Big(1 - \big(1 - \tfrac{e_o}{1 - h_o}\big)^{C_t}\Big), \qquad
+R_{o,t} = (1 - h_o)\Big(1 - \big(1 - \min(1, \tfrac{e_o}{1 - h_o})\big)^{C_t}\Big), \qquad
+Q_{o,t} = h_o\Big(1 - \big(1 - \min(1, \tfrac{r_o}{h_o})\big)^{C_t / C_T}\Big)\,[t \ge T], \qquad
 U_{o,t} = U_{o,t-1} + k_t\,(R_{o,t} - U_{o,t-1}), \qquad U_{o,t_0 - 1} = 0
 $$
 
@@ -222,16 +223,17 @@ $$
 
 $$
 U^{\text{all}}_{o,t} = U^{\text{AI}}_{o,t} + U^{\text{robots}}_{o,t}, \qquad
-s_{g,t} = d \sum_{o \in g} w_o\,\big(U^{\text{all}}_{o,t} - U^{\text{all}}_{o,t-1}\big)
+L(U) = U\,\big(d + (1 - d)\,U\big), \qquad
+s_{g,t} = \sum_{o \in g} w_o\,L(U^{\text{all}}_{o,t}) - \sum_{o \in g} w_o\,L(U^{\text{all}}_{o,t-1})
 $$
 
 - $C_t$: what AI can do, today 1. $g$: growth a year, $J$: the jump. The player's dials.
 - $R_{o,t}$: the share of the tasks of $o$ that AI can do. $h_o$: the share of its tasks that need hands, which software can't reach (our judgement, in `src/scenario/judgements.ts`). Each step of ability takes the same share of the tasks still within reach, so $R = e_o$ today for every $h_o$, it rises with ability and exposure and stays below $1 - h_o$. With $h_o = 0$ it is $1 - (1 - e_o)^{C_t}$. It needs $e_o \le 1 - h_o$, or the power of a negative number is not defined. Judgement. Proposed by the builder on 2026-12-29 and accepted: better software alone would otherwise reach half of a driver's tasks.
 - $U_{o,t}$: the share in use, beyond what the start year already has. $h$: years until half of what AI can do is in use, the player's dial. Adoption is S-shaped: $s(t)$ is the logistic share of companies that use it, starting at $a$ (from data/effects/labour_uptake.csv, 0.32 for AI; 0.1 for robots, whose $t$ counts from the year they come). With $R$ fixed, $U_t = R\,\frac{s(t) - a}{1 - a}$, so exactly half is in use after $h$ years, and since $s$ rises and stays below 1, $0 < k_t < 1$: $U$ never passes $R$ and never falls while $R$ doesn't. Changed on 2026-12-29 (756c74cc) from a constant $k$, which was fastest in the first year. Judgement for the shape, evidence for $a$.
-- Robots reach $r_o = (1 - e_o)\,\rho_o$ of the tasks, with $\rho_o$ the published robot exposure, and $h_o = \max(\text{our judgement}, r_o)$. So $e_o + h_o \le 1$, and software and robots never do the same task: the two shares add up to at most 1. Changed on 2026-12-29 (7c3130a4), when the robot exposure replaced our guess.
+- Robots: $r_o = (1 - e_o)\,\rho_o$ of the tasks today, with $\rho_o$ the published robot exposure, and $h_o = \max(\text{our judgement}, r_o)$. Their reach $Q_{o,t}$ follows the same law as software on the work with hands, because AI steers them: their ability is AI's measured from the year $T$ they come, $C_t / C_T$, so it is 1 in that year and a leap in $T$ counts as already in it. If AI stops before $T$, robots stay at $r_o$. $Q \le h_o$ and $R \le 1 - h_o$, so $U^{\text{AI}} + U^{\text{robots}} \le 1$ and the two never do the same task; with robots and ability without end, all work is reached, without robots at most $1 - h_o$. Changed on 2026-12-29 (7c3130a4 the robot exposure, 040144df robots improve with AI, on the user's word). Judgement.
 - The ILO score $e_o$ is read as the share of tasks that AI can do today. No published step from score to share was found; the ILO says itself that exposure is not automation. A factor on $e_o$ would be the same as a lower ability today, which the growth dial already covers. Judgement (its record is named ai score as share in `src/scenario/judgements.ts`: 1, from 0.3 to 1).
-- $d$: the part of the time saved that costs jobs, the player's dial. $s_{g,t}$ is the scenario's `lost` share.
+- $L(U)$: the share of an occupation's jobs lost when AI and robots do $U$ of its work. $d$, the player's dial, is the part of the time saved that costs jobs while little is done; the more is done, the more of it costs jobs, because nobody pays for a job in which nothing is left to do. $L(0) = 0$, $L(1) = 1$ for every $d$ (all work done, all jobs gone), $L' = d + 2(1 - d)U \ge 0$, and $dU \le U^2 + dU(1 - U) = L \le U$: never more jobs lost than work done. $d = 1$ is the earlier $L = dU$; $d = 0$ still loses $U^2$. $s_{g,t}$, the scenario's `lost` share, is the yearly step of the group's total, so its years add up to $\sum_o w_o L(U_o) \le 1$. Changed on 2026-12-29 (040144df, on the user's word) from $dU$. Judgement: the simplest mix of "companies let go in proportion" and "companies keep people until little is left" that ends at all jobs gone; no published form was found.
 - The losses are work that machines now do, so the scenario keeps output: `outputKept` is at least 1. Below 1 would count the loss twice.
-- Inside a group the losses follow the use of AI: each occupation loses in proportion to its $U_{o,t}$ in the last year over the largest in its group (the scenario's lossesByOccupation), no longer by the engine's exposure rule.
+- Inside a group the losses follow the builder: each occupation loses in proportion to its $L(U^{\text{all}}_{o,t})$ in the last year over the largest in its group (the scenario's lossesByOccupation), not by the engine's exposure rule.
 
-What its proofs will hold: $0 \le U \le R \le 1 - h_o$ and finite; $U$ and $R$ never fall; $\sum_t s_{g,t} \le d \le 1$; with no growth after the start the losses still come but shrink every year; with $h \to \infty$ or $d = 0$ nothing is lost; the same answers give the same scenario.
+What its proofs hold (in src/scenario/draw.test.ts, by the builder): $0 \le R \le 1 - h_o$, $0 \le Q \le h_o$, both never fall, $R \to 1 - h_o$ without robots and $R + Q \to 1$ with them as ability grows; $dU \le L \le U$, $L(0) = 0$, $L(1) = 1$, $L$ rising; $\sum_t s_{g,t} \le 1$; with $h \to \infty$ nothing is lost; the same answers give the same scenario.

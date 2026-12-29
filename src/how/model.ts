@@ -10,7 +10,7 @@ export interface Box {
 export const BOX = { width: 164, height: 64, stepX: 236, stepY: 176 } as const;
 
 export const BOXES = [
-  { id: 'drawn', name: ['What you draw'], column: 0, row: 0 },
+  { id: 'drawn', name: ['Your scenario'], column: 0, row: 0 },
   { id: 'jobs', name: ['Jobs'], column: 1, row: 0 },
   { id: 'jobless', name: ['People out of work'], column: 2, row: 0 },
   { id: 'health', name: ['Health, crime,', 'early deaths'], column: 3, row: 0 },
@@ -44,7 +44,7 @@ export const LINKS: readonly ModelLink[] = [
     to: 'jobs',
     path: 'M168 32H232',
     effects: [],
-    says: 'Your curves say how many jobs go and come. Nothing is added to them.',
+    says: 'Your scenario says how many jobs go and come. Nothing is added to it.',
   },
   {
     id: 'jobs-jobless',
@@ -237,7 +237,7 @@ export interface Sentence {
 /** Shortened from "The idea in ten lines" in docs/MODEL.md. */
 export const SENTENCES: readonly Sentence[] = [
   {
-    text: 'You draw how many jobs disappear and appear in each group, year by year.',
+    text: 'Your scenario says how many jobs disappear and appear in each group, year by year.',
     links: ['drawn-jobs'],
     main: 'drawn-jobs',
   },
@@ -319,7 +319,7 @@ export const LIMITS: readonly { readonly simple: string; readonly lost: string }
     lost: 'How family and informal work cushion a loss in poor countries.',
   },
   {
-    simple: 'Jobs come back only if you draw them, or if customers return.',
+    simple: 'Jobs come back only if your scenario brings them, or if customers return.',
     lost: 'The recovery most countries see.',
   },
   {

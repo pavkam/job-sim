@@ -52,7 +52,7 @@ export function explained(
         'reach = (1 - hands) x (1 - (1 - score / (1 - hands)) ^ ability) + hands x (1 - (1 - robots when they come / hands) ^ ability since then)',
       ),
       step(
-        'What companies really use by then. New technology spreads slowly at first, then fast, then slowly again. For AI we go on from the share of work that is in US firms with AI today, 32%. For robots we begin with 10% in the year they come, which is our choice. The years until half is in use are your answer. The records of past technologies count from 10% of users to 50%. AI is past 10% already, so the same speed takes fewer years from today: 7 years there are about 5 here. We use the start and the speeds of the United States for every country. That is our judgement too, and poorer countries have often been later.',
+        'What companies really use by then. New technology spreads slowly at first, then fast, then slowly again. For AI we go on from the share of work that is in US firms with AI today, 32%. For robots we begin with 10% in the year they come, which is our choice. The years until half is in use are your answer. The records of past technologies count from 10% of users to 50%. AI is past 10% already, so the same speed takes fewer years from today: 7 years in the records are about 5 in our curve. We use the start and the speeds of the United States for every country. That is our judgement too, and poorer countries have often been later.',
         last(country.use),
         'use = use before + part x (reach - use before); part = 1 - (1 - spread) / (1 - spread a year before); spread = 1 / (1 + (1 - start) / start x e ^ (-rate x years)); rate = ln((1 + start) / start) / years until half',
       ),

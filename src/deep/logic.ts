@@ -173,11 +173,6 @@ export const COIN_KEYS: readonly string[] = Array.from({ length: 1000 }, (_, k) 
 /** What the list of businesses shows: one at a time, or its bars would need a legend. */
 export type Shown = 'jobs' | 'sales';
 
-/** The entry of the last January at or before `entry`: the business order is renewed once a year. */
-export function lastJanuary(entry: number): number {
-  return Math.max(0, entry - (entry % 12));
-}
-
 export interface SectorAt {
   readonly id: string;
   /** Sales and jobs against the start, 1 = as before. */

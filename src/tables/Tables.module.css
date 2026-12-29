@@ -276,6 +276,10 @@
   min-width: 21rem;
 }
 
+.table td[data-ranked='true'] {
+  font-weight: var(--weight-strong);
+}
+
 .table td[data-none='true'] {
   color: var(--ink-soft);
   font-size: var(--text-s);

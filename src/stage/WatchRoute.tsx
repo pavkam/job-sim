@@ -151,7 +151,10 @@ export function WatchRoute() {
   }
   return (
     <main className={styles.route}>
-      <h1 className={styles.spoken}>Watch what happens{place && ` in ${withArticle(place)}`}</h1>
+      <h1 className={styles.spoken}>
+        Watch what happens
+        {place && ` in ${iso3 === WORLD ? 'the whole world' : withArticle(place)}`}
+      </h1>
       {picture ? (
         <PlaceContext value={place}>
           <OtherContext value={picture.beside}>

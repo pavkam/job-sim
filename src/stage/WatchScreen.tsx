@@ -519,8 +519,9 @@ function Stage({
     />
   ) : (
     <section className={styles.stage} aria-label="The world">
-      <WorldStage world={world} run={run} clock={clock} />
-      <MapPeopleSwitch mode={mode} onMode={onMode} />
+      <WorldStage world={world} run={run} clock={clock}>
+        <MapPeopleSwitch mode={mode} onMode={onMode} />
+      </WorldStage>
       {closer && (
         <CloserLook
           run={run}

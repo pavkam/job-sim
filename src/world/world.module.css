@@ -97,8 +97,44 @@
   transition: transform 200ms linear;
 }
 
+.listHead {
+  display: flex;
+  gap: var(--space-1);
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-1);
+}
+
+/* % | Number: small, but with the shape of Map | People. */
+.forms {
+  display: flex;
+  flex: none;
+  padding: 2px;
+  border-radius: var(--radius-round);
+  background: var(--deep-raised);
+}
+
+.forms button {
+  min-width: 2rem;
+  padding: 2px 10px;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: none;
+  color: var(--on-deep);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}
+
+.forms button[aria-pressed='true'] {
+  background: var(--on-deep);
+  color: var(--deep);
+  font-weight: var(--weight-strong);
+}
+
 .listName {
-  margin: 0 0 var(--space-1);
+  margin: 0;
   font-size: var(--text-m);
   font-weight: var(--weight-strong);
 }
@@ -109,17 +145,22 @@
 
 .most {
   display: grid;
-  gap: 2px;
+  gap: 2px var(--space-1);
+  grid-template-columns: minmax(0, 1fr) auto auto;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.most li,
 .most button {
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  gap: var(--space-1);
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.most button {
+  align-items: baseline;
   padding: 4px 0;
   border: 0;
   border-bottom: 1px solid var(--deep-line);
@@ -131,20 +172,30 @@
   text-align: left;
 }
 
-.most button:hover span {
+.most button:hover span:first-child {
   text-decoration: underline;
 }
 
-.most strong {
+.most [data-ranked] {
+  color: var(--on-deep-soft);
   font-variant-numeric: tabular-nums;
+  text-align: right;
   white-space: nowrap;
 }
 
-.most small {
-  margin-right: var(--space-1);
-  color: var(--on-deep-soft);
-  font-size: var(--text-xs, 0.75rem);
-  font-weight: var(--weight-text);
+.most [data-ranked='true'] {
+  color: var(--on-deep);
+  font-weight: var(--weight-strong);
+}
+
+/* The last column holds the only number of a topic that has one. */
+.most [data-ranked]:last-child {
+  grid-column: 3;
+}
+
+.most + .soft,
+.because + .soft {
+  margin-top: var(--space-1);
 }
 
 .soft {
@@ -226,6 +277,7 @@
 
 .card dd {
   margin: 0;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
@@ -377,6 +429,10 @@
   font-size: var(--text-s);
 }
 
+.side[data-tight='true'] .because {
+  margin-top: var(--space-1);
+}
+
 .shockKey {
   display: inline-block;
   width: 16px;
@@ -501,5 +557,14 @@
 
   .switch span {
     padding: 11px 16px;
+  }
+
+  .forms button {
+    min-width: 2.75rem;
+    padding: 11px 14px;
+  }
+
+  .listHead {
+    align-items: center;
   }
 }

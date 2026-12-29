@@ -12,7 +12,7 @@ import { useCountries } from '../app/simulator';
 import { withArticle } from '../app/names';
 import { FuturesView } from './FuturesView';
 import { HomesView } from './HomesView';
-import { hardestNamed, lastJanuary, reasonFor, sectorName } from './logic';
+import { hardestNamed, reasonFor, sectorName } from './logic';
 import { rememberedView, rememberView } from './memory';
 import type { TabId } from './memory';
 import { SocietyView } from './SocietyView';
@@ -64,7 +64,7 @@ export function CloserLook({ run, clock, left, onClose, byItself = false }: Prop
   const { month, year } = dateWords(run, entry);
   const tabsRef = useRef<HTMLDivElement>(null);
   const id = useId();
-  const named = hardestNamed(run, lastJanuary(entry));
+  const named = hardestNamed(run, entry);
   const hardest = named === undefined ? undefined : sectorName(named);
 
   const choose = (next: TabId) => {
@@ -168,7 +168,7 @@ export function CloserLook({ run, clock, left, onClose, byItself = false }: Prop
         ) : (
           <Reason key={view} text={reasonFor(view, run, entry, hardest)} />
         )}
-        {view === 'business' && <BusinessView run={run} clock={clock} entry={entry} />}
+        {view === 'business' && <BusinessView run={run} entry={entry} />}
         {view === 'state' && <StateView run={run} clock={clock} entry={entry} />}
         {view === 'homes' && <HomesView run={run} clock={clock} entry={entry} />}
         {view === 'society' && <SocietyView run={run} clock={clock} entry={entry} />}

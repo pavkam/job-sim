@@ -1,16 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { formatMoney } from '../app/format';
 import type { Run } from '../contract';
 import { ChangeBar, sayPercent } from '../design/values';
 import { Explain } from '../stage/Explain';
-import type { StageClock } from '../stage/clock';
-import { usePlaying } from '../stage/useClock';
 import { usePhone, useTablet } from '../world/usePhone';
 import styles from './deep.module.css';
 import {
   businessRows,
   hardestFirst,
-  lastJanuary,
   mostOfStart,
   sectorName,
   sectorsAt,
@@ -19,28 +16,7 @@ import {
 
 interface Props {
   readonly run: Run;
-  readonly clock: StageClock;
   readonly entry: number;
-}
-
-/** While paused, the order waits until the hand rests, so scrubbing doesn't shuffle the rows. */
-const REST_MS = 400;
-
-/** The order of the rows, renewed each January. At Fast and while scrubbing it waits until you pause. */
-function useOrder(run: Run, clock: StageClock, entry: number, shown: Shown): readonly string[] {
-  const { playing, speed } = usePlaying(clock);
-  const january = lastJanuary(entry);
-  const wanted = useMemo(() => hardestFirst(run, january, shown), [run, january, shown]);
-  const [order, setOrder] = useState(wanted);
-  const waits = playing && speed === 'fast';
-  useEffect(() => {
-    if (waits || order.join() === wanted.join()) {
-      return;
-    }
-    const timer = window.setTimeout(() => setOrder(wanted), playing ? 0 : REST_MS);
-    return () => window.clearTimeout(timer);
-  }, [wanted, order, waits, playing]);
-  return order;
 }
 
 /** What the switch says, and the figure behind each number. */
@@ -56,9 +32,10 @@ const signed = (change: number) =>
     : `${change < 0 ? '−' : '+'}${(Math.abs(change) * 100).toFixed(1)}%`;
 
 /** Every kind of business with what is left of its jobs or its sales, hardest hit first. */
-export function BusinessView({ run, clock, entry }: Props) {
+export function BusinessView({ run, entry }: Props) {
   const [shown, setShown] = useState<Shown>('jobs');
-  const order = useOrder(run, clock, entry, shown);
+  // By the month whose numbers stand there, or a smaller loss could stand above a larger one.
+  const order = useMemo(() => hardestFirst(run, entry, shown), [run, entry, shown]);
   // On a phone and a tablet one kind under the other in a single column, with full names (DESIGN.md, phone, tablet).
   const phone = usePhone();
   const tablet = useTablet();

@@ -1,27 +1,35 @@
 /** What the world map can show while a world run plays, and how it is coloured. No React, so it can be tested. */
-import { formatPeople, formatPercent } from '../app/format';
+import { formatMoney, formatPeople, formatPercent } from '../app/format';
 import { HARD_TO_RANK } from '../contract';
 import type { WorldMetricId, WorldRun } from '../contract';
 import { mapRamp } from '../design/tokens';
 import { sayLevel } from '../design/values';
 
+/** Of many facts there is a share and a number: 9.3% of the jobs, or 2.3 million jobs. */
+export type Form = 'share' | 'number';
+
 export interface WorldFact {
   readonly id: string;
   /** Title of the legend and entry of its menu. */
   readonly name: string;
-  /** Title of the list of the five countries with the most of it. */
+  /** Title of the list of the five countries with the most of it. It says what is ranked: a share or a number. */
   readonly listName: string;
   /** The series in the run behind it, for the (i). */
   readonly metric: WorldMetricId;
   /** The value of country `c` at entry `m`. Undefined when the run has no number. */
   readonly value: (world: WorldRun, c: number, m: number) => number | undefined;
   readonly format: (value: number) => string;
-  /** A second figure in the list, such as the number behind a share. */
-  readonly second?: (world: WorldRun, c: number, m: number) => string | undefined;
+  /** In the list, where the title says already which way it went. */
+  readonly inList?: (value: number) => string;
+  /** What the switch between share and number says for this form: a sign, and in full words for screen readers. */
+  readonly sign?: string;
+  readonly inWords?: string;
+  /** The same fact as a number. Only a share has it. */
+  readonly number?: WorldFact;
   /** The colour scale never ends below this, so that a small effect looks small. */
-  readonly leastTop?: number;
-  /** Countries below this stay out of the list. */
-  readonly listFrom?: number;
+  readonly leastTop?: (world: WorldRun, skip: string | null) => number;
+  /** Whether a country is hit enough for the list. */
+  readonly isListed?: (world: WorldRun, c: number, m: number) => boolean;
   /** Round, equal steps instead of a fifth of the countries in each colour. */
   readonly roundSteps?: boolean;
 }
@@ -44,6 +52,31 @@ const signed = (share: number) =>
     ? 'as before'
     : `${share < 0 ? '−' : '+'}${formatPercent(Math.abs(share), 1)}`;
 
+const jobsGone = (world: WorldRun, c: number, m: number) => {
+  const start = at(world, 'employed', c, 0);
+  const now = at(world, 'employed', c, m);
+  return start === undefined || now === undefined ? undefined : Math.max(0, start - now);
+};
+
+/** Dollars a year less than at the start. Below zero it grew. */
+const gdpGone = (world: WorldRun, c: number, m: number) => {
+  const start = at(world, 'gdp', c, 0);
+  const now = at(world, 'gdp', c, m);
+  return start === undefined || now === undefined ? undefined : start - now;
+};
+
+/** The rate is of everyone who works or looks for work, so the people behind it follow from those who work. */
+const outOfWork = (world: WorldRun, c: number, m: number) => {
+  const working = at(world, 'employed', c, m);
+  const rate = at(world, 'unemploymentRate', c, m);
+  return working === undefined || rate === undefined || rate >= 1
+    ? undefined
+    : (working * rate) / (1 - rate);
+};
+
+/** "2.0%" below "14.1%", so that a column lines up. */
+const inColumn = (value: number) => `${(value * 100).toFixed(1)}%`;
+
 /**
  * The map opens on jobs lost since the start, not on the unemployment rate, which falls when people give up looking
  * (DESIGN.md, The whole world, month by month).
@@ -52,7 +85,9 @@ export const WORLD_FACTS: readonly WorldFact[] = [
   {
     id: 'shareLost',
     name: 'Share of jobs lost',
-    listName: 'Most jobs lost',
+    listName: 'Largest share of jobs lost',
+    sign: '%',
+    inWords: 'Share of all jobs',
     metric: 'employed',
     value: (world, c, m) => {
       const start = at(world, 'employed', c, 0);
@@ -62,45 +97,62 @@ export const WORLD_FACTS: readonly WorldFact[] = [
         : Math.max(0, 1 - now / start);
     },
     format: value => formatPercent(value, 1),
+    inList: inColumn,
     roundSteps: true,
-    second: (world, c, m) => {
-      const start = at(world, 'employed', c, 0);
-      const now = at(world, 'employed', c, m);
-      return start === undefined || now === undefined
-        ? undefined
-        : `${formatPeople(Math.max(0, start - now))} jobs`;
+    number: {
+      id: 'jobsLost',
+      name: 'Number of jobs lost',
+      listName: 'Most jobs lost',
+      sign: 'Number',
+      inWords: 'Number of jobs',
+      metric: 'employed',
+      value: jobsGone,
+      format: value => formatPeople(value),
     },
-  },
-  {
-    id: 'jobsLost',
-    name: 'Jobs lost since the start',
-    listName: 'Most jobs lost',
-    metric: 'employed',
-    value: (world, c, m) => {
-      const start = at(world, 'employed', c, 0);
-      const now = at(world, 'employed', c, m);
-      return start === undefined || now === undefined ? undefined : Math.max(0, start - now);
-    },
-    format: value => formatPeople(value),
   },
   {
     id: 'unemployment',
-    name: 'Out of work',
-    listName: 'Most out of work',
+    name: 'Share out of work',
+    listName: 'Largest share out of work',
+    sign: '%',
+    inWords: 'Share of everyone who works or looks for work',
     metric: 'unemploymentRate',
     value: (world, c, m) => at(world, 'unemploymentRate', c, m),
     format: value => formatPercent(value, 1),
+    inList: inColumn,
+    number: {
+      id: 'outOfWork',
+      name: 'People out of work',
+      listName: 'Most people out of work',
+      sign: 'Number',
+      inWords: 'Number of people',
+      metric: 'unemploymentRate',
+      value: outOfWork,
+      format: value => formatPeople(value),
+    },
   },
   {
     id: 'gdp',
     name: 'GDP since the start',
-    listName: 'GDP fell most',
+    listName: 'Largest share of GDP lost',
+    sign: '%',
+    inWords: 'Share of the GDP at the start',
     metric: 'gdp',
     value: (world, c, m) => {
       const share = change(world, 'gdp', c, m);
       return share === undefined ? undefined : -share;
     },
     format: value => signed(-value),
+    number: {
+      id: 'gdpLost',
+      name: 'GDP since the start, in dollars',
+      listName: 'Most GDP lost',
+      sign: '$',
+      inWords: 'Dollars a year',
+      metric: 'gdp',
+      value: gdpGone,
+      format: value => (value < 0 ? `+${formatMoney(-value)}` : formatMoney(-value)),
+    },
   },
   {
     id: 'pay',
@@ -127,18 +179,50 @@ export const WORLD_FACTS: readonly WorldFact[] = [
  * What a shock in one country does to the others: GDP against the run without the shock, whose level is the start
  * (DESIGN.md, What it does to other countries).
  */
+const HIT_FROM = 0.001;
+const fallAbroad = (world: WorldRun, c: number, m: number) => {
+  const share = change(world, 'gdp', c, m);
+  return share === undefined ? undefined : Math.max(0, -share);
+};
+/** The same countries are hit in both forms, so the sentence below the list holds for both. */
+const isHitAbroad = (world: WorldRun, c: number, m: number) =>
+  (fallAbroad(world, c, m) ?? 0) >= HIT_FROM;
+const LEAST_FALL = 0.01;
+
 export const ABROAD_FACT: WorldFact = {
   id: 'gdpAbroad',
   name: 'Economy (GDP), lower than without the shock',
-  listName: 'Hit most elsewhere',
+  listName: 'Largest share of GDP lost elsewhere',
+  sign: '%',
+  inWords: 'Share of the GDP without the shock',
   metric: 'gdp',
-  value: (world, c, m) => {
-    const share = change(world, 'gdp', c, m);
-    return share === undefined ? undefined : Math.max(0, -share);
-  },
-  leastTop: 0.01,
-  listFrom: 0.001,
+  value: fallAbroad,
+  leastTop: () => LEAST_FALL,
+  isListed: isHitAbroad,
   format: value => (value < 0.0005 ? 'as before' : `${(value * 100).toFixed(1)}% lower`),
+  inList: inColumn,
+  number: {
+    id: 'gdpLostAbroad',
+    name: 'GDP in dollars, lower than without the shock',
+    listName: 'Most GDP lost elsewhere',
+    sign: '$',
+    inWords: 'Dollars a year',
+    metric: 'gdp',
+    value: (world, c, m) => {
+      const lost = gdpGone(world, c, m);
+      return lost === undefined ? undefined : Math.max(0, lost);
+    },
+    // As for the share: 1% of the largest economy among the others.
+    leastTop: (world, skip) =>
+      LEAST_FALL *
+      Math.max(
+        0,
+        ...world.countries.map((iso3, c) => (iso3 === skip ? 0 : (at(world, 'gdp', c, 0) ?? 0))),
+      ),
+    isListed: isHitAbroad,
+    format: value => `${formatMoney(value)} lower`,
+    inList: value => formatMoney(value),
+  },
 };
 
 export interface Steps {
@@ -199,10 +283,11 @@ export function stepsFor(world: WorldRun, fact: WorldFact, skip: string | null =
   // Countries that never moved stay in the first colour and don't pull the limits down.
   const moved = peaks.filter(({ peak }) => peak > lowest).sort((a, b) => a.peak - b.peak);
   const highest = moved[moved.length - 1]?.peak ?? lowest;
-  if (fact.leastTop !== undefined && highest < fact.leastTop) {
+  const leastTop = fact.leastTop?.(world, skip);
+  if (leastTop !== undefined && highest < leastTop) {
     const from = Math.min(lowest, 0);
-    const step = (fact.leastTop - from) / mapRamp.length;
-    return { breaks: [1, 2, 3, 4].map(k => from + k * step), lowest: from, highest: fact.leastTop };
+    const step = (leastTop - from) / mapRamp.length;
+    return { breaks: [1, 2, 3, 4].map(k => from + k * step), lowest: from, highest: leastTop };
   }
   if (fact.roundSteps) {
     const large = peaks.filter(({ workers }) => workers >= LIST_FROM_WORKERS);
@@ -250,25 +335,14 @@ export function unrestAt(world: WorldRun, m: number): ReadonlySet<string> {
 /** Countries with fewer working people than this are left out of the list, where a few lost jobs make a large share. */
 export const LIST_FROM_WORKERS = 1_000_000;
 
-/** The countries with the most of the fact at one entry, most first. Small countries are left out. */
-/**
- * The list beside the map: the order of the month the list waits for (January while playing), the numbers of the month
- * on the date, so two pupils never read two numbers for one month (tester, task 313).
- */
-export function listAt(
-  world: WorldRun,
-  fact: WorldFact,
-  order: number,
-  shown: number,
-  count = 5,
-  skip: string | null = null,
-) {
-  return mostAt(world, fact, order, count, skip).map(({ iso3, value }) => ({
-    iso3,
-    value: fact.value(world, world.countries.indexOf(iso3), shown) ?? value,
-  }));
-}
+/** The fact in the form asked for. One that has only one form stays as it is. */
+export const inForm = (fact: WorldFact, form: Form): WorldFact =>
+  form === 'number' ? (fact.number ?? fact) : fact;
 
+/**
+ * The countries with the most of the fact at one entry, most first. Small countries are left out. The list beside the map ranks
+ * by the month whose numbers it shows, or a lower number could stand above a higher one.
+ */
 export function mostAt(
   world: WorldRun,
   fact: WorldFact,
@@ -284,7 +358,7 @@ export function mostAt(
       }
       const value = fact.value(world, c, m);
       const large = (at(world, 'employed', c, 0) ?? 0) >= LIST_FROM_WORKERS;
-      return large && value !== undefined && value > 0 && value >= (fact.listFrom ?? 0)
+      return large && value !== undefined && value > 0 && (fact.isListed?.(world, c, m) ?? true)
         ? [{ iso3, value }]
         : [];
     })

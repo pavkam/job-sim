@@ -10,7 +10,6 @@ import {
   fifthCoins,
   hardestFirst,
   inequalityWords,
-  lastJanuary,
   mostOfStart,
   reasonFor,
   sectorsAt,
@@ -44,8 +43,12 @@ test('shares come out as whole coins that add up to exactly the total', () => {
   expect(shareOut([5, -3, 5], 7)).toEqual([4, 0, 3]);
 });
 
-test('the business order is renewed at each January', () => {
-  expect([0, 1, 11, 12, 13, 25].map(lastJanuary)).toEqual([0, 0, 0, 12, 12, 24]);
+test('the order of the businesses fits the numbers of every month, not of last January', () => {
+  for (let entry = 1; entry <= run.months; entry += 1) {
+    const now = new Map(sectorsAt(run, entry).map(({ id, jobs }) => [id, jobs]));
+    const values = hardestFirst(run, entry).map(id => now.get(id)!);
+    expect(values).toEqual([...values].sort((a, b) => a - b));
+  }
 });
 
 test('houses and windows go dark in a fixed order that holds every number once', () => {

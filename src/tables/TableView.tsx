@@ -78,9 +78,9 @@ export function TableView(props: Props) {
       </thead>
       {sorted.map(row => (
         <tbody key={row.id}>
-          <Line {...props} row={row} most={most} head />
+          <Line {...props} row={row} most={most} ranked={sorting?.column} head />
           {row.members.map(member => (
-            <Line key={member.id} {...props} row={member} most={most} />
+            <Line key={member.id} {...props} row={member} most={most} ranked={sorting?.column} />
           ))}
         </tbody>
       ))}
@@ -91,10 +91,12 @@ export function TableView(props: Props) {
 interface LineProps extends Props {
   readonly row: Row;
   readonly most: readonly number[];
+  /** The column that gives the order. Its numbers stand out. */
+  readonly ranked: number | undefined;
   readonly head?: boolean;
 }
 
-function Line({ row, columns, most, placed, linkOf, head = false }: LineProps) {
+function Line({ row, columns, most, ranked, placed, linkOf, head = false }: LineProps) {
   const open = useSheet();
   const known = row.cells.filter(cell => !!cell);
   const { iso3 } = row;
@@ -138,7 +140,12 @@ function Line({ row, columns, most, placed, linkOf, head = false }: LineProps) {
       {row.cells.map((cell, index) => {
         const { name, unit, bar, say } = columns[index]!;
         return (
-          <td key={name} data-left={bar} data-none={cell === undefined}>
+          <td
+            key={name}
+            data-left={bar}
+            data-none={cell === undefined}
+            data-ranked={index === ranked}
+          >
             {bar && cell && cell.value > 0 && !row.bare && (
               <span
                 className={styles.bar}

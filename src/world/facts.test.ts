@@ -4,7 +4,7 @@ import { mixColour } from '../map/scene';
 import { behindList } from './listSheet';
 import {
   ABROAD_FACT,
-  listAt,
+  inForm,
   unrestAt,
   mostAt,
   paintsAt,
@@ -12,6 +12,7 @@ import {
   stepsFor,
   WORLD_FACTS,
   roundBreaks,
+  type Form,
 } from './facts';
 
 /** Two countries over two months: A loses 100 jobs, B none. */
@@ -38,9 +39,11 @@ function tiny(): WorldRun {
   };
 }
 
-const jobsLost = WORLD_FACTS.find(({ id }) => id === 'jobsLost')!;
+const shareLost = WORLD_FACTS.find(({ id }) => id === 'shareLost')!;
+const jobsLost = inForm(shareLost, 'number');
 
 test("the map opens on jobs lost since the start, counted from each country's own start", () => {
+  expect(WORLD_FACTS[0]).toBe(shareLost);
   expect(jobsLost.id).toBe('jobsLost');
   const world = tiny();
   expect(jobsLost.value(world, 0, 2)).toBe(100);
@@ -89,20 +92,14 @@ test('the shocked country stands outside the scale and the list of those hit els
 test('countries that hardly moved stay off the list', () => {
   const world = tiny();
   expect(mostAt(world, ABROAD_FACT, 1).map(({ iso3 }) => iso3)).toEqual(['AAA']);
-  expect(mostAt(world, { ...ABROAD_FACT, listFrom: 0.03 }, 1)).toEqual([]);
-});
-
-test('the list beside the map keeps the order of January but says the numbers of the month on the date', () => {
-  const world = tiny();
-  // Ordered by month 1, when A had lost 50; shown in month 2, when A has lost 100.
-  expect(mostAt(world, jobsLost, 1)).toEqual([{ iso3: 'AAA', value: 50 }]);
-  expect(listAt(world, jobsLost, 1, 2)).toEqual([{ iso3: 'AAA', value: 100 }]);
+  expect(mostAt(world, { ...ABROAD_FACT, isListed: () => false }, 1)).toEqual([]);
 });
 
 test('the (i) of the list tells the numbers of the list, and what each was made from', () => {
   const told = behindList({
     world: tiny(),
-    fact: ABROAD_FACT,
+    topic: ABROAD_FACT,
+    form: 'share',
     countries: ['AAA'],
     entry: 2,
     when: 'March 2027',
@@ -110,7 +107,7 @@ test('the (i) of the list tells the numbers of the list, and what each was made 
   });
   expect(told.what).toContain('in March 2027');
   expect(told.steps).toEqual([
-    { text: 'Land AAA: 5.0% lower', formula: 'GDP: $10 at the start, $9.5 now' },
+    { text: 'Land AAA: 5.0% lower, $0.5 lower', formula: 'GDP: $10 at the start, $9.5 now' },
   ]);
 });
 
@@ -141,8 +138,6 @@ function many(countries: readonly { iso3: string; workers: number; lost: number 
   };
 }
 
-const shareLost = WORLD_FACTS.find(({ id }) => id === 'shareLost')!;
-
 test('the share of jobs lost gets equal round steps from zero, set by the large countries', () => {
   // UX's check on the six stories: 14.2% at most gives 3/6/9/12; 16.5% gives 4/8/12/16; 2.1% gives 0.5/1/1.5/2.
   expect(roundBreaks(0.142)).toEqual([0.03, 0.06, 0.09, 0.12]);
@@ -166,4 +161,51 @@ test('places whose rank hangs on which publisher we believe stay off the lists, 
   ]);
   expect(mostAt(world, shareLost, 2).map(({ iso3 }) => iso3)).toEqual(['DEU']);
   expect(paintsAt(world, shareLost, stepsFor(world, shareLost), 2).has('TKM')).toBe(true);
+});
+
+test('a large country leads the number of jobs lost, a small one the share, and a switch goes from one to the other', () => {
+  const world = many([
+    { iso3: 'TWN', workers: 1.2e7, lost: 0.2 },
+    { iso3: 'USA', workers: 1.6e8, lost: 0.15 },
+  ]);
+  const names = (form: Form) => mostAt(world, inForm(shareLost, form), 2).map(({ iso3 }) => iso3);
+  expect(names('share')).toEqual(['TWN', 'USA']);
+  expect(names('number')).toEqual(['USA', 'TWN']);
+  expect(shareLost.listName).toBe('Largest share of jobs lost');
+  expect(jobsLost.listName).toBe('Most jobs lost');
+});
+
+test('the order fits the numbers of the same month, also when one country overtakes another during the year', () => {
+  const world = many([
+    { iso3: 'SGP', workers: 1e7, lost: 0.092 },
+    { iso3: 'TWN', workers: 1e7, lost: 0.093 },
+  ]);
+  // Singapore was ahead a month before.
+  world.series.employed[1] = 1e7 * (1 - 0.09);
+  expect(mostAt(world, shareLost, 1).map(({ iso3 }) => iso3)).toEqual(['SGP', 'TWN']);
+  expect(mostAt(world, shareLost, 2).map(({ iso3 }) => iso3)).toEqual(['TWN', 'SGP']);
+});
+
+test('people out of work follow from the rate, which is of everyone who works or looks for work', () => {
+  const world = many([{ iso3: 'DEU', workers: 9e6, lost: 0 }]);
+  world.series.unemploymentRate.fill(0.1);
+  const people = inForm(
+    WORLD_FACTS.find(({ id }) => id === 'unemployment')!,
+    'number',
+  );
+  expect(people.value(world, 0, 0)! / 1e6).toBeCloseTo(1, 5);
+});
+
+test('GDP lost in dollars says its sign, and abroad the same countries are listed in both forms', () => {
+  const world = tiny();
+  const dollars = inForm(
+    WORLD_FACTS.find(({ id }) => id === 'gdp')!,
+    'number',
+  );
+  expect(dollars.format(dollars.value(world, 0, 2)!)).toBe('−$0.5');
+  expect(dollars.format(-2e9)).toBe('+$2 billion');
+  const abroad = inForm(ABROAD_FACT, 'number');
+  expect(mostAt(world, abroad, 2).map(({ iso3 }) => iso3)).toEqual(['AAA']);
+  // As for the share, a small effect looks small: 1% of the largest economy among the others.
+  expect(stepsFor(world, abroad, 'AAA').highest).toBeCloseTo(0.05, 6);
 });
