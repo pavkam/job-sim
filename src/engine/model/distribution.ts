@@ -52,7 +52,10 @@ export class Distribution {
     this.fifths0 = this.shares();
     const tenth = (k: number): number =>
       factOf(country, 'income_share_by_band', `d${k}`)?.value ?? 0.1;
-    this.published = [0, 1, 2, 3, 4].map(k => tenth(2 * k + 1) + tenth(2 * k + 2));
+    // Published shares are rounded and seldom add up to exactly 1: they are read as parts of their sum, from the start on.
+    const fifths = [0, 1, 2, 3, 4].map(k => tenth(2 * k + 1) + tenth(2 * k + 2));
+    const all = fifths.reduce((a, b) => a + b, 0);
+    this.published = fifths.map(share => (all > 0 ? share / all : 0.2));
     this.fifths = this.published.map(share => new Float64Array(months + 1).fill(share));
   }
 

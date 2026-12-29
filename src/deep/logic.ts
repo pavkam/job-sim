@@ -2,6 +2,7 @@
 import { formatMoney } from '../app/format';
 import { causesAt, POLICIES } from '../contract';
 import { sectorShortName } from '../design/sectorNames';
+import { mostOf } from '../design/values/most';
 import type { MetricId, Run, Series } from '../contract';
 
 /** How much one coin is worth: 1, 2 or 5 times a power of ten, so that the larger side has at most 140 coins. */
@@ -169,6 +170,9 @@ export const sectorName = (id: string) => sectorShortName[id] ?? id;
 /** Keys for rows of identical coins, so that a coin keeps its element while the row grows and shrinks. */
 export const COIN_KEYS: readonly string[] = Array.from({ length: 1000 }, (_, k) => `coin${k}`);
 
+/** What the list of businesses shows: one at a time, or its bars would need a legend. */
+export type Shown = 'jobs' | 'sales';
+
 /** The entry of the last January at or before `entry`: the business order is renewed once a year. */
 export function lastJanuary(entry: number): number {
   return Math.max(0, entry - (entry % 12));
@@ -190,13 +194,13 @@ export function sectorsAt(run: Run, entry: number): SectorAt[] {
 }
 
 /**
- * Most jobs lost first, because sales fall by almost the same in every kind of business (DESIGN.md, Business). Ties keep
- * the order of the taxonomy, so that nothing swaps places for nothing.
+ * The largest fall first, in jobs or in sales (DESIGN.md, Business). Ties keep the order of the taxonomy, so that nothing swaps
+ * places for nothing.
  */
-export function hardestFirst(run: Run, entry: number): string[] {
+export function hardestFirst(run: Run, entry: number, by: Shown = 'jobs'): string[] {
   return sectorsAt(run, entry)
     .map((sector, index) => ({ ...sector, index }))
-    .sort((a, b) => a.jobs - b.jobs || a.index - b.index)
+    .sort((a, b) => a[by] - b[by] || a.index - b.index)
     .map(({ id }) => id);
 }
 
@@ -213,50 +217,15 @@ export function hardestNamed(run: Run, entry: number): string | undefined {
   return first !== undefined && top > 0 && top >= average * 1.1 ? first : undefined;
 }
 
-/** The smallest and largest change in sales over all kinds of business, as shares: -0.005 is half a percent lower. */
-export function salesSpread(
-  run: Run,
-  entry: number,
-): { readonly low: number; readonly high: number } {
-  const changes = sectorsAt(run, entry).map(({ sales }) => sales - 1);
-  return { low: Math.min(0, ...changes), high: Math.max(0, ...changes) };
-}
-
-/** Sales bars are left out while sales differ by less than 1 point over all kinds of business. */
-export const SALES_EVEN_BELOW = 0.01;
-
-/**
- * The largest fall and rise against the start that a bar of the business view reaches in the whole run, so that the scale
- * is fixed while it plays. Changes of a percent or two must still be seen, so the bars show the change, not the level.
- */
-export function businessScale(run: Run): {
-  readonly fall: number;
-  readonly rise: number;
-  /** What the whole width of the bars stands for, as a share: 0.05 is 5%. */
-  readonly full: number;
-} {
-  let fall = 0;
-  let rise = 0;
-  // The longest bar of the whole run, sales or jobs, fills the column.
-  for (const { sales, people } of peopled(run)) {
-    for (const values of [sales, people]) {
-      const start = startOf(values);
-      values.forEach(value => {
-        fall = Math.max(fall, 1 - value / start);
-        rise = Math.max(rise, value / start - 1);
-      });
-    }
-  }
-  // A common scale, stated in the legend (tester, task 313): the whole width is a round share, at least 1%, so that a
-  // change of a tenth of a percent stays a sliver instead of filling the bar.
-  const span = Math.max(fall + rise, 1e-6);
-  const full = BUSINESS_STEPS.find(step => step >= span - 1e-9) ?? 1;
-  const grow = full / span;
-  return { fall: Math.max(fall * grow, rise > 0 ? 0 : full), rise: rise * grow, full };
-}
-
-/** The round shares that the whole width of the business bars can stand for. */
-const BUSINESS_STEPS = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1] as const;
+/** The most a kind of business reaches in the whole run, as times its start, so that the starts of all bars line up. */
+export const mostOfStart = (run: Run, of: Shown): number =>
+  Math.max(
+    1,
+    ...peopled(run).map(({ sales, people }) => {
+      const values = of === 'jobs' ? people : sales;
+      return mostOf([values], startOf(values));
+    }),
+  );
 
 /** Of 100 coins, each 1% of all that is earned, those that go to each fifth, poorest first. */
 export function fifthCoins(run: Run, entry: number): number[] {

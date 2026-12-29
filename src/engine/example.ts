@@ -16,7 +16,13 @@ import labourSpendingCsv from '../../data/effects/labour_spending.csv?raw';
 import spendingCsv from '../../data/effects/spending.csv?raw';
 import { parseCsv } from './csv';
 import { withExampleFacts } from './exampleFacts';
-import { toEffect, type PackedCountry, type PackedEffect, type PackedFact } from './files';
+import {
+  ALL_COUNTRIES,
+  toEffect,
+  type PackedCountry,
+  type PackedEffect,
+  type PackedFact,
+} from './files';
 import type { Port, PortEvents } from './client';
 import { createHost, type Host } from './host';
 import type { Response } from './messages';
@@ -116,6 +122,8 @@ export function exampleHost(): Host {
       'effects.json': () => EXAMPLE_EFFECTS,
       'library.json': () => ({ sources: {}, methods: {} }),
       [`country/${iso3}.json`]: () => pack(iso3).facts,
+      [ALL_COUNTRIES]: () =>
+        Object.fromEntries(Object.keys(NAMES).map(one => [one, pack(one).facts])),
       [`records/${iso3}.json`]: () => ({}),
     };
     const file = files[path];

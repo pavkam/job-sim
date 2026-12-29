@@ -23,13 +23,18 @@ const country = exampleCountry('USA', {
   'pay_by_occupation:clerks_other': 0.5,
 });
 
-function losing(yearly: number, lossesWithin?: Scenario['lossesWithin']): Run {
+function losing(
+  yearly: number,
+  lossesWithin?: Scenario['lossesWithin'],
+  lossesByOccupation?: Scenario['lossesByOccupation'],
+): Run {
   const quiet = emptyScenario('USA', 2027, 2031);
   const lost = quiet.groups.office.lost.map(() => yearly);
   return exampleRun(country, {
     ...quiet,
     groups: { ...quiet.groups, office: { ...quiet.groups.office, lost } },
     ...(lossesWithin && { lossesWithin }),
+    ...(lossesByOccupation && { lossesByOccupation }),
   });
 }
 
@@ -136,4 +141,48 @@ it('gives occupations a pay that averages to the pay of their group', () => {
     expect(paid / people).toBeCloseTo(run.groups.office.pay[m]!, 4);
   }
   expect(occupationPay(TAXONOMY, country, run, 'nobody')).toBeUndefined();
+});
+
+describe('the losses of a group, shared by weights for its occupations', () => {
+  const evenly = losing(0.08, 'evenly');
+  const weighed = losing(0.08, 'evenly', { clerks_gen: 1, clerks_num: 0.5 });
+
+  it('are the same for the group and everything else, only the occupations differ', () => {
+    expect(weighed.people).toEqual(evenly.people);
+    expect(weighed.metrics).toEqual(evenly.metrics);
+    expect(peopleOf(weighed, 'clerks_gen')).not.toEqual(peopleOf(evenly, 'clerks_gen'));
+  });
+
+  it('are larger where the weight is larger, and an occupation not named keeps the most', () => {
+    const kept = ['clerks_gen', 'clerks_num', 'clerks_cust'].map(id => keptOf(weighed, id));
+    expect(kept).toEqual([...kept].sort((a, b) => a - b));
+    expect(kept[0]!).toBeLessThan(kept[1]! - 0.05);
+    expect(keptOf(weighed, 'clerks_cust')).toBeCloseTo(keptOf(weighed, 'clerks_other'), 2);
+  });
+
+  it('follow lossesWithin in a group of which no occupation is named', () => {
+    const exposure = losing(0.08, 'exposure');
+    const elsewhere = losing(0.08, 'exposure', { farm_market: 1 });
+    expect(peopleOf(elsewhere, 'clerks_gen')).toEqual(peopleOf(exposure, 'clerks_gen'));
+    expect(losing(0.08, 'exposure', { clerks_gen: 0 }).occupations).toEqual(exposure.occupations);
+  });
+
+  it('leave whole people who add up, and details no larger than their occupation', () => {
+    const run = losing(0.5, 'evenly', { clerks_gen: 3, clerks_cust: 1 });
+    const tops = TAXONOMY.occupations.filter(({ parent }) => parent === undefined);
+    for (let m = 0; m <= run.months; m++) {
+      GROUP_IDS.forEach((group, g) => {
+        const counts = tops
+          .filter(one => one.group === group)
+          .map(({ id }) => peopleOf(run, id)[m]!);
+        expect(counts.every(count => Number.isInteger(count) && count >= 0)).toBe(true);
+        expect(counts.reduce((a, b) => a + b, 0)).toBe(run.people[g]![m]);
+      });
+      for (const { id, parent } of TAXONOMY.occupations) {
+        if (parent !== undefined) {
+          expect(peopleOf(run, id)[m]!).toBeLessThanOrEqual(peopleOf(run, parent)[m]!);
+        }
+      }
+    }
+  });
 });

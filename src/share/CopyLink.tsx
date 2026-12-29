@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useMatch } from 'react-router';
+import { MenuIcon } from '../app/MenuIcon';
 import { fromSearch } from './address';
 import { useArrival } from './arrival';
 import { linkTo } from './link';
@@ -64,6 +65,7 @@ function Button({ className = '' }: { readonly className?: string | undefined })
       }}
     >
       <button type="button" className={className} onClick={() => void copy()}>
+        <MenuIcon name="link" />
         <span className={styles.words}>
           <span data-on={!copied}>Copy link</span>
           <span data-on={copied} aria-hidden="true">

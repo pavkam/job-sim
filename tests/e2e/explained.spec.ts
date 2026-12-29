@@ -150,7 +150,7 @@ async function check(page: Page, where: string, least: number, part?: Locator): 
 }
 
 /** Numbers that explain themselves: what one figure stands for, and the month on the screen. */
-const NEEDS_NONE = [/^1 (?:figure|mark) = /, /^[A-Z][a-z]+ \d{4}$/, /Full width: \d+%/];
+const NEEDS_NONE = [/^1 (?:figure|mark) = /, /^[A-Z][a-z]+ \d{4}$/];
 
 /** Numbers and charts with no sign in the box they stand in. A box as large as half the screen is no box any more. */
 async function expectNoneWithout(

@@ -6,11 +6,11 @@ This page writes the rules of the model down as equations and says, for each, wh
 - **Evidence**: its form or size comes from a study, named by its effect ID in `data/effects`.
 - **Judgement**: our own choice, where no study can or did give it. It has a low and a high like any effect.
 
-Every rule here has a proof in [`src/engine/proofs/`](../../src/engine/proofs/) with the same label (C1, L3, …). The proofs run on real countries from `public/data` and on scenarios drawn by a seeded generator (`drawCase` in [cases.ts](../../src/engine/proofs/cases.ts)), so a failing proof names the seed and the scenario, and anyone can run it again. They are part of `npm test` and take about 15 seconds.
+Every rule here has a proof in [`src/engine/proofs/`](../../src/engine/proofs/) with the same label (C1, L3, …). The proofs run on real countries from `public/data` and on scenarios drawn by a seeded generator (`drawCase` in [cases.ts](../../src/engine/proofs/cases.ts)), so a failing proof names the seed and the scenario, and anyone can run it again. They are part of `npm test` and take about 35 seconds on one core.
 
 A rule that the code breaks is a finding: its smallest case, the theory and the place in the code go on the task board, and the architect mends the code. Until then its proof is marked as an open fault (`it.fails`), so that everything else stays green and the fault stays visible. When the code is mended, the marked proof fails and the mark comes off. No expectation is bent to fit the code.
 
-This page covers what is proved so far: counting and limits. The blocks (labour, money, society, debts, the world) follow, one landing each.
+This page covers what is proved so far: counting, limits and the money block. The blocks (labour, money, society, debts, the world) follow, one landing each.
 
 ## Symbols
 
@@ -139,6 +139,30 @@ $$
 
 A kink at the start would leave $R$ at a distance from 2. Curvature (the wage curve is a power, taxes on pay follow pay to the power `tax_elasticity`) makes $R(arepsilon) - 2$ shrink in proportion to $arepsilon$, so the proof asks that halving $arepsilon$ nearly halves the distance. In Japan the curvature is the largest of the six countries tried: $R(0.001) = 1.95$ for GDP after three years.
 
+## Money
+
+Direction and bounds of the money block: what companies make, GDP and the loop of spending and jobs. Proofs in [money.test.ts](../../src/engine/proofs/money.test.ts).
+
+**M1. What companies make is at most what they can make.** With $\bar O$ the capacity and $O^{\text{state}}$ what the state's own new jobs make (only with the answer "the state hires"), which no company makes:
+
+$
+Y_m - O^{\text{state}}_m \le \bar O_m.
+$
+
+Identity: output is the smaller of what is asked and what can be made ([Companies](companies.md)). So under that answer GDP can stand above "what companies can produce", by the state's output; the (i) of that chart should say so.
+
+**M2. Investment never falls to nothing, sales never below zero**: $I_m > 0$, $S_{s,m} \ge 0$. Identity of the compounding rule $\Delta I = I^0(e^{p} - 1)$.
+
+**M3. More jobs lost never raise GDP while output kept is at most 1.** For a loss $\lambda s$ with $\lambda \in \{\tfrac12, 1, \tfrac32\}$, no new jobs and no answer:
+
+$
+k \le 1 \implies Y_m(\lambda) \le Y^0, \qquad \bar O_m(\lambda) \le \bar O^0, \qquad \lambda_1 < \lambda_2 \implies Y_m(\lambda_2) \le Y_m(\lambda_1).
+$
+
+Not an identity: a lost job takes what it made (for $k < 1$) and the pay its people spent; the pay saved becomes profit, of which owners spend $\omega\,\mu_{10}$ = 0.25 a dollar (`profit_payout` × `mpc_by_band`). If the jobless cut their spending by less than that share of their pay, spending could rise. With the effects as they are (`consumption_drop_no_income` and the rest), it holds in every case tried. If an effect changes and it fails, that is the reason to look at first.
+
+**M4. The loop settles.** Each round of the loop passes on a share below 1 of the round before, because people spend only part of a lost dollar, part of it is imported and part taxed. So after a shock that ends, every flow converges: in the last of 15 years a series moves by at most 2% of its largest change, or by less than it did five years before. Stocks are not asked to settle: debt keeps the sum of what flowed, and the balance includes interest on it, so the primary balance $B_m + (X^{	ext{interest}}_m - X^{	ext{interest},0})$ is checked instead. Where people find work slowly, pay and spending still creep a decade on: in South Africa, with twice the output kept, GDP moves by 0.0004% of the start a year after 14 years, down from 0.0015% after 9.
+
 ## Open findings
 
 | | Rule | Smallest case | Where | Status |
@@ -147,6 +171,7 @@ A kink at the start would leave $R$ at a distance from 2. Curvature (the wage cu
 | F2 | C7 | the United States, 3% of every group a year for three years, cheaper hiring: pay + profits exceed GDP by exactly the policy's cost, 0.06% of GDP | the subsidy is counted in profits, as it should be; the pages say GDP = pay + profits | the code agrees with the national accounts; [Companies](companies.md) should say "less subsidies" |
 | F3 | C15 | Lithuania, seed 1 of the proofs: jobs lost as a result are −3 in month 2 | the series is net of jobs that customers bring back | the app should say "gained" below zero, or the series be split |
 | F4 | C16 | at the start, taxes by kind exceed the state's income by 68% in Costa Rica, 45% in Guinea, 41% in Bolivia, 19% in Tunisia, 15% in Morocco, 14% in Barbados and Guatemala, 5% in Togo, 3% in Jamaica | the sources of taxes by kind and of the state's income don't cover the same parts of the state; [start.ts](../../src/engine/model/start.ts) takes both as they are | open |
+| F5 | M1 | any run with the answer "the state hires" (Pakistan, seed 10 of the proofs: GDP 0.16% above capacity in month 84) | capacity counts companies only, GDP also what the state's new jobs make | the code is right; the (i) of capacity should say so |
 
 ## The scenario builder
 
@@ -167,9 +192,10 @@ s_{g,t} = d sum_{o in g} w_o,ig(U^{	ext{all}}_{o,t} - U^{	ext{all}}_{o,t-1}ig)
 $$
 
 - $C_t$: what AI can do, today 1. $g$: growth a year, $J$: the jump. The player's dials.
-- $R_{o,t}$: the share of the tasks of $o$ that AI can do. Each step of ability takes the same share $e_o$ of the tasks still left, so $R = e_o$ today, it rises with ability and exposure and never reaches 1. Judgement.
+- $R_{o,t}$: the share of the tasks of $o$ that AI can do. $h_o$: the share of its tasks that need hands, which software can't reach (our judgement, in `src/scenario/judgements.ts`). Each step of ability takes the same share of the tasks still within reach, so $R = e_o$ today for every $h_o$, it rises with ability and exposure and stays below $1 - h_o$. With $h_o = 0$ it is $1 - (1 - e_o)^{C_t}$. It needs $e_o \le 1 - h_o$, or the power of a negative number is not defined. Judgement. Proposed by the builder on 2026-12-29 and accepted: better software alone would otherwise reach half of a driver's tasks.
 - $U_{o,t}$: the share in use, beyond what the start year already has. $h$: years until half of what AI can do is in use, the player's dial. Each year closes the share $k$ of the gap, so with $R$ fixed half is reached after $h$ years. Real adoption is S-shaped (slow, fast, slow); this form is fastest in the first year. Judgement, to be replaced by a diffusion form with the same dial if the research finds one.
-- Software and robots never do the same task twice: their shares combine as a union, never above 1.
+- Software and robots never do the same task twice: robots reach only the tasks that need hands, at most $h_o$, so the two shares add up to at most 1.
+- The ILO score $e_o$ is read as the share of tasks that AI can do today. No published step from score to share was found; the ILO says itself that exposure is not automation. A factor on $e_o$ would be the same as a lower ability today, which the growth dial already covers. Judgement (its record is named ai score as share in `src/scenario/judgements.ts`: 1, from 0.3 to 1).
 - $d$: the part of the time saved that costs jobs, the player's dial. $s_{g,t}$ is the scenario's `lost` share.
 - The losses are work that machines now do, so the scenario keeps output: `outputKept` is at least 1. Below 1 would count the loss twice.
 - Inside a group the engine splits the losses by its own rule (`lossesWithin` set to exposure), not by $U_{o,t}$.

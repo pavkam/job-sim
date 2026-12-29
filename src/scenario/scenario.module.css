@@ -271,6 +271,16 @@
 .groups {
   --bar: 7rem;
   --bar-high: 8px;
+
+  /* A name and its bar stay together, however wide the window is. */
+  max-width: 62rem;
+}
+
+/* Four beside each other leave more height to the picture. */
+:where(:root[data-wide='true']) .groups {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 108rem;
+  column-gap: var(--space-3);
 }
 
 .dials {

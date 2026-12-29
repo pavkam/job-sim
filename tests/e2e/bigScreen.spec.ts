@@ -3,17 +3,19 @@ import { watchProblems } from './helpers';
 
 test.use({ viewport: { width: 1920, height: 1080 } });
 
-/** The page is enlarged as a whole here, while the pointer keeps the pixels of the window. */
-test('on a big screen the page is larger, fills the window and stays under the pointer', async ({
+/** With large text the page is enlarged as a whole, while the pointer keeps the pixels of the window. */
+test('on a big screen with large text the page is larger, fills the window and stays under the pointer', async ({
   page,
 }) => {
   const problems = watchProblems(page);
   await page.goto('/#/country/DEU/shape');
   const last = page.getByRole('slider', { name: /Jobs lost, Farming and fishing: last year/ });
   await expect(last).toBeVisible();
+  await page.getByRole('switch', { name: 'Large text' }).click();
   const first = page.getByRole('slider', { name: /Jobs lost, Farming and fishing: first year/ });
   const middleOf = async (handle: typeof last) => {
-    const box = await handle.boundingBox();
+    // Its dot: the box also holds the name of the year, which stands beside it.
+    const box = await handle.locator('circle').first().boundingBox();
     return { x: box!.x + box!.width / 2, y: box!.y + box!.height / 2 };
   };
 

@@ -14,6 +14,7 @@ import {
   WORLD,
   yearCount,
   type Country,
+  type GroupId,
   type GroupShock,
   type Run,
   type Scenario,
@@ -98,6 +99,13 @@ export function drawCase(seed: number, among: readonly string[]): Case {
       seed: Math.floor(next() * 2 ** 31),
     },
   };
+}
+
+/** A shock for every group, from a rule for one. */
+export function byGroup(shock: (id: GroupId) => GroupShock): Scenario['groups'] {
+  return Object.fromEntries(
+    GROUP_IDS.map((id): [GroupId, GroupShock] => [id, shock(id)]),
+  ) as Scenario['groups'];
 }
 
 /** What a failing proof prints: the seed and the whole scenario. */

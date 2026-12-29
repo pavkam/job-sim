@@ -193,7 +193,9 @@ test('by keyboard alone, and one always sees where one is', async ({ page, brows
   await expect(page.getByRole('link', { name: 'Set every curve yourself' })).toBeVisible();
   await goTo(/^Set every curve yourself/);
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('button', { name: 'Watch what happens' })).toBeVisible();
+  // The button to Watch stands on both screens. The title takes the focus once the new one stands.
+  await expect(page.getByRole('button', { name: 'Sudden' }).first()).toBeVisible();
+  await expect(page.locator('main h1')).toBeFocused();
   await goTo(/^Sudden/);
   await page.keyboard.press('Enter');
   await goTo(/^Watch what happens/);

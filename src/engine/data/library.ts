@@ -7,6 +7,7 @@ import {
   type FactKey,
 } from '../../contract';
 import type {
+  AllCountriesFile,
   CountryFile,
   LibraryFile,
   PackedCountry,
@@ -14,6 +15,7 @@ import type {
   PackedEpisode,
   PackedRecord,
 } from '../files';
+import { ALL_COUNTRIES } from '../files';
 
 /** Gets a file below public/data. */
 export type Load = (path: string) => Promise<unknown>;
@@ -22,6 +24,8 @@ export interface Library {
   /** Every country that can run, WORLD first. */
   list(): Promise<readonly PackedCountry[]>;
   country(iso3: string): Promise<Country>;
+  /** Every country that can run, without WORLD, in the order of the list. One file, because one of 180 that fails ends a world run. */
+  all(): Promise<readonly Country[]>;
   effects(): Promise<readonly PackedEffect[]>;
   episodes(): Promise<readonly PackedEpisode[]>;
   records(iso3: string): Promise<Readonly<Record<FactKey, PackedRecord>>>;
@@ -63,6 +67,12 @@ export function openLibrary(load: Load): Library {
       countries.set(iso3, found);
       found.catch(() => countries.delete(iso3));
       return found;
+    },
+    all: async () => {
+      const [places, files] = await Promise.all([list(), get<AllCountriesFile>(ALL_COUNTRIES)]);
+      return places
+        .filter(({ iso3 }) => iso3 !== WORLD)
+        .map(one => toCountry(one, withShared(files[one.iso3]!, files[WORLD]!)));
     },
     effects: () => get('effects.json'),
     episodes: () => get('episodes.json'),

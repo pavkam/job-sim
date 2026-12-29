@@ -61,9 +61,15 @@ export function StateView({ run, clock, entry }: Props) {
   return (
     <>
       <p className={styles.legend}>
-        <span className={styles.coin} aria-hidden="true" /> {formatMoney(coin)} a year{' '}
-        <span className={styles.coinRing} aria-hidden="true" /> borrowed{' '}
-        <span className={styles.coinLost} aria-hidden="true" /> tax that no longer comes in
+        <span>
+          <span className={styles.coin} aria-hidden="true" /> {formatMoney(coin)} a year
+        </span>{' '}
+        <span>
+          <span className={styles.coinRing} aria-hidden="true" /> borrowed
+        </span>{' '}
+        <span>
+          <span className={styles.coinLost} aria-hidden="true" /> tax that no longer comes in
+        </span>
       </p>
       <div className={styles.columns}>
         <section aria-label="Comes in">

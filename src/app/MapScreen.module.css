@@ -18,7 +18,35 @@
   position: absolute;
   bottom: var(--space-4);
   left: var(--space-3);
-  width: 21.25rem;
+  display: flex;
+  gap: var(--space-1);
+  width: 24.75rem;
+}
+
+/* As high as the field beside it. */
+.whole {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--plate);
+  color: var(--ink);
+  place-items: center;
+}
+
+.whole:hover {
+  background: var(--plate-near);
+}
+
+.whole svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
 }
 
 .find :focus-visible {

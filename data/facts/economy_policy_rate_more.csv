@@ -1,0 +1,18 @@
+iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note
+ALB,policy_rate,,0.025,share,2025,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2025-M10",measured,,
+ARM,policy_rate,,0.0675,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M09",measured,,
+CRI,policy_rate,,0.0275,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M11",measured,,
+DOM,policy_rate,,0.055,share,2025,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2025-M10",measured,,
+EGY,policy_rate,,0.225,share,2025,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2025-M08",measured,,
+GEO,policy_rate,,0.0825,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M08",measured,,
+GHA,policy_rate,,0.14,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M10",measured,,
+GTM,policy_rate,,0.035,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M11",measured,,
+JAM,policy_rate,,0.065,share,2026,cb_boj_jamaica,"Bank of Jamaica, monetary policy press release of November 2026, 19 November 2026",measured,,
+KAZ,policy_rate,,0.1575,share,2026,cb_nbk_kazakhstan,"National Bank of Kazakhstan, list of press releases, 04.12.2026",measured,,
+KEN,policy_rate,,0.095,share,2025,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2025-M09",measured,,
+LKA,policy_rate,,0.09,share,2026,cb_cbsl_srilanka,"Central Bank of Sri Lanka, Monetary Policy Review No. 6 of 2026: Overnight Policy Rate, 2026-11-20",measured,,
+MDA,policy_rate,,0.09,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M10",measured,,
+MNG,policy_rate,,0.1251,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M09",measured,,"The IMF figure for this month lies between two rates, probably an average over a month in which the rate changed"
+MUS,policy_rate,,0.0475,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M10",measured,,
+UKR,policy_rate,,0.165,share,2026,cb_nbu_ukraine,"National Bank of Ukraine, monetary policy decisions: key policy rate, 17 Dec 2026",measured,,
+UZB,policy_rate,,0.14,share,2025,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2025-M08",measured,,

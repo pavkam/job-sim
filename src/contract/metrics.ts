@@ -44,7 +44,7 @@ export const METRICS = [
     better: 'less',
     combine: 'sum',
     name: 'Jobs lost as a result',
-    what: 'Further jobs lost because customers spend less',
+    what: 'Further jobs lost because customers spend less. Below zero, jobs gained because they spend more',
   },
   {
     id: 'jobsCreated',

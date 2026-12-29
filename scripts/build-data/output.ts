@@ -5,6 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { SUMMARY_INDICATORS } from '../../src/contract/country.ts';
 import { INDICATORS } from '../../src/contract/indicators.ts';
 import type {
+  AllCountriesFile,
   CountryFile,
   LibraryFile,
   PackedCheck,
@@ -13,7 +14,7 @@ import type {
   PackedFact,
   PackedRecord,
 } from '../../src/engine/files.ts';
-import { listOf, toEffect } from '../../src/engine/files.ts';
+import { ALL_COUNTRIES, listOf, toEffect } from '../../src/engine/files.ts';
 import { episodeId, factId, wholeId } from './check.ts';
 import { coverageOf } from './coverage.ts';
 import { isOwnCheck } from './entered.ts';
@@ -124,6 +125,8 @@ export function writeApp(data: Data, folder: string, root: string): void {
     save(`country/${iso3}.json`, own satisfies CountryFile);
     save(`records/${iso3}.json`, records.get(iso3));
   }
+  const able = [...packed].filter(([, own]) => 'workforce' in own);
+  save(ALL_COUNTRIES, Object.fromEntries(able) satisfies AllCountriesFile);
   const byId = (rows: readonly Row[], column: string): Record<string, Cells> =>
     Object.fromEntries(rows.map(({ cells }) => [text(cells, column), cells]));
   save('library.json', {

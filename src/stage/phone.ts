@@ -2,7 +2,7 @@
 import { GROUP_IDS, NODE_COUNT } from '../contract';
 import { SEAT_RATIO } from '../design/figure';
 import type { Choreography } from './choreography';
-import { packRows, seatInOneRow } from './layout';
+import { NOTICE_LINE, packRows, seatInOneRow } from './layout';
 import type { Box, Seating, StageLayout } from './layout';
 
 const MARGIN = 16;
@@ -21,8 +21,10 @@ const ROW_GAP = 4;
 const ROW_LEAST = 34;
 /** Above and below the people of a row. */
 const ROW_AIR = 2;
-/** Crime and early deaths as numbers, the caption, then the scale of the figures. */
-export const FOOT = 88;
+/** The notice and the scale of the figures, above the places. */
+const HEAD = NOTICE_LINE + 4;
+/** Crime and early deaths as numbers, then the caption. */
+export const FOOT = 72;
 /** Crime and early deaths stay on a phone whatever the caption says (task 259, B7). */
 const FOOT_WORDS = 24;
 
@@ -39,7 +41,7 @@ export function layOutPhone(
   const across = width - 2 * MARGIN;
 
   const placeHeight = height < 480 ? PLACE_HEIGHT_LOW : PLACE_HEIGHT;
-  const top = AIR + placeHeight + AIR;
+  const top = HEAD + placeHeight + AIR;
   const rowsWidth = width - MARGIN - ROWS_LEFT;
   const free = height - top - FOOT - ROW_GAP * (GROUP_IDS.length - 1);
   const rowLeast = Math.min(ROW_LEAST, free / GROUP_IDS.length);
@@ -80,7 +82,7 @@ export function layOutPhone(
     // Crime and early deaths have no plate, only a number in the last line. People go there.
     const [x, plateY, plateWidth, plateHeight, head] =
       place < 4
-        ? [MARGIN + place * (placeWidth + PLACE_GAP), AIR, placeWidth, placeHeight, PLACE_HEAD]
+        ? [MARGIN + place * (placeWidth + PLACE_GAP), HEAD, placeWidth, placeHeight, PLACE_HEAD]
         : [MARGIN + (place - 4) * (across / 2), height - FOOT, across / 2, FOOT_WORDS, 0];
     plates.push({ x, y: plateY, width: plateWidth, height: plateHeight });
     seating.push({

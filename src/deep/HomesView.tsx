@@ -56,7 +56,8 @@ export function HomesView({ run, clock, entry }: Props) {
           </h3>
           <svg
             className={styles.houses}
-            viewBox="0 0 200 160"
+            preserveAspectRatio="xMinYMin"
+            viewBox="4 0 196 160"
             role="img"
             aria-label={`${unpaid}% of the houses are dark`}
           >
@@ -82,7 +83,8 @@ export function HomesView({ run, clock, entry }: Props) {
           </h3>
           <svg
             className={styles.tower}
-            viewBox="0 0 120 160"
+            preserveAspectRatio="xMinYMin"
+            viewBox="10 0 100 160"
             role="img"
             aria-label={`${empty}% of the windows are dark`}
           >

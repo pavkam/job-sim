@@ -1,0 +1,88 @@
+/* The line at the top of Watch. It keeps its height and place when the words change. */
+.notice {
+  display: flex;
+  height: 20px;
+  font-size: var(--text-m);
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.notice button {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* Easier to hit than the line is high. */
+.notice button::after {
+  position: absolute;
+  inset: -12px -8px -4px;
+  content: '';
+}
+
+.notice button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.notice[data-beyond='true'] button {
+  font-weight: var(--weight-strong);
+}
+
+.notice svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.why {
+  width: max-content;
+  max-width: min(22rem, calc(100vw / var(--scale, 1) - 2rem));
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--plate);
+  box-shadow: var(--shadow-sheet);
+  color: var(--ink);
+  font-size: var(--text-m);
+  font-weight: var(--weight-text);
+  line-height: var(--lead-m);
+  text-align: left;
+  white-space: normal;
+}
+
+.why p {
+  margin: 0 0 var(--space-1);
+  line-height: inherit;
+}
+
+.why a {
+  color: inherit;
+}
+
+/* Below the words that open it. Without anchors it stands in the middle of the screen. */
+@supports (position-area: bottom) {
+  .why {
+    inset: auto;
+    margin: var(--space-1) var(--space-2);
+    position-area: bottom;
+    position-try-fallbacks:
+      bottom span-right,
+      bottom span-left;
+  }
+}

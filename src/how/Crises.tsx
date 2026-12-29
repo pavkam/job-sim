@@ -22,7 +22,10 @@ const PARTS = [
 
 /** The model beside real crises. Misses are as visible as hits. */
 export function Crises({ crises }: { readonly crises: readonly CrisisComparison[] }) {
-  const ofToday = [...new Set(crises.flatMap(crisis => crisis.ofToday))];
+  // Only what each record is. How its scale runs, after a colon, says nothing about a time.
+  const ofToday = [...new Set(crises.flatMap(crisis => crisis.ofToday))].map(
+    what => what.split(': ')[0],
+  );
   const fitted = crises.some(({ figures }) => figures.some(figure => figure.fitted));
   return (
     <>
@@ -95,7 +98,7 @@ export function Crises({ crises }: { readonly crises: readonly CrisisComparison[
           <p>* We set one of our own rules so that this fits. It proves nothing about the model.</p>
         )}
         {ofToday.length > 0 && (
-          <p>Taken from today, because there is no record of that time: {ofToday.join(', ')}.</p>
+          <p>Taken from today, because there is no record of that time: {ofToday.join('; ')}.</p>
         )}
       </div>
     </>

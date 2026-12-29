@@ -65,6 +65,11 @@
     --row: 20px;
   }
 
+  /* The line on crime is one line. */
+  .theft .soft {
+    display: none;
+  }
+
   /* The last sentence of Business may take two lines. */
   .closer .body {
     gap: 12px;
@@ -73,7 +78,17 @@
 
   /* At 1280 x 800 the pay rows and the four facts of Society must fit: rows of 32, facts without their curves. */
   .closer .pay li {
-    height: 28px;
+    min-height: 28px;
+  }
+
+  /* The state: its two curves come into sight. */
+  .closer .coinRows {
+    gap: 4px;
+  }
+
+  .closer .coinRow :is(.coin, .coinRing, .coinLost) {
+    width: 8px;
+    height: 8px;
   }
 
   /* The sentence on unrest keeps its first part. Its (i) and the chart beside it tell the rest. */
@@ -107,9 +122,8 @@
     height: 6px;
   }
 
-  .closer .chartCompact {
-    min-height: 0;
-    grid-template-rows: auto auto;
+  .closer .chartGrid {
+    grid-auto-rows: auto;
   }
 
   /* The curve is the last part of a small chart; the (i) icons are svg too, so they are not targeted by tag. */
@@ -260,11 +274,15 @@
 
 .legend {
   display: flex;
-  align-items: center;
-  gap: var(--space-1);
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
   margin: 0;
   color: var(--on-deep-soft);
   font-size: var(--text-s);
+}
+
+.legend > span {
+  white-space: nowrap;
 }
 
 .columns {
@@ -285,23 +303,40 @@
   font-weight: var(--weight-strong);
 }
 
-/* Business */
-.keySales,
-.keyJobs {
-  display: inline-block;
-  width: 16px;
-  border-radius: 2px;
+/* Business. The switch and what its numbers are measured against, on one line. */
+.shown {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
 }
 
-.keySales {
-  height: 8px;
-  background: var(--sun);
+.shown p {
+  margin: 0;
 }
 
-.keyJobs {
-  height: 4px;
-  margin-left: var(--space-1);
-  background: var(--on-deep-soft);
+.shown > div {
+  display: flex;
+  gap: var(--space-half);
+}
+
+.shown button {
+  min-height: 2rem;
+  padding: 0 14px;
+  border: 1px solid var(--deep-line);
+  border-radius: var(--radius-round);
+  background: none;
+  color: var(--on-deep);
+  cursor: pointer;
+  font-size: var(--text-s);
+}
+
+.shown button[aria-pressed='true'] {
+  border-color: var(--on-deep);
+  background: var(--on-deep);
+  color: var(--deep);
+  font-weight: var(--weight-strong);
 }
 
 .business {
@@ -323,7 +358,7 @@
   width: calc((100% - var(--column-gap)) / 2);
   height: var(--row);
   align-items: center;
-  grid-template-columns: 11.75rem minmax(0, 1fr) 3.5rem;
+  grid-template-columns: 10.75rem minmax(0, 1fr) 3.5rem;
   gap: var(--space-1);
   transition: transform 500ms var(--ease);
 }
@@ -335,49 +370,11 @@
   white-space: nowrap;
 }
 
-.bars {
-  position: relative;
-  height: 14px;
-}
+.sector > :nth-child(2) {
+  --bar: 100%;
+  --bar-high: 8px;
 
-/* The zero line: no change since the start. */
-.bars::before {
-  position: absolute;
-  top: -3px;
-  bottom: -3px;
-  left: var(--zero);
-  width: 1px;
-  background: var(--on-deep-soft);
-  content: '';
-}
-
-.sales,
-.jobs {
-  position: absolute;
-  border-radius: 2px;
-  transition:
-    left 300ms linear,
-    width 300ms linear;
-}
-
-.sales {
-  top: 0;
-  height: 8px;
-  background: var(--sun);
-}
-
-.jobs {
-  top: 10px;
-  height: 4px;
-  background: var(--on-deep-soft);
-}
-
-/* Beyond the scale: the bar ends in a point on its far side. */
-.jobs[data-beyond='true'] {
-  height: 6px;
-  margin-top: -1px;
-  border-radius: 0;
-  clip-path: polygon(6px 0, 100% 0, 100% 100%, 6px 100%, 0 50%);
+  margin-right: 0;
 }
 
 .change {
@@ -450,6 +447,10 @@
   max-height: 13rem;
 }
 
+:where(:root[data-low='']) :is(.houses, .tower) {
+  max-height: 19rem;
+}
+
 .lit {
   fill: var(--sun);
   stroke: var(--sun);
@@ -477,7 +478,16 @@
   transition: fill var(--medium) var(--ease);
 }
 
-/* Society */
+/* Society. In a high window the rows and the curves share what is left. */
+.society {
+  flex: 1 0 auto;
+}
+
+.society > section {
+  display: flex;
+  flex-direction: column;
+}
+
 .pay {
   display: grid;
   gap: 4px;
@@ -486,9 +496,14 @@
   list-style: none;
 }
 
+:where(:root[data-low='']) .pay {
+  max-height: 32rem;
+  flex: 1 0 auto;
+}
+
 .pay li {
   display: grid;
-  height: 40px;
+  min-height: 40px;
   align-items: center;
   grid-template-columns: 8.5rem minmax(2rem, 1fr) 4.25rem 3rem;
   gap: var(--space-1);
@@ -586,31 +601,50 @@
 .charts {
   display: grid;
   min-height: 7.5rem;
-  flex: none;
+  max-height: 24rem;
+  flex: 1 0 auto;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
-  gap: var(--space-3);
+  grid-template-rows: auto auto auto minmax(3rem, 1fr);
+  gap: 0 var(--space-3);
 }
 
 .chartGrid {
   display: grid;
+  max-height: 34rem;
   margin-top: var(--space-2);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2) var(--space-3);
+  flex: 1 0 auto;
+  grid-auto-rows: auto auto auto minmax(2rem, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0 var(--space-2);
 }
 
+/* Name, value, note and curve lie on lines that neighbours share: a name or a note of two lines moves none of them apart. */
+.chart,
 .chartCompact {
   display: grid;
   min-width: 0;
-  min-height: 6rem;
-  grid-template-rows: auto auto minmax(2rem, 1fr);
+  grid-row: span 4;
+  grid-template-rows: subgrid;
 }
 
-.chart {
-  display: grid;
-  min-width: 0;
-  min-height: 7.5rem;
-  grid-template-rows: auto auto minmax(3rem, 1fr);
+/* Two with a picture, and below them the three that count people. */
+.chartCompact {
+  grid-column: span 3;
+}
+
+.chartCompact:nth-child(n + 3) {
+  padding-top: var(--space-2);
+  grid-column: span 2;
+}
+
+.closer .chartCompact :is(h3, p) {
+  white-space: normal;
+}
+
+/* The (i) follows the last word, also in a second line. */
+.closer .chartCompact h3 {
+  display: block;
 }
 
 .chart h3,
@@ -641,9 +675,10 @@
 
 .chart p,
 .chartCompact p {
-  overflow: hidden;
-  text-overflow: ellipsis;
   display: grid;
+  min-width: 0;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
   margin: 0;
   color: var(--on-deep-soft);
   font-size: var(--text-s);
@@ -652,10 +687,14 @@
   white-space: nowrap;
 }
 
-.chart strong,
-.chartCompact strong {
+.chart p > *,
+.chartCompact p > * {
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.chart strong,
+.chartCompact strong {
   color: var(--on-deep);
   font-size: var(--text-l);
   font-weight: var(--weight-strong);
@@ -669,8 +708,6 @@
   }
 
   .sector,
-  .sales,
-  .jobs,
   .payBar span {
     transition: none;
   }
@@ -690,11 +727,6 @@
 }
 
 /* Without sales bars, the jobs bar takes their place and height. */
-.jobs[data-alone='true'] {
-  top: calc(50% - 4px);
-  height: 8px;
-}
-
 /* Below the tallest screens the line on family ties has no room left in Society. */
 :where(:root[data-low~='940']) {
   .closer .ties {
@@ -756,8 +788,15 @@
 /* In a narrow panel two charts share a row, and what doesn't fit goes to a second line instead of being cut. */
 @media (max-width: 1199px) {
   .charts {
+    max-height: none;
     grid-auto-flow: row;
+    grid-auto-rows: auto auto auto minmax(3rem, 1fr);
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+  }
+
+  .chart:nth-child(n + 3) {
+    padding-top: var(--space-2);
   }
 
   .closer :is(.chart, .chartCompact) :is(strong, p span) {
@@ -770,7 +809,7 @@
 @media (min-width: 641px) and (max-width: 1024px) {
   .sector {
     width: 100%;
-    grid-template-columns: minmax(0, 1fr) 2.5rem 3.5rem;
+    grid-template-columns: 10.75rem minmax(0, 1fr) 3.5rem;
   }
 
   .top .date {
@@ -844,12 +883,11 @@
 
   .sector {
     width: 100%;
-    grid-template-columns: minmax(0, 1fr) 5rem 3.5rem;
+    grid-template-columns: 10.75rem minmax(0, 1fr) 3.5rem;
   }
 
   .charts {
     grid-auto-flow: row;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2);
+    column-gap: var(--space-2);
   }
 }

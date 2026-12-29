@@ -21,8 +21,8 @@ interface Props {
   readonly words: (value: number) => string;
   /** A small picture before the value, such as a scale. */
   readonly picture?: (value: number) => ReactNode;
-  /** For places that start empty, a change against zero means nothing. */
-  readonly change?: (value: number) => string;
+  /** Null for places that start empty, where a change against zero means nothing. */
+  readonly change?: ((value: number) => string) | null;
   /** Smaller, for four charts in one column. */
   readonly compact?: boolean;
 }
@@ -53,7 +53,9 @@ export function SmallChart({
           {picture && <span className={styles.picture}>{picture(value)}</span>}
           {words(value)}
         </strong>
-        <span>{change ? change(value) : changeInWords(figure, value, baseline, words)}</span>
+        {change !== null && (
+          <span>{change ? change(value) : changeInWords(figure, value, baseline, words)}</span>
+        )}
       </p>
       <ChartLines values={values} baseline={baseline} clock={clock} />
     </div>

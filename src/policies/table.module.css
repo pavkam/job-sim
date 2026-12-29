@@ -93,6 +93,15 @@
   background: var(--deep-line);
 }
 
+/* The highlight goes on past the text on both sides. */
+.table tbody tr[data-chosen='true'] > :first-child {
+  box-shadow: calc(-1 * var(--space-1)) 0 0 var(--deep-line);
+}
+
+.table tbody tr[data-chosen='true'] > :last-child {
+  box-shadow: var(--space-1) 0 0 var(--deep-line);
+}
+
 .table tbody th {
   padding-right: var(--space-1);
   font-weight: var(--weight-strong);
@@ -193,7 +202,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  margin-bottom: var(--space-1);
+  /* The head of the table covers 16 above itself while the rows scroll. */
+  margin-bottom: 20px;
   color: var(--on-deep-soft);
   font-size: var(--text-s);
 }
@@ -394,7 +404,7 @@
   text-align: right;
 }
 
-.panel[data-narrow='true'] .table td {
+.panel[data-narrow='true'] .table :is(td, thead th:not(:first-child)) {
   padding-right: 0;
 }
 

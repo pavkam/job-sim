@@ -475,9 +475,12 @@ function pick(run: Run, figure: SimulatedFigure, isWorld: boolean): Picked {
     case 'occupation':
       return of(
         nameOf(figure.id),
-        run.scenario.lossesWithin === 'exposure'
-          ? 'People working in this occupation. Of the jobs drawn away from its group it loses more or less than the others, by how much of its work generative AI can do. That is our rule, not a finding: an exposed job may also just change. All else is shared by size.'
-          : 'People working in this occupation. It keeps its share of its group, because we assume that every occupation loses the same part.',
+        run.scenario.lossesByOccupation !== undefined &&
+          Object.keys(run.scenario.lossesByOccupation).length > 0
+          ? 'People working in this occupation. Of the jobs drawn away from its group it loses more or less than the others, by the weights the scenario gives each occupation. All else is shared by size.'
+          : run.scenario.lossesWithin === 'exposure'
+            ? 'People working in this occupation. Of the jobs drawn away from its group it loses more or less than the others, by how much of its work generative AI can do. That is our rule, not a finding: an exposed job may also just change. All else is shared by size.'
+            : 'People working in this occupation. It keeps its share of its group, because we assume that every occupation loses the same part.',
         'people',
         'employed',
         run.occupations.find(({ id }) => id === figure.id)?.people,

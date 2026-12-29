@@ -86,6 +86,11 @@ async function answer(event: FetchEvent): Promise<Response> {
   }
   try {
     const fresh = await fetch(request);
+    // A busy server is no answer either.
+    const kept = fresh.ok ? undefined : await store.match(key);
+    if (kept) {
+      return unpacked(kept);
+    }
     if (fresh.ok && !fresh.redirected) {
       // A full store must not cost the answer, which is there already.
       event.waitUntil(store.put(key, packed(fresh.clone())).catch(() => undefined));

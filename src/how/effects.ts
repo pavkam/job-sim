@@ -95,6 +95,14 @@ const SAID: Readonly<Record<string, Said>> = {
     percent,
     'In a deep slump, lenders write off # of what households owe each year.',
   ],
+  household_lending_tightening: [
+    points,
+    'For each point a year by which bad loans rise, the share of banks with stricter terms for home loans rises by # points.',
+  ],
+  household_credit_supply: [
+    value => points(value * 50),
+    'When half of all banks tighten their terms for a year, household borrowing grows # less a year.',
+  ],
   household_net_repayment_slump: [
     percent,
     'In a deep slump, households pay back # of what they owe each year, besides what is written off.',

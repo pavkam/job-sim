@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useLocation, useMatch } from 'react-router';
+import { MenuIcon } from '../app/MenuIcon';
 import { withArticle } from '../app/names';
 import { useCountries, useSimulator } from '../app/simulator';
 import { rangeFor } from '../stage/runs';
@@ -232,6 +233,7 @@ function Menu({ run, beside, className, abroad }: MenuProps) {
           setOpen(!open);
         }}
       >
+        <MenuIcon name="save" />
         Save this run
       </button>
       {open && (

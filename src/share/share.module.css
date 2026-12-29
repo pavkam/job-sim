@@ -127,9 +127,7 @@
   font: inherit;
 }
 
-/* In the menu of the phone it lines up with the others. */
-@media (max-width: 640px) {
-  .words {
-    justify-items: start;
-  }
+/* In the menu it lines up with the others. */
+header[data-menu='true'] .words {
+  text-align: left;
 }

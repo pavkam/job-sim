@@ -5,14 +5,15 @@ import { FIRST_STORY } from '../curves/stories';
 import { exampleCountry, exampleRun } from '../engine/example';
 import {
   budgetAt,
-  businessScale,
   coinFor,
   coinValue,
   fifthCoins,
   hardestFirst,
   inequalityWords,
   lastJanuary,
+  mostOfStart,
   reasonFor,
+  sectorsAt,
   shareOut,
   shuffled,
   businessRows,
@@ -113,7 +114,6 @@ test('a kind of business without any people is left out, it never lost all of th
   const with0 = { ...run, sectors: [nobody, ...rest] };
   expect(hardestFirst(with0, run.months)).not.toContain(first!.id);
   expect(hardestFirst(with0, run.months)).toHaveLength(rest.length);
-  expect(businessScale(with0).fall).toBeLessThan(1);
 });
 
 test('what an answer costs is a row of "Goes out" only in a run that has one (task 230)', () => {
@@ -130,16 +130,23 @@ test('what an answer costs is a row of "Goes out" only in a run that has one (ta
   expect(row?.coins).toBeGreaterThan(0);
 });
 
-test('the business bars have a round, stated scale: a tenth of a percent stays a sliver', () => {
+test('the bars of all businesses start together: they leave room for the largest rise of the run', () => {
   const tiny = {
     ...run,
     sectors: run.sectors.map(sector => ({
       ...sector,
       sales: Float64Array.from(sector.sales, (_, m) => (m === 0 ? 1 : 0.999)),
-      people: Float64Array.from(sector.people, (_, m) => sector.people[0]! * (m === 0 ? 1 : 0.999)),
+      people: Float64Array.from(sector.people, (_, m) => sector.people[0]! * (m === 1 ? 1.05 : 1)),
     })),
   };
-  const scale = businessScale(tiny);
-  expect(scale.full).toBe(0.01);
-  expect(scale.fall + scale.rise).toBeCloseTo(0.01, 9);
+  expect(mostOfStart(tiny, 'sales')).toBe(1);
+  expect(mostOfStart(tiny, 'jobs')).toBeCloseTo(1.05, 9);
+});
+
+test('the list of businesses begins with the largest fall of what it shows', () => {
+  for (const shown of ['jobs', 'sales'] as const) {
+    const now = new Map(sectorsAt(run, run.months).map(sector => [sector.id, sector[shown]]));
+    const values = hardestFirst(run, run.months, shown).map(id => now.get(id)!);
+    expect(values).toEqual([...values].sort((a, b) => a - b));
+  }
 });

@@ -724,7 +724,8 @@ function CurveGraphInner(props: Props) {
                 key={side}
                 className={styles.gridText}
                 data-side={side}
-                x={width - 4}
+                // Left of the stem of the last year, or it would run through the letters.
+                x={width - SIDE - 6}
                 y={y - 5}
                 textAnchor="end"
                 aria-hidden={side === 'onLost'}

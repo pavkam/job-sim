@@ -83,10 +83,11 @@ export function SocietyView({ run, clock, entry }: Props) {
   const crime = run.people[nodeIndex('crime')]!;
   const ill = run.people[nodeIndex('ill')]!;
   const died = run.people[nodeIndex('diedEarly')]!;
-  const added = () => 'added by the job losses';
+  // As beside the places of Watch.
+  const more = (value: number) => `${formatPeople(value)} more`;
   return (
     <>
-      <div className={styles.columns}>
+      <div className={`${styles.columns} ${styles.society}`}>
         <section aria-label="Pay by group">
           <h3 className={styles.count}>Average pay in a year</h3>
           <ul className={styles.pay}>
@@ -128,7 +129,7 @@ export function SocietyView({ run, clock, entry }: Props) {
         </section>
         <section aria-label="Who earns what">
           <h3 className={styles.count}>
-            All {bySpending ? 'spending' : 'income'}, in coins of 1%{' '}
+            Shares of all {bySpending ? 'spending' : 'income'}{' '}
             <Explain
               run={run}
               entry={entry}
@@ -199,8 +200,8 @@ export function SocietyView({ run, clock, entry }: Props) {
               figure={{ of: 'people', id: 'crime' }}
               values={crime}
               baseline={0}
-              words={value => formatPeople(value)}
-              change={added}
+              words={more}
+              change={null}
             />
             <SmallChart
               compact
@@ -211,8 +212,8 @@ export function SocietyView({ run, clock, entry }: Props) {
               figure={{ of: 'people', id: 'ill' }}
               values={ill}
               baseline={0}
-              words={value => formatPeople(value)}
-              change={added}
+              words={more}
+              change={null}
             />
             <SmallChart
               compact
@@ -223,8 +224,8 @@ export function SocietyView({ run, clock, entry }: Props) {
               figure={{ of: 'people', id: 'diedEarly' }}
               values={died}
               baseline={0}
-              words={value => formatPeople(value)}
-              change={added}
+              words={more}
+              change={null}
             />
           </div>
         </section>

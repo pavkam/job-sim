@@ -26,7 +26,9 @@ function leftByDrawing(scenario: Scenario, group: GroupId, entries: number): Flo
  * Splits the people working in each group over its occupations. Evenly, every occupation keeps its share of the group. By exposure,
  * what the drawn losses leave of an occupation is what they leave of the group, to the power of its exposure divided by the
  * average exposure in the group. So it stays between nothing and all, and twice the exposure loses about twice as much at first.
- * All other changes, knock-on losses, returns and new jobs, are shared by size.
+ * By weights given for occupations (`lossesByOccupation`), the part an occupation loses of the drawn losses is the group's part times
+ * its weight over the average weight of the group, at most all of it. All other changes, knock-on losses, returns and new jobs, are
+ * shared by size.
  */
 export function splitOccupations(
   country: Country,
@@ -48,13 +50,18 @@ export function splitOccupations(
     );
     const left = leftByDrawing(scenario, group, entries);
     const powers = powersOf(country, occupations, weights, list);
-    const byExposure = scenario.lossesWithin === 'exposure';
+    const given = givenWeights(scenario, occupations, weights, list);
+    const byExposure = given === undefined && scenario.lossesWithin === 'exposure';
+    const moves = byExposure || given !== undefined;
     const weightAt = (k: number, m: number): number =>
-      byExposure ? weights[k]! * left[m]! ** powers(k) : weights[k]!;
+      given !== undefined
+        ? weights[k]! * Math.max(0, 1 - (1 - left[m]!) * given(k))
+        : byExposure
+          ? weights[k]! * left[m]! ** powers(k)
+          : weights[k]!;
     for (let m = 0; m < entries; m++) {
       const count = people[g]![m]!;
-      const same =
-        m > 0 && count === people[g]![m - 1]! && (!byExposure || left[m] === left[m - 1]);
+      const same = m > 0 && count === people[g]![m - 1]! && (!moves || left[m] === left[m - 1]);
       if (same) {
         list.forEach(k => (series[k]!.people[m] = series[k]!.people[m - 1]!));
       } else {
@@ -112,6 +119,30 @@ export function follow(
     missing -= step;
   }
   return next;
+}
+
+/**
+ * For each occupation of a group and its details, the weight given for it divided by the average of the group, weighed by jobs.
+ * Details take their occupation's weight. Undefined where no occupation of the group is named, or all weigh nothing.
+ */
+function givenWeights(
+  scenario: Scenario,
+  occupations: Taxonomy['occupations'],
+  weights: readonly number[],
+  list: readonly number[],
+): ((k: number) => number) | undefined {
+  const named = scenario.lossesByOccupation;
+  if (named === undefined) {
+    return undefined;
+  }
+  const own = (k: number): number => {
+    const { id, parent } = occupations[k]!;
+    const value = named[parent ?? id];
+    return value !== undefined && Number.isFinite(value) && value > 0 ? value : 0;
+  };
+  const size = sumOf(list.map(k => weights[k]!));
+  const average = size > 0 ? sumOf(list.map(k => weights[k]! * own(k))) / size : 0;
+  return average > 0 ? k => own(k) / average : undefined;
 }
 
 /** For each occupation of a group and its details, their exposure divided by the average of the group. */

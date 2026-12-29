@@ -10,6 +10,7 @@ import { WorldMap } from '../map/WorldMap';
 import { OneCountry } from '../policies/OneCountry';
 import { InfoButton } from '../provenance/InfoButton';
 import type { StageClock } from '../stage/clock';
+import { NotAForecast } from '../stage/NotAForecast';
 import { useEntry, usePlaying } from '../stage/useClock';
 import { dateWords } from '../stage/words';
 import {
@@ -113,9 +114,12 @@ export function WorldStage({ world, run, clock }: Props) {
         />
       </div>
       <div className={styles.side}>
-        <h2 className={styles.date}>
-          {month} <b>{year}</b>
-        </h2>
+        <div className={styles.when}>
+          <h2 className={styles.date}>
+            {month} <b>{year}</b>
+          </h2>
+          <NotAForecast run={run} clock={clock} />
+        </div>
         {!picked && (
           <section aria-label={fact.listName}>
             <h3 className={styles.listName}>

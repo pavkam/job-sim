@@ -198,8 +198,8 @@
   right: 16px;
   left: 16px;
   display: grid;
-  grid-template-rows: 24px 44px 16px;
-  height: 88px;
+  grid-template-rows: 24px 44px;
+  height: 72px;
   padding-top: 4px;
   color: var(--ink-soft);
   font-size: 12px;
@@ -223,10 +223,27 @@
   overflow: hidden;
 }
 
-/* Never leaves, whatever stands above it. */
-.foot .scale {
+/* Above the places, and it never leaves. */
+.scale {
+  position: absolute;
+  top: 0;
+  right: 16px;
+  left: 16px;
+  display: flex;
+  gap: var(--space-1);
+  justify-content: space-between;
+  color: var(--ink-soft);
   font-size: 12px;
-  line-height: 16px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.scale > * {
+  font-size: inherit;
+}
+
+.scale [data-beyond='true'] {
+  color: var(--ink);
 }
 
 .foot p button {

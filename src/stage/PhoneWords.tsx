@@ -106,6 +106,10 @@ export function PhoneWords({ run, clock, cast: { layout, peoplePerFigure } }: Pr
     });
   return (
     <>
+      <div className={styles.scale}>
+        <NotAForecast run={run} clock={clock} />
+        <span>1 figure = {formatCount(peoplePerFigure)} people</span>
+      </div>
       {GROUP_IDS.map((id, g) => {
         const name = layout.names[g]!;
         const plate = layout.plates[g]!;
@@ -183,10 +187,6 @@ export function PhoneWords({ run, clock, cast: { layout, peoplePerFigure } }: Pr
             <PairLine run={run} other={other} phone />
           )}
         </div>
-        <p className={styles.scale}>
-          <span>1 figure = {formatCount(peoplePerFigure)} people</span>
-          <NotAForecast run={run} clock={clock} />
-        </p>
       </div>
     </>
   );

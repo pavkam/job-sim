@@ -52,6 +52,15 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The soft tone of the date, until it warns. */
+.when [data-beyond] {
+  color: var(--on-deep-soft);
+}
+
+.when [data-beyond='true'] {
+  color: var(--on-deep);
+}
+
 .date b {
   color: var(--on-deep);
   font-weight: var(--weight-strong);
@@ -449,8 +458,11 @@
     display: contents;
   }
 
-  .date {
+  .when {
     order: 1;
+  }
+
+  .date {
     min-height: 2.75rem;
     font-size: var(--text-l);
     line-height: 2.75rem;

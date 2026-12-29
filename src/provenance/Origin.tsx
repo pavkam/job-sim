@@ -40,7 +40,7 @@ const WHOLE: Readonly<Partial<Record<string, string>>> = {
   employed:
     'The percentage beside it is the share of everyone who worked or looked for work at the start.',
   resentment:
-    'It is a level on a scale of our own, not a share of the people. 100% is the top of the scale.',
+    'It is a level on a scale of our own, not a share of the people. 100% is only the end of that scale.',
 };
 
 /** "Where it comes from": the number, the calculation, the records and the effects. */

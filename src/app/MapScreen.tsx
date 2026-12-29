@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useMatch, useNavigate } from 'react-router';
+import { Link, useMatch, useNavigate } from 'react-router';
 import { WORLD, type Country } from '../contract';
 import { color, mapNone, mapRamp } from '../design/tokens';
 import type { Inset, Look, Target } from '../map/scene';
@@ -10,6 +10,7 @@ import { CountrySearch } from './CountrySearch';
 import { formatPeople } from './format';
 import { colourBy, MAP_TOPICS, readTopic, type MapTopic } from './mapTopics';
 import { MapLegend } from './MapLegend';
+import { MenuIcon } from './MenuIcon';
 import { NAME } from './name';
 import { useCountries } from './simulator';
 import styles from './MapScreen.module.css';
@@ -44,11 +45,13 @@ function useWindowSize() {
 
 /** Below this height the ground above the figures is lower, or the last kind of work hides behind the button. As in the styles. */
 const LOW = 800;
+/** The figures beside a country are never wider. As in CountryPanel.module.css. */
+const PANEL = 960;
 
 /** Where a chosen country stands: left of its figures, or in a narrow window above them, beside its name. */
 function countryInset(width: number, height: number): Inset {
   if (width > STACKED) {
-    return { left: 24, top: 152, right: Math.round(width / 2) + 24, bottom: 48 };
+    return { left: 24, top: 152, right: Math.round(Math.min(width / 2, PANEL)) + 24, bottom: 48 };
   }
   const ground = width <= PHONE ? 192 : height <= LOW ? 208 : 240;
   return { left: Math.round(width * 0.52), top: 60, right: 16, bottom: height - ground + 12 };
@@ -144,6 +147,14 @@ export function MapScreen() {
           <h1 className={styles.spoken}>{NAME}. Choose a country</h1>
           <div className={styles.find} data-map-clear>
             <CountrySearch countries={countries} onPick={pick} opens={isPhone ? 'screen' : 'up'} />
+            <Link
+              to={`/country/${WORLD}`}
+              className={styles.whole}
+              aria-label="The whole world at once"
+              title="The whole world at once"
+            >
+              <MenuIcon name="globe" className="" />
+            </Link>
           </div>
           <div ref={roomRef} className={styles.room} />
           <MapLegend

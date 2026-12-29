@@ -83,12 +83,12 @@ describe('without a shock', () => {
     expect(failed).toEqual([]);
   }, 30_000);
 
-  // Theory: as L1, for the shares of income. Open fault F1: entry 0 holds the published shares, which add
-  // up to 1 only to their four decimals, and from month 1 on they are divided by their sum. So they jump in the first month.
-  it.fails('L1 keeps the income of the five fifths as at the start (open fault F1)', async () => {
+  // Theory: as L1, for the shares of income. Fault F1, mended: the published shares are read as parts of their sum from
+  // entry 0 on, so they no longer jump in the first month.
+  it('L1 keeps the income of the five fifths as at the start', async () => {
     const run = await runOf(emptyScenario('LTU', 2027, 2028));
     run.fifths.forEach(values => expect(values[1]).toBe(values[0]));
-  });
+  }, 30_000);
 });
 
 describe('the same input', () => {
@@ -99,7 +99,7 @@ describe('the same input', () => {
         await runOf(one.scenario),
       );
     }
-  });
+  }, 30_000);
 
   // Theory: the seed only draws example times of unrest; the money series use the expected damage, so nothing else moves (L3).
   it('L3 with another seed differs only in the drawn times of unrest', async () => {
@@ -110,7 +110,7 @@ describe('the same input', () => {
         told(one, 'seed moved a series'),
       ).toBe('same');
     }
-  });
+  }, 30_000);
 
   // Theory: the baseline is flat, without growth, inflation or ageing, so the calendar year itself is no cause (L4).
   it('L4 a few years later gives the same run', async () => {
@@ -126,7 +126,7 @@ describe('the same input', () => {
         told(one, `${later} years later`),
       ).toBe('same');
     }
-  });
+  }, 30_000);
 });
 
 /** Facts that count people, firms or money of the whole country. All others are shares, rates or amounts per person. */

@@ -651,23 +651,33 @@ export class MapScene {
   }
 
   /**
-   * Parts outside the frame, such as Alaska, step back into the sea, because the name of the country may stand over them.
+   * Parts outside the frame, such as Corsica, step back into the sea. Those above the country or behind its name, such as
+   * Alaska, go under.
    */
   private fillChosen(layer: Layer, outline: Outline): void {
-    const { context, look, to } = this;
+    const { context, look, to, inset } = this;
+    const { scale, dx, dy } = this.placement();
     const alone = this.focus ? 1 - this.others : 0;
     const whole = this.outlineOf(this.focus);
     const box = whole ? frameOf(whole).box : null;
     const main = new Path2D();
     const rest = new Path2D();
+    const under = new Path2D();
     for (const ring of outline.rings) {
       if (isFar(ring, to) && (this.turned > 0.02 || this.from === to)) {
         continue;
       }
       const [x, y] = to.project(...ring.middle);
       const inside = !box || (x > box.x0 && x < box.x1 && y > box.y0 && y < box.y1);
-      this.traceNow(inside ? main : rest, layer, ring);
+      const { box: part } = layer.place(ring, to);
+      const isAbove = part.y0 * scale + dy < inset.top || (box !== null && part.y1 < box.y0);
+      const isBehindName = isAbove || part.x0 * scale + dx < inset.left;
+      this.traceNow(inside ? main : isBehindName ? under : rest, layer, ring);
     }
+    context.fillStyle = look.chosen;
+    context.globalAlpha = 1 - alone;
+    context.fill(under);
+    context.globalAlpha = 1;
     context.fillStyle = interpolateRgb(look.chosen, look.none)(alone);
     context.fill(rest);
     context.fillStyle = look.chosen;

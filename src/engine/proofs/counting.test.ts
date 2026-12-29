@@ -349,14 +349,11 @@ describe('money', () => {
     );
   });
 
-  // Open fault F1: entry 0 holds the published shares, which add up to 1 only to their four decimals.
-  it.fails(
-    'C14 the shares of income of the five fifths add up to 1 at the start (open fault F1)',
-    () => {
-      const start = cases.map(({ run }) => run.fifths.reduce((sum, values) => sum + values[0]!, 0));
-      expect(start.every(sum => Math.abs(sum - 1) < EXACT)).toBe(true);
-    },
-  );
+  // Fault F1, mended: the published shares are read as parts of their sum from the start on.
+  it('C14 the shares of income of the five fifths add up to 1 at the start', () => {
+    const start = cases.map(({ run }) => run.fifths.reduce((sum, values) => sum + values[0]!, 0));
+    expect(start.every(sum => Math.abs(sum - 1) < EXACT)).toBe(true);
+  });
 });
 
 describe('bounds', () => {

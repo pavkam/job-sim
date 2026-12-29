@@ -22,6 +22,8 @@ export function useSimulator(): Simulator {
 export interface Loaded<T> {
   readonly value?: T;
   readonly failed?: boolean;
+  /** What went wrong, in the words of the program. */
+  readonly reason?: string;
 }
 
 const PENDING: Loaded<never> = {};
@@ -36,7 +38,8 @@ export function settle(promise: Promise<unknown>): Promise<void> {
   };
   return promise.then(
     value => keep({ value }),
-    () => keep({ failed: true }),
+    (error: unknown) =>
+      keep({ failed: true, reason: error instanceof Error ? error.message : String(error) }),
   );
 }
 

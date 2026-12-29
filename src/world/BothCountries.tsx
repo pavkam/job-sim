@@ -6,7 +6,7 @@ import { withArticle } from '../app/names';
 import { useCountry } from '../app/simulator';
 import { useSize } from '../curves/useSize';
 import { color } from '../design/tokens';
-import { sayWhole } from '../design/values';
+import { ChangeBar, sayWhole } from '../design/values';
 import { countryShape, type CountryShape } from '../map/countryShape';
 import { usePixelRatio } from '../stage/usePixelRatio';
 import { dateWords } from '../stage/words';
@@ -188,6 +188,7 @@ function OneCountry({
         {name}
       </p>
       <p className={styles.smaller}>{oneDecimalShare(smallerAt(run, month))}% smaller</p>
+      <ChangeBar now={1 - smallerAt(run, month)} start={1} />
       {hasJobs && (
         <p className={styles.jobs}>{sayWhole(jobsGoneAt(run, month) / 100)} of jobs gone</p>
       )}

@@ -91,11 +91,7 @@ function keepLast<T>(
 export function createHost(load: Load): Host {
   const library = openLibrary(load);
   const linked = keepLast(async (scenario: Scenario, report?: Report): Promise<LinkedWorld> => {
-    const list = await library.list();
-    const [effects, ...countries] = await Promise.all([
-      library.effects(),
-      ...list.filter(({ iso3 }) => iso3 !== WORLD).map(({ iso3 }) => library.country(iso3)),
-    ]);
+    const [effects, countries] = await Promise.all([library.effects(), library.all()]);
     return runWorld(
       scenario,
       countries,

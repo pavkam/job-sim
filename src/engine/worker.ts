@@ -1,13 +1,8 @@
+import { download } from './data/download';
 import { createHost } from './host';
 import type { Request, Response } from './messages';
 
-const host = createHost(async path => {
-  const response = await fetch(new URL(path, self.name));
-  if (!response.ok) {
-    throw new Error(`Could not load ${path}: ${response.status}`);
-  }
-  return response.json();
-});
+const host = createHost(path => download(path, name => fetch(new URL(name, self.name))));
 
 async function answer({ id, call, args }: Request): Promise<Response> {
   try {

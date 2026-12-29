@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import { isDeepStrictEqual } from 'node:util';
 import { expect, it } from 'vitest';
 import { openLibrary, withShared } from './library';
 
@@ -30,3 +32,20 @@ it('opens a place where nobody counted the working people with what is known, an
   expect((await library.list()).map(({ iso3 }) => iso3)).toEqual(['USA']);
   await expect(library.country('XXX')).rejects.toThrow('No country with the code XXX');
 });
+
+it('opens all countries of a world run from one file, each as it is on its own', async () => {
+  const load = async (path: string): Promise<unknown> =>
+    JSON.parse(await readFile(`public/data/${path}`, 'utf8'));
+  const asked: string[] = [];
+  const all = await openLibrary(path => {
+    asked.push(path);
+    return load(path);
+  }).all();
+  expect(asked.sort()).toEqual(['countries.json', 'country/all.json']);
+  const single = openLibrary(load);
+  expect(all).toHaveLength((await single.list()).length - 1);
+  // One comparison for each country: looking at all 100,000 facts one by one takes too long.
+  const own = await Promise.all(all.map(({ iso3 }) => single.country(iso3)));
+  const differ = all.filter((country, c) => !isDeepStrictEqual(country, own[c]));
+  expect(differ.map(({ iso3 }) => iso3)).toEqual([]);
+}, 30_000);

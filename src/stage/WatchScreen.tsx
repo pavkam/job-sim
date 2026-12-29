@@ -64,7 +64,7 @@ import { useEntry } from './useClock';
 import { Pair, PairLine } from './Pair';
 import { lettersIn, ofWorkers } from './shares';
 import { changeInPay } from './teamWords';
-import { dateWords, movedWords, unrestSince } from './words';
+import { dateWords, movedWords, outbreakWords } from './words';
 
 interface Props {
   readonly run: Run;
@@ -173,8 +173,8 @@ export function WatchScreen({ run, playing = false, clock: given, start, resume,
   );
 }
 
-/** The month above the middle, as in stage.module.css. */
-const DATE_HEIGHT = 52;
+/** The month above the middle and the notice under it, as in stage.module.css. */
+const DATE_HEIGHT = 76;
 
 /** In a low window: 48 for the lines of the charts, the stage gives the rest (DESIGN.md). */
 const LOW_BAND = 204;
@@ -418,14 +418,17 @@ const besideShare = (own: number, other: OtherFuture, there: number) =>
     ? ' in both'
     : `, ${inOther(other, sayPercent(there), ROOM_IN_MOOD)}`;
 
-/** The people who work, the resentment and the chance of unrest. Stacked, the range of the chance has a line of its own. */
+/**
+ * The people who work, the resentment and the chance of unrest. The chance always stands there, also while there is unrest.
+ * Stacked, its range has a line of its own, which also says when unrest broke out in this run.
+ */
 function Mood({ run, clock, stacked = false }: Clocked & { readonly stacked?: boolean }) {
   const entry = useEntry(clock);
   const metric = (id: MetricId) => run.metrics[id].values[entry]!;
-  const since = unrestSince(run, entry);
   const info = (id: MetricId, name: string) => (
     <Explain run={run} entry={entry} figure={{ of: 'metric', id }} name={name} />
   );
+  const outbreak = outbreakWords(run, entry);
   const other = useOther();
   const employed = useSpoken({ of: 'metric', id: 'employed' });
   const resentment = useSpoken({ of: 'metric', id: 'resentment' });
@@ -460,20 +463,16 @@ function Mood({ run, clock, stacked = false }: Clocked & { readonly stacked?: bo
       </div>
       <div data-spoken={unrest}>
         <dt>
-          {since ? 'Unrest' : 'Unrest within a year'}
-          {info('unrestChance', 'Unrest within a year')}
+          Unrest within a year{info('unrestChance', 'Unrest within a year')}
+          {stacked && outbreak && <span className={styles.outbreak}>{outbreak}</span>}
         </dt>
         <dd>
-          {since ? (
-            `since ${since}`
-          ) : (
-            <Chance
-              stacked={stacked}
-              chance={metric('unrestChance')}
-              low={run.unrestRange.low[entry]!}
-              high={run.unrestRange.high[entry]!}
-            />
-          )}
+          <Chance
+            stacked={stacked}
+            chance={metric('unrestChance')}
+            low={run.unrestRange.low[entry]!}
+            high={run.unrestRange.high[entry]!}
+          />
         </dd>
       </div>
     </dl>
@@ -742,6 +741,7 @@ function PeopleStage({
       {!layout.narrow && !tour && (
         <div className={styles.middle} style={place(layout.middle)}>
           <Today run={run} clock={clock} />
+          {!isCovered && <NotAForecast run={run} clock={clock} className={styles.notice} />}
           {policyList ? (
             <PolicyList
               run={run}
@@ -780,9 +780,15 @@ function PeopleStage({
           <p>
             <FigureIcon group="plain" size={16} />1 figure = {formatCount(peoplePerFigure)} people
           </p>
-          <p>
+          {/* In the story, and while a panel lies over the date, it stands here. */}
+          {(tour !== null || (isCovered && !layout.narrow)) && (
             <NotAForecast run={run} clock={clock} />
-          </p>
+          )}
+        </div>
+      )}
+      {layout.narrow && !layout.phone && (
+        <div className={styles.noticeOnTop} style={{ left: PAGE_MARGIN }}>
+          <NotAForecast run={run} clock={clock} />
         </div>
       )}
       {worldSwitch?.(

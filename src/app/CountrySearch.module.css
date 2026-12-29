@@ -82,7 +82,8 @@
 
 .search[data-opens='screen'][data-open='true'] {
   position: fixed;
-  z-index: 3;
+  /* Over the top bar as well. */
+  z-index: 6;
   inset: 0;
   display: grid;
   grid-template: 3rem minmax(0, 1fr) / 1fr auto;

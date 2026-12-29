@@ -12,7 +12,8 @@
 
 .panel {
   position: absolute;
-  inset: 0 0 0 50%;
+  /* A larger window gives its room to the map, so that names and numbers stay close. As in MapScreen.tsx. */
+  inset: 0 0 0 max(50%, 100% - 60rem);
   display: flex;
   flex-direction: column;
   overflow-y: auto;

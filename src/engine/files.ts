@@ -5,6 +5,7 @@ import type {
   Country,
   EffectRecord,
   Fact,
+  Iso3,
   MethodRecord,
   Quality,
   SourceRecord,
@@ -20,6 +21,10 @@ export type PackedFact = readonly [
 
 /** country/ISO.json: all facts of one country. */
 export type CountryFile = Readonly<Record<string, PackedFact>>;
+
+/** country/all.json: the same for every country that can run, in one file, for a run of the whole world. */
+export type AllCountriesFile = Readonly<Record<Iso3, CountryFile>>;
+export const ALL_COUNTRIES = 'country/all.json';
 
 /** One entry of countries.json, with its summary facts. */
 export interface PackedCountry extends Omit<Country, 'facts'> {

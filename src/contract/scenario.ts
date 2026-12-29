@@ -37,6 +37,13 @@ export interface Scenario {
    * The group as a whole loses the same either way.
    */
   readonly lossesWithin?: 'evenly' | 'exposure';
+  /**
+   * How much each occupation of a group loses of the jobs drawn for its group, relative to the others: occupation IDs of
+   * data/taxonomy/occupations.csv with weights of 0 or more, such as the share of its jobs that robots or software take. Inside a
+   * group the drawn losses are spread by weight × jobs; an occupation not named weighs 0, and its details follow their occupation.
+   * A group without any named occupation goes by `lossesWithin`. The group as a whole loses the same either way.
+   */
+  readonly lossesByOccupation?: Readonly<Record<string, number>>;
   /** 1: companies produce as much without the people they let go. 0: output falls by all of their work. 2: twice as much, the most. */
   readonly outputKept: number;
   /** Multiplies what benefits pay and how long they last. 1 is as today, 0 is none, 2 is the most. */

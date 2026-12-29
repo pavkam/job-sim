@@ -1,6 +1,7 @@
 import { Link, useLocation, useMatch } from 'react-router';
 import { shockIn } from '../share/address';
 import { useArrival } from '../share/arrival';
+import { MenuIcon } from './MenuIcon';
 import { withArticle } from './names';
 import { useCountries } from './simulator';
 import styles from './TopBar.module.css';
@@ -18,7 +19,10 @@ export function ShockIn({ className = '' }: { readonly className?: string | unde
   const name = countries.find(country => country.iso3 === iso3)?.name ?? iso3;
   const words = (
     <>
-      Shock in <b>{withArticle(name)}</b>
+      <MenuIcon name="globe" />
+      <span>
+        Shock in <b>{withArticle(name)}</b>
+      </span>
     </>
   );
   return abroad ? (

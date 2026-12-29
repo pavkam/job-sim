@@ -599,7 +599,18 @@
 }
 
 .mood dt {
+  position: relative;
   white-space: nowrap;
+}
+
+/* On the line of the range, so that it moves nothing. */
+.outbreak {
+  position: absolute;
+  top: 1.625rem;
+  left: 0;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
 }
 
 .mood dd {
@@ -624,39 +635,20 @@
   margin: 0;
 }
 
-/* The phone has a rule of its own for buttons in this line. */
-button.beyond[popovertarget] {
-  padding: 0;
-  border: 0;
-  background: none;
+/* Close under the date, to which it belongs. */
+.notice {
+  align-self: center;
+  margin-top: calc(-1 * var(--space-half));
+  color: var(--ink-soft);
+}
+
+.noticeOnTop {
+  top: 3px;
+  color: var(--ink-soft);
+}
+
+:is(.notice, .noticeOnTop > *, .unit > *)[data-beyond='true'] {
   color: var(--ink);
-  font: inherit;
-  font-weight: var(--weight-strong);
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-  cursor: pointer;
-}
-
-.whyBeyond {
-  max-width: min(22rem, calc(100vw / var(--scale, 1) - 2rem));
-  padding: var(--space-2);
-  border: 0;
-  border-radius: var(--radius);
-  background: var(--deep);
-  color: var(--on-deep);
-  font-size: var(--text-m);
-  line-height: var(--lead-m);
-  white-space: normal;
-}
-
-/* Above the words that open it. Without anchors it stands in the middle of the screen. */
-@supports (position-area: top) {
-  .whyBeyond {
-    inset: auto;
-    margin: 0 0 var(--space-1);
-    position-area: top span-left;
-    position-try-fallbacks: flip-inline, flip-block;
-  }
 }
 
 .band {
@@ -1109,7 +1101,34 @@ button.beyond[popovertarget] {
 }
 
 .failed {
-  padding: calc(var(--bar-height) + var(--space-3)) var(--space-3);
+  max-width: 34rem;
+  padding: calc(var(--bar-height) + var(--space-6)) var(--space-3);
+}
+
+.failed h1 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-l);
+}
+
+.failed p {
+  margin: 0 0 var(--space-3);
+}
+
+.failed button {
+  min-height: var(--target);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-round);
+  background: var(--ink);
+  color: var(--on-deep);
+  font: inherit;
+  cursor: pointer;
+}
+
+.failed .reason {
+  margin-top: var(--space-3);
+  color: var(--ink-soft);
+  font-size: var(--text-s);
 }
 
 /* Read aloud, not shown. */

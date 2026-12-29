@@ -10,6 +10,8 @@ import { ComparedWith } from '../stage/ComparedWith';
 import { hasRoom, WELCOME } from '../stage/welcome';
 import { BackToApp } from './BackToApp';
 import { CountrySearch } from './CountrySearch';
+import { LargeText } from './LargeText';
+import { MenuIcon } from './MenuIcon';
 import { NAME } from './name';
 import { ShockIn } from './ShockIn';
 import { useCountries } from './simulator';
@@ -147,30 +149,31 @@ function More({
       </button>
       <div id={id} className={styles.links} data-open={open}>
         {hasWayAbroad && iso3 && <WayAbroad iso3={iso3} />}
-        {isWorld && (
-          <Link to={`/country/${WORLD}`} className={styles.link}>
-            The whole world at once
-          </Link>
-        )}
         {isWorld && hasRoom() && (
           <Link to={WELCOME} className={styles.link}>
+            <MenuIcon name="play" />
             Play the short story
           </Link>
         )}
         {isAbroad && <ShockIn className={styles.narrow} />}
         <CopyLink className={styles.link} />
         <SaveRun className={styles.link} />
+        <LargeText />
         <NavLink to="/questions" className={styles.link}>
+          <MenuIcon name="question" />
           Questions
         </NavLink>
         <NavLink to={iso3 ? `/tables/occupations/${iso3}` : '/tables'} className={styles.link}>
+          <MenuIcon name="table" />
           Tables
         </NavLink>
         <NavLink to="/how-it-works" className={styles.link}>
+          <MenuIcon name="steps" />
           How it works
         </NavLink>
         {!isWorld && (
           <NavLink to="/" end className={`${styles.link} ${styles.home}`}>
+            <MenuIcon name="map" />
             Map of the world
           </NavLink>
         )}
@@ -206,6 +209,7 @@ function WayAbroad({ iso3 }: { readonly iso3: string }) {
         void navigate(`/country/${within ?? iso3}/abroad?month=${month}`);
       }}
     >
+      <MenuIcon name="globe" />
       {within ? 'Back to the world map' : 'What it does to other countries'}
     </button>
   );

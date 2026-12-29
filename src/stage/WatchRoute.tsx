@@ -18,6 +18,7 @@ import { useOfferRun } from '../export/current';
 import { AskedContext, type Asked } from './asked';
 import { useProgress } from '../world/progress';
 import { WorldWait } from '../world/WorldWait';
+import { NoRun } from './NoRun';
 import { WatchScreen } from './WatchScreen';
 import styles from './stage.module.css';
 
@@ -83,9 +84,11 @@ export function WatchRoute() {
   const job = useMemo(() => worldOf(simulator, watched), [simulator, watched]);
   const progress = useProgress(job);
   const { value: world } = useLoaded(job.promise);
-  const { value: run, failed } = useLoaded(
-    useMemo(() => firstOf(simulator, watched), [simulator, watched]),
-  );
+  const {
+    value: run,
+    failed,
+    reason,
+  } = useLoaded(useMemo(() => firstOf(simulator, watched), [simulator, watched]));
   const { value: otherRun, failed: otherFailed } = useLoaded(
     useMemo(() => secondOf(simulator, watched), [simulator, watched]),
   );
@@ -144,7 +147,7 @@ export function WatchRoute() {
     return <Navigate to={`/country/${iso3}`} replace />;
   }
   if (failed) {
-    return <p className={styles.failed}>This run could not be computed. Try another curve.</p>;
+    return <NoRun reason={reason} />;
   }
   return (
     <main className={styles.route}>

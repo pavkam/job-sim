@@ -83,7 +83,19 @@
   line-height: 26px;
 }
 
+/* The bar stands in the middle of its half, as the words do. */
+.country {
+  --bar: min(100%, 8.5rem);
+  --bar-high: 8px;
+}
+
+.country > span {
+  align-self: center;
+  margin: 2px 0 0;
+}
+
 .jobs {
+  margin-top: 6px;
   color: var(--ink-soft);
   font-size: var(--text-s);
 }

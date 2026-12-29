@@ -43,16 +43,40 @@ export function scaleFor(glass: Glass): number {
 /** Heights below which parts of the page draw closer together, for :root[data-low~='820'] in the style sheets. */
 const LOW = [940, 820, 799, 760];
 
+/** From this width of the page on, for :root[data-wide]: what stood in two columns may stand in four. */
+const WIDE = 1800;
+
 const KEY = 'large-text';
 let scale = 1;
+/** What was chosen on this page, for a browser that keeps nothing. */
+let chosen: boolean | null = null;
 
 /** Whether this browser asked for large text. Without storage nobody did. */
 export function hasLargeText(): boolean {
+  if (chosen !== null) {
+    return chosen;
+  }
   try {
     return localStorage.getItem(KEY) === 'yes';
   } catch {
     return false;
   }
+}
+
+/** Turns large text on or off, at once and for every later visit. */
+export function setLargeText(on: boolean): void {
+  chosen = on;
+  try {
+    if (on) {
+      localStorage.setItem(KEY, 'yes');
+    } else {
+      localStorage.removeItem(KEY);
+    }
+  } catch {
+    // Then it holds until the page is closed.
+  }
+  // For everyone who draws by the size of the window it now has another size.
+  window.dispatchEvent(new Event('resize'));
 }
 
 /**
@@ -66,6 +90,7 @@ export function followWindow(): void {
     const { dataset, style } = document.documentElement;
     const height = window.innerHeight / next;
     dataset.low = LOW.filter(least => height <= least).join(' ');
+    dataset.wide = String(window.innerWidth / next >= WIDE);
     if (next === scale) {
       return;
     }

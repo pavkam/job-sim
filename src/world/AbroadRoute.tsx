@@ -7,6 +7,7 @@ import { scenarioFor, useScenario } from '../curves/useScenario';
 import { fromSearch } from '../share/address';
 import { useArrival } from '../share/arrival';
 import { AskedContext } from '../stage/asked';
+import { NoRun } from '../stage/NoRun';
 import { PlaceContext } from '../stage/place';
 import { worldFor } from '../stage/runs';
 import { WatchScreen } from '../stage/WatchScreen';
@@ -44,7 +45,7 @@ export function AbroadRoute() {
   );
   const job = useMemo(() => worldFor(simulator, scenario), [simulator, scenario]);
   const progress = useProgress(job);
-  const { value: world, failed } = useLoaded(job.promise);
+  const { value: world, failed, reason } = useLoaded(job.promise);
   useOfferRun(world?.total);
   const place = countries?.find(country => country.iso3 === iso3)?.name ?? '';
   // The numbers here are the world's. The run is named after the country with the shock, so without this the (i) and all
@@ -56,7 +57,7 @@ export function AbroadRoute() {
   const asked = useMemo(() => ({ scenario, inWorld: WORLD }), [scenario]);
 
   if (failed) {
-    return <p className={stageStyles.failed}>This run could not be computed. Try another curve.</p>;
+    return <NoRun reason={reason} />;
   }
   return (
     <main className={stageStyles.route}>

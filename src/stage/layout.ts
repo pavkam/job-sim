@@ -89,14 +89,16 @@ const ROW_GAP = 6;
 export const ROW_AIR = 5;
 const ROW_LEAST = 40;
 const UNIT_LINE = 28;
+/** The notice "Simulation, not a forecast": under the date, or on top of the stage where the date stands in the band. */
+export const NOTICE_LINE = 20;
 const SEAT_MOST = 20;
 /** Place names and counts stand above the figures. The fine places have one line more, for their unit. */
 const PLACE_HEAD = 54;
 const FINE_HEAD = 72;
 /** For the number of the other future. */
 export const OTHER_LINE = 18;
-/** In the middle column: the date and a sentence of two lines above the country, one more when nobody walks. Below, the way to other countries and the mood. */
-const WORDS_ABOVE = 160;
+/** In the middle column: the date and a sentence of two lines above the country, with the notice between them, one more when nobody walks. Below, the way to other countries and the mood. */
+const WORDS_ABOVE = 184;
 const MOVED_LINES = 48;
 const MOOD_BELOW = 128;
 /** The pill of "What could be done?" with its gap: the map gives up this much for it (DESIGN.md). */
@@ -222,9 +224,11 @@ export function layOut(
   const crowdWidth = width - crowdX - columns.country - columns.places - 2 * GAP - MARGIN;
   const inner = crowdWidth - 2 * AIR;
   const groups = GROUP_IDS.map((_, g) => g);
+  /** Where rows and places begin. */
+  const top = AIR + (isNarrow(width) ? NOTICE_LINE : 0);
 
   // Rows of people: about as wide as each other, with the largest seats that fit the highest month.
-  const free = height - 2 * AIR - UNIT_LINE - ROW_GAP * (groups.length - 1);
+  const free = height - top - AIR - UNIT_LINE - ROW_GAP * (groups.length - 1);
   // In a low window the rows share what there is. Otherwise nobody would find a seat.
   const rowLeast = Math.min(ROW_LEAST, free / groups.length);
   const best = packRows({ startSeats, mostSeats }, { inner, free, least: rowLeast });
@@ -233,7 +237,7 @@ export function layOut(
   const plates: Box[] = [];
   const names: Box[] = [];
   const seating: Seating[] = [];
-  let y = AIR;
+  let y = top;
   for (const g of groups) {
     const rows = best.rows[g]!;
     const plateHeight = Math.max(rowLeast, rows * seatHeight + 2 * ROW_AIR) + slack;
@@ -254,7 +258,7 @@ export function layOut(
   const placeWidth = (columns.places - columns.gap) / 2;
   const across = placeWidth - 2 * columns.pad;
   // Without the country, the way to other countries stands under the places.
-  const placeSpace = height - 2 * AIR - 2 * PLATE_GAP - (isNarrow(width) ? UNIT_LINE : 0);
+  const placeSpace = height - top - AIR - 2 * PLATE_GAP - (isNarrow(width) ? UNIT_LINE : 0);
   /** Height that a row of two places needs for its fullest month, with seats of this width. */
   const needs = (row: number, seat: number) => {
     // Crime and early deaths have marks with a unit of their own.
@@ -279,7 +283,7 @@ export function layOut(
   );
   /** Nobody needs more than the least room, so fewer people wouldn't help. */
   const isLeast = [0, 1].every(row => least[row]! <= rowHead(row) + AIR + PLACE_LEAST);
-  let placeY = AIR;
+  let placeY = top;
   placeHeights.forEach((plateHeight, row) => {
     for (const column of [0, 1]) {
       const x = placesX + column * (placeWidth + columns.gap);
@@ -301,9 +305,9 @@ export function layOut(
 
   const middle = {
     x: crowdX + crowdWidth + GAP,
-    y: AIR,
+    y: top,
     width: columns.country,
-    height: height - 2 * AIR,
+    height: height - top - AIR,
   };
   const narrow = isNarrow(width);
   const above = story
@@ -398,7 +402,7 @@ function cardOf(closed: StageLayout) {
   const others = GROUP_IDS.length - 1;
   const pad = CARD_PAD[closed.height < CARD_LOW ? 0 : 1];
   const plateX = closed.names[0]!.x - CARD_ARROW;
-  const height = closed.height - 2 * AIR - UNIT_LINE - others * (line + gap);
+  const height = closed.height - closed.plates[0]!.y - AIR - UNIT_LINE - others * (line + gap);
   return {
     line,
     gap,
@@ -469,7 +473,7 @@ export function openUp(
   const plates = [...closed.plates];
   const names = [...closed.names];
   const seating = [...closed.seating];
-  let y = AIR;
+  let { y } = closed.plates[0]!;
   let opened: Opened | undefined;
   GROUP_IDS.forEach((_, g) => {
     if (g === group) {
