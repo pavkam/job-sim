@@ -61,6 +61,29 @@ One rhythm of 8: 8, 16, 24, 32, 48, 64. The half step of 4 only joins two things
 - Text to the text it belongs to: 0. Between paragraphs: 8. Above a heading: 24, below it: 8.
 - Corners 4. Round only for buttons, switches and the knob of a slider. The one shadow belongs to things that float: sheet, tooltip, menu.
 
+## Numbers
+
+The user, 2026-12-29: "we need some common components…100 of 100 is 100% no?" and "a quick graph that has two colors of how much is that loss actually?" So a number looks the same wherever it stands, and **every part of a whole is a percentage**. "Of 100", "1 in 8", "9 in 10" and "of $100" aren't used as numbers. Only deaths and crime are counted per 100,000 people. The picture of 100 people stays a picture. Screens that still say it the old way change one after the other.
+
+Five components in `src/design/values`, and nothing else draws a number with a picture. All states on all grounds stand at `#/numbers` while developing.
+
+| What it is | Picture | Words |
+| --- | --- | --- |
+| **Amount** | none | "149 million", "$28.6 trillion" |
+| **Share** of a whole | a small pie, as high as the letters | "149 million, 84%" |
+| **Level** on a scale of our own, such as resentment | a line with two ends and a mark, never a pie | "84%", at the end "100%, the top of our scale" |
+| **Chance** | a bar from 0 to 100%, the likely range filled, the middle marked | "5%, between 0.6% and 29%" |
+| **Change** since the start | a short bar in two colours: what is left, what is gone | "12.8% lower" |
+
+- The words come first in meaning: the picture is hidden from screen readers and never says something the words don't.
+- **The whole is named,** at the latest in the (i). For *Working people* it is everyone who worked or looked for work at the start.
+- **The two colours of a change** are `--kept` and `--gone`: dark teal and copper on light ground, near white and copper on the deep band. They differ in lightness too. Never red or green. A deep area says so with `data-ground="deep"`.
+- **The bar is true to scale from zero.** At least 1 px shows if anything is gone. More than at the start goes on past the start as a hollow piece. Bars below each other begin at the same place and have one length for the start, so the longest loss is seen down the column. On touch: "$62,000 left of $74,600".
+- **Never 100% unless it is all, never 0% unless it is nothing:** "over 99%", "under 0.1%". Shares have one decimal below 10%, chances are whole from 1% on.
+- A chance says its middle first, then its range. The range is as easy to see as the middle, because it is what we know.
+- Nothing jumps while a run plays: digits of equal width, pictures of fixed width, and the range hangs below without moving anything.
+- For a sentence there is the text form of each, in `say.ts`. The rounding stands there and in `format.ts`, nowhere else.
+
 ## Screens
 
 The top bar is the same everywhere, 56 high, without a line below: name, country (a button that opens the search), switch *Shape | Watch* once a country is chosen, then *Tables* and *How it works* on the right.
@@ -130,7 +153,7 @@ These are examples we made up, not forecasts, and the panel says so in its last 
 **Open a group.** A click on a group's name (it has a small arrow after it, Enter works too) shows which occupations are in it, in the same place, while the run goes on. Not drawn yet, to be judged from a video.
 - **On a phone** a touch on a row opens a sheet from below, as "What could be done?" does, at most 62% high, while the run goes on above it. Head: the group's figure and name at 18, its number and change, the (i) of the row, ×. Then the same rows of at least 44: left the name, below it in soft ink people and pay, right "**12% fewer**" at 600. No bars, no figures. A touch on another row exchanges the content without closing the sheet, and that row has the ink outline. Only one sheet is open at a time.
 - The opened plate holds as many rows as have room with people in their size, at most seven: its largest occupations by people at the start, then "Everyone else". The order stays for the whole run.
-- **One grid for the head and all rows:** the arrow, the name (up to 344, two lines if it must), the number right-aligned (50), the people. The head has the pay over the people and "Change its curve" at the right edge. The second line, soft, says "12% fewer, $84,200 a year".
+- **One grid for the head and all rows:** the arrow, the name (up to 344, two lines if it must), the number right-aligned (50), the people. The head has the pay over the people, with its bar. "Change its curve" stands at the right end of the last line, beside the rule for the losses. The second line, soft, says "12% fewer", then the bar of the pay and "$84,200 a year".
 - The inside distance is 16 on all four sides, 8 in stages below 480 high.
 - **One figure stays as many people as before, and everybody stays a person.** The seven other groups make room: each becomes one line of 24 with its name and its figures at half the size, ghosts included, gaps of 8. The opened group keeps its size, because the places at the right have the same, and a figure mustn't change on its way there. Whoever walks to a small row shrinks on the way.
 - The figures of the opened group are shared out by largest remainder, so that their number stays the same. They walk the straight way to their new seats in 500 ms, spread over 200, while the plates change their height in 400. The same person stays the same person. Closing is the same in reverse. Nobody else on the stage stops or jumps.
@@ -204,7 +227,7 @@ Shape is the same. In Watch the world opens on the **map**: the whole stage turn
 - **The way in** is the same menu. Below the stories, behind a hairline: "Another country, same curves", the search field, and under it three names: the country visited last, then Germany, the United States, India, without the own one. Month, pause and speed stay. One comparison at a time: a country takes an answer back, and the other way round. Not in a world run. The chip reads "Compared with **Germany** ×".
 - **Only shares are compared, never amounts.** The other run is scaled to this country: money times own start / other start, people times own workers / other workers at the start. So lines, ink marks and percentages work as they are. The first line of a money tile stays this country's amount.
 - **The name stands instead of "in the other":** "1.0% lower in Germany". Only if it doesn't fit, "in the other".
-- **Places count of 100 workers,** those who had work before the shock: "**8.1** of 100 workers", below it the ink stroke and "3.2 in Germany". Too ill, crime and died early count of 100,000. A place never changes its unit during a run and never loses it: "likely fewer" stands on a line of its own below the number. The amount stays in the (i). *Working people* does the same: "87 of 100, 88 in Germany".
+- **Places count of 100 workers,** those who had work before the shock: "**8.1** of 100 workers", below it the ink stroke and "3.2 in Germany". Too ill, crime and died early count of 100,000. A place never changes its unit during a run and never loses it: "likely fewer" stands on a line of its own below the number. The amount stays in the (i). *Working people* does the same: "84%, 86% in Germany".
 - **The middle belongs to the two.** In place of the caption and the one map: a heading of two lines at 14 in ink, "The economy in **October 2041**, / when the United States is lowest", because the large date above shows another month (a click on the month goes there and pauses), two outlines side by side, each as large as its half allows, below each the name at 14, "**7.4% smaller**" at 22 so that it stays on one line (20 below 860 high) for the economy, and "13 of 100 jobs gone" at 13. Below 800 high the outlines go, never the words. Text lies above the walking figures. "What could be done?" stays, "What it does to other countries" gives up its place.
 - **One sentence says why,** at 14, with an (i): "The same curves hit the United States harder. The largest reason: **it trades less with other countries, so more of the loss stays at home**." At 13 below 1360. Never "mainly because": the largest of three reasons can be a fifth of the difference. The reason comes from the model (`contrast`): the country runs again with one thing borrowed from the other. Nobody writes it by hand.
 - **"Harder" means the economy, and the jobs may say the opposite.** In India far fewer people are without work than in Germany, but the economy shrinks more. If the two disagree, a second sentence says so and names the country: "But more people keep working in India."
@@ -453,7 +476,7 @@ Eight graphs, about 330 x 286. Header (44): figure, short name, people. Footer: 
 - The vertical scale runs from the lowest to the highest value of both lines, and never less than 4% of the value, so a tiny change looks tiny. Large charts say so when the axis does not start at zero.
 - One time for all: hover or drag in any chart moves the playhead in every one.
 - A click on a chart opens the sheet at "Why it moved".
-- Never two scales in one chart, never a pie, never a ring.
+- Never two scales in one chart. A pie only as the small sign of a share beside its number, never as a chart.
 - In the tables, bars stand inside the cells in `--ink-soft`.
 
 ## The sheet: why it moved, and where it comes from
@@ -470,7 +493,7 @@ One sheet for every number, chart and table. 480 wide, from the right, full heig
 
 **No sign of the workshop.** No names of files or fields, no units such as "log odds", no arrows, no "awaiting a study". Codes of a source stand only behind "Exact place and checks". Many records of one kind are one entry, "What each kind of business buys from the others: 784 numbers", and open as a small table.
 
-**One thing has one number.** The sheet shows it in the form of the stage: resentment "85 of 100", unrest as a range with "our best guess: 1 in 18" below. A box that counts only what the shock adds says "more": "744,000 more".
+**One thing has one number.** The sheet shows it in the form of the stage: resentment "85%", the chance of unrest "5%" with "This is our best guess. Likely is anything between 0.6% and 29%." below. A box that counts only what the shock adds says "more": "744,000 more".
 
 **A note directly beneath a table** (16, `--ink-soft`, at most 46rem wide, 24 below the last row) says what the simulation does not do with these numbers, and why. Only *Religion* has one: "Losing work may change religious life, but the evidence is thin." The same words stand in *How it works*. The table is called "Religion in the United States", never what people "believe": the source counts who belongs to which religion, or to none.
 
@@ -505,7 +528,7 @@ One sheet for every number, chart and table. 480 wide, from the right, full heig
 - **Say it beside the number when it is probably too high.** Early deaths, illness and crime rest on studies from richer countries (`EffectRecord.borrowed`). Where the country isn't one of those, the header says "38,000, likely fewer" instead of "38,000 more", and the (i) explains why. On the world map the legend of these facts has the line "Probably too high in poorer countries".
 - **An early death is a plain upright stroke.** It fades in over 700 ms. Nobody walks there, falls or disappears in view. When the big figures lose one, its seat turns into a ghost.
 - Crime uses small slate figures, `plain`, without colour or trade. We have no evidence that would name a trade, and none may be suggested.
-- **Unrest is a chance, not an event, and the least certain number of all.** So the range is the number: "Unrest within a year: 1 in 100 to 1 in 5". The best guess alone stands only in the (i), beside the range and the reason why it is so wide. This holds for every screen, also for *Look closer*, where it is a band, not a line, and for *Two futures*, where both columns show ranges and the row gets two bands instead of dots. No sentence of the caption or of *Two futures* is built on it. No crowds, no fire, no alarm colour. Resentment deepens the tone of the land, in one hue. While unrest lasts, an outline and a line of text say so.
+- **Unrest is a chance, not an event, and the least certain number of all.** So the middle never stands without its range, in words or as the filled part of its bar: "Unrest within a year: 5%, between 0.6% and 29%". The (i) says why it is so wide. This holds for every screen, and for *Two futures*, where both columns show ranges and the row gets two bands instead of dots. No sentence of the caption or of *Two futures* is built on it. No crowds, no fire, no alarm colour. Resentment deepens the tone of the land, in one hue. While unrest lasts, an outline and a line of text say so.
 - No sound, no counters that race, no praise for a result. A run never ends with a score.
 
 ## Words

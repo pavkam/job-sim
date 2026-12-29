@@ -21,6 +21,10 @@ export const color = {
   createdPale: '#ffe9ae',
   createdLine: '#a87a00',
   markSober: '#41525a',
+  kept: '#1d5661',
+  gone: '#b86a34',
+  keptOnDeep: '#e6f1ee',
+  goneOnDeep: '#d97f4a',
 } as const;
 
 /** Where a person came from. A figure keeps this colour for life. */

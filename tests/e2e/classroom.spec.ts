@@ -101,7 +101,7 @@ test('another country goes through the same curves, and only shares are compared
     .click();
   await expect(page.getByRole('region', { name: 'United States and Germany' })).toBeVisible();
   await expect(page.getByText('Compared with Germany')).toBeVisible();
-  await expect(page.getByText(/^\d+ of 100( in both|, \d+ in Germany)$/)).toBeVisible();
+  await expect(page.getByText(/^\d+%( in both|, \d+% in Germany)$/)).toBeVisible();
 
   // The maps speak of one month, and a click goes there.
   const month = page.getByTitle('Show this month');

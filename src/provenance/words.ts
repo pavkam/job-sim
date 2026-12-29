@@ -14,7 +14,7 @@ import {
   type Unit,
 } from '../contract';
 import { formatChange, formatValue } from '../app/format';
-import { oddsWords } from '../stage/words';
+import { sayLevel, sayPercent } from '../design/values';
 
 export const QUALITY_WORDS: Readonly<Record<Quality, string>> = {
   measured: 'Published',
@@ -321,11 +321,11 @@ export function shortTitle({
   return `${names.join(' and ')} ${year}`;
 }
 
-/** Three numbers aren't said in their unit: resentment is "85 of 100", the chance of unrest "5.6 in 100" and the Gini "23.1", as on the stage. */
-const OF_100: Readonly<Partial<Record<MetricId, string>>> = {
-  resentment: 'of 100',
-  unrestChance: 'in 100',
-  gini: '',
+/** Three numbers aren't said in their unit: resentment is "85%" of its scale, the chance of unrest "5.6%" and the Gini "23.1", as on the stage. */
+const OF_100: Readonly<Partial<Record<MetricId, (value: number) => string>>> = {
+  resentment: sayLevel,
+  unrestChance: share => sayPercent(share),
+  gini: value => of100(value, 'gini'),
 };
 
 const of100 = (value: number, id: MetricId) =>
@@ -346,14 +346,14 @@ const from100 = (value: number) =>
 /** A number of the sheet, said as on the stage. */
 export function sayValue(value: number, unit: Unit, id: MetricId | undefined): string {
   if (id && OF_100[id] !== undefined) {
-    return `${of100(value, id)} ${OF_100[id]}`.trim();
+    return OF_100[id](value);
   }
   return unit === 'index' ? from100(value) : formatValue(value, unit);
 }
 
 /** The start of a sum, as finely as its parts, so that a reader can add them up. */
 export const sayStart = (value: number, unit: Unit, id: MetricId | undefined): string =>
-  id === 'resentment' ? from100(value) : sayValue(value, unit, id);
+  id === 'resentment' ? `${from100(value)}%` : sayValue(value, unit, id);
 
 export function sayChange(value: number, unit: Unit, id: MetricId | undefined): string {
   return formatChange(value, part =>
@@ -364,18 +364,6 @@ export function sayChange(value: number, unit: Unit, id: MetricId | undefined): 
 /** How far one of these moved: "24 points more". */
 export const pointsMoved = (change: number, id: MetricId) =>
   `${of100(Math.abs(change), id)} points ${change > 0 ? 'more' : 'fewer'}`;
-
-/** "1 in 200 to 1 in 3" */
-export function betweenWords({
-  low,
-  high,
-}: {
-  readonly low: number;
-  readonly high: number;
-}): string {
-  const [from, to] = [oddsWords(low), oddsWords(high)];
-  return from === to ? from : `${from} to ${to}`;
-}
 
 /**
  * What a second source says, in our unit. Some checks noted it as the publisher prints it, such as 54.07 for a share of 0.54.

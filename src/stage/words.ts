@@ -2,6 +2,7 @@ import { isAboutAsBefore } from '../app/aboutAsBefore';
 import { formatMoney, formatPeople, formatPercent } from '../app/format';
 import { dateOf, GROUP_IDS, nodeIndex, MOST_TIMES } from '../contract';
 import type { MetricId, PlaceId, Run } from '../contract';
+import { sayChanceInFull } from '../design/values';
 
 const MONTHS = [
   'January',
@@ -103,23 +104,10 @@ export function unrestSince(run: Run, entry: number): string | null {
   return `${MONTHS[month - 1]!} ${year}`;
 }
 
-/** 0.125 as "1 in 8", 0.7 as "7 in 10". Beyond 1 in 20, one digit says all that anyone knows. */
-export function oddsWords(chance: number): string {
-  if (chance < 0.001) {
-    return 'under 1 in 1,000';
-  }
-  if (chance > 0.95) {
-    return 'over 9 in 10';
-  }
-  if (chance > 0.55) {
-    return `${Math.round(chance * 10)} in 10`;
-  }
-  const people = 1 / chance;
-  return `1 in ${people < 20 ? Math.round(people) : Number(people.toPrecision(1)).toLocaleString('en-US')}`;
-}
-
-/** The chance of unrest is the least certain number of all, so its range is the number: "1 in 100 to 1 in 5". */
-export function rangeWords({ low, high }: Run['unrestRange'], entry: number): string {
-  const [from, to] = [oddsWords(low[entry]!), oddsWords(high[entry]!)];
-  return from === to ? from : `${from} to ${to}`;
-}
+/** The chance of serious unrest within a year: "12%, between 0.5% and 33%". */
+export const unrestWords = ({ metrics, unrestRange }: Run, entry: number): string =>
+  sayChanceInFull(
+    metrics.unrestChance.values[entry]!,
+    unrestRange.low[entry]!,
+    unrestRange.high[entry]!,
+  );

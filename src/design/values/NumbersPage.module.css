@@ -1,0 +1,40 @@
+.page > section {
+  padding: var(--space-3);
+  padding-top: var(--bar-height);
+}
+
+.page > [data-on='plate'] {
+  background: var(--plate);
+}
+
+.page > [data-on='deep'] {
+  background: var(--deep);
+  color: var(--on-deep);
+}
+
+.small,
+.text,
+.headline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-3);
+}
+
+.small {
+  font-size: var(--text-s);
+}
+
+.headline {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-strong);
+  line-height: var(--lead-xl);
+}
+
+.page ul {
+  display: grid;
+  gap: var(--space-half);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}

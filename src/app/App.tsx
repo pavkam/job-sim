@@ -10,6 +10,7 @@ import {
   FIRST,
   HOW,
   MAP,
+  NUMBERS,
   QUESTION,
   QUESTIONS,
   SHAPE,
@@ -56,6 +57,7 @@ function Page() {
             <Route path="questions/:id" element={<QUESTION.Screen />} />
             <Route path="how-it-works" element={<HOW.Screen />} />
             <Route path="sources" element={<SOURCES.Screen />} />
+            {NUMBERS && <Route path="numbers" element={<NUMBERS.Screen />} />}
             <Route path="*" element={<NoSuchPage />} />
           </Routes>
           <Landing />

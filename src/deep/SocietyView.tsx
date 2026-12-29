@@ -6,7 +6,8 @@ import type { GroupId } from '../contract';
 import { groupColor } from '../design/tokens';
 import type { StageClock } from '../stage/clock';
 import { Explain } from '../stage/Explain';
-import { dateWords, oddsWords } from '../stage/words';
+import { Scale, sayChance, sayLevel, sayRange, ChanceBar } from '../design/values';
+import { dateWords } from '../stage/words';
 import styles from './deep.module.css';
 import { countsSpending } from '../app/facts';
 import { useCountry } from '../app/simulator';
@@ -165,7 +166,8 @@ export function SocietyView({ run, clock, entry }: Props) {
               figure={{ of: 'metric', id: 'resentment' }}
               values={resentment.values}
               baseline={resentment.baseline}
-              words={value => `${Math.round(value * 100)} of 100`}
+              picture={value => <Scale level={value} />}
+              words={sayLevel}
             />
             <SmallChart
               compact
@@ -176,14 +178,17 @@ export function SocietyView({ run, clock, entry }: Props) {
               figure={{ of: 'metric', id: 'unrestChance' }}
               values={chance.values}
               baseline={chance.baseline}
-              words={() => {
-                const low = run.unrestRange.low[entry] ?? 0;
-                const high = run.unrestRange.high[entry] ?? 0;
-                return oddsWords(low) === oddsWords(high)
-                  ? oddsWords(low)
-                  : `${oddsWords(low)} to ${oddsWords(high)}`;
-              }}
-              change={() => 'least certain'}
+              picture={value => (
+                <ChanceBar
+                  chance={value}
+                  low={run.unrestRange.low[entry] ?? 0}
+                  high={run.unrestRange.high[entry] ?? 0}
+                />
+              )}
+              words={sayChance}
+              change={() =>
+                sayRange(run.unrestRange.low[entry] ?? 0, run.unrestRange.high[entry] ?? 0)
+              }
             />
             <SmallChart
               compact

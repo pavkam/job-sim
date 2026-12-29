@@ -12,7 +12,6 @@ import type { StageLayout } from './layout';
 import { legAt, newSpot, place, riseFrom } from './moment';
 import { bandAround, extentOf, rangeInWords } from './ranges';
 import { castFor } from './scene';
-import { oddsWords } from './words';
 
 let run: Run;
 let plan: Choreography;
@@ -413,20 +412,6 @@ describe('how sure', () => {
     expect(at(86, 96.5)).toBe('(3.5% to 14%)');
     expect(at(99, 104)).toBe('(−1% to 4%)');
     expect(at(100, 100)).toBe('');
-  });
-});
-
-describe('words', () => {
-  test('a chance reads as people would say it', () => {
-    expect([0.0001, 0.0049, 0.013, 0.125, 0.5, 0.7, 0.99].map(oddsWords)).toEqual([
-      'under 1 in 1,000',
-      '1 in 200',
-      '1 in 80',
-      '1 in 8',
-      '1 in 2',
-      '7 in 10',
-      'over 9 in 10',
-    ]);
   });
 });
 

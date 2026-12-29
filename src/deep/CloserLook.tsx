@@ -105,7 +105,7 @@ export function CloserLook({ run, clock, left, onClose, byItself = false }: Prop
   };
 
   return (
-    <section className={styles.closer} style={{ left }} aria-label="Look closer">
+    <section className={styles.closer} data-ground="deep" style={{ left }} aria-label="Look closer">
       <header className={styles.top}>
         <div
           ref={tabsRef}

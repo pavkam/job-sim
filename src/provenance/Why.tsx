@@ -23,7 +23,6 @@ import { useSure } from './useSure';
 import {
   amountWords,
   baselineOf,
-  betweenWords,
   changeWords,
   TOO_CLOSE,
   LEAST_PART,
@@ -32,7 +31,7 @@ import {
   sayValue,
   whenOf,
 } from './words';
-import { oddsWords } from '../stage/words';
+import { sayChance, sayRange } from '../design/values';
 import answers from './WithAnswer.module.css';
 import styles from './Why.module.css';
 
@@ -214,11 +213,11 @@ function Headline({ step: { question, explanation } }: { readonly step: ChainSte
     return (
       <>
         <h2>
-          {title}: {between ? betweenWords(between) : sayValue(value, unit, id)}
+          {title}: {between ? sayChance(value) : sayValue(value, unit, id)}
         </h2>
-        {between && <p>Our best guess: {oddsWords(value)}</p>}
+        {between && <p>{sayRange(between.low, between.high)}</p>}
         <p>
-          {between ? oddsWords(baseline) : sayValue(baseline, unit, id)} without the shock, in{' '}
+          {between ? sayChance(baseline) : sayValue(baseline, unit, id)} without the shock, in{' '}
           {when}
         </p>
       </>

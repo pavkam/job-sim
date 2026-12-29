@@ -94,7 +94,7 @@
   }
 
   /* The short lines under the four facts go; their (i) still says what each one means. */
-  .closer .chartCompact p span {
+  .closer .chartCompact p > span {
     display: none;
   }
 
@@ -674,6 +674,14 @@
   .payBar span {
     transition: none;
   }
+}
+
+/* The small scale or bar before a value. Its marks reach a little over its ends. */
+.picture {
+  display: inline-flex;
+  height: 1em;
+  align-items: center;
+  margin: 0 10px 0 2px;
 }
 
 .chartCompact strong {

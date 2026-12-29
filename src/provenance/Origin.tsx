@@ -1,7 +1,7 @@
 import { isAboutAsBefore } from '../app/aboutAsBefore';
 import { Link } from 'react-router';
 import type { Explanation, Question } from '../contract';
-import { oddsWords } from '../stage/words';
+import { sayChance, sayRange } from '../design/values';
 import { EffectEntry } from './EffectEntry';
 import { hasNumber } from '../how/effects';
 import { FEW, kindsOf } from './groups';
@@ -11,7 +11,6 @@ import { Method } from './Method';
 import { richestWords } from './richest';
 import {
   baselineOf,
-  betweenWords,
   changeWords,
   TOO_CLOSE,
   said100,
@@ -29,6 +28,20 @@ interface Props {
   readonly what?: string | undefined;
   readonly explanation: Explanation;
 }
+
+/** "Between 1% and 90% is likely. This is our best guess." */
+const rangeSentence = ({ low, high }: NonNullable<Explanation['between']>) => {
+  const range = sayRange(low, high);
+  return range && `This is our best guess. Likely is anything ${range}.`;
+};
+
+/** What the percentage beside a number is a part of, where the stage has no room to say it. */
+const WHOLE: Readonly<Partial<Record<string, string>>> = {
+  employed:
+    'The percentage beside it is the share of everyone who worked or looked for work at the start.',
+  resentment:
+    'It is a level on a scale of our own, not a share of the people. 100% is the top of the scale.',
+};
 
 /** "Where it comes from": the number, the calculation, the records and the effects. */
 export function Origin({ question, what, explanation }: Props) {
@@ -57,19 +70,22 @@ export function Origin({ question, what, explanation }: Props) {
       {value !== undefined && unit && (
         <p className={styles.value}>
           {quality === 'estimated' && <span aria-label="Our estimate:">≈ </span>}
-          {between ? betweenWords(between) : sayValue(value, unit, id)}
+          {between ? sayChance(value) : sayValue(value, unit, id)}
         </p>
       )}
-      {between && value !== undefined && <p>Our best guess: {oddsWords(value)}</p>}
+      {between && <p>{rangeSentence(between)}</p>}
       {when && value !== undefined && (
         <p>
           {when}
           {baseline !== undefined &&
             (id
-              ? `, ${between ? oddsWords(baseline) : sayValue(baseline, unit!, id)} without the shock`
+              ? `, ${between ? sayChance(baseline) : sayValue(baseline, unit!, id)} without the shock`
               : `, ${changeWords(value, baseline, isShare)}${isNear ? TOO_CLOSE : ''}`)}
         </p>
       )}
+      {question.kind === 'simulated' &&
+        question.figure.of === 'metric' &&
+        WHOLE[question.figure.id] !== undefined && <p>{WHOLE[question.figure.id]}</p>}
       <p className={styles.soft}>
         {`${said}${/[.!?]$/.test(said) ? '' : '.'} `}
         {simulated &&

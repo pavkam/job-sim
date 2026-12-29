@@ -134,13 +134,13 @@ test('a large difference says why in one plain line, where that is known', () =>
 });
 
 test('resentment is said as on the screen, and its parts finely enough to add up', () => {
-  expect(sayValue(0.849, 'index', 'resentment')).toBe('85 of 100');
+  expect(sayValue(0.849, 'index', 'resentment')).toBe('85%');
   const parts = [0.639, 0.124, 0.061, 0.025];
   const [start, ...changes] = [
     sayStart(parts[0]!, 'index', 'resentment'),
     ...parts.slice(1).map(part => sayChange(part, 'index', 'resentment')),
   ];
-  expect([start, ...changes]).toEqual(['63.9', '+12.4', '+6.1', '+2.5']);
+  expect([start, ...changes]).toEqual(['63.9%', '+12.4', '+6.1', '+2.5']);
   expect(Math.round(63.9 + 12.4 + 6.1 + 2.5)).toBe(85);
 });
 

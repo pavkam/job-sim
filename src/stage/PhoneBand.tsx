@@ -42,6 +42,7 @@ export function PhoneBand({
   return (
     <section
       className={styles.band}
+      data-ground="deep"
       data-low={low}
       data-pill={pill !== undefined}
       data-compared={useOther() !== null}

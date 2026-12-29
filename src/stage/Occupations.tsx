@@ -1,7 +1,9 @@
+import { useMemo } from 'react';
 import { useNavigate } from 'react-router';
 import { formatMoney, formatPeople } from '../app/format';
 import { factKey, WORLD } from '../contract';
 import type { GroupId, Run, Taxonomy } from '../contract';
+import { ChangeBar, mostOf, sayLeft } from '../design/values';
 import { InfoButton } from '../provenance/InfoButton';
 import type { StageClock } from './clock';
 import { Explain } from './Explain';
@@ -9,6 +11,7 @@ import { gridOf } from './grid';
 import type { Box, Opened } from './layout';
 import type { Team } from './open';
 import { usePlaceIn } from './place';
+import compared from './compared.module.css';
 import styles from './stage.module.css';
 import { changeInPeople, usePays } from './teamWords';
 import { useEntry } from './useClock';
@@ -16,6 +19,7 @@ import { useEntry } from './useClock';
 interface Props {
   readonly run: Run;
   readonly clock: StageClock;
+  readonly group: GroupId;
   readonly taxonomy: Taxonomy;
   readonly teams: readonly Team[];
   readonly opened: Opened;
@@ -55,7 +59,7 @@ export function SharedBy({ run, teams }: Pick<Props, 'run' | 'teams'>) {
   );
 }
 
-/** Leads to the curve of a group. At the right end of its head. */
+/** Leads to the curve of a group. At the right end of the line that says how its losses are shared. */
 export function ChangeCurve({ run, group }: { readonly run: Run; readonly group: GroupId }) {
   const navigate = useNavigate();
   return (
@@ -70,11 +74,12 @@ export function ChangeCurve({ run, group }: { readonly run: Run; readonly group:
 }
 
 /** The words of an opened group: its occupations with their people, and by which rule they lose their jobs. */
-export function Occupations({ run, clock, taxonomy, teams, opened }: Props) {
+export function Occupations({ run, clock, group, taxonomy, teams, opened }: Props) {
   const entry = useEntry(clock);
   const inPlace = usePlaceIn();
   const { where } = run.scenario;
   const pays = usePays(run, taxonomy, teams);
+  const most = useMemo(() => mostOf(pays.filter(pay => pay !== undefined)), [pays]);
   const nameOf = (id: string) => taxonomy.occupations.find(one => one.id === id)?.name ?? id;
   return (
     <div className={styles.occupations}>
@@ -119,8 +124,22 @@ export function Occupations({ run, clock, taxonomy, teams, opened }: Props) {
                 {formatPeople(people[entry]!, 'short', { steady: true })}
               </p>
               <p className={styles.openMore}>
-                {changeInPeople(people[entry]!, people[0]!)}
-                {pay !== undefined && `, ${formatMoney(pay, 'word', { steady: true })} a year`}
+                <span className={styles.fewer}>
+                  {changeInPeople(people[entry]!, people[0]!)}
+                  {pay !== undefined && <span className={compared.unseen}>,</span>}
+                </span>
+                {pay !== undefined && (
+                  <>
+                    {' '}
+                    <ChangeBar
+                      now={pay}
+                      start={pays[k]![0]!}
+                      most={most}
+                      title={`Pay a year: ${sayLeft(pay, pays[k]![0]!, formatMoney)}`}
+                    />{' '}
+                    {formatMoney(pay, 'word', { steady: true })} a year
+                  </>
+                )}
               </p>
             </li>
           );
@@ -131,6 +150,7 @@ export function Occupations({ run, clock, taxonomy, teams, opened }: Props) {
         style={{ ...place(opened.rule), paddingLeft: opened.columns.arrow, paddingTop: 4 }}
       >
         <SharedBy run={run} teams={teams} />
+        <ChangeCurve run={run} group={group} />
       </p>
     </div>
   );

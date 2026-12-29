@@ -1,7 +1,7 @@
 import { use, useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { windowSize } from '../app/bigScreen';
-import { formatCount, formatPeople } from '../app/format';
+import { formatCount, formatMoney, formatPeople } from '../app/format';
 import { GROUP_IDS, GROUP_NAMES, NODE_COUNT, nodeIndex, PLACE_IDS, WORLD } from '../contract';
 import type { GroupId, MetricId, PlaceId, Run } from '../contract';
 import { taxonomyOf, useLoaded, useSimulator } from '../app/simulator';
@@ -18,6 +18,7 @@ import { MapPeopleSwitch, WorldStage } from '../world/WorldStage';
 import type { Size } from '../curves/useSize';
 import { rememberView } from '../deep/memory';
 import { groupShortName } from '../design/tokens';
+import { Chance, ChangeBar, Level, mostOf, sayLeft, sayPercent, Share } from '../design/values';
 import { useSheet, useSheetState } from '../provenance/openSheet';
 import { Caption } from './Caption';
 import { StageClock } from './clock';
@@ -30,7 +31,7 @@ import { isNarrow, isUpright, LEAST_MAP, OTHER_LINE, withPassage } from './layou
 import { NotAForecast } from './NotAForecast';
 import type { Box } from './layout';
 import { MoneyChart } from './MoneyChart';
-import { ChangeCurve, Occupations } from './Occupations';
+import { Occupations } from './Occupations';
 import type { Team } from './open';
 import { isPhone } from './phone';
 import { PhoneBand } from './PhoneBand';
@@ -50,6 +51,7 @@ import { Speaking } from './Speaking';
 import { useSpoken } from './spoken';
 import { StageCanvas } from './StageCanvas';
 import type { MarkUnits } from './StageCanvas';
+import compared from './compared.module.css';
 import styles from './stage.module.css';
 import { useTour, YOUR_TURN } from './tour';
 import { TourText } from './TourText';
@@ -62,7 +64,7 @@ import { useEntry } from './useClock';
 import { Pair, PairLine } from './Pair';
 import { lettersIn, ofWorkers } from './shares';
 import { changeInPay } from './teamWords';
-import { dateWords, movedWords, rangeWords, unrestSince } from './words';
+import { dateWords, movedWords, unrestSince } from './words';
 
 interface Props {
   readonly run: Run;
@@ -321,7 +323,7 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
             run={run}
             clock={clock}
             date={<Today run={run} clock={clock} short={width < ROOM_FOR_MONTH} />}
-            mood={<Mood run={run} clock={clock} />}
+            mood={<Mood run={run} clock={clock} stacked />}
             low={lowPhone}
             pill={
               bandPill ? (
@@ -338,6 +340,7 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
         ) : (
           <section
             className={styles.band}
+            data-ground="deep"
             data-narrow={narrow}
             data-upright={upright}
             data-lined={!narrow || lined}
@@ -409,13 +412,14 @@ function Today({ run, clock, short = false }: Clocked & { readonly short?: boole
   );
 }
 
-/** "87 of 100, 88 in Germany" */
-const ofHundred = (own: string, other: OtherFuture, there: string) =>
-  own === there
-    ? `${own} of 100 in both`
-    : `${own === '100' ? own : `${own} of 100`}, ${inOther(other, there, ROOM_IN_MOOD)}`;
+/** Behind the share of this country: " in both" or ", 89% in Germany". */
+const besideShare = (own: number, other: OtherFuture, there: number) =>
+  sayPercent(own) === sayPercent(there)
+    ? ' in both'
+    : `, ${inOther(other, sayPercent(there), ROOM_IN_MOOD)}`;
 
-function Mood({ run, clock }: Clocked) {
+/** The people who work, the resentment and the chance of unrest. Stacked, the range of the chance has a line of its own. */
+function Mood({ run, clock, stacked = false }: Clocked & { readonly stacked?: boolean }) {
   const entry = useEntry(clock);
   const metric = (id: MetricId) => run.metrics[id].values[entry]!;
   const since = unrestSince(run, entry);
@@ -427,30 +431,50 @@ function Mood({ run, clock }: Clocked) {
   const resentment = useSpoken({ of: 'metric', id: 'resentment' });
   const unrest = useSpoken({ of: 'metric', id: 'unrestChance' });
   return (
-    <dl className={styles.mood}>
+    <dl className={styles.mood} data-stacked={stacked}>
       <div data-spoken={employed}>
         <dt>Working people{info('employed', 'Working people')}</dt>
         <dd>
-          <AboutSign run={run} id="employed" />
-          {other?.iso3 === undefined
-            ? formatPeople(metric('employed'), 'word', { steady: true })
-            : ofHundred(
-                ofWorkers(run, metric('employed'), 100, 0),
+          {other?.iso3 === undefined ? (
+            <Share
+              share={metric('employed') / run.total}
+              about={<AboutSign run={run} id="employed" />}
+              amount={formatPeople(metric('employed'), 'word', { steady: true })}
+            />
+          ) : (
+            <Share share={metric('employed') / run.total}>
+              {besideShare(
+                metric('employed') / run.total,
                 other,
-                ofWorkers(run, other.run.metrics.employed.values[entry]!, 100, 0),
+                other.run.metrics.employed.values[entry]! / other.run.total,
               )}
+            </Share>
+          )}
         </dd>
       </div>
       <div data-spoken={resentment}>
         <dt>Resentment{info('resentment', 'Resentment')}</dt>
-        <dd>{Math.round(metric('resentment') * 100)} of 100</dd>
+        <dd>
+          <Level level={metric('resentment')} />
+        </dd>
       </div>
       <div data-spoken={unrest}>
         <dt>
           {since ? 'Unrest' : 'Unrest within a year'}
           {info('unrestChance', 'Unrest within a year')}
         </dt>
-        <dd>{since ? `since ${since}` : rangeWords(run.unrestRange, entry)}</dd>
+        <dd>
+          {since ? (
+            `since ${since}`
+          ) : (
+            <Chance
+              stacked={stacked}
+              chance={metric('unrestChance')}
+              low={run.unrestRange.low[entry]!}
+              high={run.unrestRange.high[entry]!}
+            />
+          )}
+        </dd>
       </div>
     </dl>
   );
@@ -708,6 +732,7 @@ function PeopleStage({
           key={group}
           run={run}
           clock={clock}
+          group={GROUP_IDS[layout.opened.group]!}
           taxonomy={taxonomy}
           teams={teams}
           opened={layout.opened}
@@ -728,7 +753,7 @@ function PeopleStage({
             !isPair && <Caption run={run} clock={clock} />
           )}
           {clock.calm && !policyList && !isPair && <Moved run={run} clock={clock} />}
-          {hasMood && <Mood run={run} clock={clock} />}
+          {hasMood && <Mood run={run} clock={clock} stacked />}
         </div>
       )}
       {!layout.narrow && isPair && other?.iso3 !== undefined && (
@@ -786,7 +811,7 @@ function PeopleStage({
 }
 
 /** The three lines of the mood, and the gap above them. */
-const MOOD_WITH_GAP = 86;
+const MOOD_WITH_GAP = 104;
 const ROOM_FOR_UNIT = 372;
 /** From this height of the window the mood stays beside the list of "What could be done?" (UX, task 230). */
 const ROOM_FOR_MOOD_AND_LIST = 880;
@@ -796,6 +821,19 @@ interface PayProps {
   readonly run: Run;
   readonly group: GroupId;
   readonly entry: number;
+}
+
+/** How much of the pay at the start is left. All eight start at the same place, so the longest loss is seen down the column. */
+function PayBar({ run, group, entry, most }: PayProps & { readonly most: number }) {
+  const { pay } = run.groups[group];
+  return (
+    <ChangeBar
+      now={pay[entry]!}
+      start={pay[0]!}
+      most={most}
+      title={`Pay a year: ${sayLeft(pay[entry]!, pay[0]!, formatMoney)}`}
+    />
+  );
 }
 
 /** Falling pay is part of the story, so it stands out once it is real. A click tells where it comes from. */
@@ -937,6 +975,7 @@ function Counters({ run, clock, cast: { layout, peoplePerFigure }, units, onOpen
   const otherAsked = useMemo(() => ({ scenario: otherRun.scenario }), [otherRun.scenario]);
   const otherBorrowed = useBorrowed(otherRun, otherAsked);
   const unpaid = useMemo(() => paysNoBenefits(run), [run]);
+  const mostPay = useMemo(() => mostOf(GROUP_IDS.map(id => run.groups[id].pay)), [run]);
   return (
     <>
       {GROUP_IDS.map((id, g) => {
@@ -985,13 +1024,17 @@ function Counters({ run, clock, cast: { layout, peoplePerFigure }, units, onOpen
                   {formatPeople(people[entry]!, 'short', { steady: true })}
                 </p>
                 <p>
+                  <PayBar run={run} group={id} entry={entry} most={mostPay} />{' '}
                   <PayWords run={run} group={id} entry={entry} />
                 </p>
-                <ChangeCurve run={run} group={id} />
               </>
             ) : (
               <p data-away={tour !== null && tour.step < 2}>
-                {formatPeople(people[entry]!, 'short', { steady: true })},{' '}
+                <span className={styles.count}>
+                  {formatPeople(people[entry]!, 'short', { steady: true })}
+                  <span className={compared.unseen}>,</span>
+                </span>{' '}
+                <PayBar run={run} group={id} entry={entry} most={mostPay} />{' '}
                 <PayWords run={run} group={id} entry={entry} />
               </p>
             )}

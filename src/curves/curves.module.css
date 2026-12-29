@@ -751,6 +751,11 @@
   }
 }
 
+/* All three sliders on one line, also where the last line of one has an (i). */
+.dial {
+  align-self: start;
+}
+
 .dial p {
   margin: 0;
   color: var(--on-deep-soft);

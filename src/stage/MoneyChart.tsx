@@ -19,6 +19,7 @@ import { AboutSign } from './AboutSign';
 import { useAsked } from './asked';
 import { usePlaceIn } from './place';
 import { bandAround, extentOf, rangeInWords, rangeOf } from './ranges';
+import { ChangeBar, mostOf, sayLeft } from '../design/values';
 import { lettersIn } from './shares';
 import { useSpoken } from './spoken';
 import { useTour } from './tour';
@@ -61,6 +62,8 @@ export function MoneyChart({ id, run, clock, ranges }: Props) {
     () => values.findLastIndex(value => Math.abs(value / baseline - 1) >= 0.0005),
     [values, baseline],
   );
+  /** The bar of a tile is true to its own run: its start stays where it is while the run plays. */
+  const most = useMemo(() => mostOf([values], baseline), [baseline, values]);
   const range = ranges && rangeOf(ranges, id);
   const [pointed, setPointed] = useState(false);
   const far = pointed && range ? rangeInWords(range, baseline, entry) : '';
@@ -110,6 +113,16 @@ export function MoneyChart({ id, run, clock, ranges }: Props) {
           {words(value)}
         </strong>
         <span>
+          {!beside && !isBeyond(run) && (
+            <>
+              <ChangeBar
+                now={value}
+                start={baseline}
+                most={most}
+                title={sayLeft(value, baseline, words)}
+              />{' '}
+            </>
+          )}
           {id === 'gini' && value >= MOST_TIMES
             ? 'lowest 20 have almost nothing'
             : isBeyond(run)

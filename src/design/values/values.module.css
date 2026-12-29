@@ -1,0 +1,140 @@
+/* A number with its small picture. The picture takes the colour of the text, so it works on light and dark ground. */
+.value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pie {
+  flex: none;
+  align-self: center;
+  width: 1.15em;
+  height: 1.15em;
+  overflow: visible;
+}
+
+.rim {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.wedge {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6;
+}
+
+.scale,
+.chance {
+  position: relative;
+  flex: none;
+  align-self: center;
+  width: var(--scale-width, 4em);
+}
+
+/* A line with an end on both sides. */
+.scale {
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 1.5px;
+}
+
+.scale::before {
+  position: absolute;
+  top: calc(50% - 0.75px);
+  right: 0;
+  left: 0;
+  height: 1.5px;
+  background: currentColor;
+  content: '';
+  opacity: 0.5;
+}
+
+.scale > span {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 5px;
+  margin-left: -2.5px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.chance {
+  height: 8px;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.likely {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 48%, transparent);
+}
+
+.middle {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2.5px;
+  margin-left: -1.25px;
+  background: currentColor;
+}
+
+.range {
+  font-weight: var(--weight-text);
+}
+
+/* The range hangs under the chance, so that its length moves nothing. Whoever stacks it leaves a line free. */
+.value[data-stacked='true'] .words {
+  position: relative;
+}
+
+.value[data-stacked='true'] .range {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  color: var(--soft);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}
+
+.value[data-stacked='true'] .comma {
+  display: none;
+}
+
+.change {
+  display: inline-flex;
+  flex: none;
+  width: var(--bar, 3.5em);
+  height: 0.5em;
+  margin-right: 0.125rem;
+}
+
+.start {
+  display: flex;
+  flex: none;
+}
+
+.left {
+  flex: 0 1 auto;
+  background: var(--kept);
+}
+
+.gone {
+  flex: 1 0 1.5px;
+  background: var(--gone);
+}
+
+.more {
+  flex: none;
+  min-width: 2px;
+  border: 1.5px solid var(--kept);
+  margin-left: 1.5px;
+}

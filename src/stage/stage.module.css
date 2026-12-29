@@ -92,6 +92,8 @@
 
 @media (max-width: 1359px) {
   .middle .mood {
+    --scale-width: 3em;
+
     font-size: var(--text-s);
   }
 
@@ -148,9 +150,20 @@
   align-content: start;
 }
 
-.group[data-open='true'] .changeCurve {
+.openRule .changeCurve {
   position: absolute;
   right: 0;
+  line-height: var(--lead-s);
+}
+
+/* The bars of the pay begin at the same place in every row. */
+.occupations {
+  --bar: 2.25rem;
+}
+
+.fewer {
+  display: inline-block;
+  min-width: 4.5rem;
 }
 
 .stage :is(.openNumber, .openMore) {
@@ -221,7 +234,7 @@
   line-height: 16px;
 }
 
-.occupations :is(h4, .openRule) button {
+.occupations :is(h4, .openRule) button:not(.changeCurve) {
   color: var(--ink-soft);
 }
 
@@ -549,6 +562,40 @@
   line-height: 1.625rem;
 }
 
+/* The picture stands at the same place in all three lines, as long as the words have room. */
+.mood[data-stacked='true'] dd > span > span:last-child {
+  min-width: 8.25em;
+  text-align: right;
+}
+
+.mood[data-stacked='true'] div:last-child {
+  min-height: calc(1.625rem + var(--lead-s));
+}
+
+/* The number, the bar and the words of a row stand in columns of their own. */
+.count {
+  display: inline-block;
+  min-width: 2.75rem;
+}
+
+.group {
+  --bar: 2.25rem;
+}
+
+@media (max-width: 1359px) {
+  .group {
+    --bar: 1.5rem;
+  }
+
+  .count {
+    min-width: 2.5rem;
+  }
+}
+
+.mood dt {
+  white-space: nowrap;
+}
+
 .mood dd {
   margin: 0;
   font-weight: var(--weight-strong);
@@ -836,6 +883,8 @@ button.beyond[popovertarget] {
 }
 
 .charts {
+  --bar: 3rem;
+
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--space-3);
@@ -847,6 +896,12 @@ button.beyond[popovertarget] {
   grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
   min-width: 0;
   min-height: 0;
+}
+
+@media (max-width: 1359px) {
+  .charts {
+    --bar: 2rem;
+  }
 }
 
 .chart[data-compared='true'] {
@@ -899,6 +954,13 @@ button.beyond[popovertarget] {
 .band[data-lined='false'] :is(.lines, .behind),
 .band[data-narrow='true'] .behind {
   display: none;
+}
+
+/* A tile of a phone has no room for it behind the bar. */
+@media (max-width: 640px) {
+  .behind {
+    display: none;
+  }
 }
 
 .why {

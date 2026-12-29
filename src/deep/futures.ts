@@ -2,7 +2,7 @@
 import { formatMoney, formatPeople, formatPercent } from '../app/format';
 import { nodeIndex } from '../contract';
 import type { MetricId, NodeId, Run, SimulatedFigure } from '../contract';
-import { changeWords, MOST_TIMES, rangeWords, timesWords } from '../stage/words';
+import { changeWords, MOST_TIMES, timesWords, unrestWords } from '../stage/words';
 
 export interface FutureRow {
   readonly id: string;
@@ -76,7 +76,7 @@ export const FUTURE_ROWS: readonly FutureRow[] = [
     id: 'unrestChance',
     name: 'Unrest within a year',
     figure: { of: 'metric', id: 'unrestChance' },
-    words: (run, entry) => rangeWords(run.unrestRange, entry),
+    words: unrestWords,
     values: run => [run.unrestRange.low, run.unrestRange.high],
     start: () => 0,
     more: false,

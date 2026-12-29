@@ -17,6 +17,11 @@ export const QUESTION = later(
 export const SOURCES = later(async () => (await import('../sources/SourcesScreen')).SourcesScreen);
 export const HOW = later(async () => (await import('../how/HowScreen')).HowScreen);
 
+/** All kinds of numbers on one page, only while developing. */
+export const NUMBERS = import.meta.env.DEV
+  ? later(async () => (await import('../design/values/NumbersPage')).NumbersPage)
+  : undefined;
+
 export const SCREENS: readonly Later[] = [
   MAP,
   SHAPE,
@@ -59,6 +64,7 @@ export function placeAt(pathname: string): Place {
     'how-it-works': HOW,
     sources: SOURCES,
     [WELCOME.slice(1)]: FIRST,
+    ...(NUMBERS && { numbers: NUMBERS }),
   };
   return { screen: others[area], iso3: undefined };
 }

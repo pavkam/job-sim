@@ -28,6 +28,13 @@
   --created-line: #a87a00;
   --focus: #1551c4;
 
+  /* What is left of the start and what is gone, wherever a change is drawn. They differ in lightness too. */
+  --kept: #1d5661;
+  --gone: #b86a34;
+  --kept-on-deep: #e6f1ee;
+  --gone-on-deep: #d97f4a;
+  --soft: var(--ink-soft);
+
   /* Where a person came from. Fixed for life. */
   --group-farming: #0c6d04;
   --group-factory: #c9213b;
@@ -86,6 +93,19 @@
   --fast: 140ms;
   --medium: 240ms;
   --slow: 700ms;
+}
+
+/* On the deep band the same two turn round: what is left is the light one. */
+[data-ground='deep'] {
+  --kept: var(--kept-on-deep);
+  --gone: var(--gone-on-deep);
+  --soft: var(--on-deep-soft);
+}
+
+[data-ground='light'] {
+  --kept: #1d5661;
+  --gone: #b86a34;
+  --soft: var(--ink-soft);
 }
 
 @media (prefers-reduced-motion: reduce) {

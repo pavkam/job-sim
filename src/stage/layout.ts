@@ -98,7 +98,7 @@ export const OTHER_LINE = 18;
 /** In the middle column: the date and a sentence of two lines above the country, one more when nobody walks. Below, the way to other countries and the mood. */
 const WORDS_ABOVE = 160;
 const MOVED_LINES = 48;
-const MOOD_BELOW = 110;
+const MOOD_BELOW = 128;
 /** The pill of "What could be done?" with its gap: the map gives up this much for it (DESIGN.md). */
 const PILL_ROOM = 48;
 /** The short story has longer words above the country, and one line below it instead of all that. */
@@ -323,7 +323,9 @@ export function layOut(
     narrow,
     map: {
       ...middle,
-      y: middle.y + (narrow ? centred : Math.max(above, centred)),
+      y:
+        middle.y +
+        (narrow ? centred : Math.max(above, Math.min(centred, middle.height - below - mapHeight))),
       height: mapHeight,
     },
     seating,

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { Run, SimulatedFigure } from '../contract';
 import type { StageClock } from '../stage/clock';
 import { ChartLines } from '../stage/MoneyChart';
@@ -18,6 +19,8 @@ interface Props {
   readonly baseline: number;
   /** The value in words: "$1.2 trillion". */
   readonly words: (value: number) => string;
+  /** A small picture before the value, such as a scale. */
+  readonly picture?: (value: number) => ReactNode;
   /** For places that start empty, a change against zero means nothing. */
   readonly change?: (value: number) => string;
   /** Smaller, for four charts in one column. */
@@ -36,6 +39,7 @@ export function SmallChart({
   baseline,
   words,
   change,
+  picture,
   compact = false,
 }: Props) {
   const value = values[entry] ?? 0;
@@ -45,7 +49,10 @@ export function SmallChart({
         <span>{title}</span> <Explain run={run} entry={entry} figure={figure} name={name} />
       </h3>
       <p>
-        <strong>{words(value)}</strong>
+        <strong>
+          {picture && <span className={styles.picture}>{picture(value)}</span>}
+          {words(value)}
+        </strong>
         <span>{change ? change(value) : changeInWords(figure, value, baseline, words)}</span>
       </p>
       <ChartLines values={values} baseline={baseline} clock={clock} />
