@@ -176,7 +176,7 @@ for (const s of QUARTERS) {
       if (o['11']?.[t] !== undefined) {save.push({ g, y: o['11'][t], x: [w] });}
     }
   }
-  cut[s] = { big: within(big, 1)[0], save: within(save, 1)[0], n: big.length };
+  cut[s] = { big: within(big, 1)[0], save: within(save, 1)[0], n: big.length, lo: Math.min(...big.map((p) => p.x[0])), hi: Math.max(...big.map((p) => p.x[0])) };
   console.log(s + ': planned large purchases ' + cut[s].big + ', planned saving ' + cut[s].save + ' per point of worry (' + cut[s].n + ' country months)');
 }
 const total = workbook(RAW + '/' + TOTALS)('CONSUMER MONTHLY');
@@ -227,3 +227,18 @@ EFFECTS.push([
 ]);
 await writeFile('data/effects/labour_worry.csv', 'effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note\n' + EFFECTS.map((e) => e.map((v, i) => (i === 7 ? q(v) : v)).join(',')).join('\n') + '\n');
 console.log(facts.length + ' start values, ' + checks.filter((c) => c.includes(',agrees,')).length + ' agree with the Commission file; ' + EFFECTS.length + ' effects');
+
+// From which values to which values the data behind each effect went, so the app can say when a run goes beyond them
+const r3 = (v) => Math.round(v * 1000) / 1000;
+const range = (list) => [r3(Math.min(...list) / 100), r3(Math.max(...list) / 100)];
+const months = (list) => list.length + ' country months, ' + EU.length + ' EU countries, 2000-2026';
+const SPANS = [
+  ['worry_per_unemployment_rise', 'unemployment_change_12m', ...range(drive.map((p) => p.x[1])), 'share', 'eurostat_une_rt_m', 'Our calculation (scripts/data/labour_worry.mjs): rise of unemployment over 12 months in the ' + months(drive), 'Points of unemployment as a share (0.05 is 5 points); a fall is negative.'],
+  ['worry_per_unemployment_level', 'unemployment_rate', ...range(drive.map((p) => p.x[0])), 'share', 'eurostat_une_rt_m', 'Our calculation (scripts/data/labour_worry.mjs): unemployment in the ' + months(drive), 'Monthly unemployment rate, seasonally adjusted.'],
+  ['expected_unemployment_per_worry', 'unemployment_worry', ...range(ahead.map((p) => p.x[0])), 'share', 'eurostat_ei_bsco_m', 'Our calculation (scripts/data/labour_worry.mjs): worry in the ' + months(ahead), 'Balance of those who expect more unemployment over those who expect less, as a share (as unemployment_worry).'],
+  ['large_purchases_per_worry', 'unemployment_worry', r3(Math.min(...QUARTERS.map((k) => cut[k].lo)) / 100), r3(Math.max(...QUARTERS.map((k) => cut[k].hi)) / 100), 'share', 'ecfin_consumer_survey', 'Our calculation (scripts/data/labour_worry.mjs): worry by income quarter, consumer_subsectors_sa_m_nace2.xlsx sheets RE1-RE4, question 7', 'Balance as a share, for one income quarter of one country in one month.'],
+  ['worry_output', 'unemployment_worry', '', '', 'share', 'team_model', 'Not stated: a rule of ours, not measured', 'No study measured this effect; it is our guess (see the effect).'],
+];
+await mkdir('data/spans', { recursive: true });
+await writeFile('data/spans/labour_worry.csv', 'effect_id,input,low,high,unit,source_ids,locator,note\n' + SPANS.map((s) => s.map((v, i) => ([6, 7].includes(i) ? q(v) : v)).join(',')).join('\n') + '\n');
+console.log(SPANS.map((s) => s[0] + ' ' + s[1] + ' ' + s[2] + ' to ' + s[3]).join('\n'));

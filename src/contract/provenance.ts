@@ -37,7 +37,7 @@ export interface SourceRecord {
 export interface MethodRecord {
   readonly id: string;
   readonly title: string;
-  /** Plain words, shown in the app. */
+  /** Plain words, shown in the app. A blank line begins a paragraph, a first line of its own is its title. */
   readonly explanation: string;
   readonly formula: string;
   /** Indicators or effect IDs that went in. */
@@ -50,6 +50,10 @@ export interface CheckRecord {
   readonly result: CheckResult;
   readonly secondSource?: SourceRecord;
   readonly secondValue?: number;
+  /** The year of the second value, where it isn't the year of the record. */
+  readonly secondYear?: number;
+  /** Our number that it was compared with, in our unit, where it isn't the value of the record: ours of that other year. */
+  readonly comparedValue?: number;
   readonly differencePct?: number;
   /** Done by the person who entered the number, so it is no second pair of eyes. */
   readonly own?: true;

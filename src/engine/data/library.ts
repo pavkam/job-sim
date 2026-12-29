@@ -88,7 +88,7 @@ export function openLibrary(load: Load): Library {
 }
 
 /** Tables too large to repeat for every country. Who has none of its own uses the one of WORLD, which is marked as estimated. */
-const SHARED = ['sector_inputs', 'automation_exposure'];
+const SHARED = ['sector_inputs', 'automation_exposure', 'robot_exposure'];
 
 /** What a country lacks of the shared tables, from the same kind of file of WORLD. */
 export function withShared<T>(

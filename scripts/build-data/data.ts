@@ -84,6 +84,11 @@ export const TABLES = {
   ],
 } as const;
 export type TableId = keyof typeof TABLES;
+/** Columns that a file may leave out. */
+export const OPTIONAL: Readonly<Partial<Record<TableId, readonly string[]>>> = {
+  checks: ['second_year', 'compared_value'],
+  episode_checks: ['second_year', 'compared_value'],
+};
 /** Effects set by the model itself, see docs/MODEL.md. */
 const OWN_RULES = 'effects/model.csv';
 

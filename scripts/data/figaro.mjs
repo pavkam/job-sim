@@ -126,7 +126,7 @@ for (const [iso3, iso2] of Object.entries(COUNTRIES)) {
     checks.push([iso3, 'sector_household_share', s, 'range', '', '', '', x >= 0 && x <= 1 ? 'agrees' : 'differs_open', ...CHECKED, 'Between 0 and 100% of sales']);
     if (old !== undefined) {
       const diff = x - old;
-      checks.push([iso3, 'sector_household_share', s, 'second_source', 'wiod_2016', sig(old), old > 0 ? Math.round((x / old - 1) * 1000) / 10 : '', Math.abs(diff) <= 0.05 ? 'agrees' : grouped.has(iso3 + '|' + s) ? 'differs_explained' : 'differs_open', ...CHECKED, 'WIOD 2014 against FIGARO ' + year + (Math.abs(diff) <= 0.05 ? ': within 5 points' : ': ' + Math.round(diff * 1000) / 10 + ' points apart. ' + (grouped.has(iso3 + '|' + s) ? 'WIOD gave this kind of business the figure of a group of industries; FIGARO has it on its own' : 'Ten years apart and a different database; the likely causes are in docs/research/figaro.md, but this one is not explained case by case'))]);
+      checks.push([iso3, 'sector_household_share', s, 'second_source', 'wiod_2016', sig(old), old > 0 ? Math.round((x / old - 1) * 1000) / 10 : '', Math.abs(diff) <= 0.05 ? 'agrees' : grouped.has(iso3 + '|' + s) ? 'differs_explained' : 'differs_open', ...CHECKED, 'WIOD 2014 against FIGARO ' + year + (Math.abs(diff) <= 0.05 ? ': within 5 points' : ': ' + Math.round(diff * 1000) / 10 + ' points apart. ' + (grouped.has(iso3 + '|' + s) ? 'WIOD gave this kind of business the figure of a group of industries; FIGARO has it on its own' : 'Ten years apart and a different database; the likely causes are in docs/research/figaro.md, but this one is not explained case by case')), 2014, '']);
       if (Math.abs(diff) > 0.05) {
         jumps.push([iso3, s, old, x]);
       }
@@ -158,7 +158,7 @@ for (const [iso3, iso2] of Object.entries(COUNTRIES)) {
       checks.push([iso3, 'sector_inputs', b + '|' + s, 'range', '', '', '', v >= 0 && v < 1.5 ? 'agrees' : 'differs_open', ...CHECKED, 'Between 0 and 150% of the buyer sales']);
       const old = wiod.get(iso3 + '|sector_inputs|' + b + '|' + s);
       if (old !== undefined) {
-        checks.push([iso3, 'sector_inputs', b + '|' + s, 'second_source', 'wiod_2016', sig(old), '', Math.abs(v - old) <= 0.05 ? 'agrees' : 'differs_open', ...CHECKED, 'WIOD 2014 against FIGARO ' + year + (Math.abs(v - old) <= 0.05 ? ': within 5 points of the buyer sales' : ': ' + Math.round((v - old) * 1000) / 10 + ' points of the buyer sales apart; ten years apart and a different database, not explained case by case')]);
+        checks.push([iso3, 'sector_inputs', b + '|' + s, 'second_source', 'wiod_2016', sig(old), '', Math.abs(v - old) <= 0.05 ? 'agrees' : 'differs_open', ...CHECKED, 'WIOD 2014 against FIGARO ' + year + (Math.abs(v - old) <= 0.05 ? ': within 5 points of the buyer sales' : ': ' + Math.round((v - old) * 1000) / 10 + ' points of the buyer sales apart; ten years apart and a different database, not explained case by case'), 2014, '']);
       }
     }
     checks.push([iso3, 'sector_inputs', b + '|' + SECT[0], 'total', '', sig(total), '', total < 1 ? 'agrees' : 'differs_open', ...CHECKED, 'What ' + b + ' buys from all kinds of business is ' + Math.round(total * 100) + '% of its output: below 100%, the rest is value added, imports and taxes']);
@@ -166,7 +166,7 @@ for (const [iso3, iso2] of Object.entries(COUNTRIES)) {
   console.log(iso3 + ' ' + year);
 }
 writeFileSync('data/facts/countries_figaro.csv', ['iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note', ...facts.map(r => r.map(quote).join(','))].join('\n') + '\n');
-writeFileSync('data/checks/countries_figaro.csv', ['iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note', ...checks.map(r => r.map(quote).join(','))].join('\n') + '\n');
+writeFileSync('data/checks/countries_figaro.csv', ['iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note,second_year,compared_value', ...checks.map(r => [...r, '', ''].slice(0, 13).map(quote).join(','))].join('\n') + '\n');
 const sources = [['eurostat_figaro', 'FIGARO inter-country input-output tables, industry by industry, basic prices (2022 and onwards)', 'Eurostat', 'https://ec.europa.eu/eurostat/databrowser/view/naio_10_fcp_ii4/default/table', READ, 'Eurostat reuse policy: free with attribution']];
 writeFileSync('data/sources/countries_figaro.csv', ['source_id,title,publisher,url,accessed,licence', ...sources.map(r => r.map(quote).join(','))].join('\n') + '\n');
 writeFileSync(RAW + '/jumps.json', JSON.stringify(jumps));

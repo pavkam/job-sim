@@ -4,7 +4,7 @@ import { withArticle } from '../app/names';
 import { useCountries } from '../app/simulator';
 import type { Run } from '../contract';
 import { useShockFrom, useWorldRun } from '../world/context';
-import { outsideAt, reasonsAt } from './beyond';
+import { noLimitWords, outsideAt, reasonsAt } from './beyond';
 import type { StageClock } from './clock';
 import styles from './notice.module.css';
 import { useEntry } from './useClock';
@@ -26,14 +26,9 @@ export function NotAForecast({ run, clock, className = '' }: Props) {
   const shock = useShockFrom();
   const { value: countries } = useCountries();
   const outside = world && outsideAt(world, entry);
-  const reasons = [...reasonsAt(run, entry)];
-  if (shock !== null && outside?.countries.includes(shock)) {
-    const name = countries?.find(({ iso3 }) => iso3 === shock)?.name ?? shock;
-    reasons.push(
-      `In ${withArticle(name)}, where the jobs disappear, more of them are missing than in any real crisis that we compared the model with.`,
-    );
-  }
-  const isBeyond = reasons.length > 0;
+  const reasons = reasonsAt(run, entry);
+  const isShockBeyond = shock !== null && (outside?.countries.includes(shock) ?? false);
+  const isBeyond = reasons.length > 0 || isShockBeyond;
   return (
     <div className={`${styles.notice} ${className}`} data-beyond={isBeyond}>
       <span aria-live="polite">
@@ -54,9 +49,25 @@ export function NotAForecast({ run, clock, className = '' }: Props) {
       <div id={whyId} popover="auto" className={styles.why}>
         {isBeyond ? (
           <>
-            {reasons.map(reason => (
-              <p key={reason}>{reason}</p>
-            ))}
+            {reasons.length > 0 && (
+              <>
+                <p>This goes further than any real crisis that we compared the model with:</p>
+                <ul>
+                  {reasons.map(({ name, when, real }) => (
+                    <li key={name}>
+                      <b>{name}</b> {when}. {real}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {isShockBeyond && (
+              <p>
+                In {withArticle(countries?.find(({ iso3 }) => iso3 === shock)?.name ?? shock)},
+                where the jobs disappear, more of them are missing than in any real crisis that we
+                compared the model with.
+              </p>
+            )}
             <p>
               The studies behind the model no longer apply here.{' '}
               <b>Read the direction, not the numbers.</b>
@@ -72,6 +83,7 @@ export function NotAForecast({ run, clock, className = '' }: Props) {
               It doesn’t say what will happen. It leaves out growth, new laws and all that the model
               doesn’t know, and its effects may be larger or smaller.
             </p>
+            <p>This line warns when a figure goes further than in the real crises we compared.</p>
           </>
         )}
         {shock === null && outside !== null && outside.countries.length > 0 && (
@@ -83,6 +95,7 @@ export function NotAForecast({ run, clock, className = '' }: Props) {
             countries more jobs are missing than in any real crisis that we compared the model with.
           </p>
         )}
+        <p>{noLimitWords()} have no such limit yet, since records of some crises are missing.</p>
         <Link to="/how-it-works">How it works</Link>
       </div>
     </div>

@@ -1,23 +1,64 @@
 /** What the notice at the top of Watch says: what the simulation is, or which figure is outside what the model was built on. */
-import type { Beyond, Run, WorldRun } from '../contract';
+import type { BeyondWhy, Run, WorldRun } from '../contract';
 import { sayPercent } from '../design/values';
+import { dateWords } from './words';
 
-/** A run has one reason or several. */
-const listed = (beyond: Run['beyond']): readonly Beyond[] => [beyond ?? []].flat();
+const points = (limit: number): string =>
+  `${(limit * 100).toFixed(1).replace(/\.0$/, '')} percentage points`;
 
-/** One sentence for each figure that is outside: how far it is, and against what it was measured. */
-const WORDS: Readonly<Record<Beyond['why'], (run: Run, entry: number) => string>> = {
-  jobs: ({ metrics: { employed }, informal, total }, entry) => {
-    const missing = employed.baseline - employed.values[entry]! + informal[entry]!;
-    return `Jobs are missing for ${sayPercent(missing / total)} of all who work or look for work. That is more than in any real crisis that we compared the model with.`;
+/** Each figure that can be outside: its name, and what it was in the real crisis that went furthest. */
+const FIGURES: Readonly<
+  Record<BeyondWhy, { readonly name: string; readonly real: (limit: number) => string }>
+> = {
+  jobs: {
+    name: 'Missing jobs',
+    real: limit => `they were ${sayPercent(limit)} of all who worked or looked for work`,
   },
+  unemployment: { name: 'Unemployment', real: limit => `it rose by ${points(limit)}` },
+  gdp: { name: 'GDP', real: limit => `it fell by ${sayPercent(limit)}` },
+  consumption: { name: 'Household spending', real: limit => `it fell by ${sayPercent(limit)}` },
+  pay: { name: 'What pay buys', real: limit => `it fell by ${sayPercent(limit)}` },
+  prices: { name: 'Prices', real: limit => `they moved by ${sayPercent(limit)} in a year` },
+  badLoans: { name: 'Bad loans', real: limit => `they rose by ${points(limit)}` },
+  publicDebt: { name: 'State debt', real: limit => `it grew by ${sayPercent(limit)} of GDP` },
 };
 
-/** Why the run can't be trusted in this month. Empty while it can. */
-export const reasonsAt = (run: Run, entry: number): readonly string[] =>
-  listed(run.beyond)
+/** Figures for which too few crises have records, so nothing warns of them. A test holds this against the engine's own list. */
+export const NO_LIMIT_YET: readonly BeyondWhy[] = ['pay', 'prices', 'badLoans'];
+
+const list = new Intl.ListFormat('en', { type: 'conjunction' });
+/** "What pay buys, prices, and bad loans" */
+export const noLimitWords = (): string => {
+  const [first = '', ...rest] = NO_LIMIT_YET.map(why => FIGURES[why].name);
+  return list.format([first, ...rest.map(name => name.toLowerCase())]).replace(/, and /, ' and ');
+};
+
+/** The first month in which any figure is outside. */
+export const beyondFrom = ({ beyondAll }: Run): number | undefined => beyondAll?.[0]?.from;
+
+/** Whether more jobs are missing in this month than in any real crisis. */
+export const isBeyondInJobs = ({ beyondAll = [] }: Run, entry: number): boolean =>
+  beyondAll.some(({ why, from }) => why === 'jobs' && entry >= from);
+
+export interface Reason {
+  readonly name: string;
+  /** "from May 2031" */
+  readonly when: string;
+  /** "In Greece from 2008 to 2013 it fell by 27%." */
+  readonly real: string;
+}
+
+/** Why the run can't be trusted in this month: every figure that is outside, earliest first. Empty while it can. */
+export const reasonsAt = (run: Run, entry: number): readonly Reason[] =>
+  (run.beyondAll ?? [])
     .filter(({ from }) => entry >= from)
-    .map(({ why }) => WORDS[why](run, entry));
+    .map(({ why, from, limit, measuredIn }, k, all) => {
+      const { month, year } = dateWords(run, from);
+      const { name, real } = FIGURES[why];
+      const isSame = k > 0 && all[k - 1]!.measuredIn === measuredIn;
+      const where = isSame ? 'There' : `In ${measuredIn.replace(', ', ' from ')}`;
+      return { name, when: `from ${month} ${year}`, real: `${where} ${real(limit)}.` };
+    });
 
 interface Outside {
   /** The countries of a world run that are outside in this month, in the order of the run. */
@@ -26,6 +67,6 @@ interface Outside {
 }
 
 export const outsideAt = ({ countries, beyond }: WorldRun, entry: number): Outside => ({
-  countries: countries.filter((_, c) => listed(beyond[c]).some(({ from }) => entry >= from)),
+  countries: countries.filter((_, c) => entry >= (beyond[c]?.from ?? Infinity)),
   of: countries.length,
 });

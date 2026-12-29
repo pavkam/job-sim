@@ -59,7 +59,8 @@ function slope(points) {
   const my = points.reduce((s, p) => s + p.y, 0) / n;
   const sxy = points.reduce((s, p) => s + (p.x - mx) * (p.y - my), 0);
   const sxx = points.reduce((s, p) => s + (p.x - mx) ** 2, 0);
-  return { b: Math.round((sxy / sxx) * 100) / 100, n };
+  const xs = points.map((p) => p.x);
+  return { b: Math.round((sxy / sxx) * 100) / 100, n, lo: Math.min(...xs), hi: Math.max(...xs) };
 }
 
 await mkdir(RAW, { recursive: true });
@@ -153,6 +154,8 @@ const income = series(rows(await eurostat('income', 'nasa_10_ki', 'na_item=B7G_R
 const jobless = series(rows(await eurostat('unemployment', 'lfsa_urgan', 'age=Y15-74&sex=T&citizen=TOTAL&unit=PC&' + geo(SAVE_GEO) + '&' + years)), (r) => r.geo);
 console.log('| Country | unemployment 2007 | saving 2007 | most saving, year | unemployment then | rise per point | back below 2007 | highest unemployment | saving then |');
 const rises = [];
+const unemploymentRises = [];
+const unemploymentLevels = [];
 for (const g of SAVE_GEO) {
   const ys = Object.keys(saving[g]).map(Number).filter((y) => y >= 2008 && y <= 2016);
   const top = ys.reduce((a, y) => (saving[g][y] > saving[g][a] ? y : a), ys[0]);
@@ -161,6 +164,8 @@ for (const g of SAVE_GEO) {
   const rise = saving[g][top] - saving[g][2007];
   const du = jobless[g][top] - jobless[g][2007];
   rises.push(rise);
+  unemploymentRises.push(jobless[g][worst] - jobless[g][2007]);
+  unemploymentLevels.push(jobless[g][2007], jobless[g][worst]);
   const f = (v) => (Math.round(v * 10) / 10).toFixed(1);
   console.log('| ' + g + ' | ' + f(jobless[g][2007]) + ' | ' + f(saving[g][2007]) + ' | +' + f(rise) + ', ' + top + ' | ' + f(jobless[g][top]) + ' | ' + (du > 2 ? f(rise / du) : 'before the rise') + ' | ' + (back ?? 'not by 2016') + ' | ' + f(jobless[g][worst]) + ', ' + worst + ' | ' + f(saving[g][worst]) + ' (income ' + f(income[g][worst]) + '%) |');
 }
@@ -201,3 +206,21 @@ const EFFECTS = [
 const lines = EFFECTS.map((e) => e.map((v, i) => ([7, 11, 13].includes(i) ? q(v) : v)).join(','));
 await writeFile('data/effects/labour_spending.csv', HEAD + '\n' + lines.join('\n') + '\n');
 console.log(EFFECTS.length + ' effects written');
+
+// From which values to which values the data behind each effect went, so the app can say when a run goes beyond them
+const r3 = (v) => Math.round(v * 1000) / 1000;
+const plain = (s) => ({ lo: r3(Math.exp(s.lo) - 1), hi: r3(Math.exp(s.hi) - 1) });
+const industry5 = plain(perOutput(5, ['B-E']));
+const building5 = plain(perOutput(5, ['F']));
+const SPANS = [
+  ['jobs_per_output_first_year', 'output_change', plain(jobs1).lo, plain(jobs1).hi, 'share', 'eurostat_nama_10_a10|eurostat_nama_10_a10_e', 'Our calculation (scripts/data/labour_spending.mjs): the ' + jobs1.n + ' yearly changes of real value added behind the slope', 'Change of output over one year in one kind of business of one country, ' + JOB_GEO.join(', ') + ', 2007-2016.'],
+  ['jobs_per_output_years', 'output_change', plain(jobs5).lo, plain(jobs5).hi, 'share', 'eurostat_nama_10_a10|eurostat_nama_10_a10_e', 'Our calculation (scripts/data/labour_spending.mjs): the ' + jobs5.n + ' five-year changes of real value added behind the slope', 'Change of output over five years in one kind of business of one country, ' + JOB_GEO.join(', ') + ', 2011-2016 against five years before.'],
+  ['jobs_per_output_years_industry', 'output_change', industry5.lo, industry5.hi, 'share', 'eurostat_nama_10_a10|eurostat_nama_10_a10_e', 'Our calculation (scripts/data/labour_spending.mjs): five-year changes of real value added in industry (NACE B-E)', 'Change of output over five years.'],
+  ['jobs_per_output_years_building', 'output_change', building5.lo, building5.hi, 'share', 'eurostat_nama_10_a10|eurostat_nama_10_a10_e', 'Our calculation (scripts/data/labour_spending.mjs): five-year changes of real value added in building (NACE F)', 'Change of output over five years.'],
+  ['profit_payout_households', 'profit_change', r3(toHomes2.lo), r3(toHomes2.hi), 'share', 'eurostat_nasa_10_nf_tr', 'Our calculation (scripts/data/labour_spending.mjs): the ' + toHomes2.n + " yearly changes of companies' gross operating surplus behind the slope", 'Change over one year, as a share of the year before, ' + PAY_GEO.join(', ') + ', 2005-2024.'],
+  ['precautionary_saving_ceiling', 'unemployment_rise', r3(Math.min(...unemploymentRises) / 100), r3(Math.max(...unemploymentRises) / 100), 'share', 'eurostat_lfsa_urgan', 'Our calculation (scripts/data/labour_spending.mjs): highest unemployment 2008-2016 less 2007, ' + SAVE_GEO.join(', '), 'Rise of the unemployment rate in percentage points, as a share (0.1 is 10 points).'],
+  ['precautionary_saving_ceiling', 'unemployment_rate', r3(Math.min(...unemploymentLevels) / 100), r3(Math.max(...unemploymentLevels) / 100), 'share', 'eurostat_lfsa_urgan', 'Our calculation (scripts/data/labour_spending.mjs): unemployment in 2007 and in the worst year to 2016, ' + SAVE_GEO.join(', '), 'Unemployment rate of people aged 15 to 74.'],
+];
+await mkdir('data/spans', { recursive: true });
+await writeFile('data/spans/labour_spending.csv', 'effect_id,input,low,high,unit,source_ids,locator,note\n' + SPANS.map((s) => s.map((v, i) => ([6, 7].includes(i) ? q(v) : v)).join(',')).join('\n') + '\n');
+console.log(SPANS.map((s) => s[0] + ' ' + s[1] + ' ' + s[2] + ' to ' + s[3]).join('\n'));

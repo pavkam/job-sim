@@ -68,6 +68,39 @@ export interface Beyond {
   readonly why: 'jobs';
 }
 
+/** The figures whose move a real crisis bounds. */
+export type BeyondWhy =
+  'jobs' | 'unemployment' | 'gdp' | 'consumption' | 'pay' | 'prices' | 'badLoans' | 'publicDebt';
+
+/**
+ * How a figure is measured against the crises. 'fall': the part of its start that is gone. 'rise': how much a share has grown
+ * since the start, in shares (0.1 is 10 percentage points). 'change': as 'rise', up or down, the larger way.
+ */
+export type BeyondMeasure = 'fall' | 'rise' | 'change';
+
+/**
+ * From entry `from` on, a figure of the run has moved further than in any real crisis on record: more than `limit`, the largest
+ * move measured, in `measuredIn`. Read from data/episodes, never typed in.
+ */
+export interface BeyondLimit {
+  readonly from: number;
+  readonly why: BeyondWhy;
+  readonly measure: BeyondMeasure;
+  /** How far the figure of the run has moved in entry `from`, measured as `measure` says. */
+  readonly value: number;
+  readonly limit: number;
+  /** Where and when the limit was measured, in words: "Greece, 2008 to 2013". */
+  readonly measuredIn: string;
+  readonly iso3: string;
+  /** The last year before the crisis and the year of the largest move. */
+  readonly years: readonly [number, number];
+  /**
+   * For a figure that builds up, as state debt: `value` is the largest rise over at most this many months, as long as the crisis
+   * took, not the rise since the start. A slow rise over many years is no faster than what was measured.
+   */
+  readonly within?: number;
+}
+
 /** How a country's money is run. A country whose money the model keeps still has none. */
 export type MoneyRegime = 'target' | 'union' | 'peg' | 'basket' | 'dollarised';
 
@@ -114,6 +147,8 @@ export interface Run {
   readonly sectors: readonly SectorSeries[];
   /** Absent while the run stays within what was ever seen. The app must say so on screen when it doesn't. */
   readonly beyond?: Beyond;
+  /** Every figure that leaves what was ever measured, earliest first. Absent while none does. Replaces `beyond` once the screen reads it. */
+  readonly beyondAll?: readonly BeyondLimit[];
   /**
    * Prices and the central bank's rate. Absent where the model keeps both as they were, as it does for most countries: then the
    * app shows no rate, rather than one nobody measured.

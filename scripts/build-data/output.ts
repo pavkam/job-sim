@@ -19,7 +19,7 @@ import { episodeId, factId, wholeId } from './check.ts';
 import { coverageOf } from './coverage.ts';
 import { isOwnCheck } from './entered.ts';
 import { noticesOf, sourcesOf } from './sources.ts';
-import { TABLES, type Data, type Row, type TableId } from './data.ts';
+import { OPTIONAL, TABLES, type Data, type Row, type TableId } from './data.ts';
 
 type Cells = Row['cells'];
 const text = (cells: Cells, column: string): string => cells[column] ?? '';
@@ -40,11 +40,15 @@ function packCheck(check: Row, record: Row): PackedCheck {
   const { cells } = check;
   const second = text(cells, 'second_value');
   const difference = text(cells, 'difference_pct');
+  const year = text(cells, 'second_year');
+  const compared = text(cells, 'compared_value');
   return {
     check: text(cells, 'check') as PackedCheck['check'],
     result: text(cells, 'result') as PackedCheck['result'],
     ...(text(cells, 'second_source_id') === '' ? {} : { source: text(cells, 'second_source_id') }),
     ...(second === '' ? {} : { value: Number(second) }),
+    ...(year === '' ? {} : { secondYear: Number(year) }),
+    ...(compared === '' ? {} : { comparedValue: Number(compared) }),
     ...(difference === '' ? {} : { differencePct: Number(difference) }),
     ...(isOwnCheck(record, check) && { own: true }),
     by: text(cells, 'checked_by'),
@@ -185,6 +189,8 @@ const NUMBERS = [
   'year',
   'second_value',
   'difference_pct',
+  'second_year',
+  'compared_value',
   'default',
   'low',
   'high',
@@ -217,7 +223,7 @@ export function writeDatabase(data: Data, path: string): void {
   };
   database.exec('BEGIN');
   for (const table of Object.keys(TABLES) as TableId[]) {
-    fill(table, TABLES[table], data.tables[table]);
+    fill(table, [...TABLES[table], ...(OPTIONAL[table] ?? [])], data.tables[table]);
   }
   for (const table of ['groups', 'occupations', 'sectors', 'countries'] as const) {
     fill(table, Object.keys(data[table][0]?.cells ?? {}), data[table]);

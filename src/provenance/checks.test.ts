@@ -243,3 +243,41 @@ test('a number about a whole table is not held against one part of it', () => {
   const [line] = checkLines(record([top], { unit: 'share', value: 0.1 }));
   expect(line?.value).toBeUndefined();
 });
+
+test('where the data names the year and our number of that year, both are said', () => {
+  const named = { secondSource: un, secondYear: 2024, comparedValue: 28.9e12 };
+  const near = check({ ...named, secondValue: 29.298e12, differencePct: 1.38 });
+  expect(checkLines(record([near]))[0]).toMatchObject({
+    text: 'Agrees: for 2024, 1.4% higher than our $28.9 trillion.',
+    value: '$29.3 trillion',
+    year: 2024,
+  });
+  const same = check({ ...named, secondValue: 28.9e12, differencePct: 0 });
+  expect(checkLines(record([same]))[0]?.text).toBe('Agrees: for 2024 both say $28.9 trillion.');
+});
+
+test('two shares are compared in percentage points, also where ours is nothing', () => {
+  const share = (ours: number, theirs: number, differencePct?: number) =>
+    checkLines(
+      record(
+        [
+          check({
+            secondSource: un,
+            secondValue: theirs,
+            secondYear: 2014,
+            ...(differencePct !== undefined && { differencePct }),
+          }),
+        ],
+        { indicator: 'sector_household_share', unit: 'share', value: ours, year: 2024 },
+      ),
+    )[0]!;
+  expect(share(0.012, 0.019, -36.8)).toMatchObject({
+    sign: 'agrees',
+    text: 'Agrees: 0.7 percentage points higher than ours.',
+    year: 2014,
+  });
+  expect(share(0, 0.065).text).toBe(
+    'Differs: 6.5 percentage points higher than ours, which this check allows.',
+  );
+  expect(share(0, 0.065, -100).text).not.toContain('∞');
+});

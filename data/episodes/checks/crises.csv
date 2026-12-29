@@ -156,6 +156,7 @@ BRA,public_debt,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0 an
 BRA,tax_revenue,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
 BRA,inflation,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
 BRA,policy_rate,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
+BRA,bad_loans,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
 BRA,employment,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 BRA,workforce,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 BRA,participation_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
@@ -170,6 +171,7 @@ BRA,public_debt,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 an
 BRA,tax_revenue,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
 BRA,inflation,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
 BRA,policy_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
+BRA,bad_loans,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
 BRA,employment,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 BRA,workforce,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 BRA,participation_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
@@ -184,6 +186,7 @@ BRA,public_debt,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 an
 BRA,tax_revenue,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
 BRA,inflation,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
 BRA,policy_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
+BRA,bad_loans,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
 BRA,employment,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 BRA,workforce,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 BRA,participation_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
@@ -198,6 +201,7 @@ BRA,public_debt,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 an
 BRA,tax_revenue,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
 BRA,inflation,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
 BRA,policy_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
+BRA,bad_loans,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
 BRA,employment,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 BRA,workforce,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 BRA,participation_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
@@ -212,6 +216,7 @@ BRA,public_debt,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 an
 BRA,tax_revenue,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
 BRA,inflation,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
 BRA,policy_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
+BRA,bad_loans,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
 BRA,employment,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 BRA,workforce,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 BRA,participation_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
@@ -226,6 +231,7 @@ BRA,public_debt,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 an
 BRA,tax_revenue,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
 BRA,inflation,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
 BRA,policy_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
+BRA,bad_loans,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
 THA,employment,,1996,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 THA,workforce,,1996,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 THA,participation_rate,,1996,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
@@ -289,6 +295,7 @@ NGA,public_debt,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 an
 NGA,tax_revenue,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
 NGA,inflation,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
 NGA,policy_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
+NGA,bad_loans,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
 NGA,employment,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 NGA,workforce,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 NGA,participation_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
@@ -300,6 +307,7 @@ NGA,public_debt,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 an
 NGA,tax_revenue,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
 NGA,inflation,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
 NGA,policy_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
+NGA,bad_loans,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
 NGA,employment,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 NGA,workforce,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 NGA,participation_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
@@ -311,6 +319,7 @@ NGA,public_debt,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 an
 NGA,tax_revenue,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
 NGA,inflation,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
 NGA,policy_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
+NGA,bad_loans,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
 NGA,employment,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 NGA,workforce,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 NGA,participation_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
@@ -322,6 +331,7 @@ NGA,public_debt,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 an
 NGA,tax_revenue,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
 NGA,inflation,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
 NGA,policy_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
+NGA,bad_loans,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
 NGA,employment,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 NGA,workforce,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 NGA,participation_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
@@ -333,6 +343,7 @@ NGA,public_debt,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 an
 NGA,tax_revenue,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
 NGA,inflation,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
 NGA,policy_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
+NGA,bad_loans,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
 SAU,employment,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 SAU,workforce,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 SAU,participation_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
@@ -344,6 +355,7 @@ SAU,household_consumption,,2014,range,,,,agrees,job-shock-research,2026-12-29,Be
 SAU,government_spending,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
 SAU,public_debt,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
 SAU,inflation,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
+SAU,bad_loans,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
 SAU,employment,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 SAU,workforce,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 SAU,participation_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
@@ -355,6 +367,7 @@ SAU,household_consumption,,2015,range,,,,agrees,job-shock-research,2026-12-29,Be
 SAU,government_spending,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
 SAU,public_debt,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
 SAU,inflation,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
+SAU,bad_loans,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
 SAU,employment,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 SAU,workforce,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 SAU,participation_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
@@ -366,6 +379,7 @@ SAU,household_consumption,,2016,range,,,,agrees,job-shock-research,2026-12-29,Be
 SAU,government_spending,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
 SAU,public_debt,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
 SAU,inflation,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
+SAU,bad_loans,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
 SAU,employment,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 SAU,workforce,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 SAU,participation_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
@@ -377,6 +391,7 @@ SAU,household_consumption,,2017,range,,,,agrees,job-shock-research,2026-12-29,Be
 SAU,government_spending,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
 SAU,public_debt,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
 SAU,inflation,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
+SAU,bad_loans,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
 SAU,employment,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 SAU,workforce,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
 SAU,participation_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
@@ -388,3 +403,4 @@ SAU,household_consumption,,2018,range,,,,agrees,job-shock-research,2026-12-29,Be
 SAU,government_spending,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
 SAU,public_debt,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
 SAU,inflation,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
+SAU,bad_loans,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6

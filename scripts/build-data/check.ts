@@ -196,6 +196,13 @@ export function findProblems(data: Data): string[] {
     if ((row.cells.checked_by ?? '') === '' || !isDay(row.cells.checked_on)) {
       say(row, 'who checked it, and on which day?');
     }
+    const { second_year: year = '', compared_value: compared = '' } = row.cells;
+    if (year !== '' && !/^(?:19|20)\d{2}$/.test(year)) {
+      say(row, `second_year must be a year, not "${year}"`);
+    }
+    if (compared !== '' && !(isNumber(compared) && isNumber(row.cells.second_value))) {
+      say(row, 'compared_value must be a number beside a second_value');
+    }
   };
   const episodeValues = new Map(episodes.map(row => [episodeId(row), Number(row.cells.value)]));
   for (const row of episodeChecks) {

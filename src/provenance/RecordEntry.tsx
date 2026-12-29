@@ -1,11 +1,13 @@
 import type { FactRecord } from '../contract';
 import { CheckList } from './CheckList';
 import { checkLines, mainCheck, sayFact, sentence, sentenceCase } from './checks';
+import { shortSteps } from './methodParts';
+import { MethodText } from './MethodText';
 import { isOwn, isSplit, originName, plainFormula, plainText } from './plain';
 import { CheckSign, Properties, Property } from './Properties';
 import { QualityMark } from './QualityMark';
 import { SourceLink } from './SourceLink';
-import { day, QUALITY_WORDS, shortSteps } from './words';
+import { day, QUALITY_WORDS } from './words';
 import styles from './RecordEntry.module.css';
 
 interface Props {
@@ -86,11 +88,10 @@ export function RecordEntry({ record, name }: Props) {
                 name={quality === 'estimated' ? 'How we estimated it' : 'How we worked it out'}
                 long
               >
-                <strong>{method.title}.</strong>{' '}
-                {shortSteps(plainText(method.explanation)).join(' ')}
+                <strong>{method.title}.</strong> {shortSteps(method.explanation).join(' ')}
                 <details>
                   <summary>The method in full</summary>
-                  {plainText(method.explanation)}
+                  <MethodText text={method.explanation} />
                   {method.formula && (
                     <span className={styles.formula}>{plainFormula(method.formula)}</span>
                   )}

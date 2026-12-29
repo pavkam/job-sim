@@ -18,7 +18,7 @@ import {
   type WorldMetricId,
   type WorldRun,
 } from '../contract';
-import { beyondReal } from './model/beyond';
+import { beyondLimits, beyondReal } from './model/beyond';
 import type { Abroad, Simulation } from './model/run';
 import { linkTrade } from './trade';
 
@@ -152,6 +152,7 @@ export function runWorld(
     });
   });
   const all = beyondReal({ metrics, informal, total });
+  const allLimits = beyondLimits({ metrics, informal, total });
   const world: WorldRun = {
     countries: countries.map(({ iso3 }) => iso3),
     unrest,
@@ -176,6 +177,7 @@ export function runWorld(
       occupations,
       sectors,
       ...(all && { beyond: all }),
+      ...(allLimits.length > 0 && { beyondAll: allLimits }),
     },
   };
   return {

@@ -71,6 +71,15 @@
   line-height: inherit;
 }
 
+.why ul {
+  margin: 0 0 var(--space-1);
+  padding-left: 1.1rem;
+}
+
+.why li + li {
+  margin-top: var(--space-half);
+}
+
 .why a {
   color: inherit;
 }

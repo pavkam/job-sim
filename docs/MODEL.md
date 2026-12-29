@@ -78,7 +78,19 @@ How the model is run through Greece 2008 to 2013, Spain 2007 to 2013 and the Uni
 | Places other than work are empty at the start | comparison with those already ill or in prison |
 
 ## Where the model ends
-The studies behind the model looked at normal times and at real crises. The worst that we compare it with is Greece: from 2008 to 2013 jobs worth 21.8% of its workforce disappeared (`data/episodes/labour.csv`). Once more jobs than that are missing in a run, whether people fell back on informal work or not, `Run.beyond` says from which month on, and the app has to say so. The numbers still add up there, but nobody has ever measured whether people, banks or states act that way.
+The studies behind the model looked at normal times and at real crises. For each figure that the seven crises we compare it with all have records of, the largest move among them is a limit: how far it went in the worst year of any of them, against the last year before it. The limits aren't typed into the code. [limits.ts](../src/engine/model/limits.ts) reads them from `data/episodes` when the engine is built, so a new crisis or a corrected record moves them. Today they are:
+
+| Figure | How it is measured | Limit | Where and when |
+| --- | --- | --- | --- |
+| Jobs | gone, as a share of all who worked or looked for work; who fell back on informal work counts as gone | 21.8% | Greece, 2008 to 2013 |
+| Unemployment | rise, in percentage points | 20.0 points | Greece, 2008 to 2013 |
+| GDP | fall, without price rises | 27.0% | Greece, 2008 to 2013 |
+| Household spending | fall, without price rises | 23.1% | Greece, 2008 to 2013 |
+| State debt | rise, in points of GDP, over at most as many years as the crisis took: debt adds up what each year borrows, so what a crisis measured is how fast it rose | 69.6 points | Greece, 2008 to 2013 |
+
+Three figures have no limit, because some crises have no records of them, and the largest move of the others alone would be smaller than what was seen: pay (in what it buys, so it needs the rise in prices of every year; Greece, Spain, the United States and Thailand lack it), prices (Greece, Spain and the United States) and bad loans (every crisis but Greece). They get one as soon as the records come.
+
+From the first month a figure of a run moves further than its limit, `Run.beyondAll` lists it with its value, its limit and where and when that was measured, earliest first, and the app has to say so. `Run.beyond` is the same for jobs alone, until the screen reads the list. The numbers still add up there, but nobody has ever measured whether people, banks or states act that way. The studies behind single effects also saw only a span of their inputs (unemployment up to some level, say); that check follows when the spans are recorded.
 
 ## How sure we are: the range
 How the band around each line is made from 200 runs, what drives it and what it isn't is in [Less sure: the range](model/ranges.md).

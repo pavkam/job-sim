@@ -52,7 +52,7 @@ interface Size {
 interface Comparison {
   /** The other number in our unit. */
   readonly theirs?: number;
-  /** Compared with the very number that we show, not with that of another year or another measure. */
+  /** Compared with the number that we show or with the one the check names, not with one we don't know. */
   readonly like: boolean;
   readonly size?: Size;
 }
@@ -72,9 +72,9 @@ const FAR: Readonly<Record<Size['in'], number>> = { '%': 10, points: 5 };
  */
 export function compare(
   record: Pick<FactRecord, 'value' | 'unit'>,
-  { secondValue: second, differencePct, note }: CheckRecord,
+  { secondValue: second, comparedValue, differencePct, note }: CheckRecord,
 ): Comparison {
-  const { value } = record;
+  const value = comparedValue ?? record.value;
   const noted = differencePct === undefined ? undefined : Math.abs(differencePct);
   const inPoints = POINTS.test(note);
   const recorded: Size | undefined =
@@ -110,10 +110,10 @@ export function compare(
       return {
         theirs: other,
         like: true,
-        size:
-          asPoints && (inPoints || !asPercent)
-            ? { amount: points(other), in: 'points' }
-            : { amount: percent(other), in: '%' },
+        // Percent of a percentage confuses, and says "59% more" where 1.2% stands against 1.9%.
+        size: isShare(record)
+          ? { amount: points(other), in: 'points' }
+          : { amount: percent(other), in: '%' },
       };
     }
   }
@@ -321,10 +321,12 @@ function lineOf(record: FactRecord, check: CheckRecord): CheckLine {
   }
 
   const { theirs, like, size } = compare(record, check);
-  const year = yearOf(note, record.year);
+  const year = check.secondYear ?? yearOf(note, record.year);
+  const ours = check.comparedValue ?? record.value;
+  const isNamed = check.comparedValue !== undefined && like;
   const isOther = year !== undefined && year !== record.year;
   // The UN counts in the money of the country. Only for the United States are these our dollars.
-  const isOwnMoney = /national currency/i.test(note) && record.iso3 !== 'USA';
+  const isOwnMoney = /national currency/i.test(note) && record.iso3 !== 'USA' && !isNamed;
   const isShown = theirs !== undefined && !isOwnMoney && (like || isOther);
   const value = isShown ? sayFact(record, theirs) : undefined;
   const far = size !== undefined && size.amount > FAR[size.in];
@@ -349,7 +351,7 @@ function lineOf(record: FactRecord, check: CheckRecord): CheckLine {
 
   // Within what the check allows, and still not the same: labour cost for each worker against pay, for example.
   const sign = known === 'agrees' && far ? 'explained' : known;
-  const way = theirs !== undefined && theirs > record.value ? 'higher' : 'lower';
+  const way = theirs !== undefined && theirs > ours ? 'higher' : 'lower';
   const found =
     like || !isShown
       ? undefined
@@ -359,9 +361,18 @@ function lineOf(record: FactRecord, check: CheckRecord): CheckLine {
   const other =
     found ??
     (like
-      ? same
-        ? 'the same number'
-        : amount && `${amount} ${way} than ours`
+      ? [
+          isNamed && isOther ? `for ${year}${same ? '' : ','}` : '',
+          same
+            ? isNamed
+              ? `both say ${value}`
+              : 'the same number'
+            : amount
+              ? `${amount} ${way} than ${isNamed ? `our ${sayFact(record, ours)}` : 'ours'}`
+              : '',
+        ]
+          .filter(Boolean)
+          .join(' ')
       : [
           isOther ? `for ${year}` : '',
           isOwnMoney

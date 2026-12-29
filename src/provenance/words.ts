@@ -63,21 +63,6 @@ export function webAddress(url: string): string | undefined {
   return /^https?:\/\//i.test(url) ? url : undefined;
 }
 
-/**
- * The gist of a method. Its text may count "Step 1: … Step 2: …". Of each step the first sentence is kept, without what
- * stands in brackets, such as names of files and codes.
- */
-export function shortSteps(text: string): string[] {
-  return text
-    .split(/\bStep \d+:\s*/)
-    .map(step => {
-      const plain = step.replace(/\s*\([^()]*\)/g, '').trim();
-      const sentence = /^.*?[.!?](?=\s+[A-Z]|$)/s.exec(plain)?.[0] ?? plain;
-      return sentence.charAt(0).toUpperCase() + sentence.slice(1);
-    })
-    .filter(step => step !== '');
-}
-
 /** "people_without_work" of an effect as "people without work". */
 export function effectWords(id: string): string {
   return id === 'gini' ? 'inequality (Gini)' : id.replaceAll('_', ' ');

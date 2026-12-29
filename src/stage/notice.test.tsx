@@ -2,13 +2,15 @@ import { act, cleanup, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeAll, expect, test } from 'vitest';
 import { SimulatorContext } from '../app/simulator';
-import { emptyScenario, type Beyond, type Run, type Simulator } from '../contract';
+import { emptyScenario, type BeyondLimit, type Run, type Simulator } from '../contract';
 import { toShocks } from '../curves/shape';
 import { STORIES } from '../curves/stories';
 import { exampleHost } from '../engine/example';
-import { outsideAt, reasonsAt } from './beyond';
+import { MISSING_LIMITS } from '../engine/model/limits';
+import { NO_LIMIT_YET, outsideAt, reasonsAt } from './beyond';
 import { StageClock } from './clock';
 import { NotAForecast } from './NotAForecast';
+import { dateWords } from './words';
 
 let calm: Run;
 beforeAll(async () => {
@@ -20,11 +22,21 @@ beforeAll(async () => {
 });
 afterEach(cleanup);
 
-const jobs = (from: number): Beyond => ({ from, why: 'jobs' });
+const limit = (from: number, changes: Partial<BeyondLimit> = {}): BeyondLimit => ({
+  from,
+  why: 'jobs',
+  measure: 'fall',
+  value: 0.31,
+  limit: 0.3,
+  measuredIn: 'Somewhere, 2008 to 2013',
+  iso3: 'ABC',
+  years: [2008, 2013],
+  ...changes,
+});
 const simulator = { countries: () => Promise.resolve([]) } as unknown as Simulator;
 
 test('the same line warns from the month on in which the run leaves what the model was built on', async () => {
-  const run: Run = { ...calm, beyond: jobs(100) };
+  const run: Run = { ...calm, beyondAll: [limit(100)] };
   const clock = new StageClock(run.months, { calm: true, playing: false });
   await act(() => {
     render(
@@ -42,14 +54,34 @@ test('the same line warns from the month on in which the run leaves what the mod
   expect(screen.getByRole('button', { name: 'Too extreme for this model' })).toBeDefined();
 });
 
-test('every figure outside gives its reason, from its own month on', () => {
-  const both = { ...calm, beyond: [jobs(10), jobs(20)] } as unknown as Run;
-  expect([9, 10, 20].map(entry => reasonsAt(both, entry).length)).toEqual([0, 1, 2]);
-  expect(reasonsAt({ ...calm, beyond: jobs(0) }, 0)[0]).toMatch(/^Jobs are missing for 0%/);
+test('every figure outside is named from its own month on, with what it was in the real crisis', () => {
+  const debt = limit(20, { why: 'publicDebt', measure: 'rise', limit: 0.7 });
+  const run: Run = { ...calm, beyondAll: [limit(10), debt] };
+  expect(reasonsAt(run, 9)).toEqual([]);
+  const { month, year } = dateWords(run, 10);
+  expect(reasonsAt(run, 10)).toEqual([
+    {
+      name: 'Missing jobs',
+      when: `from ${month} ${year}`,
+      real: 'In Somewhere from 2008 to 2013 they were 30% of all who worked or looked for work.',
+    },
+  ]);
+  expect(reasonsAt(run, 20)[1]?.real).toBe('There it grew by 70% of GDP.');
+  const elsewhere = { ...debt, measuredIn: 'Elsewhere, 1997 to 1999' };
+  expect(reasonsAt({ ...run, beyondAll: [limit(10), elsewhere] }, 20)[1]?.real).toBe(
+    'In Elsewhere from 1997 to 1999 it grew by 70% of GDP.',
+  );
+});
+
+test('the notice names exactly the figures for which the engine has no limit', () => {
+  expect([...NO_LIMIT_YET].sort()).toEqual(MISSING_LIMITS.map(({ why }) => why).sort());
 });
 
 test('a world run names the countries that are outside', () => {
-  const world = { countries: ['USA', 'DEU'], beyond: [undefined, jobs(5)] } as never;
+  const world = {
+    countries: ['USA', 'DEU'],
+    beyond: [undefined, { from: 5, why: 'jobs' }],
+  } as never;
   expect(outsideAt(world, 4).countries).toEqual([]);
   expect(outsideAt(world, 5)).toEqual({ countries: ['DEU'], of: 2 });
 });

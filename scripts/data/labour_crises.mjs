@@ -59,6 +59,7 @@ const wdi = (code) => {
 const gdp = wdi('NY.GDP.MKTP.KD');
 const cons = wdi('NE.CON.PRVT.ZS');
 const cpi = wdi('FP.CPI.TOTL.ZG');
+const npl = wdi('FB.AST.NPER.ZS');
 const poverty = wdi('SI.POV.DDAY');
 
 // IMF WEO, MFS interest rates; OECD Global Revenue Statistics; ECB
@@ -146,11 +147,13 @@ for (const iso of ISOS) {
     if (pr !== undefined) {
       if (iso === 'DEU') {add(iso, 'policy_rate', '', pr / 100, 'share', y, 'ecb_mrr', 'ECB FM.B.U2.EUR.4F.KR.MRR_FR.LEV (from October 2008) and MRR_MBR (before), rate in force on 31 December ' + y, 'measured', 'm_policy_rate_year_end', 'The euro area main refinancing rate, which the European Central Bank sets for Germany.');} else {add(iso, 'policy_rate', '', pr / 100, 'share', y, 'imf_mfs_ir', 'IMF MFS_IR MFS166_RT_PT_A_PT (monetary policy-related rate), yearly', 'measured');}
     } else {lack(iso, 'policy_rate ' + y, 'IMF MFS_IR has no policy rate' + (mmrt.get(iso)?.get(y) !== undefined ? ' (money market rate ' + mmrt.get(iso).get(y).toFixed(2) + '%, not used in its place)' : ''));}
+    const bl = npl.get(iso)?.get(y);
+    if (bl !== undefined) {add(iso, 'bad_loans', '', Number((bl / 100).toFixed(6)), 'share', y, 'wb_wdi_2', 'FB.AST.NPER.ZS', 'measured', '', 'Bank nonperforming loans to gross loans');} else {lack(iso, 'bad_loans ' + y, 'WDI has none');}
     if (poverty.get(iso)?.get(y) === undefined) {lack(iso, 'poverty ' + y, 'no World Bank poverty survey that year (also not a contract indicator)');}
   }
 }
 // A first check of my own on every record: a possible value for a whole country, and no jump of more than a quarter from the year before
-const LIMIT = { employment: [1e5, 1e9], workforce: [1e5, 1e9], participation_rate: [0.3, 0.9], unemployment_rate: [0, 0.5], employment_by_sector: [0, 1], informal_share: [0, 1], average_pay: [1, 1e12], gdp: [1e10, 2.5e13], household_consumption: [0.2, 0.9], government_spending: [0.03, 0.7], public_debt: [0, 2.5], tax_revenue: [0.02, 0.55], inflation: [-0.1, 1], policy_rate: [0, 0.5] };
+const LIMIT = { employment: [1e5, 1e9], workforce: [1e5, 1e9], participation_rate: [0.3, 0.9], unemployment_rate: [0, 0.5], employment_by_sector: [0, 1], informal_share: [0, 1], average_pay: [1, 1e12], gdp: [1e10, 2.5e13], household_consumption: [0.2, 0.9], government_spending: [0.03, 0.7], public_debt: [0, 2.5], tax_revenue: [0.02, 0.55], inflation: [-0.1, 1], policy_rate: [0, 0.5], bad_loans: [0, 0.6] };
 const JUMPS = new Set(['employment', 'workforce', 'gdp', 'average_pay']);
 for (const r of rows) {
   const [lo, hi] = LIMIT[r.indicator];

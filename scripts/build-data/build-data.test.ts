@@ -109,6 +109,10 @@ describe('the data rules', () => {
     // The growth of one year beside the size itself: that can't agree.
     expect(findProblems(checked({ second_value: '0.00114' }))).toHaveLength(1);
     expect(findProblems(checked({ second_value: fact.value }))).toEqual([]);
+    const second = { second_value: fact.value, second_year: '2024', compared_value: fact.value };
+    expect(findProblems(checked(second))).toEqual([]);
+    expect(findProblems(checked({ ...second, second_year: 'last' }))).toHaveLength(1);
+    expect(findProblems(checked({ ...second, compared_value: 'ours' }))).toHaveLength(1);
   });
 
   it('list engine numbers older than 10 years, and stop at those older than 15 without a note', () => {

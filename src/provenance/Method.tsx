@@ -1,11 +1,12 @@
 import type { ExplanationStep } from '../contract';
+import { shortSteps } from './methodParts';
+import { MethodText } from './MethodText';
 import { plainFormula, plainText } from './plain';
-import { shortSteps } from './words';
 import styles from './Method.module.css';
 
 /** How a fact came about: a few short steps to read, and everything else for those who unfold it. */
 export function Method({ steps }: { readonly steps: readonly ExplanationStep[] }) {
-  const short = steps.flatMap(({ text }) => shortSteps(plainText(text)));
+  const short = steps.flatMap(({ text }) => shortSteps(text));
   const full = steps.some(({ text, formula }) => formula ?? !short.includes(plainText(text)));
   return (
     <section className={styles.method}>
@@ -24,7 +25,7 @@ export function Method({ steps }: { readonly steps: readonly ExplanationStep[] }
           <summary>The method in full</summary>
           {steps.map(({ text, formula }) => (
             <div key={text}>
-              <p>{plainText(text)}</p>
+              <MethodText text={text} />
               {formula && <p className={styles.formula}>{plainFormula(formula)}</p>}
             </div>
           ))}

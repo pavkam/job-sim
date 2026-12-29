@@ -139,6 +139,22 @@ $$
 
 A kink at the start would leave $R$ at a distance from 2. Curvature (the wage curve is a power, taxes on pay follow pay to the power `tax_elasticity`) makes $R(arepsilon) - 2$ shrink in proportion to $arepsilon$, so the proof asks that halving $arepsilon$ nearly halves the distance. In Japan the curvature is the largest of the six countries tried: $R(0.001) = 1.95$ for GDP after three years.
 
+## Where the model ends
+
+Proofs in [beyond.test.ts](../../src/engine/model/beyond.test.ts). For a figure $z$ with a move $d_z$ from the last year $t_0$ before a crisis $c$ to a year $t$ of it,
+
+$
+\bar d_z = \max_{c,\; t_0 < t \le t_1} d_z(c, t),
+$
+
+over the crises of [crises.ts](../../src/engine/crises.ts), and only where every crisis has records of $z$. A run is beyond $z$ from the first month $m$ with $d_z(m) > \bar d_z$, where $d_z(m)$ is measured against the start, except for state debt, a stock: there $d_D(m) = D_m - \min_{m - 12(t - t_0) \le k \le m} D_k$, the largest rise over at most as long as the crisis took. Judgement: a slow rise over many years is no faster than what was measured, and its height alone was never compared.
+
+**B1. Each limit equals the record.** $\bar d_z$ is recomputed in the test from the rows of `data/episodes` it names, by its own formula, and no crisis and year moved further. Identity. The moves: jobs $(E_{t_0} - E_t) / W_{t_0}$; unemployment $u_t - u_{t_0}$; GDP $1 - Y_t / Y_{t_0}$; household spending $1 - c_t Y_t / (c_{t_0} Y_{t_0})$ with $c$ its share of GDP; state debt $D_t - D_{t_0}$ in shares of GDP; pay $1 - (w_t / w_{t_0}) / \prod (1 + \pi)$; prices $|\pi_t - \pi_{t_0}|$; bad loans $\ell_t - \ell_{t_0}$.
+
+**B2. A figure some crisis has no records of gets no limit**, rather than a smaller one: pay, prices and bad loans today. Judgement: the largest move of the other crises would understate what was seen.
+
+**B3. The list is earliest first, each entry above its limit, and the one for jobs is the month of `Run.beyond`.** Identity of the code.
+
 ## Money
 
 Direction and bounds of the money block: what companies make, GDP and the loop of spending and jobs. Proofs in [money.test.ts](../../src/engine/proofs/money.test.ts).

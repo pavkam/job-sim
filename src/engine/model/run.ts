@@ -20,7 +20,7 @@ import {
 } from '../../contract';
 import type { PackedEffect } from '../files';
 import { hash, random } from '../random';
-import { beyondReal } from './beyond';
+import { beyondLimits, beyondReal } from './beyond';
 import { Book } from './book';
 import { readEffects, type Effects } from './effects';
 import { Distribution } from './distribution';
@@ -442,8 +442,10 @@ export function beginRun(
         (count, s) => (sectorPeople[s]![m] = count),
       );
     }
-    const beyond = beyondReal({ metrics: book.series, informal: informalOut, total });
     const money = currency.finish?.();
+    const pieces = { metrics: book.series, informal: informalOut, total, ...(money && { money }) };
+    const beyond = beyondReal(pieces);
+    const beyondAll = beyondLimits(pieces);
     return {
       scenario,
       months,
@@ -466,6 +468,7 @@ export function beginRun(
         people: sectorPeople[s]!,
       })),
       ...(beyond && { beyond }),
+      ...(beyondAll.length > 0 && { beyondAll }),
       ...(money && { money }),
     };
   }

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
 import type { Run } from '../contract';
+import { beyondFrom } from './beyond';
 import { SPEED_IDS, SPEEDS } from './clock';
 import type { StageClock } from './clock';
 import { useSize } from '../curves/useSize';
@@ -40,7 +41,8 @@ export function Timeline({ run, clock }: Pick<Props, 'run' | 'clock'>) {
   const { playing } = usePlaying(clock);
   const entry = useEntry(clock);
   const { month, year } = dateWords(run, entry);
-  const isBeyond = run.beyond !== undefined && entry >= run.beyond.from;
+  const outside = beyondFrom(run);
+  const isBeyond = outside !== undefined && entry >= outside;
   const sliderRef = useRef<HTMLInputElement>(null);
   /** Playing goes on after the hand lets go of the timeline. */
   const resumeRef = useRef(false);
@@ -73,7 +75,9 @@ export function Timeline({ run, clock }: Pick<Props, 'run' | 'clock'>) {
         defaultValue={0}
         aria-label="Month"
         aria-valuetext={`${month} ${year}${isBeyond ? ', too extreme for this model' : ''}`}
-        style={{ '--beyond': run.beyond && run.beyond.from / run.months } as CSSProperties}
+        style={
+          { '--beyond': outside !== undefined ? outside / run.months : undefined } as CSSProperties
+        }
         onPointerDown={() => {
           resumeRef.current = playing;
           clock.pause();

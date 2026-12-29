@@ -8,6 +8,7 @@ import { countsSpending } from '../app/facts';
 import { useCountry } from '../app/simulator';
 import { fifthsRatio, metricInfo, WORLD } from '../contract';
 import type { MetricId, Ranges, Run, SeriesRange, SimulatedFigure } from '../contract';
+import { isBeyondInJobs } from './beyond';
 import type { StageClock } from './clock';
 import styles from './stage.module.css';
 import { useEntry } from './useClock';
@@ -76,8 +77,7 @@ export function MoneyChart({ id, run, clock, ranges }: Props) {
   const asks: SimulatedFigure = id === 'gini' ? { of: 'gap', id: 'fifths' } : figure;
   const spoken = useSpoken(figure);
   /** Benefits end after a while, so in a run beyond all experience the model's rule would say "no change". Nobody measured that. */
-  const isBeyond = (one: Run) =>
-    id === 'welfareCost' && one.beyond !== undefined && entry >= one.beyond.from;
+  const isBeyond = (one: Run) => id === 'welfareCost' && isBeyondInJobs(one, entry);
   const words = (amount: number) => (id === 'gini' ? timesWords(amount) : metricWords(id, amount));
   return (
     <div

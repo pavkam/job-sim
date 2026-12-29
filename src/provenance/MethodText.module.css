@@ -1,0 +1,12 @@
+.text {
+  display: grid;
+  gap: var(--space-1);
+  padding-bottom: var(--space-1);
+  color: var(--ink);
+}
+
+.text h4 {
+  margin: var(--space-half) 0 0;
+  font-size: inherit;
+  font-weight: var(--weight-strong);
+}

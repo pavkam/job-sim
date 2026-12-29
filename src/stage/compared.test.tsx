@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest';
 import { fifthsRatio, WORLD } from '../contract';
-import type { Country, Run, Simulator } from '../contract';
+import type { BeyondLimit, Country, Run, Simulator } from '../contract';
 import { SimulatorContext } from '../app/simulator';
 import { STORIES } from '../curves/stories';
 import { SheetContext } from '../provenance/openSheet';
@@ -177,8 +177,19 @@ test('a gap that was counted by spending says so where it stands', async () => {
   expect(document.body.textContent).not.toContain('spend');
 });
 
+const tooFew: BeyondLimit = {
+  from: 100,
+  why: 'jobs',
+  measure: 'fall',
+  value: 0.22,
+  limit: 0.2,
+  measuredIn: 'Somewhere, 2008 to 2013',
+  iso3: 'ABC',
+  years: [2008, 2013],
+};
+
 test('beyond all experience, welfare costs show no direction', () => {
-  const extreme: Run = { ...run, beyond: { from: 100, why: 'jobs' } };
+  const extreme: Run = { ...run, beyondAll: [tooFew] };
   const said = (month: number) => {
     const clock = new StageClock(run.months, { calm: true });
     clock.seek(month);
@@ -195,10 +206,22 @@ test('beyond all experience, welfare costs show no direction', () => {
   expect(said(100)).toContain('too extreme to say');
 });
 
+test('what the state owes says nothing about welfare costs', () => {
+  const indebted: Run = { ...run, beyondAll: [{ ...tooFew, why: 'publicDebt', measure: 'rise' }] };
+  const clock = new StageClock(run.months, { calm: true });
+  clock.seek(100);
+  show(
+    <SheetContext value={() => undefined}>
+      <MoneyChart id="welfareCost" run={indebted} clock={clock} />
+    </SheetContext>,
+  );
+  expect(document.body.textContent).not.toContain('too extreme to say');
+});
+
 test('beyond all experience the other future shows no direction for welfare costs either', () => {
   const clock = new StageClock(run.months, { calm: true });
   clock.seek(100);
-  const extreme: Run = { ...other, beyond: { from: 100, why: 'jobs' } };
+  const extreme: Run = { ...other, beyondAll: [tooFew] };
   show(
     <SheetContext value={() => undefined}>
       <OtherContext value={{ name: 'Robots', run: extreme }}>
@@ -213,7 +236,7 @@ test('the time axis shows from which month on a run is too extreme', () => {
   const clock = new StageClock(run.months, { calm: true });
   const slider = () => screen.getByRole('slider', { name: 'Month' });
   clock.seek(100);
-  show(<Timeline run={{ ...run, beyond: { from: 100, why: 'jobs' } }} clock={clock} />);
+  show(<Timeline run={{ ...run, beyondAll: [tooFew] }} clock={clock} />);
   expect(slider().style.getPropertyValue('--beyond')).toBe(String(100 / run.months));
   expect(slider().getAttribute('aria-valuetext')).toContain('too extreme for this model');
   cleanup();

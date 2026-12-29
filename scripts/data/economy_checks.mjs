@@ -51,9 +51,13 @@ function parseCsv(t) {
     return out;
 }
 const RANGES = { population: [1e3, 2e9], gdp: [1e7, 2e14], gdp_ppp: [1e7, 2e14], population_by_age: [0, 0.75], gdp_growth: [-0.6, 1], inflation: [-0.1, 20],
-    household_consumption: [0.1, 1.3], investment: [0, 0.8], government_consumption: [0, 0.6], exports: [0, 4.5], imports: [0, 4.5], tax_revenue: [0, 0.7], government_spending: [0, 1.5], gini: [0.15, 0.7], income_share_by_band: [0, 0.6] };
+    household_consumption: [0.1, 1.3], investment: [0, 0.8], government_consumption: [0, 0.6], exports: [0, 4.5], imports: [0, 4.5], tax_revenue: [0, 0.7], government_spending: [0, 1.5], gini: [0.15, 0.7], income_share_by_band: [0, 0.6],
+    bad_loans: [0, 0.6], health_spending: [0.002, 0.3] };
 function rangeOf(ind, v, cat) {
-    const r = RANGES[ind] ?? [-Infinity, Infinity];
+    const r = RANGES[ind];
+    if (!r) {
+        throw new Error('no plausible range for ' + ind + ': add one to RANGES');
+    }
     const ok = Number.isFinite(v) && v >= r[0] && v <= r[1];
     return { ok, note: 'Plausible range ' + r[0] + ' to ' + r[1] + (cat ? ' (' + cat + ')' : '') };
 }
@@ -103,17 +107,12 @@ async function main() {
         const sv = s.v * m.factor;
         const v = Number(val);
         let diff, res;
-        if (m.tol < 0) {
-            diff = sv - v;
-            res = Math.abs(diff) <= -m.tol ? 'agrees' : 'differs_open';
-        }
-        else {
-            diff = v === 0 ? 0 : (sv - v) / Math.abs(v) * 100;
-            res = Math.abs(diff) <= m.tol ? 'agrees' : 'differs_open';
-        }
+        // difference_pct is always the gap relative to our value, in per cent; shares are judged by their gap in points instead.
+        diff = v === 0 ? 0 : (sv - v) / Math.abs(v) * 100;
+        res = (m.tol < 0 ? Math.abs(sv - v) <= -m.tol : Math.abs(diff) <= m.tol) ? 'agrees' : 'differs_open';
         count[res] = (count[res] ?? 0) + 1;
         out.push([iso, ind, cat, 'second_source', 'imf_weo', String(sv), diff.toFixed(2), res, 'job-shock-research-2', today,
-            m.tol < 0 ? 'share difference in absolute terms; agrees within ' + (-m.tol) : 'agrees within ' + m.tol + '%'].map(q).join(','));
+            m.tol < 0 ? 'gap of ' + (sv - v).toFixed(4) + ' in the share; agrees within ' + (-m.tol) : 'agrees within ' + m.tol + '%'].map(q).join(','));
     }
     const byIso = new Map();
     for (const [iso = '', ind = '', cat = '', val = ''] of facts) {

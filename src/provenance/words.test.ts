@@ -3,7 +3,6 @@ import { emptyScenario } from '../contract';
 import {
   amountWords,
   changeWords,
-  shortSteps,
   sayChange,
   sayStart,
   sayValue,
@@ -32,17 +31,6 @@ test('a simulated number names its month', () => {
 test('only web addresses become links', () => {
   expect(webAddress('https://ilostat.ilo.org/')).toBeDefined();
   expect(webAddress('javascript:alert(1)')).toBeUndefined();
-});
-
-test('a long method shrinks to one sentence for each step', () => {
-  expect(
-    shortSteps(
-      'Step 1: the ILO counts workers (ISCO-08, major groups). It does so yearly. Step 2: we divide by the total, 1.5 million.',
-    ),
-  ).toEqual(['The ILO counts workers.', 'We divide by the total, 1.5 million.']);
-  expect(shortSteps('Taken from the source as it is.')).toEqual([
-    'Taken from the source as it is.',
-  ]);
 });
 
 test('a change stands in its own unit, and a tiny one says so', () => {

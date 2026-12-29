@@ -36,8 +36,8 @@ The user, 2026-12-28: "all data has to be double checked, when there is no data 
 ### File formats
 - `data/facts/<topic>.csv`: `iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note`. One number a row. `category` is a taxonomy ID or empty. The world is `WLD`. `method_id` is required for `estimated` and for anything we calculated.
 - `data/sources/<topic>.csv`: `source_id,title,publisher,url,accessed,licence`
-- `data/methods/<topic>.csv`: `method_id,title,explanation,formula,inputs`. The explanation is shown in the app. `inputs` lists indicators or effect IDs.
-- `data/checks/<topic>.csv`: `iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note`. `check` is `second_source`, `total`, `range` or `source_reread`. `result` is `agrees`, `differs_explained`, `differs_open` or `no_second_source`.
+- `data/methods/<topic>.csv`: `method_id,title,explanation,formula,inputs`. The explanation is shown in the app. A blank line in it begins a new paragraph, and a first line of its own without a point at its end is the title of that paragraph. `inputs` lists indicators or effect IDs.
+- `data/checks/<topic>.csv`: `iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note`. `check` is `second_source`, `total`, `range` or `source_reread`. `result` is `agrees`, `differs_explained`, `differs_open` or `no_second_source`. Two more columns may be there: `second_year`, the year of the second value where it isn't ours, and `compared_value`, our number that it was compared with, in our unit, where that isn't the value of the record.
 - `data/effects/<topic>.csv`: `effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note`
 - `data/taxonomy/*.csv`: labour groups, occupations and industries, with parent IDs and the mapping to ISCO-08 and ISIC rev. 4
 - `docs/research/<topic>.md`: what was found, how gaps were filled, what the numbers can't say. At most two pages.

@@ -37,7 +37,8 @@ Sources:
 - IMF WEO spending, revenue and debt.
 - OECD Global Revenue Statistics for taxes.
 - IMF MFS policy rates; for Germany the ECB rate at year end (`m_policy_rate_year_end`).
-- Household consumption (share of GDP) and pay are in the records but not in the table.
+- World Bank bad loans (FB.AST.NPER.ZS, nonperforming loans to gross loans) for Brazil, Nigeria and Saudi Arabia, checked only for range.
+- Household consumption (share of GDP), pay and bad loans are in the records but not in the table.
 
 **The job losses that start a run.** The comparison makes the model's jobs follow the real ones, so these are the inputs:
 - Germany −0.3% in 2009, back the next year.
@@ -70,6 +71,7 @@ Sources:
   - taxes for Thailand before 2000 and for Saudi Arabia;
   - policy rate for Thailand (the IMF starts in 2001; the money market rate, 15.7% in 1997, is not used in its place) and for Saudi Arabia;
   - household consumption for Nigeria;
+  - bad loans for Germany and Thailand: WDI has none, and the IMF's financial soundness table of today starts in 2022 for Germany;
   - poverty, which is also not a contract indicator. The World Bank's $2.15 line has Brazil (4.8% in 2014 to 7.0% in 2017) and Thailand 1998 (5.7%), but no survey for Nigeria in 2016-17 or for Saudi Arabia.
 - The BIS policy-rate service did not answer on 2026-12-29.
 
