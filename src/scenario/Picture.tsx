@@ -5,6 +5,7 @@ import { useSize } from '../curves/useSize';
 import { sayWhole } from '../design/values';
 import type { StepId } from './dials';
 import { SPAN, YEARS, type Course } from './draw';
+import { placeMark, type Mark } from './marks';
 import styles from './scenario.module.css';
 
 const LAYERS = ['reach', 'use', 'lost', 'created'] as const;
@@ -51,10 +52,11 @@ interface Props {
   readonly course: Course;
   readonly step: StepId;
   readonly robots: boolean;
+  readonly marks: readonly Mark[];
 }
 
 /** All work of a country from now on: what AI could do of it, what it does, and what that means for jobs. */
-export function Picture({ course, step, robots }: Props) {
+export function Picture({ course, step, robots, marks }: Props) {
   const [ref, size] = useSize<HTMLDivElement>();
   const target = useMemo(() => LAYERS.flatMap(layer => course[layer]), [course]);
   const shown = useGlide(target, false);
@@ -85,7 +87,10 @@ export function Picture({ course, step, robots }: Props) {
           width={width}
           height={height}
           role="img"
-          aria-label={`Shares of all work and all jobs by ${SPAN.to}. ${words}.`}
+          aria-label={[
+            `Shares of all work and all jobs by ${SPAN.to}. ${words}`,
+            ...marks.map(({ year, words }) => `${year}: ${words}`),
+          ].join('. ')}
           data-about={ABOUT[step]}
         >
           {[0, 0.25, 0.5, 0.75, 1].map(share => (
@@ -102,6 +107,30 @@ export function Picture({ course, step, robots }: Props) {
               <path className={styles.edge} d={edge(of(layer)) ?? ''} />
             </g>
           ))}
+          {marks.map((mark, row) => {
+            const at = x(mark.year - SPAN.from);
+            // Above the names at the right end there is room up to the edge.
+            const isAbove = TOP + (row + 1.5) * LINE < Math.min(...places);
+            const { said, before } = placeMark(mark, {
+              at,
+              from: LEFT,
+              to: isAbove ? width : width - right,
+              letter: width < 480 ? 6.2 : 8,
+            });
+            return (
+              <g key={mark.words} className={styles.mark}>
+                <line x1={at} x2={at} y1={TOP + row * LINE} y2={low} />
+                <text
+                  x={at + (before ? -6 : 6)}
+                  y={TOP + (row + 0.5) * LINE}
+                  dy="0.32em"
+                  textAnchor={before ? 'end' : 'start'}
+                >
+                  {said}
+                </text>
+              </g>
+            );
+          })}
           {YEARS.map((year, k) =>
             k % (width < 480 ? 9 : 3) === 0 ? (
               <text key={year} className={styles.year} x={x(k)} y={height - 6} textAnchor="middle">

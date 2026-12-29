@@ -161,6 +161,8 @@ function Told({ run, place }: { readonly run: Run; readonly place: string }) {
       onChoose: () => void navigate('/'),
       onChange: () => {
         const { curves, dispatch } = useScenario.getState();
+        // These curves are wanted, and not those of the first ready-made answers.
+        useScenario.setState({ fresh: false });
         if (curves.draft !== STORY.draft) {
           dispatch({ type: 'mark' });
           dispatch({ type: 'change', change: () => STORY.draft });

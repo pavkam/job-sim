@@ -27,10 +27,13 @@ export function explained(found: Explanation, answers: Answers, { country }: Dra
     title: `Work done by AI until ${SPAN.to}`,
     quality: 'estimated',
     steps: [
+      {
+        text: 'We begin with a published score for each occupation. It says how well its tasks suit today\'s AI, from 0 to 1. It was not made to say how many of them AI really does. We read a score of 0.4 as "AI could do 40% of the tasks". That step is our own judgement, and it is probably too high for work that needs trust or a person in the room.',
+      },
       step(
-        `What AI and robots could do in ${SPAN.to}. For each occupation we start with what today's AI can do of its tasks. Each time AI gets twice as good, it takes the same part of what is left. Work with hands is only for robots.`,
+        `What AI and robots could do in ${SPAN.to}. Each time AI gets twice as good, it takes the same part of what is left. Work with hands is only for robots.`,
         last(country.reach),
-        'reach = (1 - hands) x (1 - (1 - exposure / (1 - hands)) ^ ability) + robots',
+        'reach = (1 - hands) x (1 - (1 - score / (1 - hands)) ^ ability) + robots',
       ),
       step(
         'What companies really use by then. Every year they close the same part of the gap to what is possible.',
@@ -45,6 +48,6 @@ export function explained(found: Explanation, answers: Answers, { country }: Dra
     ],
     effects: [...found.effects, ...JUDGED],
     limits:
-      'This is a picture of your answers, not a forecast. The scores for AI are published. How much of a job needs hands, and what robots could do of it, is our own judgement. Nobody knows how fast AI will get better or how fast companies will use it.',
+      'This is a picture of your answers, not a forecast. The scores for AI are published, but they say how well a task suits AI, not that AI does it. Reading them as a share of the work is our own judgement. So is how much of a job needs hands, and what robots could do of it. Nobody knows how fast AI will get better or how fast companies will use it.',
   };
 }

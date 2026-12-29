@@ -19,7 +19,9 @@ describe('two futures', () => {
 
   test('one that was picked by hand stays, until it is watched itself', () => {
     let state = watch(NOTHING_WATCHED, desk!, DIALS);
-    const picked = choices(state).find(({ name }) => name === 'Robots in the factories')!;
+    const picked = choices(state, undefined, STORIES).find(
+      ({ name }) => name === 'Robots in the factories',
+    )!;
     state = { ...state, other: picked, picked: true };
     state = watch(state, inTime!, DIALS);
     expect(state.other).toBe(picked);
@@ -34,7 +36,7 @@ describe('two futures', () => {
     const other = { ...older, benefits: 0.5 };
     const longer = { ...older, draft: { ...own.draft, to: own.draft.to + 1 } };
     const kept = [row(setup), row(older), row(other), row(older, 'FRA'), row(longer)];
-    const names = choices(state, { kept, iso3: 'USA' }).map(({ name }) => name);
+    const names = choices(state, { kept, iso3: 'USA' }, STORIES).map(({ name }) => name);
     expect(names.slice(STORIES.length)).toEqual([
       'Your own, 24 December',
       'Your own, 24 December 2',
@@ -53,7 +55,8 @@ describe('two futures', () => {
       'Software takes the desk work 2',
     ]);
     const names = choices(state).map(({ name }) => name);
-    expect(names).toContain('Your own 2');
+    // The first stories are offered only to those who came with one.
+    expect(names).toEqual(['Your own 2', 'Your own', 'Software takes the desk work']);
     expect(names).not.toContain('Software takes the desk work 2');
   });
 });

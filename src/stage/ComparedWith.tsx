@@ -8,6 +8,7 @@ import { CountryCurve } from '../curves/CountryCurve';
 import { choices, isDrawn, sameFuture, spokenName } from '../curves/futures';
 import type { Future } from '../curves/futures';
 import { useScenario } from '../curves/useScenario';
+import { useReady } from '../scenario/useReady';
 import { useKept } from '../share/kept';
 import styles from './compared.module.css';
 import { WITHOUT_IT } from '../policies/words';
@@ -49,7 +50,11 @@ function Chip({ iso3 }: { readonly iso3: Iso3 }) {
     .slice(0, 3);
   const isOn = other !== null || policy !== null || beside !== undefined;
   const kept = useKept(state => state.all);
-  const offered = useMemo(() => choices(compared, { kept, iso3 }), [compared, kept, iso3]);
+  const ready = useReady(iso3);
+  const offered = useMemo(
+    () => choices(compared, { kept, iso3 }, ready),
+    [compared, kept, iso3, ready],
+  );
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);

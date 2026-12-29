@@ -1,8 +1,9 @@
 /** What the next screen needs, loaded before the present one goes. */
 import type { Path } from 'react-router';
 import { WORLD, type Simulator } from '../contract';
-import { opened, scenarioFor, useScenario, watched } from '../curves/useScenario';
+import { opened, scenarioFor, useScenario, watched, type Settings } from '../curves/useScenario';
 import { loadLayers } from '../map/layers';
+import { needsDrawing, settingsIn, shockAt } from '../scenario/first';
 import { fromSearch } from '../share/address';
 import { STORY_WHERE, storyRun } from '../stage/firstStory';
 import { worldFor } from '../stage/runs';
@@ -34,9 +35,8 @@ const WORLD_PATIENCE = 60;
 const LATER = 1200;
 
 /** The settings with which Watch will open: those of the link, or the present ones. */
-function watchedAt(iso3: string, search: string): Watched {
+function watchedAt(iso3: string, search: string, state: Settings): Watched {
   const link = fromSearch(search);
-  const state = useScenario.getState();
   const { curves, outputKept, benefits, compared, policy } = watched(
     link && link !== 'damaged' ? opened(state, link.setup, link.other, link.policy) : state,
   );
@@ -46,7 +46,7 @@ function watchedAt(iso3: string, search: string): Watched {
     setup: { draft: curves.draft, outputKept, benefits },
     other: compared.other,
     policy,
-    beside: state.beside,
+    beside: useScenario.getState().beside,
   };
 }
 
@@ -55,7 +55,24 @@ const after = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 const briefly = (...promises: Promise<unknown>[]) =>
   Promise.race([Promise.all(promises.map(settle)), after(WORLD_PATIENCE)]);
 
-function dataFor(simulator: Simulator, { pathname, search }: Pick<Path, 'pathname' | 'search'>) {
+/** The settings as the next screen will have them. The present one keeps its own until it goes. */
+async function settingsAt(simulator: Simulator, to: Pick<Path, 'pathname' | 'search'>) {
+  const state = useScenario.getState();
+  if (!needsDrawing(state, to)) {
+    return state;
+  }
+  const [country, taxonomy] = await Promise.all([
+    countryOf(simulator, shockAt(to) ?? WORLD),
+    taxonomyOf(simulator),
+  ]);
+  return settingsIn(country, taxonomy, state);
+}
+
+function dataFor(
+  simulator: Simulator,
+  { pathname, search }: Pick<Path, 'pathname' | 'search'>,
+  state: Settings,
+) {
   const { screen, iso3 = WORLD } = placeAt(pathname);
   const waits: Promise<unknown>[] = [settle(countriesOf(simulator))];
   const wait = (promise: Promise<unknown>) => waits.push(settle(promise));
@@ -87,12 +104,12 @@ function dataFor(simulator: Simulator, { pathname, search }: Pick<Path, 'pathnam
   if (screen === ABROAD) {
     const { promise, total } = worldFor(
       simulator,
-      scenarioFor(iso3, watchedAt(iso3, search).setup),
+      scenarioFor(iso3, watchedAt(iso3, search, state).setup),
     );
     waits.push(briefly(promise, total));
   }
   if (screen === WATCH) {
-    const wanted = watchedAt(iso3, search);
+    const wanted = watchedAt(iso3, search, state);
     const first = firstOf(simulator, wanted);
     waits.push(
       iso3 === WORLD
@@ -111,7 +128,12 @@ export async function prepare(
   const { screen, iso3 } = placeAt(to.pathname);
   const code = screen?.load() ?? Promise.resolve();
   const patience = screen === MAP && iso3 ? FIGURES_PATIENCE : PATIENCE;
-  const data = dataFor(simulator, to);
+  const isRun = [SHAPE, WATCH, ABROAD].some(one => one === screen);
+  const present = useScenario.getState();
+  const settings = isRun
+    ? settingsAt(simulator, to).catch(() => present)
+    : Promise.resolve(present);
+  const data = settings.then(state => dataFor(simulator, to, state));
   // A failure is told by the screen itself.
   await Promise.allSettled([code, Promise.race([data, after(patience)])]);
 }

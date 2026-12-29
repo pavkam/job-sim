@@ -3,7 +3,9 @@
 # Whoever asked first goes first. HEAVY_SLOTS changes how many run at once.
 # Usage: scripts/team/heavy.sh npm run check
 set -u
-slots=${HEAVY_SLOTS:-2}
+# A computer with four cores has room for one, a larger one for two.
+cores=$(getconf _NPROCESSORS_ONLN)
+slots=${HEAVY_SLOTS:-$([ "$cores" -gt 4 ] && echo 2 || echo 1)}
 queue=${TMPDIR:-/tmp}/job-shock-heavy.queue
 mkdir -p "$queue"
 ticket=$(date +%s)-$$

@@ -4,7 +4,7 @@ import { sameSetup, type Setup } from '../share/code';
 import type { Kept } from '../share/kept';
 import type { CurveDraft } from './shape';
 import { nameOf } from './names';
-import { STORIES, storyOf } from './stories';
+import { storyOf } from './stories';
 import type { History } from './history';
 
 /** Everything that makes a run, except the country. */
@@ -103,17 +103,18 @@ function fromBefore(
   return found;
 }
 
-/** What can be compared with the run on the screen: the stories, then what was watched in this visit, then before it. */
+/** What can be compared with the run on the screen: the ready-made scenarios, then what was watched in this visit, then before it. */
 export function choices(
   { watched, other }: Compared,
   before: { readonly kept: readonly Kept[]; readonly iso3: Iso3 } = { kept: [], iso3: '' },
+  ready: readonly Pick<Future, 'name' | 'draft'>[] = [],
 ): readonly Future[] {
   const now = watched.at(-1);
   if (!now) {
     return [];
   }
   const { outputKept, benefits } = now;
-  const stories = STORIES.map(({ name, draft }) => ({ name, draft, outputKept, benefits }));
+  const stories = ready.map(({ name, draft }) => ({ name, draft, outputKept, benefits }));
   const known = [
     ...stories,
     ...watched.toReversed().filter(one => !stories.some(story => sameFuture(story, one))),

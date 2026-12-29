@@ -1,9 +1,9 @@
 import { create } from 'zustand';
-import type { Country, Taxonomy } from '../contract';
+import type { Country, Iso3, Taxonomy } from '../contract';
 import { nameDraft } from '../curves/names';
 import type { CurveDraft } from '../curves/shape';
 import { drawScenario, type Answers, type Drawn } from './draw';
-import { FIRST_READY, readyOf } from './ready';
+import { FIRST_READY, READY, readyOf } from './ready';
 import { workOf } from './workOf';
 
 interface Builder {
@@ -18,16 +18,24 @@ export const useBuilder = create<Builder>()(set => ({
   give: answers => set({ answers: readyOf(answers)?.answers ?? answers }),
 }));
 
-const answersBehind = new WeakMap<CurveDraft, Answers>();
+const answersBehind = new WeakMap<
+  CurveDraft,
+  { readonly answers: Answers; readonly where: Iso3 }
+>();
 
 /** These curves came out of these answers. A link says both, and Watch calls them by name. */
-export function remember(draft: CurveDraft, answers: Answers): void {
-  answersBehind.set(draft, answers);
-  nameDraft(draft, readyOf(answers)?.name ?? 'Your scenario');
+export function remember(draft: CurveDraft, answers: Answers, where: Iso3): void {
+  const ready = readyOf(answers);
+  answersBehind.set(draft, { answers, where });
+  nameDraft(draft, ready?.name ?? 'Your scenario', ready !== undefined, where);
 }
 
 /** The answers that drew these curves. None if a hand has changed them since. */
-export const answersOf = (draft: CurveDraft): Answers | undefined => answersBehind.get(draft);
+export const answersOf = (draft: CurveDraft): Answers | undefined =>
+  answersBehind.get(draft)?.answers;
+
+/** The country that the answers were drawn for. */
+export const whereOf = (draft: CurveDraft): Iso3 | undefined => answersBehind.get(draft)?.where;
 
 const known = new WeakMap<Answers, WeakMap<Country, Drawn>>();
 
@@ -37,6 +45,10 @@ export function drawnFor(answers: Answers, country: Country, taxonomy: Taxonomy)
   known.set(answers, byCountry);
   const drawn = byCountry.get(country) ?? drawScenario(answers, workOf(country, taxonomy));
   byCountry.set(country, drawn);
-  remember(drawn.draft, answers);
+  remember(drawn.draft, answers, country.iso3);
   return drawn;
 }
+
+/** The ready-made answers as they come out in this country. */
+export const readyIn = (country: Country, taxonomy: Taxonomy) =>
+  READY.map(ready => ({ ...ready, draft: drawnFor(ready.answers, country, taxonomy).draft }));

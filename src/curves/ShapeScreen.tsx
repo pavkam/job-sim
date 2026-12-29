@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { LAST_YEAR } from '../contract';
+import { LAST_YEAR, WORLD } from '../contract';
 import type { Country, GroupId } from '../contract';
 import { InfoButton } from '../provenance/InfoButton';
 import { CurveBoard } from './CurveBoard';
@@ -46,7 +46,7 @@ export function ShapeScreen({ workers, where, busy = false, focusOn, startWith, 
           >
             Go to the dials
           </button>
-          <StoryMenu curves={curves} dispatch={dispatch} workers={workers} />
+          <StoryMenu curves={curves} iso3={where?.iso3 ?? WORLD} workers={workers} />
           <p>
             The dark area is the jobs lost in each year: pull it down, or draw along it. Yellow is
             new jobs: pull it up. Solid yellow is what they pay. Click a year to set only that one.

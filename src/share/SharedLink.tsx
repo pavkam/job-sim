@@ -1,7 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
+import { taxonomyOf, useCountry, useLoaded, useSimulator } from '../app/simulator';
 import { useVisit } from '../app/visit';
+import { WORLD } from '../contract';
 import { useScenario } from '../curves/useScenario';
+import { needsDrawing, settingsIn, shockAt } from '../scenario/first';
 import { answersOf, remember, useBuilder } from '../scenario/useBuilder';
 import { besideIn, comparedIn, fromSearch, policyIn, shockIn, toSearch } from './address';
 import { useArrival } from './arrival';
@@ -21,6 +24,19 @@ export function SharedLink() {
   const open = useScenario(state => state.open);
   const standBeside = useScenario(state => state.standBeside);
   const arrived = opened === location;
+  // Curves that come from answers are those of the country on the screen.
+  const where = shockAt(location) ?? WORLD;
+  const country = useCountry(where);
+  const taxonomy = useLoaded(taxonomyOf(useSimulator()));
+  const needed = useScenario(state => needsDrawing(state, location));
+  const cannot = [country.value?.cannotRun, country.failed, taxonomy.failed].some(Boolean);
+  const ready = !needed || cannot;
+  useLayoutEffect(() => {
+    if (needed && !cannot && country.value && taxonomy.value) {
+      const settings = settingsIn(country.value, taxonomy.value, useScenario.getState());
+      useScenario.setState({ ...settings, fresh: false });
+    }
+  }, [needed, cannot, country.value, taxonomy.value]);
 
   // Also after the way back: what the address says counts, not what was on the screen.
   useLayoutEffect(() => {
@@ -31,7 +47,7 @@ export function SharedLink() {
       open(link.setup, link.other, link.policy);
       if (link.answers) {
         useBuilder.getState().give(link.answers);
-        remember(useScenario.getState().curves.draft, link.answers);
+        remember(useScenario.getState().curves.draft, link.answers, where);
       }
       if (link.beside) {
         standBeside(link.beside);
@@ -41,7 +57,7 @@ export function SharedLink() {
       }
     }
     arrive(location, link?.older ?? false);
-  }, [arrived, link, location, open, standBeside, arrive]);
+  }, [arrived, link, location, where, open, standBeside, arrive]);
 
   if (link === 'damaged') {
     return (
@@ -52,7 +68,7 @@ export function SharedLink() {
       </main>
     );
   }
-  return arrived ? (
+  return arrived && ready ? (
     <div className={styles.shared} data-older={older}>
       {older && <Older />}
       <Outlet />

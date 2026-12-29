@@ -2,7 +2,7 @@
 import { formatPeople } from '../app/format';
 import { fifthsRatio, GROUP_IDS, metricInfo, nodeIndex, PLACE_IDS } from '../contract';
 import type { MetricId, PlaceId, Ranges, Run, Scenario } from '../contract';
-import { STORIES } from '../curves/stories';
+import { namedDrafts } from '../curves/names';
 import { scenarioFor } from '../curves/useScenario';
 import { color, groupColor, groupShortName } from '../design/tokens';
 import { rangeOf } from '../stage/ranges';
@@ -94,7 +94,7 @@ function storyName({ scenario }: Run): string | undefined {
   const asText = ({ groups, from, to, lossesWithin }: Scenario) =>
     JSON.stringify([from, to, lossesWithin ?? '', GROUP_IDS.map(id => groups[id])]);
   const { outputKept, benefits } = scenario;
-  return STORIES.find(
+  return namedDrafts().find(
     ({ draft }) =>
       asText(scenarioFor(scenario.where, { draft, outputKept, benefits })) === asText(scenario),
   )?.name;

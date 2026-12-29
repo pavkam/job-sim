@@ -80,8 +80,19 @@ const ours = (
   ...record,
 });
 
-/** The two tables as records for the (i): the middle of all occupations, and how far it goes. */
-export const JUDGED: readonly EffectRecord[] = (['hands', 'robots'] as const).map(which => {
+/** Reading the published score as a share of tasks. `workOf` multiplies by it. 1 takes the score as it stands. */
+export const SCORE_AS_SHARE = ours({
+  id: 'ai_score_as_share',
+  cause: 'the published score',
+  outcome: 'the share of tasks that AI could do today',
+  default: 1,
+  low: 0.3,
+  high: 1,
+  note: 'Our own judgement. The score says how well the tasks of an occupation suit AI. We take it as the share of tasks that AI could do, which is the most it can mean. The low end is a guess too.',
+});
+
+/** All of it as records for the (i). For the two tables: the middle of all occupations, and how far it goes. */
+const TABLES: readonly EffectRecord[] = (['hands', 'robots'] as const).map(which => {
   const values = Object.values(HANDS)
     .map(one => one[which])
     .toSorted((a, b) => a - b);
@@ -106,3 +117,5 @@ export const JUDGED: readonly EffectRecord[] = (['hands', 'robots'] as const).ma
         note: 'Our own judgement for each of 39 occupations, from none for office clerks to 60% for assemblers. The published exposure scores say nothing about robots.',
       });
 });
+
+export const JUDGED: readonly EffectRecord[] = [SCORE_AS_SHARE, ...TABLES];

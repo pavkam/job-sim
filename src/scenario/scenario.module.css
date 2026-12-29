@@ -206,6 +206,20 @@
   stroke-width: 2.5;
 }
 
+/* The rim keeps the lines of the picture from running through the words. */
+.mark line {
+  stroke: var(--ink);
+  stroke-dasharray: 2 3;
+}
+
+.mark text {
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--plate);
+  stroke-linejoin: round;
+  stroke-width: 5px;
+}
+
 .name path {
   fill: none;
   stroke: var(--line);

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { withArticle } from '../app/names';
 import { WORLD, type Country, type Taxonomy } from '../contract';
@@ -8,6 +8,7 @@ import { DIALS } from './dials';
 import { SPAN, type Answers, type Drawn } from './draw';
 import { explained, keysOf } from './explained';
 import { Groups } from './Groups';
+import { marksOf } from './marks';
 import { Picture } from './Picture';
 import styles from './scenario.module.css';
 import { chosenIn, STEPS } from './steps';
@@ -40,6 +41,7 @@ export function ScenarioScreen({
   const step = STEPS[at]!;
   const next = STEPS[at + 1];
   const chosen = chosenIn(step, answers);
+  const marks = useMemo(() => marksOf(answers), [answers]);
   const place = country.iso3 === WORLD ? 'the whole world' : withArticle(country.name);
 
   const go = (to: number) => {
@@ -101,7 +103,12 @@ export function ScenarioScreen({
               derive={found => explained(found, answers, drawn)}
             />
           </h2>
-          <Picture course={drawn.country} step={step.id} robots={answers.robots !== null} />
+          <Picture
+            course={drawn.country}
+            step={step.id}
+            robots={answers.robots !== null}
+            marks={marks}
+          />
           <h3>Jobs lost by {SPAN.to}, by kind of work</h3>
           <Groups groups={drawn.groups} />
         </section>

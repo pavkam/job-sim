@@ -12,6 +12,8 @@ import { FIRST_STORY } from './stories';
 
 /** What someone has set, shared by Shape and Watch. It stays when they change the country, to compare. */
 interface ScenarioState {
+  /** Nobody has set anything yet, and no link has. */
+  readonly fresh: boolean;
   readonly curves: History;
   readonly outputKept: number;
   readonly benefits: number;
@@ -76,19 +78,23 @@ export function opened(
 }
 
 export const useScenario = create<ScenarioState>()(set => ({
+  fresh: true,
   curves: startHistory(FIRST_STORY.draft),
   outputKept: 0.8,
   benefits: 1,
   compared: NOTHING_WATCHED,
   policy: null,
   beside: null,
-  dispatch: action => set(({ curves }) => ({ curves: historyReducer(curves, action) })),
+  dispatch: action =>
+    set(({ curves }) => ({ fresh: false, curves: historyReducer(curves, action) })),
   setOutputKept: outputKept => set({ outputKept }),
   setBenefits: benefits => set({ benefits }),
   watch: () => set(watched),
-  open: (setup, other, policy) => set(state => opened(state, setup, other, policy)),
+  open: (setup, other, policy) =>
+    set(state => ({ ...opened(state, setup, other, policy), fresh: false })),
   take: ({ draft, outputKept, benefits }) =>
     set(({ curves }) => ({
+      fresh: false,
       curves: historyReducer(historyReducer(curves, { type: 'mark' }), {
         type: 'change',
         change: () => draft,
@@ -100,6 +106,7 @@ export const useScenario = create<ScenarioState>()(set => ({
     set(({ curves }) => {
       const kept = byHand ? historyReducer(curves, { type: 'mark' }) : curves;
       return {
+        fresh: false,
         curves: historyReducer(kept, { type: 'change', change: () => draft }),
         // The machines do the work of those who went, so nothing less is made.
         outputKept: 1,

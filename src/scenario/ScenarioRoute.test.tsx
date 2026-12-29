@@ -44,7 +44,7 @@ const SCORES = Object.fromEntries(
 
 const never = () => Promise.reject(new Error('not used here'));
 
-function open() {
+function open(iso3 = 'USA') {
   const host = exampleHost();
   const simulator: Simulator = {
     taxonomy: () => Promise.resolve(TAXONOMY),
@@ -52,7 +52,8 @@ function open() {
     country: iso3 => Promise.resolve(exampleCountry(iso3, SCORES)),
     run: (scenario: Scenario) => Promise.resolve(host.run(scenario)),
     range: () => Promise.resolve(undefined),
-    world: never,
+    // The world takes seconds. Here it never comes.
+    world: () => new Promise(() => undefined),
     runInWorld: never,
     explain: never,
     effects: never,
@@ -63,7 +64,7 @@ function open() {
   };
   render(
     <SimulatorContext value={simulator}>
-      <MemoryRouter initialEntries={['/country/USA/scenario']}>
+      <MemoryRouter initialEntries={[`/country/${iso3}/scenario`]}>
         <SheetHost>
           <Routes>
             <Route path="/country/:iso3/scenario" element={<ScenarioRoute />} />
@@ -111,4 +112,10 @@ test('curves that a hand has drawn come back with undo', async () => {
   fireEvent.click(await screen.findByRole('radio', { name: /Robots join in/ }));
   useScenario.getState().dispatch({ type: 'undo' });
   expect(draft()).toBe(drawn);
+});
+
+test('Watch for the world opens at once, because it shows itself how far the world is', async () => {
+  open('WLD');
+  fireEvent.click(await screen.findByRole('button', { name: /Watch what happens/ }));
+  expect(await screen.findByText('the run')).toBeDefined();
 });

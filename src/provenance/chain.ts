@@ -12,7 +12,7 @@ import {
   type SimulatedFigure,
 } from '../contract';
 import { respanDraft, toShocks } from '../curves/shape';
-import { STORIES } from '../curves/stories';
+import { namedDrafts } from '../curves/names';
 import { baselineOf, seriesBehind } from './words';
 
 export type Simulated = Extract<Question, { kind: 'simulated' }>;
@@ -289,17 +289,20 @@ export function drawingOf(
 /** The ready-made scenario that shares the most curves with this one, and which groups still have its curve. */
 function nearestStory(scenario: Scenario, which: 'lost' | 'created') {
   const span = { from: scenario.from, to: scenario.from + yearCount(scenario) - 1 };
-  const stories = STORIES.map(({ name, draft }) => {
-    // The same years stay as they are. Fitting them again would round them once more.
-    const same = span.from === draft.from && span.to === draft.to;
-    const groups = toShocks(same ? draft : respanDraft(draft, span));
-    const isSame = (group: GroupId, line: 'lost' | 'created') =>
-      groups[group][line].every((value, year) => value === scenario.groups[group][line][year]);
-    return {
-      name,
-      same: GROUP_IDS.filter(group => isSame(group, which)),
-      alike: GROUP_IDS.filter(group => isSame(group, 'lost') && isSame(group, 'created')).length,
-    };
-  }).filter(({ alike }) => alike > 0);
+  const ready = namedDrafts().filter(({ isReady }) => isReady);
+  const stories = ready
+    .map(({ name, draft }) => {
+      // The same years stay as they are. Fitting them again would round them once more.
+      const same = span.from === draft.from && span.to === draft.to;
+      const groups = toShocks(same ? draft : respanDraft(draft, span));
+      const isSame = (group: GroupId, line: 'lost' | 'created') =>
+        groups[group][line].every((value, year) => value === scenario.groups[group][line][year]);
+      return {
+        name,
+        same: GROUP_IDS.filter(group => isSame(group, which)),
+        alike: GROUP_IDS.filter(group => isSame(group, 'lost') && isSame(group, 'created')).length,
+      };
+    })
+    .filter(({ alike }) => alike > 0);
   return stories.sort((a, b) => b.alike - a.alike)[0];
 }
