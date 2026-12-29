@@ -168,6 +168,12 @@ export function HowScreen() {
           <strong>It doesn’t show a crash like 2008.</strong> There banks and sales fell first and
           took the jobs with them. Here companies let people go because they need fewer.
         </p>
+        <p className={styles.crash}>
+          <strong>It doesn’t test the central bank.</strong> With the jobs of each crisis given and
+          only two to six years, its rate hardly moves what people buy, so these numbers are the
+          same with it and without it. Its rule was checked on what the central bank of Brazil did
+          during the crisis there instead.
+        </p>
         {crises ? (
           <Crises crises={crises} />
         ) : (

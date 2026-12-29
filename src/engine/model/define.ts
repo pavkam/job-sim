@@ -3,11 +3,14 @@
  * no numbers. It points to facts, which carry their provenance, and it says for every choice where that choice comes from.
  * See docs/ARCHITECTURE.md.
  */
-import type { IndicatorId, Iso3 } from '../../contract';
+import { factOf, type Country, type IndicatorId, type Iso3 } from '../../contract';
 
 /** Why a choice was made. Shown in the (i). Without a source it is our judgement, and is marked so. */
 export type Why =
-  { readonly source: string; readonly locator: string } | { readonly judgement: string };
+  | { readonly source: string; readonly locator: string }
+  | { readonly judgement: string }
+  /** A fact of the country, which carries its own source, year and place in that source. */
+  | { readonly fact: FactRef };
 
 /** A number that a definition needs, as a fact of the country. */
 export interface FactRef {
@@ -43,7 +46,7 @@ const RUNNABLE: { readonly [B in BlockId]: readonly Implementation<B>[] } = {
   support: ['state_insurance'],
   stateIncome: ['tax'],
   stateSpending: ['steady'],
-  money: ['none', 'target', 'union', 'peg'],
+  money: ['none', 'target', 'union', 'peg', 'basket', 'dollarised'],
   foreignWorkers: ['stay'],
   industry: ['standard'],
 };
@@ -72,8 +75,49 @@ const standard = <B extends BlockId>(block: B): Use<Implementation<B>> => ({
   why: STANDARD,
 });
 
-/** The definition of a country that has no file of its own: the standard everywhere, which is the model as it was. */
-export function fromFacts(iso3: Iso3): CountryDefinition {
+/** A choice made by a fact of the country: the fact's own record says where it comes from. */
+export const whyOf = (_country: Country, indicator: IndicatorId, category?: string): Why => ({
+  fact: category === undefined ? { fact: indicator } : { fact: indicator, category },
+});
+
+const MONEY_FACT = 'monetary_regime';
+
+/**
+ * The money of a country, from its monetary_regime fact (regime|anchor|union, docs/MONEY.md section 4). Where a fact that the kind
+ * needs is missing, the country keeps 'none', the model as it was. A union whose bank holds a peg (the two CFA francs, the Eastern
+ * Caribbean dollar) gets its rate from outside, as a peg does.
+ */
+function moneyOf(country: Country): Use<Implementation<'money'>> {
+  const key = Object.keys(country.facts).find(one => one.startsWith(`${MONEY_FACT}:`));
+  const category = key?.slice(MONEY_FACT.length + 1);
+  if (category === undefined || factOf(country, MONEY_FACT, category) === undefined) {
+    return standard('money');
+  }
+  const [regime, anchor] = category.split('|');
+  const why = whyOf(country, MONEY_FACT, category);
+  const has = (indicator: IndicatorId) => factOf(country, indicator) !== undefined;
+  switch (regime) {
+    case 'target':
+      return has('policy_rate') ? { use: 'target', why } : standard('money');
+    case 'union':
+      if (anchor !== 'none') {
+        return { use: 'peg', why };
+      }
+      return has('policy_rate') && has('union_gdp_weight')
+        ? { use: 'union', why }
+        : standard('money');
+    case 'peg':
+    case 'basket':
+    case 'dollarised':
+      return { use: regime, why };
+    default:
+      return standard('money');
+  }
+}
+
+/** The definition of a country that has no file of its own: the standard everywhere but where its facts say otherwise. */
+export function fromFacts(country: Country): CountryDefinition {
+  const { iso3 } = country;
   return {
     iso3,
     made: 'from facts',
@@ -81,7 +125,7 @@ export function fromFacts(iso3: Iso3): CountryDefinition {
     support: [{ ...standard('support'), share: 'rest' }],
     stateIncome: [{ ...standard('stateIncome'), share: 'rest' }],
     stateSpending: standard('stateSpending'),
-    money: standard('money'),
+    money: moneyOf(country),
     foreignWorkers: standard('foreignWorkers'),
     industries: {},
   };
@@ -90,8 +134,8 @@ export function fromFacts(iso3: Iso3): CountryDefinition {
 /** Countries written by hand, by ISO code. */
 const WRITTEN: ReadonlyMap<Iso3, CountryDefinition> = new Map();
 
-export function definitionOf(iso3: Iso3): CountryDefinition {
-  const found = WRITTEN.get(iso3) ?? fromFacts(iso3);
+export function definitionOf(country: Country): CountryDefinition {
+  const found = WRITTEN.get(country.iso3) ?? fromFacts(country);
   checkRunnable(found);
   return found;
 }

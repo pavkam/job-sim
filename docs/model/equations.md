@@ -193,6 +193,18 @@ Direction and bounds of jobs, pay and benefits ([Losing and finding work](work.m
 
 **W4. More generous benefits cost the state no less and lower no spending.** Benefits pay a share of the old pay, and each point replaced softens the drop in spending by `consumption_drop_per_replacement`, so for benefits $b_1 < b_2$: $X^{\text{welfare}}_m(b_2) \ge X^{\text{welfare}}_m(b_1)$ and $C_m(b_2) \ge C_m(b_1)$. Evidence (Gruber) for the sign. *What it leaves out:* the model has no effect of benefits on how hard people look for work, so it can't show that longer benefits may also keep some out of work longer.
 
+## The central bank
+
+The rule that sets the rate and prices ([Prices, the central bank and interest rates](money.md)). Proofs in [rate.test.ts](../../src/engine/proofs/rate.test.ts). With $i_m$ the bank's rate, $i_0$ its start, $\bar\imath$ its floor (`rate_floor`), $P_m$ prices against the start and $\omega$ the weight of the country's own slump in the rule:
+
+**R1. Without a shock the bank does nothing**: $i_m = i_0$ and $P_m = 1$ in every country, whatever its regime. The rule answers gaps of inflation, unemployment and output, all measured from the start, and without a shock there are none. Identity.
+
+**R2. The rate never goes below its floor**: $i_m = \max(\bar\imath, i_0 + w_m) \ge \min(\bar\imath, i_0)$. A cut wished below the floor is kept as a wish and partly done by buying bonds, never by the rate. Identity of the rule. $w_m$ is the move the rule wishes. Since 332653925 its weight on a rising unemployment grows gradually; R1 to R4 hold whatever that weight is.
+
+**R3. Without a rate of its own, the rate stays**: for a peg, a basket or another country's money $\omega = 0$, so $i_m = i_0$ however large the shock. Prices still move. Identity of the rule; that these countries can't set their own rate is evidence (IMF table of exchange rate arrangements, `monetary_regime`).
+
+**R4. The causes of the rate and of prices add up to their change**, as C9 for every series.
+
 ## Open findings
 
 | | Rule | Smallest case | Where | Status |

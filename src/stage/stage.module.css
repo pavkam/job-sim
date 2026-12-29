@@ -1088,11 +1088,9 @@
   padding-top: var(--bar-height);
 }
 
-/* Only a slow run gets words, a quick one just appears. */
-.wait {
-  margin: 0;
-  padding: var(--space-6) var(--space-3);
-  animation: appear 240ms 500ms both;
+/* After a wait the picture fades in. A quick run changes over with its screen (src/app/Travel.tsx). */
+.route[data-waited='true'] .watch {
+  animation: appear var(--medium) both;
 }
 
 @keyframes appear {

@@ -25,8 +25,12 @@ function lostAtOnce(where: string, share: number, outputKept: number): Scenario 
 }
 
 test('the output kept hardly matters only where a little more or less changes nothing', async () => {
+  // Where prices and the rate stand still, as in Nigeria, only what companies can make decides: a little more or less changes
+  // nothing.
+  expect(await hasSpare(host, lostAtOnce('NGA', 0.1, 1), 60)).toBe(true);
+  // Where the central bank sets its own rate, less kept means less that could be made, and it cuts less: then it matters.
   const usa = lostAtOnce('USA', 0.1, 1);
-  expect(await hasSpare(host, usa, 60)).toBe(true);
+  expect(await hasSpare(host, usa, 60)).toBe(false);
   // In the first year every step counts.
   expect(await hasSpare(host, usa, 6)).toBe(false);
   // With less kept, health and care can't make what people still buy from them: then a little less is felt.

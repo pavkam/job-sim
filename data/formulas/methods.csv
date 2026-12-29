@@ -118,3 +118,5 @@ m_wealth_by_asset,\text{share}(\text{asset}) = \dfrac{\text{holdings}(\text{asse
 m_equity_share_by_band,\text{share}(\text{band}) = \dfrac{\sum_{\text{band}} \text{weights of families with HEQUITY} = 1}{\sum_{\text{band}} \text{weights}},
 taiwan_from_peers,"\text{value} = \operatorname{median}(\text{KOR}, \text{JPN}, \text{SGP}, \text{HKG})",
 world_weighted_mean,\text{world} = \dfrac{\sum \text{weight} \times \text{value}}{\sum \text{weight}},
+m_target_midpoint,\text{target} = \dfrac{\text{low} + \text{high}}{2},
+m_ai_preparedness_fill,\text{AI preparedness} = \operatorname{median}_{\text{same income level and region}}(\text{AI preparedness}),

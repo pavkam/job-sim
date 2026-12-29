@@ -1,0 +1,2 @@
+method_id,title,explanation,formula,inputs
+m_ai_preparedness_fill,AI preparedness from similar countries,"The IMF gives no AI Preparedness Index for this country, so it takes the median of the countries with the same World Bank income level in the same ILO region (income level alone when fewer than three are found). It says nothing specific about this country.",ai_preparedness = median over countries of the same income level and region,ai_preparedness

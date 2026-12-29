@@ -51,10 +51,12 @@ const RULES: Record<string, number> = {
   phillips_kink: 0.05,
   inflation_anchoring: 0.8,
   rate_rule_inflation: 1.5,
-  rate_rule_unemployment: -2,
+  rate_rule_output_gap: 1,
   rate_smoothing: 0.85,
   rate_floor: 0,
-  qe_points: 2,
+  qe_points: 1.2,
+  rate_on_gdp_slump: 0.6,
+  rate_unemployment_fade: 0.01,
   rate_on_gdp: -0.006,
 };
 

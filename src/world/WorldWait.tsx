@@ -1,6 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useCountries } from '../app/simulator';
+import { WORLD } from '../contract';
 import { WorldMap } from '../map/WorldMap';
-import { BAND_HEIGHT, INSET, LOOK } from './look';
+import { Waiting, type Back } from '../stage/Waiting';
+import { isPhone } from '../stage/phone';
+import { BAND_HEIGHT, INSET, LOOK, PHONE_INSET } from './look';
 import styles from './world.module.css';
 
 interface Props {
@@ -8,6 +11,9 @@ interface Props {
   readonly from: number;
   /** Part of the work done, 0 to 1. */
   readonly progress: number;
+  /** Enough time has gone by for words, a bar and the way back. */
+  readonly signed: boolean;
+  readonly back: Back;
 }
 
 const NO_COLOURS = new Map();
@@ -15,46 +21,34 @@ const NO_COLOURS = new Map();
 const WAIT_INSET = { ...INSET, bottom: INSET.bottom + BAND_HEIGHT };
 const nothing = () => undefined;
 
-/**
- * While every country is worked out: the map in one quiet tone, the date and one line. A thin bar fills under it, shown
- * only after 400 ms, so that a short wait shows nothing (DESIGN.md, the wait of a few seconds).
- */
-export function WorldWait({ from, progress }: Props) {
-  const [late, setLate] = useState(false);
-  useEffect(() => {
-    const timer = setTimeout(() => setLate(true), 400);
-    return () => clearTimeout(timer);
-  }, []);
+/** While every country is worked out: the map in one quiet tone and the date. After a while also what is being done and how far it is. */
+export function WorldWait({ from, progress, signed, back }: Props) {
+  const { value: countries } = useCountries();
+  const many = countries?.filter(({ iso3, cannotRun }) => iso3 !== WORLD && !cannotRun).length;
   return (
     <div className={`${styles.world} ${styles.waiting}`} aria-busy="true">
-      <WorldMap
-        focus={null}
-        colours={NO_COLOURS}
-        inset={WAIT_INSET}
-        look={LOOK}
-        describe={() => 'Still being worked out'}
-        onHover={nothing}
-        onPick={nothing}
-      />
+      <div className={styles.mapBox}>
+        <WorldMap
+          focus={null}
+          colours={NO_COLOURS}
+          inset={isPhone(window.innerWidth) ? PHONE_INSET : WAIT_INSET}
+          look={LOOK}
+          describe={() => 'Still being worked out'}
+          onHover={nothing}
+          onPick={nothing}
+        />
+      </div>
       <div className={styles.side}>
-        <h2 className={styles.date}>
-          January <b>{from}</b>
-        </h2>
-        <p className={styles.waitLine} role="status">
-          Working out 180 countries, month by month
-        </p>
-        {late && progress > 0 && (
-          <div
-            className={styles.bar}
-            role="progressbar"
-            aria-label="Worked out so far"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(progress * 100)}
-          >
-            <span style={{ transform: `scaleX(${progress})` }} />
-          </div>
-        )}
+        <div className={styles.when}>
+          <h2 className={styles.date}>
+            January <b>{from}</b>
+          </h2>
+          {signed && (
+            <Waiting part={progress} back={back}>
+              {`Working out ${many ? `${many} countries` : 'all countries'} and what they buy from each other, month by month`}
+            </Waiting>
+          )}
+        </div>
       </div>
     </div>
   );

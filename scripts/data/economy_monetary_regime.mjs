@@ -171,7 +171,7 @@ const anchorOf = (name, column) => {
 // Changes since the table, each from its own source. They replace the table's reading of that country.
 const SINCE = {
   BGR: {
-    category: 'union|none',
+    category: 'union|none|EMU',
     union: 'EMU',
     year: '2026',
     source: 'ecb_bulgaria_euro',
@@ -273,7 +273,8 @@ for (const [cell, names] of CELLS) {
         (members[union] ??= []).push(iso3);
       }
       const locator = `Appendix II.9, pp. 19-23: ${name}, row "${ARRANGEMENT[row]}", column "${FRAMEWORK[column]}"${union ? ', ' + union : ''}`;
-      const category = `${variant(name, row, column)}|${anchorOf(name, column)}`;
+      // The union, when there is one: its bank sets the rate. EMU, WAEMU, CEMAC or ECCU, as the table names them.
+      const category = `${variant(name, row, column)}|${anchorOf(name, column)}|${union ?? 'none'}`;
       const since = SINCE[iso3];
       if (since === undefined) {
         facts.push([iso3, 'monetary_regime', category, '1', 'share', '2026', 'imf_ar_2026', locator, 'measured', 'm_monetary_regime', 'Preliminary, by the table\'s note 1'].map(q).join(','));

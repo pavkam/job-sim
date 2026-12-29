@@ -10,15 +10,23 @@ const RULES: Record<string, number> = {
   phillips_kink: 0.05,
   inflation_anchoring: 0.8,
   rate_rule_inflation: 1.5,
-  rate_rule_unemployment: -2,
+  rate_rule_output_gap: 1,
   rate_smoothing: 0.85,
   rate_floor: 0,
-  qe_points: 2,
+  qe_points: 1.2,
+  rate_on_gdp_slump: 0.6,
+  rate_unemployment_fade: 0.01,
   rate_on_gdp: -0.006,
 };
 const effects = { of: (id: string) => RULES[id]! } as unknown as Effects;
-/** A book whose unemployment stands this far above its start. */
-const bookWith = (gap: number) => ({ change: () => gap }) as unknown as Book;
+/**
+ * A book whose unemployment stands this far above its start, with GDP below what companies can make by twice as much (Okun), so
+ * that the rule on the output gap cuts as the rule on unemployment would.
+ */
+const bookWith = (gap: number) =>
+  ({
+    change: (id: string) => (id === 'gdp' ? -2 * gap * 1000 : id === 'capacity' ? 0 : gap),
+  }) as unknown as Book;
 const setup = {
   policyRate0: () => 0.04,
   unionWeight: () => 0.25,
@@ -27,7 +35,12 @@ const setup = {
   consumption0: 600,
   investment0: 200,
 };
-const run = (use: 'target' | 'union' | 'peg', gap: number, months: number, more = {}) => {
+const run = (
+  use: 'target' | 'union' | 'peg' | 'basket' | 'dollarised',
+  gap: number,
+  months: number,
+  more = {},
+) => {
   const money = beginMoney(use, { ...setup, ...more });
   let now = money.step(1, {} as Work, bookWith(gap));
   for (let m = 2; m <= months; m++) {
@@ -37,7 +50,7 @@ const run = (use: 'target' | 'union' | 'peg', gap: number, months: number, more 
 };
 
 describe('money', () => {
-  it("leaves prices and the rate where they started under 'none', and refuses a kind that does not run yet", () => {
+  it("leaves prices and the rate where they started under 'none', and needs the effects for any other kind", () => {
     const money = beginMoney('none', { policyRate0: () => 0.04 });
     const first = money.step(1, {} as Work, {} as Book);
     expect({ ...first }).toEqual({
@@ -50,7 +63,7 @@ describe('money', () => {
       investmentPush: 0,
     });
     expect(money.step(2, {} as Work, {} as Book)).toBe(first);
-    expect(() => beginMoney('basket', { policyRate0: () => 0.04 })).toThrow(/does not run yet/);
+    expect(() => beginMoney('basket', { policyRate0: () => 0.04 })).toThrow(/needs the effects/);
   });
 
   it('moves nothing without a slump', () => {
@@ -88,6 +101,52 @@ describe('money', () => {
     expect(now.spendingPush / now.investmentPush).toBeCloseTo(3, 6);
   });
 
+  it('hands the run its rate and prices, with causes that add up, and says who decides', () => {
+    const money = beginMoney('union', { ...setup, months: 120, regime: 'union|none|EMU' });
+    for (let m = 1; m <= 120; m++) {
+      money.step(m, {} as Work, bookWith(m < 60 ? 0.08 : 0.02));
+    }
+    const made = money.finish!();
+    expect(made).toMatchObject({
+      regime: 'union',
+      decidedBy: 'the European Central Bank',
+      members: 'the euro',
+    });
+    for (const series of [made.policyRate, made.priceLevel]) {
+      for (const m of [1, 30, 61, 120]) {
+        const sum = series.causes.reduce((all, { values }) => all + values[m]!, 0);
+        expect(sum).toBeCloseTo(series.values[m]! - series.baseline, 12);
+      }
+    }
+    expect(made.priceLevel.values[120]).toBeLessThan(1);
+    const peg = beginMoney('peg', { ...setup, months: 12, regime: 'union|EUR|WAEMU' });
+    expect(peg.finish!()).toMatchObject({
+      decidedBy: 'the European Central Bank',
+      members: 'the West African CFA franc',
+      policyRate: { causes: [] },
+    });
+  });
+
+  it('cuts less for the jobless where inflation already stands far above what people expect', () => {
+    const anchored = run('target', 0.01, 60);
+    const high = run('target', 0.01, 60, { inflationAbove0: () => 0.05 });
+    const halfway = run('target', 0.01, 60, { inflationAbove0: () => 0.015 });
+    expect(high.policyRate).toBeGreaterThan(halfway.policyRate);
+    expect(halfway.policyRate).toBeGreaterThan(anchored.policyRate);
+    // Two points above or more: only falling prices move the bank.
+    expect(high.policyRate).toBeCloseTo(
+      run('target', 0.01, 60, { inflationAbove0: () => 0.2 }).policyRate,
+      10,
+    );
+  });
+
+  it("gives a basket and another country's currency the rate from abroad, as a peg", () => {
+    const peg = run('peg', 0.03, 120);
+    expect(run('basket', 0.03, 120)).toEqual(peg);
+    expect(run('dollarised', 0.03, 120)).toEqual(peg);
+    expect(peg.policyRate).toBe(0.04);
+  });
+
   it('lets a union member move its bank by its weight, and a peg not at all', () => {
     const own = run('target', 0.01, 240).policyRate - 0.04;
     expect(run('union', 0.01, 240).policyRate - 0.04).toBeCloseTo(0.25 * own, 6);
@@ -105,6 +164,6 @@ describe('money', () => {
     // The rule wants far below zero; bonds stand in for qe_points of it. Expected inflation, a quarter point lower past the
     // kink, takes back a little.
     expect(deep.policyRate).toBe(0);
-    expect(deep.realRate).toBeCloseTo(0 - 0.02 - 0.04 + (0.2 * 0.2 * 0.05) / 0.8, 4);
+    expect(deep.realRate).toBeCloseTo(0 - 0.012 - 0.04 + (0.2 * 0.2 * 0.05) / 0.8, 4);
   });
 });

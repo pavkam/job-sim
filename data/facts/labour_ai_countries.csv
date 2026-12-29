@@ -1,0 +1,227 @@
+iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note
+ABW,ai_preparedness,,0.522,index,2023,imf_aipi,"median of 10 countries: High income, Americas",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+AFG,ai_preparedness,,0.297,index,2023,imf_aipi,"median of 20 countries: Low income",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+AGO,ai_preparedness,,0.26,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+AIA,ai_preparedness,,0.434,index,2023,imf_aipi,"median of 15 countries: Upper-middle income, Americas",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+ALB,ai_preparedness,,0.527,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+AND,ai_preparedness,,0.665,index,2023,imf_aipi,"median of 33 countries: High income, Europe and Central Asia",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+ARE,ai_preparedness,,0.628,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+ARG,ai_preparedness,,0.474,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+ARM,ai_preparedness,,0.493,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+ASM,ai_preparedness,,0.727,index,2023,imf_aipi,"median of 7 countries: High income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+ATG,ai_preparedness,,0.522,index,2023,imf_aipi,"median of 10 countries: High income, Americas",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+AUS,ai_preparedness,,0.727,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+AUT,ai_preparedness,,0.725,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+AZE,ai_preparedness,,0.471,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+BDI,ai_preparedness,,0.295,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+BEL,ai_preparedness,,0.672,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+BEN,ai_preparedness,,0.363,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+BFA,ai_preparedness,,0.312,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+BGD,ai_preparedness,,0.384,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+BGR,ai_preparedness,,0.577,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+BHR,ai_preparedness,,0.515,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+BHS,ai_preparedness,,0.458,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+BIH,ai_preparedness,,0.428,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+BLR,ai_preparedness,,0.471,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+BLZ,ai_preparedness,,0.423,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+BMU,ai_preparedness,,0.522,index,2023,imf_aipi,"median of 10 countries: High income, Americas",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+BOL,ai_preparedness,,0.377,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+BRA,ai_preparedness,,0.501,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+BRB,ai_preparedness,,0.505,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+BRN,ai_preparedness,,0.495,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+BTN,ai_preparedness,,0.442,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+BWA,ai_preparedness,,0.413,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+CAF,ai_preparedness,,0.184,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+CAN,ai_preparedness,,0.713,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+CHE,ai_preparedness,,0.757,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+CHL,ai_preparedness,,0.586,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+CHN,ai_preparedness,,0.635,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+CIV,ai_preparedness,,0.366,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+CMR,ai_preparedness,,0.341,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+COD,ai_preparedness,,0.247,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+COG,ai_preparedness,,0.277,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+COK,ai_preparedness,,0.491,index,2023,imf_aipi,"median of 10 countries: Upper-middle income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+COL,ai_preparedness,,0.489,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+COM,ai_preparedness,,0.254,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+CPV,ai_preparedness,,0.433,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+CRI,ai_preparedness,,0.54,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+CUB,ai_preparedness,,0.434,index,2023,imf_aipi,"median of 15 countries: Upper-middle income, Americas",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+CUW,ai_preparedness,,0.522,index,2023,imf_aipi,"median of 10 countries: High income, Americas",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+CYM,ai_preparedness,,0.522,index,2023,imf_aipi,"median of 10 countries: High income, Americas",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+CYP,ai_preparedness,,0.632,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+CZE,ai_preparedness,,0.646,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+DEU,ai_preparedness,,0.753,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+DJI,ai_preparedness,,0.319,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+DMA,ai_preparedness,,0.434,index,2023,imf_aipi,"median of 15 countries: Upper-middle income, Americas",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+DNK,ai_preparedness,,0.779,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+DOM,ai_preparedness,,0.469,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+DZA,ai_preparedness,,0.37,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+ECU,ai_preparedness,,0.442,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+EGY,ai_preparedness,,0.394,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+ERI,ai_preparedness,,0.297,index,2023,imf_aipi,"median of 18 countries: Low income, Africa",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+ESH,ai_preparedness,,0.352,index,2023,imf_aipi,"median of 23 countries: Lower-middle income, Africa",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+ESP,ai_preparedness,,0.648,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+EST,ai_preparedness,,0.764,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+ETH,ai_preparedness,,0.254,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+FIN,ai_preparedness,,0.758,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+FJI,ai_preparedness,,0.449,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+FLK,ai_preparedness,,0.522,index,2023,imf_aipi,"median of 10 countries: High income, Americas",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+FRA,ai_preparedness,,0.698,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+FRO,ai_preparedness,,0.665,index,2023,imf_aipi,"median of 33 countries: High income, Europe and Central Asia",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+FSM,ai_preparedness,,0.491,index,2023,imf_aipi,"median of 10 countries: Upper-middle income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+GAB,ai_preparedness,,0.323,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+GBR,ai_preparedness,,0.731,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+GEO,ai_preparedness,,0.53,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+GGY,ai_preparedness,,0.665,index,2023,imf_aipi,"median of 33 countries: High income, Europe and Central Asia",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+GHA,ai_preparedness,,0.425,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+GIN,ai_preparedness,,0.324,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+GMB,ai_preparedness,,0.36,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+GNB,ai_preparedness,,0.265,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+GNQ,ai_preparedness,,0.413,index,2023,imf_aipi,"median of 7 countries: Upper-middle income, Africa",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+GRC,ai_preparedness,,0.582,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+GRD,ai_preparedness,,0.434,index,2023,imf_aipi,"median of 15 countries: Upper-middle income, Americas",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+GRL,ai_preparedness,,0.522,index,2023,imf_aipi,"median of 10 countries: High income, Americas",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+GTM,ai_preparedness,,0.39,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+GUM,ai_preparedness,,0.727,index,2023,imf_aipi,"median of 7 countries: High income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+GUY,ai_preparedness,,0.424,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+HKG,ai_preparedness,,0.701,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+HND,ai_preparedness,,0.342,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+HRV,ai_preparedness,,0.582,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+HTI,ai_preparedness,,0.268,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+HUN,ai_preparedness,,0.563,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+IDN,ai_preparedness,,0.516,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+IMN,ai_preparedness,,0.665,index,2023,imf_aipi,"median of 33 countries: High income, Europe and Central Asia",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+IND,ai_preparedness,,0.493,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+IRL,ai_preparedness,,0.693,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+IRN,ai_preparedness,,0.378,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+IRQ,ai_preparedness,,0.27,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+ISL,ai_preparedness,,0.7,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+ISR,ai_preparedness,,0.725,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+ITA,ai_preparedness,,0.621,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+JAM,ai_preparedness,,0.434,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+JEY,ai_preparedness,,0.665,index,2023,imf_aipi,"median of 33 countries: High income, Europe and Central Asia",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+JOR,ai_preparedness,,0.483,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+JPN,ai_preparedness,,0.733,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+KAZ,ai_preparedness,,0.552,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+KEN,ai_preparedness,,0.445,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+KGZ,ai_preparedness,,0.426,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+KHM,ai_preparedness,,0.37,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+KIR,ai_preparedness,,0.369,index,2023,imf_aipi,"median of 10 countries: Lower-middle income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+KNA,ai_preparedness,,0.522,index,2023,imf_aipi,"median of 10 countries: High income, Americas",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+KOR,ai_preparedness,,0.727,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+KWT,ai_preparedness,,0.461,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+LAO,ai_preparedness,,0.33,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+LBN,ai_preparedness,,0.418,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+LBR,ai_preparedness,,0.37,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+LBY,ai_preparedness,,0.245,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+LCA,ai_preparedness,,0.374,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+LIE,ai_preparedness,,0.665,index,2023,imf_aipi,"median of 33 countries: High income, Europe and Central Asia",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+LKA,ai_preparedness,,0.436,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+LSO,ai_preparedness,,0.355,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+LTU,ai_preparedness,,0.665,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+LUX,ai_preparedness,,0.735,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+LVA,ai_preparedness,,0.632,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+MAC,ai_preparedness,,0.727,index,2023,imf_aipi,"median of 7 countries: High income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+MAR,ai_preparedness,,0.429,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+MCO,ai_preparedness,,0.665,index,2023,imf_aipi,"median of 33 countries: High income, Europe and Central Asia",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+MDA,ai_preparedness,,0.481,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+MDG,ai_preparedness,,0.305,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+MDV,ai_preparedness,,0.491,index,2023,imf_aipi,"median of 10 countries: Upper-middle income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+MEX,ai_preparedness,,0.532,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+MHL,ai_preparedness,,0.491,index,2023,imf_aipi,"median of 10 countries: Upper-middle income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+MKD,ai_preparedness,,0.482,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+MLI,ai_preparedness,,0.296,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+MLT,ai_preparedness,,0.659,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+MMR,ai_preparedness,,0.327,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+MNE,ai_preparedness,,0.504,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+MNG,ai_preparedness,,0.484,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+MNP,ai_preparedness,,0.727,index,2023,imf_aipi,"median of 7 countries: High income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+MOZ,ai_preparedness,,0.257,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+MRT,ai_preparedness,,0.233,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+MSR,ai_preparedness,,0.434,index,2023,imf_aipi,"median of 15 countries: Upper-middle income, Americas",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+MUS,ai_preparedness,,0.525,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+MWI,ai_preparedness,,0.34,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+MYS,ai_preparedness,,0.632,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+NAM,ai_preparedness,,0.42,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+NCL,ai_preparedness,,0.727,index,2023,imf_aipi,"median of 7 countries: High income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+NER,ai_preparedness,,0.326,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+NFK,ai_preparedness,,0.727,index,2023,imf_aipi,"median of 7 countries: High income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+NGA,ai_preparedness,,0.336,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+NIC,ai_preparedness,,0.331,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+NIU,ai_preparedness,,0.727,index,2023,imf_aipi,"median of 7 countries: High income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+NLD,ai_preparedness,,0.766,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+NOR,ai_preparedness,,0.706,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+NPL,ai_preparedness,,0.351,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+NRU,ai_preparedness,,0.727,index,2023,imf_aipi,"median of 7 countries: High income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+NZL,ai_preparedness,,0.754,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+OMN,ai_preparedness,,0.533,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+PAK,ai_preparedness,,0.369,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+PAN,ai_preparedness,,0.501,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+PER,ai_preparedness,,0.491,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+PHL,ai_preparedness,,0.498,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+PLW,ai_preparedness,,0.727,index,2023,imf_aipi,"median of 7 countries: High income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+PNG,ai_preparedness,,0.29,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+POL,ai_preparedness,,0.597,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+PRI,ai_preparedness,,0.522,index,2023,imf_aipi,"median of 10 countries: High income, Americas",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+PRK,ai_preparedness,,0.297,index,2023,imf_aipi,"median of 20 countries: Low income",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+PRT,ai_preparedness,,0.646,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+PRY,ai_preparedness,,0.41,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+PSE,ai_preparedness,,0.355,index,2023,imf_aipi,"median of 41 countries: Lower-middle income",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+PYF,ai_preparedness,,0.727,index,2023,imf_aipi,"median of 7 countries: High income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+QAT,ai_preparedness,,0.535,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+ROU,ai_preparedness,,0.584,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+RUS,ai_preparedness,,0.559,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+RWA,ai_preparedness,,0.437,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+SAU,ai_preparedness,,0.577,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+SDN,ai_preparedness,,0.233,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+SEN,ai_preparedness,,0.396,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+SGP,ai_preparedness,,0.801,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+SHN,ai_preparedness,,0.352,index,2023,imf_aipi,"median of 23 countries: Lower-middle income, Africa",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+SLB,ai_preparedness,,0.369,index,2023,imf_aipi,"median of 10 countries: Lower-middle income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+SLE,ai_preparedness,,0.298,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+SLV,ai_preparedness,,0.39,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+SMR,ai_preparedness,,0.665,index,2023,imf_aipi,"median of 33 countries: High income, Europe and Central Asia",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+SOM,ai_preparedness,,0.297,index,2023,imf_aipi,"median of 18 countries: Low income, Africa",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+SPM,ai_preparedness,,0.522,index,2023,imf_aipi,"median of 10 countries: High income, Americas",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+SRB,ai_preparedness,,0.537,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+SSD,ai_preparedness,,0.297,index,2023,imf_aipi,"median of 18 countries: Low income, Africa",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+STP,ai_preparedness,,0.352,index,2023,imf_aipi,"median of 23 countries: Lower-middle income, Africa",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+SUR,ai_preparedness,,0.418,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+SVK,ai_preparedness,,0.592,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+SVN,ai_preparedness,,0.634,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+SWE,ai_preparedness,,0.748,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+SWZ,ai_preparedness,,0.306,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+SYC,ai_preparedness,,0.531,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+SYR,ai_preparedness,,0.298,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+TCA,ai_preparedness,,0.522,index,2023,imf_aipi,"median of 10 countries: High income, Americas",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+TCD,ai_preparedness,,0.234,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+TGO,ai_preparedness,,0.316,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+THA,ai_preparedness,,0.536,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+TJK,ai_preparedness,,0.366,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+TKM,ai_preparedness,,0.504,index,2023,imf_aipi,"median of 13 countries: Upper-middle income, Europe and Central Asia",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+TLS,ai_preparedness,,0.428,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+TON,ai_preparedness,,0.491,index,2023,imf_aipi,"median of 10 countries: Upper-middle income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+TTO,ai_preparedness,,0.436,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+TUN,ai_preparedness,,0.465,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+TUR,ai_preparedness,,0.54,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+TUV,ai_preparedness,,0.491,index,2023,imf_aipi,"median of 10 countries: Upper-middle income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+TWN,ai_preparedness,,0.727,index,2023,imf_aipi,"median of 7 countries: High income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+TZA,ai_preparedness,,0.352,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+UGA,ai_preparedness,,0.354,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+UKR,ai_preparedness,,0.512,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+URY,ai_preparedness,,0.549,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+USA,ai_preparedness,,0.771,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+UZB,ai_preparedness,,0.355,index,2023,imf_aipi,"median of 41 countries: Lower-middle income",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+VCT,ai_preparedness,,0.342,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+VEN,ai_preparedness,,0.275,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+VGB,ai_preparedness,,0.522,index,2023,imf_aipi,"median of 10 countries: High income, Americas",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+VIR,ai_preparedness,,0.522,index,2023,imf_aipi,"median of 10 countries: High income, Americas",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+VNM,ai_preparedness,,0.482,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+VUT,ai_preparedness,,0.369,index,2023,imf_aipi,"median of 10 countries: Lower-middle income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+WLF,ai_preparedness,,0.727,index,2023,imf_aipi,"median of 7 countries: High income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+WSM,ai_preparedness,,0.491,index,2023,imf_aipi,"median of 10 countries: Upper-middle income, Asia and the Pacific",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+XKX,ai_preparedness,,0.504,index,2023,imf_aipi,"median of 13 countries: Upper-middle income, Europe and Central Asia",estimated,m_ai_preparedness_fill,"The IMF gives no index for this country."
+YEM,ai_preparedness,,0.253,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+ZAF,ai_preparedness,,0.497,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+ZMB,ai_preparedness,,0.371,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+ZWE,ai_preparedness,,0.305,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,

@@ -108,7 +108,12 @@ export function PhoneWords({ run, clock, cast: { layout, peoplePerFigure } }: Pr
     <>
       <div className={styles.scale}>
         <NotAForecast run={run} clock={clock} />
-        <span>1 figure = {formatCount(peoplePerFigure)} people</span>
+        <span>
+          1 figure ={' '}
+          {layout.width < 360
+            ? formatPeople(peoplePerFigure, 'short')
+            : `${formatCount(peoplePerFigure)} people`}
+        </span>
       </div>
       {GROUP_IDS.map((id, g) => {
         const name = layout.names[g]!;

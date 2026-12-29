@@ -40,10 +40,7 @@ export function useWatch(iso3: Iso3): { readonly busy: boolean; readonly watch: 
   const watch = async () => {
     keep({ draft, outputKept, benefits }, iso3);
     setBusy(true);
-    // Watch shows how far the world is, so nobody waits for it here.
-    if (iso3 !== WORLD) {
-      await runFor(simulator, scenario).catch(() => null);
-    }
+    // Watch comes with the run, or says how far it is if that takes long (src/app/ahead.ts).
     await navigate(`/country/${iso3}/watch`);
   };
   return { busy, watch: () => void watch() };

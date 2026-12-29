@@ -1,0 +1,2 @@
+method_id,title,explanation,formula,inputs
+m_target_midpoint,The middle of a target range,"Some central banks name only a range for inflation, such as 1% to 3%, without a figure in its middle. We take the middle of the range as the target that inflation is compared with.",target = (low + high) / 2,inflation_target

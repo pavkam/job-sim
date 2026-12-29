@@ -19,6 +19,7 @@ export const CONTRAST_CAUSES = [
   'spending',
   'pay',
   'sectors',
+  'money',
 ] as const;
 export type ContrastCause = (typeof CONTRAST_CAUSES)[number];
 
@@ -148,6 +149,15 @@ const WORDS: Readonly<Record<ContrastCause, Words>> = {
     },
   },
   sectors: { name: 'Kinds of business', facts: {} },
+  money: {
+    name: 'The central bank',
+    facts: {
+      union_gdp_weight: {
+        less: 'its interest rate is set for many countries together, or follows another country’s, so it is cut less for this slump',
+      },
+      policy_rate: { less: 'its central bank has less room to cut its rate' },
+    },
+  },
 };
 
 const ALIKE = 0.005;

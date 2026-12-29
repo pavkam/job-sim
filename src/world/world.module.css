@@ -77,26 +77,6 @@
   height: 100%;
 }
 
-.waitLine {
-  margin: 0;
-  color: var(--on-deep);
-}
-
-.bar {
-  width: 240px;
-  height: 2px;
-  margin-top: calc(-1 * var(--space-2));
-  background: var(--deep-raised);
-}
-
-.bar span {
-  display: block;
-  height: 100%;
-  background: var(--sun);
-  transform-origin: left;
-  transition: transform 200ms linear;
-}
-
 .listHead {
   display: flex;
   gap: var(--space-1);

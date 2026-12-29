@@ -7,7 +7,7 @@ import { exampleHost } from '../engine/example';
 import { LAST_STEPS_MONTHS } from './choreography';
 import { LEAST_SEAT, seatAt } from './layout';
 import { legAt, newSpot, place } from './moment';
-import { FOOT } from './phone';
+import { FOOT, layOutPhone } from './phone';
 import { castFor } from './scene';
 
 let run: Run;
@@ -48,6 +48,7 @@ describe('the stage on a phone', () => {
   test.each([
     [390, 500],
     [360, 384],
+    [320, 420],
   ])(
     'also when most jobs are gone, nobody without work stands outside at %i x %i',
     async (width, height) => {
@@ -56,11 +57,11 @@ describe('the stage on a phone', () => {
         ...empty,
         groups: mapGroups(id => ({
           ...empty.groups[id],
-          lost: empty.groups[id].lost.map(() => 0.045),
+          lost: empty.groups[id].lost.map(() => 0.08),
         })),
       });
       const { layout, plan } = castFor(gone, width, height);
-      expect(layout.placesFit).toBe(true);
+      expect(plan.mostSeats[GROUP_IDS.length + 1]).toBeGreaterThan(plan.figures * 0.4);
       for (let node = GROUP_IDS.length; node < GROUP_IDS.length + 4; node += 1) {
         const plate = layout.plates[node]!;
         const [, y] = seatAt(layout, node, Math.max(0, plan.mostSeats[node]! - 1));
@@ -68,6 +69,24 @@ describe('the stage on a phone', () => {
       }
     },
   );
+
+  test('a box holds three in five of all people, the most that any ready-made scenario puts there', () => {
+    for (const [width, height, figures] of [
+      [390, 500, 49],
+      [360, 384, 49],
+      [320, 420, 37],
+    ] as const) {
+      const { plan } = castFor(run, width, height);
+      const box = GROUP_IDS.length + 1;
+      const mostSeats = plan.mostSeats.map((seats, node) =>
+        node === box ? Math.ceil(figures * 0.6) : seats,
+      );
+      const layout = layOutPhone(width, height, { startSeats: plan.startSeats, mostSeats });
+      const plate = layout.plates[box]!;
+      const [, y] = seatAt(layout, box, mostSeats[box]! - 1);
+      expect(y).toBeLessThanOrEqual(plate.y + plate.height + 0.01);
+    }
+  });
 
   test('walkers stay on the screen and go smoothly from seat to seat', () => {
     const { layout, plan } = castFor(run, 390, 500);

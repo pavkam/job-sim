@@ -38,7 +38,7 @@ BFA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row 
 BFA,union_gdp_weight,,total,,,,agrees,job-shock-architect-2,2026-12-29,The weights of the members of WAEMU add up to 1
 BGD,monetary_regime,,second_source,irr_era_2026,7,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 7 (de facto crawling peg). IRR says only how a currency moves, which can't test a policy without an anchor"
 BGD,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-BGR,monetary_regime,,second_source,imf_ar_2026,peg|EUR,,differs_explained,job-shock-architect-2,2026-12-29,"The IMF's preliminary table of 30 April 2026 (Appendix II.9, pp. 19-23: Bulgaria, row ""Currency board"", column ""Exchange rate anchor, euro"", EMU) still has the currency board of before 1 January 2026"
+BGR,monetary_regime,,second_source,imf_ar_2026,peg|EUR|EMU,,differs_explained,job-shock-architect-2,2026-12-29,"The IMF's preliminary table of 30 April 2026 (Appendix II.9, pp. 19-23: Bulgaria, row ""Currency board"", column ""Exchange rate anchor, euro"", EMU) still has the currency board of before 1 January 2026"
 BGR,union_gdp_weight,,total,,,,agrees,job-shock-architect-2,2026-12-29,The weights of the members of EMU add up to 1
 BHR,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
 BHR,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count

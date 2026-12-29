@@ -148,6 +148,7 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   use_half_years: 'How many years a new technology needs to reach half of its users',
   robots_half_years: 'How many years robots need to reach half of the firms',
   ai_use_firms_start: 'How far firms have taken up AI already',
+  ai_start_per_preparedness: 'How much lower a less prepared country starts with AI',
   use_lag_years_rich: 'How many years after the US rich countries take up new technology',
   use_lag_years_upper_middle:
     'How many years after the US upper-middle-income countries take up new technology',
@@ -194,10 +195,14 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   phillips_kink: 'Beyond how much unemployment prices stop falling faster',
   inflation_anchoring: 'How firmly people expect prices to keep rising as before',
   rate_rule_inflation: 'How much the central bank raises its rate when prices rise',
-  rate_rule_unemployment: 'How much the central bank cuts its rate when people lose work',
+  rate_rule_output_gap:
+    'How much the central bank cuts its rate when companies sell less than they could make',
   rate_smoothing: 'How slowly the central bank moves its rate',
   rate_floor: 'How low the central bank can set its rate',
   qe_points: 'How much buying bonds can do once the rate is at its lowest',
+  rate_on_gdp_slump: 'How much less the rate does in a slump',
+  rate_unemployment_fade:
+    'How far above what people expect inflation may stand before the bank stops cutting for the jobless',
   rate_on_gdp: 'How much a higher interest rate holds back spending',
   wealth_effect_housing: 'How much less people spend when their homes lose value',
   wealth_effect_stocks: 'How much less people spend when their shares lose value',

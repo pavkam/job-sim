@@ -1,0 +1,93 @@
+/* The same words, bar and way back on the light stage and on the dark map. */
+.waiting {
+  display: grid;
+  margin-top: var(--space-2);
+  gap: var(--space-2);
+  justify-items: start;
+  animation: appear 240ms both;
+}
+
+.waiting p {
+  margin: 0;
+}
+
+.waiting a {
+  padding: var(--space-1) 0;
+  color: inherit;
+  text-underline-offset: 0.3em;
+}
+
+/* It keeps its place before the first part is done. */
+.bar {
+  width: 240px;
+  height: 2px;
+}
+
+.bar > div {
+  height: 100%;
+  background: color-mix(in srgb, currentcolor 25%, transparent);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: currentcolor;
+  transform-origin: left;
+  transition: transform 200ms linear;
+}
+
+/* Watch of one country, before its first picture: in the middle, the date where it will stand. */
+.alone {
+  position: relative;
+  height: 100%;
+  padding: var(--space-2) var(--space-3);
+  text-align: center;
+}
+
+/* The dark band stands where it will be, so that the light part doesn't jump when the run is there. */
+.alone::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: min(236px, 35%);
+  background: var(--deep);
+  content: '';
+}
+
+.alone .waiting {
+  justify-items: center;
+}
+
+/* A new run behind a picture that still shows the last one. */
+.again {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--bar-height) + var(--space-1));
+  left: 50%;
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius);
+  background: var(--plate);
+  box-shadow: var(--shadow-sheet);
+  color: var(--ink);
+  translate: -50% 0;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: appear 240ms both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waiting,
+  .again {
+    animation: none;
+  }
+
+  .bar span {
+    transition: none;
+  }
+}

@@ -1,0 +1,5 @@
+source_id,title,publisher,url,accessed,licence
+imf_aipi,AI Preparedness Index (AI hub),International Monetary Fund,https://data.imf.org/,2026-12-29,IMF terms for data
+anthropic_claude_usage_imf,"Claude conversations by country (Economic Index), published on the AI hub of the International Monetary Fund",Anthropic,https://huggingface.co/datasets/Anthropic/EconomicIndex,2026-12-29,CC BY 4.0
+eurostat_isoc_eb_ai,Artificial intelligence by size class of enterprise (isoc_eb_ai),Eurostat,https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table,2026-12-29,CC BY 4.0
+comin_mestieri_2018,"If Technology Has Arrived Everywhere, Why Has Income Diverged? (AEJ: Macroeconomics 10(3), 137-78)",Diego Comin; Martí Mestieri,https://econpapers.repec.org/RePEc:aea:aejmac:v:10:y:2018:i:3:p:137-78,2026-12-29,quoted for findings

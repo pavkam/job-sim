@@ -48,6 +48,15 @@ const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     'sector_export_share',
     'office_vacancy',
   ],
+  // Who sets the rate and how, the rate at the start, and how far inflation stands from what people expect.
+  money: [
+    'monetary_regime',
+    'policy_rate',
+    'union_gdp_weight',
+    'inflation',
+    'inflation_expected',
+    'inflation_target',
+  ],
 };
 
 const isIn = (cause: ContrastCause, key: string): boolean =>
@@ -107,7 +116,38 @@ function changesOf({ metrics: { gdp, employed }, total }: Run): Changes {
   };
 }
 
+/**
+ * How much of its own slump a country's central bank looks at: all of it where it sets its own rate, its part of the union's GDP in
+ * a currency union, and none where the rate follows another country's. Said as union_gdp_weight, which it is for a union.
+ */
+function ownWeight({ facts }: Country): number | undefined {
+  const regime = Object.keys(facts).find(key => key.startsWith('monetary_regime:'));
+  if (regime === undefined) {
+    return undefined;
+  }
+  const kind = regime.split(':')[1]!.split('|');
+  if (kind[0] === 'target') {
+    return 1;
+  }
+  if (kind[0] === 'union' && kind[1] === 'none') {
+    return facts.union_gdp_weight?.value;
+  }
+  return kind[0] === 'none' ? undefined : 0;
+}
+
 function mainFacts(cause: ContrastCause, own: Country, other: Country): ContrastFact[] {
+  if (cause === 'money') {
+    const [here, there] = [ownWeight(own), ownWeight(other)];
+    const weight: ContrastFact[] =
+      here === undefined || there === undefined
+        ? []
+        : [{ indicator: 'union_gdp_weight', own: here, other: there }];
+    const [a, b] = [own.facts.policy_rate, other.facts.policy_rate];
+    return [
+      ...weight,
+      ...(a && b ? [{ indicator: 'policy_rate' as const, own: a.value, other: b.value }] : []),
+    ];
+  }
   return FACTS[cause].flatMap(indicator => {
     const [here, there] = [own.facts[indicator], other.facts[indicator]];
     return here && there ? [{ indicator, own: here.value, other: there.value }] : [];

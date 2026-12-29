@@ -9,6 +9,7 @@ import { RecordEntry } from './RecordEntry';
 import { RecordKindEntry } from './RecordKindEntry';
 import { Method } from './Method';
 import { richestWords } from './richest';
+import { useStudies } from './studies';
 import {
   baselineOf,
   changeWords,
@@ -53,6 +54,7 @@ export function Origin({ question, what, explanation }: Props) {
   const effects = [...new Set(explanation.effects.map(one => one.id))]
     .map(effect => explanation.effects.filter(one => one.id === effect))
     .filter(hasNumber);
+  const beyond = useStudies(question);
   const said = what ?? explanation.what;
   const richest = richestWords(facts);
   const when = whenOf(question);
@@ -152,7 +154,7 @@ export function Origin({ question, what, explanation }: Props) {
           <h3>Effects behind it</h3>
           <ul className={styles.entries}>
             {effects.map(parts => (
-              <EffectEntry key={parts[0]!.id} parts={parts} />
+              <EffectEntry key={parts[0]!.id} parts={parts} beyond={beyond.get(parts[0]!.id)} />
             ))}
           </ul>
         </section>

@@ -265,6 +265,10 @@ const SAID: Readonly<Record<string, Said>> = {
   use_lag_years_upper_middle: [years, 'An upper-middle-income country starts # after the US.'],
   use_lag_years_lower_middle: [years, 'A lower-middle-income country starts # after the US.'],
   use_lag_years_low: [years, 'A low-income country starts # after the US.'],
+  ai_start_per_preparedness: [
+    (value: number) => percent(1 - Math.exp(-0.1 * value)),
+    'For each 0.1 less AI preparedness than the US, a country starts with # less of its work in firms that use AI.',
+  ],
   ai_use_firms_start: [percent, 'Today # of the work in US firms is in firms that already use AI.'],
   worry_output: [
     percent,
@@ -524,13 +528,21 @@ const SAID: Readonly<Record<string, Said>> = {
     points,
     'When yearly inflation rises by one point, the central bank raises its rate by #.',
   ],
-  rate_rule_unemployment: [
-    value => points(Math.abs(value)),
-    'When unemployment rises by one point, the central bank cuts its rate by #.',
+  rate_rule_output_gap: [
+    value => points(value),
+    'For each point that GDP falls below what companies can make, the central bank lowers its rate by #.',
   ],
   rate_smoothing: [
     percent,
     'Each quarter the central bank keeps # of its rate as it was and moves only the rest.',
+  ],
+  rate_on_gdp_slump: [
+    percent,
+    'In a slump, a change of the interest rate does only # of what it does at other times.',
+  ],
+  rate_unemployment_fade: [
+    value => points(value * 100),
+    'Where inflation stands # above what people expect, the central bank cuts less for the jobless, and from twice that not at all.',
   ],
   rate_floor: [percent, 'The central bank sets its rate no lower than #.'],
   qe_points: [points, 'Buying bonds can stand in for at most # of cuts below that floor.'],

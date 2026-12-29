@@ -20,6 +20,11 @@ import { useProgress } from '../world/progress';
 import { WorldWait } from '../world/WorldWait';
 import { NoRun } from './NoRun';
 import { WatchScreen } from './WatchScreen';
+import { backToScenario } from './back';
+import { useAsked } from './useAsked';
+import { SIGN_AFTER, useWaitSign } from './useWaitSign';
+import { Waiting } from './Waiting';
+import waiting from './waiting.module.css';
 import styles from './stage.module.css';
 
 /** Everything on the screen belongs to the same runs. */
@@ -31,6 +36,8 @@ interface Picture {
   readonly asked: Asked | null;
   readonly world: WorldRun | null;
 }
+
+const NEXT = 'Working out the new numbers';
 
 /** Watch for the country in the address, with the curves from Shape, beside the future that was watched before. */
 export function WatchRoute() {
@@ -81,17 +88,23 @@ export function WatchRoute() {
   const policy = policyFor(watched);
   const otherCountry = besideFor(watched);
   const otherPlace = countries?.find(one => one.iso3 === otherCountry)?.name ?? otherCountry ?? '';
-  const job = useMemo(() => worldOf(simulator, watched), [simulator, watched]);
-  const progress = useProgress(job);
-  const { value: world } = useLoaded(job.promise);
   const {
     value: run,
     failed,
     reason,
-  } = useLoaded(useMemo(() => firstOf(simulator, watched), [simulator, watched]));
-  const { value: otherRun, failed: otherFailed } = useLoaded(
-    useMemo(() => secondOf(simulator, watched), [simulator, watched]),
+    times,
+  } = useAsked(useCallback(() => firstOf(simulator, watched), [simulator, watched]));
+  const isPair = within === null && (other !== null || policy !== null || otherCountry !== null);
+  const { value: otherRun, failed: otherFailed } = useAsked(
+    useCallback(() => secondOf(simulator, watched), [simulator, watched]),
+    isPair,
   );
+  const { job } = useMemo(
+    () => ({ times, job: worldOf(simulator, watched) }),
+    [simulator, watched, times],
+  );
+  const progress = useProgress(job);
+  const { value: world } = useLoaded(job.promise);
   // Inside a world run the (i) asks about this country in that world, not about its own run without a shock.
   const asked = useMemo(
     () => (within ? { scenario: scenarioFor(within, watched.setup), inWorld: iso3 } : null),
@@ -111,10 +124,7 @@ export function WatchRoute() {
   // The scales count both futures, so a picture waits for both.
   const ready =
     run !== undefined &&
-    ((other === null && policy === null && otherCountry === null) ||
-      within !== null ||
-      beside !== null ||
-      otherFailed === true) &&
+    (!isPair || beside !== null || otherFailed === true) &&
     (iso3 !== WORLD || world !== undefined);
   const years = `${draft.from} to ${draft.to}`;
   const key = `${within ? `${iso3}-in-${within}` : iso3} ${years}`;
@@ -142,6 +152,19 @@ export function WatchRoute() {
   }
   const picture = next ?? (last?.key === key ? last : null);
   useOfferRun(picture?.run, picture?.beside);
+  // Whoever comes from another screen has waited there already, but hardly for the world (src/app/ahead.ts).
+  const signed = useWaitSign(
+    picture === null,
+    address.key === 'default' || iso3 === WORLD ? SIGN_AFTER : 0,
+  );
+  const isNext = useWaitSign(picture !== null && next === null);
+  const [waitedFor, setWaitedFor] = useState('');
+  if (signed && waitedFor !== key) {
+    setWaitedFor(key);
+  }
+  const back = within
+    ? { to: `/country/${within}/abroad`, name: 'Back to the world' }
+    : backToScenario(iso3, draft);
 
   if (country?.cannotRun) {
     return <Navigate to={`/country/${iso3}`} replace />;
@@ -150,12 +173,21 @@ export function WatchRoute() {
     return <NoRun reason={reason} />;
   }
   return (
-    <main className={styles.route}>
+    <main className={styles.route} data-waited={waitedFor === key}>
       <h1 className={styles.spoken}>
         Watch what happens
         {place && ` in ${iso3 === WORLD ? 'the whole world' : withArticle(place)}`}
       </h1>
-      {picture ? (
+      {/* It has to be there before the words come, or a screen reader may miss them. */}
+      <p className={styles.spoken} role="status">
+        {isNext ? NEXT : signed ? 'Your scenario is being worked out' : ''}
+      </p>
+      {isNext && (
+        <p className={waiting.again} aria-hidden="true">
+          {NEXT}
+        </p>
+      )}
+      {picture && !signed ? (
         <PlaceContext value={place}>
           <OtherContext value={picture.beside}>
             <AskedContext value={picture.asked}>
@@ -176,9 +208,21 @@ export function WatchRoute() {
         <WorldWait
           from={scenarioFor(iso3, { draft, outputKept, benefits }).from}
           progress={progress}
+          signed={signed}
+          back={back}
         />
       ) : (
-        <p className={styles.wait}>Working it out, month by month</p>
+        signed && (
+          <div className={waiting.alone}>
+            <h2 className={styles.date}>
+              January <b>{draft.from}</b>
+            </h2>
+            <Waiting back={back}>
+              Working out who finds other work, what people spend and what companies sell, month by
+              month
+            </Waiting>
+          </div>
+        )
       )}
     </main>
   );

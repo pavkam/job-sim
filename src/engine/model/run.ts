@@ -117,8 +117,8 @@ export function beginRun(
     );
   }
   const { effects, start } = preparedFor(country, records, taxonomy);
-  // How this economy is put together. So far every country runs the standard rules, and a definition that asks for more fails here.
-  const definition = definitionOf(country.iso3);
+  // How this economy is put together: the standard rules, but where the country's facts or its own definition say otherwise.
+  const definition = definitionOf(country);
   const fact = (indicator: IndicatorId): number => {
     const found = factOf(country, indicator);
     if (found === undefined) {
@@ -320,6 +320,13 @@ export function beginRun(
     gdp0,
     consumption0: start.consumption,
     investment0: start.investment,
+    inflationAbove0: () => {
+      const now = factOf(country, 'inflation')?.value;
+      const expected = factOf(country, 'inflation_expected')?.value;
+      return now === undefined || expected === undefined ? undefined : now - expected;
+    },
+    months,
+    regime: 'fact' in definition.money.why ? definition.money.why.fact.category : undefined,
   });
   const housing = beginHousing(definition.housing, e, {
     mortgageDefaults0: base.mortgageDefaults,

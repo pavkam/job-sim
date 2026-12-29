@@ -43,24 +43,29 @@ The unemployment that really happened goes into the price block, and its prices 
 ## The central bank's rule
 
 $$
-w_m = s\,w_{m-1} + (1 - s)\,\omega\,\big(\phi_\pi\,\pi_m + \phi_u\,\Delta u_m\big), \qquad i_m = \max\big(i_{\text{floor}},\ i_0 + w_m\big)
+w_m = s\,w_{m-1} + (1 - s)\,\omega\,\big(\phi_\pi\,\pi_m + \phi_y\,y_{m-1}\big), \qquad i_m = \max\big(i_{\text{floor}},\ i_0 + w_m\big)
 $$
 
 - $i_0$: the bank's rate at the start (`policy_rate`). $w_m$: how far it wants to move it.
-- $\phi_\pi = 1.5$: `rate_rule_inflation`. $\phi_u = -2$: `rate_rule_unemployment`. These are the Fed's balanced-approach rule, written with the unemployment gap.
+- $\phi_\pi = 1.5$: `rate_rule_inflation`. $\phi_y = 1$: `rate_rule_output_gap`. These are the Fed's balanced-approach rule. Its gap is GDP against what companies can make: jobs lost because companies need fewer people leave that where it was, so only customers who are missing make the bank cut.
 - $s$: `rate_smoothing`, 0.85 a quarter, so $0.85^{1/3}$ a month: the Fed's inertial rule.
 - $\omega$: how much this country's own slump moves the rule: 1 with its own bank (`target`), its part of the union's GDP in a union (`union_gdp_weight`), 0 with a peg.
 - $i_{\text{floor}}$: `rate_floor`, 0. Below it the wish $w_m$ is kept, so the rate stays low for longer afterwards.
-- Below the floor, buying bonds stands in for up to `qe_points` (2 points) of the cut, through long rates only.
+- Below the floor, buying bonds stands in for up to `qe_points` (1.2 points) of the cut, through long rates only.
 
 ## What the rate does to demand
 
 $$
-r_m = i_m - b_m - i_0 - \pi^e_m, \qquad F_m = F_{m-1} + \frac{100\,r_m - F_{m-1}}{6}, \qquad \text{push}_m = c\,\beta\,F_m\,Y_0
+r_m = i_m - b_m - i_0 - \pi^e_m, \qquad F_m = F_{m-1} + \frac{100\,r_m\,s_m - F_{m-1}}{6}, \qquad \text{push}_m = c\,\beta\,F_m\,Y_0
+$$
+
+$$
+s_m = 1 - (1 - \sigma)\,\min\!\Big(1,\ \max\!\Big(0,\ \frac{u_m - u_{m-12}}{0.005}\Big)\Big)
 $$
 
 - $r_m$: the real rate against the start, after bond buying $b_m$. $F_m$: how much of it is felt, in points, within about six months.
 - $\beta$: `rate_on_gdp`, −0.6% of GDP per point. $Y_0$: GDP at the start.
+- $s_m$: in a slump money pushes less (Tenreyro and Thwaites 2016). $\sigma$ = `rate_on_gdp_slump`, 0.6, in full where unemployment rose by half a point or more over the past year, and gradually below that, so that a tiny rise doesn't start a cycle of its own.
 - $c = 0.6$: a rate held a point higher would otherwise cost the US 1.0% of GDP after 18 months, because what people buy less costs jobs, which cost spending again. With it, the model gives 0.60% after 18 months and 0.66% after two years. Iacoviello and Navarro find about 0.7% after two years for the US.
 - The push is split between household spending (`byRate`) and investment (`byRateInvesting`), by their shares at the start. In the books it is the reason "Borrowing costs more after inflation, so people buy less" or "Borrowing is cheaper, so people buy more".
 
@@ -84,6 +89,9 @@ In Germany and Saudi Arabia GDP is held by what can still be made, so cheaper mo
 - **Prices far out are less sure than the rest.** With jobs that never come back, prices fall about 1.2% a year below their path for as long as the slump lasts. That is more than Japan had for long. Nothing reads the price level yet: debts and pay stay in today's money.
 - Pay that hardly falls in money terms, what companies save on pay reaching prices (`cost_pass_through`), and shortages that raise prices (`shortage_inflation`) come in later landings, as do home loans, home prices, the currency and the US rate in a world run.
 - Countries steered by a basket (`basket`) or using another's currency (`dollarised`) don't run yet.
+- **The seven real crises don't test it.** With the jobs of each crisis given and two to six years, every figure is the same with money and without it, to three decimals. The rule is checked on Brazil's rate in 2015 to 2017 instead: run on the real inflation and unemployment it gives 13.6%, 13.8% and 6.2% at the end of each year, against the real 14.25%, 13.75% and 7%.
+- **No currency yet.** A slump that makes the currency fall raises the prices of what comes from abroad and holds the bank back. Brazil in 2015 raised its rate while unemployment rose for that reason. Here only inflation that already stands high at the start can hold it back. It is on the list for later.
+- **A point of rate moves every country the same.** Where few people and companies borrow from banks, a cut should help less. Mishra and Montiel (IMF WP 12/143, p. 6) say that link "is likely to be weak" when the formal financial sector is small, but give no size. Brandão-Marques and others (IMF WP 20/35, abstract) find that a modern framework "matters more for monetary transmission than financial development". Without a number, no country is scaled by its credit. This is open.
 
 ## In the code
 

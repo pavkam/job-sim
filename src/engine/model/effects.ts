@@ -28,7 +28,7 @@ export const EVIDENCE_ONLY: readonly string[] = [
   'phillips_kink',
   'inflation_anchoring',
   'rate_rule_inflation',
-  'rate_rule_unemployment',
+  'rate_rule_output_gap',
   'rate_smoothing',
   'rate_floor',
   'qe_points',
@@ -38,6 +38,8 @@ export const EVIDENCE_ONLY: readonly string[] = [
   'precautionary_saving_ceiling',
   // Our old rule for jobs that follow sales, replaced by jobs_per_output_*. It leaves data/effects/model.csv.
   'jobs_per_sales',
+  'rate_on_gdp_slump',
+  'rate_unemployment_fade',
   // Not read by any implementation yet (docs/MONEY.md, 2.2).
   'cost_pass_through',
   'shortage_inflation',

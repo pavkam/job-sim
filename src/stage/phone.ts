@@ -16,6 +16,8 @@ const PLACE_GAP = 6;
 const PLACE_PAD = 6;
 /** Places may pack their seats down to this part of a seat at work. */
 const CLOSEST = 0.6;
+/** The last way out on the smallest phones, when most people are without work. */
+const SMALLEST = 5;
 const ROWS_LEFT = 128;
 const ROW_GAP = 4;
 const ROW_LEAST = 34;
@@ -79,6 +81,11 @@ export function layOutPhone(
   while (deep(seat) > room && seat * 0.97 > closest) {
     seat *= 0.97;
   }
+  // Then figures for more people each are tried first. When there are none, all still have to fit.
+  const placesFit = deep(seat) <= room;
+  while (deep(seat) > room && seat > SMALLEST) {
+    seat *= 0.97;
+  }
   for (let k = GROUP_IDS.length; k < NODE_COUNT; k += 1) {
     const place = k - GROUP_IDS.length;
     // Crime and early deaths have no plate, only a number in the last line. People go there.
@@ -109,7 +116,7 @@ export function layOutPhone(
     seating,
     seatWidth: best.seat,
     seatLimit: seatInOneRow(free, ROW_AIR),
-    placesFit: deep(seat) <= room,
+    placesFit,
     heads: plates.map((_, node) =>
       node >= GROUP_IDS.length && node < GROUP_IDS.length + 4 ? PLACE_HEAD : 0,
     ),

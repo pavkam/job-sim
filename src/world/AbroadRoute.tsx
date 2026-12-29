@@ -1,7 +1,7 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useLocation, useParams } from 'react-router';
 import { withArticle } from '../app/names';
-import { useCountries, useLoaded, useSimulator } from '../app/simulator';
+import { useCountries, useSimulator } from '../app/simulator';
 import { WORLD } from '../contract';
 import { scenarioFor, useScenario } from '../curves/useScenario';
 import { fromSearch } from '../share/address';
@@ -10,6 +10,8 @@ import { AskedContext } from '../stage/asked';
 import { NoRun } from '../stage/NoRun';
 import { PlaceContext } from '../stage/place';
 import { worldFor } from '../stage/runs';
+import { useAsked } from '../stage/useAsked';
+import { useWaitSign } from '../stage/useWaitSign';
 import { WatchScreen } from '../stage/WatchScreen';
 import stageStyles from '../stage/stage.module.css';
 import { useOfferRun } from '../export/current';
@@ -43,9 +45,14 @@ export function AbroadRoute() {
     () => scenarioFor(iso3, { draft, outputKept, benefits }),
     [iso3, draft, outputKept, benefits],
   );
-  const job = useMemo(() => worldFor(simulator, scenario), [simulator, scenario]);
+  const ask = useCallback(() => worldFor(simulator, scenario).promise, [simulator, scenario]);
+  const { value: world, failed, reason, times } = useAsked(ask);
+  const { job } = useMemo(
+    () => ({ times, job: worldFor(simulator, scenario) }),
+    [simulator, scenario, times],
+  );
   const progress = useProgress(job);
-  const { value: world, failed, reason } = useLoaded(job.promise);
+  const signed = useWaitSign(!world);
   useOfferRun(world?.total);
   const place = countries?.find(country => country.iso3 === iso3)?.name ?? '';
   // The numbers here are the world's. The run is named after the country with the shock, so without this the (i) and all
@@ -64,7 +71,10 @@ export function AbroadRoute() {
       <h1 className={styles.spoken}>
         What a shock in {withArticle(place || iso3)} does to other countries
       </h1>
-      {world && run ? (
+      <p className={styles.spoken} role="status">
+        {signed ? 'All countries are being worked out' : ''}
+      </p>
+      {world && run && !signed ? (
         <PlaceContext value="the whole world">
           <AskedContext value={asked}>
             <WorldRunContext value={world}>
@@ -81,7 +91,12 @@ export function AbroadRoute() {
           </AskedContext>
         </PlaceContext>
       ) : (
-        <WorldWait from={scenario.from} progress={progress} />
+        <WorldWait
+          from={scenario.from}
+          progress={progress}
+          signed={signed}
+          back={{ to: `/country/${iso3}/watch`, name: `Back to ${withArticle(place || iso3)}` }}
+        />
       )}
     </main>
   );

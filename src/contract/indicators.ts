@@ -194,6 +194,14 @@ export const INDICATORS = [
     what: 'Average yearly pay before tax',
   },
   {
+    id: 'ai_preparedness',
+    unit: 'index',
+    by: '',
+    topic: 'labour',
+    need: 'app',
+    what: 'How ready a country is for AI (IMF AI Preparedness Index), 0 to 1',
+  },
+  {
     id: 'robot_exposure',
     unit: 'index',
     by: 'occupation',
@@ -410,10 +418,19 @@ export const INDICATORS = [
     what: 'The interest rate the central bank sets, a year',
   },
   {
+    id: 'inflation_target',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: "The central bank's inflation target, a year: the centre, or the middle of a range",
+  },
+  {
     id: 'monetary_regime',
     unit: 'share',
-    // The kind (target, union, peg, basket, dollarised or none) and the currency a peg is held to (USD, EUR, composite, other or none).
-    by: 'regime|anchor',
+    // The kind (target, union, peg, basket, dollarised or none), the currency a peg is held to (USD, EUR, composite, other or none),
+    // and the currency union whose bank sets the rate (EMU, WAEMU, CEMAC, ECCU or none).
+    by: 'regime|anchor|union',
     topic: 'economy',
     need: 'app',
     what: 'Which kind of money policy the country has: 1 for its kind',

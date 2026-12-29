@@ -255,6 +255,22 @@ export function explainFacts(
   };
 }
 
+/** Who sets the rate a number was moved by, by which rule, and what the model doesn't have yet. */
+function ofMoney({ money }: Run): string | undefined {
+  if (money === undefined) {
+    return undefined;
+  }
+  const missing =
+    'Not in the model yet: the currency, and that a cut helps less where few people and companies borrow.';
+  if (money.regime === 'target') {
+    return `The interest rate is set by ${money.decidedBy ?? 'the central bank'} by a rule: it cuts when prices rise more slowly and when companies sell less than they could make, and less where inflation already stands far above what people expect. ${missing}`;
+  }
+  if (money.regime === 'union') {
+    return `The interest rate is set by ${money.decidedBy ?? 'the bank of the currency union'}${money.members === undefined ? '' : ` for ${money.members}`} by the same rule for all members together, so this country moves it only by its part of their GDP. ${missing}`;
+  }
+  return `The interest rate follows that of ${money.decidedBy ?? 'the currency it is tied to'}, which this country’s slump doesn’t move. ${missing}`;
+}
+
 export function explainRun(
   country: Country,
   run: Run,
@@ -279,6 +295,7 @@ export function explainRun(
   const ofAnswer: readonly string[] =
     POLICIES.find(({ id }) => id === run.scenario.policy)?.effects ?? [];
   const isAdded = figure.of === 'people' && before === 0 && value !== 0;
+  const behind = effectsBehind(run, metric, month);
   const steps: ExplanationStep[] = isAdded
     ? addedByYear(values, month, run.scenario.from)
     : [
@@ -317,7 +334,7 @@ export function explainRun(
         recordsOf(country, id, sources),
       ),
     ],
-    effects: [...new Set([...own.effects, ...effectsBehind(run, metric, month), ...ofAnswer])]
+    effects: [...new Set([...own.effects, ...behind, ...ofAnswer])]
       .flatMap(id => effectRows(effects, id, country))
       .map(effect => markBorrowed(effect, country))
       .map(effect => withSources(effect, sources.library)),
@@ -327,6 +344,7 @@ export function explainRun(
       run.scenario.policy === undefined ? undefined : OF_AN_ANSWER[figure.id],
       figure.id === 'welfareCost' && nobodyPaid(run, month) ? NOBODY_PAID : undefined,
       country.iso3 === WORLD ? OF_THE_WORLD : undefined,
+      behind.includes('rate_on_gdp') ? ofMoney(run) : undefined,
       OF_A_RUN,
     ]
       .filter(text => text !== undefined)

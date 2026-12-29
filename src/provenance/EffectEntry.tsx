@@ -10,10 +10,12 @@ import styles from './EffectEntry.module.css';
 interface Props {
   /** One effect, or the same effect once for each band of income. */
   readonly parts: readonly EffectRecord[];
+  /** Said where the run goes further than the study looked. */
+  readonly beyond?: string | undefined;
 }
 
 /** How strongly one thing moves another: a sentence with the value we use, and the range that studies give. */
-export function EffectEntry({ parts }: Props) {
+export function EffectEntry({ parts, beyond }: Props) {
   const effect = parts[0]!;
   const { lagMonths, sources, locator, confidence, note, borrowed } = effect;
   const ours = isOurs(effect);
@@ -51,6 +53,7 @@ export function EffectEntry({ parts }: Props) {
         )}
         {lagMonths > 0 && ` It shows after ${lagMonths} month${lagMonths === 1 ? '' : 's'}.`}
       </p>
+      {beyond && <p className={styles.beyond}>{beyond}</p>}
       {(said !== '' || !ours) && (
         <details className={styles.more}>
           <summary>{ours ? 'Why this number' : 'Exact place'}</summary>
