@@ -18,9 +18,10 @@ async function read(page: Page) {
     lines.flatMap((line, i) => (line === label ? [parseShown(lines[i + 1] ?? '')] : []));
   return {
     groups,
-    outOfWork: after('Out of work'),
+    outOfWork: [...after('With support'), ...after('No income')],
     stopped: after('Stopped looking'),
     ill: after('Too ill to work'),
+    died: after('Died early'),
     working: after('Working people'),
   };
 }
@@ -67,7 +68,7 @@ for (const iso of COUNTRIES) {
             ' against working people ' +
             working.value,
         ).toBeLessThanOrEqual(groups.tolerance + working.tolerance);
-        const everyone = sum([...s.groups, ...s.outOfWork, ...s.stopped, ...s.ill]);
+        const everyone = sum([...s.groups, ...s.outOfWork, ...s.stopped, ...s.ill, ...s.died]);
         first ??= everyone;
         expect(
           Math.abs(everyone.value - first.value),

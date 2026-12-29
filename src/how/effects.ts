@@ -98,11 +98,23 @@ const SAID: Readonly<Record<string, Said>> = {
   ],
   household_lending_tightening: [
     points,
-    'For each point a year by which bad loans rise, the share of banks with stricter terms for home loans rises by # points.',
+    'For each point a year by which bad loans rise, the share of banks with stricter terms for home loans rises by #.',
   ],
   household_credit_supply: [
     value => points(value * 50),
     'When half of all banks tighten their terms for a year, household borrowing grows # less a year.',
+  ],
+  fiscal_debt_response: [
+    points,
+    'For each point of GDP that state debt rises, the state saves # more of GDP a year, by taxing more and spending less.',
+  ],
+  fiscal_balance_persistence: [
+    percent,
+    "States change course slowly: # of last year's budget balance carries over to this year.",
+  ],
+  fiscal_tax_share: [
+    percent,
+    'When a state saves, # of the saving comes from higher taxes and the rest from lower spending.',
   ],
   informal_absorption_share: [
     percent,
@@ -133,11 +145,11 @@ const SAID: Readonly<Record<string, Said>> = {
     'In a deep slump, households pay back # of what they owe each year, besides what is written off.',
   ],
   ...Object.fromEntries(
-    SPENDING_EFFECTS.map(([id, words]): [string, Said] => [
+    SPENDING_EFFECTS.map(([id, words, where]): [string, Said] => [
       id,
       [
         value => percent(value / 100),
-        `When households spend 1% less, they spend # less on ${words}.`,
+        `When households in ${where} countries spend 1% less, they spend # less on ${words}.`,
       ],
     ]),
   ),
@@ -677,6 +689,13 @@ export function sayEffect(parts: readonly EffectRecord[]): SaidEffect {
     plain,
     `How far ${effectWords(cause)} moves ${effectWords(outcome)}: #.`,
   ];
+  /** One row for all kinds of work: "this" kind would point at none of them. */
+  const words =
+    parts.length > 1
+      ? sentence
+          .replace(/^In this kind of work, /, 'Depending on the kind of work, ')
+          .replace(/^People in this kind of work /, 'Depending on the kind of work, people ')
+      : sentence;
   const join = (from: number, to: number) => {
     // Some effects are negative, so the smaller one isn't always written first.
     const [low, high] = Math.abs(from) <= Math.abs(to) ? [from, to] : [to, from];
@@ -690,7 +709,7 @@ export function sayEffect(parts: readonly EffectRecord[]): SaidEffect {
   const high = parts.map(part => part.high).reduce((a, b) => (Math.abs(b) > Math.abs(a) ? b : a));
   return {
     id,
-    sentence: sentence.replace('#', () => join(Math.min(...values), Math.max(...values))),
+    sentence: words.replace('#', () => join(Math.min(...values), Math.max(...values))),
     range: low === high ? undefined : join(low, high),
     ours: isOurs(effect),
     effect: { ...effect, note },

@@ -23,6 +23,8 @@ export interface Fit {
   readonly width: number;
   readonly height: number;
   readonly padding?: number;
+  /** Leaves out what lies beyond the main land, which the edge of the box would cut, as Alaska beside the other states. */
+  readonly uncut?: boolean;
 }
 
 const WORLD_FRAME: Frame = {
@@ -31,9 +33,13 @@ const WORLD_FRAME: Frame = {
   box: { x0: -2.72, y0: -1.31, x1: 2.72, y1: 0.98 },
 };
 
+/** How high the world is drawn for its width. */
+export const WORLD_FLATNESS =
+  (WORLD_FRAME.box.y1 - WORLD_FRAME.box.y0) / (WORLD_FRAME.box.x1 - WORLD_FRAME.box.x0);
+
 export async function countryShape(
   iso3: string,
-  { width, height, padding = 0 }: Fit,
+  { width, height, padding = 0, uncut = false }: Fit,
 ): Promise<CountryShape> {
   const whole = iso3 === WORLD;
   const own = await (whole ? loadOutlines('50m') : loadCountry(iso3));
@@ -54,13 +60,22 @@ export async function countryShape(
     return [x * scale + dx, y * scale + dy];
   };
   const pixels = { centre: projection.centre, project };
+  const ends = {
+    x0: box.x0 * scale + dx,
+    y0: box.y0 * scale + dy,
+    x1: box.x1 * scale + dx,
+    y1: box.y1 * scale + dy,
+  };
   const trace = (list: readonly Outline[]) => {
     const path = new Path2D();
     for (const { rings } of list) {
       for (const ring of rings) {
         if (!projection.centre || distance(ring.middle, projection.centre) < 80) {
-          addLine(path, projectAll(ring.degrees, pixels));
-          path.closePath();
+          const line = projectAll(ring.degrees, pixels);
+          if (!uncut || isInside(line, ends)) {
+            addLine(path, line);
+            path.closePath();
+          }
         }
       }
     }
@@ -80,6 +95,12 @@ export async function countryShape(
     project,
   };
 }
+
+/** Up to a pixel outside still counts, for rounding. */
+const isInside = (flat: Float32Array, { x0, y0, x1, y1 }: Frame['box']) =>
+  flat.every((at, i) =>
+    i % 2 === 0 ? at >= x0 - 1 && at <= x1 + 1 : at >= y0 - 1 && at <= y1 + 1,
+  );
 
 function addLine(path: Path2D, flat: Float32Array): void {
   for (let i = 0; i < flat.length; i += 2) {

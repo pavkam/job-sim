@@ -65,11 +65,6 @@
     --row: 20px;
   }
 
-  /* The line on crime is one line. */
-  .theft .soft {
-    display: none;
-  }
-
   /* The last sentence of Business may take two lines. */
   .closer .body {
     gap: 12px;
@@ -588,7 +583,7 @@
 
 .unrest,
 .unrestNow {
-  margin: 0;
+  margin: var(--space-1) 0 0;
 }
 
 .unrestNow {

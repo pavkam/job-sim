@@ -11,7 +11,7 @@ test('unrest in this run is named from the month it breaks out, and stays named'
     ],
   } as unknown as Run;
   expect(outbreakWords(run, 190)).toBeNull();
-  expect(outbreakWords(run, 191)).toBe('broke out November 2042');
-  expect(outbreakWords(run, 200)).toBe('broke out November 2042');
-  expect(outbreakWords(run, 209)).toBe('broke out May 2044');
+  expect(outbreakWords(run, 191)).toBe('one example: November 2042');
+  expect(outbreakWords(run, 200)).toBe('one example: November 2042');
+  expect(outbreakWords(run, 209)).toBe('one example: May 2044');
 });

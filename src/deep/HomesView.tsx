@@ -104,7 +104,7 @@ export function HomesView({ run, clock, entry }: Props) {
       </div>
       <div className={styles.charts}>
         {chart('housePrices', 'House prices', value => `${sayWhole(value)} of the start`)}
-        {chart('badLoans', 'Bad loans', value => `${formatPercent(value)} of loans`)}
+        {chart('badLoans', 'Bad loans', value => `${formatPercent(value)} of all loans`)}
         {chart('bankLosses', 'Bank losses', value => formatMoney(value))}
         {chart(
           'insuranceLosses',

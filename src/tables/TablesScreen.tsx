@@ -239,10 +239,7 @@ function Marks() {
           {QUALITY_WORDS[quality]}
         </span>
       ))}
-      <span>
-        ≈ marks our own estimates where they stand; the mark at the end is for the other numbers of
-        the row. Click a row to see where its numbers come from.
-      </span>
+      <span>The mark is for the row, ≈ for a single number. Click a row to see its sources.</span>
     </footer>
   );
 }

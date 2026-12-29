@@ -66,6 +66,8 @@ test('every effect is said in a sentence, none by its code', () => {
   [...ids].forEach(id => {
     const { sentence } = sayEffect([effect({ id, cause: 'a_b', outcome: 'c_d' })]);
     expect(sentence.startsWith('How far') && id !== 'reemployment_duration_decay', id).toBe(false);
+    // "rises by 1.4 points points"
+    expect(sentence).not.toMatch(/\b(\w+) \1\b/);
   });
 });
 

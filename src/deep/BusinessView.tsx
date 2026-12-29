@@ -104,7 +104,6 @@ export function BusinessView({ run, entry }: Props) {
           figure={{ of: 'metric', id: 'crimeCost' }}
           name="Cost of crime to business"
         />
-        <span className={styles.soft}> The model has no number for each kind of business.</span>
       </p>
     </>
   );

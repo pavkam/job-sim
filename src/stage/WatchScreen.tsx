@@ -27,6 +27,7 @@ import { Explain } from './Explain';
 import { FigureIcon } from './FigureIcon';
 import { gridOf } from './grid';
 import { GroupSheet } from './GroupSheet';
+import { WORLD_FLATNESS } from '../map/countryShape';
 import { isNarrow, isUpright, LEAST_MAP, OTHER_LINE, UNDER_MAP, withPassage } from './layout';
 import { NotAForecast } from './NotAForecast';
 import type { Box } from './layout';
@@ -89,9 +90,10 @@ const CHARTS: readonly MetricId[] = [
   'gini',
 ];
 
+/** The two boxes of people out of work are named by what sets them apart, on every screen. */
 const PLACES: Readonly<Record<PlaceId, readonly [name: string, word: string]>> = {
-  benefits: ['Out of work', 'with support'],
-  noIncome: ['Out of work', 'no income'],
+  benefits: ['With support', 'out of work'],
+  noIncome: ['No income', 'out of work'],
   leftWorkforce: ['Stopped looking', 'more'],
   ill: ['Too ill to work', 'more'],
   crime: ['Living from crime', 'more'],
@@ -175,6 +177,8 @@ export function WatchScreen({ run, playing = false, clock: given, start, resume,
 
 /** The month above the middle and the notice under it, as in stage.module.css. */
 const DATE_HEIGHT = 76;
+/** Between the notice under the date and the words on two countries. */
+const NOTICE_AIR = 8;
 
 /** In a low window: 48 for the lines of the charts, the stage gives the rest (DESIGN.md). */
 const LOW_BAND = 204;
@@ -420,7 +424,7 @@ const besideShare = (own: number, other: OtherFuture, there: number) =>
 
 /**
  * The people who work, the resentment and the chance of unrest. The chance always stands there, also while there is unrest.
- * Stacked, its range has a line of its own, which also says when unrest broke out in this run.
+ * Stacked, its range has a line of its own, which also says when unrest broke out in this run, as one example.
  */
 function Mood({ run, clock, stacked = false }: Clocked & { readonly stacked?: boolean }) {
   const entry = useEntry(clock);
@@ -543,6 +547,10 @@ const ROOM_FOR_MONTH = 390;
 
 /** While plates and people move to make room. A little longer than the last of them needs. */
 const MAKING_ROOM_MS = 820;
+
+/** Where the switch between map and people stands: right under the world, which is flatter than its box. */
+const underWorld = ({ y, width, height }: Box) =>
+  Math.min(y + (height + width * WORLD_FLATNESS) / 2 + 16, y + height - 2);
 
 /** One group at a time can be opened into its occupations. */
 function useOpened(blocked: boolean) {
@@ -704,7 +712,7 @@ function PeopleStage({
           className={styles.elsewhere}
           style={{
             left: layout.map.x,
-            top: layout.map.y + layout.map.height + 8,
+            top: underWorld(layout.map) + 50,
             width: layout.map.width,
           }}
         >
@@ -770,10 +778,16 @@ function PeopleStage({
           clock={clock}
           width={layout.middle.width}
           height={
-            layout.map.y + layout.map.height - layout.middle.y - DATE_HEIGHT + ABROAD_LINE - 16
+            layout.map.y +
+            layout.map.height -
+            layout.middle.y -
+            DATE_HEIGHT -
+            NOTICE_AIR +
+            ABROAD_LINE -
+            16
           }
           className={styles.pair}
-          style={{ left: layout.middle.x, top: layout.middle.y + DATE_HEIGHT }}
+          style={{ left: layout.middle.x, top: layout.middle.y + DATE_HEIGHT + NOTICE_AIR }}
         />
       )}
       {tour && <TourText tour={tour} cast={cast} />}
@@ -801,8 +815,7 @@ function PeopleStage({
           ? { left: width / 2 - 72, top: layout.height }
           : {
               left: layout.map.x + layout.map.width / 2 - 72,
-              // The world is flatter than its box, so there is room under it.
-              top: layout.map.y + layout.map.height - 40,
+              top: underWorld(layout.map),
             },
       )}
       {policyTable && !closer && (
@@ -953,11 +966,9 @@ interface CountersProps {
 /** The stroke of the other run and the air behind it, which the first line doesn't have. */
 const STROKE = 9;
 
-/** The longest that fits: "3.2% of workers, no income", "3.2% of workers", "3.2%", or "16 of 100,000 workers", "16 of 100,000". */
-function inShares(shown: string, word: string, fine: boolean, letters: number): string {
-  const [first, ...shorter] = fine
-    ? [' of 100,000 workers', ' of 100,000']
-    : [...(word === 'more' ? [] : [` of workers, ${word}`]), ' of workers', ''];
+/** The longest that fits: "3.2% of workers", "3.2%", or "16 of 100,000 workers", "16 of 100,000". */
+function inShares(shown: string, fine: boolean, letters: number): string {
+  const [first, ...shorter] = fine ? [' of 100,000 workers', ' of 100,000'] : [' of workers', ''];
   return [first, ...shorter].find(one => shown.length + one.length <= letters) ?? shorter.at(-1)!;
 }
 
@@ -1062,17 +1073,7 @@ function Counters({ run, clock, cast: { layout, peoplePerFigure }, units, onOpen
         const shown = amount(now, fine && !borrowed.includes(id) ? 'word' : 'short');
         const room = box.width - 2 * layout.pad;
         const isDoubted = borrowed.includes(id) && now > 0;
-        const more = isPair
-          ? inShares(shown, word, fine, lettersIn(room + STROKE))
-          : word && ` ${word}`;
-        // Where the word had to go, the title says which of the two "Out of work" boxes this is (tester, task 179).
-        const dropped = isPair && !fine && word !== 'more' && !more.includes(word);
-        const title =
-          dropped && id === 'benefits'
-            ? 'With support'
-            : dropped && id === 'noIncome'
-              ? 'No income'
-              : name;
+        const more = isPair ? inShares(shown, fine, lettersIn(room + STROKE)) : word && ` ${word}`;
         const said =
           id === 'benefits' && unpaid
             ? ', none are paid here'
@@ -1090,12 +1091,12 @@ function Counters({ run, clock, cast: { layout, peoplePerFigure }, units, onOpen
             }}
           >
             <h3>
-              {title}
+              {name}
               <Explain
                 run={run}
                 entry={entry}
                 figure={{ of: 'people', id }}
-                name={`${name} ${word}`.trim()}
+                name={word === 'more' ? name : `Out of work, ${name.toLowerCase()}`}
               />
             </h3>
             <p>

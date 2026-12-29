@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useLocation } from 'react-router';
-import { WORLD, type EffectRecord } from '../contract';
+import { WORLD, type EffectRecord, type SourceRecord } from '../contract';
 import { comparisonOf, effectRecordsOf, useLoaded, useSimulator } from '../app/simulator';
 import { ReligionNote } from '../app/ReligionNote';
 import { InfoButton } from '../provenance/InfoButton';
 import { SourceLink } from '../provenance/SourceLink';
-import { CONFIDENCE_WORDS } from '../provenance/words';
+import { CONFIDENCE_WORDS, shortTitle } from '../provenance/words';
 import { Crises } from './Crises';
 import { behindCoverage, behindFitting, behindReal, verdictsOf, type Verdict } from './compared';
 import { COVERAGE, sayCoverage } from './coverage';
@@ -264,6 +264,12 @@ function EffectInfo({ effect, isUsed }: { readonly effect: SaidEffect; readonly 
   );
 }
 
+/** Nine tables of one office read as nine times the same name. The (i) has every one of them. */
+const namedOnce = (sources: readonly SourceRecord[]) =>
+  sources.filter(
+    (source, index) => sources.findIndex(one => shortTitle(one) === shortTitle(source)) === index,
+  );
+
 /** "Studies found 21% to 30%, in the United States. Fairly sure. Gruber (1994)" */
 function Certainty({ effect: { range, ours, effect } }: { readonly effect: SaidEffect }) {
   return (
@@ -296,7 +302,7 @@ function EffectTable({
   }
   return (
     <div className={styles.scroll}>
-      <table className={styles.table}>
+      <table className={`${styles.table} ${styles.effects}`}>
         <thead>
           <tr>
             <th scope="col">{name}</th>
@@ -309,15 +315,21 @@ function EffectTable({
           {effects.map(said => (
             <tr key={said.id}>
               <th scope="row">
-                {said.sentence}
-                <EffectInfo effect={said} isUsed={isUsed} />
+                {/* The (i) never stands alone on a line. */}
+                {said.sentence.slice(0, said.sentence.lastIndexOf(' ') + 1)}
+                <span className={styles.end}>
+                  {said.sentence.slice(said.sentence.lastIndexOf(' ') + 1)}
+                  <EffectInfo effect={said} isUsed={isUsed} />
+                </span>
               </th>
-              <td className={styles.range}>{said.range ?? 'no range'}</td>
+              <td className={styles.range} data-range={said.range !== undefined}>
+                {said.range ?? 'no range'}
+              </td>
               <td className={styles.range}>{CONFIDENCE_WORDS[said.effect.confidence]}</td>
               <td>
                 {said.ours
                   ? 'Our own judgement'
-                  : said.effect.sources.map((source, index) => (
+                  : namedOnce(said.effect.sources).map((source, index) => (
                       <span key={source.id}>
                         {index > 0 && ', '}
                         <SourceLink source={source} short />

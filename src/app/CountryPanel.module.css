@@ -35,6 +35,10 @@
   line-height: var(--lead-xl);
 }
 
+.panel h2 button {
+  margin-left: 2px;
+}
+
 .tabs {
   display: flex;
   flex-wrap: wrap;
@@ -212,6 +216,15 @@
 
   .head:nth-child(4) {
     display: none;
+  }
+
+  /* One column is hardly wider than the word and its (i). */
+  .over {
+    text-align: right;
+  }
+
+  .over span {
+    gap: 0;
   }
 }
 

@@ -54,7 +54,7 @@ function Outline({
   const [shape, setShape] = useState<CountryShape | null>(null);
   useEffect(() => {
     let wanted = true;
-    void countryShape(iso3, { width, height, padding: 4 }).then(found => {
+    void countryShape(iso3, { width, height, padding: 4, uncut: true }).then(found => {
       if (wanted) {
         setShape(found);
       }
@@ -333,7 +333,7 @@ export function BothCountries({
   const otherSaid = withArticle(otherName);
   // Below 800 high the outlines go, never the words.
   const screen = windowSize();
-  const outlines = height >= 340 && screen.height >= 800;
+  const outlines = screen.height >= 800;
   const half = Math.max(0, Math.floor((width - 24) / 2));
   const [ownRef, ownBox] = useSize<HTMLDivElement>();
   const [otherRef, otherBox] = useSize<HTMLDivElement>();

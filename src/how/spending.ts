@@ -32,9 +32,11 @@ const SPENT_ON: Readonly<Record<string, string>> = {
 
 const GROUPS = ['rich', 'poorer'] as const;
 
-/** spending_elasticity_<sector>_<rich|poorer>, with the words for its kind of business. */
-export const SPENDING_EFFECTS: readonly (readonly [id: string, words: string])[] = Object.entries(
-  SPENT_ON,
-).flatMap(([sector, words]) =>
-  GROUPS.map(group => [`spending_elasticity_${sector}_${group}`, words] as const),
+/** spending_elasticity_<sector>_<rich|poorer>, with the words for its kind of business and for the countries. */
+export const SPENDING_EFFECTS: readonly (readonly [
+  id: string,
+  words: string,
+  where: (typeof GROUPS)[number],
+])[] = Object.entries(SPENT_ON).flatMap(([sector, words]) =>
+  GROUPS.map(group => [`spending_elasticity_${sector}_${group}`, words, group] as const),
 );

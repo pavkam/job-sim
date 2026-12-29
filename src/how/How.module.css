@@ -257,6 +257,10 @@
   max-width: 34rem;
 }
 
+.end {
+  white-space: nowrap;
+}
+
 .range {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -312,5 +316,45 @@
 
   .behind ul {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* On a phone each effect is a paragraph: the sentence, then its range and how sure, then from where. */
+@media (max-width: 640px) {
+  .effects thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .effects tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .effects tbody :is(th, td) {
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+    border: 0;
+  }
+
+  .effects tbody :is(th, td:last-child) {
+    flex: 1 0 100%;
+  }
+
+  .effects tbody td {
+    color: var(--ink-soft);
+    font-size: var(--text-s);
+  }
+
+  /* The words of the head, which isn't there. */
+  .effects td[data-range='true']::before {
+    content: 'It could be ';
   }
 }
