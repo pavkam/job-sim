@@ -51,5 +51,5 @@ Sellers and buyers never report quite the same trade, so a buyer's loss is divid
 
 - The world run: [`runWorld`](../../src/engine/world.ts), and who gets which shock: [`scenarioIn`](../../src/engine/world.ts).
 - Who sells to whom: [`linkTrade`](../../src/engine/trade.ts).
-- What a country buys less: `importsMoved` in [`beginState`](../../src/engine/model/state.ts), and the lost exports in [`makeAndSell`](../../src/engine/model/run.ts).
+- What a country buys less: `importsMoved` in [`beginState`](../../src/engine/model/state.ts), and the lost exports in [`beginOutput`](../../src/engine/model/output.ts).
 - What comes next for the world (tourists, holdings of shares and bonds abroad, money sent home): [ARCHITECTURE.md](../ARCHITECTURE.md#4-where-the-new-things-plug-in).

@@ -43,7 +43,7 @@ const RUNNABLE: { readonly [B in BlockId]: readonly Implementation<B>[] } = {
   support: ['state_insurance'],
   stateIncome: ['tax'],
   stateSpending: ['steady'],
-  money: ['none'],
+  money: ['none', 'target', 'union', 'peg'],
   foreignWorkers: ['stay'],
   industry: ['standard'],
 };

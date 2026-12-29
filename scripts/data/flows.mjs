@@ -139,6 +139,88 @@ for (const [cur] of reserveShares) {
   checks.push({ iso3: 'WLD', indicator: 'reserve_currency_share', category: cur, check: 'total', second_source_id: 'imf_cofer', second_value: round(resSum), difference_pct: Number((100 * (resSum - 1)).toFixed(3)), result: Math.abs(resSum - 1) <= 0.005 ? 'agrees' : 'differs_open', checked_by: ME, checked_on: today, note: 'The six shares of ' + quarter + ' add up to ' + round(resSum) + '; COFER publishes no second count of reserves by currency' });
 }
 
+// public_debt_held_abroad: share of the state's gross debt owed to creditors abroad.
+// Main: World Bank Quarterly Public Sector Debt (source 20), general government, external creditors over external plus domestic creditors,
+// nominal value in US dollars, newest quarter with both; central government where general government is missing.
+// EU countries the World Bank lacks, and the second source for the rest of the EU: Eurostat gov_10dd_ggd, consolidated gross debt (GD)
+// of general government (S13) held by the rest of the world (S2) over all holders (S1_S2), yearly, face value.
+const qpsd = (code) => {
+  const j = JSON.parse(fetchTo(code + '.json', 'https://api.worldbank.org/v2/country/all/indicator/' + code + '?source=20&format=json&per_page=20000&date=2023Q1:2026Q4'));
+  const m = new Map();
+  for (const r of j[1] ?? []) {
+    if (r.value === null || !r.countryiso3code) {continue;}
+    if (!m.has(r.countryiso3code)) {m.set(r.countryiso3code, new Map());}
+    m.get(r.countryiso3code).set(r.date, r.value);
+  }
+  return m;
+};
+const debtShare = (ext, dom, level) => {
+  const out = new Map();
+  for (const [iso3, xs] of ext) {
+    const ds = dom.get(iso3);
+    const q = ds ? [...xs.keys()].filter((k) => ds.has(k)).sort().at(-1) : undefined;
+    if (q && xs.get(q) + ds.get(q) > 0) {out.set(iso3, { v: xs.get(q) / (xs.get(q) + ds.get(q)), q, level });}
+  }
+  return out;
+};
+const series = { GG: [qpsd('DP.DOD.DECX.CR.GG.CD'), qpsd('DP.DOD.DECD.CR.GG.CD')], CG: [qpsd('DP.DOD.DECX.CR.CG.CD'), qpsd('DP.DOD.DECD.CR.CG.CD')] };
+const ggShare = debtShare(...series.GG, 'GG');
+const cgShare = debtShare(...series.CG, 'CG');
+const shareAt = (iso3, level, q) => {
+  const x = series[level][0].get(iso3)?.get(q);
+  const d = series[level][1].get(iso3)?.get(q);
+  return x !== undefined && d !== undefined && x + d > 0 ? x / (x + d) : undefined;
+};
+const esDebt = JSON.parse(fetchTo('eurostat_gov_10dd_ggd.json', 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_ggd?sinceTimePeriod=2022&na_item=GD&sector=S13&maturity=TOTAL&unit=MIO_EUR&sector2=S2&sector2=S1_S2'));
+const wbC = JSON.parse(fetchTo('wb_countries.json', 'https://api.worldbank.org/v2/country?format=json&per_page=400'))[1];
+const iso2 = new Map(wbC.map((c) => [c.iso2Code, c.id]));
+iso2.set('EL', 'GRC');
+const dimPos = (d) => esDebt.id.indexOf(d);
+const sizes = esDebt.size;
+const idxOf = (coords) => coords.reduce((acc, c, i) => acc * sizes[i] + c, 0);
+const cat = (d) => esDebt.dimension[d].category.index;
+const euDebt = new Map();
+for (const [g, gi] of Object.entries(cat('geo'))) {
+  const iso3 = iso2.get(g);
+  if (!iso3 || !countries.has(iso3)) {continue;}
+  for (const [t, ti] of Object.entries(cat('time')).sort((a, b) => b[1] - a[1])) {
+    const at2 = (s2) => {
+      const coords = esDebt.id.map((d) => (d === 'geo' ? gi : d === 'time' ? ti : d === 'sector2' ? cat('sector2')[s2] : 0));
+      return esDebt.value[String(idxOf(coords))];
+    };
+    const abroad = at2('S2');
+    const all = at2('S1_S2');
+    if (abroad !== undefined && all > 0) {euDebt.set(iso3, { v: abroad / all, y: Number(t) }); break;}
+  }
+}
+void dimPos;
+const DEBT_NOTE = 'Share of the state\'s gross debt owed to people, banks, funds and governments abroad';
+const debtRows = new Map();
+for (const iso3 of countries) {
+  const w = ggShare.get(iso3) ?? cgShare.get(iso3);
+  const e = euDebt.get(iso3);
+  if (w) {
+    const lvl = w.level === 'GG' ? 'general government' : 'central government';
+    const code = 'DP.DOD.DECX.CR.' + w.level + '.CD / (DP.DOD.DECX.CR.' + w.level + '.CD + DP.DOD.DECD.CR.' + w.level + '.CD)';
+    debtRows.set(iso3, { v: w.v, y: Number(w.q.slice(0, 4)), src: 'wb_qpsd', locator: 'World Bank Quarterly Public Sector Debt, ' + code + ', ' + lvl + ', ' + w.q, method_id: 'm_debt_abroad_share', note: DEBT_NOTE + (w.level === 'CG' ? '; central government only, the World Bank has no general government figure' : '') });
+  } else if (e) {
+    debtRows.set(iso3, { v: e.v, y: e.y, src: 'eurostat_gov_10dd_ggd', locator: 'Eurostat gov_10dd_ggd, GD, S13, held by S2 over S1_S2, MIO_EUR, ' + e.y, method_id: 'm_debt_abroad_share', note: DEBT_NOTE });
+  }
+}
+for (const [iso3, r] of [...debtRows].sort()) {
+  facts.push({ iso3, indicator: 'public_debt_held_abroad', category: '', value: round(r.v), unit: 'share', year: r.y, source_id: r.src, locator: r.locator, quality: 'measured', method_id: r.method_id, note: r.note });
+  checks.push({ iso3, indicator: 'public_debt_held_abroad', category: '', check: 'range', second_source_id: '', second_value: '', difference_pct: '', result: r.v >= 0 && r.v <= 1 ? 'agrees' : 'differs_open', checked_by: ME, checked_on: today, note: 'Between 0 and 1' });
+  const e = euDebt.get(iso3);
+  const lvl = (ggShare.get(iso3) ? 'GG' : 'CG');
+  const same = e ? shareAt(iso3, lvl, e.y + 'Q4') : undefined;
+  if (r.src === 'wb_qpsd' && e && same !== undefined) {
+    const diffPts = 100 * (e.v - same);
+    checks.push({ iso3, indicator: 'public_debt_held_abroad', category: '', check: 'second_source', second_source_id: 'eurostat_gov_10dd_ggd', second_value: round(e.v), difference_pct: Number(((100 * (e.v - same)) / same).toFixed(2)), result: Math.abs(diffPts) <= 3 ? 'agrees' : 'differs_open', checked_by: ME, checked_on: today, note: 'Eurostat ' + e.y + ' (face value, holders by sector) against the World Bank at the end of ' + e.y + ' (' + round(same) + ', nominal value, creditors by residence); agrees means within 3 percentage points; gap ' + diffPts.toFixed(1) + ' points' + (Math.abs(diffPts) <= 3 ? '' : ', not traced') });
+  } else {
+    checks.push({ iso3, indicator: 'public_debt_held_abroad', category: '', check: 'second_source', second_source_id: '', second_value: '', difference_pct: '', result: 'no_second_source', checked_by: ME, checked_on: today, note: r.src === 'wb_qpsd' ? 'Outside the EU; no second open source by holder was found' : 'The World Bank has no figure for this country' });
+  }
+}
+
 const FACT_COLS = ['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source_id', 'locator', 'quality', 'method_id', 'note'];
 const CHECK_COLS = ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'];
 writeFileSync('data/facts/flows.csv', toCsv(FACT_COLS, facts));

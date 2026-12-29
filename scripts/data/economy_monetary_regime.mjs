@@ -172,6 +172,7 @@ const anchorOf = (name, column) => {
 const SINCE = {
   BGR: {
     category: 'union|none',
+    union: 'EMU',
     year: '2026',
     source: 'ecb_bulgaria_euro',
     locator: 'ECB, "Bulgaria and the euro": "Bulgaria joined the euro area on 1 January 2026"',
@@ -253,6 +254,8 @@ const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""')
 const facts = [];
 const checks = [];
 const seen = new Set();
+/** Members of each union, by ISO code, for the weights below. */
+const members = {};
 for (const [cell, names] of CELLS) {
   const [row, column] = cell.split('|');
   for (const name of names.split(';')) {
@@ -265,7 +268,10 @@ for (const [cell, names] of CELLS) {
         problems.push(`${iso3} twice`);
       }
       seen.add(iso3);
-      const union = unionOf.get(name);
+      const union = SINCE[iso3]?.union ?? unionOf.get(name);
+      if (union !== undefined) {
+        (members[union] ??= []).push(iso3);
+      }
       const locator = `Appendix II.9, pp. 19-23: ${name}, row "${ARRANGEMENT[row]}", column "${FRAMEWORK[column]}"${union ? ', ' + union : ''}`;
       const category = `${variant(name, row, column)}|${anchorOf(name, column)}`;
       const since = SINCE[iso3];
@@ -286,6 +292,25 @@ for (const [cell, names] of CELLS) {
     }
   }
 }
+// A union sets its rate on all members together, so in a run of one member that member moves it by its weight: its GDP over the
+// GDP of all members, in the same year.
+const gdp = new Map();
+for (const line of readFileSync('data/facts/economy.csv', 'utf8').trim().split('\n').slice(1)) {
+  const [iso3, indicator, , value, , year] = line.split(',');
+  if (indicator === 'gdp') {
+    gdp.set(iso3, { value: Number(value), year });
+  }
+}
+for (const [union, isos] of Object.entries(members)) {
+  const known = isos.filter((iso3) => gdp.has(iso3));
+  const total = known.reduce((sum, iso3) => sum + gdp.get(iso3).value, 0);
+  const missing = isos.filter((iso3) => !gdp.has(iso3));
+  for (const iso3 of known) {
+    const { value, year } = gdp.get(iso3);
+    facts.push([iso3, 'union_gdp_weight', '', String(+(value / total).toPrecision(6)), 'share', year, 'wb_wdi_2', `NY.GDP.MKTP.CD of the ${known.length} members of ${union} with a GDP: ${known.join(' ')}`, 'estimated', 'm_union_gdp_weight', missing.length > 0 ? `Without ${missing.join(', ')}, which have no GDP` : ''].map(q).join(','));
+    checks.push([iso3, 'union_gdp_weight', '', 'total', '', '', '', 'agrees', 'job-shock-architect-2', today, `The weights of the members of ${union} add up to 1`].map(q).join(','));
+  }
+}
 if (problems.length > 0) {
   throw new Error(problems.join('\n'));
 }
@@ -295,6 +320,9 @@ writeFileSync('data/facts/economy_monetary_regime.csv', 'iso3,indicator,category
 writeFileSync('data/checks/economy_monetary_regime.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.join('\n') + '\n');
 const count = {};
 for (const f of facts) {
+  if (!f.includes(',monetary_regime,')) {
+    continue;
+  }
   const v = f.split(',')[2].split('|')[0];
   count[v] = (count[v] ?? 0) + 1;
 }
@@ -303,5 +331,5 @@ for (const c of checks.filter((c) => c.includes(',second_source,'))) {
   const r = c.split(',')[7];
   results[r] = (results[r] ?? 0) + 1;
 }
-console.log('monetary_regime', facts.length, 'places', JSON.stringify(count), 'against IRR', JSON.stringify(results));
+console.log('monetary_regime', facts.filter((f) => f.includes(',monetary_regime,')).length, 'places', JSON.stringify(count), 'against IRR', JSON.stringify(results));
 console.log(checks.filter((c) => c.includes('differs_open')).map((c) => c.split(',')[0] + ' ' + c.split(',')[5]).join(', '));

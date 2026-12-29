@@ -99,4 +99,4 @@ With 80% kept, companies can still make more than customers want, so GDP falls o
 
 - The tables of the kinds of business: [`prepareSectors`](../../src/engine/model/start.ts) and [`jobsBySector`](../../src/engine/model/start.ts).
 - Investment: [`beginDemand`](../../src/engine/model/demand.ts).
-- Sales, output, GDP and profits: [`makeAndSell`](../../src/engine/model/run.ts).
+- Sales, output, GDP and profits: [`beginOutput`](../../src/engine/model/output.ts), with the rule by which a kind of business makes what it sells in [`industriesOf`](../../src/engine/model/industries.ts) (the "standard" industry).

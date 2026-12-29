@@ -49,7 +49,7 @@ The lead's finding holds. No run reads `inflation`; it is only shown (`src/contr
 | --- | --- | --- |
 | Bank lending rates | ~30% passes in a month, near 100% in the long run (De Bondt, ECB WP 136) | months |
 | Home loans | floating at once, fixed only as renewed (`mortgage_rate_fixed_share`). Spending responds more where loans float (Calza and others, ECB WP 1069); payments down 50% → car purchases up 35% (Di Maggio and others, AER 2017) | 0 to years |
-| GDP | −0.6% (*ours*: ECB EB 3/2023 box, 350 bp ≈ 2 points over 2022–25; US −0.7% after two years, Iacoviello and Navarro p. 239; Ramey 2016 table 3.1) | peak after 3 to 5 quarters in the euro area (Mojon and Peersman, ECB WP 91), about 18 months in the US (Ramey, 3.4) |
+| GDP | −0.6% (*ours*: ECB EB 3/2023 box, 350 bp ≈ 2 points over 2022–25; US −0.7% after two years, Iacoviello and Navarro p. 239; Ramey 2016 table 3.1) | peak after 3 to 5 quarters in the euro area (Peersman and Smets, ECB WP 91), about 18 months in the US (Ramey, 3.4) |
 | Prices | "prices don't change for 22 months" (Romer and Romer, in Ramey table 3.1) | 2 years |
 | Home prices | −6.3%, range −1.7% to −10.8% (Williams, FRBSF EL 2015-28, table 1) | 2 years |
 | Share prices | +1% per 25 bp surprise cut (Bernanke and Kuttner, NY Fed SR 174) | at once |

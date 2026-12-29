@@ -763,3 +763,175 @@ WLD,reserve_currency_share,JPY,total,imf_cofer,1,0,agrees,job-shock-research,202
 WLD,reserve_currency_share,GBP,total,imf_cofer,1,0,agrees,job-shock-research,2026-12-29,The six shares of 2026-Q3 add up to 1; COFER publishes no second count of reserves by currency
 WLD,reserve_currency_share,CNY,total,imf_cofer,1,0,agrees,job-shock-research,2026-12-29,The six shares of 2026-Q3 add up to 1; COFER publishes no second count of reserves by currency
 WLD,reserve_currency_share,other,total,imf_cofer,1,0,agrees,job-shock-research,2026-12-29,The six shares of 2026-Q3 add up to 1; COFER publishes no second count of reserves by currency
+ALB,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+ALB,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+ARG,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+ARG,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+ARM,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+ARM,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+AUS,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+AUS,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+AUT,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+AUT,public_debt_held_abroad,,second_source,eurostat_gov_10dd_ggd,0.661394,9.08,differs_open,job-shock-research,2026-12-29,"Eurostat 2025 (face value, holders by sector) against the World Bank at the end of 2025 (0.606317, nominal value, creditors by residence); agrees means within 3 percentage points; gap 5.5 points, not traced"
+BEL,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+BEL,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,The World Bank has no figure for this country
+BGD,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+BGD,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+BGR,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+BGR,public_debt_held_abroad,,second_source,eurostat_gov_10dd_ggd,0.502857,12.53,differs_open,job-shock-research,2026-12-29,"Eurostat 2025 (face value, holders by sector) against the World Bank at the end of 2025 (0.44687, nominal value, creditors by residence); agrees means within 3 percentage points; gap 5.6 points, not traced"
+BIH,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+BIH,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+BRA,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+BRA,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+BRB,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+BRB,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+CAN,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+CAN,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+CHE,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+CHE,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+CHN,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+CHN,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+CIV,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+CIV,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+COD,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+COD,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+CYP,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+CYP,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,The World Bank has no figure for this country
+CZE,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+CZE,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,The World Bank has no figure for this country
+DEU,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+DEU,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,The World Bank has no figure for this country
+DNK,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+DNK,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,The World Bank has no figure for this country
+DOM,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+DOM,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+ESP,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+ESP,public_debt_held_abroad,,second_source,eurostat_gov_10dd_ggd,0.489305,6.88,differs_open,job-shock-research,2026-12-29,"Eurostat 2025 (face value, holders by sector) against the World Bank at the end of 2025 (0.457827, nominal value, creditors by residence); agrees means within 3 percentage points; gap 3.1 points, not traced"
+EST,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+EST,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,The World Bank has no figure for this country
+FIN,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+FIN,public_debt_held_abroad,,second_source,eurostat_gov_10dd_ggd,0.616696,6.11,differs_open,job-shock-research,2026-12-29,"Eurostat 2025 (face value, holders by sector) against the World Bank at the end of 2025 (0.581164, nominal value, creditors by residence); agrees means within 3 percentage points; gap 3.6 points, not traced"
+FJI,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+FJI,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+FRA,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+FRA,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,The World Bank has no figure for this country
+GBR,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+GBR,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+GEO,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+GEO,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+GRC,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+GRC,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,The World Bank has no figure for this country
+GTM,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+GTM,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+HND,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+HND,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+HRV,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+HRV,public_debt_held_abroad,,second_source,eurostat_gov_10dd_ggd,0.293607,0,agrees,job-shock-research,2026-12-29,"Eurostat 2025 (face value, holders by sector) against the World Bank at the end of 2025 (0.293606, nominal value, creditors by residence); agrees means within 3 percentage points; gap 0.0 points"
+HUN,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+HUN,public_debt_held_abroad,,second_source,eurostat_gov_10dd_ggd,0.36403,2.16,agrees,job-shock-research,2026-12-29,"Eurostat 2025 (face value, holders by sector) against the World Bank at the end of 2025 (0.356346, nominal value, creditors by residence); agrees means within 3 percentage points; gap 0.8 points"
+IDN,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+IDN,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+IRL,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+IRL,public_debt_held_abroad,,second_source,eurostat_gov_10dd_ggd,0.550254,24,differs_open,job-shock-research,2026-12-29,"Eurostat 2025 (face value, holders by sector) against the World Bank at the end of 2025 (0.443749, nominal value, creditors by residence); agrees means within 3 percentage points; gap 10.7 points, not traced"
+ISL,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+ISL,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+ISR,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+ISR,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+ITA,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+ITA,public_debt_held_abroad,,second_source,eurostat_gov_10dd_ggd,0.343303,0,agrees,job-shock-research,2026-12-29,"Eurostat 2025 (face value, holders by sector) against the World Bank at the end of 2025 (0.343303, nominal value, creditors by residence); agrees means within 3 percentage points; gap 0.0 points"
+JPN,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+JPN,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+KAZ,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+KAZ,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+KEN,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+KEN,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+KGZ,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+KGZ,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+KOR,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+KOR,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+LBN,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+LBN,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+LCA,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+LCA,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+LKA,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+LKA,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+LTU,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+LTU,public_debt_held_abroad,,second_source,eurostat_gov_10dd_ggd,0.721379,4.1,agrees,job-shock-research,2026-12-29,"Eurostat 2025 (face value, holders by sector) against the World Bank at the end of 2025 (0.692991, nominal value, creditors by residence); agrees means within 3 percentage points; gap 2.8 points"
+LUX,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+LUX,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,The World Bank has no figure for this country
+LVA,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+LVA,public_debt_held_abroad,,second_source,eurostat_gov_10dd_ggd,0.742639,13.33,differs_open,job-shock-research,2026-12-29,"Eurostat 2025 (face value, holders by sector) against the World Bank at the end of 2025 (0.655318, nominal value, creditors by residence); agrees means within 3 percentage points; gap 8.7 points, not traced"
+MAR,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+MAR,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+MDA,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+MDA,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+MDG,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+MDG,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+MEX,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+MEX,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+MKD,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+MKD,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+MLT,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+MLT,public_debt_held_abroad,,second_source,eurostat_gov_10dd_ggd,0.215844,-4.95,agrees,job-shock-research,2026-12-29,"Eurostat 2025 (face value, holders by sector) against the World Bank at the end of 2025 (0.227086, nominal value, creditors by residence); agrees means within 3 percentage points; gap -1.1 points"
+MNG,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+MNG,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+MUS,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+MUS,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+NGA,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+NGA,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+NIC,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+NIC,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+NLD,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+NLD,public_debt_held_abroad,,second_source,eurostat_gov_10dd_ggd,0.491975,12.49,differs_open,job-shock-research,2026-12-29,"Eurostat 2025 (face value, holders by sector) against the World Bank at the end of 2025 (0.437346, nominal value, creditors by residence); agrees means within 3 percentage points; gap 5.5 points, not traced"
+NOR,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+NOR,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,The World Bank has no figure for this country
+PAK,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+PAK,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+PER,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+PER,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+PNG,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+PNG,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+POL,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+POL,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,The World Bank has no figure for this country
+PRT,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+PRT,public_debt_held_abroad,,second_source,eurostat_gov_10dd_ggd,0.471648,5.83,agrees,job-shock-research,2026-12-29,"Eurostat 2025 (face value, holders by sector) against the World Bank at the end of 2025 (0.445655, nominal value, creditors by residence); agrees means within 3 percentage points; gap 2.6 points"
+PRY,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+PRY,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+ROU,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+ROU,public_debt_held_abroad,,second_source,eurostat_gov_10dd_ggd,0.500089,17.36,differs_open,job-shock-research,2026-12-29,"Eurostat 2025 (face value, holders by sector) against the World Bank at the end of 2025 (0.426112, nominal value, creditors by residence); agrees means within 3 percentage points; gap 7.4 points, not traced"
+RWA,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+RWA,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+SEN,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+SEN,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+SLB,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+SLB,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+SLV,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+SLV,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+SUR,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+SUR,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+SVK,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+SVK,public_debt_held_abroad,,second_source,eurostat_gov_10dd_ggd,0.598055,4.79,agrees,job-shock-research,2026-12-29,"Eurostat 2025 (face value, holders by sector) against the World Bank at the end of 2025 (0.570742, nominal value, creditors by residence); agrees means within 3 percentage points; gap 2.7 points"
+SVN,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+SVN,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,The World Bank has no figure for this country
+SWE,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+SWE,public_debt_held_abroad,,second_source,eurostat_gov_10dd_ggd,0.228731,60.48,differs_open,job-shock-research,2026-12-29,"Eurostat 2025 (face value, holders by sector) against the World Bank at the end of 2025 (0.142532, nominal value, creditors by residence); agrees means within 3 percentage points; gap 8.6 points, not traced"
+THA,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+THA,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+TJK,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+TJK,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+TON,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+TON,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+TUR,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+TUR,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+UGA,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+UGA,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+URY,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+URY,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+USA,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+USA,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+XKX,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+XKX,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+ZAF,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+ZAF,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found
+ZMB,public_debt_held_abroad,,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
+ZMB,public_debt_held_abroad,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; no second open source by holder was found

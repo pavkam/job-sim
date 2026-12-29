@@ -22,6 +22,19 @@ export const EVIDENCE_ONLY: readonly string[] = [
   'overdose_unemployment',
   'suicide_unemployment',
   'suicide_unemployment_population',
+  // Money (model/money.ts): read only where a country's money isn't 'none', and so far every country's is. They leave this list
+  // when the first country switches its money on.
+  'phillips_slope',
+  'inflation_anchoring',
+  'rate_rule_inflation',
+  'rate_rule_unemployment',
+  'rate_smoothing',
+  'rate_floor',
+  'qe_points',
+  'rate_on_gdp',
+  // Not read by any implementation yet (docs/MONEY.md, 2.2).
+  'cost_pass_through',
+  'shortage_inflation',
   // The six answers in src/contract/policies.ts. Each leaves this list with the rule that reads it.
   'public_jobs_after',
   'public_jobs_cost_per_place',

@@ -1,7 +1,39 @@
 import { describe, expect, it } from 'vitest';
 import type { Book } from './book';
-import { beginMoney } from './money';
+import type { Effects } from './effects';
+import { beginMoney, FELT_WITHIN } from './money';
 import type { Work } from './month';
+
+/** The money effects at the defaults of data/effects/money.csv. */
+const RULES: Record<string, number> = {
+  phillips_slope: -0.2,
+  inflation_anchoring: 0.8,
+  rate_rule_inflation: 1.5,
+  rate_rule_unemployment: -2,
+  rate_smoothing: 0.85,
+  rate_floor: 0,
+  qe_points: 2,
+  rate_on_gdp: -0.006,
+};
+const effects = { of: (id: string) => RULES[id]! } as unknown as Effects;
+/** A book whose unemployment stands this far above its start. */
+const bookWith = (gap: number) => ({ change: () => gap }) as unknown as Book;
+const setup = {
+  policyRate0: () => 0.04,
+  unionWeight: () => 0.25,
+  effects,
+  gdp0: 1000,
+  consumption0: 600,
+  investment0: 200,
+};
+const run = (use: 'target' | 'union' | 'peg', gap: number, months: number, more = {}) => {
+  const money = beginMoney(use, { ...setup, ...more });
+  let now = money.step(1, {} as Work, bookWith(gap));
+  for (let m = 2; m <= months; m++) {
+    now = money.step(m, {} as Work, bookWith(gap));
+  }
+  return now;
+};
 
 describe('money', () => {
   it("leaves prices and the rate where they started under 'none', and refuses a kind that does not run yet", () => {
@@ -17,6 +49,51 @@ describe('money', () => {
       investmentPush: 0,
     });
     expect(money.step(2, {} as Work, {} as Book)).toBe(first);
-    expect(() => beginMoney('target', { policyRate0: () => 0.04 })).toThrow(/does not run yet/);
+    expect(() => beginMoney('basket', { policyRate0: () => 0.04 })).toThrow(/does not run yet/);
+  });
+
+  it('moves nothing without a slump', () => {
+    for (const use of ['target', 'union', 'peg'] as const) {
+      const now = run(use, 0, 60);
+      const moved = [
+        now.inflation,
+        now.priceLevel - 1,
+        now.policyRate - 0.04,
+        now.realRate,
+        now.spendingPush,
+      ];
+      expect(moved.every(x => x === 0)).toBe(true);
+    }
+  });
+
+  it('lowers prices a little and the rate by the rule, at most to the floor', () => {
+    // One point more unemployment: the curve lowers inflation by 0.2 points, a quarter more once expectations follow.
+    const now = run('target', 0.01, 240);
+    expect(now.inflation).toBeCloseTo(-0.002 / 0.8, 5);
+    // The rule: 1.5 times inflation and twice the gap, smoothed, in full after twenty years.
+    expect(now.policyRate).toBeCloseTo(0.04 + 1.5 * -0.0025 - 2 * 0.01, 4);
+    expect(run('target', 0.1, 120).policyRate).toBe(0);
+    // Cheaper money pushes spending and investment up, by their shares.
+    expect(now.spendingPush).toBeGreaterThan(0);
+    expect(now.spendingPush / now.investmentPush).toBeCloseTo(3, 6);
+  });
+
+  it('lets a union member move its bank by its weight, and a peg not at all', () => {
+    const own = run('target', 0.01, 240).policyRate - 0.04;
+    expect(run('union', 0.01, 240).policyRate - 0.04).toBeCloseTo(0.25 * own, 6);
+    const pegged = run('peg', 0.01, 240);
+    expect(pegged.policyRate).toBe(0.04);
+    // Prices fall all the same, so money gets dearer after inflation and spending falls.
+    expect(pegged.realRate).toBeGreaterThan(0);
+    expect(pegged.spendingPush).toBeLessThan(0);
+  });
+
+  it('feels a held rate in full within about half a year, and buys bonds for part of a cut below the floor', () => {
+    const held = run('peg', 0, FELT_WITHIN * 6, { heldAt: 0.01 });
+    expect(held.ratePush).toBeCloseTo(1, 2);
+    const deep = run('target', 0.1, 240);
+    // The rule wants far below zero; bonds stand in for qe_points of it. Expected inflation, 0.5 points lower, takes back a part.
+    expect(deep.policyRate).toBe(0);
+    expect(deep.realRate).toBeCloseTo(0 - 0.02 - 0.04 + 0.005, 4);
   });
 });

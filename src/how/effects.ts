@@ -337,6 +337,32 @@ const SAID: Readonly<Record<string, Said>> = {
     points,
     'When 1% of what people want to buy cannot be had, yearly inflation rises by #.',
   ],
+  phillips_slope: [
+    value => points(Math.abs(value)),
+    'With unemployment one point higher, yearly inflation is # lower.',
+  ],
+  inflation_anchoring: [
+    percent,
+    'Of a change in inflation, people leave out # when they guess how prices will rise.',
+  ],
+  rate_rule_inflation: [
+    points,
+    'When yearly inflation rises by one point, the central bank raises its rate by #.',
+  ],
+  rate_rule_unemployment: [
+    value => points(Math.abs(value)),
+    'When unemployment rises by one point, the central bank cuts its rate by #.',
+  ],
+  rate_smoothing: [
+    percent,
+    'Each quarter the central bank keeps # of its rate as it was and moves only the rest.',
+  ],
+  rate_floor: [percent, 'The central bank sets its rate no lower than #.'],
+  qe_points: [points, 'Buying bonds can stand in for at most # of cuts below that floor.'],
+  rate_on_gdp: [
+    value => percent(Math.abs(value)),
+    'An interest rate one point higher after inflation holds GDP # lower after a year and a half.',
+  ],
   wealth_effect_housing: [
     signedDollars,
     'When a home loses $1 of value, its owners spend # less each year.',

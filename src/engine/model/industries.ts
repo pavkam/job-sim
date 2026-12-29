@@ -1,0 +1,60 @@
+/**
+ * Industries: how a kind of business makes what it sells with the people it has. A country can say in its definition that a sector
+ * works by other rules, such as mining by hand, where output falls one for one with the people. 'standard' is the model as it was.
+ */
+import type { Implementation, Mix } from './define';
+
+/** The pay of the jobs of a sector, and of those lost, filled and grown, each weighted by the jobs of the group at the start. */
+export interface SectorWork {
+  work: number;
+  missing: number;
+  extra: number;
+  grown: number;
+}
+
+/** What a sector makes against the start, and what it lost, gained and grew, as shares of its output at the start. */
+export interface Made {
+  output: number;
+  less: number;
+  more: number;
+  growth: number;
+}
+
+export interface Industry {
+  /** Writes into made, so that a month allocates nothing. */
+  make(sales: number, at: Readonly<SectorWork>, outputKept: number, made: Made): void;
+}
+
+/** A job stands for all that is made there, not only for its pay: machines and buildings make nothing without people. */
+const standard: Industry = {
+  make(sales, { work, missing, extra, grown }, outputKept, made) {
+    const perPay = work > 0 ? 1 / work : 0;
+    made.less = (1 - outputKept) * perPay * missing;
+    made.more = perPay * extra;
+    made.growth = perPay * grown;
+    made.output = Math.min(sales, Math.max(0, 1 - made.less + made.more + made.growth));
+  },
+};
+
+const INDUSTRY: Partial<Record<Implementation<'industry'>, Industry>> = { standard };
+
+/**
+ * The industry of each sector, in the order of the taxonomy. A sector the definition leaves out is standard. Until a sector can
+ * run parts side by side, its mix has one part.
+ */
+export function industriesOf(
+  sectorIds: readonly string[],
+  chosen: Readonly<Partial<Record<string, Mix<Implementation<'industry'>>>>>,
+): readonly Industry[] {
+  return sectorIds.map(id => {
+    const mix = chosen[id];
+    if (mix === undefined) {
+      return standard;
+    }
+    const found = mix.length === 1 ? INDUSTRY[mix[0]!.use] : undefined;
+    if (found === undefined) {
+      throw new Error(`Sector ${id}: ${mix.map(({ use }) => use).join(' and ')} does not run yet`);
+    }
+    return found;
+  });
+}

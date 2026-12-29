@@ -273,3 +273,171 @@ USA,government_bond_yield_10y,,range,,,,agrees,job-shock-research,2026-12-29,Bet
 USA,government_bond_yield_10y,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; the IMF interest rate dataflow publishes no government bond yield for this country
 ZAF,government_bond_yield_10y,,range,,,,agrees,job-shock-research,2026-12-29,Between -1% and 60% a year
 ZAF,government_bond_yield_10y,,second_source,,,,no_second_source,job-shock-research,2026-12-29,Outside the EU; the IMF interest rate dataflow publishes no government bond yield for this country
+ARG,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+ARG,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+AUS,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+AUS,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+AUT,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+AUT,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+BHR,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+BHR,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+BGD,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+BGD,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+BEL,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+BEL,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+BMU,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+BMU,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+BRA,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+BRA,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+VGB,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+VGB,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+CAN,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+CAN,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+CYM,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+CYM,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+CHL,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+CHL,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+CHN,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+CHN,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+COL,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+COL,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+HRV,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+HRV,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+CYP,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+CYP,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+CZE,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+CZE,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+DNK,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+DNK,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+EGY,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+EGY,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+EST,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+EST,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+FIN,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+FIN,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+FRA,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+FRA,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+DEU,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+DEU,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+GHA,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+GHA,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+GRC,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+GRC,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+GGY,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+GGY,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+HKG,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+HKG,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+HUN,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+HUN,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+ISL,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+ISL,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+IND,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+IND,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+IDN,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+IDN,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+IRL,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+IRL,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+IMN,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+IMN,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+ISR,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+ISR,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+ITA,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+ITA,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+CIV,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+CIV,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+JAM,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+JAM,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+JPN,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+JPN,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+JEY,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+JEY,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+JOR,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+JOR,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+KAZ,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+KAZ,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+KEN,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+KEN,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+KWT,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+KWT,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+LTU,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+LTU,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+LUX,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+LUX,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+MAC,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+MAC,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+MYS,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+MYS,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+MLT,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+MLT,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+MUS,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+MUS,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+MEX,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+MEX,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+MAR,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+MAR,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+NLD,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+NLD,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+NZL,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+NZL,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+NGA,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+NGA,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+NOR,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+NOR,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+OMN,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+OMN,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+PAK,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+PAK,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+PSE,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+PSE,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+PER,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+PER,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+PHL,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+PHL,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+POL,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+POL,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+PRT,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+PRT,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+QAT,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+QAT,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+ROU,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+ROU,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+SAU,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+SAU,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+SRB,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+SRB,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+SGP,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+SGP,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+SVN,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+SVN,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+ZAF,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+ZAF,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+KOR,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+KOR,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+ESP,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+ESP,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+LKA,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+LKA,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+SWE,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+SWE,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+CHE,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+CHE,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+TWN,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+TWN,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+THA,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+THA,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+TTO,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+TTO,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+TUN,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+TUN,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+TUR,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+TUR,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+ARE,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+ARE,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+GBR,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+GBR,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+USA,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+USA,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+VNM,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+VNM,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes
+ZMB,equity_price_per_profit,,range,,,,agrees,job-shock-research,2026-12-29,Between 3 and 60 times profits
+ZMB,equity_price_per_profit,,second_source,,,,no_second_source,job-shock-research,2026-12-29,No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes

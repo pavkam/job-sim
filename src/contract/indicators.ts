@@ -411,6 +411,14 @@ export const INDICATORS = [
     what: 'Which kind of money policy the country has: 1 for its kind',
   },
   {
+    id: 'union_gdp_weight',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: "The country's part of the GDP of its currency union, which its central bank looks at as a whole",
+  },
+  {
     id: 'gini',
     unit: 'share',
     by: '',
@@ -835,6 +843,22 @@ export const INDICATORS = [
     topic: 'economy',
     need: 'app',
     what: "Yearly interest the market asks on the state's 10-year bonds: what new long-term debt costs",
+  },
+  {
+    id: 'public_debt_held_abroad',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: "Share of the state's debt owed to people, banks, funds and governments abroad",
+  },
+  {
+    id: 'equity_price_per_profit',
+    unit: 'ratio',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'How many years of profits a listed company costs: share price over profit per share',
   },
   {
     id: 'wealth_by_asset',

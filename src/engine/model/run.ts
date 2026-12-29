@@ -29,10 +29,12 @@ import { definitionOf } from './define';
 import { Ledger } from './ledger';
 import { clamp, sumOf } from './numbers';
 import { readRules } from './rules';
-import { runMonth, type PeopleNow, type Stages, type Wanted, type Work } from './month';
+import { runMonth, type PeopleNow, type Stages, type Work } from './month';
 import { beginDemand } from './demand';
 import { beginFinance } from './finance';
 import { beginHousing } from './housing';
+import { industriesOf } from './industries';
+import { beginOutput } from './output';
 import { beginMoney } from './money';
 import { beginSociety, societyStart } from './society';
 import { beginState } from './state';
@@ -244,7 +246,6 @@ export function beginRun(
   /** The same if everyone competed for every kind of work. Only to tell the reasons apart. */
   let wageOverall = 1;
   const sales = new Float64Array(sectors.count).fill(1);
-  const output = new Float64Array(sectors.count).fill(1);
   const ledger = new Ledger(
     [...start.jobs, start.onBenefits + support0, start.noIncome - support0, 0, 0, 0, 0],
     months,
@@ -517,7 +518,6 @@ export function beginRun(
   const fromInformal = zeros();
   const statePay = e.publicPay * averagePay;
   /** What they make in a year, counted as what it costs, as GDP does. */
-  let madeForState = 0;
   /** Private jobs that they push out, and how many more this month. */
   let pushedOutByState = 0;
   let notRefilled = 0;
@@ -583,8 +583,13 @@ export function beginRun(
     draw,
   });
   const currency = beginMoney(definition.money.use, {
-    // Where no rate is known it does not matter yet: under 'none' nothing reads it.
+    // Where no rate is known it does not matter: under 'none' nothing reads it.
     policyRate0: () => factOf(country, 'policy_rate')?.value ?? 0,
+    unionWeight: () => factOf(country, 'union_gdp_weight')?.value ?? 0,
+    effects,
+    gdp0,
+    consumption0: start.consumption,
+    investment0: start.investment,
   });
   const housing = beginHousing(definition.housing, e, {
     mortgageDefaults0: base.mortgageDefaults,
@@ -597,6 +602,25 @@ export function beginRun(
     badLoans0: base.badLoans,
     debts,
     allDebts,
+  });
+  const production = beginOutput({
+    start,
+    sectors,
+    industries: industriesOf(
+      taxonomy.sectors.map(({ id }) => id),
+      definition.industries,
+    ),
+    gdp0,
+    income,
+    jobs0,
+    shock,
+    filledPay,
+    lostToSales,
+    sales,
+    sectorSales,
+    outputKept: scenario.outputKept,
+    statePay,
+    cheaperHiring: scenario.policy === 'cheaperHiring',
   });
   const demand = beginDemand(e, { start, gdp0, spentOfMore, abroad });
   const state = beginState(e, {
@@ -647,7 +671,7 @@ export function beginRun(
       return society.payoutMoved();
     },
     get madeForState() {
-      return madeForState;
+      return production.madeForState();
     },
   };
   const stages: Stages = {
@@ -665,7 +689,7 @@ export function beginRun(
     moveMoney: (month, work) => currency.step(month, work, book),
     askFor: (month, work, badLoans, moneyNow) =>
       demand.askFor(month, work, badLoans, moneyNow, now, book),
-    makeAndSell,
+    makeAndSell: (month, wanted) => production.step(month, wanted, now, book),
     keepTheBooks: (month, work, wanted) => state.step(month, work, wanted, now, book),
     effort: () => effort,
   };
@@ -1420,110 +1444,6 @@ export function beginRun(
     /** Share by which pay fell, without the change that comes from which jobs remain. */
     const payLost = base.averagePay > 0 ? -(crowdEach + newEach) / base.averagePay : 0;
     return { without, labourIncome, jobsPart, payGap, stillAtWork, atUsualPay, payLost };
-  }
-
-  /** Output by kind of business: what is asked for, less what can't be made. */
-  function makeAndSell(month: number, wanted: Wanted): void {
-    const { byJobless, byPay, byOwners, byHomes, byPolicy, wantedSpending } = wanted;
-    const { bySales, byBanks, byTax, lostAbroad, byRateInvesting } = wanted;
-    const consumptionMove = wantedSpending / start.consumption;
-    const investmentMove =
-      start.investment > 0 ? (byBanks + bySales + byTax + byRateInvesting) / start.investment : 0;
-    let demandGdp = 0;
-    let capacityLost = 0;
-    let capacityAdded = 0;
-    let capacityGrown = 0;
-    let shortage = 0;
-    for (let s = 0; s < sectors.count; s++) {
-      const move =
-        consumptionMove * sectors.byConsumption[s]! +
-        investmentMove * sectors.byInvestment[s]! -
-        lostAbroad * sectors.byExports[s]!;
-      sales[s] = Math.max(0, 1 + move);
-      let work = 0;
-      let missing = 0;
-      let extra = 0;
-      let grown = 0;
-      for (let g = 0; g < GROUPS; g++) {
-        const value = sectors.jobs[s * GROUPS + g]! * income[g]!;
-        work += value;
-        if (jobs0[g]! > 0) {
-          missing += (value * shock[g]!) / jobs0[g]!;
-          extra += (value * filledPay[g]!) / jobs0[g]!;
-          // Below zero, more people came back than had left: companies grow because they sell more. Hiring because pay fell
-          // adds nothing, those people stand in for machines.
-          grown += (value * Math.max(0, -lostToSales[g]!)) / jobs0[g]!;
-        }
-      }
-      // A job stands for all that is made there, not only for its pay: machines and buildings make nothing without people.
-      const perPay = work > 0 ? 1 / work : 0;
-      const less = (1 - scenario.outputKept) * perPay * missing;
-      const more = perPay * extra;
-      const growth = perPay * grown;
-      output[s] = Math.min(sales[s]!, Math.max(0, 1 - less + more + growth));
-      demandGdp += sectors.valueAdded[s]! * (sales[s]! - 1);
-      shortage += sectors.valueAdded[s]! * (sales[s]! - output[s]!);
-      capacityLost += sectors.valueAdded[s]! * less;
-      capacityAdded += sectors.valueAdded[s]! * more;
-      capacityGrown += sectors.valueAdded[s]! * growth;
-      sectorSales[s]![month] = output[s]!;
-    }
-    book.add('capacity', month, {
-      lost: -capacityLost * gdp0,
-      created: capacityAdded * gdp0,
-      grown: capacityGrown * gdp0,
-    });
-    // What can't be made or is destroyed is missing for all buyers, in proportion to what they still want.
-    const forHomes = Math.max(0, start.consumption + wantedSpending);
-    const forInvestment = Math.max(
-      0,
-      start.investment + bySales + byBanks + byTax + byRateInvesting,
-    );
-    const buyers = Math.max(
-      1,
-      forHomes + forInvestment + start.state + start.exports * (1 - lostAbroad),
-    );
-    const missingGoods = shortage * gdp0;
-    // Unrest can't destroy more than is made.
-    const damage = Math.min(
-      book.change('unrestCost', month),
-      Math.max(0, gdp0 * (1 + demandGdp) - missingGoods),
-    );
-    book.add('consumption', month, {
-      jobless: byJobless,
-      pay: byPay,
-      owners: byOwners,
-      homes: byHomes,
-      policy: byPolicy,
-      shortage: (-missingGoods * forHomes) / buyers,
-      unrest: (-damage * forHomes) / buyers,
-    });
-    book.add('investment', month, {
-      sales: bySales,
-      credit: byBanks,
-      policy: byTax,
-      shortage: (-missingGoods * forInvestment) / buyers,
-      unrest: (-damage * forInvestment) / buyers,
-    });
-    // GDP is what is made. The same change by who buys it, so that each part is the number shown elsewhere.
-    const notDelivered = (missingGoods + damage) / buyers;
-    const byBuyer = {
-      consumption: book.change('consumption', month),
-      investment: book.change('investment', month),
-      abroad: -start.exports * lostAbroad,
-      missing: -notDelivered * (start.state + start.exports * (1 - lostAbroad)),
-    };
-    madeForState = sumOf(hiredByState) * statePay;
-    book.add('gdp', month, {
-      ...byBuyer,
-      imports: demandGdp * gdp0 - missingGoods - damage - sumOf(Object.values(byBuyer)),
-      policy: madeForState,
-    });
-    book.add('profits', month, {
-      sales: book.change('gdp', month) - madeForState,
-      pay: madeForState - book.change('labourIncome', month),
-      policy: scenario.policy === 'cheaperHiring' ? paidOut : 0,
-    });
   }
 
   function finish(): Run {

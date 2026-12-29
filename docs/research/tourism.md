@@ -46,7 +46,7 @@ What this says:
 - **2009 was a dent, 2020 a stop.** In 2009 visitors' spending fell by about a sixth or less. Hotel and restaurant jobs fell less than all jobs in Spain and Greece. In 2020 spending fell by three quarters.
 - **Jobs fell far less than spending in 2020.** Spain lost 16.5% of its hotel and restaurant jobs and Greece 9.3%. A likely reason is that job-retention schemes kept people counted as employed; I did not open a source on that. In Thailand accommodation lost 12% in 2020 and 30% by 2021, while food service grew by 2.7%; why is not shown by these numbers.
 - **Recovery was uneven.** The Maldives was back above 2019 in 2021. Thailand was still more than 90% down.
-- **Poverty was not found** for these episodes in a source I opened. It is left for question 5 or a dossier.
+- **Poverty was not found** for these episodes in a source I opened. It is not covered here.
 
 ## What is not done yet, and why
 

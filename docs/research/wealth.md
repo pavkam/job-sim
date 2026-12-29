@@ -15,7 +15,7 @@ Facts: `data/facts/wealth.csv` (178 rows), with first checks in `data/checks/wea
 | `bonds` | bonds |
 | `pensions` | life insurance and pensions |
 
-- Debts are not taken off: a mortgage does not lower the housing share. The contract describes the indicator as "after debts"; the gross share is what can be measured. I'm asking the architect to change the wording.
+- Debts are not taken off: a mortgage does not lower the housing share. The gross share is what can be measured, and the indicator is described as a share of what households own before debts.
 - Europe:
   - Sources: Eurostat `nasa_10_f_bs` (S14_S15, assets, non-consolidated) and `nama_10_nfa_bs` (N111N dwellings and N211N land), for the newest year with both: 2023 to 2025.
   - Medians across the 27: housing 55%, deposits 16%, business equity 13%, pensions 7%, listed shares and funds 5%, bonds 0.6%.

@@ -1,6 +1,6 @@
 # Markets: share prices, forced selling and safe bonds
 
-Facts: `data/facts/markets.csv` (89 rows), with first checks in `data/checks/markets.csv`. Sources and effects are in `data/sources/markets.csv` and `data/effects/markets.csv`. The script is `scripts/data/markets.mjs`. Nothing in the engine reads these yet, so no run changes.
+Facts: `data/facts/markets.csv` (221 rows: 89 share-market values, 48 bond yields and 84 prices per profit), with first checks in `data/checks/markets.csv`. Sources and effects are in `data/sources/markets.csv` and `data/effects/markets.csv`. The script is `scripts/data/markets.mjs`. Nothing in the engine reads these yet, so no run changes.
 
 ## What landed
 
@@ -48,12 +48,19 @@ Facts: `data/facts/markets.csv` (89 rows), with first checks in `data/checks/mar
   - The OECD takes its EU numbers from the same central banks, so this mostly shows that nothing was lost in the copying.
   - The other 23 have no second source.
 
+## Share price per profit
+
+`equity_price_per_profit` for 84 countries with at least 10 listed companies. It comes from Damodaran's Country Averages (NYU Stern, data as of January 2026), column "median(Trailing PE)": the median, across a country's listed companies, of share price over the last year's profit per share.
+- **Examples:** the Philippines 8.5, Hungary 9.2, Brazil 10.1, South Africa 10.2, Hong Kong 11.0, Mexico 11.6, Japan 13.9, the UK 18.1, Germany 19.9, Türkiye 20.7, the US 22.6, India 24.8, China 40.7.
+- **This is a median of companies, not of the market.** In the US, where a few very large companies weigh most, the price of the whole market over its profits is higher than the median company's. China's 40.7 reflects its many small, expensive listed companies.
+- **No second source.** Index providers publish price over profit only in fact sheets of their own indexes; I didn't open those. Jersey and Guernsey have no country of their own in our list, so they are left out.
+
 ## Not delivered, and why
 
-- **`public_debt_held_abroad` and `equity_price_per_profit`** come next.
+- **`public_debt_held_abroad`** is in `flows.md`.
 - **Bond yields for most poorer countries are missing.** The IMF interest rate dataflow lists government bond yields, but returned none for Türkiye, the US or Brazil.
 - **No size for safe-haven flows and forced selling.** The sources agree on direction but give no stable number.
 
 ## How to repeat
 
-Run `node scripts/data/markets.mjs`. It downloads the World Bank's indicator listing and the series for 2015–2025, the OECD long-term rates (yearly from 2020, quarterly from 2024) and Eurostat's convergence yields into `data/raw/markets/`. `RESUME=1` reuses the copies; the OECD refuses repeated downloads. The Türkiye figure is typed from the Treasury PDF named in its locator. The effects' pages are given in their locators.
+Run `node scripts/data/markets.mjs`. It downloads the World Bank's indicator listing and the series for 2015–2025, the OECD long-term rates (yearly from 2020, quarterly from 2024) Eurostat's convergence yields and Damodaran's Country Averages page into `data/raw/markets/`. `RESUME=1` reuses the copies; the OECD refuses repeated downloads. The Türkiye figure is typed from the Treasury PDF named in its locator. The effects' pages are given in their locators.

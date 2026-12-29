@@ -249,6 +249,21 @@ export const CAUSES = {
       from: 'unrestCost',
     },
     {
+      id: 'rate',
+      up: 'Borrowing is cheaper, so people buy more',
+      down: 'Borrowing costs more after inflation, so people buy less',
+      effects: [
+        'rate_on_gdp',
+        'phillips_slope',
+        'inflation_anchoring',
+        'rate_rule_inflation',
+        'rate_rule_unemployment',
+        'rate_smoothing',
+        'rate_floor',
+        'qe_points',
+      ],
+    },
+    {
       id: 'policy',
       up: 'Everyone gets the same payment',
       down: 'Everyone gets the same payment',
@@ -287,6 +302,21 @@ export const CAUSES = {
       down: 'Damage from unrest',
       moves: 'opposite',
       from: 'unrestCost',
+    },
+    {
+      id: 'rate',
+      up: 'Borrowing is cheaper, so companies invest more',
+      down: 'Borrowing costs more after inflation, so companies invest less',
+      effects: [
+        'rate_on_gdp',
+        'phillips_slope',
+        'inflation_anchoring',
+        'rate_rule_inflation',
+        'rate_rule_unemployment',
+        'rate_smoothing',
+        'rate_floor',
+        'qe_points',
+      ],
     },
     {
       id: 'policy',

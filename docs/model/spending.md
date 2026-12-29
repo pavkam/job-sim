@@ -117,4 +117,4 @@ In month 12 lower pay weighs more, in month 60 lower pay. Crowding lowers the pa
 - Spending at the start and the tenth of each group: [`prepare`](../../src/engine/model/start.ts).
 - Drops of people out of work: the end of [`leaveOrWait`](../../src/engine/model/run.ts), with `dropWith`.
 - Lower pay, owners, homes: [`beginDemand`](../../src/engine/model/demand.ts), with the owners' payout in [`beginSociety`](../../src/engine/model/society.ts).
-- Sales by kind of business: [`prepareSectors`](../../src/engine/model/start.ts) and [`makeAndSell`](../../src/engine/model/run.ts).
+- Sales by kind of business: [`prepareSectors`](../../src/engine/model/start.ts) and [`beginOutput`](../../src/engine/model/output.ts).

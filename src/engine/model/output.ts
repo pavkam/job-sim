@@ -1,0 +1,152 @@
+/** Output by kind of business: what is asked for, less what can't be made, and GDP and profits from it. */
+import type { Book } from './book';
+import type { Industry, Made, SectorWork } from './industries';
+import type { PeopleNow, Wanted } from './month';
+import { sumOf } from './numbers';
+import type { Start } from './start';
+
+const GROUPS = 8;
+
+export interface OutputSetup {
+  readonly start: Start;
+  readonly sectors: Start['sectors'];
+  readonly industries: readonly Industry[];
+  readonly gdp0: number;
+  /** Labour income of one worker by group, and jobs at the start. */
+  readonly income: readonly number[];
+  readonly jobs0: Float64Array;
+  /** The labour market's own arrays by group, read only: jobs lost to the shock, filled at lower pay, and lost to sales. */
+  readonly shock: Float64Array;
+  readonly filledPay: Float64Array;
+  readonly lostToSales: Float64Array;
+  /** Written here: sales of each sector against the start, and what each sector makes by month. */
+  readonly sales: Float64Array;
+  readonly sectorSales: readonly Float64Array[];
+  readonly outputKept: number;
+  readonly statePay: number;
+  readonly cheaperHiring: boolean;
+}
+
+export interface Output {
+  step(month: number, wanted: Wanted, now: PeopleNow, book: Book): void;
+  /** What the state made last month with the people it hired. */
+  madeForState(): number;
+}
+
+export function beginOutput(setup: OutputSetup): Output {
+  const { industries, outputKept } = setup;
+  const output = new Float64Array(setup.sectors.count).fill(1);
+  const at: SectorWork = { work: 0, missing: 0, extra: 0, grown: 0 };
+  const made: Made = { output: 1, less: 0, more: 0, growth: 0 };
+  const state = { madeForState: 0 };
+
+  function step(month: number, wanted: Wanted, now: PeopleNow, book: Book): void {
+    const { byJobless, byPay, byOwners, byHomes, byPolicy, byRate, wantedSpending } = wanted;
+    const { bySales, byBanks, byTax, lostAbroad, byRateInvesting } = wanted;
+    const consumptionMove = wantedSpending / setup.start.consumption;
+    const investmentMove =
+      setup.start.investment > 0
+        ? (byBanks + bySales + byTax + byRateInvesting) / setup.start.investment
+        : 0;
+    let demandGdp = 0;
+    let capacityLost = 0;
+    let capacityAdded = 0;
+    let capacityGrown = 0;
+    let shortage = 0;
+    for (let s = 0; s < setup.sectors.count; s++) {
+      const move =
+        consumptionMove * setup.sectors.byConsumption[s]! +
+        investmentMove * setup.sectors.byInvestment[s]! -
+        lostAbroad * setup.sectors.byExports[s]!;
+      setup.sales[s] = Math.max(0, 1 + move);
+      let work = 0;
+      let missing = 0;
+      let extra = 0;
+      let grown = 0;
+      for (let g = 0; g < GROUPS; g++) {
+        const value = setup.sectors.jobs[s * GROUPS + g]! * setup.income[g]!;
+        work += value;
+        if (setup.jobs0[g]! > 0) {
+          missing += (value * setup.shock[g]!) / setup.jobs0[g]!;
+          extra += (value * setup.filledPay[g]!) / setup.jobs0[g]!;
+          // Below zero, more people came back than had left: companies grow because they sell more. Hiring because pay fell
+          // adds nothing, those people stand in for machines.
+          grown += (value * Math.max(0, -setup.lostToSales[g]!)) / setup.jobs0[g]!;
+        }
+      }
+      at.work = work;
+      at.missing = missing;
+      at.extra = extra;
+      at.grown = grown;
+      industries[s]!.make(setup.sales[s]!, at, outputKept, made);
+      const { less, more, growth } = made;
+      output[s] = made.output;
+      demandGdp += setup.sectors.valueAdded[s]! * (setup.sales[s]! - 1);
+      shortage += setup.sectors.valueAdded[s]! * (setup.sales[s]! - output[s]!);
+      capacityLost += setup.sectors.valueAdded[s]! * less;
+      capacityAdded += setup.sectors.valueAdded[s]! * more;
+      capacityGrown += setup.sectors.valueAdded[s]! * growth;
+      setup.sectorSales[s]![month] = output[s]!;
+    }
+    book.add('capacity', month, {
+      lost: -capacityLost * setup.gdp0,
+      created: capacityAdded * setup.gdp0,
+      grown: capacityGrown * setup.gdp0,
+    });
+    // What can't be made or is destroyed is missing for all buyers, in proportion to what they still want.
+    const forHomes = Math.max(0, setup.start.consumption + wantedSpending);
+    const forInvestment = Math.max(
+      0,
+      setup.start.investment + bySales + byBanks + byTax + byRateInvesting,
+    );
+    const buyers = Math.max(
+      1,
+      forHomes + forInvestment + setup.start.state + setup.start.exports * (1 - lostAbroad),
+    );
+    const missingGoods = shortage * setup.gdp0;
+    // Unrest can't destroy more than is made.
+    const damage = Math.min(
+      book.change('unrestCost', month),
+      Math.max(0, setup.gdp0 * (1 + demandGdp) - missingGoods),
+    );
+    book.add('consumption', month, {
+      jobless: byJobless,
+      pay: byPay,
+      owners: byOwners,
+      homes: byHomes,
+      policy: byPolicy,
+      rate: byRate,
+      shortage: (-missingGoods * forHomes) / buyers,
+      unrest: (-damage * forHomes) / buyers,
+    });
+    book.add('investment', month, {
+      sales: bySales,
+      credit: byBanks,
+      policy: byTax,
+      rate: byRateInvesting,
+      shortage: (-missingGoods * forInvestment) / buyers,
+      unrest: (-damage * forInvestment) / buyers,
+    });
+    // GDP is what is made. The same change by who buys it, so that each part is the number shown elsewhere.
+    const notDelivered = (missingGoods + damage) / buyers;
+    const byBuyer = {
+      consumption: book.change('consumption', month),
+      investment: book.change('investment', month),
+      abroad: -setup.start.exports * lostAbroad,
+      missing: -notDelivered * (setup.start.state + setup.start.exports * (1 - lostAbroad)),
+    };
+    state.madeForState = sumOf(now.hiredByState) * setup.statePay;
+    book.add('gdp', month, {
+      ...byBuyer,
+      imports: demandGdp * setup.gdp0 - missingGoods - damage - sumOf(Object.values(byBuyer)),
+      policy: state.madeForState,
+    });
+    book.add('profits', month, {
+      sales: book.change('gdp', month) - state.madeForState,
+      pay: state.madeForState - book.change('labourIncome', month),
+      policy: setup.cheaperHiring ? now.paidOut : 0,
+    });
+  }
+
+  return { step, madeForState: () => state.madeForState };
+}

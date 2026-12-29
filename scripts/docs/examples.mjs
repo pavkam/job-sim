@@ -126,6 +126,19 @@ async function answersIn(iso3) {
   });
 }
 
+/** The walk through Ghana in docs/README.md. */
+let ghanaDone;
+async function prepareGhana() {
+  const place = await library.country('GHA');
+  const empty = emptyScenario('GHA', YEAR, YEAR + YEARS - 1);
+  const lostHere = Array(YEARS).fill(0);
+  lostHere[0] = SHARE;
+  const story = { ...empty, outputKept: KEPT, groups: { ...empty.groups, services: { ...empty.groups.services, lost: lostHere } } };
+  const rules = readEffects(records, place);
+  ghanaDone = { run: simulate(place, story, records, TAXONOMY), fact: id => place.facts[id]?.value, of: id => rules.of(id) };
+}
+const ghanaRun = () => ghanaDone;
+
 /** The real crises, as the engine compares them. Run once. */
 let compared;
 const crises = () =>
@@ -452,6 +465,28 @@ const examples = {
     ].join('\n');
   },
 
+  ghana() {
+    const gh = ghanaRun();
+    const m = 12;
+    const at = (id, k = m) => gh.run.people[nodeIndex(id)][k];
+    const v = id => gh.run.metrics[id].values[m];
+    const d = id => v(id) - gh.run.metrics[id].baseline;
+    const c = (id, key) => gh.run.metrics[id].causes.find(one => one.id === key)?.values[m] ?? 0;
+    const right = gh.fact('benefit_right_after_job_loss') ?? gh.fact('benefit_coverage');
+    const usd = x => (x < 0 ? MINUS : '+') + '$' + (Math.abs(x) / 1e6).toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' million';
+    const support = gh.fact('assistance_replacement');
+    return [
+      `Ghana, where ${pct(gh.fact('informal_share'), 0)} of work is informal. ${SHARE * 100}% of the jobs in shops, food and hotels end in ${YEAR}, spread over the year, ${KEPT * 100}% of output kept. After one year, from the engine:`,
+      '',
+      `1. **Jobs end.** ${whole(gh.run.metrics.jobsLostShock.values[m])} jobs are drawn as lost, and companies cut ${whole(gh.run.metrics.jobsLostKnockOn.values[m])} more because they sell less. [Losing and finding work](model/work.md#jobs-that-end)`,
+      `2. **Little to live on.** ${right === 0 ? 'Nobody who loses a job has' : `${pct(right, 0)} of those who lose a job have`} a right to unemployment benefits, and basic support replaces ${pct(support, 0)} of pay, ${support < gh.of('support_counts_from') ? 'too little to count as income' : 'which counts as income'}. People without work and without benefits: ${whole(at('noIncome', 0))} at the start, ${whole(at('noIncome'))} now. [Benefits, support or nothing](model/work.md#benefits-support-or-nothing)`,
+      `3. **Informal work.** Many fall back on informal work, at lower pay: ${whole(gh.run.informal[m])} people after a year. So unemployment rises only from ${pct(gh.run.metrics.unemploymentRate.values[0])} to ${pct(v('unemploymentRate'))}. [Leaving](model/work.md#leaving)`,
+      `4. **Pay falls.** All pay together changes by ${usd(d('labourIncome'))} a year: ${usd(c('labourIncome', 'jobs'))} because there are fewer jobs, ${usd(c('labourIncome', 'pay'))} because pay is lower, in informal work and where people crowd in. [Pay](model/pay.md)`,
+      `5. **Spending falls.** Household spending changes by ${usd(d('consumption'))} a year. [Spending and the loop to jobs](model/spending.md)`,
+      `6. **The state collects less.** Its income changes by ${usd(d('taxRevenue'))} a year: ${usd(c('taxRevenue', 'pay'))} in tax on pay, ${usd(c('taxRevenue', 'spending'))} in tax on spending and ${usd(c('taxRevenue', 'profits'))} in tax on profits, which rise when companies pay less. [The state](model/state.md#taxes)`,
+    ].join('\n');
+  },
+
   health() {
     const at = [12, END];
     const r = (label, id) => [label, ...at.map(m => whole(people(id, m)))];
@@ -474,10 +509,12 @@ if (args.includes('--json')) {
   console.log(JSON.stringify(Object.fromEntries(ids.map(id => [id, months.map(m => value(id, m))])), null, 1));
 } else {
   const check = args.includes('--check');
-  const pages = ['month', 'work', 'pay', 'spending', 'ranges', 'companies', 'state', 'homes', 'society', 'health', 'crises', 'effects', 'world', 'answers'];
+  await prepareGhana();
+  const pages = ['month', 'work', 'pay', 'spending', 'ranges', 'companies', 'state', 'homes', 'society', 'health', 'crises', 'effects', 'world', 'answers']
+    .map(page => `docs/model/${page}.md`)
+    .concat('docs/README.md');
   const old = [];
-  for (const page of pages) {
-    const path = `docs/model/${page}.md`;
+  for (const path of pages) {
     const text = await readFile(path, 'utf8');
     const marker = /(<!-- example:([\w-]+) -->\n)[\s\S]*?(\n<!-- \/example -->)/g;
     const parts = [];

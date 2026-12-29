@@ -11,6 +11,7 @@ import {
 } from '../contract';
 import effectsCsv from '../../data/effects/effects.csv?raw';
 import modelCsv from '../../data/effects/model.csv?raw';
+import moneyCsv from '../../data/effects/money.csv?raw';
 import { parseCsv } from './csv';
 import { withExampleFacts } from './exampleFacts';
 import { toEffect, type PackedCountry, type PackedEffect, type PackedFact } from './files';
@@ -29,7 +30,7 @@ const NAMES: Readonly<Record<string, string>> = {
 };
 
 /** As the build does it: a sourced effect replaces our own rule with the same ID. */
-const sourced = parseCsv(effectsCsv).map(toEffect);
+const sourced = [...parseCsv(effectsCsv), ...parseCsv(moneyCsv)].map(toEffect);
 export const EXAMPLE_EFFECTS: readonly PackedEffect[] = [
   ...sourced,
   ...parseCsv(modelCsv)

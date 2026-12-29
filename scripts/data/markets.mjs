@@ -124,6 +124,32 @@ for (const [iso3, r] of [...yieldRows].sort()) {
   }
 }
 
+// equity_price_per_profit: Damodaran (NYU Stern), Country Averages, data as of January 2026: the median trailing price-to-earnings
+// ratio of the listed companies of each country. A median of companies, not the ratio of the whole market; kept only for 10 companies or more.
+const dHtml = fetchText('damodaran_countrystats.html', 'https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/countrystats.html', 'text/html');
+const unTag = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+const dRows = [...dHtml.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map((m) => [...m[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((c) => unTag(c[1])));
+const dHead = dRows.find((r) => r[0] === 'Country');
+const cTrail = dHead.findIndex((h) => /median\(Trailing PE\)/.test(h));
+const cCount = dHead.indexOf('count');
+if (cTrail < 0 || cCount < 0) {throw new Error('Damodaran table changed: ' + dHead.join(' | '));}
+const wbNames = new Map(JSON.parse(fetchText('wb_countries.json', 'https://api.worldbank.org/v2/country?format=json&per_page=400', 'application/json'))[1].map((c) => [c.name.toLowerCase(), c.id]));
+const NAME = { 'korea': 'KOR', 'south korea': 'KOR', 'taiwan': 'TWN', 'russia': 'RUS', 'egypt': 'EGY', 'turkey': 'TUR', 'türkiye': 'TUR', 'vietnam': 'VNM', 'hong kong': 'HKG', 'macau': 'MAC', 'slovakia': 'SVK', 'czech republic': 'CZE', 'iran': 'IRN', 'venezuela': 'VEN', 'kyrgyzstan': 'KGZ', 'laos': 'LAO', 'syria': 'SYR', 'yemen': 'YEM', 'gambia': 'GMB', 'bahamas': 'BHS', 'ivory coast': 'CIV', "cote d'ivoire": 'CIV', 'congo': 'COG', 'democratic republic of congo': 'COD', 'united states': 'USA', 'united kingdom': 'GBR', 'st. lucia': 'LCA', 'macedonia': 'MKD', 'north macedonia': 'MKD', 'brunei': 'BRN', 'micronesia': 'FSM', 'trinidad & tobago': 'TTO', 'palestinian authority': 'PSE', 'guernsey': 'GGY', 'jersey': 'JEY' };
+const unmatched = [];
+for (const r of dRows) {
+  if (r === dHead || r.length <= cTrail) {continue;}
+  const name = r[0].toLowerCase();
+  const iso3 = NAME[name] ?? wbNames.get(name);
+  const n = Number(r[cCount].replace(/,/g, ''));
+  const pe = Number(r[cTrail]);
+  if (!iso3 || !countries.has(iso3)) {if (n >= 10 && r[0] !== 'Global') {unmatched.push(r[0]);} continue;}
+  if (!(n >= 10) || !(pe > 0)) {continue;}
+  facts.push({ iso3, indicator: 'equity_price_per_profit', category: '', value: pe, unit: 'ratio', year: 2026, source_id: 'damodaran_country_averages', locator: 'Damodaran, Country Averages (data as of January 2026), column median(Trailing PE), row ' + r[0], quality: 'measured', method_id: '', note: 'Median of the trailing price-to-earnings ratios of ' + n + ' listed companies; a median of companies, not the price of the whole market over its profits' });
+  checks.push({ iso3, indicator: 'equity_price_per_profit', category: '', check: 'range', second_source_id: '', second_value: '', difference_pct: '', result: pe >= 3 && pe <= 60 ? 'agrees' : 'differs_open', checked_by: 'job-shock-research', checked_on: today, note: 'Between 3 and 60 times profits' });
+  checks.push({ iso3, indicator: 'equity_price_per_profit', category: '', check: 'second_source', second_source_id: '', second_value: '', difference_pct: '', result: 'no_second_source', checked_by: 'job-shock-research', checked_on: today, note: 'No open second source for price over profit by country was found; index providers publish theirs only as fact sheets of their own indexes' });
+}
+if (unmatched.length) {console.log('Damodaran countries not matched: ' + unmatched.join(', '));}
+
 const FACT_COLS = ['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source_id', 'locator', 'quality', 'method_id', 'note'];
 const CHECK_COLS = ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'];
 writeFileSync('data/facts/markets.csv', toCsv(FACT_COLS, facts));
