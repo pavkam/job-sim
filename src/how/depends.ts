@@ -28,6 +28,11 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   informal_absorption_share: 'How many who lose formal jobs end up in informal work',
   fiscal_debt_response: 'How much the state saves when its debt rises',
   fiscal_balance_persistence: 'How slowly the state changes its budget',
+  energy_price_world_demand: 'How much cheaper oil gets when the world buys less',
+  metal_price_world_demand: 'How much cheaper ores and metals get when the world buys less',
+  food_price_world_demand: 'How much cheaper food gets when the world buys less',
+  resource_revenue_price_pass:
+    'How much the state loses from oil and mining when their price falls',
   fiscal_tax_share: 'How much of the saving comes from taxes',
   informal_pay_crowding: 'How much informal pay falls when more people need informal work',
   cost_price_pass_through: 'How much of a saving in costs reaches prices',

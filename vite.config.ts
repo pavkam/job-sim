@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { effectsRead } from './scripts/build-data/effectsRead.ts';
 import { offline, OFFLINE } from './scripts/build-data/offline.ts';
 import { site } from './scripts/build-data/site.ts';
 import { stampOf } from './scripts/build-data/stamp.ts';
@@ -45,6 +46,7 @@ export default defineConfig({
   define: {
     __STAMP__: JSON.stringify(stampOf(import.meta.dirname)),
     __COVERAGE__: coverage || 'undefined',
+    __EFFECTS_READ__: JSON.stringify(effectsRead(import.meta.dirname)),
   },
   server: { port: 5180, strictPort: true, watch: { ignored: UNWATCHED } },
   preview: { port: 5190 },

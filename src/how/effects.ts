@@ -113,6 +113,22 @@ const SAID: Readonly<Record<string, Said>> = {
     percent,
     "States change course slowly: # of last year's budget balance carries over to this year.",
   ],
+  energy_price_world_demand: [
+    points,
+    'When the world makes 1% less than it would have, oil, gas and coal get about # percent cheaper.',
+  ],
+  metal_price_world_demand: [
+    points,
+    'When the world makes 1% less than it would have, ores and metals get about # percent cheaper.',
+  ],
+  food_price_world_demand: [
+    points,
+    'When the world makes 1% less than it would have, food gets about # percent cheaper.',
+  ],
+  resource_revenue_price_pass: [
+    points,
+    'When oil, gas or ores get 1% cheaper, what the state earns from them falls by # percent.',
+  ],
   fiscal_tax_share: [
     percent,
     'When a state saves, # of the saving comes from higher taxes and the rest from lower spending.',

@@ -30,6 +30,24 @@
   font-size: 1.05em;
 }
 
+/*
+ * Written out, because Firefox leaves a small number in our letters at its full size and lets no small sign go below 8 points.
+ * It does the same with em, so the size of the formula is handed down as a length.
+ */
+@property --formula-size {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.formula math {
+  --formula-size: 1em;
+}
+
+.formula :is(msub, msup, msubsup, munder, mover, munderover, mmultiscripts) > :not(:first-child) {
+  font-size: calc(var(--formula-size) * 0.71);
+}
+
 /* Words and numbers in the app's own letters; only the signs keep the browser's maths font. */
 .math mtext,
 .math mn {

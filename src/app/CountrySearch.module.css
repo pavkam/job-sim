@@ -29,11 +29,6 @@
   font: inherit;
 }
 
-.field::placeholder {
-  color: var(--ink-soft);
-  opacity: 1;
-}
-
 .list {
   position: absolute;
   z-index: 1;

@@ -38,12 +38,16 @@ export function Sheet({ request, onPoint, onClosed }: Props) {
   useLayoutEffect(() => {
     const dialog = dialogRef.current!;
     if (!dialog.open) {
+      // Safari gives no button the focus on a click. Then the ring would show after every click.
+      const focusVisible = document.activeElement?.matches(':focus-visible') ?? false;
       // Both ways give the focus back to the (i) when the dialog closes. A modal one also keeps it inside.
       if (beside) {
         dialog.show();
       } else {
         dialog.showModal();
       }
+      // By itself the browser takes the first tab, also when the other one is open.
+      dialog.querySelector<HTMLElement>('[role=tab][aria-selected=true]')?.focus({ focusVisible });
     }
     return () => dialog.close();
   }, [beside]);

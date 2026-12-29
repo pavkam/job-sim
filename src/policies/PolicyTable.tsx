@@ -4,6 +4,7 @@ import { windowSize } from '../app/bigScreen';
 import { useScenario } from '../curves/useScenario';
 import type { StageClock } from '../stage/clock';
 import { useEntry } from '../stage/useClock';
+import { Menu } from './Menu';
 import { monthOf } from './months';
 import { answerOf } from './answers';
 import { billOf, debtRange } from './bill';
@@ -198,13 +199,13 @@ export function PolicyTable({ run, clock, left }: Props) {
         {narrow && (
           <label className={styles.pick}>
             Show
-            <select value={column} onChange={event => setColumn(Number(event.target.value))}>
+            <Menu value={column} onChange={event => setColumn(Number(event.target.value))}>
               {MEASURES.map((measure, k) => (
                 <option key={measure.id} value={k}>
                   {measure.name}
                 </option>
               ))}
-            </select>
+            </Menu>
           </label>
         )}
         {runs ? (

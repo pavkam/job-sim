@@ -3,6 +3,7 @@ import { useCountries } from '../app/simulator';
 import type { StageClock } from '../stage/clock';
 import { useEntry } from '../stage/useClock';
 import { useShockFrom, useWorldRun } from '../world/context';
+import { Menu } from './Menu';
 import styles from './policies.module.css';
 
 /**
@@ -33,7 +34,7 @@ export function OneCountry({
           <b>What could be done?</b> The answers are for one country at a time.
         </p>
       )}
-      <select
+      <Menu
         aria-label="Choose a country to see what could be done"
         value=""
         onChange={event => {
@@ -52,7 +53,7 @@ export function OneCountry({
               {name}
             </option>
           ))}
-      </select>
+      </Menu>
     </section>
   );
 }

@@ -1,0 +1,26 @@
+.menu {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.menu select {
+  padding: 0 calc(var(--space-2) + 1rem) 0 12px;
+  appearance: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.menu svg {
+  position: absolute;
+  right: 12px;
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: none;
+  pointer-events: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}

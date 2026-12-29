@@ -102,6 +102,7 @@ test('the whole path, screen by screen', async ({ page }) => {
     .getByRole('button', { name: /^Where this comes from: GDP/ })
     .first()
     .click();
+  await expect(page.getByRole('tab', { selected: true })).toBeFocused();
   await page.getByRole('tab', { name: 'Why it moved' }).click();
   await expect(page.getByText('than without the shock, in').first()).toBeVisible();
   await look('Why it moved');
