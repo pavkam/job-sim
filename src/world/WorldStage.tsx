@@ -77,7 +77,9 @@ export function WorldStage({ world, run, clock }: Props) {
     }
     return all;
   }, [world, fact, steps, entry, shock]);
-  const most = listAt(world, fact, listEntry, entry, 5, shock);
+  // In a low window the list gives up lines, so that the sentences below it aren't cut.
+  const shown = phone || !low ? 5 : shock ? 3 : 4;
+  const most = listAt(world, fact, listEntry, entry, shown, shock);
   const { month, year } = dateWords(run, entry);
   const nameOf = (iso3: string) => countries?.find(country => country.iso3 === iso3)?.name ?? iso3;
   const indexOf = (iso3: string) => world.countries.indexOf(iso3);
@@ -113,7 +115,7 @@ export function WorldStage({ world, run, clock }: Props) {
           }}
         />
       </div>
-      <div className={styles.side}>
+      <div className={styles.side} data-tight={low}>
         <div className={styles.when}>
           <h2 className={styles.date}>
             {month} <b>{year}</b>

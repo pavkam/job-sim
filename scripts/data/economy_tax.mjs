@@ -19,6 +19,9 @@ const h = (lines[0] ?? '').split(',');
 const ix = (n) => h.indexOf(n);
 // Places without a GDP of their own can't be simulated, so their taxes over GDP aren't kept either.
 const withGdp = new Set(readTable('data/facts/economy.csv').filter((f) => f.indicator === 'gdp').map((f) => f.iso3));
+// Countries whose taxes are read in the IMF's coverage (countries_state_taxes.csv, so that taxes never exceed the state's income from the WEO)
+// are left out of what this writes, but stay donors for the shares of the countries that remain.
+const imfCoverage = new Set(existsSync('data/facts/countries_state_taxes.csv') ? readTable('data/facts/countries_state_taxes.csv').map((f) => f.iso3) : []);
 const keep = new Set(JSON.parse(readFileSync('data/raw/economy/countries_kept.json', 'utf8')).filter((iso) => withGdp.has(iso)));
 const CODES = ['_T', 'T_1000', 'T_1100', 'T_1200', 'T_1300', 'T_2000', 'T_3000', 'T_4000', 'T_5000', 'T_5123', 'T_5124', 'T_6000'];
 const by = new Map(); // iso|year -> code -> value (share of GDP)
@@ -160,6 +163,7 @@ for (const [iso, y] of [...newest].sort()) {
   }
   chk(iso, 'tax_by_type', 'income', 'second_source', '', '', 'no_second_source', 'Only the OECD series was read');
 }
-writeFileSync('data/facts/economy_tax.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
-writeFileSync('data/checks/economy_tax.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.join('\n') + '\n');
+const kept = (line) => !imfCoverage.has(line.slice(0, 3));
+writeFileSync('data/facts/economy_tax.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.filter(kept).join('\n') + '\n');
+writeFileSync('data/checks/economy_tax.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.filter(kept).join('\n') + '\n');
 console.log('countries', newest.size);

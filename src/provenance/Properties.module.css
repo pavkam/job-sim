@@ -1,0 +1,53 @@
+.properties {
+  margin: 0;
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}
+
+/* The values begin on one line, below each other. */
+.property {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0 var(--space-1);
+  padding: var(--space-half) 0;
+}
+
+.property[data-long='true'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.property dt {
+  display: flex;
+  gap: var(--space-1);
+  color: var(--ink-soft);
+}
+
+.property dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.property[data-long='true'] dd {
+  padding-left: calc(1rem + var(--space-1));
+}
+
+.icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: calc((var(--lead-s) - 1rem) / 2);
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon[data-sign] {
+  color: var(--ink);
+  stroke-width: 2.25;
+}
+
+.icon[data-sign='none'] {
+  color: var(--ink-soft);
+}

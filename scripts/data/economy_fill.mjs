@@ -63,7 +63,7 @@ const countries = parseCsv(readFileSync('data/taxonomy/countries.csv', 'utf8')).
 const meta = new Map(countries.map((r) => [r[0], { region: r[2], income: r[3] }]));
 const have = new Map(); // indicator|category -> iso -> value: never a figure filled with m_fill_median (donors, lead's rule, task 385)
 const present = new Map(); // indicator|category -> iso -> value: every figure, filled ones too (what needs no fill, totals)
-for (const f of readdirSync('data/facts').filter((x) => /^economy.*\.csv$/.test(x) && x !== 'economy_filled.csv')) {
+for (const f of readdirSync('data/facts').filter((x) => (/^economy.*\.csv$/.test(x) && x !== 'economy_filled.csv') || x === 'countries_state_taxes.csv')) {
   for (const r of parseCsv(readFileSync('data/facts/' + f, 'utf8')).slice(1)) {
     if (r.length < 6 || !WANT.has(r[1] ?? '')) {
       continue;

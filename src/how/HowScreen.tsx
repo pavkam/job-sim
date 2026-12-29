@@ -4,7 +4,7 @@ import { WORLD, type EffectRecord } from '../contract';
 import { comparisonOf, effectRecordsOf, useLoaded, useSimulator } from '../app/simulator';
 import { ReligionNote } from '../app/ReligionNote';
 import { InfoButton } from '../provenance/InfoButton';
-import { SourceLink } from '../provenance/RecordEntry';
+import { SourceLink } from '../provenance/SourceLink';
 import { CONFIDENCE_WORDS } from '../provenance/words';
 import { Crises } from './Crises';
 import { behindCoverage, behindFitting, behindReal, verdictsOf, type Verdict } from './compared';

@@ -72,3 +72,8 @@
 .more p {
   padding: 0 0 var(--space-half) 1.25rem;
 }
+
+/* Each study with its own dates and terms. */
+.source {
+  padding-bottom: var(--space-1);
+}

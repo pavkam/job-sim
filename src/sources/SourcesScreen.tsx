@@ -3,7 +3,7 @@ import { useLocation } from 'react-router';
 import { INDICATORS } from '../contract';
 import { useLoaded } from '../app/simulator';
 import { isOwn } from '../provenance/plain';
-import { SourceLink } from '../provenance/RecordEntry';
+import { SourceLink } from '../provenance/SourceLink';
 import { day } from '../provenance/words';
 import type { SourceUse } from './file';
 import { loadSources } from './load';

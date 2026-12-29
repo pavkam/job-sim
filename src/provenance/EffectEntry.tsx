@@ -1,8 +1,10 @@
 import type { EffectRecord } from '../contract';
 import { effectNumber, isOurs, placesOf, sayEffect } from '../how/effects';
 import { plainText } from './plain';
-import { SourceLink } from './RecordEntry';
-import { CONFIDENCE_WORDS } from './words';
+import { sentence, sentenceCase } from './checks';
+import { Properties, Property } from './Properties';
+import { SourceLink } from './SourceLink';
+import { CONFIDENCE_WORDS, day } from './words';
 import styles from './EffectEntry.module.css';
 
 interface Props {
@@ -20,7 +22,7 @@ export function EffectEntry({ parts }: Props) {
   // The range fills the middle of the line, so that it reads as a part of what could be.
   const at = (value: number) => (most > least ? 20 + ((value - least) / (most - least)) * 60 : 50);
   const bands = joinBands(parts);
-  const said = plainText(note);
+  const said = sentence(note);
   return (
     <li className={styles.effect}>
       <p>{sayEffect(parts).sentence}</p>
@@ -52,8 +54,33 @@ export function EffectEntry({ parts }: Props) {
       {(said !== '' || !ours) && (
         <details className={styles.more}>
           <summary>{ours ? 'Why this number' : 'Exact place'}</summary>
-          {!ours && <p>{plainText(locator)}</p>}
-          {said && <p>{said}</p>}
+          {ours ? (
+            <p>{said}</p>
+          ) : (
+            <Properties>
+              {sources.map(source => (
+                <div key={source.id} className={styles.source}>
+                  <Property icon="source" name="Source">
+                    <SourceLink source={source} />
+                  </Property>
+                  <Property icon="read" name="Read on">
+                    {day(source.accessed)}
+                  </Property>
+                  <Property icon="licence" name="Licence">
+                    {sentenceCase(source.licence)}
+                  </Property>
+                </div>
+              ))}
+              <Property icon="place" name="Place in it" long={locator.length > 60}>
+                {plainText(locator)}
+              </Property>
+              {said && (
+                <Property icon="note" name="Note" long>
+                  {said}
+                </Property>
+              )}
+            </Properties>
+          )}
         </details>
       )}
     </li>

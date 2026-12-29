@@ -1,0 +1,78 @@
+.checks {
+  margin-top: var(--space-2);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}
+
+.checks h4 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding-bottom: var(--space-half);
+  font-size: var(--text-s);
+  font-weight: var(--weight-strong);
+}
+
+.checks h4 span {
+  color: var(--ink-soft);
+  font-weight: var(--weight-text);
+}
+
+.checks ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checks li {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr) auto;
+  gap: 0 var(--space-1);
+  padding: var(--space-1) 0;
+  border-top: 1px solid var(--line);
+}
+
+.found p {
+  color: var(--ink-soft);
+}
+
+.found .who {
+  color: var(--ink);
+}
+
+.value {
+  display: flex;
+  flex-direction: column;
+  max-width: 9rem;
+  padding-left: var(--space-1);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.value strong {
+  font-weight: var(--weight-strong);
+}
+
+.value span {
+  color: var(--ink-soft);
+}
+
+.more {
+  grid-column: 2 / -1;
+}
+
+.more summary {
+  width: fit-content;
+  padding: var(--space-half) 0;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.more summary:hover {
+  color: var(--ink);
+}
+
+.more p {
+  padding-bottom: var(--space-half);
+  color: var(--ink-soft);
+}

@@ -46,6 +46,8 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  /* In a large window a number stays close to its name. */
+  max-width: 84rem;
   min-height: 0;
   padding: var(--space-1) var(--space-3) 0;
 }

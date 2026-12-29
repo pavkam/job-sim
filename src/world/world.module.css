@@ -31,6 +31,11 @@
   pointer-events: none;
 }
 
+.side[data-tight='true'] {
+  max-height: calc(100% - 100px);
+  gap: var(--space-2);
+}
+
 /* In a low window the menu of countries stands to the right of Map | People, where the column has no room for it. */
 .besideSwitch {
   position: absolute;

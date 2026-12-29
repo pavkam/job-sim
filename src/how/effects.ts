@@ -103,6 +103,14 @@ const SAID: Readonly<Record<string, Said>> = {
     value => points(value * 50),
     'When half of all banks tighten their terms for a year, household borrowing grows # less a year.',
   ],
+  rate_cut_bank_strain: [
+    value => points(Math.abs(value)),
+    'While banks are under strain, the central bank keeps its rate # below what prices and jobs alone call for.',
+  ],
+  loan_spread_bad_loans: [
+    points,
+    'For each point of bank loans gone bad, home loans cost # more above the central bank rate.',
+  ],
   household_net_repayment_slump: [
     percent,
     'In a deep slump, households pay back # of what they owe each year, besides what is written off.',

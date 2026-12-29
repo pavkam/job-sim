@@ -63,6 +63,16 @@ export const TERMS: readonly Terms[] = [
     credit: 'Eurostat, with the code of the table',
   },
   {
+    id: 'anthropic',
+    name: 'Anthropic',
+    publisher: /^Anthropic/,
+    licence: BY,
+    url: 'https://huggingface.co/datasets/Anthropic/EconomicIndex/blob/main/robot_exposure/README.md',
+    asks: `${ANY_USE} The ratings build on the O*NET 29.3 Database of the U.S. Department of Labor (CC BY 4.0), which has to be named too, with a note that it was changed and that the department has not approved the changes.`,
+    credit:
+      'Legate-Yang and Massenkoff, What work can robots do? (Anthropic, 2026), with information from O*NET 29.3 by USDOL/ETA. O*NET is a trademark of USDOL/ETA',
+  },
+  {
     id: 'imf',
     name: 'International Monetary Fund (IMF)',
     publisher: /^International Monetary Fund/,

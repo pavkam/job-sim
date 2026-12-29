@@ -13,6 +13,15 @@
   grid-template-columns: var(--words) minmax(0, 1fr);
 }
 
+/* A large window also gives room to the hundred people, not only to the chart. */
+:where(:root[data-wide='true']) .question {
+  --words: 42rem;
+}
+
+:root[data-wide='true'] .who canvas {
+  max-width: 39rem;
+}
+
 .words {
   padding: var(--space-3);
   overflow-y: auto;

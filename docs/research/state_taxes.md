@@ -1,0 +1,51 @@
+# Taxes in the same part of the state as its income
+
+2026-12-29. Facts in `data/facts/countries_state_taxes.csv` (`tax_revenue`, `tax_by_type`), made by `scripts/data/state_taxes.mjs`.
+
+## The fault
+- **Where the figures come from.** The state's income, spending and balance come from the IMF World Economic Outlook. Taxes came from the OECD's Revenue Statistics.
+- **Different parts of the state.** For about half of the countries the IMF counts only the central government. The OECD counted the whole state, with its social security funds.
+- **Result.** In 9 countries the taxes came out larger than the state's whole income. The state's other income then started below zero.
+
+## What was done
+For the 192 countries in the IMF's World Revenue Longitudinal Database (WoRLD), per country:
+
+1. **Which part of the state the IMF counts.** WoRLD is built from the same IMF fiscal reports as the World Economic Outlook and names the part for each country: the whole state (102 countries) or the central government (90).
+2. **Taxes and social contributions for that same part.** These come from the OECD for the same sector (S13 or S1311), or else from WoRLD itself (55 countries).
+   - Where WoRLD gives no social contributions, they are worked out from its revenue: revenue is taxes, social contributions, grants and other revenue.
+   - In 7 countries none of that is published: Brunei, Cyprus, Micronesia, San Marino, Turkmenistan, the United Arab Emirates and Zimbabwe. Their social contributions are estimated as their taxes times the median ratio of social contributions to taxes in countries of the same coverage. The United Arab Emirates comes out at 22% of GDP in taxes, since the IMF counts 18% of GDP there as taxes; which taxes these are, this source does not say.
+3. **The share of the state's income that is taxes.** The taxes are divided by the IMF's revenue for the same part and year.
+   - That share is applied to the state's income used in the app (spending plus balance).
+   - Taxes therefore stay within the state's income by construction, and in the same year.
+   - The kinds of tax keep their shares.
+
+## Old against new for the nine
+All three columns are percent of GDP.
+
+| Country | The IMF counts | State's income | Taxes before | Taxes now |
+| --- | --- | --- | --- | --- |
+| CRI | central government | 14.4 | 24.2 | 14.4 |
+| GIN | central government | 12.5 | 18.3 | 11.0 |
+| BOL | whole state | 16.8 | 23.6 | 16.2 |
+| TUN | central government | 29.0 | 34.3 | 26.6 |
+| MAR | central government | 27.5 | 31.5 | 20.9 |
+| BRB | central government | 26.9 | 30.7 | 24.5 |
+| GTM | central government | 12.6 | 14.3 | 12.1 |
+| TGO | whole state | 16.6 | 17.4 | 15.2 |
+| JAM | central government | 29.8 | 30.7 | 27.4 |
+
+**All 192 countries.**
+- 100 are within 10% of their earlier value; the median change is 9%.
+- 54 of the 192 had no published taxes before and used a fill. Some now have their own figure, a lot lower than the fill: in the Gulf states and Iraq the state lives on oil, and taxes are 2-6% of GDP. Other fills were too low: Serbia, Belarus and Bosnia had the median 24.5%, and now have 38-41%.
+
+## Checks
+- Each tax total is compared with the other publisher for the same part of the state and year.
+  - 67 agree within 10%.
+  - 38 differ by more and are marked open, not explained case by case.
+  - 87 have no second figure: the IMF publishes no social contributions, or only the IMF has taxes.
+- The seven kinds add up to the total, and the total is between 0 and the state's income.
+
+## What it can't say
+- **Different parts in different countries.** Where the IMF counts only the central government, regional and local taxes and the social security funds are left out of both income and taxes. Countries are then compared on different parts of the state.
+- **Years.** The share of taxes is from 2024 or earlier; it is applied to the income of the latest year.
+- **Places without IMF revenue figures.** Territories and small places keep their earlier filled figures.

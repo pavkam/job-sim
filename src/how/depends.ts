@@ -24,6 +24,8 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
     'How much people without savings or credit borrow after losing a job',
   household_writeoff_rate_slump: 'How much household debt lenders write off in a deep slump',
   household_net_repayment_slump: 'How much households pay back in a deep slump',
+  rate_cut_bank_strain: 'How much more the central bank cuts when banks are in trouble',
+  loan_spread_bad_loans: 'How much dearer home loans get when bad loans pile up',
   household_lending_tightening: 'How much banks tighten home loans when bad loans rise',
   household_credit_supply: 'How much less households borrow when banks tighten',
   ...Object.fromEntries(

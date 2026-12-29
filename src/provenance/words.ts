@@ -3,7 +3,6 @@ import {
   dateOf,
   yearCount,
   isGroup,
-  type CheckRecord,
   type Confidence,
   type Explanation,
   type MetricId,
@@ -27,146 +26,6 @@ export const CONFIDENCE_WORDS: Readonly<Record<Confidence, string>> = {
   medium: 'Fairly sure',
   low: 'Not sure',
 };
-
-export interface CheckWords {
-  readonly good: boolean;
-  readonly text: string;
-}
-
-function difference(percent: number | undefined, note: string): string {
-  if (percent === undefined) {
-    return '';
-  }
-  const size = Math.abs(percent);
-  // Shares are often compared in points, and the note of such a check says so.
-  const unit = /difference in percentage points/i.test(note) ? ' percentage points' : '%';
-  return size < 0.05
-    ? 'exactly'
-    : `within ${size.toLocaleString('en-US', { maximumFractionDigits: 1 })}${unit}`;
-}
-
-/** Further apart than this, two sources don't agree in plain words, even if the check allows for it. */
-const CLOSE_PCT = 10;
-
-/** Why a second source says something else, in one line about that source. The note of each check has the details. */
-const REASONS: Readonly<Record<string, string>> = {
-  'income_share_by_band wid':
-    'it counts income before tax and adds what surveys miss of the richest',
-  'employment_by_occupation team_labour_groups':
-    'it is only what the shares of the United States would give',
-  'employment_by_occupation bls_oews_2025':
-    'it counts only the jobs of employees, without the self-employed',
-  'average_pay ilostat_earnings':
-    'it is a survey that can leave out informal work or count part-time and net pay. Which of these it is here, we haven’t found out',
-  'average_pay team_labour_groups':
-    'it is what a worker costs the company, which is more than the pay',
-  'religion cia_factbook': 'it is older or leaves a part of the people unassigned',
-  'suicide_rate who_gho_suicide': 'it is a later edition of the same estimates',
-  'suicide_rate eurostat_causes_of_death': 'it counts only the deaths registered as suicide',
-  'participation_rate worldbank_wdi_via_data360': 'it is an earlier edition of the same estimates',
-  'employment worldbank_wdi_via_data360': 'it is an earlier edition of the same estimates',
-  'employment ilostat_lfs_isco2': 'it is a survey that covers other ages or areas',
-  'employment_by_isic_section worldbank_wdi_via_data360':
-    'it is an earlier edition of the same estimates',
-  'unemployment_rate worldbank_wdi_via_data360': 'it is an earlier edition of the same estimates',
-  'workforce worldbank_wdi_via_data360': 'it is an earlier edition of the same estimates',
-  'homicide_rate who_gho_homicide':
-    'it estimates killings from death records, while ours are counted by the police and the courts',
-  'life_expectancy who_gho_life_expectancy': 'it estimates deaths in another way',
-  'prison_population world_prison_brief':
-    'it is often of another year, and countries count people in custody differently',
-  'tax_revenue imf_weo': 'it counts all income of the state, not only taxes',
-  'pay_by_group bls_oews_2025': 'it puts the occupations together in another way',
-};
-
-type Words = Readonly<Partial<Record<CheckRecord['check'], string>>>;
-const AGAIN: Words = {
-  source_reread: 'Read again at the source',
-  recalculated: 'Worked out again',
-};
-const ODD: Words = {
-  total: 'Doesn’t add up with the other parts',
-  range: 'Looks unusual',
-};
-
-/** With the name of the indicator it also says why the two differ, where that is known. */
-export function checkWords(
-  { check, result, differencePct, secondSource, note, own }: CheckRecord,
-  indicator = '',
-): CheckWords {
-  const size =
-    differencePct === undefined
-      ? ''
-      : ` by ${difference(differencePct, note).replace('within ', '')}`;
-  const again = AGAIN[check];
-  const done = again && `${again}${own ? '' : ' by someone else'}`;
-  if (done && (result === 'agrees' || result.startsWith('differs'))) {
-    const why = result === 'differs_open' ? 'reason not found' : 'for a known reason';
-    return result === 'agrees'
-      ? { good: true, text: `${done}: the same` }
-      : { good: false, text: `${done}: differs${size}, ${why}` };
-  }
-  const odd = ODD[check];
-  if (odd && result.startsWith('differs')) {
-    const why = result === 'differs_open' ? 'reason not found' : 'for a known reason';
-    return { good: false, text: `${odd}, ${why}` };
-  }
-  const reason = REASONS[`${indicator} ${secondSource?.id}`];
-  switch (result) {
-    case 'agrees':
-      if (check === 'second_source' && Math.abs(differencePct ?? 0) > CLOSE_PCT) {
-        return {
-          good: false,
-          text: `Differs from a second source${size}${reason ? `: ${reason}` : ', within what this check allows'}`,
-        };
-      }
-      return {
-        good: true,
-        text:
-          check === 'total'
-            ? 'Adds up with the other parts'
-            : check === 'range'
-              ? 'Lies in a plausible range'
-              : `Second source agrees ${difference(differencePct, note)}`.trim(),
-      };
-    case 'differs_explained':
-      return {
-        good: false,
-        text: `Differs from a second source${size}${reason ? `: ${reason}` : ', for a known reason'}`,
-      };
-    case 'differs_open':
-      return { good: false, text: `Differs from a second source${size}, reason not found` };
-    case 'no_second_source':
-      return { good: false, text: 'No second source found' };
-    case 'unchecked':
-      return { good: false, text: 'Not checked a second time yet' };
-  }
-}
-
-/**
- * The one check to show at first sight: the comparison with a second source says most. Somebody who found none doesn't hide the
- * comparison of somebody who did.
- */
-export function mainCheck(checks: readonly CheckRecord[], indicator = ''): CheckWords {
-  const found = checks.filter(({ result }) => result !== 'no_second_source');
-  const second = found.filter(({ check }) => check === 'second_source');
-  const again = found.filter(({ check }) => check in AGAIN);
-  const isOpen = ({ result }: CheckRecord) => result === 'differs_open';
-  // A difference that nobody could explain is never hidden behind a check that agrees.
-  if (second.some(isOpen) && second.some(({ result }) => result === 'agrees')) {
-    return { good: false, text: 'One source agrees, another differs, reason not found' };
-  }
-  const main =
-    [...second, ...again, ...found].find(isOpen) ??
-    second[0] ??
-    again.find(({ own }) => !own) ??
-    checks.find(({ check }) => check === 'second_source') ??
-    again[0] ??
-    checks[0];
-  return main
-    ? checkWords(main, indicator)
-    : { good: false, text: 'Not checked a second time yet' };
-}
 
 const MONTH = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
@@ -364,25 +223,6 @@ export function sayChange(value: number, unit: Unit, id: MetricId | undefined): 
 /** How far one of these moved: "24 points more". */
 export const pointsMoved = (change: number, id: MetricId) =>
   `${of100(Math.abs(change), id)} points ${change > 0 ? 'more' : 'fewer'}`;
-
-/**
- * What a second source says, in our unit. Some checks noted it as the publisher prints it, such as 54.07 for a share of 0.54.
- * It is moved by a power of ten only where that, and not the number as it stands, gives the difference that the check found.
- */
-export function inOurUnit(
-  value: number,
-  second: number,
-  differencePct: number | undefined,
-): number {
-  if (value === 0 || second === 0 || differencePct === undefined) {
-    return second;
-  }
-  const found = Math.abs(differencePct);
-  const isClose = (other: number) =>
-    Math.abs(Math.abs(other / value - 1) * 100 - found) <= 1 + found * 0.2;
-  const scaled = second / 10 ** Math.round(Math.log10(Math.abs(second / value)));
-  return !isClose(second) && isClose(scaled) ? scaled : second;
-}
 
 const DAY = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 

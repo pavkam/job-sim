@@ -576,11 +576,12 @@
 /* The number, the bar and the words of a row stand in columns of their own. */
 .count {
   display: inline-block;
-  min-width: 2.75rem;
+  /* Wide enough for "697,000", or its bar would begin further right than the others. */
+  min-width: 3.125rem;
 }
 
 .group {
-  --bar: 4.25rem;
+  --bar: 3.875rem;
   --bar-high: 8px;
 }
 
@@ -590,11 +591,11 @@
 
 @media (max-width: 1359px) {
   .group:not([data-open='true']) {
-    --bar: 3.75rem;
+    --bar: 3.25rem;
   }
 
   .count {
-    min-width: 2.5rem;
+    min-width: 3rem;
   }
 }
 

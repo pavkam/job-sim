@@ -358,28 +358,23 @@ describe('money', () => {
 
 describe('bounds', () => {
   // Theory: taxes are part of what the state takes in, so at the start they are no more than its income, and what it takes
-  // in besides is not below zero (C16). Open fault F4: in BOL, BRB, CRI, GIN, GTM, JAM, MAR, TGO and TUN the
-  // taxes by kind are 3% to 68% more than the state's income, so "other income" starts below zero.
-  it.fails(
-    'C16 taxes are no more than the income of the state, in every country (open fault F4)',
-    async () => {
-      const over: string[] = [];
-      for (const iso3 of await places()) {
-        const { metrics } = await runOf(emptyScenario(iso3, 2027, 2027));
-        const income =
-          metrics.taxOnPay.baseline +
-          metrics.taxOnSpending.baseline +
-          metrics.taxOnProfits.baseline +
-          metrics.otherStateIncome.baseline;
-        // Published figures are rounded apart: a hundred-thousandth is rounding.
-        if (metrics.taxRevenue.baseline > income * (1 + 1e-5)) {
-          over.push(iso3);
-        }
+  // in besides is not below zero (C16).
+  it('C16 taxes are no more than the income of the state, in every country', async () => {
+    const over: string[] = [];
+    for (const iso3 of await places()) {
+      const { metrics } = await runOf(emptyScenario(iso3, 2027, 2027));
+      const income =
+        metrics.taxOnPay.baseline +
+        metrics.taxOnSpending.baseline +
+        metrics.taxOnProfits.baseline +
+        metrics.otherStateIncome.baseline;
+      // Published figures are rounded apart: a hundred-thousandth is rounding.
+      if (metrics.taxRevenue.baseline > income * (1 + 1e-5)) {
+        over.push(iso3);
       }
-      expect(over).toEqual([]);
-    },
-    30_000,
-  );
+    }
+    expect(over).toEqual([]);
+  }, 30_000);
 
   // Jobs lost as a result are net: where customers spend more they bring jobs back, and the count falls below zero (F3).
   const counts = METRICS.filter(

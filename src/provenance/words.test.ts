@@ -1,11 +1,8 @@
 import { expect, test } from 'vitest';
-import { emptyScenario, type CheckRecord } from '../contract';
+import { emptyScenario } from '../contract';
 import {
   amountWords,
   changeWords,
-  checkWords,
-  inOurUnit,
-  mainCheck,
   shortSteps,
   sayChange,
   sayStart,
@@ -15,40 +12,6 @@ import {
   whenOf,
   worthSaying,
 } from './words';
-
-const check = (over: Partial<CheckRecord>): CheckRecord => ({
-  check: 'second_source',
-  result: 'agrees',
-  checkedBy: '',
-  checkedOn: '2026-12-28',
-  note: '',
-  ...over,
-});
-
-test('a check says what was found, and a difference is never hidden', () => {
-  expect(checkWords(check({ differencePct: 0.4 })).text).toBe('Second source agrees within 0.4%');
-  const inPoints = check({ differencePct: 0.4, note: 'Difference in percentage points.' });
-  expect(checkWords(inPoints).text).toBe('Second source agrees within 0.4 percentage points');
-  expect(checkWords(check({ differencePct: 0 })).text).toBe('Second source agrees exactly');
-  // Labour cost for each worker against pay, for example: allowed, and still not the same.
-  expect(checkWords(check({ differencePct: 25.6 }))).toEqual({
-    good: false,
-    text: 'Differs from a second source by 25.6%, within what this check allows',
-  });
-  expect(checkWords(check({ result: 'differs_open', differencePct: -7 }))).toEqual({
-    good: false,
-    text: 'Differs from a second source by 7%, reason not found',
-  });
-  expect(mainCheck([]).good).toBe(false);
-  expect(mainCheck([check({ check: 'range' }), check({ result: 'no_second_source' })]).text).toBe(
-    'No second source found',
-  );
-  const none = check({ result: 'no_second_source' });
-  expect(mainCheck([none, check({ differencePct: 0 })]).text).toBe('Second source agrees exactly');
-  expect(mainCheck([none, check({ result: 'differs_open', differencePct: 7 })]).text).toBe(
-    'Differs from a second source by 7%, reason not found',
-  );
-});
 
 test('changes are said in words, shares in points', () => {
   expect(changeWords(89.6, 100, false)).toBe('10% lower than without the shock');
@@ -116,23 +79,6 @@ test('a study goes by its authors and year, anything else by its publisher', () 
   expect(short('Labour market transitions - quarterly data (lfsi_long_q)')).toBe('Eurostat');
 });
 
-test('a second value is said in our unit', () => {
-  expect(inOurUnit(0.5407, 54.07, 0)).toBeCloseTo(0.5407);
-  expect(inOurUnit(0.337, 33.7, 0)).toBeCloseTo(0.337);
-  expect(inOurUnit(5.12e12, 5.13e12, 0.2)).toBe(5.13e12);
-  // Ten times as much and called a difference stays what it is.
-  expect(inOurUnit(0.02, 0.2, 900)).toBe(0.2);
-});
-
-test('a large difference says why in one plain line, where that is known', () => {
-  const secondSource = { id: 'ilostat_earnings' } as NonNullable<CheckRecord['secondSource']>;
-  const far = check({ result: 'differs_explained', differencePct: 93.8, secondSource });
-  expect(checkWords(far, 'average_pay').text).toMatch(
-    /^Differs from a second source by 93.8%: it is a survey that can leave out informal work/,
-  );
-  expect(checkWords(far).text).toBe('Differs from a second source by 93.8%, for a known reason');
-});
-
 test('resentment is said as on the screen, and its parts finely enough to add up', () => {
   expect(sayValue(0.849, 'index', 'resentment')).toBe('85%');
   const parts = [0.639, 0.124, 0.061, 0.025];
@@ -142,26 +88,4 @@ test('resentment is said as on the screen, and its parts finely enough to add up
   ];
   expect([start, ...changes]).toEqual(['63.9%', '+12.4', '+6.1', '+2.5']);
   expect(Math.round(63.9 + 12.4 + 6.1 + 2.5)).toBe(85);
-});
-
-test('it says who read or worked out a number again, and hides no difference', () => {
-  const again = check({ check: 'recalculated', result: 'agrees' });
-  expect(mainCheck([check({ check: 'range' }), again]).text).toBe(
-    'Worked out again by someone else: the same',
-  );
-  expect(checkWords(check({ check: 'source_reread', own: true })).text).toBe(
-    'Read again at the source: the same',
-  );
-  const open = { result: 'differs_open', differencePct: 7 } as const;
-  expect(mainCheck([check({}), check({ ...open, check: 'recalculated' })])).toEqual({
-    good: false,
-    text: 'Worked out again by someone else: differs by 7%, reason not found',
-  });
-  expect(mainCheck([check({}), check(open)])).toEqual({
-    good: false,
-    text: 'One source agrees, another differs, reason not found',
-  });
-  expect(mainCheck([check({ check: 'range', result: 'differs_open' })]).text).toBe(
-    'Looks unusual, reason not found',
-  );
 });

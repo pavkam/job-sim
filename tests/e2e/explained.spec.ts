@@ -111,7 +111,9 @@ async function check(page: Page, where: string, least: number, part?: Locator): 
     const [head = ''] = numbers.split('Records used');
     // In the sheet of a group each occupation is one button, which begins with its name and how many work in it.
     const isRow = !name && part !== undefined && !beside.startsWith('Everyone else');
-    const [first] = name || isRow ? (beside.match(NUMBER) ?? []) : [];
+    // A caption that gives the scale of a picture ("100 working people.", "in coins of 1%") is no figure the sheet has to repeat.
+    const isScale = /^(?:All income, in coins of 1%|100 [^.]*\.)/.test(beside);
+    const [first] = (name || isRow) && !isScale ? (beside.match(NUMBER) ?? []) : [];
     if (first) {
       compared += 1;
       if (!holds(head, first)) {
@@ -150,7 +152,12 @@ async function check(page: Page, where: string, least: number, part?: Locator): 
 }
 
 /** Numbers that explain themselves: what one figure stands for, and the month on the screen. */
-const NEEDS_NONE = [/^1 (?:figure|mark) = /, /^[A-Z][a-z]+ \d{4}$/];
+const NEEDS_NONE = [
+  /^1 (?:figure|mark) = /,
+  /^[A-Z][a-z]+ \d{4}$/,
+  // Only names of figures; the "0" and "100" belong to the name of one indicator, no number is shown.
+  /^Taken from today, because there is no record of that time: /,
+];
 
 /** Numbers and charts with no sign in the box they stand in. A box as large as half the screen is no box any more. */
 async function expectNoneWithout(
@@ -309,7 +316,8 @@ for (const [size, viewport] of [
       test(`the question "${id}": the (i) explains the answer`, async ({ page }) => {
         await guess(page, id);
         await expectNoneWithout(page, id);
-        await check(page, id, 1);
+        // The only numbers beside a sign here give the scale of a picture ("100 working people"), which a sheet need not repeat.
+        await check(page, id, 0);
       });
     }
   });

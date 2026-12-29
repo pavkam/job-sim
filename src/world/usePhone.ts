@@ -32,8 +32,8 @@ export const useTablet = () =>
     () => false,
   );
 
-/** The list, the sentence and the menu below it need 840. */
-const LOW = 860;
+/** The notice, the list, the sentence and the menu below it need 864. */
+const LOW = 884;
 
 /** Whether the column beside the map has no room for more than the date and the list. */
 export const useLowWindow = () =>

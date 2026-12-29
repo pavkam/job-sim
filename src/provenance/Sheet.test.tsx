@@ -110,7 +110,7 @@ test('one click shows the record with its source, quality and check, and Close p
               differencePct: 0.4,
               checkedBy: 'review',
               checkedOn: '2026-12-28',
-              note: '',
+              note: 'Difference in percentage points.',
             },
           ],
           note: '',
@@ -124,10 +124,12 @@ test('one click shows the record with its source, quality and check, and Close p
   );
   fireEvent.click(screen.getByRole('button', { name: 'Where this comes from: Out of work' }));
   const sheet = within(await screen.findByRole('dialog', { name: 'About Out of work' }));
-  const link = await sheet.findByRole('link', { name: 'ILOSTAT' });
-  expect(link.getAttribute('target')).toBe('_blank');
+  const [link] = await sheet.findAllByRole('link', { name: 'ILOSTAT' });
+  expect(link?.getAttribute('target')).toBe('_blank');
   expect(sheet.getByText(/Modelled by the publisher/)).toBeDefined();
-  expect(sheet.getAllByText(/Second source agrees within 0.4%/).length).toBeGreaterThan(0);
+  expect(
+    sheet.getAllByText(/Second source agrees within 0.4 percentage points/).length,
+  ).toBeGreaterThan(0);
   expect(sheet.queryByRole('tab')).toBeNull();
 
   fireEvent.click(sheet.getByRole('button', { name: 'Close' }));

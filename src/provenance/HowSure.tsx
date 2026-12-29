@@ -6,7 +6,7 @@ import { DEPENDS_ON } from '../how/depends';
 import { groupEffects } from '../how/effects';
 import type { Simulated } from './chain';
 import type { Sure } from './sure';
-import { SourceLink } from './RecordEntry';
+import { SourceLink } from './SourceLink';
 import { effectWords } from './words';
 import styles from './HowSure.module.css';
 import { sayWhole } from '../design/values';

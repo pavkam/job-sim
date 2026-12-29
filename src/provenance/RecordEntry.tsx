@@ -1,41 +1,12 @@
-import type { FactRecord, SourceRecord } from '../contract';
-import { formatValue } from '../app/format';
+import type { FactRecord } from '../contract';
+import { CheckList } from './CheckList';
+import { checkLines, mainCheck, sayFact, sentence, sentenceCase } from './checks';
+import { isOwn, isSplit, originName, plainFormula, plainText } from './plain';
+import { CheckSign, Properties, Property } from './Properties';
 import { QualityMark } from './QualityMark';
-import { isOwn, isSplit, originName, plainFormula, plainText, sourceName } from './plain';
-import {
-  checkWords,
-  day,
-  inOurUnit,
-  mainCheck,
-  QUALITY_WORDS,
-  sayValue,
-  shortTitle,
-  webAddress,
-} from './words';
+import { SourceLink } from './SourceLink';
+import { day, QUALITY_WORDS, shortSteps } from './words';
 import styles from './RecordEntry.module.css';
-
-interface SourceLinkProps {
-  readonly source: SourceRecord;
-  /** Names a study by its authors and year. The full title shows under the pointer. */
-  readonly short?: boolean;
-}
-
-export function SourceLink({ source, short = false }: SourceLinkProps) {
-  const address = webAddress(source.url);
-  const name = short ? shortTitle(source) : sourceName(source);
-  return address ? (
-    <a
-      href={address}
-      target="_blank"
-      rel="noreferrer"
-      title={name === source.title ? undefined : source.title}
-    >
-      {name}
-    </a>
-  ) : (
-    <>{name}</>
-  );
-}
 
 interface Props {
   readonly record: FactRecord;
@@ -43,21 +14,26 @@ interface Props {
   readonly name?: string | undefined;
 }
 
+/** Some of our own titles say themselves that they are ours. */
+const ownTitle = (title: string) =>
+  /^our own\b/i.test(title) ? plainText(title) : `Worked out by us: ${plainText(title)}`;
+
+/** A note of a few words stands beside its name, a longer one below it. */
+const LONG = 60;
+
 /** One record: what it says, how good it is, where it stands and whether a second look agreed. */
 export function RecordEntry({ record, name }: Props) {
-  const { key, label, value, unit, quality, source, method, year, locator, checks, note } = record;
-  const check = mainCheck(checks, record.indicator);
-  const say = (amount: number) =>
-    unit === 'index'
-      ? formatValue(amount, unit)
-      : sayValue(amount, unit, key === 'gini' ? 'gini' : undefined);
+  const { label, value, quality, source, method, year, locator, note } = record;
+  const lines = checkLines(record);
+  const check = mainCheck(lines);
+  const said = sentence(note);
   return (
     <li className={styles.entry}>
       <p className={styles.top}>
         <span>{name ?? label}</span>
         <strong>
           {(quality === 'estimated' || isSplit(record)) && '≈ '}
-          {say(value)}
+          {sayFact(record, value)}
         </strong>
       </p>
       <p className={styles.line}>
@@ -74,72 +50,61 @@ export function RecordEntry({ record, name }: Props) {
         </span>
       </p>
       <p className={styles.line}>
-        <svg className={styles.sign} viewBox="0 0 12 12" aria-hidden="true">
-          <path d={check.good ? 'm1.75 6.5 3 3 5.5-7' : 'M6 2v4.75M6 9.75v.1'} />
-        </svg>
-        <span>{check.text}</span>
+        <CheckSign sign={check.sign} />
+        <span>{check.brief}</span>
       </p>
       <details className={styles.more}>
         <summary>Exact place and checks</summary>
-        <dl>
-          {source && (
-            <>
-              <dt>Source in full</dt>
-              <dd>
-                {isOwn(source) ? 'Worked out by us' : source.publisher}: {plainText(source.title)}
-              </dd>
-            </>
-          )}
-          {locator && (
-            <>
-              <dt>Place in the source</dt>
-              <dd>{locator}</dd>
-            </>
-          )}
-          {source && (
-            <>
-              <dt>Read on</dt>
-              <dd>{day(source.accessed)}</dd>
-              <dt>Licence</dt>
-              <dd>{source.licence}</dd>
-            </>
-          )}
-          {method && (
-            <>
-              <dt>{quality === 'estimated' ? 'How we estimated it' : 'How we worked it out'}</dt>
-              <dd>
-                <strong>{method.title}.</strong> {plainText(method.explanation)}
-                {method.formula && (
-                  <span className={styles.formula}>{plainFormula(method.formula)}</span>
-                )}
-              </dd>
-            </>
-          )}
-          {[...new Map(checks.map(entry => [JSON.stringify(entry), entry]))].map(([key, entry]) => (
-            <div key={key}>
-              <dt>Check, {day(entry.checkedOn)}</dt>
-              <dd>
-                {checkWords(entry).text}
-                {entry.secondSource && (
-                  <>
-                    {': '}
-                    <SourceLink source={entry.secondSource} />
-                    {entry.secondValue !== undefined &&
-                      ` says ${say(inOurUnit(value, entry.secondValue, entry.differencePct))}`}
-                  </>
-                )}
-                {'. '}
-                {plainText(entry.note)}
-              </dd>
-            </div>
-          ))}
-          {note && (
-            <>
-              <dt>Note</dt>
-              <dd>{plainText(note)}</dd>
-            </>
-          )}
-        </dl>
+        <div className={styles.inside}>
+          <Properties>
+            {source && (
+              <Property icon="source" name="Source">
+                {isOwn(source) ? ownTitle(source.title) : <SourceLink source={source} />}
+              </Property>
+            )}
+            {locator && (
+              <Property icon="place" name="Place in it">
+                {locator}
+              </Property>
+            )}
+            <Property icon="year" name="Year">
+              {year}
+            </Property>
+            {source && (
+              <>
+                <Property icon="read" name={isOwn(source) ? 'Worked out on' : 'Read on'}>
+                  {day(source.accessed)}
+                </Property>
+                <Property icon="licence" name="Licence">
+                  {sentenceCase(source.licence)}
+                </Property>
+              </>
+            )}
+            {method && (
+              <Property
+                icon="method"
+                name={quality === 'estimated' ? 'How we estimated it' : 'How we worked it out'}
+                long
+              >
+                <strong>{method.title}.</strong>{' '}
+                {shortSteps(plainText(method.explanation)).join(' ')}
+                <details>
+                  <summary>The method in full</summary>
+                  {plainText(method.explanation)}
+                  {method.formula && (
+                    <span className={styles.formula}>{plainFormula(method.formula)}</span>
+                  )}
+                </details>
+              </Property>
+            )}
+            {said && (
+              <Property icon="note" name="Note" long={said.length > LONG}>
+                {said}
+              </Property>
+            )}
+          </Properties>
+          {lines.length > 0 && <CheckList lines={lines} />}
+        </div>
       </details>
     </li>
   );
