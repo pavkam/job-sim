@@ -185,10 +185,27 @@ a.shock:hover {
   white-space: nowrap;
 }
 
+/* Only the mark, so that it takes no room from the links. In the menu it has its words. */
+.source {
+  justify-content: center;
+  min-width: 1.5rem;
+}
+
+.source svg {
+  width: 1.375rem;
+  fill: currentcolor;
+  transition: transform var(--fast) var(--ease);
+}
+
+.source:hover svg {
+  transform: scale(1.12);
+}
+
 .menu,
 .home,
 .narrow,
-.brief {
+.brief,
+.source span {
   display: none;
 }
 
@@ -250,6 +267,15 @@ a.shock:hover {
 
 .bar[data-menu='true'] .home {
   display: inline-flex;
+}
+
+.bar[data-menu='true'] .source {
+  gap: var(--space-1);
+  justify-content: flex-start;
+}
+
+.bar[data-menu='true'] .source span {
+  display: inline;
 }
 
 /* There the map of a country runs over the whole width. */

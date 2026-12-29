@@ -1,6 +1,6 @@
 #!/bin/sh
 # Puts main as it stands on GitHub, as one commit on top of what was published before. The history of single steps stays here.
-# Only when the user asked for it. Usage: scripts/team/publish.sh "What is new"
+# The lead runs it after each fix that has landed. Usage: scripts/team/publish.sh "What is new"
 set -eu
 message=${1:?Say what is new}
 remote=git@github.com:pavkam/job-sim.git

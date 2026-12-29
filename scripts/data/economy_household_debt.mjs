@@ -69,10 +69,25 @@ const med = median(donors) ?? 0.7;
 const facts = [];
 const checks = [];
 const chk = (iso, ind, check, res, note, sv = '', diff = '') => checks.push([iso, ind, '', check, '', sv, diff, res, 'job-shock-research-2', today, note].map(q).join(','));
+// The United States publishes its own split: the New York Fed's report on household debt from credit records.
+const nyfed = readFileSync('data/raw/countries/us_nyfed_hhdc_2025q4.txt', 'utf8').replace(/\s+/g, ' ');
+const nyNum = (re) => {
+  const m = re.exec(nyfed);
+  if (!m) {
+    throw new Error('New York Fed report: ' + re + ' not found');
+  }
+  return Number(m[1]);
+};
+const usTotal = nyNum(/Balances now stand at \$([\d.]+) trillion/);
+const usMortgage = nyNum(/totaled \$([\d.]+) trillion at the end of December/);
+const usHeloc = nyNum(/There is now \$(\d+) billion in outstanding HELOC balances/) / 1000;
+share.set('USA', { y: '2025-Q4', v: (usMortgage + usHeloc) / usTotal, nyfed: true });
 for (const [iso, d] of [...debt].sort()) {
   const s = share.get(iso);
   const m = s ? s.v : med;
-  const why = s
+  const why = s?.nyfed
+    ? 'Mortgages ($' + usMortgage + ' trillion) and home equity lines ($' + usHeloc + ' trillion) are ' + (m * 100).toFixed(1) + '% of household debt ($' + usTotal + ' trillion) at end-2025 (New York Fed, Household Debt and Credit Report Q4 2025, p. 2)'
+    : s
     ? 'Banks lent ' + (m * 100).toFixed(0) + '% of their household loans for house purchase in ' + s.y + ' (ECB BSI, A22 over A21+A22+A23)'
     : 'Mortgage share of ' + (m * 100).toFixed(0) + '% is the median of ' + donors.length + ' euro-area countries: this country publishes no split';
   const loc = 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP)';

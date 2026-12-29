@@ -1,4 +1,4 @@
-/** What each publisher asks of those who use its numbers. Read on 29 December 2026, see task 302. */
+/** What each publisher asks of those who use its numbers. Read on 29 December 2026. */
 import type { SourceUse } from './file';
 
 export interface Terms {
@@ -68,9 +68,26 @@ export const TERMS: readonly Terms[] = [
     publisher: /^International Monetary Fund/,
     licence: 'IMF terms for data',
     url: 'https://www.imf.org/en/About/copyright-and-terms',
-    asks: 'The numbers may be copied, changed and passed on when the IMF is named. Before any commercial use they want to be asked.',
+    asks: 'The numbers may be copied, changed and passed on when the IMF is named and changes are said. Whoever passes them on points others to these terms. Before any commercial use they want to be asked.',
     credit: 'International Monetary Fund, with the name of the database',
-    open: REFUSED,
+  },
+  {
+    id: 'bis',
+    name: 'Bank for International Settlements (BIS)',
+    publisher: /^Bank for International Settlements/,
+    licence: 'Terms of permitted use of BIS statistics',
+    url: 'https://data.bis.org/help/legal',
+    asks: 'Anyone may use the statistics when the BIS is named and nothing looks as if it stood behind the work. In something that is sold, they may not make it cost more.',
+    credit: 'Bank for International Settlements, with the name of the data set',
+  },
+  {
+    id: 'ecb',
+    name: 'European Central Bank (ECB)',
+    publisher: /^European Central Bank/,
+    licence: 'ECB disclaimer and copyright',
+    url: 'https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html',
+    asks: 'Free use of what its site says, when it is shown accurately and the ECB is named. A change to it has to be said.',
+    credit: 'European Central Bank, with the title of the page',
   },
   {
     id: 'ggdc',
@@ -137,6 +154,15 @@ export const TERMS: readonly Terms[] = [
     asks: ANY_USE,
     credit:
       'Directorate-General of Budget, Accounting and Statistics, and Ministry of Finance, Taiwan',
+  },
+  {
+    id: 'fed',
+    name: 'Federal Reserve Board',
+    publisher: /^Board of Governors of the Federal Reserve System$/,
+    licence: 'Public domain',
+    url: 'https://www.federalreserve.gov/disclaimer.htm',
+    asks: 'What stands on their site belongs to everyone and may be copied; they ask to be named as the source.',
+    credit: 'Board of Governors of the Federal Reserve System, Survey of Consumer Finances',
   },
   {
     id: 'us',

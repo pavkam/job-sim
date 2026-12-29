@@ -1,0 +1,145 @@
+/**
+ * The month: what each stage hands to the next, and the order in which they run. The order matters to the last bit, so stages
+ * don't sort themselves. See docs/ARCHITECTURE.md.
+ */
+
+/** What a month at work and out of work comes to, for the parts of the model that follow. */
+export interface Work {
+  /** Share of the starting workforce that lost its place at work, wherever it is now. */
+  readonly without: number;
+  readonly labourIncome: number;
+  readonly jobsPart: number;
+  readonly payGap: number;
+  readonly stillAtWork: number;
+  readonly atUsualPay: number;
+  readonly payLost: number;
+}
+
+/** Changes in what is asked for, US dollars a year: spending of households by reason, then investment. */
+export interface Wanted {
+  /** Spending of what the chosen answer pays to everyone, and investment that its tax on profits prevents. */
+  readonly byPolicy: number;
+  readonly byTax: number;
+  readonly byJobless: number;
+  readonly byPay: number;
+  readonly byOwners: number;
+  readonly byHomes: number;
+  readonly wantedSpending: number;
+  readonly bySales: number;
+  readonly byBanks: number;
+  /** Share of the exports that other countries no longer buy. */
+  readonly lostAbroad: number;
+  /** What the central bank's rate changes in what households and companies spend. The first is part of wantedSpending. */
+  readonly byRate: number;
+  readonly byRateInvesting: number;
+}
+
+/**
+ * Prices, the central bank's rate and what they do to demand this month. Under the money 'none' prices stand still and the rate
+ * stays at its start, so nothing here moves.
+ */
+export interface MoneyNow {
+  /** Rise of prices over a year. */
+  readonly inflation: number;
+  /** Prices against the start, which is 1. */
+  readonly priceLevel: number;
+  /** The central bank's rate, a share a year. */
+  readonly policyRate: number;
+  /** That rate after inflation. */
+  readonly realRate: number;
+  /** How far the rate pushes demand, in its own units. */
+  readonly ratePush: number;
+  /** What the rate adds to what households and companies spend, dollars a year. */
+  readonly spendingPush: number;
+  readonly investmentPush: number;
+}
+
+/**
+ * What the labour market and the state's answers hold this month, for the blocks that follow. Read only: the arrays are those of
+ * the labour market itself, by group, so nothing is copied.
+ */
+export interface PeopleNow {
+  readonly atWork: Float64Array;
+  readonly onBenefits: Float64Array;
+  /** On benefits that an answer pays for longer. */
+  readonly onLonger: Float64Array;
+  readonly onSupport: Float64Array;
+  readonly stillLooking: Float64Array;
+  readonly hiredByState: Float64Array;
+  readonly onHours: Float64Array;
+  readonly away: {
+    readonly leftWorkforce: Float64Array;
+    readonly ill: Float64Array;
+    readonly crime: Float64Array;
+  };
+  /** Out of work before the shock. */
+  readonly before: {
+    readonly benefits: number;
+    readonly support: number;
+    readonly noIncome: number;
+  };
+  /** Share of pay after tax that benefits replace now. */
+  readonly benefitRate: number;
+  /** What the chosen answer pays out this month, and takes in as a levy, dollars a year. */
+  readonly paidOut: number;
+  readonly levy: number;
+  /** Basic support paid to those who an answer keeps on benefits for longer. */
+  readonly supportInLonger: number;
+  /** What households of people out of work spend less than at the start, by group, dollars a year. */
+  readonly spendingLost: Float64Array;
+  /** Push on investment from the answer that taxes profits, in log points. */
+  readonly taxPush: number;
+  /** What owners have got so far of a change in profits after tax. Written by society. */
+  readonly payoutMoved: number;
+  /** What the state made last month with the people it hired. Written by output. */
+  readonly madeForState: number;
+}
+
+/** The stages of one month, as the run of a country implements them. */
+export interface Stages {
+  /** What the state does about it, if anything. */
+  answer(month: number): void;
+  /** Jobs that end or open: drawn, after last month's sales, and because pay fell. */
+  loseJobs(month: number): void;
+  /** Who applies where. Returns the chance that someone else's place comes free. */
+  fillOpenings(): number;
+  findWork(turnover: number): void;
+  /** Benefits run out, people give up, fall ill, turn to crime or die early. */
+  leaveOrWait(month: number): void;
+  /** Closes the month of the ledger of people. */
+  closePeople(month: number): void;
+  movePay(): void;
+  countWork(month: number): Work;
+  /** Prices and the central bank's rate. */
+  moveMoney(month: number, work: Work): MoneyNow;
+  /** What homes are worth and how many mortgages go unpaid. */
+  moveHomes(month: number, work: Work): void;
+  /** Offices, loans and banks. Returns the share of bad loans. */
+  moveDebts(month: number, work: Work): number;
+  /** Inequality, resentment and unrest. */
+  moveSociety(month: number, work: Work): void;
+  askFor(month: number, work: Work, badLoans: number, money: MoneyNow): Wanted;
+  makeAndSell(month: number, wanted: Wanted): void;
+  keepTheBooks(month: number, work: Work, wanted: Wanted): void;
+  /** How hard people look, which some answers change. */
+  effort(): number;
+}
+
+/** One month, in today's order. */
+export function runMonth(month: number, stages: Stages): void {
+  stages.answer(month);
+  stages.loseJobs(month);
+  const turnover = stages.fillOpenings();
+  stages.findWork(turnover * stages.effort());
+  stages.leaveOrWait(month);
+  stages.closePeople(month);
+  stages.movePay();
+  const work = stages.countWork(month);
+  const money = stages.moveMoney(month, work);
+  stages.moveHomes(month, work);
+  const badLoans = stages.moveDebts(month, work);
+  stages.moveSociety(month, work);
+  const wanted = stages.askFor(month, work, badLoans, money);
+  stages.makeAndSell(month, wanted);
+  stages.keepTheBooks(month, work, wanted);
+}

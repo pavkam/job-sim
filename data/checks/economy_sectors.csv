@@ -12095,6 +12095,90 @@ SLV,sector_value_added,health,total,,0.8776,-12.24,differs_explained,job-shock-r
 SLV,sector_value_added,social_care,total,,0.8776,-12.24,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
 SLV,sector_value_added,arts_sport,total,,0.8776,-12.24,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
 SLV,sector_value_added,personal_household,total,,0.8776,-12.24,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,agri,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,agri,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,mining,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,mining,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,utilities,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,utilities,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,mfg_food,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,mfg_food,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,mfg_light,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,mfg_light,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,mfg_process,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,mfg_process,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,mfg_metal,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,mfg_metal,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,mfg_elec_veh,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,mfg_elec_veh,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,construction,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,construction,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,wholesale,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,wholesale,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,retail,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,retail,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,transport,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,transport,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,logistics,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,logistics,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,hotels,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,hotels,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,food_service,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,food_service,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,info_comms,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,info_comms,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,banking,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,banking,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,insurance,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,insurance,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,real_estate,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,real_estate,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,legal_account,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,legal_account,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,prof_other,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,prof_other,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,admin_support,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,admin_support,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,public_admin,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,public_admin,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,education,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,education,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,health,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,health,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,social_care,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,social_care,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,arts_sport,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,arts_sport,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,personal_household,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
+SOM,sector_value_added,personal_household,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
+SOM,sector_value_added,agri,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,mining,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,utilities,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,mfg_food,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,mfg_light,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,mfg_process,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,mfg_metal,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,mfg_elec_veh,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,construction,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,wholesale,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,retail,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,transport,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,logistics,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,hotels,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,food_service,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,info_comms,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,banking,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,insurance,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,real_estate,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,legal_account,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,prof_other,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,admin_support,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,public_admin,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,education,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,health,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,social_care,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,arts_sport,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+SOM,sector_value_added,personal_household,total,,0.8786,-12.14,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.88 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
 SRB,sector_value_added,agri,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
 SRB,sector_value_added,agri,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
 SRB,sector_value_added,mining,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
@@ -14167,34 +14251,34 @@ VEN,sector_value_added,arts_sport,range,,,,agrees,job-shock-research-2,2026-12-2
 VEN,sector_value_added,arts_sport,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
 VEN,sector_value_added,personal_household,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
 VEN,sector_value_added,personal_household,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
-VEN,sector_value_added,agri,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,mining,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,utilities,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,mfg_food,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,mfg_light,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,mfg_process,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,mfg_metal,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,mfg_elec_veh,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,construction,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,wholesale,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,retail,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,transport,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,logistics,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,hotels,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,food_service,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,info_comms,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,banking,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,insurance,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,real_estate,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,legal_account,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,prof_other,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,admin_support,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,public_admin,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,education,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,health,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,social_care,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,arts_sport,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
-VEN,sector_value_added,personal_household,total,,0,-100.00,differs_open,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.00 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,agri,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,mining,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,utilities,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,mfg_food,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,mfg_light,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,mfg_process,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,mfg_metal,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,mfg_elec_veh,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,construction,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,wholesale,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,retail,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,transport,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,logistics,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,hotels,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,food_service,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,info_comms,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,banking,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,insurance,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,real_estate,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,legal_account,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,prof_other,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,admin_support,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,public_admin,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,education,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,health,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,social_care,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,arts_sport,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
+VEN,sector_value_added,personal_household,total,,0.9529,-4.71,differs_explained,job-shock-research-2,2026-12-29,"The 28 sectors add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no sector"
 VNM,sector_value_added,agri,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP
 VNM,sector_value_added,agri,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only one publisher series was used
 VNM,sector_value_added,mining,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 60% of GDP

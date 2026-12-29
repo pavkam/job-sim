@@ -1,5 +1,6 @@
 /**
- * The model, month by month. docs/MODEL.md describes it in plain words, in the same order.
+ * The model, month by month. docs/model/month.md describes it in plain words, in the same order; the blocks are in
+ * month.ts (the order), society.ts, state.ts and demand.ts.
  * People are worked out in fractions and handed to the Ledger, which moves whole people. Money is a yearly rate.
  */
 import {
@@ -24,7 +25,17 @@ import { beyondReal } from './beyond';
 import { Book } from './book';
 import { readEffects, type Effects } from './effects';
 import { Distribution } from './distribution';
+import { definitionOf } from './define';
 import { Ledger } from './ledger';
+import { clamp, sumOf } from './numbers';
+import { readRules } from './rules';
+import { runMonth, type PeopleNow, type Stages, type Wanted, type Work } from './month';
+import { beginDemand } from './demand';
+import { beginFinance } from './finance';
+import { beginHousing } from './housing';
+import { beginMoney } from './money';
+import { beginSociety, societyStart } from './society';
+import { beginState } from './state';
 import { splitOccupations } from './occupations';
 import { prepare, type Start } from './start';
 
@@ -34,18 +45,7 @@ const BINS = 61;
 const OFFICE_GROUPS = (['office', 'knowledge', 'executive'] as const).map(nodeIndex);
 /** The studies saw benefits rise by far less than this factor. Beyond it we don't let the search slow further. */
 const MOST_HIGHER = 2;
-/** Months that a drawn time of unrest lasts. */
-const UNREST_MONTHS = 2;
 
-const clamp = (value: number, low: number, high: number): number =>
-  Math.min(high, Math.max(low, value));
-const sumOf = (values: Iterable<number>): number => {
-  let sum = 0;
-  for (const value of values) {
-    sum += value;
-  }
-  return sum;
-};
 const zeros = (): Float64Array => new Float64Array(GROUPS);
 
 /** Demand from abroad that is lost each month, as a share of starting exports. Used by the world run. */
@@ -80,34 +80,6 @@ export function simulate(
     simulation.step(month);
   }
   return simulation.finish();
-}
-
-/** What a month at work and out of work comes to, for the parts of the model that follow. */
-interface Work {
-  /** Share of the starting workforce that lost its place at work, wherever it is now. */
-  readonly without: number;
-  readonly labourIncome: number;
-  readonly jobsPart: number;
-  readonly payGap: number;
-  readonly stillAtWork: number;
-  readonly atUsualPay: number;
-  readonly payLost: number;
-}
-
-/** Changes in what is asked for, US dollars a year: spending of households by reason, then investment. */
-interface Wanted {
-  /** Spending of what the chosen answer pays to everyone, and investment that its tax on profits prevents. */
-  readonly byPolicy: number;
-  readonly byTax: number;
-  readonly byJobless: number;
-  readonly byPay: number;
-  readonly byOwners: number;
-  readonly byHomes: number;
-  readonly wantedSpending: number;
-  readonly bySales: number;
-  readonly byBanks: number;
-  /** Share of the exports that other countries no longer buy. */
-  readonly lostAbroad: number;
 }
 
 interface Prepared {
@@ -147,6 +119,8 @@ export function beginRun(
     );
   }
   const { effects, start } = preparedFor(country, records, taxonomy);
+  // How this economy is put together. So far every country runs the standard rules, and a definition that asks for more fails here.
+  const definition = definitionOf(country.iso3);
   const fact = (indicator: IndicatorId): number => {
     const found = factOf(country, indicator);
     if (found === undefined) {
@@ -159,92 +133,14 @@ export function beginRun(
   const jobs0 = Float64Array.from(start.jobs);
   const working0 = sumOf(jobs0);
 
-  // Effects, read once
-  const e = {
-    jobsPerSales: effects.of('jobs_per_sales'),
-    jobsMonths: effects.of('jobs_adjust_months'),
-    payMonths: effects.of('pay_adjust_months'),
-    homeMonths: effects.of('house_price_adjust_months'),
-    floor: effects.of('unemployment_floor'),
-    wageCurve: effects.of('wage_curve'),
-    hiring: effects.of('labour_demand_elasticity'),
-    payLoss: effects.of('lasting_pay_loss'),
-    longRatio: effects.of('reemployment_long_ratio'),
-    earlyRetirement: effects.of('early_retirement'),
-    exit: effects.of('exit_workforce'),
-    informalFrom: clamp(effects.of('informal_work_from'), 0, 0.99),
-    informalMove: effects.of('informal_work_entry'),
-    informalLoss: effects.of('informal_pay_loss'),
-    informalLooking: effects.of('informal_still_looking'),
-    comeBack: effects.of('return_to_workforce'),
-    illness: effects.of('illness_normal_entry') * (effects.of('illness_after_job_loss') - 1),
-    recovery: effects.of('recovery_from_illness'),
-    deaths: effects.of('mortality_after_job_loss') - 1,
-    deathsLater: effects.of('mortality_after_job_loss_long') - 1,
-    crime: effects.of('crime_involvement') * (effects.of('crime_entry') - 1),
-    crimeMonths: effects.of('prison_stay_months'),
-    crimeLasts: Math.max(1, Math.round(effects.of('crime_entry_duration'))),
-    crimeOnPay: effects.of('crime_benefit_offset'),
-    supportFrom: effects.of('support_counts_from'),
-    dropNoIncome: effects.of('consumption_drop_no_income'),
-    dropPerPay: effects.of('consumption_drop_per_replacement'),
-    payout: effects.of('profit_payout'),
-    payoutMonths: Math.max(1, effects.of('profit_payout_months')),
-    wealth: effects.maybe('housing_wealth_effect') ?? 0,
-    investment: effects.of('investment_response'),
-    credit: effects.of('credit_tightening'),
-    creditFrom: effects.of('credit_threshold') / 100,
-    incomeTax: effects.of('tax_elasticity'),
-    arrears: effects.of('mortgage_arrears_without_work'),
-    equity: effects.of('mortgage_default_unemployment'),
-    policyBudget: effects.of('policy_budget'),
-    profitShare: effects.of('policy_profit_share'),
-    benefitFloor: effects.of('policy_benefit_floor'),
-    publicPay: effects.of('policy_public_pay'),
-    publicMonths: Math.max(1, effects.of('policy_public_months')),
-    pushesOut: effects.of('public_jobs_crowding_out'),
-    placeCost: effects.of('almp_cost_per_place'),
-    hireCredit: effects.of('policy_hiring_credit'),
-    hireJobs: effects.of('hiring_credit_jobs'),
-    hireSlump: Math.max(1, effects.of('hiring_credit_slump')),
-    hireLasting: effects.of('hiring_credit_lasting'),
-    displaced: effects.of('almp_displacement'),
-    displacedAt: effects.of('almp_displacement_rate'),
-    displacedOver:
-      effects.range('almp_displacement_rate').high - effects.range('almp_displacement_rate').low,
-    /** Extra chance of having work in the first, the second and the third year after training. */
-    trained: [
-      effects.of('almp_employment_short'),
-      effects.of('almp_employment_medium'),
-      effects.of('almp_employment_long'),
-    ] as const,
-    hoursCost: effects.of('stw_cost_per_place'),
-    hoursSave: clamp(effects.of('stw_jobs_saved'), 0.01, 1),
-    hoursMonths: Math.max(
-      1,
-      Math.round(effects.of('policy_short_time_months') + effects.of('stw_after_end')),
-    ),
-    searchPerMonth: effects.of('benefit_duration_search'),
-    searchPerPay: effects.of('benefit_level_search'),
-    taxCollected: effects.of('profit_tax_collected'),
-    taxOnInvesting: effects.of('profit_tax_investment'),
-    walkAway: effects.of('price_fall_alone'),
-    loans: effects.of('loan_default_unemployment'),
-    homes: effects.of('house_price_unemployment') * 100,
-    offices: effects.of('office_vacancy_jobs'),
-    officeLoans: effects.of('office_loan_default_vacancy'),
-    bankLoss: effects.of('bank_loss_given_default'),
-    theft: effects.of('crime_property_unemployment') * 100,
-    violence: effects.of('crime_violent_unemployment') * 100,
-    violenceWeight: effects.of('violence_in_policing'),
-    illCost: effects.of('illness_cost'),
-    angerWork: effects.of('resentment_without_work'),
-    angerGap: effects.of('resentment_inequality'),
-    angerPay: effects.of('resentment_pay'),
-    unrestDamage: Math.abs(effects.of('unrest_output')),
-  };
+  const e = readRules(effects);
   const finding = clamp(fact('job_finding_rate'), 0.005, 0.95);
-  const coverage = scenario.benefits > 0 ? fact('benefit_coverage') : 0;
+  // Of those who have just lost a job more have a right to benefits than of all the unemployed, who include people out of work
+  // for long and those who never had a job. Where that share is not known it is taken as the share of all.
+  const coverage =
+    scenario.benefits > 0
+      ? (factOf(country, 'benefit_right_after_job_loss')?.value ?? fact('benefit_coverage'))
+      : 0;
   const benefitMonths = Math.min(BINS - 1, fact('benefit_months') * scenario.benefits);
   const savingsMonths = fact('savings_months');
   const replaced = Math.min(1, fact('benefit_replacement') * scenario.benefits);
@@ -367,20 +263,18 @@ export function beginRun(
   const stateIncome = stateSpending + share('government_balance');
   const { taxes } = start;
   const debtInterest = share('public_debt') * fact('interest_rate_debt');
+  // New debt costs the real rate where the inflation expected is known: the rest of the interest only makes up for rising prices,
+  // which the model doesn't have. What the state pays on its old debt at the start is measured, so it stays as it is.
+  const expected = factOf(country, 'inflation_expected')?.value;
+  const rateOnNewDebt =
+    expected === undefined
+      ? fact('interest_rate_debt')
+      : (1 + fact('interest_rate_debt')) / (1 + expected) - 1;
   const taxOnPay = taxes.income + taxes.social;
   const taxOnSpending = taxes.consumption + taxes.trade;
   const policing = share('police_spending') + share('prison_spending');
-  const gini0 = fact('gini');
-  const unrestBase = effects.range('unrest_base');
-  const unrestWork = effects.range('unrest_unemployment');
-  const unrestGap = effects.range('unrest_inequality');
-  /** Chance of unrest from its starting chance and pushes in log odds. */
-  const chanceOf = (first: number, push: number): number => {
-    const known = clamp(first, 0.0001, 0.9);
-    return 1 / (1 + ((1 - known) / known) * Math.exp(-push));
-  };
-  const unrest0 = chanceOf(unrestBase.default, 0);
-  const distrust = clamp(1 - fact('trust_in_government'), 0, 1);
+  const societyAt = societyStart(fact, effects);
+  const { gini0, distrust, unrest0 } = societyAt;
   const healthPerIll = (e.illCost * share('health_spending')) / fact('population');
   const vacancy0 = fact('office_vacancy');
   const base: Record<MetricId, number> = {
@@ -453,11 +347,7 @@ export function beginRun(
     owners: effects.of('owners_share') * total,
     payout: e.payout * Math.max(0, profits0 - taxes.profit),
   });
-  const unrest: { from: number; to: number }[] = [];
-  const unrestRange = {
-    low: new Float64Array(months + 1).fill(chanceOf(unrestBase.low, 0)),
-    high: new Float64Array(months + 1).fill(chanceOf(unrestBase.high, 0)),
-  };
+
   const draw = random(hash(`${country.iso3} ${scenario.seed}`));
 
   const lost = GROUP_IDS.map(id => effectiveShares(scenario, id, 'lost'));
@@ -595,7 +485,6 @@ export function beginRun(
   const pushedOut = zeros();
   const hired = Array.from({ length: GROUPS }, zeros);
   const spendingLost = zeros();
-  const netPay = zeros();
   const onBenefits = zeros();
   const onSupport = zeros();
 
@@ -648,8 +537,6 @@ export function beginRun(
 
   /** Part of what is bought that is made at home. */
   const kept = start.gdp / (start.gdp + Math.max(0, start.imports));
-  let importsMoved = 0;
-  let payoutMoved = 0;
 
   /** What the chosen answer does this month, going by the books of the month before. It waits for the first lost job. */
   function answer(month: number): void {
@@ -682,21 +569,107 @@ export function beginRun(
     }
   }
 
-  function step(month: number): void {
-    answer(month);
-    loseJobs(month);
-    const turnover = fillOpenings();
-    findWork(turnover * effort);
-    leaveOrWait(month);
-    ledger.close(month);
-    movePay();
-    const work = countWork(month);
-    const badLoans = moveDebts(month, work);
-    moveSociety(month, work);
-    const wanted = askFor(month, work, badLoans);
-    makeAndSell(month, wanted);
-    keepTheBooks(month, work, wanted);
-  }
+  const society = beginSociety(societyAt, e, {
+    start,
+    incomes,
+    groupPay,
+    afterTax,
+    statePay,
+    total,
+    months,
+    gdp0,
+    profits0,
+    profitTax: taxes.profit,
+    draw,
+  });
+  const currency = beginMoney(definition.money.use, {
+    // Where no rate is known it does not matter yet: under 'none' nothing reads it.
+    policyRate0: () => factOf(country, 'policy_rate')?.value ?? 0,
+  });
+  const housing = beginHousing(definition.housing, e, {
+    mortgageDefaults0: base.mortgageDefaults,
+  });
+  const finance = beginFinance(e, {
+    jobs,
+    jobs0,
+    officeGroups: OFFICE_GROUPS,
+    vacancy0,
+    badLoans0: base.badLoans,
+    debts,
+    allDebts,
+  });
+  const demand = beginDemand(e, { start, gdp0, spentOfMore, abroad });
+  const state = beginState(e, {
+    start,
+    taxes,
+    kept,
+    gdp0,
+    profits0,
+    benefitPay,
+    supportPay,
+    benefitPayBefore,
+    support0,
+    healthPerIll,
+    policing,
+    crimeCost0: base.crimeCost,
+    insuranceLosses0: base.insuranceLosses,
+    rateOnNewDebt,
+    statePay,
+    savedCost,
+  });
+  const now: PeopleNow = {
+    atWork,
+    onBenefits,
+    onLonger,
+    onSupport,
+    stillLooking,
+    hiredByState,
+    onHours,
+    away,
+    before,
+    get benefitRate() {
+      return rate;
+    },
+    get paidOut() {
+      return paidOut;
+    },
+    get levy() {
+      return levy;
+    },
+    get supportInLonger() {
+      return supportInLonger;
+    },
+    spendingLost,
+    get taxPush() {
+      return taxPush;
+    },
+    get payoutMoved() {
+      return society.payoutMoved();
+    },
+    get madeForState() {
+      return madeForState;
+    },
+  };
+  const stages: Stages = {
+    answer,
+    loseJobs,
+    fillOpenings,
+    findWork,
+    leaveOrWait,
+    closePeople: month => ledger.close(month),
+    movePay,
+    countWork,
+    moveHomes: (month, work) => housing.step(month, work, book),
+    moveDebts: (month, work) => finance.step(month, work, book),
+    moveSociety: (month, work) => society.step(month, work, now, book),
+    moveMoney: (month, work) => currency.step(month, work, book),
+    askFor: (month, work, badLoans, moneyNow) =>
+      demand.askFor(month, work, badLoans, moneyNow, now, book),
+    makeAndSell,
+    keepTheBooks: (month, work, wanted) => state.step(month, work, wanted, now, book),
+    effort: () => effort,
+  };
+  const step = (month: number): void => runMonth(month, stages);
 
   /** Jobs that end or open this month: those drawn, those that follow from sales, and those that open because pay fell. */
   function loseJobs(month: number): void {
@@ -1449,175 +1422,13 @@ export function beginRun(
     return { without, labourIncome, jobsPart, payGap, stillAtWork, atUsualPay, payLost };
   }
 
-  /** Homes, offices and loans. Returns by how much the share of bad loans has risen. */
-  function moveDebts(month: number, { without }: Work): number {
-    const homesBefore = book.change('housePrices', month - 1);
-    const homes = homesBefore + (-e.homes * without - homesBefore) / e.homeMonths;
-    book.add('housePrices', month, { jobless: Math.max(-0.95, homes) });
-    const desks = OFFICE_GROUPS.reduce((sum, g) => sum + jobs[g]!, 0);
-    const desks0 = OFFICE_GROUPS.reduce((sum, g) => sum + jobs0[g]!, 0);
-    const emptied = desks0 > 0 ? e.offices * (1 - desks / desks0) * (1 - vacancy0) : 0;
-    const emptyBefore = book.change('officeVacancy', month - 1);
-    book.add('officeVacancy', month, {
-      desks: clamp(emptyBefore + (emptied - emptyBefore) / 12, -vacancy0, 1 - vacancy0),
-    });
-    const missed = Math.max(-base.mortgageDefaults, e.arrears * without);
-    // So large a fall in what is theirs does as much as losing the job. It counts for all who lost their work, and of the others
-    // for those who would walk away: many where a bank can't ask for more than the home, few where they still owe the rest.
-    const deep = Math.min(1, Math.max(0, -homes) / e.equity);
-    const out = clamp(without, 0, 1);
-    const bothTogether = e.arrears * deep * out;
-    const underwater = e.arrears * deep * e.walkAway * (1 - out);
-    book.set(
-      'mortgageDefaults',
-      month,
-      clamp(base.mortgageDefaults + missed + bothTogether + underwater, 0, 1),
-      {
-        jobless: missed + bothTogether,
-        homes: underwater,
-      },
-    );
-    const failing = {
-      homes: (book.change('mortgageDefaults', month) * debts.homes) / allDebts,
-      other: (e.loans * without * debts.other) / allDebts,
-      offices: (e.officeLoans * book.change('officeVacancy', month) * debts.offices) / allDebts,
-    };
-    book.set(
-      'badLoans',
-      month,
-      clamp(base.badLoans + sumOf(Object.values(failing)), 0, 1),
-      failing,
-    );
-    const badLoans = book.change('badLoans', month);
-    book.add('bankLosses', month, { loans: e.bankLoss * allDebts * badLoans });
-    return badLoans;
-  }
-
-  /** Inequality, resentment and unrest. */
-  function moveSociety(month: number, { without, payLost }: Work): void {
-    const profitsBefore = book.change('profits', month - 1);
-    // Owners get and spend a change in profits little by little.
-    const keptProfits = profitsBefore - book.change('taxOnProfits', month - 1);
-    payoutMoved += (keptProfits - payoutMoved) / e.payoutMonths;
-    const payout = profits0 - taxes.profit + payoutMoved;
-    for (let g = 0; g < GROUPS; g++) {
-      netPay[g] = (groupPay[g]![month]! / start.payPart) * (1 - start.taxOnPay);
-    }
-    const onAny = onBenefits.map((count, g) => count + onLonger[g]!);
-    const paidEach = onAny.map((count, g) =>
-      count > 0
-        ? (afterTax[g]! * (onBenefits[g]! * rate + onLonger[g]! * e.benefitFloor)) / count
-        : 0,
-    );
-    const spread = incomes.at(month, {
-      jobs: atWork,
-      pay: netPay,
-      onBenefits: onAny,
-      ...(paidOut > 0 && { benefitPay: paidEach }),
-      benefitsBefore: before.benefits,
-      onSupport: before.support + sumOf(onSupport),
-      noIncome:
-        before.noIncome +
-        sumOf(stillLooking) -
-        sumOf(onAny) -
-        sumOf(onSupport) +
-        sumOf(away.leftWorkforce) +
-        sumOf(away.ill) +
-        sumOf(away.crime),
-      payout: e.payout * Math.max(0, payout),
-      hiredByState: {
-        count: sumOf(hiredByState),
-        pay: statePay * (1 - start.taxOnPay),
-      },
-      forEveryone: levy / total,
-    });
-    book.set('gini', month, clamp(gini0 + spread.total, 0, 1), spread);
-    const gap = book.change('gini', month);
-    const anger = {
-      jobless: e.angerWork * without,
-      inequality: e.angerGap * gap,
-      pay: e.angerPay * payLost,
-    };
-    book.set('resentment', month, clamp(distrust + sumOf(Object.values(anger)), 0, 1), anger);
-    const [work, inequality] = [without * 100, gap * 100];
-    const odds = {
-      jobless: unrestWork.default * work,
-      inequality: unrestGap.default * inequality,
-    };
-    const unrestChance = chanceOf(unrestBase.default, sumOf(Object.values(odds)));
-    // Each rule at the end that makes unrest least or most likely. Which end that is depends on the direction of the change.
-    const ends = [
-      [unrestWork.low * work, unrestWork.high * work],
-      [unrestGap.low * inequality, unrestGap.high * inequality],
-    ] as const;
-    unrestRange.low[month] = chanceOf(
-      unrestBase.low,
-      ends.reduce((sum, [a, b]) => sum + Math.min(a, b), 0),
-    );
-    unrestRange.high[month] = chanceOf(
-      unrestBase.high,
-      ends.reduce((sum, [a, b]) => sum + Math.max(a, b), 0),
-    );
-    book.set('unrestChance', month, unrestChance, odds);
-    book.add('unrestCost', month, {
-      chance: (unrestChance - unrest0) * e.unrestDamage * gdp0,
-    });
-    const added = Math.max(0, unrestChance - unrest0);
-    const luck = draw();
-    if (luck < 1 - (1 - added) ** (1 / 12) && (unrest.at(-1)?.to ?? 0) < month) {
-      unrest.push({ from: month, to: Math.min(months, month + UNREST_MONTHS - 1) });
-    }
-  }
-
-  /** What households, companies and other countries want to buy, compared with the start. */
-  function askFor(
-    month: number,
-    { payGap, stillAtWork, atUsualPay }: Work,
-    badLoans: number,
-  ): Wanted {
-    const byJobless = -sumOf(spendingLost);
-    // People who found work in another group earn what that group pays.
-    const moved = Math.max(0, stillAtWork - atUsualPay);
-    const extraWork = Math.max(0, atUsualPay - stillAtWork);
-    const byPay =
-      -(1 - start.taxOnPay) * (payGap + (moved - extraWork) * (sumOf(start.mpc) / GROUPS));
-    const byOwners = payoutMoved * e.payout * start.mpcOwners;
-    const byHomes = e.wealth * book.change('housePrices', month) * start.consumption;
-    const byPolicy = levy * spentOfMore;
-    const wantedSpending = byJobless + byPay + byOwners + byHomes + byPolicy;
-    // Companies go by what they sell themselves.
-    const slump = (book.change('gdp', month - 1) - madeForState) / gdp0;
-    // Each further point takes a share of the investment that is left, so it never falls to nothing.
-    const pushBySales = e.investment * Math.log(Math.max(0.01, 1 + slump));
-    const pushByBanks = -e.credit * 100 * Math.max(0, badLoans - e.creditFrom);
-    const push = pushBySales + pushByBanks + taxPush;
-    const perPush = push === 0 ? 0 : (start.investment * Math.expm1(push)) / push;
-    const bySales = pushBySales * perPush;
-    const byBanks = pushByBanks * perPush;
-    const byTax = taxPush * perPush;
-    const lostAbroad = abroad?.exportsLost[month] ?? 0;
-
-    return {
-      byJobless,
-      byPay,
-      byOwners,
-      byHomes,
-      byPolicy,
-      wantedSpending,
-      bySales,
-      byBanks,
-      byTax,
-      lostAbroad,
-    };
-  }
-
   /** Output by kind of business: what is asked for, less what can't be made. */
   function makeAndSell(month: number, wanted: Wanted): void {
     const { byJobless, byPay, byOwners, byHomes, byPolicy, wantedSpending } = wanted;
-    const { bySales, byBanks, byTax, lostAbroad } = wanted;
+    const { bySales, byBanks, byTax, lostAbroad, byRateInvesting } = wanted;
     const consumptionMove = wantedSpending / start.consumption;
     const investmentMove =
-      start.investment > 0 ? (byBanks + bySales + byTax) / start.investment : 0;
+      start.investment > 0 ? (byBanks + bySales + byTax + byRateInvesting) / start.investment : 0;
     let demandGdp = 0;
     let capacityLost = 0;
     let capacityAdded = 0;
@@ -1664,7 +1475,10 @@ export function beginRun(
     });
     // What can't be made or is destroyed is missing for all buyers, in proportion to what they still want.
     const forHomes = Math.max(0, start.consumption + wantedSpending);
-    const forInvestment = Math.max(0, start.investment + bySales + byBanks + byTax);
+    const forInvestment = Math.max(
+      0,
+      start.investment + bySales + byBanks + byTax + byRateInvesting,
+    );
     const buyers = Math.max(
       1,
       forHomes + forInvestment + start.state + start.exports * (1 - lostAbroad),
@@ -1712,92 +1526,6 @@ export function beginRun(
     });
   }
 
-  /** The state. */
-  function keepTheBooks(
-    month: number,
-    { without, labourIncome, jobsPart }: Work,
-    { wantedSpending, bySales, byBanks, byTax, lostAbroad }: Wanted,
-  ): void {
-    const incomeMove = labourIncome / start.labourIncome;
-    // Fewer people at work pay less in proportion. Only lower pay also means a lower tax rate.
-    const jobsMove = Math.max(0, 1 + jobsPart / start.labourIncome);
-    const payMove = jobsMove > 0 ? Math.max(0, incomeMove / jobsMove) : 0;
-    // What is sold abroad needs imported parts too, so losing those sales also lowers imports.
-    const wanted = wantedSpending + bySales + byBanks + byTax - lostAbroad * start.exports;
-    const imports = start.imports > 0 ? (wanted * (1 - kept)) / start.imports : 0;
-    // No more customs can be lost than there were.
-    const customs = wanted === 0 ? 0 : (taxes.trade * Math.max(-1, imports)) / wanted;
-    importsMoved = imports;
-    book.add('taxOnPay', month, {
-      pay: taxes.income * (jobsMove * payMove ** e.incomeTax - 1) + taxes.social * (incomeMove - 1),
-    });
-    book.add('taxOnSpending', month, {
-      spending:
-        (taxes.consumption * book.change('consumption', month)) / start.consumption +
-        customs * wantedSpending,
-      investment: customs * (bySales + byBanks + byTax),
-      abroad: -customs * lostAbroad * start.exports,
-    });
-    book.add('taxOnProfits', month, {
-      profits: Math.max(
-        -taxes.profit,
-        taxes.profit * (profits0 > 0 ? book.change('profits', month) / profits0 : 0),
-      ),
-      policy: levy,
-    });
-    book.add('otherStateIncome', month, {
-      homes: taxes.property * book.change('housePrices', month),
-    });
-    book.add('taxRevenue', month, {
-      pay: book.change('taxOnPay', month),
-      spending: book.change('taxOnSpending', month),
-      profits: book.change('taxOnProfits', month),
-      property: book.change('otherStateIncome', month),
-    });
-    let benefits = 0;
-    for (let g = 0; g < GROUPS; g++) {
-      benefits += onBenefits[g]! * benefitPay[g]!;
-    }
-    book.add('welfareCost', month, {
-      benefits,
-      support: sumOf(onSupport) * supportPay + supportInLonger,
-      before:
-        (before.benefits - start.onBenefits) * benefitPayBefore +
-        (before.support - support0) * supportPay,
-    });
-    book.add('healthCost', month, { ill: sumOf(away.ill) * healthPerIll });
-    const theft = Math.max(-1, e.theft * without);
-    book.add('policingCost', month, {
-      crime:
-        policing *
-        Math.max(-1, (1 - e.violenceWeight) * theft + e.violenceWeight * e.violence * without),
-    });
-    book.add('crimeCost', month, { crime: base.crimeCost * theft });
-    book.add('insuranceLosses', month, { crime: base.insuranceLosses * theft });
-    book.add('interestCost', month, {
-      debt: book.change('publicDebt', month - 1) * gdp0 * fact('interest_rate_debt'),
-    });
-    book.add('policyCost', month, {
-      policy:
-        levy +
-        paidOut +
-        sumOf(hiredByState) * statePay +
-        sumOf(onHours.map((count, g) => count * savedCost(g))),
-    });
-    book.add('budgetBalance', month, {
-      tax: book.change('taxRevenue', month),
-      welfare: -book.change('welfareCost', month),
-      health: -book.change('healthCost', month),
-      policing: -book.change('policingCost', month),
-      interest: -book.change('interestCost', month),
-      policy: -book.change('policyCost', month),
-    });
-    book.add('publicDebt', month, {
-      balance:
-        book.change('publicDebt', month - 1) - book.change('budgetBalance', month) / 12 / gdp0,
-    });
-  }
-
   function finish(): Run {
     // Whole people by kind of business: the jobs of each group there, moved by its own sales
     for (let m = 0; m <= months; m++) {
@@ -1826,8 +1554,8 @@ export function beginRun(
         GROUP_IDS.map((id, g) => [id, { pay: groupPay[g]! } satisfies GroupSeries]),
       ) as Record<GroupId, GroupSeries>,
       fifths: incomes.fifths,
-      unrest,
-      unrestRange,
+      unrest: society.unrest,
+      unrestRange: society.unrestRange,
       longOut,
       informal: informalOut,
       occupations: splitOccupations(country, taxonomy, ledger.people, scenario),
@@ -1844,7 +1572,7 @@ export function beginRun(
     exports: start.exports,
     imports: Math.max(0, start.imports),
     step,
-    importsLost: () => -importsMoved,
+    importsLost: () => -state.importsMoved(),
     finish,
   };
 

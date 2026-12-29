@@ -60,7 +60,10 @@ for (const [iso, r] of [...best].sort()) {
   const y = r.reporting_year;
   const kind = r.welfare_type; // income or consumption
   const loc = 'PIP pip endpoint, survey ' + r.survey_acronym + ' ' + r.survey_year + ', welfare_type=' + kind;
-  const note = kind === 'consumption' ? 'Survey measures consumption, not income: poor people spend almost all they get, so shares are more equal than income shares would be' : 'Survey measures income';
+  const age = Number(today.slice(0, 4)) - y;
+  // An old survey stays, with its age said: the platform has no newer one, and no other source with tenths of the population could be read (task of 2026-12-29).
+  const old = age > 10 ? '. The newest survey with tenths of the population is from ' + y + ', ' + age + ' years old: it may no longer show how income is shared today' : '';
+  const note = (kind === 'consumption' ? 'Survey measures consumption, not income: poor people spend almost all they get, so shares are more equal than income shares would be' : 'Survey measures income') + old;
   let sum = 0;
   for (let i = 1; i <= 10; i++) {
     const v = r['decile' + i];
@@ -70,7 +73,7 @@ for (const [iso, r] of [...best].sort()) {
   if (kind === 'consumption' && !oecdCons.has(iso)) {
     // the survey measured spending, so these are the shares of household spending by tenth (better than a median of other countries)
     for (let i = 1; i <= 10; i++) {
-      facts.push([iso, 'consumption_share_by_band', 'd' + i, +r['decile' + i].toFixed(6), 'share', y, 'wb_pip', loc + '; decile' + i + ' of consumption', 'measured', '', 'The survey measures consumption, so this is the share of household spending of each tenth, ranked by spending'].map(q).join(','));
+      facts.push([iso, 'consumption_share_by_band', 'd' + i, +r['decile' + i].toFixed(6), 'share', y, 'wb_pip', loc + '; decile' + i + ' of consumption', 'measured', '', 'The survey measures consumption, so this is the share of household spending of each tenth, ranked by spending' + old].map(q).join(','));
     }
     checks.push([iso, 'consumption_share_by_band', 'd1', 'second_source', '', '', '', 'no_second_source', 'job-shock-research-2', today, 'Only the PIP survey was read'].map(q).join(','));
   }

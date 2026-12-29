@@ -1,0 +1,102 @@
+# Companies, output and GDP
+
+## In plain words
+
+The model doesn't simulate single firms. It groups companies into kinds of business, such as shops, building or banks. Each kind sells to households, to the state, to investors, abroad and to other businesses. When people spend less, every kind that sells to them sells less, and so do their suppliers. What companies make is the smaller of what customers ask for and what they can still make with the people left. GDP is what all of them make together.
+
+Whether a lost job also loses what was made there depends on the dial "output kept". At 100%, companies make as much without the people they let go, and what they save in pay becomes profit. At 0%, a lost job takes with it everything that was made there, also what machines and buildings added, because they make nothing without people.
+
+## Sales of each kind of business
+
+At the start, each kind of business $s$ has its share of GDP, $\text{VA}_s$, and sells a known share to households (`sector_household_share`) and abroad (`sector_export_share`). It buys inputs from other kinds at home (`sector_inputs`); its sales are estimated as value added / (1 − inputs). What isn't sold to households, abroad or to other businesses goes to investment and the state, in proportion to their size.
+
+A change in what households, investors or other countries want is passed on through what businesses buy from each other, round after round (60 rounds), and scaled so that GDP moves by exactly the part of that demand that is made at home. That gives three sets of weights, $b^C_s$, $b^I_s$ and $b^X_s$ (`byConsumption`, `byInvestment`, `byExports`). Each month:
+
+$$
+S_s = \max\Big(0,\ 1 + \frac{\Delta C}{C^0}\,b^C_s + \frac{\Delta I}{I^0}\,b^I_s - x\,b^X_s\Big)
+$$
+
+- $S_s$: sales compared with the start (`sales`). $\Delta C$, $\Delta I$: change in what households and investors want (see [Spending](spending.md) and below). $x$: share of exports that other countries no longer buy (`lostAbroad`, only in the world run).
+
+Imports are taken out once, from the total: the table decides which businesses feel a loss, not how large it is. The state keeps buying as before.
+
+## What companies can make
+
+Each kind of business employs people of every group, $J_{s,g}$, each worth their pay $y_g$. The shock takes a share of them:
+
+$$
+\text{less}_s = (1 - k)\,\frac{\sum_g J_{s,g}\,y_g\,L_g / J^0_g}{\sum_g J_{s,g}\,y_g}, \qquad
+O_s = \min\big(S_s,\ \max(0,\ 1 - \text{less}_s + \text{more}_s + \text{grown}_s)\big)
+$$
+
+- $k$: output kept, the dial (`scenario.outputKept`), 0 to 2. $L_g$: jobs of group $g$ lost to the shock so far (`shock`).
+- $\text{more}_s$: new jobs drawn, by the same rule, weighted by what they pay: a job at the usual pay makes up for a lost one, a job at half the pay for half of one.
+- $\text{grown}_s$: where companies sell more than at the start and hire for it, those people add too. People hired because pay fell don't: they stand in for machines.
+- $O_s$: output compared with the start (`output`).
+
+Above 100% kept, companies could make more than before, but without prices nobody buys more, so what nobody buys is simply not made.
+
+## Who works where
+
+The survey's table of groups by kind of business is fitted to the published jobs of each group and of each kind of business. A group that a survey didn't find in a kind of business stays out of it. Only a kind of business the survey says nothing about gets the mix of the whole country.
+
+## Investment
+
+Companies invest by what they sell, and banks lend less once enough loans have gone bad:
+
+$$
+p^{\text{sales}} = \varepsilon_I \ln\!\big(\max(0.01,\ 1 + g)\big), \qquad
+p^{\text{banks}} = -\,c \cdot 100 \cdot \max(0,\ B - \bar B), \qquad
+\Delta I = I^0\,(e^{\,p} - 1)
+$$
+
+- $g$: change in GDP last month, as a share of GDP, without what the state's own new jobs make. $\varepsilon_I$: `investment_response`.
+- $B$: rise in the share of bad loans (see [Homes, loans and banks](homes.md)). $\bar B$: `credit_threshold` in points, divided by 100. $c$: `credit_tightening`.
+- $p$: the sum of both pushes (and of a policy's tax on profits). $\Delta I$ is shared between them in proportion.
+
+Both compound: each further step takes a share of what is left, so investment never falls to nothing. It didn't in reality either: among 159 countries since 1970, the worst fall within ten years was 36% in the median, 66% in Greece, and 80% to 95% only in war or when a state fell apart (World Bank, our calculation).
+
+## GDP and profits
+
+$$
+\Delta \text{GDP} = \text{GDP}^0 \sum_s \text{VA}_s\,(S_s - 1) \;-\; \text{GDP}^0\sum_s \text{VA}_s\,(S_s - O_s) \;-\; \text{damage}
+$$
+
+The first part is what customers want less, the second what can't be made, the third what unrest destroys (see [Society](society.md)). What can't be made or is destroyed is missing for all buyers, in proportion to what they still want.
+
+**It adds up twice.** GDP = pay + profits, and GDP = spending of households + investment + state + exports − imports. Profits are GDP minus labour income, so they include taxes on products and the wear of machines. The steps under GDP in the (i) follow the second sum, so spending and investment there are the numbers shown for themselves. Part of what people and companies buy comes from other countries. If they buy less, less is imported, and that part of the fall isn't GDP: it stands as a step of its own that pushes the other way.
+
+**Why.** `investment_response` (1.5), `credit_tightening` and `credit_threshold` are our judgement, waiting for a study; they are among the effects that move results most (see [the range](ranges.md)). The rule for output was changed on 2026-12-29: before, a lost job took only its pay out of what could be produced, so companies without a single worker still made 45% of GDP. See [the decision](../decisions/output-kept.md).
+
+## Example
+
+<!-- example:companies -->
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, from the engine, in billions of dollars a year:
+
+| | Month 12 | Month 60 |
+| --- | --- | --- |
+| What can be made | −35.9 | −35.9 |
+| GDP | −58.0 (−0.19%) | −56.7 (−0.18%) |
+| of that: households buy less | −48.2 | −45.2 |
+| investment | −17.1 | −18.6 |
+| less imported | +7.7 | +7.6 |
+| Profits | +133.9 | +224.1 |
+| of that: pay saved | +191.9 | +280.9 |
+| sales lost | −58.0 | −56.7 |
+
+With 80% kept, companies can still make more than customers want, so GDP falls only by what they don't buy. Profits rise, because companies save more in pay than they lose in sales. Bad loans rise by 0.4 points, below the threshold of 1 point, so banks don't lend less.
+<!-- /example -->
+
+## What it leaves out
+
+- One firm for each kind of business: who goes bankrupt, and what happens in one town or region.
+- Rent that owners are counted as paying themselves is cut like other spending, so real estate takes a part of the loss that other businesses, with far more jobs, should feel. Leaving out 70% of it everywhere (our assumption), with 20% of all jobs lost over ten years, GDP falls by 0.11 points more in the United States and by 0.1 or less in Germany, Spain, India and Brazil, but the jobs lost as a result of others are 5 to 9% more.
+- Sales are estimated as value added / (1 − inputs), which is a little too low for factories that buy much abroad.
+- Prices: cheaper goods, which would let people buy more of what can now be made.
+- Loans to companies, except those on offices.
+
+## In the code
+
+- The tables of the kinds of business: [`prepareSectors`](../../src/engine/model/start.ts) and [`jobsBySector`](../../src/engine/model/start.ts).
+- Investment: [`beginDemand`](../../src/engine/model/demand.ts).
+- Sales, output, GDP and profits: [`makeAndSell`](../../src/engine/model/run.ts).

@@ -5,20 +5,12 @@ SSD,gdp,,range,,,,agrees,job-shock-dev-2,2026-12-29,Plausible range 10000000 to 
 SSD,gdp,,second_source,,,,no_second_source,job-shock-dev-2,2026-12-29,The World Bank has no figure for 2025
 YEM,gdp,,range,,,,agrees,job-shock-dev-2,2026-12-29,Plausible range 10000000 to 200000000000000
 YEM,gdp,,second_source,,,,no_second_source,job-shock-dev-2,2026-12-29,The World Bank has no figure for 2024
-ABW,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-ABW,exports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 ABW,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 ABW,gdp,,second_source,imf_weo,4420168000,1.42,agrees,job-shock-research-2,2026-12-29,agrees within 5%
 ABW,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 ABW,gdp_growth,,second_source,imf_weo,0.06330568,0.03,differs_open,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 ABW,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 ABW,gdp_ppp,,second_source,imf_weo,6027118000,1.33,agrees,job-shock-research-2,2026-12-29,agrees within 5%
-ABW,government_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
-ABW,government_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-ABW,household_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0.1 to 1.3
-ABW,household_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-ABW,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-ABW,imports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 ABW,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 ABW,inflation,,second_source,imf_weo,0.03937628,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 ABW,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
@@ -60,25 +52,15 @@ AFG,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Pl
 AFG,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 AGO,bad_loans,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
 AGO,bad_loans,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-AGO,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-AGO,exports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 AGO,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 AGO,gdp,,second_source,imf_weo,140683116000,16.00,differs_open,job-shock-research-2,2026-12-29,agrees within 5%
 AGO,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 AGO,gdp_growth,,second_source,imf_weo,0.03133533,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 AGO,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 AGO,gdp_ppp,,second_source,imf_weo,402720331000,0.63,agrees,job-shock-research-2,2026-12-29,agrees within 5%
-AGO,government_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
-AGO,government_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 AGO,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-AGO,household_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0.1 to 1.3
-AGO,household_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-AGO,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-AGO,imports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 AGO,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 AGO,inflation,,second_source,imf_weo,0.20163304,0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
-AGO,investment,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.8
-AGO,investment,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 AGO,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
 AGO,population,,second_source,imf_weo,39211854,0.44,agrees,job-shock-research-2,2026-12-29,agrees within 3%
 AGO,population_by_age,0_14,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (0_14)
@@ -133,25 +115,15 @@ AND,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Pl
 AND,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 ARE,bad_loans,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
 ARE,bad_loans,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-ARE,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-ARE,exports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 ARE,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 ARE,gdp,,second_source,imf_weo,614398366000,0.00,agrees,job-shock-research-2,2026-12-29,agrees within 5%
 ARE,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 ARE,gdp_growth,,second_source,imf_weo,0.06234299,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 ARE,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 ARE,gdp_ppp,,second_source,imf_weo,975379629000,-0.01,agrees,job-shock-research-2,2026-12-29,agrees within 5%
-ARE,government_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
-ARE,government_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 ARE,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-ARE,household_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0.1 to 1.3
-ARE,household_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-ARE,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-ARE,imports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 ARE,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 ARE,inflation,,second_source,imf_weo,0.01251914,0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
-ARE,investment,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.8
-ARE,investment,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 ARE,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
 ARE,population,,second_source,imf_weo,11346000,-1.45,agrees,job-shock-research-2,2026-12-29,agrees within 3%
 ARE,population_by_age,0_14,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (0_14)
@@ -238,7 +210,6 @@ ASM,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Pl
 ASM,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 ATG,bad_loans,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
 ATG,bad_loans,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-ATG,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
 ATG,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 ATG,gdp,,second_source,imf_weo,2273164000,1.06,agrees,job-shock-research-2,2026-12-29,agrees within 5%
 ATG,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
@@ -246,7 +217,6 @@ ATG,gdp_growth,,second_source,imf_weo,0.0303859,0.01,agrees,job-shock-research-2
 ATG,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 ATG,gdp_ppp,,second_source,imf_weo,3312330000,0.93,agrees,job-shock-research-2,2026-12-29,agrees within 5%
 ATG,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-ATG,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
 ATG,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 ATG,inflation,,second_source,imf_weo,0.01365343,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 ATG,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
@@ -352,9 +322,7 @@ BDI,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 
 BDI,gdp_growth,,second_source,imf_weo,0.042319319999999994,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 BDI,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 BDI,gdp_ppp,,second_source,imf_weo,14414164000,-19.76,differs_open,job-shock-research-2,2026-12-29,agrees within 5%
-BDI,government_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
 BDI,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-BDI,household_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0.1 to 1.3
 BDI,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 BDI,inflation,,second_source,imf_weo,0.34010156,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 BDI,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
@@ -1163,21 +1131,13 @@ COM,population_by_age,15_64,range,,,,agrees,job-shock-research-2,2026-12-29,Plau
 COM,population_by_age,15_64,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 COM,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (65_plus)
 COM,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-CPV,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-CPV,exports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 CPV,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 CPV,gdp,,second_source,imf_weo,3063727000,0.23,agrees,job-shock-research-2,2026-12-29,agrees within 5%
 CPV,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 CPV,gdp_growth,,second_source,imf_weo,0.06296985000000001,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 CPV,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 CPV,gdp_ppp,,second_source,imf_weo,6414235000,-0.01,agrees,job-shock-research-2,2026-12-29,agrees within 5%
-CPV,government_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
-CPV,government_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 CPV,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-CPV,household_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0.1 to 1.3
-CPV,household_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-CPV,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-CPV,imports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 CPV,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 CPV,inflation,,second_source,imf_weo,0.0234401,0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 CPV,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
@@ -1268,16 +1228,12 @@ CUW,population_by_age,15_64,range,,,,agrees,job-shock-research-2,2026-12-29,Plau
 CUW,population_by_age,15_64,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 CUW,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (65_plus)
 CUW,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-CYM,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-CYM,exports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 CYM,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 CYM,gdp,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
 CYM,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 CYM,gdp_growth,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
 CYM,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 CYM,gdp_ppp,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
-CYM,government_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
-CYM,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
 CYM,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 CYM,inflation,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
 CYM,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
@@ -1566,17 +1522,11 @@ EGY,population_by_age,15_64,range,,,,agrees,job-shock-research-2,2026-12-29,Plau
 EGY,population_by_age,15_64,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 EGY,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (65_plus)
 EGY,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-ERI,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
 ERI,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 ERI,gdp_growth,,second_source,imf_weo,0.25709829,0.17,differs_open,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 ERI,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 ERI,gdp_ppp,,second_source,imf_weo,5313685000,1.71,agrees,job-shock-research-2,2026-12-29,agrees within 5%
-ERI,government_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
 ERI,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-ERI,household_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0.1 to 1.3
-ERI,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-ERI,investment,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.8
-ERI,investment,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 ERI,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
 ERI,population,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
 ERI,population_by_age,0_14,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (0_14)
@@ -1783,22 +1733,15 @@ FRO,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Pl
 FRO,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 FSM,bad_loans,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
 FSM,bad_loans,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-FSM,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-FSM,exports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 FSM,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 FSM,gdp,,second_source,imf_weo,507301000,-1.40,agrees,job-shock-research-2,2026-12-29,agrees within 5%
 FSM,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 FSM,gdp_growth,,second_source,imf_weo,0.020807449999999998,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 FSM,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 FSM,gdp_ppp,,second_source,imf_weo,468243000,-11.94,differs_open,job-shock-research-2,2026-12-29,agrees within 5%
-FSM,government_consumption,,range,,,,differs_open,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
 FSM,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-FSM,household_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0.1 to 1.3
-FSM,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-FSM,imports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 FSM,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 FSM,inflation,,second_source,imf_weo,0.050035600000000006,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
-FSM,investment,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.8
 FSM,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
 FSM,population,,second_source,imf_weo,75726,-33.39,differs_open,job-shock-research-2,2026-12-29,agrees within 3%
 FSM,population_by_age,0_14,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (0_14)
@@ -2160,25 +2103,15 @@ GUM,population_by_age,15_64,range,,,,agrees,job-shock-research-2,2026-12-29,Plau
 GUM,population_by_age,15_64,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 GUM,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (65_plus)
 GUM,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-GUY,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-GUY,exports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 GUY,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 GUY,gdp,,second_source,imf_weo,26764946000,0.00,agrees,job-shock-research-2,2026-12-29,agrees within 5%
 GUY,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 GUY,gdp_growth,,second_source,imf_weo,0.19309518,0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 GUY,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 GUY,gdp_ppp,,second_source,imf_weo,81813294000,-0.01,agrees,job-shock-research-2,2026-12-29,agrees within 5%
-GUY,government_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
-GUY,government_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 GUY,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-GUY,household_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0.1 to 1.3
-GUY,household_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-GUY,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-GUY,imports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 GUY,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 GUY,inflation,,second_source,imf_weo,0.033298230000000005,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
-GUY,investment,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.8
-GUY,investment,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 GUY,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
 GUY,population,,second_source,imf_weo,1025334,22.65,differs_open,job-shock-research-2,2026-12-29,agrees within 3%
 GUY,population_by_age,0_14,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (0_14)
@@ -2590,25 +2523,15 @@ JAM,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Pl
 JAM,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 JOR,bad_loans,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
 JOR,bad_loans,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-JOR,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-JOR,exports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 JOR,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 JOR,gdp,,second_source,imf_weo,61697074000,0.14,agrees,job-shock-research-2,2026-12-29,agrees within 5%
 JOR,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 JOR,gdp_growth,,second_source,imf_weo,0.02826615,0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 JOR,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 JOR,gdp_ppp,,second_source,imf_weo,145505824000,-0.01,agrees,job-shock-research-2,2026-12-29,agrees within 5%
-JOR,government_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
-JOR,government_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 JOR,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-JOR,household_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0.1 to 1.3
-JOR,household_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-JOR,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-JOR,imports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 JOR,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 JOR,inflation,,second_source,imf_weo,0.01767327,0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
-JOR,investment,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.8
-JOR,investment,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 JOR,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
 JOR,population,,second_source,imf_weo,11937000,3.61,differs_open,job-shock-research-2,2026-12-29,agrees within 3%
 JOR,population_by_age,0_14,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (0_14)
@@ -3540,21 +3463,13 @@ MNP,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Pl
 MNP,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 MOZ,bad_loans,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
 MOZ,bad_loans,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-MOZ,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-MOZ,exports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 MOZ,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 MOZ,gdp,,second_source,imf_weo,23603114000,0.28,agrees,job-shock-research-2,2026-12-29,agrees within 5%
 MOZ,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 MOZ,gdp_growth,,second_source,imf_weo,-0.00168622,0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 MOZ,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 MOZ,gdp_ppp,,second_source,imf_weo,60705165000,-0.01,agrees,job-shock-research-2,2026-12-29,agrees within 5%
-MOZ,government_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
-MOZ,government_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 MOZ,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-MOZ,household_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0.1 to 1.3
-MOZ,household_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-MOZ,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-MOZ,imports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 MOZ,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 MOZ,inflation,,second_source,imf_weo,0.04368470000000001,0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 MOZ,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
@@ -3708,19 +3623,12 @@ NAM,population_by_age,15_64,range,,,,agrees,job-shock-research-2,2026-12-29,Plau
 NAM,population_by_age,15_64,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 NAM,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (65_plus)
 NAM,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-NCL,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
 NCL,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 NCL,gdp,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
 NCL,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 NCL,gdp_growth,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
-NCL,government_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
-NCL,government_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-NCL,household_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0.1 to 1.3
-NCL,household_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-NCL,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
 NCL,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 NCL,inflation,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
-NCL,investment,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.8
 NCL,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
 NCL,population,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
 NCL,population_by_age,0_14,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (0_14)
@@ -3758,8 +3666,6 @@ NER,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Pl
 NER,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 NGA,bad_loans,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
 NGA,bad_loans,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-NGA,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-NGA,exports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 NGA,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 NGA,gdp,,second_source,imf_weo,290490877000,-0.10,agrees,job-shock-research-2,2026-12-29,agrees within 5%
 NGA,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
@@ -3767,8 +3673,6 @@ NGA,gdp_growth,,second_source,imf_weo,0.04013362,0.00,agrees,job-shock-research-
 NGA,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 NGA,gdp_ppp,,second_source,imf_weo,2263724694000,-0.01,agrees,job-shock-research-2,2026-12-29,agrees within 5%
 NGA,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-NGA,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-NGA,imports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 NGA,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 NGA,inflation,,second_source,imf_weo,0.230066,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 NGA,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
@@ -3895,7 +3799,6 @@ NPL,population_by_age,15_64,range,,,,agrees,job-shock-research-2,2026-12-29,Plau
 NPL,population_by_age,15_64,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 NPL,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (65_plus)
 NPL,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-NRU,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
 NRU,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 NRU,gdp,,second_source,imf_weo,176100000,0.03,agrees,job-shock-research-2,2026-12-29,agrees within 5%
 NRU,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
@@ -3903,7 +3806,6 @@ NRU,gdp_growth,,second_source,imf_weo,0.02213083,0.00,agrees,job-shock-research-
 NRU,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 NRU,gdp_ppp,,second_source,imf_weo,143049000,-16.23,differs_open,job-shock-research-2,2026-12-29,agrees within 5%
 NRU,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-NRU,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
 NRU,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 NRU,inflation,,second_source,imf_weo,0.0026210400000000003,0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 NRU,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
@@ -4113,25 +4015,15 @@ PLW,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Pl
 PLW,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 PNG,bad_loans,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
 PNG,bad_loans,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-PNG,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-PNG,exports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 PNG,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 PNG,gdp,,second_source,imf_weo,33097745000,-0.02,agrees,job-shock-research-2,2026-12-29,agrees within 5%
 PNG,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 PNG,gdp_growth,,second_source,imf_weo,0.06213934,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 PNG,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 PNG,gdp_ppp,,second_source,imf_weo,49052880000,-13.08,differs_open,job-shock-research-2,2026-12-29,agrees within 5%
-PNG,government_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
-PNG,government_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 PNG,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-PNG,household_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0.1 to 1.3
-PNG,household_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-PNG,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-PNG,imports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 PNG,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 PNG,inflation,,second_source,imf_weo,0.044000000000000004,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
-PNG,investment,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.8
-PNG,investment,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 PNG,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
 PNG,population,,second_source,imf_weo,10399256,-3.38,differs_open,job-shock-research-2,2026-12-29,agrees within 3%
 PNG,population_by_age,0_14,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (0_14)
@@ -4307,21 +4199,13 @@ PYF,population_by_age,15_64,range,,,,agrees,job-shock-research-2,2026-12-29,Plau
 PYF,population_by_age,15_64,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 PYF,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (65_plus)
 PYF,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-QAT,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-QAT,exports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 QAT,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 QAT,gdp,,second_source,imf_weo,215559615000,0.00,agrees,job-shock-research-2,2026-12-29,agrees within 5%
 QAT,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 QAT,gdp_growth,,second_source,imf_weo,0.018084370000000002,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 QAT,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 QAT,gdp_ppp,,second_source,imf_weo,379583015000,-0.96,agrees,job-shock-research-2,2026-12-29,agrees within 5%
-QAT,government_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
-QAT,government_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 QAT,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-QAT,household_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0.1 to 1.3
-QAT,household_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-QAT,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-QAT,imports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 QAT,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 QAT,inflation,,second_source,imf_weo,0.012160899999999999,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 QAT,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
@@ -4699,16 +4583,13 @@ SRB,population_by_age,15_64,range,,,,agrees,job-shock-research-2,2026-12-29,Plau
 SRB,population_by_age,15_64,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 SRB,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (65_plus)
 SRB,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-SSD,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
 SSD,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 SSD,gdp_growth,,second_source,imf_weo,-0.00231224,0.11,differs_open,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 SSD,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 SSD,gdp_ppp,,second_source,imf_weo,9960677000,-22.35,differs_open,job-shock-research-2,2026-12-29,agrees within 5%
 SSD,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-SSD,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
 SSD,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 SSD,inflation,,second_source,imf_weo,0.99810266,0.08,differs_open,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
-SSD,investment,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.8
 SSD,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
 SSD,population,,second_source,imf_weo,12188788,0.00,agrees,job-shock-research-2,2026-12-29,agrees within 3%
 SSD,population_by_age,0_14,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (0_14)
@@ -4746,25 +4627,15 @@ STP,population_by_age,15_64,range,,,,agrees,job-shock-research-2,2026-12-29,Plau
 STP,population_by_age,15_64,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 STP,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (65_plus)
 STP,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-SUR,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-SUR,exports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 SUR,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 SUR,gdp,,second_source,imf_weo,4738372000,-0.14,agrees,job-shock-research-2,2026-12-29,agrees within 5%
 SUR,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 SUR,gdp_growth,,second_source,imf_weo,0.04009743,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 SUR,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 SUR,gdp_ppp,,second_source,imf_weo,14709612000,-0.01,agrees,job-shock-research-2,2026-12-29,agrees within 5%
-SUR,government_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
-SUR,government_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 SUR,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-SUR,household_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0.1 to 1.3
-SUR,household_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-SUR,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-SUR,imports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 SUR,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 SUR,inflation,,second_source,imf_weo,0.09218679,0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
-SUR,investment,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.8
-SUR,investment,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 SUR,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
 SUR,population,,second_source,imf_weo,657020,2.68,agrees,job-shock-research-2,2026-12-29,agrees within 3%
 SUR,population_by_age,0_14,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (0_14)
@@ -5091,19 +4962,13 @@ TJK,population_by_age,15_64,range,,,,agrees,job-shock-research-2,2026-12-29,Plau
 TJK,population_by_age,15_64,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 TJK,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (65_plus)
 TJK,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-TKM,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
 TKM,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 TKM,gdp,,second_source,imf_weo,77398066000,55.33,differs_open,job-shock-research-2,2026-12-29,agrees within 5%
 TKM,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 TKM,gdp_growth,,second_source,imf_weo,0.035761140000000004,-0.03,differs_open,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 TKM,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 TKM,gdp_ppp,,second_source,imf_weo,155723682000,-9.57,differs_open,job-shock-research-2,2026-12-29,agrees within 5%
-TKM,government_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
 TKM,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-TKM,household_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0.1 to 1.3
-TKM,household_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-TKM,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-TKM,investment,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.8
 TKM,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
 TKM,population,,second_source,imf_weo,6680000,-12.32,differs_open,job-shock-research-2,2026-12-29,agrees within 3%
 TKM,population_by_age,0_14,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (0_14)
@@ -5179,8 +5044,6 @@ TTO,gdp_ppp,,second_source,imf_weo,51058398000,-0.01,agrees,job-shock-research-2
 TTO,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
 TTO,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 TTO,inflation,,second_source,imf_weo,0.00993889,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
-TTO,investment,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.8
-TTO,investment,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 TTO,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
 TTO,population,,second_source,imf_weo,1434916,4.91,differs_open,job-shock-research-2,2026-12-29,agrees within 3%
 TTO,population_by_age,0_14,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (0_14)
@@ -5351,25 +5214,15 @@ UKR,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Pl
 UKR,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 URY,bad_loans,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
 URY,bad_loans,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-URY,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-URY,exports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 URY,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 URY,gdp,,second_source,imf_weo,85575429000,0.27,agrees,job-shock-research-2,2026-12-29,agrees within 5%
 URY,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 URY,gdp_growth,,second_source,imf_weo,0.01784711,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
 URY,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 URY,gdp_ppp,,second_source,imf_weo,129666885000,-0.01,agrees,job-shock-research-2,2026-12-29,agrees within 5%
-URY,government_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
-URY,government_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 URY,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-URY,household_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0.1 to 1.3
-URY,household_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-URY,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-URY,imports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 URY,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 URY,inflation,,second_source,imf_weo,0.04650823,0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
-URY,investment,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.8
-URY,investment,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 URY,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
 URY,population,,second_source,imf_weo,3485931,2.99,agrees,job-shock-research-2,2026-12-29,agrees within 3%
 URY,population_by_age,0_14,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (0_14)
@@ -5455,7 +5308,6 @@ VCT,population_by_age,15_64,range,,,,agrees,job-shock-research-2,2026-12-29,Plau
 VCT,population_by_age,15_64,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 VCT,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (65_plus)
 VCT,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-VEN,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
 VEN,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 VEN,gdp,,second_source,imf_weo,101491612000,1.84,agrees,job-shock-research-2,2026-12-29,agrees within 5%
 VEN,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
@@ -5463,10 +5315,8 @@ VEN,gdp_growth,,second_source,imf_weo,0.09012863,0.07,differs_open,job-shock-res
 VEN,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 VEN,gdp_ppp,,second_source,imf_weo,487250975000,-21.56,differs_open,job-shock-research-2,2026-12-29,agrees within 5%
 VEN,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-VEN,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
 VEN,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 VEN,inflation,,second_source,imf_weo,2.51953985,-0.00,agrees,job-shock-research-2,2026-12-29,share difference in absolute terms; agrees within 0.01
-VEN,investment,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.8
 VEN,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
 VEN,population,,second_source,imf_weo,28516896,0.00,agrees,job-shock-research-2,2026-12-29,agrees within 3%
 VEN,population_by_age,0_14,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (0_14)
@@ -5563,25 +5413,15 @@ VUT,population_by_age,15_64,range,,,,agrees,job-shock-research-2,2026-12-29,Plau
 VUT,population_by_age,15_64,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 VUT,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (65_plus)
 VUT,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-WLD,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-WLD,exports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 WLD,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 WLD,gdp,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
 WLD,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 WLD,gdp_growth,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
 WLD,gdp_ppp,,range,,,,differs_open,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 WLD,gdp_ppp,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
-WLD,government_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
-WLD,government_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 WLD,health_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
-WLD,household_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0.1 to 1.3
-WLD,household_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-WLD,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-WLD,imports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 WLD,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 WLD,inflation,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
-WLD,investment,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.8
-WLD,investment,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 WLD,population,,range,,,,differs_open,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
 WLD,population,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
 WLD,population_by_age,0_14,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (0_14)
@@ -5621,24 +5461,14 @@ WSM,population_by_age,65_plus,range,,,,agrees,job-shock-research-2,2026-12-29,Pl
 WSM,population_by_age,65_plus,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 XKX,bad_loans,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -Infinity to Infinity
 XKX,bad_loans,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-XKX,exports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-XKX,exports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 XKX,gdp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 XKX,gdp,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
 XKX,gdp_growth,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.6 to 1
 XKX,gdp_growth,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
 XKX,gdp_ppp,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 10000000 to 200000000000000
 XKX,gdp_ppp,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
-XKX,government_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.6
-XKX,government_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-XKX,household_consumption,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0.1 to 1.3
-XKX,household_consumption,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
-XKX,imports,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 4.5
-XKX,imports,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 XKX,inflation,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range -0.1 to 20
 XKX,inflation,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
-XKX,investment,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.8
-XKX,investment,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the World Bank series was read; no second publisher series was compared
 XKX,population,,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 1000 to 2000000000
 XKX,population,,second_source,imf_weo,,,no_second_source,job-shock-research-2,2026-12-29,IMF WEO has no value for this country and year
 XKX,population_by_age,0_14,range,,,,agrees,job-shock-research-2,2026-12-29,Plausible range 0 to 0.75 (0_14)
@@ -5761,12 +5591,10 @@ ABW,population_by_age,15_64,total,,1,-0.00,agrees,job-shock-research-2,2026-12-2
 AFG,population_by_age,15_64,total,,1,-0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 AFG,household_consumption,,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 AGO,population_by_age,15_64,total,,1,-0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
-AGO,household_consumption,,total,,0.9947,-0.53,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 ALB,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 ALB,household_consumption,,total,,1.0093,0.93,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 AND,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 ARE,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
-ARE,household_consumption,,total,,1.0494,4.94,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 ARG,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 ARG,household_consumption,,total,,1.0344,3.44,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 ARM,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
@@ -5864,7 +5692,6 @@ ECU,household_consumption,,total,,0.99,-1.00,agrees,job-shock-research-2,2026-12
 EGY,population_by_age,15_64,total,,1,-0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 EGY,household_consumption,,total,,0.9881,-1.19,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 ERI,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
-ERI,household_consumption,,total,,1.2633,26.33,differs_open,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 ESP,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 ESP,household_consumption,,total,,0.9922,-0.78,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 EST,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
@@ -5879,7 +5706,6 @@ FRA,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29
 FRA,household_consumption,,total,,0.9977,-0.23,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 FRO,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 FSM,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
-FSM,household_consumption,,total,,1.7744,77.44,differs_open,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 GAB,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 GAB,household_consumption,,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 GBR,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
@@ -5906,7 +5732,6 @@ GTM,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29
 GTM,household_consumption,,total,,0.9994,-0.06,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 GUM,population_by_age,15_64,total,,1,-0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 GUY,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
-GUY,household_consumption,,total,,1.0755,7.55,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 HKG,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 HKG,household_consumption,,total,,0.9867,-1.33,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 HND,population_by_age,15_64,total,,1,-0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
@@ -5936,7 +5761,6 @@ ITA,population_by_age,15_64,total,,1,-0.00,agrees,job-shock-research-2,2026-12-2
 ITA,household_consumption,,total,,0.9922,-0.78,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 JAM,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 JOR,population_by_age,15_64,total,,1,-0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
-JOR,household_consumption,,total,,0.9722,-2.78,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 JPN,population_by_age,15_64,total,,1,-0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 JPN,household_consumption,,total,,1.0013,0.13,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 KAZ,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
@@ -6013,7 +5837,6 @@ MYS,household_consumption,,total,,1.0071,0.71,agrees,job-shock-research-2,2026-1
 NAM,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 NAM,household_consumption,,total,,1.0284,2.84,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 NCL,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
-NCL,household_consumption,,total,,0.939,-6.10,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 NER,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 NER,household_consumption,,total,,0.9941,-0.59,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 NGA,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
@@ -6041,7 +5864,6 @@ PHL,household_consumption,,total,,1.006,0.60,agrees,job-shock-research-2,2026-12
 PLW,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 PLW,household_consumption,,total,,1.0495,4.95,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 PNG,population_by_age,15_64,total,,1,-0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
-PNG,household_consumption,,total,,0.9814,-1.86,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 POL,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 POL,household_consumption,,total,,0.9883,-1.17,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 PRI,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
@@ -6086,7 +5908,6 @@ SSD,population_by_age,15_64,total,,1,-0.00,agrees,job-shock-research-2,2026-12-2
 STP,population_by_age,15_64,total,,1,-0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 STP,household_consumption,,total,,0.9993,-0.07,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 SUR,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
-SUR,household_consumption,,total,,1.0092,0.92,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 SVK,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 SVK,household_consumption,,total,,1.0045,0.45,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 SVN,population_by_age,15_64,total,,1,-0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
@@ -6110,7 +5931,6 @@ THA,household_consumption,,total,,1.0164,1.64,agrees,job-shock-research-2,2026-1
 TJK,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 TJK,household_consumption,,total,,0.9754,-2.46,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 TKM,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
-TKM,household_consumption,,total,,0.4447,-55.53,differs_open,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 TLS,population_by_age,15_64,total,,1,-0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 TLS,household_consumption,,total,,0.9927,-0.73,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 TON,population_by_age,15_64,total,,1,-0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
@@ -6128,7 +5948,6 @@ UGA,household_consumption,,total,,0.9142,-8.58,agrees,job-shock-research-2,2026-
 UKR,population_by_age,15_64,total,,1,-0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 UKR,household_consumption,,total,,0.9859,-1.41,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 URY,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
-URY,household_consumption,,total,,1.047,4.70,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 USA,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 USA,household_consumption,,total,,0.9982,-0.18,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 UZB,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
@@ -6142,11 +5961,9 @@ VNM,household_consumption,,total,,0.9795,-2.05,agrees,job-shock-research-2,2026-
 VUT,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 VUT,household_consumption,,total,,0.9828,-1.72,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 WLD,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
-WLD,household_consumption,,total,,0.9967,-0.33,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 WSM,population_by_age,15_64,total,,1,-0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 WSM,household_consumption,,total,,1.0474,4.74,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 XKX,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
-XKX,household_consumption,,total,,0.9711,-2.89,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 YEM,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1
 YEM,household_consumption,,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,"Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here"
 ZAF,population_by_age,15_64,total,,1,0.00,agrees,job-shock-research-2,2026-12-29,The three age shares add up to 1

@@ -20,6 +20,7 @@ const FREE_SHARES = [
   'government_balance',
   'gdp_growth',
   'inflation',
+  'inflation_expected',
   'saving_rate_by_band',
   'public_debt',
   'exports',
@@ -252,6 +253,30 @@ export function findProblems(data: Data): string[] {
     }
   }
   return problems;
+}
+
+/** A measured number the engine reads is old after 10 years; after 15 it needs a note that says why it stays. */
+export const OLD_YEARS = 10;
+export const TOO_OLD_YEARS = 15;
+
+/** Measured engine facts older than OLD_YEARS, and those older than TOO_OLD_YEARS without a note, which stop the build. */
+export function oldIn({ tables }: Data, thisYear: number): Record<'old' | 'problems', string[]> {
+  const old: string[] = [];
+  const problems: string[] = [];
+  for (const row of tables.facts) {
+    const { indicator, quality, year, note } = row.cells;
+    const age = thisYear - Number((year ?? '').slice(0, 4));
+    if (quality !== 'measured' || indicatorOf(indicator)?.need !== 'engine' || !(age > OLD_YEARS)) {
+      continue;
+    }
+    old.push(`${factId(row)} ${year ?? ''}`);
+    if (age > TOO_OLD_YEARS && (note ?? '').trim() === '') {
+      problems.push(
+        `${row.at}: ${factId(row)} is from ${year ?? ''}, ${age} years old; find a newer one or say in a note why it stays`,
+      );
+    }
+  }
+  return { old, problems };
 }
 
 /** Records that nobody checked, of the countries today and of the real crises. */

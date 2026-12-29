@@ -1,0 +1,392 @@
+iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
+ABW,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+ABW,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+AFG,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,job-shock-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+AFG,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+AGO,monetary_regime,,second_source,irr_era_2026,15,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR says only how a currency moves, which can't test a policy without an anchor"
+AGO,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+ALB,monetary_regime,,second_source,irr_era_2026,4,,differs_explained,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+ALB,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+AND,monetary_regime,,second_source,,,,no_second_source,job-shock-architect-2,2026-12-29,Not in IRR
+AND,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+ARE,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+ARE,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+ARG,monetary_regime,,second_source,irr_era_2026,12,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating). IRR says only how a currency moves, which can't test a policy without an anchor"
+ARG,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+ARM,monetary_regime,,second_source,irr_era_2026,5,,differs_explained,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 5 (pre-announced crawling peg, or de facto moving band of +/-1% or less). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+ARM,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+ATG,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+ATG,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+AUS,monetary_regime,,second_source,irr_era_2026,13,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 13 (freely floating)"
+AUS,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+AUT,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+AUT,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+AZE,monetary_regime,,second_source,irr_era_2026,4,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg). IRR says only how a currency moves, which can't test a policy without an anchor"
+AZE,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+BDI,monetary_regime,,second_source,irr_era_2026,15,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR says only how a currency moves, which can't test a policy without an anchor"
+BDI,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+BEL,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+BEL,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+BEN,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+BEN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+BFA,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+BFA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+BGD,monetary_regime,,second_source,irr_era_2026,7,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 7 (de facto crawling peg). IRR says only how a currency moves, which can't test a policy without an anchor"
+BGD,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+BGR,monetary_regime,,second_source,imf_ar_2026,peg|EUR,,differs_explained,job-shock-architect-2,2026-12-29,"The IMF's preliminary table of 30 April 2026 (Appendix II.9, pp. 19-23: Bulgaria, row ""Currency board"", column ""Exchange rate anchor, euro"") still has the currency board of before 1 January 2026"
+BHR,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+BHR,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+BHS,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+BHS,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+BIH,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+BIH,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+BLR,monetary_regime,,second_source,irr_era_2026,11,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+BLR,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+BLZ,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+BLZ,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+BOL,monetary_regime,,second_source,irr_era_2026,15,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR says only how a currency moves, which can't test a policy without an anchor"
+BOL,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+BRA,monetary_regime,,second_source,irr_era_2026,12,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+BRA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+BRB,monetary_regime,,second_source,irr_era_2026,4,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg)"
+BRB,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+BRN,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+BRN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+BTN,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+BTN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+BWA,monetary_regime,,second_source,irr_era_2026,5,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 5 (pre-announced crawling peg, or de facto moving band of +/-1% or less)"
+BWA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+CAF,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+CAF,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+CAN,monetary_regime,,second_source,irr_era_2026,11,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+CAN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+CHE,monetary_regime,,second_source,irr_era_2026,11,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+CHE,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+CHL,monetary_regime,,second_source,irr_era_2026,12,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+CHL,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+CHN,monetary_regime,,second_source,irr_era_2026,3,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 3 (pre-announced band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+CHN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+CIV,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+CIV,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+CMR,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+CMR,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+COD,monetary_regime,,second_source,irr_era_2026,8,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 8 (de facto crawling band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+COD,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+COG,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+COG,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+COL,monetary_regime,,second_source,irr_era_2026,12,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+COL,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+COM,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+COM,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+CPV,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+CPV,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+CRI,monetary_regime,,second_source,irr_era_2026,11,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+CRI,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+CUW,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+CUW,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+CYP,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+CYP,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+CZE,monetary_regime,,second_source,irr_era_2026,11,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+CZE,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+DEU,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+DEU,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+DJI,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+DJI,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+DMA,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+DMA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+DNK,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+DNK,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+DOM,monetary_regime,,second_source,irr_era_2026,8,,differs_explained,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 8 (de facto crawling band of +/-2% or less). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+DOM,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+DZA,monetary_regime,,second_source,irr_era_2026,11,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+DZA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+ECU,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+ECU,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+EGY,monetary_regime,,second_source,irr_era_2026,8,,differs_open,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 8 (de facto crawling band of +/-2% or less)"
+EGY,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+ERI,monetary_regime,,second_source,irr_era_2026,15,,differs_explained,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR reads the parallel market, the IMF the official rate"
+ERI,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+ESP,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+ESP,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+EST,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+EST,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+ETH,monetary_regime,,second_source,irr_era_2026,15,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR says only how a currency moves, which can't test a policy without an anchor"
+ETH,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+FIN,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+FIN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+FJI,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+FJI,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+FRA,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+FRA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+FSM,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+FSM,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+GAB,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+GAB,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+GBR,monetary_regime,,second_source,irr_era_2026,11,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+GBR,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+GEO,monetary_regime,,second_source,irr_era_2026,12,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+GEO,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+GHA,monetary_regime,,second_source,irr_era_2026,12,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+GHA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+GIN,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,job-shock-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+GIN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+GMB,monetary_regime,,second_source,irr_era_2026,7,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 7 (de facto crawling peg). IRR says only how a currency moves, which can't test a policy without an anchor"
+GMB,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+GNB,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+GNB,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+GNQ,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+GNQ,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+GRC,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+GRC,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+GRD,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+GRD,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+GTM,monetary_regime,,second_source,irr_era_2026,4,,differs_explained,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+GTM,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+GUY,monetary_regime,,second_source,irr_era_2026,4,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg)"
+GUY,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+HKG,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+HKG,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+HND,monetary_regime,,second_source,irr_era_2026,7,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 7 (de facto crawling peg)"
+HND,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+HRV,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+HRV,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+HTI,monetary_regime,,second_source,irr_era_2026,4,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg). IRR says only how a currency moves, which can't test a policy without an anchor"
+HTI,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+HUN,monetary_regime,,second_source,irr_era_2026,12,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+HUN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+IDN,monetary_regime,,second_source,irr_era_2026,11,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+IDN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+IND,monetary_regime,,second_source,irr_era_2026,11,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+IND,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+IRL,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+IRL,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+IRN,monetary_regime,,second_source,irr_era_2026,14,,differs_explained,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 14 (freely falling). IRR reads the parallel market, the IMF the official rate"
+IRN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+IRQ,monetary_regime,,second_source,irr_era_2026,11,,differs_open,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+IRQ,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+ISL,monetary_regime,,second_source,irr_era_2026,11,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+ISL,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+ISR,monetary_regime,,second_source,irr_era_2026,12,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+ISR,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+ITA,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+ITA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+JAM,monetary_regime,,second_source,irr_era_2026,5,,differs_explained,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 5 (pre-announced crawling peg, or de facto moving band of +/-1% or less). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+JAM,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+JOR,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+JOR,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+JPN,monetary_regime,,second_source,irr_era_2026,12,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+JPN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+KAZ,monetary_regime,,second_source,irr_era_2026,12,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+KAZ,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+KEN,monetary_regime,,second_source,irr_era_2026,7,,differs_explained,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 7 (de facto crawling peg). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+KEN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+KGZ,monetary_regime,,second_source,irr_era_2026,8,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 8 (de facto crawling band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+KGZ,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+KHM,monetary_regime,,second_source,irr_era_2026,4,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg)"
+KHM,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+KIR,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+KIR,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+KNA,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+KNA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+KOR,monetary_regime,,second_source,irr_era_2026,11,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+KOR,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+KWT,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+KWT,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+LAO,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,job-shock-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+LAO,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+LBN,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,job-shock-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+LBN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+LBR,monetary_regime,,second_source,irr_era_2026,12,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating). IRR says only how a currency moves, which can't test a policy without an anchor"
+LBR,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+LBY,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+LBY,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+LCA,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+LCA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+LIE,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+LIE,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+LKA,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,job-shock-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+LKA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+LSO,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+LSO,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+LTU,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+LTU,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+LUX,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+LUX,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+LVA,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+LVA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+MAC,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+MAC,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+MAR,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+MAR,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+MDA,monetary_regime,,second_source,irr_era_2026,11,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+MDA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+MDG,monetary_regime,,second_source,irr_era_2026,8,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 8 (de facto crawling band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+MDG,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+MDV,monetary_regime,,second_source,irr_era_2026,15,,differs_explained,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR reads the parallel market, the IMF the official rate"
+MDV,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+MEX,monetary_regime,,second_source,irr_era_2026,13,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 13 (freely floating)"
+MEX,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+MHL,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+MHL,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+MKD,monetary_regime,,second_source,irr_era_2026,4,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg)"
+MKD,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+MLI,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+MLI,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+MLT,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+MLT,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+MMR,monetary_regime,,second_source,irr_era_2026,15,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR says only how a currency moves, which can't test a policy without an anchor"
+MMR,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+MNE,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+MNE,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+MNG,monetary_regime,,second_source,irr_era_2026,5,,differs_explained,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 5 (pre-announced crawling peg, or de facto moving band of +/-1% or less). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+MNG,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+MOZ,monetary_regime,,second_source,irr_era_2026,4,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg). IRR says only how a currency moves, which can't test a policy without an anchor"
+MOZ,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+MRT,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,job-shock-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+MRT,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+MUS,monetary_regime,,second_source,irr_era_2026,8,,differs_open,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 8 (de facto crawling band of +/-2% or less)"
+MUS,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+MWI,monetary_regime,,second_source,irr_era_2026,15,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR says only how a currency moves, which can't test a policy without an anchor"
+MWI,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+MYS,monetary_regime,,second_source,irr_era_2026,11,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+MYS,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+NAM,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+NAM,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+NER,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+NER,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+NGA,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,job-shock-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+NGA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+NIC,monetary_regime,,second_source,irr_era_2026,4,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg)"
+NIC,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+NLD,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+NLD,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+NOR,monetary_regime,,second_source,irr_era_2026,13,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 13 (freely floating)"
+NOR,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+NPL,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+NPL,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+NRU,monetary_regime,,second_source,,,,no_second_source,job-shock-architect-2,2026-12-29,Not in IRR
+NRU,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+NZL,monetary_regime,,second_source,irr_era_2026,11,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+NZL,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+OMN,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+OMN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+PAK,monetary_regime,,second_source,irr_era_2026,4,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg). IRR says only how a currency moves, which can't test a policy without an anchor"
+PAK,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+PAN,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+PAN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+PER,monetary_regime,,second_source,irr_era_2026,12,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+PER,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+PHL,monetary_regime,,second_source,irr_era_2026,8,,differs_open,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 8 (de facto crawling band of +/-2% or less)"
+PHL,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+PLW,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+PLW,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+PNG,monetary_regime,,second_source,irr_era_2026,7,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 7 (de facto crawling peg). IRR says only how a currency moves, which can't test a policy without an anchor"
+PNG,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+POL,monetary_regime,,second_source,irr_era_2026,11,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+POL,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+PRT,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+PRT,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+PRY,monetary_regime,,second_source,irr_era_2026,8,,differs_open,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 8 (de facto crawling band of +/-2% or less)"
+PRY,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+QAT,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+QAT,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+ROU,monetary_regime,,second_source,irr_era_2026,4,,differs_explained,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+ROU,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+RUS,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,job-shock-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+RUS,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+RWA,monetary_regime,,second_source,irr_era_2026,7,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 7 (de facto crawling peg). IRR says only how a currency moves, which can't test a policy without an anchor"
+RWA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SAU,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+SAU,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SDN,monetary_regime,,second_source,irr_era_2026,15,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR says only how a currency moves, which can't test a policy without an anchor"
+SDN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SEN,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+SEN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SGP,monetary_regime,,second_source,irr_era_2026,4,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg)"
+SGP,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SLB,monetary_regime,,second_source,irr_era_2026,5,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 5 (pre-announced crawling peg, or de facto moving band of +/-1% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+SLB,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SLE,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,job-shock-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+SLE,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SLV,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+SLV,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SMR,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+SMR,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SOM,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,job-shock-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+SOM,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SRB,monetary_regime,,second_source,irr_era_2026,4,,differs_explained,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+SRB,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SSD,monetary_regime,,second_source,,,,no_second_source,job-shock-architect-2,2026-12-29,Not in IRR
+SSD,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+STP,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+STP,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SUR,monetary_regime,,second_source,irr_era_2026,12,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating). IRR says only how a currency moves, which can't test a policy without an anchor"
+SUR,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SVK,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+SVK,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SVN,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+SVN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SWE,monetary_regime,,second_source,irr_era_2026,11,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+SWE,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SWZ,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+SWZ,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SXM,monetary_regime,,second_source,irr_era_2026,2,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+SXM,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SYC,monetary_regime,,second_source,irr_era_2026,11,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+SYC,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+SYR,monetary_regime,,second_source,irr_era_2026,12,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+SYR,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+TCD,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+TCD,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+TGO,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+TGO,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+THA,monetary_regime,,second_source,irr_era_2026,12,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+THA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+TJK,monetary_regime,,second_source,irr_era_2026,11,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+TJK,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+TKM,monetary_regime,,second_source,irr_era_2026,15,,differs_explained,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR reads the parallel market, the IMF the official rate"
+TKM,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+TLS,monetary_regime,,second_source,,,,no_second_source,job-shock-architect-2,2026-12-29,Not in IRR
+TLS,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+TON,monetary_regime,,second_source,irr_era_2026,5,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 5 (pre-announced crawling peg, or de facto moving band of +/-1% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+TON,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+TTO,monetary_regime,,second_source,irr_era_2026,4,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg)"
+TTO,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+TUN,monetary_regime,,second_source,irr_era_2026,5,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 5 (pre-announced crawling peg, or de facto moving band of +/-1% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+TUN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+TUR,monetary_regime,,second_source,irr_era_2026,12,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+TUR,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+TUV,monetary_regime,,second_source,,,,no_second_source,job-shock-architect-2,2026-12-29,Not in IRR
+TUV,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+TZA,monetary_regime,,second_source,irr_era_2026,8,,differs_open,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 8 (de facto crawling band of +/-2% or less)"
+TZA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+UGA,monetary_regime,,second_source,irr_era_2026,11,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+UGA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+UKR,monetary_regime,,second_source,irr_era_2026,12,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+UKR,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+URY,monetary_regime,,second_source,irr_era_2026,11,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+URY,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+USA,monetary_regime,,second_source,irr_era_2026,13,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 13 (freely floating)"
+USA,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+UZB,monetary_regime,,second_source,irr_era_2026,7,,differs_explained,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 7 (de facto crawling peg). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+UZB,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+VCT,monetary_regime,,second_source,irr_era_2026,1,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+VCT,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+VEN,monetary_regime,,second_source,irr_era_2026,15,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR says only how a currency moves, which can't test a policy without an anchor"
+VEN,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+VNM,monetary_regime,,second_source,irr_era_2026,7,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 7 (de facto crawling peg)"
+VNM,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+VUT,monetary_regime,,second_source,irr_era_2026,11,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+VUT,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+WSM,monetary_regime,,second_source,irr_era_2026,6,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 6 (pre-announced crawling band of +/-2% or less, or de facto band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+WSM,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+XKX,monetary_regime,,second_source,,,,no_second_source,job-shock-architect-2,2026-12-29,Not in IRR
+XKX,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+YEM,monetary_regime,,second_source,irr_era_2026,4,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg). IRR says only how a currency moves, which can't test a policy without an anchor"
+YEM,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+ZAF,monetary_regime,,second_source,irr_era_2026,13,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 13 (freely floating)"
+ZAF,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+ZMB,monetary_regime,,second_source,irr_era_2026,12,,agrees,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+ZMB,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
+ZWE,monetary_regime,,second_source,irr_era_2026,12,,no_second_source,job-shock-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating). IRR says only how a currency moves, which can't test a policy without an anchor"
+ZWE,monetary_regime,,total,,,,agrees,job-shock-architect-2,2026-12-29,Every row and column of the table adds up to its printed count

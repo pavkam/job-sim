@@ -512,9 +512,9 @@ export const CAUSES = {
   interestCost: [
     {
       id: 'debt',
-      up: 'The state owes more',
-      down: 'The state owes less',
-      moves: 'same',
+      // Where prices are expected to rise faster than the interest, more debt costs less: so the direction isn't fixed.
+      up: 'Interest on what the state has borrowed since the start',
+      down: 'Less interest: the state owes less, or prices rise faster than the interest',
       from: 'publicDebt',
     },
   ],

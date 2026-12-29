@@ -12,6 +12,8 @@ Looked up on 2026-12-29. This is a guide, not legal advice. If you publish or se
 | OECD | Free to use and pass on with the source named, CC BY 4.0 for what appeared since July 2024 | Known to us from the OECD's announcement. Its page of terms refuses programs |
 | IMF | May be copied, changed, published and passed on. Name the IMF, say what you changed, and point your own users to [its terms](https://www.imf.org/en/about/copyright-and-terms) | **For commercial use the IMF asks you to write to copyright@imf.org first** |
 | Pew Research Center (religion) | Use with the source named and the note below | **Reprinting a publication in full isn't allowed.** We keep shares by country, not the report. Its full terms refuse programs, so we couldn't read them |
+| BIS (interest rates of central banks) | [Free to use](https://data.bis.org/help/legal) with the BIS named, also in something that is sold if it doesn't cost more for it | Nothing may look as if the BIS stood behind it |
+| US Census Bureau, Bureau of Labor Statistics, Federal Reserve | Public domain | |
 | WHO (second values in `data/checks`) | CC BY-NC-SA 3.0 IGO | **Not for commercial use** |
 | UN Comtrade, through WITS (second values in `data/checks`) | Free apps and fewer than 100,000 records need no permission | We keep a few hundred |
 | World Prison Brief (second values in `data/checks`) | Cite as: World Prison Brief, Institute for Crime & Justice Policy Research | No licence is stated |

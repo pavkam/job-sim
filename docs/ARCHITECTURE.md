@@ -66,7 +66,7 @@ interface Block<V extends string, Config = unknown> {
 }
 ```
 
-- **One owner for each piece of state.** `Month` is a typed record that the stages fill in a fixed order: `abroad in → money → answers → labour → support → housing → finance → markets → wealth → society → demand → industries → state → abroad out`. Each field has one writer. `money` holds a price level and an interest rate, for job-shock-architect-2 (task 447). Today both stay 1 and 0.
+- **One owner for each piece of state.** `Month` is a typed record that the stages fill in a fixed order: `abroad in → money → answers → labour → support → housing → finance → markets → wealth → society → demand → industries → state → abroad out`. Each field has one writer. `money` holds a price level and an interest rate, for the block that will bring prices. Today both stay 1 and 0.
 - **Demand is a sum by cause.** A block adds a term (`byJobless`, `byOwners`, `byTourists`, …) and a cause, and the others don't change.
 - **No `if (iso3 === 'SGP')` inside a block.** A rule of its own is a named implementation with its own test, so a second country can use it.
 - **A definition is data-like code**: typed, read by an economist, with no loop over months, checked with `satisfies`.
@@ -88,26 +88,29 @@ interface Block<V extends string, Config = unknown> {
 
 **An industry** answers five questions: how many people it needs for its output, what stops when they go, who gets the income (pay, owners at home, owners abroad, the state through royalties), where it sells and who sets its price, and what its people do when the work is gone. `standard` is today's rule in `makeAndSell`. A country mixes implementations by share.
 
-**A cohort** belongs to one of the 8 groups, which stay for the curves, the colours and the screen. A curve drawn for a group is shared among its cohorts. Attributes (pay, savings, debts, home, shares held, age, how much software can do) are facts for each country. Behaviours (finding work, where it goes, the pay it accepts, retraining, moving away, starting a business, informal work, giving up) come from an implementation, with ratios to today's values as effects (job-shock-research-3, task 445). To start with, the 8 cohorts are the 8 groups, with identical numbers.
+**A cohort** belongs to one of the 8 groups, which stay for the curves, the colours and the screen. A curve drawn for a group is shared among its cohorts. Attributes (pay, savings, debts, home, shares held, age, how much software can do) are facts for each country. Behaviours (finding work, where it goes, the pay it accepts, retraining, moving away, starting a business, informal work, giving up) come from an implementation, with ratios to today's values as effects. To start with, the 8 cohorts are the 8 groups, with identical numbers.
 
 ## 3. Countries, industries and cohorts as code
 
 The first version of this section said that a kind of economy only names a country. The user corrected that, and the research agrees: some rules really differ. In a slump, state spending stays flat or rises in about 80% of rich countries and falls in more than 90% of developing ones. Informal work grows in slumps, but less where it is already large, which is the opposite of today's start at `informal_work_from` (docs/research/economies.md, main 36ce1a2). These two become implementations (`state.spending: procyclical`, a labour variant for informal work), not thresholds.
 
-Sketches. Source IDs and locators come from task 440. The IDs below are placeholders until it lands.
+Sketches, with the sources of the country research. Housing and support are mixes like state income and industries: town and village, or formal and informal workers, may live by different rules (India, Nigeria, Ghana). Until a block can run parts side by side, a mix of housing or support has one part.
 
 ```ts
 // src/engine/countries/SGP.ts
 export const SGP = {
   iso3: 'SGP',
-  housing: { use: 'public_lease_fund', why: { source: 'sgp_hdb', locator: '(task 440)' } },
-  support: { use: 'savings_fund_and_transfer', why: { source: 'sgp_mom_jobseeker', locator: '(task 440)' } },
-  foreignWorkers: { use: 'leave_on_job_loss', why: { source: 'sgp_mom_workpass', locator: '(task 440)' } },
-  stateIncome: [
-    { use: 'tax', share: 'rest', why: { source: 'sgp_budget', locator: '(task 440)' } },
-    { use: 'fund_returns', share: { fact: 'fund_returns_share_revenue' }, why: { source: 'sgp_budget', locator: '(task 440)' } },
+  housing: [
+    { use: 'public_lease_fund', share: { fact: 'public_housing_share' }, why: { source: 'hdb_keystats_2026', locator: 'Key Statistics FY2025, Statistical Highlights, p. 7' } },
+    { use: 'mortgage_market', share: 'rest', why: { source: 'hdb_keystats_2026', locator: 'Key Statistics FY2025, Statistical Highlights, p. 7' } },
   ],
-  money: { use: 'peg_basket', why: { source: 'sgp_mas', locator: '(task 440)' } }, // a label until task 447 brings prices
+  support: [{ use: 'savings_fund_and_transfer', share: 'rest', why: { source: 'mom_jobseeker_support_factsheet', locator: 'Annex A, pp. 1-2' } }],
+  foreignWorkers: { use: 'leave_on_job_loss', why: { source: 'mom_labour_2h2020', locator: 'paras 4 and 6' } },
+  stateIncome: [
+    { use: 'tax', share: 'rest', why: { source: 'mof_fy2026_are', locator: 's. 1.6, p. 7' } },
+    { use: 'fund_returns', share: { fact: 'fund_returns_share_revenue' }, why: { source: 'mof_fy2026_are', locator: 's. 1.6, p. 7' } },
+  ],
+  money: { use: 'basket', why: { source: 'imf_sgp_aiv_2025', locator: 'section Monetary policy and external reserves' } },
   industries: {}, // every sector standard
   cohorts: {}, // every cohort as in fromFacts
 } as const satisfies CountryDefinition;
@@ -115,18 +118,18 @@ export const SGP = {
 // src/engine/countries/GHA.ts
 export const GHA = {
   iso3: 'GHA',
-  housing: { use: 'family_self_built', why: { source: 'gha_census_housing', locator: '(task 440)' } },
-  support: { use: 'family_informal', why: { judgement: 'No unemployment insurance found; people fall back on family and informal work' } },
+  housing: [{ use: 'family_self_built', share: 'rest', why: { source: 'gss_phc2021_vol3k', locator: 'Tables 5.6 and 5.7' } }],
+  support: [{ use: 'family_informal', share: 'rest', why: { source: 'gha_labour_act_2003', locator: 's. 65' } }], // severance only; LEAP: mofep_leap_indexing_2023 p. 3
   stateIncome: [
-    { use: 'tax', share: 'rest', why: { source: 'gha_budget', locator: '(task 440)' } },
-    { use: 'commodity', share: { fact: 'resource_rents_share_revenue' }, why: { source: 'gha_budget', locator: '(task 440)' } },
+    { use: 'tax', share: 'rest', why: { judgement: 'most of the state\'s income is taxes' } },
+    { use: 'commodity', share: { fact: 'resource_share_revenue' }, why: { judgement: 'gold, oil and cocoa; the share is still to be found' } },
   ],
-  stateSpending: { use: 'procyclical', why: { source: 'frankel_vegh_vuletin', locator: '(task 437)' } },
-  money: { use: 'float_inflation', why: { source: 'gha_bog', locator: '(task 440)' } },
+  stateSpending: { use: 'procyclical', why: { source: 'ilzetzki_vegh_2008', locator: 'Tables 1-4' } },
+  money: { use: 'target', why: { source: 'bog_ar_2025', locator: 'pp. 2, 9' } },
   industries: {
     mining: [
-      { use: 'largeScale', share: 'rest', why: { source: 'gha_minerals', locator: '(task 440)' } },
-      { use: 'byHand', share: { fact: 'artisanal_mining_labour_share' }, why: { source: 'gha_minerals', locator: '(task 440)' } },
+      { use: 'largeScale', share: 'rest', why: { source: 'eiti_gha_asm_2020', locator: 'p. 2' } },
+      { use: 'byHand', share: { fact: 'artisanal_mining_labour_share' }, why: { source: 'eiti_gha_asm_2020', locator: 'p. 2' } },
     ],
   },
   cohorts: {},

@@ -23,11 +23,23 @@ import { EXAMPLE_EFFECTS, exampleCountry, exampleHost, examplePort, exampleRun }
 import { NAMED_FACTS } from '../explain';
 import type { PackedEffect } from '../files';
 import { TAXONOMY } from '../taxonomy';
-import modelDoc from '../../../docs/MODEL.md?raw';
+import modelOverview from '../../../docs/MODEL.md?raw';
 import { CAUSES, type CauseInfo } from './causes';
 import { chooseEffect, markBorrowed, readEffects } from './effects';
 import { simulate } from './run';
 import { prepare } from './start';
+
+/** docs/MODEL.md and the pages of docs/model, which together describe the model. */
+const modelDoc = [
+  modelOverview,
+  ...Object.values(
+    import.meta.glob<string>('../../../docs/model/*.md', {
+      query: '?raw',
+      import: 'default',
+      eager: true,
+    }),
+  ),
+].join('\n');
 
 interface Shock {
   lost?: number;
@@ -631,7 +643,7 @@ describe('the evidence', () => {
     expect(ends('equivalence', 0.25, 0.45)).toEqual([0.25, 0.45]);
   });
 
-  it('is in docs/MODEL.md, which names nothing that does not exist', () => {
+  it('is in docs/MODEL.md or docs/model, which name nothing that does not exist', () => {
     const inDocs = [...modelDoc.matchAll(/`([a-z]+(?:_[a-z]+)+)`/g)].map(([, id]) => id!);
     const indicators: readonly string[] = INDICATORS.map(({ id }) => id);
     expect(used.filter(id => !inDocs.includes(id))).toEqual([]);

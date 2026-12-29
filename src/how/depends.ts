@@ -15,6 +15,23 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   crime_property_unemployment: 'How much theft rises when people are out of work',
   crime_violent_unemployment: 'How much homicide rises when people are out of work',
   downgrade_share: 'How many look for another kind of work',
+  cohort_job_finding_rate:
+    'How fast people of this kind of work find a new job, compared with others',
+  cohort_exit_workforce: 'How many of this kind of work stop looking, compared with others',
+  cohort_early_retirement:
+    'How many of this kind of work retire after a layoff, compared with others',
+  cohort_disabled_after_job_loss:
+    'How many of this kind of work are too ill to work after a layoff, compared with others',
+  cohort_lasting_pay_loss:
+    'How often a new job pays much less for this kind of work, compared with others',
+  cohort_downgrade_share:
+    'How many of this kind of work end up in another kind, compared with others',
+  cohort_benefit_coverage:
+    'How many of this kind of work get unemployment benefits, compared with others',
+  cohort_self_employment_after_job_loss:
+    'How many of this kind of work become their own boss after a layoff, compared with others',
+  cohort_moved_for_work: 'How many of this kind of work move away for a job, compared with others',
+  cohort_layoff_risk: 'How often this kind of work is laid off, compared with others',
   early_retirement: 'How many retire when they lose their job',
   exit_workforce: 'How many stop looking for work',
   fertility_after_job_loss: 'How many fewer children people have after losing a job',
@@ -110,6 +127,19 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   trait_deep_finance: 'When a country has much credit',
   trait_high_public_debt: 'When the state owes much',
   trait_tourism_dependent: 'When a country lives from tourism',
+  state_spending_elasticity_developing:
+    'How much a developing country cuts state spending in a slump',
+  state_spending_elasticity_rich: 'How much a rich country changes state spending in a slump',
+  cost_pass_through: 'How much of what companies save on pay reaches prices',
+  shortage_inflation: 'How much prices rise when supply falls short',
+  wealth_effect_housing: 'How much less people spend when their homes lose value',
+  wealth_effect_stocks: 'How much less people spend when their shares lose value',
+  equity_flow_multiplier: 'How far share prices move when shares are bought or sold',
+  sovereign_bond_flow_price: 'How far bond prices move when funds must sell',
+  forced_selling: 'When funds must sell at a bad moment',
+  safe_haven_flight: 'When money flees into the safest bonds',
+  remittance_host_income: 'How much less migrants send home when work abroad is scarce',
+  capital_retrenchment: 'When money is pulled home in a crisis',
   tourism_income_elasticity: 'How much less people travel abroad when they earn less',
   mining_workers_per_output_small: 'How many more people hand-dug mining needs for the same output',
   mining_state_take: 'How much of mining profits the state takes',

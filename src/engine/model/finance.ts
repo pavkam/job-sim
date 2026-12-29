@@ -1,0 +1,52 @@
+/** Offices, loans and banks: how many loans go bad, from homes, from people without work and from empty offices. */
+import type { Book } from './book';
+import type { Work } from './month';
+import { clamp, sumOf } from './numbers';
+import type { Rules } from './rules';
+
+export interface FinanceSetup {
+  /** Jobs by group now, and at the start. The first is the labour market's own array, read only. */
+  readonly jobs: Float64Array;
+  readonly jobs0: Float64Array;
+  /** Groups that work at a desk in an office. */
+  readonly officeGroups: readonly number[];
+  readonly vacancy0: number;
+  readonly badLoans0: number;
+  /** What is owed, as a share of GDP. */
+  readonly debts: { readonly homes: number; readonly other: number; readonly offices: number };
+  readonly allDebts: number;
+}
+
+export interface Finance {
+  /** Returns the share of bad loans. */
+  step(month: number, work: Work, book: Book): number;
+}
+
+export function beginFinance(e: Rules, setup: FinanceSetup): Finance {
+  const { jobs, jobs0, officeGroups, vacancy0, debts, allDebts } = setup;
+  return {
+    step(month, { without }, book) {
+      const desks = officeGroups.reduce((sum, g) => sum + jobs[g]!, 0);
+      const desks0 = officeGroups.reduce((sum, g) => sum + jobs0[g]!, 0);
+      const emptied = desks0 > 0 ? e.offices * (1 - desks / desks0) * (1 - vacancy0) : 0;
+      const emptyBefore = book.change('officeVacancy', month - 1);
+      book.add('officeVacancy', month, {
+        desks: clamp(emptyBefore + (emptied - emptyBefore) / 12, -vacancy0, 1 - vacancy0),
+      });
+      const failing = {
+        homes: (book.change('mortgageDefaults', month) * debts.homes) / allDebts,
+        other: (e.loans * without * debts.other) / allDebts,
+        offices: (e.officeLoans * book.change('officeVacancy', month) * debts.offices) / allDebts,
+      };
+      book.set(
+        'badLoans',
+        month,
+        clamp(setup.badLoans0 + sumOf(Object.values(failing)), 0, 1),
+        failing,
+      );
+      const badLoans = book.change('badLoans', month);
+      book.add('bankLosses', month, { loans: e.bankLoss * allDebts * badLoans });
+      return badLoans;
+    },
+  };
+}

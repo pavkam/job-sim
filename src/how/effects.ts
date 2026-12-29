@@ -23,6 +23,46 @@ const ONE_MORE = 'With one more in 100 without work,';
 const SAID: Readonly<Record<string, Said>> = {
   early_retirement: [percent, '# of those who lose a job retire at once.'],
   exit_workforce: [percent, 'Each month, # of those out of work stop looking.'],
+  cohort_job_finding_rate: [
+    times,
+    'In this kind of work, people who lose a job find a new one # as fast as other laid-off workers in the US.',
+  ],
+  cohort_exit_workforce: [
+    times,
+    'In this kind of work, # as many of those laid off stop looking as among other laid-off workers in the US.',
+  ],
+  cohort_early_retirement: [
+    times,
+    'In this kind of work, # as many of those laid off retire as among other laid-off workers in the US.',
+  ],
+  cohort_disabled_after_job_loss: [
+    times,
+    'In this kind of work, # as many of those laid off are too ill to work as among other laid-off workers in the US.',
+  ],
+  cohort_lasting_pay_loss: [
+    times,
+    'In this kind of work, a new job pays a fifth less or worse # as often as for other laid-off workers in the US.',
+  ],
+  cohort_downgrade_share: [
+    times,
+    'In this kind of work, # as many of those who find work again end up in another kind as among other laid-off workers in the US.',
+  ],
+  cohort_benefit_coverage: [
+    times,
+    'In this kind of work, # as many of those laid off get unemployment benefits as among other laid-off workers in the US.',
+  ],
+  cohort_self_employment_after_job_loss: [
+    times,
+    'In this kind of work, # as many of those laid off become their own boss as among other laid-off workers in the US.',
+  ],
+  cohort_moved_for_work: [
+    times,
+    'In this kind of work, # as many of those laid off move away for a job as among other laid-off workers in the US.',
+  ],
+  cohort_layoff_risk: [
+    times,
+    'People in this kind of work lose their job # as often as the average worker in the US.',
+  ],
   informal_work_from: [
     percent,
     'Where more than # of all work is informal, people who lose a job fall back on it.',
@@ -283,6 +323,48 @@ const SAID: Readonly<Record<string, Said>> = {
   trait_commodity_dependent: [
     percent,
     'Where more than # of the goods a country sells abroad are raw materials, it is called commodity-dependent.',
+  ],
+  state_spending_elasticity_developing: [
+    value => percent(value / 100),
+    'When the economy shrinks by 1%, the state spends # less.',
+  ],
+  state_spending_elasticity_rich: [
+    value => percent(value / 100),
+    'When the economy shrinks by 1%, the state changes its spending by #.',
+  ],
+  cost_pass_through: [percent, 'Of what companies save on pay, # reaches the prices people pay.'],
+  shortage_inflation: [
+    points,
+    'When 1% of what people want to buy cannot be had, yearly inflation rises by #.',
+  ],
+  wealth_effect_housing: [
+    signedDollars,
+    'When a home loses $1 of value, its owners spend # less each year.',
+  ],
+  wealth_effect_stocks: [
+    signedDollars,
+    'When shares lose $1 of value, their owners spend # less each year.',
+  ],
+  equity_flow_multiplier: [asPercent, 'When 1% of all shares are sold, share prices fall by #.'],
+  sovereign_bond_flow_price: [
+    asPercent,
+    "When investors can hold 1% fewer of a state's bonds, their price rises by #.",
+  ],
+  forced_selling: [
+    plain,
+    'Funds that lose savers must sell, and what they sell becomes cheaper than the news would justify.',
+  ],
+  safe_haven_flight: [
+    plain,
+    'In a world slump, money moves into the bonds of a few safe states, and out of the rest.',
+  ],
+  remittance_host_income: [
+    value => percent(value / 100),
+    'When the countries where migrants work lose 1% of income, the money they send home falls by #.',
+  ],
+  capital_retrenchment: [
+    plain,
+    'In a crisis, foreigners pull their money out and people at home bring theirs back.',
   ],
   tourism_income_elasticity: [
     value => percent(value / 100),

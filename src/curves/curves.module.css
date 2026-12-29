@@ -52,7 +52,7 @@
 }
 
 /* So that seven shapes fit beside Undo, or in two rows. */
-@media (min-width: 641px) and (max-width: 1359px) {
+@media (min-width: 641px) and (max-width: 1439px) {
   .presets {
     flex-wrap: wrap;
     gap: 4px;
@@ -79,9 +79,29 @@
 
 .presets path {
   fill: none;
-  stroke: currentColor;
+  stroke: var(--lost);
   stroke-width: 2;
   stroke-linecap: round;
+}
+
+.presets [data-which='created'] path {
+  stroke: var(--created-line);
+}
+
+.presets path:first-child {
+  fill: var(--lost);
+  stroke: none;
+  opacity: 0.25;
+}
+
+.presets [data-which='created'] path:first-child {
+  fill: var(--created);
+  stroke: none;
+  opacity: 0.6;
+}
+
+.presets button[aria-pressed='true'] path:last-child {
+  stroke: currentColor;
 }
 
 .board :is(button, input + span, [role='slider']):focus-visible {
@@ -120,9 +140,28 @@
     color var(--fast) var(--ease);
 }
 
+/* The colour of the line in the graphs that the ready-made shapes will change. */
+.choice [data-line]::before {
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--lost);
+  content: '';
+}
+
+.choice [data-line='created']::before {
+  background: var(--created);
+}
+
 .choice input:checked + span {
   background: var(--ink);
   color: var(--plate);
+}
+
+/* Dark on dark, so it gets a rim. */
+.choice input:checked + [data-line='lost']::before {
+  box-shadow: 0 0 0 1.5px var(--plate);
 }
 
 .choice input:focus-visible + span {
@@ -860,7 +899,11 @@
   }
 
   .tools > span {
-    display: none;
+    width: 100%;
+  }
+
+  .tools .choice span {
+    padding: 0 10px;
   }
 
   .picker {

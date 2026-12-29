@@ -5,6 +5,7 @@
 // the World Bank value-added shares of agriculture, industry and services (estimated, m_sector_estimate).
 // Run: node scripts/data/economy_sectors.mjs. Writes data/facts/economy_sectors.csv and data/checks/economy_sectors.csv.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readAma } from './lib/ama.mjs';
 import { donors as fillDonors, median } from './lib/fill.mjs';
 import { execFileSync } from 'node:child_process';
 
@@ -119,6 +120,34 @@ for (const [code, key] of [['NV.AGR.TOTL.ZS', 'agri'], ['NV.IND.TOTL.ZS', 'indus
     }
   }
 }
+
+// Where the World Bank's three shares are missing, 0 or more than 10 years old (Venezuela: 0, 0 and 0 in 2011), the UN's main aggregates
+// (lib/ama.mjs) give them for a newer year: agriculture ISIC A-B, industry C-F, services G-P, each over GDP, as the World Bank defines them.
+const ama = readAma();
+let nUn = 0;
+for (const [iso, entry] of ama) {
+  const w = wb[iso];
+  const stale = !w?.agri?.v || !w.industry?.v || !w.services?.v || Number(today.slice(0, 4)) - Number(w.industry.y) > 10;
+  if (!stale) {
+    continue;
+  }
+  const y = [...entry.years.keys()].sort((a, b) => b - a).find(k => {
+    const v = entry.years.get(k);
+    return v.gdp > 0 && v.va_agri > 0 && v.va_mining_mfg_utilities > 0 && v.va_construction >= 0 && v.va_trade_hotels > 0 && v.va_transport_comms > 0 && v.va_other > 0;
+  });
+  if (y === undefined || y <= Number(w?.industry?.y ?? 0)) {
+    continue;
+  }
+  const v = entry.years.get(y);
+  wb[iso] = {
+    agri: { v: v.va_agri / v.gdp, y: String(y) },
+    industry: { v: (v.va_mining_mfg_utilities + v.va_construction) / v.gdp, y: String(y) },
+    services: { v: (v.va_trade_hotels + v.va_transport_comms + v.va_other) / v.gdp, y: String(y) },
+    un: true,
+  };
+  nUn++;
+}
+console.log('broad shares from the UN for', nUn, 'places');
 
 const facts = [];
 const checks = [];
@@ -399,7 +428,10 @@ for (const iso of [...keep].sort()) {
       shares[s] = v;
     }
   }
-  emit(iso, shares, w.industry.y, 'ours_fill', () => 'Estimated: World Bank value added of agriculture, industry and services (NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.SRV.TOTL.ZS) split by employment (ILO) times the median relative productivity of the OECD countries', 'estimated', 'm_sector_estimate', 'Estimated from three broad shares, employment by kind of business and OECD relative productivity');
+  const broad = w.un
+    ? 'UN Statistics Division main aggregates, value added of ISIC A-B, C-F and G-P over GDP, current US dollars,'
+    : 'World Bank value added of agriculture, industry and services (NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.SRV.TOTL.ZS)';
+  emit(iso, shares, w.industry.y, 'ours_fill', () => 'Estimated: ' + broad + ' split by employment (ILO) times the median relative productivity of the OECD countries', 'estimated', 'm_sector_estimate', 'Estimated from three broad shares, employment by kind of business and OECD relative productivity');
   nE++;
 }
 const haveSec = new Set(facts.map((f) => f.split(',')[0]));

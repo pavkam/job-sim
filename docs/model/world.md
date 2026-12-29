@@ -1,0 +1,55 @@
+# The whole world at once
+
+## In plain words
+
+When you choose the world, every country that can be simulated runs at the same time, month by month. Each goes through its own month as in a run alone. In addition, when a country buys less from abroad, the countries that sell to it sell less, a month later. So a shock in one country reaches its trading partners, and from them their partners.
+
+Choosing a single country can also run inside the world: then only that country is shocked, and the others feel it only through trade.
+
+## How it is done
+
+**Who is shocked.** With the world chosen, every country gets the same curves. With one country chosen in a world run, the others get no shock and only the same benefits dial.
+
+**What a country buys less.** Part of every change in what is asked for at home is bought abroad. The model takes that part as the share of imports in all that is bought:
+
+$$
+k_c = \frac{Y_c}{Y_c + M_c}, \qquad m_c = -\frac{\Delta D_c\,(1 - k_c)}{M_c}
+$$
+
+- $k_c$: part of what country $c$ buys that is made at home (`kept`). $Y_c$: its GDP. $M_c$: its imports at the start.
+- $\Delta D_c$: the change in what it wants: household spending, investment, and lost exports, because what is sold abroad contains imported parts too.
+- $m_c$: share of its imports it no longer buys (`importsLost`).
+
+**Who loses the sale.** A table $T_{s,b}$ says how much seller $s$ sells to buyer $b$. The 15 largest buyers of each country's goods are known (`exports_to`, a share of the seller's GDP). If they add up to more than its exports, because goods pass through, they are scaled down to its exports. The rest of its exports, services and smaller partners, about half in a typical country, is spread over the others in proportion to what each imports beyond the part that is already known. That spreading is our assumption. Then each buyer's loss is shared out by who sells to it:
+
+$$
+x_s = \frac{1}{X_s}\sum_b T_{s,b}\;\frac{m_b\,M_b}{\sum_{s'} T_{s',b}}
+$$
+
+- $x_s$: share of its exports that seller $s$ can no longer sell (`exportsLost`). $X_s$: its exports at the start.
+
+Sellers and buyers never report quite the same trade, so a buyer's loss is divided by what the table says it buys, not by its own count of imports. That way every dollar not bought is a dollar not sold by someone.
+
+**A month later.** What countries buy less in month $m$ is missing from the sales of the others in month $m+1$. In that month each seller's exports fall by $x_s$, and that falls on its kinds of business by how much they sell abroad (see [Spending and the loop to jobs](spending.md)). Because of the lag the order of the countries doesn't matter: all of them finish month $m$ before any trade passes on.
+
+**Adding up.** People, flows between places and money in dollars are added over all countries. Rates are averaged: by workforce for those about people, such as unemployment and the share of the five fifths, by GDP for those about money, such as public debt in points of GDP. Pay in a group is averaged over the people who work in it. A country opened from a world run is run again alone with the exports it lost in the world, and gives the same numbers, which a test checks.
+
+**Why this way.** Trade is the largest channel by which a slump abroad reaches a country, and the one the data covers for all countries. A lag of one month is the simplest rule that keeps the result independent of the order and lets each country keep its own month.
+
+- **What a country buys less:** part of every drop in spending and investment falls on imports, and so does part of every lost export, because what is sold abroad contains imported parts.
+- **Who loses the sale:** the 15 largest buyers of each country's goods are known (`exports_to`). Everything else, services and smaller partners, is about half of exports in a typical country. We spread it over what the others import beyond the known part. That is an assumption.
+- **It adds up.** Every dollar not bought is a dollar not sold by someone. The order of the countries doesn't matter.
+<!-- example:world -->
+- **What it looks like.** If all groups in the United States lose 3% of their jobs a year for ten years and nobody else does, GDP after ten years is 14.7% lower there, 5.6% in Mexico, 5.4% in Vietnam, 5.2% in Cambodia, 4.1% in Taiwan, and 1.5% in Germany. If only Germany does, Czech Republic is hit most (1.4%), then Hungary (1.0%). No new jobs, pay unchanged, output kept in full, 2027 to 2036. We haven't compared these sizes with a study yet. If every country loses as many, the hardest hit are Taiwan (22.2%), China (21.7%), Qatar (20.7%), leaving out the countries whose figures can't be ranked (`HARD_TO_RANK` in `src/contract/ranking.ts`). Our own rule for investment shapes this order, so don't read it as a finding.
+<!-- /example -->
+- **Countries with doubtful figures** (measured on 2026-12-29): Turkmenistan would come first in that run (34% lower) and fifth when only the United States is hit, but only with the UN's figures (exports 74% of GDP, investment 50%). With the World Bank's (14% and 17%, and household spending set by us to 60%) it falls to 23rd and 149th place. Guyana's figures are of 2005, before its oil. So lists of the hardest hit should leave both out (`HARD_TO_RANK` in `src/contract/ranking.ts`).
+- **Why one country is hit harder than another.** `Simulator.contrast` runs each country again with one group of facts of the other: kinds of work, benefits, informal work, finding work, home loans and savings, taxes, exports, investment, spending at home, the share of pay, kinds of business. The mean of what that changes in both directions is the part of the gap that the group explains. Imports take what is left, but never less than the smaller imports of the two. Facts work together, so the parts don't add up exactly: in 87% of the 172 gaps of half a point or more that we tried with random pairs they come within a third. Where they miss it by more than half, the app gives no reason. These are reasons inside our model, not findings about the countries.
+- **Left out:** exchange rates, prices on world markets, money sent home by migrants, and companies that move production.
+- Where a publisher gives 0 for something no country lacks (household spending in Venezuela), we treat it as missing.
+
+## In the code
+
+- The world run: [`runWorld`](../../src/engine/world.ts), and who gets which shock: [`scenarioIn`](../../src/engine/world.ts).
+- Who sells to whom: [`linkTrade`](../../src/engine/trade.ts).
+- What a country buys less: `importsMoved` in [`beginState`](../../src/engine/model/state.ts), and the lost exports in [`makeAndSell`](../../src/engine/model/run.ts).
+- What comes next for the world (tourists, holdings of shares and bonds abroad, money sent home): [ARCHITECTURE.md](../ARCHITECTURE.md#4-where-the-new-things-plug-in).

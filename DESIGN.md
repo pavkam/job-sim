@@ -268,6 +268,7 @@ Shape is the same. In Watch the world opens on the **map**: the whole stage turn
 
 ### Sharing, and curves of one's own
 - **"Copy link"** is a text button in the top bar on Shape and Watch, left of *Tables*. After a click it reads "Link copied" for 2 seconds, in a fixed width, so that nothing beside it moves. If the browser doesn't allow copying, the link appears below in a field, selected.
+- **GitHub's mark** is the last thing in the top bar on every page and opens the code in a new tab. In the menu of a narrow window it has its words beside it, "The code on GitHub".
 - The link holds the country, curves, dials, years, seed and, on Watch, the month. It opens paused at that month and never through the first visit. **The comparison is part of it,** always in full, so that an old link still shows the same story. In an opened link own curves are called "other curves", because "your curves from before" is only true for the sender.
 - **If data or model changed since,** a line under the top bar says: "The data is newer than this link. The curves are the same, some numbers may differ." Below 600 wide: "Newer data: some numbers may differ.", on one line. It can be closed. Its 40 come from the stage, never from the charts.
 - **A damaged link** says "This link is incomplete, so we can't show what was sent", with the button "Choose a country". Never curves that could pass for the sender's.
@@ -426,7 +427,7 @@ Eight graphs, about 330 x 286. Header (44): figure, short name, people. Footer: 
 - **Moving sideways draws.** Up and down pulls the bump. After 12 px sideways every year the pointer passes gets its height, and within 6 px up or down it stays level, so that a trembling hand draws a flat line in one stroke. Nothing else changes.
 - The line under the title says what the area is: "The dark area is the jobs lost in each year: pull it down, or draw along it. Yellow is new jobs: pull it up. Solid yellow is what they pay. Click a year to set only that one." The dotted line reads "3 of 100 a year".
 - **Start and end** are two flags on the time axis, hit area 24. Dragging stretches the curve between them. New jobs have their own two flags above the line, shown on hover and focus.
-- **Presets** are seven small drawings with a name. The first is "None", a flat line on zero, and clears. In a graph's menu it stands beside the heading. The row on top sets all groups and keeps how hard each is hit. The menu in a graph's header sets one.
+- **Presets** are seven small drawings with a name. The first is "None", a flat line on zero, and clears. In a graph's menu it stands beside the heading. The row on top says "All 8 groups at once" and keeps how hard each is hit. Its switch, Jobs lost or New jobs, decides which line the shapes change: they are drawn as in the graphs, losses hanging down in their colour, new jobs rising in theirs. The menu in a graph's header sets one.
 - Double-click or Backspace on a line sets it to zero. Undo and redo with the usual keys, 50 steps.
 - **Keyboard:** each line is a slider group. Left and right choose a year, up and down change only that year, to the next half of 100 jobs, with Shift by 5, pay to the next 5%. Screen readers hear "2031, 8.4% of jobs lost a year".
 - In Watch, "Change its curve" in an opened group shows the same graph at 440 x 320 over the country. The run follows while pulling.

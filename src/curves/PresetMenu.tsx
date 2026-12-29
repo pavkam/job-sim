@@ -83,11 +83,16 @@ export function PresetMenu({ name, values, onPick }: Props) {
             <div key={which} role="group" aria-label={label}>
               <div className={styles.menuHead}>
                 <h4>{label}</h4>
-                <PresetButton preset="none" onPick={id => onPick(which, id)} />
+                <PresetButton preset="none" which={which} onPick={id => onPick(which, id)} />
               </div>
               <div className={styles.presets}>
                 {PRESET_IDS.map(preset => (
-                  <PresetButton key={preset} preset={preset} onPick={id => onPick(which, id)} />
+                  <PresetButton
+                    key={preset}
+                    preset={preset}
+                    which={which}
+                    onPick={id => onPick(which, id)}
+                  />
                 ))}
               </div>
             </div>

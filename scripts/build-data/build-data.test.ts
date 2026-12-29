@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseCsv } from '../../src/engine/csv';
-import { findProblems, uncheckedIn } from './check';
+import { findProblems, oldIn, uncheckedIn } from './check';
 import { type Data, type Row } from './data';
 
 const rows = (...cells: Record<string, string>[]): Row[] =>
@@ -109,6 +109,19 @@ describe('the data rules', () => {
     // The growth of one year beside the size itself: that can't agree.
     expect(findProblems(checked({ second_value: '0.00114' }))).toHaveLength(1);
     expect(findProblems(checked({ second_value: fact.value }))).toEqual([]);
+  });
+
+  it('list engine numbers older than 10 years, and stop at those older than 15 without a note', () => {
+    const at = (year: string, note = ''): ReturnType<typeof oldIn> =>
+      oldIn(dataWith({ facts: rows({ ...fact, year, note }) }), 2026);
+    expect(at('2016')).toEqual({ old: [], problems: [] });
+    expect(at('2015').old).toHaveLength(1);
+    expect(at('2015').problems).toEqual([]);
+    expect(at('2010').problems).toHaveLength(1);
+    expect(at('2010', 'The newest survey').problems).toEqual([]);
+    expect(
+      oldIn(dataWith({ facts: rows({ ...fact, year: '1990', quality: 'estimated' }) }), 2026).old,
+    ).toEqual([]);
   });
 
   it('find a fact that nobody checked', () => {

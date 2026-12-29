@@ -386,6 +386,31 @@ export const INDICATORS = [
     what: 'Average yearly interest the state pays on its debt',
   },
   {
+    id: 'inflation_expected',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'How fast prices are expected to rise each year, on average, over the next six years',
+  },
+  {
+    id: 'policy_rate',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'The interest rate the central bank sets, a year',
+  },
+  {
+    id: 'monetary_regime',
+    unit: 'share',
+    // The kind (target, union, peg, basket, dollarised or none) and the currency a peg is held to (USD, EUR, composite, other or none).
+    by: 'regime|anchor',
+    topic: 'economy',
+    need: 'app',
+    what: 'Which kind of money policy the country has: 1 for its kind',
+  },
+  {
     id: 'gini',
     unit: 'share',
     by: '',
@@ -456,6 +481,14 @@ export const INDICATORS = [
     topic: 'economy',
     need: 'engine',
     what: 'Share of the unemployed who receive unemployment benefits',
+  },
+  {
+    id: 'benefit_right_after_job_loss',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of people who have just lost a job who have a right to unemployment benefits',
   },
   {
     id: 'benefit_replacement',
@@ -713,7 +746,7 @@ export const INDICATORS = [
     need: 'app',
     what: 'Share of people by religion',
   },
-  // Kinds of economy, tourism, owners' wealth and markets (task 437), and countries defined as code (task 440).
+  // Kinds of economy, tourism, owners' wealth and markets, and countries defined as code.
   {
     id: 'commodity_export_share',
     unit: 'share',
@@ -787,12 +820,29 @@ export const INDICATORS = [
     what: 'Value of the shares of companies listed at home',
   },
   {
+    id: 'reserve_currency_share',
+    unit: 'share',
+    // USD, EUR, JPY, GBP, CNY and other; world only.
+    by: 'currency',
+    topic: 'economy',
+    need: 'app',
+    what: "Share of the world's central bank reserves held in this currency",
+  },
+  {
+    id: 'government_bond_yield_10y',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: "Yearly interest the market asks on the state's 10-year bonds: what new long-term debt costs",
+  },
+  {
     id: 'wealth_by_asset',
     unit: 'share',
     by: 'asset',
     topic: 'economy',
     need: 'app',
-    what: 'Share of what households own, after debts, held in this kind of asset',
+    what: 'Share of what households own, before debts, held in this kind of asset',
   },
   {
     id: 'equity_share_by_band',
@@ -907,6 +957,14 @@ export const INDICATORS = [
     what: "Share of the state's income that comes from returns on its reserves",
   },
   {
+    id: 'resource_share_revenue',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: "Share of the state's income that comes from oil, gas and mining",
+  },
+  {
     id: 'goods_export_share',
     unit: 'share',
     by: 'good',
@@ -938,7 +996,7 @@ export const INDICATORS = [
     need: 'app',
     what: 'Households that get regular money from the state',
   },
-  // Cohorts defined as code (task 445). In data/facts/cohorts*.csv, the category is a cohort of data/taxonomy/cohorts.csv.
+  // Cohorts defined as code. In data/facts/cohorts*.csv, the category is a cohort of data/taxonomy/cohorts.csv.
   {
     id: 'displaced_per_year',
     unit: 'ratio',

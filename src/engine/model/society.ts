@@ -1,0 +1,154 @@
+/** Inequality, resentment and unrest, and what owners get of a change in profits. */
+import type { Book } from './book';
+import type { Distribution } from './distribution';
+import type { Effects } from './effects';
+import type { PeopleNow, Work } from './month';
+import { clamp, sumOf } from './numbers';
+import type { Rules } from './rules';
+import type { Start } from './start';
+
+/** Chance of unrest from its starting chance and pushes in log odds. */
+const CHANCE_OF = (first: number, push: number): number => {
+  const known = clamp(first, 0.0001, 0.9);
+  return 1 / (1 + ((1 - known) / known) * Math.exp(-push));
+};
+
+const GROUPS = 8;
+/** Months that a drawn time of unrest lasts. */
+const UNREST_MONTHS = 2;
+
+export interface SocietySetup {
+  readonly start: Start;
+  readonly incomes: Distribution;
+  /** Pay of each group, by month. */
+  readonly groupPay: readonly Float64Array[];
+  readonly afterTax: readonly number[];
+  readonly statePay: number;
+  readonly total: number;
+  readonly months: number;
+  readonly gdp0: number;
+  readonly profits0: number;
+  readonly profitTax: number;
+  readonly draw: () => number;
+}
+
+export interface Society {
+  /** What owners have got so far of a change in profits after tax. Demand reads it. */
+  payoutMoved(): number;
+  step(month: number, work: Work, now: PeopleNow, book: Book): void;
+  readonly unrest: { from: number; to: number }[];
+  readonly unrestRange: { readonly low: Float64Array; readonly high: Float64Array };
+}
+
+/** Where society stands at the start. Pure: the book needs it before the run begins. */
+export function societyStart(
+  fact: (indicator: 'gini' | 'trust_in_government') => number,
+  effects: Effects,
+) {
+  const unrestBase = effects.range('unrest_base');
+  return {
+    gini0: fact('gini'),
+    unrestBase,
+    unrestWork: effects.range('unrest_unemployment'),
+    unrestGap: effects.range('unrest_inequality'),
+    unrest0: CHANCE_OF(unrestBase.default, 0),
+    distrust: clamp(1 - fact('trust_in_government'), 0, 1),
+  };
+}
+export type SocietyStart = ReturnType<typeof societyStart>;
+
+export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): Society {
+  const { gini0, unrestBase, unrestWork, unrestGap, unrest0, distrust } = at;
+  const chanceOf = CHANCE_OF;
+  const unrest: { from: number; to: number }[] = [];
+  const unrestRange = {
+    low: new Float64Array(setup.months + 1).fill(chanceOf(unrestBase.low, 0)),
+    high: new Float64Array(setup.months + 1).fill(chanceOf(unrestBase.high, 0)),
+  };
+  const netPay = new Float64Array(GROUPS);
+  const state = { payoutMoved: 0 };
+
+  function step(month: number, { without, payLost }: Work, now: PeopleNow, book: Book): void {
+    const profitsBefore = book.change('profits', month - 1);
+    // Owners get and spend a change in profits little by little.
+    const keptProfits = profitsBefore - book.change('taxOnProfits', month - 1);
+    state.payoutMoved += (keptProfits - state.payoutMoved) / e.payoutMonths;
+    const payout = setup.profits0 - setup.profitTax + state.payoutMoved;
+    for (let g = 0; g < GROUPS; g++) {
+      netPay[g] = (setup.groupPay[g]![month]! / setup.start.payPart) * (1 - setup.start.taxOnPay);
+    }
+    const onAny = now.onBenefits.map((count, g) => count + now.onLonger[g]!);
+    const paidEach = onAny.map((count, g) =>
+      count > 0
+        ? (setup.afterTax[g]! *
+            (now.onBenefits[g]! * now.benefitRate + now.onLonger[g]! * e.benefitFloor)) /
+          count
+        : 0,
+    );
+    const spread = setup.incomes.at(month, {
+      jobs: now.atWork,
+      pay: netPay,
+      onBenefits: onAny,
+      ...(now.paidOut > 0 && { benefitPay: paidEach }),
+      benefitsBefore: now.before.benefits,
+      onSupport: now.before.support + sumOf(now.onSupport),
+      noIncome:
+        now.before.noIncome +
+        sumOf(now.stillLooking) -
+        sumOf(onAny) -
+        sumOf(now.onSupport) +
+        sumOf(now.away.leftWorkforce) +
+        sumOf(now.away.ill) +
+        sumOf(now.away.crime),
+      payout: e.payout * Math.max(0, payout),
+      hiredByState: {
+        count: sumOf(now.hiredByState),
+        pay: setup.statePay * (1 - setup.start.taxOnPay),
+      },
+      forEveryone: now.levy / setup.total,
+    });
+    book.set('gini', month, clamp(gini0 + spread.total, 0, 1), spread);
+    const gap = book.change('gini', month);
+    const anger = {
+      jobless: e.angerWork * without,
+      inequality: e.angerGap * gap,
+      pay: e.angerPay * payLost,
+    };
+    book.set('resentment', month, clamp(distrust + sumOf(Object.values(anger)), 0, 1), anger);
+    const [work, inequality] = [without * 100, gap * 100];
+    const odds = {
+      jobless: unrestWork.default * work,
+      inequality: unrestGap.default * inequality,
+    };
+    const unrestChance = chanceOf(unrestBase.default, sumOf(Object.values(odds)));
+    // Each rule at the end that makes unrest least or most likely. Which end that is depends on the direction of the change.
+    const ends = [
+      [unrestWork.low * work, unrestWork.high * work],
+      [unrestGap.low * inequality, unrestGap.high * inequality],
+    ] as const;
+    unrestRange.low[month] = chanceOf(
+      unrestBase.low,
+      ends.reduce((sum, [a, b]) => sum + Math.min(a, b), 0),
+    );
+    unrestRange.high[month] = chanceOf(
+      unrestBase.high,
+      ends.reduce((sum, [a, b]) => sum + Math.max(a, b), 0),
+    );
+    book.set('unrestChance', month, unrestChance, odds);
+    book.add('unrestCost', month, {
+      chance: (unrestChance - unrest0) * e.unrestDamage * setup.gdp0,
+    });
+    const added = Math.max(0, unrestChance - unrest0);
+    const luck = setup.draw();
+    if (luck < 1 - (1 - added) ** (1 / 12) && (unrest.at(-1)?.to ?? 0) < month) {
+      unrest.push({ from: month, to: Math.min(setup.months, month + UNREST_MONTHS - 1) });
+    }
+  }
+
+  return {
+    payoutMoved: () => state.payoutMoved,
+    step,
+    unrest,
+    unrestRange,
+  };
+}

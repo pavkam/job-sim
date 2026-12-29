@@ -3,6 +3,7 @@ import type { Row } from './data.ts';
 /** Who entered the records of a topic in data/facts or data/episodes, by the first word of the file. See docs/research. */
 const ENTERED_BY: Readonly<Record<string, string>> = {
   cohorts: 'job-shock-research-3',
+  countries: 'job-shock-research-3',
   economy: 'job-shock-research-2',
   labour: 'job-shock-research',
   society: 'job-shock-research-3',

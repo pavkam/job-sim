@@ -1,0 +1,74 @@
+# Inequality, resentment and unrest
+
+## In plain words
+
+When people lose their job or earn less, the gap between rich and poor usually widens. The model measures how its own incomes spread out, and moves the published inequality of the country by as much. Resentment is an index of our own: it starts at the share of people who don't trust their government and grows with people without work, with inequality and with lost pay. The chance of serious unrest within a year grows with people without work and inequality. Unrest damages business, so it costs GDP.
+
+Crime as a whole also follows the share without work. The model doesn't count crimes. It moves today's costs of each country: those of companies and insurers with theft, those of police and prisons with theft and violence. Who turns to crime after a layoff is on [Illness, crime and early deaths](health.md).
+
+## Inequality
+
+The model sorts 21 kinds of people by their income after tax: workers in each of the eight groups, people on benefits from each group, those on benefits from before the shock, on basic support, without income, owners, and people in jobs from the state. Owners are `owners_share` of the workforce and share what profits pay out. It computes the Gini coefficient of these incomes three times, so that the change splits into parts:
+
+$$
+\Delta G = s\,\big(G_{\text{people}} - G_0\big) + s\,\big(G_{\text{pay}} - G_{\text{people}}\big) + \omega_G\,\big(G_{\text{owners}} - G_{\text{pay}}\big) + \Delta G_{\text{policy}}
+$$
+
+- $G_0$: the model's own Gini at the start. $G_{\text{people}}$: with today's people in each kind, at starting pay. $G_{\text{pay}}$: also with today's pay. $G_{\text{owners}}$: also with today's payout to owners.
+- $s$: `household_sharing`. The model knows single workers, the published figure is about households, who share pay, pensions and support, so only a part of a change counts.
+- $\omega_G$: `profits_in_inequality`. Published figures, which often rest on surveys, see little of profits.
+- $\Delta G_{\text{policy}}$: a payment the same for everyone reaches every household, so nothing of it is shared away.
+
+The published Gini of the country moves by $\Delta G$. The shares of the five fifths move by the same rules, by the factor by which the model's own shares moved.
+
+**Why.** `household_sharing` and `profits_in_inequality` were chosen so that inequality comes close to what Greece and Spain showed after 2008: counting single workers and every dollar of profits, the model made Greece's inequality rise by 19 points. So those two crises prove nothing about this rule (see [Compared with real crises](crises.md)). `owners_share` is our rule: most profits reach few people everywhere, but we haven't opened a source for how few.
+
+## Resentment
+
+$$
+R = \min\!\big(1, \max(0,\ (1 - \text{trust}) + \alpha_u\,u + \alpha_G\,\Delta G + \alpha_w\,\ell)\big)
+$$
+
+- $\text{trust}$: the share who trust their government (`trust_in_government`). $u$: share without work. $\ell$: share of pay lost, not counting the change that comes from which jobs remain.
+- $\alpha_u, \alpha_G, \alpha_w$: `resentment_without_work`, `resentment_inequality`, `resentment_pay`. All three are our rules for our own index. Its height has no unit, only its direction means something.
+
+## Unrest
+
+The chance of serious unrest within a year starts at the same `unrest_base` for every country, because we found no open record of past protests to set it by country, and rises along a logistic curve:
+
+$$
+P = \frac{1}{1 + \frac{1 - P_0}{P_0}\, e^{-z}}, \qquad z = \beta_u \cdot 100\,u + \beta_G \cdot 100\,\Delta G
+$$
+
+- $P_0$: `unrest_base`. $\beta_u$: `unrest_unemployment`, $\beta_G$: `unrest_inequality`, both in log odds per point.
+
+The money lost is the expected damage, $(P - P_0)\times$ `unrest_output` $\times$ GDP, so the same drawing always gives the same money. `unrest_output` is a GDP 1% lower six quarters after a major unrest event (Hadzi-Vaskov, Pienknagura and Ricci, 2021). The periods of unrest on screen, two months each, are drawn with the seed from the monthly share of the rise, $1 - (1 - (P - P_0))^{1/12}$. They are examples of when it could happen and change no other number; without a shock there are none. See [the decision](../decisions/expected-unrest.md).
+
+Beside the chance stands its range: each of the three rules at the end that makes unrest least likely, and at the end that makes it most likely. It is the least sure result of the model: never show it without its range.
+
+## Costs of crime
+
+$$
+\theta = \max(-1,\ c_p \cdot 100\,u), \qquad \Delta\text{police} = \text{police}_0 \cdot \max\big(-1,\ (1 - w)\,\theta + w\,c_v \cdot 100\,u\big)
+$$
+
+- $\theta$: rise in theft. $c_p$: `crime_property_unemployment` (our judgement). $c_v$: `crime_violent_unemployment`, from a study of EU countries that is barely significant (Stuckler and others, 2009). $w$: `violence_in_policing`, the weight of violence in what police and prisons cost, our rule, because budgets don't say.
+- What companies lose to crime and what insurers pay for theft rise by $\theta$ too.
+
+## Example
+
+<!-- example:society -->
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years: the Gini rises from 41.76 to 41.92, by 0.16 points: 0.05 because people lost their jobs, 0.04 because pay fell and 0.07 because owners get more. Resentment rises from 0.634 to 0.648. The chance of unrest within a year rises from 2.0% to 2.1%, from 0.5% to 5.6% with its three rules at their ends. Police and prisons cost $2.4bn a year more.
+<!-- /example -->
+
+## What it leaves out
+
+- Religion is shown in Tables but not simulated. One strong study found that in Indonesia's crisis of 1998 people who were hit became more religious, and religious groups acted as insurance (Chen 2010). Nothing we read shows that this holds elsewhere.
+- Wealth. Inequality here is about income only. Wealth of owners is planned (see [What comes next](next.md)).
+- Couples and families, beyond the share of a change that households share.
+
+## In the code
+
+- Inequality: [`Distribution`](../../src/engine/model/distribution.ts) and [`gini`](../../src/engine/model/distribution.ts).
+- Resentment, unrest and the owners' payout, each month: [`beginSociety`](../../src/engine/model/society.ts), where they stand at the start: [`societyStart`](../../src/engine/model/society.ts). The rules, read once from the effects: [`readRules`](../../src/engine/model/rules.ts).
+- Costs of crime: [`beginState`](../../src/engine/model/state.ts).

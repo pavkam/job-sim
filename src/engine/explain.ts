@@ -97,6 +97,7 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
     'gdp',
     'welfare_spending',
     'benefit_coverage',
+    'benefit_right_after_job_loss',
     'benefit_replacement',
     'benefit_months',
     ...SUPPORT,
@@ -106,7 +107,7 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
   ],
   healthCost: ['gdp', 'health_spending', 'population'],
   policingCost: ['gdp', 'police_spending', 'prison_spending'],
-  interestCost: ['public_debt', 'interest_rate_debt'],
+  interestCost: ['public_debt', 'interest_rate_debt', 'inflation_expected'],
   otherStateSpending: ['gdp', 'government_spending'],
   policyCost: ['gdp'],
   budgetBalance: ['gdp', 'government_balance'],
@@ -126,8 +127,8 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
 
 /** What each place needs besides the facts about unemployment. */
 const PLACE_FACTS: Readonly<Record<PlaceId, readonly IndicatorId[]>> = {
-  benefits: ['benefit_coverage', 'benefit_months', ...SUPPORT],
-  noIncome: ['benefit_coverage', 'benefit_months', ...SUPPORT],
+  benefits: ['benefit_coverage', 'benefit_right_after_job_loss', 'benefit_months', ...SUPPORT],
+  noIncome: ['benefit_coverage', 'benefit_right_after_job_loss', 'benefit_months', ...SUPPORT],
   leftWorkforce: [],
   ill: [],
   crime: ['theft_rate'],

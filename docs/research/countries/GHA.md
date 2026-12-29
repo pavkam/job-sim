@@ -9,13 +9,13 @@ Read on 2026-12-29. Numbers in `data/facts/economy_countries.csv` (script `scrip
 4. **The state's debt runs through the banks.** Public debt rose from 63% of GDP in 2019 to 92.7% at end-2022; domestic debt was restructured in 2023 and Eurobonds in October 2024 (IMF fifth review). Banks hold 25.1% of domestic public debt (BoG AR 2025, p. 18), so a state in trouble becomes banks in trouble. Bad loans are 18.9% (World Bank, our `bad_loans`); BoG requires 10% by end-2026 (p. 22).
 5. **Rent is paid ahead, homes are owned outright.** 48.4% of households own their home, 34.6% rent (46.0% in towns), 14.8% live rent-free, mostly in family property (2021 census, Volume 3K, Tables 5.6 and 5.7). By the Rent Act 1963, s. 25(5), landlords may ask at most six months ahead for longer tenancies (Graphic Online, 23 November 2026; the Act itself was not opened). Bank credit of all kinds to the private sector is only 7.5% of GDP (BoG AR 2025, p. 17, our calculation), so home loans are tiny.
 
-**Hardly there:** unemployment benefits, home-loan defaults driven by house prices, office loans, the wealth of shareholders (the stock market was not looked at here; see task 437).
+**Hardly there:** unemployment benefits, home-loan defaults driven by house prices, office loans, the wealth of shareholders (the stock market was not looked at here; see the research on markets).
 
 ## 2. How it works
 - **Housing.** Owned homes are mostly built by families over time; estate developers own 0.3% of homes lived in (Table 5.7). A renter who loses work does not fall behind each month; the risk comes when the next advance is due. How landlords really behave is not measured in what we opened.
 - **Losing work.** Redundancy pay is negotiated between employer and workers or their union; disputes go to the National Labour Commission (Labour Act 2003, Act 651, s. 65(4) and (5)). The law sets no amount. LEAP, the cash transfer, reached about 346,019 households by end-2022, 4% of households (MOFEP strategy paper, p. 3). It pays GH¢64 to GH¢106 a month since 2023 (Table 1), for poor households with orphans, disability, people over 65 or young children, not for job losers.
 - **Old age.** SSNIT, 18.5% of basic pay in all: 13.5% to SSNIT (of which it keeps 11%), 5% to a second tier (SSNIT Omnibus, p. 1; GNA, 31 October 2025).
-- **Foreign workers.** Not researched; money sent home by Ghanaians abroad is part of "inward private transfers", which BoG names as a cause of the 2025 surplus (p. 19). Its size is for task 437.
+- **Foreign workers.** Not researched; money sent home by Ghanaians abroad is part of "inward private transfers", which BoG names as a cause of the 2025 surplus (p. 19).
 - **State income.** Revenue and grants were 16.1% of GDP in 2025, spending 16.7%, debt 44.7% at end-2025 (BoG AR 2025, p. 18). The IMF programme of US$3 billion was approved in May 2023 (IMF press release 25/429).
 - **Money.** Inflation target 8 ± 2%; headline 5.4% and policy rate 18% at end-2025 (BoG AR 2025, p. 2). Reserves 5.7 months of imports (p. 9).
 - **Who owns companies.** Not researched yet.

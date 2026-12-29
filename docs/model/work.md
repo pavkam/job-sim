@@ -1,0 +1,180 @@
+# Losing and finding work
+
+## In plain words
+
+Everyone who works or looks for work at the start is in one of eight groups of work, or out of work. When a job ends, the person goes onto unemployment benefits if their country gives them, onto basic income support if it has that, or onto nothing. Each month some of them find work again, mostly in their own kind of work, some in another, usually for less pay. The longer someone is out of work, the less likely they are to find a job. Some stop looking for a while, a few retire, and where most work is informal, people without income take informal work to get by.
+
+Three things end jobs: the losses you draw, customers who buy less, and pay that rises again after it fell. Three things open them: the new jobs you draw, customers who come back, and pay that fell, which makes hiring cheaper.
+
+## Who is where
+
+- 8 groups of work and 6 places: benefits (unemployment benefits or basic support), no income, stopped looking, too ill to work, crime, died early.
+- People out of work **before** the shock stay on benefits or without income. They compete for the new jobs drawn, and in normal turnover, but they are counted apart from those who lost a job because of the shock.
+- People out of work **because of** the shock are tracked by the group they came from and by how many months they have been out (up to 60, the last bin holds everyone longer).
+- **Without work** is the share of the starting workforce that has no job, wherever those people are now. Debts, homes, crime, inequality and unrest follow it. The unemployment rate is only shown: it falls when people give up, fall ill or die, which would make a worse situation look better.
+
+## Jobs that end
+
+**Drawn.** In each month of year $y$, a group loses a twelfth of the share you drew for that year:
+
+$$
+L_{g,m} = \frac{\ell_{g,y}}{12}\,J^0_g
+$$
+
+- $\ell_{g,y}$: share of the group's starting jobs drawn as lost in that year (`lost` in the scenario).
+- $J^0_g$: jobs of group $g$ at the start (`jobs0`).
+
+**Because customers buy less.** Each kind of business $s$ employs people of every group, $J_{s,g}$. If its sales $S_s$ fall below the start ($S_s = 1$), it wants fewer people:
+
+$$
+K^{*}_g = -\,\varepsilon\,\frac{R_g}{J^0_g}\sum_s J_{s,g}\,(S_s - 1)
+$$
+
+$$
+K_{g,m} = K_{g,m-1} + \frac{K^{*}_g - K_{g,m-1}}{T_J}
+$$
+
+- $K_g$: jobs lost because of sales (`lostToSales`). $K^*_g$ is where it heads.
+- $\varepsilon$: `jobs_per_sales`, per cent fewer jobs for each per cent less sales.
+- $R_g / J^0_g$: the part of the group's jobs that is still there to cut (`perJob`).
+- $S_s$: sales of last month (`sales`).
+- $T_J$: `jobs_adjust_months`. A sixth of the gap closes in each month.
+
+If customers come back, these jobs come back too, but never the jobs drawn as lost: companies have learned to do without them. Companies react to what customers ask for, not to what they can produce, so a lack of hands doesn't cause a second round of cuts.
+
+**Why.** `jobs_per_sales` (0.6) and `jobs_adjust_months` (6) are our judgement. Studies agree that jobs follow output less than one for one and with a delay, but we haven't opened one that gives a number we could use here.
+
+**Because pay rose again.** Lower pay opens jobs (see [Pay](pay.md)). If pay rises again, companies want fewer people by the same rule. First go those hired only while pay was low. After that nobody is laid off: companies don't replace those who leave, until as many people are out of work as before the shock, never more. So new jobs alone harm nobody.
+
+## Benefits, support or nothing
+
+Of those who lose a job, `benefit_right_after_job_loss` have a right to unemployment benefits, where it is known; elsewhere `benefit_coverage`, the share of all who are out of work. People who have just lost a job have a right more often than all the unemployed, who include people out of work for long and people who never had a job. At the start of a run the share of all, `benefit_coverage`, sets who already gets benefits. They get them for $B$ months:
+
+$$
+B = \texttt{benefit\_months} \times \text{dial}, \qquad p_d = \min\big(1, \max(0,\, B - d)\big)
+$$
+
+- $p_d$: share of them still paid after $d$ months (`paid`). The last month can be paid in part.
+- The dial is the benefits slider in the app (`scenario.benefits`): 0 is none, 1 is as today, 2 is twice as long and twice as high (up to all of the pay). $B$ is at most 60 months, the longest that the model tracks.
+
+Benefits pay `benefit_replacement` × dial of pay after tax, as the OECD measures them.
+
+**Basic income support.** Of those without unemployment benefits, whether they never had them or they ran out, a share $\sigma$ gets support for as long as they need it:
+
+$$
+\sigma = \begin{cases} \texttt{assistance\_coverage} & \text{if } \texttt{assistance\_replacement} \ge \texttt{support\_counts\_from} \\ 0 & \text{otherwise} \end{cases}
+$$
+
+Support pays everyone the same: `assistance_replacement` × average pay after tax. The dial doesn't touch it. Where it pays less than `support_counts_from` of average pay (10%), it is only food help, as in the United States, and the model counts it as no income. Benefits and support both count as the place "benefits"; everyone else out of work is in "no income". Those out of work before the shock are split by the same rule.
+
+**Why.** Shares and durations are the OECD's for each country. `assistance_coverage` is on the high side: nobody publishes how many are turned away because a partner earns or they have savings.
+
+## Finding work
+
+**Where people look.** Most people look in their own kind of work. A share $\delta$ looks at all kinds of work, by their size, their own among them. Kinds that pay more than their own get a little less of that attention:
+
+$$
+\lambda_{gh} = \delta\,\frac{J^0_h}{J^0}\,\begin{cases}1 & w_h \le w_g\\ u & w_h > w_g\end{cases} \quad (h \ne g), \qquad \lambda_{gg} = 1 - \sum_{h \ne g} \lambda_{gh}
+$$
+
+- $\lambda_{gh}$: chance that someone from group $g$ looks in group $h$ (`looks[g][h]`).
+- $\delta$: `downgrade_share`. $u$: `upward_moves`. $w$: pay of a group at the start.
+
+The applicants in group $h$ are $A_h = \sum_g U_g\,\lambda_{gh}$, where $U_g$ is everyone from group $g$ who is out of work because of the shock and still looks.
+
+**How many find work.** At most the country's `job_finding_rate` $f$ of those who apply can be hired in a month, with $f$ kept between 0.5% and 95%. Openings are filled in this order: first jobs that came back or opened because pay fell, then the new jobs drawn, which those out of work before the shock and those in informal work compete for too, in proportion to their numbers. Who has been out of work longer has less chance:
+
+$$
+\chi_d = 1 - (1 - \rho)\,\min\!\Big(1, \frac{d}{8}\Big)
+$$
+
+- $\chi_d$: chance after $d$ months, compared with someone who just lost their job (`chance`).
+- $\rho$: `reemployment_long_ratio`, the chance after eight months or more.
+
+**Pay in the new job.** Whoever finds a normal job earns what it pays at the start, but at most their old pay less a lasting loss:
+
+$$
+w^{\text{new}} = \min\big(w_h,\ (1 - \pi)\,w_g\big)
+$$
+
+- $\pi$: `lasting_pay_loss`. A new job drawn pays what you drew for it (the pay slider of the curve).
+
+From then on, pay moves like everyone else's in that group (see [Pay](pay.md)), because the study we read in full compares with similar workers who kept their job.
+
+**Why.** $\delta$ = 0.44 is the share of people out of work in the United States who changed occupation when they found a job again (Carrillo-Tudela and Visschers, 2020). Because everyone looks at all kinds of work by size, their own among them, in normal times about as many move from one kind to another as back, and in the United States nine of ten such moves do cancel out. $u$ = 0.87 is the ratio of moves to better paid and to worse paid occupations after a layoff (Forsythe, 2018). $\pi$ = 0.2 comes from studies of long-serving workers who lost their job in mass layoffs, in California, Canada, the United States and Europe (Davis and von Wachter, 2011, and others). $\rho$ = 0.5 and the eight months are our judgement: studies show that the chance falls, mostly in the first eight months, but we found no rate we could open.
+
+## Trading places
+
+Jobs change hands in normal times too: each month as many as `job_finding_rate` × the people out of work at the start. These normal openings are shared among everyone looking:
+
+$$
+\tau = \frac{f\,U^0\,J/J^0}{U + U^{\text{before}}}
+$$
+
+- $\tau$: chance in a month that someone looking takes the place of someone who leaves (`turnover`).
+- $U^0$: out of work at the start. $J / J^0$: jobs now compared with the start. $U$, $U^{\text{before}}$: out of work now because of the shock, and from before it.
+
+Someone out of work because of the shock who gets such a place pushes the person who left it out of work, so the number of jobs stays the same. This is how a clerk who takes a shop job can push a shop worker out. Within their own group, the one who takes the place starts anew, with a fresh right to benefits if they had one before. Across groups, the one pushed out gets benefits as a new job loser would. Only the part caused by the shock is counted: normal turnover never shows, so without a shock nobody moves.
+
+## Leaving
+
+- **Retiring at once.** `early_retirement` of those laid off retire and stay away. Laid off means jobs drawn as lost and jobs lost because sales fell (`dismiss`). Those who lose a place in normal turnover, those hired only while pay was low and let go when it rises, and those whose place the state takes over don't retire at once, and the illness, crime and early deaths below don't follow them either.
+- **Stopping to look.** Each month `exit_workforce` of those out of work because of the shock stop looking. Of those, `return_to_workforce` start again each month, with the same rights and chances as others who lost their job when they did. While they don't look they get neither benefits nor support, but their savings last as long.
+- **Informal work.** Where more than `informal_work_from` of all work is informal, people without income fall back on it:
+
+$$
+\iota = \iota_{\max}\,\min\!\Big(1, \max\Big(0, \frac{s - s_0}{1 - s_0}\Big)\Big)
+$$
+
+- $\iota$: chance in a month that someone without income takes informal work (`intoInformal`).
+- $\iota_{\max}$: `informal_work_entry`, the chance where all work is informal. $s$: the country's `informal_share`. $s_0$: `informal_work_from`.
+
+They stay in their group, count as working and earn `informal_pay_loss` less than before. They compete for the jobs that come back or open in their group and for the new jobs drawn, not for places in normal turnover, and `informal_still_looking` of them also hold pay down like others who look. No company hired them, so they add nothing to what is produced: they share what customers already spend. For debt, homes and crime they count as without work for the part of their pay they lost. In normal times that way is open too, and still some people are out of work. So people fall back on informal work only while more people look for a job than before the shock, and where new jobs leave fewer looking, that many in informal work look for a job again.
+
+**Why.** `exit_workforce` is the median monthly flow from unemployment out of the workforce in 31 European countries (Eurostat). `return_to_workforce` was set so that the model matches unemployment and the workforce of Greece in 2013. `early_retirement` and all four rules on informal work are our judgement: we found no study that measures the move into informal work after a layoff. Without the rule, unemployment in India rose by 18 points and stayed there. Before people looked for a job again once fewer were looking than in normal times, India ended the story "Two hard years" with more people at work than without them. `informal_still_looking` is the middle of nothing and everything, because nobody has measured it.
+
+Illness, crime and early deaths after a layoff are on [Illness, crime and early deaths](health.md).
+
+## Occupations
+
+The model moves groups, not occupations. A group's people are shared among its occupations afterwards, so nothing else changes with the rule. By default every occupation loses the same part. If the scenario says so (`lossesWithin: 'exposure'`), the losses drawn for a group follow `automation_exposure`: what is left of an occupation is what is left of the group, to the power of its exposure divided by the average in the group. Twice the exposure loses about twice as much at first, and nobody loses more than all. This is our rule, not a finding. The ILO's scores say how much of the work generative AI can do, not how many jobs go, and nothing about robots. Knock-on losses, returns and new jobs are shared by size.
+
+## Example
+
+<!-- example:work -->
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept. Numbers from the engine:
+
+| Month | Office jobs | Benefits | No income | Stopped looking | Unemployment |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 14,049,721 | 2,051,365 | 5,546,283 | 0 | 4.28% |
+| 1 | 13,932,641 | 2,090,239 | 5,612,470 | 11,917 | 4.34% |
+| 12 | 12,668,484 | 2,408,459 | 6,451,403 | 160,259 | 5.00% |
+| 24 | 12,719,941 | 2,312,160 | 6,473,223 | 159,230 | 4.96% |
+| 60 | 12,719,540 | 2,256,702 | 6,272,869 | 136,080 | 4.81% |
+
+- In month 1, 117,081 office jobs end. 3% retire at once. Of the rest, 37% have a right to benefits. Basic support replaces only 6% of pay there, less than the 10% from which it counts, so the others have no income.
+- By month 12 all 1,404,972 drawn jobs are gone, but office work has only 1,381,237 fewer jobs: some of those laid off found office work again.
+- Unemployment rises by 0.7 points in the first year, less than the 0.8 points of the workforce that the drawn losses alone would make, because people find work, trade places and stop looking. After five years it is 4.81%. In this story no new jobs are drawn, so the only jobs that open are those that lower pay opens and those that customers bring back.
+- After two years 194,000 people have been out of work for a year or longer because of the shock.
+<!-- /example -->
+
+## What it leaves out
+
+- People who give up for good because they were out of work for long. In Greece and Spain participation doesn't show it; in the United States it fell, partly because people got older.
+- Jobs come back only if you draw them, or if customers or lower pay bring them back. Most countries recover by themselves, so the unemployment line stays high longer than it would.
+- New jobs fill no faster than people there usually find work, and stay open when almost nobody is left without work. Companies that pay more to find people, and people who come from abroad, are missing.
+- After a layoff people move down a little more often than up, and nobody at work changes the kind of work. The first is measured, the second isn't true: people at work move up the ladder. So those out of work still gather a little where pay is low.
+- `lasting_pay_loss` cuts pay at once for everyone who finds a job. The studies measure it 3 to 6 years later, for people with long service, and it includes time out of work. So pay falls somewhat too much.
+- Few studies follow where people move outside the United States and Germany. We use the same shares everywhere.
+- Couples aren't modelled.
+
+## In the code
+
+All in [`beginRun`](../../src/engine/model/run.ts):
+
+- Jobs that end and open: [`loseJobs`](../../src/engine/model/run.ts), [`endJobs`](../../src/engine/model/run.ts), [`shrink`](../../src/engine/model/run.ts).
+- Benefits, support or nothing: [`putOut`](../../src/engine/model/run.ts).
+- Openings and finding work: [`fillOpenings`](../../src/engine/model/run.ts), [`findWork`](../../src/engine/model/run.ts).
+- Where people look: [`whereTheyLook`](../../src/engine/model/start.ts).
+- Leaving, informal work, the months out of work: [`leaveOrWait`](../../src/engine/model/run.ts), [`fallingBack`](../../src/engine/model/run.ts), [`lookAgain`](../../src/engine/model/run.ts).
+- Whole people: [`Ledger`](../../src/engine/model/ledger.ts).

@@ -11,14 +11,19 @@ branch=$(git branch --show-current)
 name=$(printf %s "$branch" | tr / -)
 [ -z "$(git status --porcelain)" ] || { echo "Commit or drop your changes first." >&2; exit 2; }
 [ -d node_modules ] || npm ci --silent
-# The same two checks that every build needs. A landing that breaks them stops everyone.
-scripts/team/heavy.sh sh -c 'npm run --silent data && npx tsc -b' || { echo "This does not build, so it was not landed. Mend it first." >&2; exit 1; }
-[ -z "$(git status --porcelain)" ] || { echo "The build changed files that are in Git. Commit them first." >&2; exit 2; }
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
+# The newest main comes first, so that a fault which is already mended there doesn't stop this landing.
+rex -S "$hub" run -s job-shock --focus=false --label "main-for-$name" --wait -c "$hub_repo" -- git bundle create -q ".git/incoming/$name-main.bundle" main
+rex cp "$hub:$hub_repo/.git/incoming/$name-main.bundle" "$work/newest.bundle"
+git fetch -q "$work/newest.bundle" main
+git rebase -q FETCH_HEAD || { echo "Your branch conflicts with the newest main. Settle it, git rebase --continue, then run this again." >&2; exit 1; }
+# What every build needs, and the quick tests that new data breaks most often. A landing that breaks them stops everyone.
+scripts/team/heavy.sh sh -c 'npm run --silent data && npm run --silent format:check && npx tsc -b && npx vitest run src/how src/provenance src/sources' || { echo "This does not build, so it was not landed. Mend it first." >&2; exit 1; }
+[ -z "$(git status --porcelain)" ] || { echo "The build changed files that are in Git. Commit them first." >&2; exit 2; }
 git bundle create -q "$work/$name.bundle" "$branch"
 rex cp "$work/$name.bundle" "$hub:$hub_repo/.git/incoming/"
-rex -S "$hub" run -s job-shock --focus=false --label "land-$branch" --wait -c "$hub_repo" -- scripts/team/land.sh "$branch" || {
+rex -S "$hub" run -s job-shock --focus=false --label "land-$branch" --wait -c "$hub_repo" -- env OLD_IS_MEANT="${OLD_IS_MEANT:-}" scripts/team/land.sh "$branch" || {
   echo "Did not land. The reason is in $hub:$hub_repo/.git/incoming/$name.log" >&2
   rex cp "$hub:$hub_repo/.git/incoming/$name.log" "$work/" && cat "$work/$name.log" >&2
   exit 1

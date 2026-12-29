@@ -1,0 +1,90 @@
+# Compared with real crises
+
+## In plain words
+
+To see whether the model behaves like a real economy, we give it three real crises: Greece from 2008 to 2013, Spain from 2007 to 2013 and the United States from 2007 to 2009. We start each country as it was in the year before, and draw the job losses so that the number of jobs follows what really happened, year by year. Then we look at everything the model wasn't told: unemployment, how long people stay out of work, GDP, spending, investment, taxes, debt, inequality and bad loans. Where the model misses, we say so and don't tune it away.
+
+The crises of 2008 were caused by banks and falling sales. The model is about companies that choose to need fewer people. So these comparisons test parts of the model, not the whole story it tells.
+
+## How the comparison is made
+
+1. **The country as it was.** Workforce, jobs, unemployment, GDP, household spending, investment, exports, the share of pay, taxes, state spending and debt, inequality, bad loans and the rules for benefits and support are taken from the first year, where there are records. Everything else is of today, and the app lists which of these facts those are. Two parts of GDP are always of today and are not in that list: what the state buys (`government_consumption`), and imports, which the model works out as what is left when the other parts are added up, so the first year's record of imports isn't used.
+2. **Jobs that follow reality.** The same share of jobs is lost (or created, if it is below zero) in every group in each year. For each year in turn, the model looks for the share $x$ that makes jobs at the end of that year match the real count:
+
+$$
+g(x) = \frac{E_{\text{model}}(x)}{E^{\text{model}}_0} - \frac{E_{\text{real}}}{E^{\text{real}}_0} = 0
+$$
+
+   - $E^{\text{real}}_0$: real jobs in the year before. $E^{\text{model}}_0$: jobs in the model at its start, the workforce less those out of work. $E_{\text{model}}(x)$: jobs in the model at the end of the year, with the shares of the earlier years already found. So the model follows the real change in jobs, not their count.
+   - It is solved between −15% and +30% by straight lines between two guesses, halving at every step the weight of the guess that stays (a simpler cousin of the "Illinois" form of regula falsi), to within 0.001% of the jobs, in at most 20 tries after the two ends, so 22 runs a year.
+3. **Two runs.** Once with nothing of the output kept, so a lost job takes all that was made there with it, and once with all of it kept. Real slumps should lie between the two.
+4. **What is compared.** Levels at the end (unemployment, the share out of work for a year or longer) and changes from the first year to the last, in points of the first year's GDP (spending, investment, taxes, debt) or on their own scale (inequality, bad loans).
+
+**What was fitted.** Three of our own rules were chosen so that the model fits: `return_to_workforce` fits unemployment in Greece, and `household_sharing` and `profits_in_inequality` fit inequality in Greece and Spain. Those numbers prove nothing, and the app marks them.
+
+## What came out
+
+<!-- example:crises-jobs -->
+| Crisis | Jobs | Unemployment, real | Unemployment, model | Miss |
+| --- | --- | --- | --- | --- |
+| Greece 2008 to 2013 | −23.6% | 27.7% | 27.5% | −0.2 points, fitted |
+| Spain 2007 to 2013 | −16.4% | 26.1% | 21.8% | −4.3 points |
+| United States 2007 to 2009 | −3.6% | 9.3% | 7.7% | −1.6 points |
+<!-- /example -->
+
+How many of those out of work have been so for a year or longer? Nothing was fitted to this:
+
+<!-- example:crises-long -->
+| Crisis | Before | Then, real | Then, model |
+| --- | --- | --- | --- |
+| Greece 2013 | 50.4% | 68.9% | 67.5% |
+| Spain 2013 | 21.0% | 48.4% | 47.5% |
+| United States 2009 | 9.9% | 16.3% | 6.9% |
+<!-- /example -->
+
+- **Long unemployment** is close in Greece and Spain. It is far too low in the United States, where the model uses today's chance to find work, 24.5% a month against 9.7% in Spain. In the slump it was probably lower, which the model can't know.
+- **Greece moved on 2026-12-29 at 09:51, because its taxes were corrected.** The OECD's figures for 2025 don't split its income taxes yet, and we had read that as no tax on income. Now all its taxes are those of 2024. Tax now falls by 7.9 points (5.7 before, 5.5 really) and debt rises by 19.2 (14.8 before, 20.9 really). Debt is closer, tax no longer fits, so 8 of the 25 figures that can be compared fit instead of 9, three of them because we set them. Since new state debt costs interest after inflation (also 2026-12-29), debt rises by 18.5 in Greece and 28.7 in Spain, slightly less than before. Debt fitted in none of the three crises before that, so the count stays 8.
+- **What this can't show.** With the jobs fitted and the workforce held still, unemployment follows almost by arithmetic. The first table mostly tests how many people give up, the second how fast people find work.
+- **Greece isn't an independent test.** We set `return_to_workforce` so that it fits. Before that, with a guess of 5% a month, the model had 11% of the workforce give up and unemployment of only 20%.
+- **Spain and the United States come out too low** at the peak and in every other year. Their workforces grew by 3.8% and 1.5%, and those newcomers found no jobs. The model holds the population still, so it can't show that. It explains most of the miss, but not all. In the United States the count of jobs matters too: from 2007 to 2009 they fall by 3.6% in the ILO figure that we give the model, but by 4.2% in the American count (Bureau of Labor Statistics). So the model may have been given too small a loss.
+- **Compared by participation**, which leaves out how the population grew: in Greece it fell by 1.5% of its level by 2013 and by 2.1% by 2015. The model has 2.5% and 2.4% giving up.
+- **After the peak** the model lets unemployment fall too fast in the United States (4.2% in 2013, really 7.4%), for the same reason.
+- **Theft** moves the right way but not at the right time. Greece, from 2008: really 44% more recorded thefts in 2011, but only 15% more in 2013. The model has 16% and 33%, because it follows the number of people without work. Spain by 2013: really 12% more, 22% in the model.
+- **Violent crime** rises a little in the model. Really the homicide rate fell by 39% in Spain from 2007 to 2013 and by 21% in the United States. It rose in Greece until 2011, then fell. The study behind this link is barely significant. It only touches the cost of police and prisons.
+
+### Money
+In percent of GDP in the first year, or in points: what really happened, the model when a lost job takes its output with it, and the model when output is kept. The jobs follow the real ones in both.
+
+<!-- example:crises-money -->
+| Real / model / model with output kept | Greece 2008 to 2013 | Spain 2007 to 2013 | United States 2007 to 2009 |
+| --- | --- | --- | --- |
+| GDP, change | −27.0 / −20.2 / −7.0 | −7.7 / −14.0 / −3.8 | −2.5 / −3.2 / −1.2 |
+| Spending of households, change | −15.1 / −11.2 / −4.4 | −3.2 / −5.9 / −1.4 | −0.7 / −1.8 / −0.9 |
+| Investment, change | −14.9 / −9.5 / −4.7 | −13.6 / −8.7 / −3.6 | −4.0 / −1.4 / −0.5 |
+| Taxes and social contributions, change | −5.5 / −7.9 / −5.8 | −5.9 / −7.0 / −5.4 | −4.4 / −1.3 / −1.1 |
+| Public debt, change | 20.9 / 18.7 / 14.4 | 56.6 / 29.0 / 24.1 | 20.0 / 0.8 / 0.7 |
+| Inequality (Gini), change | 2.5 / 2.2 / 3.1, fitted | 2.0 / 1.2 / 2.1, fitted | −0.2 / 0.4 / 0.4 |
+| Loans not paid back, change | 25.3 / 6.8 / 6.8 | no record / 4.6 / 4.6 | no record / 1.4 / 1.4 |
+<!-- /example -->
+
+- **What we expected for GDP, written before we saw the real series:** a lost job takes only its pay out of what can be produced, so the model should lose clearly less GDP than jobs, about 13% in Greece. If the real loss was larger, that is a miss to report, not a number to tune away.
+- **The rule changed after we had seen the series.** The model had 13.2% for Greece, a miss. On 2026-12-29 we changed the rule, for another reason: at 0% output kept, companies without a single worker still made 45% of GDP. Now a lost job takes with it all that was made there. That brings the model closer to Greece, and because we knew the real numbers by then, it is no proof that the model is right.
+- **GDP against unemployment.** In a one-off loss of 10% of jobs, GDP falls for each point of unemployment after five years by 1.04% to 1.17% in the United States, Germany, Japan, Greece, Spain and Brazil if nothing of the output is kept, by 0.59% to 0.69% if half is kept, and by 0.27% to 0.68% at our preset of 80%. Studies find 0.61% to 1.02%. So usual slumps look like half of the output kept or a little less, and at our preset the model is far on the low side in Germany, Greece and Spain, and a little in Japan and Brazil. The studies look at usual slumps, not at companies that go on producing without people. Where most work is informal, as in China, India and Nigeria, this says nothing: people take informal work, so unemployment hardly moves while GDP falls.
+- **When output kept matters.** Only while people would buy more than companies can make. In the United States, with 10% of jobs lost in 2027, GDP ends 6.2% lower however much is kept, as long as it is half or more, because people buy that much less anyway. If nothing is kept it ends 10% lower. In the first year every step counts: 3.7% lower at 80% kept, 5% at half, 10% at nothing. In Germany benefits and support hold spending up, so there it matters until about 90% is kept: 1.2% lower with everything kept, 5% with half, 10% with nothing.
+- **More than 100%.** The dial goes to 200%, where companies make twice of what the lost workers made. That raises what they can produce, not what they sell, because the model has no prices: in reality part of it would make things cheaper, and people could buy more. So from about 80% on GDP hardly moves in most countries. With "Software takes the desk work" it ends 5.8% lower in the United States and 1.1% lower in Germany, at 80% as at 200% (measured on 2026-12-29).
+- **What is left of the miss.** With nothing of the output kept, Greece still lost a third more than the model says. In Spain and the United States the real loss lies between the model's two numbers, which are far apart. Investment is too low in all three. Bad loans in Greece rose almost four times as much as here. They fitted better (10.9 points) while falling home prices alone made people outside the United States stop paying, but a study of five European countries doesn't support that, so we follow the study and keep the miss. Part of it may be loans to companies, which the model leaves out except for those on offices.
+- **Why.** In 2008 a financial crash and falling sales destroyed the jobs. Here it is the other way round: jobs go because companies need fewer people. So profits rise in the model if companies keep up their output, while really they fell by 13% of old GDP in Greece and stood still in Spain. **The model doesn't show a slump like 2008.** It shows job losses that companies choose.
+- **Public debt** rose far more, because states rescued banks, spent against the crisis and had deficits before. The model leaves that out.
+- **Tax** falls too much in Greece (7.9 points instead of 5.5) and somewhat too much in Spain, but less than a third as much as it really did in the United States. We haven't found out why.
+- **Inequality** was far too strong at first (+19 points for Greece), because the model compared single workers and not households, and counted every dollar of profits. `household_sharing` and `profits_in_inequality` are chosen between Greece and Spain, so those two prove nothing. For Greece the target itself is unsure: inequality rose by 2.5 points at the World Bank, which divides a household's income by its members, but by only 1.4 at Eurostat, which takes into account that people who live together need less each. Both use the same survey. Eurostat names it after the year of the interviews, which ask for the income of the year before, so its 2009 to 2014 is compared with the World Bank's 2008 to 2013. The World Bank's handbook says that its year is the year of the income, and only then do the two move together from year to year. By the years as they are printed, Eurostat's rise is 1.0. In Spain the two are close (2.0 and 2.3). Measured by Eurostat's figure, the model makes inequality in Greece rise too much. No single `household_sharing` fits both countries then, so it stays at 0.15. In the United States, to which nothing was fitted, the model has a small rise where there was a small fall. Counting profits in full had another fault: when profits fell with GDP, the gap between rich and poor closed while many were still out of work. In Greece all income that isn't pay, profits among it, fell between 2008 and 2013 by 13% of the GDP of 2008 (ours, from `labour_share` and `gdp`), and published inequality still rose. One weakness: the rule was chosen in crises in which this income fell, and it also makes the gap smaller where profits rise, as in Germany.
+- **Not compared:** homes, home loans and benefits, for which records are missing. The first year's figures are used where there are some, all others are of today.
+
+The app calculates the same figures itself for "How it works" (`src/engine/compare.ts`), from the data in use. Repeat them here with `node scripts/build-data/compare-episodes.mjs`. Measured on 2026-12-29 at 09:51, with general government tax and spending and after the corrections of that morning.
+
+## In the code
+
+- The crises and what was fitted: [`CRISES`](../../src/engine/compare.ts).
+- The country in the first year: [`countryIn`](../../src/engine/compare.ts).
+- Jobs that follow reality: [`followJobs`](../../src/engine/compare.ts), solved by [`findZero`](../../src/engine/compare.ts).
+- The figures compared: [`compareCrisis`](../../src/engine/compare.ts), and the share out of work for long, [`longShare`](../../src/engine/compare.ts).
+- The numbers on this page are measured again with [`compare-episodes.mjs`](../../scripts/build-data/compare-episodes.mjs).

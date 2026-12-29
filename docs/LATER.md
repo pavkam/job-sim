@@ -4,7 +4,7 @@ What we know is missing or weak, on 2026-12-29 at commit e60327d. Nothing here s
 
 ## The model
 1. **Rent that owners pay themselves.** Households cut it like other spending, so real estate takes a part that shops should feel. GDP moves by at most 0.23 points, but knock-on job losses are shown 4 to 9% too low. Mend: a fact with the rent part for each country (shares for 20 European countries are on board task 385) and one line in `src/engine/model/start.ts`. Don't take it out of `sector_household_share`.
-2. **Interest and rising prices.** In Turkey, Egypt or Brazil interest makes up for inflation. The model has none, so state debt grows too fast there.
+2. **Interest and rising prices.** New state debt now costs its interest after the inflation the IMF expects, which mends Turkey, Egypt and Brazil: by 2040, after a tenth of all jobs lost, Turkey owes 56% of its GDP instead of 172%. Still missing: prices, central banks and exchange rates (docs/MONEY.md). In Turkey the average rate on old debt is lower than what new debt pays, so its debt still grows too slowly there.
 3. **8 of 25 numbers fit the three real crises, and 3 of those were used to set the model.** It is a model for learning how things hang together. Loans to companies and a bank crash like 2008 are missing.
 4. **45 of 113 effects are our own judgement**, marked so in the app. Religion is shown, not simulated: the evidence is thin.
 5. **Cheaper goods.** Companies can now make up to twice as much without the lost workers, but the model has no prices, so what nobody buys is simply not made. In reality part of it would lower prices and people could buy more. Mend: a sourced effect for how much of the saving reaches buyers, and a step under household spending.
@@ -15,13 +15,14 @@ What we know is missing or weak, on 2026-12-29 at commit e60327d. Nothing here s
 3. Most numbers have no second source, because nobody else publishes them. They were read again at the same source. Differences between sources that nobody could explain stay marked as open.
 4. Italy and Turkey: no basic support for a single adult of working age is right for 2025, but the record of its reach is dated 2022. Families, old and disabled people can get support there that the app doesn't count.
 5. Korea: spending on the unemployed is 2.37% of GDP (OECD, 2022) and was 0.42% in 2019. Probably not a normal year, the note says so.
-6. Japan and DR Congo: 0% of workers in wholesale, because the survey doesn't tell it from shops. Fill the split from similar countries.
-7. Yemen: World Bank and IMF differ by a factor of 2 in GDP. South Sudan: imports of 225% of GDP (2015) can't be right. Venezuela: a labour share of 9.7%. DR Congo and Laos: GDP by group is rough. Don't use these as examples.
-8. Pay by occupation is measured for the United States, and for doctors and nurses in 38 countries. Elsewhere it is spread as in the United States. The United Kingdom, Canada and Australia publish their own.
-9. The tax share of the richest tenth is rather too low, because the OECD publishes only fifths.
-10. How it works says 100% of the numbers were worked out again, and right below that 1% are checked only by their total. Both come from the build; the second counts only readings that agree. Mend in `scripts/build-data/coverage.ts`.
-11. The dev server notices new data only once. Restart it after changing data.
-12. Licences, looked up on 2026-12-29, are in `data/LICENCES.md`. Still open: WID.world and World Prison Brief state none, and the UN's rules for passing on Comtrade data haven't been read.
+6. **Home loans and welfare spending are filled from other countries with no regard to the country's own size.** In 11 countries the filled home loans are more than all bank credit: Antigua and Barbuda, Brunei, Micronesia, Gabon, Equatorial Guinea, Guyana, Haiti, Kuwait, Libya, Seychelles and Uruguay. In 15 the filled welfare spending is an extreme share of all state spending, in Haiti more than all of it. Ghana's fills are about twice too high. Mend, decided: for every filled country that has the input, home loans = the median ratio of peers x its own bank credit, welfare = the median share of peers x its own state spending; keep the old fill only where the input is missing, capped at what is possible. It lands on its own after the engine moves, with a list of how runs change in 10 countries.
+7. Japan and DR Congo: 0% of workers in wholesale, because the survey doesn't tell it from shops. Fill the split from similar countries.
+8. Yemen: World Bank and IMF differ by a factor of 2 in GDP. South Sudan: imports of 225% of GDP (2015) can't be right. Venezuela: a labour share of 9.7%. DR Congo and Laos: GDP by group is rough. Don't use these as examples.
+9. Pay by occupation is measured for the United States, and for doctors and nurses in 38 countries. Elsewhere it is spread as in the United States. The United Kingdom, Canada and Australia publish their own.
+10. The tax share of the richest tenth is rather too low, because the OECD publishes only fifths.
+11. How it works says 100% of the numbers were worked out again, and right below that 1% are checked only by their total. Both come from the build; the second counts only readings that agree. Mend in `scripts/build-data/coverage.ts`.
+12. The dev server notices new data only once. Restart it after changing data.
+13. Licences, looked up on 2026-12-29, are in `data/LICENCES.md`. Still open: WID.world and World Prison Brief state none, and the UN's rules for passing on Comtrade data haven't been read.
 
 ## The app
 1. On a very slow computer, going back from a question to the list can look almost empty for a moment (seen once in a test under load).

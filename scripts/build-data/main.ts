@@ -3,7 +3,7 @@
  * It stops at any record that breaks the data rules, and when a place that is simulated lacks a number.
  */
 import { join } from 'node:path';
-import { findProblems, placesThatRun, uncheckedIn } from './check.ts';
+import { findProblems, oldIn, OLD_YEARS, placesThatRun, uncheckedIn } from './check.ts';
 import { coverageOf } from './coverage.ts';
 import { readData } from './data.ts';
 import { writeApp, writeDatabase } from './output.ts';
@@ -12,7 +12,13 @@ import { replace } from './swap.ts';
 const root = join(import.meta.dirname, '../..');
 const data = readData(join(root, 'data'));
 const unchecked = uncheckedIn(data);
-const problems = [...findProblems(data), ...unchecked.facts, ...unchecked.episodes];
+const aged = oldIn(data, new Date().getFullYear());
+const problems = [
+  ...findProblems(data),
+  ...unchecked.facts,
+  ...unchecked.episodes,
+  ...aged.problems,
+];
 if (problems.length > 0) {
   console.error(`${problems.length} problems in data/`);
   problems.slice(0, 60).forEach(problem => console.error(`  ${problem}`));
@@ -31,6 +37,9 @@ const run = placesThatRun(facts);
 const { all, compared, roughly } = coverageOf(data).others;
 console.log(
   `${facts.length} facts. Somebody else compared or worked out ${compared} again, and looked at total or range of ${roughly} more. ${all - compared - roughly} to go`,
+);
+console.log(
+  `${aged.old.length} measured numbers that the engine reads are more than ${OLD_YEARS} years old`,
 );
 console.log(`${effects.length} effects`);
 console.log(`${episodes.length} records of real episodes, all with a check`);

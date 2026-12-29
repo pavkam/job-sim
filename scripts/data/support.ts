@@ -110,11 +110,33 @@ async function main(): Promise<void> {
   }
 
   // 4. Coverage: legal and effective reach (ILO) times take-up (France).
+  // Where ILO's unemployment figure also counts means-tested support, economy_ilo splits off the insurance part and its note
+  // gives both numbers: the rest of the unemployed are on support, so its reach among the uninsured is (ILO - insurance) / (1 - insurance).
+  const split = new Map<string, { ilo: number; ins: number; year: string; source: string }>();
+  for (const line of (await readFile('data/facts/economy_ilo.csv', 'utf8')).split('\n').slice(1)) {
+    const r = parseCsvLine(line);
+    const m = /ILO figure (\d+(?:\.\d+)?) \((\d{4})\) also counts means-tested support; insurance ratio (\d+(?:\.\d+)?)/.exec(r[10] ?? '');
+    if (r[1] === 'benefit_coverage' && m) {
+      split.set(r[0]!, { ilo: Number(m[1]), ins: Number(m[3]), year: m[2]!, source: r[6]! });
+    }
+  }
   const reachVals: number[] = [];
   for (const [iso, v] of replacement) {
     const r = reach.get(iso);
     if (v === 0) {
       facts.push({ iso3: iso, indicator: 'assistance_coverage', category: '', value: 0, unit: 'share', year: r?.year ?? '2025', source_id: 'oecd_taxben_nrr', locator: 'no scheme (see assistance_replacement)', quality: 'estimated', method_id: 'assistance_coverage', note: 'No basic income support for a single adult of working age' });
+      continue;
+    }
+    const s = split.get(iso);
+    if (s !== undefined && s.ins < 1) {
+      if (r !== undefined) { reachVals.push(r.value); }
+      // ILO's 100% counts people whom the survey does not count as unemployed, so a reach of 1 is an upper bound, not proof that all
+      // claim. No study of take-up among people out of work was found (DIW and IZA measure all eligible households), so the middle
+      // of French take-up and 1 is used.
+      const raw = (s.ilo - s.ins) / (1 - s.ins);
+      const c = raw >= 1 ? (TAKE_UP + 1) / 2 : raw;
+      facts.push({ iso3: iso, indicator: 'assistance_coverage', category: '', value: round(c), unit: 'share', year: s.year, source_id: 'ilo_siq', locator: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_UNE ' + String(round(s.ilo * 100, 1)) + '% (' + s.year + ') less the insurance ratio ' + String(s.ins) + ' (' + s.source + ', see benefit_coverage)', quality: 'estimated', method_id: 'assistance_coverage_split', note: raw >= 1 ? 'The split gives ' + String(round(raw, 2)) + ', everyone, but ILO\'s count of recipients is an upper bound. The middle of 0.66 (take-up in France) and 1 is used. Studies of all eligible households find lower take-up: 44% in Germany (DIW 2019), 50 to 60% in Finland (IZA 2007), but most of those households are not out of work' : 'ILO counts insurance and means-tested support together; the unemployed without insurance are on support' });
+      chk(iso, 'assistance_coverage', 'range', c >= 0 && c <= 1 ? 'no_second_source' : 'differs_open', 'between 0 and 1; split of the ILO unemployment figure');
       continue;
     }
     if (r === undefined) { continue; }
@@ -151,6 +173,7 @@ async function main(): Promise<void> {
   await writeFile('data/methods/support.csv', ['method_id,title,explanation,formula,inputs',
     ['assistance_poorest_peers', 'Basic income support outside the OECD model', 'Outside the countries the OECD models, we take the middle amount of the five poorest countries it does model. Their schemes pay little or nothing to a single adult.', 'median of the 5 lowest GDP per head among DF_NRR countries', 'DF_NRR|NY.GDP.PCAP.CD'].map(q).join(','),
     ['assistance_none', 'No basic income support', 'Where social assistance reaches fewer than 5 in 100 vulnerable people, we treat the country as having no scheme for adults of working age.', 'ILO SOC_CONTIG_VULN < 5% -> 0', 'SDG_0131_SEX_SOC_RT'].map(q).join(','),
+    ['assistance_coverage_split', 'Basic income support where the ILO counts it as an unemployment benefit', 'In some countries the ILO counts everyone out of work who gets money, from unemployment insurance or from means-tested support, as getting an unemployment benefit. We know how many get insurance from the national agency. The others counted by the ILO get support, so we take the ILO share minus the insurance share, as a share of those without insurance. Where that reaches everyone, it is an upper bound: offices count people the survey does not count as unemployed. Then we take the middle of 66% (take-up measured in France) and 100%: 83%.', '(ILO unemployment coverage - insurance ratio) / (1 - insurance ratio); 1 or more: (0.66 + 1) / 2', 'SDG_0131_SEX_SOC_RT|benefit_coverage'].map(q).join(','),
     ['assistance_coverage', 'Who really gets basic income support', 'The ILO reports how many vulnerable people social assistance reaches. We multiply by the share of eligible people who claim it, 66% in France, the best measured case we read. Those who do not qualify because a partner earns or they have savings are not taken out, so the figure is on the high side. For the countries where the ILO has no figure (26 of them) we take the middle reach of the countries that have a scheme.', 'min(1, ILO reach) x 0.66', 'SDG_0131_SEX_SOC_RT|DREES take-up'].map(q).join(',')].join('\n') + '\n');
   console.log('facts', facts.length, 'replacement', facts.filter((f) => f.indicator === 'assistance_replacement').length, 'coverage', facts.filter((f) => f.indicator === 'assistance_coverage').length, 'poorest', poorest.map(([p]) => p).join(' '), 'fallback', fallback.toFixed(3));
 }

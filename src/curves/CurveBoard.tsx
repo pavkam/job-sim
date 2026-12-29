@@ -112,7 +112,7 @@ export function CurveBoard({
     <div className={styles.board}>
       <h2 className={styles.spoken}>One curve for each kind of work</h2>
       <div className={styles.tools}>
-        <span>For all groups</span>
+        <span>All {GROUP_IDS.length} groups at once</span>
         <Choice
           label="Line to shape"
           value={which}
@@ -130,6 +130,7 @@ export function CurveBoard({
             <PresetButton
               key={id}
               preset={id}
+              which={which}
               active={preset?.id === id && preset.made === draft}
               onPick={applyPreset}
             />
@@ -220,7 +221,7 @@ function Choice<T extends string>({ label, value, options, onChange }: ChoicePro
       {options.map(([id, text]) => (
         <label key={id}>
           <input type="radio" name={label} checked={value === id} onChange={() => onChange(id)} />
-          <span>{text}</span>
+          <span data-line={id}>{text}</span>
         </label>
       ))}
     </div>

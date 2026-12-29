@@ -5,6 +5,8 @@
 [![Data: see licences](https://img.shields.io/badge/data-see%20licences-ffc62e)](data/LICENCES.md)
 ![Node 24](https://img.shields.io/badge/Node-24-019285)
 
+**Try it: https://pavkam.dev/job-sim/**
+
 **What happens when the jobs disappear?** Pick a country or the whole world, draw how many jobs go and how many new ones come, and press play. Month by month you watch people lose work, live on benefits, take worse jobs or give up looking, and what that does to companies, banks, homes, the state and society.
 
 It is made for teaching: someone who never studied economics should understand it within a minute.
@@ -43,6 +45,8 @@ npm start
 It checks the data, builds the app and opens it at http://localhost:5190 (or the next free port). Ctrl+C stops it.
 
 ## Put it on a web server
+
+Every push to `main` that passes the checks goes to https://pavkam.dev/job-sim/ by itself. To host a copy of your own:
 
 ```sh
 SITE_URL=https://example.org/job-shock npm run build

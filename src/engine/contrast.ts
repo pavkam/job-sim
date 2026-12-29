@@ -21,6 +21,7 @@ const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
   work: ['employment_by_group', 'pay_by_group', 'group_by_sector', 'employment_by_sector'],
   benefits: [
     'benefit_coverage',
+    'benefit_right_after_job_loss',
     'benefit_replacement',
     'benefit_months',
     'assistance_coverage',

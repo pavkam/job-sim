@@ -11,7 +11,7 @@ const RAW = 'data/raw/countries';
 const READ = '2026-12-29';
 
 /** Reports set in two columns read better in reading order than in the layout of the page. */
-const TWO_COLUMNS = new Set(['bog_ar_2025.pdf', 'eiti_gha_asm.pdf']);
+const TWO_COLUMNS = new Set(['bog_ar_2025.pdf', 'eiti_gha_asm.pdf', 'tha_nso_ebook23.pdf', 'tha_ilo_migrants.pdf', 'tha_lpa_1998.pdf', 'deu_wista_eigentum.pdf']);
 
 /** The text of a download, with all runs of white space made one space. */
 const cache = new Map();
@@ -179,6 +179,57 @@ const debtShare = read('bog_ar_2025.pdf', /at end-December 2025 \(([\d.]+)% of G
 fact('GHA', 'private_credit_share_gdp', '', credit / (debt / (debtShare / 100)), 'share_of_gdp', 2025,
   'bog_ar_2025', 'Section 3.5.3, printed p. 17: banks\' credit to the private sector GH¢106.99 billion; GDP from section 3.8.2, p. 18 (debt GH¢641.1 billion = 44.7% of GDP)', 'measured', 'm_private_credit_share_gdp',
   'Credit of deposit money banks only, all kinds. Home loans are a part of it, so they are well below this.');
+
+
+// ---------------- Thailand ----------------
+const thaOwn = read('tha_nso_ebook23.pdf', /about ([\d.]+) percent have their own residence/);
+expect('THA home ownership', thaOwn, 60, 95);
+fact('THA', 'home_ownership_rate', '', thaOwn / 100, 'share', 2010,
+  'nso_census2010_tha', 'English part, Housing, section 2, printed p. 50 (Thai text and Table 15, p. 23): about 78.9% own, hire-purchase included', 'measured', '',
+  'Households that own their home, hire-purchase included. Outside municipalities 91.2% own, inside 65.1%; 16.5% of all households rent (28.5% inside municipalities). The censuses show 87.4%, 82.4% and 78.9% owning, falling. The 2020 census was not opened.');
+
+const thaMigrants = read('tha_ilo_migrants.pdf', /Total number of documented workers: ([\d,]+)/);
+const thaLabour = read('tha_ilo_migrants.pdf', /Labour Force: ([\d.]+) million/) * 1e6;
+expect('THA documented migrants', thaMigrants, 1e6, 6e6);
+fact('THA', 'foreign_worker_share', '', thaMigrants / thaLabour, 'share', 2024,
+  'ilo_triangle_tha_2024q1', `"Thailand at a glance", p. 6: ${thaMigrants} documented migrant workers; labour force 39.6 million (ILOSTAT 2023)`, 'measured', 'm_foreign_worker_share_tha',
+  'Documented workers only, mostly from Myanmar, Cambodia and Laos, in fishing, farming, building, factories and homes. Workers without papers are not counted, so the true share is higher.');
+
+has('tha_tilleke_ui.html', /for a maximum of 180 days per year, at the rate of 60% of the employee’s monthly wages/);
+has('tha_tilleke_ui.html', /capped at THB 15,000 per month/);
+fact('THA', 'jobless_support_months', '', 6, 'months', 2025,
+  'tilleke_tha_ui_2025', 'Paragraph 2: at most 180 days a year, 60% of the monthly wage, wage counted up to THB 15,000 a month', 'measured', '',
+  'Social Security Fund pay for employees (Section 33) who are let go, under the Ministerial Regulation of 27 June 2025; 50% before. Read in a law firm summary, not in the Thai regulation.');
+
+has('tha_lpa_1998.pdf', /worked consecutively for one hundred and twenty days but less than one year/);
+fact('THA', 'severance_min_service_years', '', round(120 / 365, 3), 'years', 1998,
+  'tha_lpa_1998', 'Section 118 (1), p. 24 of the translation: 120 days of work give 30 days of pay', 'measured', '',
+  'Severance rises in steps, not per year: 30 days of pay after 120 days, 90 after 1 year, 180 after 3, 240 after 6, 300 after 10 (Section 118 of the 1998 Act; a 2019 amendment, not opened, adds a step for 20 years).');
+
+
+// ---------------- United States ----------------
+const usOwn = read('us_census_hvs_q425.pdf', /The homeownership rate of ([\d.]+) percent/);
+expect('USA home ownership', usOwn, 55, 75);
+fact('USA', 'home_ownership_rate', '', usOwn / 100, 'share', 2025,
+  'census_hvs_2025q4', 'Press release, p. 1: homeownership rate 65.7% in the fourth quarter of 2025', 'measured', '',
+  'Share of occupied homes lived in by their owner (Current Population Survey / Housing Vacancy Survey).');
+
+
+// ---------------- Germany ----------------
+const deOwn = read('deu_wista_eigentum.pdf', /Die Eigentumsquote der Wohnungen betrug im Jahr 2022 für Deutschland (\d+,\d) %/);
+// read() drops the German decimal comma: 44,3 comes back as 443
+expect('DEU home ownership (tenths of a percent)', deOwn, 300, 600);
+fact('DEU', 'home_ownership_rate', '', deOwn / 1000, 'share', 2022,
+  'destatis_wista_2026_02', 'Section 3.1, p. 3: owner-occupied share of occupied dwellings 44.3% in 2022 (45.9% in 2011), census 2022', 'measured', '',
+  'Share of lived-in dwellings whose owner lives in them. Highest at ages 60 to 69 (60.1%).');
+has('deu_kschg_1a.html', /Abfindung betr\S{1,8}gt 0,5 Monatsverdienste f\S{1,8}r jedes Jahr des Bestehens/);
+fact('DEU', 'severance_months_per_year', '', 0.5, 'months', 2026,
+  'deu_kschg', '§ 1a (2) Kündigungsschutzgesetz: 0.5 months of pay for each year of employment', 'measured', '',
+  'Only when the employer gives business reasons and the worker does not take the dismissal to court; otherwise severance is negotiated or set by a court. Not a right for every layoff.');
+has('deu_sgb3_147.html', /Monate 12 6 16 8 20 10 24 12 30 50\. 15 36 55\. 18 48 58\. 24/);
+fact('DEU', 'jobless_support_months', '', 12, 'months', 2026,
+  'deu_sgb3', '§ 147 (2) SGB III: 12 months after 24 months of insured work; 15 from age 50, 18 from 55, 24 from 58', 'measured', '',
+  'Unemployment benefit (Arbeitslosengeld) pays 60% of net pay, 67% with a child (§ 149). After it ends, the means-tested basic income takes over.');
 
 // ---------------- write ----------------
 const columns = ['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source_id', 'locator', 'quality', 'method_id', 'note'];

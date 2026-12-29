@@ -8,7 +8,8 @@ repo=$(git rev-parse --show-toplevel)
 incoming=$repo/.git/incoming
 exec >"$incoming/$name.log" 2>&1
 tree=$(mktemp -d)/land
-trap 'git -C "$repo" worktree remove --force "$tree" 2>/dev/null || true' EXIT
+# The link to the installed packages goes first, so that nothing cleans up through it.
+trap 'rm -f "$tree/node_modules"; git -C "$repo" worktree remove --force "$tree" 2>/dev/null || true' EXIT
 git fetch -q "$incoming/$name.bundle" "$branch"
 git worktree add -q --detach "$tree" FETCH_HEAD
 git -C "$tree" rebase -q main

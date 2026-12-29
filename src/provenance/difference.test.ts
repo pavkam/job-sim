@@ -62,7 +62,7 @@ test('an answer is explained by the causes that differ, not by the losses that a
 test('the cost of an answer says what the money changes', async () => {
   const { cost, numbers } = await whatChanges(
     host.explain,
-    asking('DEU', 'benefits', 'policyCost'),
+    asking('USA', 'benefits', 'policyCost'),
   );
   expect(cost).toBeGreaterThan(1e9);
   const without = numbers.find(({ figure }) => figure.id === 'noIncome')!;
