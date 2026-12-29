@@ -137,8 +137,8 @@ for (const [geo, iso3] of Object.entries(GEO)) {
   }
 }
 
-// The countries of the other two sources, measured the same way.
-for (const file of ['economy_sut.csv', 'economy_wiod.csv']) {
+// The countries of the other sources (OECD, WIOD, FIGARO), measured the same way.
+for (const file of ['economy_sut.csv', 'economy_wiod.csv', 'countries_figaro.csv'].filter((f) => existsSync(`data/facts/${f}`))) {
   for (const [iso3, indicator, category, value] of readFileSync(`data/facts/${file}`, 'utf8').split('\n').map(parseLine)) {
     if (indicator === 'sector_inputs') {
       if (own.has(iso3)) {

@@ -295,11 +295,6 @@ export class MapScene {
     }
   }
 
-  /** Whether someone has gone closer than the whole world. Only then it can be moved. */
-  isCloser(): boolean {
-    return this.view[2] < this.homeOf(null, this.inset)[2] * 0.999;
-  }
-
   /** Zooms towards a point on the canvas. Only while the whole world is shown. */
   zoomBy(factor: number, x: number, y: number): void {
     if (this.focus || this.flight) {

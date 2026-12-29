@@ -7,7 +7,7 @@ import type { EffectRecord, SourceRecord } from '../contract';
 const OURS: SourceRecord = {
   id: 'team_model',
   title: 'Rules of this model, set by us and not by a study',
-  publisher: 'Job Shock team',
+  publisher: 'If AI Works team',
   url: 'docs/SCENARIOS.md',
   accessed: '2026-12-29',
   licence: 'project internal',

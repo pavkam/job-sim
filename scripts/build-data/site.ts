@@ -3,6 +3,7 @@
  * doesn't know where it will stand, so the build is told: SITE_URL=https://example.org/job-shock npm run build
  */
 import type { HtmlTagDescriptor, Plugin } from 'vite';
+import { NAME } from '../../src/app/name.ts';
 
 /** With one slash at the end, or nothing where no address was given. */
 export function siteOf(given: string | undefined): string {
@@ -27,7 +28,7 @@ export function site(given: string | undefined): Plugin {
             { tag: 'meta', attrs: { property: 'og:url', content: address } },
           ]
         : [];
-      return { html: html.replaceAll('%SITE%', address || './'), tags };
+      return { html: html.replaceAll('%SITE%', address || './').replaceAll('%NAME%', NAME), tags };
     },
   };
 }

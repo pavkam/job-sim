@@ -1911,7 +1911,6 @@ BOL,sector_household_share,health,second_source,,,,no_second_source,job-shock-re
 BOL,sector_household_share,social_care,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 BOL,sector_household_share,arts_sport,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 BOL,sector_household_share,personal_household,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
-BRA,sector_household_share,insurance,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 BRB,sector_household_share,agri,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 BRB,sector_household_share,mining,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 BRB,sector_household_share,mfg_food,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
@@ -3483,7 +3482,6 @@ JOR,sector_household_share,health,second_source,,,,no_second_source,job-shock-re
 JOR,sector_household_share,social_care,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 JOR,sector_household_share,arts_sport,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 JOR,sector_household_share,personal_household,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
-JPN,sector_household_share,legal_account,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 KEN,sector_household_share,agri,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 KEN,sector_household_share,mining,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 KEN,sector_household_share,mfg_food,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
@@ -4073,7 +4071,6 @@ MDV,sector_household_share,health,second_source,,,,no_second_source,job-shock-re
 MDV,sector_household_share,social_care,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 MDV,sector_household_share,arts_sport,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 MDV,sector_household_share,personal_household,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
-MEX,sector_household_share,real_estate,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 MHL,sector_household_share,agri,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 MHL,sector_household_share,mining,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 MHL,sector_household_share,mfg_food,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
@@ -5088,9 +5085,6 @@ QAT,sector_household_share,health,second_source,,,,no_second_source,job-shock-re
 QAT,sector_household_share,social_care,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 QAT,sector_household_share,arts_sport,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 QAT,sector_household_share,personal_household,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
-RUS,sector_household_share,insurance,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
-RUS,sector_household_share,legal_account,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
-RUS,sector_household_share,prof_other,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 RWA,sector_household_share,agri,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 RWA,sector_household_share,mining,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries
 RWA,sector_household_share,mfg_food,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Estimated from other countries

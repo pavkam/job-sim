@@ -1,4 +1,4 @@
-# Job Shock
+# If AI Works
 
 [![CI](https://github.com/pavkam/job-sim/actions/workflows/ci.yml/badge.svg)](https://github.com/pavkam/job-sim/actions/workflows/ci.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-0d3b45)](LICENSE)
@@ -7,7 +7,7 @@
 
 **Try it: https://pavkam.dev/job-sim/**
 
-**What happens when the jobs disappear?** Pick a country or the whole world, draw how many jobs go and how many new ones come, and press play. Month by month you watch people lose work, live on benefits, take worse jobs or give up looking, and what that does to companies, banks, homes, the state and society.
+**What happens to us if AI works?** Pick a country or the whole world, draw how many jobs go and how many new ones come, and press play. Month by month you watch people lose work, live on benefits, take worse jobs or give up looking, and what that does to companies, banks, homes, the state and society.
 
 It is made for teaching: someone who never studied economics should understand it within a minute.
 

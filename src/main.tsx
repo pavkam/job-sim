@@ -9,7 +9,6 @@ import './design/tokens.css';
 import './app/app.css';
 import { createSimulator, startWorker } from './engine/client';
 import { keepForOffline } from './offline/start';
-import { openFirstVisit } from './stage/welcome';
 
 const root = document.getElementById('root');
 
@@ -18,7 +17,6 @@ if (!root) {
 }
 
 followWindow();
-openFirstVisit();
 const simulator = createSimulator(startWorker(new URL('data/', document.baseURI).href));
 createRoot(root).render(
   <StrictMode>

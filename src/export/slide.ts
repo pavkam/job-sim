@@ -7,6 +7,7 @@ import { scenarioFor } from '../curves/useScenario';
 import { color, groupColor, groupShortName } from '../design/tokens';
 import { rangeOf } from '../stage/ranges';
 import { dateWords, metricChange, metricWords, timesWords } from '../stage/words';
+import { NAME } from '../app/name';
 
 export const SLIDE = { width: 1920, height: 1080 } as const;
 
@@ -388,7 +389,7 @@ export function drawSlide(
   ctx.fillStyle = color.inkSoft;
   const sourceY = 1024;
   ctx.fillText(
-    `Job Shock. Simulation, not a forecast. Money in US dollars of the data year. Data version ${text.dataVersion}, saved ${text.saved}.`,
+    `${NAME}. Simulation, not a forecast. Money in US dollars of the data year. Data version ${text.dataVersion}, saved ${text.saved}.`,
     left,
     sourceY,
   );

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { scaleFor } from './bigScreen';
+import { hasLargeText, scaleFor } from './bigScreen';
 
 /** A window with tabs and an address bar, zoomed by the visitor. */
 const zoomed = (width: number, height: number, zoom = 1, bars = 90) => ({
@@ -9,7 +9,11 @@ const zoomed = (width: number, height: number, zoom = 1, bars = 90) => ({
   outerHeight: height + bars,
 });
 
-describe('the scale of the page', () => {
+it('draws nothing larger unless somebody asked for it', () => {
+  expect(hasLargeText()).toBe(false);
+});
+
+describe('the scale of a page with large text', () => {
   it.each([
     [1440, 900],
     [1366, 650],

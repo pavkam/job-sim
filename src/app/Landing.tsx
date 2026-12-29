@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
 import { questionOf } from '../lessons/questions';
+import { NAME } from './name';
 import { withArticle } from './names';
 import { useCountries } from './simulator';
 
@@ -30,7 +31,7 @@ function titleOf(pathname: string, nameOf: (iso3: string) => string): string {
     ];
   };
   const own = words();
-  return own ? `${own} · Job Shock` : 'Job Shock';
+  return own ? `${own} · ${NAME}` : NAME;
 }
 
 /**

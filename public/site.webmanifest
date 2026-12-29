@@ -1,7 +1,7 @@
 {
-  "name": "Job Shock",
-  "short_name": "Job Shock",
-  "description": "See how job losses move through the economy of a country or the whole world.",
+  "name": "If AI Works",
+  "short_name": "If AI Works",
+  "description": "What happens to people, companies and the state if AI takes over work, in one country or the whole world.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

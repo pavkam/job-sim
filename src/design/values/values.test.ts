@@ -32,13 +32,8 @@ test('a chance is said with its middle first, then its range', () => {
   expect(sayChanceInFull(0.02, 0.018, 0.022)).toBe('2%');
 });
 
-test('the end of a scale of our own is said to be only that', () => {
-  expect([0, 0.849, 0.996, 1].map(sayLevel)).toEqual([
-    '0%',
-    '85%',
-    'over 99%',
-    '100%, the top of our scale',
-  ]);
+test('only the very end of a scale of our own is 100%', () => {
+  expect([0, 0.849, 0.996, 1].map(sayLevel)).toEqual(['0%', '85%', 'over 99%', '100%']);
 });
 
 test('a change says what is left of what', () => {

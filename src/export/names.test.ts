@@ -9,11 +9,11 @@ import { movesLater, shockWords } from './slide';
 const run = exampleRun(exampleCountry('IND'), emptyScenario('IND', 2027, 2045));
 
 test('a saved picture of a run with an answer names the answer in its file', () => {
-  expect(fileName(run, 0, 'png')).toBe('job-shock-ind-2027-01.png');
+  expect(fileName(run, 0, 'png')).toBe('if-ai-works-ind-2027-01.png');
   const hired = { ...run, scenario: { ...run.scenario, policy: 'publicJobs' as const } };
-  expect(fileName(hired, 227, 'png')).toBe('job-shock-ind-the-state-hires-people-2045-12.png');
+  expect(fileName(hired, 227, 'png')).toBe('if-ai-works-ind-the-state-hires-people-2045-12.png');
   // At the end of the run the last month stays, as in the picture's date.
-  expect(fileName(hired, 228, 'png')).toBe('job-shock-ind-the-state-hires-people-2045-12.png');
+  expect(fileName(hired, 228, 'png')).toBe('if-ai-works-ind-the-state-hires-people-2045-12.png');
 });
 
 test('"no change yet" only while the number still moves later, as on the stage', () => {

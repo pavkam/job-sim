@@ -2,7 +2,6 @@ import { expect, test } from '@playwright/test';
 import { watchProblems } from './helpers';
 
 test('map: search finds a country and opens it', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('visited', 'yes'));
   const problems = watchProblems(page);
   await page.goto('/#/');
   await page.getByPlaceholder('Find a country').fill('mald');
@@ -13,9 +12,9 @@ test('map: search finds a country and opens it', async ({ page }) => {
   expect(problems()).toEqual([]);
 });
 
-test('map: the whole world is one click away', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('visited', 'yes'));
+test('map: the menu leads to the whole world', async ({ page }) => {
   await page.goto('/#/');
+  await page.getByRole('button', { name: 'Menu' }).click();
   await page.getByRole('link', { name: /whole world/i }).click();
   await expect(page).toHaveURL(/#\/country\/WLD/);
 });
@@ -142,15 +141,18 @@ test('watch: the three speeds exist and one is chosen', async ({ page }) => {
   await expect(group.getByRole('radio', { checked: true })).toHaveCount(1);
 });
 
-test('first visit: a new visitor on a wide screen is welcomed, a returning one sees the map', async ({
+test('the app opens with the map only, and the story and the questions are in the menu', async ({
   page,
 }) => {
   await page.goto('/#/');
-  await expect(page).toHaveURL(/#\/welcome/);
-  await page.evaluate(() => localStorage.setItem('visited', 'yes'));
-  await page.goto('/#/');
-  await expect(page).toHaveURL(/#\/$/);
   await expect(page.getByPlaceholder('Find a country')).toBeVisible();
+  await expect(page).toHaveURL(/#\/$/);
+  const story = page.getByRole('link', { name: 'Play the short story' });
+  await expect(story).toBeHidden();
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await expect(page.getByRole('link', { name: 'Questions' })).toBeVisible();
+  await story.click();
+  await expect(page).toHaveURL(/#\/welcome$/);
 });
 
 test('shape: dragging a handle with the mouse moves it, and undo puts it back', async ({
@@ -163,7 +165,8 @@ test('shape: dragging a handle with the mouse moves it, and undo puts it back', 
   await expect(last).toBeVisible();
   const startFirst = await first.getAttribute('aria-valuenow');
   const startLast = Number(await last.getAttribute('aria-valuenow'));
-  const box = await last.boundingBox();
+  // The dot, as a hand takes it. The year beside it leans away from the edge, so the middle of both is off the handle.
+  const box = await last.locator('circle').boundingBox();
   if (!box) {
     throw new Error('the last-year handle has no box');
   }

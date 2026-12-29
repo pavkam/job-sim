@@ -121,8 +121,8 @@ for (const [g, iso] of Object.entries(GEO)) {
 }
 const med = (a) => median(a) ?? 0;
 const done = new Set(facts.map((f) => f.split(',').slice(0, 3).join('|')).map((k) => k.replace('|sector_household_share|', '|')));
-// countries whose figures come from the OECD supply-and-use tables (economy_sut.mjs) are not estimated here
-for (const f of ['economy_sut.csv', 'economy_wiod.csv']) {
+// countries whose figures come from the OECD supply-and-use tables (economy_sut.mjs), WIOD (economy_wiod.mjs) or FIGARO (figaro.mjs) are not estimated here
+for (const f of ['economy_sut.csv', 'economy_wiod.csv', 'countries_figaro.csv']) {
   for (const l of existsSync('data/facts/' + f) ? readFileSync('data/facts/' + f, 'utf8').split('\n') : []) {
     const c = [...l.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)].slice(0, 11).map((x) => (x[1] ?? '').replace(/^"|"$/g, '').replace(/""/g, '"'));
     if (c[1] === 'sector_household_share') {

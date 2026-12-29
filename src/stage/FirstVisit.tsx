@@ -1,24 +1,24 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
+import { NAME } from '../app/name';
 import { useCountry, useLoaded, useSimulator } from '../app/simulator';
 import type { Run } from '../contract';
 import { useSheetState } from '../provenance/openSheet';
 import { useScenario } from '../curves/useScenario';
 import { StageClock } from './clock';
 import { STORY, STORY_WHERE, storyRun } from './firstStory';
-import { hasRoom, markVisited } from './welcome';
+import { hasRoom } from './welcome';
 import { planTour, STANDING_MS, STEPS, TourContext, YOUR_TURN } from './tour';
 import type { TourPlan } from './tour';
 import { WatchScreen } from './WatchScreen';
 import stage from './stage.module.css';
 import styles from './tour.module.css';
 
-/** The short story for someone who has never been here. Later it is one click away on the world screen. */
+/** The short story for someone who has never been here, one click away in the menu of the map. */
 export function FirstVisit() {
   const simulator = useSimulator();
   const { value: run, failed } = useLoaded(useMemo(() => storyRun(simulator), [simulator]));
   const { value: country } = useCountry(STORY_WHERE);
-  useEffect(markVisited, []);
   if (failed || !hasRoom()) {
     return <Navigate to="/" replace />;
   }
@@ -176,7 +176,7 @@ function Told({ run, place }: { readonly run: Run; readonly place: string }) {
   return (
     <>
       <header className={styles.bar}>
-        <strong>Job Shock</strong>
+        <strong>{NAME}</strong>
         <span>{place}</span>
         <ol aria-label={`Step ${Math.min(step + 1, STEPS)} of ${STEPS}`}>
           {Array.from({ length: STEPS }, (_, k) => (

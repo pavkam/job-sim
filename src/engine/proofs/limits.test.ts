@@ -83,7 +83,7 @@ describe('without a shock', () => {
     expect(failed).toEqual([]);
   }, 30_000);
 
-  // Theory: as L1, for the shares of income. Open fault F1 on 626@carcavelos: entry 0 holds the published shares, which add
+  // Theory: as L1, for the shares of income. Open fault F1: entry 0 holds the published shares, which add
   // up to 1 only to their four decimals, and from month 1 on they are divided by their sum. So they jump in the first month.
   it.fails('L1 keeps the income of the five fifths as at the start (open fault F1)', async () => {
     const run = await runOf(emptyScenario('LTU', 2027, 2028));

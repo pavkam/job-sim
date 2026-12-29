@@ -45,13 +45,10 @@ export function sayChanceInFull(chance: number, low: number, high: number): stri
   return [sayChance(chance), sayRange(low, high)].filter(Boolean).join(', ');
 }
 
-/** The end of a scale of our own is only the end of the scale, not the most that can be. */
-export const TOP = 'the top of our scale';
-
-/** Where something stands on a scale of our own: "84%", at the end "100%, the top of our scale". */
+/** Where something stands on a scale of our own: "84%". Its (i) says that the end is only the end of our scale. */
 export function sayLevel(level: number): string {
   if (level >= 1) {
-    return `100%, ${TOP}`;
+    return '100%';
   }
   return level > MOST ? 'over 99%' : formatPercent(Math.max(0, level), 0);
 }

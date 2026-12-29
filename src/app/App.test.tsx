@@ -5,6 +5,7 @@ import type { Simulator } from '../contract';
 import { exampleCountry } from '../engine/example';
 import { App } from './App';
 import { SimulatorContext } from './simulator';
+import { NAME } from './name';
 
 const never = () => Promise.reject(new Error('not used here'));
 const simulator: Simulator = {
@@ -35,5 +36,5 @@ test('an unknown address says so and keeps the way back', async () => {
   expect(screen.getByRole('link', { name: 'Go to the world map' }).getAttribute('href')).toMatch(
     /\/$/,
   );
-  expect(screen.getByRole('link', { name: 'Job Shock' }).getAttribute('href')).toBe('/');
+  expect(screen.getByRole('link', { name: NAME }).getAttribute('href')).toBe('/');
 });

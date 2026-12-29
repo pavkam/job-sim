@@ -219,7 +219,6 @@ async function expectNoneWithout(
 async function open(page: Page, address: string): Promise<void> {
   test.setTimeout(240_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript(() => localStorage.setItem('visited', 'yes'));
   await page.goto(address);
 }
 

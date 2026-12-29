@@ -70,7 +70,6 @@ test('no nearly blank picture between two screens, also on the way back', async 
   );
   test.setTimeout(120_000);
   const problems = watchProblems(page);
-  await page.addInitScript(() => localStorage.setItem('visited', 'yes'));
   const eye = await (await browser.newContext()).newPage();
   const link = (name: string) => page.getByRole('link', { name, exact: true }).first();
   const button = (name: string) => page.getByRole('button', { name, exact: true }).first();
@@ -84,9 +83,10 @@ test('no nearly blank picture between two screens, also on the way back', async 
   await change('world to country', () => page.keyboard.press('Enter'));
   await change('country back to the world', () => page.goBack());
   await change('world forward to the country', () => page.goForward());
-  await change('country to Shape', () => link('Shape a job shock').click());
-  await change('Shape back to country', () => page.goBack());
-  await change('country forward to Shape', () => page.goForward());
+  await change('country to Scenario', () => link('What if AI works here?').click());
+  await change('Scenario back to country', () => page.goBack());
+  await change('country forward to Scenario', () => page.goForward());
+  await change('Scenario to Shape', () => link('Set every curve yourself').click());
   await change('Shape to Watch', () => button('Watch what happens').click());
   await expect(page.getByRole('slider', { name: 'Month' })).toBeVisible();
   await change('Watch to other countries', () =>
@@ -101,7 +101,7 @@ test('no nearly blank picture between two screens, also on the way back', async 
   );
   await change('question back to Questions', () => page.goBack());
   await change('Questions to How it works', () => link('How it works').click());
-  await change('How it works to the world', () => link('Job Shock').click());
+  await change('How it works to the world', () => link('If AI Works').click());
 
   const blank = Object.entries(seen).filter(([, poorest]) => poorest < NEARLY_BLANK);
   expect(blank).toEqual([]);
@@ -115,7 +115,6 @@ test('with reduced motion the country comes with its figures, and the world come
 }, { project }) => {
   test.skip(project.name !== 'laptop', 'The same at every size of a laptop or larger');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript(() => localStorage.setItem('visited', 'yes'));
   const eye = await (await browser.newContext()).newPage();
   await page.goto('/#/');
   await page.getByPlaceholder('Find a country').fill('France');
@@ -131,7 +130,6 @@ test('a slow computer or a slow line leaves no country alone on an empty sea', a
 }, { project }) => {
   test.skip(project.name !== 'laptop', 'The same at every size of a laptop or larger');
   test.setTimeout(90_000);
-  await page.addInitScript(() => localStorage.setItem('visited', 'yes'));
   // The figures of a country come late, and the processor is six times as slow.
   await page.route(/country\/FRA/, async route => {
     await new Promise(resolve => setTimeout(resolve, 1200));

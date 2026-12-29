@@ -72,7 +72,7 @@ export const isSplit = ({ method }: Pick<FactRecord, 'method'>) =>
   method?.id === 'm_quintile_to_decile';
 
 export const isOwn = ({ publisher }: Pick<SourceRecord, 'publisher'>) =>
-  publisher.startsWith('Job Shock');
+  publisher.startsWith('If AI Works');
 
 /** One plain name: "World Bank, World Development Indicators". Codes stand in the exact place. */
 export function sourceName({

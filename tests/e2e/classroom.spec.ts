@@ -64,32 +64,6 @@ test('every number of the story has its (i), and reading one holds the story unt
   expect(problems()).toEqual([]);
 });
 
-test('the map asks the first question that nobody has guessed yet, and steps aside for a closer look', async ({
-  page,
-}) => {
-  await page.addInitScript(() => localStorage.setItem('visited', 'yes'));
-  await page.goto('/#/');
-  const guess = page.getByRole('link', { name: 'Draw your guess' });
-  await expect(guess).toBeVisible();
-  const [asked, legend] = [
-    (await page.getByRole('region', { name: 'Guess first' }).boundingBox())!,
-    (await page.getByLabel(/^Colour the map by/).boundingBox())!,
-  ];
-  expect(asked.x + asked.width).toBeLessThan(legend.x - 16);
-  await page.mouse.move(700, 300);
-  await page.mouse.wheel(0, -300);
-  await expect(guess).toBeHidden();
-  await page.mouse.wheel(0, 3000);
-  await expect(guess).toBeVisible();
-  await guess.click();
-  await expect(page).toHaveURL(/questions\/spending$/);
-
-  await page.setViewportSize({ width: 1100, height: 760 });
-  await page.goto('/#/');
-  await expect(page.getByRole('link', { name: 'Guess first: six questions' })).toBeVisible();
-  await expect(guess).toHaveCount(0);
-});
-
 test('another country goes through the same curves, and only shares are compared', async ({
   page,
 }) => {

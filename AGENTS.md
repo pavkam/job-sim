@@ -1,4 +1,4 @@
-# Job Shock: rules for everyone on the team
+# If AI Works: rules for everyone on the team
 
 An interactive web app that teaches how job losses move through an economy, for one country or the whole world.
 Read `docs/REQUEST.md` first: it is the user's request, word for word. It isn't in the public copy. Then `docs/PLAN.md`, `docs/MODEL.md` and `DESIGN.md` as they appear.

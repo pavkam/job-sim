@@ -77,9 +77,11 @@ const facts = [];
 const checks = [];
 const chk = (iso, ind, cat, check, res, note) => checks.push([iso, ind, cat, check, '', '', '', res, 'job-shock-research-2', today, note].map(q).join(','));
 const done = [];
+// Countries that Eurostat's FIGARO tables of 2024 cover take their figures from there (scripts/data/figaro.mjs); only Taiwan keeps WIOD 2014.
+const FIGARO = new Set(['BGR', 'BRA', 'CHE', 'CHN', 'IDN', 'IND', 'IRL', 'JPN', 'KOR', 'MEX', 'NOR', 'ROU', 'RUS']);
 for (const file of readdirSync(DIR).filter((f) => f.endsWith('_NIOT_nov16.xlsx')).sort()) {
   const iso = file.slice(0, 3);
-  if (covered.has(iso) || !keep.has(iso)) {
+  if (covered.has(iso) || FIGARO.has(iso) || !keep.has(iso)) {
     continue;
   }
   const rows = readSheet(iso);

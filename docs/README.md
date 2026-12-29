@@ -1,6 +1,6 @@
-# Job Shock documentation
+# If AI Works: documentation
 
-Job Shock is a teaching app. You draw how many jobs disappear in a country, or in the whole world, and watch what follows month by month: who finds other work, who lives on benefits, how pay, spending, companies, the state, debts and society react. It is a model for learning how these things hang together. It is not a forecast.
+If AI Works is a teaching app. You draw how many jobs disappear in a country, or in the whole world, and watch what follows month by month: who finds other work, who lives on benefits, how pay, spending, companies, the state, debts and society react. It is a model for learning how these things hang together. It is not a forecast.
 
 These pages explain how the simulation works: what each step does, the formula behind it, why we chose that formula, and what it leaves out. They don't list data. Where the numbers come from is in [research](research/).
 

@@ -1,4 +1,4 @@
-/* Design tokens of Job Shock. Explained in DESIGN.md. tokens.ts holds the same values for canvas and charts. */
+/* Design tokens of the app. Explained in DESIGN.md. tokens.ts holds the same values for canvas and charts. */
 :root {
   color-scheme: light;
 

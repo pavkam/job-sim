@@ -64,7 +64,7 @@ const about = {
 
 test('a header says what it is, then one row a month', () => {
   const lines = runCsv(quiet(), about).split('\r\n');
-  expect(lines[0]).toBe('"# Job Shock, a saved run: Portugal"');
+  expect(lines[0]).toBe('"# If AI Works, a saved run: Portugal"');
   expect(lines.some(line => line.includes('Simulation, not a forecast'))).toBe(true);
   expect(lines.some(line => line.includes('Data version abc'))).toBe(true);
   const head = lines.findIndex(line => line.startsWith('Month,'));

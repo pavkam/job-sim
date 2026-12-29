@@ -25,7 +25,6 @@ for (const [name, viewport] of [
     test.setTimeout(240_000);
     const problems = watchProblems(page);
     await page.setViewportSize(viewport);
-    await page.addInitScript(() => localStorage.setItem('visited', 'yes'));
     await page.goto('/#/');
     const found: string[] = [];
     let hop = 0;

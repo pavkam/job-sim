@@ -23,7 +23,6 @@ const COUNTRIES = [
 const browser = await chromium.launch({ args: ['--enable-precise-memory-info'] });
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await context.newPage();
-await page.addInitScript(() => localStorage.setItem('visited', 'yes'));
 const errors = [];
 page.on('console', m => {
   if (m.type() === 'error' || m.type() === 'warning') {

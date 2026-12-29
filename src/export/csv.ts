@@ -10,6 +10,7 @@ import {
   isGroup,
 } from '../contract';
 import type { Run } from '../contract';
+import { NAME } from '../app/name';
 
 export interface About {
   /** The country or "the whole world". */
@@ -48,7 +49,7 @@ function round(value: number): number {
 
 export function runCsv(run: Run, about: About): string {
   const header = [
-    `Job Shock, a saved run: ${about.place}`,
+    `${NAME}, a saved run: ${about.place}`,
     `Shock: ${about.shock}`,
     `Unemployment benefits: ${Math.round(run.scenario.benefits * 100)}% of today. Output kept by companies that let people go: ${Math.round(run.scenario.outputKept * 100)}%.`,
     `Months: January ${run.scenario.from} to December ${run.scenario.to}. Money in US dollars of the data year, without inflation.`,

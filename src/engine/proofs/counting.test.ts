@@ -349,7 +349,7 @@ describe('money', () => {
     );
   });
 
-  // Open fault F1 on 626@carcavelos: entry 0 holds the published shares, which add up to 1 only to their four decimals.
+  // Open fault F1: entry 0 holds the published shares, which add up to 1 only to their four decimals.
   it.fails(
     'C14 the shares of income of the five fifths add up to 1 at the start (open fault F1)',
     () => {
@@ -361,7 +361,7 @@ describe('money', () => {
 
 describe('bounds', () => {
   // Theory: taxes are part of what the state takes in, so at the start they are no more than its income, and what it takes
-  // in besides is not below zero (C16). Open fault F4 on 626@carcavelos: in BOL, BRB, CRI, GIN, GTM, JAM, MAR, TGO and TUN the
+  // in besides is not below zero (C16). Open fault F4: in BOL, BRB, CRI, GIN, GTM, JAM, MAR, TGO and TUN the
   // taxes by kind are 3% to 68% more than the state's income, so "other income" starts below zero.
   it.fails(
     'C16 taxes are no more than the income of the state, in every country (open fault F4)',

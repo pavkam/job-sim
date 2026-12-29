@@ -4,6 +4,7 @@
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import { chromium } from '@playwright/test';
+import { NAME } from '../../src/app/name.ts';
 import { drawFigure } from '../../src/design/figure.ts';
 import { color, groupColor } from '../../src/design/tokens.ts';
 
@@ -33,10 +34,10 @@ const crowd = `
   pen.textBaseline = 'alphabetic';
   pen.fillStyle = color.onDeep;
   pen.font = '600 34px Jost';
-  pen.fillText('Job Shock', 72, 92);
+  pen.fillText(name, 72, 92);
   pen.font = '600 76px Jost';
-  pen.fillText('What happens when', 72, 212);
-  pen.fillText('the jobs disappear?', 72, 296);
+  pen.fillText('What happens to us', 72, 212);
+  pen.fillText('if AI works?', 72, 296);
   const groups = Object.keys(groupColor);
   const edge = [17, 19, 16, 18];
   for (let row = 0; row < 4; row += 1) {
@@ -59,17 +60,24 @@ await page.setContent(
 
 async function draw(width, height, code) {
   const data = await page.evaluate(
-    async ([w, h, body, figure, colors, groups]) => {
+    async ([w, h, body, figure, colors, groups, appName]) => {
       const { document } = globalThis;
       await document.fonts.load('600 34px Jost');
       const canvas = document.createElement('canvas');
       canvas.width = w;
       canvas.height = h;
-      const run = new Function('canvas', 'pen', 'color', 'groupColor', `${figure}\n${body}`);
-      run(canvas, canvas.getContext('2d'), colors, groups);
+      const run = new Function(
+        'canvas',
+        'pen',
+        'color',
+        'groupColor',
+        'name',
+        `${figure}\n${body}`,
+      );
+      run(canvas, canvas.getContext('2d'), colors, groups, appName);
       return canvas.toDataURL('image/png').split(',')[1];
     },
-    [width, height, code, drawFigure.toString(), color, groupColor],
+    [width, height, code, drawFigure.toString(), color, groupColor, NAME],
   );
   return Buffer.from(data, 'base64');
 }

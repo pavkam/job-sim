@@ -61,7 +61,6 @@ test('a shared link shows the same run in another browser', async ({ browser }) 
   });
   const page = await owner.newPage();
   const problems = watchProblems(page);
-  await page.addInitScript(() => localStorage.setItem('visited', 'yes'));
   await page.goto('/#/country/DEU/shape');
   await page.getByRole('button', { name: 'Sudden' }).click();
   await page.getByRole('link', { name: 'Watch' }).click();
@@ -76,7 +75,6 @@ test('a shared link shows the same run in another browser', async ({ browser }) 
   const guest = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const other = await guest.newPage();
   const otherProblems = watchProblems(other);
-  await other.addInitScript(() => localStorage.setItem('visited', 'yes'));
   await other.goto(link);
   await other.getByRole('slider', { name: 'Month' }).waitFor({ timeout: 90_000 });
   await pause(other);
@@ -93,7 +91,6 @@ test('a shared link shows the same run in another browser', async ({ browser }) 
   ).toBe('same');
   const fresh = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const plain = await fresh.newPage();
-  await plain.addInitScript(() => localStorage.setItem('visited', 'yes'));
   await plain.goto('/#/country/DEU/watch');
   await plain.getByRole('slider', { name: 'Month' }).waitFor({ timeout: 90_000 });
   await pause(plain);
@@ -110,7 +107,6 @@ test('a shared link shows the same run in another browser', async ({ browser }) 
 test('scrubbing back and forth gives the same picture every time', async ({ page }) => {
   test.setTimeout(300_000);
   const problems = watchProblems(page);
-  await page.addInitScript(() => localStorage.setItem('visited', 'yes'));
   await page.goto('/#/country/USA/watch');
   await page.getByRole('slider', { name: 'Month' }).waitFor({ timeout: 90_000 });
   await pause(page);

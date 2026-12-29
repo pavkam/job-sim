@@ -256,7 +256,7 @@ function Summary({ country }: { readonly country: Country }) {
       </dl>
       {country.cannotRun ? (
         <p className={styles.note}>
-          A job shock can't be played here: it needs a count of the people who work in{' '}
+          Nothing can be simulated here: that needs a count of the people who work in{' '}
           {withArticle(place)}, and none is published.
         </p>
       ) : (

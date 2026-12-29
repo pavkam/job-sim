@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: If you use Job Shock in teaching or research, please cite it. Cite the data by its own publishers, see data/LICENCES.md.
-title: 'Job Shock: how job losses move through an economy'
+message: If you use If AI Works in teaching or research, please cite it. Cite the data by its own publishers, see data/LICENCES.md.
+title: 'If AI Works: how job losses move through an economy'
 abstract: An interactive simulation for teaching. It shows month by month how job losses move through the economy of a country or the whole world.
 type: software
 authors:

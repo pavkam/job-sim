@@ -20,8 +20,6 @@ interface Props {
   readonly describe: (iso3: string) => string;
   readonly onHover: (target: Target | null) => void;
   readonly onPick: (iso3: string) => void;
-  /** Someone went closer to the world, or back to all of it. Must stay the same function. */
-  readonly onCloser?: ((isCloser: boolean) => void) | undefined;
   /** Milliseconds over which new colours fade in. None when motion is reduced. */
   readonly fade?: number;
   /** Countries with a white outline, such as those in unrest. */
@@ -62,7 +60,6 @@ export function WorldMap({
   describe,
   onHover,
   onPick,
-  onCloser,
   fade = 0,
   outlined = NO_MARKS,
 }: Props) {
@@ -103,7 +100,6 @@ export function WorldMap({
       void map.loadFine();
       const { x, y } = pointIn(element, event);
       map.zoomBy(Math.exp(-event.deltaY * 0.0022), x, y);
-      onCloser?.(map.isCloser());
     };
     element.addEventListener('wheel', onWheel, { passive: false });
     return () => {
@@ -112,7 +108,7 @@ export function WorldMap({
       map.stop();
       sceneRef.current = null;
     };
-  }, [look, onCloser]);
+  }, [look]);
 
   useEffect(
     () => sceneRef.current?.setColours(colours, motionAllowed() ? fade : 0),
@@ -151,7 +147,6 @@ export function WorldMap({
           (x + second.x) / 2,
           (y + second.y) / 2,
         );
-        onCloser?.(sceneRef.current?.isCloser() ?? false);
       } else {
         sceneRef.current?.panBy(x - last.x, y - last.y);
       }

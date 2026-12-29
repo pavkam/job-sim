@@ -24,7 +24,6 @@ for (const [width, height] of SIZES) {
         test.skip(info.project.name !== 'laptop', 'the sizes are set here, one project is enough');
         test.setTimeout(120_000);
         const problems = watchProblems(page);
-        await page.addInitScript(() => localStorage.setItem('visited', 'yes'));
         await page.setViewportSize({ width, height });
         await page.goto('/#/country/DEU/watch?s=2BB&at=2042-01' + (pair ? '&with=' + pair : ''));
         const heads = page.locator('[class*=placeHead], [class*=fineHead]');

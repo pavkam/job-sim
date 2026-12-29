@@ -7,8 +7,10 @@ import { SAME_MONTH, useArrival } from '../share/arrival';
 import { CopyLink } from '../share/CopyLink';
 import { QuestionBars } from '../lessons/QuestionBars';
 import { ComparedWith } from '../stage/ComparedWith';
+import { hasRoom, WELCOME } from '../stage/welcome';
 import { BackToApp } from './BackToApp';
 import { CountrySearch } from './CountrySearch';
+import { NAME } from './name';
 import { ShockIn } from './ShockIn';
 import { useCountries } from './simulator';
 import { useMedia } from './useMedia';
@@ -49,11 +51,17 @@ export function TopBar() {
       data-right={world ? 'deep' : 'ground'}
       data-summary={summary !== null}
       data-running={isRunning}
-      data-menu={isPhone || (isCrowded && isRunning) || (isNarrow && question !== undefined)}
+      // Over the map of the world nothing stands but the name and this button.
+      data-menu={
+        world !== null ||
+        isPhone ||
+        (isCrowded && isRunning) ||
+        (isNarrow && question !== undefined)
+      }
     >
       <div className={styles.left}>
         <Link to="/" className={styles.name}>
-          Job Shock
+          {NAME}
         </Link>
         <BackToApp />
         {iso3 && !summary && (
@@ -100,6 +108,7 @@ export function TopBar() {
       <More
         key={pathname}
         iso3={iso3}
+        isWorld={world !== null}
         isAbroad={isAbroad}
         hasWayAbroad={isPhone && step === 'watch' && iso3 !== WORLD}
       />
@@ -110,10 +119,12 @@ export function TopBar() {
 /** The links on the right. Where they have no room they stand behind a button with two lines. */
 function More({
   iso3,
+  isWorld,
   isAbroad,
   hasWayAbroad,
 }: {
   readonly iso3: string | undefined;
+  readonly isWorld: boolean;
   readonly isAbroad: boolean;
   readonly hasWayAbroad: boolean;
 }) {
@@ -136,6 +147,16 @@ function More({
       </button>
       <div id={id} className={styles.links} data-open={open}>
         {hasWayAbroad && iso3 && <WayAbroad iso3={iso3} />}
+        {isWorld && (
+          <Link to={`/country/${WORLD}`} className={styles.link}>
+            The whole world at once
+          </Link>
+        )}
+        {isWorld && hasRoom() && (
+          <Link to={WELCOME} className={styles.link}>
+            Play the short story
+          </Link>
+        )}
         {isAbroad && <ShockIn className={styles.narrow} />}
         <CopyLink className={styles.link} />
         <SaveRun className={styles.link} />
@@ -148,9 +169,11 @@ function More({
         <NavLink to="/how-it-works" className={styles.link}>
           How it works
         </NavLink>
-        <NavLink to="/" end className={`${styles.link} ${styles.home}`}>
-          Map of the world
-        </NavLink>
+        {!isWorld && (
+          <NavLink to="/" end className={`${styles.link} ${styles.home}`}>
+            Map of the world
+          </NavLink>
+        )}
         <a
           href="https://github.com/pavkam/job-sim"
           target="_blank"

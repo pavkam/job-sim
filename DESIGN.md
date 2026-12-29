@@ -1,10 +1,10 @@
-# Job Shock: design
+# If AI Works: design
 
 Values live in `src/design/tokens.css` (and `tokens.ts` for canvas). The figure is drawn by `src/design/figure.ts`. World, Country, Shape, Watch and the sheet were drawn in a study at 1440 x 900 and 1920 x 1080, Watch also at 1280 x 800 and in motion at top speed. What was not tried yet is listed at the end.
 
 ## The idea
 
-Job Shock is picture statistics that move. In the 1920s Otto Neurath and Gerd Arntz explained the economy to people who never studied it, with rows of small figures in which each one stood for a counted number of people. We take that grammar and let the figures walk.
+If AI Works is picture statistics that move. In the 1920s Otto Neurath and Gerd Arntz explained the economy to people who never studied it, with rows of small figures in which each one stood for a counted number of people. We take that grammar and let the figures walk.
 
 - **One figure is a number of people.** Never decoration. If a figure is on the screen, it is counted.
 - **Colour says where someone came from. Place says where they are now.** An office clerk who finds work in a shop stays blue among the pink ones, for life.
@@ -71,7 +71,7 @@ Five components in `src/design/values`, and nothing else draws a number with a p
 | --- | --- | --- |
 | **Amount** | none | "149 million", "$28.6 trillion" |
 | **Share** of a whole | a small pie, as high as the letters | "149 million, 84%" |
-| **Level** on a scale of our own, such as resentment | a line with two ends and a mark, never a pie | "84%", at the end "100%, the top of our scale" |
+| **Level** on a scale of our own, such as resentment | a line with two ends and a mark, never a pie | "84%", at the end "100%". Its (i) says that this is only the end of our scale |
 | **Chance** | a bar from 0 to 100%, the likely range filled, the middle marked | "5%, between 0.6% and 29%" |
 | **Change** since the start | a short bar in two colours: what is left, what is gone | "12.8% lower" |
 
@@ -91,7 +91,7 @@ The top bar is the same everywhere, 56 high, without a line below: name, country
 On the pages beside the app (Questions, Tables, How it works, Sources) a pill with an arrow follows the name: "Back to Germany", or "Back to the map" for someone who came from outside. It leads to the exact place, a run with its curves and at its month. On a phone it says "Back".
 
 ### World
-The map fills the window, sea `--deep`, countries in five steps of one colour. Each step holds a fifth of the countries, so the legend names every edge ("0.1%", "3", "4.5", "6", "8.9", "39%") and says "Each colour is a fifth of all countries." Bottom left: the headline "What happens when the jobs disappear?", one sentence, the search, and "Or take the whole world at once". Text block 380 wide, and the map moves right so that South America stays clear. Bottom right: the legend, whose title is a menu for the chosen fact. If a country on the map has no number, a sixth small box follows: "No data". Hover: the country turns yellow, a small label gives name, people and the chosen fact. Arrow keys move to the neighbour in that direction, Enter opens it.
+The map fills the window, sea `--deep`, countries in five steps of one colour. Each step holds a fifth of the countries, so the legend names every edge ("0.1%", "3", "4.5", "6", "8.9", "39%") and says "Each colour is a fifth of all countries." **Nothing else stands there** (the user, 2026-12-29: "the app should only have the map when it loads, no other things"): the name top left, the menu top right, the search bottom left, 340 wide, and its foot on one line with that of the legend bottom right. No headline, no question, no button. The menu, two lines at every width, holds "The whole world at once", "Play the short story", Questions, Tables, How it works and the code. The legend is small, whose title is a menu for the chosen fact. If a country on the map has no number, a sixth small box follows: "No data". Hover: the country turns yellow, a small label gives name, people and the chosen fact. Arrow keys move to the neighbour in that direction, Enter opens it.
 
 Choosing zooms into the country in 700 ms. The other countries fade into the sea, then the right half slides in. Going back is the same way in reverse.
 
@@ -140,7 +140,7 @@ These are examples we made up, not forecasts, and the panel says so in its last 
 | Money band | 236, or 264 from a window height of 1000 |
 | Columns of the stage | margin 24, names 184, gap 8, people 428, gap 24, country 340, gap 24, places 384, margin 24 |
 
-**Big screens show the same layout, larger.** In a classroom 13 can't be read from the back row. So the whole page is scaled, never single parts: factor = the smaller of width / 1440 and height / 810. Under 1.1 it stays 1, so that laptops keep crisp lines. 1920 x 1080 shows the layout of 1440 x 810 at 1.33 (14 becomes 19), 2560 x 1440 at 1.78 (14 becomes 25).
+**A large window shows more, at the same text size** (the user, 2026-12-29: "stuff still looks big"). Whoever teaches turns on *Large text*, because in a classroom 13 can't be read from the back row. Then the whole page is scaled, never single parts: factor = the smaller of width / 1440 and height / 810. Under 1.1 it stays 1, so that laptops keep crisp lines. 1920 x 1080 shows the layout of 1440 x 810 at 1.33 (14 becomes 19), 2560 x 1440 at 1.78 (14 becomes 25).
 - It holds on every screen and for everything on it: sheets, menus, tooltips, the canvas (drawn at the real pixel density, so figures stay sharp) and the hand that pulls a curve.
 - Fewer figures stand there than a wider layout could hold. That is the price, and larger ones are what the back row sees.
 - The zoom of the browser must still enlarge. It makes the window smaller in CSS pixels, and the factor would take back what the visitor asked for. One step of zoom must show larger words.
@@ -403,8 +403,8 @@ One picture that holds the whole model, and nine sentences that walk through it.
 - **Shape and Country on a tablet:** Shape becomes 2 x 4 and scrolls, the deep band stays in view. Country puts the map on top, 240 high.
 - **Phone, 640 and below, built last** (lead, 2026-12-28). Until then a simple fallback under 1024: one column that scrolls, nothing overlaps or leaves the screen, and where Watch doesn't fit it says "Watch needs a wider window" with the way back to Shape. The full layout: margins 16, everything a finger touches is at least 44 high. Drawn at 390 x 760, the room that is left between the browser's bars.
   - **The way to other countries** is the first line of the menu on Watch: "What it does to other countries". The band has no room for another button there.
-  - **Top bar, 56:** left "Job Shock" on World and Country, but the country as a button in Shape and Watch. Then the switch. Right a button with two lines, which holds Tables, How it works and the way back to the world. Nothing ever breaks into two lines: a long country name ends with "...".
-  - **World:** the title at 32 / 36 on top, the search below it, then the map over the full width. The map is as high as the room and wider than the screen: it opens on Europe and Africa, a finger pushes it sideways, two fingers zoom. Legend in one narrow block at the bottom left (196 wide), below it "The whole world at once". The search opens over the whole screen.
+  - **Top bar, 56:** left the name on World and Country, but the country as a button in Shape and Watch. Then the switch. Right a button with two lines, which holds Tables, How it works and the way back to the world. Nothing ever breaks into two lines: a long country name ends with "...".
+  - **World:** the search on top, then the map over the full width. The map is as high as the room and wider than the screen: it opens on Europe and Africa, a finger pushes it sideways, two fingers zoom. Legend in one narrow block at the bottom left (196 wide). The search opens over the whole screen.
   - **Country:** one column that scrolls. 192 of deep ground with the name at 40 left and the country in yellow right, then the light part: the 100 people in 5 rows of 20, figures 28 high, the list below in one column, rows of 32, then the four facts in 2 x 2. The tabs scroll sideways. On the three about money each fifth has its people and its coins under its own name, so amount and people stay together (Dev's solution, better than a list below). "Shape a job shock" stays at the bottom over the full width.
   - **Shape:** one group at a time. It opens on the group with the largest loss, not on the first. A finger on the figures changes it.
   - **What it does to other countries:** date, map over the full width, legend below it, then the list and its sentence, in one column that scrolls. *Map / People* stands above the map. The country with the shock is named in the menu, not in the top bar.
@@ -535,7 +535,7 @@ One sheet for every number, chart and table. 480 wide, from the right, full heig
 
 Say what the number is, then what it did. "Tax income", not "fiscal revenue". "The highest 20% earn 18 times as much as the lowest 20%", not "Gini 43.9". People, not "units" or "agents". Round to what we know: three digits at most. "million" and "trillion" in full, "m" only beside the rows. Buttons say what happens: "Watch what happens", "Change this curve".
 
-**First visit.** The app opens in Watch and builds the stage piece by piece while the story *Software takes the desk work* plays in the United States. It takes 30 seconds. Four steps, shown as four short bars beside "Skip" in the top bar:
+**The short story.** Until 2026-12-29 the first visit began with it. Now the app opens with the map, and "Play the short story" in its menu starts it. It opens in Watch and builds the stage piece by piece while the story *Software takes the desk work* plays in the United States. It takes 30 seconds. Four steps, shown as four short bars beside "Skip" in the top bar:
   1. Only the rows, standing still. At 36: "Each figure is 120,000 working people in the United States." The number follows the size of the window. "United States" also stands in the bar above. At 18: "The colour is the work they do." 5 seconds.
   2. The country and the first four places fade in, months begin. "Software takes over desk work. The empty seats stay pale. Some people find other work, some find none." Under the country, from here to the last part: "A figure that walks changes its work, not its home." 10 seconds.
   3. The deep band slides up. "People without pay buy less. Shops sell less, and the state collects less tax." The two charts it speaks of are outlined. 10 seconds.
@@ -545,7 +545,7 @@ Say what the number is, then what it did. "Tax income", not "fiscal revenue". "T
   - **Every sentence is checked against the run.** If shops gain sales in it, the sentence isn't shown. That holds for captions too.
   - Crime and early deaths are left out here. They need more words than a first minute has.
   - With reduced motion the four steps are still pictures with a button "Next".
-  - Later visits start with the world. "Play the short story" on the world screen plays it again. It isn't called "how it works", because that is the page about the model.
+  - It isn't called "how it works", because that is the page about the model.
 
 ## States
 

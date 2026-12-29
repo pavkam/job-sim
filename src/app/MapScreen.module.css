@@ -13,7 +13,27 @@
   display: none;
 }
 
-/* Title and search, the map, its legend and the links, one under the other. */
+/* Its foot stands on one line with the foot of the legend. */
+.find {
+  position: absolute;
+  bottom: var(--space-4);
+  left: var(--space-3);
+  width: 21.25rem;
+}
+
+.find :focus-visible {
+  outline-color: var(--sun);
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The search, the map and its legend, one under the other. */
 @media (max-width: 640px) {
   .world {
     position: absolute;
@@ -28,10 +48,16 @@
     pointer-events: auto;
   }
 
+  /* Keeps its place while the search covers the screen. */
+  .find {
+    position: static;
+    width: auto;
+    height: 3rem;
+  }
+
   .room {
     display: block;
     flex: 1;
-    order: 3;
     min-height: 0;
     margin: var(--space-2) 0 var(--space-1);
     pointer-events: none;

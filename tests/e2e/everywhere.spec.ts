@@ -68,10 +68,6 @@ async function watched(page: Page): Promise<void> {
   await expect(page.getByRole('slider', MONTH)).toBeVisible({ timeout: 30_000 });
 }
 
-test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('visited', 'yes'));
-});
-
 test('the whole path, screen by screen', async ({ page }) => {
   test.setTimeout(180_000);
   const problems = watchProblems(page);
@@ -90,7 +86,10 @@ test('the whole path, screen by screen', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Kenya', exact: true })).toBeVisible();
   await look('Country');
 
-  await clickOnceStill(page.getByRole('link', { name: 'Shape a job shock' }));
+  await clickOnceStill(page.getByRole('link', { name: 'What if AI works here?' }));
+  await expect(page.getByRole('button', { name: 'Watch what happens' })).toBeVisible();
+  await look('Scenario');
+  await page.getByRole('link', { name: 'Set every curve yourself' }).click();
   await page.getByRole('button', { name: 'Sudden' }).click();
   await look('Shape');
   await page.getByRole('button', { name: 'Watch what happens' }).click();
@@ -189,7 +188,10 @@ test('by keyboard alone, and one always sees where one is', async ({ page, brows
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Kenya', exact: true })).toBeVisible();
-  await goTo(/^Shape a job shock/);
+  await goTo(/^What if AI works here/);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('link', { name: 'Set every curve yourself' })).toBeVisible();
+  await goTo(/^Set every curve yourself/);
   await page.keyboard.press('Enter');
   await expect(page.getByRole('button', { name: 'Watch what happens' })).toBeVisible();
   await goTo(/^Sudden/);
@@ -214,7 +216,9 @@ test('by keyboard alone, and one always sees where one is', async ({ page, brows
     await expect(page.getByPlaceholder('Find a country')).toBeVisible();
     // The bar comes before what has the focus. Firefox skips it on its second round through a page with an empty text field,
     // when nothing of the browser itself lies between the end and the start.
-    await goTo(new RegExp(`^${screen}`), TAB.replace('Tab', 'Shift+Tab'));
+    await goTo(/^Menu/, TAB.replace('Tab', 'Shift+Tab'));
+    await page.keyboard.press('Enter');
+    await goTo(new RegExp(`^${screen}`));
     await page.keyboard.press('Enter');
     // A screen reader reads the title of the new screen, and Tab goes on from there.
     await expect(page.locator('main h1')).toBeFocused();
@@ -305,7 +309,8 @@ test.describe('without the internet', () => {
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
     await expect(page.getByRole('heading', { name: 'Kenya', exact: true })).toBeVisible();
-    await clickOnceStill(page.getByRole('link', { name: 'Shape a job shock' }));
+    await clickOnceStill(page.getByRole('link', { name: 'What if AI works here?' }));
+    await page.getByRole('link', { name: 'Set every curve yourself' }).click();
     await page.getByRole('button', { name: 'Sudden' }).click();
     await page.getByRole('button', { name: 'Watch what happens' }).click();
     await watched(page);

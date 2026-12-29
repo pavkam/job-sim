@@ -1,5 +1,6 @@
 /**
- * Big screens show the same page, only larger, so that it can be read from the back row of a classroom (DESIGN.md).
+ * A large window shows more, not everything larger. Whoever teaches can turn on large text: then the page fills a big screen,
+ * so that it can be read from the back row of a classroom (DESIGN.md).
  *
  * The page is zoomed as a whole. Inside it sizes are as if the window were smaller, but the browser reports the pointer and
  * getBoundingClientRect in pixels of the window. Whoever mixes the two asks here.
@@ -42,7 +43,17 @@ export function scaleFor(glass: Glass): number {
 /** Heights below which parts of the page draw closer together, for :root[data-low~='820'] in the style sheets. */
 const LOW = [940, 820, 799, 760];
 
+const KEY = 'large-text';
 let scale = 1;
+
+/** Whether this browser asked for large text. Without storage nobody did. */
+export function hasLargeText(): boolean {
+  try {
+    return localStorage.getItem(KEY) === 'yes';
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Keeps the page as large as its window asks for. Called once, before anything is drawn.
@@ -51,7 +62,7 @@ let scale = 1;
  */
 export function followWindow(): void {
   const follow = () => {
-    const next = scaleFor(window);
+    const next = hasLargeText() ? scaleFor(window) : 1;
     const { dataset, style } = document.documentElement;
     const height = window.innerHeight / next;
     dataset.low = LOW.filter(least => height <= least).join(' ');

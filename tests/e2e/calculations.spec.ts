@@ -10,7 +10,6 @@ for (const iso of ['USA', 'DEU', 'IND', 'NGA', 'BRA']) {
     async ({ page }) => {
       test.setTimeout(240_000);
       const problems = watchProblems(page);
-      await page.addInitScript(() => localStorage.setItem('visited', 'yes'));
       await page.goto('/#/country/' + iso + '/watch');
       const month = page.getByRole('slider', { name: 'Month' });
       await month.waitFor({ timeout: 90_000 });

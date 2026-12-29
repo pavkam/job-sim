@@ -2,6 +2,7 @@ import { formatMoney } from '../app/format';
 import type { DebtRange } from '../policies/words';
 import { POLICIES } from '../contract';
 import type { Run } from '../contract';
+import { NAME_IN_FILES } from '../app/name';
 
 /** The answer chosen in "What could be done?", by name, or undefined. */
 export const answerName = (run: Run) =>
@@ -13,13 +14,13 @@ const slug = (words: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
-/** "job-shock-ind-the-state-hires-people-2045-12.png": the file names the answer too (task 270). */
+/** "if-ai-works-ind-the-state-hires-people-2045-12.png": the file names the answer too (task 270). */
 export function fileName(run: Run, month: number, ending: string): string {
   // The month the stage names: at the end the last month stays, as in the picture.
   const months = run.scenario.from * 12 + Math.min(Math.max(0, Math.floor(month)), run.months - 1);
   const at = `${Math.floor(months / 12)}-${String((months % 12) + 1).padStart(2, '0')}`;
   const answer = answerName(run);
-  return `job-shock-${run.scenario.where.toLowerCase()}${answer ? `-${slug(answer)}` : ''}-${ending === 'csv' ? `${run.scenario.from}-${run.scenario.to}` : at}.${ending}`;
+  return `${NAME_IN_FILES}-${run.scenario.where.toLowerCase()}${answer ? `-${slug(answer)}` : ''}-${ending === 'csv' ? `${run.scenario.from}-${run.scenario.to}` : at}.${ending}`;
 }
 
 /** The bill under the title of a picture with an answer: "$481bn paid by 2045, $521bn more debt in the end". */
