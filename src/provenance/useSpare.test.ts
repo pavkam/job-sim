@@ -25,10 +25,12 @@ function lostAtOnce(where: string, share: number, outputKept: number): Scenario 
 }
 
 test('the output kept hardly matters only where a little more or less changes nothing', async () => {
-  const usa = lostAtOnce('USA', 0.1, 0.8);
+  const usa = lostAtOnce('USA', 0.1, 1);
   expect(await hasSpare(host, usa, 60)).toBe(true);
   // In the first year every step counts.
   expect(await hasSpare(host, usa, 6)).toBe(false);
+  // With less kept, health and care can't make what people still buy from them: then a little less is felt.
+  expect(await hasSpare(host, lostAtOnce('USA', 0.1, 0.8), 60)).toBe(false);
   // Companies could still make more, but with a little less they couldn't.
   expect(await hasSpare(host, lostAtOnce('DEU', 0.3, 0.8), 60)).toBe(false);
   expect(await hasSpare(host, lostAtOnce('USA', 0.1, 0), 60)).toBe(false);

@@ -37,6 +37,12 @@ export interface Start {
   readonly imports: number;
   readonly taxes: Readonly<Record<(typeof TAX_IDS)[number], number>>;
   readonly sectors: SectorStart;
+  /**
+   * How sales of each kind of business move per 1 dollar a year less that one buyer spends, all suppliers included, as a share of
+   * those sales. Rows by buyer: the 8 groups, then owners, then what everyone shares (BUYERS in month.ts). What is cut first is cut
+   * most (spending_elasticity_*), and each row moves GDP as much as before: only who loses the sales changes.
+   */
+  readonly byBuyer: readonly Float64Array[];
 }
 
 export interface SectorStart {
@@ -45,8 +51,14 @@ export interface SectorStart {
   readonly valueAdded: Float64Array;
   /** Jobs by kind of business s and group g at `s * 8 + g`. Adds up to the jobs of each group. */
   readonly jobs: Float64Array;
-  /** By how much sales fall per 1 that households, investment or exports fall, all suppliers included. */
-  readonly byConsumption: Float64Array;
+  /** What households buy directly from each kind of business, as a share of its sales. */
+  readonly household: Float64Array;
+  /**
+   * How sales of each kind of business move per 1 of a first change in what is bought from them, all suppliers included, scaled so
+   * that GDP moves by exactly the part of it that is met at home.
+   */
+  passOn(first: ArrayLike<number>, part: number): Float64Array;
+  /** By how much sales fall per 1 that investment or exports fall, all suppliers included. */
   readonly byInvestment: Float64Array;
   readonly byExports: Float64Array;
 }
@@ -121,6 +133,15 @@ export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy):
   const fit = Math.min(1, consumption / allSpending);
   const spending = wanted.map(one => one * fit);
 
+  const sectors = sectorsOf(country, taxonomy, () =>
+    prepareSectors(taxonomy, jobs, maybe, {
+      consumption: consumption / gdp,
+      investment: investment / gdp,
+      state: state / gdp,
+      exports: exports / gdp,
+      kept: gdp / (gdp + Math.max(0, imports)),
+    }),
+  );
   return {
     total,
     jobs,
@@ -141,16 +162,41 @@ export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy):
     exports,
     imports,
     taxes,
-    sectors: sectorsOf(country, taxonomy, () =>
-      prepareSectors(taxonomy, jobs, maybe, {
-        consumption: consumption / gdp,
-        investment: investment / gdp,
-        state: state / gdp,
-        exports: exports / gdp,
-        kept: gdp / (gdp + Math.max(0, imports)),
-      }),
-    ),
+    sectors,
+    byBuyer: buyersOf(country, taxonomy, effects, sectors, gdp),
   };
+}
+
+/** Rows of the 8 groups, owners and everyone. */
+const BUYER_ROWS = GROUPS + 2;
+
+/**
+ * What a buyer's lost dollar takes from each kind of business. Households cut extras before essentials: the elasticity of each kind
+ * to total household spending weighs what they buy there, scaled so that a buyer's purchases add up as before. Until spending by
+ * income band is known every buyer buys alike, so all rows are one.
+ */
+function buyersOf(
+  country: Country,
+  { sectors: kinds }: Taxonomy,
+  effects: Effects,
+  sectors: SectorStart,
+  gdp: number,
+): readonly Float64Array[] {
+  const rich = country.incomeLevel.toLowerCase().startsWith('high');
+  // Both are read, so that a missing row is named in every country.
+  const cut = kinds.map(({ id }) => {
+    const [ofRich, ofPoorer] = ['rich', 'poorer'].map(group =>
+      effects.of(`spending_elasticity_${id}_${group}`),
+    );
+    return rich ? ofRich! : ofPoorer!;
+  });
+  const bought = sectors.household.reduce((a, b) => a + b, 0);
+  const weighed = cut.reduce((sum, value, s) => sum + value * sectors.household[s]!, 0);
+  const scale = weighed !== 0 ? bought / weighed : 1;
+  const first = Float64Array.from(sectors.household, (own, s) => own * cut[s]! * scale);
+  // Per dollar a year, not per share of GDP: a row times what a buyer spends less gives the change in sales.
+  const row = sectors.passOn(first, 1).map(value => value / gdp);
+  return Array.from({ length: BUYER_ROWS }, () => row);
 }
 
 /**
@@ -238,7 +284,7 @@ function prepareSectors(
     return { c: household[s]! / sum, x: abroad[s]! / sum, i: rest * invests };
   });
 
-  const passOn = (first: readonly number[], part: number): Float64Array => {
+  const passOn = (first: ArrayLike<number>, part: number): Float64Array => {
     let reaction = Float64Array.from(first);
     for (let round = 0; round < 60; round++) {
       reaction = Float64Array.from(first, (own, s) =>
@@ -255,10 +301,8 @@ function prepareSectors(
     count,
     valueAdded,
     jobs: jobsBySector(ids, groupJobs, maybe),
-    byConsumption: passOn(
-      direct.map(({ c }) => c),
-      demand.consumption,
-    ),
+    household: Float64Array.from(direct, ({ c }) => c),
+    passOn,
     byInvestment: passOn(
       direct.map(({ i }) => i),
       demand.investment,

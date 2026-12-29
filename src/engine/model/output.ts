@@ -1,7 +1,7 @@
 /** Output by kind of business: what is asked for, less what can't be made, and GDP and profits from it. */
 import type { Book } from './book';
 import type { Industry, Made, SectorWork } from './industries';
-import type { PeopleNow, Wanted } from './month';
+import { BUYERS, type PeopleNow, type Wanted } from './month';
 import { sumOf } from './numbers';
 import type { Start } from './start';
 
@@ -43,7 +43,6 @@ export function beginOutput(setup: OutputSetup): Output {
   function step(month: number, wanted: Wanted, now: PeopleNow, book: Book): void {
     const { byJobless, byPay, byOwners, byHomes, byPolicy, byRate, wantedSpending } = wanted;
     const { bySales, byBanks, byTax, lostAbroad, byRateInvesting } = wanted;
-    const consumptionMove = wantedSpending / setup.start.consumption;
     const investmentMove =
       setup.start.investment > 0
         ? (byBanks + bySales + byTax + byRateInvesting) / setup.start.investment
@@ -54,8 +53,13 @@ export function beginOutput(setup: OutputSetup): Output {
     let capacityGrown = 0;
     let shortage = 0;
     for (let s = 0; s < setup.sectors.count; s++) {
+      // Each buyer cuts its own way: extras first.
+      let bought = 0;
+      for (let b = 0; b < BUYERS; b++) {
+        bought += wanted.byBuyer[b]! * setup.start.byBuyer[b]![s]!;
+      }
       const move =
-        consumptionMove * setup.sectors.byConsumption[s]! +
+        bought +
         investmentMove * setup.sectors.byInvestment[s]! -
         lostAbroad * setup.sectors.byExports[s]!;
       setup.sales[s] = Math.max(0, 1 + move);

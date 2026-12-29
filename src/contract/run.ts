@@ -68,6 +68,21 @@ export interface Beyond {
   readonly why: 'jobs';
 }
 
+/** How a country's money is run. A country whose money the model keeps still has none. */
+export type MoneyRegime = 'target' | 'union' | 'peg' | 'basket' | 'dollarised';
+
+export interface RunMoney {
+  readonly regime: MoneyRegime;
+  /** Who sets the rate, in plain words: "the European Central Bank". Absent where nobody at home or abroad sets it, as when dollarised. */
+  readonly decidedBy?: string;
+  /** In a union or a peg, what the members use: "the euro", "the West African CFA franc". */
+  readonly members?: string;
+  /** The central bank's rate, a share a year. Its baseline is the rate at the start. */
+  readonly policyRate: Series;
+  /** Prices against the start, which is 1. Without the shock they would stay at 1. */
+  readonly priceLevel: Series;
+}
+
 export interface Run {
   readonly scenario: Scenario;
   readonly months: number;
@@ -99,6 +114,11 @@ export interface Run {
   readonly sectors: readonly SectorSeries[];
   /** Absent while the run stays within what was ever seen. The app must say so on screen when it doesn't. */
   readonly beyond?: Beyond;
+  /**
+   * Prices and the central bank's rate. Absent where the model keeps both as they were, as it does for most countries: then the
+   * app shows no rate, rather than one nobody measured.
+   */
+  readonly money?: RunMoney;
 }
 
 /**

@@ -60,9 +60,9 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
-| Too ill to work | 5,431 | 19,324 |
-| Away for crime | 807 | 1,586 |
-| Died earlier than they would have, in all | 1,611 | 5,223 |
+| Too ill to work | 5,466 | 19,794 |
+| Away for crime | 813 | 1,623 |
+| Died earlier than they would have, in all | 1,622 | 5,345 |
 <!-- /example -->
 
 ## What it leaves out
@@ -74,5 +74,5 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 ## In the code
 
-- Who was laid off when: [`dismiss`](../../src/engine/model/run.ts).
-- Illness, deaths and crime each month: [`leaveOrWait`](../../src/engine/model/run.ts).
+- Who was laid off when: [`dismiss`](../../src/engine/model/labour.ts).
+- Illness, deaths and crime each month: [`leaveOrWait`](../../src/engine/model/labour.ts).

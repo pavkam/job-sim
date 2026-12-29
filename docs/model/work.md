@@ -148,14 +148,14 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 | --- | --- | --- | --- | --- | --- |
 | 0 | 14,049,721 | 2,051,365 | 5,546,283 | 0 | 4.28% |
 | 1 | 13,932,641 | 2,090,239 | 5,612,470 | 11,917 | 4.34% |
-| 12 | 12,668,484 | 2,408,459 | 6,451,403 | 160,259 | 5.00% |
-| 24 | 12,719,941 | 2,312,160 | 6,473,223 | 159,230 | 4.96% |
-| 60 | 12,719,540 | 2,256,702 | 6,272,869 | 136,080 | 4.81% |
+| 12 | 12,667,555 | 2,412,301 | 6,459,832 | 161,792 | 5.01% |
+| 24 | 12,717,702 | 2,318,733 | 6,495,898 | 163,035 | 4.97% |
+| 60 | 12,718,145 | 2,260,491 | 6,287,839 | 139,056 | 4.82% |
 
 - In month 1, 117,081 office jobs end. 3% retire at once. Of the rest, 37% have a right to benefits. Basic support replaces only 6% of pay there, less than the 10% from which it counts, so the others have no income.
-- By month 12 all 1,404,972 drawn jobs are gone, but office work has only 1,381,237 fewer jobs: some of those laid off found office work again.
-- Unemployment rises by 0.7 points in the first year, less than the 0.8 points of the workforce that the drawn losses alone would make, because people find work, trade places and stop looking. After five years it is 4.81%. In this story no new jobs are drawn, so the only jobs that open are those that lower pay opens and those that customers bring back.
-- After two years 194,000 people have been out of work for a year or longer because of the shock.
+- By month 12 all 1,404,972 drawn jobs are gone, but office work has only 1,382,166 fewer jobs: some of those laid off found office work again.
+- Unemployment rises by 0.7 points in the first year, less than the 0.8 points of the workforce that the drawn losses alone would make, because people find work, trade places and stop looking. After five years it is 4.82%. In this story no new jobs are drawn, so the only jobs that open are those that lower pay opens and those that customers bring back.
+- After two years 198,000 people have been out of work for a year or longer because of the shock.
 <!-- /example -->
 
 ## What it leaves out
@@ -170,11 +170,11 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 ## In the code
 
-All in [`beginRun`](../../src/engine/model/run.ts):
+All in the labour market, [`beginLabour`](../../src/engine/model/labour.ts), except where people look:
 
-- Jobs that end and open: [`loseJobs`](../../src/engine/model/run.ts), [`endJobs`](../../src/engine/model/run.ts), [`shrink`](../../src/engine/model/run.ts).
-- Benefits, support or nothing: [`putOut`](../../src/engine/model/run.ts).
-- Openings and finding work: [`fillOpenings`](../../src/engine/model/run.ts), [`findWork`](../../src/engine/model/run.ts).
+- Jobs that end and open: [`loseJobs`](../../src/engine/model/labour.ts), [`endJobs`](../../src/engine/model/labour.ts), [`shrink`](../../src/engine/model/labour.ts).
+- Benefits, support or nothing: [`putOut`](../../src/engine/model/labour.ts).
+- Openings and finding work: [`fillOpenings`](../../src/engine/model/labour.ts), [`findWork`](../../src/engine/model/labour.ts).
 - Where people look: [`whereTheyLook`](../../src/engine/model/start.ts).
-- Leaving, informal work, the months out of work: [`leaveOrWait`](../../src/engine/model/run.ts), [`fallingBack`](../../src/engine/model/run.ts), [`lookAgain`](../../src/engine/model/run.ts).
+- Leaving, informal work, the months out of work: [`leaveOrWait`](../../src/engine/model/labour.ts), [`fallingBack`](../../src/engine/model/labour.ts), [`lookAgain`](../../src/engine/model/labour.ts).
 - Whole people: [`Ledger`](../../src/engine/model/ledger.ts).

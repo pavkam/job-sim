@@ -7,6 +7,7 @@ import type { Work } from './month';
 /** The money effects at the defaults of data/effects/money.csv. */
 const RULES: Record<string, number> = {
   phillips_slope: -0.2,
+  phillips_kink: 0.05,
   inflation_anchoring: 0.8,
   rate_rule_inflation: 1.5,
   rate_rule_unemployment: -2,
@@ -66,6 +67,15 @@ describe('money', () => {
     }
   });
 
+  it('lowers prices no further once unemployment is past the kink, because pay is seldom cut', () => {
+    // Ten points more out of work push as hard as five: in the long run a quarter more, once expectations follow.
+    const deep = run('target', 0.1, 360);
+    expect(deep.inflation).toBeCloseTo((-0.2 * 0.05) / 0.8, 5);
+    expect(run('target', 0.05, 360).inflation).toBeCloseTo(deep.inflation, 8);
+    // Fourteen years of a deep slump take prices about 1.2% a year below their path, not a quarter in all.
+    expect(1 - run('target', 0.1, 168).priceLevel).toBeLessThan(0.17);
+  });
+
   it('lowers prices a little and the rate by the rule, at most to the floor', () => {
     // One point more unemployment: the curve lowers inflation by 0.2 points, a quarter more once expectations follow.
     const now = run('target', 0.01, 240);
@@ -92,8 +102,9 @@ describe('money', () => {
     const held = run('peg', 0, FELT_WITHIN * 6, { heldAt: 0.01 });
     expect(held.ratePush).toBeCloseTo(1, 2);
     const deep = run('target', 0.1, 240);
-    // The rule wants far below zero; bonds stand in for qe_points of it. Expected inflation, 0.5 points lower, takes back a part.
+    // The rule wants far below zero; bonds stand in for qe_points of it. Expected inflation, a quarter point lower past the
+    // kink, takes back a little.
     expect(deep.policyRate).toBe(0);
-    expect(deep.realRate).toBeCloseTo(0 - 0.02 - 0.04 + 0.005, 4);
+    expect(deep.realRate).toBeCloseTo(0 - 0.02 - 0.04 + (0.2 * 0.2 * 0.05) / 0.8, 4);
   });
 });

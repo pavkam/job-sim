@@ -10,6 +10,8 @@ export interface Work {
   readonly labourIncome: number;
   readonly jobsPart: number;
   readonly payGap: number;
+  /** The same by group, the parts of payGap. Labour's own array, read only. */
+  readonly payGapBy: Float64Array;
   readonly stillAtWork: number;
   readonly atUsualPay: number;
   readonly payLost: number;
@@ -32,6 +34,11 @@ export interface Wanted {
   /** What the central bank's rate changes in what households and companies spend. The first is part of wantedSpending. */
   readonly byRate: number;
   readonly byRateInvesting: number;
+  /**
+   * What households spend less than at the start, by who: the 8 groups, owners and everyone (see BUYERS). Adds up to
+   * wantedSpending. Sales of each kind of business follow it, because each buyer cuts other things first.
+   */
+  readonly byBuyer: Float64Array;
 }
 
 /**
@@ -53,6 +60,11 @@ export interface MoneyNow {
   readonly spendingPush: number;
   readonly investmentPush: number;
 }
+
+/** Who buys: the 8 groups first, then owners, then what everyone shares alike. */
+export const OWNERS = 8;
+export const EVERYONE = 9;
+export const BUYERS = 10;
 
 /**
  * What the labour market and the state's answers hold this month, for the blocks that follow. Read only: the arrays are those of

@@ -65,7 +65,7 @@ Every series, such as GDP or household spending, is kept as its starting value p
 ## Example
 
 <!-- example:month -->
-The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept. In the first month 117,081 office jobs end: 10% of 14,049,721, divided by 12. Nobody yet loses a job because of lower sales, because sales only fall at the end of the first month. By month 6 companies have cut 20,104 more jobs because customers spend less, by month 12 92,187, and by month 24 234,182. That slow build-up is the lag at work.
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept. In the first month 117,081 office jobs end: 10% of 14,049,721, divided by 12. Nobody yet loses a job because of lower sales, because sales only fall at the end of the first month. By month 6 companies have cut 23,142 more jobs because customers spend less, by month 12 106,389, and by month 24 271,040. That slow build-up is the lag at work.
 <!-- /example -->
 
 ## What it leaves out
@@ -75,6 +75,6 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 ## In the code
 
-- The order of a month: [`runMonth`](../../src/engine/model/month.ts), with the stages it calls in [`Stages`](../../src/engine/model/month.ts). Each country implements them in [`beginRun`](../../src/engine/model/run.ts).
+- The order of a month: [`runMonth`](../../src/engine/model/month.ts), with the stages it calls in [`Stages`](../../src/engine/model/month.ts). [`beginRun`](../../src/engine/model/run.ts) wires them together for a country from blocks of their own, such as [`beginLabour`](../../src/engine/model/labour.ts), [`beginOutput`](../../src/engine/model/output.ts), [`beginState`](../../src/engine/model/state.ts) and [`beginHousing`](../../src/engine/model/housing.ts).
 - Whole people: [`Ledger`](../../src/engine/model/ledger.ts).
 - Series and their causes: [`Book`](../../src/engine/model/book.ts).

@@ -4,6 +4,7 @@
  * by the central bank's rule, and push spending and investment by the change in the real rate. Every number is a change from the
  * start, so a run without a shock moves nothing and no neutral rate is needed. See docs/model/money.md and docs/MONEY.md.
  */
+import type { RunMoney } from '../../contract';
 import type { Book } from './book';
 import type { Implementation } from './define';
 import type { Effects } from './effects';
@@ -24,12 +25,15 @@ export interface MoneySetup {
 
 export interface Money {
   step(month: number, work: Work, book: Book): MoneyNow;
+  /** After the last month: the rate and prices for the run. Absent under 'none', where both stay as they were. */
+  finish?(): RunMoney;
 }
 
 /** The money effects, read only where a country's money isn't 'none'. */
 export function readMoneyRules(effects: Effects) {
   return {
     slope: effects.of('phillips_slope'),
+    kink: effects.of('phillips_kink'),
     anchoring: effects.of('inflation_anchoring'),
     onInflation: effects.of('rate_rule_inflation'),
     onWithout: effects.of('rate_rule_unemployment'),
@@ -94,8 +98,9 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
     const gap = book.change('unemploymentRate', month);
     // Expectations hold most of a change in inflation at the target, and follow the rest within about a year.
     at.expected += ((1 - e.anchoring) * at.inflation - at.expected) / 12;
-    // A flat Phillips curve: people out of work push prices down a little.
-    at.inflation = at.expected + e.slope * gap;
+    // A flat Phillips curve: people out of work push prices down a little, and beyond the kink no further, because pay is
+    // seldom cut in money terms.
+    at.inflation = at.expected + e.slope * Math.min(gap, e.kink);
     at.priceLevel *= (1 + at.inflation) ** (1 / 12);
     // The bank's rule on its own slump, smoothed. Below the floor it is kept as a wish, so the rate stays low for longer after.
     const rule = e.onInflation * at.inflation + e.onWithout * gap;

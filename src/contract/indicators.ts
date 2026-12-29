@@ -451,6 +451,22 @@ export const INDICATORS = [
     what: 'Share of all household spending, by band',
   },
   {
+    id: 'company_debt',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Loans and bonds of companies outside finance, as a share of GDP',
+  },
+  {
+    id: 'spending_ratio_by_band',
+    unit: 'ratio',
+    by: 'band|sector',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of this band’s spending that goes to this kind of business, divided by the same share for all households',
+  },
+  {
     id: 'saving_rate_by_band',
     unit: 'share',
     by: 'band',
@@ -851,6 +867,14 @@ export const INDICATORS = [
     topic: 'economy',
     need: 'app',
     what: "Share of the state's debt owed to people, banks, funds and governments abroad",
+  },
+  {
+    id: 'unemployment_worry',
+    unit: 'share',
+    by: '',
+    topic: 'labour',
+    need: 'app',
+    what: 'Worry about jobs: of 100 people, how many more expect unemployment to rise over the next year than expect it to fall',
   },
   {
     id: 'equity_price_per_profit',

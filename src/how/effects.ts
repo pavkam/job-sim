@@ -1,6 +1,7 @@
 /** Every effect as a sentence around its number, so that nobody has to read an elasticity. */
 import type { EffectRecord, Explanation } from '../contract';
 import { effectWords } from '../provenance/words';
+import { SPENDING_EFFECTS } from './spending';
 
 const digits = (value: number, most: number) =>
   Math.abs(value).toLocaleString('en-US', { maximumFractionDigits: most });
@@ -21,6 +22,76 @@ const ONE_MORE = 'With one more in 100 without work,';
 
 /** # stands for the number. */
 const SAID: Readonly<Record<string, Said>> = {
+  consumption_drop_job_loss: [
+    percent,
+    'In the first months out of work, with benefits, households spend # less.',
+  ],
+  consumption_drop_benefits_end: [
+    percent,
+    'When benefits run out, households spend a further # less.',
+  ],
+  consumption_drop_high_earners: [
+    times,
+    'The best paid cut their spending # as much as the average household when they lose their job.',
+  ],
+  unemployed_spending_ratio_food_service: [
+    times,
+    'Households out of work spend # as much on eating out as households in work.',
+  ],
+  unemployed_spending_ratio_hotels: [
+    times,
+    'Households out of work spend # as much on hotels and holidays as households in work.',
+  ],
+  unemployed_spending_ratio_arts_sport: [
+    times,
+    'Households out of work spend # as much on culture and sport as households in work.',
+  ],
+  tier_basic_share_food_service: [
+    percent,
+    'Of what households pay restaurants and cafes, # goes to the cheapest kind.',
+  ],
+  tier_basic_share_retail: [percent, 'Of what households pay shops, # goes to the cheapest kind.'],
+  tier_jobs_ratio_food_service: [
+    times,
+    'A dollar at a dearer restaurant pays for # as many jobs as at a cheap one.',
+  ],
+  tier_jobs_ratio_retail: [
+    times,
+    'A dollar at a dearer shop pays for # as many jobs as at a cheap one.',
+  ],
+  trading_down_food_service: [
+    points,
+    'When people spend 1% less than they would have, # of restaurant sales move to the cheapest kind.',
+  ],
+  trading_down_retail: [
+    points,
+    'When people spend 1% less than they would have, # of shop sales move to the cheapest kind.',
+  ],
+  borrow_after_job_loss_unconstrained: [
+    percent,
+    'People with savings or good credit who lose their job borrow # of the pay they lose.',
+  ],
+  borrow_after_job_loss_constrained: [
+    percent,
+    'People without savings or good credit who lose their job pay back # of the pay they lose.',
+  ],
+  household_writeoff_rate_slump: [
+    percent,
+    'In a deep slump, lenders write off # of what households owe each year.',
+  ],
+  household_net_repayment_slump: [
+    percent,
+    'In a deep slump, households pay back # of what they owe each year, besides what is written off.',
+  ],
+  ...Object.fromEntries(
+    SPENDING_EFFECTS.map(([id, words]): [string, Said] => [
+      id,
+      [
+        value => percent(value / 100),
+        `When households spend 1% less, they spend # less on ${words}.`,
+      ],
+    ]),
+  ),
   early_retirement: [percent, '# of those who lose a job retire at once.'],
   exit_workforce: [percent, 'Each month, # of those out of work stop looking.'],
   cohort_job_finding_rate: [
@@ -107,6 +178,55 @@ const SAID: Readonly<Record<string, Said>> = {
   jobs_adjust_months: [months, 'Companies that sell less take about # to cut jobs.'],
   profit_payout: [percent, '# of a change in profits reaches the owners.'],
   profit_payout_months: [months, 'It takes about # until owners have got and spent most of it.'],
+  profit_payout_households: [
+    percent,
+    '# of a change in company profits reaches households as dividends within two years.',
+  ],
+  mpc_dividends: [percent, 'Households spend # of a change in their dividends.'],
+  precautionary_saving: [
+    plain,
+    `${ONE_MORE} people still in work save # more of every 100 they earn.`,
+  ],
+  jobs_per_output_first_year: [
+    asPercent,
+    'If companies make 1% less, they cut # of their jobs within a year.',
+  ],
+  jobs_per_output_years: [
+    asPercent,
+    'If companies make 1% less for years, they cut # of their jobs after five years.',
+  ],
+  precautionary_saving_ceiling: [
+    plain,
+    'However many lose their jobs, people still in work save at most # more of every 100 they earn.',
+  ],
+  worry_per_unemployment_rise: [
+    plain,
+    'If unemployment rose by 1 point over the year, worry about jobs rises by # of 100.',
+  ],
+  worry_per_unemployment_level: [
+    plain,
+    'At the same speed, each point of unemployment adds # of 100 to worry about jobs.',
+  ],
+  expected_unemployment_per_worry: [
+    plain,
+    'Each point of worry means people expect # points more unemployment a year later.',
+  ],
+  large_purchases_per_worry: [
+    plain,
+    'Each point of worry means # in 100 more people put off a large purchase.',
+  ],
+  worry_output: [
+    percent,
+    'At the highest worry about jobs, people in work make # less, and less so below it. A guess of ours.',
+  ],
+  jobs_per_output_years_industry: [
+    asPercent,
+    'If industry makes 1% less for years, it cuts # of its jobs after five years.',
+  ],
+  jobs_per_output_years_building: [
+    asPercent,
+    'If building firms make 1% less for years, they cut # of their jobs after five years.',
+  ],
   tax_elasticity: [asPercent, 'If people earn 1% less, the state collects # less tax on it.'],
   illness_after_job_loss: [
     times,
@@ -340,6 +460,10 @@ const SAID: Readonly<Record<string, Said>> = {
   phillips_slope: [
     value => points(Math.abs(value)),
     'With unemployment one point higher, yearly inflation is # lower.',
+  ],
+  phillips_kink: [
+    value => points(value * 100),
+    'Beyond # more out of work than at the start, more unemployment lowers inflation no further.',
   ],
   inflation_anchoring: [
     percent,

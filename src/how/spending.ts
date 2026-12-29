@@ -1,0 +1,40 @@
+/** What households cut first: one effect for each kind of business, for rich and for poorer countries. */
+const SPENT_ON: Readonly<Record<string, string>> = {
+  agri: 'farm produce',
+  mining: 'mining and quarrying',
+  mfg_food: 'food, drink and tobacco factories',
+  mfg_light: 'clothing, wood, paper and furniture factories',
+  mfg_process: 'chemicals, plastics and building materials',
+  mfg_metal: 'metal, machinery and repair',
+  mfg_elec_veh: 'electronics, electrical equipment and vehicles',
+  utilities: 'energy, water and waste',
+  construction: 'construction',
+  wholesale: 'wholesale',
+  retail: 'shops and car trade',
+  transport: 'road, rail, sea and air transport',
+  logistics: 'warehousing, post and delivery',
+  hotels: 'hotels and accommodation',
+  food_service: 'restaurants, cafes and fast food',
+  info_comms: 'software, media and telecoms',
+  banking: 'banks and finance',
+  insurance: 'insurance and pensions',
+  real_estate: 'property and real estate',
+  legal_account: 'legal and accounting firms',
+  prof_other: 'consulting, engineering, design and research',
+  admin_support: 'business support, cleaning and security services',
+  public_admin: 'government services',
+  education: 'education',
+  health: 'hospitals, doctors and clinics',
+  social_care: 'care homes and social work',
+  arts_sport: 'arts, sport and entertainment',
+  personal_household: 'repairs, personal and household services',
+};
+
+const GROUPS = ['rich', 'poorer'] as const;
+
+/** spending_elasticity_<sector>_<rich|poorer>, with the words for its kind of business. */
+export const SPENDING_EFFECTS: readonly (readonly [id: string, words: string])[] = Object.entries(
+  SPENT_ON,
+).flatMap(([sector, words]) =>
+  GROUPS.map(group => [`spending_elasticity_${sector}_${group}`, words] as const),
+);

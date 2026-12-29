@@ -79,11 +79,11 @@ From the engine: The United States, 10% of office jobs drawn as lost in 2027, sp
 | Month | Office pay a year | Average pay a year | Of that, crowding |
 | --- | --- | --- | --- |
 | 0 | $53,080 | $75,280 | 0 |
-| 12 | $51,400 | $75,070 | −$489 |
-| 24 | $50,790 | $74,630 | −$912 |
-| 60 | $51,680 | $74,520 | −$911 |
+| 12 | $51,400 | $75,070 | −$492 |
+| 24 | $50,780 | $74,620 | −$926 |
+| 60 | $51,670 | $74,510 | −$930 |
 
-Office pay falls by 3.2% in the first year and 4.3% by the second. Average pay falls by 1.0% in five years: crowding lowers it by $911, while the mix of jobs left raises it by $174, because the office jobs that went paid less than the average.
+Office pay falls by 3.2% in the first year and 4.3% by the second. Average pay falls by 1.0% in five years: crowding lowers it by $930, while the mix of jobs left raises it by $178, because the office jobs that went paid less than the average.
 <!-- /example -->
 
 ## What it leaves out
@@ -96,7 +96,7 @@ Office pay falls by 3.2% in the first year and 4.3% by the second. Average pay f
 ## In the code
 
 - Pay at the start: [`prepare`](../../src/engine/model/start.ts).
-- The wage curve: [`wageFor`](../../src/engine/model/run.ts) and [`movePay`](../../src/engine/model/run.ts).
-- Jobs opened by lower pay: `cheaperGap` in [`loseJobs`](../../src/engine/model/run.ts), and [`shrink`](../../src/engine/model/run.ts) when pay rises.
-- Pay of those hired: [`hire`](../../src/engine/model/run.ts) and [`takeNewJobs`](../../src/engine/model/run.ts).
-- Average pay and its causes: [`countWork`](../../src/engine/model/run.ts).
+- The wage curve: [`wageFor`](../../src/engine/model/labour.ts) and [`movePay`](../../src/engine/model/labour.ts).
+- Jobs opened by lower pay: `cheaperGap` in [`loseJobs`](../../src/engine/model/labour.ts), and [`shrink`](../../src/engine/model/labour.ts) when pay rises.
+- Pay of those hired: [`hire`](../../src/engine/model/labour.ts) and [`takeNewJobs`](../../src/engine/model/labour.ts).
+- Average pay and its causes: [`countWork`](../../src/engine/model/labour.ts).

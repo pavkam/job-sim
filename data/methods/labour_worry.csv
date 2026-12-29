@@ -1,0 +1,2 @@
+method_id,title,explanation,formula,inputs
+m_worry_mean_12m,Worry about jobs over the last year,"The European Commission asks people each month whether unemployment will rise or fall over the next 12 months. The balance is those who say it will rise less those who say it will fall, of 100. We take the mean of the last 12 months, adjusted for the season, and divide by 100.",worry = mean of the last 12 monthly balances / 100,BS-UE-NY

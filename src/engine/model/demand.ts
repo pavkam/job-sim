@@ -1,7 +1,15 @@
 /** What households, companies and other countries want to buy, compared with the start, by reason. */
 import type { Abroad } from './run';
 import type { Book } from './book';
-import type { MoneyNow, PeopleNow, Wanted, Work } from './month';
+import {
+  BUYERS,
+  EVERYONE,
+  OWNERS,
+  type MoneyNow,
+  type PeopleNow,
+  type Wanted,
+  type Work,
+} from './month';
 import { sumOf } from './numbers';
 import type { Rules } from './rules';
 import type { Start } from './start';
@@ -28,9 +36,11 @@ export interface Demand {
 }
 
 export function beginDemand(e: Rules, setup: DemandSetup): Demand {
+  const byBuyer = new Float64Array(BUYERS);
+
   function askFor(
     month: number,
-    { payGap, stillAtWork, atUsualPay }: Work,
+    { payGap, payGapBy, stillAtWork, atUsualPay }: Work,
     badLoans: number,
     money: MoneyNow,
     now: PeopleNow,
@@ -46,9 +56,20 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const byOwners = now.payoutMoved * e.payout * setup.start.mpcOwners;
     const byHomes = e.wealth * book.change('housePrices', month) * setup.start.consumption;
     const byPolicy = now.levy * setup.spentOfMore;
+    // The same by who cuts it, for what each kind of business loses. Owners and everyone shared alike are buyers of their own.
+    const keptOfPay = 1 - setup.start.taxOnPay;
+    for (let g = 0; g < GROUPS; g++) {
+      byBuyer[g] = -now.spendingLost[g]! - keptOfPay * payGapBy[g]!;
+    }
+    byBuyer[OWNERS] = byOwners;
     // The rate comes last, so that the sum of today's terms keeps its order.
     const byRate = money.spendingPush;
     const wantedSpending = byJobless + byPay + byOwners + byHomes + byPolicy + byRate;
+    byBuyer[EVERYONE] =
+      -keptOfPay * (moved - extraWork) * (sumOf(setup.start.mpc) / GROUPS) +
+      byHomes +
+      byPolicy +
+      byRate;
     // Companies go by what they sell themselves.
     const slump = (book.change('gdp', month - 1) - now.madeForState) / setup.gdp0;
     // Each further point takes a share of the investment that is left, so it never falls to nothing.
@@ -74,6 +95,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byTax,
       lostAbroad,
       byRateInvesting: money.investmentPush,
+      byBuyer,
     };
   }
 

@@ -1,0 +1,6 @@
+source_id,title,publisher,url,accessed,licence
+ilostat_sdg_informal,"Proportion of informal employment in total employment, from national labour force surveys",International Labour Organization (ILOSTAT),https://rplumber.ilo.org/data/indicator/?id=SDG_0831_SEX_ECO_RT_A,2026-12-29,CC BY 4.0
+ecb_mrr,"Key interest rate of the euro area: main refinancing operations, fixed rate and minimum bid rate, dates of change",European Central Bank,https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.4F.KR.MRR_FR.LEV,2026-12-29,ECB statistics: free to reuse with attribution
+imf_mfs_ir,"Monetary and Financial Statistics, interest rates: monetary policy-related rate, yearly",International Monetary Fund,"https://api.imf.org/external/sdmx/2.1/data/IMF.STA,MFS_IR/",2026-12-29,IMF data terms: free to use with attribution
+boeri_bruecker_2011,Short-Time Work Benefits Revisited: Some Lessons from the Great Recession (IZA Discussion Paper 5635; Economic Policy 2011),Tito Boeri; Herbert Brücker,https://docs.iza.org/dp5635.pdf,2026-12-29,Discussion paper: free to read
+boysen_hogrefe_groll_2010,"The German Labour Market Miracle (National Institute Economic Review 214), abstract",Jens Boysen-Hogrefe; Dominik Groll,https://doi.org/10.1177/0027950110389760,2026-12-29,Abstract read through OpenAlex

@@ -25,6 +25,7 @@ export const EVIDENCE_ONLY: readonly string[] = [
   // Money (model/money.ts): read only where a country's money isn't 'none', and so far every country's is. They leave this list
   // when the first country switches its money on.
   'phillips_slope',
+  'phillips_kink',
   'inflation_anchoring',
   'rate_rule_inflation',
   'rate_rule_unemployment',

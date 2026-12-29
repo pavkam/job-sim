@@ -1,0 +1,312 @@
+iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note
+DEU,employment,,37696799,people,2007,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+DEU,workforce,,41303413,people,2007,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+DEU,participation_rate,,0.59065,share,2007,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+DEU,unemployment_rate,,0.08732,share,2007,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+DEU,employment_by_sector,agri,0.022778,share,2007,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+DEU,average_pay,,28361,lcu_per_year_nominal,2007,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BB:5863 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
+DEU,gdp,,3172921609777,usd_per_year,2007,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+DEU,household_consumption,,0.548484,share_of_gdp,2007,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+DEU,government_spending,,0.435399,share_of_gdp,2007,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+DEU,public_debt,,0.636871,share_of_gdp,2007,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+DEU,tax_revenue,,0.350976,share_of_gdp,2007,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
+DEU,inflation,,0.022983,share,2007,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+DEU,policy_rate,,0.04,share,2007,ecb_mrr,"ECB FM.B.U2.EUR.4F.KR.MRR_FR.LEV (from October 2008) and MRR_MBR (before), rate in force on 31 December 2007",measured,m_policy_rate_year_end,"The euro area main refinancing rate, which the European Central Bank sets for Germany."
+DEU,employment,,38191245,people,2008,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+DEU,workforce,,41291403,people,2008,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+DEU,participation_rate,,0.59087,share,2008,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+DEU,unemployment_rate,,0.07508,share,2008,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+DEU,employment_by_sector,agri,0.016236,share,2008,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+DEU,average_pay,,28871,lcu_per_year_nominal,2008,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BB:5863 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
+DEU,gdp,,3201311468690,usd_per_year,2008,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+DEU,household_consumption,,0.549754,share_of_gdp,2008,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+DEU,government_spending,,0.444247,share_of_gdp,2008,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+DEU,public_debt,,0.651703,share_of_gdp,2008,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+DEU,tax_revenue,,0.355812,share_of_gdp,2008,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
+DEU,inflation,,0.026284,share,2008,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+DEU,policy_rate,,0.025,share,2008,ecb_mrr,"ECB FM.B.U2.EUR.4F.KR.MRR_FR.LEV (from October 2008) and MRR_MBR (before), rate in force on 31 December 2008",measured,m_policy_rate_year_end,"The euro area main refinancing rate, which the European Central Bank sets for Germany."
+DEU,employment,,38072841,people,2009,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+DEU,workforce,,41329614,people,2009,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+DEU,participation_rate,,0.59211,share,2009,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+DEU,unemployment_rate,,0.0788,share,2009,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+DEU,employment_by_sector,agri,0.016421,share,2009,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+DEU,average_pay,,29601,lcu_per_year_nominal,2009,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BB:5863 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
+DEU,gdp,,3023519974188,usd_per_year,2009,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+DEU,household_consumption,,0.572238,share_of_gdp,2009,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+DEU,government_spending,,0.483093,share_of_gdp,2009,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+DEU,public_debt,,0.723624,share_of_gdp,2009,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+DEU,tax_revenue,,0.364027,share_of_gdp,2009,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
+DEU,inflation,,0.003127,share,2009,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+DEU,policy_rate,,0.01,share,2009,ecb_mrr,"ECB FM.B.U2.EUR.4F.KR.MRR_FR.LEV (from October 2008) and MRR_MBR (before), rate in force on 31 December 2009",measured,m_policy_rate_year_end,"The euro area main refinancing rate, which the European Central Bank sets for Germany."
+DEU,employment,,38461934,people,2010,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+DEU,workforce,,41376049,people,2010,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+DEU,participation_rate,,0.59312,share,2010,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+DEU,unemployment_rate,,0.07043,share,2010,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+DEU,employment_by_sector,agri,0.016183,share,2010,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+DEU,average_pay,,29402,lcu_per_year_nominal,2010,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BB:5863 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
+DEU,gdp,,3148790225620,usd_per_year,2010,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+DEU,household_consumption,,0.557852,share_of_gdp,2010,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+DEU,government_spending,,0.481293,share_of_gdp,2010,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+DEU,public_debt,,0.810337,share_of_gdp,2010,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+DEU,tax_revenue,,0.351715,share_of_gdp,2010,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
+DEU,inflation,,0.011038,share,2010,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+DEU,policy_rate,,0.01,share,2010,ecb_mrr,"ECB FM.B.U2.EUR.4F.KR.MRR_FR.LEV (from October 2008) and MRR_MBR (before), rate in force on 31 December 2010",measured,m_policy_rate_year_end,"The euro area main refinancing rate, which the European Central Bank sets for Germany."
+DEU,employment,,39328684,people,2011,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+DEU,workforce,,41824342,people,2011,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+DEU,participation_rate,,0.59853,share,2011,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+DEU,unemployment_rate,,0.05967,share,2011,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+DEU,employment_by_sector,agri,0.017213,share,2011,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+DEU,average_pay,,29837,lcu_per_year_nominal,2011,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BB:5863 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
+DEU,gdp,,3267672764918,usd_per_year,2011,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+DEU,household_consumption,,0.548322,share_of_gdp,2011,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+DEU,government_spending,,0.452846,share_of_gdp,2011,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+DEU,public_debt,,0.784751,share_of_gdp,2011,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+DEU,tax_revenue,,0.358782,share_of_gdp,2011,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
+DEU,inflation,,0.020752,share,2011,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+DEU,policy_rate,,0.01,share,2011,ecb_mrr,"ECB FM.B.U2.EUR.4F.KR.MRR_FR.LEV (from October 2008) and MRR_MBR (before), rate in force on 31 December 2011",measured,m_policy_rate_year_end,"The euro area main refinancing rate, which the European Central Bank sets for Germany."
+BRA,employment,,91019343,people,2013,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+BRA,workforce,,97945037,people,2013,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+BRA,participation_rate,,0.64313,share,2013,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+BRA,unemployment_rate,,0.07071,share,2013,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+BRA,employment_by_sector,agri,0.100261,share,2013,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+BRA,informal_share,,0.40405,share,2013,ilostat_sdg_informal,SDG_0831_SEX_ECO_RT_A; ECO_AGGREGATE_TOTAL; survey BX:356,measured,,"Informal jobs as a share of all jobs. The survey changes within the span (BX:356 then BX:6355), so the jump between them is a break, not a change."
+BRA,average_pay,,16961,lcu_per_year_nominal,2013,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BX:6355 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
+BRA,gdp,,1859094488272,usd_per_year,2013,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+BRA,household_consumption,,0.617153,share_of_gdp,2013,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+BRA,government_spending,,0.397801,share_of_gdp,2013,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+BRA,public_debt,,0.595947,share_of_gdp,2013,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+BRA,tax_revenue,,0.317427,share_of_gdp,2013,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
+BRA,inflation,,0.062043,share,2013,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+BRA,policy_rate,,0.1,share,2013,imf_mfs_ir,"IMF MFS_IR MFS166_RT_PT_A_PT (monetary policy-related rate), yearly",measured,,
+BRA,employment,,92220029,people,2014,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+BRA,workforce,,98900776,people,2014,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+BRA,participation_rate,,0.64039,share,2014,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+BRA,unemployment_rate,,0.06755,share,2014,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+BRA,employment_by_sector,agri,0.093065,share,2014,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+BRA,informal_share,,0.40724,share,2014,ilostat_sdg_informal,SDG_0831_SEX_ECO_RT_A; ECO_AGGREGATE_TOTAL; survey BX:356,measured,,"Informal jobs as a share of all jobs. The survey changes within the span (BX:356 then BX:6355), so the jump between them is a break, not a change."
+BRA,average_pay,,18921,lcu_per_year_nominal,2014,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BX:6355 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
+BRA,gdp,,1868463501662,usd_per_year,2014,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+BRA,household_consumption,,0.629596,share_of_gdp,2014,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+BRA,government_spending,,0.414264,share_of_gdp,2014,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+BRA,public_debt,,0.616171,share_of_gdp,2014,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+BRA,tax_revenue,,0.310431,share_of_gdp,2014,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
+BRA,inflation,,0.06329,share,2014,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+BRA,policy_rate,,0.1175,share,2014,imf_mfs_ir,"IMF MFS_IR MFS166_RT_PT_A_PT (monetary policy-related rate), yearly",measured,,
+BRA,employment,,91999305,people,2015,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+BRA,workforce,,100587463,people,2015,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+BRA,participation_rate,,0.64275,share,2015,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+BRA,unemployment_rate,,0.08538,share,2015,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+BRA,employment_by_sector,agri,0.093324,share,2015,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+BRA,informal_share,,0.40436,share,2015,ilostat_sdg_informal,SDG_0831_SEX_ECO_RT_A; ECO_AGGREGATE_TOTAL; survey BX:356,measured,,"Informal jobs as a share of all jobs. The survey changes within the span (BX:356 then BX:6355), so the jump between them is a break, not a change."
+BRA,average_pay,,20527,lcu_per_year_nominal,2015,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BX:6355 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
+BRA,gdp,,1802212206815,usd_per_year,2015,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+BRA,household_consumption,,0.639648,share_of_gdp,2015,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+BRA,government_spending,,0.461909,share_of_gdp,2015,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+BRA,public_debt,,0.717297,share_of_gdp,2015,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+BRA,tax_revenue,,0.312635,share_of_gdp,2015,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
+BRA,inflation,,0.090299,share,2015,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+BRA,policy_rate,,0.1425,share,2015,imf_mfs_ir,"IMF MFS_IR MFS166_RT_PT_A_PT (monetary policy-related rate), yearly",measured,,
+BRA,employment,,90087083,people,2016,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+BRA,workforce,,101885414,people,2016,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+BRA,participation_rate,,0.6429,share,2016,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+BRA,unemployment_rate,,0.1158,share,2016,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+BRA,employment_by_sector,agri,0.097979,share,2016,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+BRA,informal_share,,0.36911,share,2016,ilostat_sdg_informal,SDG_0831_SEX_ECO_RT_A; ECO_AGGREGATE_TOTAL; survey BX:6355,measured,,"Informal jobs as a share of all jobs. The survey changes within the span (BX:356 then BX:6355), so the jump between them is a break, not a change."
+BRA,average_pay,,23097,lcu_per_year_nominal,2016,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BX:6355 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
+BRA,gdp,,1743173232417,usd_per_year,2016,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+BRA,household_consumption,,0.642515,share_of_gdp,2016,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+BRA,government_spending,,0.455029,share_of_gdp,2016,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+BRA,public_debt,,0.774222,share_of_gdp,2016,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+BRA,tax_revenue,,0.315265,share_of_gdp,2016,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
+BRA,inflation,,0.087391,share,2016,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+BRA,policy_rate,,0.1375,share,2016,imf_mfs_ir,"IMF MFS_IR MFS166_RT_PT_A_PT (monetary policy-related rate), yearly",measured,,
+BRA,employment,,90238895,people,2017,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+BRA,workforce,,103475478,people,2017,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+BRA,participation_rate,,0.64525,share,2017,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+BRA,unemployment_rate,,0.12792,share,2017,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+BRA,employment_by_sector,agri,0.091914,share,2017,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+BRA,informal_share,,0.38194,share,2017,ilostat_sdg_informal,SDG_0831_SEX_ECO_RT_A; ECO_AGGREGATE_TOTAL; survey BX:6355,measured,,"Informal jobs as a share of all jobs. The survey changes within the span (BX:356 then BX:6355), so the jump between them is a break, not a change."
+BRA,average_pay,,24343,lcu_per_year_nominal,2017,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BX:6355 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
+BRA,gdp,,1766233131667,usd_per_year,2017,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+BRA,household_consumption,,0.644943,share_of_gdp,2017,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+BRA,government_spending,,0.442973,share_of_gdp,2017,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+BRA,public_debt,,0.82745,share_of_gdp,2017,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+BRA,tax_revenue,,0.316516,share_of_gdp,2017,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
+BRA,inflation,,0.034464,share,2017,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+BRA,policy_rate,,0.07,share,2017,imf_mfs_ir,"IMF MFS_IR MFS166_RT_PT_A_PT (monetary policy-related rate), yearly",measured,,
+BRA,employment,,91664556,people,2018,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+BRA,workforce,,104555162,people,2018,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+BRA,participation_rate,,0.64501,share,2018,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+BRA,unemployment_rate,,0.12329,share,2018,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+BRA,employment_by_sector,agri,0.090569,share,2018,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+BRA,informal_share,,0.38691,share,2018,ilostat_sdg_informal,SDG_0831_SEX_ECO_RT_A; ECO_AGGREGATE_TOTAL; survey BX:6355,measured,,"Informal jobs as a share of all jobs. The survey changes within the span (BX:356 then BX:6355), so the jump between them is a break, not a change."
+BRA,average_pay,,25627,lcu_per_year_nominal,2018,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BX:6355 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
+BRA,gdp,,1797736844969,usd_per_year,2018,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+BRA,household_consumption,,0.646161,share_of_gdp,2018,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+BRA,government_spending,,0.441807,share_of_gdp,2018,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+BRA,public_debt,,0.84777,share_of_gdp,2018,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+BRA,tax_revenue,,0.319109,share_of_gdp,2018,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
+BRA,inflation,,0.036649,share,2018,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+BRA,policy_rate,,0.065,share,2018,imf_mfs_ir,"IMF MFS_IR MFS166_RT_PT_A_PT (monetary policy-related rate), yearly",measured,,
+THA,employment,,32792363,people,1996,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+THA,workforce,,33147371,people,1996,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+THA,participation_rate,,0.75193,share,1996,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+THA,unemployment_rate,,0.01071,share,1996,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+THA,employment_by_sector,agri,0.448227,share,1996,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+THA,gdp,,225710710648,usd_per_year,1996,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+THA,household_consumption,,0.517089,share_of_gdp,1996,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+THA,government_spending,,0.179617,share_of_gdp,1996,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+THA,public_debt,,0.151934,share_of_gdp,1996,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+THA,inflation,,0.058051,share,1996,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+THA,employment,,33320485,people,1997,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+THA,workforce,,33613935,people,1997,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+THA,participation_rate,,0.74728,share,1997,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+THA,unemployment_rate,,0.00873,share,1997,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+THA,employment_by_sector,agri,0.453056,share,1997,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+THA,gdp,,219495596601,usd_per_year,1997,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+THA,household_consumption,,0.530007,share_of_gdp,1997,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+THA,government_spending,,0.216345,share_of_gdp,1997,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+THA,public_debt,,0.40455,share_of_gdp,1997,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+THA,inflation,,0.056258,share,1997,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+THA,employment,,32708636,people,1998,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+THA,workforce,,33861273,people,1998,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+THA,participation_rate,,0.73799,share,1998,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+THA,unemployment_rate,,0.03404,share,1998,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+THA,employment_by_sector,agri,0.464202,share,1998,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+THA,gdp,,202739225305,usd_per_year,1998,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+THA,household_consumption,,0.516751,share_of_gdp,1998,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+THA,government_spending,,0.239215,share_of_gdp,1998,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+THA,public_debt,,0.498809,share_of_gdp,1998,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+THA,inflation,,0.079947,share,1998,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+THA,employment,,33172112,people,1999,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+THA,workforce,,34186775,people,1999,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+THA,participation_rate,,0.73079,share,1999,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+THA,unemployment_rate,,0.02968,share,1999,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+THA,employment_by_sector,agri,0.442879,share,1999,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+THA,gdp,,212009086619,usd_per_year,1999,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+THA,household_consumption,,0.531886,share_of_gdp,1999,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+THA,government_spending,,0.264719,share_of_gdp,1999,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+THA,public_debt,,0.565852,share_of_gdp,1999,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+THA,inflation,,0.002847,share,1999,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+THA,employment,,34001852,people,2000,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+THA,workforce,,34834037,people,2000,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+THA,participation_rate,,0.73111,share,2000,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+THA,unemployment_rate,,0.02389,share,2000,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+THA,employment_by_sector,agri,0.442281,share,2000,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+THA,average_pay,,82324,lcu_per_year_nominal,2000,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BB:15893 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
+THA,gdp,,221454615182,usd_per_year,2000,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+THA,household_consumption,,0.541337,share_of_gdp,2000,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+THA,government_spending,,0.193461,share_of_gdp,2000,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+THA,public_debt,,0.578256,share_of_gdp,2000,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+THA,tax_revenue,,0.152622,share_of_gdp,2000,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
+THA,inflation,,0.01592,share,2000,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+NGA,employment,,80773764,people,2014,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+NGA,workforce,,84054830,people,2014,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+NGA,participation_rate,,0.81342,share,2014,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+NGA,unemployment_rate,,0.039035,share,2014,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+NGA,employment_by_sector,agri,0.451679,share,2014,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+NGA,gdp,,480286163931,usd_per_year,2014,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+NGA,government_spending,,0.094913,share_of_gdp,2014,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+NGA,public_debt,,0.157646,share_of_gdp,2014,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+NGA,tax_revenue,,0.054421,share_of_gdp,2014,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
+NGA,inflation,,0.080474,share,2014,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+NGA,policy_rate,,0.13,share,2014,imf_mfs_ir,"IMF MFS_IR MFS166_RT_PT_A_PT (monetary policy-related rate), yearly",measured,,
+NGA,employment,,82766046,people,2015,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+NGA,workforce,,86339766,people,2015,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+NGA,participation_rate,,0.81326,share,2015,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+NGA,unemployment_rate,,0.041391,share,2015,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+NGA,employment_by_sector,agri,0.448032,share,2015,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+NGA,gdp,,493026682801,usd_per_year,2015,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+NGA,government_spending,,0.078465,share_of_gdp,2015,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+NGA,public_debt,,0.149297,share_of_gdp,2015,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+NGA,tax_revenue,,0.04312,share_of_gdp,2015,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
+NGA,inflation,,0.090094,share,2015,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+NGA,policy_rate,,0.11,share,2015,imf_mfs_ir,"IMF MFS_IR MFS166_RT_PT_A_PT (monetary policy-related rate), yearly",measured,,
+NGA,employment,,84896691,people,2016,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+NGA,workforce,,88899994,people,2016,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+NGA,participation_rate,,0.81432,share,2016,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+NGA,unemployment_rate,,0.045032,share,2016,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+NGA,employment_by_sector,agri,0.448232,share,2016,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+NGA,gdp,,485055087456,usd_per_year,2016,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+NGA,government_spending,,0.069313,share_of_gdp,2016,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+NGA,public_debt,,0.173761,share_of_gdp,2016,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+NGA,tax_revenue,,0.037654,share_of_gdp,2016,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
+NGA,inflation,,0.156968,share,2016,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+NGA,policy_rate,,0.14,share,2016,imf_mfs_ir,"IMF MFS_IR MFS166_RT_PT_A_PT (monetary policy-related rate), yearly",measured,,
+NGA,employment,,87103326,people,2017,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+NGA,workforce,,91526054,people,2017,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+NGA,participation_rate,,0.81442,share,2017,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+NGA,unemployment_rate,,0.048322,share,2017,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+NGA,employment_by_sector,agri,0.446333,share,2017,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+NGA,gdp,,488964081501,usd_per_year,2017,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+NGA,government_spending,,0.085148,share_of_gdp,2017,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+NGA,public_debt,,0.180054,share_of_gdp,2017,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+NGA,tax_revenue,,0.040571,share_of_gdp,2017,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
+NGA,inflation,,0.165023,share,2017,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+NGA,policy_rate,,0.14,share,2017,imf_mfs_ir,"IMF MFS_IR MFS166_RT_PT_A_PT (monetary policy-related rate), yearly",measured,,
+NGA,employment,,89364079,people,2018,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+NGA,workforce,,94136508,people,2018,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+NGA,participation_rate,,0.81405,share,2018,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+NGA,unemployment_rate,,0.050697,share,2018,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+NGA,employment_by_sector,agri,0.442351,share,2018,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+NGA,gdp,,498365674278,usd_per_year,2018,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+NGA,government_spending,,0.091036,share_of_gdp,2018,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+NGA,public_debt,,0.203773,share_of_gdp,2018,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+NGA,tax_revenue,,0.045087,share_of_gdp,2018,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
+NGA,inflation,,0.120951,share,2018,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+NGA,policy_rate,,0.14,share,2018,imf_mfs_ir,"IMF MFS_IR MFS166_RT_PT_A_PT (monetary policy-related rate), yearly",measured,,
+SAU,employment,,11014880,people,2014,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+SAU,workforce,,11702644,people,2014,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+SAU,participation_rate,,0.541,share,2014,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+SAU,unemployment_rate,,0.05877,share,2014,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+SAU,employment_by_sector,agri,0.047538,share,2014,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+SAU,average_pay,,73186,lcu_per_year_nominal,2014,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BA:627 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
+SAU,gdp,,662570908160,usd_per_year,2014,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+SAU,household_consumption,,0.336804,share_of_gdp,2014,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+SAU,government_spending,,0.386406,share_of_gdp,2014,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+SAU,public_debt,,0.015008,share_of_gdp,2014,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+SAU,inflation,,0.018352,share,2014,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+SAU,employment,,11449532,people,2015,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+SAU,workforce,,12128741,people,2015,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+SAU,participation_rate,,0.54,share,2015,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+SAU,unemployment_rate,,0.056,share,2015,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+SAU,employment_by_sector,agri,0.044395,share,2015,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+SAU,average_pay,,76959,lcu_per_year_nominal,2015,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BA:627 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
+SAU,gdp,,693414400000,usd_per_year,2015,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+SAU,household_consumption,,0.428764,share_of_gdp,2015,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+SAU,government_spending,,0.385067,share_of_gdp,2015,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+SAU,public_debt,,0.054724,share_of_gdp,2015,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+SAU,inflation,,0.01184,share,2015,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+SAU,employment,,11964103,people,2016,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+SAU,workforce,,12673838,people,2016,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+SAU,participation_rate,,0.5495,share,2016,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+SAU,unemployment_rate,,0.056,share,2016,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+SAU,employment_by_sector,agri,0.041829,share,2016,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+SAU,average_pay,,74701,lcu_per_year_nominal,2016,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BA:627 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
+SAU,gdp,,705230509999,usd_per_year,2016,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+SAU,household_consumption,,0.466801,share_of_gdp,2016,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+SAU,government_spending,,0.332912,share_of_gdp,2016,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+SAU,public_debt,,0.122478,share_of_gdp,2016,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+SAU,inflation,,0.029166,share,2016,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+SAU,employment,,11902608,people,2017,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+SAU,workforce,,12647548,people,2017,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+SAU,participation_rate,,0.54904,share,2017,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+SAU,unemployment_rate,,0.0589,share,2017,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+SAU,employment_by_sector,agri,0.039058,share,2017,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+SAU,average_pay,,73116,lcu_per_year_nominal,2017,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BA:627 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
+SAU,gdp,,713567089639,usd_per_year,2017,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+SAU,household_consumption,,0.459507,share_of_gdp,2017,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+SAU,government_spending,,0.309306,share_of_gdp,2017,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+SAU,public_debt,,0.159458,share_of_gdp,2017,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+SAU,inflation,,-0.008596,share,2017,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+SAU,employment,,11875201,people,2018,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+SAU,workforce,,12637091,people,2018,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
+SAU,participation_rate,,0.55984,share,2018,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
+SAU,unemployment_rate,,0.06029,share,2018,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
+SAU,employment_by_sector,agri,0.030523,share,2018,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
+SAU,average_pay,,75260,lcu_per_year_nominal,2018,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BA:627 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
+SAU,gdp,,736593549190,usd_per_year,2018,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
+SAU,household_consumption,,0.425188,share_of_gdp,2018,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
+SAU,government_spending,,0.324474,share_of_gdp,2018,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
+SAU,public_debt,,0.168435,share_of_gdp,2018,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
+SAU,inflation,,0.024733,share,2018,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.

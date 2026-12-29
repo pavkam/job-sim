@@ -1,4 +1,11 @@
 import type { MetricId, PlaceId } from '../../contract';
+import { TAXONOMY } from '../taxonomy';
+
+/** What households cut first, for each kind of business: only the one that fits the country is shown. */
+const SPENDING_CUTS = TAXONOMY.sectors.flatMap(({ id }) => [
+  `spending_elasticity_${id}_rich`,
+  `spending_elasticity_${id}_poorer`,
+]);
 
 export interface CauseInfo {
   readonly id: string;
@@ -62,7 +69,7 @@ export const CAUSES = {
       down: 'Customers buy more',
       moves: 'opposite',
       from: 'gdp',
-      effects: ['jobs_per_sales', 'jobs_adjust_months'],
+      effects: ['jobs_per_sales', 'jobs_adjust_months', ...SPENDING_CUTS],
     },
     {
       id: 'policy',
@@ -255,6 +262,7 @@ export const CAUSES = {
       effects: [
         'rate_on_gdp',
         'phillips_slope',
+        'phillips_kink',
         'inflation_anchoring',
         'rate_rule_inflation',
         'rate_rule_unemployment',
@@ -310,6 +318,7 @@ export const CAUSES = {
       effects: [
         'rate_on_gdp',
         'phillips_slope',
+        'phillips_kink',
         'inflation_anchoring',
         'rate_rule_inflation',
         'rate_rule_unemployment',

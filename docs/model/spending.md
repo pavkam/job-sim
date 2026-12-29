@@ -68,7 +68,54 @@ What they really get can be less, if companies can't make it or unrest destroys 
 
 ## The loop to jobs
 
-Less spending reaches businesses through two tables of each country. Households buy a known share of what each kind of business sells (`sector_household_share`), and businesses buy from each other (`sector_inputs`). A drop in household spending is passed through what businesses buy from each other at home, so that it reaches the suppliers of the shops too. The part that is imported is taken out once, from the total. Each kind of business then has lower sales $S_s$, and next month it cuts jobs as explained in [Losing and finding work](work.md#jobs-that-end). Those people spend less, and the loop goes round again, each time weaker, until it settles.
+Less spending reaches businesses through two tables of each country. Households buy a known share of what each kind of business sells (`sector_household_share`), and businesses buy from each other (`sector_inputs`). A drop in household spending is passed through what businesses buy from each other at home, so that it reaches the suppliers of the shops too. The part that is imported is taken out once, from the total. Each kind of business then has lower sales $S_s$, and next month it cuts jobs as explained in [Losing and finding work](work.md#jobs-that-end). The loop goes round again with the people who lost those jobs: they spend less, and so on, each time weaker, until it settles.
+
+### What is cut first
+
+When households spend less, they don't cut everything alike. Restaurants, hotels, clothes and cars lose more than food, energy or the doctor. The model keeps what households spend less by who cuts it: each of the 8 groups, owners, and what everyone shares alike (lower pay of people who moved to other work, home prices, the chosen answer, the central bank's rate). For each buyer it spreads a lost dollar over the kinds of business by what households buy there, times how strongly that kind follows total spending, $\varepsilon_s$:
+
+$
+d_{b,s} = h_s \, \varepsilon_s \cdot \frac{\sum_t h_t}{\sum_t h_t \, \varepsilon_t}
+$
+
+- $h_s$: the share of its sales that kind of business $s$ sells to households.
+- $\varepsilon_s$: the percent by which household spending there changes per 1% of all household spending, one number for rich and one for poorer countries. It comes from fourteen European slumps, the United States in 2007 to 2009 and a comparison of 176 countries.
+- The fraction scales each row back, so that what a buyer stops buying adds up to the same as before. GDP moves as much as without the rule; only which businesses lose the sales changes.
+
+Each row is then passed on to the suppliers, and is scaled so that GDP moves by the part of a dollar that is made at home. Until spending by income band is read, every buyer's row is the same. From that on, a professional's lost dollar will leave other businesses than a shop worker's.
+
+| Kind of business | Rich countries | Poorer countries |
+| --- | --- | --- |
+| Farming, forestry and fishing | `spending_elasticity_agri_rich` 0.97 | `spending_elasticity_agri_poorer` 0.89 |
+| Mining and quarrying | `spending_elasticity_mining_rich` 1 | `spending_elasticity_mining_poorer` 1 |
+| Food, drink and tobacco factories | `spending_elasticity_mfg_food_rich` 1.09 | `spending_elasticity_mfg_food_poorer` 0.93 |
+| Clothing, wood, paper and furniture factories | `spending_elasticity_mfg_light_rich` 2.03 | `spending_elasticity_mfg_light_poorer` 1.07 |
+| Chemicals, plastics and building materials | `spending_elasticity_mfg_process_rich` 1.42 | `spending_elasticity_mfg_process_poorer` 1.08 |
+| Metal, machinery and repair | `spending_elasticity_mfg_metal_rich` 2.29 | `spending_elasticity_mfg_metal_poorer` 1.46 |
+| Electronics, electrical equipment and vehicles | `spending_elasticity_mfg_elec_veh_rich` 3.27 | `spending_elasticity_mfg_elec_veh_poorer` 1.44 |
+| Energy, water and waste | `spending_elasticity_utilities_rich` 0.45 | `spending_elasticity_utilities_poorer` 0.81 |
+| Construction | `spending_elasticity_construction_rich` 1.7 | `spending_elasticity_construction_poorer` 1.44 |
+| Wholesale | `spending_elasticity_wholesale_rich` 1.87 | `spending_elasticity_wholesale_poorer` 1.12 |
+| Shops and car trade | `spending_elasticity_retail_rich` 1.87 | `spending_elasticity_retail_poorer` 1.12 |
+| Road, rail, sea and air transport | `spending_elasticity_transport_rich` 0.91 | `spending_elasticity_transport_poorer` 1.08 |
+| Warehousing, post and delivery | `spending_elasticity_logistics_rich` 1 | `spending_elasticity_logistics_poorer` 1 |
+| Hotels and accommodation | `spending_elasticity_hotels_rich` 1.32 | `spending_elasticity_hotels_poorer` 1.36 |
+| Restaurants, cafes and fast food | `spending_elasticity_food_service_rich` 1.47 | `spending_elasticity_food_service_poorer` 1.43 |
+| Software, media and telecoms | `spending_elasticity_info_comms_rich` 0.78 | `spending_elasticity_info_comms_poorer` 0.11 |
+| Banks and finance | `spending_elasticity_banking_rich` 0.22 | `spending_elasticity_banking_poorer` 0.77 |
+| Insurance and pensions | `spending_elasticity_insurance_rich` 1.8 | `spending_elasticity_insurance_poorer` 1.56 |
+| Property and real estate | `spending_elasticity_real_estate_rich` -0.23 | `spending_elasticity_real_estate_poorer` 0.47 |
+| Legal and accounting firms | `spending_elasticity_legal_account_rich` 1 | `spending_elasticity_legal_account_poorer` 1 |
+| Consulting, engineering, design and research | `spending_elasticity_prof_other_rich` 1 | `spending_elasticity_prof_other_poorer` 1 |
+| Business support, cleaning and security services | `spending_elasticity_admin_support_rich` 1 | `spending_elasticity_admin_support_poorer` 1.23 |
+| Government and defence | `spending_elasticity_public_admin_rich` 1 | `spending_elasticity_public_admin_poorer` 1 |
+| Education | `spending_elasticity_education_rich` 0.74 | `spending_elasticity_education_poorer` 0.71 |
+| Hospitals, doctors and clinics | `spending_elasticity_health_rich` 0.47 | `spending_elasticity_health_poorer` 0.38 |
+| Care homes and social work | `spending_elasticity_social_care_rich` 0.45 | `spending_elasticity_social_care_poorer` 0.88 |
+| Arts, sport and entertainment | `spending_elasticity_arts_sport_rich` 1.07 | `spending_elasticity_arts_sport_poorer` 1.27 |
+| Repairs, personal and household services | `spending_elasticity_personal_household_rich` 1.71 | `spending_elasticity_personal_household_poorer` 1.37 |
+
+A value of 1 is a kind of business that households hardly buy from directly. Its sales follow the businesses it supplies.
 
 ```mermaid
 flowchart LR
@@ -97,11 +144,11 @@ Household spending of the whole country, from the engine, in billions of dollars
 
 | Month | Out of work | Lower pay | Owners | Rest | All, change |
 | --- | --- | --- | --- | --- | --- |
-| 12 | −27.6 | −29.2 | +10.0 | −1.4 | −48.2 |
-| 24 | −33.3 | −62.6 | +30.6 | −0.4 | −65.8 |
-| 60 | −27.8 | −69.0 | +52.8 | −1.3 | −45.2 |
+| 12 | −27.8 | −29.4 | +9.9 | −2.3 | −49.7 |
+| 24 | −34.1 | −63.6 | +30.7 | −0.6 | −67.5 |
+| 60 | −28.4 | −70.4 | +53.4 | −2.1 | −47.5 |
 
-In month 12 lower pay weighs more, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.2% less after five years, and companies have 193,298 fewer jobs because their sales fell.
+In month 12 lower pay weighs more, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.2% less after five years, and companies have 226,992 fewer jobs because their sales fell.
 <!-- /example -->
 
 ## What it leaves out
@@ -115,6 +162,7 @@ In month 12 lower pay weighs more, in month 60 lower pay. Crowding lowers the pa
 ## In the code
 
 - Spending at the start and the tenth of each group: [`prepare`](../../src/engine/model/start.ts).
-- Drops of people out of work: the end of [`leaveOrWait`](../../src/engine/model/run.ts), with `dropWith`.
+- Drops of people out of work: the end of [`leaveOrWait`](../../src/engine/model/labour.ts), with `dropWith`.
 - Lower pay, owners, homes: [`beginDemand`](../../src/engine/model/demand.ts), with the owners' payout in [`beginSociety`](../../src/engine/model/society.ts).
 - Sales by kind of business: [`prepareSectors`](../../src/engine/model/start.ts) and [`beginOutput`](../../src/engine/model/output.ts).
+- What each buyer cuts first: [`buyersOf`](../../src/engine/model/start.ts), with the spending by buyer from [`beginDemand`](../../src/engine/model/demand.ts).

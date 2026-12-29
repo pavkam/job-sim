@@ -99,8 +99,10 @@ test('reasons for pay, crime and welfare hold in every country after two hard ye
         wrong.add(`${iso3}: fewer compete for jobs while more are out of work`);
       }
       const extra = at('noIncome', month) - at('noIncome', 0);
-      // People are whole numbers. Of a thousand more without income, less than one turns to crime.
-      if (month > 60 && extra > Math.max(5_000, 0.01 * run.total) && at('crime', month) < 1) {
+      // People are whole numbers. Of a thousand more without income, less than one turns to crime, so in a small country one month
+      // can round to none: there must be some in the year to it.
+      const inYear = Math.max(...Array.from({ length: 12 }, (_, k) => at('crime', month - k)));
+      if (month > 60 && extra > Math.max(5_000, 0.01 * run.total) && inYear < 1) {
         wrong.add(`${iso3}: no crime while more are without income`);
       }
       // The whole bill may still be smaller: some on full benefits found work, and others get the smaller basic support.

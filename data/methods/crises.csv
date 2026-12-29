@@ -1,0 +1,3 @@
+method_id,title,explanation,formula,inputs
+m_agri_share_crises,Share of workers in farming,"The ILO's modelled number of people working in farming, forestry and fishing, divided by all people working, in the same year. A rise in a slump shows people going back to the land.",share = ECO_SECTOR_AGR / ECO_SECTOR_TOTAL,EMP_2EMP_SEX_ECO_NB_A
+m_policy_rate_year_end,Policy rate at the end of the year,"The European Central Bank publishes its rate only on the days it changes. We take the rate in force on 31 December: the minimum bid rate before October 2008 and the fixed rate after.",rate = last change on or before 31 December,FM.B.U2.EUR.4F.KR.MRR_MBR.LEV|FM.B.U2.EUR.4F.KR.MRR_FR.LEV

@@ -12,16 +12,33 @@ Not every country can do this. In a currency union like the euro, one bank sets 
 
 Every number here is a change from the start. Without a shock nothing moves, and the model needs no guess of the neutral rate.
 
-$$
-\pi_m = \pi^e_m + \kappa\,\Delta u_m, \qquad \pi^e_m = \pi^e_{m-1} + \frac{(1 - a)\,\pi_{m-1} - \pi^e_{m-1}}{12}
+$
+\pi_m = \pi^e_m + \kappa\,\min(\Delta u_m, k), \qquad \pi^e_m = \pi^e_{m-1} + \frac{(1 - a)\,\pi_{m-1} - \pi^e_{m-1}}{12}
 $$
 
 - $\pi_m$: yearly inflation in month $m$, compared with the start. $\Delta u_m$: unemployment above its start, this month.
 - $\kappa$: `phillips_slope`, flat: −0.2 points of inflation per point of unemployment.
+- $k$: `phillips_kink`, 5 points. Beyond it, more unemployment lowers inflation no further, because pay is seldom cut in money terms, so the curve bends. The shape is from Doser, Nunes, Rao and Sheremirov (Boston Fed WP 17-11, Table 1), who put the bend at 1.95 points in US data; Daly and Hobijn (FRBSF WP 2013-08) find the same. The 5 is **our own fit** to three crises, below. The paper's 1.95 is the low end of its range, and 20, in effect a straight curve, is the high end.
 - $\pi^e$: what people expect. $a$: `inflation_anchoring`, the part of a change that they leave out, because they trust the bank's target. They follow the rest within about a year.
 - Prices against their path without the shock grow by $(1 + \pi_m)^{1/12}$ a month.
 
 **Why.** The slope is small and was small even in the early 1980s (Hazell, Herreño, Nakamura and Steinsson). What differs between countries is how firmly expectations are anchored, not the slope (IMF World Economic Outlook, April 2013, chapter 3). The sources and pages are in [MONEY.md](../MONEY.md), section 2.
+
+### Tested on real crises
+
+The unemployment that really happened goes into the price block, and its prices are set beside the real ones (World Bank, `SL.UEM.TOTL.NE.ZS` and `FP.CPI.TOTL.ZG`). Without the crisis, prices would have risen at the bank's target of 2% a year. Japan had no target, so it gets its mean of 1992 to 1996, 0.74%. This is the test in `src/engine/model/money.crises.test.ts`.
+
+| Prices at the end, against the start | Unemployment rose by at most | Real | Straight curve | Bend at 1.95 | Bend at 5 |
+| --- | --- | --- | --- | --- | --- |
+| Greece 2009–2016 | 20 points | +5.9% | −7.6% | +13.2% | +7.9% |
+| Spain 2009–2016 | 14.8 points | +7.9% | −3.9% | +13.0% | +6.9% |
+| United States 2008–2012 | 5 points | +10.7% | +6.1% | +8.3% | +6.1% |
+| Japan 1998–2012 | 2 points | −3.3% | +6.9% | +6.9% | +6.9% |
+
+- Over Greece, Spain and the US the bend at 5 misses by 7.6 points in all, the bend at 1.95 by 14.8 and the straight curve by 29.9.
+- **Not sure:** if the path without the crisis is the inflation of the five years before, about 3.2% a year in Greece and Spain, the straight curve fits better.
+- **Japan fits no version.** Its unemployment rose by 2 points at most. Prices fell because people came to expect them to, and the block holds expectations at the target.
+- Greece raised its VAT and cut its minimum wage by law. Neither is in the block.
 
 ## The central bank's rule
 
@@ -49,7 +66,7 @@ $$
 
 ## Example
 
-Tested by switching the three countries on in a copy of the code, on 29 December 2026: a tenth of all jobs lost in 2026 and 2027, half the output kept.
+Tested by switching the three countries on in a copy of the code, on 29 December 2026, before the curve had its bend: a tenth of all jobs lost in 2026 and 2027, half the output kept. It will be measured again when the countries switch on.
 
 | | GDP after 5 years | Unemployment after 5 years | Rate |
 | --- | --- | --- | --- |
@@ -64,7 +81,7 @@ In Germany and Saudi Arabia GDP is held by what can still be made, so cheaper mo
 
 ## What it leaves out, for now
 
-- **Prices fall for as long as the slump lasts.** With jobs that never come back, prices fall about 2% a year in all three countries, 23% over 14 years. Nothing reads the price level yet: debts and pay stay in today's money.
+- **Prices far out are less sure than the rest.** With jobs that never come back, prices fall about 1.2% a year below their path for as long as the slump lasts. That is more than Japan had for long. Nothing reads the price level yet: debts and pay stay in today's money.
 - Pay that hardly falls in money terms, what companies save on pay reaching prices (`cost_pass_through`), and shortages that raise prices (`shortage_inflation`) come in later landings, as do home loans, home prices, the currency and the US rate in a world run.
 - Countries steered by a basket (`basket`) or using another's currency (`dollarised`) don't run yet.
 
