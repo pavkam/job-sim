@@ -1,0 +1,847 @@
+/* Look closer. Measures from DESIGN.md, "Look closer". */
+.lookCloser {
+  height: var(--target);
+  flex: none;
+  margin-left: auto;
+  padding: 0 var(--space-2);
+  border: 1.5px solid var(--on-deep);
+  border-radius: var(--radius-round);
+  background: none;
+  color: var(--on-deep);
+  cursor: pointer;
+  font: inherit;
+  font-weight: var(--weight-strong);
+  transition:
+    background var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.lookCloser:hover {
+  background: var(--deep-raised);
+}
+
+.lookCloser[aria-expanded='true'] {
+  background: var(--on-deep);
+  color: var(--deep);
+}
+
+.closer {
+  --row: 28px;
+  --column-gap: var(--space-4);
+
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 56px minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--deep);
+  color: var(--on-deep);
+  animation: rise var(--medium) var(--ease) both;
+}
+
+/* The band grows up over the stage: nothing slides over the money below. */
+@keyframes rise {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+:where(:root[data-low~='940']) {
+  .closer {
+    --row: 25px;
+  }
+}
+
+:where(:root[data-low~='820']) {
+  .closer {
+    --row: 20px;
+  }
+
+  /* The last sentence of Business may take two lines. */
+  .closer .body {
+    gap: 12px;
+    padding-block: var(--space-2) 12px;
+  }
+
+  /* At 1280 x 800 the pay rows and the four facts of Society must fit: rows of 32, facts without their curves. */
+  .closer .pay li {
+    height: 28px;
+  }
+
+  /* The sentence on unrest keeps its first part. Its (i) and the chart beside it tell the rest. */
+  .closer :is(.unrest, .unrestNow) .soft,
+  .closer .ties {
+    display: none;
+  }
+
+  .closer .chartCompact h3 {
+    font-size: var(--text-s);
+    white-space: normal;
+  }
+
+  .closer .chartCompact strong {
+    overflow: visible;
+    font-size: var(--text-s);
+    white-space: normal;
+  }
+
+  /* The short lines under the four facts go; their (i) still says what each one means. */
+  .closer .chartCompact p span {
+    display: none;
+  }
+
+  .closer .fifths {
+    gap: 0;
+  }
+
+  .closer .fifthCoins .coin {
+    width: 6px;
+    height: 6px;
+  }
+
+  .closer .chartCompact {
+    min-height: 0;
+    grid-template-rows: auto auto;
+  }
+
+  /* The curve is the last part of a small chart; the (i) icons are svg too, so they are not targeted by tag. */
+  .closer .chartCompact > :last-child {
+    display: none;
+  }
+}
+
+/* The (i) stands out on the dark panel, also beside soft text. */
+.closer button[aria-haspopup='dialog'] {
+  color: var(--on-deep);
+}
+
+.closer :focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 2px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-3) var(--space-1);
+  border-bottom: 1px solid var(--deep-line);
+}
+
+.tabs {
+  display: flex;
+  height: 100%;
+  gap: var(--space-3);
+}
+
+.tabs button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--on-deep-soft);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--text-m);
+}
+
+.tabs button:hover,
+.tabs button[aria-selected='true'] {
+  color: var(--on-deep);
+}
+
+.tabs button[aria-selected='true'] {
+  font-weight: var(--weight-strong);
+}
+
+.tabs button[aria-selected='true']::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: var(--sun);
+  content: '';
+}
+
+.tabs button,
+.date {
+  white-space: nowrap;
+}
+
+/* Five tabs and the date share one line on a laptop. */
+@media (max-width: 1359px) {
+  .top .tabs {
+    gap: 0 var(--space-2);
+  }
+
+  .top .date {
+    font-size: var(--text-m);
+  }
+}
+
+.date {
+  margin: 0 0 0 auto;
+  color: var(--on-deep-soft);
+  font-size: var(--text-l);
+  font-variant-numeric: tabular-nums;
+}
+
+.date b {
+  color: var(--on-deep);
+  font-weight: var(--weight-strong);
+}
+
+.close {
+  display: grid;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: none;
+  color: var(--on-deep);
+  cursor: pointer;
+  place-items: center;
+}
+
+.close:hover {
+  background: var(--deep-raised);
+}
+
+.close svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+  padding: var(--space-3);
+  overflow: auto;
+  /* Its views fit the room the panel leaves, which on tablets is far less than the window. */
+  container: closer / inline-size;
+}
+
+.reason {
+  flex: none;
+  min-height: calc(2 * 1.75rem);
+  max-width: 44rem;
+  margin: 0;
+  font-size: var(--text-l);
+  line-height: 1.75rem;
+  animation: appear var(--medium) var(--ease) both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.soft {
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--column-gap);
+}
+
+.columns section {
+  min-width: 0;
+}
+
+.count,
+.side {
+  margin: 0 0 var(--space-1);
+  color: var(--on-deep);
+  font-size: var(--text-m);
+  font-weight: var(--weight-strong);
+}
+
+/* Business */
+.keySales,
+.keyJobs {
+  display: inline-block;
+  width: 16px;
+  border-radius: 2px;
+}
+
+.keySales {
+  height: 8px;
+  background: var(--sun);
+}
+
+.keyJobs {
+  height: 4px;
+  margin-left: var(--space-1);
+  background: var(--on-deep-soft);
+}
+
+.business {
+  position: relative;
+  flex: none;
+}
+
+.business ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sector {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: calc((100% - var(--column-gap)) / 2);
+  height: var(--row);
+  align-items: center;
+  grid-template-columns: 11.75rem minmax(0, 1fr) 3.5rem;
+  gap: var(--space-1);
+  transition: transform 500ms var(--ease);
+}
+
+.sectorName {
+  overflow: hidden;
+  font-size: var(--text-s);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bars {
+  position: relative;
+  height: 14px;
+}
+
+/* The zero line: no change since the start. */
+.bars::before {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: var(--zero);
+  width: 1px;
+  background: var(--on-deep-soft);
+  content: '';
+}
+
+.sales,
+.jobs {
+  position: absolute;
+  border-radius: 2px;
+  transition:
+    left 300ms linear,
+    width 300ms linear;
+}
+
+.sales {
+  top: 0;
+  height: 8px;
+  background: var(--sun);
+}
+
+.jobs {
+  top: 10px;
+  height: 4px;
+  background: var(--on-deep-soft);
+}
+
+/* Beyond the scale: the bar ends in a point on its far side. */
+.jobs[data-beyond='true'] {
+  height: 6px;
+  margin-top: -1px;
+  border-radius: 0;
+  clip-path: polygon(6px 0, 100% 0, 100% 100%, 6px 100%, 0 50%);
+}
+
+.change {
+  display: grid;
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.change small {
+  color: var(--on-deep-soft);
+  font-size: 0.75rem;
+}
+
+.theft {
+  margin: 0;
+  font-size: var(--text-s);
+}
+
+/* The state */
+.coinRows {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coinRow h4 {
+  margin: 0;
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+  font-weight: var(--weight-text);
+}
+
+.coinRow p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 2px 0 0;
+}
+
+.coin,
+.coinRing,
+.coinLost {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.coin {
+  background: var(--sun);
+}
+
+.coinRing {
+  box-shadow: inset 0 0 0 2px var(--sun);
+}
+
+.coinLost {
+  background: var(--deep-raised);
+}
+
+/* Homes and banks */
+.houses,
+.tower {
+  display: block;
+  width: 100%;
+  max-height: 13rem;
+}
+
+.lit {
+  fill: var(--sun);
+  stroke: var(--sun);
+  transition: fill var(--medium) var(--ease);
+}
+
+.dark {
+  fill: var(--deep);
+  stroke: var(--on-deep-soft);
+  stroke-width: 0.8;
+  transition: fill var(--medium) var(--ease);
+}
+
+.towerBody {
+  fill: var(--deep-raised);
+}
+
+.windowLit {
+  fill: var(--created-pale);
+  transition: fill var(--medium) var(--ease);
+}
+
+.windowDark {
+  fill: var(--deep);
+  transition: fill var(--medium) var(--ease);
+}
+
+/* Society */
+.pay {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pay li {
+  display: grid;
+  height: 40px;
+  align-items: center;
+  grid-template-columns: 8.5rem minmax(2rem, 1fr) 4.25rem 3rem;
+  gap: var(--space-1);
+}
+
+.payValue,
+.payChange {
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.payChange {
+  color: var(--on-deep-soft);
+}
+
+/* A narrow panel (768 wide): the name gives room, so that the change stays inside the margin (dev-4). */
+@container closer (max-width: 420px) {
+  .pay li {
+    grid-template-columns: 6.25rem minmax(1.5rem, 1fr) 4rem 3rem;
+  }
+}
+
+/* Long names take two lines, so that the (i) behind them is never cut off. */
+.payName {
+  min-width: 0;
+  font-size: var(--text-s);
+  line-height: 1.1rem;
+}
+
+/* The dark group colours disappear on the deep ground, so the bars stand on a strip of plate. */
+.payBar {
+  padding: 4px;
+  border-radius: 2px;
+  background: var(--plate);
+}
+
+.payBar span {
+  display: block;
+  height: 10px;
+  border-radius: 0 2px 2px 0;
+  transition: width 300ms linear;
+}
+
+.fifths {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fifths li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 4.75rem minmax(0, 1fr) 2.25rem;
+  gap: var(--space-1);
+  font-size: var(--text-s);
+}
+
+.fifths strong {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.fifthCoins {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.fifthCoins .coin {
+  width: 8px;
+  height: 8px;
+}
+
+.inequality {
+  margin: var(--space-1) 0 0;
+}
+
+.unrest,
+.unrestNow {
+  margin: 0;
+}
+
+.unrestNow {
+  padding-left: var(--space-1);
+  border-left: 2px solid var(--on-deep);
+  font-weight: var(--weight-strong);
+}
+
+/* Charts as in the money band */
+.charts {
+  display: grid;
+  min-height: 7.5rem;
+  flex: none;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-3);
+}
+
+.chartGrid {
+  display: grid;
+  margin-top: var(--space-2);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-3);
+}
+
+.chartCompact {
+  display: grid;
+  min-width: 0;
+  min-height: 6rem;
+  grid-template-rows: auto auto minmax(2rem, 1fr);
+}
+
+.chart {
+  display: grid;
+  min-width: 0;
+  min-height: 7.5rem;
+  grid-template-rows: auto auto minmax(3rem, 1fr);
+}
+
+.chart h3,
+.chartCompact h3 {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin: 0;
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+  font-weight: var(--weight-text);
+  line-height: var(--lead-s);
+  white-space: nowrap;
+}
+
+/* Only the words may get shorter, never the (i) behind them. */
+.chart h3 > span,
+.chartCompact h3 > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chart h3 > button,
+.chartCompact h3 > button {
+  flex: none;
+}
+
+.chart p,
+.chartCompact p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: grid;
+  margin: 0;
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lead-s);
+  white-space: nowrap;
+}
+
+.chart strong,
+.chartCompact strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--on-deep);
+  font-size: var(--text-l);
+  font-weight: var(--weight-strong);
+  line-height: 1.625rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closer,
+  .reason {
+    animation: none;
+  }
+
+  .sector,
+  .sales,
+  .jobs,
+  .payBar span {
+    transition: none;
+  }
+}
+
+.chartCompact strong {
+  font-size: var(--text-m);
+  line-height: var(--lead-m);
+}
+
+/* Without sales bars, the jobs bar takes their place and height. */
+.jobs[data-alone='true'] {
+  top: calc(50% - 4px);
+  height: 8px;
+}
+
+/* Below the tallest screens the line on family ties has no room left in Society. */
+:where(:root[data-low~='940']) {
+  .closer .ties {
+    display: none;
+  }
+}
+
+/* Tablet (task 259): the panel is about 470 to 640 wide. Names share their half with the bar, and the tabs break into
+   two rows, so nothing runs past the right edge. */
+@media (min-width: 641px) and (max-width: 1199px) {
+  .closer {
+    --column-gap: var(--space-2);
+  }
+
+  .top {
+    gap: var(--space-2);
+  }
+
+  /* Tabs that don't fit go into a second row: none is ever hidden under the × (task 319). */
+  .closer {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .tabs {
+    min-width: 0;
+    height: auto;
+    min-height: 56px;
+    flex: 1;
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .tabs button {
+    min-height: 40px;
+    flex: none;
+  }
+
+  /* The × keeps its place beside the first row of tabs. */
+  .close {
+    margin-top: 6px;
+    align-self: flex-start;
+  }
+
+  .sector {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 3rem;
+  }
+
+  /* Pay, the coins and the charts one under the other: side by side they would overlap. */
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .date {
+    font-size: var(--text-m);
+  }
+}
+
+/* In a narrow panel two charts share a row, and what doesn't fit goes to a second line instead of being cut. */
+@media (max-width: 1199px) {
+  .charts {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .closer :is(.chart, .chartCompact) :is(strong, p span) {
+    white-space: normal;
+  }
+}
+
+/* Tablet, 1024 and below: kinds of business in one column with full names; no date, it stands in the band, so the tabs
+   have the whole row (DESIGN.md, tablet). */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .sector {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) 2.5rem 3.5rem;
+  }
+
+  .top .date {
+    display: none;
+  }
+
+  .top .tabs {
+    gap: 0 var(--space-2);
+  }
+
+  .tabs button {
+    font-size: var(--text-s);
+  }
+}
+
+/* "Homes" where the panel is narrow, so that four tabs fit; the rest of the name is still read out. */
+@media (max-width: 1024px) {
+  .more {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Phone: one column that scrolls inside the panel, never two beside each other. The sentence is never cut. The date
+   leaves the row of tabs, because it stands in the band below. The tabs scroll sideways (DESIGN.md, phone). */
+@media (max-width: 640px) {
+  /* The tabs scroll inside their row instead of widening the panel past the screen. */
+  .closer {
+    --row: 32px;
+    --column-gap: var(--space-2);
+
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .top {
+    padding-inline: var(--space-2) 4px;
+  }
+
+  .tabs {
+    min-width: 0;
+    flex: 1;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tabs button {
+    flex: none;
+  }
+
+  .date {
+    display: none;
+  }
+
+  .body {
+    padding: var(--space-2);
+  }
+
+  .reason {
+    min-height: 0;
+    font-size: var(--text-m);
+    line-height: 1.5rem;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sector {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) 5rem 3.5rem;
+  }
+
+  .charts {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+}

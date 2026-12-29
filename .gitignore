@@ -1,0 +1,12 @@
+node_modules/
+dist/
+data/raw/
+.worktrees/
+test-results/
+playwright-report/
+captures/
+*.log
+.DS_Store
+*.tsbuildinfo
+public/data/
+data/build/

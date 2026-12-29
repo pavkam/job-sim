@@ -1,0 +1,31 @@
+.app {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* These screens fill the window. Below this height their parts would lie on each other, so the page scrolls instead:
+   on a laptop at 150% and more, or a phone held sideways. */
+.app[data-fills='true'] {
+  min-height: 40rem;
+}
+
+/* A narrower stage needs more height until its people are large enough to be seen. */
+@media (max-width: 1100px) {
+  .app[data-fills='true'] {
+    min-height: 44rem;
+  }
+}
+
+/* The numbers of Watch stand in three columns there, so the lower part is higher. */
+@media (max-width: 919px) {
+  .app[data-fills='true'] {
+    min-height: 51.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .app[data-fills='true'] {
+    min-height: 36rem;
+  }
+}

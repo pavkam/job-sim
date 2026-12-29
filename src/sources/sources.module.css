@@ -1,0 +1,170 @@
+.screen {
+  position: absolute;
+  inset: var(--bar-height) 0 0;
+  overflow-y: auto;
+  padding: var(--space-1) var(--space-3) var(--space-8);
+  background: var(--ground);
+}
+
+.screen :is(h1, h2) {
+  font-size: var(--text-xl);
+  letter-spacing: -0.01em;
+  line-height: var(--lead-xl);
+}
+
+.screen h3 {
+  font-size: var(--text-l);
+  font-weight: var(--weight-strong);
+  line-height: var(--lead-l);
+}
+
+.screen > section {
+  max-width: 72rem;
+  margin-top: var(--space-6);
+}
+
+.screen a {
+  color: var(--focus);
+  text-underline-offset: 0.2em;
+}
+
+.screen strong {
+  font-weight: var(--weight-strong);
+}
+
+.lead,
+.publisher > p {
+  max-width: 48rem;
+  margin-top: var(--space-half);
+}
+
+.notice {
+  max-width: 48rem;
+  margin-top: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  background: var(--plate);
+}
+
+.soft {
+  color: var(--ink-soft);
+}
+
+.screen > section > .soft {
+  max-width: 48rem;
+  margin-top: var(--space-half);
+}
+
+.publisher {
+  margin-top: var(--space-4);
+}
+
+.scroll {
+  margin-top: var(--space-1);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 48rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table th {
+  font-weight: inherit;
+  text-align: left;
+}
+
+.table thead th {
+  padding: var(--space-1) var(--space-3) var(--space-1) 0;
+  border-bottom: 1px solid var(--ink);
+  font-size: var(--text-s);
+  font-weight: var(--weight-strong);
+}
+
+/* The same widths in every table, so that the columns stand below each other. */
+.table thead th:nth-child(1) {
+  width: 36%;
+}
+
+.table thead th:nth-child(3) {
+  width: 9rem;
+}
+
+.table thead th:nth-child(4) {
+  width: 8.5rem;
+}
+
+.table thead th:nth-child(5) {
+  width: 10.5rem;
+}
+
+.table tbody :is(th, td) {
+  padding: var(--space-1) var(--space-3) var(--space-1) 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+
+.number {
+  font-variant-numeric: tabular-nums;
+}
+
+.table summary {
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.list {
+  max-width: 60rem;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  padding: var(--space-half) 0;
+}
+
+.after {
+  margin-top: var(--space-1);
+}
+
+@media (max-width: 1024px) {
+  .screen {
+    padding-right: var(--space-2);
+    padding-left: var(--space-2);
+  }
+}
+
+/* Five columns have no room on a phone. There each source is a small paragraph. */
+@media (max-width: 640px) {
+  .table {
+    min-width: 0;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr,
+  .table tbody :is(th, td) {
+    display: block;
+  }
+
+  .table tr {
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .table tbody :is(th, td) {
+    padding: 0;
+    border: 0;
+  }
+
+  .table td[data-name]:not(:empty)::before {
+    color: var(--ink-soft);
+    content: attr(data-name) ' ';
+  }
+}

@@ -1,0 +1,49 @@
+iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
+WLD,average_pay,,recalculated,,13396.3,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,pay_by_group,,recalculated,,,0.00,agrees,job-shock-dev-2,2026-12-29,"8 numbers worked out again from the words of the method by someone who did not enter them, largest difference 0.00%"
+WLD,benefit_months,,recalculated,,10.1251,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,job_finding_rate,,recalculated,,0.123958,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,long_term_unemployed_share,,recalculated,,0.263714,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,informal_share,,recalculated,,0.600545,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,public_sector_share,,recalculated,,0.123344,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,employment_by_sector,,recalculated,,,0.00,agrees,job-shock-dev-2,2026-12-29,"28 numbers worked out again from the words of the method by someone who did not enter them, largest difference 0.00%"
+WLD,savings_months,,recalculated,,1.86873,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,mortgage_default_rate,,recalculated,,0.0268783,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,office_vacancy,,recalculated,,0.127307,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,office_loans,,recalculated,,0.133385,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,business_crime_cost,,recalculated,,0.00163725,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,insured_theft_losses,,recalculated,,0.0000785127,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,theft_rate,,recalculated,,692.727,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,prison_population,,recalculated,,143.229,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,trust_in_government,,recalculated,,0.377841,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,bad_loans,,recalculated,,0.019891,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,saving_rate_by_band,,recalculated,,,0.00,agrees,job-shock-dev-2,2026-12-29,"10 numbers worked out again from the words of the method by someone who did not enter them, largest difference 0.00%"
+WLD,consumption_share_by_band,,recalculated,,,0.00,agrees,job-shock-dev-2,2026-12-29,"10 numbers worked out again from the words of the method by someone who did not enter them, largest difference 0.00%"
+WLD,unemployment_spending,,recalculated,,0.00386543,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,police_spending,,recalculated,,0.00979302,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,prison_spending,,recalculated,,0.00166403,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,welfare_spending,,recalculated,,0.107691,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,mortgage_debt,,recalculated,,0.435093,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,consumer_debt,,recalculated,,0.131955,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,labour_share,,recalculated,,0.537245,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,benefit_coverage,,recalculated,,0.427569,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,government_balance,,recalculated,,-0.0499156,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,public_debt,,recalculated,,0.937192,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,government_spending,,recalculated,,0.3709,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,interest_rate_debt,,recalculated,,0.030559,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,benefit_replacement,,recalculated,,0.504179,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,gini,,recalculated,,0.362235,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,tax_revenue,,recalculated,,0.269022,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+WLD,tax_by_type,,recalculated,,,0.00,agrees,job-shock-dev-2,2026-12-29,"7 numbers worked out again from the words of the method by someone who did not enter them, largest difference 0.00%"
+WLD,income_share_by_band,,recalculated,,,0.00,agrees,job-shock-dev-2,2026-12-29,"10 numbers worked out again from the words of the method by someone who did not enter them, largest difference 0.00%"
+TWN,average_pay,,recalculated,,38654.1,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+TWN,savings_months,,recalculated,,3.6525,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+TWN,mortgage_default_rate,,recalculated,,0.00835,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+TWN,office_vacancy,,recalculated,,0.093,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+TWN,office_loans,,recalculated,,0.2283,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+TWN,business_crime_cost,,recalculated,,0.00123,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+TWN,insured_theft_losses,,recalculated,,0.000084,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+TWN,theft_rate,,recalculated,,1017.1,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+TWN,prison_population,,recalculated,,122.365,-0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+TWN,working_age_death_rate,,recalculated,,105.7,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it
+TWN,trust_in_government,,recalculated,,0.393,0.00,agrees,job-shock-dev-2,2026-12-29,Worked out again from the words of the method by someone who did not enter it

@@ -1,0 +1,309 @@
+import {
+  BAND_IDS,
+  factOf,
+  GROUP_IDS,
+  shareOut,
+  TAX_IDS,
+  type Country,
+  type IndicatorId,
+  type Taxonomy,
+} from '../../contract';
+import type { Effects } from './effects';
+
+/** Everything about a country that stays the same during a run. Money is a yearly rate in dollars. */
+export interface Start {
+  readonly total: number;
+  readonly jobs: readonly number[];
+  readonly onBenefits: number;
+  readonly noIncome: number;
+  /** Labour income of one worker by group, in national accounts terms. */
+  readonly income: readonly number[];
+  /** Pay before tax that people see, as a part of `income`. */
+  readonly payPart: number;
+  readonly labourIncome: number;
+  readonly taxOnPay: number;
+  /** Household spending that rests on one worker's pay, by group. */
+  readonly spending: readonly number[];
+  /** Share of a lost dollar that is no longer spent, by group. */
+  readonly mpc: readonly number[];
+  readonly mpcOwners: number;
+  /** Chance that someone from group g looks in group h: `looks[g][h]`. */
+  readonly looks: readonly (readonly number[])[];
+  readonly gdp: number;
+  readonly consumption: number;
+  readonly investment: number;
+  readonly state: number;
+  readonly exports: number;
+  readonly imports: number;
+  readonly taxes: Readonly<Record<(typeof TAX_IDS)[number], number>>;
+  readonly sectors: SectorStart;
+}
+
+export interface SectorStart {
+  readonly count: number;
+  /** Share of GDP. Adds up to 1. */
+  readonly valueAdded: Float64Array;
+  /** Jobs by kind of business s and group g at `s * 8 + g`. Adds up to the jobs of each group. */
+  readonly jobs: Float64Array;
+  /** By how much sales fall per 1 that households, investment or exports fall, all suppliers included. */
+  readonly byConsumption: Float64Array;
+  readonly byInvestment: Float64Array;
+  readonly byExports: Float64Array;
+}
+
+const GROUPS = GROUP_IDS.length;
+
+export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy): Start {
+  const maybe = (indicator: IndicatorId, ...category: string[]): number | undefined =>
+    factOf(country, indicator, ...category)?.value;
+  const fact = (indicator: IndicatorId, ...category: string[]): number => {
+    const value = maybe(indicator, ...category);
+    if (value === undefined) {
+      throw new Error(`${country.iso3} has no ${[indicator, ...category].join(' ')}`);
+    }
+    return value;
+  };
+
+  const total = Math.round(fact('workforce'));
+  const unemployed = Math.round(total * fact('unemployment_rate'));
+  const onBenefits = Math.round(unemployed * fact('benefit_coverage'));
+  const jobs = shareOut(
+    GROUP_IDS.map(id => fact('employment_by_group', id)),
+    total - unemployed,
+  );
+  const working = total - unemployed;
+  const gdp = fact('gdp');
+  const labourIncome = fact('labour_share') * gdp;
+  // Most farmers work for themselves and can't earn more than their work makes, compared with everybody's. The tables do the same.
+  const [made, farmed] = [
+    maybe('sector_value_added', 'agri'),
+    maybe('employment_by_sector', 'agri'),
+  ];
+  const mostFarmers = made !== undefined && farmed ? made / farmed : Infinity;
+  const ratio = GROUP_IDS.map(id =>
+    Math.min(fact('pay_by_group', id), id === 'farming' ? mostFarmers : Infinity),
+  );
+  const average = jobs.reduce((sum, count, g) => sum + count * ratio[g]!, 0) / working;
+  const income = ratio.map(own => (own / average) * (labourIncome / working));
+
+  const taxTotal = fact('tax_revenue') * gdp;
+  const byType = TAX_IDS.map(id => maybe('tax_by_type', id) ?? 0);
+  const typed = byType.reduce((a, b) => a + b, 0);
+  const taxes = Object.fromEntries(
+    TAX_IDS.map((id, k) => [id, typed > 0 ? (taxTotal * byType[k]!) / typed : taxTotal / 7]),
+  ) as Start['taxes'];
+  const taxOnPay = Math.min(0.6, (taxes.income + taxes.social) / labourIncome);
+
+  const consumption = fact('household_consumption') * gdp;
+  const investment = fact('investment') * gdp;
+  const state = fact('government_consumption') * gdp;
+  const exports = fact('exports') * gdp;
+  // The published parts rarely add up to GDP exactly. Imports take the difference, so that ours do.
+  const imports = consumption + investment + state + exports - gdp;
+
+  const bands = BAND_IDS.filter(id => id !== 'top1');
+  const bandOf = (relative: number): string =>
+    bands.reduce((best, id) =>
+      Math.abs(10 * fact('income_share_by_band', id) - relative) <
+      Math.abs(10 * fact('income_share_by_band', best) - relative)
+        ? id
+        : best,
+    );
+  const groupBands = ratio.map(own => bandOf(own / average));
+  const mpc = groupBands.map(band => effects.ofBand('mpc_by_band', band));
+  const wanted = income.map(
+    (own, g) =>
+      own *
+      (1 - taxOnPay) *
+      (1 - Math.min(0.9, Math.max(0, fact('saving_rate_by_band', groupBands[g]!)))),
+  );
+  const allSpending = wanted.reduce((sum, one, g) => sum + one * jobs[g]!, 0);
+  const fit = Math.min(1, consumption / allSpending);
+  const spending = wanted.map(one => one * fit);
+
+  return {
+    total,
+    jobs,
+    onBenefits,
+    noIncome: unemployed - onBenefits,
+    income,
+    payPart: fact('average_pay') / (labourIncome / working),
+    labourIncome,
+    taxOnPay,
+    spending,
+    mpc,
+    mpcOwners: effects.ofBand('mpc_by_band', 'd10'),
+    looks: whereTheyLook(jobs, ratio, effects),
+    gdp,
+    consumption,
+    investment,
+    state,
+    exports,
+    imports,
+    taxes,
+    sectors: sectorsOf(country, taxonomy, () =>
+      prepareSectors(taxonomy, jobs, maybe, {
+        consumption: consumption / gdp,
+        investment: investment / gdp,
+        state: state / gdp,
+        exports: exports / gdp,
+        kept: gdp / (gdp + Math.max(0, imports)),
+      }),
+    ),
+  };
+}
+
+/**
+ * For each group, where those of its people look who lost their job. Some take whatever kind of work there is, by its size, their own
+ * included. So in normal times as many move from one kind to another as the other way, which is what the studies see: nine of ten such
+ * moves cancel out. After a layoff a little fewer move up than down, and the rest of them stay with their own.
+ */
+function whereTheyLook(
+  jobs: readonly number[],
+  pay: readonly number[],
+  effects: Effects,
+): number[][] {
+  const elsewhere = effects.of('downgrade_share');
+  const upward = effects.of('upward_moves');
+  const all = jobs.reduce((sum, count) => sum + count, 0);
+  return jobs.map((_, g) => {
+    const row = jobs.map((count, h) =>
+      h === g || all <= 0 ? 0 : (elsewhere * count * (pay[h]! <= pay[g]! ? 1 : upward)) / all,
+    );
+    row[g] = 1 - row.reduce((a, b) => a + b, 0);
+    return row;
+  });
+}
+
+const sectorsBefore = new WeakMap<Country, WeakMap<Taxonomy, SectorStart>>();
+
+/** The businesses of a country don't depend on any effect, so all runs of the range share them. A run only reads them. */
+function sectorsOf(country: Country, taxonomy: Taxonomy, make: () => SectorStart): SectorStart {
+  const own = sectorsBefore.get(country) ?? new WeakMap<Taxonomy, SectorStart>();
+  sectorsBefore.set(country, own);
+  const sectors = own.get(taxonomy) ?? make();
+  own.set(taxonomy, sectors);
+  return sectors;
+}
+
+interface Demand {
+  readonly consumption: number;
+  readonly investment: number;
+  readonly state: number;
+  readonly exports: number;
+  /** Part of demand that is met at home. */
+  readonly kept: number;
+}
+
+function prepareSectors(
+  { sectors }: Taxonomy,
+  groupJobs: readonly number[],
+  maybe: (indicator: IndicatorId, ...category: string[]) => number | undefined,
+  demand: Demand,
+): SectorStart {
+  const count = sectors.length;
+  const ids = sectors.map(({ id }) => id);
+  const valueAdded = Float64Array.from(ids, id =>
+    Math.max(0, maybe('sector_value_added', id) ?? 0),
+  );
+  const all = valueAdded.reduce((a, b) => a + b, 0);
+  valueAdded.forEach((value, s) => (valueAdded[s] = all > 0 ? value / all : 1 / count));
+
+  // What each kind of business buys from each other, and how large its sales are.
+  const buys = ids.map(buyer =>
+    ids.map(seller => Math.max(0, maybe('sector_inputs', buyer, seller) ?? 0)),
+  );
+  const sales = buys.map((row, s) => {
+    const inputs = Math.min(
+      0.9,
+      row.reduce((a, b) => a + b, 0),
+    );
+    return valueAdded[s]! / (1 - inputs);
+  });
+
+  // Who buys: households, abroad, other businesses, and the rest is split between investment and the state.
+  const household = ids.map(id => Math.max(0, maybe('sector_household_share', id) ?? 0));
+  const abroad = ids.map(id => Math.max(0, maybe('sector_export_share', id) ?? 0));
+  const toBusiness = ids.map((_, seller) =>
+    ids.map((_, buyer) =>
+      sales[seller]! > 0 ? (buys[buyer]![seller]! * sales[buyer]!) / sales[seller]! : 0,
+    ),
+  );
+  const invests = demand.investment / (demand.investment + demand.state);
+  const direct = ids.map((_, s) => {
+    const business = toBusiness[s]!.reduce((a, b) => a + b, 0);
+    const sum = Math.max(1, household[s]! + abroad[s]! + business);
+    const rest = 1 - (household[s]! + abroad[s]! + business) / sum;
+    toBusiness[s]!.forEach((part, t) => (toBusiness[s]![t] = part / sum));
+    return { c: household[s]! / sum, x: abroad[s]! / sum, i: rest * invests };
+  });
+
+  const passOn = (first: readonly number[], part: number): Float64Array => {
+    let reaction = Float64Array.from(first);
+    for (let round = 0; round < 60; round++) {
+      reaction = Float64Array.from(first, (own, s) =>
+        toBusiness[s]!.reduce((sum, weight, t) => sum + weight * reaction[t]!, own),
+      );
+    }
+    // Scaled so that GDP moves by exactly the part of this demand that is met at home.
+    const found = reaction.reduce((sum, value, s) => sum + value * valueAdded[s]!, 0);
+    const wanted = part * demand.kept;
+    return reaction.map(value => (found > 0 ? (value * wanted) / found : wanted));
+  };
+
+  return {
+    count,
+    valueAdded,
+    jobs: jobsBySector(ids, groupJobs, maybe),
+    byConsumption: passOn(
+      direct.map(({ c }) => c),
+      demand.consumption,
+    ),
+    byInvestment: passOn(
+      direct.map(({ i }) => i),
+      demand.investment,
+    ),
+    byExports: passOn(
+      direct.map(({ x }) => x),
+      demand.exports,
+    ),
+  };
+}
+
+/** Fits the table of jobs to both the published sectors and the published groups by scaling rows and columns in turn. */
+function jobsBySector(
+  ids: readonly string[],
+  groupJobs: readonly number[],
+  maybe: (indicator: IndicatorId, ...category: string[]) => number | undefined,
+): Float64Array {
+  const working = groupJobs.reduce((a, b) => a + b, 0);
+  const wanted = ids.map(id => (maybe('employment_by_sector', id) ?? 0) * working);
+  const table = new Float64Array(ids.length * GROUPS);
+  ids.forEach((id, s) => {
+    const found = GROUP_IDS.map(group => maybe('group_by_sector', id, group));
+    // A survey has no record for a group it didn't find. Only a business it says nothing about gets the mix of the country.
+    const unknown = found.every(share => share === undefined);
+    found.forEach((share, g) => {
+      // A trace everywhere, so that each group finds a place even if the table leaves it out.
+      table[s * GROUPS + g] =
+        wanted[s]! * Math.max(unknown ? groupJobs[g]! / working : (share ?? 0), 1e-6);
+    });
+  });
+  for (let round = 0; round < 40; round++) {
+    for (let s = 0; s < ids.length; s++) {
+      const row = table.subarray(s * GROUPS, (s + 1) * GROUPS);
+      const sum = row.reduce((a, b) => a + b, 0);
+      row.forEach((value, g) => (row[g] = sum > 0 ? (value * wanted[s]!) / sum : 0));
+    }
+    for (let g = 0; g < GROUPS; g++) {
+      let sum = 0;
+      for (let s = 0; s < ids.length; s++) {
+        sum += table[s * GROUPS + g]!;
+      }
+      for (let s = 0; s < ids.length; s++) {
+        table[s * GROUPS + g] = sum > 0 ? (table[s * GROUPS + g]! * groupJobs[g]!) / sum : 0;
+      }
+    }
+  }
+  return table;
+}

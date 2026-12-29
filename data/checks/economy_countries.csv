@@ -1,0 +1,47 @@
+iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
+SGP,home_ownership_rate,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+SGP,home_ownership_rate,,second_source,singstat_ghs2025_hh,0.879,-3.62,differs_explained,job-shock-research-2,2026-12-29,"Same publisher, 2020 value (87.9%); the rise to 91.2% is reported as a change, not a difference"
+SGP,public_housing_share,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+SGP,public_housing_share,,second_source,hdb_keystats_2026,0.76,0.40,agrees,job-shock-research-2,2026-12-29,"Same publisher, FY2024 column of the same table (76.0%); not an independent source"
+SGP,foreign_worker_share,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+SGP,foreign_worker_share,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+SGP,foreign_work_permit_share,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+SGP,foreign_work_permit_share,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+SGP,severance_months_per_year,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+SGP,severance_months_per_year,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+SGP,severance_min_service_years,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+SGP,severance_min_service_years,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+SGP,jobless_support_months,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+SGP,jobless_support_months,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+SGP,jobless_support_cap_usd,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+SGP,jobless_support_cap_usd,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+SGP,jobless_support_income_cap_usd,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+SGP,jobless_support_income_cap_usd,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+SGP,pension_contribution_rate,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+SGP,pension_contribution_rate,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+SGP,fund_returns_share_revenue,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+SGP,fund_returns_share_revenue,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+GHA,home_ownership_rate,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+GHA,home_ownership_rate,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+GHA,rent_advance_months_max,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+GHA,rent_advance_months_max,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+GHA,pension_contribution_rate,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+GHA,pension_contribution_rate,,second_source,ssnit_omnibus,0.185,0.00,agrees,job-shock-research-2,2026-12-29,"SSNIT Omnibus p. 1: 18.5% in all, 13.5% to SSNIT and 5% to a second-tier scheme"
+GHA,pension_active_share,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+GHA,pension_active_share,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+GHA,goods_export_share,gold,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+GHA,goods_export_share,gold,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+GHA,goods_export_share,cocoa,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+GHA,goods_export_share,cocoa,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+GHA,goods_export_share,oil,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+GHA,goods_export_share,oil,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+GHA,artisanal_gold_share,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+GHA,artisanal_gold_share,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+GHA,artisanal_mining_labour_share,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+GHA,artisanal_mining_labour_share,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+GHA,cash_transfer_households,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+GHA,cash_transfer_households,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+GHA,private_credit_share_gdp,,source_reread,,,,agrees,job-shock-research-2,2026-12-29,"Read again from the publisher text by scripts/data/economy_countries.mjs, which fails if the sentence or table row is not there"
+GHA,private_credit_share_gdp,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,No second publisher found or opened for this number
+SGP,workforce,,second_source,mom_labour_force_summary,4092100,16.29,differs_open,job-shock-research-2,2026-12-29,"MOM: resident labour force mid-2025 2,456,400 plus foreign workforce Dec 2025 1,635,700 (with 316,900 domestic workers). Ours (ILO modelled) is 3,518,830. Without domestic workers MOM gives 3,775,200, 7% more. Not explained yet"
+GHA,mortgage_debt,,range,bog_ar_2025,0.0746,,differs_open,job-shock-research-2,2026-12-29,"Ours is 3.6% of GDP, filled from other countries. All bank credit to the private sector is 7.5% of GDP (Bank of Ghana 2025, p. 17), so home loans would be almost half of it. Probably far too high; no published figure for home loans was found"

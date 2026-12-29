@@ -1,0 +1,536 @@
+# Job Shock: design
+
+Values live in `src/design/tokens.css` (and `tokens.ts` for canvas). The figure is drawn by `src/design/figure.ts`. World, Country, Shape, Watch and the sheet were drawn in a study at 1440 x 900 and 1920 x 1080, Watch also at 1280 x 800 and in motion at top speed. What was not tried yet is listed at the end.
+
+## The idea
+
+Job Shock is picture statistics that move. In the 1920s Otto Neurath and Gerd Arntz explained the economy to people who never studied it, with rows of small figures in which each one stood for a counted number of people. We take that grammar and let the figures walk.
+
+- **One figure is a number of people.** Never decoration. If a figure is on the screen, it is counted.
+- **Colour says where someone came from. Place says where they are now.** An office clerk who finds work in a shop stays blue among the pink ones, for life.
+- **Leaving leaves a gap.** The empty seat stays visible as a pale ghost. The loss is what you see first.
+- **People above, money below.** People live on the light ground, money on the dark band under them. Both share one time.
+- **Plates are where people stand, ground is what they cross.** Nothing else gets a box.
+
+One light theme. It is used by day, at a desk or on a screen in a meeting room. There is no dark mode.
+
+## Colour
+
+| Token | Use |
+| --- | --- |
+| `--ground` | Page and the way between places |
+| `--plate`, `--plate-near` | Places where people stand. `near` is for the two places with a finer unit |
+| `--land` | The country on the stage |
+| `--deep`, `--deep-raised`, `--deep-line` | The sea on the world map, the money band, the band with the dials |
+| `--ink`, `--ink-soft`, `--on-deep`, `--on-deep-soft` | Text. All at least 5 : 1 |
+| `--sun` | The main button, the playhead, the line "with the shock", the chosen country. Always with ink on it. Beside that only coins, sales, lit windows and the new jobs in the curve editor are yellow |
+| `--lost`, `--created` | Curve editor: ink goes down, yellow goes up |
+| `--group-*` | The 8 groups. Only on figures, never on text, lines or areas |
+| `--mark-sober` | Marks for crime and early deaths |
+| `--map-1` to `--map-5`, `--map-none` | World map, low to high, and no data, which also gets a thin outline in `--map-1` |
+
+The 8 group colours stay apart in every pairing, also with red-green colour blindness (worst pair 8.7, needed 8. Normal sight 16.4, needed 15), and reach 3 : 1 on a plate. On the ground four of them don't, so figures only stand on plates and wear a white outline while they walk. Colour is never alone: each group has its own row, name and silhouette. Managers are a very dark brown on purpose, darker than a chart colour should be: eight colours stay apart only if lightness helps. Blue-yellow blindness is served less well (5.7), there row and silhouette do the work.
+
+There is no red for bad and no green for good. Direction is said in words: "10.4% lower".
+
+## Type
+
+Jost, one variable family, self-hosted (SIL Open Font License).
+
+| Size / line | Use |
+| --- | --- |
+| 64 / 64, 600 | Country name on its own screen |
+| 40 / 48, 600 | The date on the stage, the headline on the world map, the main number in the sheet |
+| 28 / 36, 600 | Title of a screen |
+| 20 / 28, 600 | Value of a chart, title in the sheet |
+| 16 / 24 | Text, buttons, group names (600) |
+| 14 / 20 | Labels, axes, notes. Nothing is smaller |
+
+Weight 420 for text, 600 for what matters. Negative tracking only from 28 up (-0.01 to -0.03 em). Numbers that change or stand in columns use `tabular-nums`. Sentence case everywhere. No small caps, no label above a heading.
+
+## Space
+
+One rhythm of 8: 8, 16, 24, 32, 48, 64. The half step of 4 only joins two things that are one, such as a value and its (i).
+
+- Page margin 24. Gap between columns 24. Gap between plates 16, between rows of people 8.
+- Padding in a plate: 16 at the sides, 8 above and below. Rows of people 8 all round. In the sheet 24.
+- Text to the text it belongs to: 0. Between paragraphs: 8. Above a heading: 24, below it: 8.
+- Corners 4. Round only for buttons, switches and the knob of a slider. The one shadow belongs to things that float: sheet, tooltip, menu.
+
+## Screens
+
+The top bar is the same everywhere, 56 high, without a line below: name, country (a button that opens the search), switch *Shape | Watch* once a country is chosen, then *Tables* and *How it works* on the right.
+
+On the pages beside the app (Questions, Tables, How it works, Sources) a pill with an arrow follows the name: "Back to Germany", or "Back to the map" for someone who came from outside. It leads to the exact place, a run with its curves and at its month. On a phone it says "Back".
+
+### World
+The map fills the window, sea `--deep`, countries in five steps of one colour. Each step holds a fifth of the countries, so the legend names every edge ("0.1%", "3", "4.5", "6", "8.9", "39%") and says "Each colour is a fifth of all countries." Bottom left: the headline "What happens when the jobs disappear?", one sentence, the search, and "Or take the whole world at once". Text block 380 wide, and the map moves right so that South America stays clear. Bottom right: the legend, whose title is a menu for the chosen fact. If a country on the map has no number, a sixth small box follows: "No data". Hover: the country turns yellow, a small label gives name, people and the chosen fact. Arrow keys move to the neighbour in that direction, Enter opens it.
+
+Choosing zooms into the country in 700 ms. The other countries fade into the sea, then the right half slides in. Going back is the same way in reverse.
+
+### Country
+Left half: sea, the name at 64, the country alone in yellow. The top bar leaves the name out here. Right half: `--plate`, a title and four tabs that ask four questions of 100 figures: *What they do, What they earn, Who pays the tax, Who owns the wealth*.
+
+- **What they do:** "If its working people were 100". One row per group: name 184, figures 34 high, count on the right. **The figures are as high as the room allows,** from 34 to 56 in steps of 2, the same in all rows, so that the rows fill the space down to the line above the four facts. Countries with 85 farmers in 100 need five lines there and get small figures, others get tall ones.
+- **Beside the people, what they make and what they spend.** The user asked for it by name. Right of the figures in *What they do* three right-aligned columns of 64 (56 below 1360), with heads at 14 on two lines: "of 100 / people", "of $100 / of GDP", "of $100 / spent". People at 600, the other two at 400. Over the last two heads one shared heading, 12, soft: "≈ Our estimate", with one (i) and a line as wide as the two columns, so nobody asks what it belongs to. It also explains the ≈ before the people. Now it can be read across: in the United States 27 professionals make $40 and spend $28.
+  - The caption names the group with the largest gap between people and GDP: "Professionals are 27 of 100 workers and make about $40 of every $100 of GDP." Taken from the data, never typed in.
+  - Less than half a dollar reads "under $1", never "$0". The column must still add up to about 100, so nothing else is rounded away.
+  - **No column that contradicts its neighbour.** If a group spends more than twice what it makes and the gap is over $10, one of our two estimates is wrong for this country. Then the column "spent" stays away and the caption says: "How much each kind of work spends can't be estimated here yet." In Zambia farmers would else make $2 and spend $53.
+  - Rows are as high as their lines need, not all the same. The figures keep one size in all rows, at least 16 high: 85 farmers in 100 take five lines, a row with one person takes one. Names are 160 wide below 1360.
+  - Fewer than half a person reads "under 1", never "0", because the group exists.
+  - The figures give up the width: they take one line more before they get smaller, the names stay. Below 640 only people and GDP stay.
+  - Investment has no column. Nobody has measured it by kind of work, our share only repeats the one for GDP, and a column would show our own assumption as a result. It stays in *Tables* with that sentence.
+- **The three about money:** "If its adults were 100" (or households, whatever the data counts). Five rows of 20: *Lowest 20, Next 20, Middle 20, Next 20, Highest 20*, in order of what the tab asks, so the lowest by wealth aren't the lowest by pay. The caption says so. Name 112, figures 24 high in 2 x 10, then **100 coins shared out over the rows** (12 wide, yellow with a rim of `--created-line`, 17 in a line, room for 6 lines in every row so that nothing shifts), the amount on the right: "$52". The caption: "Each coin is $1 of every $100 earned".
+- These figures are plain and slate, unless we have data on who works in what in each fifth.
+- **From tab to tab the figures walk to their new rows once, and between the money tabs only the coins move** (500 ms, spread over 300 ms). The highest 1 in 100 is named in a line under the rows when the data has it.
+- Without data a tab stays, with the sentence from *States*.
+
+At the bottom, below a line: four facts in four equal columns, each with its (i). The fourth is inequality in words: "Highest 20 to lowest 20", "8 times the pay". Then the yellow button "Shape a job shock".
+
+The right part of the top bar is ink on the plate.
+
+### Shape
+From the top: title and one sentence (72), presets for all groups (40), eight graphs in 4 x 2, and the deep band (104) with three sliders and the yellow button "Watch what happens". No number fields anywhere. A ready scenario is always loaded, so the button always works.
+
+**Stories to start from.** The title of Shape is the name of the story, a button with a small arrow: "Software takes the desk work". One line of instruction stays below it. It opens a panel 1040 wide with 2 rows of 3: name at 20, two lines of text, one curve of the whole country (lost below, new above), and the two groups hit hardest, "38 of 100". Choosing one bends all eight graphs over in 400 ms and closes the panel. Undo brings the old curves back. After the first pull the title reads "Your own" and the panel offers "Back to: ...".
+
+| Story | What is drawn |
+| --- | --- |
+| **Software takes the desk work** (the default) | Office 38 and professionals 24 of 100 by 2040 as an S-curve, others 4 to 12. New jobs 3 years later, 40 for every 100 lost, at 60 to 72% of the pay |
+| **New jobs come in time** | The same losses, as many new jobs, at the same pay |
+| **Robots in the factories** | Factory 40, building and transport 32 of 100 from 2030, slow start |
+| **One bad year** | 5 of 100 in 2027 in every group, most back by 2031 |
+| **The slow drain** | 1 of 100 every year in every group, few new jobs |
+| **Two hard years** | 2 of 100 in 2027 and 5 in 2028. New: 1 in 2030 at half the pay, 3 in 2031 at 60%. This is the example from the request |
+
+These are examples we made up, not forecasts, and the panel says so in its last line.
+
+### Watch
+| At 1440 x 900 | |
+| --- | --- |
+| Top bar | 56 |
+| Stage | 608 high, 8 of air above and below |
+| Money band | 236, or 264 from a window height of 1000 |
+| Columns of the stage | margin 24, names 184, gap 8, people 428, gap 24, country 340, gap 24, places 384, margin 24 |
+
+**Big screens show the same layout, larger.** In a classroom 14 can't be read from the back row. So the whole page is scaled, never single parts: factor = the smaller of width / 1440 and height / 810. Under 1.1 it stays 1, so that laptops keep crisp lines. 1920 x 1080 shows the layout of 1440 x 810 at 1.33 (14 becomes 19), 2560 x 1440 at 1.78 (14 becomes 25).
+- It holds on every screen and for everything on it: sheets, menus, tooltips, the canvas (drawn at the real pixel density, so figures stay sharp) and the hand that pulls a curve.
+- Fewer figures stand there than a wider layout could hold. That is the price, and larger ones are what the back row sees.
+- The zoom of the browser must still enlarge. It makes the window smaller in CSS pixels, and the factor would take back what the visitor asked for. One step of zoom must show larger words.
+- The saved picture keeps its own size. Layouts of their own from 1700 wide are only left for windows that are wide and low.
+
+**Rows of people.** One plate per group. Its height follows the size of the group (at least 40), and all rows start equally wide, so width reads as "share still working". People fill column by column from the left and leave from the right edge. New people join at the edge and may pass the old line. **No figure ever stands outside its plate:** the seat is as wide as the fullest row in the fullest month of the run allows, plus 4%. Under the name, 14: people working and pay, "33.3 m, pay 7% lower". The part about pay is ink and 600 from a change of 1%, else soft: "same pay". No percent of jobs: the width says it, the tooltip has it.
+
+**Places.** Two columns, three rows (40, 31 and 29% of the height): out of work with benefits | out of work, no income. Stopped looking or retired early | too ill to work. Living from crime | died early. Header: name, then count and a word of explanation, 56 high. Crime and died early have a third line with the unit, 80 high. Figures start below it. The header lies above the walkers in the ground of its plate, so nobody ever walks over text.
+
+**Open a group.** A click on a group's name (it has a small arrow after it, Enter works too) shows which occupations are in it, in the same place, while the run goes on. Not drawn yet, to be judged from a video.
+- **On a phone** a touch on a row opens a sheet from below, as "What could be done?" does, at most 62% high, while the run goes on above it. Head: the group's figure and name at 20, its number and change, the (i) of the row, ×. Then the same rows of at least 44: left the name, below it in soft ink people and pay, right "**12% fewer**" at 600. No bars, no figures. A touch on another row exchanges the content without closing the sheet, and that row has the ink outline. Only one sheet is open at a time.
+- The opened plate has up to six rows: its five largest occupations by people at the start, then "Everyone else". The order stays for the whole run. Name in up to two lines of 14, never cut off, below it "3.1m, 12% fewer", and the pay where the row is 64 high or more.
+- **One figure stays as many people as before, and everybody stays a person.** The seven other groups make room: each becomes one line of 28 with its name and its figures at half the size, ghosts included, gaps of 8. The opened group keeps its size, because the places at the right have the same, and a figure mustn't change on its way there. Whoever walks to a small row shrinks on the way.
+- The figures of the opened group are shared out by largest remainder, so that their number stays the same. They walk the straight way to their new seats in 500 ms, spread over 200, while the plates change their height in 400. The same person stays the same person. Closing is the same in reverse. Nobody else on the stage stops or jumps.
+- Under the group's name: "Change its curve". In the last row, 14 and soft, the rule for the losses with its (i): "Lost jobs shared by what AI can do of the work" or "Lost jobs shared evenly". The first one only in stories about software. Not in the first visit.
+- One group at a time. A second click, Escape or another group's name closes it. A caption about another group closes nothing, it outlines that group's line. With reduced motion the change is a fade of 200 ms.
+
+**Living from crime can fall while more people are out of work.** The model counts only people without an income in the first year after a layoff. In a comparison that looks like a mistake, so the (i) opens with: "Counted in the first year after a layoff, when studies find more people charged with a crime. So it falls again once the layoffs stop." Then: "A study of Norway finds that the rise fades after the first year. Leaving it out entirely after a year is our simplification, so the later numbers may be too low." Died early is added up over all years and never falls; its (i) says so.
+
+**Middle.** The date at 40 on top, under it the caption. The country. Three lines below: working people, resentment, unrest within a year.
+
+**Money band.** Play (40, round, yellow), speed (*Slow, Normal, Fast* = 1, 3 and 12 months a second), the timeline with a year under each January (every second one below 40 px a year), and at the end "Look closer" (40 high, outlined, filled while open). Below it six charts: GDP, household spending, tax income, welfare costs, average pay, and "Highest 20 to lowest 20: 17 times".
+
+The whole run is known before it starts. So **seat sizes, axes and plate sizes are set from its highest values and never change while it plays**.
+
+**Quiet months pass quickly.** Many curves begin with years in which almost nothing happens, and a newcomer sees 13 seconds of standing people. So until 0.2% of all jobs are gone (or with a comparison, until that holds for one of the two) the clock runs at 24 months a second, whatever speed is chosen, and comes down to that speed within 600 ms. The date and the timeline run visibly along. It happens only when a run starts by itself or with Play from its beginning, never after a pull of the timeline. With reduced motion it starts at that month. The first jobs are to go within 3 seconds.
+
+**The caption: where to look now.** One or two lines of 16 / 24 under the date, 340 wide, centred: "Office workers start taking shop jobs. Pay there slips." The row, place or chart it speaks of gets an outline of 2 px in ink (`--on-deep` on the band). Nothing else on the stage ever gets one.
+- **Two captions explain what people will otherwise take for a mistake:**
+  - *Why so many stay without work.* The model brings jobs back only if someone draws them, or if customers return. When the drawn losses are over and at least half of the largest number of people out of work are still without: "No more jobs disappear, but few new ones appear. So 17 million stay without work." At the end of the run it stays, with the text button "Draw new jobs", which leads to Shape with *New jobs* chosen. Watched again, both futures stand side by side.
+  - *Why so few are without work where most work is informal.* There people without income take informal work, stay in their row and earn less. Once `Run.informal` passes half a percent of the workforce: "Few people here can live without work. They take informal work, for less pay." How many do is our own guess, and the (i) says so.
+- One caption at a time. It stays at least 4 seconds and at most 8, counted in months at the chosen speed, then the space is empty until the next one: "The first jobs disappear" would be wrong three years later. The last one of a run stays. A paused stage keeps the caption of its month. A run at Fast shows few. It changes with a fade of 240 ms, its space is always kept.
+- The moments are found when the run is computed: at most ten, the biggest change first, at least 4 seconds apart at the chosen speed. While paused or scrubbing it is the last moment before that month.
+- Moments: the first losses, the first group below 90, 75 and 50% of its jobs, people of one group entering another in numbers, pay in a group falling by 3 and 10%, benefits running out (more without income than with), knock-on losses passing the drawn ones, the most people out of work, new jobs outnumbering losses, the state borrowing twice as much, 1 in 5 offices empty, unrest begins and ends.
+- First what happens, then what follows from it, in at most 16 words. No advice, no judgement. A click opens "Why it moved".
+
+**Unrest on the map.** The periods come from the run and are one example of what may happen, which the (i) says. While it lasts the country gets an outline of 2 px in ink, and the third line reads "Unrest, since March 2033". Resentment deepens the land in one hue. Nothing moves.
+
+### Look closer
+One click, and the money rises: the deep band grows up over the country and the places, from 16 right of the rows of people to the window's edge (780 x 608 at 1440). The rows stay and keep playing. **People left, money right.** Nothing on the stage is laid out again. It slides up in 240 ms. Escape, × or "Look closer" closes it, and the last view is remembered.
+
+Four tabs, 56 high, with the date at 20 and × at their right. Then **one sentence at 20 / 28 that says why**, at most two lines, renewed when its main cause changes but not more often than every 4 seconds. Then the picture. Padding 24, two columns with 32 between them. Small charts as in the band, four in a row. Every title, chart and coin row has its (i).
+
+- **Business.** All 28 kinds in two columns of 14 rows of 28 (36 from 1700 wide). Name, two thin bars from one zero line, sales (8, yellow) over jobs (4, `--on-deep-soft`), and the change in jobs as a number. Sorted by jobs lost, hardest hit first, because sales fall by almost the same in every kind of business. While sales differ by less than 1 point over all 28, their bars are left out, and one line says: "Sales fall about equally everywhere, by 0.4% to 0.5%." The headline follows GDP and its largest cause, so that it never disagrees with the (i): "Business shrinks, mostly because companies invest less." It names a kind of business only if it is at least a tenth worse off than the next group of five. Down the left column and then the right. The scale is fixed for the run. The order is renewed each January and the rows glide to their places in 500 ms. At Fast and while scrubbing it waits until you pause. Theft is one line below, for all companies together: the model has no number per kind of business.
+- **The state.** Two sides of coins, "Comes in" and "Goes out", always the same number. One coin is 1, 2 or 5 x 10^n dollars so that a side has 60 to 140. In: tax on pay, tax on spending, tax on companies, other income, borrowed. Out: benefits, health, police and prisons, interest, everything else. In a month with more income than spending the last row on the right is "Left over", in full coins, and "Borrowed" stays empty. **A borrowed coin is a ring. Tax that no longer comes in leaves a dark coin.** Below: state debt and borrowing as charts.
+- **Homes and banks.** 100 small houses, of which those whose loan isn't paid lose their light and keep an outline, and an office tower with 100 windows, of which the empty ones go dark. Which window goes dark is fixed by a shuffled order, so none flickers. Baseline included, the title counts them: "Of 100 offices, 27 stand empty". Below: house prices, bad loans, bank losses, insurers' losses to theft.
+- **Society.** Left the pay of each group: name, bar, pay and change on one line, rows of 40. The bars stand on a strip of `--plate`, because the dark group colours disappear on the deep ground. Right 100 coins over five fifths, "Of every $100 earned", and the sentence on inequality. Under it, in the same right column: resentment, chance of unrest, crime, too ill to work. Family and social ties get one line if research supports it, else the line says that the evidence is too thin.
+
+**Inequality in words, everywhere:** "The highest 20 earn 18 times as much as the lowest 20." The Gini stands behind it in soft ink, "(Gini 43.9)", and never alone. Its (i) explains it in two sentences.
+
+### The whole world, month by month
+Shape is the same. In Watch the world opens on the **map**: the whole stage turns into sea and joins the band, the map right, at 1440 from x = 320. Left at 24, 272 wide: the date (32 / 40, so that "September 2027" fits), the caption, and the five countries with most of the chosen fact, renewed monthly while paused or at Slow, else each January. Bottom left the switch *Map | People*, which leads to the rows and places as in a country, with the world map in the middle. Bottom right the legend, whose title is the menu for the fact.
+- The map opens on "Jobs lost since the start", and the list is called "Most jobs lost". Not on the unemployment rate: it falls when people give up looking, and the worst countries would look better.
+- Colours change once a month with a fade of 200 ms. The five steps are fixed for the run.
+- **Share of jobs lost: equal, round steps from zero.** The step is the largest of 1, 2, 3, 4, 5 (or a tenth, or ten times that) of which four are still less than the highest value of any country with a million workers or more. So the darkest colour is always used, "4, 8, 12, 16%" in one story and "3, 6, 9, 12%" in another. The legend: the four edges, "0" and the highest value, below it "Equal steps." Countries that lose 12.5 and 14.3% may share a colour, because they are alike. Tried on all six stories.
+- **Jobs lost since the start** is a count, so each colour holds a fifth of the countries, as on the first map. Two edges never show the same number, the last one names its unit.
+- Below the legend of the share one line, because poorer countries look spared: "In poorer countries many turn to informal work, which pays less. They don't count as jobs lost."
+- A country with unrest gets a white outline of 2.5 px, explained in the legend.
+- A click on a country pauses and opens its card: the fact, three lines, "Watch this country", which goes to its own run at the same month.
+- **The wait of a few seconds.** The map stands there at once in one quiet tone, with the date and the line "Working out 180 countries, month by month". When the run is ready, the colours fade in over 400 ms and it plays. After a pull in Shape with the world chosen, the run is calculated in the background, so that most people never see the wait. Under the line a bar 240 wide and 2 high fills with `--sun`, from `onProgress`. It appears only after 400 ms, so that a short wait shows nothing. No spinner.
+
+**What it does to other countries.** A shock in one country reaches the others, because it buys less from them (`Simulator.world()` with one country in `where`). In Watch of a country a text button stands under its map: "What it does to other countries". It leads to the world map at the same month:
+- The country itself is yellow, as when it is chosen on the world map. It isn't part of the colour scale, or all others would look the same.
+- The map opens on "Economy (GDP), lower than without the shock". The list at the left is called "Hit most elsewhere", five countries, each with its number: "Mexico, 4.4% lower". Then one sentence: "The jobs disappear only in the United States. It buys less from the others, so they sell less."
+- A click on a country opens its card with "Watch this country": its own run inside this world, with its people and places. The chip in the top bar says "Shock in the **United States**", and a click on it leads back.
+- **Inside this world the way leads back.** In a country opened from this map the button under its map reads "Back to the world map" and returns to the country with the shock, at the same month. "What it does to other countries" there would start another shock, one that nobody drew.
+- **A small effect looks small.** The colour scale never ends below 1% lower. If no country falls by 0.1% or more in this month, there is no list, all have the lowest colour and the sentence reads: "Nigeria buys too little from the others for them to feel it." In years before anything happens: "Nothing has reached the others yet."
+- The charts below show the whole world, so they have no range and no "less sure", and the same holds for a country watched inside this world. A range belongs only to a country's own run.
+- The (i) says what is assumed: about half of the trade is known partner by partner, the rest is spread by our own rule, and prices, exchange rates and companies that move are left out.
+- Not drawn on its own: it is the world run with a different start.
+
+**Two futures.** Two curves of one's own need names that tell them apart: "Compared with **your curves from before**", and in the menu country, date and small curve. Nobody has to set up a comparison: whoever watches, changes the curves and watches again sees the run before beside the new one. A chip in the top bar after the switch says so: "Compared with **New jobs come in time** ×". A click on it offers the stories, the runs of this visit and, behind a hairline and only while comparing, "Stop comparing". Both futures have the same country, years and seed.
+- **Every chart** gets a white line of 2, over the whole time. **Every money tile** gets the other future's number as one more line of 18, and the chart is 18 lower: a yellow stroke of 12 x 2 and "4.8% lower", below it a white one and "1.1% higher in the other". The strokes are the lines of the chart, so no other legend is needed. The Gini stands only in the sheet then.
+- **Household spending within 1% of the start reads "about as before",** in the tile, *Look closer*, the saved picture and the questions, also for the other run. Whether it ends a little higher or lower hangs on our own rule of how much profit reaches owners. The curve stays, and the (i) keeps the number with its range. No other number has this limit.
+- **Every row** gets an ink mark of 2.5 where the edge of the other future stands, with 1.5 of plate colour on both sides so that it is seen between figures. It moves with the months.
+- **Every place** gets one more line: the ink stroke of the chip and "851,000 in the other". Never "there": a newcomer took a while to see what it meant. Screen readers hear the name of the other future.
+- **Look closer** gets a fifth tab, *Two futures*. First the sentence: "If new jobs come in time, 9 million more people have work." Then ten rows of 40: name, a line from "as without the shock" to "further away" with a yellow dot and a white ring, and both numbers. Every row has its own scale, from no change to the worse of the two.
+- At the end of a run with a comparison this tab opens by itself.
+- No second stage. Two half stages would show both badly.
+
+**Two countries.** The same pattern with another country instead of other curves. The curves are shares of each kind of work, so they fit every country. Drawn into the running app for the United States and Germany (task 313).
+- **The way in** is the same menu. Below the stories, behind a hairline: "Another country, same curves", the search field, and under it three names: the country visited last, then Germany, the United States, India, without the own one. Month, pause and speed stay. One comparison at a time: a country takes an answer back, and the other way round. Not in a world run. The chip reads "Compared with **Germany** ×".
+- **Only shares are compared, never amounts.** The other run is scaled to this country: money times own start / other start, people times own workers / other workers at the start. So lines, ink marks and percentages work as they are. The first line of a money tile stays this country's amount.
+- **The name stands instead of "in the other":** "1.0% lower in Germany". Only if it doesn't fit, "in the other".
+- **Places count of 100 workers,** those who had work before the shock: "**8.1** of 100 workers", below it the ink stroke and "3.2 in Germany". Too ill, crime and died early count of 100,000. A place never changes its unit during a run and never loses it: "likely fewer" stands on a line of its own below the number. The amount stays in the (i). *Working people* does the same: "87 of 100, 88 in Germany".
+- **The middle belongs to the two.** In place of the caption and the one map: a heading of two lines at 16 in ink, "The economy in **October 2041**, / when the United States is lowest", because the large date above shows another month (a click on the month goes there and pauses), two outlines side by side, each as large as its half allows, below each the name at 16, "**7.4% smaller**" at 24 so that it stays on one line (20 below 860 high) for the economy, and "13 of 100 jobs gone" at 14. Below 800 high the outlines go, never the words. Text lies above the walking figures. "What could be done?" stays, "What it does to other countries" gives up its place.
+- **One sentence says why,** at 16, with an (i): "The same curves hit the United States harder. The largest reason: **it trades less with other countries, so more of the loss stays at home**." At 14 below 1360. Never "mainly because": the largest of three reasons can be a fifth of the difference. The reason comes from the model (`contrast`): the country runs again with one thing borrowed from the other. Nobody writes it by hand.
+- **"Harder" means the economy, and the jobs may say the opposite.** In India far fewer people are without work than in Germany, but the economy shrinks more. If the two disagree, a second sentence says so and names the country: "But more people keep working in India."
+- **It speaks of one month, and says which:** the one in which the economy of the country that is hit harder is lowest. It stays while the run plays, else sentence and numbers would flicker, or speak of different months.
+- Without a clear difference: "The same curves hit both about alike." Only if the jobs are alike too. If the jobs gone differ by 3 of 100 or more: "The economy shrinks about alike in both. But more people keep working in the Democratic Republic of the Congo." Without a clear reason: "The two countries differ in many ways at once. No single one explains it." Never a reason that the model doesn't give.
+- **The (i)** shows up to three reasons as rows: what differs, the fact in both countries with its source and ≈ for an estimate, and what it changes: "With Germany's trade, the economy of the United States would be 4.7% smaller, not 7.4%." Above it: "We ran the United States again and changed one thing at a time. The parts don't add up exactly, because they act on each other."
+- *Look closer* calls the tab *Two countries*, its rows in the same shares. The link carries the second country ("with=DEU"), and the saved picture names both.
+- On a phone: chip and tiles as with two futures, the middle as a block above the places.
+
+**What could be done?** After a run every class asks it. Up to six answers, one click each, on the same stage, with the same job losses. No new input fields, no winner. How many there are is decided by the evidence (task 229), so no text counts them.
+- **The way in** is an outlined pill of 40 in the middle column, always at the same place, above "What it does to other countries". The map gives up 48 for it. Only for one country, not for the world and not on the map of other countries. It is there from the first month in which jobs are lost, and never for a run without job losses. A run "Too extreme for this model" keeps it, and that notice stays in sight.
+- **A click puts the list where the map was,** 28 below the date. Rows, places and charts stay in sight, because there the answer shows. Title at 20 with ×, then the choices in the order of `POLICIES`: *Longer, higher benefits, Help into other work, Share the work, The state hires people, Tax profits, pay everyone, Cheaper hiring*. Each is 36 high, in windows below 880 only 32, or six don't fit. Each has an (i), see "The bill" below. The chosen one is an ink pill, like *Watch* in the top bar.
+- **One click runs it.** The month stays, the figures walk to their new places in 500 ms, and everything of *Two futures* appears: white line, ink marks, "in the other". The chip reads "Compared with **the same without it**". Never "doing nothing": benefits and basic income support are paid in both runs. Yellow is the run with the answer. The answer begins in the first month of the job losses, not in the month on the screen.
+- **Four sentences below, 14 / 20, over the whole width.** Labels beside them cost a third of the width, and with six answers the text was cut off. The first and the last in soft ink, the bill between them in ink with its amounts at 600. Before a choice stands: "The same job losses, and one thing done about them."
+  1. What it is, at most 45 characters, without the limit of 1% of GDP, which is the same for all and stands in the (i).
+  2. "**$437bn** paid by 2045, **$176bn** comes back." All amounts in this section are examples from the model of 2026-12-29.
+  3. "**$281bn more debt** in the end." If interest is over a tenth of it: "**$653bn more debt** in the end, $223bn of it interest."
+  4. "Disputed: …", at most 60 characters, one point. Both sides stand in the (i).
+
+| Answer | What it is | Disputed |
+| --- | --- | --- |
+| Longer, higher benefits | 60% of former pay for as long as people look. | how much longer people then look for work. |
+| Help into other work | Training, and help with the search. | how many take a job others would have got. |
+| Share the work | Fewer hours, part of the pay from the state. | if the work never returns, it only delays the move. |
+| The state hires people | Care or school work at half of average pay. | how many jobs companies then drop. Here 5.7m are hired, and 3.7m more people work. |
+| Tax profits, pay everyone | Half of the rise in profits, for everyone. | how much less companies invest. |
+| Cheaper hiring | New hires at lower pay cost companies less. | how many would have been hired anyway. |
+
+- **The bill is one sum over the whole run, never an amount of one month.** Only over the whole run do the parts add up: paid, minus what comes back (more tax, less for welfare, health and police), plus interest, is the debt that is added in the end. India shows why: benefits cost $464bn there, but add $653bn of debt. "A year" stands nowhere on the screen. So an answer that has ended needs no words of its own: the sum says what it cost.
+  - **If the range of the debt goes from less to more, no best guess is written as a result.** Then: "**$121bn** paid by 2045. What comes back is open." and "Debt then: **$205bn less to $103bn more**." In Germany and the United States that holds for *Share the work*, *The state hires people* and *Tax profits*. Never "pays for itself".
+  - **If the whole range says less debt, it is open too.** It happened with *Cheaper hiring* before the model was corrected, and it can happen again with any country or curve. The range only holds what the studies leave open, not that our model lets state spending do too much (MODEL.md). So: "What comes back is open." and "Debt then: **open**. Our model says less, but it is too hopeful here." In the table "open", thin, with its bar. In the (i) the range, then that reason. So a debt is only ever written as a number when the whole range says more.
+  - Until the ranges are there, the third sentence reads "Working out the debt". An amount that is taken back after ten seconds is worse than a short wait.
+  - *Tax profits*: "**$698bn** paid by 2045, by companies.", always, also when the debt is open. The tax itself never counts as coming back.
+  - If nothing comes back: "**$19bn** paid by 2045, nothing comes back."
+- **In a sheet from below (phone, tablet, low window) the four sentences always stand,** also while the run plays: the sheet covers the pause button, so nobody could ever read them.
+- **The caption moves below the list while it is open.** While the run plays, it stands where the four sentences are. Paused, the sentences stand there. So there is never both, and at 1280 x 800 everything fits.
+- "Change its curve", *Look closer* and the map of other countries close the list and keep the choice.
+- **Closed with a choice** the pill reads "With **Share the work** ×". A click on the name opens the list again, × takes the answer back. A comparison chosen before returns then.
+- **"All side by side"** opens the panel of *Look closer* with one table. First row: "Without any of them", in plain numbers. Then the answers: name at 600, below it at 14 "$437bn paid, $176bn back", "$121bn paid, back: open", "$698bn, companies pay". Four columns show one moment: *Out of work, No income, Highest 20 to lowest 20, Economy*. In each cell the difference to the first row at 16 / 600, below it a line of 12: a white mark for "no difference", the range of 9 of 10 runs as a bar of 10 (`#7fb0b5`, at least 3 wide), and our best guess as a yellow stroke of 3 x 14 on it. A dot would hide the narrow ranges. One scale per column. A click on a row chooses it, and the figures on the left move.
+  - **The moment is chosen in the title row,** where the date stood: "Most out of work, **January 2041**" and "At the end, **December 2045**". The same moment for every row. It opens on the first. The title is "All side by side", because "What could be done?" breaks into two lines beside them at 1280.
+  - **The debt has its own column at the right, behind a hairline: "Debt, end of 2045", in dollars, whatever moment is chosen.** This is the one exception to one moment for every column. The bill comes later than the help, and a view that hides it behind a switch would be a lie. Dollars, because the row's name has dollars. The share of GDP stands in the tooltip. If the range goes from less to more, both ends stand there in two thin lines of 14 / 18 ("−$836bn to +$8.32tn") and without a bar, which would say the same. If all of it says less: "open" above its bar. Until the ranges are there it says "…".
+  - The range is that of the difference: both runs with the same strong and weak effects. Two separate ranges would hide nearly every difference. It comes from `rangeOfDifference`, never from subtracting two ranges. The numbers stand there at once, the ranges follow when they are ready.
+  - **A number is strong (600) only when its whole range lies on one side of the white mark.** Until the range is there and whenever it crosses, the number is thin (420), so none is ever taken back. Screen readers hear "could also go the other way" after a thin number.
+  - **Early deaths are not a column.** In the model they follow from being laid off, because that is what the studies measured. So most answers can't move them, and "the same" would read as "saves nobody". The place on the stage stays. While an answer is on, its (i) says the same as the line under the table.
+  - **"The same" only if there is no difference.** One that rounds to nothing is "hardly any", on one line. In narrow columns "6.13m", "−2.6%", "−0.1".
+  - **The line under the table,** in full, two lines at 1280: "Bars: 9 of 10 runs. Thin numbers could also go the other way. The order says nothing. Some answers help early, others late. Early deaths are left out: the studies only cover people who were laid off." The head of the first column reads "Same job losses, against the first row". An answer without a rule in the engine is not in the list.
+  - **An answer that does nothing here** says "the same" in its cells, and the reason takes the place of *Disputed*: "Changes nothing here: profits don't rise in this run."
+- **Nothing here judges.** The order never changes. No column is called better, no colour, no sum of points, no sentence that names a best one.
+- **Room in low windows (below 880):** while the list is open, *Working people, Resentment* and *Unrest* make way for it. They stay from 880 high, whatever the width. "All side by side" stays at the lower end of the list, and the sentences scroll if they must. In the table the first column is 200, a row 46 (44 below 800 high), text 20 and 18 high, the head two lines of 20, and 4 of room above it. So seven rows, the head and the line below fit at 1280 x 800 and 1366 x 768. In lower windows the rows scroll below a head that stays. From 1360 wide the first column is 216.
+- **The (i) of an answer: the bill.** Title: the answer's name, then "$281 billion more debt" at 28 and "at the end of 2045, Germany", below it the range of 9 of 10 runs. If the range goes from less to more, the big line is the range. Then five parts:
+  1. *The bill, 2027 to 2045*, as a sum with a line under it: paid; −comes back as more tax; −saved on welfare, health and police; +more interest; = more debt than without this answer. If the debt is open, the title of the sum is "The bill, our best guess" and its numbers are thin. Parts that round to nothing are left out. The amounts are rounded once, here, so that they add up, and the list and the table take theirs from this sum.
+  2. *What it does here, at the end of 2045*, never at the month on the screen, or it says "State debt: almost the same" right under "$310 billion more debt". In people: "5.7 million are hired. Companies hire 2 million fewer because of it. 3.7 million more people work." Every answer has such a line, from the run.
+  3. *What it rests on*: one row for each study with its number, its range from low to high and a link, one click from the answer and not on another page.
+  4. *What we set*: our own sizes (1% of GDP a year at most, 60%, half of average pay), apart from the studies and marked as our choice.
+  5. *What economists argue about*: both sides, from `POLICIES`.
+- **The (i) of any other number while an answer is on explains the difference between the two runs first.** "16.5 million fewer people work", below it "than without longer, higher benefits, in December 2045". Two pills of 32: *Than without this answer* (chosen) and *Than without the job losses* (the chain of causes as before).
+  - *Where the difference comes from*: one row for each cause, the largest first, "−14.8m Companies hire more where pay fell", below it in soft ink "34.0 million instead of 48.8 million". The rows add up to the number above: the engine gives every cause of a metric as an amount, for both runs. The places on the stage have no causes, only "Change since then". There the part names both numbers and leaves the causes out until the engine has them. A cause that is equal in both comes last: "0 Jobs lost to the shock, the same in both", because every class blames it first.
+  - *What the answer has to do with it*: one or two sentences for this answer and this number, from the engine. Without one, the part is left out, never filled with a general sentence.
+  - *Welfare costs* never hold what the answer itself pays. While an answer is on that the state pays, the tile says so where it stands: "without the answer" after its change, and the (i) says how much that is.
+- **Later isn't more.** If a place has more people at the end than in the other run, but its highest month is about the same (within a tenth), its line reads "as many as in the other, but later". So nobody learns that sharing work makes criminals.
+- **A saved picture and its file name name the answer, its bill and the other run.** Under the title: "With **The state hires people**: $481bn paid by 2045, $521bn more debt in the end", or "the debt is open". Each chart gets the line of the run without the answer, in ink and thin, and under the change a second one: "4.1% lower without it". The legend: *With this answer, Without it, Without the job losses*. Never "compared with" over numbers that compare with something else. File: `job-shock-ind-the-state-hires-people-2045-12.png`.
+- **Keyboard:** Enter on the pill leads to the chosen answer, else to the first. Up and down choose, and the run follows 250 ms after the last step. Escape closes and keeps the choice, focus goes back to the pill.
+- **Links** hold the answer and the comparison, and open with the list closed.
+- **Phone:** the pill stands under the caption. The list comes as a sheet from below over the charts, so rows and places stay in sight. The table shows one column at a time, chosen from a menu, the bars below each other. The debt is the last entry of that menu. The two moments, there "Most out of work, **2041**" and "End of **2045**", stand in a row of their own above it and make way for "End of 2045" when the debt is shown.
+
+**Changes in words.** Up to twice as much is a percentage: "23% higher". Beyond that a percentage says nothing to a newcomer, so the start stands there: "was 1.0%", "was 9.3 times". It holds for every number of a run.
+
+### Sharing, and curves of one's own
+- **"Copy link"** is a text button in the top bar on Shape and Watch, left of *Tables*. After a click it reads "Link copied" for 2 seconds, in a fixed width, so that nothing beside it moves. If the browser doesn't allow copying, the link appears below in a field, selected.
+- The link holds the country, curves, dials, years, seed and, on Watch, the month. It opens paused at that month and never through the first visit. **The comparison is part of it,** always in full, so that an old link still shows the same story. In an opened link own curves are called "other curves", because "your curves from before" is only true for the sender.
+- **If data or model changed since,** a line under the top bar says: "The data is newer than this link. The curves are the same, some numbers may differ." Below 600 wide: "Newer data: some numbers may differ.", on one line. It can be closed. Its 40 come from the stage, never from the charts.
+- **A damaged link** says "This link is incomplete, so we can't show what was sent", with the button "Choose a country". Never curves that could pass for the sender's.
+- **"Yours, on this computer"** is the last part of the menu behind the title in Shape, below the stories: the last six, each with its small curve, the country and the date. One is kept when someone presses "Watch what happens", never while pulling, and the same curves only once. The × forgets one, and its row reads "Forgotten. **Undo**" until the menu closes.
+- The same six stand in the menu of "Compared with", if country and years fit.
+
+### Guess first: six questions
+Watching teaches less than being surprised. So the learner draws a guess before the model answers. Drawn and tried with real runs: `#/questions` and `#/questions/spending`, `shops`, `profits`, `benefits`, `tenfold`, `mexico`. One to two minutes each. The word "lesson" stands nowhere, and there is no score and no "right" or "wrong".
+
+**Ways in.** "Questions" in the top bar of every screen, before "Tables". At the end of the short story two buttons of the same size: "Guess first" (yellow) and "Pick a country" (outlined).
+
+**On the map stands a question, not a link to questions.** In the empty sea below Africa, between South America and the legend, on the same bottom line as both: the question at 20 / 28 (28 / 36 from 1600), its 100 figures in two rows with the yellow ones, then "**Draw your guess**" (yellow, 40 high, the only yellow button on this screen) and "All six questions" as text. No card, no frame, no heading above it. 372 wide below 1360, then 400, 480 from 1600, its right edge 32 to 56 left of the legend. Drawn at 1280 x 800, 1366 x 768, 1440 x 900 and 1920 x 1080.
+- The map stands 4.5% of the window height higher for it, where nothing was. No country is ever covered.
+- It is the first question that this person hasn't guessed yet, in the order of the overview. After all six: "Your six guesses" as text, no figures and no button.
+- As soon as someone zooms or moves the map it fades out in 200 ms, and comes back with the whole world. Below 1200 wide or 700 high, and on phones, one outlined pill under the search instead: "Guess first: six questions".
+
+**The overview.** The same split as the question itself: left on `--ground` the title at 40 "Guess first, then see", one line of text, and six rows of equal height with a hairline above each, the question at 24 (28 from 1700, 20 below 1360). Right on `--deep`, without gaps or cards, one line for each row: a white dot at its start as long as nobody has guessed, afterwards the white guess and the yellow line of the model with both numbers at the end. So the page fills up with one's own guesses. They stay in this browser. The whole row can be clicked, and its line grows into the large chart in 500 ms.
+
+**One question, one screen, and nothing on it moves its place.**
+- Top bar: "All questions", then six short bars, the present one thicker.
+- Left column, 496 wide (640 from 1700, 440 below 1360), on `--ground`: the question at 40 / 48 (48 from 1700, 28 below 1360), one line with country and year, then **100 figures** in 5 rows of 20: those whom the shock can hit, in the colours of their groups, from the facts of the country. As the months of the loss pass, some turn into ghost seats, spread by the seed and never in a pattern. Under them, 14: "100 people at desks. 10 lose their job." Below that the space for the answer, empty at first.
+- Right on `--deep`: one chart. Title at 20, "compared with no job losses" at 14. Zero line in the middle, five marks from "10% higher" to "10% lower", years below. **The scale gives nothing away:** the same up and down, set for each question.
+
+**1. Draw.** A white dot of 18 with a ring stands at the start of the zero line, beside it at 20: "Draw your guess from here to 2036". After 600 ms the dot slides 32 px along the zero line and back, once. It never shows a direction. The line follows the pointer, with the value 16 to the right of the pointer and on the side away from the line ("8.0% lower"), and runs on level and dotted to the last year. Letting go early is fine: the rest stays level. Drawing over a part changes that part. Then "See what happens" fades in at the lower right, where "Watch what happens" stands in Shape.
+- Keyboard: the guess is a slider group with one value a year. Left and right choose the year, up and down change it by a twentieth of the scale, and the years after it follow. Enter plays.
+- **White is the guess, yellow is the model,** as white is the other future in *Two futures*. A line that is given stands in `--map-3` from the start.
+
+**2. Watch.** All 120 months in 7 seconds, evenly, without speeds or pause. The date runs at 40 in the upper right. Nothing else moves but the yellow line and the figures. With reduced motion the finished line fades in.
+
+**3. Understand.** In this order, in the space that was kept free: why, at 20 / 28, three or four short sentences. The name that economists use, in 600. How sure it is: "In 9 of 10 runs with weaker and stronger effects: 0.9% to 7.1% lower. Your guess lies within that. *How sure is this?*" At the same time the range fades in behind the lines at the strength of "less sure". It comes last on purpose, because before it would give the answer away. The second sentence appears whenever it is true: a guess far from the yellow line may be just as possible, and the learner should know. Where there is no range (pay of one group, trade between countries), the text says whether the effect comes from research or from our own judgement. The names and values stand at the ends of the lines, at least 44 apart. The date leaves.
+- Buttons at the lower right: "Try it yourself" (yellow) opens Shape with this country and these curves. "Next question" (outlined). "Guess again" (text). After the sixth, "Next question" becomes "Choose a country".
+- Below 1% a value has two digits ("0.35% lower"), so that "ten times that" can be checked in the head.
+- An (i) beside the title of the chart, as everywhere.
+
+**The six.** Each plays where its effect can be seen. Values from the model at 06f3bbb, only to show the size: the app never has them typed in.
+
+| Question | Run | Line, scale | Why | Name | Must hold |
+| --- | --- | --- | --- | --- | --- |
+| One in ten desk jobs goes. How much smaller does the economy get? | US, office and professionals lose 10% in 2027, output kept | GDP, 10% (2.0% lower) | People who lose their pay buy less. So others sell less, earn less, and buy less too. Companies that sell less build less. Each round is smaller than the one before. | Economists call this **the multiplier**. | GDP falls, by less than half of 10%. Spending and investment are its two largest causes |
+| Three in ten office workers lose their job. What happens to pay in shops? | US, office loses 30% in 2027. "No job in a shop goes." | Pay of the group, 15% (5.6% lower) | Many of them look for work in shops. When more people want the same jobs, companies can pay less, also to those who were always there. | **the wage curve** | Pay in shops falls by 2% or more. At the end no fewer people work there than before |
+| Companies can do without one in ten people. What happens to their profits? | Germany, all groups lose 10% in 2027, output kept | Profits, 40% (23% higher) | The saved wages alone would raise profits by {33%}. But wages are also what customers spend: selling less takes {10} points away again. The rest stays with the owners. | What everyone buys together is called **aggregate demand**. | Both causes have these signs, and the whole range lies above zero |
+| One in ten jobs goes. How much spending do unemployment benefits save? | France, all groups lose 10% in 2027. Given: the line "without them" | Household spending, 6% (1.5% lower without, about as before with) | The gap between the two lines is what counts. Benefits replace a part of the lost pay, so people go on buying. That spending ends about where it was has another reason: here the companies make as much as before and pay fewer wages, and their owners spend part of the higher profits. | **an automatic stabiliser** | With benefits spending falls by less in every month, and the gap is smaller at the end than after two years |
+| Ten times as many jobs go. Is the harm ten times as large? | US, all groups, 10% in 2027. Given: the line for 1%. After the run also a dotted line "ten times that" | GDP, 10% (0.3% and 6.5% lower) | A small loss is absorbed. In a large one people stop paying their loans, banks lend less and companies build less, and each makes the others worse. | **the financial accelerator** | More than 15 times. The text says that the strength of these effects is our own judgement |
+| Jobs go only in the United States. What happens to Mexico? | `Simulator.world()` with the US, all groups 10% in 2027. Given: the line of the US | GDP of Mexico, 10% (2.5% lower) | The United States buys less from Mexico, so companies there sell less, and let people go in turn. | **spillover** | Mexico falls, by less than the US |
+
+- **A test holds every question to its text.** It runs all six with the real data and checks the last column and that every line stays within 90% of the scale. Data and model still change. If a claim is no longer true, the build fails and the question is rewritten, never the number.
+- The run starts when the question opens. The one about Mexico needs all countries, about as long as a guess takes. If it isn't ready, the button reads "Working it out" with the bar of the world run in it.
+
+### Save this run
+A menu under "Save this run" in Watch with two lines: every month as a table (CSV), this month as a picture (PNG, 1920 x 1080). Both leave the app, so they must be honest without it.
+- **The picture names what was added.** "Where the people are" ends with *Too ill to work*. *Living from crime* and *Died early* stand apart below it, headed "Because of the job losses", as "6,460 more" and "80,700 more", without bars: on the scale of the groups they say nothing. "likely fewer" stays wherever the app says it.
+- **The range comes along:** under each number "7.0% lower (3.9% to 15% in 9 of 10 runs)". If it isn't worked out yet, the button waits for it. The whole world has none.
+- Three lines, three looks: with the job losses solid, what comes later the same colour at 40%, without them `--ink-soft` and thin. Never the same grey for what comes later and for "without them".
+
+### Tables
+Ground `--plate`. Left a list 200 wide: *People* (Occupations, Income bands, Where income comes from), *Economy* (Kinds of business, Who makes the GDP, Spending and saving, The state), *World* (Countries). Right of it, from x = 256: a title that is a sentence, "What people in the **United States** do", in which the country is a button, one line of explanation, and "Download as CSV", which contains source, year and quality for every number.
+
+- **Groups first.** A group row is 44 high, 600, with its figure and a bar in the colour of the group. Its members follow, 32 high, indented by 32, grey bars. Every group row is the sum or the average of its members, and the explanation says which.
+- **At most six columns.** Numbers right-aligned with equal digits. One or two of them are shares with a bar in the cell, all bars of a column on one scale. Units stand in every cell ("44.9 million"), not in the header. One decimal, also for "1.4 billion".
+- **Sorting** by a click on a header: groups change places among each other, members only inside their group. The sorted header is ink and 600 with an arrow.
+- **Last column: the quality mark.** Its meaning stands in a line that stays at the bottom. A click anywhere on a row opens the sheet "Where it comes from" for that row.
+- No number: "no number" in soft ink, never 0 and never a dash. Placeholders count as no number.
+  - A row without a single number is left out, and the explanation says how many: "8 occupations have no number for this country."
+  - If a column is known for the groups only, the cells of the members stay empty, and the explanation says it once: "Pay is known only for whole groups."
+- **Never show our own assumption as a result.** If an estimate was made by dividing by a number, no column may divide it by that number again. Example: the GDP of a single kind of business is split by its workers, so "For each worker" exists only for the groups that were really measured.
+- **Three digits are enough:** $90,700, 683,000, 12.5 million. More looks exact and isn't.
+- Bars of one column share a scale only if they are parts of the same whole. The debt of the state has no bar beside taxes.
+- The five fifths are called *Lowest 20, Second 20, Middle 20, Fourth 20, Highest 20* everywhere.
+- The header stays while scrolling. Countries has a search, and a click on a name leads to the country. Under 1024 the list becomes a menu in the title, and only the name and the sorted column stay, the rest unfolds.
+- Income bands use the five fifths and add the highest 1 in 100 if the data has it.
+
+### How it works
+One picture that holds the whole model, and nine sentences that walk through it.
+- Left, 416 wide: the title "How one lost job moves everything else", then nine numbered sentences from `docs/MODEL.md`. Pointing at one or moving through them with the arrow keys lights its links and boxes in ink, the rest stays pale.
+- Right, 912 wide: twelve boxes of 164 x 64 on a grid of 236 x 176. *What you draw* is yellow. The loop jobs, people out of work, what people spend, what companies sell, back to jobs is always readable as a circle.
+- **A solid line was found by research, a dotted one is our own judgement so far.** That comes from the source of each effect, never by hand, and a link of several effects is solid only if all are. The page gets better by itself when a study replaces a guess.
+- A click on a link shows its effect below the picture: the number as a sentence, "People without pay spend 22% less", the range, where it was measured, how sure we are, the study.
+- Below, by scrolling: *Does it match what really happened?*, what is held still, what the model can't say, every effect as a table in the style of *Tables*, every source.
+
+**Does it match what really happened?** The model beside three real crises, from `Simulator.comparison()`. The misses are as visible as the hits.
+- One row for each figure (56 high, name and what it is a share of), one column for each crisis, headed "Greece, 2008 to 2013, 24 of 100 jobs lost". Everything is visible at once, no tabs.
+- In each cell a line 184 wide: **an ink dot for what really happened, a yellow bar for the model,** from `model` to `modelOutputKept`. The bar is a dot where both are the same. Beside it the real number in 600 and the model's in soft ink. Columns have fixed widths, so that lines stand below each other.
+- Two groups with one scale each, the same for all crises: "How high it got, in %" (0 to 100) and "How far it moved" (with a mark at zero). Small differences look small, and that is right.
+- `fitted` gets an asterisk and the line "We set one of our own rules so that this fits. It proves nothing about the model." No real record: "no record", and no dot.
+- The text above it, checked by the model architect whenever the model changes. One line: "Partly. We gave the model the job losses of three real crises and compared the rest." Then two columns of 432 with short lines, then the last sentence over the full width at 20:
+  - **What fits, and what doesn't, follows from the numbers, never by hand.** A line stands under *What fits* if the real value lies inside the model's range, with an asterisk if we set a rule for it. All others stand under *What doesn't*, a wrong direction first. "GDP in the United States: really 2.5% lower, in the model 1.2% to 2.0% lower."
+  - **"It doesn't show a crash like 2008.** There banks and sales fell first and took the jobs with them. Here companies let people go because they need fewer."
+- The model's range always runs from the smaller to the larger number: "67 to 68", "−12 to −10".
+- While it calculates (about 2 seconds), the rows stand there with the real dots, and the yellow bars grow in when they are ready.
+- A click on a cell opens the sheet with the records behind the real number.
+- On a phone the sentences stand alone, each with its small part of the picture.
+
+### Other sizes
+- **Under 1360:** names 160 and set in 14, places 336, country 300. Plates of 160 pad 8 at the sides, so that the unit fits on one line.
+- **Low windows (under 800):** the charts keep at least 48, and the stage gives up height for them. A country that would be lower than 64 isn't drawn. Under 700 the list of answers comes from below on laptops too, because its sentences have no room in the middle column.
+- **Tablet, 1024 and below:** Watch puts the country away. The path of the figures stays, 80 wide. The band starts with one row: the date, the sentence, "What could be done?" at the right. Below it stand the three lines, then the timeline and the numbers, in three columns up to 919 wide.
+  - **The charts matter more than the three lines.** Below 800 high the three lines give way, so that the six charts keep at least 48.
+  - The list of answers is a sheet from below, 576 wide, on plate, without another ground behind its sentences. It closes with Escape wherever the focus is, and when *Look closer* opens.
+  - *Look closer* shows kinds of business in one column with their full names, and scrolls. It has no date of its own there, because the date stands in the band, so its tabs have the whole row.
+  - "What it does to other countries" stands under the places.
+  - "Simulation, not a forecast" is never covered or cut, also not by *Look closer*: it ends where the panel begins.
+  - The top bar puts its links behind the menu as soon as one doesn't fit, also when the chip appears. Below 900 the chip reads "With **the same without it**", and the country's name is never cut to a letter.
+- **Shape and Country on a tablet:** Shape becomes 2 x 4 and scrolls, the deep band stays in view. Country puts the map on top, 240 high.
+- **Phone, 640 and below, built last** (lead, 2026-12-28). Until then a simple fallback under 1024: one column that scrolls, nothing overlaps or leaves the screen, and where Watch doesn't fit it says "Watch needs a wider window" with the way back to Shape. The full layout: margins 16, everything a finger touches is at least 44 high. Drawn at 390 x 760, the room that is left between the browser's bars.
+  - **The way to other countries** is the first line of the menu on Watch: "What it does to other countries". The band has no room for another button there.
+  - **Top bar, 56:** left "Job Shock" on World and Country, but the country as a button in Shape and Watch. Then the switch. Right a button with two lines, which holds Tables, How it works and the way back to the world. Nothing ever breaks into two lines: a long country name ends with "...".
+  - **World:** the title at 36 / 40 on top, the search below it, then the map over the full width. The map is as high as the room and wider than the screen: it opens on Europe and Africa, a finger pushes it sideways, two fingers zoom. Legend in one narrow block at the bottom left (196 wide), below it "The whole world at once". The search opens over the whole screen.
+  - **Country:** one column that scrolls. 192 of deep ground with the name at 40 left and the country in yellow right, then the light part: the 100 people in 5 rows of 20, figures 28 high, the list below in one column, rows of 32, then the four facts in 2 x 2. The tabs scroll sideways. On the three about money each fifth has its people and its coins under its own name, so amount and people stay together (Dev's solution, better than a list below). "Shape a job shock" stays at the bottom over the full width.
+  - **Shape:** one group at a time. It opens on the group with the largest loss, not on the first. A finger on the figures changes it.
+  - **What it does to other countries:** date, map over the full width, legend below it, then the list and its sentence, in one column that scrolls. *Map / People* stands above the map. The country with the shock is named in the menu, not in the top bar.
+  - **A question:** question, figures, chart, answer, in one column. When the model has finished, the page moves up by itself in 400 ms until the first sentence of the answer stands below the chart, else nobody knows that there is one. With reduced motion it jumps.
+  - **Watch, without scrolling:** four places in one row on top (92 high): *With benefits, No income, Stopped, Too ill*. Eight rows below, the names in one or two words (*Farming, Factory, Building, Shops, food, Care, health, Office, Professionals, Managers*), "24.7m, pay −7%" under each at 12, plates from x = 120. Then two lines of 13: the scale and "Simulation, not a forecast", crime and early deaths as numbers without marks. Then the deep band, 196: play, date, timeline, speed as one button that changes on each touch, and the six charts in pairs to swipe.
+    - People walk through the rows from the plate to the place, over everything else but the headers. The country is left out.
+    - A touch on a row, a place or a chart opens its (i). There is no room for twelve small ones.
+    - Working people, resentment and unrest are the last pair of the charts. The caption takes the place of crime and early deaths while it shows. "1 figure = 400,000 people" and "Simulation, not a forecast" keep a line of their own at 12 below it and never leave: the rows give up the 16 it needs.
+    - **Look closer:** one column that scrolls inside the panel, never two beside each other. The sentence runs over two or three lines and is never cut. *Business*: name and jobs, one kind under the other, each 32 high. *The state*: "Comes in", then "Goes out". *Homes and banks*: homes, then offices, then the charts in pairs. *Society*: pay, then the $100, then the four numbers in 2 x 2. The date leaves the row of tabs, because it stands in the band below. The tabs scroll sideways.
+    - Under 700 high the charts lose their curve, never the stage a row.
+  - **Look closer** and the sheet cover the whole screen.
+
+## The figure
+
+A box of 10 x 20, drawn by `drawFigure`. Hat, hard hat, cap and toolbox, apron, cross, folder, open collar, tie and briefcase tell the groups apart.
+
+- A seat is 1 wide and 1.72 high. The figure takes 0.9 of its height.
+- **A seat is never narrower than 7 px.** If it would be, raise the people per figure one step (1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10 ...) instead. At 1440 x 900 the United States has about 1,500 figures of 120,000 people, at 1280 x 800 about 900 of 200,000.
+- "1 figure = 120,000 people" stands under the rows of people at all times, with one figure in front of it.
+- **Places close ranks.** Who came first leaves first, so gaps open at the front. A gap is filled at once by the figure from the last seat, which slides over without walking poses. A place at rest never has holes. **The same holds for rows of work:** no ghost ever stands to the left of a person. If the own people of a group leave beside newcomers, the newcomers move up to the edge.
+- Places may pack their seats closer, down to 60%, if the highest month of the run needs it.
+- Draw each group and pose once into a sprite at the pixel density of the screen. Two canvases: standing people, redrawn only when a seat changes, and walkers, redrawn every frame. 2D is enough: 60 frames a second at 1920 x 1080 and pixel density 2 with 1,700 standing and 447 walking (Apple M1). Without a graphics chip that size drops to 30.
+
+### Walking
+- A walk goes from the edge of the row through the country to the lowest seat that is free on arrival: one smooth curve with a soft start and a soft end. Each walker has its own lane, spread over the middle third of the country, so many read as a stream and not as a swarm. Between two places the way is direct and takes 70% of the time.
+- Two leg poses, 7 changes a second, body 0.8 px up on every other one. White outline of 1.15 px while walking.
+- **A walk takes 4 months at every speed:** 4 s at Slow, 1.3 s at Normal, 0.33 s at Fast. So the picture depends on the month alone, and nobody leaves a place before sitting down. (Changed after building it: walks of fixed length left the places full of holes at Fast.)
+- Departures spread over the whole month. Two people from one row never leave in the same frame.
+- More than 350 at once: the rest of that month's people change seats without walking, ghost and figure fading over 200 ms. The counters are exact at all times.
+- Position is a function of time alone. Pausing freezes people mid-step, and scrubbing back gives the same picture.
+- **While scrubbing** nobody walks: people are where that month has them.
+- **Between screens** the old one stays until the next can stand complete, then both cross in 200 ms. Never an empty frame, a jump or a second fade. Two changes tell something and take longer: from the country to Shape the map and the page open like a curtain (520 ms) while the hundred people walk to the cards of their work (700 ms), and only then the curves draw themselves; back the same way. A question grows out of its row. With reduced motion only the 200 ms remain.
+- **Reduced motion:** nobody walks. Seats fade over 200 ms and Fast is 3 months a second. The number of people who moved this month stands in the middle: "In March 2031, 412,000 people lost their job, 280,000 found one."
+
+Counters change once a month and never roll. Nothing pulses, glows or bounces.
+
+## The curve editor
+
+Eight graphs, about 330 x 286. Header (44): figure, short name, people. Footer: "53 of 100 jobs lost" and "37 new by 2045, at 63% of old pay".
+
+- **A line of zero with losses below and new jobs above**, both on the same scale: share of the starting jobs, per year. The zero line stands at 42% of the height. All eight graphs share one scale, 10% a year at first. It grows in steps (10, 20, 50, 100) when a line is pulled against the edge, and only after letting go does it shrink.
+- **Pay sits inside the yellow.** The outline is the number of new jobs, the solid part is the pay that comes back. Solid to half the height means half the old pay. Pay above the old one rises over the outline.
+- **Pull the line anywhere.** There are no points to find. The year under the pointer follows, its neighbours follow less: `weight = exp(-(d / r)^2)` with r = 1.6 years. With Shift r = 0 and only that year moves. Within 10 px of the line the pointer takes the line, else the nearest of the three that can be taken.
+- While pulling: a ring of 14 on the line and a label with two lines, "2034 alone: 4.6 of 100 jobs" and, soft, "All years: 16 of 100". With one number only, people read it as the sum. The label stays inside the graph and flips sides.
+- **A click chooses a year, a pull changes the curve.** Press and release within 4 px changes nothing. After a click, and after letting go of a pull, a label with a minus and a plus stands at the foot of the card, over the two footer lines, and a ring marks the year: they change only this year, to the next half of 100 jobs, pay to the next 5%. So "2% in 2027, 5% in 2028" can be entered exactly, without an input box.
+  - It is always at the same place and never in the drawing: following the line the buttons would run away from the pointer, and beside the line they cover the year one wants to click next. It goes with Escape, a press on another year or outside the card.
+  - New jobs have both numbers in one label, "2030 alone: 1 of 100 new jobs" and "Paid 50% of old pay", each with its two buttons, because the pay line of few jobs is too thin to hit.
+  - Buttons 28, on touch 40. Holding repeats.
+- **Moving sideways draws.** Up and down pulls the bump. After 12 px sideways every year the pointer passes gets its height, and within 6 px up or down it stays level, so that a trembling hand draws a flat line in one stroke. Nothing else changes.
+- The line under the title says what the area is: "The dark area is the jobs lost in each year: pull it down, or draw along it. Yellow is new jobs: pull it up. Solid yellow is what they pay. Click a year to set only that one." The dotted line reads "3 of 100 a year".
+- **Start and end** are two flags on the time axis, hit area 24. Dragging stretches the curve between them. New jobs have their own two flags above the line, shown on hover and focus.
+- **Presets** are seven small drawings with a name. The first is "None", a flat line on zero, and clears. In a graph's menu it stands beside the heading. The row on top sets all groups and keeps how hard each is hit. The menu in a graph's header sets one.
+- Double-click or Backspace on a line sets it to zero. Undo and redo with the usual keys, 50 steps.
+- **Keyboard:** each line is a slider group. Left and right choose a year, up and down change only that year, to the next half of 100 jobs, with Shift by 5, pay to the next 5%. Screen readers hear "2031, 8.4% of jobs lost a year".
+- In Watch, "Change its curve" in an opened group shows the same graph at 440 x 320 over the country. The run follows while pulling.
+
+## Charts
+
+- Each chart draws two lines: yellow **with the shock**, pale **without it**. The area between them is filled with `--deep-raised`. That gap is the message.
+- Lines are 2 px, the pale one 1.5. What has not been played yet is a dim line. A dot marks now.
+- **How sure it is, without a word.** From `Simulator.range()`: the area from the pale line to the nearer end of the range keeps `--deep-raised`, for that much changes in 9 of 10 runs. The rest of the range has the same colour at half strength, on both sides of the yellow line. Tried in motion: yellow turns to olive on the dark ground, hatching flickers in six small charts, and a range that grows with the months moves six shapes at once. This one stands still from the start, and only the dot moves.
+  - If the range reaches across the pale line, nothing is sure, not even the direction. Then all of it has half strength.
+  - Its one explanation stands right of the timeline, 14, soft: a swatch of 24 x 12 at half strength and "less sure". It opens the sheet of the GDP at *How sure is this?*
+  - **The line stays the main thing.** Real ranges are wide and lopsided: GDP of the US ends 6% lower, but 3.5% to 14% in 9 of 10 runs, China 6%, but 3% to 27%. If the scale covered all of that, some lines would be nearly flat. So the scale covers the range only until the line's furthest point has 45% of the height. A range that goes further fades out over the last quarter of the chart. Then the numbers have to say how far: with the pointer in the chart, the line of the change reads "6.3% lower (3.5% to 14%)", and the sheet always says it. Without decimals from 10% up.
+  - It is calculated from Shape on, in the background after the last pull, so it is mostly there when Watch opens. If it comes later, scale and range ease in once within 400 ms, and never while someone drags in a chart.
+  - The words are "in 9 of 10 runs", never "with a probability of 90%". Asked why the bad end is so far away, the sheet says: "Bad loans, less lending and less investment feed each other, so strong effects add up."
+  - Not with a comparison: the same assumptions hold in both futures, so two ranges would make their difference look less sure than it is. Not for the whole world, which would take minutes. There the sheet says so.
+- Text, each on its own line: name (14), value (20, 600), change against "without the shock" in words (14). No axes in the small charts, except for a zero line when values cross zero. Opened large, a chart has 4 round marks at the left and hairlines.
+- The vertical scale runs from the lowest to the highest value of both lines, and never less than 4% of the value, so a tiny change looks tiny. Large charts say so when the axis does not start at zero.
+- One time for all: hover or drag in any chart moves the playhead in every one.
+- A click on a chart opens the sheet at "Why it moved".
+- Never two scales in one chart, never a pie, never a ring.
+- In the tables, bars stand inside the cells in `--ink-soft`.
+
+## The sheet: why it moved, and where it comes from
+
+One sheet for every number, chart and table. 480 wide, from the right, full height, over a veil. Under 640 px it fills the screen. It opens in 240 ms, Escape and a click on the veil close it, focus goes back to where it was. Two tabs, for simulated numbers. For a plain fact there is no tab bar, only its origin.
+
+**The (i)** is a ring of 16 with a hit area of 32, 4 px behind the name of the number, in the soft ink of its ground. A click on (i) always opens "Where it comes from".
+
+**Where it comes from,** from the top:
+1. Name, the number at 40, its month and the change in one line, then what it is in one or two sentences.
+2. **How it was worked out:** the steps as a sum. Amounts right-aligned, a plain reason beside each, a line, the result.
+3. **Records used:** one entry each. Name and value. Then quality mark, quality in words, link to the source, year. Then the second check in words. A click unfolds the exact place in the source, the day it was read, the licence, the second value, and the method for an estimate.
+4. **Effects behind it:** the sentence from *How it works* with its number in it, a line from low to high with the value we use as a dot, how sure we are in words, the study. For our own rules: "Our own judgement. No study we found measures this."
+
+**No sign of the workshop.** No names of files or fields, no units such as "log odds", no arrows, no "awaiting a study". Codes of a source stand only behind "Exact place and checks". Many records of one kind are one entry, "What each kind of business buys from the others: 784 numbers", and open as a small table.
+
+**One thing has one number.** The sheet shows it in the form of the stage: resentment "85 of 100", unrest as a range with "our best guess: 1 in 18" below. A box that counts only what the shock adds says "more": "744,000 more".
+
+**A note directly beneath a table** (16, `--ink-soft`, at most 46rem wide, 24 below the last row) says what the simulation does not do with these numbers, and why. Only *Religion* has one: "Losing work may change religious life, but the evidence is thin." The same words stand in *How it works*. The table is called "Religion in the United States", never what people "believe": the source counts who belongs to which religion, or to none.
+
+**Quality marks,** the same everywhere: full circle *published*, half circle *modelled by the publisher*, empty circle *our estimate*. Always with the words in the sheet, alone with a tooltip in tables.
+
+**"≈" stands only before an estimate with a method.** A value without one never ships: the build refuses it. On *Watch* the sign also stands before a number that begins with an estimate of ours.
+
+**Estimates in place:** "≈" before the number, "our estimate" for screen readers, and a tooltip with the method in one line. In charts and on the map an estimate gets a fine diagonal hatch. Simulated numbers don't get the "≈" one by one: "Simulation, not a forecast" stands at all times in the row of "1 figure = 120,000 people", at the right end of the plates, 14 in `--ink-soft`. From the month on that is beyond what the model can say, the time axis is a broken line. For a run beyond what the model can say (the model architect sets the limit) "Too extreme for this model" takes its place, in ink and 600. A click says: "So many jobs go at once that the studies behind this model no longer apply. Read the direction, not the numbers."
+
+**Why it moved shows the whole chain at once,** from the result down to what the person drew. Nobody has to click to understand.
+1. At 28: "Tax collected is 10.7% lower", below it "than without the shock, in May 2033".
+2. "because", a bar and "62% of it", then the largest cause at 20: "Less pay is taxed", with its own number in a line below: "People earn $1.1 trillion less in a year".
+3. And so on, always the largest cause, at most five steps, until "It starts with the job losses in your scenario" (or "the new jobs") and "Most people: Professionals, 24 of 100 jobs lost by 2040, as the ready-made scenario 'Software takes the desk work' has it", with "Changed by hand: …" below if a curve was changed, and the yellow button "Change this curve". It leads to that graph in Shape. The group named is the one with the most people, not the highest share. Never "You drew it": in a story or a link that isn't so.
+- **When output kept hardly matters,** a line under the reasons for GDP says so: "Companies could make more than people buy. So if they made a little more or less without the workers, it would hardly matter here." It only stands there if the app has tried it: 20 points more and 20 less move GDP by less than 5% of its change.
+- **Every cause has two sentences, and the sign of its own push picks one:** "Households spend less", "Households spend more". One function for the chain, the chips beside it, the steps of the sum and the sentences of *Look closer*. All sentences stand on task 206.
+- **The number below a reason has to go the same way as the reason.** If it doesn't, because an effect takes months or its series is only a stand-in, the number is left out and the chain ends there. For pay, house prices and state debt it ends with "This still comes from the months before."
+- **The other causes stand in one line under each step:** "Also: Shops sell less 24%, Companies earn less 14%". A click takes that way instead, and everything below it is exchanged in 240 ms. Back with the arrow key left or by a click on the earlier step.
+- Percentages are parts of everything that moved it. If something pushed the other way, the line says so: "Against it: new jobs 9%".
+- **How sure is this?** Under the big number stands "2% to 9% lower in 9 of 10 runs", at 16. Below the chain of causes follows the section:
+  - 9 of 10 runs are not all runs, so nothing here says "sure", "at least" or "at most". The first sentence: "It falls in nearly every run. How far is less sure: we ran this 200 times with weaker and stronger effects, and in 9 of 10 runs it is **4.1% to 27% lower** than without the shock." Under the bar stand "from 4.1%", "to 27% lower" and "our best guess: 7.6% lower". If the range crosses zero: "Not even the direction is sure."
+  - One bar of 432 x 16: from "no change", solid (`--map-3`) to the nearer end, at half strength to the further end, and the yellow dot with an ink rim at our best guess. All four numbers below it.
+  - *What it depends on most*, three rows: the effect in words without a number ("How much less banks lend when loans fail"), at the right the result at its weak and strong end ("2.1% to 8.4%"), below "our own judgement" or the study.
+  - Last, 14, soft: "What the model leaves out isn't in this range. In real crises it was sometimes far off: **see three of them**", which leads to *How it works*.
+  - Never "probability", "confidence" or "margin of error". It is about our assumptions, not about the future.
+- **The stage shows where each step happens.** Pointing at a step outlines its row or chart, as the caption does. So in Watch this sheet has no veil, and opening it pauses. Closing it plays on if it played before.
+- A chain that comes round to itself ends with "and so on, round and round" and a link to *How it works*.
+
+## Hard subjects
+
+- **Early deaths and crime are tiny beside employment.** They get their own unit, 100 times finer, on a ground of a different tone, with the unit under the count: "24,000 more" / "1 mark = 1,000 people". If the highest month wouldn't fit the plate, the unit grows to 2,000, 5,000 or 10,000 for the whole run. Marks are never cut off: marks times unit is always the count, rounded down. The tooltip of the plate and its (i) hold the true proportion: "At the size used on the left, all of them together:", followed by the matching part of one figure.
+- Both show only what the shock adds compared with the same country without it. The sheet has the total.
+- **Say it beside the number when it is probably too high.** Early deaths, illness and crime rest on studies from richer countries (`EffectRecord.borrowed`). Where the country isn't one of those, the header says "38,000, likely fewer" instead of "38,000 more", and the (i) explains why. On the world map the legend of these facts has the line "Probably too high in poorer countries".
+- **An early death is a plain upright stroke.** It fades in over 700 ms. Nobody walks there, falls or disappears in view. When the big figures lose one, its seat turns into a ghost.
+- Crime uses small slate figures, `plain`, without colour or trade. We have no evidence that would name a trade, and none may be suggested.
+- **Unrest is a chance, not an event, and the least certain number of all.** So the range is the number: "Unrest within a year: 1 in 100 to 1 in 5". The best guess alone stands only in the (i), beside the range and the reason why it is so wide. This holds for every screen, also for *Look closer*, where it is a band, not a line, and for *Two futures*, where both columns show ranges and the row gets two bands instead of dots. No sentence of the caption or of *Two futures* is built on it. No crowds, no fire, no alarm colour. Resentment deepens the tone of the land, in one hue. While unrest lasts, an outline and a line of text say so.
+- No sound, no counters that race, no praise for a result. A run never ends with a score.
+
+## Words
+
+Say what the number is, then what it did. "Tax income", not "fiscal revenue". "The highest 20 earn 18 times as much as the lowest 20", not "Gini 43.9". People, not "units" or "agents". Round to what we know: three digits at most. "million" and "trillion" in full, "m" only beside the rows. Buttons say what happens: "Watch what happens", "Change this curve".
+
+**First visit.** The app opens in Watch and builds the stage piece by piece while the story *Software takes the desk work* plays in the United States. It takes 30 seconds. Four steps, shown as four short bars beside "Skip" in the top bar:
+  1. Only the rows, standing still. At 40: "Each figure is 120,000 working people in the United States." The number follows the size of the window. "United States" also stands in the bar above. At 20: "The colour is the work they do." 5 seconds.
+  2. The country and the first four places fade in, months begin. "Software takes over desk work. The empty seats stay pale. Some people find other work, some find none." Under the country, from here to the last part: "A figure that walks changes its work, not its home." 10 seconds.
+  3. The deep band slides up. "People without pay buy less. Shops sell less, and the state collects less tax." The two charts it speaks of are outlined. 10 seconds.
+  4. The run goes on for 7.5 seconds: "It reaches everyone. Desk work was hit hardest. Now every kind of work pays less, because more people look for the same jobs." If pay isn't lower in all eight groups: "It spreads. … but most kinds of work now pay less." Then it stops, the country fades to make room: "Now you. Draw how the jobs disappear, and watch what follows." The yellow button "Choose a country" zooms out to the world, "Change this one" goes to Shape.
+  - Under the text of steps 2 to 4 stands the date, at 16, year in 600, as it runs. The story jumps over the years in which nothing happens yet, and without a date nobody could know.
+  - Text at 28 / 36 and 20 / 28 in the middle column, where the date stands otherwise. At the end the two buttons stand side by side, clear of the country. Enter or a click goes to the next step, Escape skips.
+  - **Every sentence is checked against the run.** If shops gain sales in it, the sentence isn't shown. That holds for captions too.
+  - Crime and early deaths are left out here. They need more words than a first minute has.
+  - With reduced motion the four steps are still pictures with a button "Next".
+  - Later visits start with the world. "Play the short story" on the world screen plays it again. It isn't called "how it works", because that is the page about the model.
+
+## States
+
+- Hover: the ground one step darker (plate to near). Press: `--sun-press` on yellow. Focus: 2 px `--focus` with 2 px distance, on deep ground in `--sun`. Disabled: 45% and a tooltip with the reason.
+- Loading: plates and rows stand at once, people fill in from the left within 400 ms. No spinner.
+- No data for a country: "We have no number for this. Here is what we used instead", with the method.
+- Click targets at least 40 high, 32 for the (i).
+
+## Checking a screen
+
+Screenshots at 1440 x 900, 1920 x 1080, 1280 x 800 and 1024 x 768, at pixel density 1 and 2. For motion, 6 seconds of video at Fast with a sudden 10% loss, looked at frame by frame: no jump of a standing person, no text that moves, no plate that changes size.
+
+## Open
+
+- Drawn as stills at 1440 x 900 but not in motion: Look closer, the caption, the world run, the first visit, the chain of causes, two futures, the stories, Tables and How it works.
+- Not tried yet: tablet and phone, reduced motion, pulling a curve by hand, the walk of the 100 figures.
+- The chance of unrest and the resentment scale depend on what the model can carry.
+- The colour of group 2 (factory) and pure red are close. Nothing else on the screen may be red.

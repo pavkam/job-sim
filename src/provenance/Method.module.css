@@ -1,0 +1,35 @@
+.method h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--text-m);
+}
+
+.method ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.method li::marker {
+  font-weight: var(--weight-strong);
+}
+
+.method details {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+
+.method summary {
+  width: fit-content;
+  padding: var(--space-1) 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.method summary:hover {
+  color: var(--ink);
+}
+
+.formula {
+  margin: var(--space-half) 0 var(--space-1);
+  padding-left: var(--space-2);
+  border-left: 2px solid var(--line);
+}

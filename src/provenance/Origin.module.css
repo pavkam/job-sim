@@ -1,0 +1,74 @@
+.origin {
+  overflow-wrap: anywhere;
+}
+
+.origin h2 {
+  font-size: var(--text-l);
+  line-height: var(--lead-l);
+}
+
+.origin h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--text-m);
+}
+
+.value {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-strong);
+  letter-spacing: -0.02em;
+  line-height: var(--lead-2xl);
+}
+
+.soft {
+  margin-top: var(--space-1);
+  color: var(--ink-soft);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  margin: 0;
+  padding: 0;
+  column-gap: var(--space-2);
+  font-size: var(--text-s);
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.steps li[data-result='true'] {
+  margin-top: var(--space-half);
+  padding-top: var(--space-half);
+  border-top: 1px solid var(--ink);
+}
+
+.amount {
+  font-size: var(--text-m);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-strong);
+  text-align: right;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.formula {
+  display: block;
+  color: var(--ink-soft);
+}
+
+.entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.all {
+  margin-top: var(--space-4);
+  font-size: var(--text-s);
+}

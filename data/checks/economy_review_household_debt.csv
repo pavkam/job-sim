@@ -1,0 +1,345 @@
+iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
+AFG,mortgage_debt,,total,imf_gdd,0.544819,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+AFG,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+AFG,consumer_debt,,total,imf_gdd,0.544819,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+AFG,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+ALB,mortgage_debt,,total,imf_gdd,12.753536,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+ALB,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+ALB,consumer_debt,,total,imf_gdd,12.753536,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+ALB,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+ARE,mortgage_debt,,total,imf_gdd,24.779436,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+ARE,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+ARE,consumer_debt,,total,imf_gdd,24.779436,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+ARE,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+ARG,mortgage_debt,,total,imf_gdd,4.690181,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+ARG,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+ARG,consumer_debt,,total,imf_gdd,4.690181,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+ARG,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+AUS,mortgage_debt,,total,imf_gdd,112.149453,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+AUS,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+AUS,consumer_debt,,total,imf_gdd,112.149453,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+AUS,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+AUT,mortgage_debt,,total,imf_gdd,44.01317,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+AUT,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+AUT,consumer_debt,,total,imf_gdd,44.01317,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+AUT,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+BEL,mortgage_debt,,total,imf_gdd,57.345913,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+BEL,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+BEL,consumer_debt,,total,imf_gdd,57.345913,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+BEL,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+BGD,mortgage_debt,,total,imf_gdd,6.217886,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+BGD,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+BGD,consumer_debt,,total,imf_gdd,6.217886,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+BGD,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+BGR,mortgage_debt,,total,imf_gdd,25.897721,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+BGR,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+BGR,consumer_debt,,total,imf_gdd,25.897721,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+BGR,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+BRA,mortgage_debt,,total,imf_gdd,36.35036,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+BRA,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+BRA,consumer_debt,,total,imf_gdd,36.35036,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+BRA,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+CAF,mortgage_debt,,total,imf_gdd,2.203092,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+CAF,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+CAF,consumer_debt,,total,imf_gdd,2.203092,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+CAF,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+CAN,mortgage_debt,,total,imf_gdd,100.066665,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+CAN,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+CAN,consumer_debt,,total,imf_gdd,100.066665,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+CAN,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+CHE,mortgage_debt,,total,imf_gdd,125.434772,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+CHE,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+CHE,consumer_debt,,total,imf_gdd,125.434772,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+CHE,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+CHL,mortgage_debt,,total,imf_gdd,44.806224,0.001,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+CHL,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+CHL,consumer_debt,,total,imf_gdd,44.806224,0.001,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+CHL,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+CHN,mortgage_debt,,total,imf_gdd,61.403692,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+CHN,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+CHN,consumer_debt,,total,imf_gdd,61.403692,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+CHN,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+CMR,mortgage_debt,,total,imf_gdd,4.44624,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+CMR,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+CMR,consumer_debt,,total,imf_gdd,4.44624,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+CMR,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+COG,mortgage_debt,,total,imf_gdd,4.611727,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+COG,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+COG,consumer_debt,,total,imf_gdd,4.611727,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+COG,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+COL,mortgage_debt,,total,imf_gdd,25.707414,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+COL,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+COL,consumer_debt,,total,imf_gdd,25.707414,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+COL,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+CRI,mortgage_debt,,total,imf_gdd,26.83016,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+CRI,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+CRI,consumer_debt,,total,imf_gdd,26.83016,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+CRI,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+CYP,mortgage_debt,,total,imf_gdd,59.605917,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+CYP,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+CYP,consumer_debt,,total,imf_gdd,59.605917,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+CYP,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+CZE,mortgage_debt,,total,imf_gdd,30.837368,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+CZE,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+CZE,consumer_debt,,total,imf_gdd,30.837368,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+CZE,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+DEU,mortgage_debt,,total,imf_gdd,49.928901,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+DEU,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+DEU,consumer_debt,,total,imf_gdd,49.928901,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+DEU,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+DNK,mortgage_debt,,total,imf_gdd,85.163196,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+DNK,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+DNK,consumer_debt,,total,imf_gdd,85.163196,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+DNK,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+ESP,mortgage_debt,,total,imf_gdd,43.704712,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+ESP,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+ESP,consumer_debt,,total,imf_gdd,43.704712,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+ESP,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+EST,mortgage_debt,,total,imf_gdd,38.398556,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+EST,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+EST,consumer_debt,,total,imf_gdd,38.398556,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+EST,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+FIN,mortgage_debt,,total,imf_gdd,63.305114,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+FIN,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+FIN,consumer_debt,,total,imf_gdd,63.305114,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+FIN,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+FRA,mortgage_debt,,total,imf_gdd,60.514811,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+FRA,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+FRA,consumer_debt,,total,imf_gdd,60.514811,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+FRA,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+GBR,mortgage_debt,,total,imf_gdd,76.17525,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+GBR,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+GBR,consumer_debt,,total,imf_gdd,76.17525,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+GBR,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+GRC,mortgage_debt,,total,imf_gdd,38.83263,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+GRC,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+GRC,consumer_debt,,total,imf_gdd,38.83263,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+GRC,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+HKG,mortgage_debt,,total,imf_gdd,87.997424,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+HKG,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+HKG,consumer_debt,,total,imf_gdd,87.997424,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+HKG,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+HND,mortgage_debt,,total,imf_gdd,39.717738,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+HND,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+HND,consumer_debt,,total,imf_gdd,39.717738,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+HND,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+HRV,mortgage_debt,,total,imf_gdd,30.300519,-0.001,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+HRV,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+HRV,consumer_debt,,total,imf_gdd,30.300519,-0.001,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+HRV,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+HUN,mortgage_debt,,total,imf_gdd,17.004347,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+HUN,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+HUN,consumer_debt,,total,imf_gdd,17.004347,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+HUN,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+IDN,mortgage_debt,,total,imf_gdd,16.16022,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+IDN,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+IDN,consumer_debt,,total,imf_gdd,16.16022,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+IDN,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+IND,mortgage_debt,,total,imf_gdd,40.768391,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+IND,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+IND,consumer_debt,,total,imf_gdd,40.768391,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+IND,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+IRL,mortgage_debt,,total,imf_gdd,29.625978,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+IRL,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+IRL,consumer_debt,,total,imf_gdd,29.625978,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+IRL,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+ISL,mortgage_debt,,total,imf_gdd,72.655587,-0.001,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+ISL,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+ISL,consumer_debt,,total,imf_gdd,72.655587,-0.001,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+ISL,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+ISR,mortgage_debt,,total,imf_gdd,42.309068,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+ISR,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+ISR,consumer_debt,,total,imf_gdd,42.309068,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+ISR,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+ITA,mortgage_debt,,total,imf_gdd,36.107283,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+ITA,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+ITA,consumer_debt,,total,imf_gdd,36.107283,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+ITA,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+JOR,mortgage_debt,,total,imf_gdd,36.9,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+JOR,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+JOR,consumer_debt,,total,imf_gdd,36.9,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+JOR,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+JPN,mortgage_debt,,total,imf_gdd,65.071183,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+JPN,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+JPN,consumer_debt,,total,imf_gdd,65.071183,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+JPN,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+KAZ,mortgage_debt,,total,imf_gdd,17.061383,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+KAZ,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+KAZ,consumer_debt,,total,imf_gdd,17.061383,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+KAZ,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+KOR,mortgage_debt,,total,imf_gdd,90.141012,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+KOR,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+KOR,consumer_debt,,total,imf_gdd,90.141012,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+KOR,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+LKA,mortgage_debt,,total,imf_gdd,12.018083,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+LKA,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+LKA,consumer_debt,,total,imf_gdd,12.018083,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+LKA,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+LSO,mortgage_debt,,total,imf_gdd,17.241975,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+LSO,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+LSO,consumer_debt,,total,imf_gdd,17.241975,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+LSO,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+LTU,mortgage_debt,,total,imf_gdd,22.022397,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+LTU,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+LTU,consumer_debt,,total,imf_gdd,22.022397,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+LTU,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+LUX,mortgage_debt,,total,imf_gdd,61.867045,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+LUX,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+LUX,consumer_debt,,total,imf_gdd,61.867045,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+LUX,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+LVA,mortgage_debt,,total,imf_gdd,19.364119,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+LVA,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+LVA,consumer_debt,,total,imf_gdd,19.364119,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+LVA,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+MAR,mortgage_debt,,total,imf_gdd,25.546867,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+MAR,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+MAR,consumer_debt,,total,imf_gdd,25.546867,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+MAR,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+MEX,mortgage_debt,,total,imf_gdd,16.712849,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+MEX,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+MEX,consumer_debt,,total,imf_gdd,16.712849,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+MEX,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+MKD,mortgage_debt,,total,imf_gdd,27.08484,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+MKD,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+MKD,consumer_debt,,total,imf_gdd,27.08484,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+MKD,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+MLT,mortgage_debt,,total,imf_gdd,48.740143,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+MLT,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+MLT,consumer_debt,,total,imf_gdd,48.740143,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+MLT,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+MMR,mortgage_debt,,total,imf_gdd,0.945633,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+MMR,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+MMR,consumer_debt,,total,imf_gdd,0.945633,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+MMR,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+MUS,mortgage_debt,,total,imf_gdd,31.446227,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+MUS,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+MUS,consumer_debt,,total,imf_gdd,31.446227,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+MUS,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+MYS,mortgage_debt,,total,imf_gdd,69.488062,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+MYS,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+MYS,consumer_debt,,total,imf_gdd,69.488062,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+MYS,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+NIC,mortgage_debt,,total,imf_gdd,16.499534,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+NIC,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+NIC,consumer_debt,,total,imf_gdd,16.499534,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+NIC,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+NLD,mortgage_debt,,total,imf_gdd,93.603735,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+NLD,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+NLD,consumer_debt,,total,imf_gdd,93.603735,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+NLD,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+NOR,mortgage_debt,,total,imf_gdd,88.616139,0.001,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+NOR,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+NOR,consumer_debt,,total,imf_gdd,88.616139,0.001,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+NOR,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+NPL,mortgage_debt,,total,imf_gdd,32.544611,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+NPL,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+NPL,consumer_debt,,total,imf_gdd,32.544611,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+NPL,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+NZL,mortgage_debt,,total,imf_gdd,90.253646,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+NZL,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+NZL,consumer_debt,,total,imf_gdd,90.253646,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+NZL,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+PAK,mortgage_debt,,total,imf_gdd,2.130226,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+PAK,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+PAK,consumer_debt,,total,imf_gdd,2.130226,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+PAK,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+PER,mortgage_debt,,total,imf_gdd,16.944874,0.001,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+PER,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+PER,consumer_debt,,total,imf_gdd,16.944874,0.001,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+PER,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+POL,mortgage_debt,,total,imf_gdd,22.890095,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+POL,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+POL,consumer_debt,,total,imf_gdd,22.890095,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+POL,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+PRT,mortgage_debt,,total,imf_gdd,53.323529,-0.001,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+PRT,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+PRT,consumer_debt,,total,imf_gdd,53.323529,-0.001,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+PRT,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+PRY,mortgage_debt,,total,imf_gdd,6.619443,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+PRY,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+PRY,consumer_debt,,total,imf_gdd,6.619443,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+PRY,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+ROU,mortgage_debt,,total,imf_gdd,10.749974,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+ROU,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+ROU,consumer_debt,,total,imf_gdd,10.749974,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+ROU,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+RUS,mortgage_debt,,total,imf_gdd,22.196313,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+RUS,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+RUS,consumer_debt,,total,imf_gdd,22.196313,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+RUS,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+SAU,mortgage_debt,,total,imf_gdd,35.328373,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+SAU,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+SAU,consumer_debt,,total,imf_gdd,35.328373,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+SAU,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+SGP,mortgage_debt,,total,imf_gdd,44.306536,-0.001,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+SGP,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+SGP,consumer_debt,,total,imf_gdd,44.306536,-0.001,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+SGP,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+SLB,mortgage_debt,,total,imf_gdd,8.644152,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+SLB,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+SLB,consumer_debt,,total,imf_gdd,8.644152,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+SLB,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+SLE,mortgage_debt,,total,imf_gdd,0.000955,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+SLE,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+SLE,consumer_debt,,total,imf_gdd,0.000955,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+SLE,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+SLV,mortgage_debt,,total,imf_gdd,28.033721,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+SLV,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+SLV,consumer_debt,,total,imf_gdd,28.033721,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+SLV,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+STP,mortgage_debt,,total,imf_gdd,4.751926,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+STP,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+STP,consumer_debt,,total,imf_gdd,4.751926,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+STP,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+SUR,mortgage_debt,,total,imf_gdd,5.057593,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+SUR,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+SUR,consumer_debt,,total,imf_gdd,5.057593,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+SUR,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+SVK,mortgage_debt,,total,imf_gdd,43.399163,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+SVK,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+SVK,consumer_debt,,total,imf_gdd,43.399163,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+SVK,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+SVN,mortgage_debt,,total,imf_gdd,24.307095,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+SVN,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+SVN,consumer_debt,,total,imf_gdd,24.307095,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+SVN,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+SWE,mortgage_debt,,total,imf_gdd,82.687623,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+SWE,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+SWE,consumer_debt,,total,imf_gdd,82.687623,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+SWE,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+TCD,mortgage_debt,,total,imf_gdd,3.020028,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+TCD,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+TCD,consumer_debt,,total,imf_gdd,3.020028,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+TCD,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+THA,mortgage_debt,,total,imf_gdd,86.716123,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+THA,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+THA,consumer_debt,,total,imf_gdd,86.716123,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+THA,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+TJK,mortgage_debt,,total,imf_gdd,8.172186,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+TJK,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+TJK,consumer_debt,,total,imf_gdd,8.172186,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+TJK,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+TUR,mortgage_debt,,total,imf_gdd,9.640149,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+TUR,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+TUR,consumer_debt,,total,imf_gdd,9.640149,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+TUR,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+UKR,mortgage_debt,,total,imf_gdd,3.623125,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+UKR,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+UKR,consumer_debt,,total,imf_gdd,3.623125,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+UKR,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+USA,mortgage_debt,,total,imf_gdd,69.353741,-0.001,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+USA,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+USA,consumer_debt,,total,imf_gdd,69.353741,-0.001,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+USA,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+VUT,mortgage_debt,,total,imf_gdd,30.648975,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+VUT,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+VUT,consumer_debt,,total,imf_gdd,30.648975,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+VUT,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+WSM,mortgage_debt,,total,imf_gdd,20.01756,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+WSM,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+WSM,consumer_debt,,total,imf_gdd,20.01756,0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+WSM,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+ZAF,mortgage_debt,,total,imf_gdd,33.721284,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+ZAF,mortgage_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.
+ZAF,consumer_debt,,total,imf_gdd,33.721284,-0.000,agrees,job-shock-review,2026-12-29,"Mortgage plus consumer debt, as percent of GDP, against the fresh IMF GDD household total for the same year; difference in percentage points."
+ZAF,consumer_debt,,range,,,,agrees,job-shock-review,2026-12-29,Percent of GDP between 0 and 150.

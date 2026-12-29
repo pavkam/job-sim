@@ -1,0 +1,157 @@
+.legend {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-4);
+  width: 15rem;
+  color: var(--on-deep);
+}
+
+.topic {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.topic select {
+  min-height: var(--target);
+  padding: 0 var(--space-3) 0 0;
+  border: 0;
+  border-radius: var(--radius);
+  appearance: none;
+  background: none;
+  cursor: pointer;
+  field-sizing: content;
+}
+
+.topic option {
+  background: var(--plate);
+  color: var(--ink);
+}
+
+.topic svg {
+  position: absolute;
+  right: var(--space-half);
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+  pointer-events: none;
+}
+
+.topic :focus-visible {
+  outline-color: var(--sun);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticks {
+  position: relative;
+  height: var(--lead-m);
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lead-m);
+  list-style: none;
+}
+
+.ticks li {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.ticks li:first-child {
+  transform: none;
+}
+
+.ticks li:last-child {
+  transform: translateX(-100%);
+}
+
+/* Boxes of 56 instead of 48 where the numbers are long, and every other one a line lower so that none touch. */
+.legend[data-wide],
+.legend[data-roomy] {
+  width: 17.5rem;
+}
+
+.legend[data-wide] .ticks {
+  height: calc(2 * var(--lead-m) - 0.25rem);
+}
+
+.legend[data-wide] .ticks li:nth-child(even) {
+  top: calc(var(--lead-m) - 0.25rem);
+}
+
+.steps li[data-marked] {
+  outline: 2px solid var(--on-deep);
+  outline-offset: 1px;
+}
+
+.fifth {
+  margin: 0;
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+}
+
+.none,
+.hatch {
+  width: 1.5rem;
+  height: var(--space-1);
+}
+
+.none {
+  border: 1px solid var(--map-1);
+  background: var(--map-none);
+}
+
+.hatch {
+  margin-left: var(--space-1);
+  background: repeating-linear-gradient(135deg, var(--map-3) 0 3px, var(--deep) 3px 4px);
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.head {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .legend {
+    position: static;
+    order: 4;
+    width: 12.25rem;
+    margin-bottom: var(--space-1);
+  }
+
+  .topic select {
+    min-height: 2.75rem;
+  }
+}

@@ -1,0 +1,350 @@
+/** Runs the model through real crises and sets what it says beside what happened. */
+import {
+  emptyScenario,
+  GROUP_IDS,
+  INDICATORS,
+  nodeIndex,
+  type ComparedFigure,
+  type Country,
+  type CrisisComparison,
+  type Fact,
+  type FactRecord,
+  type Indicator,
+  type IndicatorId,
+  type Run,
+  type Scenario,
+} from '../contract';
+import { checksOf } from './checks';
+import type { LibraryFile, PackedEffect, PackedEpisode } from './files';
+import { simulate } from './model/run';
+import { TAXONOMY } from './taxonomy';
+
+export interface Crisis {
+  readonly iso3: string;
+  /** Last year before it. */
+  readonly from: number;
+  readonly to: number;
+  /** What one of our own rules was chosen to fit, see data/effects/model.csv. */
+  readonly fitted: readonly ComparedFigure['id'][];
+}
+
+export const CRISES: readonly Crisis[] = [
+  { iso3: 'GRC', from: 2008, to: 2013, fitted: ['unemployment', 'gini'] },
+  { iso3: 'ESP', from: 2007, to: 2013, fitted: ['gini'] },
+  { iso3: 'USA', from: 2007, to: 2009, fitted: [] },
+];
+
+/** What a country starts from in the first year. Everything else is of today. */
+const PEOPLE = ['workforce', 'employment', 'unemployment_rate'] as const;
+const MONEY = [
+  'gdp',
+  'household_consumption',
+  'investment',
+  'exports',
+  'imports',
+  'labour_share',
+  'tax_revenue',
+  'government_spending',
+  'public_debt',
+  'gini',
+  'bad_loans',
+  'benefit_coverage',
+  'benefit_replacement',
+  'benefit_months',
+  'assistance_replacement',
+  'assistance_coverage',
+] as const;
+const CLOSE_ENOUGH = 1e-5;
+const MOST_TRIES = 20;
+
+/** Real records of one country by indicator and year. */
+export class History {
+  private readonly iso3: string;
+  private readonly library: LibraryFile;
+  private readonly own: readonly PackedEpisode[];
+
+  constructor(iso3: string, episodes: readonly PackedEpisode[], library: LibraryFile) {
+    this.iso3 = iso3;
+    this.library = library;
+    this.own = episodes.filter(one => one.iso3 === iso3);
+  }
+
+  find(indicator: IndicatorId, year: number): PackedEpisode | undefined {
+    return this.own.find(one => one.indicator === indicator && one.year === year);
+  }
+
+  get(indicator: IndicatorId, year: number): number {
+    const found = this.find(indicator, year);
+    if (found === undefined) {
+      throw new Error(`No ${indicator} for ${this.iso3} in ${year}`);
+    }
+    return found.value;
+  }
+
+  records(indicators: readonly IndicatorId[], years: readonly number[]): FactRecord[] {
+    return indicators.flatMap(id =>
+      years.flatMap(year => {
+        const found = this.find(id, year);
+        const { what, unit } = indicatorOf(id);
+        if (found === undefined) {
+          return [];
+        }
+        const source = this.library.sources[found.source];
+        const method = found.method === undefined ? undefined : this.library.methods[found.method];
+        return {
+          value: found.value,
+          year,
+          quality: found.quality,
+          iso3: this.iso3,
+          key: id,
+          indicator: id,
+          category: '',
+          label: id === 'gdp' ? 'GDP a year, without price rises (constant dollars)' : what,
+          unit,
+          ...(source && { source }),
+          locator: found.locator,
+          ...(method && { method }),
+          checks: checksOf(found.checks, this.library),
+          note: found.note,
+        };
+      }),
+    );
+  }
+}
+
+/** The country as it was in the first year, as far as there are records. */
+export function countryIn(
+  today: Country,
+  year: number,
+  history: History,
+): { country: Country; ofToday: readonly IndicatorId[] } {
+  const facts: Record<string, Fact> = { ...today.facts };
+  const ofToday: IndicatorId[] = [];
+  for (const id of [...PEOPLE, ...MONEY]) {
+    const found = history.find(id, year);
+    if (found === undefined) {
+      ofToday.push(id);
+    } else {
+      facts[id] = { value: found.value, year, quality: found.quality };
+    }
+  }
+  return { country: { ...today, facts }, ofToday };
+}
+
+/** Draws the losses that make the number of jobs follow the real one, year by year, and gives back the run. */
+export function followJobs(
+  country: Country,
+  { iso3, from, to }: Pick<Crisis, 'iso3' | 'from' | 'to'>,
+  history: History,
+  effects: readonly PackedEffect[],
+  outputKept: number,
+): Run {
+  const net: number[] = [];
+  const runWith = (all: readonly number[]): Run =>
+    simulate(country, sameForAll(iso3, from + 1, all, outputKept), effects, TAXONOMY);
+  const jobs0 = history.get('employment', from);
+  for (let year = from + 1; year <= to; year++) {
+    const wanted = history.get('employment', year) / jobs0;
+    const tooMany = (loss: number): number => {
+      const { months, metrics } = runWith([...net, loss]);
+      return metrics.employed.values[months]! / metrics.employed.baseline - wanted;
+    };
+    net.push(findZero(tooMany, -0.15, 0.3));
+  }
+  return runWith(net);
+}
+
+/** Where a falling function crosses zero: straight lines between two ends, halving the weight of an end that stays. */
+function findZero(of: (x: number) => number, low: number, high: number): number {
+  let [a, b, atA, atB] = [low, high, of(low), of(high)];
+  let x = (a + b) / 2;
+  for (let k = 0; k < MOST_TRIES; k++) {
+    x = atA === atB ? (a + b) / 2 : (a * atB - b * atA) / (atB - atA);
+    const here = of(x);
+    if (Math.abs(here) < CLOSE_ENOUGH) {
+      break;
+    }
+    if (here > 0) {
+      [a, atA, atB] = [x, here, atB / 2];
+    } else {
+      [b, atB, atA] = [x, here, atA / 2];
+    }
+  }
+  return x;
+}
+
+/** The same losses in every group. Below zero they are new jobs. */
+function sameForAll(
+  iso3: string,
+  from: number,
+  net: readonly number[],
+  outputKept: number,
+): Scenario {
+  const quiet = emptyScenario(iso3, from, from + net.length - 1);
+  const shock = {
+    lost: net.map(share => Math.max(0, share)),
+    created: net.map(share => Math.max(0, -share)),
+    pay: net.map(() => 1),
+  };
+  return {
+    ...quiet,
+    outputKept,
+    groups: { ...quiet.groups, ...Object.fromEntries(GROUP_IDS.map(id => [id, shock])) },
+  };
+}
+
+/** Share of those out of work who have been so for a year or longer. Those from before the crisis keep their share. */
+export function longShare(
+  { people, longOut, metrics, total }: Run,
+  month: number,
+  atStart: number,
+): number {
+  const outOfWork = people[nodeIndex('benefits')]![month]! + people[nodeIndex('noIncome')]![month]!;
+  const before = Math.min(outOfWork, metrics.unemploymentRate.baseline * total);
+  return outOfWork === 0 ? 0 : (longOut[month]! + before * atStart) / outOfWork;
+}
+
+export function compareCrisis(
+  today: Country,
+  crisis: Crisis,
+  episodes: readonly PackedEpisode[],
+  effects: readonly PackedEffect[],
+  library: LibraryFile,
+): CrisisComparison {
+  const { iso3, from, to } = crisis;
+  const history = new History(iso3, episodes, library);
+  const { country, ofToday } = countryIn(today, from, history);
+  const [lost, kept] = [0, 1].map(part => followJobs(country, crisis, history, effects, part));
+  const both = (of: (run: Run, month: number) => number) => ({
+    model: of(lost!, lost!.months),
+    modelOutputKept: of(kept!, kept!.months),
+  });
+  const valueIn = (id: IndicatorId, year: number): number | undefined =>
+    history.find(id, year)?.value;
+  const gdp0 = history.get('gdp', from);
+  const inOldGdp = (id: IndicatorId, year: number): number | undefined => {
+    const share = valueIn(id, year);
+    return share === undefined ? undefined : (share * history.get('gdp', year)) / gdp0;
+  };
+  const change = (
+    of: (id: IndicatorId, year: number) => number | undefined,
+    id: IndicatorId,
+  ): { real?: number } => {
+    const [before, after] = [of(id, from), of(id, to)];
+    return before === undefined || after === undefined ? {} : { real: after - before };
+  };
+  const level = (id: IndicatorId): { real?: number } => {
+    const real = valueIn(id, to);
+    return real === undefined ? {} : { real };
+  };
+  const moved = (id: keyof Run['metrics'], perGdp: boolean) =>
+    both(({ metrics }, month) => {
+      const { values, baseline } = metrics[id];
+      return (values[month]! - baseline) / (perGdp ? metrics.gdp.baseline : 1);
+    });
+  const behind = (...ids: IndicatorId[]): FactRecord[] => history.records(ids, [from, to]);
+  const longBefore = valueIn('long_term_unemployed_share', from);
+  const oldGdp = 'GDP in the first year';
+  const figures: Omit<ComparedFigure, 'fitted'>[] = [
+    {
+      id: 'unemployment',
+      name: 'Out of work and looking',
+      kind: 'level',
+      of: 'the workforce',
+      ...level('unemployment_rate'),
+      ...both(({ metrics }, month) => metrics.unemploymentRate.values[month]!),
+      records: behind('unemployment_rate'),
+    },
+    ...(longBefore === undefined
+      ? []
+      : [
+          {
+            id: 'longUnemployment',
+            name: 'Out of work for a year or longer',
+            kind: 'level',
+            of: 'those out of work',
+            ...level('long_term_unemployed_share'),
+            ...both((run, month) => longShare(run, month, longBefore)),
+            records: behind('long_term_unemployed_share'),
+          } as const,
+        ]),
+    {
+      id: 'gdp',
+      name: 'GDP',
+      kind: 'change',
+      of: oldGdp,
+      real: history.get('gdp', to) / gdp0 - 1,
+      ...moved('gdp', true),
+      records: behind('gdp'),
+    },
+    {
+      id: 'consumption',
+      name: 'Spending of households',
+      kind: 'change',
+      of: oldGdp,
+      ...change(inOldGdp, 'household_consumption'),
+      ...moved('consumption', true),
+      records: behind('household_consumption', 'gdp'),
+    },
+    {
+      id: 'investment',
+      name: 'Investment',
+      kind: 'change',
+      of: oldGdp,
+      ...change(inOldGdp, 'investment'),
+      ...moved('investment', true),
+      records: behind('investment', 'gdp'),
+    },
+    {
+      id: 'tax',
+      name: 'Taxes and social contributions',
+      kind: 'change',
+      of: oldGdp,
+      ...change(inOldGdp, 'tax_revenue'),
+      ...moved('taxRevenue', true),
+      records: behind('tax_revenue', 'gdp'),
+    },
+    {
+      id: 'publicDebt',
+      name: 'Public debt',
+      kind: 'change',
+      of: oldGdp,
+      ...change(inOldGdp, 'public_debt'),
+      // Already in GDP of the first year.
+      ...moved('publicDebt', false),
+      records: behind('public_debt', 'gdp'),
+    },
+    {
+      id: 'gini',
+      name: 'Inequality (Gini)',
+      kind: 'change',
+      of: 'the scale from 0 (all equal) to 100',
+      ...change(valueIn, 'gini'),
+      ...moved('gini', false),
+      records: behind('gini'),
+    },
+    {
+      id: 'badLoans',
+      name: 'Loans not paid back',
+      kind: 'change',
+      of: 'all loans',
+      ...change(valueIn, 'bad_loans'),
+      ...moved('badLoans', false),
+      records: behind('bad_loans'),
+    },
+  ];
+  return {
+    iso3,
+    name: today.name,
+    from,
+    to,
+    jobs: history.get('employment', to) / history.get('employment', from) - 1,
+    jobRecords: behind('employment'),
+    figures: figures.map(one => ({ ...one, fitted: crisis.fitted.includes(one.id) })),
+    ofToday: ofToday.map(id => indicatorOf(id).what),
+  };
+}
+
+function indicatorOf(id: IndicatorId): Indicator {
+  return (INDICATORS as readonly Indicator[]).find(one => one.id === id)!;
+}

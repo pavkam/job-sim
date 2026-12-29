@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.ico binary
+*.png binary
+*.woff2 binary
+
+# Large tables: not counted as code and folded in a diff.
+data/** linguist-documentation
+data/facts/*.csv linguist-generated
+data/checks/*.csv linguist-generated
+public/map/** linguist-generated

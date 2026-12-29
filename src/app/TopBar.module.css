@@ -1,0 +1,325 @@
+.bar {
+  position: absolute;
+  /* Its menus lie over whatever stands on a screen. */
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  justify-content: space-between;
+  height: var(--bar-height);
+  padding: 0 var(--space-3);
+  /* Between the two halves the bar lets the map through. */
+  pointer-events: none;
+}
+
+.left,
+.right,
+.links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.left,
+.right {
+  color: var(--ink);
+  transition: color var(--slow) var(--ease);
+}
+
+.left > *,
+.right > * {
+  pointer-events: auto;
+}
+
+.bar[data-left='deep'] .left,
+.bar[data-right='deep'] .right {
+  color: var(--on-deep);
+}
+
+.bar[data-left='deep'] .left :focus-visible,
+.bar[data-right='deep'] .right :focus-visible {
+  outline-color: var(--sun);
+}
+
+.name {
+  font-size: var(--text-l);
+  font-weight: var(--weight-strong);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-decoration: none;
+  text-underline-offset: 0.3em;
+  white-space: nowrap;
+}
+
+.link:hover,
+.link[aria-current='page'] {
+  text-decoration: underline;
+}
+
+.caret {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-left: var(--space-half);
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* When it gets tight, the name of the country gives way, never a link. */
+.left,
+.country {
+  min-width: 0;
+}
+
+.right,
+.caret {
+  flex: none;
+}
+
+.country {
+  position: relative;
+}
+
+.country .link {
+  max-width: 100%;
+}
+
+.country .link span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  left: calc(-1 * var(--space-3));
+  width: 21.25rem;
+}
+
+.search input {
+  box-shadow: var(--shadow-sheet);
+}
+
+.switch {
+  display: flex;
+  padding: var(--space-half);
+  border-radius: var(--radius-round);
+  background: var(--plate);
+}
+
+.switch a {
+  padding: var(--space-half) var(--space-2);
+  border-radius: var(--radius-round);
+  text-decoration: none;
+}
+
+.switch a[aria-current='page'] {
+  background: var(--ink);
+  color: var(--on-deep);
+}
+
+.shock {
+  display: flex;
+  gap: 0.35em;
+  align-items: center;
+  height: var(--target);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-round);
+  background: var(--plate);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.shock b {
+  font-weight: var(--weight-strong);
+}
+
+a.shock:hover {
+  background: var(--plate-near);
+}
+
+/* On the pages beside the app, whose ground is the plate. */
+.back {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  min-width: 0;
+  height: var(--target);
+  padding: 0 var(--space-2) 0 0.75rem;
+  border-radius: var(--radius-round);
+  background: var(--plate-near);
+  text-decoration: none;
+}
+
+.back:hover {
+  background: var(--ground);
+}
+
+.back svg {
+  flex: none;
+  width: 1rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+
+.back span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu,
+.home,
+.narrow,
+.brief {
+  display: none;
+}
+
+/* The links behind a button, see TopBar.tsx for when. */
+.bar[data-menu='true'] {
+  gap: var(--space-1);
+  padding-right: var(--space-1);
+}
+
+.bar[data-menu='true'] .right {
+  position: relative;
+}
+
+.bar[data-menu='true'] .menu {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  place-items: center;
+}
+
+.menu svg {
+  width: 1.25rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 1.75;
+}
+
+.bar[data-menu='true'] .links {
+  position: absolute;
+  top: 100%;
+  right: var(--space-half);
+  display: none;
+  flex-direction: column;
+  gap: 0;
+  align-items: stretch;
+  width: max-content;
+  min-width: 14rem;
+  max-width: min(20rem, calc(100vw - 2 * var(--space-2)));
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius);
+  background: var(--plate);
+  box-shadow: var(--shadow-sheet);
+  color: var(--ink);
+}
+
+.bar[data-menu='true'] .links[data-open='true'] {
+  display: flex;
+}
+
+.bar[data-menu='true'] .links .link {
+  white-space: nowrap;
+  min-height: 2.75rem;
+}
+
+.bar[data-menu='true'] .home {
+  display: inline-flex;
+}
+
+/* There the map of a country runs over the whole width. */
+@media (max-width: 1024px) {
+  .bar[data-summary='true'] .right {
+    color: var(--on-deep);
+  }
+
+  .bar[data-summary='true'] .right > button:focus-visible {
+    outline-color: var(--sun);
+  }
+}
+
+/* Beside the switch and what it is compared with. The way back to the world is in the menu. */
+@media (max-width: 800px) {
+  .bar[data-running='true'] .name {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .bar {
+    gap: var(--space-1);
+    padding: 0 var(--space-half) 0 var(--space-2);
+  }
+
+  .left {
+    flex: 1;
+    gap: var(--space-1);
+    justify-content: space-between;
+    min-width: 0;
+  }
+
+  .link {
+    min-height: 2.75rem;
+  }
+
+  .country .link {
+    font-weight: var(--weight-strong);
+  }
+
+  .search {
+    left: 0;
+    width: calc(100vw - 2 * var(--space-2));
+  }
+
+  .switch a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  /* No room beside the country and the switch, so it stands in the menu. */
+  .wide {
+    display: none;
+  }
+
+  .brief {
+    display: inline;
+  }
+
+  .back {
+    height: 2.75rem;
+  }
+
+  .narrow {
+    display: block;
+    height: auto;
+    padding: 0.625rem 0;
+    line-height: 1.5rem;
+    white-space: normal;
+  }
+}

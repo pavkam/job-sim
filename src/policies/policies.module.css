@@ -1,0 +1,284 @@
+/* "What could be done?" on Watch: DESIGN.md, the section with that name. */
+
+.pillRoom {
+  display: flex;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.pill {
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font-size: var(--text-m);
+  font-weight: var(--weight-strong);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* In a run of the whole world: one line and the way to a country, on the dark map and on the light stage. */
+.oneCountry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  color: inherit;
+  font-size: var(--text-s);
+  line-height: 20px;
+}
+
+/* In the band of a phone, as the pill there. */
+.oneCountry[data-short='true'] {
+  justify-content: center;
+}
+
+.oneCountry p {
+  margin: 0;
+}
+
+.oneCountry b {
+  font-weight: var(--weight-strong);
+}
+
+.oneCountry select {
+  max-width: 100%;
+  min-height: 40px;
+  padding: 0 var(--space-1);
+  border: 1.5px solid currentcolor;
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  pointer-events: auto;
+}
+
+.oneCountry option {
+  background: var(--plate);
+  color: var(--ink);
+}
+
+.pill b {
+  font-weight: var(--weight-strong);
+}
+
+.pillRoom[data-chosen='true'] .pill {
+  font-weight: 400;
+}
+
+.takeBack,
+.close {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.takeBack path,
+.close path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 1.75;
+}
+
+.list {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  margin-top: 8px;
+  overflow: hidden;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--ink);
+  pointer-events: auto;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.head h2 {
+  margin: 0;
+  font-size: var(--text-l);
+  font-weight: var(--weight-strong);
+}
+
+.head,
+.answers,
+.all {
+  flex: none;
+}
+
+/* What it is, who pays, disputed: these scroll when the window is low, "All side by side" stays under them (UX). */
+.words {
+  min-height: 0;
+  flex: 0 1 auto;
+  overflow: auto;
+}
+
+.answers {
+  display: grid;
+  gap: 0;
+}
+
+.answer {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  padding-right: var(--space-1);
+  border-radius: 999px;
+}
+
+.answer button[role='radio'] {
+  display: flex;
+  height: 100%;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: var(--text-m);
+  text-align: left;
+  cursor: pointer;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 1.5px solid currentcolor;
+  border-radius: 50%;
+}
+
+.answer[data-chosen='true'] {
+  background: var(--ink);
+  color: var(--plate);
+}
+
+.answer[data-chosen='true'] button[role='radio'] {
+  font-weight: var(--weight-strong);
+}
+
+.answer[data-chosen='true'] .dot {
+  box-shadow: inset 0 0 0 3px var(--ink);
+  background: currentcolor;
+}
+
+.caption {
+  margin-top: var(--space-1);
+  font-size: var(--text-s);
+}
+
+.before {
+  margin: var(--space-1) 0 0;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  line-height: 20px;
+}
+
+.all {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: var(--text-s);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* Phone, tablet and a low window: the list comes as a sheet from below over the charts; the pill stands in the band. */
+.list[data-sheet='true'] {
+  position: fixed;
+  z-index: 4;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  max-height: calc(62vh / var(--scale, 1));
+  margin: 0;
+  padding: var(--space-2) var(--space-2) calc(var(--space-2) + env(safe-area-inset-bottom));
+  border-radius: 16px 16px 0 0;
+  background: var(--plate);
+  box-shadow: 0 -8px 24px rgb(0 0 0 / 25%);
+  animation: rise var(--medium) var(--ease) both;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+/* Nobody stands behind the sheet. */
+.list[data-sheet='true'] .sentences {
+  background: none;
+}
+
+/* Wider than a phone it doesn't need the whole width. */
+@media (min-width: 641px) {
+  .list[data-sheet='true'] {
+    max-width: 36rem;
+    max-height: calc(72vh / var(--scale, 1));
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 1024px) {
+  .pillRoom {
+    margin: 0 0 4px;
+  }
+
+  .pill {
+    border-color: var(--on-deep);
+    color: var(--on-deep);
+  }
+
+  .takeBack {
+    color: var(--on-deep);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list[data-sheet='true'] {
+    animation: none;
+  }
+}
+
+/* Four sentences over the whole width, 14 / 20: the first and the last soft, the bill between them (DESIGN.md). */
+.sentences {
+  margin-top: var(--space-1);
+  background: var(--ground);
+  font-size: var(--text-s);
+  line-height: 20px;
+}
+
+.sentences p {
+  margin: 0 0 4px;
+}
+
+.sentences .soft {
+  color: var(--ink-soft);
+}
+
+.sentences b {
+  font-weight: var(--weight-strong);
+}

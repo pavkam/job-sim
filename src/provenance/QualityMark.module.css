@@ -1,0 +1,13 @@
+.mark {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.fill {
+  fill: var(--ink);
+  stroke: none;
+}

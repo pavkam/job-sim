@@ -1,0 +1,345 @@
+import { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router';
+import { formatPeople } from '../app/format';
+import { withArticle } from '../app/names';
+import { useCountries } from '../app/simulator';
+import { WORLD, type Run, type WorldRun } from '../contract';
+import { color, mapRamp } from '../design/tokens';
+import type { Target } from '../map/scene';
+import { WorldMap } from '../map/WorldMap';
+import { OneCountry } from '../policies/OneCountry';
+import { InfoButton } from '../provenance/InfoButton';
+import type { StageClock } from '../stage/clock';
+import { useEntry, usePlaying } from '../stage/useClock';
+import { dateWords } from '../stage/words';
+import {
+  ABROAD_FACT,
+  LIST_FROM_WORKERS,
+  listAt,
+  paintsAt,
+  stepsFor,
+  unrestAt,
+  WORLD_FACTS,
+} from './facts';
+import { useShockFrom } from './context';
+import type { WorldFact } from './facts';
+import { useClockDriver } from './useClockDriver';
+import { INSET, LOOK, PHONE_INSET } from './look';
+import { useLowWindow, usePhone, useTablet } from './usePhone';
+import styles from './world.module.css';
+import { stepLabels } from './legend';
+import { behindList, behindScale, hardWords } from './listSheet';
+
+interface Props {
+  readonly world: WorldRun;
+  readonly run: Run;
+  readonly clock: StageClock;
+}
+
+/** The list is renewed every month while paused or at Slow, else each January, so it can be read. */
+function useListEntry(clock: StageClock, entry: number): number {
+  const { playing, speed } = usePlaying(clock);
+  // In the first year there is no January since the start yet, so the list follows the months until then.
+  return !playing || speed === 'slow' || entry < 12 ? entry : entry - (entry % 12);
+}
+
+const capital = (words: string) => words.charAt(0).toUpperCase() + words.slice(1);
+
+/** The world run as a map whose colours change with the months. A click on a country opens its card. */
+export function WorldStage({ world, run, clock }: Props) {
+  const navigate = useNavigate();
+  useClockDriver(clock);
+  const entry = useEntry(clock);
+  const listEntry = useListEntry(clock, entry);
+  const { value: countries } = useCountries();
+  // With a shock in one country, the map shows what it does to the others, and that country stands outside the scale.
+  const shock = useShockFrom();
+  const facts = shock ? [ABROAD_FACT, ...WORLD_FACTS] : WORLD_FACTS;
+  const [fact, setFact] = useState<WorldFact>(facts[0]!);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<Target | null>(null);
+  // The first colours fade in over 400 ms after the wait, each later month over 200 ms (DESIGN.md).
+  const [fade, setFade] = useState(400);
+  useEffect(() => {
+    const timer = setTimeout(() => setFade(200), 500);
+    return () => clearTimeout(timer);
+  }, []);
+  const phone = usePhone();
+  const tablet = useTablet();
+  const low = useLowWindow();
+  const unrest = useMemo(() => unrestAt(world, entry), [world, entry]);
+  const steps = useMemo(() => stepsFor(world, fact, shock), [world, fact, shock]);
+  const paints = useMemo(() => {
+    const all = paintsAt(world, fact, steps, entry);
+    if (shock) {
+      all.set(shock, { colour: color.sun, estimated: false });
+    }
+    return all;
+  }, [world, fact, steps, entry, shock]);
+  const most = listAt(world, fact, listEntry, entry, 5, shock);
+  const { month, year } = dateWords(run, entry);
+  const nameOf = (iso3: string) => countries?.find(country => country.iso3 === iso3)?.name ?? iso3;
+  const indexOf = (iso3: string) => world.countries.indexOf(iso3);
+  /** Whether the shocked country has lost jobs by the month of the list. */
+  const reached = (iso3: string) =>
+    (WORLD_FACTS[0]!.value(world, indexOf(iso3), listEntry) ?? 0) > 0;
+  const valueWords = (iso3: string, shown: WorldFact = fact) => {
+    const value = shown.value(world, indexOf(iso3), entry);
+    return value === undefined ? 'no number' : shown.format(value);
+  };
+
+  return (
+    <div className={styles.world}>
+      <div className={styles.mapBox}>
+        <WorldMap
+          focus={null}
+          colours={paints}
+          fade={fade}
+          outlined={unrest}
+          inset={phone ? PHONE_INSET : INSET}
+          look={LOOK}
+          describe={iso3 =>
+            indexOf(iso3) < 0
+              ? `${nameOf(iso3)}: not in the run`
+              : `${nameOf(iso3)}, ${fact.name}: ${valueWords(iso3)}`
+          }
+          onHover={setHovered}
+          onPick={iso3 => {
+            if (indexOf(iso3) >= 0) {
+              clock.pause();
+              setPicked(iso3);
+            }
+          }}
+        />
+      </div>
+      <div className={styles.side}>
+        <h2 className={styles.date}>
+          {month} <b>{year}</b>
+        </h2>
+        {!picked && (
+          <section aria-label={fact.listName}>
+            <h3 className={styles.listName}>
+              {fact.listName}{' '}
+              {most.length > 0 && (
+                <InfoButton
+                  beside
+                  name={`${fact.listName}, ${month} ${year}`}
+                  question={{ kind: 'facts', iso3: WORLD, keys: [] }}
+                  known={() =>
+                    behindList({
+                      world,
+                      fact,
+                      countries: most.map(({ iso3 }) => iso3),
+                      entry,
+                      when: `${month} ${year}`,
+                      nameOf,
+                    })
+                  }
+                />
+              )}
+            </h3>
+            <ol className={styles.most}>
+              {most.map(({ iso3, value }) => (
+                <li key={iso3}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      clock.pause();
+                      setPicked(iso3);
+                    }}
+                  >
+                    <span>{nameOf(iso3)}</span>
+                    <span>
+                      {fact.second && <small>{fact.second(world, indexOf(iso3), entry)}</small>}
+                      <strong>{fact.format(value)}</strong>
+                    </span>
+                  </button>
+                </li>
+              ))}
+              {most.length === 0 && !shock && (
+                <li className={styles.soft}>Nothing has moved yet.</li>
+              )}
+            </ol>
+            {shock && (
+              <p className={styles.because}>
+                {most.length > 0
+                  ? `The jobs disappear only in ${withArticle(nameOf(shock))}. It buys less from the others, so they sell less.`
+                  : reached(shock)
+                    ? `${capital(withArticle(nameOf(shock)))} buys too little from the others for them to feel it.`
+                    : 'Nothing has reached the others yet.'}
+              </p>
+            )}
+            <p className={styles.soft} hidden={most.length === 0}>
+              Countries with fewer than {formatPeople(LIST_FROM_WORKERS)} working people are left
+              out. {hardWords(nameOf)}
+            </p>
+          </section>
+        )}
+        {/* On a tablet and a phone it stands in the band below. */}
+        {!picked && !tablet && !low && <OneCountry clock={clock} />}
+        {picked && (
+          <section className={styles.card} aria-label={nameOf(picked)}>
+            <header>
+              <h3>{nameOf(picked)}</h3>
+              <button
+                type="button"
+                className={styles.close}
+                aria-label={`Close ${nameOf(picked)}`}
+                onClick={() => setPicked(null)}
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="m3.5 3.5 9 9m0-9-9 9" />
+                </svg>
+              </button>
+            </header>
+            <p className={styles.cardFact}>
+              {fact.name}: <strong>{valueWords(picked)}</strong>
+            </p>
+            <dl>
+              {facts
+                .filter(other => other.id !== fact.id)
+                .slice(0, 3)
+                .map(other => (
+                  <div key={other.id}>
+                    <dt>{other.name}</dt>
+                    <dd>{valueWords(picked, other)}</dd>
+                  </div>
+                ))}
+            </dl>
+            <button
+              type="button"
+              className={styles.watch}
+              onClick={() =>
+                void navigate(
+                  picked === shock || !shock
+                    ? `/country/${picked}/watch?month=${entry}`
+                    : `/country/${picked}/watch?within=${shock}&month=${entry}`,
+                )
+              }
+            >
+              Watch this country
+            </button>
+          </section>
+        )}
+      </div>
+      <section className={styles.legend} aria-label="Colours of the map">
+        <div className={styles.topicRow}>
+          <label className={styles.topic}>
+            <span className={styles.spoken}>Colour the map by</span>
+            <select
+              value={fact.id}
+              onChange={event => {
+                const next = facts.find(({ id }) => id === event.target.value);
+                if (next) {
+                  setFact(next);
+                }
+              }}
+            >
+              {facts.map(({ id, name }) => (
+                <option key={id} value={id}>
+                  {name}
+                </option>
+              ))}
+            </select>
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
+            </svg>
+          </label>
+          <InfoButton
+            beside
+            name={`Colours of the map: ${fact.name}, ${month} ${year}`}
+            question={{ kind: 'facts', iso3: WORLD, keys: [] }}
+            known={() => behindScale({ fact, steps, when: `${month} ${year}`, nameOf })}
+          />
+        </div>
+        <ol className={styles.steps}>
+          {mapRamp.map((colour, index) => {
+            const from = fact.format(index === 0 ? steps.lowest : steps.breaks[index - 1]!);
+            const to = fact.format(
+              index === mapRamp.length - 1 ? steps.highest : steps.breaks[index]!,
+            );
+            return (
+              <li key={colour} style={{ background: colour }} title={`${from} to ${to}`}>
+                <span className={styles.spoken}>{`${from} to ${to}`}</span>
+              </li>
+            );
+          })}
+        </ol>
+        <ol className={styles.ticks} aria-hidden="true">
+          {stepLabels(fact.format, steps).map((label, index, all) => {
+            const at = `${(index / (all.length - 1)) * 100}%`;
+            return (
+              <li key={at} style={{ left: at }}>
+                {label}
+              </li>
+            );
+          })}
+        </ol>
+        {fact.roundSteps && (
+          // India looks spared otherwise (UX, task 313).
+          <p className={styles.soft}>
+            In poorer countries many turn to informal work, which pays less. They don’t count as
+            jobs lost.
+          </p>
+        )}
+        <p className={`${styles.soft} ${styles.keys}`}>
+          {shock && (
+            <span>
+              <span className={styles.shockKey} /> Where the jobs disappear
+            </span>
+          )}
+          <span>
+            <span className={styles.none} /> No figures
+          </span>
+          <span>
+            <span className={styles.unsure} /> Sources disagree
+          </span>
+          <span>
+            <span className={styles.unrestKey} /> Unrest, one example of when it could happen
+          </span>
+        </p>
+      </section>
+      {!picked && !tablet && low && (
+        <div className={styles.besideSwitch}>
+          <OneCountry clock={clock} short />
+        </div>
+      )}
+      {hovered && indexOf(hovered.iso3) >= 0 && (
+        <div
+          className={styles.label}
+          aria-hidden="true"
+          style={{ left: hovered.x + 12, top: hovered.y + 12 }}
+        >
+          <strong>{nameOf(hovered.iso3)}</strong>
+          <span>{valueWords(hovered.iso3)}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+interface SwitchProps {
+  readonly mode: 'map' | 'people';
+  readonly onMode: (mode: 'map' | 'people') => void;
+  /** Where it stands when the people fill the stage. Bottom left on the map. */
+  readonly at?: { readonly left: number; readonly top: number };
+}
+
+/** Map | People, at the lower left of a world run. */
+export function MapPeopleSwitch({ mode, onMode, at }: SwitchProps) {
+  return (
+    <div
+      className={styles.switch}
+      role="radiogroup"
+      aria-label="Show the world as"
+      style={at ? { left: at.left, right: 'auto', top: at.top, bottom: 'auto' } : undefined}
+    >
+      {(['map', 'people'] as const).map(id => (
+        <label key={id}>
+          <input type="radio" name="world-view" checked={mode === id} onChange={() => onMode(id)} />
+          <span>{id === 'map' ? 'Map' : 'People'}</span>
+        </label>
+      ))}
+    </div>
+  );
+}

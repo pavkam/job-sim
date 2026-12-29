@@ -1,0 +1,87 @@
+import { useMemo } from 'react';
+import { useLocation, useParams } from 'react-router';
+import { withArticle } from '../app/names';
+import { useCountries, useLoaded, useSimulator } from '../app/simulator';
+import { WORLD } from '../contract';
+import { scenarioFor, useScenario } from '../curves/useScenario';
+import { fromSearch } from '../share/address';
+import { useArrival } from '../share/arrival';
+import { AskedContext } from '../stage/asked';
+import { PlaceContext } from '../stage/place';
+import { worldFor } from '../stage/runs';
+import { WatchScreen } from '../stage/WatchScreen';
+import stageStyles from '../stage/stage.module.css';
+import { useOfferRun } from '../export/current';
+import { ShockFromContext, WorldRunContext } from './context';
+import { useProgress } from './progress';
+import { WorldWait } from './WorldWait';
+import styles from './world.module.css';
+
+/**
+ * What a shock in one country does to the others: the world run with the jobs lost only there, on the world map at the
+ * month in the address (DESIGN.md, What it does to other countries).
+ */
+export function AbroadRoute() {
+  const { iso3 = '' } = useParams();
+  const { search } = useLocation();
+  const setMonth = useArrival(state => state.setMonth);
+  const start = useMemo(() => {
+    const link = fromSearch(search);
+    if (link !== 'damaged' && link?.month !== undefined) {
+      return link.month;
+    }
+    const month = Number(new URLSearchParams(search).get('month'));
+    return Number.isInteger(month) && month > 0 ? month : undefined;
+  }, [search]);
+  const simulator = useSimulator();
+  const { value: countries } = useCountries();
+  const draft = useScenario(state => state.curves.draft);
+  const outputKept = useScenario(state => state.outputKept);
+  const benefits = useScenario(state => state.benefits);
+  const scenario = useMemo(
+    () => scenarioFor(iso3, { draft, outputKept, benefits }),
+    [iso3, draft, outputKept, benefits],
+  );
+  const job = useMemo(() => worldFor(simulator, scenario), [simulator, scenario]);
+  const progress = useProgress(job);
+  const { value: world, failed } = useLoaded(job.promise);
+  useOfferRun(world?.total);
+  const place = countries?.find(country => country.iso3 === iso3)?.name ?? '';
+  // The numbers here are the world's. The run is named after the country with the shock, so without this the (i) and all
+  // that asks for the place of the run would speak of that country.
+  const run = useMemo(
+    () => world && { ...world.total, scenario: { ...world.total.scenario, where: WORLD } },
+    [world],
+  );
+  const asked = useMemo(() => ({ scenario, inWorld: WORLD }), [scenario]);
+
+  if (failed) {
+    return <p className={stageStyles.failed}>This run could not be computed. Try another curve.</p>;
+  }
+  return (
+    <main className={stageStyles.route}>
+      <h1 className={styles.spoken}>
+        What a shock in {withArticle(place || iso3)} does to other countries
+      </h1>
+      {world && run ? (
+        <PlaceContext value="the whole world">
+          <AskedContext value={asked}>
+            <WorldRunContext value={world}>
+              <ShockFromContext value={iso3}>
+                <WatchScreen
+                  key={`abroad-${iso3}`}
+                  run={run}
+                  playing={!start}
+                  start={start}
+                  onMonth={setMonth}
+                />
+              </ShockFromContext>
+            </WorldRunContext>
+          </AskedContext>
+        </PlaceContext>
+      ) : (
+        <WorldWait from={scenario.from} progress={progress} />
+      )}
+    </main>
+  );
+}

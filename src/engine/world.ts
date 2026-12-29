@@ -1,0 +1,211 @@
+import {
+  emptyScenario,
+  factOf,
+  GROUP_IDS,
+  METRICS,
+  NODE_IDS,
+  WORLD,
+  WORLD_METRIC_IDS,
+  yearCount,
+  type Country,
+  type Flow,
+  type GroupId,
+  type GroupSeries,
+  type MetricId,
+  type Run,
+  type Scenario,
+  type Series,
+  type WorldMetricId,
+  type WorldRun,
+} from '../contract';
+import { beyondReal } from './model/beyond';
+import type { Abroad, Simulation } from './model/run';
+import { linkTrade } from './trade';
+
+/** What one country goes through in a world run. */
+export function scenarioIn(scenario: Scenario, iso3: string): Scenario {
+  return scenario.where === WORLD || scenario.where === iso3
+    ? { ...scenario, where: iso3 }
+    : { ...emptyScenario(iso3, scenario.from, scenario.to), benefits: scenario.benefits };
+}
+
+/** Hears which part of the work is done, 0 to 1. */
+export type Report = (part: number) => void;
+/** About how much of the work is done when all months are calculated. The rest is adding up. */
+const MONTHS_PART = 0.8;
+
+export interface LinkedWorld {
+  readonly world: WorldRun;
+  /** What each country could no longer sell abroad, by month. With it, a country runs alone as it did here. */
+  readonly abroad: ReadonlyMap<string, Abroad>;
+}
+
+/**
+ * Runs all countries together, month by month, and adds them up. What a country buys less in one month is missing in the
+ * sales of the others in the next, so the order of the countries doesn't matter.
+ */
+export function runWorld(
+  scenario: Scenario,
+  countries: readonly Country[],
+  begin: (country: Country, scenario: Scenario, abroad: Abroad) => Simulation,
+  report: Report = () => undefined,
+): LinkedWorld {
+  const entries = yearCount(scenario) * 12 + 1;
+  const empty = (): Float64Array => new Float64Array(entries);
+  const people = NODE_IDS.map(empty);
+  const flows = new Map<string, Flow>();
+  const pay = GROUP_IDS.map(empty);
+  const fifths = Array.from({ length: 5 }, empty);
+  const unrestRange = { low: empty(), high: empty() };
+  const longOut = empty();
+  const informal = empty();
+  const unrest: Run['unrest'][] = [];
+  const beyond: Run['beyond'][] = [];
+  const series = Object.fromEntries(
+    WORLD_METRIC_IDS.map(id => [id, new Float32Array(entries * countries.length)]),
+  ) as Record<WorldMetricId, Float32Array>;
+  const allPeople = countries.reduce((sum, country) => sum + weightOf(country, 'workforce'), 0);
+  const allGdp = countries.reduce((sum, country) => sum + weightOf(country, 'gdp'), 0);
+  let metrics: Record<MetricId, Series> | undefined;
+  let occupations: Run['occupations'] = [];
+  let sectors: Run['sectors'] = [];
+  let total = 0;
+
+  const exportsLost = countries.map(empty);
+  const running = countries.map((country, c) =>
+    begin(country, scenarioIn(scenario, country.iso3), { exportsLost: exportsLost[c]! }),
+  );
+  const passOn = linkTrade(
+    countries.map((country, c) => ({
+      country,
+      exports: running[c]!.exports,
+      imports: running[c]!.imports,
+    })),
+  );
+  for (let month = 1; month < entries; month++) {
+    running.forEach(one => one.step(month));
+    if (month % 6 === 0) {
+      report((MONTHS_PART * month) / entries);
+    }
+    if (month + 1 < entries) {
+      const lost = passOn(running.map(one => one.importsLost()));
+      lost.forEach((share, c) => (exportsLost[c]![month + 1] = share));
+    }
+  }
+
+  countries.forEach((country, c) => {
+    const run = running[c]!.finish();
+    if (c % 20 === 0) {
+      report(MONTHS_PART + ((1 - MONTHS_PART) * c) / countries.length);
+    }
+    const byPeople = weightOf(country, 'workforce') / allPeople;
+    const byGdp = weightOf(country, 'gdp') / allGdp;
+    total += run.total;
+    run.people.forEach((values, node) => add(people[node]!, values, 1));
+    for (const { from, to, people: moved } of run.flows) {
+      const key = `${from}>${to}`;
+      const flow = flows.get(key) ?? { from, to, people: empty() };
+      flows.set(key, flow);
+      add(flow.people, moved, 1);
+    }
+    run.fifths.forEach((values, k) => add(fifths[k]!, values, byPeople));
+    add(longOut, run.longOut, 1);
+    add(informal, run.informal, 1);
+    unrest.push(run.unrest);
+    beyond.push(run.beyond);
+    add(unrestRange.low, run.unrestRange.low, byPeople);
+    add(unrestRange.high, run.unrestRange.high, byPeople);
+    // Pay is averaged over the people in the group, and sales over GDP, see below.
+    GROUP_IDS.forEach((id, g) => {
+      const own = run.groups[id].pay;
+      const working = run.people[g]!;
+      pay[g]!.forEach((value, m) => (pay[g]![m] = value + own[m]! * working[m]!));
+    });
+    if (c === 0) {
+      occupations = run.occupations.map(({ id }) => ({ id, people: empty() }));
+      sectors = run.sectors.map(({ id }) => ({ id, people: empty(), sales: empty() }));
+    }
+    run.occupations.forEach((one, k) => add(occupations[k]!.people, one.people, 1));
+    run.sectors.forEach((one, k) => {
+      add(sectors[k]!.people, one.people, 1);
+      add(sectors[k]!.sales, one.sales, byGdp);
+    });
+    WORLD_METRIC_IDS.forEach(id => series[id].set(run.metrics[id].values, c * entries));
+
+    metrics ??= emptyLike(run, entries);
+    for (const { id, combine } of METRICS) {
+      const weight = combine === 'sum' ? 1 : combine === 'people' ? byPeople : byGdp;
+      const into = metrics[id];
+      const own = run.metrics[id];
+      add(into.values, own.values, weight);
+      into.causes.forEach((cause, k) => add(cause.values, own.causes[k]!.values, weight));
+      metrics[id] = { ...into, baseline: into.baseline + own.baseline * weight };
+    }
+  });
+  if (metrics === undefined) {
+    throw new Error('A world needs countries');
+  }
+  pay.forEach((values, g) => {
+    values.forEach((value, m) => {
+      const working = people[g]![m]!;
+      values[m] = working === 0 ? 0 : value / working;
+    });
+  });
+  const all = beyondReal({ metrics, informal, total });
+  const world: WorldRun = {
+    countries: countries.map(({ iso3 }) => iso3),
+    unrest,
+    beyond,
+    series,
+    total: {
+      scenario,
+      months: entries - 1,
+      total,
+      people,
+      flows: [...flows.values()],
+      metrics,
+      groups: Object.fromEntries(
+        GROUP_IDS.map((id, g) => [id, { pay: pay[g]! } satisfies GroupSeries]),
+      ) as Record<GroupId, GroupSeries>,
+      fifths,
+      // Each country has its own times of unrest. The world has none of its own.
+      unrest: [],
+      unrestRange,
+      longOut,
+      informal,
+      occupations,
+      sectors,
+      ...(all && { beyond: all }),
+    },
+  };
+  return {
+    world,
+    abroad: new Map(countries.map(({ iso3 }, c) => [iso3, { exportsLost: exportsLost[c]! }])),
+  };
+}
+
+function weightOf(country: Country, indicator: 'workforce' | 'gdp'): number {
+  return factOf(country, indicator)?.value ?? 0;
+}
+
+function add(into: Float64Array, from: Float64Array, weight: number): void {
+  for (let m = 0; m < into.length; m++) {
+    into[m]! += from[m]! * weight;
+  }
+}
+
+function emptyLike(run: Run, entries: number): Record<MetricId, Series> {
+  return Object.fromEntries(
+    METRICS.map(({ id }) => [
+      id,
+      {
+        values: new Float64Array(entries),
+        baseline: 0,
+        causes: run.metrics[id].causes.map(cause => ({
+          ...cause,
+          values: new Float64Array(entries),
+        })),
+      } satisfies Series,
+    ]),
+  ) as unknown as Record<MetricId, Series>;
+}

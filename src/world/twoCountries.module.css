@@ -1,0 +1,137 @@
+/* The middle with two countries: DESIGN.md, "Two countries". Text lies above the walking figures. */
+.two {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--ink);
+  pointer-events: auto;
+}
+
+.two p {
+  margin: 0;
+}
+
+.two .when {
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--weight-text);
+  line-height: 24px;
+}
+
+.two .when button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-weight: var(--weight-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pair {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.country {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+/* Takes what the words below leave. */
+.shapeBox {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.outline {
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.name {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.two[data-least='true'] .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smaller {
+  font-size: 24px;
+  font-weight: var(--weight-strong);
+  line-height: 32px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Window pixels, not page pixels: see src/app/bigScreen.ts. */
+:where(:root[data-low~='820']) .smaller {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.jobs {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+
+.why {
+  font-size: 16px;
+  line-height: 24px;
+  text-wrap: balance;
+}
+
+.end {
+  white-space: nowrap;
+}
+
+.end button {
+  margin-left: 6px;
+}
+
+.why[data-small='true'] {
+  font-size: var(--text-s);
+  line-height: 20px;
+}
+
+.reasons {
+  margin: 0 var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.reasons h2 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-l);
+}
+
+.reasons ul {
+  display: grid;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.reasons li {
+  display: grid;
+  gap: 2px;
+}
+
+.soft {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}

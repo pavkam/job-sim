@@ -1,0 +1,169 @@
+import { expect, test } from 'vitest';
+import type { WorldRun } from '../contract';
+import { mixColour } from '../map/scene';
+import { behindList } from './listSheet';
+import {
+  ABROAD_FACT,
+  listAt,
+  unrestAt,
+  mostAt,
+  paintsAt,
+  stepOf,
+  stepsFor,
+  WORLD_FACTS,
+  roundBreaks,
+} from './facts';
+
+/** Two countries over two months: A loses 100 jobs, B none. */
+function tiny(): WorldRun {
+  const months = 2;
+  const series = (a: number[], b: number[]) => new Float32Array([...a, ...b]);
+  return {
+    total: { months } as WorldRun['total'],
+    countries: ['AAA', 'BBB'],
+    unrest: [[{ from: 2, to: 2 }], []],
+    beyond: [],
+    series: {
+      employed: series([2_000_000, 1_999_950, 1_999_900], [500, 500, 500]),
+      unemploymentRate: series([0.05, 0.08, 0.1], [0.04, 0.04, 0.04]),
+      gdp: series([10, 9.8, 9.5], [5, 5, 5]),
+      averagePay: series([1, 1, 0.99], [1, 1, 1]),
+      taxRevenue: series([1, 1, 1], [1, 1, 1]),
+      budgetBalance: series([0, 0, 0], [0, 0, 0]),
+      housePrices: series([1, 1, 1], [1, 1, 1]),
+      gini: series([0.3, 0.3, 0.3], [0.3, 0.3, 0.3]),
+      resentment: series([0.2, 0.3, 0.4], [0.2, 0.2, 0.2]),
+      unrestChance: series([0, 0, 0], [0, 0, 0]),
+    },
+  };
+}
+
+const jobsLost = WORLD_FACTS.find(({ id }) => id === 'jobsLost')!;
+
+test("the map opens on jobs lost since the start, counted from each country's own start", () => {
+  expect(jobsLost.id).toBe('jobsLost');
+  const world = tiny();
+  expect(jobsLost.value(world, 0, 2)).toBe(100);
+  expect(jobsLost.value(world, 1, 2)).toBe(0);
+});
+
+test('colour steps span the whole run, so the same colour means the same in every month', () => {
+  const world = tiny();
+  const steps = stepsFor(world, jobsLost);
+  expect(steps.lowest).toBe(0);
+  expect(steps.highest).toBe(100);
+  expect(stepOf(0, steps)).toBe(0);
+  expect(stepOf(100, steps)).toBe(4);
+  const start = paintsAt(world, jobsLost, steps, 0);
+  expect(start.get('AAA')!.colour).toBe(start.get('BBB')!.colour);
+  const end = paintsAt(world, jobsLost, steps, 2);
+  expect(end.get('AAA')!.colour).not.toBe(end.get('BBB')!.colour);
+});
+
+test('the list holds only large countries that lost something, most first', () => {
+  const world = tiny();
+  expect(mostAt(world, jobsLost, 0)).toEqual([]);
+  expect(mostAt(world, jobsLost, 2)).toEqual([{ iso3: 'AAA', value: 100 }]);
+});
+
+test('colours fade through the colours between them', () => {
+  expect(mixColour('#000000', '#ffffff', 0)).toBe('#000000');
+  expect(mixColour('#000000', '#ffffff', 0.5)).toBe('#808080');
+  expect(mixColour('#35707a', '#e6f1ee', 1)).toBe('#e6f1ee');
+});
+
+test('a country is outlined only while its unrest lasts', () => {
+  expect([...unrestAt(tiny(), 1)]).toEqual([]);
+  expect([...unrestAt(tiny(), 2)]).toEqual(['AAA']);
+});
+
+test('the shocked country stands outside the scale and the list of those hit elsewhere', () => {
+  const world = tiny();
+  expect(ABROAD_FACT.format(0.044)).toBe('4.4% lower');
+  expect(ABROAD_FACT.value(world, 0, 2)).toBeCloseTo(0.05, 6);
+  expect(mostAt(world, ABROAD_FACT, 2, 5, 'AAA')).toEqual([]);
+  // A small effect looks small: the scale never ends below 1% lower.
+  expect(stepsFor(world, ABROAD_FACT, 'AAA').highest).toBe(0.01);
+});
+
+test('countries that hardly moved stay off the list', () => {
+  const world = tiny();
+  expect(mostAt(world, ABROAD_FACT, 1).map(({ iso3 }) => iso3)).toEqual(['AAA']);
+  expect(mostAt(world, { ...ABROAD_FACT, listFrom: 0.03 }, 1)).toEqual([]);
+});
+
+test('the list beside the map keeps the order of January but says the numbers of the month on the date', () => {
+  const world = tiny();
+  // Ordered by month 1, when A had lost 50; shown in month 2, when A has lost 100.
+  expect(mostAt(world, jobsLost, 1)).toEqual([{ iso3: 'AAA', value: 50 }]);
+  expect(listAt(world, jobsLost, 1, 2)).toEqual([{ iso3: 'AAA', value: 100 }]);
+});
+
+test('the (i) of the list tells the numbers of the list, and what each was made from', () => {
+  const told = behindList({
+    world: tiny(),
+    fact: ABROAD_FACT,
+    countries: ['AAA'],
+    entry: 2,
+    when: 'March 2027',
+    nameOf: iso3 => `Land ${iso3}`,
+  });
+  expect(told.what).toContain('in March 2027');
+  expect(told.steps).toEqual([
+    { text: 'Land AAA: 5.0% lower', formula: 'GDP: $10 at the start, $9.5 now' },
+  ]);
+});
+
+/** Countries over two months, each losing a share of its workers by month 2. */
+function many(countries: readonly { iso3: string; workers: number; lost: number }[]): WorldRun {
+  const months = 2;
+  const base = tiny();
+  const series = (each: (one: (typeof countries)[number]) => number[]) =>
+    new Float32Array(countries.flatMap(each));
+  return {
+    ...base,
+    total: { months } as WorldRun['total'],
+    countries: countries.map(({ iso3 }) => iso3),
+    unrest: countries.map(() => []),
+    series: {
+      ...base.series,
+      employed: series(({ workers, lost }) => [
+        workers,
+        workers * (1 - lost / 2),
+        workers * (1 - lost),
+      ]),
+      ...Object.fromEntries(
+        Object.entries(base.series)
+          .filter(([id]) => id !== 'employed')
+          .map(([id]) => [id, series(() => [1, 1, 1])]),
+      ),
+    },
+  };
+}
+
+const shareLost = WORLD_FACTS.find(({ id }) => id === 'shareLost')!;
+
+test('the share of jobs lost gets equal round steps from zero, set by the large countries', () => {
+  // UX's check on the six stories: 14.2% at most gives 3/6/9/12; 16.5% gives 4/8/12/16; 2.1% gives 0.5/1/1.5/2.
+  expect(roundBreaks(0.142)).toEqual([0.03, 0.06, 0.09, 0.12]);
+  expect(roundBreaks(0.165)).toEqual([0.04, 0.08, 0.12, 0.16]);
+  expect(roundBreaks(0.021)).toEqual([0.005, 0.01, 0.015, 0.02]);
+  // A small country losing more doesn't set the steps.
+  const world = many([
+    { iso3: 'SML', workers: 5e5, lost: 0.4 },
+    { iso3: 'USA', workers: 1.6e8, lost: 0.142 },
+    { iso3: 'IND', workers: 4e8, lost: 0.01 },
+  ]);
+  const steps = stepsFor(world, shareLost);
+  expect(steps.breaks).toEqual([0.03, 0.06, 0.09, 0.12]);
+  expect(steps.lowest).toBe(0);
+});
+
+test('places whose rank hangs on which publisher we believe stay off the lists, not off the map', () => {
+  const world = many([
+    { iso3: 'TKM', workers: 3e6, lost: 0.2 },
+    { iso3: 'DEU', workers: 4e7, lost: 0.05 },
+  ]);
+  expect(mostAt(world, shareLost, 2).map(({ iso3 }) => iso3)).toEqual(['DEU']);
+  expect(paintsAt(world, shareLost, stepsFor(world, shareLost), 2).has('TKM')).toBe(true);
+});

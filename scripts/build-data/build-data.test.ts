@@ -1,0 +1,141 @@
+import { describe, expect, it } from 'vitest';
+import { parseCsv } from '../../src/engine/csv';
+import { findProblems, uncheckedIn } from './check';
+import { type Data, type Row } from './data';
+
+const rows = (...cells: Record<string, string>[]): Row[] =>
+  cells.map((one, k) => ({ at: `test, record ${k + 1}`, cells: one }));
+const GROUPS = [
+  'farming',
+  'factory',
+  'trades',
+  'services',
+  'care',
+  'office',
+  'knowledge',
+  'executive',
+];
+const fact = {
+  iso3: 'ABC',
+  indicator: 'gdp',
+  category: '',
+  value: '5',
+  unit: 'usd_per_year',
+  year: '2025',
+  source_id: 's',
+  locator: 'table 1',
+  quality: 'measured',
+  method_id: '',
+  note: '',
+};
+const source = {
+  source_id: 's',
+  title: 'T',
+  publisher: 'P',
+  url: 'https://example.org',
+  accessed: '2026-12-28',
+  licence: 'L',
+};
+
+function dataWith(tables: Partial<Data['tables']>): Data {
+  return {
+    tables: {
+      facts: [],
+      episodes: [],
+      sources: rows(source),
+      methods: [],
+      checks: [],
+      episode_checks: [],
+      effects: [],
+      ...tables,
+    },
+    groups: [],
+    occupations: [],
+    sectors: [],
+    countries: [],
+    codes: { group: new Set(GROUPS) },
+    problems: [],
+  };
+}
+const problemsOf = (changes: Record<string, string>): string[] =>
+  findProblems(dataWith({ facts: rows({ ...fact, ...changes }) }));
+
+describe('the data rules', () => {
+  it('refuse a place that would be simulated without all numbers', () => {
+    const workforce = { ...fact, indicator: 'workforce', unit: 'people' };
+    const problems = findProblems(dataWith({ facts: rows(workforce) }));
+    expect(problems).toContain('facts, ABC can be simulated, but has no gdp');
+    expect(problems.join()).not.toContain('sector_inputs');
+  });
+
+  it('accept a complete record', () => {
+    expect(problemsOf({})).toEqual([]);
+  });
+
+  it.each([
+    ['no source', { source_id: '' }],
+    ['no place in the source', { locator: '' }],
+    ['an unknown quality', { quality: 'good' }],
+    ['a guess without a method', { quality: 'estimated' }],
+    ['another unit', { unit: 'usd' }],
+    ['an unknown indicator', { indicator: 'gdpp' }],
+    ['a category where none belongs', { category: 'farming' }],
+    ['a percentage as a share', { indicator: 'unemployment_rate', unit: 'share', value: '5.1' }],
+    ['no value', { value: '' }],
+  ])('refuse a record with %s', (_, changes) => {
+    expect(problemsOf(changes)).toHaveLength(1);
+  });
+
+  it('take pay in local money for a real episode, but not for a country of today', () => {
+    const pay = { ...fact, indicator: 'average_pay', unit: 'lcu_per_year_nominal' };
+    expect(findProblems(dataWith({ episodes: rows(pay) }))).toEqual([]);
+    expect(findProblems(dataWith({ facts: rows(pay) }))).toHaveLength(1);
+    expect(findProblems(dataWith({ episodes: rows({ ...pay, unit: 'usd' }) }))).toHaveLength(1);
+  });
+
+  it('tie the check of a real episode to its own year', () => {
+    const check = {
+      ...{ iso3: 'ABC', indicator: 'gdp', category: '', year: '2025', check: 'second_source' },
+      ...{ second_source_id: 's', result: 'agrees', checked_by: 'someone' },
+      checked_on: '2026-12-29',
+    };
+    const checked = (changes: Record<string, string>) =>
+      dataWith({ episodes: rows(fact), episode_checks: rows({ ...check, ...changes }) });
+    expect(findProblems(checked({}))).toEqual([]);
+    expect(uncheckedIn(checked({})).episodes).toEqual([]);
+    expect(findProblems(checked({ year: '2024' }))).toHaveLength(1);
+    expect(uncheckedIn(checked({ year: '2024' })).episodes).toHaveLength(1);
+    expect(findProblems(checked({ second_source_id: 'nobody' }))).toHaveLength(1);
+    // The growth of one year beside the size itself: that can't agree.
+    expect(findProblems(checked({ second_value: '0.00114' }))).toHaveLength(1);
+    expect(findProblems(checked({ second_value: fact.value }))).toEqual([]);
+  });
+
+  it('find a fact that nobody checked', () => {
+    expect(uncheckedIn(dataWith({ facts: rows(fact) })).facts).toHaveLength(1);
+  });
+
+  it('let two researchers cite one source, but not in two versions', () => {
+    const cited = (changes: Record<string, string>): string[] =>
+      findProblems(dataWith({ sources: rows(source, { ...source, ...changes }) }));
+    expect(cited({ accessed: '2026-12-29' })).toEqual([]);
+    expect(cited({ title: 'Another' })).toHaveLength(1);
+  });
+
+  it('refuse the same record twice, and parts that miss the whole', () => {
+    expect(findProblems(dataWith({ facts: rows(fact, fact) }))).toHaveLength(1);
+    const share = { indicator: 'employment_by_group', unit: 'share', value: '0.4' };
+    expect(problemsOf({ ...share, category: 'farming' })).toEqual([
+      'facts, ABC: employment_by_group adds up to 0.4000, not 1',
+    ]);
+  });
+});
+
+describe('CSV', () => {
+  it('reads quotes, commas and line ends inside a field', () => {
+    expect(parseCsv('a,b\n"x, ""y""\nz",\n1,2')).toEqual([
+      { a: 'x, "y"\nz', b: '' },
+      { a: '1', b: '2' },
+    ]);
+  });
+});

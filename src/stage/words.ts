@@ -1,0 +1,125 @@
+import { isAboutAsBefore } from '../app/aboutAsBefore';
+import { formatMoney, formatPeople, formatPercent } from '../app/format';
+import { dateOf, GROUP_IDS, nodeIndex, MOST_TIMES } from '../contract';
+import type { MetricId, PlaceId, Run } from '../contract';
+
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+/** The month that is under way after `entry` whole months, or the last one at the end. */
+export function dateWords(
+  run: Run,
+  entry: number,
+): { readonly month: string; readonly year: number } {
+  const { year, month } = dateOf(run.scenario, Math.min(run.months, entry + 1));
+  return { month: MONTHS[month - 1]!, year };
+}
+
+const JOBLESS: readonly PlaceId[] = ['benefits', 'noIncome', 'leftWorkforce'];
+
+/** Who moved in the month under way, for people who asked for less motion and so see nobody walk. */
+export function movedWords(run: Run, entry: number): string {
+  const at = Math.min(run.months, entry + 1);
+  const jobless = JOBLESS.map(nodeIndex);
+  let lost = 0;
+  let found = 0;
+  for (const { from, to, people } of run.flows) {
+    if (from < GROUP_IDS.length && jobless.includes(to)) {
+      lost += people[at]!;
+    } else if (jobless.includes(from) && to < GROUP_IDS.length) {
+      found += people[at]!;
+    }
+  }
+  const { month, year } = dateWords(run, entry);
+  return `In ${month} ${year}, ${formatPeople(lost)} people lost their job, ${formatPeople(found)} found one.`;
+}
+
+/**
+ * "10% lower": direction in words, never in red or green. From twice as much on nobody can picture the percentage, so it says
+ * what it was at the start.
+ */
+export function changeWords(
+  value: number,
+  baseline: number,
+  words?: (value: number) => string,
+  /** Whether it moves at some time after this month. */
+  later = true,
+): string {
+  const change = value / baseline - 1;
+  if (!Number.isFinite(change) || Math.abs(change) < 0.0005) {
+    return later ? 'no change yet' : 'no change';
+  }
+  if (words && change >= 1) {
+    return `was ${words(baseline)}`;
+  }
+  return `${formatPercent(Math.abs(change), 1, { steady: true })} ${change < 0 ? 'lower' : 'higher'}`;
+}
+
+/** The same for one of the numbers with a name, some of which are too close to the start to say a direction. */
+export const metricChange = (
+  id: MetricId,
+  value: number,
+  baseline: number,
+  words?: (value: number) => string,
+  later = true,
+): string =>
+  isAboutAsBefore({ of: 'metric', id }, value, baseline)
+    ? 'about as before'
+    : changeWords(value, baseline, words, later);
+
+export function metricWords(id: MetricId, value: number): string {
+  if (id === 'gini') {
+    return `Gini ${(value * 100).toFixed(1)}`;
+  }
+  const money = formatMoney(value, 'word', { steady: true });
+  return id === 'averagePay' ? `${money} a year` : money;
+}
+
+export { MOST_TIMES };
+
+/** How many times one is of the other: "8.2 times". */
+export const timesWords = (ratio: number) =>
+  ratio < MOST_TIMES ? `${ratio.toFixed(1)} times` : `over ${MOST_TIMES} times`;
+
+/** Since when unrest has lasted at this entry, or null while there is none. */
+export function unrestSince(run: Run, entry: number): string | null {
+  const now = run.unrest.find(({ from, to }) => from <= entry && entry <= to);
+  if (!now) {
+    return null;
+  }
+  const { year, month } = dateOf(run.scenario, now.from);
+  return `${MONTHS[month - 1]!} ${year}`;
+}
+
+/** 0.125 as "1 in 8", 0.7 as "7 in 10". Beyond 1 in 20, one digit says all that anyone knows. */
+export function oddsWords(chance: number): string {
+  if (chance < 0.001) {
+    return 'under 1 in 1,000';
+  }
+  if (chance > 0.95) {
+    return 'over 9 in 10';
+  }
+  if (chance > 0.55) {
+    return `${Math.round(chance * 10)} in 10`;
+  }
+  const people = 1 / chance;
+  return `1 in ${people < 20 ? Math.round(people) : Number(people.toPrecision(1)).toLocaleString('en-US')}`;
+}
+
+/** The chance of unrest is the least certain number of all, so its range is the number: "1 in 100 to 1 in 5". */
+export function rangeWords({ low, high }: Run['unrestRange'], entry: number): string {
+  const [from, to] = [oddsWords(low[entry]!), oddsWords(high[entry]!)];
+  return from === to ? from : `${from} to ${to}`;
+}

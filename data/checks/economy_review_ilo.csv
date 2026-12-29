@@ -1,0 +1,767 @@
+iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
+AFG,labour_share,,source_reread,ilo_lis_modelled,40.771,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+AFG,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+AGO,labour_share,,source_reread,ilo_lis_modelled,43.971,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+AGO,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+ALB,labour_share,,source_reread,ilo_lis_modelled,44.539,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ALB,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+ARE,labour_share,,source_reread,ilo_lis_modelled,36.838,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ARE,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+ARG,labour_share,,source_reread,ilo_lis_modelled,50.188,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ARG,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+ARM,labour_share,,source_reread,ilo_lis_modelled,44.206,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ARM,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+AUS,labour_share,,source_reread,ilo_lis_modelled,58.322,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+AUS,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+AUT,labour_share,,source_reread,ilo_lis_modelled,62.058,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+AUT,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+AZE,labour_share,,source_reread,ilo_lis_modelled,48.225,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+AZE,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+BDI,labour_share,,source_reread,ilo_lis_modelled,38.405,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BDI,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+BEL,labour_share,,source_reread,ilo_lis_modelled,63.345,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BEL,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+BEN,labour_share,,source_reread,ilo_lis_modelled,39.954,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BEN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+BFA,labour_share,,source_reread,ilo_lis_modelled,43.474,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BFA,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+BGD,labour_share,,source_reread,ilo_lis_modelled,49.029,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BGD,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+BGR,labour_share,,source_reread,ilo_lis_modelled,50.717,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BGR,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+BHR,labour_share,,source_reread,ilo_lis_modelled,27.479,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BHR,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+BHS,labour_share,,source_reread,ilo_lis_modelled,34.413,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BHS,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+BIH,labour_share,,source_reread,ilo_lis_modelled,56.168,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BIH,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+BLR,labour_share,,source_reread,ilo_lis_modelled,54.564,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BLR,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+BLZ,labour_share,,source_reread,ilo_lis_modelled,46.187,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BLZ,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+BOL,labour_share,,source_reread,ilo_lis_modelled,55.381,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BOL,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+BRA,labour_share,,source_reread,ilo_lis_modelled,59.5,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BRA,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+BRB,labour_share,,source_reread,ilo_lis_modelled,55.581,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BRB,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+BRN,labour_share,,source_reread,ilo_lis_modelled,33.21,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BRN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+BTN,labour_share,,source_reread,ilo_lis_modelled,48.314,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BTN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+BWA,labour_share,,source_reread,ilo_lis_modelled,40.045,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BWA,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+CAF,labour_share,,source_reread,ilo_lis_modelled,31.267,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CAF,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+CAN,labour_share,,source_reread,ilo_lis_modelled,58.697,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CAN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+CHE,labour_share,,source_reread,ilo_lis_modelled,71.172,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CHE,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+CHL,labour_share,,source_reread,ilo_lis_modelled,51.833,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CHL,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+CHN,labour_share,,source_reread,ilo_lis_modelled,51.228,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CHN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+CIV,labour_share,,source_reread,ilo_lis_modelled,30.955,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CIV,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+CMR,labour_share,,source_reread,ilo_lis_modelled,44.374,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CMR,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+COD,labour_share,,source_reread,ilo_lis_modelled,37.744,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+COD,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+COG,labour_share,,source_reread,ilo_lis_modelled,44.064,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+COG,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+COL,labour_share,,source_reread,ilo_lis_modelled,50.537,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+COL,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+COM,labour_share,,source_reread,ilo_lis_modelled,42.333,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+COM,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+CPV,labour_share,,source_reread,ilo_lis_modelled,41.899,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CPV,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+CRI,labour_share,,source_reread,ilo_lis_modelled,55.393,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CRI,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+CUB,labour_share,,source_reread,ilo_lis_modelled,41.306,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CUB,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+CYP,labour_share,,source_reread,ilo_lis_modelled,48.85,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CYP,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+CZE,labour_share,,source_reread,ilo_lis_modelled,53.988,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CZE,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+DEU,labour_share,,source_reread,ilo_lis_modelled,63.107,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+DEU,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+DJI,labour_share,,source_reread,ilo_lis_modelled,42.731,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+DJI,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+DNK,labour_share,,source_reread,ilo_lis_modelled,56.172,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+DNK,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+DOM,labour_share,,source_reread,ilo_lis_modelled,48.396,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+DOM,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+DZA,labour_share,,source_reread,ilo_lis_modelled,30.511,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+DZA,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+ECU,labour_share,,source_reread,ilo_lis_modelled,57.409,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ECU,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+EGY,labour_share,,source_reread,ilo_lis_modelled,38.242,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+EGY,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+ERI,labour_share,,source_reread,ilo_lis_modelled,35.892,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ERI,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+ESP,labour_share,,source_reread,ilo_lis_modelled,59.684,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ESP,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+EST,labour_share,,source_reread,ilo_lis_modelled,58.755,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+EST,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+ETH,labour_share,,source_reread,ilo_lis_modelled,38.525,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ETH,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+FIN,labour_share,,source_reread,ilo_lis_modelled,54.077,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+FIN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+FJI,labour_share,,source_reread,ilo_lis_modelled,42.636,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+FJI,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+FRA,labour_share,,source_reread,ilo_lis_modelled,59.996,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+FRA,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+GAB,labour_share,,source_reread,ilo_lis_modelled,28.871,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GAB,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+GBR,labour_share,,source_reread,ilo_lis_modelled,57.704,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GBR,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+GEO,labour_share,,source_reread,ilo_lis_modelled,51.803,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GEO,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+GHA,labour_share,,source_reread,ilo_lis_modelled,42.497,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GHA,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+GIN,labour_share,,source_reread,ilo_lis_modelled,36.183,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GIN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+GMB,labour_share,,source_reread,ilo_lis_modelled,41.636,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GMB,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+GNB,labour_share,,source_reread,ilo_lis_modelled,37.283,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GNB,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+GNQ,labour_share,,source_reread,ilo_lis_modelled,40.674,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GNQ,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+GRC,labour_share,,source_reread,ilo_lis_modelled,51.299,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GRC,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+GTM,labour_share,,source_reread,ilo_lis_modelled,43.85,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GTM,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+GUM,labour_share,,source_reread,ilo_lis_modelled,51.664,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GUM,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+GUY,labour_share,,source_reread,ilo_lis_modelled,56.113,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GUY,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+HKG,labour_share,,source_reread,ilo_lis_modelled,53.363,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+HKG,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+HND,labour_share,,source_reread,ilo_lis_modelled,57.363,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+HND,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+HRV,labour_share,,source_reread,ilo_lis_modelled,62.91,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+HRV,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+HTI,labour_share,,source_reread,ilo_lis_modelled,52.182,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+HTI,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+HUN,labour_share,,source_reread,ilo_lis_modelled,51.296,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+HUN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+IDN,labour_share,,source_reread,ilo_lis_modelled,58.202,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+IDN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+IND,labour_share,,source_reread,ilo_lis_modelled,61.825,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+IND,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+IRL,labour_share,,source_reread,ilo_lis_modelled,29.228,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+IRL,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+IRN,labour_share,,source_reread,ilo_lis_modelled,34.953,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+IRN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+IRQ,labour_share,,source_reread,ilo_lis_modelled,41.377,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+IRQ,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+ISL,labour_share,,source_reread,ilo_lis_modelled,63.627,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ISL,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+ISR,labour_share,,source_reread,ilo_lis_modelled,49.436,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ISR,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+ITA,labour_share,,source_reread,ilo_lis_modelled,58.452,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ITA,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+JAM,labour_share,,source_reread,ilo_lis_modelled,53.447,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+JAM,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+JOR,labour_share,,source_reread,ilo_lis_modelled,45.9,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+JOR,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+JPN,labour_share,,source_reread,ilo_lis_modelled,54.409,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+JPN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+KAZ,labour_share,,source_reread,ilo_lis_modelled,41.333,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+KAZ,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+KEN,labour_share,,source_reread,ilo_lis_modelled,33.276,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+KEN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+KGZ,labour_share,,source_reread,ilo_lis_modelled,32.396,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+KGZ,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+KHM,labour_share,,source_reread,ilo_lis_modelled,46.225,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+KHM,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+KOR,labour_share,,source_reread,ilo_lis_modelled,58.681,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+KOR,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+KWT,labour_share,,source_reread,ilo_lis_modelled,37.739,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+KWT,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+LAO,labour_share,,source_reread,ilo_lis_modelled,48.703,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LAO,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+LBN,labour_share,,source_reread,ilo_lis_modelled,43.973,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LBN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+LBR,labour_share,,source_reread,ilo_lis_modelled,35.706,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LBR,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+LBY,labour_share,,source_reread,ilo_lis_modelled,44.28,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LBY,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+LCA,labour_share,,source_reread,ilo_lis_modelled,47.412,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LCA,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+LKA,labour_share,,source_reread,ilo_lis_modelled,28.146,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LKA,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+LSO,labour_share,,source_reread,ilo_lis_modelled,54.583,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LSO,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+LTU,labour_share,,source_reread,ilo_lis_modelled,56.765,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LTU,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+LUX,labour_share,,source_reread,ilo_lis_modelled,53.08,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LUX,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+LVA,labour_share,,source_reread,ilo_lis_modelled,66.504,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LVA,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+MAC,labour_share,,source_reread,ilo_lis_modelled,30.068,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MAC,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+MAR,labour_share,,source_reread,ilo_lis_modelled,40.955,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MAR,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+MDA,labour_share,,source_reread,ilo_lis_modelled,60.038,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MDA,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+MDG,labour_share,,source_reread,ilo_lis_modelled,37.835,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MDG,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+MDV,labour_share,,source_reread,ilo_lis_modelled,42.682,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MDV,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+MEX,labour_share,,source_reread,ilo_lis_modelled,37.985,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MEX,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+MKD,labour_share,,source_reread,ilo_lis_modelled,45.127,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MKD,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+MLI,labour_share,,source_reread,ilo_lis_modelled,37.705,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MLI,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+MLT,labour_share,,source_reread,ilo_lis_modelled,48.506,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MLT,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+MMR,labour_share,,source_reread,ilo_lis_modelled,48.667,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MMR,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+MNE,labour_share,,source_reread,ilo_lis_modelled,51.373,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MNE,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+MNG,labour_share,,source_reread,ilo_lis_modelled,32.883,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MNG,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+MOZ,labour_share,,source_reread,ilo_lis_modelled,61.837,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MOZ,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+MRT,labour_share,,source_reread,ilo_lis_modelled,35.646,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MRT,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+MUS,labour_share,,source_reread,ilo_lis_modelled,41.723,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MUS,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+MWI,labour_share,,source_reread,ilo_lis_modelled,37.071,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MWI,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+MYS,labour_share,,source_reread,ilo_lis_modelled,40.712,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MYS,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+NAM,labour_share,,source_reread,ilo_lis_modelled,47.101,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NAM,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+NCL,labour_share,,source_reread,ilo_lis_modelled,52.942,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NCL,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+NER,labour_share,,source_reread,ilo_lis_modelled,27.758,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NER,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+NGA,labour_share,,source_reread,ilo_lis_modelled,75.126,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NGA,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+NIC,labour_share,,source_reread,ilo_lis_modelled,47.154,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NIC,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+NLD,labour_share,,source_reread,ilo_lis_modelled,60.499,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NLD,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+NOR,labour_share,,source_reread,ilo_lis_modelled,45.928,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NOR,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+NPL,labour_share,,source_reread,ilo_lis_modelled,48.943,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NPL,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+NZL,labour_share,,source_reread,ilo_lis_modelled,54.068,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NZL,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+OMN,labour_share,,source_reread,ilo_lis_modelled,30.86,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+OMN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+PAK,labour_share,,source_reread,ilo_lis_modelled,49.828,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PAK,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+PAN,labour_share,,source_reread,ilo_lis_modelled,35.592,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PAN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+PER,labour_share,,source_reread,ilo_lis_modelled,43.619,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PER,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+PHL,labour_share,,source_reread,ilo_lis_modelled,45.646,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PHL,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+PNG,labour_share,,source_reread,ilo_lis_modelled,32.566,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PNG,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+POL,labour_share,,source_reread,ilo_lis_modelled,49.592,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+POL,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+PRI,labour_share,,source_reread,ilo_lis_modelled,58.997,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PRI,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+PRK,labour_share,,source_reread,ilo_lis_modelled,38.554,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PRK,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+PRT,labour_share,,source_reread,ilo_lis_modelled,57.587,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PRT,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+PRY,labour_share,,source_reread,ilo_lis_modelled,45.237,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PRY,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+PSE,labour_share,,source_reread,ilo_lis_modelled,42.667,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PSE,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+PYF,labour_share,,source_reread,ilo_lis_modelled,51.48,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PYF,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+QAT,labour_share,,source_reread,ilo_lis_modelled,27.757,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+QAT,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+ROU,labour_share,,source_reread,ilo_lis_modelled,44.549,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ROU,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+RUS,labour_share,,source_reread,ilo_lis_modelled,48.307,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+RUS,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+RWA,labour_share,,source_reread,ilo_lis_modelled,39.766,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+RWA,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+SAU,labour_share,,source_reread,ilo_lis_modelled,30.227,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SAU,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+SDN,labour_share,,source_reread,ilo_lis_modelled,36.307,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SDN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+SEN,labour_share,,source_reread,ilo_lis_modelled,42.488,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SEN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+SGP,labour_share,,source_reread,ilo_lis_modelled,43.218,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SGP,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+SLB,labour_share,,source_reread,ilo_lis_modelled,46.935,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SLB,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+SLE,labour_share,,source_reread,ilo_lis_modelled,36.842,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SLE,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+SLV,labour_share,,source_reread,ilo_lis_modelled,50.748,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SLV,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+SOM,labour_share,,source_reread,ilo_lis_modelled,37.553,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SOM,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+SRB,labour_share,,source_reread,ilo_lis_modelled,53.642,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SRB,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+SSD,labour_share,,source_reread,ilo_lis_modelled,37.567,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SSD,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+STP,labour_share,,source_reread,ilo_lis_modelled,43.733,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+STP,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+SUR,labour_share,,source_reread,ilo_lis_modelled,49.918,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SUR,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+SVK,labour_share,,source_reread,ilo_lis_modelled,53.788,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SVK,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+SVN,labour_share,,source_reread,ilo_lis_modelled,61.927,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SVN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+SWE,labour_share,,source_reread,ilo_lis_modelled,53.686,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SWE,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+SWZ,labour_share,,source_reread,ilo_lis_modelled,41.159,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SWZ,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+SYR,labour_share,,source_reread,ilo_lis_modelled,34.241,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SYR,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+TCD,labour_share,,source_reread,ilo_lis_modelled,39.106,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TCD,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+TGO,labour_share,,source_reread,ilo_lis_modelled,42.149,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TGO,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+THA,labour_share,,source_reread,ilo_lis_modelled,47.019,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+THA,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+TJK,labour_share,,source_reread,ilo_lis_modelled,18.995,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TJK,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+TKM,labour_share,,source_reread,ilo_lis_modelled,46.234,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TKM,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+TLS,labour_share,,source_reread,ilo_lis_modelled,31.095,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TLS,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+TON,labour_share,,source_reread,ilo_lis_modelled,43.681,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TON,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+TTO,labour_share,,source_reread,ilo_lis_modelled,45.202,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TTO,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+TUN,labour_share,,source_reread,ilo_lis_modelled,49.161,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TUN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+TUR,labour_share,,source_reread,ilo_lis_modelled,41.126,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TUR,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+TZA,labour_share,,source_reread,ilo_lis_modelled,54.186,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TZA,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+UGA,labour_share,,source_reread,ilo_lis_modelled,37.571,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+UGA,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+UKR,labour_share,,source_reread,ilo_lis_modelled,50.208,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+UKR,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+URY,labour_share,,source_reread,ilo_lis_modelled,56.263,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+URY,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+USA,labour_share,,source_reread,ilo_lis_modelled,55.807,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+USA,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+UZB,labour_share,,source_reread,ilo_lis_modelled,44.384,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+UZB,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+VCT,labour_share,,source_reread,ilo_lis_modelled,46.793,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+VCT,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+VEN,labour_share,,source_reread,ilo_lis_modelled,9.691,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+VEN,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+VIR,labour_share,,source_reread,ilo_lis_modelled,55.981,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+VIR,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+VNM,labour_share,,source_reread,ilo_lis_modelled,47.32,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+VNM,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+VUT,labour_share,,source_reread,ilo_lis_modelled,60.842,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+VUT,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+WSM,labour_share,,source_reread,ilo_lis_modelled,42.11,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+WSM,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+YEM,labour_share,,source_reread,ilo_lis_modelled,32.383,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+YEM,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+ZAF,labour_share,,source_reread,ilo_lis_modelled,52.636,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ZAF,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+ZMB,labour_share,,source_reread,ilo_lis_modelled,25.929,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ZMB,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+ZWE,labour_share,,source_reread,ilo_lis_modelled,60.333,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ZWE,labour_share,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 5 and 100.
+ABW,benefit_coverage,,source_reread,ilo_siq,15.7,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ABW,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+AFG,benefit_coverage,,source_reread,ilo_siq,1.7,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+AFG,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+AGO,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+AGO,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+ALB,benefit_coverage,,source_reread,ilo_siq,2.6,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ALB,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+AND,benefit_coverage,,source_reread,ilo_siq,8.4,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+AND,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+ARE,benefit_coverage,,source_reread,ilo_siq,0.4,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ARE,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+ARG,benefit_coverage,,source_reread,ilo_siq,14.3,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ARG,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+ARM,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ARM,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+ATG,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ATG,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+AUS,benefit_coverage,,source_reread,ilo_siq,100,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+AUS,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+AUT,benefit_coverage,,source_reread,ilo_siq,99,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+AUT,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+AZE,benefit_coverage,,source_reread,ilo_siq,1.6,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+AZE,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+BDI,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BDI,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+BEL,benefit_coverage,,source_reread,ilo_siq,100,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BEL,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+BEN,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BEN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+BFA,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BFA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+BGD,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BGD,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+BGR,benefit_coverage,,source_reread,ilo_siq,39.4,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BGR,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+BHR,benefit_coverage,,source_reread,ilo_siq,46.6,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BHR,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+BHS,benefit_coverage,,source_reread,ilo_siq,26.9,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BHS,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+BIH,benefit_coverage,,source_reread,ilo_siq,5.3,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BIH,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+BLR,benefit_coverage,,source_reread,ilo_siq,44.6,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BLR,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+BLZ,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BLZ,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+BMU,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BMU,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+BOL,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BOL,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+BRA,benefit_coverage,,source_reread,ilo_siq,13.9,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BRA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+BRB,benefit_coverage,,source_reread,ilo_siq,88,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BRB,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+BRN,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BRN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+BTN,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BTN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+BWA,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+BWA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+CAN,benefit_coverage,,source_reread,ilo_siq,47.4,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CAN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+CHE,benefit_coverage,,source_reread,ilo_siq,55.4,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CHE,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+CHL,benefit_coverage,,source_reread,ilo_siq,24.6,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CHL,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+CHN,benefit_coverage,,source_reread,ilo_siq,21.9,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CHN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+CIV,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CIV,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+CMR,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CMR,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+COD,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+COD,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+COG,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+COG,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+COL,benefit_coverage,,source_reread,ilo_siq,5,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+COL,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+COM,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+COM,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+CPV,benefit_coverage,,source_reread,ilo_siq,6,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CPV,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+CUB,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CUB,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+CUW,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CUW,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+CYM,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CYM,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+CYP,benefit_coverage,,source_reread,ilo_siq,21.6,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CYP,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+CZE,benefit_coverage,,source_reread,ilo_siq,56.6,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+CZE,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+DEU,benefit_coverage,,source_reread,ilo_siq,100,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+DEU,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+DJI,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+DJI,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+DMA,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+DMA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+DNK,benefit_coverage,,source_reread,ilo_siq,95.6,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+DNK,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+DOM,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+DOM,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+DZA,benefit_coverage,,source_reread,ilo_siq,13.1,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+DZA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+ECU,benefit_coverage,,source_reread,ilo_siq,3.8,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ECU,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+EGY,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+EGY,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+ESP,benefit_coverage,,source_reread,ilo_siq,57.2,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ESP,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+EST,benefit_coverage,,source_reread,ilo_siq,44,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+EST,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+ETH,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ETH,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+FIN,benefit_coverage,,source_reread,ilo_siq,100,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+FIN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+FJI,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+FJI,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+FRA,benefit_coverage,,source_reread,ilo_siq,100,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+FRA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+FSM,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+FSM,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+GAB,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GAB,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+GBR,benefit_coverage,,source_reread,ilo_siq,94.1,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GBR,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+GEO,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GEO,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+GHA,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GHA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+GIN,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GIN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+GMB,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GMB,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+GNB,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GNB,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+GNQ,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GNQ,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+GRC,benefit_coverage,,source_reread,ilo_siq,22.3,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GRC,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+GRD,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GRD,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+GRL,benefit_coverage,,source_reread,ilo_siq,95.6,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GRL,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+GTM,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GTM,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+GUY,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+GUY,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+HKG,benefit_coverage,,source_reread,ilo_siq,9.6,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+HKG,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+HND,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+HND,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+HRV,benefit_coverage,,source_reread,ilo_siq,19.3,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+HRV,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+HTI,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+HTI,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+HUN,benefit_coverage,,source_reread,ilo_siq,21.4,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+HUN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+IDN,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+IDN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+IMN,benefit_coverage,,source_reread,ilo_siq,80,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+IMN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+IND,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+IND,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+IRL,benefit_coverage,,source_reread,ilo_siq,100,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+IRL,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+IRN,benefit_coverage,,source_reread,ilo_siq,5.3,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+IRN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+IRQ,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+IRQ,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+ISR,benefit_coverage,,source_reread,ilo_siq,42.8,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ISR,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+ITA,benefit_coverage,,source_reread,ilo_siq,51.5,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ITA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+JAM,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+JAM,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+JOR,benefit_coverage,,source_reread,ilo_siq,5.5,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+JOR,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+JPN,benefit_coverage,,source_reread,ilo_siq,24.9,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+JPN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+KAZ,benefit_coverage,,source_reread,ilo_siq,23.2,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+KAZ,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+KEN,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+KEN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+KGZ,benefit_coverage,,source_reread,ilo_siq,0.3,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+KGZ,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+KHM,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+KHM,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+KIR,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+KIR,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+KNA,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+KNA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+KOR,benefit_coverage,,source_reread,ilo_siq,100,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+KOR,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+KWT,benefit_coverage,,source_reread,ilo_siq,2.8,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+KWT,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+LAO,benefit_coverage,,source_reread,ilo_siq,30.8,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LAO,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+LBN,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LBN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+LBR,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LBR,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+LBY,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LBY,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+LCA,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LCA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+LIE,benefit_coverage,,source_reread,ilo_siq,100,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LIE,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+LKA,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LKA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+LSO,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LSO,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+LTU,benefit_coverage,,source_reread,ilo_siq,88.2,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LTU,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+LUX,benefit_coverage,,source_reread,ilo_siq,57.4,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LUX,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+LVA,benefit_coverage,,source_reread,ilo_siq,46.1,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+LVA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+MAC,benefit_coverage,,source_reread,ilo_siq,6.8,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MAC,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+MDA,benefit_coverage,,source_reread,ilo_siq,25.6,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MDA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+MDG,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MDG,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+MDV,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MDV,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+MEX,benefit_coverage,,source_reread,ilo_siq,8.3,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MEX,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+MHL,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MHL,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+MKD,benefit_coverage,,source_reread,ilo_siq,4,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MKD,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+MLI,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MLI,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+MLT,benefit_coverage,,source_reread,ilo_siq,61.6,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MLT,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+MMR,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MMR,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+MNE,benefit_coverage,,source_reread,ilo_siq,23.3,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MNE,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+MNG,benefit_coverage,,source_reread,ilo_siq,26.7,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MNG,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+MOZ,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MOZ,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+MRT,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MRT,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+MUS,benefit_coverage,,source_reread,ilo_siq,1.2,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MUS,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+MWI,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MWI,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+MYS,benefit_coverage,,source_reread,ilo_siq,10.4,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+MYS,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+NAM,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NAM,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+NCL,benefit_coverage,,source_reread,ilo_siq,14.6,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NCL,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+NER,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NER,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+NGA,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NGA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+NIC,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NIC,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+NLD,benefit_coverage,,source_reread,ilo_siq,56.7,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NLD,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+NOR,benefit_coverage,,source_reread,ilo_siq,43.3,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NOR,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+NPL,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NPL,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+NRU,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NRU,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+NZL,benefit_coverage,,source_reread,ilo_siq,100,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+NZL,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+OMN,benefit_coverage,,source_reread,ilo_siq,25.8,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+OMN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+PAK,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PAK,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+PAN,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PAN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+PER,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PER,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+PHL,benefit_coverage,,source_reread,ilo_siq,5.6,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PHL,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+PLW,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PLW,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+PNG,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PNG,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+POL,benefit_coverage,,source_reread,ilo_siq,31.2,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+POL,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+PRI,benefit_coverage,,source_reread,ilo_siq,12.7,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PRI,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+PRT,benefit_coverage,,source_reread,ilo_siq,62.3,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PRT,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+PRY,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PRY,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+PSE,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+PSE,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+QAT,benefit_coverage,,source_reread,ilo_siq,1,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+QAT,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+ROU,benefit_coverage,,source_reread,ilo_siq,9.9,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ROU,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+RUS,benefit_coverage,,source_reread,ilo_siq,61.9,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+RUS,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+RWA,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+RWA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+SAU,benefit_coverage,,source_reread,ilo_siq,3,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SAU,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+SDN,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SDN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+SEN,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SEN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+SGP,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SGP,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+SLB,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SLB,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+SLE,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SLE,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+SLV,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SLV,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+SOM,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SOM,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+SRB,benefit_coverage,,source_reread,ilo_siq,10,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SRB,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+SSD,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SSD,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+STP,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+STP,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+SUR,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SUR,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+SVK,benefit_coverage,,source_reread,ilo_siq,19.8,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SVK,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+SVN,benefit_coverage,,source_reread,ilo_siq,39.1,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SVN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+SWE,benefit_coverage,,source_reread,ilo_siq,59.6,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SWE,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+SWZ,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SWZ,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+SYC,benefit_coverage,,source_reread,ilo_siq,18,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+SYC,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+TCA,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TCA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+TCD,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TCD,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+TGO,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TGO,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+THA,benefit_coverage,,source_reread,ilo_siq,62.8,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+THA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+TJK,benefit_coverage,,source_reread,ilo_siq,5,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TJK,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+TLS,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TLS,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+TON,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TON,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+TTO,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TTO,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+TUN,benefit_coverage,,source_reread,ilo_siq,3,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TUN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+TUR,benefit_coverage,,source_reread,ilo_siq,2.5,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TUR,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+TUV,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TUV,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+TZA,benefit_coverage,,source_reread,ilo_siq,10.7,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+TZA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+UGA,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+UGA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+UKR,benefit_coverage,,source_reread,ilo_siq,17,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+UKR,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+URY,benefit_coverage,,source_reread,ilo_siq,31.4,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+URY,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+USA,benefit_coverage,,source_reread,ilo_siq,50.5,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+USA,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+UZB,benefit_coverage,,source_reread,ilo_siq,6,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+UZB,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+VCT,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+VCT,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+VEN,benefit_coverage,,source_reread,ilo_siq,5.1,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+VEN,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+VGB,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+VGB,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+VIR,benefit_coverage,,source_reread,ilo_siq,3.4,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+VIR,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+VNM,benefit_coverage,,source_reread,ilo_siq,59.2,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+VNM,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+VUT,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+VUT,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+WSM,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+WSM,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+YEM,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+YEM,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+ZAF,benefit_coverage,,source_reread,ilo_siq,14.1,-0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ZAF,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+ZMB,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ZMB,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.
+ZWE,benefit_coverage,,source_reread,ilo_siq,0,0.0000,agrees,job-shock-review,2026-12-29,"Fresh ILOSTAT download of the same indicator, same country and year, in percent."
+ZWE,benefit_coverage,,range,,,,agrees,job-shock-review,2026-12-29,Percent between 0 and 100.

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Lands the branch of this worktree on main, on the computer that holds the main worktree.
+# Usage, from your clean worktree after your quick checks: scripts/team/land-here.sh
+set -eu
+# The first worktree of a repository is the one that others are added to.
+main_tree=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
+[ -z "$(git status --porcelain)" ] || { echo "Commit or drop your changes first." >&2; exit 2; }
+git rebase -q main
+scripts/team/check-landing.sh HEAD
+npx tsc -b
+git -C "$main_tree" merge -q --ff-only "$(git rev-parse HEAD)"
+git log --oneline -1

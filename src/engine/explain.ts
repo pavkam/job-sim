@@ -1,0 +1,501 @@
+/** Everything behind a number, for the (i). */
+import {
+  WORLD,
+  factKey,
+  BAND_NAMES,
+  causesAt,
+  fifthsRatio,
+  GROUP_NAMES,
+  INDICATORS,
+  isGroup,
+  metricInfo,
+  PART_NAMES,
+  nodeIndex,
+  POLICIES,
+  PLACE_NAMES,
+  type Country,
+  type EffectRecord,
+  type Explanation,
+  type ExplanationStep,
+  type FactKey,
+  type FactRecord,
+  type Indicator,
+  type IndicatorId,
+  type MetricId,
+  type PlaceId,
+  type Quality,
+  type Question,
+  type Run,
+  type SimulatedFigure,
+  type Unit,
+} from '../contract';
+import { checksOf } from './checks';
+import type { LibraryFile, PackedEffect, PackedRecord } from './files';
+import { PLACE_EFFECTS } from './model/causes';
+import { effectRows, markBorrowed } from './model/effects';
+import { movesAt } from './moves';
+import { TAXONOMY } from './taxonomy';
+
+const JOBS: readonly IndicatorId[] = ['workforce', 'unemployment_rate', 'employment_by_group'];
+/** What someone lives on when unemployment benefits have ended. */
+const SUPPORT: readonly IndicatorId[] = ['assistance_replacement', 'assistance_coverage'];
+const WHO_SAVES: readonly IndicatorId[] = [
+  'benefit_replacement',
+  'benefit_months',
+  ...SUPPORT,
+  'savings_months',
+  'saving_rate_by_band',
+];
+/** Who buys what from whom, the largest tables last. */
+const TRADE: readonly IndicatorId[] = [
+  'sector_value_added',
+  'sector_household_share',
+  'sector_export_share',
+  'sector_inputs',
+];
+/** The facts each series starts from. */
+const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
+  employed: [...JOBS, 'informal_share'],
+  unemploymentRate: ['workforce', 'unemployment_rate', 'informal_share'],
+  jobsLostShock: JOBS,
+  jobsLostKnockOn: [...JOBS, 'employment_by_sector', 'group_by_sector', ...TRADE],
+  jobsCreated: [...JOBS, 'job_finding_rate'],
+  averagePay: [
+    'average_pay',
+    'pay_by_group',
+    'sector_value_added',
+    'employment_by_sector',
+    'unemployment_rate',
+    'informal_share',
+  ],
+  labourIncome: [
+    'gdp',
+    'labour_share',
+    'pay_by_group',
+    'sector_value_added',
+    'employment_by_sector',
+  ],
+  consumption: ['gdp', 'household_consumption', ...WHO_SAVES],
+  investment: ['gdp', 'investment'],
+  capacity: ['gdp', 'employment_by_group', 'pay_by_group', 'employment_by_sector'],
+  gdp: [
+    'gdp',
+    'household_consumption',
+    'investment',
+    'government_consumption',
+    'exports',
+    'employment_by_sector',
+    ...TRADE,
+  ],
+  profits: ['gdp', 'labour_share'],
+  taxRevenue: ['gdp', 'tax_revenue', 'tax_by_type'],
+  taxOnPay: ['gdp', 'tax_revenue', 'tax_by_type'],
+  taxOnSpending: ['gdp', 'tax_revenue', 'tax_by_type'],
+  taxOnProfits: ['gdp', 'tax_revenue', 'tax_by_type'],
+  otherStateIncome: ['gdp', 'government_spending', 'government_balance', 'tax_by_type'],
+  welfareCost: [
+    'gdp',
+    'welfare_spending',
+    'benefit_coverage',
+    'benefit_replacement',
+    'benefit_months',
+    ...SUPPORT,
+    'labour_share',
+    'tax_revenue',
+    'tax_by_type',
+  ],
+  healthCost: ['gdp', 'health_spending', 'population'],
+  policingCost: ['gdp', 'police_spending', 'prison_spending'],
+  interestCost: ['public_debt', 'interest_rate_debt'],
+  otherStateSpending: ['gdp', 'government_spending'],
+  policyCost: ['gdp'],
+  budgetBalance: ['gdp', 'government_balance'],
+  publicDebt: ['gdp', 'public_debt'],
+  crimeCost: ['gdp', 'business_crime_cost'],
+  insuranceLosses: ['gdp', 'insured_theft_losses'],
+  officeVacancy: ['office_vacancy', 'employment_by_group'],
+  mortgageDefaults: ['mortgage_default_rate'],
+  badLoans: ['bad_loans', 'mortgage_debt', 'consumer_debt', 'office_loans'],
+  bankLosses: ['gdp', 'bad_loans', 'mortgage_debt', 'consumer_debt', 'office_loans'],
+  housePrices: ['workforce'],
+  gini: ['gini', 'income_share_by_band', 'benefit_replacement', ...SUPPORT],
+  resentment: ['trust_in_government', 'gini'],
+  unrestChance: ['gini'],
+  unrestCost: ['gdp'],
+};
+
+/** What each place needs besides the facts about unemployment. */
+const PLACE_FACTS: Readonly<Record<PlaceId, readonly IndicatorId[]>> = {
+  benefits: ['benefit_coverage', 'benefit_months', ...SUPPORT],
+  noIncome: ['benefit_coverage', 'benefit_months', ...SUPPORT],
+  leftWorkforce: [],
+  ill: [],
+  crime: ['theft_rate'],
+  diedEarly: ['working_age_death_rate'],
+};
+const OCCUPATION_FACTS: readonly IndicatorId[] = [
+  'employment_by_occupation',
+  'pay_by_occupation',
+  'automation_exposure',
+];
+/** Every fact that some (i) of a simulated number names. */
+export const NAMED_FACTS: ReadonlySet<IndicatorId> = new Set([
+  ...OCCUPATION_FACTS,
+  ...Object.values(FACTS).flat(),
+  ...Object.values(PLACE_FACTS).flat(),
+]);
+
+const OF_A_RUN =
+  'This is a simulation, not a forecast. It compares the country with itself without the job losses and leaves out growth, new policies and everything the model doesn’t know. The effects behind it have wide ranges.';
+const OF_THE_WORLD =
+  'Some effects were studied only in richer countries. In poorer ones they may be weaker than the ranges here say, or not there at all.';
+/** What someone may take for a mistake in one place. */
+const OF_A_PLACE: Partial<Record<SimulatedFigure['id'], string>> = {
+  crime:
+    'Counted for four years after a layoff, as long as a study of Brazil followed people. The rise had not faded by then, while a study of Norway found most of it in the first year. After four years the model only counts those who are still out of work because of the job losses, and those stuck in informal work for the part of their pay that they lost. That is our own choice, nobody has measured it. People who get benefits or support count half: in Brazil benefits prevented the rise while they were paid, in Denmark they hardly did.',
+};
+/** What to know about a number once the state does something about the job losses. */
+const FOLLOWS_LAYOFFS =
+  'The studies followed people who were laid off, so here only an answer that prevents layoffs changes this number much. That doesn’t mean that the others save nobody.';
+const OF_AN_ANSWER: Partial<Record<SimulatedFigure['id'], string>> = {
+  ill: FOLLOWS_LAYOFFS,
+  diedEarly: FOLLOWS_LAYOFFS,
+  policyCost:
+    'At most 1% of GDP a year for each answer. We chose that limit so that they can be compared. Some cost much less, because fewer people need them.',
+};
+const NOBODY_PAID =
+  'More people are out of work than before, and still the state pays no more. That is no relief: their benefits have ended or they never had a right to any, and we know of no basic support that reaches them.';
+const OF_FACTS = 'The latest year available, which differs between countries and indicators.';
+const WORST: readonly Quality[] = ['estimated', 'modelled', 'measured'];
+
+export interface Sources {
+  readonly records: Readonly<Record<FactKey, PackedRecord>>;
+  readonly library: LibraryFile;
+}
+
+function nameOf(part: string): string {
+  if (isGroup(part)) {
+    return GROUP_NAMES[part];
+  }
+  const all = [...TAXONOMY.occupations, ...TAXONOMY.sectors];
+  return BAND_NAMES[part] ?? all.find(({ id }) => id === part)?.name ?? part;
+}
+
+function recordOf(
+  country: Country,
+  key: FactKey,
+  { records, library }: Sources,
+): FactRecord | undefined {
+  const fact = country.facts[key];
+  const [id = '', category = ''] = key.split(':');
+  const indicator = (INDICATORS as readonly Indicator[]).find(one => one.id === id);
+  if (fact === undefined || indicator === undefined) {
+    return undefined;
+  }
+  const packed = records[key];
+  const parts =
+    category === ''
+      ? []
+      : category.split('|').map(part => PART_NAMES[indicator.id]?.[part] ?? nameOf(part));
+  const source = packed === undefined ? undefined : library.sources[packed.source];
+  const method = packed?.method === undefined ? undefined : library.methods[packed.method];
+  return {
+    ...fact,
+    iso3: country.iso3,
+    key,
+    indicator: id,
+    category,
+    label: [indicator.what, ...parts].join(', '),
+    unit: indicator.unit,
+    ...(source && { source }),
+    locator: packed?.locator ?? '',
+    ...(method && { method }),
+    checks: checksOf(packed?.checks ?? [], library),
+    note: packed?.note ?? '',
+  };
+}
+
+/** All records of an indicator, with every category it has. */
+function recordsOf(country: Country, id: IndicatorId, sources: Sources): FactRecord[] {
+  return Object.keys(country.facts)
+    .filter(key => key === id || key.startsWith(`${id}:`))
+    .flatMap(key => recordOf(country, key, sources) ?? []);
+}
+
+export function explainFacts(
+  country: Country,
+  keys: readonly FactKey[],
+  sources: Sources,
+): Explanation {
+  const facts = keys.flatMap(key => recordOf(country, key, sources) ?? []);
+  const only = facts.length === 1 ? facts[0] : undefined;
+  const quality = WORST.find(one => facts.some(fact => fact.quality === one)) ?? 'estimated';
+  const steps: ExplanationStep[] = [
+    ...new Map(
+      facts.flatMap(({ method }) => (method ? [[method.id, method] as const] : [])),
+    ).values(),
+  ].map(({ explanation, formula }) => ({
+    text: explanation,
+    ...(formula !== '' && { formula }),
+  }));
+  return {
+    title: only?.label ?? country.name,
+    what: only?.label ?? 'All records behind this view.',
+    ...(only && { value: only.value, unit: only.unit }),
+    quality,
+    steps:
+      steps.length > 0
+        ? steps
+        : [{ text: 'Taken from the source as it is, only changed to whole units.' }],
+    facts,
+    effects: [],
+    causes: [],
+    limits: OF_FACTS,
+  };
+}
+
+export function explainRun(
+  country: Country,
+  run: Run,
+  { figure, month }: Extract<Question, { kind: 'simulated' }>,
+  effects: readonly PackedEffect[],
+  sources: Sources,
+): Explanation {
+  const { title, what, unit, values, metric } = pick(run, figure, country.iso3 === WORLD);
+  const value = values[month] ?? 0;
+  const before = values[0] ?? 0;
+  const own =
+    figure.of === 'people' && !isGroup(figure.id)
+      ? { facts: PLACE_FACTS[figure.id], effects: PLACE_EFFECTS[figure.id] }
+      : { facts: [], effects: [] };
+  const causes =
+    figure.of === 'metric'
+      ? causesAt(run.metrics[figure.id], month)
+      : figure.of === 'people'
+        ? movesAt(run, figure.id, month)
+        : [];
+  // An answer to the job losses reaches every number, mostly through causes that are there without it too.
+  const ofAnswer: readonly string[] =
+    POLICIES.find(({ id }) => id === run.scenario.policy)?.effects ?? [];
+  const isAdded = figure.of === 'people' && before === 0 && value !== 0;
+  const steps: ExplanationStep[] = isAdded
+    ? addedByYear(values, month, run.scenario.from)
+    : [
+        { text: 'Before the shock', value: before, unit },
+        ...causes.map(({ name, amount }) => ({ text: name, value: amount, unit })),
+        ...(figure.of === 'metric' || figure.of === 'people' || figure.of === 'gap'
+          ? []
+          : [{ text: 'Change since then', value: value - before, unit }]),
+        ...(figure.of === 'gap' ? fifthsAt(run, month) : []),
+        {
+          text: 'In this month, each number rounded',
+          formula: figure.of === 'gap' ? 'highest ÷ lowest' : 'start + all changes',
+          value,
+          unit,
+        },
+      ];
+  // The bill of the answer is a number of its own. Without a word, higher benefits would seem to cost nothing.
+  const hasBill = figure.id === 'welfareCost' && run.scenario.policy !== undefined;
+  return {
+    title,
+    what: hasBill
+      ? `${what.replace(/\.$/, '')}. What the chosen answer itself costs isn’t in it, that stands in its own bill`
+      : what,
+    value,
+    unit,
+    ...(figure.id === 'unrestChance' && {
+      between: { low: run.unrestRange.low[month]!, high: run.unrestRange.high[month]! },
+    }),
+    quality: 'simulated',
+    steps,
+    facts: [
+      ...(figure.of === 'occupation' ? OCCUPATION_FACTS : []).flatMap(
+        id => recordOf(country, factKey(id, figure.id), sources) ?? [],
+      ),
+      ...[...new Set([...own.facts, ...FACTS[metric]])].flatMap(id =>
+        recordsOf(country, id, sources),
+      ),
+    ],
+    effects: [...new Set([...own.effects, ...effectsBehind(run, metric, month), ...ofAnswer])]
+      .flatMap(id => effectRows(effects, id, country))
+      .map(effect => markBorrowed(effect, country))
+      .map(effect => withSources(effect, sources.library)),
+    causes,
+    limits: [
+      OF_A_PLACE[figure.id],
+      run.scenario.policy === undefined ? undefined : OF_AN_ANSWER[figure.id],
+      figure.id === 'welfareCost' && nobodyPaid(run, month) ? NOBODY_PAID : undefined,
+      country.iso3 === WORLD ? OF_THE_WORLD : undefined,
+      OF_A_RUN,
+    ]
+      .filter(text => text !== undefined)
+      .join(' '),
+  };
+}
+
+/** At most so many lines, so that the sum can still be read. */
+const MOST_SPANS = 6;
+
+/**
+ * People who are only counted since the losses began: how many came in which years. "0 before, 674 more, makes 674" would
+ * explain nothing.
+ */
+function addedByYear(values: Float64Array, month: number, from: number): ExplanationStep[] {
+  const years = Math.ceil(month / 12);
+  const size = Math.ceil(years / MOST_SPANS);
+  const spans = Array.from({ length: Math.ceil(years / size) }, (_, k) => {
+    const [first, last] = [k * size, Math.min(years, (k + 1) * size) - 1];
+    return {
+      text: first === last ? `In ${from + first}` : `In ${from + first} to ${from + last}`,
+      value: values[Math.min(month, (last + 1) * 12)]! - values[first * 12]!,
+      unit: 'people' as const,
+    };
+  }).filter(({ value }) => Math.abs(value) >= 0.5);
+  const all: ExplanationStep = {
+    text: `Since ${from}`,
+    formula: 'all years together, each rounded',
+    value: values[month]!,
+    unit: 'people',
+  };
+  return spans.length > 1 ? [...spans, all] : [all];
+}
+
+/** Whether more people are out of work than at the start and none of the money for it comes from the state. */
+function nobodyPaid({ metrics, people, total }: Run, month: number): boolean {
+  const { values, baseline } = metrics.welfareCost;
+  const out = (at: number): number =>
+    people[nodeIndex('benefits')]![at]! + people[nodeIndex('noIncome')]![at]!;
+  return out(month) - out(0) > 0.001 * total && values[month]! - baseline <= 0.001 * baseline;
+}
+
+/** What the highest and the lowest fifth get, for the one divided by the other. */
+const fifthsAt = ({ fifths }: Run, month: number): ExplanationStep[] =>
+  [
+    { text: 'Of all income, for the highest 20 of 100 people', fifth: 4 },
+    { text: 'Of all income, for the lowest 20', fifth: 0 },
+  ].map(({ text, fifth }) => ({
+    text,
+    value: fifths[fifth]![month]!,
+    unit: 'share',
+    whole: true,
+  }));
+
+export function withSources(effect: PackedEffect, { sources }: LibraryFile): EffectRecord {
+  return { ...effect, sources: effect.sources.flatMap(from => sources[from] ?? []) };
+}
+
+/** Effects of the causes at work in this month, nearest first, up the whole chain. */
+function effectsBehind(run: Run, first: MetricId, month: number): string[] {
+  const seen = new Set<MetricId>([first]);
+  const effects = new Set<string>();
+  for (const id of seen) {
+    for (const { cause } of causesAt(run.metrics[id], month)) {
+      cause.effects.forEach(effect => effects.add(effect));
+      if (cause.from !== undefined) {
+        seen.add(cause.from);
+      }
+    }
+  }
+  return [...effects];
+}
+
+/** These two hold everyone out of work, also those who already were before the losses. */
+const OUT_OF_WORK: Partial<Record<PlaceId, string>> = {
+  benefits:
+    'People out of work who get unemployment benefits, or basic income support after those end. Also those who were already out of work before.',
+  noIncome:
+    'People out of work who get neither unemployment benefits nor basic income support. Food help alone doesn’t count. Also those who were already out of work before.',
+};
+
+interface Picked {
+  readonly title: string;
+  readonly what: string;
+  readonly unit: Unit;
+  readonly values: Float64Array;
+  /** The series whose facts and effects explain it. */
+  readonly metric: MetricId;
+}
+
+function pick(run: Run, figure: SimulatedFigure, isWorld: boolean): Picked {
+  const of = (
+    title: string,
+    what: string,
+    unit: Unit,
+    metric: MetricId,
+    values: Float64Array | undefined,
+  ): Picked => {
+    if (values === undefined) {
+      throw new Error(`Nothing in the run is called ${figure.id}`);
+    }
+    return { title, what, unit, metric, values };
+  };
+  switch (figure.of) {
+    case 'metric': {
+      const { name, what, unit } = metricInfo(figure.id);
+      return of(name, what, unit, figure.id, run.metrics[figure.id].values);
+    }
+    case 'people': {
+      const values = run.people[nodeIndex(figure.id)];
+      return isGroup(figure.id)
+        ? of(
+            GROUP_NAMES[figure.id],
+            'People working here in this month.',
+            'people',
+            'employed',
+            values,
+          )
+        : of(
+            PLACE_NAMES[figure.id],
+            OUT_OF_WORK[figure.id] ??
+              `Only those added since ${run.scenario.from}, by the job losses.`,
+            'people',
+            'unemploymentRate',
+            values,
+          );
+    }
+    case 'pay':
+      return of(
+        `Pay: ${GROUP_NAMES[figure.id]}`,
+        'Average yearly pay before tax.',
+        'usd_per_year',
+        'averagePay',
+        run.groups[figure.id].pay,
+      );
+    case 'gap':
+      return of(
+        'Highest 20 to lowest 20',
+        isWorld
+          ? 'How many times as much income the 20 of 100 people with the most have as the 20 with the least, in a typical country. Between all the people of the world the gap is far wider.'
+          : 'How many times as much income the 20 of 100 people with the most have as the 20 with the least.',
+        'ratio',
+        'gini',
+        fifthsRatio(run),
+      );
+    case 'occupation':
+      return of(
+        nameOf(figure.id),
+        run.scenario.lossesWithin === 'exposure'
+          ? 'People working in this occupation. Of the jobs drawn away from its group it loses more or less than the others, by how much of its work generative AI can do. That is our rule, not a finding: an exposed job may also just change. All else is shared by size.'
+          : 'People working in this occupation. It keeps its share of its group, because we assume that every occupation loses the same part.',
+        'people',
+        'employed',
+        run.occupations.find(({ id }) => id === figure.id)?.people,
+      );
+    case 'sectorSales':
+      return of(
+        `Sales: ${nameOf(figure.id)}`,
+        'Yearly sales compared with the start, which is 100.',
+        'index',
+        'gdp',
+        run.sectors.find(({ id }) => id === figure.id)?.sales,
+      );
+    case 'sectorPeople':
+      return of(
+        nameOf(figure.id),
+        'People working in this kind of business.',
+        'people',
+        'jobsLostKnockOn',
+        run.sectors.find(({ id }) => id === figure.id)?.people,
+      );
+  }
+}

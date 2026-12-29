@@ -1,0 +1,719 @@
+/* DESIGN.md, Guess first: six questions. Left the words on the ground, right the chart on deep, and nothing moves its place. */
+.question,
+.all {
+  --words: 31rem;
+
+  position: absolute;
+  inset: var(--bar-height) 0 0;
+  overflow: hidden auto;
+}
+
+.question {
+  display: grid;
+  grid-template-columns: var(--words) minmax(0, 1fr);
+}
+
+.words {
+  padding: var(--space-3);
+  overflow-y: auto;
+}
+
+.words h1 {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.02em;
+  line-height: var(--lead-2xl);
+}
+
+.setting {
+  margin-top: var(--space-2);
+}
+
+.who {
+  margin: var(--space-4) 0 0;
+}
+
+/* 20 seats side by side in 5 rows. A seat is 1.72 times as high as wide. */
+.who canvas {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  aspect-ratio: 20 / 8.6;
+}
+
+.who figcaption {
+  display: flex;
+  gap: var(--space-half);
+  align-items: center;
+  margin-top: var(--space-1);
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  line-height: 1.25rem;
+}
+
+.answer {
+  max-width: 29rem;
+  margin-top: var(--space-3);
+}
+
+.answer > * {
+  animation: appear 400ms var(--ease) backwards;
+}
+
+.answer p + p:not(.why) {
+  margin-top: var(--space-2);
+}
+
+.answer b {
+  font-weight: var(--weight-strong);
+}
+
+.why {
+  font-size: var(--text-l);
+  line-height: var(--lead-l);
+}
+
+.rests {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  line-height: 1.25rem;
+}
+
+.text {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  background: var(--deep);
+  color: var(--on-deep);
+}
+
+.panel :focus-visible {
+  outline-color: var(--sun);
+}
+
+.title {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-4);
+  pointer-events: none;
+}
+
+.title button {
+  pointer-events: auto;
+}
+
+.title h2 {
+  display: flex;
+  gap: var(--space-half);
+  align-items: center;
+  font-size: var(--text-l);
+  line-height: var(--lead-l);
+}
+
+.title p {
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+  line-height: 1.25rem;
+}
+
+.date {
+  position: absolute;
+  top: 1.25rem;
+  right: var(--space-4);
+  font-size: var(--text-2xl);
+  line-height: var(--lead-2xl);
+  pointer-events: none;
+}
+
+.date b {
+  font-weight: var(--weight-strong);
+}
+
+.buttons {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-3);
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.buttons > * {
+  animation: appear var(--medium) var(--ease) backwards;
+}
+
+.go,
+.next {
+  display: inline-flex;
+  position: relative;
+  overflow: hidden;
+  align-items: center;
+  height: 3rem;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-round);
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.go {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.go:hover {
+  background: var(--sun-press);
+}
+
+.go[aria-busy='true'] {
+  cursor: progress;
+}
+
+.next {
+  border: 1px solid var(--on-deep-soft);
+}
+
+.next:hover {
+  background: var(--deep-raised);
+}
+
+.buttons .text {
+  min-height: var(--target);
+  padding: 0 var(--space-1);
+}
+
+.progress {
+  position: absolute;
+  overflow: hidden;
+  inset: auto var(--space-3) 6px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--created-pale);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+  transition: transform var(--medium) linear;
+}
+
+/* The chart */
+.chart {
+  position: absolute;
+  inset: 0;
+}
+
+.panel svg,
+.line svg {
+  display: block;
+}
+
+.chart > svg {
+  user-select: none;
+}
+
+.chart > svg[data-open='true'] {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.panel svg text,
+.line svg text {
+  fill: var(--on-deep-soft);
+  font-size: var(--text-s);
+}
+
+.panel svg path,
+.line svg path {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.panel svg .mark {
+  stroke: var(--deep-line);
+}
+
+.panel svg .zero,
+.line svg .zero {
+  stroke: var(--on-deep-soft);
+  stroke-width: 1.5;
+}
+
+.panel svg .given {
+  stroke: var(--map-3);
+  stroke-width: 2.5;
+  animation: appear 400ms var(--ease) backwards;
+}
+
+.panel svg .dotted {
+  stroke: var(--map-3);
+  stroke-width: 2;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+  animation: appear 400ms var(--ease) backwards;
+}
+
+.panel svg .range {
+  fill: var(--deep-raised);
+  opacity: 0.6;
+  animation: appear 400ms var(--ease) backwards;
+}
+
+.panel svg .guess,
+.line svg .guess {
+  stroke: var(--on-deep);
+  stroke-width: 3;
+}
+
+.panel svg .level {
+  stroke: var(--on-deep);
+  stroke-width: 2;
+  stroke-dasharray: 1 7;
+  stroke-linecap: round;
+}
+
+.model path {
+  stroke: var(--sun);
+  stroke-width: 3.5;
+}
+
+.model circle {
+  fill: var(--sun);
+}
+
+.start circle,
+.hand {
+  fill: var(--on-deep);
+}
+
+.start .ring {
+  fill: none;
+  stroke: var(--on-deep);
+  opacity: 0.5;
+}
+
+/* Once, along the line, so that it shows that the dot can be pulled and never in which direction. */
+.start {
+  animation: nudge 900ms 600ms ease-in-out;
+}
+
+.panel svg .invite {
+  fill: var(--on-deep);
+  font-size: var(--text-l);
+  font-weight: var(--weight-strong);
+}
+
+.panel svg .endValue {
+  font-size: var(--text-m);
+  font-weight: var(--weight-strong);
+}
+
+.panel svg .guessText text,
+.line svg .guessText {
+  fill: var(--on-deep);
+}
+
+.panel svg .modelText text,
+.line svg .modelText {
+  fill: var(--sun);
+}
+
+/* One place a year for the keyboard. It shows only while it has the focus. */
+.year {
+  position: absolute;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: -0.5625rem;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.year:focus-visible {
+  background: var(--on-deep);
+  opacity: 1;
+}
+
+.year span {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  font-size: var(--text-l);
+  font-weight: var(--weight-strong);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.year span[data-below='true'] {
+  top: 1.5rem;
+  bottom: auto;
+}
+
+/* All six */
+.all {
+  --words: 45rem;
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: linear-gradient(to right, transparent var(--words), var(--deep) var(--words));
+}
+
+.all header {
+  width: var(--words);
+  padding: var(--space-3) var(--space-3) var(--space-2);
+}
+
+.all h1 {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.02em;
+  line-height: var(--lead-2xl);
+}
+
+.all header p {
+  margin-top: var(--space-1);
+}
+
+.all ol,
+.bars ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.all ol {
+  display: grid;
+  grid-template-rows: repeat(6, minmax(5.5rem, 1fr));
+}
+
+.row {
+  display: grid;
+  position: relative;
+  grid-template-columns: var(--words) minmax(0, 1fr);
+  height: 100%;
+  text-decoration: none;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  right: var(--space-2);
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--on-deep-soft);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translateY(-50%);
+  transition: transform var(--short) var(--ease);
+}
+
+.row:hover .arrow {
+  stroke: var(--sun);
+  transform: translate(3px, -50%);
+}
+
+.row:focus-visible {
+  outline-offset: -4px;
+}
+
+.ask {
+  display: flex;
+  align-items: center;
+  margin: 0 var(--space-3);
+  border-top: 1px solid var(--line);
+  font-size: var(--text-xl);
+  font-size: 1.5rem;
+  font-weight: var(--weight-strong);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.row:hover .ask {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.line {
+  position: relative;
+  background: var(--deep);
+  transition: background var(--fast) var(--ease);
+}
+
+.row:hover .line {
+  background: color-mix(in srgb, var(--deep), var(--deep-raised) 45%);
+}
+
+.line > span {
+  position: absolute;
+  inset: 0;
+}
+
+/* Whom a question is about, until there is a guess. It stands where the lines will. */
+.line .hundred {
+  display: flex;
+  right: 4rem;
+  left: 2.5rem;
+  gap: var(--space-3);
+  align-items: center;
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+  line-height: 1.25rem;
+}
+
+/* 50 seats side by side in 2 rows, or 25 in 4. A seat is 1.8 times as high as wide. */
+.hundred {
+  container-type: inline-size;
+}
+
+.hundred canvas {
+  flex: 1;
+  min-width: 0;
+  max-width: 44rem;
+  aspect-ratio: 50 / 3.6;
+}
+
+.hundred > span {
+  flex: none;
+  width: 8.5rem;
+}
+
+/* 340 px for the canvas, and the words beside it. */
+@container (max-width: 499px) {
+  .hundred canvas {
+    aspect-ratio: 25 / 7.2;
+  }
+
+  .hundred > span {
+    width: 6.25rem;
+  }
+}
+
+.hundred b {
+  display: block;
+  color: var(--sun);
+  font-weight: var(--weight-strong);
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* In the top bar */
+.bars {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.bars > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  text-decoration: none;
+  text-underline-offset: 0.3em;
+  white-space: nowrap;
+}
+
+.bars > a:hover {
+  text-decoration: underline;
+}
+
+.bars ol {
+  display: flex;
+}
+
+.bars li a {
+  display: grid;
+  width: 2.5rem;
+  height: var(--target);
+  align-items: center;
+  justify-items: center;
+}
+
+.bars li a::before {
+  width: 2rem;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+  content: '';
+  transition: background var(--fast) var(--ease);
+}
+
+.bars li a:hover::before {
+  background: var(--ink-soft);
+}
+
+.bars li a[data-done='true']::before,
+.bars li a[aria-current]::before {
+  background: var(--ink);
+}
+
+.bars li a[aria-current]::before {
+  height: 8px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateX(2rem);
+  }
+}
+
+::view-transition-group(question-chart) {
+  animation-duration: 500ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(question-chart),
+::view-transition-new(question-chart) {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 1359px) {
+  .question {
+    --words: 27.5rem;
+  }
+
+  .words h1 {
+    font-size: var(--text-xl);
+    line-height: var(--lead-xl);
+  }
+
+  .all {
+    --words: 40rem;
+  }
+
+  .ask {
+    font-size: var(--text-l);
+  }
+}
+
+/* A low window: the longest explanation still fits without scrolling. */
+@media (min-width: 1024px) {
+  :where(:root[data-low~='760']) {
+    .words {
+      padding-block: var(--space-2);
+    }
+
+    .setting {
+      margin-top: var(--space-1);
+    }
+
+    .who,
+    .answer {
+      margin-top: var(--space-2);
+    }
+
+    .who canvas {
+      max-width: 22rem;
+    }
+
+    .answer p + p:not(.why) {
+      margin-top: 0.75rem;
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .question {
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--space-3);
+  }
+
+  /* The answer stands under the chart, so that the chart stays where it is. */
+  .words {
+    display: contents;
+  }
+
+  .words > * {
+    margin-inline: var(--space-3);
+  }
+
+  .answer {
+    order: 1;
+    padding-bottom: var(--space-4);
+  }
+
+  .question,
+  .all {
+    overflow-y: auto;
+  }
+
+  .panel {
+    flex: none;
+    height: 34rem;
+    margin-top: var(--space-3);
+  }
+
+  .buttons {
+    left: var(--space-2);
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .all {
+    --words: 100%;
+
+    display: block;
+    background: none;
+  }
+
+  .row {
+    grid-template-columns: 100%;
+    height: auto;
+  }
+
+  .ask {
+    padding: var(--space-2) 0;
+  }
+
+  .line {
+    height: 6rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .bars ol {
+    display: none;
+  }
+
+  .buttons {
+    right: var(--space-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start {
+    animation: none;
+  }
+
+  .model {
+    animation: appear 400ms;
+  }
+}

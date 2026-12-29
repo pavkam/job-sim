@@ -1,0 +1,206 @@
+/* Between two screens, see picture.ts. What stands in both, such as the bar, stays as it is. */
+::view-transition {
+  /* A click goes to the new screen at once. */
+  pointer-events: none;
+}
+
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: ease-in-out;
+}
+
+/* Parts that move on their own. */
+:root:is([data-way='shape'], [data-way='unshape'], [data-way='enter'], [data-way='leave']) {
+  [data-part='bar'] {
+    view-transition-name: bar;
+  }
+
+  [data-part='name'] {
+    view-transition-name: name;
+  }
+
+  [data-part='panel'] {
+    view-transition-name: panel;
+  }
+}
+
+:root:is([data-way='shape'], [data-way='unshape']) {
+  [data-part='map'] {
+    view-transition-name: map;
+  }
+
+  [data-part='people'] {
+    view-transition-name: people;
+  }
+
+  [data-part='walkers'] {
+    view-transition-name: walkers;
+  }
+}
+
+:root:is([data-way='enter'], [data-way='leave']) {
+  [data-part='words'] {
+    view-transition-name: words;
+  }
+
+  [data-part='legend'] {
+    view-transition-name: legend;
+  }
+}
+
+:root[data-way]::view-transition-group(bar) {
+  z-index: 1;
+}
+
+:root[data-way]::view-transition-group(walkers) {
+  z-index: 2;
+}
+
+::view-transition-old(bar),
+::view-transition-new(bar) {
+  animation-duration: 240ms;
+}
+
+/*
+ * Between a country and Shape. The country is a curtain over the new screen: its map goes to the left and its figures to the
+ * right, while the people walk across. On the way back it closes again.
+ */
+:root:is([data-way='shape'], [data-way='unshape']) {
+  --aside: 520ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  --map-aside: translateX(calc(-50vw / var(--scale, 1)));
+  --panel-aside: translateX(calc(50vw / var(--scale, 1)));
+  --map-seen: inset(0 50% 0 0);
+
+  /* As long as people walk and curves are drawn, see WALK_MS in walk.ts. */
+  &::view-transition-group(walkers) {
+    animation-duration: 800ms;
+  }
+
+  /* Only the walkers are seen meanwhile. */
+  &::view-transition-old(people),
+  &::view-transition-new(people) {
+    display: none;
+  }
+}
+
+:root[data-way='shape'] {
+  &::view-transition-old(root) {
+    display: none;
+  }
+
+  &::view-transition-new(root),
+  &::view-transition-new(walkers) {
+    animation: none;
+  }
+
+  &::view-transition-old(map) {
+    animation: map-aside var(--aside);
+  }
+
+  &::view-transition-old(name) {
+    animation: name-aside var(--aside);
+  }
+
+  &::view-transition-old(panel) {
+    animation: panel-aside var(--aside);
+  }
+}
+
+:root[data-way='unshape'] {
+  &::view-transition-old(root) {
+    animation: none;
+  }
+
+  &::view-transition-new(root) {
+    display: none;
+  }
+
+  &::view-transition-new(walkers) {
+    animation: none;
+  }
+
+  &::view-transition-new(map) {
+    animation: map-aside var(--aside) reverse;
+  }
+
+  &::view-transition-new(name) {
+    animation: name-aside var(--aside) reverse;
+  }
+
+  &::view-transition-new(panel) {
+    animation: panel-aside var(--aside) reverse;
+  }
+}
+
+@keyframes map-aside {
+  from {
+    clip-path: var(--map-seen);
+  }
+
+  to {
+    clip-path: var(--map-seen);
+    transform: var(--map-aside);
+  }
+}
+
+@keyframes name-aside {
+  to {
+    opacity: 0;
+    transform: var(--map-aside);
+  }
+}
+
+@keyframes panel-aside {
+  to {
+    transform: var(--panel-aside);
+  }
+}
+
+/* There the country stands above its figures. */
+@media (max-width: 1024px) {
+  :root:is([data-way='shape'], [data-way='unshape']) {
+    --map-aside: translateY(-15rem);
+    --panel-aside: translateY(100vh);
+    --map-seen: inset(0 0 calc(100% - 15rem) 0);
+  }
+}
+
+/* The map itself flies under all this. The words go first and come last. */
+:root:is([data-way='enter'], [data-way='leave']) {
+  &::view-transition-old(root),
+  &::view-transition-old(bar) {
+    display: none;
+  }
+
+  &::view-transition-new(root),
+  &::view-transition-new(bar),
+  &::view-transition-new(name),
+  &::view-transition-new(panel) {
+    animation: none;
+  }
+
+  &::view-transition-old(words),
+  &::view-transition-old(legend),
+  &::view-transition-old(name) {
+    animation-duration: 160ms;
+  }
+
+  &::view-transition-old(panel) {
+    animation: panel-aside 420ms cubic-bezier(0.4, 0, 0.2, 1) both;
+    --panel-aside: translateX(100%);
+  }
+
+  &::view-transition-new(words),
+  &::view-transition-new(legend) {
+    animation-delay: 260ms;
+    animation-duration: 280ms;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root[data-way='leave']::view-transition-old(panel) {
+    --panel-aside: translateY(100vh);
+  }
+}

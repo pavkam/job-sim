@@ -1,0 +1,36 @@
+import { readFile } from 'node:fs/promises';
+import { expect, test } from 'vitest';
+import { emptyScenario, GROUP_IDS, type Scenario } from '../contract';
+import { createHost } from '../engine/host';
+import { hasSpare } from './useSpare';
+
+/** `npm test` writes the data first. */
+const host = createHost(
+  async path => JSON.parse(await readFile(`public/data/${path}`, 'utf8')) as unknown,
+);
+
+/** The same share of every kind of work goes in the first year. */
+function lostAtOnce(where: string, share: number, outputKept: number): Scenario {
+  const empty = emptyScenario(where, 2027, 2036);
+  const groups = Object.fromEntries(
+    GROUP_IDS.map(id => [
+      id,
+      {
+        ...empty.groups[id],
+        lost: empty.groups[id].lost.map((_, year) => (year === 0 ? share : 0)),
+      },
+    ]),
+  ) as unknown as Scenario['groups'];
+  return { ...empty, groups, outputKept };
+}
+
+test('the output kept hardly matters only where a little more or less changes nothing', async () => {
+  const usa = lostAtOnce('USA', 0.1, 0.8);
+  expect(await hasSpare(host, usa, 60)).toBe(true);
+  // In the first year every step counts.
+  expect(await hasSpare(host, usa, 6)).toBe(false);
+  // Companies could still make more, but with a little less they couldn't.
+  expect(await hasSpare(host, lostAtOnce('DEU', 0.3, 0.8), 60)).toBe(false);
+  expect(await hasSpare(host, lostAtOnce('USA', 0.1, 0), 60)).toBe(false);
+  expect(await hasSpare(host, lostAtOnce('USA', 0, 0.8), 60)).toBe(false);
+}, 60_000);

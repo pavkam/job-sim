@@ -1,0 +1,113 @@
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { useState, type ComponentProps } from 'react';
+import { Link, MemoryRouter, Route, Routes } from 'react-router';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { SimulatorContext } from '../app/simulator';
+import { POLICY_IDS, type Scenario, type Simulator } from '../contract';
+import { STORIES } from '../curves/stories';
+import { useScenario } from '../curves/useScenario';
+import { exampleCountry, exampleHost } from '../engine/example';
+import { SAME_MONTH } from '../share/arrival';
+import { WatchRoute } from './WatchRoute';
+import type { WatchScreen } from './WatchScreen';
+
+let mounted = 0;
+vi.mock('./WatchScreen', () => ({
+  WatchScreen: ({ run, resume, onMonth }: ComponentProps<typeof WatchScreen>) => {
+    const [mount] = useState(() => ++mounted);
+    const [before] = useState(() => resume?.());
+    return (
+      <>
+        <p>
+          screen {mount} policy {run.scenario.policy ?? 'none'}
+        </p>
+        <p>
+          {run.scenario.where} from month {before?.month ?? 0}
+          {before?.playing === false && ', paused'}
+        </p>
+        <button onClick={() => onMonth?.(37, false)}>Pause in month 37</button>
+      </>
+    );
+  },
+}));
+vi.mock('../map/countryShape', () => ({ countryShape: () => Promise.resolve(null) }));
+
+const start = useScenario.getState();
+beforeEach(() => {
+  mounted = 0;
+  useScenario.setState(start, true);
+});
+afterEach(cleanup);
+
+const never = () => Promise.reject(new Error('not used here'));
+
+/** Runs with an answer wait for the promise. */
+function simulatorWith(held: Promise<void>): Simulator {
+  const host = exampleHost();
+  return {
+    taxonomy: never,
+    countries: () => Promise.resolve([exampleCountry('USA'), exampleCountry('DEU')]),
+    country: iso3 => Promise.resolve(exampleCountry(iso3)),
+    run: async (scenario: Scenario) => {
+      if (scenario.policy) {
+        await held;
+      }
+      return host.run(scenario);
+    },
+    world: never,
+    runInWorld: never,
+    explain: never,
+    effects: never,
+    range: never,
+    rangeOfDifference: never,
+    comparison: never,
+    contrast: never,
+    dispose: () => undefined,
+  };
+}
+
+const openWatch = (simulator: Simulator) =>
+  render(
+    <SimulatorContext value={simulator}>
+      <MemoryRouter initialEntries={['/country/USA/watch']}>
+        <Link to="/country/DEU/watch" state={SAME_MONTH}>
+          Germany beside it
+        </Link>
+        <Link to="/country/DEU/watch">Germany</Link>
+        <Link to="/country/USA/shape">Shape</Link>
+        <Routes>
+          <Route path="/country/:iso3/watch" element={<WatchRoute />} />
+          <Route path="/country/:iso3/shape" element={<p>curves</p>} />
+        </Routes>
+      </MemoryRouter>
+    </SimulatorContext>,
+  );
+
+test('another country goes on at the same month and stays paused, a new visit begins at the start', async () => {
+  openWatch(simulatorWith(Promise.resolve()));
+  await waitFor(() => expect(screen.getByText('USA from month 0')).toBeDefined());
+  fireEvent.click(screen.getByRole('button', { name: 'Pause in month 37' }));
+  fireEvent.click(screen.getByRole('link', { name: 'Germany beside it' }));
+  await waitFor(() => expect(screen.getByText('DEU from month 37, paused')).toBeDefined());
+  fireEvent.click(screen.getByRole('link', { name: 'Shape' }));
+  await waitFor(() => expect(screen.getByText('curves')).toBeDefined());
+  fireEvent.click(screen.getByRole('link', { name: 'Germany' }));
+  await waitFor(() => expect(screen.getByText('DEU from month 0')).toBeDefined());
+});
+
+test('when an answer is chosen, the same screen stays while its run is worked out', async () => {
+  const hold: { end?: () => void } = {};
+  const held = new Promise<void>(resolve => {
+    hold.end = resolve;
+  });
+  const [desk] = STORIES;
+  const [answer] = POLICY_IDS;
+  useScenario.getState().open({ draft: desk!.draft, outputKept: 0.8, benefits: 1 });
+  openWatch(simulatorWith(held));
+  await waitFor(() => expect(screen.getByText('screen 1 policy none')).toBeDefined());
+  act(() => useScenario.getState().choosePolicy(answer!));
+  await act(() => new Promise(resolve => setTimeout(resolve, 50)));
+  expect(screen.getByText('screen 1 policy none')).toBeDefined();
+  hold.end?.();
+  await waitFor(() => expect(screen.getByText(`screen 1 policy ${answer!}`)).toBeDefined());
+});

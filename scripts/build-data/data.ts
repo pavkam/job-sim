@@ -1,0 +1,166 @@
+/** Reads everything in data/ as it stands, without judging it. check.ts does that. */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parseCsv } from '../../src/engine/csv.ts';
+
+/** A row with the file and line it came from, so that a problem can be found. */
+export interface Row {
+  readonly at: string;
+  readonly cells: Readonly<Record<string, string>>;
+}
+
+export const TABLES = {
+  facts: [
+    'iso3',
+    'indicator',
+    'category',
+    'value',
+    'unit',
+    'year',
+    'source_id',
+    'locator',
+    'quality',
+    'method_id',
+    'note',
+  ],
+  episodes: [
+    'iso3',
+    'indicator',
+    'category',
+    'value',
+    'unit',
+    'year',
+    'source_id',
+    'locator',
+    'quality',
+    'method_id',
+    'note',
+  ],
+  sources: ['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'],
+  methods: ['method_id', 'title', 'explanation', 'formula', 'inputs'],
+  checks: [
+    'iso3',
+    'indicator',
+    'category',
+    'check',
+    'second_source_id',
+    'second_value',
+    'difference_pct',
+    'result',
+    'checked_by',
+    'checked_on',
+    'note',
+  ],
+  /** Checks of the episodes. They name the year, since an episode has a record for every year. */
+  episode_checks: [
+    'iso3',
+    'indicator',
+    'category',
+    'year',
+    'check',
+    'second_source_id',
+    'second_value',
+    'difference_pct',
+    'result',
+    'checked_by',
+    'checked_on',
+    'note',
+  ],
+  effects: [
+    'effect_id',
+    'cause',
+    'outcome',
+    'form',
+    'default',
+    'low',
+    'high',
+    'unit',
+    'lag_months',
+    'applies_to',
+    'source_ids',
+    'locator',
+    'confidence',
+    'note',
+  ],
+} as const;
+export type TableId = keyof typeof TABLES;
+/** Effects set by the model itself, see docs/MODEL.md. */
+const OWN_RULES = 'effects/model.csv';
+
+export interface Data {
+  readonly tables: Readonly<Record<TableId, readonly Row[]>>;
+  readonly groups: readonly Row[];
+  readonly occupations: readonly Row[];
+  readonly sectors: readonly Row[];
+  readonly countries: readonly Row[];
+  /** Taxonomy codes by the name used in an indicator's `by`. */
+  readonly codes: Readonly<Record<string, ReadonlySet<string>>>;
+  /** Files whose columns are not the agreed ones. */
+  readonly problems: readonly string[];
+}
+
+export function readData(root: string): Data {
+  const problems: string[] = [];
+  const readFile = (path: string, columns: readonly string[]): Row[] => {
+    const text = readFileSync(join(root, path), 'utf8');
+    const rows = parseCsv(text).map((cells, k): Row => ({ at: `${path}, record ${k + 1}`, cells }));
+    const found = Object.keys(rows[0]?.cells ?? {});
+    const missing = rows.length === 0 ? [] : columns.filter(column => !found.includes(column));
+    if (missing.length > 0) {
+      problems.push(`${path}: missing columns ${missing.join(', ')}`);
+    }
+    return rows;
+  };
+  const readTable = (table: TableId, folder: string = table): Row[] => {
+    if (!existsSync(join(root, folder))) {
+      return [];
+    }
+    return readdirSync(join(root, folder))
+      .filter(name => name.endsWith('.csv'))
+      .sort()
+      .flatMap(name => readFile(`${folder}/${name}`, TABLES[table]));
+  };
+  const readTaxonomy = (name: string): Row[] =>
+    existsSync(join(root, 'taxonomy', `${name}.csv`)) ? readFile(`taxonomy/${name}.csv`, []) : [];
+  const first = (rows: readonly Row[]): Set<string> =>
+    new Set(rows.map(({ cells }) => Object.values(cells)[0] ?? ''));
+
+  // A rule of ours gives way as soon as a researcher has a sourced effect with the same ID.
+  const effects = readTable('effects');
+  const sourced = new Set(
+    effects
+      .filter(({ at, cells }) => !at.startsWith(OWN_RULES) && cells.form !== 'note')
+      .map(({ cells }) => cells.effect_id),
+  );
+  const kept = effects.filter(
+    ({ at, cells }) => !at.startsWith(OWN_RULES) || !sourced.has(cells.effect_id),
+  );
+
+  const groups = readTaxonomy('groups');
+  const occupations = readTaxonomy('occupations');
+  const sectors = readTaxonomy('sectors');
+  const countries = readTaxonomy('countries');
+  return {
+    tables: {
+      facts: readTable('facts'),
+      episodes: readTable('episodes'),
+      sources: readTable('sources'),
+      methods: readTable('methods'),
+      checks: readTable('checks'),
+      episode_checks: readTable('episode_checks', 'episodes/checks'),
+      effects: kept,
+    },
+    groups,
+    occupations,
+    sectors,
+    countries,
+    codes: {
+      group: first(groups),
+      occupation: first(occupations),
+      sector: first(sectors),
+      isco08: first(readTaxonomy('isco08')),
+      isic4: first(readTaxonomy('isic4')),
+    },
+    problems,
+  };
+}

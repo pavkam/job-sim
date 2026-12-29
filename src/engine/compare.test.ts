@@ -1,0 +1,90 @@
+import { expect, it } from 'vitest';
+import { emptyScenario, GROUP_IDS } from '../contract';
+import { compareCrisis } from './compare';
+import { EXAMPLE_EFFECTS, exampleCountry, exampleRun } from './example';
+import type { PackedEpisode } from './files';
+
+const country = exampleCountry('USA');
+const crisis = { iso3: 'USA', from: 2026, to: 2029, fitted: ['gini'] as const };
+const quiet = emptyScenario('USA', 2027, 2029);
+const shock = { lost: [0.04, 0.03, 0], created: [0, 0, 0.02], pay: [1, 1, 1] };
+/** A crisis the model made up itself, so we know the right answer. */
+const madeUp = exampleRun(country, {
+  ...quiet,
+  outputKept: 0,
+  groups: { ...quiet.groups, ...Object.fromEntries(GROUP_IDS.map(id => [id, shock])) },
+});
+
+const record = (indicator: string, year: number, value: number): PackedEpisode => ({
+  iso3: 'USA',
+  indicator,
+  year,
+  value,
+  quality: 'measured',
+  source: 'known',
+  locator: 'made up',
+  note: '',
+  checks: [
+    {
+      check: 'second_source',
+      result: 'agrees',
+      source: 'known',
+      value: value,
+      by: 'someone',
+      on: '2026-12-29',
+      note: '',
+    },
+  ],
+});
+const { employed, gdp, unemploymentRate, publicDebt } = madeUp.metrics;
+const before = (id: string): number => country.facts[id]!.value;
+const gdpThen = (gdp.values[36]! / gdp.baseline) * before('gdp');
+const episodes = [
+  ...['workforce', 'employment', 'unemployment_rate', 'gdp', 'public_debt'].map(id =>
+    record(id, 2026, before(id)),
+  ),
+  ...[1, 2, 3].map(k =>
+    record(
+      'employment',
+      2026 + k,
+      (before('employment') * employed.values[k * 12]!) / employed.baseline,
+    ),
+  ),
+  record('unemployment_rate', 2029, unemploymentRate.values[36]!),
+  record('gdp', 2029, gdpThen),
+  record(
+    'public_debt',
+    2029,
+    ((before('public_debt') + publicDebt.values[36]! - publicDebt.baseline) * before('gdp')) /
+      gdpThen,
+  ),
+];
+const source = { id: 'known', title: 'Known', publisher: '', url: '', accessed: '', licence: '' };
+const result = compareCrisis(country, crisis, episodes, EXAMPLE_EFFECTS, {
+  sources: { known: source },
+  methods: {},
+});
+const figure = (id: string) => result.figures.find(one => one.id === id)!;
+
+it('finds back a crisis that the model made up, from its jobs alone', () => {
+  expect(result.jobs).toBeCloseTo(employed.values[36]! / employed.baseline - 1, 9);
+  for (const id of ['unemployment', 'gdp', 'publicDebt']) {
+    expect(figure(id).real).toBeDefined();
+    expect(figure(id).model).toBeCloseTo(figure(id).real!, 3);
+  }
+  // The same jobs, but nothing less produced for want of people.
+  expect(figure('gdp').modelOutputKept).toBeGreaterThan(figure('gdp').model);
+});
+
+it('says where a figure comes from, what was fitted and what is missing', () => {
+  expect(figure('gdp').records.map(({ year, source: from }) => [year, from?.id])).toEqual([
+    [2026, 'known'],
+    [2029, 'known'],
+  ]);
+  expect(figure('gdp').records[0]?.checks).toMatchObject([
+    { result: 'agrees', secondSource: { id: 'known' }, secondValue: before('gdp') },
+  ]);
+  expect(result.figures.filter(({ fitted }) => fitted).map(({ id }) => id)).toEqual(['gini']);
+  expect(figure('badLoans').real).toBeUndefined();
+  expect(result.ofToday).toHaveLength(14);
+});

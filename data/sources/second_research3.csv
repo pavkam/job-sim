@@ -1,0 +1,6 @@
+source_id,title,publisher,url,accessed,licence
+pwt_1001,"Penn World Table 10.01, share of labour compensation in GDP (labsh)",Groningen Growth and Development Centre,https://doi.org/10.34894/QT5BCC,2026-12-29,CC BY 4.0
+eurostat_causes_of_death,"Causes of death, crude death rate, intentional self-harm (hlth_cd_acdr2, ICD-10 X60-X84 and Y87.0)",Eurostat,https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_acdr2/default/table,2026-12-29,"Eurostat reuse policy, free with attribution"
+oecd_causes_of_death,"Causes of mortality, intentional self-harm, deaths per 100,000, crude rate (DSD_HEALTH_STAT@DF_COM)",OECD,https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HEALTH_STAT%40DF_COM&df[ag]=OECD.ELS.HD,2026-12-29,"OECD terms and conditions, free with attribution"
+eurostat_sha_hf1,"Health care expenditure by financing scheme, government schemes and compulsory contributory schemes, % of GDP (hlth_sha11_hf, HF1)",Eurostat,https://ec.europa.eu/eurostat/databrowser/view/hlth_sha11_hf/default/table,2026-12-29,"Eurostat reuse policy, free with attribution"
+eurostat_household_debt,"Household debt including non-profit institutions serving households, consolidated, % of GDP (tipspd22)",Eurostat,https://ec.europa.eu/eurostat/databrowser/view/tipspd22/default/table,2026-12-29,"Eurostat reuse policy, free with attribution"

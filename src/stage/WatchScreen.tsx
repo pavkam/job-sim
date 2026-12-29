@@ -1,0 +1,1051 @@
+import { use, useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
+import { windowSize } from '../app/bigScreen';
+import { formatCount, formatPeople } from '../app/format';
+import { GROUP_IDS, GROUP_NAMES, NODE_COUNT, nodeIndex, PLACE_IDS, WORLD } from '../contract';
+import type { GroupId, MetricId, PlaceId, Run } from '../contract';
+import { taxonomyOf, useLoaded, useSimulator } from '../app/simulator';
+import { useSize } from '../curves/useSize';
+import { CloserLook } from '../deep/CloserLook';
+import { usePanel } from '../policies/panel';
+import { OneCountry } from '../policies/OneCountry';
+import { PolicyList } from '../policies/PolicyList';
+import { PolicyPill } from '../policies/PolicyPill';
+import { PolicyTable } from '../policies/PolicyTable';
+import { usePolicyHere } from '../policies/useHere';
+import { useWorldRun } from '../world/context';
+import { MapPeopleSwitch, WorldStage } from '../world/WorldStage';
+import type { Size } from '../curves/useSize';
+import { rememberView } from '../deep/memory';
+import { groupShortName } from '../design/tokens';
+import { useSheet, useSheetState } from '../provenance/openSheet';
+import { Caption } from './Caption';
+import { StageClock } from './clock';
+import { CountryGround } from './CountryGround';
+import { Explain } from './Explain';
+import { FigureIcon } from './FigureIcon';
+import { GroupSheet } from './GroupSheet';
+import { isNarrow, isUpright, LEAST_MAP, OTHER_LINE, withPassage } from './layout';
+import { NotAForecast } from './NotAForecast';
+import type { Box } from './layout';
+import { MoneyChart } from './MoneyChart';
+import { Occupations } from './Occupations';
+import { teamsOf } from './open';
+import type { Team } from './open';
+import { isPhone } from './phone';
+import { PhoneBand } from './PhoneBand';
+import { PhoneWords } from './PhoneWords';
+import { InOther } from './InOther';
+import { inOther, useOther, type OtherFuture } from './other';
+import { AboutSign } from './AboutSign';
+import { PlaceContext, usePlaceIn } from './place';
+import { Plate } from './Plate';
+import { quietMonths } from './quiet';
+import { useRanges } from './ranges';
+import { Reading } from './Reading';
+import { AbroadButton } from '../world/AbroadButton';
+import { castFor, openCast } from './scene';
+import type { Cast } from './scene';
+import { Speaking } from './Speaking';
+import { useSpoken } from './spoken';
+import { StageCanvas } from './StageCanvas';
+import type { MarkUnits } from './StageCanvas';
+import styles from './stage.module.css';
+import { useTour, YOUR_TURN } from './tour';
+import { TourText } from './TourText';
+import { Transport } from './Transport';
+import { TrueSize } from './TrueSize';
+import { useBorrowed } from './useBorrowed';
+import { useArrival } from '../share/arrival';
+import { useAsked } from './asked';
+import { useEntry } from './useClock';
+import { Pair, PairLine } from './Pair';
+import { lettersIn, ofWorkers } from './shares';
+import { changeInPay } from './teamWords';
+import { dateWords, movedWords, rangeWords, unrestSince } from './words';
+
+interface Props {
+  readonly run: Run;
+  /** Whether it starts to play by itself. */
+  readonly playing?: boolean;
+  /** Someone else's clock, for the first visit. */
+  readonly clock?: StageClock;
+  /** A month to stand still at, such as the one in a shared link. Another one goes there. */
+  readonly start?: number | undefined;
+  /** Where the country shown before was in the same years. Without a month to stand still at, this one goes on from there. */
+  readonly resume?: () => { readonly month: number; readonly playing: boolean } | null;
+  /** Called with every new whole month, and when it begins or stops to play. */
+  readonly onMonth?: ((month: number, playing: boolean) => void) | undefined;
+}
+
+const CHARTS: readonly MetricId[] = [
+  'gdp',
+  'consumption',
+  'taxRevenue',
+  'welfareCost',
+  'averagePay',
+  'gini',
+];
+
+const PLACES: Readonly<Record<PlaceId, readonly [name: string, word: string]>> = {
+  benefits: ['Out of work', 'with support'],
+  noIncome: ['Out of work', 'no income'],
+  leftWorkforce: ['Stopped looking', 'more'],
+  ill: ['Too ill to work', 'more'],
+  crime: ['Living from crime', 'more'],
+  diedEarly: ['Died early', 'more'],
+};
+
+const wantsCalm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** The run as people who walk between work and the other places, with the money below. Fills its parent. */
+export function WatchScreen({ run, playing = false, clock: given, start, resume, onMonth }: Props) {
+  const [ref, size] = useSize<HTMLDivElement>();
+  const other = useOther();
+  const quiet = useMemo(() => quietMonths(run, ...(other ? [other.run] : [])), [run, other]);
+  const [clock] = useState(() => {
+    if (given) {
+      return given;
+    }
+    const before = start === undefined ? resume?.() : null;
+    const goesOn = before && before.month > 0 ? before : null;
+    const made = new StageClock(run.months, {
+      calm: wantsCalm(),
+      playing: goesOn ? goesOn.playing : playing && start === undefined,
+      quiet,
+    });
+    if (goesOn) {
+      made.seek(goesOn.month);
+    }
+    return made;
+  });
+
+  useEffect(() => {
+    if (!given) {
+      clock.setQuiet(quiet);
+    }
+  }, [clock, given, quiet]);
+
+  useLayoutEffect(() => {
+    if (start !== undefined) {
+      clock.pause();
+      clock.seek(start);
+    }
+  }, [clock, start]);
+
+  useEffect(() => {
+    if (!onMonth) {
+      return;
+    }
+    let told = clock.entry();
+    let { playing } = clock.state();
+    onMonth(told, playing);
+    return clock.subscribe(() => {
+      const entry = clock.entry();
+      const now = clock.state().playing;
+      if (entry !== told || now !== playing) {
+        told = entry;
+        playing = now;
+        onMonth(entry, now);
+      }
+    });
+  }, [clock, onMonth]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const { target } = event;
+      const busy = target instanceof HTMLElement && target.closest('button, input, a, select');
+      if (event.key === ' ' && !busy && !given) {
+        event.preventDefault();
+        clock.toggle();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [clock, given]);
+
+  return (
+    <div ref={ref} className={styles.watch}>
+      {size && <Everything run={run} clock={clock} size={size} />}
+    </div>
+  );
+}
+
+/** The month above the middle, as in stage.module.css. */
+const DATE_HEIGHT = 56;
+
+/** In a low window: 48 for the lines of the charts, the stage gives the rest (DESIGN.md). */
+const LOW_BAND = 204;
+
+/** Letters for the other country beside the working people. */
+const ROOM_IN_MOOD = 14;
+
+/** With two countries the way to other countries is gone, and its line goes to the middle. */
+const ABROAD_LINE = 28;
+
+/** Left and right of the stage. */
+const PAGE_MARGIN = 24;
+
+/** The band on a tablet, as its rows stand in stage.module.css. */
+const TABLET_HEAD = 48;
+const TABLET_TIME = 52;
+const TABLET_NUMBER = 68;
+const TABLET_LINES = 48;
+const TABLET_AIR = 44;
+
+function tabletBand({
+  upright,
+  lined,
+  hasMood,
+  beside,
+}: {
+  readonly upright: boolean;
+  readonly lined: boolean;
+  readonly hasMood: boolean;
+  readonly beside: number;
+}) {
+  const number = TABLET_NUMBER + beside + (lined ? TABLET_LINES : 0);
+  const numbers = upright ? 2 * number + 8 : number;
+  const mood = hasMood ? (upright ? 48 : 32) + 8 : 0;
+  return TABLET_HEAD + mood + TABLET_TIME + numbers + TABLET_AIR;
+}
+
+/** As in share.module.css. */
+const OLDER_LINE = 40;
+/** The pill of "What could be done?" in the band on a phone. */
+const PILL_IN_BAND = 48;
+
+/** All parts at once, as soon as the size is known, so that nothing jumps into place. */
+function Everything({ run, clock, size: { width, height } }: StageProps) {
+  const narrow = isNarrow(width);
+  /** The line that the data is newer than the link takes its height from the stage. The charts keep theirs. */
+  const full = height + (useArrival(state => state.older) ? OLDER_LINE : 0);
+  /** The charts have no room for their lines. */
+  const low = full < 700;
+  const phone = isPhone(width);
+  const lowPhone = full < 644;
+  // Where the country has no room, the pill of "What could be done?" stands in the band and its list comes from below (DESIGN.md).
+  const hasPolicies = usePolicyHere(run);
+  const isListOpen = usePanel(state => state.list);
+  const bandPill = hasPolicies && narrow;
+  // The whole world has a menu of countries in its place, on the map and beside the people.
+  const bandMenu = narrow && run.scenario.where === WORLD;
+  // In a low window the middle column has no room for the list either.
+  const isSheet = narrow || low;
+  const sheetList = hasPolicies && isListOpen && isSheet;
+  const upright = isUpright(width);
+  /** A tablet has room for the lines of the charts. Held upright it needs more height, because they stand in two rows. */
+  const lined = !upright || full >= 940;
+  /** In a low window working people, resentment and unrest give way to the charts (DESIGN.md). */
+  const hasMood = !narrow || full >= 800;
+  const placeName = use(PlaceContext);
+
+  const other = useOther();
+  /** Where the charts have no height to give away, the words of the other future get their own. On a phone also its name. */
+  const beside = other ? (phone ? 2 : low || narrow ? 1 : 0) * OTHER_LINE : 0;
+  const band = phone
+    ? beside + (bandPill || bandMenu ? PILL_IN_BAND : 0) + (lowPhone ? 170 : 208)
+    : narrow
+      ? tabletBand({ upright, lined, hasMood, beside })
+      : beside + (low ? LOW_BAND : full < 944 ? 236 : 264);
+  const [closer, setCloser] = useState<false | 'asked' | 'byItself'>(false);
+  const closeCloser = useCallback(() => setCloser(false), []);
+  const closeList = usePanel(state => state.closeList);
+  const openGroup = usePanel(state => state.group);
+  const closeGroup = usePanel(state => state.closeGroup);
+  // The next run starts without it.
+  useEffect(() => closeGroup, [closeGroup]);
+  const toggleCloser = () => {
+    // The list would lie over it. The choice stays.
+    closeList();
+    closeGroup();
+    setCloser(open => (open ? false : 'asked'));
+  };
+  const tour = useTour();
+  useEffect(() => {
+    if (!other) {
+      return;
+    }
+    // A run that was watched to its end closes with what the two futures came to.
+    let was = clock.state().playing;
+    return clock.subscribe(() => {
+      const { playing } = clock.state();
+      if (was && !playing && clock.now() >= run.months) {
+        rememberView('futures');
+        setCloser('byItself');
+      }
+      was = playing;
+    });
+  }, [clock, other, run]);
+  const world = useWorldRun();
+  const [mode, setMode] = useState<WorldMode>('map');
+  const asked = useAsked(run);
+  // Not for the world, also when only one country is hit: the simulator has ranges for a country alone.
+  // Not beside another future: the same guesses hold in both, so their difference is surer than two ranges would look.
+  const wantsRanges =
+    !narrow &&
+    !low &&
+    !tour &&
+    !other &&
+    world === null &&
+    run.scenario.where !== WORLD &&
+    !asked.inWorld;
+  const ranges = useRanges(run, wantsRanges);
+  const charts = CHARTS.map(id => (
+    <MoneyChart key={id} id={id} run={run} clock={clock} ranges={ranges} />
+  ));
+  return (
+    <Speaking
+      run={run}
+      clock={clock}
+      // Beside another country the sentence about both is the only one.
+      silent={
+        tour !== null ||
+        (world !== null && mode === 'map') ||
+        (other?.iso3 !== undefined && !narrow)
+      }
+    >
+      <Reading clock={clock} style={{ gridTemplateRows: `minmax(0, 1fr) ${band}px` }}>
+        <Stage
+          mode={mode}
+          onMode={setMode}
+          run={run}
+          clock={clock}
+          size={{ width, height: height - band }}
+          isSheet={isSheet}
+          closer={closer}
+          onCloseCloser={closeCloser}
+        />
+        {phone && !tour ? (
+          <PhoneBand
+            run={run}
+            clock={clock}
+            date={<Today run={run} clock={clock} short={width < ROOM_FOR_MONTH} />}
+            mood={<Mood run={run} clock={clock} />}
+            low={lowPhone}
+            pill={
+              bandPill ? (
+                <PolicyPill run={run} clock={clock} />
+              ) : bandMenu ? (
+                <OneCountry clock={clock} short />
+              ) : undefined
+            }
+            closer={closer !== false}
+            onCloser={toggleCloser}
+          >
+            {charts}
+          </PhoneBand>
+        ) : (
+          <section
+            className={styles.band}
+            data-narrow={narrow}
+            data-upright={upright}
+            data-lined={!narrow || lined}
+            data-mood={hasMood}
+            data-tour={tour !== null}
+            data-away={tour !== null && tour.step < 2}
+            inert={tour !== null && tour.step < 2}
+            aria-label="The money"
+          >
+            {narrow && (
+              <>
+                <div className={styles.now}>
+                  <Today run={run} clock={clock} />
+                  {other?.iso3 === undefined ? (
+                    <Caption run={run} clock={clock} />
+                  ) : (
+                    <PairLine run={run} other={other} />
+                  )}
+                  {bandPill && <PolicyPill run={run} clock={clock} />}
+                  {bandMenu && <OneCountry clock={clock} short />}
+                </div>
+                {hasMood && (
+                  <div className={styles.moodLine}>
+                    <Mood run={run} clock={clock} />
+                  </div>
+                )}
+              </>
+            )}
+            {/* The story has its own buttons for going on and back. */}
+            <div className={styles.transportOnly} inert={tour !== null}>
+              <Transport
+                run={run}
+                clock={clock}
+                ranged={wantsRanges ? { there: ranges !== undefined } : undefined}
+                {...(!tour && {
+                  closer: {
+                    open: closer !== false,
+                    onToggle: toggleCloser,
+                  },
+                })}
+              />
+            </div>
+            <div className={styles.charts}>{charts}</div>
+          </section>
+        )}
+      </Reading>
+      {sheetList && (
+        <PolicyList
+          run={run}
+          clock={clock}
+          place={placeName}
+          caption={<Caption run={run} clock={clock} />}
+          sheet
+        />
+      )}
+      {phone && openGroup && <GroupSheet run={run} clock={clock} group={openGroup} />}
+    </Speaking>
+  );
+}
+
+type Clocked = Pick<StageProps, 'run' | 'clock'>;
+
+function Today({ run, clock, short = false }: Clocked & { readonly short?: boolean }) {
+  const { month, year } = dateWords(run, useEntry(clock));
+  return (
+    <h2 className={styles.date}>
+      {short ? month.slice(0, 3) : month} <b>{year}</b>
+    </h2>
+  );
+}
+
+/** "87 of 100, 88 in Germany" */
+const ofHundred = (own: string, other: OtherFuture, there: string) =>
+  own === there
+    ? `${own} of 100 in both`
+    : `${own === '100' ? own : `${own} of 100`}, ${inOther(other, there, ROOM_IN_MOOD)}`;
+
+function Mood({ run, clock }: Clocked) {
+  const entry = useEntry(clock);
+  const metric = (id: MetricId) => run.metrics[id].values[entry]!;
+  const since = unrestSince(run, entry);
+  const info = (id: MetricId, name: string) => (
+    <Explain run={run} entry={entry} figure={{ of: 'metric', id }} name={name} />
+  );
+  const other = useOther();
+  const employed = useSpoken({ of: 'metric', id: 'employed' });
+  const resentment = useSpoken({ of: 'metric', id: 'resentment' });
+  const unrest = useSpoken({ of: 'metric', id: 'unrestChance' });
+  return (
+    <dl className={styles.mood}>
+      <div data-spoken={employed}>
+        <dt>Working people{info('employed', 'Working people')}</dt>
+        <dd>
+          <AboutSign run={run} id="employed" />
+          {other?.iso3 === undefined
+            ? formatPeople(metric('employed'), 'word', { steady: true })
+            : ofHundred(
+                ofWorkers(run, metric('employed'), 100, 0),
+                other,
+                ofWorkers(run, other.run.metrics.employed.values[entry]!, 100, 0),
+              )}
+        </dd>
+      </div>
+      <div data-spoken={resentment}>
+        <dt>Resentment{info('resentment', 'Resentment')}</dt>
+        <dd>{Math.round(metric('resentment') * 100)} of 100</dd>
+      </div>
+      <div data-spoken={unrest}>
+        <dt>
+          {since ? 'Unrest' : 'Unrest within a year'}
+          {info('unrestChance', 'Unrest within a year')}
+        </dt>
+        <dd>{since ? `since ${since}` : rangeWords(run.unrestRange, entry)}</dd>
+      </div>
+    </dl>
+  );
+}
+
+function Moved({ run, clock }: Clocked) {
+  return <p className={styles.moved}>{movedWords(run, useEntry(clock))}</p>;
+}
+
+interface StageProps {
+  readonly run: Run;
+  readonly clock: StageClock;
+  readonly size: Size;
+}
+
+interface StageOnlyProps extends StageProps {
+  /** The list of answers comes from below instead of standing in the place of the country. */
+  readonly isSheet: boolean;
+  /** The closer look covers the country and the places, never the rows of people. */
+  readonly closer: false | 'asked' | 'byItself';
+  readonly onCloseCloser: () => void;
+}
+
+type WorldMode = 'map' | 'people';
+
+function Stage({
+  mode,
+  onMode,
+  ...props
+}: StageOnlyProps & {
+  readonly mode: WorldMode;
+  readonly onMode: (mode: WorldMode) => void;
+}) {
+  const world = useWorldRun();
+  if (!world) {
+    return <PeopleStage {...props} />;
+  }
+  const { run, clock, closer, onCloseCloser, size } = props;
+  return mode === 'people' ? (
+    <PeopleStage
+      {...props}
+      worldSwitch={at => <MapPeopleSwitch mode={mode} onMode={onMode} at={at} />}
+    />
+  ) : (
+    <section className={styles.stage} aria-label="The world">
+      <WorldStage world={world} run={run} clock={clock} />
+      <MapPeopleSwitch mode={mode} onMode={onMode} />
+      {closer && (
+        <CloserLook
+          run={run}
+          clock={clock}
+          left={Math.min(320, size.width / 3)}
+          byItself={closer === 'byItself'}
+          onClose={onCloseCloser}
+        />
+      )}
+    </section>
+  );
+}
+
+const SWITCH_ROOM = 48;
+/** On a phone it is taller, for a finger. */
+const SWITCH_ROOM_ON_PHONE = 60;
+/** Narrower phones say "Sep 2039", so that everything beside it stays inside the margin. */
+const ROOM_FOR_MONTH = 390;
+
+/** While plates and people move to make room. A little longer than the last of them needs. */
+const MAKING_ROOM_MS = 820;
+
+/** One group at a time can be opened into its occupations. */
+function useOpened(blocked: boolean) {
+  const [group, setGroup] = useState<GroupId | null>(null);
+  const [moving, setMoving] = useState(false);
+  const show = useCallback((next: GroupId | null) => {
+    setGroup(next);
+    setMoving(true);
+  }, []);
+  useEffect(() => {
+    if (!moving) {
+      return;
+    }
+    const timer = setTimeout(() => setMoving(false), MAKING_ROOM_MS);
+    return () => clearTimeout(timer);
+  }, [moving, group]);
+  useEffect(() => {
+    if (group === null || blocked) {
+      return;
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !event.defaultPrevented) {
+        show(null);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [group, blocked, show]);
+  return { group, moving, show };
+}
+
+function PeopleStage({
+  run,
+  clock,
+  size: { width, height },
+  isSheet,
+  closer,
+  onCloseCloser,
+  worldSwitch,
+}: StageOnlyProps & {
+  readonly worldSwitch?: (at: { left: number; top: number }) => ReactNode;
+}) {
+  const other = useOther();
+  const compared = other !== null;
+  const doubts = useBorrowed(run, useAsked(run));
+  // The other country's doubts take a line of their own as well (lead, task 179): one line for each country with any.
+  const otherRun = other?.run ?? run;
+  const otherAsked = useMemo(() => ({ scenario: otherRun.scenario }), [otherRun.scenario]);
+  const otherDoubts = useBorrowed(otherRun, otherAsked);
+  const note =
+    other?.iso3 === undefined ? 0 : Number(doubts.length > 0) + Number(otherDoubts.length > 0);
+  const tour = useTour();
+  const story = tour !== null;
+  // Where there is no middle, the switch between map and people stands under the people.
+  const switchRoom = isPhone(width) ? SWITCH_ROOM_ON_PHONE : isNarrow(width) ? SWITCH_ROOM : 0;
+  const room = worldSwitch ? height - switchRoom : height;
+  // "What could be done?": for one country on its own, once its run loses jobs.
+  const pill = usePolicyHere(run);
+  // The whole world has a menu of countries in its place.
+  const world = run.scenario.where === WORLD;
+  const policyList = usePanel(state => state.list) && pill && !isSheet;
+  const placeName = use(PlaceContext);
+  /** The middle belongs to both countries, unless the list of answers stands there. */
+  const isPair = other?.iso3 !== undefined && !policyList;
+  const policyTable = usePanel(state => state.table) && pill;
+  const closed = useMemo(
+    () =>
+      castFor(run, width, room, {
+        calm: clock.calm,
+        compared,
+        note,
+        story,
+        pill: pill || world,
+      }),
+    [run, width, room, clock, compared, note, story, pill, world],
+  );
+  const simulator = useSimulator();
+  const { value: taxonomy } = useLoaded(useMemo(() => taxonomyOf(simulator), [simulator]));
+  const { open: sheetOpen } = useSheetState();
+  const { group, moving, show } = useOpened(sheetOpen || closer !== false);
+  const teams = useMemo(
+    () => (group && taxonomy ? teamsOf(run, taxonomy.occupations, group) : []),
+    [run, taxonomy, group],
+  );
+  // In low windows the working people, resentment and unrest make way for the list (DESIGN.md).
+  const hasMood = !policyList || windowSize().height >= ROOM_FOR_MOOD_AND_LIST;
+  const cast = useMemo(() => {
+    const opened = group && teams.length > 0 ? openCast(closed, group, teams) : closed;
+    // The list has words where people cross, so they go around it.
+    return pill && !opened.layout.narrow
+      ? {
+          ...opened,
+          layout: withPassage(opened.layout, {
+            below: hasMood ? MOOD_WITH_GAP : 0,
+            open: policyList,
+          }),
+        }
+      : opened;
+  }, [closed, group, teams, pill, policyList, hasMood]);
+  const [units, setUnits] = useState<MarkUnits | null>(null);
+  const keepUnits = useCallback(
+    (next: MarkUnits) =>
+      setUnits(old => (old?.crime === next.crime && old.deaths === next.deaths ? old : next)),
+    [],
+  );
+  const { layout, peoplePerFigure } = cast;
+  // The plate of an opened group is wider than the others.
+  const rows = closed.layout.plates[0]!;
+  const places = layout.plates[GROUP_IDS.length]!;
+  // On a tablet it goes a little further than the rows, but never under a panel.
+  const isCovered = closer !== false || policyTable;
+  const unitRight = layout.narrow && !isCovered ? layout.middle.x : rows.x + rows.width;
+  // Both texts need this much, which the rows of a small window don't have.
+  const unitX = Math.max(PAGE_MARGIN, Math.min(rows.x, unitRight - ROOM_FOR_UNIT));
+  return (
+    <section
+      className={styles.stage}
+      data-yours={tour?.step === YOUR_TURN}
+      data-moving={moving}
+      aria-label="The people"
+    >
+      {[...GROUP_IDS, ...PLACE_IDS].map((id, node) => (
+        <Plate
+          key={id}
+          node={id}
+          box={layout.plates[node]!}
+          fine={node >= GROUP_IDS.length + 4}
+          hidden={(tour !== null || layout.phone === true) && node >= GROUP_IDS.length + 4}
+        />
+      ))}
+      {!layout.narrow && !policyList && !isPair && layout.map.height >= LEAST_MAP && (
+        <CountryGround iso3={run.scenario.where} box={layout.map} run={run} clock={clock} />
+      )}
+      {!layout.narrow && !tour && !policyList && run.scenario.where !== WORLD && (
+        <div
+          className={styles.elsewhere}
+          style={{
+            left: layout.map.x,
+            top: layout.map.y + layout.map.height + (isPair ? ABROAD_LINE : 0),
+            width: layout.map.width,
+            flexDirection: 'column',
+            alignItems: 'center',
+          }}
+        >
+          {pill && !policyList && <PolicyPill run={run} clock={clock} />}
+          {!isPair && <AbroadButton iso3={run.scenario.where} clock={clock} />}
+        </div>
+      )}
+      {!layout.narrow && !tour && run.scenario.where === WORLD && (
+        <div
+          className={styles.elsewhere}
+          style={{
+            left: layout.map.x,
+            top: layout.map.y + layout.map.height + 8,
+            width: layout.map.width,
+          }}
+        >
+          <OneCountry clock={clock} short />
+        </div>
+      )}
+      {layout.narrow && !layout.phone && !tour && run.scenario.where !== WORLD && (
+        <div
+          className={styles.elsewhere}
+          style={{ left: places.x, top: layout.unitY, right: PAGE_MARGIN }}
+        >
+          <AbroadButton iso3={run.scenario.where} clock={clock} />
+        </div>
+      )}
+      <StageCanvas cast={cast} run={run} clock={clock} onUnits={keepUnits} />
+      {layout.phone ? (
+        <PhoneWords run={run} clock={clock} cast={cast} />
+      ) : (
+        <Counters
+          run={run}
+          clock={clock}
+          cast={cast}
+          units={units}
+          onOpen={id => show(id === group ? null : id)}
+        />
+      )}
+      {taxonomy && layout.opened && (
+        <Occupations
+          key={group}
+          run={run}
+          clock={clock}
+          taxonomy={taxonomy}
+          teams={teams}
+          opened={layout.opened}
+        />
+      )}
+      <OtherEdges run={run} cast={cast} clock={clock} teams={teams} />
+      {!layout.narrow && !tour && (
+        <div className={styles.middle} style={place(layout.middle)}>
+          <Today run={run} clock={clock} />
+          {policyList ? (
+            <PolicyList
+              run={run}
+              clock={clock}
+              place={placeName}
+              caption={<Caption run={run} clock={clock} />}
+            />
+          ) : (
+            !isPair && <Caption run={run} clock={clock} />
+          )}
+          {clock.calm && !policyList && !isPair && <Moved run={run} clock={clock} />}
+          {hasMood && <Mood run={run} clock={clock} />}
+        </div>
+      )}
+      {!layout.narrow && isPair && other?.iso3 !== undefined && (
+        <Pair
+          run={run}
+          name={placeName}
+          other={other}
+          iso3={other.iso3}
+          clock={clock}
+          width={layout.middle.width}
+          height={
+            layout.map.y + layout.map.height - layout.middle.y - DATE_HEIGHT + ABROAD_LINE - 16
+          }
+          className={styles.pair}
+          style={{ left: layout.middle.x, top: layout.middle.y + DATE_HEIGHT }}
+        />
+      )}
+      {tour && <TourText tour={tour} cast={cast} />}
+      {!layout.phone && (
+        <div
+          className={styles.unit}
+          style={{ left: unitX, top: layout.unitY, width: unitRight - unitX }}
+        >
+          <p>
+            <FigureIcon group="plain" size={16} />1 figure = {formatCount(peoplePerFigure)} people
+          </p>
+          <p>
+            <NotAForecast run={run} clock={clock} />
+          </p>
+        </div>
+      )}
+      {worldSwitch?.(
+        layout.narrow || layout.phone
+          ? { left: width / 2 - 72, top: layout.height }
+          : {
+              left: layout.map.x + layout.map.width / 2 - 72,
+              // The world is flatter than its box, so there is room under it.
+              top: layout.map.y + layout.map.height - 40,
+            },
+      )}
+      {policyTable && !closer && (
+        <PolicyTable run={run} clock={clock} left={layout.phone ? 0 : rows.x + rows.width + 16} />
+      )}
+      {closer && (
+        <CloserLook
+          run={run}
+          clock={clock}
+          left={layout.phone ? 0 : rows.x + rows.width + 16}
+          byItself={closer === 'byItself'}
+          onClose={onCloseCloser}
+        />
+      )}
+    </section>
+  );
+}
+
+/** The three lines of the mood, and the gap above them. */
+const MOOD_WITH_GAP = 92;
+const ROOM_FOR_UNIT = 372;
+/** From this height of the window the mood stays beside the list of "What could be done?" (UX, task 230). */
+const ROOM_FOR_MOOD_AND_LIST = 880;
+const place = ({ x, y, width, height }: Box) => ({ left: x, top: y, width, height });
+
+interface PayProps {
+  readonly run: Run;
+  readonly group: GroupId;
+  readonly entry: number;
+}
+
+/** Falling pay is part of the story, so it stands out once it is real. A click tells where it comes from. */
+function PayWords({ run, group, entry }: PayProps) {
+  const open = useSheet();
+  const inPlace = usePlaceIn();
+  const tour = useTour();
+  const asked = useAsked(run);
+  const { isSame, isClear, isLower, percent } = changeInPay(run, group, entry);
+  const words = isSame ? 'same pay' : `pay ${percent} ${isLower ? 'lower' : 'higher'}`;
+  if (tour) {
+    return words;
+  }
+  return (
+    <button
+      type="button"
+      className={styles.pay}
+      data-same={!isClear}
+      aria-haspopup="dialog"
+      onClick={() =>
+        open({
+          question: {
+            kind: 'simulated',
+            ...asked,
+            month: entry,
+            figure: { of: 'pay', id: group },
+          },
+          name: inPlace(`Pay: ${groupShortName[group]}`),
+          tab: 'origin',
+        })
+      }
+    >
+      {words}
+    </button>
+  );
+}
+
+/** A mark in every row where its people would end in the other future. */
+function OtherEdges({
+  run,
+  cast: { layout, peoplePerFigure },
+  clock,
+  teams,
+}: Pick<CountersProps, 'run' | 'cast' | 'clock'> & { readonly teams: readonly Team[] }) {
+  const entry = useEntry(clock);
+  const other = useOther();
+  if (!other) {
+    return null;
+  }
+  const inTeam = ({ occupations }: Run, { ids }: Team, month: number) =>
+    occupations
+      .filter(one => ids.includes(one.id))
+      .reduce((sum, one) => sum + one.people[month]!, 0);
+  /** Another country has more or fewer people in each kind of work. The mark says how many of a hundred are left there. */
+  const inThisRow = (count: (of: Run, month: number) => number) => {
+    const start = count(other.run, 0);
+    const there = count(other.run, entry);
+    return other.iso3 === undefined || start === 0 ? there : (there / start) * count(run, 0);
+  };
+  const rows = [
+    ...GROUP_IDS.map((id, g) => ({
+      id: id,
+      node: g,
+      count: inThisRow(({ people }, month) => people[g]![month]!),
+    })),
+    ...teams.map((team, k) => ({
+      id: team.ids[0]!,
+      node: NODE_COUNT + k,
+      count: inThisRow((of, month) => inTeam(of, team, month)),
+    })),
+  ].filter(({ node }) => node !== layout.opened?.group);
+  return rows.map(({ id, node, count }) => {
+    const { x, seatWidth, run: deep } = layout.seating[node]!;
+    const plate = layout.plates[node]!;
+    const columns = count / peoplePerFigure / deep;
+    const at = Math.min(x + (columns - 0.5) * seatWidth, plate.x + plate.width - 4);
+    return (
+      <div
+        key={id}
+        className={styles.otherEdge}
+        style={{ top: plate.y + 4, height: plate.height - 8, transform: `translateX(${at}px)` }}
+      />
+    );
+  });
+}
+
+interface CountersProps {
+  readonly run: Run;
+  readonly clock: StageClock;
+  readonly cast: Cast;
+  readonly units: MarkUnits | null;
+  /** Opens a group into its occupations, or closes it. */
+  readonly onOpen: (group: GroupId) => void;
+}
+
+/** "0.2 of 100 workers", "3.2 of 100 supported" */
+const IN_SHARES: Readonly<Partial<Record<string, string>>> = {
+  more: 'workers',
+  'with support': 'supported',
+};
+
+/** The stroke of the other run and the air behind it, which the first line doesn't have. */
+const STROKE = 9;
+
+/** In a narrow place the whole is said by the places beside it: "11.5 no income", "16 of 100,000". */
+function inShares(shown: string, all: string, word: string, letters: number): string {
+  const who = IN_SHARES[word] ?? word;
+  const whole = ` of ${all} ${who}`;
+  if (shown.length + whole.length <= letters) {
+    return whole;
+  }
+  // The share needs its whole more than its word: "2.8 supported" would read as a count (tester, task 179).
+  return ` of ${all}`;
+}
+
+/** Where the state pays no benefits, everyone out of work is without an income from the first day. */
+const paysNoBenefits = ({ people }: Run) =>
+  people[nodeIndex('benefits')]!.every(count => count === 0) &&
+  people[nodeIndex('noIncome')]!.some(count => count > 0);
+
+/** All text on the stage. It changes once a month and always shows the exact people, never figures times people. */
+function Counters({ run, clock, cast: { layout, peoplePerFigure }, units, onOpen }: CountersProps) {
+  const entry = useEntry(clock);
+  const other = useOther();
+  const tour = useTour();
+  // The first minute has no room for the words that crime and early deaths need.
+  const places = tour ? PLACE_IDS.slice(0, 4) : PLACE_IDS;
+  const borrowed = useBorrowed(run, useAsked(run));
+  // The other country decides for itself: India beside Germany is likely fewer too (tester, task 179).
+  const otherRun = other?.run ?? run;
+  const otherAsked = useMemo(() => ({ scenario: otherRun.scenario }), [otherRun.scenario]);
+  const otherBorrowed = useBorrowed(otherRun, otherAsked);
+  const unpaid = useMemo(() => paysNoBenefits(run), [run]);
+  return (
+    <>
+      {GROUP_IDS.map((id, g) => {
+        const people = run.people[g]!;
+        const isOpen = layout.opened?.group === g;
+        return (
+          <div
+            key={id}
+            className={styles.group}
+            data-line={layout.opened !== undefined && !isOpen}
+            data-open={isOpen}
+            style={place(layout.names[g]!)}
+          >
+            <h3 title={GROUP_NAMES[id]}>
+              {tour ? (
+                groupShortName[id]
+              ) : (
+                <button
+                  type="button"
+                  className={styles.opener}
+                  aria-expanded={isOpen}
+                  onClick={() => onOpen(id)}
+                >
+                  <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                    <path d="M4 2l4 4-4 4" />
+                  </svg>
+                  {groupShortName[id]}
+                </button>
+              )}
+              {/* The story shows these numbers from its second step on. */}
+              {(!tour || tour.step >= 2) && (
+                <Explain
+                  run={run}
+                  entry={entry}
+                  figure={{ of: 'people', id }}
+                  name={`People working: ${groupShortName[id]}`}
+                />
+              )}
+            </h3>
+            <p data-away={tour !== null && tour.step < 2}>
+              {formatPeople(people[entry]!, 'short', { steady: true })},{' '}
+              <PayWords run={run} group={id} entry={entry} />
+            </p>
+          </div>
+        );
+      })}
+      {places.map((id, k) => {
+        const node = GROUP_IDS.length + k;
+        const box = layout.plates[node]!;
+        const fine = k >= 4;
+        const [name, word] = PLACES[id];
+        const now = run.people[node]![entry]!;
+        const isPair = other?.iso3 !== undefined;
+        /** Beside another country only shares can be compared, in one unit through the whole run. */
+        const amount = (people: number, form: 'word' | 'short') =>
+          isPair
+            ? ofWorkers(run, people, fine ? 100_000 : 100)
+            : formatPeople(people, form, { steady: true });
+        const shown = amount(now, fine && !borrowed.includes(id) ? 'word' : 'short');
+        const room = box.width - 2 * layout.pad;
+        const isDoubted = borrowed.includes(id) && now > 0;
+        const more = isPair
+          ? inShares(shown, fine ? '100,000' : '100', word, lettersIn(room + STROKE))
+          : word && ` ${word}`;
+        // Where the word had to go, the title says which of the two "Out of work" boxes this is (tester, task 179).
+        const dropped = isPair && more === ` of ${fine ? '100,000' : '100'}` && word !== 'more';
+        const title =
+          dropped && id === 'benefits'
+            ? 'With support'
+            : dropped && id === 'noIncome'
+              ? 'No income'
+              : name;
+        const said =
+          id === 'benefits' && unpaid
+            ? ', none are paid here'
+            : isDoubted && !isPair
+              ? ', likely fewer'
+              : more;
+        const unit = id === 'crime' ? units?.crime : units?.deaths;
+        return (
+          <div
+            key={id}
+            className={fine ? styles.fineHead : styles.placeHead}
+            style={{
+              ...place({ ...box, height: layout.heads[node]! }),
+              paddingInline: layout.pad,
+            }}
+          >
+            <h3>
+              {title}
+              <Explain
+                run={run}
+                entry={entry}
+                figure={{ of: 'people', id }}
+                name={`${name} ${word}`.trim()}
+              />
+            </h3>
+            <p>
+              <strong>{shown}</strong>
+              {said}
+            </p>
+            {isDoubted && isPair && <p>likely fewer</p>}
+            {other && (
+              <InOther
+                said={amount(other.run.people[node]![entry]!, fine ? 'word' : 'short')}
+                room={lettersIn(room)}
+                doubted={otherBorrowed.includes(id) && other.run.people[node]![entry]! > 0}
+              />
+            )}
+            {fine && unit !== undefined && (
+              <p>
+                1 mark = {formatCount(unit)}
+                {!isUpright(layout.width) && (unit === 1 ? ' person' : ' people')}
+              </p>
+            )}
+            {fine && (
+              <TrueSize people={now} peoplePerFigure={peoplePerFigure} height={box.height} />
+            )}
+          </div>
+        );
+      })}
+    </>
+  );
+}

@@ -1,0 +1,9 @@
+id,name,description,sort
+farming,Farming and fishing,"Farm, forest and fishing work, for the market or to feed the family.",1
+factory,Factory and production,"Making things: machine operators, assemblers, metal, food, garment and craft workers.",2
+trades,"Building, trades and transport","Construction and repair trades, electricians, drivers, labourers and refuse collection.",3
+services,"Shops, food and hospitality","Selling, serving, cooking, cleaning and personal services such as hairdressing.",4
+care,"Care, health and teaching","Doctors, nurses, carers and teachers, plus police, fire services and the armed forces (public services that look after people).",5
+office,Office and clerical,"Clerks, secretaries, call-centre and back-office workers.",6
+knowledge,Professionals and knowledge workers,"Engineers, software, finance, legal and other work done with a degree or specialist training, and the technicians who support them.",7
+executive,"Executives, managers and lawmakers","Chief executives, senior officials, legislators and managers of companies and units.",8

@@ -1,0 +1,488 @@
+/* The world run in Watch. Measures from DESIGN.md, "The whole world, month by month". */
+.world {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--deep);
+  color: var(--on-deep);
+}
+
+/* The map fills the stage; on a phone it gets a box of its own in the column. */
+.mapBox {
+  position: absolute;
+  inset: 0;
+}
+
+.world :focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 2px;
+}
+
+.side {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  display: flex;
+  width: 272px;
+  flex-direction: column;
+  max-height: calc(100% - 104px);
+  gap: var(--space-3);
+  overflow-y: auto;
+  pointer-events: none;
+}
+
+/* In a low window the menu of countries stands to the right of Map | People, where the column has no room for it. */
+.besideSwitch {
+  position: absolute;
+  bottom: 18px;
+  left: 181px;
+}
+
+.side > * {
+  pointer-events: auto;
+}
+
+.date {
+  margin: 0;
+  color: var(--on-deep-soft);
+  font-size: var(--text-xl);
+  white-space: nowrap;
+  font-weight: var(--weight-text);
+  line-height: var(--lead-2xl);
+  font-variant-numeric: tabular-nums;
+}
+
+.date b {
+  color: var(--on-deep);
+  font-weight: var(--weight-strong);
+}
+
+/* The wait stands in the route, below the top bar, where the stage will be. */
+.waiting {
+  position: relative;
+  height: 100%;
+}
+
+.waitLine {
+  margin: 0;
+  color: var(--on-deep);
+}
+
+.bar {
+  width: 240px;
+  height: 2px;
+  margin-top: calc(-1 * var(--space-2));
+  background: var(--deep-raised);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--sun);
+  transform-origin: left;
+  transition: transform 200ms linear;
+}
+
+.listName {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-m);
+  font-weight: var(--weight-strong);
+}
+
+.listName button[aria-haspopup='dialog'] {
+  color: var(--on-deep);
+}
+
+.most {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.most button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid var(--deep-line);
+  background: none;
+  color: var(--on-deep);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--text-s);
+  text-align: left;
+}
+
+.most button:hover span {
+  text-decoration: underline;
+}
+
+.most strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.most small {
+  margin-right: var(--space-1);
+  color: var(--on-deep-soft);
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: var(--weight-text);
+}
+
+.soft {
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+}
+
+.card {
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  background: var(--deep-raised);
+  animation: appear var(--medium) var(--ease) both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: var(--text-l);
+  font-weight: var(--weight-strong);
+}
+
+.close {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: none;
+  color: var(--on-deep);
+  cursor: pointer;
+  place-items: center;
+}
+
+.close:hover {
+  background: var(--deep-line);
+}
+
+.close svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.cardFact {
+  margin: var(--space-1) 0;
+}
+
+.card dl {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-s);
+}
+
+.card dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.card dt {
+  color: var(--on-deep-soft);
+}
+
+.card dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.watch {
+  height: var(--target);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-round);
+  background: var(--sun);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: var(--weight-strong);
+}
+
+.watch:hover {
+  background: var(--sun-press);
+}
+
+.legend {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-2);
+  width: 340px;
+}
+
+.topicRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* As the map draws a country whose sources disagree: stripes over its colour. */
+.unsure {
+  display: inline-block;
+  width: 16px;
+  height: 8px;
+  border: 1px solid var(--map-1);
+  background: repeating-linear-gradient(-45deg, var(--map-3) 0 2px, var(--map-5) 2px 4px);
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  margin: var(--space-1) 0 0;
+  gap: 2px var(--space-2);
+}
+
+.keys > span {
+  white-space: nowrap;
+}
+
+.topic {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.topic select {
+  appearance: none;
+  padding: 0 18px 0 0;
+  border: 0;
+  background: none;
+  color: var(--on-deep);
+  cursor: pointer;
+  font: inherit;
+}
+
+.topic select option {
+  color: var(--ink);
+}
+
+.topic svg {
+  position: absolute;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  pointer-events: none;
+  stroke: var(--on-deep);
+  stroke-width: 1.5;
+}
+
+.steps {
+  display: grid;
+  height: 8px;
+  margin: var(--space-1) 0 4px;
+  padding: 0;
+  grid-template-columns: repeat(5, 1fr);
+  list-style: none;
+}
+
+/* Every border between two colours named (task 259): the first and the last label stand inside the scale. */
+.ticks {
+  position: relative;
+  height: 1.5rem;
+  margin: 0;
+  padding: 0;
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5rem;
+  list-style: none;
+}
+
+.ticks li {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.ticks li:first-child {
+  transform: none;
+}
+
+.ticks li:last-child {
+  transform: translateX(-100%);
+}
+
+.none {
+  display: inline-block;
+  width: 16px;
+  height: 8px;
+  border: 1px solid var(--map-1);
+  background: var(--map-none);
+}
+
+.abroad {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--text-s);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.abroad:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 2px;
+}
+
+.because {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-s);
+}
+
+.shockKey {
+  display: inline-block;
+  width: 16px;
+  height: 8px;
+  background: var(--sun);
+}
+
+.unrestKey {
+  display: inline-block;
+  width: 16px;
+  height: 8px;
+  border: 2.5px solid #fff;
+  border-radius: 2px;
+}
+
+.label {
+  position: absolute;
+  display: grid;
+  padding: var(--space-1) 12px;
+  border-radius: var(--radius);
+  background: var(--plate);
+  box-shadow: var(--shadow-sheet);
+  color: var(--ink);
+  font-size: var(--text-s);
+  pointer-events: none;
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.switch {
+  position: absolute;
+  z-index: 2;
+  bottom: var(--space-2);
+  left: var(--space-3);
+  display: flex;
+  padding: 4px;
+  border-radius: var(--radius-round);
+  background: var(--deep-raised);
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.switch span {
+  display: block;
+  padding: 6px 16px;
+  border-radius: var(--radius-round);
+  color: var(--on-deep);
+  cursor: pointer;
+  font-size: var(--text-s);
+}
+
+.switch input:checked + span {
+  background: var(--on-deep);
+  color: var(--deep);
+  font-weight: var(--weight-strong);
+}
+
+.switch input:focus-visible + span {
+  outline: 2px solid var(--sun);
+  outline-offset: 2px;
+}
+
+/* Phone: date, map over the full width, legend below it, then the list and its sentence, in one column that scrolls.
+   Map | People stands at the top right, beside the date (DESIGN.md, phone). */
+@media (max-width: 640px) {
+  .world {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-2) var(--space-3);
+    overflow-y: auto;
+  }
+
+  .side {
+    display: contents;
+  }
+
+  .date {
+    order: 1;
+    min-height: 2.75rem;
+    font-size: var(--text-l);
+    line-height: 2.75rem;
+  }
+
+  .mapBox {
+    position: relative;
+    inset: auto;
+    flex: none;
+    order: 2;
+    height: 15rem;
+    margin: 0 calc(-1 * var(--space-2));
+  }
+
+  .legend {
+    position: static;
+    order: 3;
+    width: auto;
+  }
+
+  .side > section {
+    order: 4;
+  }
+
+  .switch {
+    top: var(--space-2);
+    right: var(--space-2);
+    bottom: auto;
+    left: auto;
+  }
+
+  .switch span {
+    padding: 11px 16px;
+  }
+}

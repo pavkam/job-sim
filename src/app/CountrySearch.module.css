@@ -1,0 +1,130 @@
+.search {
+  position: relative;
+  width: 100%;
+  max-width: 21.25rem;
+}
+
+.lens {
+  position: absolute;
+  top: 50%;
+  left: var(--space-2);
+  width: 1.25rem;
+  height: 1.25rem;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.field {
+  width: 100%;
+  height: 3rem;
+  padding: 0 var(--space-3) 0 var(--space-6);
+  border: 0;
+  border-radius: var(--radius-round);
+  background: var(--plate);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
+.list {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  left: 0;
+  margin: 0;
+  padding: var(--space-1) 0;
+  border-radius: var(--radius);
+  background: var(--plate);
+  color: var(--ink);
+  box-shadow: var(--shadow-sheet);
+  list-style: none;
+}
+
+.search[data-opens='up'] .list {
+  bottom: calc(100% + var(--space-1));
+  /* On the sea it stands out by itself, and a shadow would fall on the field. */
+  box-shadow: none;
+}
+
+.search[data-opens='down'] .list {
+  top: calc(100% + var(--space-1));
+}
+
+.entry,
+.nothing {
+  /* Names start where the typed text does. */
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-6);
+}
+
+.entry {
+  cursor: pointer;
+}
+
+.entry[aria-selected='true'] {
+  background: var(--plate-near);
+}
+
+.nothing {
+  color: var(--ink-soft);
+}
+
+.search[data-opens='screen'] {
+  max-width: none;
+}
+
+.search[data-opens='screen'][data-open='true'] {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  grid-template: 3rem minmax(0, 1fr) / 1fr auto;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-1) var(--space-2) 0;
+  background: var(--deep);
+}
+
+.search[data-opens='screen'][data-open='true'] .lens {
+  top: 2rem;
+  left: var(--space-4);
+}
+
+.search[data-opens='screen'] .list {
+  position: static;
+  grid-column: 1 / -1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: none;
+  box-shadow: none;
+  color: var(--on-deep);
+}
+
+.search[data-opens='screen'] .entry {
+  padding: 0.625rem var(--space-6);
+}
+
+.search[data-opens='screen'] .entry[aria-selected='true'] {
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.08);
+}
+
+.search[data-opens='screen'] .nothing {
+  color: var(--on-deep-soft);
+}
+
+.cancel {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--on-deep);
+  cursor: pointer;
+  font: inherit;
+}

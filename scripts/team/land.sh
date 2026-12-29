@@ -1,0 +1,22 @@
+#!/bin/sh
+# Runs on the hub, started by sync.sh: rebases the received branch onto main and fast-forwards main.
+set -eu
+branch=$1
+# The files of a branch are named with any slash as a dash, as sync.sh writes them.
+name=$(printf %s "$branch" | tr / -)
+repo=$(git rev-parse --show-toplevel)
+incoming=$repo/.git/incoming
+exec >"$incoming/$name.log" 2>&1
+tree=$(mktemp -d)/land
+trap 'git -C "$repo" worktree remove --force "$tree" 2>/dev/null || true' EXIT
+git fetch -q "$incoming/$name.bundle" "$branch"
+git worktree add -q --detach "$tree" FETCH_HEAD
+git -C "$tree" rebase -q main
+(cd "$tree" && scripts/team/check-landing.sh HEAD) || exit 1
+# Two halves that each build can still break together, so the merged data is built once more.
+ln -s "$repo/node_modules" "$tree/node_modules"
+(cd "$tree" && npm run --silent data) || { echo "The merged data does not build."; exit 1; }
+# The hub's main worktree stays clean, so a fast-forward there is safe.
+git merge -q --ff-only "$(git -C "$tree" rev-parse HEAD)"
+git bundle create -q "$incoming/main.bundle" main
+git log --oneline -1

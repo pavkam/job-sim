@@ -1,0 +1,246 @@
+.root {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--target);
+  border-radius: var(--radius-round);
+}
+
+.root[data-on='true'] {
+  background: var(--plate);
+}
+
+.chip,
+.clear,
+.list button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.chip {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  height: 100%;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-round);
+  white-space: nowrap;
+}
+
+.root[data-on='true'] .chip {
+  padding-right: var(--space-half);
+}
+
+.root[data-on='false'] .chip:hover {
+  background: var(--plate-near);
+}
+
+.chip b {
+  overflow: hidden;
+  max-width: 16rem;
+  font-weight: var(--weight-strong);
+  text-overflow: ellipsis;
+}
+
+/* The same mark as in the rows of people. */
+.chip i {
+  width: 2.5px;
+  height: 16px;
+  background: var(--ink);
+}
+
+.clear {
+  display: grid;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border-radius: 50%;
+  place-items: center;
+}
+
+.clear path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+.list {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + var(--space-half));
+  left: 0;
+  width: 18rem;
+  max-height: calc(100vh / var(--scale, 1) - 8rem);
+  margin: 0;
+  padding: var(--space-1);
+  overflow-y: auto;
+  border-radius: var(--radius);
+  background: var(--plate);
+  box-shadow: var(--shadow-sheet);
+  list-style: none;
+}
+
+.list button svg {
+  flex: none;
+  width: 4.5rem;
+  height: 2rem;
+  margin: 0;
+}
+
+.list button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: var(--target);
+  padding: 0 12px;
+  border-radius: var(--radius);
+  text-align: left;
+}
+
+.list button:hover {
+  background: var(--plate-near);
+}
+
+.list button[aria-pressed='true'] {
+  background: var(--plate-near);
+  font-weight: var(--weight-strong);
+}
+
+.countries {
+  margin-top: var(--space-1);
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.countries h3 {
+  margin: 0 12px var(--space-1);
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  font-weight: var(--weight-text);
+  line-height: var(--lead-s);
+}
+
+.countries > ul {
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The menu scrolls, so what is found stands in it, in the place of the three names. */
+.countries [role='listbox'] {
+  position: static;
+  margin-top: var(--space-1);
+  padding: 0;
+  box-shadow: none;
+}
+
+.countries:has([aria-expanded='true']) > ul {
+  display: none;
+}
+
+.countries svg {
+  top: calc(var(--target) / 2);
+}
+
+/* The field on the plate of the menu needs a ground of its own. */
+.countries input {
+  height: var(--target);
+  background: var(--plate-near);
+}
+
+/* What it is in the other future. */
+.inOther {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lead-s);
+  white-space: nowrap;
+}
+
+.inOther i {
+  flex: none;
+  width: 2.5px;
+  height: 12px;
+  background: var(--ink);
+}
+
+/* Below, the strokes are the lines of the charts. */
+section[aria-label='The money'] .inOther {
+  color: var(--on-deep-soft);
+}
+
+section[aria-label='The money'] .inOther i {
+  width: 12px;
+  height: 2px;
+  background: var(--on-deep);
+}
+
+/* Six numbers beside each other, or a phone: the stroke alone has to do. */
+section[data-narrow='true'] .which {
+  display: none;
+}
+
+.futures {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  padding: 0 16px;
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+  white-space: nowrap;
+}
+
+.futures i {
+  flex: none;
+  width: 12px;
+  height: 2px;
+  background: var(--on-deep);
+}
+
+.futures i[data-this='true'] {
+  background: var(--sun);
+}
+
+.futures span + i {
+  margin-left: 10px;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.list li:has([data-stop]) {
+  margin-top: var(--space-1);
+  padding-top: var(--space-1);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+/* The bar has no room for it on a phone. */
+@media (max-width: 640px) {
+  .root,
+  section[aria-label='The money'] .which {
+    display: none;
+  }
+}
+
+/* "likely fewer" under the other's number, in line with its words, without the stroke. */
+.doubt {
+  margin: 0;
+  padding-left: 9px;
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}

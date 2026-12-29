@@ -1,0 +1,165 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  margin-top: var(--space-2);
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+
+.dot,
+.bar {
+  display: inline-block;
+  height: 10px;
+  border-radius: 5px;
+}
+
+.dot {
+  width: 10px;
+  background: var(--ink);
+}
+
+.bar {
+  width: 28px;
+  background: var(--sun);
+}
+
+.legend i {
+  margin-right: var(--space-half);
+}
+
+.scroll {
+  margin-top: var(--space-2);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 68rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table thead td {
+  width: 17rem;
+}
+
+.table th {
+  text-align: left;
+  font-weight: var(--weight-strong);
+}
+
+.table thead th {
+  padding: 0 0 0 var(--space-1);
+  font-size: var(--text-l);
+  line-height: var(--lead-l);
+}
+
+.table small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  font-weight: var(--weight-text);
+  line-height: var(--lead-s);
+}
+
+.table .part th {
+  height: auto;
+  padding: var(--space-2) 0 var(--space-half);
+  border: 0;
+  background: none;
+}
+
+.table tbody :is(th, td) {
+  height: 3.5rem;
+  padding: 0;
+  border-bottom: 1px solid var(--ground);
+  background: var(--plate);
+}
+
+.table tbody th {
+  padding-left: var(--space-2);
+  line-height: 1.25rem;
+}
+
+.cell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4rem 7.5rem;
+  gap: var(--space-1);
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 3.5rem;
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cell:hover {
+  background: var(--plate-near);
+}
+
+.cell strong {
+  font-weight: var(--weight-strong);
+  text-align: right;
+}
+
+.cell strong[data-none='true'] {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  font-weight: var(--weight-text);
+  white-space: nowrap;
+}
+
+.model {
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* Marks are 10 wide and sit with their middle on the value. */
+.line {
+  position: relative;
+  height: 20px;
+  margin: 0 5px;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 1.5px no-repeat;
+}
+
+.line i {
+  position: absolute;
+  top: 5px;
+  margin-left: -5px;
+}
+
+.line .bar {
+  animation: grow var(--slow) var(--ease) both;
+}
+
+.line .zero {
+  top: 0;
+  width: 1.5px;
+  height: 20px;
+  margin-left: -0.75px;
+  background: var(--ink-soft);
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line .bar {
+    animation: none;
+  }
+}
+
+.notes {
+  margin-top: var(--space-1);
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}

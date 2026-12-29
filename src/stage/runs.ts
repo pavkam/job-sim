@@ -1,0 +1,85 @@
+/** Runs that were computed a moment ago: Shape begins before Watch opens, and two futures are shown side by side. */
+import type { Contrast, Iso3, Ranges, Run, Scenario, Simulator, WorldRun } from '../contract';
+import { countryShape } from '../map/countryShape';
+import { withProgress, type Job } from '../world/progress';
+
+const KEEP = 6;
+
+type Ask<T, Rest extends readonly unknown[] = []> = (
+  simulator: Simulator,
+  scenario: Scenario,
+  ...rest: Rest
+) => Promise<T | undefined>;
+
+/** The same question again gets the same answer, for the last few scenarios. */
+function remembering<T, Rest extends readonly unknown[] = []>(ask: Ask<T, Rest>): Ask<T, Rest> {
+  const recent = new WeakMap<Simulator, Map<string, Promise<T | undefined>>>();
+  return (simulator, scenario, ...rest) => {
+    const answers = recent.get(simulator) ?? new Map<string, Promise<T | undefined>>();
+    recent.set(simulator, answers);
+    const key = JSON.stringify([scenario, rest]);
+    const answer = answers.get(key) ?? ask(simulator, scenario, ...rest);
+    // The last one used is the last one to go.
+    answers.delete(key);
+    answers.set(key, answer);
+    const [oldest] = answers.keys();
+    if (answers.size > KEEP && oldest !== undefined) {
+      answers.delete(oldest);
+    }
+    /** One that failed or was overtaken is computed again the next time. */
+    const forget = () => {
+      if (answers.get(key) === answer) {
+        answers.delete(key);
+      }
+    };
+    answer.then(value => value ?? forget(), forget);
+    return answer;
+  };
+}
+
+/** The run, together with the outline, so that the country and its people appear at once. */
+export const runFor = remembering<Run>(async (simulator, scenario) => {
+  const run = simulator.run(scenario);
+  const outline = countryShape(scenario.where, { width: 100, height: 100 }).catch(() => null);
+  await Promise.all([run, outline]);
+  return run;
+});
+
+/** How far the lines of a run may be off. It takes seconds, and the simulator puts everything else first. */
+export const rangeFor = remembering<Ranges>((simulator, scenario) => simulator.range(scenario));
+
+/** Why the same shock hits another country harder, or less. Only the newest question is answered, so it isn't asked twice. */
+export const contrastFor = remembering<Contrast, [iso3: Iso3]>((simulator, scenario, iso3) =>
+  simulator.contrast(scenario, iso3),
+);
+
+/** A country in the world with the shock of the scenario elsewhere. */
+export const runInWorldFor = remembering<Run, [iso3: Iso3]>((simulator, scenario, iso3) =>
+  simulator.runInWorld(scenario, iso3),
+);
+
+interface WorldJob extends Job<WorldRun | undefined> {
+  /** The sum of all countries, which is a run like any other. */
+  readonly total: Promise<Run | undefined>;
+}
+
+const newest = new WeakMap<Simulator, { readonly key: string; readonly job: WorldJob }>();
+
+/** All countries. Only the last one is kept, because it is large, so that the way back to it is short. */
+export function worldFor(simulator: Simulator, scenario: Scenario): WorldJob {
+  const key = JSON.stringify(scenario);
+  const known = newest.get(simulator);
+  if (known?.key === key) {
+    return known.job;
+  }
+  const started = withProgress(tell => simulator.world(scenario, tell));
+  const job = { ...started, total: started.promise.then(world => world?.total) };
+  newest.set(simulator, { key, job });
+  const forget = () => {
+    if (newest.get(simulator)?.job === job) {
+      newest.delete(simulator);
+    }
+  };
+  job.total.then(total => total ?? forget(), forget);
+  return job;
+}

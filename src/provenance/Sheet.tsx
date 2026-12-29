@@ -1,0 +1,170 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useNavigate } from 'react-router';
+import type { GroupId, SimulatedFigure } from '../contract';
+import { useLoaded, useSimulator } from '../app/simulator';
+import { Origin } from './Origin';
+import type { SheetRequest } from './openSheet';
+import { Why } from './Why';
+import styles from './Sheet.module.css';
+
+interface Props {
+  readonly request: SheetRequest;
+  readonly onPoint: (figure: SimulatedFigure | null) => void;
+  readonly onClosed: () => void;
+}
+
+const TABS = [
+  { id: 'why', name: 'Why it moved' },
+  { id: 'origin', name: 'Where it comes from' },
+] as const;
+
+/** Milliseconds, as --medium in src/design/tokens.css. */
+const LEAVE = 240;
+
+export function Sheet({ request, onPoint, onClosed }: Props) {
+  const simulator = useSimulator();
+  const navigate = useNavigate();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [tab, setTab] = useState(request.question.kind === 'facts' ? 'origin' : request.tab);
+  const [leaving, setLeaving] = useState(false);
+  const { question, name, what, beside = false, known, derive, lead } = request;
+  const promise = useMemo(() => {
+    const found = known ? Promise.resolve(known) : simulator.explain(question);
+    return derive ? found.then(derive) : found;
+  }, [simulator, question, known, derive]);
+  const { value: explanation, failed } = useLoaded(promise);
+
+  // Before the effects of what is inside, which may want the focus for one of its parts.
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current!;
+    if (!dialog.open) {
+      // Both ways give the focus back to the (i) when the dialog closes. A modal one also keeps it inside.
+      if (beside) {
+        dialog.show();
+      } else {
+        dialog.showModal();
+      }
+    }
+    return () => dialog.close();
+  }, [beside]);
+
+  useEffect(() => {
+    if (!leaving) {
+      return;
+    }
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const timer = setTimeout(
+      () => {
+        // Closed while it is still in the page, otherwise the focus doesn't return to the (i).
+        dialogRef.current?.close();
+        onClosed();
+      },
+      still ? 0 : LEAVE,
+    );
+    return () => clearTimeout(timer);
+  }, [leaving, onClosed]);
+
+  function goToCurves(group: GroupId | undefined) {
+    if (question.kind === 'simulated') {
+      setLeaving(true);
+      void navigate(`/country/${question.scenario.where}/shape`, { state: { group } });
+    }
+  }
+
+  function press(event: KeyboardEvent) {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      const other = tab === 'why' ? 'origin' : 'why';
+      setTab(other);
+      dialogRef.current?.querySelector<HTMLElement>(`#sheet-${other}`)?.focus();
+    }
+  }
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className={styles.sheet}
+      data-leaving={leaving}
+      aria-label={`About ${name}`}
+      onKeyDown={event => {
+        // Only a modal dialog closes with Escape by itself.
+        if (beside && event.key === 'Escape') {
+          setLeaving(true);
+        }
+      }}
+      onCancel={event => {
+        event.preventDefault();
+        setLeaving(true);
+      }}
+      onClick={event => {
+        // Only a click on the veil reaches the dialog itself. Everything inside sits in the page below.
+        if (event.target === event.currentTarget) {
+          setLeaving(true);
+        }
+      }}
+    >
+      <div className={styles.page} data-lead={lead !== undefined}>
+        {lead}
+        <div className={styles.head}>
+          {question.kind === 'facts' && <h2>{name}</h2>}
+          {question.kind === 'simulated' && (
+            <div role="tablist" className={styles.tabs} onKeyDown={press}>
+              {TABS.map(({ id, name: label }) => (
+                <button
+                  key={id}
+                  id={`sheet-${id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={id === tab}
+                  aria-controls="sheet-body"
+                  tabIndex={id === tab ? 0 : -1}
+                  onClick={() => setTab(id)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+          <button
+            type="button"
+            className={styles.close}
+            aria-label="Close"
+            onClick={() => setLeaving(true)}
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m3.5 3.5 9 9m0-9-9 9" />
+            </svg>
+          </button>
+        </div>
+        <div
+          id="sheet-body"
+          className={styles.body}
+          {...(question.kind === 'simulated' && {
+            role: 'tabpanel',
+            'aria-labelledby': `sheet-${tab}`,
+          })}
+        >
+          {failed && tab === 'origin' && (
+            <p role="alert">
+              The records behind {name} could not be loaded. Close this and try again.
+            </p>
+          )}
+          {!explanation && !failed && tab === 'origin' && question.kind === 'simulated' && (
+            <h2 className={styles.waiting}>{name}</h2>
+          )}
+          {explanation && tab === 'origin' && (
+            <Origin question={question} what={what} explanation={explanation} />
+          )}
+          {tab === 'why' && question.kind === 'simulated' && (
+            <Why
+              question={question}
+              name={name}
+              toSure={request.section === 'sure'}
+              onPoint={onPoint}
+              onCurves={goToCurves}
+            />
+          )}
+        </div>
+      </div>
+    </dialog>
+  );
+}

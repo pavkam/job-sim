@@ -1,0 +1,185 @@
+/**
+ * A finished run. It is computed at once for all months, so every month can be shown at any time.
+ *
+ * Time: every array has `months + 1` entries. Entry 0 is the state before the first month. Entry m is the end of month m,
+ * and month 1 is January of `scenario.from`.
+ *
+ * People: whole numbers. Everyone who works or looks for work at the start is in exactly one node, all the time, so the nodes
+ * always add up to `total`. For every node and month: people[m] = people[m - 1] + flows in at m - flows out at m.
+ * New workers replace those who retire at the normal age, so ageing is left out. People already out of work before the shock are in
+ * 'benefits' and 'noIncome' from the start. The other places start empty: they count only what the job losses add.
+ */
+import { factOf, type Country, type Taxonomy } from './country';
+import type { GroupId } from './ids';
+import type { MetricId, WorldMetricId } from './metrics';
+import type { Scenario } from './scenario';
+
+export interface Flow {
+  /** Positions in NODE_IDS. */
+  readonly from: number;
+  readonly to: number;
+  /** People who move during each month. Entry 0 is 0. */
+  readonly people: Float64Array;
+}
+
+/** One part of a change. All causes of a series add up to its value minus its baseline, in its own unit. */
+export interface Cause {
+  readonly id: string;
+  /** Plain words for when it pushes the series up, and when it pushes it down: "People earn more", "People earn less". */
+  readonly up: string;
+  readonly down: string;
+  /** The series this comes from, so that a click can follow the chain. Absent at the start of a chain. */
+  readonly from?: MetricId;
+  /** Whether it pushes the same way as the series it comes from has moved. Absent where that may differ. */
+  readonly moves?: 'same' | 'opposite';
+  /** IDs of the records in data/effects that set its strength. */
+  readonly effects: readonly string[];
+  readonly values: Float64Array;
+}
+
+export interface Series {
+  readonly values: Float64Array;
+  /** The same country without the shock. One number, because the model holds everything else still. */
+  readonly baseline: number;
+  readonly causes: readonly Cause[];
+}
+
+export interface GroupSeries {
+  /** Average yearly pay in the group, US dollars. Entry 0 is the baseline. */
+  readonly pay: Float64Array;
+}
+
+export interface OccupationSeries {
+  readonly id: string;
+  readonly people: Float64Array;
+}
+
+export interface SectorSeries {
+  readonly id: string;
+  /** Yearly sales, 1 at the start. */
+  readonly sales: Float64Array;
+  readonly people: Float64Array;
+}
+
+/** From entry `from` on, the run is outside the range in which the model means anything. */
+export interface Beyond {
+  readonly from: number;
+  /** 'jobs': more jobs are missing than in any real crisis that the model is compared with. */
+  readonly why: 'jobs';
+}
+
+export interface Run {
+  readonly scenario: Scenario;
+  readonly months: number;
+  /** People in the model. The same in every month. */
+  readonly total: number;
+  /** One array for each node, in the order of NODE_IDS. */
+  readonly people: readonly Float64Array[];
+  readonly flows: readonly Flow[];
+  readonly metrics: Readonly<Record<MetricId, Series>>;
+  readonly groups: Readonly<Record<GroupId, GroupSeries>>;
+  /** Share of all income that goes to each fifth of the people, poorest first. Adds up to 1. */
+  readonly fifths: readonly Float64Array[];
+  /**
+   * Times of serious unrest in this one run, drawn with the seed from the chance in `metrics.unrestChance`.
+   * From entry `from` up to and including entry `to`. An example of what may happen: the money series use the expected damage.
+   */
+  readonly unrest: readonly { readonly from: number; readonly to: number }[];
+  /**
+   * How low and how high the chance of unrest may be, with each of the three rules behind it at its least or its most.
+   * `metrics.unrestChance` lies between them. Show the range, not the single chance: it is the least certain result of all.
+   */
+  readonly unrestRange: { readonly low: Float64Array; readonly high: Float64Array };
+  /** People out of work because of the shock for a year or longer. They are among those in 'benefits' and 'noIncome'. */
+  readonly longOut: Float64Array;
+  /** People who lost their job and took informal work for less pay. They count as working. Zero where most work is formal. */
+  readonly informal: Float64Array;
+  /** People of the occupations of a group add up to the people working in it. */
+  readonly occupations: readonly OccupationSeries[];
+  readonly sectors: readonly SectorSeries[];
+  /** Absent while the run stays within what was ever seen. The app must say so on screen when it doesn't. */
+  readonly beyond?: Beyond;
+}
+
+/**
+ * Average yearly pay in an occupation by month, US dollars. It moves with the pay of its group and keeps its distance to the others.
+ * Undefined where the pay of the occupation isn't known.
+ */
+export function occupationPay(
+  { occupations }: Taxonomy,
+  country: Country,
+  run: Pick<Run, 'groups'>,
+  id: string,
+): Float64Array | undefined {
+  const group = occupations.find(one => one.id === id)?.group;
+  const ratio = factOf(country, 'pay_by_occupation', id)?.value;
+  if (group === undefined || ratio === undefined) {
+    return undefined;
+  }
+  let people = 0;
+  let paid = 0;
+  for (const one of occupations) {
+    const pay = factOf(country, 'pay_by_occupation', one.id)?.value;
+    if (one.group === group && one.parent === undefined && pay !== undefined) {
+      const share = factOf(country, 'employment_by_occupation', one.id)?.value ?? 0;
+      people += share;
+      paid += share * pay;
+    }
+  }
+  return paid > 0 ? run.groups[group].pay.map(pay => (pay * ratio * people) / paid) : undefined;
+}
+
+/** Beyond this the lowest fifth earns next to nothing, and the exact ratio says no more. */
+export const MOST_TIMES = 99;
+
+/** How many times the income of the highest fifth is that of the lowest, by month. At most MOST_TIMES. */
+export function fifthsRatio({ fifths }: Pick<Run, 'fifths'>): Float64Array {
+  const [lowest, , , , highest] = fifths;
+  return highest!.map((share, m) => Math.min(MOST_TIMES, share / lowest![m]!));
+}
+
+/** Every country at once: the sum in full, and for each country the series that colour the map. */
+export interface WorldRun {
+  readonly total: Run;
+  readonly countries: readonly string[];
+  /** For each country, in the same order: its times of serious unrest, the same as in its own run inside the world. */
+  readonly unrest: readonly Run['unrest'][];
+  /** For each country, in the same order: from when on it is outside the range of the model. */
+  readonly beyond: readonly Run['beyond'][];
+  /** Value of country c at month m is at `c * (months + 1) + m`. */
+  readonly series: Readonly<Record<WorldMetricId, Float32Array>>;
+}
+
+export interface CauseShare {
+  readonly cause: Cause;
+  /** The words that fit the way it pushes in this month. */
+  readonly name: string;
+  /** In the unit of the series. */
+  readonly amount: number;
+  /** Part of all pushes in either direction, 0 to 1. */
+  readonly share: number;
+}
+
+/** Why a series stands where it does at a month, largest cause first. */
+export function causesAt(series: Series, month: number): CauseShare[] {
+  const amounts = series.causes.map(cause => ({ cause, amount: cause.values[month] ?? 0 }));
+  const all = amounts.reduce((sum, { amount }) => sum + Math.abs(amount), 0);
+  return amounts
+    .filter(({ amount }) => amount !== 0)
+    .map(({ cause, amount }) => ({
+      cause,
+      name: amount > 0 ? cause.up : cause.down,
+      amount,
+      share: Math.abs(amount) / all,
+    }))
+    .sort((a, b) => b.share - a.share);
+}
+
+/** Calendar year and month (1 to 12) of an entry. Entry 0 is the December before the scenario. */
+export function dateOf(
+  scenario: Pick<Scenario, 'from'>,
+  entry: number,
+): { year: number; month: number } {
+  const months = scenario.from * 12 + entry - 1;
+  return { year: Math.floor(months / 12), month: (months % 12) + 1 };
+}

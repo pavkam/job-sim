@@ -1,0 +1,178 @@
+/**
+ * The texts of the six questions make claims about their runs. This holds every one of them against the real data.
+ * When one is no longer true, the question is rewritten, never the number: tell the designer.
+ */
+import { readFile } from 'node:fs/promises';
+import { beforeAll, describe, expect, test } from 'vitest';
+import { causesAt, NODE_IDS, type RangedMetricId, type SimulatedFigure } from '../contract';
+import { rangeIn } from '../provenance/sure';
+import { isOurs } from '../how/effects';
+import { createHost } from '../engine/host';
+import {
+  changeWords,
+  answerTo,
+  MONTHS,
+  QUESTIONS,
+  questionOf,
+  type Answer,
+  type QuestionId,
+} from './questions';
+
+/** `npm test` writes the data first. Without it there is nothing to hold a claim against, so this never passes silently. */
+const host = createHost(async path => {
+  const text = await readFile(`public/data/${path}`, 'utf8').catch(() => {
+    throw new Error('public/data is missing. Run: npm run data');
+  });
+  return JSON.parse(text) as unknown;
+});
+const answers = new Map<QuestionId, Answer>();
+const answerOf = (id: QuestionId) => answers.get(id)!;
+const last = (line: readonly number[]) => line[MONTHS]!;
+
+beforeAll(async () => {
+  for (const question of QUESTIONS) {
+    answers.set(
+      question.id,
+      await answerTo(question, { run: host.run, runBeside: host.runInWorld }),
+    );
+  }
+}, 120_000);
+
+/** The causes at the end, the largest first. */
+const causesOf = (id: QuestionId, metric: 'gdp' | 'profits' | 'investment') => {
+  const { run } = answerOf(id);
+  return causesAt(run.metrics[metric], MONTHS).toSorted(
+    (a, b) => Math.abs(b.amount) - Math.abs(a.amount),
+  );
+};
+
+const rangeAtEnd = async (id: QuestionId, metric: RangedMetricId) =>
+  endsOf(id, { of: 'metric', id: metric }, answerOf(id).run.metrics[metric].baseline);
+
+async function endsOf(id: QuestionId, figure: SimulatedFigure, baseline: number) {
+  const { scenario } = answerOf(id);
+  for (;;) {
+    const part = await host.rangePart(scenario);
+    if (part === undefined || typeof part !== 'number') {
+      const { low, high } = rangeIn(part!, figure)!;
+      return { low: low[MONTHS]! / baseline - 1, high: high[MONTHS]! / baseline - 1 };
+    }
+  }
+}
+
+describe('every question', () => {
+  test.each(QUESTIONS.map(one => [one.id, one] as const))(
+    '%s stays within its chart, and says why without a hole',
+    (id, question) => {
+      const answer = answerOf(id);
+      const { line, given = [] } = answer;
+      const times = given.map(value => value * (question.given?.times?.by ?? 1));
+      expect(line).toHaveLength(MONTHS + 1);
+      for (const value of [...line, ...given, ...times]) {
+        expect(Math.abs(value)).toBeLessThan(0.9 * question.scale);
+      }
+      expect(question.why(answer)).not.toMatch(/NaN|undefined|\b0%/);
+    },
+  );
+});
+
+describe('the claims', () => {
+  test('spending: the economy shrinks by less than the jobs, because people and companies buy less', () => {
+    const end = last(answerOf('spending').line);
+    expect(end).toBeLessThan(0);
+    expect(end).toBeGreaterThan(-0.05);
+    const [first, second] = causesOf('spending', 'gdp');
+    expect([first!.cause.id, second!.cause.id].toSorted()).toEqual(['consumption', 'investment']);
+    expect(Math.max(first!.amount, second!.amount)).toBeLessThan(0);
+    // "Companies that sell less build less" has to be the main reason, before the banks.
+    expect(causesOf('spending', 'investment')[0]!.cause.id).toBe('sales');
+  });
+
+  test('shops: pay falls there, though no fewer people work there', () => {
+    const { line, run } = answerOf('shops');
+    const people = run.people[NODE_IDS.indexOf('services')]!;
+    expect(last(line)).toBeLessThanOrEqual(-0.02);
+    expect(people[MONTHS]).toBeGreaterThanOrEqual(people[0]!);
+  });
+
+  test('profits: saved wages raise them, lost sales lower them, and they rise in the whole range', async () => {
+    const amounts = new Map(
+      causesOf('profits', 'profits').map(({ cause, amount }) => [cause.id, amount]),
+    );
+    expect(amounts.get('pay')).toBeGreaterThan(0);
+    expect(amounts.get('sales')).toBeLessThan(0);
+    expect((await rangeAtEnd('profits', 'profits')).low).toBeGreaterThan(0);
+  }, 60_000);
+
+  test('benefits: spending falls by less in every month, and the help shrinks when they run out', () => {
+    const { line, given } = answerOf('benefits');
+    const gaps = line.map((value, month) => value - given![month]!);
+    expect(Math.min(...gaps.slice(1))).toBeGreaterThan(0);
+    expect(gaps[MONTHS]).toBeLessThan(gaps[24]!);
+    expect(line[48]).toBeLessThan(line[24]!);
+  });
+
+  test('benefits: without the owners, spending would fall by more than it does without benefits', () => {
+    const { run, line } = answerOf('benefits');
+    const { consumption } = run.metrics;
+    const owners = causesAt(consumption, MONTHS).find(({ cause }) => cause.id === 'owners')!;
+    expect(last(line)).toBeGreaterThan(0);
+    expect(last(line)).toBeLessThan(0.005);
+    expect(last(line) - owners.amount / consumption.baseline).toBeLessThan(-0.01);
+  });
+
+  test('tenfold: ten times the losses do more than fifteen times the harm', () => {
+    const { line, given } = answerOf('tenfold');
+    expect(last(given!)).toBeLessThan(0);
+    expect(last(line) / last(given!)).toBeGreaterThan(15);
+  });
+
+  test('mexico: the United States falls a little further than alone, because others buy less', async () => {
+    const { scenario, given } = answerOf('mexico');
+    const alone = last(answerOf('tenfold').line);
+    expect(last(given!)).toBeLessThan(alone);
+    expect(last(given!)).toBeGreaterThan(alone * 1.2);
+    const { metrics } = await host.runInWorld(scenario, 'USA');
+    const abroad = causesAt(metrics.gdp, MONTHS).find(({ cause }) => cause.id === 'abroad');
+    expect(abroad!.amount).toBeLessThan(0);
+  }, 60_000);
+
+  test('mexico: it falls, by less than the United States', () => {
+    const { line, given } = answerOf('mexico');
+    expect(last(line)).toBeLessThan(0);
+    expect(last(line)).toBeGreaterThan(last(given!));
+  });
+});
+
+test('pay in shops falls in the whole range, and the question says how far', async () => {
+  const { pay } = answerOf('shops').run.groups.services;
+  const { low, high } = await endsOf('shops', questionOf('shops')!.figure, pay[0]!);
+  const best = pay[MONTHS]! / pay[0]! - 1;
+  expect(high).toBeLessThan(0);
+  expect(low).toBeLessThanOrEqual(best);
+  expect(high).toBeGreaterThanOrEqual(best);
+}, 60_000);
+
+test('what a question rests on is known, and the strength in tenfold is our own judgement', async () => {
+  const effects = await host.effects();
+  const behind = (id: string) => effects.filter(effect => effect.id === id);
+  for (const { restsOn = [] } of QUESTIONS) {
+    expect(restsOn.filter(id => behind(id).length === 0)).toEqual([]);
+  }
+  expect(questionOf('tenfold')!.restsOn!.flatMap(behind).every(isOurs)).toBe(true);
+});
+
+test('small changes get two digits, so that ten times a number still looks like it', () => {
+  expect([-0.0035, -0.035, 0.0999, 0.12, -0.00004].map(changeWords)).toEqual([
+    '0.35% lower',
+    '3.5% lower',
+    '10% higher',
+    '12% higher',
+    'as before',
+  ]);
+});
+
+test('an address leads to its question', () => {
+  expect(questionOf('shops')?.id).toBe('shops');
+  expect(questionOf('nonsense')).toBeUndefined();
+});

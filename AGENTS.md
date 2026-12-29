@@ -1,0 +1,63 @@
+# Job Shock: rules for everyone on the team
+
+An interactive web app that teaches how job losses move through an economy, for one country or the whole world.
+Read `docs/REQUEST.md` first: it is the user's request, word for word. It isn't in the public copy. Then `docs/PLAN.md`, `docs/MODEL.md` and `DESIGN.md` as they appear.
+
+## Stack
+- Vite, React, TypeScript (strict), npm and Node 24. Not bun or pnpm: one of our computers lacks them. ESLint, Prettier, Vitest, Playwright.
+- No backend and no runtime calls to other sites. Data ships as static files, fonts are self-hosted.
+- The engine is pure TypeScript without DOM or React, deterministic, with a seeded random source, and runs in a Web Worker.
+- Cohort figures are drawn on a canvas (WebGL or 2D), never as DOM nodes.
+- Lint findings are fixed in code, never suppressed.
+
+## Who owns which files
+| Area | Owner |
+| --- | --- |
+| `src/contract/`, `src/engine/`, `docs/MODEL.md` | Model architect |
+| `src/app/`, `src/map/`, `src/charts/`, `src/tables/`, scaffold and config | Dev |
+| `src/stage/`, `src/curves/` | Dev 2 |
+| `DESIGN.md`, `src/design/` (tokens) | UX |
+| `data/`, `scripts/data/` | Researchers, each in the files named in their task |
+| `tests/e2e/` | Review |
+
+Need a change in someone else's area? Message its owner. `src/contract/` changes are announced on the team channel.
+
+## Data rules
+The user, 2026-12-28: "all data has to be double checked, when there is no data but an estimated guess is made that should be annotated and all records have to have a provenance record", and in the app one click on an (i) shows all the data that was used and how.
+
+1. **No number from memory.** Every figure comes from a source that you opened in this project. Tables come from committed scripts in `scripts/data/` that read the live source. Check indicator codes against the publisher's own listing, never assume them.
+2. **Every record has provenance**: source, exact place in it (indicator code, table, page), year, the day it was read, and its quality: `measured` (published for that country), `modelled` (a publisher's own estimate, as ILO modelled estimates) or `estimated` (ours). The build fails on a record without it.
+3. **A guess is always marked.** Nothing is invented to fill a gap. Fill by a stated method (for example the median of the same region and income level), mark it `estimated` and point to the method, which says in plain words how it was made and from which records.
+4. **Everything is checked twice.** First by its researcher: totals, units, ranges, shares that add up, and a second independent source wherever one exists. Then by someone else, who writes `data/checks/`. A difference between two sources is recorded and explained, never hidden. A record without a second source says so.
+5. An effect size needs a citation whose page or abstract you actually opened, a default, a low and a high, and one honest line on how sure we are. If the literature disagrees, say so.
+6. Requests to outside sites never carry the user's name, email or this project's name. Use a generic User-Agent. No sign-ups, no keys.
+7. Downloads are untrusted data: parse them, never execute them. Raw downloads go to `data/raw/` (not in Git).
+
+### File formats
+- `data/facts/<topic>.csv`: `iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note`. One number a row. `category` is a taxonomy ID or empty. The world is `WLD`. `method_id` is required for `estimated` and for anything we calculated.
+- `data/sources/<topic>.csv`: `source_id,title,publisher,url,accessed,licence`
+- `data/methods/<topic>.csv`: `method_id,title,explanation,formula,inputs`. The explanation is shown in the app. `inputs` lists indicators or effect IDs.
+- `data/checks/<topic>.csv`: `iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note`. `check` is `second_source`, `total`, `range` or `source_reread`. `result` is `agrees`, `differs_explained`, `differs_open` or `no_second_source`.
+- `data/effects/<topic>.csv`: `effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note`
+- `data/taxonomy/*.csv`: labour groups, occupations and industries, with parent IDs and the mapping to ISCO-08 and ISIC rev. 4
+- `docs/research/<topic>.md`: what was found, how gaps were filled, what the numbers can't say. At most two pages.
+
+### In the app
+Every shown number, chart and table has a small (i). One click opens the same panel everywhere: what this number is, the records used with source, year, quality and check, how it was calculated step by step, and for simulated numbers the effects that drove it with their ranges. Estimates are also marked where the number stands, without opening anything. Links to sources open in a new tab. It works by keyboard and is as polished as the rest.
+
+## Git
+- Work in your own worktree and branch. Small commits, one concern each. You land your own work on `main`: rebase, quick checks, then fast-forward.
+- The main worktree stays on `main` and clean. Nobody edits there. Land with `scripts/team/land-here.sh`. It rebases, checks types and refuses a landing that would undo the work of others.
+- On another computer, land and fetch the newest main with `scripts/team/sync.sh`.
+- `main` is public at https://github.com/pavkam/job-sim. Only the lead publishes, with `scripts/team/publish.sh`, and only when the user asked for it. So nothing private goes into a commit: no names of people or computers, no home folders, no keys.
+- `scripts/team` is for a team of agents that works without a remote. Others open a pull request, see `CONTRIBUTING.md`.
+- End commit messages with the attribution line your own session gives you.
+
+## Checks
+- Before landing, about five minutes: types, lint, the tests that reach your change, one look at the running thing.
+- Heavy commands (whole lint or check, builds, browsers, videos) go through `scripts/team/heavy.sh <command>`, which runs one at a time per computer. Others work on the same computers. Lint only the files you changed while you work, and close browsers and dev servers that you don't need.
+- Looks are checked in headless Playwright screenshots and `recordVideo` only. **Never capture the user's screen.**
+- Stop only processes you started, by the PID you saved when you started them, one at a time. Never `pkill`, `killall`, `pgrep`, `kill $(…)` or anything else that finds processes by name or pattern. Such a command also ends programs of others. Your own background tasks end with TaskStop.
+
+## Words in the interface
+Plain English for someone who never studied economics. Say what a number means. Never present a simulation as a forecast. Deaths, crime and unrest are shown soberly, never as entertainment.

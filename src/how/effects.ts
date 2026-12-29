@@ -1,0 +1,442 @@
+/** Every effect as a sentence around its number, so that nobody has to read an elasticity. */
+import type { EffectRecord, Explanation } from '../contract';
+import { effectWords } from '../provenance/words';
+
+const digits = (value: number, most: number) =>
+  Math.abs(value).toLocaleString('en-US', { maximumFractionDigits: most });
+
+const percent = (value: number) => `${digits(value * 100, Math.abs(value) < 0.1 ? 1 : 0)}%`;
+const asPercent = (value: number) => `${digits(value, 2)}%`;
+const times = (value: number) => `${digits(value, 2)} times`;
+const months = (value: number) => `${digits(value, 0)} months`;
+const plain = (value: number) => digits(value, 2);
+const signedDollars = (value: number) => `${value < 0 ? '-' : ''}$${Math.abs(value).toFixed(2)}`;
+const points = (value: number) => `${digits(value, 1)} point${Math.abs(value) === 1 ? '' : 's'}`;
+/** From log odds. */
+const odds = (value: number) => percent(Math.exp(value) - 1);
+
+type Said = readonly [number: (value: number) => string, sentence: string];
+
+const ONE_MORE = 'With one more in 100 without work,';
+
+/** # stands for the number. */
+const SAID: Readonly<Record<string, Said>> = {
+  early_retirement: [percent, '# of those who lose a job retire at once.'],
+  exit_workforce: [percent, 'Each month, # of those out of work stop looking.'],
+  informal_work_from: [
+    percent,
+    'Where more than # of all work is informal, people who lose a job fall back on it.',
+  ],
+  informal_work_entry: [
+    percent,
+    'Each month, up to # of those without income take informal work, the more common it is the more.',
+  ],
+  informal_pay_loss: [percent, 'Informal work pays # less than the job they had.'],
+  informal_still_looking: [
+    percent,
+    '# of those who took informal work hold pay down like others who look. Nobody has measured it.',
+  ],
+  return_to_workforce: [percent, 'Each month, # of those who stopped looking start again.'],
+  wage_curve: [
+    value => percent(value / 10),
+    'Where unemployment rises by a tenth, pay falls by #.',
+  ],
+  pay_adjust_months: [months, 'Pay needs about # to follow.'],
+  unemployment_floor: [percent, 'For pay, unemployment at the start counts as at least #.'],
+  labour_demand_elasticity: [asPercent, 'Where pay falls by 1%, companies hire # more people.'],
+  downgrade_share: [percent, '# of those who find work again change to another kind of work.'],
+  upward_moves: [
+    times,
+    'After a layoff, moves to better paid work are # as common as moves to work that pays less.',
+  ],
+  reemployment_long_ratio: [
+    times,
+    'After eight months without work, the chance of a job is # what it was.',
+  ],
+  lasting_pay_loss: [percent, 'People who find work again earn # less than before, for years.'],
+  mpc_by_band: [
+    value => `$${digits(value * 100, 0)}`,
+    'Of every $100 less in income, people spend # less. The poor more, the rich less.',
+  ],
+  consumption_drop_no_income: [percent, 'People without pay spend # less.'],
+  consumption_drop_per_replacement: [
+    value => points(value * 50),
+    'Benefits that replace half of the pay soften the drop in spending by #.',
+  ],
+  jobs_per_sales: [asPercent, 'If customers want 1% less, companies cut # of their jobs.'],
+  jobs_adjust_months: [months, 'Companies that sell less take about # to cut jobs.'],
+  profit_payout: [percent, '# of a change in profits reaches the owners.'],
+  profit_payout_months: [months, 'It takes about # until owners have got and spent most of it.'],
+  tax_elasticity: [asPercent, 'If people earn 1% less, the state collects # less tax on it.'],
+  illness_after_job_loss: [
+    times,
+    'Someone who loses a job is # as likely to become too ill to work.',
+  ],
+  illness_normal_entry: [
+    percent,
+    'Of similar people with a job, # become too ill within four years.',
+  ],
+  recovery_from_illness: [
+    percent,
+    'Each month, # of those too ill to work get well enough to look for work.',
+  ],
+  crime_entry: [times, 'Someone who loses a job is # as likely to be charged with a crime.'],
+  crime_entry_duration: [months, 'That lasts for about # after the layoff.'],
+  crime_benefit_offset: [
+    times,
+    'While someone gets benefits or support, the rise in crime is # as large.',
+  ],
+  support_counts_from: [
+    percent,
+    'Basic income support counts as an income from # of average pay after tax.',
+  ],
+  crime_involvement: [
+    value => `${plain(value)} ${value === 1 ? 'person' : 'people'}`,
+    'For each recorded theft we count # charged.',
+  ],
+  prison_stay_months: [months, 'Someone who turns to crime is away for about #.'],
+  mortality_after_job_loss: [
+    times,
+    'In the first year after losing a job, people are # as likely to die.',
+  ],
+  mortality_after_job_loss_long: [
+    times,
+    'In later years, people who lost a job are still # as likely to die.',
+  ],
+  illness_cost: [times, 'Someone too ill to work costs the health system # the average.'],
+  crime_property_unemployment: [percent, `${ONE_MORE} there is # more theft.`],
+  crime_violent_unemployment: [percent, `${ONE_MORE} there are # more homicides.`],
+  mortgage_arrears_without_work: [percent, '# of the home loans of people without work fail.'],
+  mortgage_default_unemployment: [
+    percent,
+    'A home that loses # of its worth to the owner leads to as many failed loans as a lost job.',
+  ],
+  almp_employment_short: [
+    percent,
+    'In the first year after training or help with the search, # more of the people have work.',
+  ],
+  almp_employment_medium: [
+    percent,
+    'One to two years after training or help with the search, # more of the people have work.',
+  ],
+  almp_employment_long: [
+    percent,
+    'More than two years after training or help with the search, # more of the people have work.',
+  ],
+  policy_hiring_credit: [
+    percent,
+    'For someone newly hired, the state pays # of what a worker costs the company in a year. We calculated that from a study in France.',
+  ],
+  hiring_credit_jobs: [
+    percent,
+    'Of the hires that the state pays a part of, # are jobs that wouldn’t be there otherwise.',
+  ],
+  hiring_credit_lasting: [
+    times,
+    'Cheaper hiring that stays brings only # the jobs of a surprise that lasts one year, for the same money.',
+  ],
+  hiring_credit_anyway: [
+    percent,
+    'Of the hires that the state pays a part of, # would have come without the money.',
+  ],
+  hiring_credit_after: [
+    percent,
+    'When the money for cheaper hiring ends, # of the jobs it brought are still there.',
+  ],
+  hiring_credit_slump: [
+    times,
+    'Cheaper hiring brings # as many jobs when many people look for work as in normal times.',
+  ],
+  almp_displacement_rate: [
+    percent,
+    'With unemployment above about #, most jobs found thanks to training are taken from others.',
+  ],
+  almp_displacement: [
+    value => digits(value * 100, 0),
+    'Of 100 jobs that people find thanks to training, others without work would have got #.',
+  ],
+  almp_cost_per_place: [percent, 'A place in training for a year costs # of a year’s average pay.'],
+  public_jobs_crowding_out: [
+    value => digits(value * 100, 0),
+    'For every 100 jobs that the state creates, companies have # fewer.',
+  ],
+  public_jobs_after: [
+    percent,
+    'After a job created by the state, # fewer find other work than after training.',
+  ],
+  public_jobs_cost_per_place: [
+    percent,
+    'In the schemes there are, a job created by the state costs # of average pay.',
+  ],
+  stw_cost_per_place: [
+    percent,
+    'One person on shorter hours for a year costs the state # of a year’s average pay.',
+  ],
+  stw_jobs_saved: [
+    value => digits(value * 100, 0),
+    'For every 100 people on shorter hours, # jobs are saved. The others would have kept theirs.',
+  ],
+  stw_after_end: [months, 'Saved jobs last # longer than the money for shorter hours.'],
+  benefit_duration_search: [
+    value => digits(value * 30, 0),
+    'With one more month of benefits, people are out of work for # days longer.',
+  ],
+  benefit_level_search: [
+    value => percent(value / 10),
+    'Where benefits are a tenth higher, people are out of work for # longer.',
+  ],
+  profit_tax_investment: [
+    percent,
+    'With one more point of tax on profits, companies invest # less.',
+  ],
+  profit_tax_collected: [percent, 'Of a new tax on profits, # is really collected.'],
+  cash_transfer_employment: [
+    percent,
+    'If everyone gets the same payment each year, # fewer people work.',
+  ],
+  policy_budget: [
+    percent,
+    'An answer to the job losses may cost up to # of GDP a year. We chose that.',
+  ],
+  policy_short_time_months: [months, 'The state pays for shorter hours in one job for at most #.'],
+  policy_public_pay: [percent, 'A job from the state pays # of average pay. We chose that.'],
+  policy_public_months: [months, 'A job from the state lasts about #.'],
+  policy_benefit_floor: [
+    percent,
+    'Whoever lost a job gets # of their former pay for as long as they look for work. We chose that.',
+  ],
+  policy_profit_share: [percent, 'The state takes # of what profits have risen. We chose that.'],
+  price_fall_alone: [
+    percent,
+    'Of those who still have work, # may also stop paying when their home loses value.',
+  ],
+  mortgage_default_unemployment_recourse: [
+    percent,
+    'Where borrowers still owe the rest, a home has to lose # to lead to as many failed loans as a lost job.',
+  ],
+  loan_default_unemployment: [asPercent, `${ONE_MORE} # more of all other loans fail.`],
+  house_price_unemployment: [percent, `${ONE_MORE} homes lose # of their value.`],
+  house_price_adjust_months: [months, 'House prices need about # to follow.'],
+  office_vacancy_jobs: [asPercent, 'With 1% fewer office jobs, # of the offices empty.'],
+  office_loan_default_vacancy: [
+    asPercent,
+    'With one more in 100 offices empty, # more of the loans on them fail.',
+  ],
+  bank_loss_given_default: [percent, 'Banks lose # of a loan that fails.'],
+  credit_threshold: [points, 'Banks hold back once bad loans have risen by #.'],
+  credit_tightening: [percent, 'Each further point of bad loans cuts investment by #.'],
+  investment_response: [asPercent, 'If companies sell 1% less, they invest # less.'],
+  resentment_without_work: [points, `${ONE_MORE} resentment rises by # of 100.`],
+  resentment_pay: [points, 'With pay 1% lower, resentment rises by # of 100.'],
+  resentment_inequality: [
+    points,
+    'With inequality (Gini) one point higher, resentment rises by # of 100.',
+  ],
+  owners_share: [percent, 'We spread what owners get from profits among # of the workforce.'],
+  violence_in_policing: [
+    percent,
+    'Violence makes up # of what police and prisons cost, theft the rest.',
+  ],
+  profits_in_inequality: [
+    percent,
+    'About # of a change in profits shows up in published figures on inequality.',
+  ],
+  household_sharing: [
+    percent,
+    '# of a change in pay or jobs shows up between households, because they share.',
+  ],
+  unrest_base: [percent, 'Before the shock, the chance of serious unrest within a year is #.'],
+  unrest_unemployment: [odds, `${ONE_MORE} the odds of unrest rise by #.`],
+  unrest_inequality: [
+    odds,
+    'With inequality (Gini) one point higher, the odds of unrest rise by #.',
+  ],
+  unrest_output: [percent, 'Serious unrest leaves the economy # smaller a year and a half later.'],
+  suicide_unemployment: [times, 'People without work are # as likely to take their own life.'],
+  suicide_unemployment_population: [
+    percent,
+    'With unemployment one point higher, there are # more suicides.',
+  ],
+  alcohol_deaths_after_job_loss: [
+    times,
+    'Someone who loses a job is # as likely to die from alcohol.',
+  ],
+  overdose_unemployment: [
+    percent,
+    'With unemployment one point higher, # more people die from opioids.',
+  ],
+  mental_illness_unemployment: [
+    plain,
+    'Mental health falls by # of the usual distance between people.',
+  ],
+  lasting_pay_loss_high_unemployment: [
+    times,
+    'Where unemployment is above 8%, the lasting loss of pay is # as large.',
+  ],
+  consumption_drop_benefits: [percent, 'With benefits, people who lose their job spend # less.'],
+  job_multiplier: [plain, 'One lost factory job takes # jobs nearby with it.'],
+  fiscal_multiplier: [
+    value => `$${value.toFixed(2)}`,
+    'One more dollar of public spending adds # to the economy.',
+  ],
+  fertility_after_job_loss: [plain, 'A woman who loses her job has # fewer children.'],
+  trait_commodity_dependent: [
+    percent,
+    'Where more than # of the goods a country sells abroad are raw materials, it is called commodity-dependent.',
+  ],
+  tourism_income_elasticity: [
+    value => percent(value / 100),
+    'When people earn 1% less, they spend # less on trips abroad.',
+  ],
+  trait_tourism_dependent: [
+    percent,
+    'Where tourism makes more than # of GDP, a country is called tourism-dependent.',
+  ],
+  trait_high_public_debt: [
+    percent,
+    'Where the state owes more than # of GDP, studies find that its spending adds little or nothing.',
+  ],
+  trait_deep_finance: [
+    percent,
+    'Where loans to people and companies are more than # of GDP, more lending stops helping growth.',
+  ],
+  fiscal_multiplier_high_debt: [
+    signedDollars,
+    'Where the state owes much, one more dollar of public spending adds # to the economy in two years.',
+  ],
+  fiscal_multiplier_low_debt: [
+    signedDollars,
+    'Where the state owes little, one more dollar of public spending adds # to the economy in two years.',
+  ],
+  fiscal_multiplier_by_exchange_rate: [
+    plain,
+    'Public spending adds to the economy under a fixed exchange rate, and hardly at all under a floating one.',
+  ],
+  state_spending_cyclicality: [
+    plain,
+    'In most poorer countries the state spends less in a slump. In most rich ones it does not.',
+  ],
+  mining_workers_per_output_small: [
+    plain,
+    'Digging by hand and small mines need # times as many workers as large company mines for the same gold.',
+  ],
+  mining_state_take: [
+    percent,
+    'The state takes # of what a large mine earns above normal profits.',
+  ],
+  mining_local_job_multiplier: [plain, 'Each job at a mine brings # other local jobs.'],
+  small_mining_entry_price: [
+    plain,
+    'More people dig when the price of minerals rises, and some still do when it falls.',
+  ],
+  small_mining_entry_farm_shock: [
+    plain,
+    'When farming earns less, people start digging where they can.',
+  ],
+  mine_opening_local_work: [
+    plain,
+    'A new large mine moves men into skilled work and women into services or out of work.',
+  ],
+  informal_work_cyclicality: [
+    plain,
+    'Informal work grows in a slump, less where it is already common.',
+  ],
+};
+
+/** The number of an effect as its sentence says it. */
+export const effectNumber = (id: string, value: number) => (SAID[id]?.[0] ?? plain)(value);
+
+/** Some records only say which way something goes. The model doesn't use them. */
+export const hasNumber = (parts: readonly EffectRecord[]) =>
+  parts.some(({ low, high, default: used }) => low !== 0 || high !== 0 || used !== 0);
+
+export interface SaidEffect {
+  readonly id: string;
+  readonly sentence: string;
+  /** "21% to 30%", or nothing when there is no range. */
+  readonly range: string | undefined;
+  /** Set by us and not by a study. */
+  readonly ours: boolean;
+  readonly effect: EffectRecord;
+  /** The records of it: one, or one for each band of income. */
+  readonly parts: readonly EffectRecord[];
+}
+
+/** The team is the source of its own rules. A study that replaces one brings its own source. */
+export const isOurs = ({ sources }: EffectRecord) => sources.some(({ id }) => id === 'team_model');
+
+/** One effect, or the same effect once for each band of income. */
+export function sayEffect(parts: readonly EffectRecord[]): SaidEffect {
+  const effect = parts[0]!;
+  const { id, cause, outcome, note } = effect;
+  const known = SAID[id];
+  const [number, sentence] = known ?? [
+    plain,
+    `How far ${effectWords(cause)} moves ${effectWords(outcome)}: #.`,
+  ];
+  const join = (from: number, to: number) => {
+    // Some effects are negative, so the smaller one isn't always written first.
+    const [low, high] = Math.abs(from) <= Math.abs(to) ? [from, to] : [to, from];
+    const [first, last] = [number(low), number(high)];
+    // "1.5 to 2 times", with the unit said once.
+    const unit = / [a-z]+$/.exec(last)?.[0];
+    return first === last ? first : `${unit ? first.replace(/ [a-z]+$/, '') : first} to ${last}`;
+  };
+  const values = parts.map(part => part.default);
+  const low = parts.map(part => part.low).reduce((a, b) => (Math.abs(b) < Math.abs(a) ? b : a));
+  const high = parts.map(part => part.high).reduce((a, b) => (Math.abs(b) > Math.abs(a) ? b : a));
+  return {
+    id,
+    sentence: sentence.replace('#', () => join(Math.min(...values), Math.max(...values))),
+    range: low === high ? undefined : join(low, high),
+    ours: isOurs(effect),
+    effect: { ...effect, note },
+    parts,
+  };
+}
+
+/** For the sheet of one effect: its range, where it was measured, the study and what a second reading found. */
+export const behindEffect = (
+  { sentence, ours, effect, parts }: SaidEffect,
+  isUsed: boolean,
+): Explanation => ({
+  title: sentence,
+  what: isUsed
+    ? 'How strongly one thing moves another in the model. The dot is the value we use, the line is how far off it could be.'
+    : 'We only compare with this. The model never adds it.',
+  quality: ours ? 'estimated' : 'measured',
+  steps: [],
+  facts: [],
+  effects: parts,
+  causes: [],
+  limits: ours
+    ? 'We chose this value ourselves. Another one inside the range is just as possible.'
+    : `It was measured in ${placesOf(effect)}. In another place or at another time it can be different.`,
+});
+
+/** Effects by ID, the bands of one effect together. */
+export function groupEffects(effects: readonly EffectRecord[]): ReadonlyMap<string, SaidEffect> {
+  const byId = new Map<string, EffectRecord[]>();
+  effects.forEach(effect => byId.set(effect.id, [...(byId.get(effect.id) ?? []), effect]));
+  return new Map(
+    [...byId].filter(([, parts]) => hasNumber(parts)).map(([id, parts]) => [id, sayEffect(parts)]),
+  );
+}
+
+const PLACES: Readonly<Record<string, string>> = {
+  HIC: 'rich countries',
+  UMC: 'middle income countries',
+  LMC: 'poorer countries',
+  LIC: 'the poorest countries',
+  WLD: 'many countries',
+  EU: 'the European Union',
+  USA: 'the United States',
+};
+
+/** Where it was measured: "rich countries and middle income countries". */
+export const placesOf = ({ appliesTo }: EffectRecord) =>
+  appliesTo
+    .split('|')
+    .map(place => PLACES[place])
+    .filter(place => place !== undefined)
+    .join(' and ') || 'several countries';

@@ -1,0 +1,74 @@
+.effect {
+  padding: var(--space-1) 0;
+  border-top: 1px solid var(--line);
+}
+
+.scale {
+  position: relative;
+  height: 2.5rem;
+  background: linear-gradient(var(--line), var(--line)) 0 0.625rem / 100% 2px no-repeat;
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+}
+
+.range {
+  position: absolute;
+  top: 0.5rem;
+  height: 0.375rem;
+  border-radius: var(--radius-round);
+  background: var(--map-3);
+}
+
+.dot {
+  position: absolute;
+  top: 0.6875rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--radius-round);
+  background: var(--ink);
+  transform: translate(-50%, -50%);
+}
+
+.end {
+  position: absolute;
+  top: 1.125rem;
+  transform: translateX(-50%);
+}
+
+.line {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}
+
+.effect a {
+  color: var(--focus);
+  text-underline-offset: 0.2em;
+}
+
+.band[data-named='true'] {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  align-items: center;
+  font-size: var(--text-s);
+}
+
+.more {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}
+
+.more summary {
+  width: fit-content;
+  padding: var(--space-half) 0;
+  cursor: pointer;
+}
+
+.more summary:hover {
+  color: var(--ink);
+}
+
+.more p {
+  padding: 0 0 var(--space-half) 1.25rem;
+}

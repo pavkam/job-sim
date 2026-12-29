@@ -1,0 +1,21 @@
+name: The model gets something wrong
+description: An effect that is missing, too strong, too weak or points the wrong way.
+labels: [model]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens in the app
+      description: Copy link, at the top of Shape and Watch, holds the whole run. Paste the part behind the # here.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen, and why
+    validations:
+      required: true
+  - type: input
+    id: study
+    attributes:
+      label: A study or a real case that shows it

@@ -1,0 +1,199 @@
+.bar {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  height: var(--bar-height);
+  padding: 0 var(--space-3);
+}
+
+/* Beside the name, as the country stands in the bar of the other screens. */
+.bar span {
+  margin-right: auto;
+}
+
+.bar strong {
+  font-size: var(--text-l);
+  font-weight: var(--weight-strong);
+  letter-spacing: -0.01em;
+}
+
+.bar ol {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar li {
+  width: 24px;
+  height: 4px;
+  background: color-mix(in srgb, var(--ink) 18%, var(--ground));
+  transition: background var(--medium) var(--ease);
+}
+
+.bar li[data-done='true'] {
+  background: var(--ink);
+}
+
+.hold {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.bar .hold button {
+  display: grid;
+  width: 2.75rem;
+  padding: 0;
+  place-items: center;
+}
+
+.bar .hold button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.hold path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hold [data-solid='true'] path {
+  fill: currentcolor;
+}
+
+.bar button {
+  height: 2.75rem;
+  padding: 0 var(--space-2);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-round);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.bar button:hover:not(:disabled) {
+  background: var(--plate);
+}
+
+/* Hides the country and the places until the story comes to them. */
+.cover {
+  background: var(--ground);
+  transition: opacity var(--slow) var(--ease);
+  pointer-events: none;
+}
+
+.cover[data-away='true'] {
+  opacity: 0;
+}
+
+.opening,
+.words {
+  z-index: 1;
+}
+
+.said {
+  animation: say var(--medium) var(--ease) both;
+}
+
+@keyframes say {
+  from {
+    opacity: 0;
+  }
+}
+
+.opening h1 {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.02em;
+  line-height: var(--lead-2xl);
+}
+
+.words h1 {
+  font-size: var(--text-xl);
+  letter-spacing: -0.01em;
+  line-height: var(--lead-xl);
+  text-wrap: balance;
+}
+
+.opening p,
+.words p {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-l);
+  line-height: var(--lead-l);
+}
+
+.words .date {
+  font-size: var(--text-m);
+  font-variant-numeric: tabular-nums;
+}
+
+.walking {
+  margin: 0;
+  animation: say var(--medium) var(--ease) both;
+  color: var(--ink-soft);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.date b {
+  font-weight: var(--weight-strong);
+}
+
+/* Two ways on of the same size. Yellow is the one to begin with. */
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1);
+  max-width: 24rem;
+  margin: var(--space-2) auto var(--space-1);
+}
+
+.words button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.guess,
+.choose {
+  height: 3rem;
+  padding: 0 var(--space-1);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-round);
+  background: none;
+  color: var(--ink);
+}
+
+.guess {
+  border-color: var(--sun);
+  background: var(--sun);
+}
+
+.words :is(.guess, .choose) {
+  font-weight: var(--weight-strong);
+  white-space: nowrap;
+}
+
+.guess:active {
+  background: var(--sun-press);
+}
+
+.choose:hover {
+  background: var(--plate);
+}
+
+.change {
+  min-height: var(--target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}

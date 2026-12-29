@@ -1,0 +1,13 @@
+.none {
+  color: var(--ink-soft);
+  font-size: var(--text-m);
+  font-weight: var(--weight-text);
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

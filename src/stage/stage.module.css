@@ -1,0 +1,1068 @@
+.watch {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.all {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.stage > * {
+  position: absolute;
+  margin: 0;
+}
+
+/* From below to above: plates, country, people who stand, people who walk, text. */
+.plate,
+.plateNear {
+  border-radius: var(--radius);
+  background: var(--plate);
+}
+
+.plateNear {
+  background: var(--plate-near);
+}
+
+/* What the sentence under the date speaks of. Nothing else on the stage gets an outline. */
+.plate,
+.plateNear,
+.mood > div {
+  outline: 2px solid transparent;
+  transition: outline-color var(--medium) var(--ease);
+}
+
+.mood > div {
+  border-radius: 2px;
+  outline-offset: 2px;
+}
+
+:is(.plate, .plateNear, .mood > div)[data-spoken='true'] {
+  outline-color: var(--ink);
+}
+
+.moodLine .mood > div[data-spoken='true'] {
+  outline-color: var(--on-deep);
+}
+
+.standing,
+.moving {
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.stage h3 {
+  font-size: var(--text-m);
+  font-weight: var(--weight-strong);
+  line-height: var(--lead-m);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.group h3 {
+  white-space: nowrap;
+}
+
+.stage h3 button,
+.mood button {
+  color: var(--ink-soft);
+}
+
+.moodLine .mood button {
+  color: inherit;
+}
+
+.middle button {
+  pointer-events: auto;
+}
+
+@media (max-width: 1359px) {
+  .middle .mood {
+    font-size: var(--text-s);
+  }
+
+  .group h3 {
+    font-size: var(--text-s);
+  }
+}
+
+/* The arrow hangs in the margin, so that names stay in line. */
+.stage .opener {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.opener svg {
+  position: absolute;
+  top: calc(50% - 6px);
+  left: -15px;
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+  transition: transform var(--medium) var(--ease);
+}
+
+.opener:hover svg {
+  stroke: var(--ink);
+}
+
+.opener[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+
+/* One group is open, so the others are one line each. */
+.group[data-line='true'] p {
+  display: none;
+}
+
+.group[data-line='true'] h3 {
+  font-size: var(--text-s);
+}
+
+.group[data-open='true'] {
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.stage[data-moving='true'] :is(.plate, .group) {
+  transition:
+    left 400ms var(--ease),
+    top 400ms var(--ease),
+    width 400ms var(--ease),
+    height 400ms var(--ease);
+}
+
+.occupations {
+  animation: arrive 180ms var(--ease) 620ms both;
+}
+
+/* Words wait until the people who stood here have gone. */
+.stage[data-moving='true'] .group[data-open='true'] p {
+  animation: arrive 180ms var(--ease) 620ms both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+.occupations ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.occupations li,
+.openHead,
+.openRule {
+  position: absolute;
+}
+
+.occupations li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-top: 1px solid var(--line);
+}
+
+.occupations h4 {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-s);
+  font-weight: var(--weight-strong);
+  line-height: 17px;
+}
+
+.occupations p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+  line-height: 17px;
+}
+
+.occupations p b {
+  color: var(--ink);
+  font-weight: var(--weight-strong);
+}
+
+.occupations :is(h4, .openRule) button {
+  color: var(--ink-soft);
+}
+
+.together {
+  white-space: nowrap;
+}
+
+.openHead {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.openHead button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-s);
+  font-weight: var(--weight-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.occupations .openRule {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage[data-moving='true'] :is(.plate, .group),
+  .opener svg {
+    transition: none;
+  }
+
+  .occupations,
+  .stage[data-moving='true'] .group[data-open='true'] p {
+    animation-delay: 0ms;
+  }
+}
+
+.group p,
+.placeHead p,
+.fineHead p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lead-s);
+  white-space: nowrap;
+}
+
+.pay {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: var(--weight-strong);
+  cursor: pointer;
+}
+
+.pay[data-same='true'] {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.pay:hover,
+.why:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:is(.placeHead, .fineHead) h3 {
+  white-space: nowrap;
+}
+
+/* Where the row would end in the other future. The rim keeps it apart from the people. */
+.otherEdge {
+  z-index: 1;
+  width: 2.5px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1.5px var(--plate);
+  transition: transform 160ms linear;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .otherEdge {
+    transition: none;
+  }
+}
+
+.placeHead,
+.fineHead {
+  padding-block: var(--space-1) 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--plate);
+}
+
+.fineHead {
+  background: var(--plate-near);
+}
+
+/* Covers the plate below its header, so that pointing anywhere on it shows the tooltip. */
+.trueSize {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.trueSize > div {
+  position: absolute;
+  right: calc(100% + var(--space-1));
+  bottom: 0;
+  z-index: 3;
+  width: 15rem;
+  padding: 12px var(--space-2);
+  border-radius: var(--radius);
+  background: var(--plate);
+  box-shadow: 0 2px 16px rgb(13 59 69 / 0.28);
+  color: var(--ink);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+  opacity: 0;
+  transition: opacity var(--fast) var(--ease);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.fineHead:is(:hover, :focus-within) .trueSize > div {
+  opacity: 1;
+  visibility: visible;
+}
+
+.trueSize span {
+  display: flex;
+  margin: var(--space-1) 0;
+}
+
+.trueSize i {
+  position: relative;
+}
+
+.trueSize canvas {
+  display: block;
+}
+
+.trueSize canvas:first-child {
+  opacity: 0.18;
+}
+
+/* From the feet up, as much of the figure as there are people. */
+.trueSize canvas:last-child {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(calc((1 - var(--part)) * 100%) 0 0);
+}
+
+.fineHead > :is(h3, p) {
+  position: relative;
+  z-index: 1;
+}
+
+.placeHead strong,
+.fineHead strong {
+  color: var(--ink);
+  font-size: var(--text-m);
+  font-weight: var(--weight-strong);
+}
+
+.middle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+  pointer-events: none;
+}
+
+.date {
+  margin: 0;
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-text);
+  letter-spacing: -0.02em;
+  line-height: var(--lead-2xl);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.date b {
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Two countries, in the place of the sentence and the one map. */
+.pair {
+  z-index: 1;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Two lines are always kept, so nothing moves when a sentence comes. */
+.caption {
+  align-self: center;
+  width: 100%;
+  max-width: 340px;
+  min-height: calc(2 * var(--lead-m));
+  text-align: center;
+}
+
+.caption button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-m);
+  line-height: var(--lead-m);
+  text-wrap: balance;
+  cursor: pointer;
+}
+
+.caption [aria-live] button {
+  animation: speak var(--medium) var(--ease) both;
+}
+
+.caption button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.caption .drawJobs {
+  font-weight: var(--weight-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+@keyframes speak {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1359px) {
+  .caption {
+    min-height: calc(2 * var(--lead-s));
+  }
+
+  .caption button {
+    font-size: var(--text-s);
+    line-height: var(--lead-s);
+  }
+}
+
+.moved {
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.mood {
+  margin: auto 0 0;
+}
+
+/* Under the country. */
+.elsewhere {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  color: var(--ink);
+  line-height: 20px;
+}
+
+/* The first line of the band on a tablet: the date, what happens now, and what could be done. */
+.now {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-width: 0;
+}
+
+.now .date {
+  font-size: var(--text-l);
+  line-height: var(--lead-l);
+}
+
+.now .caption {
+  flex: 1;
+  max-width: none;
+  min-height: 0;
+  text-align: left;
+}
+
+.now .caption button {
+  color: var(--on-deep);
+  text-align: left;
+}
+
+.now > :last-child:not(.caption) {
+  margin: 0;
+}
+
+.moodLine .mood {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: space-between;
+  margin: 0;
+  font-size: var(--text-s);
+}
+
+.moodLine .mood div {
+  gap: var(--space-1);
+}
+
+.band[data-upright='true'] .mood {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.band[data-upright='true'] .mood div {
+  display: block;
+  line-height: 1.5rem;
+}
+
+.mood div {
+  display: flex;
+  justify-content: space-between;
+  line-height: 1.75rem;
+}
+
+.mood dd {
+  margin: 0;
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+  white-space: nowrap;
+}
+
+.unit p {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+}
+
+/* The phone has a rule of its own for buttons in this line. */
+button.beyond[popovertarget] {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: var(--weight-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+.whyBeyond {
+  max-width: min(22rem, calc(100vw / var(--scale, 1) - 2rem));
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--deep);
+  color: var(--on-deep);
+  font-size: var(--text-m);
+  line-height: var(--lead-m);
+  white-space: normal;
+}
+
+/* Above the words that open it. Without anchors it stands in the middle of the screen. */
+@supports (position-area: top) {
+  .whyBeyond {
+    inset: auto;
+    margin: 0 0 var(--space-1);
+    position-area: top span-left;
+    position-try-fallbacks: flip-inline, flip-block;
+  }
+}
+
+.band {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--space-1);
+  min-width: 0;
+  padding: 12px var(--space-3) var(--space-2);
+  background: var(--deep);
+  color: var(--on-deep);
+}
+
+/* The first visit: the band comes up when the story reaches the money, and there is nothing to press yet. */
+.band[data-tour='true'] {
+  transition: transform var(--slow) var(--ease);
+}
+
+.band[data-away='true'] {
+  transform: translateY(100%);
+}
+
+/* Only there to be switched off as a whole. */
+.transportOnly {
+  display: contents;
+}
+
+.band[data-tour='true'] :is(.play, .speeds) {
+  display: none;
+}
+
+/* Room for the words at the end of the first visit. */
+.ground {
+  transition: opacity var(--slow) var(--ease);
+}
+
+.stage[data-yours='true'] .ground {
+  opacity: 0.25;
+}
+
+.group p {
+  transition: opacity var(--medium) var(--ease);
+}
+
+.group p[data-away='true'] {
+  opacity: 0;
+}
+
+/* What the words speak of right now. */
+.chart {
+  border-radius: var(--radius);
+  outline: 2px solid transparent;
+  outline-offset: 6px;
+  transition: outline-color var(--medium) var(--ease);
+}
+
+.chart[data-spoken='true'] {
+  outline-color: var(--on-deep);
+}
+
+.band[data-narrow='true'] {
+  grid-template-rows: 48px 32px 52px minmax(0, 1fr);
+}
+
+.band[data-upright='true'] {
+  grid-template-rows: 48px 48px 52px minmax(0, 1fr);
+}
+
+.band[data-mood='false'] {
+  grid-template-rows: 48px 52px minmax(0, 1fr);
+}
+
+.band :focus-visible,
+.speeds input:focus-visible + span {
+  outline: 2px solid var(--sun);
+  outline-offset: 2px;
+}
+
+.transport {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.play {
+  display: grid;
+  flex: none;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sun);
+  color: #12282e;
+  cursor: pointer;
+  place-items: center;
+}
+
+.play:active {
+  background: var(--sun-press);
+}
+
+.play path {
+  fill: currentColor;
+}
+
+.speeds {
+  display: flex;
+  height: var(--target);
+}
+
+.speeds label {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.speeds input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.speeds span {
+  padding: 4px 8px;
+  border-radius: var(--radius);
+  color: var(--on-deep-soft);
+}
+
+.speeds input:checked + span {
+  color: var(--on-deep);
+  font-weight: var(--weight-strong);
+}
+
+.timeline {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+/* The line is broken from the month on that is too extreme for the model. */
+.timeline input {
+  --knob: 16px;
+  --dashes: repeating-linear-gradient(to right, var(--deep) 0 4px, transparent 4px 10px);
+
+  display: block;
+  width: calc(100% + var(--knob));
+  height: 28px;
+  margin: 0 calc(var(--knob) / -2);
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+
+.timeline input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background:
+    var(--dashes) right calc(var(--knob) / 2) center /
+      calc((1 - var(--beyond, 1)) * (100% - var(--knob))) 100% no-repeat,
+    linear-gradient(
+        to right,
+        var(--sun) calc(var(--played, 0) * 100%),
+        var(--deep-line) calc(var(--played, 0) * 100%)
+      )
+      center / calc(100% - var(--knob)) 100% no-repeat;
+}
+
+.timeline input::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background:
+    var(--dashes) right calc(var(--knob) / 2) center /
+      calc((1 - var(--beyond, 1)) * (100% - var(--knob))) 100% no-repeat,
+    linear-gradient(
+        to right,
+        var(--sun) calc(var(--played, 0) * 100%),
+        var(--deep-line) calc(var(--played, 0) * 100%)
+      )
+      center / calc(100% - var(--knob)) 100% no-repeat;
+}
+
+.timeline input::-webkit-slider-thumb {
+  width: var(--knob);
+  height: var(--knob);
+  margin-top: -6px;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+.timeline input::-moz-range-thumb {
+  width: var(--knob);
+  height: var(--knob);
+  border: 0;
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+.timeline input:focus-visible {
+  outline: none;
+}
+
+.timeline input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--on-deep);
+  outline-offset: 2px;
+}
+
+.timeline input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--on-deep);
+  outline-offset: 2px;
+}
+
+.timeline ol {
+  position: relative;
+  height: var(--lead-s);
+  margin: 0;
+  padding: 0;
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lead-s);
+  list-style: none;
+}
+
+.timeline li {
+  position: absolute;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.chart {
+  display: grid;
+  grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+.chart[data-compared='true'] {
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+}
+
+/* The yellow line of the chart, beside the white one of the other future. */
+.chart[data-compared='true'] .why > span::before {
+  display: inline-block;
+  width: 12px;
+  height: 2px;
+  margin-right: 6px;
+  background: var(--sun);
+  vertical-align: 4px;
+  content: '';
+}
+
+.chart h3 {
+  display: flex;
+  align-items: center;
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+  font-weight: var(--weight-text);
+  line-height: var(--lead-s);
+}
+
+.chart h3 span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chart h3 button {
+  flex: none;
+  margin-left: 0;
+}
+
+/* Six numbers beside each other, each as wide as its words. */
+.band[data-narrow='true'] .charts {
+  grid-template-columns: repeat(6, auto);
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.band[data-upright='true'] .charts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px var(--space-3);
+}
+
+.band[data-lined='false'] :is(.lines, .behind),
+.band[data-narrow='true'] .behind {
+  display: none;
+}
+
+.why {
+  display: grid;
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lead-s);
+  white-space: nowrap;
+}
+
+/* Six tiles beside each other have no room for it on a tablet. The name in the panel says it. */
+@media (min-width: 641px) and (max-width: 1100px) {
+  .typical {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .why > span:has(.typical) {
+    white-space: normal;
+  }
+}
+
+.chart strong {
+  color: var(--on-deep);
+  font-size: var(--text-l);
+  font-weight: var(--weight-strong);
+  line-height: 1.625rem;
+}
+
+.lines {
+  position: relative;
+  min-height: 0;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.lines svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.gap {
+  fill: var(--deep-raised);
+}
+
+.lessSure {
+  stop-color: color-mix(in srgb, var(--deep-raised) 50%, var(--deep));
+}
+
+.without,
+.ahead,
+.played,
+.head {
+  fill: none;
+}
+
+.without {
+  stroke: var(--on-deep-soft);
+  stroke-width: 1.5;
+}
+
+.ahead {
+  stroke: color-mix(in srgb, var(--on-deep-soft) 45%, var(--deep));
+  stroke-width: 1.5;
+}
+
+.beside {
+  fill: none;
+  stroke: var(--on-deep);
+  stroke-width: 2;
+}
+
+.played {
+  stroke: var(--sun);
+  stroke-width: 2;
+}
+
+.head {
+  stroke: color-mix(in srgb, var(--on-deep-soft) 45%, var(--deep));
+}
+
+.dot {
+  fill: var(--sun);
+  stroke: var(--deep);
+  stroke-width: 2;
+}
+
+.lessSureKey {
+  display: flex;
+  flex: none;
+  gap: var(--space-1);
+  align-items: center;
+  min-height: var(--target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--on-deep-soft);
+  font: inherit;
+  font-size: var(--text-s);
+  cursor: pointer;
+}
+
+.lessSureKey:hover {
+  color: var(--on-deep);
+}
+
+.lessSureKey[data-there='false'] {
+  visibility: hidden;
+}
+
+.lessSureKey i {
+  width: 24px;
+  height: 12px;
+  background: color-mix(in srgb, var(--deep-raised) 50%, var(--deep));
+}
+
+.route {
+  height: 100%;
+  padding-top: var(--bar-height);
+}
+
+/* Only a slow run gets words, a quick one just appears. */
+.wait {
+  margin: 0;
+  padding: var(--space-6) var(--space-3);
+  animation: appear 240ms 500ms both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.failed {
+  padding: calc(var(--bar-height) + var(--space-3)) var(--space-3);
+}
+
+/* Read aloud, not shown. */
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* A tablet held upright: words of the boxes one size down. */
+@media (min-width: 641px) and (max-width: 919px) {
+  :is(.placeHead, .fineHead) :is(h3, strong) {
+    font-size: var(--text-s);
+  }
+}
+
+/* The reason under the one line of two countries on tablets and phones, in the caption's own size. */
+.pairWhy {
+  display: inline;
+  margin: 0;
+}

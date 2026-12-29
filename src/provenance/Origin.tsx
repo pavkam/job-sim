@@ -1,0 +1,157 @@
+import { isAboutAsBefore } from '../app/aboutAsBefore';
+import { Link } from 'react-router';
+import type { Explanation, Question } from '../contract';
+import { oddsWords } from '../stage/words';
+import { EffectEntry } from './EffectEntry';
+import { hasNumber } from '../how/effects';
+import { FEW, kindsOf } from './groups';
+import { RecordEntry } from './RecordEntry';
+import { RecordKindEntry } from './RecordKindEntry';
+import { Method } from './Method';
+import { richestWords } from './richest';
+import {
+  baselineOf,
+  betweenWords,
+  changeWords,
+  TOO_CLOSE,
+  said100,
+  sayChange,
+  sayStart,
+  sayValue,
+  whenOf,
+  worthSaying,
+} from './words';
+import styles from './Origin.module.css';
+
+interface Props {
+  readonly question: Question;
+  /** Said by the chart or table itself. */
+  readonly what?: string | undefined;
+  readonly explanation: Explanation;
+}
+
+/** "Where it comes from": the number, the calculation, the records and the effects. */
+export function Origin({ question, what, explanation }: Props) {
+  const { title, value, unit, quality, facts, limits, between } = explanation;
+  const id = said100(question);
+  const simulated = quality === 'simulated';
+  const steps = simulated ? worthSaying(explanation.steps) : explanation.steps;
+  const kinds = kindsOf(facts);
+  const effects = [...new Set(explanation.effects.map(one => one.id))]
+    .map(effect => explanation.effects.filter(one => one.id === effect))
+    .filter(hasNumber);
+  const said = what ?? explanation.what;
+  const richest = richestWords(facts);
+  const when = whenOf(question);
+  const baseline = baselineOf(explanation);
+  const isShare = unit === 'share' || unit === 'share_of_gdp';
+  const isNear =
+    question.kind === 'simulated' &&
+    value !== undefined &&
+    baseline !== undefined &&
+    isAboutAsBefore(question.figure, value, baseline);
+
+  return (
+    <article className={styles.origin}>
+      {simulated && question.kind === 'simulated' && <h2>{title}</h2>}
+      {value !== undefined && unit && (
+        <p className={styles.value}>
+          {quality === 'estimated' && <span aria-label="Our estimate:">≈ </span>}
+          {between ? betweenWords(between) : sayValue(value, unit, id)}
+        </p>
+      )}
+      {between && value !== undefined && <p>Our best guess: {oddsWords(value)}</p>}
+      {when && value !== undefined && (
+        <p>
+          {when}
+          {baseline !== undefined &&
+            (id
+              ? `, ${between ? oddsWords(baseline) : sayValue(baseline, unit!, id)} without the shock`
+              : `, ${changeWords(value, baseline, isShare)}${isNear ? TOO_CLOSE : ''}`)}
+        </p>
+      )}
+      <p className={styles.soft}>
+        {`${said}${/[.!?]$/.test(said) ? '' : '.'} `}
+        {simulated &&
+          (facts.length > 0
+            ? 'This is a simulation built on the records below, not a forecast.'
+            : 'This is a simulation, not a forecast.')}
+      </p>
+
+      {!simulated && steps.length > 0 && <Method steps={steps} />}
+      {simulated && steps.length > 0 && (
+        <section>
+          <h3>How it was worked out</h3>
+          <ol className={styles.steps}>
+            {steps.map((step, index) => {
+              const amount = step.value !== undefined && step.unit ? step.value : undefined;
+              const between = index > 0 && index < steps.length - 1;
+              return (
+                <li
+                  key={`${step.text} ${step.value ?? ''}`}
+                  data-result={index > 0 && index === steps.length - 1 && amount !== undefined}
+                >
+                  {amount !== undefined && (
+                    <span className={styles.amount}>
+                      {between && !step.whole
+                        ? sayChange(amount, step.unit!, id)
+                        : index === 0 && steps.length > 1
+                          ? sayStart(amount, step.unit!, id)
+                          : sayValue(amount, step.unit!, id)}
+                    </span>
+                  )}
+                  <span className={amount === undefined ? styles.wide : undefined}>
+                    {step.text}
+                    {step.formula && <span className={styles.formula}>{step.formula}</span>}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      )}
+
+      {facts.length > 0 && (
+        <section>
+          <h3>Records used</h3>
+          <ul className={styles.entries}>
+            {kinds.map(kind =>
+              kind.records.length > FEW ? (
+                <RecordKindEntry key={kind.indicator} kind={kind} opened={kinds.length === 1} />
+              ) : (
+                kind.records.map(record => (
+                  <RecordEntry
+                    key={`${record.iso3} ${record.key} ${record.year} ${record.locator}`}
+                    record={record}
+                  />
+                ))
+              ),
+            )}
+          </ul>
+        </section>
+      )}
+
+      {effects.length > 0 && (
+        <section>
+          <h3>Effects behind it</h3>
+          <ul className={styles.entries}>
+            {effects.map(parts => (
+              <EffectEntry key={parts[0]!.id} parts={parts} />
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {(limits || richest) && (
+        <section>
+          <h3>What it can’t tell</h3>
+          {richest && <p>{richest}</p>}
+          <p className={styles.soft}>{limits}</p>
+        </section>
+      )}
+      <p className={styles.all}>
+        <Link to="/sources">All sources and their licences</Link>
+      </p>
+    </article>
+  );
+}

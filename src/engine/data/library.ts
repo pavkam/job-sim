@@ -1,0 +1,139 @@
+/** Loads the files of public/data once each and gives them the shape of the contract. */
+import {
+  SUMMARY_INDICATORS,
+  WORLD,
+  type Country,
+  type Fact,
+  type FactKey,
+} from '../../contract';
+import type {
+  CountryFile,
+  LibraryFile,
+  PackedCountry,
+  PackedEffect,
+  PackedEpisode,
+  PackedRecord,
+} from '../files';
+
+/** Gets a file below public/data. */
+export type Load = (path: string) => Promise<unknown>;
+
+export interface Library {
+  /** Every country that can run, WORLD first. */
+  list(): Promise<readonly PackedCountry[]>;
+  country(iso3: string): Promise<Country>;
+  effects(): Promise<readonly PackedEffect[]>;
+  episodes(): Promise<readonly PackedEpisode[]>;
+  records(iso3: string): Promise<Readonly<Record<FactKey, PackedRecord>>>;
+  sources(): Promise<LibraryFile>;
+}
+
+export function openLibrary(load: Load): Library {
+  const files = new Map<string, Promise<unknown>>();
+  const get = <T>(path: string): Promise<T> => {
+    const found = files.get(path) ?? load(path);
+    files.set(path, found);
+    // A failed download may work the next time.
+    found.catch(() => files.delete(path));
+    return found as Promise<T>;
+  };
+  const countries = new Map<string, Promise<Country>>();
+  const list = async (): Promise<readonly PackedCountry[]> => {
+    const all = await get<PackedCountry[]>('countries.json');
+    return all
+      .filter(canRun)
+      .sort((a, b) => Number(b.iso3 === WORLD) - Number(a.iso3 === WORLD));
+  };
+  const open = async (iso3: string): Promise<Country> => {
+    const [all, own, world] = await Promise.all([
+      get<PackedCountry[]>('countries.json'),
+      get<CountryFile>(`country/${iso3}.json`),
+      get<CountryFile>(`country/${WORLD}.json`),
+    ]);
+    const found = all.find(one => one.iso3 === iso3);
+    if (found === undefined) {
+      throw new Error(`No country with the code ${iso3}`);
+    }
+    return toCountry(found, withShared(own, world));
+  };
+  return {
+    list,
+    country: iso3 => {
+      const found = countries.get(iso3) ?? open(iso3);
+      countries.set(iso3, found);
+      found.catch(() => countries.delete(iso3));
+      return found;
+    },
+    effects: () => get('effects.json'),
+    episodes: () => get('episodes.json'),
+    records: async iso3 => {
+      const [own, world] = await Promise.all([
+        get<Readonly<Record<FactKey, PackedRecord>>>(`records/${iso3}.json`),
+        get<Readonly<Record<FactKey, PackedRecord>>>(`records/${WORLD}.json`),
+      ]);
+      return withShared(own, world);
+    },
+    sources: () => get('library.json'),
+  };
+}
+
+/** Tables too large to repeat for every country. Who has none of its own uses the one of WORLD, which is marked as estimated. */
+const SHARED = ['sector_inputs', 'automation_exposure'];
+
+/** What a country lacks of the shared tables, from the same kind of file of WORLD. */
+export function withShared<T>(
+  own: Readonly<Record<FactKey, T>>,
+  world: Readonly<Record<FactKey, T>>,
+): Readonly<Record<FactKey, T>> {
+  const keysOf = (file: Readonly<Record<FactKey, T>>, id: string): FactKey[] =>
+    Object.keys(file).filter(key => key.startsWith(`${id}:`));
+  const lent = SHARED.filter(id => keysOf(own, id).length === 0).flatMap(id => keysOf(world, id));
+  return lent.length === 0
+    ? own
+    : { ...own, ...Object.fromEntries(lent.map(key => [key, world[key]!])) };
+}
+
+/** No country has none of these. Where a publisher says 0 it has no figure, as the World Bank for Venezuela. */
+const NEVER_ZERO: readonly FactKey[] = [
+  'workforce',
+  'employment',
+  'gdp',
+  'labour_share',
+  'average_pay',
+  'household_consumption',
+  'government_consumption',
+  'investment',
+];
+
+const canRun = ({ facts }: PackedCountry): boolean => 'workforce' in facts;
+
+function toCountry(packed: PackedCountry, file: CountryFile): Country {
+  const known = Object.fromEntries(
+    Object.entries(file)
+      .filter(([key, [value]]) => value !== 0 || !NEVER_ZERO.includes(key))
+      .map(([key, [value, year, quality, counts]]): [FactKey, Fact] => [
+        key,
+        { value, year, quality, ...(counts && { counts }) },
+      ]),
+  );
+  const { iso3, name, region, incomeLevel, detail } = packed;
+  if (!canRun(packed)) {
+    return { iso3, name, region, incomeLevel, detail, cannotRun: true, facts: known };
+  }
+  return { iso3, name, region, incomeLevel, detail, facts: known };
+}
+
+/** The same country with only the facts of the overview. */
+export function summaryOf(country: Country): Country {
+  const wanted: readonly string[] = SUMMARY_INDICATORS;
+  return {
+    ...country,
+    facts: Object.fromEntries(
+      Object.entries(country.facts).filter(([key]) => wanted.includes(key.split(':')[0]!)),
+    ),
+  };
+}
+
+export function summaryFrom(packed: PackedCountry): Country {
+  return summaryOf(toCountry(packed, packed.facts));
+}

@@ -1,0 +1,107 @@
+/** The only way the interface talks to data and engine. `createSimulator` in src/engine/client.ts makes one. */
+import type { Country, Taxonomy } from './country';
+import type { GroupId, Iso3, NodeId } from './ids';
+import type { MetricId } from './metrics';
+import type { CrisisComparison } from './comparison';
+import type { Contrast } from './contrast';
+import type { EffectRecord, FactKey, FactRecord, Quality, Unit } from './provenance';
+import type { DifferenceRanges, Ranges } from './range';
+import type { CauseShare, Run, WorldRun } from './run';
+import type { Scenario } from './scenario';
+
+export interface Simulator {
+  taxonomy(): Promise<Taxonomy>;
+  /** Every country that can be simulated with its summary facts, and WORLD. */
+  countries(): Promise<readonly Country[]>;
+  /** One country, or WORLD, with all its facts. Also places with `cannotRun`. */
+  country(iso3: Iso3): Promise<Country>;
+  /**
+   * Call it as often as you like while someone drags. One run is computed at a time and only the newest call waits behind
+   * it: a call that a newer one replaces while it waits resolves to undefined. So results keep coming during a drag, in order.
+   */
+  run(scenario: Scenario): Promise<Run | undefined>;
+  /**
+   * How far the lines of `run(scenario)` may be off. Takes a few seconds in small pieces, which wait while anything else is asked
+   * for, so a drag stays fast. Undefined when a newer range was asked for, and for WORLD, which would take minutes.
+   */
+  range(scenario: Scenario): Promise<Ranges | undefined>;
+  /**
+   * How sure the difference between two runs of one country is, such as the same shock with and without a policy. Ask for as many
+   * scenarios against the same `other` as you like, they are answered in turn and share its runs. Undefined once a call with a
+   * different `other` came, and for WORLD. Waits behind everything else, like `range`.
+   */
+  rangeOfDifference(scenario: Scenario, other: Scenario): Promise<DifferenceRanges | undefined>;
+  /**
+   * Why the same shock hits `scenario.where` harder than another country, or less. Holds every month, so ask once per scenario and
+   * read it with `contrastAt`, also while playing. Waits behind everything else, like `range`. Undefined once a newer call came, and
+   * for WORLD.
+   */
+  contrast(scenario: Scenario, other: Iso3): Promise<Contrast | undefined>;
+  /** Every country at once, with trade between them. If `scenario.where` is one country, only that one is hit directly. */
+  world(
+    scenario: Scenario,
+    /** Told now and then which part of the work is done, 0 to 1. Equal calls share one answer and all hear it. Not told when the answer is already there or another scenario was asked for. */
+    onProgress?: (part: number) => void,
+  ): Promise<WorldRun | undefined>;
+  /** The full run of one country inside `world(scenario)`. */
+  runInWorld(scenario: Scenario, iso3: Iso3): Promise<Run>;
+  /** Everything behind a number, for the (i). Loaded only when asked. */
+  explain(question: Question): Promise<Explanation>;
+  /** Every effect in use, with its range and sources. Our own rules have the source `team_model`. */
+  effects(): Promise<readonly EffectRecord[]>;
+  /** The model against real crises. Takes a second or two the first time, so ask only where it is shown. */
+  comparison(): Promise<readonly CrisisComparison[]>;
+  dispose(): void;
+}
+
+/** A number, chart or table on screen that someone opens the (i) of. */
+export type Question =
+  /** One fact or, for a chart or a table, all facts in it. */
+  | { readonly kind: 'facts'; readonly iso3: Iso3; readonly keys: readonly FactKey[] }
+  /** A number out of a run at a month. `inWorld` when it is shown as part of a world run. */
+  | {
+      readonly kind: 'simulated';
+      readonly scenario: Scenario;
+      readonly inWorld?: Iso3;
+      readonly month: number;
+      readonly figure: SimulatedFigure;
+    };
+
+export type SimulatedFigure =
+  | { readonly of: 'metric'; readonly id: MetricId }
+  | { readonly of: 'people'; readonly id: NodeId }
+  | { readonly of: 'pay'; readonly id: GroupId }
+  /** How many times as much the highest fifth of the people gets as the lowest: `fifthsRatio`. */
+  | { readonly of: 'gap'; readonly id: 'fifths' }
+  | { readonly of: 'occupation' | 'sectorSales' | 'sectorPeople'; readonly id: string };
+
+export interface ExplanationStep {
+  /** Plain words. */
+  readonly text: string;
+  readonly formula?: string;
+  readonly value?: number;
+  readonly unit?: Unit;
+  /** The value stands by itself. The others between the first and the last step are changes. */
+  readonly whole?: true;
+}
+
+export interface Explanation {
+  readonly title: string;
+  /** What this number is, in plain words. */
+  readonly what: string;
+  /** Absent for a chart or a table with several values. */
+  readonly value?: number;
+  readonly unit?: Unit;
+  /** Where the number itself is too unsure to stand alone, as with unrest: both ends of what it can be. */
+  readonly between?: { readonly low: number; readonly high: number };
+  /** The weakest quality among the records used, or 'simulated' for a number out of a run. */
+  readonly quality: Quality | 'simulated';
+  /** The calculation, step by step. */
+  readonly steps: readonly ExplanationStep[];
+  readonly facts: readonly FactRecord[];
+  /** The effects that drove it, with their ranges. */
+  readonly effects: readonly EffectRecord[];
+  readonly causes: readonly CauseShare[];
+  /** What the number can't tell. */
+  readonly limits: string;
+}

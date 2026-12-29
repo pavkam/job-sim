@@ -1,0 +1,928 @@
+.board {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  gap: var(--space-2);
+  min-height: 0;
+  height: 100%;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+}
+
+.presets,
+.history {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.history {
+  margin-left: auto;
+}
+
+.presets button,
+.history button {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  height: var(--target);
+  padding: 0 12px 0 8px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--plate-near);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.history button {
+  padding: 0 12px;
+}
+
+.history button:disabled {
+  color: var(--ink-soft);
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* So that seven shapes fit beside Undo, or in two rows. */
+@media (min-width: 641px) and (max-width: 1359px) {
+  .presets {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .presets button {
+    white-space: nowrap;
+  }
+
+  .tools .presets button {
+    padding: 0 8px 0 4px;
+  }
+}
+
+.presets button:hover,
+.history button:not(:disabled):hover {
+  background: var(--plate);
+}
+
+.presets button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--plate);
+}
+
+.presets path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.board :is(button, input + span, [role='slider']):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.choice {
+  display: flex;
+  height: var(--target);
+  padding: var(--space-half);
+  border-radius: var(--radius-round);
+  background: color-mix(in srgb, var(--ghost) 70%, var(--ground));
+}
+
+.choice label {
+  position: relative;
+  display: flex;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: var(--radius-round);
+  transition:
+    background var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.choice input:checked + span {
+  background: var(--ink);
+  color: var(--plate);
+}
+
+.choice input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.graphs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(15rem, 1fr);
+  gap: var(--space-2) var(--space-3);
+  min-height: 0;
+}
+
+@media (max-width: 1100px) {
+  .graphs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.graph {
+  position: relative;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  min-width: 0;
+  border-radius: var(--radius);
+  background: var(--plate);
+}
+
+/* The curve that "Change this curve" leads to stands out for a moment. */
+.graph[data-asked='true'] {
+  animation: asked 3s var(--ease) both;
+}
+
+@keyframes asked {
+  from,
+  70% {
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+
+  to {
+    box-shadow: 0 0 0 2px transparent;
+  }
+}
+
+.graph header {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 10px 12px 0;
+}
+
+.graph h3 {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--text-m);
+  font-weight: var(--weight-strong);
+  line-height: var(--lead-m);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Both rows of cards stand above the dials in a window of 768. */
+@media (min-width: 1101px) {
+  :where(:root[data-low~='799']) {
+    .graphs {
+      grid-auto-rows: minmax(13.5rem, 1fr);
+    }
+  }
+}
+
+/* The full names still fit in the narrower plates. */
+@media (min-width: 1101px) and (max-width: 1399px) {
+  .graph header {
+    gap: 4px;
+    padding-inline: 10px;
+  }
+
+  .graph header :is(h3, span) {
+    font-size: var(--text-s);
+  }
+}
+
+.graph header span {
+  font-size: var(--text-s);
+  margin-left: auto;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.graph footer {
+  padding: 2px var(--space-2) 10px;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}
+
+.graph footer p {
+  margin: 0;
+}
+
+.graph footer b {
+  color: var(--ink);
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.lostKey,
+.createdKey {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: var(--space-1);
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+
+.lostKey {
+  background: var(--lost);
+}
+
+.createdKey {
+  background: var(--created);
+}
+
+.plot {
+  position: relative;
+  min-height: 0;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.plot svg {
+  overflow: visible;
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.plot[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+.lost {
+  fill: var(--lost);
+  opacity: 0.88;
+}
+
+.created {
+  fill: var(--created-pale);
+}
+
+.paid {
+  fill: var(--created);
+}
+
+.lostLine,
+.createdLine,
+.payLine {
+  fill: none;
+  stroke-width: 2;
+}
+
+.lostLine {
+  stroke: var(--lost);
+}
+
+.createdLine {
+  stroke: var(--created-line);
+}
+
+.payLine {
+  stroke: transparent;
+}
+
+.plot[data-curve='pay'] .payLine {
+  stroke: var(--created-line);
+  stroke-dasharray: 3 3;
+}
+
+.zero,
+.grid {
+  stroke: var(--line);
+}
+
+.grid {
+  stroke-dasharray: 2 4;
+}
+
+/* The rim keeps lines from running through it. */
+.gridText {
+  paint-order: stroke;
+  stroke: var(--plate);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  transition: opacity var(--fast) var(--ease);
+  pointer-events: none;
+  fill: var(--ink-soft);
+  font-size: var(--text-s);
+}
+
+.gridText[data-side='onLost'] {
+  fill: var(--plate);
+  stroke: none;
+}
+
+.goneText {
+  fill: var(--ink);
+  stroke: var(--plate);
+  stroke-width: 4;
+  paint-order: stroke;
+  font-size: var(--text-s);
+  font-weight: var(--weight-strong);
+  pointer-events: none;
+}
+
+.lostFlag,
+.createdFlag {
+  cursor: ew-resize;
+}
+
+.lostFlag line,
+.createdFlag line {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.createdFlag line {
+  stroke: var(--created-line);
+}
+
+.lostFlag circle {
+  fill: var(--ink);
+}
+
+.createdFlag circle {
+  fill: var(--created);
+  stroke: var(--created-line);
+  stroke-width: 1.5;
+}
+
+.lostFlag text,
+.createdFlag text {
+  fill: var(--ink);
+  font-size: var(--text-s);
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.hit {
+  fill: transparent;
+}
+
+.lostFlag .stem,
+.createdFlag .stem {
+  stroke: transparent;
+  stroke-width: 10;
+}
+
+.grip {
+  fill: var(--plate);
+  stroke: var(--ink);
+  stroke-width: 3;
+  pointer-events: none;
+}
+
+.grip:not([data-curve='lost']) {
+  stroke: var(--created-line);
+}
+
+.tip {
+  position: absolute;
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  background: var(--plate);
+  box-shadow: 0 1px 6px rgb(13 59 69 / 0.22);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(14px, -50%);
+}
+
+.tip small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: inherit;
+}
+
+/* The chosen year, over the two lines at the foot of the card. It has one place, so that the buttons never run away. */
+.yearPlace {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 -16px;
+  display: grid;
+  align-items: end;
+  pointer-events: none;
+}
+
+/* In a low window the lower cards end below the edge. There it stays in sight. */
+.year {
+  --button: 28px;
+
+  position: sticky;
+  /* Counted from inside the padding of .work, into which it hangs. */
+  bottom: -16px;
+  pointer-events: auto;
+  padding: 4px 4px 4px var(--space-2);
+  border-radius: var(--radius);
+  background: var(--plate);
+  box-shadow: 0 1px 6px rgb(13 59 69 / 0.22);
+  color: var(--ink);
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lead-s);
+}
+
+.year p {
+  display: grid;
+  height: var(--button);
+  margin: 0;
+  gap: 8px;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) var(--button) var(--button);
+  white-space: nowrap;
+}
+
+.year p + p {
+  margin-top: 4px;
+}
+
+.year button {
+  display: grid;
+  height: var(--button);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--plate-near);
+  color: var(--ink);
+  cursor: pointer;
+  place-items: center;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.year button:hover {
+  background: var(--ground);
+}
+
+.year button path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 1.75;
+}
+
+/* The row of cards on a phone would cut off what hangs below it. */
+@media (pointer: coarse), (max-width: 640px) {
+  .yearPlace {
+    bottom: 0;
+  }
+
+  .year {
+    --button: 40px;
+
+    bottom: 0;
+  }
+
+  /* One line, or the lower end of the curve would lie under it while someone sets it. */
+  .year .yearTotal {
+    display: none;
+  }
+}
+
+.tip[data-side='left'] {
+  transform: translate(calc(-100% - 14px), -50%);
+}
+
+/* Coming from the country, each curve is drawn from its first year while the people arrive, see picture.css. */
+:global(:root[data-way='shape']) .plot svg {
+  animation: draw 480ms ease-in-out 300ms backwards;
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(-2rem 100% -2rem 0);
+  }
+
+  to {
+    clip-path: inset(-2rem -2rem -2rem 0);
+  }
+}
+
+/* The flags of new jobs show on demand, or both pairs would crowd a graph of this size. */
+.createdFlag {
+  opacity: 0;
+  transition: opacity var(--fast) var(--ease);
+}
+
+/* The handles of new jobs stand where the upper label is. */
+.plot:is(:hover, :focus-within, [data-dragging='true']) .gridText[data-side='created'] {
+  opacity: 0;
+}
+
+.plot:hover .createdFlag,
+.plot:focus-within .createdFlag,
+.plot[data-dragging='true'] .createdFlag {
+  opacity: 1;
+}
+
+.menu {
+  position: relative;
+  margin: -8px 0;
+}
+
+.graph header > h3 {
+  margin-right: auto;
+}
+
+.menuButton {
+  display: grid;
+  width: 34px;
+  height: var(--target);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+  place-items: center;
+}
+
+.menuButton:is(:hover, [aria-expanded='true']) {
+  background: var(--plate-near);
+  color: var(--ink);
+}
+
+.menuButton path:last-child {
+  stroke-width: 1.5;
+}
+
+.menuButton path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.menuSheet {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 4px);
+  right: 0;
+  display: grid;
+  gap: var(--space-2);
+  width: 306px;
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  background: var(--plate);
+  box-shadow: var(--shadow-sheet);
+}
+
+.menuSheet[data-opens='up'] {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
+/* Nothing at all stands beside the name of the line, so that the menu stays as low as before. */
+.menuHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-half);
+}
+
+.menuHead button {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  height: 28px;
+  padding: 0 12px 0 8px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--plate-near);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.menuHead button:hover {
+  background: var(--ground);
+}
+
+.menuHead path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.menuSheet h4 {
+  margin: 0;
+  font-size: var(--text-s);
+  font-weight: var(--weight-strong);
+  line-height: var(--lead-s);
+}
+
+.menuSheet .presets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.screen {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding-top: var(--bar-height);
+}
+
+.work {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  gap: var(--space-1);
+  min-height: 0;
+  padding: var(--space-1) var(--space-3) var(--space-2);
+  overflow-y: auto;
+}
+
+.work > header h1 {
+  font-size: var(--text-xl);
+  letter-spacing: -0.01em;
+  line-height: var(--lead-xl);
+}
+
+.work > header p {
+  color: var(--ink-soft);
+}
+
+.skip:not(:focus-visible) {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.skip {
+  justify-self: start;
+  height: var(--target);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--plate);
+  color: var(--ink);
+}
+
+.dials {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: var(--space-2) var(--space-6);
+  align-items: center;
+  min-height: 6.5rem;
+  padding: var(--space-2) var(--space-3);
+  background: var(--deep);
+  color: var(--on-deep);
+}
+
+@media (max-width: 1100px) {
+  .dials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1399px) {
+  .dials {
+    grid-template-columns: 1.3fr 1fr 1fr auto;
+    column-gap: var(--space-3);
+  }
+}
+
+.dial p {
+  margin: 0;
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+  line-height: 1.3;
+}
+
+.dial label > span {
+  display: flex;
+  gap: var(--space-1);
+  justify-content: space-between;
+}
+
+.dial b {
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dial input {
+  --knob: 20px;
+  --track: linear-gradient(
+    to right,
+    var(--on-deep-soft) calc(var(--knob) / 2 + (100% - var(--knob)) * var(--filled)),
+    var(--deep-line) 0
+  );
+
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* Where today is, or as much as before. */
+.dial input[data-tick] {
+  background: linear-gradient(var(--on-deep-soft) 0 0) no-repeat
+    calc(var(--knob) / 2 + (100% - var(--knob)) * var(--tick)) 50% / 2px 14px;
+}
+
+.dial input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--track);
+}
+
+.dial input::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--track);
+}
+
+.dial input::-webkit-slider-thumb {
+  width: var(--knob);
+  height: var(--knob);
+  margin-top: -8px;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--on-deep);
+}
+
+.dial input::-moz-range-thumb {
+  width: var(--knob);
+  height: var(--knob);
+  border: 0;
+  border-radius: 50%;
+  background: var(--on-deep);
+}
+
+.dial input:focus-visible {
+  border-radius: var(--radius);
+  outline: 2px solid var(--sun);
+  outline-offset: -2px;
+}
+
+.go {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  height: 48px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-round);
+  background: var(--sun);
+  color: #12282e;
+  font-weight: var(--weight-strong);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.go:active {
+  background: var(--sun-press);
+}
+
+.go[aria-busy='true'] {
+  background: var(--sun-press);
+  cursor: progress;
+}
+
+.go:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 2px;
+}
+
+.go path {
+  fill: currentColor;
+}
+
+.picker {
+  display: none;
+}
+
+/* Phone: one group at a time, chosen by its figure or by a swipe. The page scrolls and the button stays. */
+@media (max-width: 640px) {
+  .screen {
+    display: block;
+    overflow-y: auto;
+  }
+
+  .work {
+    padding-inline: var(--space-2);
+    overflow: visible;
+  }
+
+  .work > header h1 {
+    font-size: var(--text-l);
+    line-height: var(--lead-l);
+  }
+
+  .board {
+    display: block;
+    height: auto;
+  }
+
+  .tools > .presets {
+    order: 1;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .tools .presets button {
+    flex: none;
+  }
+
+  .tools > span {
+    display: none;
+  }
+
+  .picker {
+    display: flex;
+    justify-content: space-between;
+    margin-block: var(--space-1);
+  }
+
+  .picker button {
+    display: grid;
+    width: 40px;
+    height: var(--target);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--plate-near);
+    place-items: center;
+  }
+
+  .picker button[aria-pressed='true'] {
+    background: var(--plate);
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  .graphs {
+    display: flex;
+    gap: var(--space-2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .graph {
+    flex: 0 0 100%;
+    height: 19rem;
+    scroll-snap-align: start;
+  }
+
+  .menuSheet[data-opens='up'] {
+    top: calc(100% + 4px);
+    bottom: auto;
+  }
+
+  .menuSheet {
+    max-height: 15rem;
+    overflow-y: auto;
+  }
+
+  .dials {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-2);
+  }
+
+  .go {
+    order: -1;
+    justify-content: center;
+  }
+}
+
+/* Eight graphs in a small window: the longest name needs every pixel. */
+@media (min-width: 1101px) and (max-width: 1399px) {
+  .graph header {
+    gap: 2px;
+    padding-inline: 8px;
+  }
+}

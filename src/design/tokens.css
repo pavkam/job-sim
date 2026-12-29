@@ -1,0 +1,97 @@
+/* Design tokens of Job Shock. Explained in DESIGN.md. tokens.ts holds the same values for canvas and charts. */
+:root {
+  color-scheme: light;
+
+  /* Grounds */
+  --ground: #d3e2e1;
+  --plate: #f3f7f6;
+  --plate-near: #e3ecec;
+  --land: #b5cdcc;
+  --ghost: #c3d4d4;
+  --line: #b3c6c6;
+  --deep: #0d3b45;
+  --deep-raised: #1d5661;
+  --deep-line: #2f606a;
+
+  /* Ink */
+  --ink: #12282e;
+  --ink-soft: #435b64;
+  --on-deep: #f0f6f5;
+  --on-deep-soft: #b8d0d0;
+
+  /* What you control, and what you press */
+  --sun: #ffc62e;
+  --sun-press: #f0b30f;
+  --lost: #12282e;
+  --created: #ffc62e;
+  --created-pale: #ffe9ae;
+  --created-line: #a87a00;
+  --focus: #1551c4;
+
+  /* Where a person came from. Fixed for life. */
+  --group-farming: #0c6d04;
+  --group-factory: #c9213b;
+  --group-trades: #c07400;
+  --group-services: #e757ae;
+  --group-care: #019285;
+  --group-office: #248aef;
+  --group-knowledge: #5a3eb7;
+  --group-executive: #442a00;
+  --mark-sober: #41525a;
+
+  /* World map, from low to high, on --deep */
+  --map-none: #2b5661;
+  --map-1: #35707a;
+  --map-2: #56929a;
+  --map-3: #83b2b6;
+  --map-4: #b4d1d1;
+  --map-5: #e6f1ee;
+
+  /* Type */
+  --font: 'Jost Variable', 'Avenir Next', 'Century Gothic', sans-serif;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.5rem;
+  --text-3xl: 4rem;
+  --lead-s: 1.25rem;
+  --lead-m: 1.5rem;
+  --lead-l: 1.75rem;
+  --lead-xl: 2.25rem;
+  --lead-2xl: 3rem;
+  --lead-3xl: 4rem;
+  --weight-text: 420;
+  --weight-strong: 600;
+
+  /* Space: 4 is for pairs that belong together, everything else is a multiple of 8 */
+  --space-half: 0.25rem;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --bar-height: 3.5rem;
+  --sheet-width: 30rem;
+  --target: 2.5rem;
+
+  /* Shape */
+  --radius: 4px;
+  --radius-round: 999px;
+  --shadow-sheet: 0 12px 40px rgb(13 59 69 / 0.28);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 140ms;
+  --medium: 240ms;
+  --slow: 700ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fast: 0ms;
+    --medium: 0ms;
+    --slow: 0ms;
+  }
+}

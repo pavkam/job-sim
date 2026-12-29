@@ -1,0 +1,117 @@
+/**
+ * Where numbers come from. Mirrors the CSV files described in AGENTS.md, Data rules.
+ * The app loads values with their quality; the full records below are fetched only when someone opens an (i).
+ */
+import type { Iso3 } from './ids';
+
+/** measured: published for that country. modelled: a publisher's own estimate. estimated: ours, by a stated method. */
+export type Quality = 'measured' | 'modelled' | 'estimated';
+
+/** Result of the second check. 'unchecked' only occurs until data/checks has a row for the record. */
+export type CheckResult =
+  'agrees' | 'differs_explained' | 'differs_open' | 'no_second_source' | 'unchecked';
+
+/** `indicator` or `indicator:category`. Two-part categories are joined by `|`, as in `income_source_by_band:d1|wages`. */
+export type FactKey = string;
+
+/** One number as the app loads it. Enough to show it and to mark an estimate in place. */
+export interface Fact {
+  readonly value: number;
+  readonly year: number;
+  readonly quality: Quality;
+  /** Set where the survey counted what people spend, not what they get. Spending is shared more evenly, so the two can't be compared. */
+  /** Or lowered: a published count that we made smaller, so that it fits into the whole it is a part of. */
+  readonly counts?: 'spending' | 'lowered';
+}
+
+export interface SourceRecord {
+  readonly id: string;
+  readonly title: string;
+  readonly publisher: string;
+  readonly url: string;
+  /** Day it was read, as YYYY-MM-DD. */
+  readonly accessed: string;
+  readonly licence: string;
+}
+
+export interface MethodRecord {
+  readonly id: string;
+  readonly title: string;
+  /** Plain words, shown in the app. */
+  readonly explanation: string;
+  readonly formula: string;
+  /** Indicators or effect IDs that went in. */
+  readonly inputs: readonly string[];
+}
+
+export interface CheckRecord {
+  /** source_reread: a published number read again. recalculated: one of ours worked out again from its method and inputs. */
+  readonly check: 'second_source' | 'total' | 'range' | 'source_reread' | 'recalculated';
+  readonly result: CheckResult;
+  readonly secondSource?: SourceRecord;
+  readonly secondValue?: number;
+  readonly differencePct?: number;
+  /** Done by the person who entered the number, so it is no second pair of eyes. */
+  readonly own?: true;
+  readonly checkedBy: string;
+  readonly checkedOn: string;
+  readonly note: string;
+}
+
+/** The full record behind a Fact. */
+export interface FactRecord extends Fact {
+  readonly iso3: Iso3;
+  readonly key: FactKey;
+  readonly indicator: string;
+  readonly category: string;
+  readonly label: string;
+  readonly unit: Unit;
+  readonly source?: SourceRecord;
+  /** Exact place in the source: indicator code, table, page. */
+  readonly locator: string;
+  readonly method?: MethodRecord;
+  readonly checks: readonly CheckRecord[];
+  readonly note: string;
+}
+
+export type Confidence = 'high' | 'medium' | 'low';
+
+/** One row of data/effects: how strongly one thing moves another. */
+export interface EffectRecord {
+  readonly id: string;
+  readonly cause: string;
+  readonly outcome: string;
+  /** How the number is used: elasticity, points per point, monthly rate, ratio, share. */
+  readonly form: string;
+  readonly default: number;
+  readonly low: number;
+  readonly high: number;
+  readonly unit: string;
+  readonly lagMonths: number;
+  readonly appliesTo: string;
+  readonly sources: readonly SourceRecord[];
+  readonly locator: string;
+  readonly confidence: Confidence;
+  readonly note: string;
+  /** The study is about other countries than the one asked about. Say so beside it. Only set in explanations. */
+  readonly borrowed?: true;
+}
+
+/**
+ * Units are always whole: people, not thousands; dollars, not millions; shares from 0 to 1, not percent.
+ * The interface formats them.
+ */
+export type Unit =
+  | 'people'
+  | 'usd'
+  | 'usd_per_year'
+  | 'share'
+  | 'share_of_gdp'
+  | 'ratio'
+  | 'index'
+  | 'months'
+  | 'years'
+  | 'per_100k'
+  | 'per_million'
+  | 'per_year'
+  | 'count';

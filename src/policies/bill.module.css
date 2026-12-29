@@ -1,0 +1,85 @@
+/* The bill at the top of an answer's (i): DESIGN.md, "The (i) of an answer: the bill". */
+.bill {
+  margin: 0 var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.bill h2 {
+  margin: 0;
+  font-size: var(--text-l);
+  font-weight: var(--weight-strong);
+}
+
+.bill h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--text-m);
+  font-weight: var(--weight-strong);
+}
+
+.bill p {
+  margin: 0;
+}
+
+.big {
+  margin-top: var(--space-1) !important;
+  font-size: 28px;
+  font-weight: var(--weight-strong);
+  line-height: 36px;
+}
+
+.soft {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+
+.sum {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.sum th {
+  padding: 4px 0;
+  font-weight: 420;
+  text-align: left;
+}
+
+.sum td {
+  padding: 4px 0 4px var(--space-2);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.total th,
+.total td {
+  border-top: 1.5px solid var(--ink);
+  font-weight: var(--weight-strong);
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: var(--space-1);
+  list-style: none;
+}
+
+.rows li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.rows small {
+  display: block;
+  color: var(--ink-soft);
+}
+
+/* Only a best guess while the debt is open: thin numbers, as in the table. */
+.sum[data-thin='true'] td,
+.sum[data-thin='true'] .total td {
+  font-weight: 420;
+  color: var(--ink-soft);
+}

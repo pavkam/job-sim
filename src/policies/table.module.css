@@ -1,0 +1,440 @@
+/* "All side by side", in the panel of Look closer: DESIGN.md, "What could be done?". */
+
+.panel {
+  position: absolute;
+  container-type: inline-size;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 56px minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--deep);
+  color: var(--on-deep);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-3) var(--space-1);
+  border-bottom: 1px solid var(--deep-line);
+}
+
+.top h2 {
+  flex: 1;
+  margin: 0;
+  font-size: var(--text-l);
+  font-weight: var(--weight-strong);
+}
+
+.close {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.close svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 1.75;
+}
+
+.body {
+  min-height: 0;
+  padding: var(--space-2) var(--space-3);
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+
+.table thead th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding: var(--space-1) var(--space-1) var(--space-1) 0;
+  background: var(--deep);
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.table thead th:first-child {
+  width: 190px;
+}
+
+.table tbody tr {
+  height: 52px;
+  border-top: 1px solid var(--deep-line);
+}
+
+.table tbody tr:not([data-first='true']) {
+  cursor: pointer;
+}
+
+.table tbody tr[data-chosen='true'] {
+  background: var(--deep-line);
+}
+
+.table tbody th {
+  padding-right: var(--space-1);
+  font-weight: var(--weight-strong);
+  text-align: left;
+}
+
+.table tbody th button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.table tbody tr[data-first='true'] th {
+  font-weight: 400;
+}
+
+.table small {
+  display: block;
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+  font-weight: 400;
+}
+
+.table td {
+  padding-right: var(--space-2);
+}
+
+.value {
+  display: block;
+  font-size: var(--text-m);
+  font-weight: var(--weight-strong);
+  line-height: 1.25;
+}
+
+.table tbody tr[data-first='true'] .value {
+  font-weight: 400;
+}
+
+.line {
+  position: relative;
+  display: block;
+  height: 14px;
+  margin-top: 2px;
+}
+
+.line i {
+  position: absolute;
+  top: 0;
+}
+
+/* The range of the difference: a bar of 10, never thinner than 3, so a narrow range still shows (UX, task 230). */
+.band {
+  top: 2px !important;
+  min-width: 3px;
+  height: 10px;
+  background: #7fb0b5;
+}
+
+/* No difference. Whether the bar touches it says whether even the direction is sure. */
+.zero {
+  width: 2px;
+  height: 14px;
+  margin-left: -1px;
+  background: var(--on-deep);
+}
+
+/* The best guess: a thin yellow stroke on the bar, not a dot that would hide it. */
+.guess {
+  width: 3px;
+  height: 14px;
+  margin-left: -1.5px;
+  border-radius: 1px;
+  background: var(--sun);
+}
+
+.note,
+.wait {
+  margin: var(--space-2) 0 0;
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+}
+
+@media (min-width: 1360px) {
+  .table thead th:first-child {
+    width: 216px;
+  }
+
+  .table tbody tr {
+    height: 62px;
+  }
+}
+
+.pick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-1);
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+}
+
+.pick select {
+  min-height: 44px;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--deep-line);
+  border-radius: var(--radius);
+  background: var(--deep);
+  color: var(--on-deep);
+  font-size: var(--text-m);
+}
+
+.moment {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-1);
+}
+
+.moment button {
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--deep-line);
+  border-radius: 999px;
+  background: none;
+  color: var(--on-deep);
+  font-size: var(--text-s);
+  cursor: pointer;
+}
+
+.moment button[aria-pressed='true'] {
+  border-color: var(--on-deep);
+  background: var(--on-deep);
+  color: var(--deep);
+  font-weight: var(--weight-strong);
+}
+
+/* Thin until the range is there, and whenever it crosses "no difference" (DESIGN.md). */
+.value[data-strong='false'] {
+  font-weight: 420;
+}
+
+/* The debt stands apart, behind a hairline: the one column that doesn't follow the moment. */
+.table th[data-debt='true'],
+.table td[data-debt='true'] {
+  border-left: 1px solid var(--deep-line);
+  padding-left: var(--space-2);
+}
+
+/* Both ends of the debt, "−$60.8bn to +$1.08tn", without a bar, which would say the same (UX, task 319): on two lines, so
+   that the other columns keep their room; on one line where the panel is wide. */
+.table thead th[data-debt='true'] {
+  width: 108px;
+}
+
+.table .value[data-range='true'] {
+  font-size: var(--text-s);
+  line-height: 18px;
+  white-space: normal;
+}
+
+.table td:has(> [data-range='true']) {
+  vertical-align: middle;
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.top .moment {
+  margin: 0 var(--space-2) 0 auto;
+}
+
+.top .moment button b {
+  font-weight: var(--weight-strong);
+}
+
+/* Seven rows, the head and the line below fit at 1280 x 800 and 1366 x 768 (DESIGN.md): rows of 46, 44 below 800 high,
+   text 20 and 18 high, every cell on one line. */
+.top h2 {
+  white-space: nowrap;
+}
+
+.top .moment button {
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  font-size: var(--text-s);
+  white-space: nowrap;
+}
+
+.table thead th:first-child {
+  width: 192px;
+}
+
+.table tbody tr {
+  height: 46px;
+}
+
+.table tbody th,
+.table .value {
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.table tbody th small {
+  display: block;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+/* Up to 820 high the rows give 2px each, so the line under the table, with why the answers do so little, still fits
+   at 1280 x 800 and 1366 x 768. Name and bill need 38px. */
+:where(:root[data-low~='820']) {
+  .table tbody tr {
+    height: 42px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .table thead th:first-child {
+    width: 216px;
+  }
+}
+
+/* 4 of room above the head, a head of two lines of 20. */
+.body {
+  padding-top: 4px;
+}
+
+.table thead th {
+  padding-top: 4px;
+  padding-bottom: 6px;
+  line-height: 20px;
+  vertical-align: bottom;
+}
+
+/* Covers the room above the head, where rows would show while they scroll. */
+.table thead th::before {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 16px;
+  background: var(--deep);
+  content: '';
+}
+
+.note {
+  margin-top: var(--space-1);
+  line-height: 20px;
+}
+
+/* Narrow (phone, and the panel of a tablet): the title and × on one row, the two moments in a row of their own below, one
+   column of numbers, and names that break into two lines before they touch a number (DESIGN.md, phone). */
+.panel[data-narrow='true'] {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.panel[data-narrow='true'] .top {
+  flex-wrap: wrap;
+  padding-block: var(--space-1);
+  row-gap: var(--space-1);
+}
+
+.panel[data-narrow='true'] .top .moment {
+  order: 3;
+  width: 100%;
+  margin: 0;
+}
+
+.panel[data-narrow='true'] p.moment {
+  align-items: center;
+  min-height: 32px;
+  font-size: var(--text-s);
+}
+
+.panel[data-narrow='true'] .table thead th:first-child {
+  width: 62%;
+}
+
+.panel[data-narrow='true'] .table tbody th,
+.panel[data-narrow='true'] .table tbody th small {
+  white-space: normal;
+}
+
+.panel[data-narrow='true'] .table tbody th {
+  padding-block: 4px;
+  padding-right: var(--space-2);
+}
+
+.panel[data-narrow='true'] .table :is(td, thead th:not(:first-child)) {
+  text-align: right;
+}
+
+.panel[data-narrow='true'] .table td {
+  padding-right: 0;
+}
+
+.panel[data-narrow='true'] .table thead th[data-debt='true'] {
+  width: 38%;
+}
+
+/* 83 for each number at 1280: "−120,000" and "Highest 20 to" stay on one line and touch nothing. */
+.panel[data-narrow='false'] :is(.table td, .table thead th:not(:first-child)) {
+  padding-right: 4px;
+}
+
+@container (min-width: 760px) {
+  .table thead th[data-debt='true'] {
+    width: 164px;
+  }
+
+  .table .value[data-range='true'] {
+    line-height: 20px;
+    white-space: nowrap;
+  }
+}
+
+/* At 1280 the title, both moments and the × share one row: the × never leaves the window. On a phone the title keeps
+   the row's room, so the × stays at the right end. */
+.top .close {
+  flex: none;
+  margin-left: auto;
+}
+
+.panel[data-narrow='false'] .top h2 {
+  flex: none;
+}
+
+.top .moment {
+  display: flex;
+  min-width: 0;
+  gap: 4px;
+}
+
+.top .moment button {
+  padding: 0 10px;
+}

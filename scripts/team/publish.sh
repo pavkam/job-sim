@@ -1,0 +1,21 @@
+#!/bin/sh
+# Puts main as it stands on GitHub, as one commit on top of what was published before. The history of single steps stays here.
+# Only when the user asked for it. Usage: scripts/team/publish.sh "What is new"
+set -eu
+message=${1:?Say what is new}
+remote=git@github.com:pavkam/job-sim.git
+there=$(git ls-remote "$remote" refs/heads/main | cut -f1)
+before=$(git rev-parse -q --verify refs/heads/public || true)
+[ "$there" = "$before" ] || { echo "GitHub has changes that aren't here. Bring them into main first, then: git branch -f public $there" >&2; exit 1; }
+# The request holds the user's own messages, so it isn't published.
+GIT_INDEX_FILE=$(git rev-parse --absolute-git-dir)/publish.index
+export GIT_INDEX_FILE
+trap 'rm -f "$GIT_INDEX_FILE"' EXIT
+git read-tree main
+git rm -q --cached --ignore-unmatch docs/REQUEST.md
+tree=$(git write-tree)
+commit=$(git commit-tree "$tree" ${before:+-p "$before"} -m "$message")
+if [ -n "${DRY_RUN:-}" ]; then echo "$commit"; exit 0; fi
+git push "$remote" "$commit:refs/heads/main"
+git branch -f public "$commit"
+echo "Published $commit"

@@ -1,0 +1,26 @@
+name: A number looks wrong
+description: A fact about a country, or an estimate of ours that can't be right.
+labels: [data]
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Country and number
+      placeholder: Kenya, people out of work
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: What it should be, and for which year
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where that is published
+      description: A link, and the table or page.
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else

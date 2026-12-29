@@ -1,0 +1,384 @@
+iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note
+AFG,labour_share,,0.40771,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+AGO,labour_share,,0.43971,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+ALB,labour_share,,0.44539,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+ARE,labour_share,,0.36838,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+ARG,labour_share,,0.50188,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+ARM,labour_share,,0.44206,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+AUS,labour_share,,0.58322,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+AUT,labour_share,,0.62058,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+AZE,labour_share,,0.48225,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+BDI,labour_share,,0.38405,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+BEL,labour_share,,0.63345,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+BEN,labour_share,,0.39954,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+BFA,labour_share,,0.43474,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+BGD,labour_share,,0.49029,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+BGR,labour_share,,0.50717,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+BHR,labour_share,,0.27479,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+BHS,labour_share,,0.34413,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+BIH,labour_share,,0.56168,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+BLR,labour_share,,0.54564,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+BLZ,labour_share,,0.46187,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+BOL,labour_share,,0.55381,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+BRA,labour_share,,0.595,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+BRB,labour_share,,0.55581,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+BRN,labour_share,,0.3321,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+BTN,labour_share,,0.48314,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+BWA,labour_share,,0.40045,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+CAF,labour_share,,0.31267,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+CAN,labour_share,,0.58697,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+CHE,labour_share,,0.71172,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+CHL,labour_share,,0.51833,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+CHN,labour_share,,0.51228,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+CIV,labour_share,,0.30955,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+CMR,labour_share,,0.44374,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+COD,labour_share,,0.37744,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+COG,labour_share,,0.44064,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+COL,labour_share,,0.50537,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+COM,labour_share,,0.42333,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+CPV,labour_share,,0.41899,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+CRI,labour_share,,0.55393,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+CUB,labour_share,,0.41306,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+CYP,labour_share,,0.4885,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+CZE,labour_share,,0.53988,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+DEU,labour_share,,0.63107,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+DJI,labour_share,,0.42731,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+DNK,labour_share,,0.56172,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+DOM,labour_share,,0.48396,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+DZA,labour_share,,0.30511,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+ECU,labour_share,,0.57409,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+EGY,labour_share,,0.38242,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+ERI,labour_share,,0.35892,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+ESP,labour_share,,0.59684,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+EST,labour_share,,0.58755,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+ETH,labour_share,,0.38525,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+FIN,labour_share,,0.54077,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+FJI,labour_share,,0.42636,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+FRA,labour_share,,0.59996,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+GAB,labour_share,,0.28871,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+GBR,labour_share,,0.57704,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+GEO,labour_share,,0.51803,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+GHA,labour_share,,0.42497,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+GIN,labour_share,,0.36183,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+GMB,labour_share,,0.41636,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+GNB,labour_share,,0.37283,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+GNQ,labour_share,,0.40674,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+GRC,labour_share,,0.51299,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+GTM,labour_share,,0.4385,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+GUM,labour_share,,0.51664,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+GUY,labour_share,,0.56113,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+HKG,labour_share,,0.53363,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+HND,labour_share,,0.57363,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+HRV,labour_share,,0.6291,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+HTI,labour_share,,0.52182,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+HUN,labour_share,,0.51296,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+IDN,labour_share,,0.58202,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+IND,labour_share,,0.61825,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+IRL,labour_share,,0.29228,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+IRN,labour_share,,0.34953,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+IRQ,labour_share,,0.41377,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+ISL,labour_share,,0.63627,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+ISR,labour_share,,0.49436,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+ITA,labour_share,,0.58452,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+JAM,labour_share,,0.53447,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+JOR,labour_share,,0.459,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+JPN,labour_share,,0.54409,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+KAZ,labour_share,,0.41333,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+KEN,labour_share,,0.33276,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+KGZ,labour_share,,0.32396,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+KHM,labour_share,,0.46225,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+KOR,labour_share,,0.58681,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+KWT,labour_share,,0.37739,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+LAO,labour_share,,0.48703,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+LBN,labour_share,,0.43973,share_of_gdp,2023,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+LBR,labour_share,,0.35706,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+LBY,labour_share,,0.4428,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+LCA,labour_share,,0.47412,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+LKA,labour_share,,0.28146,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+LSO,labour_share,,0.54583,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+LTU,labour_share,,0.56765,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+LUX,labour_share,,0.5308,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+LVA,labour_share,,0.66504,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+MAC,labour_share,,0.30068,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+MAR,labour_share,,0.40955,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+MDA,labour_share,,0.60038,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+MDG,labour_share,,0.37835,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+MDV,labour_share,,0.42682,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+MEX,labour_share,,0.37985,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+MKD,labour_share,,0.45127,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+MLI,labour_share,,0.37705,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+MLT,labour_share,,0.48506,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+MMR,labour_share,,0.48667,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+MNE,labour_share,,0.51373,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+MNG,labour_share,,0.32883,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+MOZ,labour_share,,0.61837,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+MRT,labour_share,,0.35646,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+MUS,labour_share,,0.41723,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+MWI,labour_share,,0.37071,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+MYS,labour_share,,0.40712,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+NAM,labour_share,,0.47101,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+NCL,labour_share,,0.52942,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+NER,labour_share,,0.27758,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+NGA,labour_share,,0.75126,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+NIC,labour_share,,0.47154,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+NLD,labour_share,,0.60499,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+NOR,labour_share,,0.45928,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+NPL,labour_share,,0.48943,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+NZL,labour_share,,0.54068,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+OMN,labour_share,,0.3086,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+PAK,labour_share,,0.49828,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+PAN,labour_share,,0.35592,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+PER,labour_share,,0.43619,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+PHL,labour_share,,0.45646,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+PNG,labour_share,,0.32566,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+POL,labour_share,,0.49592,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+PRI,labour_share,,0.58997,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+PRK,labour_share,,0.38554,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+PRT,labour_share,,0.57587,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+PRY,labour_share,,0.45237,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+PSE,labour_share,,0.42667,share_of_gdp,2022,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+PYF,labour_share,,0.5148,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+QAT,labour_share,,0.27757,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+ROU,labour_share,,0.44549,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+RUS,labour_share,,0.48307,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+RWA,labour_share,,0.39766,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+SAU,labour_share,,0.30227,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+SDN,labour_share,,0.36307,share_of_gdp,2022,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+SEN,labour_share,,0.42488,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+SGP,labour_share,,0.43218,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+SLB,labour_share,,0.46935,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+SLE,labour_share,,0.36842,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+SLV,labour_share,,0.50748,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+SOM,labour_share,,0.37553,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+SRB,labour_share,,0.53642,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+SSD,labour_share,,0.37567,share_of_gdp,2023,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+STP,labour_share,,0.43733,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+SUR,labour_share,,0.49918,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+SVK,labour_share,,0.53788,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+SVN,labour_share,,0.61927,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+SWE,labour_share,,0.53686,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+SWZ,labour_share,,0.41159,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+SYR,labour_share,,0.34241,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+TCD,labour_share,,0.39106,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+TGO,labour_share,,0.42149,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+THA,labour_share,,0.47019,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+TJK,labour_share,,0.18995,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+TKM,labour_share,,0.46234,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+TLS,labour_share,,0.31095,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+TON,labour_share,,0.43681,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+TTO,labour_share,,0.45202,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+TUN,labour_share,,0.49161,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+TUR,labour_share,,0.41126,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+TZA,labour_share,,0.54186,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+UGA,labour_share,,0.37571,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+UKR,labour_share,,0.50208,share_of_gdp,2021,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+URY,labour_share,,0.56263,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+USA,labour_share,,0.55807,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+UZB,labour_share,,0.44384,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+VCT,labour_share,,0.46793,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+VEN,labour_share,,0.09691,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO. Far below every other country, the next lowest has 19%. We have no second source for it, so results for Venezuela are weak"
+VIR,labour_share,,0.55981,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+VNM,labour_share,,0.4732,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+VUT,labour_share,,0.60842,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+WSM,labour_share,,0.4211,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+YEM,labour_share,,0.32383,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+ZAF,labour_share,,0.52636,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Imputed by ILO from other countries and years, not national data: high uncertainty"
+ZMB,labour_share,,0.25929,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+ZWE,labour_share,,0.60333,share_of_gdp,2025,ilo_lis_modelled,"ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates",modelled,,"Based on national data, harmonised by ILO"
+ABW,benefit_coverage,,0.157,share,2019,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+AFG,benefit_coverage,,0.017,share,2019,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+AGO,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+ALB,benefit_coverage,,0.026,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+AND,benefit_coverage,,0.084,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+ARE,benefit_coverage,,0.004,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+ARG,benefit_coverage,,0.143,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+ARM,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+ATG,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+AUS,benefit_coverage,,1,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+AUT,benefit_coverage,,0.99,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+AZE,benefit_coverage,,0.016,share,2016,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+BDI,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+BEL,benefit_coverage,,1,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+BEN,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+BFA,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+BGD,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+BGR,benefit_coverage,,0.394,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+BHR,benefit_coverage,,0.466,share,2019,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+BHS,benefit_coverage,,0.269,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+BIH,benefit_coverage,,0.053,share,2019,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+BLR,benefit_coverage,,0.446,share,2015,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+BLZ,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+BMU,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+BOL,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+BRA,benefit_coverage,,0.139,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+BRB,benefit_coverage,,0.88,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+BRN,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+BTN,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+BWA,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+CAN,benefit_coverage,,0.474,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+CHE,benefit_coverage,,0.554,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+CHL,benefit_coverage,,0.246,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+CHN,benefit_coverage,,0.219,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+CIV,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+CMR,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+COD,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+COG,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+COL,benefit_coverage,,0.05,share,2024,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+COM,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+CPV,benefit_coverage,,0.06,share,2023,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+CUB,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+CUW,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+CYM,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+CYP,benefit_coverage,,0.216,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+CZE,benefit_coverage,,0.566,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+DEU,benefit_coverage,,1,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+DJI,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+DMA,benefit_coverage,,0,share,2019,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+DNK,benefit_coverage,,0.956,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+DOM,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+DZA,benefit_coverage,,0.131,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+ECU,benefit_coverage,,0.038,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+EGY,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+ESP,benefit_coverage,,0.572,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+EST,benefit_coverage,,0.44,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+ETH,benefit_coverage,,0,share,2024,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+FIN,benefit_coverage,,1,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+FJI,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+FRA,benefit_coverage,,1,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+FSM,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+GAB,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+GBR,benefit_coverage,,0.941,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+GEO,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+GHA,benefit_coverage,,0,share,2023,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+GIN,benefit_coverage,,0,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+GMB,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+GNB,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+GNQ,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+GRC,benefit_coverage,,0.223,share,2023,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+GRD,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+GRL,benefit_coverage,,0.956,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+GTM,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+GUY,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+HKG,benefit_coverage,,0.096,share,2023,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+HND,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+HRV,benefit_coverage,,0.193,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+HTI,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+HUN,benefit_coverage,,0.214,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+IDN,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+IMN,benefit_coverage,,0.8,share,2015,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+IND,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+IRL,benefit_coverage,,1,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+IRN,benefit_coverage,,0.053,share,2023,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+IRQ,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+ISR,benefit_coverage,,0.428,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+ITA,benefit_coverage,,0.515,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+JAM,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+JOR,benefit_coverage,,0.055,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+JPN,benefit_coverage,,0.249,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+KAZ,benefit_coverage,,0.232,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+KEN,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+KGZ,benefit_coverage,,0.003,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+KHM,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+KIR,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+KNA,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+KOR,benefit_coverage,,1,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+KWT,benefit_coverage,,0.028,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+LAO,benefit_coverage,,0.308,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+LBN,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+LBR,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+LBY,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+LCA,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+LIE,benefit_coverage,,1,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+LKA,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+LSO,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+LTU,benefit_coverage,,0.882,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+LUX,benefit_coverage,,0.574,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+LVA,benefit_coverage,,0.461,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+MAC,benefit_coverage,,0.068,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+MDA,benefit_coverage,,0.256,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+MDG,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+MDV,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+MEX,benefit_coverage,,0.083,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+MHL,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+MKD,benefit_coverage,,0.04,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+MLI,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+MLT,benefit_coverage,,0.616,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+MMR,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+MNE,benefit_coverage,,0.233,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+MNG,benefit_coverage,,0.267,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+MOZ,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+MRT,benefit_coverage,,0,share,2024,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+MUS,benefit_coverage,,0.012,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+MWI,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+MYS,benefit_coverage,,0.104,share,2019,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+NAM,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+NCL,benefit_coverage,,0.146,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+NER,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+NGA,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+NIC,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+NLD,benefit_coverage,,0.567,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+NOR,benefit_coverage,,0.433,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+NPL,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+NRU,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+NZL,benefit_coverage,,1,share,2023,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+OMN,benefit_coverage,,0.258,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+PAK,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+PAN,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+PER,benefit_coverage,,0,share,2024,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+PHL,benefit_coverage,,0.056,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+PLW,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+PNG,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+POL,benefit_coverage,,0.312,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+PRI,benefit_coverage,,0.127,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+PRT,benefit_coverage,,0.623,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+PRY,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+PSE,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+QAT,benefit_coverage,,0.01,share,2019,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+ROU,benefit_coverage,,0.099,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+RUS,benefit_coverage,,0.619,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+RWA,benefit_coverage,,0,share,2023,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+SAU,benefit_coverage,,0.03,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+SDN,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+SEN,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+SGP,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+SLB,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+SLE,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+SLV,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+SOM,benefit_coverage,,0,share,2023,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+SRB,benefit_coverage,,0.1,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+SSD,benefit_coverage,,0,share,2023,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+STP,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+SUR,benefit_coverage,,0,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+SVK,benefit_coverage,,0.198,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+SVN,benefit_coverage,,0.391,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+SWE,benefit_coverage,,0.596,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+SWZ,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+SYC,benefit_coverage,,0.18,share,2019,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+TCA,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+TCD,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+TGO,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+THA,benefit_coverage,,0.628,share,2019,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+TJK,benefit_coverage,,0.05,share,2023,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+TLS,benefit_coverage,,0,share,2019,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+TON,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+TTO,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+TUN,benefit_coverage,,0.03,share,2019,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+TUR,benefit_coverage,,0.025,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+TUV,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+TZA,benefit_coverage,,0.107,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+UGA,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+UKR,benefit_coverage,,0.17,share,2018,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+URY,benefit_coverage,,0.314,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+USA,benefit_coverage,,0.505,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+UZB,benefit_coverage,,0.06,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+VCT,benefit_coverage,,0,share,2019,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+VEN,benefit_coverage,,0.051,share,2016,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+VGB,benefit_coverage,,0,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+VIR,benefit_coverage,,0.034,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+VNM,benefit_coverage,,0.592,share,2021,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+VUT,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+WSM,benefit_coverage,,0,share,2023,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+YEM,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+ZAF,benefit_coverage,,0.141,share,2020,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,
+ZMB,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"
+ZWE,benefit_coverage,,0,share,2022,ilo_siq,"ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T",measured,,"Zero means no unemployment benefit scheme or none paying out, as reported to ILO"

@@ -1,0 +1,55 @@
+isco08_code,level,title,ilostat_code
+0,major,Armed forces occupations,OCU_ISCO08_0
+1,major,Managers,OCU_ISCO08_1
+2,major,Professionals,OCU_ISCO08_2
+3,major,Technicians and associate professionals,OCU_ISCO08_3
+4,major,Clerical support workers,OCU_ISCO08_4
+5,major,Service and sales workers,OCU_ISCO08_5
+6,major,"Skilled agricultural, forestry and fishery workers",OCU_ISCO08_6
+7,major,Craft and related trades workers,OCU_ISCO08_7
+8,major,"Plant and machine operators, and assemblers",OCU_ISCO08_8
+9,major,Elementary occupations,OCU_ISCO08_9
+96,merged,"Elementary occupations and skilled agricultural, forestry and fishery workers",OCU_ISCO08_96
+01,submajor,Commissioned armed forces officers,OC2_ISCO08_01
+02,submajor,Non-commissioned armed forces officers,OC2_ISCO08_02
+03,submajor,"Armed forces occupations, other ranks",OC2_ISCO08_03
+11,submajor,"Chief executives, senior officials and legislators",OC2_ISCO08_11
+12,submajor,Administrative and commercial managers,OC2_ISCO08_12
+13,submajor,Production and specialised services managers,OC2_ISCO08_13
+14,submajor,"Hospitality, retail and other services managers",OC2_ISCO08_14
+21,submajor,Science and engineering professionals,OC2_ISCO08_21
+22,submajor,Health professionals,OC2_ISCO08_22
+23,submajor,Teaching professionals,OC2_ISCO08_23
+24,submajor,Business and administration professionals,OC2_ISCO08_24
+25,submajor,Information and communications technology professionals,OC2_ISCO08_25
+26,submajor,"Legal, social and cultural professionals",OC2_ISCO08_26
+31,submajor,Science and engineering associate professionals,OC2_ISCO08_31
+32,submajor,Health associate professionals,OC2_ISCO08_32
+33,submajor,Business and administration associate professionals,OC2_ISCO08_33
+34,submajor,"Legal, social, cultural and related associate professionals",OC2_ISCO08_34
+35,submajor,Information and communications technicians,OC2_ISCO08_35
+41,submajor,General and keyboard clerks,OC2_ISCO08_41
+42,submajor,Customer services clerks,OC2_ISCO08_42
+43,submajor,Numerical and material recording clerks,OC2_ISCO08_43
+44,submajor,Other clerical support workers,OC2_ISCO08_44
+51,submajor,Personal service workers,OC2_ISCO08_51
+52,submajor,Sales workers,OC2_ISCO08_52
+53,submajor,Personal care workers,OC2_ISCO08_53
+54,submajor,Protective services workers,OC2_ISCO08_54
+61,submajor,Market-oriented skilled agricultural workers,OC2_ISCO08_61
+62,submajor,"Market-oriented skilled forestry, fishery and hunting workers",OC2_ISCO08_62
+63,submajor,"Subsistence farmers, fishers, hunters and gatherers",OC2_ISCO08_63
+71,submajor,"Building and related trades workers, excluding electricians",OC2_ISCO08_71
+72,submajor,"Metal, machinery and related trades workers",OC2_ISCO08_72
+73,submajor,Handicraft and printing workers,OC2_ISCO08_73
+74,submajor,Electrical and electronic trades workers,OC2_ISCO08_74
+75,submajor,"Food processing, wood working, garment and other craft and related trades workers",OC2_ISCO08_75
+81,submajor,Stationary plant and machine operators,OC2_ISCO08_81
+82,submajor,Assemblers,OC2_ISCO08_82
+83,submajor,Drivers and mobile plant operators,OC2_ISCO08_83
+91,submajor,Cleaners and helpers,OC2_ISCO08_91
+92,submajor,"Agricultural, forestry and fishery labourers",OC2_ISCO08_92
+93,submajor,"Labourers in mining, construction, manufacturing and transport",OC2_ISCO08_93
+94,submajor,Food preparation assistants,OC2_ISCO08_94
+95,submajor,Street and related sales and service workers,OC2_ISCO08_95
+96,submajor,Refuse workers and other elementary workers,OC2_ISCO08_96

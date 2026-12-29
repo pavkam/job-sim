@@ -1,0 +1,134 @@
+.entry {
+  padding: var(--space-1) 0;
+  border-top: 1px solid var(--line);
+}
+
+.top {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: space-between;
+}
+
+.top strong {
+  flex: none;
+  max-width: 50%;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-strong);
+  text-align: right;
+}
+
+.line {
+  display: flex;
+  gap: var(--space-1);
+  align-items: baseline;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}
+
+.line svg {
+  position: relative;
+  top: 0.1rem;
+}
+
+.sign {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.entry a {
+  color: var(--focus);
+  text-underline-offset: 0.2em;
+}
+
+.more {
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}
+
+.more summary {
+  width: fit-content;
+  padding: var(--space-half) 0;
+  border-radius: var(--radius);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.more summary:hover {
+  color: var(--ink);
+}
+
+.more dl {
+  padding: var(--space-half) 0 var(--space-1) 1.25rem;
+}
+
+.more dt {
+  color: var(--ink-soft);
+}
+
+.more dd {
+  margin-bottom: var(--space-1);
+}
+
+.formula {
+  display: block;
+  color: var(--ink-soft);
+}
+
+.kind {
+  padding: var(--space-half) 0;
+  cursor: pointer;
+}
+
+.kind small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}
+
+.parts {
+  margin: 0;
+  padding: 0 0 var(--space-1) 1.25rem;
+  list-style: none;
+}
+
+.part {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2rem;
+  padding: var(--space-half) 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: var(--text-s);
+  text-align: left;
+}
+
+.part:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.part strong {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-strong);
+}
+
+.split {
+  padding: 0 0 var(--space-1) 1.25rem;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}

@@ -1,0 +1,14 @@
+name: Something is broken
+description: The app does something it shouldn't, or can't be used.
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did, what happened, what you expected
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser, computer or phone, and size of the window

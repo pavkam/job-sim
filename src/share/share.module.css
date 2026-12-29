@@ -1,0 +1,135 @@
+.shared {
+  height: 100%;
+}
+
+/* The screens start below the bar. With the line there, they start below both. */
+.shared[data-older='true'] {
+  --bar-height: 6rem;
+}
+
+.older {
+  position: absolute;
+  z-index: 1;
+  inset: 3.5rem 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 2.5rem;
+  margin: 0;
+  padding: 0 var(--space-3);
+  background: var(--plate);
+}
+
+.brief {
+  display: none;
+}
+
+/* The long text needs two or three lines there and would run over the bar. */
+@media (max-width: 840px) {
+  .wide {
+    display: none;
+  }
+
+  .brief {
+    display: inline;
+  }
+}
+
+.older button {
+  display: grid;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  place-items: center;
+}
+
+.older svg {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 1.75;
+}
+
+.damaged {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+  max-width: 44rem;
+  padding: calc(var(--bar-height) + var(--space-3)) var(--space-3);
+}
+
+.damaged h1 {
+  font-size: var(--text-xl);
+  line-height: var(--lead-xl);
+}
+
+.damaged a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-round);
+  background: var(--sun);
+  color: var(--ink);
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+}
+
+.copy {
+  position: relative;
+}
+
+.copy button {
+  color: inherit;
+  font: inherit;
+}
+
+/* Both words take the same place, so nothing beside them moves. */
+.words {
+  display: grid;
+  text-align: right;
+}
+
+.words > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.words > [data-on='true'] {
+  visibility: visible;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.copy input {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: 0;
+  width: min(24rem, 80vw);
+  min-height: 2.75rem;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--plate);
+  box-shadow: var(--shadow-sheet);
+  color: var(--ink);
+  font: inherit;
+}
+
+/* In the menu of the phone it lines up with the others. */
+@media (max-width: 640px) {
+  .words {
+    justify-items: start;
+  }
+}
