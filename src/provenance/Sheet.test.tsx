@@ -224,7 +224,7 @@ test('a chain ends at the drawn curve, with a way to change it', async () => {
     <Open question={question} />,
   );
   fireEvent.click(screen.getByRole('button', { name: 'open' }));
-  await screen.findByText('Most of them: Care, health and teaching, 16 of 100 jobs lost by 2028');
+  await screen.findByText('Most of them: Care, health and teaching, 16% of its jobs lost by 2028');
   fireEvent.click(await screen.findByRole('button', { name: 'Change this curve' }));
   await screen.findByText('/country/USA/shape');
   await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());

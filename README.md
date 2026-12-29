@@ -11,7 +11,7 @@
 
 It is made for teaching: someone who never studied economics should understand it within a minute.
 
-> **A simulation, not a forecast.** It shows how things hang together, not what will happen. Compared with three real crises, 8 of 25 numbers fit, and 3 of those were used to set the model. *How it works* in the app says what fits, what doesn't and what is our own judgement.
+> **A simulation, not a forecast.** It shows how things hang together, not what will happen. Compared with seven real crises, 8 of 43 numbers fit, and 3 of those were used to set the model. *How it works* in the app says what fits, what doesn't and what is our own judgement.
 
 ## What you can do
 

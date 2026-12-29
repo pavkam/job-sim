@@ -28,7 +28,7 @@ export function outputWords(outputKept: number): DialWords {
         ? `Nothing ${made} is made any more`
         : dollars === 100
           ? 'As much is made as with the lost workers'
-          : `$${dollars} for every $100 they made${dollars > 100 ? ', if people buy it' : ''}`,
+          : `Of what the lost workers made${dollars > 100 ? ', if people buy it' : ''}`,
   };
 }
 
@@ -65,7 +65,7 @@ export function benefitWords(benefits: number, country: Country | undefined): Di
   const long = (times: number) => lasting(months.value * times, months.quality === 'estimated');
   const few =
     covered && covered.value < FEW_COVERED
-      ? `Only ${Math.max(1, Math.round(covered.value * 100))} of 100 get them`
+      ? `Only ${Math.max(1, Math.round(covered.value * 100))}% get them`
       : undefined;
   return {
     value: `${share(benefits)} of pay`,

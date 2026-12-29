@@ -19,6 +19,10 @@ export function sayPercent(share: number, options: { readonly steady?: boolean }
   return share > MOST && share < 1 ? 'over 99%' : formatPercent(share, undefined, options);
 }
 
+/** A share in whole percents, for lines that people draw or choose themselves: "38%", "under 1%". */
+export const sayWhole = (share: number): string =>
+  share > 0 && share < 0.005 ? 'under 1%' : `${Math.round(share * 100)}%`;
+
 /** A chance: whole percents, since nobody knows it better. Below 1% one decimal. */
 export function sayChance(chance: number): string {
   return chance >= 0.0095 && chance <= MOST ? formatPercent(chance, 0) : sayPercent(chance);

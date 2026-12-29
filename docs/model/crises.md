@@ -2,7 +2,7 @@
 
 ## In plain words
 
-To see whether the model behaves like a real economy, we give it three real crises: Greece from 2008 to 2013, Spain from 2007 to 2013 and the United States from 2007 to 2009. We start each country as it was in the year before, and draw the job losses so that the number of jobs follows what really happened, year by year. Then we look at everything the model wasn't told: unemployment, how long people stay out of work, GDP, spending, investment, taxes, debt, inequality and bad loans. Where the model misses, we say so and don't tune it away.
+To see whether the model behaves like a real economy, we give it seven real crises: Greece from 2008 to 2013, Spain from 2007 to 2013, the United States from 2007 to 2009, Germany from 2008 to 2009, Brazil from 2014 to 2016, Thailand from 1997 to 1998 and Saudi Arabia from 2016 to 2018. Nigeria from 2015 to 2017 is left out: its records have jobs growing every year, so there is no loss of jobs for the model to follow. We start each country as it was in the year before, and draw the job losses so that the number of jobs follows what really happened, year by year. Then we look at everything the model wasn't told: unemployment, how long people stay out of work, GDP, spending, investment, taxes, debt, inequality and bad loans. Where the model misses, we say so and don't tune it away.
 
 The crises of 2008 were caused by banks and falling sales. The model is about companies that choose to need fewer people. So these comparisons test parts of the model, not the whole story it tells.
 
@@ -30,9 +30,13 @@ $$
 | Greece 2008 to 2013 | −23.6% | 27.7% | 27.5% | −0.2 points, fitted |
 | Spain 2007 to 2013 | −16.4% | 26.1% | 21.8% | −4.3 points |
 | United States 2007 to 2009 | −3.6% | 9.3% | 7.7% | −1.6 points |
+| Germany 2008 to 2009 | −0.3% | 7.9% | 7.8% | −0.1 points |
+| Brazil 2014 to 2016 | −2.3% | 11.6% | 8.7% | −2.9 points |
+| Thailand 1997 to 1998 | −1.8% | 3.4% | 2.5% | −0.9 points |
+| Saudi Arabia 2016 to 2018 | −0.7% | 6.0% | 6.2% | 0.2 points |
 <!-- /example -->
 
-How many of those out of work have been so for a year or longer? Nothing was fitted to this:
+How many of those out of work have been so for a year or longer? Nothing was fitted to this. The four newer crises have no record of it:
 
 <!-- example:crises-long -->
 | Crisis | Before | Then, real | Then, model |
@@ -56,15 +60,15 @@ How many of those out of work have been so for a year or longer? Nothing was fit
 In percent of GDP in the first year, or in points: what really happened, the model when a lost job takes its output with it, and the model when output is kept. The jobs follow the real ones in both.
 
 <!-- example:crises-money -->
-| Real / model / model with output kept | Greece 2008 to 2013 | Spain 2007 to 2013 | United States 2007 to 2009 |
-| --- | --- | --- | --- |
-| GDP, change | −27.0 / −19.5 / −7.0 | −7.7 / −13.6 / −3.8 | −2.5 / −3.2 / −1.2 |
-| Spending of households, change | −15.1 / −10.8 / −4.4 | −3.2 / −5.8 / −1.4 | −0.7 / −1.8 / −0.9 |
-| Investment, change | −14.9 / −9.3 / −4.7 | −13.6 / −8.5 / −3.6 | −4.0 / −1.4 / −0.5 |
-| Taxes and social contributions, change | −5.5 / −7.8 / −5.8 | −5.9 / −6.9 / −5.4 | −4.4 / −1.3 / −1.1 |
-| Public debt, change | 20.9 / 18.5 / 14.4 | 56.6 / 28.9 / 24.0 | 20.0 / 0.8 / 0.7 |
-| Inequality (Gini), change | 2.5 / 2.3 / 3.1, fitted | 2.0 / 1.3 / 2.1, fitted | −0.2 / 0.4 / 0.4 |
-| Loans not paid back, change | 25.3 / 6.8 / 6.8 | no record / 4.6 / 4.6 | no record / 1.4 / 1.4 |
+| Real / model / model with output kept | Greece 2008 to 2013 | Spain 2007 to 2013 | United States 2007 to 2009 | Germany 2008 to 2009 | Brazil 2014 to 2016 | Thailand 1997 to 1998 | Saudi Arabia 2016 to 2018 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| GDP, change | −27.0 / −19.5 / −7.0 | −7.7 / −13.6 / −3.8 | −2.5 / −3.2 / −1.2 | −5.6 / −0.3 / 0.0 | −6.7 / −2.0 / −0.7 | −7.6 / −1.8 / −0.1 | 4.4 / −0.6 / −0.1 |
+| Spending of households, change | −15.1 / −10.8 / −4.4 | −3.2 / −5.8 / −1.4 | −0.7 / −1.8 / −0.9 | −0.9 / −0.1 / 0.0 | −3.0 / −1.3 / −0.6 | −5.3 / −0.7 / −0.2 | −2.3 / −0.3 / −0.1 |
+| Investment, change | −14.9 / −9.3 / −4.7 | −13.6 / −8.5 / −3.6 | −4.0 / −1.4 / −0.5 | no record / −0.1 / 0.0 | no record / −0.6 / −0.2 | no record / −0.7 / 0.0 | no record / −0.3 / 0.0 |
+| Taxes and social contributions, change | −5.5 / −7.8 / −5.8 | −5.9 / −6.9 / −5.4 | −4.4 / −1.3 / −1.1 | −1.2 / −0.1 / −0.1 | −1.6 / −0.7 / −0.4 | no record / −0.3 / 0.0 | no record / −0.3 / −0.2 |
+| Public debt, change | 20.9 / 18.5 / 14.4 | 56.6 / 28.9 / 24.0 | 20.0 / 0.8 / 0.7 | 3.2 / 0.1 / 0.1 | 10.6 / 0.5 / 0.3 | 5.6 / 0.3 / 0.2 | 5.3 / 0.3 / 0.3 |
+| Inequality (Gini), change | 2.5 / 2.3 / 3.1, fitted | 2.0 / 1.3 / 2.1, fitted | −0.2 / 0.4 / 0.4 | no record / 0.0 / 0.0 | no record / 0.2 / 0.3 | no record / 0.1 / 0.1 | no record / 0.0 / 0.1 |
+| Loans not paid back, change | 25.3 / 6.8 / 6.8 | no record / 4.6 / 4.6 | no record / 1.4 / 1.4 | no record / 0.1 / 0.1 | no record / 0.5 / 0.5 | no record / 0.4 / 0.4 | no record / 0.2 / 0.2 |
 <!-- /example -->
 
 - **What we expected for GDP, written before we saw the real series:** a lost job takes only its pay out of what can be produced, so the model should lose clearly less GDP than jobs, about 13% in Greece. If the real loss was larger, that is a miss to report, not a number to tune away.

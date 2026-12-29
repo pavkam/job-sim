@@ -10,6 +10,7 @@ import {
   modelNumber,
   placeOn,
   realBySeconds,
+  rowsOf,
   scaleOf,
   verdictsOf,
 } from './compared';
@@ -150,6 +151,14 @@ test('all crises share one scale, with zero on it', () => {
   expect(placeOn(scale, 0)).toBeLessThan(100);
   expect(placeOn(scale, -0.27)).toBeGreaterThan(0);
   expect(scaleOf([crisis(-0.27)], 'level')).toEqual({ from: 0, to: 1 });
+});
+
+test('a figure that one country has no record of still has its row, whoever comes first', () => {
+  const crisis = (...figures: ComparedFigure[]) => ({ figures }) as unknown as CrisisComparison;
+  const loans: ComparedFigure = { ...gdp, id: 'badLoans', name: 'Loans not paid back' };
+  const rows = [crisis(gdp), crisis(loans, gdp), crisis(gdp)];
+  expect(rowsOf(rows, 'change').map(({ id }) => id)).toEqual(['badLoans', 'gdp']);
+  expect(rowsOf(rows, 'level')).toEqual([]);
 });
 
 test('what fits follows from the numbers', () => {

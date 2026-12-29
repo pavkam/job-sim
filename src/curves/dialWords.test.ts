@@ -20,9 +20,9 @@ const country = (covered = 0.5, months = 34.5, quality: Quality = 'modelled'): C
 test('what companies make without the workers is said in dollars, also when it is more than before', () => {
   expect(outputWords(0.8)).toEqual({
     value: '80%',
-    meaning: '$80 for every $100 they made',
+    meaning: 'Of what the lost workers made',
   });
-  expect(outputWords(1.5).meaning).toBe('$150 for every $100 they made, if people buy it');
+  expect(outputWords(1.5).meaning).toBe('Of what the lost workers made, if people buy it');
   expect(outputWords(1).meaning).toBe('As much is made as with the lost workers');
   expect(outputWords(0).meaning).toMatch(/^Nothing/);
 });
@@ -55,5 +55,5 @@ test('five years are the end of what the source looks at, not of the benefits', 
 test('estimates are marked, and it says so where only a few get benefits', () => {
   const guessed = benefitWords(1, country(0.025, 9, 'estimated'));
   expect(guessed.isGuess).toBe(true);
-  expect(guessed.meaning).toBe('For ≈ 9 months. Only 3 of 100 get them');
+  expect(guessed.meaning).toBe('For ≈ 9 months. Only 3% get them');
 });

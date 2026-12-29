@@ -11,7 +11,7 @@ import type { Story } from './stories';
 import styles from './stories.module.css';
 import { Yours } from './Yours';
 import { totalOf } from './shape';
-import { ofHundred } from './text';
+import { sayWhole } from '../design/values';
 
 interface Props {
   readonly curves: History;
@@ -106,7 +106,7 @@ export function StoryMenu({ curves, dispatch, workers }: Props) {
 }
 
 function Hardest({ story: { draft, hardest } }: { readonly story: Story }) {
-  const lost = (id: GroupId) => `${ofHundred(totalOf(draft.groups[id].lost.values))} of 100`;
+  const lost = (id: GroupId) => sayWhole(totalOf(draft.groups[id].lost.values));
   return (
     <span className={styles.hardest}>
       {hardest ? (

@@ -75,14 +75,14 @@ function reasonIn(country: Country, month: number): string {
     const few = Math.round(covered * 100);
     return few < 1
       ? 'Almost nobody out of work gets them here.'
-      : `Only ${few} of 100 people out of work get them here.`;
+      : `Only ${few}% of people out of work get them here.`;
   }
   if (months === undefined || month < months) {
     return '';
   }
   const after = `They end after ${Math.round(months)} months here`;
   return support >= 0.01
-    ? `${after}. After that ${Math.round(support * 100)} of 100 get basic income support, whatever you choose.`
+    ? `${after}. After that ${Math.round(support * 100)}% get basic income support, whatever you choose.`
     : `${after}.`;
 }
 

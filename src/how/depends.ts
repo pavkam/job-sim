@@ -4,6 +4,7 @@ import { SPENDING_EFFECTS } from './spending';
 export const DEPENDS_ON: Readonly<Record<string, string>> = {
   company_default_output: 'How many loans go bad when output falls',
   bank_rescue_threshold: 'When the state steps in to rescue banks',
+  profit_abroad_payout_share: 'How much of the profit of companies owned abroad leaves the country',
   bank_rescue_cost_per_bad_loans: 'What a bank rescue costs the state',
   consumption_drop_job_loss: 'How much less people spend when they lose their job',
   consumption_drop_benefits_end: 'How much less people spend when their benefits run out',

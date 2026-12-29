@@ -112,17 +112,17 @@ export function MoneyChart({ id, run, clock, ranges }: Props) {
           <AboutSign run={run} id={id} />
           {words(value)}
         </strong>
+        {!beside && (
+          <span className={styles.tileBar} data-beyond={isBeyond(run)}>
+            <ChangeBar
+              now={value}
+              start={baseline}
+              most={most}
+              title={sayLeft(value, baseline, words)}
+            />
+          </span>
+        )}
         <span>
-          {!beside && !isBeyond(run) && (
-            <>
-              <ChangeBar
-                now={value}
-                start={baseline}
-                most={most}
-                title={sayLeft(value, baseline, words)}
-              />{' '}
-            </>
-          )}
           {id === 'gini' && value >= MOST_TIMES
             ? 'lowest 20 have almost nothing'
             : isBeyond(run)

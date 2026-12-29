@@ -16,12 +16,10 @@ const said = (iso3: string, benefits: number, month: number) =>
 
 test('a dial that hardly moves the number says why, and whom it did move', async () => {
   const sweden = await said('SWE', 0, 228);
-  expect(sweden).toMatch(
-    /almost the same\. They end after \d+ months here\. After that \d+ of 100 get/,
-  );
+  expect(sweden).toMatch(/almost the same\. They end after \d+ months here\. After that \d+% get/);
   expect(sweden).toMatch(/[\d,]+ more people are out of work without an income\.$/);
   expect(await said('IND', 2, 228)).toMatch(/Almost nobody out of work gets them here/);
-  expect(await said('JPN', 0, 228)).toMatch(/Only \d+ of 100 people out of work get them here/);
+  expect(await said('JPN', 0, 228)).toMatch(/Only \d+% of people out of work get them here/);
 }, 30_000);
 
 test('where it matters, nothing is said', async () => {

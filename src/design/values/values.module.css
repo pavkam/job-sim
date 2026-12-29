@@ -113,7 +113,7 @@
   display: inline-flex;
   flex: none;
   width: var(--bar, 3.5em);
-  height: 0.5em;
+  height: var(--bar-high, 0.5em);
   margin-right: 0.125rem;
 }
 

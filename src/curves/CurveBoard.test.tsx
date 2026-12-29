@@ -35,7 +35,7 @@ afterEach(cleanup);
 
 const officeLosses = () =>
   screen.getByRole('slider', { name: /^Jobs lost, Office and clerical\./ });
-const percentIn = (text: string | null) => Number(/: ([\d.]+) of 100/.exec(text ?? '')?.[1]);
+const percentIn = (text: string | null) => Number(/: ([\d.]+)%/.exec(text ?? '')?.[1]);
 
 test('a line can be shaped with the keyboard, and undone', () => {
   render(<Board />);
@@ -206,13 +206,13 @@ test('"None" clears the chosen line of all groups, and of one card in its menu',
   fireEvent.click(within(card()).getByRole('button', { name: /^Ready-made curves/ }));
   const lost = within(card()).getByRole('group', { name: 'Jobs lost' });
   fireEvent.click(within(lost).getByRole('button', { name: 'None' }));
-  expect(words().filter(one => one?.startsWith('0 of 100 jobs lost'))).toHaveLength(1);
+  expect(words().filter(one => one?.startsWith('0% of its jobs lost'))).toHaveLength(1);
   fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
   expect(words()).toEqual(before);
   const all = screen.getAllByRole('group', { name: 'Ready-made curves' })[0]!;
   fireEvent.click(within(all).getByRole('button', { name: 'None' }));
-  expect(words().every(one => one?.startsWith('0 of 100 jobs lost'))).toBe(true);
-  expect(words().some(one => /[1-9]\d* new by 2045/.test(one))).toBe(true);
+  expect(words().every(one => one?.startsWith('0% of its jobs lost'))).toBe(true);
+  expect(words().some(one => /[1-9]\d*% new by 2045/.test(one))).toBe(true);
   fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
   expect(words()).toEqual(before);
 });
@@ -237,8 +237,8 @@ test('a ready-made shape is marked only while all eight curves are that shape', 
 
 test('a year says what goes in that year alone, and in all years', () => {
   render(<Board />);
-  const total = /(\d+) of 100/.exec(card().querySelector('footer')!.textContent)![1];
+  const total = /(\d+)%/.exec(card().querySelector('footer')!.textContent)![1];
   expect(officeLosses().getAttribute('aria-valuetext')).toMatch(
-    new RegExp(`^2027 alone: [\\d.]+ of 100 jobs\\. All years: ${total} of 100$`),
+    new RegExp(`^2027 alone: [\\d.]+% of jobs\\. All years: ${total}%$`),
   );
 });

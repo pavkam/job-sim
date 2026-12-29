@@ -150,7 +150,7 @@ export function findMoments(run: Run): Moment[] {
   if (grown) {
     const size = (entry: number) => at(grown.group, entry) / at(grown.group, 0);
     addWhile(grown.entry, entry => size(entry) >= 1.1, {
-      text: `${WORK[grown.group]} has grown by more than 1 in 10 people.`,
+      text: `${WORK[grown.group]} has grown by more than 10%.`,
       figure: people(grown.group),
       name: `People working: ${WORK[grown.group]}`,
       mark: people(grown.group),
@@ -171,8 +171,8 @@ export function findMoments(run: Run): Moment[] {
   );
 
   for (const [left, words, weight] of [
-    [0.9, '1 in 10', 3],
-    [0.75, '1 in 4', 5],
+    [0.9, '10%', 3],
+    [0.75, '25%', 5],
     [0.5, 'half', 8],
   ] as const) {
     const low = firstGroup((id, entry) => at(id, entry) <= at(id, 0) * left);
@@ -348,7 +348,7 @@ export function findMoments(run: Run): Moment[] {
       first(entry => value('officeVacancy', entry) >= 0.2),
       entry => value('officeVacancy', entry) >= 0.2,
       {
-        text: 'More than 1 in 5 offices now stand empty.',
+        text: 'More than 20% of offices now stand empty.',
         figure: metric('officeVacancy'),
         name: 'Empty offices',
         mark: people('office'),

@@ -1,9 +1,12 @@
 import { expect, it } from 'vitest';
-import episodes from '../../../data/episodes/labour.csv?raw';
+import crises from '../../../data/episodes/labour_crises.csv?raw';
+import labour from '../../../data/episodes/labour.csv?raw';
 import { emptyScenario, GROUP_IDS } from '../../contract';
 import { CRISES } from '../compare';
 import { exampleCountry, exampleRun } from '../example';
 import { WORST_REAL_LOSS } from './beyond';
+
+const episodes = `${labour}\n${crises}`;
 
 const people = (iso3: string, indicator: string, year: number): number => {
   const row = episodes

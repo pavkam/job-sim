@@ -843,7 +843,8 @@ function PayWords({ run, group, entry }: PayProps) {
   const tour = useTour();
   const asked = useAsked(run);
   const { isSame, isClear, isLower, percent } = changeInPay(run, group, entry);
-  const words = isSame ? 'same pay' : `pay ${percent} ${isLower ? 'lower' : 'higher'}`;
+  /** Short, because the bar beside it needs the room. */
+  const words = isSame ? 'same pay' : `pay ${isLower ? '−' : '+'}${percent}`;
   if (tour) {
     return words;
   }
@@ -852,6 +853,7 @@ function PayWords({ run, group, entry }: PayProps) {
       type="button"
       className={styles.pay}
       data-same={!isClear}
+      aria-label={isSame ? undefined : `pay ${percent} ${isLower ? 'lower' : 'higher'}`}
       aria-haspopup="dialog"
       onClick={() =>
         open({

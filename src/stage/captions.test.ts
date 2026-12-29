@@ -56,7 +56,7 @@ describe('captions', () => {
   test('a group is only said to have lost people when it has', () => {
     for (const run of runs) {
       for (const { text, entry, mark } of findMoments(run)) {
-        const part = { '1 in 10': 0.9, '1 in 4': 0.75, half: 0.5 }[
+        const part = { '10%': 0.9, '25%': 0.75, half: 0.5 }[
           /lost more than (.*) of its people/.exec(text)?.[1] ?? ''
         ];
         if (part !== undefined) {

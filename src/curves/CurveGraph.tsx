@@ -28,7 +28,7 @@ import {
   totalOf,
 } from './shape';
 import type { CurveId, GroupCurves, Line, LineId, Span, Trail } from './shape';
-import { ofHundred, ofHundredExactly } from './text';
+import { sayPercent, sayWhole } from '../design/values';
 import { useGlide } from './useGlide';
 import { useSize } from './useSize';
 import { YearLabel } from './YearLabel';
@@ -106,7 +106,7 @@ const CHOOSES = 3;
 /** So far sideways a hand means to draw. Less is only a tremble while it pulls. */
 const DRAWS = 12;
 /** A narrower card says "a year" only above the zero line. Below, it would cover the last year of the losses. */
-const ROOM_FOR_YEAR = 320;
+const ROOM_FOR_YEAR = 240;
 /** A narrower card says only the year beside minus and plus. */
 const ROOM_FOR_ALONE = 280;
 /** A hand that draws stays at its height unless it clearly leaves it, so that flat becomes flat. */
@@ -126,8 +126,8 @@ function describe(curves: GroupCurves, curve: CurveId, k: number): readonly [str
   const { values } = curves[curve];
   const all = totalOf(curve === 'lost' ? possibleLosses(values) : values);
   return [
-    `${ofHundredExactly(values[k]!)} ${curve === 'lost' ? 'jobs' : 'new jobs'}`,
-    `All years: ${ofHundred(all)} of 100`,
+    `${sayPercent(values[k]!)} ${curve === 'lost' ? 'of jobs' : 'new jobs'}`,
+    `All years: ${sayWhole(all)}`,
   ];
 }
 
@@ -144,7 +144,7 @@ function rowsOf(curves: GroupCurves, curve: CurveId, k: number): readonly CurveR
     return [
       {
         curve,
-        words: `${ofHundredExactly(curves.lost.values[k]!)} jobs`,
+        words: `${sayPercent(curves.lost.values[k]!)} of jobs`,
         less: 'fewer jobs lost',
         more: 'more jobs lost',
       },
@@ -153,7 +153,7 @@ function rowsOf(curves: GroupCurves, curve: CurveId, k: number): readonly CurveR
   const jobs = curves.created.values[k]!;
   const created: CurveRow = {
     curve: 'created',
-    words: `${ofHundredExactly(jobs)} new jobs`,
+    words: `${sayPercent(jobs)} new jobs`,
     less: 'fewer new jobs',
     more: 'more new jobs',
   };
@@ -730,7 +730,7 @@ function CurveGraphInner(props: Props) {
                 aria-hidden={side === 'onLost'}
                 {...part}
               >
-                {ofHundredExactly(gridAt)}
+                {sayPercent(gridAt)}
                 {side !== 'created' && width < ROOM_FOR_YEAR ? '' : ' a year'}
               </text>
             ))}
@@ -767,11 +767,11 @@ function CurveGraphInner(props: Props) {
       <footer>
         <p>
           <i className={styles.lostKey} />
-          <b>{ofHundred(lostTotal)} of 100</b> jobs lost by {goneIn ?? lost.end}
+          <b>{sayWhole(lostTotal)}</b> of its jobs lost by {goneIn ?? lost.end}
         </p>
         <p>
           <i className={styles.createdKey} />
-          <b>{ofHundred(createdTotal)}</b> new by {created.end}
+          <b>{sayWhole(createdTotal)}</b> new by {created.end}
           {createdTotal > 0 && (
             <>
               , at <b>{Math.round(averagePay(curves) * 100)}%</b> of old pay
@@ -787,7 +787,7 @@ function CurveGraphInner(props: Props) {
             ...row,
             onStep: (by, first) => step(curve, chosen.year, by, { first }),
           }))}
-          allYears={ofHundred(chosen.curve === 'lost' ? lostTotal : createdTotal)}
+          allYears={sayWhole(chosen.curve === 'lost' ? lostTotal : createdTotal)}
         />
       )}
     </section>

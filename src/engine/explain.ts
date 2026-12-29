@@ -372,8 +372,8 @@ function nobodyPaid({ metrics, people, total }: Run, month: number): boolean {
 /** What the highest and the lowest fifth get, for the one divided by the other. */
 const fifthsAt = ({ fifths }: Run, month: number): ExplanationStep[] =>
   [
-    { text: 'Of all income, for the highest 20 of 100 people', fifth: 4 },
-    { text: 'Of all income, for the lowest 20', fifth: 0 },
+    { text: 'Of all income, for the highest 20% of people', fifth: 4 },
+    { text: 'Of all income, for the lowest 20%', fifth: 0 },
   ].map(({ text, fifth }) => ({
     text,
     value: fifths[fifth]![month]!,
@@ -464,10 +464,10 @@ function pick(run: Run, figure: SimulatedFigure, isWorld: boolean): Picked {
       );
     case 'gap':
       return of(
-        'Highest 20 to lowest 20',
+        'Highest 20% to lowest 20%',
         isWorld
-          ? 'How many times as much income the 20 of 100 people with the most have as the 20 with the least, in a typical country. Between all the people of the world the gap is far wider.'
-          : 'How many times as much income the 20 of 100 people with the most have as the 20 with the least.',
+          ? 'How many times as much income the 20% of people with the most have as the 20% with the least, in a typical country. Between all the people of the world the gap is far wider.'
+          : 'How many times as much income the 20% of people with the most have as the 20% with the least.',
         'ratio',
         'gini',
         fifthsRatio(run),

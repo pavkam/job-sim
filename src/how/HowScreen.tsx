@@ -145,7 +145,8 @@ export function HowScreen() {
       <section ref={crisesRef} className={styles.crises}>
         <h2>Does it match what really happened?</h2>
         <p className={styles.lead}>
-          Partly. We gave the model the job losses of three real crises and compared the rest.
+          Partly. We gave the model the job losses of {crises ? `${crises.length} ` : ''}real crises
+          and compared the rest.
           {crises && (
             <>
               {` ${fitting} of ${verdicts.length} numbers fit.${set > 0 ? ` For ${set} of them we had set the model so that they do.` : ''} By every second source we have, ${also} of the ${fitting} still fit.`}
@@ -173,7 +174,7 @@ export function HowScreen() {
           <p className={styles.soft} role="status">
             {notCompared
               ? 'The comparison could not be calculated.'
-              : 'Working out three crises, month by month'}
+              : 'Working out the crises, month by month'}
           </p>
         )}
       </section>

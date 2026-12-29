@@ -53,6 +53,16 @@ export function scaleOf(crises: readonly CrisisComparison[], kind: ComparedFigur
   return { from: low - rim, to: high + rim };
 }
 
+/** One row for each figure that any crisis has. Some records are missing in some countries, and then the whole figure is. */
+export function rowsOf(
+  crises: readonly CrisisComparison[],
+  kind: ComparedFigure['kind'],
+): ComparedFigure[] {
+  const byLength = [...crises].sort((a, b) => b.figures.length - a.figures.length);
+  const all = byLength.flatMap(({ figures }) => figures.filter(figure => figure.kind === kind));
+  return [...new Map(all.map(figure => [figure.id, figure])).values()];
+}
+
 export const placeOn = ({ from, to }: Scale, value: number) => ((value - from) / (to - from)) * 100;
 
 const sheetOf = (
@@ -183,7 +193,7 @@ export const behindCoverage = () =>
       'Every record says who published it, or that it is our own estimate.',
       'Every check says what was compared and what came out.',
       'We count the records by the best check that each of them has.',
-      'The records of the three real crises are not in this count. Each of them shows its own checks.',
+      'The records of the real crises are not in this count. Each of them shows its own checks.',
     ],
   );
 

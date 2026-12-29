@@ -26,6 +26,10 @@ const SAID: Readonly<Record<string, Said>> = {
     percent,
     'For each 1% that output falls below its trend, # of bank loans go bad.',
   ],
+  profit_abroad_payout_share: [
+    percent,
+    'Of what a company owned abroad earns, # goes to its owners abroad within the year. The rest it puts back into the company here.',
+  ],
   bank_rescue_threshold: [
     percent,
     'The state rescues its banks once about # of their loans have gone bad.',

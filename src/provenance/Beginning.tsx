@@ -38,7 +38,7 @@ export function Beginning({
   }, [scenario, which, second, country, ofLost, ofCreated]);
   const lost = which === 'lost';
   const words = ({ share, by }: Drawn) =>
-    `${Math.round(share * 100)} ${lost ? 'of 100 jobs lost' : 'new jobs for every 100'} by ${by}`;
+    `${Math.round(share * 100)}% ${lost ? 'of its jobs lost' : 'new jobs'} by ${by}`;
   const { largest, only, everyone, story, changed } = drawing ?? {};
   /** The curve to go to. Where all are the same there is none to pick. */
   const one = changed ?? (everyone ? undefined : largest);
@@ -76,6 +76,6 @@ function besides(line: 'lost' | 'created', { largest, only, everyone }: Drawing)
   const group = GROUP_NAMES[largest.group].toLowerCase();
   const where = everyone ? '' : only ? ` in ${group}` : `, most of them in ${group}`;
   return line === 'created'
-    ? `Some of those who lost their job take a new one. There are ${amount} for every 100 jobs by ${largest.by}${where}.`
-    : `At the same time ${amount} of 100 jobs are lost by ${largest.by}${where}.`;
+    ? `Some of those who lost their job take a new one. New jobs add ${amount}% by ${largest.by}${where}.`
+    : `At the same time ${amount}% of jobs are lost by ${largest.by}${where}.`;
 }

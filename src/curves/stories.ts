@@ -112,7 +112,7 @@ export const STORIES: readonly Story[] = [
   {
     id: 'badYear',
     name: 'One bad year',
-    text: 'One job in twenty goes in 2027, in every group. Most come back by 2031.',
+    text: '5% of jobs go in 2027, in every group. Most come back by 2031.',
     draft: {
       ...SPAN,
       groups: mapGroups(() => ({
@@ -125,7 +125,7 @@ export const STORIES: readonly Story[] = [
   {
     id: 'drain',
     name: 'The slow drain',
-    text: 'One job in a hundred goes every year, in every group. Few new ones come.',
+    text: '1% of jobs go every year, in every group. Few new ones come.',
     draft: {
       ...SPAN,
       groups: mapGroups(() => ({

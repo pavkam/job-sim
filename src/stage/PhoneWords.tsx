@@ -1,8 +1,9 @@
-import { use } from 'react';
+import { use, useMemo } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { formatCount, formatPeople } from '../app/format';
 import { GROUP_IDS, GROUP_NAMES, nodeIndex } from '../contract';
 import type { GroupId, PlaceId, Run, SimulatedFigure } from '../contract';
+import { ChangeBar, mostOf } from '../design/values';
 import { usePanel } from '../policies/panel';
 import { useSheet } from '../provenance/openSheet';
 import { useAsked } from './asked';
@@ -23,6 +24,8 @@ import { useEntry } from './useClock';
 const ROOM_FOR_WITH = 375;
 /** Below this height a row has one line of words. */
 const TWO_LINES = 31;
+/** From here on the bar of the pay has room under them. */
+const WITH_BAR = 33;
 
 const ROWS: Readonly<Record<GroupId, string>> = {
   farming: 'Farming',
@@ -94,6 +97,9 @@ export function PhoneWords({ run, clock, cast: { layout, peoplePerFigure } }: Pr
   const openGroup = usePanel(state => state.openGroup);
   const closeGroup = usePanel(state => state.closeGroup);
   const other = useOther();
+  const most = useMemo(() => mostOf(GROUP_IDS.map(id => run.groups[id].pay)), [run]);
+  /** All rows or none, or a row without one would look as if its pay hadn't moved. */
+  const hasBars = GROUP_IDS.every((_, g) => layout.names[g]!.height >= WITH_BAR);
   const count = (id: PlaceId) =>
     formatPeople(run.people[nodeIndex(id)]![entry]!, 'short', {
       steady: true,
@@ -108,6 +114,7 @@ export function PhoneWords({ run, clock, cast: { layout, peoplePerFigure } }: Pr
             key={id}
             type="button"
             data-row={id}
+            data-bars={hasBars}
             aria-expanded={id === opened}
             className={name.height >= TWO_LINES ? styles.row : styles.rowLow}
             style={
@@ -126,6 +133,13 @@ export function PhoneWords({ run, clock, cast: { layout, peoplePerFigure } }: Pr
               {formatPeople(run.people[g]![entry]!, 'short', { steady: true })}
               {name.height >= TWO_LINES && `, ${payWords(run, id, entry)}`}
             </span>
+            {hasBars && (
+              <ChangeBar
+                now={run.groups[id].pay[entry]!}
+                start={run.groups[id].pay[0]!}
+                most={most}
+              />
+            )}
           </button>
         );
       })}

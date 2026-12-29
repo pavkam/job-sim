@@ -45,7 +45,7 @@ const openersOn = (part: Locator): Promise<Opener[]> =>
               .replace(/\s+/g, ' ')
               .replace(own, ' ')
               // The heads of columns, and pay beside a number of people: that is a button with a sheet of its own.
-              .replace(name ? /of (?:every )?\$?100 [a-z ]+|, pay .*(?:lower|higher)/gi : '', ' ');
+              .replace(name ? /of (?:every )?\$?100 [a-z ]+|,? pay [−+]?[\d.]+%/gi : '', ' ');
           let box = name ? node.parentElement : node;
           while (box && !/\d/.test(textOf(box))) {
             box = box.parentElement;

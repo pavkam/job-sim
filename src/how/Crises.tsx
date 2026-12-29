@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { ComparedFigure, CrisisComparison } from '../contract';
 import { InfoButton } from '../provenance/InfoButton';
 import { useSheet } from '../provenance/openSheet';
@@ -8,6 +9,7 @@ import {
   comparedOf,
   modelNumber,
   placeOn,
+  rowsOf,
   scaleOf,
   type Scale,
 } from './compared';
@@ -18,9 +20,8 @@ const PARTS = [
   { kind: 'change', name: 'How far it moved' },
 ] as const;
 
-/** The model beside three real crises. Misses are as visible as hits. */
+/** The model beside real crises. Misses are as visible as hits. */
 export function Crises({ crises }: { readonly crises: readonly CrisisComparison[] }) {
-  const [first] = crises;
   const ofToday = [...new Set(crises.flatMap(crisis => crisis.ofToday))];
   const fitted = crises.some(({ figures }) => figures.some(figure => figure.fitted));
   return (
@@ -35,7 +36,7 @@ export function Crises({ crises }: { readonly crises: readonly CrisisComparison[
         </span>
       </p>
       <div className={styles.scroll}>
-        <table className={styles.table}>
+        <table className={styles.table} style={{ '--crises': crises.length } as CSSProperties}>
           <thead>
             <tr>
               <td />
@@ -43,8 +44,8 @@ export function Crises({ crises }: { readonly crises: readonly CrisisComparison[
                 <th key={crisis.iso3} scope="col">
                   {crisis.name}
                   <small>
-                    {crisis.from} to {crisis.to}, {Math.round(Math.abs(crisis.jobs) * 100)} of 100
-                    jobs lost
+                    {crisis.from} to {crisis.to}, {Math.round(Math.abs(crisis.jobs) * 100)}% of jobs
+                    lost
                     <InfoButton
                       question={{ kind: 'facts', iso3: crisis.iso3, keys: [] }}
                       name={`Jobs lost, ${crisis.name}`}
@@ -61,28 +62,29 @@ export function Crises({ crises }: { readonly crises: readonly CrisisComparison[
               <tbody key={kind}>
                 <tr className={styles.part}>
                   <th scope="rowgroup" colSpan={crises.length + 1}>
-                    {name}
+                    <span>{name}</span>
                   </th>
                 </tr>
-                {first?.figures
-                  .filter(figure => figure.kind === kind)
-                  .map(row => (
-                    <tr key={row.id}>
-                      <th scope="row">
-                        {row.name}
-                        <small>{comparedOf(row)}</small>
-                      </th>
-                      {crises.map(crisis => (
+                {rowsOf(crises, kind).map(row => (
+                  <tr key={row.id}>
+                    <th scope="row">
+                      {row.name}
+                      <small>{comparedOf(row)}</small>
+                    </th>
+                    {crises.map(crisis => {
+                      const figure = crisis.figures.find(({ id }) => id === row.id);
+                      return (
                         <td key={crisis.iso3}>
-                          <Compared
-                            crisis={crisis}
-                            figure={crisis.figures.find(({ id }) => id === row.id)!}
-                            scale={scale}
-                          />
+                          {figure ? (
+                            <Compared crisis={crisis} figure={figure} scale={scale} />
+                          ) : (
+                            <span className={styles.missing}>no record</span>
+                          )}
                         </td>
-                      ))}
-                    </tr>
-                  ))}
+                      );
+                    })}
+                  </tr>
+                ))}
               </tbody>
             );
           })}

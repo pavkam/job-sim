@@ -158,12 +158,13 @@
 
 /* The bars of the pay begin at the same place in every row. */
 .occupations {
-  --bar: 2.25rem;
+  --bar: 5.5rem;
+  --bar-high: 8px;
 }
 
 .fewer {
   display: inline-block;
-  min-width: 4.5rem;
+  min-width: 4rem;
 }
 
 .stage :is(.openNumber, .openMore) {
@@ -579,12 +580,17 @@
 }
 
 .group {
-  --bar: 2.25rem;
+  --bar: 4.25rem;
+  --bar-high: 8px;
+}
+
+.group[data-open='true'] {
+  --bar: 7rem;
 }
 
 @media (max-width: 1359px) {
-  .group {
-    --bar: 1.5rem;
+  .group:not([data-open='true']) {
+    --bar: 3.75rem;
   }
 
   .count {
@@ -883,8 +889,6 @@ button.beyond[popovertarget] {
 }
 
 .charts {
-  --bar: 3rem;
-
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--space-3);
@@ -896,12 +900,6 @@ button.beyond[popovertarget] {
   grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
   min-width: 0;
   min-height: 0;
-}
-
-@media (max-width: 1359px) {
-  .charts {
-    --bar: 2rem;
-  }
 }
 
 .chart[data-compared='true'] {
@@ -956,16 +954,21 @@ button.beyond[popovertarget] {
   display: none;
 }
 
-/* A tile of a phone has no room for it behind the bar. */
-@media (max-width: 640px) {
-  .behind {
-    display: none;
-  }
+/* As wide as the tile, so that a small loss is seen too. */
+.tileBar {
+  --bar: 100%;
+  --bar-high: 6px;
+
+  display: flex;
+  padding: 2px 0;
+}
+
+.tileBar[data-beyond='true'] {
+  visibility: hidden;
 }
 
 .why {
   display: grid;
-  justify-self: start;
   padding: 0;
   border: 0;
   background: none;

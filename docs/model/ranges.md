@@ -37,7 +37,7 @@ The 200 positions of an effect are spread evenly: one in each two-hundredth of t
 ## Example
 
 <!-- example:ranges -->
-The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years. From the engine, with 74 effects that moved a line when varied:
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years. From the engine, with 73 effects that moved a line when varied:
 
 | | Main run | Band |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 | Unemployment rate | 4.82% | 4.66% to 4.98% |
 | Chance of unrest within a year | 2.1% | 0.5% to 5.6%, its three rules at their ends |
 
-- **The band is lopsided.** GDP can fall 2.4 times as much as in the main run, but hardly less. Strong effects feed each other: more pay lost means less spending, fewer sales, more jobs lost. Weak ones only take a little away.
+- **The band is lopsided.** GDP can fall 2.5 times as much as in the main run, but hardly less. Strong effects feed each other: more pay lost means less spending, fewer sales, more jobs lost. Weak ones only take a little away.
 - **Drivers of GDP**: `wage_curve` (−0.17% at its low end, −0.28% at its high end), `profit_payout` (−0.31% at its low end, −0.12% at its high end), `investment_response`. Of unemployment: `labour_demand_elasticity` (5.03% at its low end, 4.68% at its high end), `pay_adjust_months`, `wage_curve`.
 - **Unrest is the least sure result.** Its chance spans a factor of 11. Never show it without its range.
 <!-- /example -->

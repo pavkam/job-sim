@@ -20,7 +20,7 @@ interface Props {
   /** "2028 alone", or only the year in a narrow card. */
   readonly head: string;
   readonly rows: readonly YearRow[];
-  /** What all years come to, of 100. */
+  /** What all years come to: "16%". */
   readonly allYears: string;
 }
 
@@ -41,7 +41,7 @@ export function YearLabel({ year, head, rows, allYears }: Props) {
             <StepButton name={`${year}: ${more}`} by={1} onStep={onStep} />
           </p>
         ))}
-        {rows.length === 1 && <p className={styles.yearTotal}>All years: {allYears} of 100</p>}
+        {rows.length === 1 && <p className={styles.yearTotal}>All years: {allYears}</p>}
       </div>
     </div>
   );

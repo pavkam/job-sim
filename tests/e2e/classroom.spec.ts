@@ -169,11 +169,11 @@ test('after "None" a curve can be drawn from exactly on the line, down or up', a
     await page.mouse.up();
   };
   await draw(0.2, 0.6, 50);
-  await expect(losses).not.toHaveText(/^0 of 100/);
-  await expect(newJobs).toHaveText(/^0 new by/);
+  await expect(losses).not.toHaveText(/^0% of/);
+  await expect(newJobs).toHaveText(/^0% new by/);
   await expect(choose('Jobs lost')).toBeChecked();
   await draw(0.75, 0.9, -40);
-  await expect(newJobs).not.toHaveText(/^0 new by/);
+  await expect(newJobs).not.toHaveText(/^0% new by/);
   await expect(choose('New jobs')).toBeChecked();
 });
 

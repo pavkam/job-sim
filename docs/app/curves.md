@@ -21,7 +21,7 @@ $$
 - **Ready-made shapes.** None, steady, slow start, fast start, S-curve, sudden, wave. The row above the cards puts a shape on all 8 groups at once, as jobs lost or as new jobs, whichever is chosen beside it; the menu on each card puts it on that group alone. A shape keeps the total of the line, so only the timing changes. On an empty line it puts 20% of jobs lost or 10% created.
 - **Undo and redo**, also with Ctrl or Cmd and Z.
 
-Under each card stands what the curves add up to, such as "5 of 100 jobs lost by 2040" and "2 new by 2045, at 69% of old pay". The dials below set how much companies produce without the people they let go, what benefits pay, and the years to watch.
+Under each card stands what the curves add up to, in percent of the group's jobs at the start, such as "38% of its jobs lost by 2040" and "15% new by 2045, at 69% of old pay". The dotted line says the steady pace, such as "3% a year", and a picked year says its own share, such as "2034 alone: 4.6% of jobs". The dials below set how much companies produce without the people they let go, what benefits pay, and the years to watch.
 
 ## What the engine gets
 

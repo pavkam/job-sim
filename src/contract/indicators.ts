@@ -451,6 +451,14 @@ export const INDICATORS = [
     what: 'Share of all household spending, by band',
   },
   {
+    id: 'profit_owned_abroad',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of the profits of companies here that belongs to owners abroad',
+  },
+  {
     id: 'company_debt',
     unit: 'share_of_gdp',
     by: '',
@@ -874,7 +882,7 @@ export const INDICATORS = [
     by: '',
     topic: 'labour',
     need: 'app',
-    what: 'Worry about jobs: of 100 people, how many more expect unemployment to rise over the next year than expect it to fall',
+    what: 'Worry about jobs: how many percentage points more people expect unemployment to rise over the next year than expect it to fall',
   },
   {
     id: 'equity_price_per_profit',

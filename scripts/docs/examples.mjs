@@ -397,10 +397,13 @@ const examples = {
   },
 
   async 'crises-long'() {
-    const rows = (await crises()).map(c => {
+    const rows = (await crises()).flatMap(c => {
       const f = c.figures.find(one => one.id === 'longUnemployment');
+      if (f === undefined) {
+        return [];
+      }
       const before = new History(c.iso3, episodes, sources).find('long_term_unemployed_share', c.from)?.value;
-      return [`${c.name} ${c.to}`, before === undefined ? 'no record' : pct(before), pct(f.real), pct(f.model)];
+      return [[`${c.name} ${c.to}`, before === undefined ? 'no record' : pct(before), pct(f.real), pct(f.model)]];
     });
     return table(['Crisis', 'Before', 'Then, real', 'Then, model'], rows);
   },

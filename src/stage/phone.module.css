@@ -18,7 +18,19 @@
 }
 
 .row {
+  --bar: calc(var(--words) - 8px);
+  --bar-high: 4px;
+
   justify-content: center;
+}
+
+/* A line less of air, for the bar. */
+.row[data-bars='true'] {
+  line-height: 13px;
+}
+
+.row[data-bars='true'] b {
+  line-height: 15px;
 }
 
 .rowLow {
@@ -306,8 +318,6 @@
 
 /* The next number looks in at the edge, so that nobody has to be told to swipe. */
 .swipe {
-  --bar: 2rem;
-
   display: flex;
   gap: 16px;
   min-height: 0;
