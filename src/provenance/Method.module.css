@@ -28,8 +28,10 @@
   color: var(--ink);
 }
 
-.formula {
-  margin: var(--space-half) 0 var(--space-1);
-  padding-left: var(--space-2);
-  border-left: 2px solid var(--line);
+.step + .step {
+  margin-top: var(--space-2);
+}
+
+.step p {
+  margin: 0;
 }

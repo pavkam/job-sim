@@ -1,5 +1,5 @@
 import { createElement, type ReactNode } from 'react';
-import type { MathNode } from '../contract';
+import type { FormulaPart, MathNode } from '../contract';
 import { plainFormula } from './plain';
 import styles from './Formula.module.css';
 
@@ -9,7 +9,7 @@ interface Props {
   /** MathML made from data/formulas when the data was built. */
   readonly math?: MathNode;
   /** What each part means, where its name isn't plain. */
-  readonly where?: readonly { readonly name: string; readonly what: string }[];
+  readonly where?: readonly FormulaPart[];
 }
 
 /** "display:block math; color: red" as React wants it. */
@@ -30,10 +30,13 @@ function draw(node: MathNode, key: number): ReactNode {
   if (typeof node === 'string') {
     return node;
   }
-  const [tag, { class: className, style, ...rest }, ...children] = node;
+  const [tag, { class: className, style, display, ...rest }, ...children] = node;
+  // The outer element is laid out by Formula.module.css: as block maths, MathML would centre it.
+  const own =
+    tag === 'math' ? {} : { ...(display && { display }), ...(style && { style: styleOf(style) }) };
   return createElement(
     tag,
-    { key, ...rest, ...(className && { className }), ...(style && { style: styleOf(style) }) },
+    { key, ...rest, ...own, ...(className && { className }) },
     ...children.map((child, k) => draw(child, k)),
   );
 }
@@ -52,9 +55,17 @@ export function Formula({ formula, math, where = [] }: Props) {
       {where.length > 0 && (
         <span className={styles.where}>
           <span className={styles.whereTitle}>where</span>
-          {where.map(({ name, what }) => (
+          {where.map(({ name, what, math: shown }) => (
             <span key={name} className={styles.part}>
-              <i>{name}</i>: {what}
+              {shown ? (
+                <>
+                  <span aria-hidden="true">{draw(shown, 0)}</span>
+                  <span className={styles.spoken}>{name}</span>
+                </>
+              ) : (
+                <i>{name}</i>
+              )}
+              : {what}
             </span>
           ))}
         </span>

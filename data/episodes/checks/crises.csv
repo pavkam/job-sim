@@ -1,406 +1,424 @@
-iso3,indicator,category,year,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
-DEU,unemployment_rate,,2007,second_source,ilostat_une,0.08732,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:2242), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-DEU,gdp,,2007,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 2.89, second source 2.89. Difference in percentage points; 0.7 or less counts as agreeing"
-DEU,inflation,,2007,second_source,imf_weo,0.022852,-0.01,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-DEU,unemployment_rate,,2008,second_source,ilostat_une,0.07508,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:2242), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-DEU,gdp,,2008,second_source,imf_weo,,-0.01,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 0.89, second source 0.88. Difference in percentage points; 0.7 or less counts as agreeing"
-DEU,inflation,,2008,second_source,imf_weo,0.027507,0.12,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-DEU,unemployment_rate,,2009,second_source,ilostat_une,0.0788,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:2242), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-DEU,gdp,,2009,second_source,imf_weo,,0.01,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours -5.55, second source -5.55. Difference in percentage points; 0.7 or less counts as agreeing"
-DEU,inflation,,2009,second_source,imf_weo,0.002333,-0.08,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-DEU,unemployment_rate,,2010,second_source,ilostat_une,0.07043,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:2242), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-DEU,gdp,,2010,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 4.14, second source 4.14. Difference in percentage points; 0.7 or less counts as agreeing"
-DEU,inflation,,2010,second_source,imf_weo,0.01141,0.04,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-DEU,unemployment_rate,,2011,second_source,ilostat_une,0.05967,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:2242), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-DEU,gdp,,2011,second_source,imf_weo,,-0.01,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 3.78, second source 3.77. Difference in percentage points; 0.7 or less counts as agreeing"
-DEU,inflation,,2011,second_source,imf_weo,0.024746,0.4,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-BRA,unemployment_rate,,2013,second_source,ilostat_une,0.07071,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BX:6355), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-BRA,gdp,,2013,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 3.00, second source 3.00. Difference in percentage points; 0.7 or less counts as agreeing"
-BRA,inflation,,2013,second_source,imf_weo,0.062042,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-BRA,unemployment_rate,,2014,second_source,ilostat_une,0.06755,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BX:6355), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-BRA,gdp,,2014,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 0.50, second source 0.50. Difference in percentage points; 0.7 or less counts as agreeing"
-BRA,inflation,,2014,second_source,imf_weo,0.063292,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-BRA,unemployment_rate,,2015,second_source,ilostat_une,0.08538,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BX:6355), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-BRA,gdp,,2015,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours -3.55, second source -3.55. Difference in percentage points; 0.7 or less counts as agreeing"
-BRA,inflation,,2015,second_source,imf_weo,0.090302,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-BRA,unemployment_rate,,2016,second_source,ilostat_une,0.1158,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BX:6355), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-BRA,gdp,,2016,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours -3.28, second source -3.28. Difference in percentage points; 0.7 or less counts as agreeing"
-BRA,inflation,,2016,second_source,imf_weo,0.087396,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-BRA,unemployment_rate,,2017,second_source,ilostat_une,0.12792,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BX:6355), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-BRA,gdp,,2017,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 1.32, second source 1.32. Difference in percentage points; 0.7 or less counts as agreeing"
-BRA,inflation,,2017,second_source,imf_weo,0.034463,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-BRA,unemployment_rate,,2018,second_source,ilostat_une,0.12329,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BX:6355), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-BRA,gdp,,2018,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 1.78, second source 1.78. Difference in percentage points; 0.7 or less counts as agreeing"
-BRA,inflation,,2018,second_source,imf_weo,0.036647,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-THA,unemployment_rate,,1996,second_source,ilostat_une,0.01071,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:741), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-THA,gdp,,1996,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 5.65, second source 5.65. Difference in percentage points; 0.7 or less counts as agreeing"
-THA,inflation,,1996,second_source,imf_weo,0.058249,0.02,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-THA,unemployment_rate,,1997,second_source,ilostat_une,0.00873,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:741), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-THA,gdp,,1997,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours -2.75, second source -2.75. Difference in percentage points; 0.7 or less counts as agreeing"
-THA,inflation,,1997,second_source,imf_weo,0.056281,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-THA,unemployment_rate,,1998,second_source,ilostat_une,0.03404,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:741), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-THA,gdp,,1998,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours -7.63, second source -7.63. Difference in percentage points; 0.7 or less counts as agreeing"
-THA,inflation,,1998,second_source,imf_weo,0.079605,-0.03,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-THA,unemployment_rate,,1999,second_source,ilostat_une,0.02968,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:741), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-THA,gdp,,1999,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 4.57, second source 4.57. Difference in percentage points; 0.7 or less counts as agreeing"
-THA,inflation,,1999,second_source,imf_weo,0.002386,-0.05,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-THA,unemployment_rate,,2000,second_source,ilostat_une,0.02389,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:741), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-THA,gdp,,2000,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 4.46, second source 4.46. Difference in percentage points; 0.7 or less counts as agreeing"
-THA,inflation,,2000,second_source,imf_weo,0.016969,0.1,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-NGA,unemployment_rate,,2014,second_source,ilostat_une,0.04562,0.66,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:8313), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-NGA,gdp,,2014,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 6.31, second source 6.31. Difference in percentage points; 0.7 or less counts as agreeing"
-NGA,inflation,,2014,second_source,imf_weo,0.080474,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-NGA,unemployment_rate,,2015,second_source,ilostat_une,0.04311,0.17,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:8313), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-NGA,gdp,,2015,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 2.65, second source 2.65. Difference in percentage points; 0.7 or less counts as agreeing"
-NGA,inflation,,2015,second_source,imf_weo,0.090094,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-NGA,unemployment_rate,,2016,second_source,ilostat_une,0.0706,2.56,differs_open,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:8313), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing; not traced"
-NGA,gdp,,2016,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours -1.62, second source -1.62. Difference in percentage points; 0.7 or less counts as agreeing"
-NGA,inflation,,2016,second_source,imf_weo,0.156968,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-NGA,unemployment_rate,,2017,second_source,ilostat_une,0.08389,3.56,differs_open,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:8313), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing; not traced"
-NGA,gdp,,2017,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 0.81, second source 0.81. Difference in percentage points; 0.7 or less counts as agreeing"
-NGA,inflation,,2017,second_source,imf_weo,0.165023,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-NGA,unemployment_rate,,2018,second_source,imf_weo,0.225617,17.49,differs_open,job-shock-research,2026-12-29,IMF WEO LUR against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing; not traced
-NGA,gdp,,2018,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 1.92, second source 1.92. Difference in percentage points; 0.7 or less counts as agreeing"
-NGA,inflation,,2018,second_source,imf_weo,0.120951,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-SAU,unemployment_rate,,2014,second_source,ilostat_une,0.05877,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:627), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-SAU,gdp,,2014,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 4.02, second source 4.02. Difference in percentage points; 0.7 or less counts as agreeing"
-SAU,inflation,,2014,second_source,imf_weo,0.018352,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-SAU,unemployment_rate,,2015,second_source,ilostat_une,0.056,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:627), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-SAU,gdp,,2015,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 4.66, second source 4.66. Difference in percentage points; 0.7 or less counts as agreeing"
-SAU,inflation,,2015,second_source,imf_weo,0.011831,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-SAU,unemployment_rate,,2016,second_source,ilostat_une,0.056,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:627), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-SAU,gdp,,2016,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 1.70, second source 1.70. Difference in percentage points; 0.7 or less counts as agreeing"
-SAU,inflation,,2016,second_source,imf_weo,0.029178,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-SAU,unemployment_rate,,2017,second_source,ilostat_une,0.0589,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:627), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-SAU,gdp,,2017,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 1.18, second source 1.18. Difference in percentage points; 0.7 or less counts as agreeing"
-SAU,inflation,,2017,second_source,imf_weo,-0.008588,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-SAU,unemployment_rate,,2018,second_source,ilostat_une,0.06029,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:627), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing"
-SAU,gdp,,2018,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 3.23, second source 3.23. Difference in percentage points; 0.7 or less counts as agreeing"
-SAU,inflation,,2018,second_source,imf_weo,0.024705,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing
-DEU,employment,,2007,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-DEU,workforce,,2007,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-DEU,participation_rate,,2007,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-DEU,unemployment_rate,,2007,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-DEU,employment_by_sector,agri,2007,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-DEU,average_pay,,2007,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before"
-DEU,gdp,,2007,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-DEU,household_consumption,,2007,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-DEU,government_spending,,2007,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-DEU,public_debt,,2007,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-DEU,tax_revenue,,2007,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
-DEU,inflation,,2007,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-DEU,policy_rate,,2007,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-DEU,employment,,2008,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-DEU,workforce,,2008,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-DEU,participation_rate,,2008,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-DEU,unemployment_rate,,2008,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-DEU,employment_by_sector,agri,2008,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-DEU,average_pay,,2008,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before"
-DEU,gdp,,2008,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-DEU,household_consumption,,2008,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-DEU,government_spending,,2008,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-DEU,public_debt,,2008,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-DEU,tax_revenue,,2008,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
-DEU,inflation,,2008,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-DEU,policy_rate,,2008,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-DEU,employment,,2009,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-DEU,workforce,,2009,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-DEU,participation_rate,,2009,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-DEU,unemployment_rate,,2009,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-DEU,employment_by_sector,agri,2009,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-DEU,average_pay,,2009,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before"
-DEU,gdp,,2009,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-DEU,household_consumption,,2009,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-DEU,government_spending,,2009,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-DEU,public_debt,,2009,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-DEU,tax_revenue,,2009,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
-DEU,inflation,,2009,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-DEU,policy_rate,,2009,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-DEU,employment,,2010,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-DEU,workforce,,2010,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-DEU,participation_rate,,2010,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-DEU,unemployment_rate,,2010,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-DEU,employment_by_sector,agri,2010,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-DEU,average_pay,,2010,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before"
-DEU,gdp,,2010,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-DEU,household_consumption,,2010,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-DEU,government_spending,,2010,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-DEU,public_debt,,2010,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-DEU,tax_revenue,,2010,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
-DEU,inflation,,2010,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-DEU,policy_rate,,2010,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-DEU,employment,,2011,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-DEU,workforce,,2011,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-DEU,participation_rate,,2011,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-DEU,unemployment_rate,,2011,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-DEU,employment_by_sector,agri,2011,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-DEU,average_pay,,2011,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before"
-DEU,gdp,,2011,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-DEU,household_consumption,,2011,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-DEU,government_spending,,2011,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-DEU,public_debt,,2011,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-DEU,tax_revenue,,2011,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
-DEU,inflation,,2011,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-DEU,policy_rate,,2011,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-BRA,employment,,2013,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-BRA,workforce,,2013,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-BRA,participation_rate,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-BRA,unemployment_rate,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-BRA,employment_by_sector,agri,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-BRA,informal_share,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-BRA,average_pay,,2013,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before"
-BRA,gdp,,2013,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-BRA,household_consumption,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-BRA,government_spending,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-BRA,public_debt,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-BRA,tax_revenue,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
-BRA,inflation,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-BRA,policy_rate,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-BRA,bad_loans,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
-BRA,employment,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-BRA,workforce,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-BRA,participation_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-BRA,unemployment_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-BRA,employment_by_sector,agri,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-BRA,informal_share,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-BRA,average_pay,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before"
-BRA,gdp,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-BRA,household_consumption,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-BRA,government_spending,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-BRA,public_debt,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-BRA,tax_revenue,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
-BRA,inflation,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-BRA,policy_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-BRA,bad_loans,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
-BRA,employment,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-BRA,workforce,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-BRA,participation_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-BRA,unemployment_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-BRA,employment_by_sector,agri,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-BRA,informal_share,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-BRA,average_pay,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before"
-BRA,gdp,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-BRA,household_consumption,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-BRA,government_spending,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-BRA,public_debt,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-BRA,tax_revenue,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
-BRA,inflation,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-BRA,policy_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-BRA,bad_loans,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
-BRA,employment,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-BRA,workforce,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-BRA,participation_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-BRA,unemployment_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-BRA,employment_by_sector,agri,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-BRA,informal_share,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-BRA,average_pay,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before"
-BRA,gdp,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-BRA,household_consumption,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-BRA,government_spending,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-BRA,public_debt,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-BRA,tax_revenue,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
-BRA,inflation,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-BRA,policy_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-BRA,bad_loans,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
-BRA,employment,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-BRA,workforce,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-BRA,participation_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-BRA,unemployment_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-BRA,employment_by_sector,agri,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-BRA,informal_share,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-BRA,average_pay,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before"
-BRA,gdp,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-BRA,household_consumption,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-BRA,government_spending,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-BRA,public_debt,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-BRA,tax_revenue,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
-BRA,inflation,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-BRA,policy_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-BRA,bad_loans,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
-BRA,employment,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-BRA,workforce,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-BRA,participation_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-BRA,unemployment_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-BRA,employment_by_sector,agri,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-BRA,informal_share,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-BRA,average_pay,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before"
-BRA,gdp,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-BRA,household_consumption,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-BRA,government_spending,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-BRA,public_debt,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-BRA,tax_revenue,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
-BRA,inflation,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-BRA,policy_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-BRA,bad_loans,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
-THA,employment,,1996,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-THA,workforce,,1996,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-THA,participation_rate,,1996,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-THA,unemployment_rate,,1996,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-THA,employment_by_sector,agri,1996,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-THA,gdp,,1996,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-THA,household_consumption,,1996,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-THA,government_spending,,1996,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-THA,public_debt,,1996,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-THA,inflation,,1996,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-THA,employment,,1997,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-THA,workforce,,1997,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-THA,participation_rate,,1997,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-THA,unemployment_rate,,1997,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-THA,employment_by_sector,agri,1997,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-THA,gdp,,1997,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-THA,household_consumption,,1997,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-THA,government_spending,,1997,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-THA,public_debt,,1997,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-THA,inflation,,1997,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-THA,employment,,1998,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-THA,workforce,,1998,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-THA,participation_rate,,1998,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-THA,unemployment_rate,,1998,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-THA,employment_by_sector,agri,1998,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-THA,gdp,,1998,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-THA,household_consumption,,1998,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-THA,government_spending,,1998,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-THA,public_debt,,1998,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-THA,inflation,,1998,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-THA,employment,,1999,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-THA,workforce,,1999,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-THA,participation_rate,,1999,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-THA,unemployment_rate,,1999,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-THA,employment_by_sector,agri,1999,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-THA,gdp,,1999,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-THA,household_consumption,,1999,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-THA,government_spending,,1999,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-THA,public_debt,,1999,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-THA,inflation,,1999,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-THA,employment,,2000,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-THA,workforce,,2000,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-THA,participation_rate,,2000,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-THA,unemployment_rate,,2000,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-THA,employment_by_sector,agri,2000,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-THA,average_pay,,2000,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before"
-THA,gdp,,2000,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-THA,household_consumption,,2000,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-THA,government_spending,,2000,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-THA,public_debt,,2000,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-THA,tax_revenue,,2000,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
-THA,inflation,,2000,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-NGA,employment,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-NGA,workforce,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-NGA,participation_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-NGA,unemployment_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-NGA,employment_by_sector,agri,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-NGA,gdp,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-NGA,government_spending,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-NGA,public_debt,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-NGA,tax_revenue,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
-NGA,inflation,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-NGA,policy_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-NGA,bad_loans,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
-NGA,employment,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-NGA,workforce,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-NGA,participation_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-NGA,unemployment_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-NGA,employment_by_sector,agri,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-NGA,gdp,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-NGA,government_spending,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-NGA,public_debt,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-NGA,tax_revenue,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
-NGA,inflation,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-NGA,policy_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-NGA,bad_loans,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
-NGA,employment,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-NGA,workforce,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-NGA,participation_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-NGA,unemployment_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-NGA,employment_by_sector,agri,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-NGA,gdp,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-NGA,government_spending,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-NGA,public_debt,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-NGA,tax_revenue,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
-NGA,inflation,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-NGA,policy_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-NGA,bad_loans,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
-NGA,employment,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-NGA,workforce,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-NGA,participation_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-NGA,unemployment_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-NGA,employment_by_sector,agri,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-NGA,gdp,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-NGA,government_spending,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-NGA,public_debt,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-NGA,tax_revenue,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
-NGA,inflation,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-NGA,policy_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-NGA,bad_loans,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
-NGA,employment,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-NGA,workforce,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-NGA,participation_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-NGA,unemployment_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-NGA,employment_by_sector,agri,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-NGA,gdp,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-NGA,government_spending,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-NGA,public_debt,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-NGA,tax_revenue,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55
-NGA,inflation,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-NGA,policy_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-NGA,bad_loans,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
-SAU,employment,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-SAU,workforce,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-SAU,participation_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-SAU,unemployment_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-SAU,employment_by_sector,agri,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-SAU,average_pay,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before"
-SAU,gdp,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-SAU,household_consumption,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-SAU,government_spending,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-SAU,public_debt,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-SAU,inflation,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-SAU,bad_loans,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
-SAU,employment,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-SAU,workforce,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-SAU,participation_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-SAU,unemployment_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-SAU,employment_by_sector,agri,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-SAU,average_pay,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before"
-SAU,gdp,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-SAU,household_consumption,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-SAU,government_spending,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-SAU,public_debt,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-SAU,inflation,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-SAU,bad_loans,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
-SAU,employment,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-SAU,workforce,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-SAU,participation_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-SAU,unemployment_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-SAU,employment_by_sector,agri,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-SAU,average_pay,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before"
-SAU,gdp,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-SAU,household_consumption,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-SAU,government_spending,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-SAU,public_debt,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-SAU,inflation,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-SAU,bad_loans,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
-SAU,employment,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-SAU,workforce,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-SAU,participation_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-SAU,unemployment_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-SAU,employment_by_sector,agri,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-SAU,average_pay,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before"
-SAU,gdp,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-SAU,household_consumption,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-SAU,government_spending,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-SAU,public_debt,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-SAU,inflation,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-SAU,bad_loans,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
-SAU,employment,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-SAU,workforce,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before"
-SAU,participation_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9
-SAU,unemployment_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5
-SAU,employment_by_sector,agri,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1
-SAU,average_pay,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before"
-SAU,gdp,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before"
-SAU,household_consumption,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9
-SAU,government_spending,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7
-SAU,public_debt,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5
-SAU,inflation,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1
-SAU,bad_loans,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6
+iso3,indicator,category,year,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note,second_year
+DEU,unemployment_rate,,2007,second_source,ilostat_une,0.08732,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:2242), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+DEU,gdp,,2007,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 2.89, second source 2.89. Difference in percentage points; 0.7 or less counts as agreeing",
+DEU,inflation,,2007,second_source,imf_weo,0.022852,-0.01,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+DEU,bad_loans,,2007,second_source,,,,no_second_source,job-shock-research,2026-12-29,No second source found for this year,
+DEU,unemployment_rate,,2008,second_source,ilostat_une,0.07508,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:2242), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+DEU,gdp,,2008,second_source,imf_weo,,-0.01,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 0.89, second source 0.88. Difference in percentage points; 0.7 or less counts as agreeing",
+DEU,inflation,,2008,second_source,imf_weo,0.027507,0.12,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+DEU,bad_loans,,2008,second_source,ecb_cbd2,0.018919,-1.01,differs_explained,job-shock-research,2026-12-29,"ECB CBD2 I3614, all banks in Germany: 1.89% against ours 2.90%. Difference in percentage points. The ECB divides by all debt instruments, bonds included, not loans alone, so its share is lower; both move the same way.",
+DEU,unemployment_rate,,2009,second_source,ilostat_une,0.0788,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:2242), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+DEU,gdp,,2009,second_source,imf_weo,,0.01,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours -5.55, second source -5.55. Difference in percentage points; 0.7 or less counts as agreeing",
+DEU,inflation,,2009,second_source,imf_weo,0.002333,-0.08,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+DEU,bad_loans,,2009,second_source,ecb_cbd2,0.027234,-0.58,differs_explained,job-shock-research,2026-12-29,"ECB CBD2 I3614, all banks in Germany: 2.72% against ours 3.30%. Difference in percentage points. The ECB divides by all debt instruments, bonds included, not loans alone, so its share is lower; both move the same way.",
+DEU,unemployment_rate,,2010,second_source,ilostat_une,0.07043,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:2242), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+DEU,gdp,,2010,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 4.14, second source 4.14. Difference in percentage points; 0.7 or less counts as agreeing",
+DEU,inflation,,2010,second_source,imf_weo,0.01141,0.04,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+DEU,bad_loans,,2010,second_source,ecb_cbd2,0.023863,-0.81,differs_explained,job-shock-research,2026-12-29,"ECB CBD2 I3614, all banks in Germany: 2.39% against ours 3.20%. Difference in percentage points. The ECB divides by all debt instruments, bonds included, not loans alone, so its share is lower; both move the same way.",
+DEU,unemployment_rate,,2011,second_source,ilostat_une,0.05967,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:2242), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+DEU,gdp,,2011,second_source,imf_weo,,-0.01,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 3.78, second source 3.77. Difference in percentage points; 0.7 or less counts as agreeing",
+DEU,inflation,,2011,second_source,imf_weo,0.024746,0.4,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+DEU,bad_loans,,2011,second_source,ecb_cbd2,0.016148,-1.42,differs_explained,job-shock-research,2026-12-29,"ECB CBD2 I3614, all banks in Germany: 1.61% against ours 3.03%. Difference in percentage points. The ECB divides by all debt instruments, bonds included, not loans alone, so its share is lower; both move the same way.",
+BRA,unemployment_rate,,2013,second_source,ilostat_une,0.07071,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BX:6355), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+BRA,gdp,,2013,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 3.00, second source 3.00. Difference in percentage points; 0.7 or less counts as agreeing",
+BRA,inflation,,2013,second_source,imf_weo,0.062042,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+BRA,unemployment_rate,,2014,second_source,ilostat_une,0.06755,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BX:6355), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+BRA,gdp,,2014,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 0.50, second source 0.50. Difference in percentage points; 0.7 or less counts as agreeing",
+BRA,inflation,,2014,second_source,imf_weo,0.063292,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+BRA,unemployment_rate,,2015,second_source,ilostat_une,0.08538,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BX:6355), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+BRA,gdp,,2015,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours -3.55, second source -3.55. Difference in percentage points; 0.7 or less counts as agreeing",
+BRA,inflation,,2015,second_source,imf_weo,0.090302,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+BRA,unemployment_rate,,2016,second_source,ilostat_une,0.1158,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BX:6355), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+BRA,gdp,,2016,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours -3.28, second source -3.28. Difference in percentage points; 0.7 or less counts as agreeing",
+BRA,inflation,,2016,second_source,imf_weo,0.087396,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+BRA,unemployment_rate,,2017,second_source,ilostat_une,0.12792,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BX:6355), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+BRA,gdp,,2017,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 1.32, second source 1.32. Difference in percentage points; 0.7 or less counts as agreeing",
+BRA,inflation,,2017,second_source,imf_weo,0.034463,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+BRA,unemployment_rate,,2018,second_source,ilostat_une,0.12329,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BX:6355), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+BRA,gdp,,2018,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 1.78, second source 1.78. Difference in percentage points; 0.7 or less counts as agreeing",
+BRA,inflation,,2018,second_source,imf_weo,0.036647,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+THA,unemployment_rate,,1996,second_source,ilostat_une,0.01071,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:741), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+THA,gdp,,1996,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 5.65, second source 5.65. Difference in percentage points; 0.7 or less counts as agreeing",
+THA,inflation,,1996,second_source,imf_weo,0.058249,0.02,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+THA,bad_loans,,1996,second_source,,,,no_second_source,job-shock-research,2026-12-29,Neither WDI nor GFDD has Thailand before 1998,
+THA,unemployment_rate,,1997,second_source,ilostat_une,0.00873,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:741), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+THA,gdp,,1997,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours -2.75, second source -2.75. Difference in percentage points; 0.7 or less counts as agreeing",
+THA,inflation,,1997,second_source,imf_weo,0.056281,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+THA,unemployment_rate,,1998,second_source,ilostat_une,0.03404,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:741), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+THA,gdp,,1998,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours -7.63, second source -7.63. Difference in percentage points; 0.7 or less counts as agreeing",
+THA,inflation,,1998,second_source,imf_weo,0.079605,-0.03,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+THA,bad_loans,,1998,second_source,kawai_takayasu_2000,0.439888,1.09,differs_explained,job-shock-research,2026-12-29,"Kawai and Takayasu, p. 23 (PDF), commercial banks in January 1999, the first month of their table: 44.0%. A month later and still rising, so higher. Their text (p. 11) also says 49% of commercial bank loans at end-1998, measured on a three-month basis; that figure is not traced against ours.",1999
+THA,unemployment_rate,,1999,second_source,ilostat_une,0.02968,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:741), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+THA,gdp,,1999,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 4.57, second source 4.57. Difference in percentage points; 0.7 or less counts as agreeing",
+THA,inflation,,1999,second_source,imf_weo,0.002386,-0.05,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+THA,bad_loans,,1999,second_source,kawai_takayasu_2000,0.385421,-0.06,agrees,job-shock-research,2026-12-29,"Kawai and Takayasu, p. 23 (PDF), table of NPLs 1999, December, all financial institutions: 38.5%. Difference in percentage points; 1 or less counts as agreeing",
+THA,unemployment_rate,,2000,second_source,ilostat_une,0.02389,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:741), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+THA,gdp,,2000,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 4.46, second source 4.46. Difference in percentage points; 0.7 or less counts as agreeing",
+THA,inflation,,2000,second_source,imf_weo,0.016969,0.1,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+THA,bad_loans,,2000,second_source,,,,no_second_source,job-shock-research,2026-12-29,No second source found for this year,
+NGA,unemployment_rate,,2014,second_source,ilostat_une,0.04562,0.66,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:8313), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+NGA,gdp,,2014,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 6.31, second source 6.31. Difference in percentage points; 0.7 or less counts as agreeing",
+NGA,inflation,,2014,second_source,imf_weo,0.080474,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+NGA,unemployment_rate,,2015,second_source,ilostat_une,0.04311,0.17,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:8313), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+NGA,gdp,,2015,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 2.65, second source 2.65. Difference in percentage points; 0.7 or less counts as agreeing",
+NGA,inflation,,2015,second_source,imf_weo,0.090094,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+NGA,unemployment_rate,,2016,second_source,ilostat_une,0.0706,2.56,differs_open,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:8313), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing; not traced",
+NGA,gdp,,2016,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours -1.62, second source -1.62. Difference in percentage points; 0.7 or less counts as agreeing",
+NGA,inflation,,2016,second_source,imf_weo,0.156968,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+NGA,unemployment_rate,,2017,second_source,ilostat_une,0.08389,3.56,differs_open,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:8313), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing; not traced",
+NGA,gdp,,2017,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 0.81, second source 0.81. Difference in percentage points; 0.7 or less counts as agreeing",
+NGA,inflation,,2017,second_source,imf_weo,0.165023,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+NGA,unemployment_rate,,2018,second_source,imf_weo,0.225617,17.49,differs_open,job-shock-research,2026-12-29,IMF WEO LUR against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing; not traced,
+NGA,gdp,,2018,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 1.92, second source 1.92. Difference in percentage points; 0.7 or less counts as agreeing",
+NGA,inflation,,2018,second_source,imf_weo,0.120951,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+SAU,unemployment_rate,,2014,second_source,ilostat_une,0.05877,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:627), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+SAU,gdp,,2014,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 4.02, second source 4.02. Difference in percentage points; 0.7 or less counts as agreeing",
+SAU,inflation,,2014,second_source,imf_weo,0.018352,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+SAU,unemployment_rate,,2015,second_source,ilostat_une,0.056,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:627), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+SAU,gdp,,2015,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 4.66, second source 4.66. Difference in percentage points; 0.7 or less counts as agreeing",
+SAU,inflation,,2015,second_source,imf_weo,0.011831,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+SAU,unemployment_rate,,2016,second_source,ilostat_une,0.056,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:627), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+SAU,gdp,,2016,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 1.70, second source 1.70. Difference in percentage points; 0.7 or less counts as agreeing",
+SAU,inflation,,2016,second_source,imf_weo,0.029178,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+SAU,unemployment_rate,,2017,second_source,ilostat_une,0.0589,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:627), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+SAU,gdp,,2017,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 1.18, second source 1.18. Difference in percentage points; 0.7 or less counts as agreeing",
+SAU,inflation,,2017,second_source,imf_weo,-0.008588,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+SAU,unemployment_rate,,2018,second_source,ilostat_une,0.06029,0,agrees,job-shock-research,2026-12-29,"ILO UNE_DEAP_SEX_AGE_RT_A from the national survey (BA:627), against the ILO modelled rate; difference in percentage points; 1 or less counts as agreeing",
+SAU,gdp,,2018,second_source,imf_weo,,0,agrees,job-shock-research,2026-12-29,"Real GDP growth, World Bank constant prices against IMF WEO NGDP_RPCH. Ours 3.23, second source 3.23. Difference in percentage points; 0.7 or less counts as agreeing",
+SAU,inflation,,2018,second_source,imf_weo,0.024705,0,agrees,job-shock-research,2026-12-29,IMF WEO PCPIPCH against WDI FP.CPI.TOTL.ZG; difference in percentage points; 0.5 or less counts as agreeing,
+DEU,employment,,2007,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+DEU,workforce,,2007,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+DEU,participation_rate,,2007,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+DEU,unemployment_rate,,2007,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+DEU,employment_by_sector,agri,2007,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+DEU,average_pay,,2007,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before",
+DEU,gdp,,2007,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+DEU,household_consumption,,2007,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+DEU,government_spending,,2007,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+DEU,public_debt,,2007,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+DEU,tax_revenue,,2007,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55,
+DEU,inflation,,2007,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+DEU,policy_rate,,2007,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+DEU,bad_loans,,2007,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+DEU,employment,,2008,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+DEU,workforce,,2008,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+DEU,participation_rate,,2008,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+DEU,unemployment_rate,,2008,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+DEU,employment_by_sector,agri,2008,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+DEU,average_pay,,2008,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before",
+DEU,gdp,,2008,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+DEU,household_consumption,,2008,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+DEU,government_spending,,2008,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+DEU,public_debt,,2008,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+DEU,tax_revenue,,2008,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55,
+DEU,inflation,,2008,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+DEU,policy_rate,,2008,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+DEU,bad_loans,,2008,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+DEU,employment,,2009,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+DEU,workforce,,2009,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+DEU,participation_rate,,2009,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+DEU,unemployment_rate,,2009,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+DEU,employment_by_sector,agri,2009,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+DEU,average_pay,,2009,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before",
+DEU,gdp,,2009,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+DEU,household_consumption,,2009,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+DEU,government_spending,,2009,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+DEU,public_debt,,2009,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+DEU,tax_revenue,,2009,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55,
+DEU,inflation,,2009,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+DEU,policy_rate,,2009,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+DEU,bad_loans,,2009,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+DEU,employment,,2010,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+DEU,workforce,,2010,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+DEU,participation_rate,,2010,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+DEU,unemployment_rate,,2010,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+DEU,employment_by_sector,agri,2010,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+DEU,average_pay,,2010,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before",
+DEU,gdp,,2010,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+DEU,household_consumption,,2010,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+DEU,government_spending,,2010,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+DEU,public_debt,,2010,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+DEU,tax_revenue,,2010,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55,
+DEU,inflation,,2010,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+DEU,policy_rate,,2010,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+DEU,bad_loans,,2010,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+DEU,employment,,2011,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+DEU,workforce,,2011,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+DEU,participation_rate,,2011,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+DEU,unemployment_rate,,2011,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+DEU,employment_by_sector,agri,2011,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+DEU,average_pay,,2011,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before",
+DEU,gdp,,2011,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+DEU,household_consumption,,2011,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+DEU,government_spending,,2011,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+DEU,public_debt,,2011,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+DEU,tax_revenue,,2011,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55,
+DEU,inflation,,2011,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+DEU,policy_rate,,2011,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+DEU,bad_loans,,2011,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+BRA,employment,,2013,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+BRA,workforce,,2013,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+BRA,participation_rate,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+BRA,unemployment_rate,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+BRA,employment_by_sector,agri,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+BRA,informal_share,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+BRA,average_pay,,2013,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before",
+BRA,gdp,,2013,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+BRA,household_consumption,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+BRA,government_spending,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+BRA,public_debt,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+BRA,tax_revenue,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55,
+BRA,inflation,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+BRA,policy_rate,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+BRA,bad_loans,,2013,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+BRA,employment,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+BRA,workforce,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+BRA,participation_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+BRA,unemployment_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+BRA,employment_by_sector,agri,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+BRA,informal_share,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+BRA,average_pay,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before",
+BRA,gdp,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+BRA,household_consumption,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+BRA,government_spending,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+BRA,public_debt,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+BRA,tax_revenue,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55,
+BRA,inflation,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+BRA,policy_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+BRA,bad_loans,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+BRA,employment,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+BRA,workforce,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+BRA,participation_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+BRA,unemployment_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+BRA,employment_by_sector,agri,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+BRA,informal_share,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+BRA,average_pay,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before",
+BRA,gdp,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+BRA,household_consumption,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+BRA,government_spending,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+BRA,public_debt,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+BRA,tax_revenue,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55,
+BRA,inflation,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+BRA,policy_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+BRA,bad_loans,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+BRA,employment,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+BRA,workforce,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+BRA,participation_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+BRA,unemployment_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+BRA,employment_by_sector,agri,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+BRA,informal_share,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+BRA,average_pay,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before",
+BRA,gdp,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+BRA,household_consumption,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+BRA,government_spending,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+BRA,public_debt,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+BRA,tax_revenue,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55,
+BRA,inflation,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+BRA,policy_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+BRA,bad_loans,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+BRA,employment,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+BRA,workforce,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+BRA,participation_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+BRA,unemployment_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+BRA,employment_by_sector,agri,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+BRA,informal_share,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+BRA,average_pay,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before",
+BRA,gdp,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+BRA,household_consumption,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+BRA,government_spending,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+BRA,public_debt,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+BRA,tax_revenue,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55,
+BRA,inflation,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+BRA,policy_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+BRA,bad_loans,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+BRA,employment,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+BRA,workforce,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+BRA,participation_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+BRA,unemployment_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+BRA,employment_by_sector,agri,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+BRA,informal_share,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+BRA,average_pay,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before",
+BRA,gdp,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+BRA,household_consumption,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+BRA,government_spending,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+BRA,public_debt,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+BRA,tax_revenue,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55,
+BRA,inflation,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+BRA,policy_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+BRA,bad_loans,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+THA,employment,,1996,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+THA,workforce,,1996,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+THA,participation_rate,,1996,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+THA,unemployment_rate,,1996,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+THA,employment_by_sector,agri,1996,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+THA,gdp,,1996,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+THA,household_consumption,,1996,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+THA,government_spending,,1996,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+THA,public_debt,,1996,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+THA,inflation,,1996,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+THA,bad_loans,,1996,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+THA,employment,,1997,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+THA,workforce,,1997,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+THA,participation_rate,,1997,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+THA,unemployment_rate,,1997,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+THA,employment_by_sector,agri,1997,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+THA,gdp,,1997,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+THA,household_consumption,,1997,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+THA,government_spending,,1997,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+THA,public_debt,,1997,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+THA,inflation,,1997,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+THA,employment,,1998,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+THA,workforce,,1998,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+THA,participation_rate,,1998,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+THA,unemployment_rate,,1998,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+THA,employment_by_sector,agri,1998,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+THA,gdp,,1998,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+THA,household_consumption,,1998,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+THA,government_spending,,1998,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+THA,public_debt,,1998,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+THA,inflation,,1998,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+THA,bad_loans,,1998,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+THA,employment,,1999,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+THA,workforce,,1999,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+THA,participation_rate,,1999,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+THA,unemployment_rate,,1999,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+THA,employment_by_sector,agri,1999,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+THA,gdp,,1999,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+THA,household_consumption,,1999,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+THA,government_spending,,1999,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+THA,public_debt,,1999,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+THA,inflation,,1999,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+THA,bad_loans,,1999,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+THA,employment,,2000,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+THA,workforce,,2000,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+THA,participation_rate,,2000,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+THA,unemployment_rate,,2000,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+THA,employment_by_sector,agri,2000,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+THA,average_pay,,2000,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before",
+THA,gdp,,2000,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+THA,household_consumption,,2000,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+THA,government_spending,,2000,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+THA,public_debt,,2000,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+THA,tax_revenue,,2000,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55,
+THA,inflation,,2000,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+THA,bad_loans,,2000,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+NGA,employment,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+NGA,workforce,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+NGA,participation_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+NGA,unemployment_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+NGA,employment_by_sector,agri,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+NGA,gdp,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+NGA,government_spending,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+NGA,public_debt,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+NGA,tax_revenue,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55,
+NGA,inflation,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+NGA,policy_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+NGA,bad_loans,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+NGA,employment,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+NGA,workforce,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+NGA,participation_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+NGA,unemployment_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+NGA,employment_by_sector,agri,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+NGA,gdp,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+NGA,government_spending,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+NGA,public_debt,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+NGA,tax_revenue,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55,
+NGA,inflation,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+NGA,policy_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+NGA,bad_loans,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+NGA,employment,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+NGA,workforce,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+NGA,participation_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+NGA,unemployment_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+NGA,employment_by_sector,agri,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+NGA,gdp,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+NGA,government_spending,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+NGA,public_debt,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+NGA,tax_revenue,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55,
+NGA,inflation,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+NGA,policy_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+NGA,bad_loans,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+NGA,employment,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+NGA,workforce,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+NGA,participation_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+NGA,unemployment_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+NGA,employment_by_sector,agri,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+NGA,gdp,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+NGA,government_spending,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+NGA,public_debt,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+NGA,tax_revenue,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55,
+NGA,inflation,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+NGA,policy_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+NGA,bad_loans,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+NGA,employment,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+NGA,workforce,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+NGA,participation_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+NGA,unemployment_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+NGA,employment_by_sector,agri,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+NGA,gdp,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+NGA,government_spending,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+NGA,public_debt,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+NGA,tax_revenue,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.02 and 0.55,
+NGA,inflation,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+NGA,policy_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+NGA,bad_loans,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+SAU,employment,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+SAU,workforce,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+SAU,participation_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+SAU,unemployment_rate,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+SAU,employment_by_sector,agri,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+SAU,average_pay,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before",
+SAU,gdp,,2014,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+SAU,household_consumption,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+SAU,government_spending,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+SAU,public_debt,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+SAU,inflation,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+SAU,bad_loans,,2014,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+SAU,employment,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+SAU,workforce,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+SAU,participation_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+SAU,unemployment_rate,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+SAU,employment_by_sector,agri,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+SAU,average_pay,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before",
+SAU,gdp,,2015,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+SAU,household_consumption,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+SAU,government_spending,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+SAU,public_debt,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+SAU,inflation,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+SAU,bad_loans,,2015,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+SAU,employment,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+SAU,workforce,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+SAU,participation_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+SAU,unemployment_rate,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+SAU,employment_by_sector,agri,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+SAU,average_pay,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before",
+SAU,gdp,,2016,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+SAU,household_consumption,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+SAU,government_spending,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+SAU,public_debt,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+SAU,inflation,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+SAU,bad_loans,,2016,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+SAU,employment,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+SAU,workforce,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+SAU,participation_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+SAU,unemployment_rate,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+SAU,employment_by_sector,agri,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+SAU,average_pay,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before",
+SAU,gdp,,2017,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+SAU,household_consumption,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+SAU,government_spending,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+SAU,public_debt,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+SAU,inflation,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+SAU,bad_loans,,2017,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,
+SAU,employment,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+SAU,workforce,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 100000 and 1000000000, and within 25% of the year before",
+SAU,participation_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.3 and 0.9,
+SAU,unemployment_rate,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.5,
+SAU,employment_by_sector,agri,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 1,
+SAU,average_pay,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 1 and 1000000000000, and within 25% of the year before",
+SAU,gdp,,2018,range,,,,agrees,job-shock-research,2026-12-29,"Between 10000000000 and 25000000000000, and within 25% of the year before",
+SAU,household_consumption,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.2 and 0.9,
+SAU,government_spending,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0.03 and 0.7,
+SAU,public_debt,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 2.5,
+SAU,inflation,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between -0.1 and 1,
+SAU,bad_loans,,2018,range,,,,agrees,job-shock-research,2026-12-29,Between 0 and 0.6,

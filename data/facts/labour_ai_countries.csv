@@ -225,3 +225,4 @@ YEM,ai_preparedness,,0.253,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, in
 ZAF,ai_preparedness,,0.497,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
 ZMB,ai_preparedness,,0.371,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
 ZWE,ai_preparedness,,0.305,index,2023,imf_aipi,"IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, 2023",modelled,,
+WLD,ai_preparedness,,0.574,index,2023,imf_aipi,"from 181 countries weighted by workforce (World Bank SL.TLF.TOTL.IN, 2024)",estimated,m_ai_preparedness_world,"Not a measured index: the world starts at 0.35 of the US start with the default slope 5.29."

@@ -36,6 +36,7 @@ function tiny(): WorldRun {
       resentment: series([0.2, 0.3, 0.4], [0.2, 0.2, 0.2]),
       unrestChance: series([0, 0, 0], [0, 0, 0]),
     },
+    informal: series([0, 0, 0], [0, 0, 0]),
   };
 }
 

@@ -60,6 +60,8 @@ export interface Effects {
   ofBand(id: string, band: string): number;
   /** Undefined when nobody has evidence for it. The link is then left out. */
   maybe(id: string): number | undefined;
+  /** After how many months the effect has its full strength, as data/effects says. Throws when it doesn't have the effect. */
+  lag(id: string): number;
 }
 
 /** Whether a row was found in, or is meant for, places like this one. */
@@ -144,5 +146,6 @@ export function readEffects(records: readonly PackedEffect[], country: Country):
     of: id => need(maybe(id), id),
     range: id => need(chooseEffect(records, id, country), id),
     ofBand: (id, band) => need(chooseEffect(records, id, country, band)?.default, `${id} ${band}`),
+    lag: id => need(chooseEffect(records, id, country), id).lagMonths,
   };
 }

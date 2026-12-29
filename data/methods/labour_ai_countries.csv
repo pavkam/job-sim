@@ -1,2 +1,6 @@
 method_id,title,explanation,formula,inputs
 m_ai_preparedness_fill,AI preparedness from similar countries,"The IMF gives no AI Preparedness Index for this country, so it takes the median of the countries with the same World Bank income level in the same ILO region (income level alone when fewer than three are found). It says nothing specific about this country.",ai_preparedness = median over countries of the same income level and region,ai_preparedness
+m_ai_preparedness_world,AI preparedness of the whole world,"The world has no index of its own. This is the index at which the world as a whole starts with AI as far as all countries do together.
+
+How it is made
+For each country, its start against the US is worked out from its index (exp of the slope times its index less the US index). These starts are averaged, each country weighted by its workforce, and the average is turned back into an index. With the default slope the world starts at about a third of the US start. Countries without an IMF index count with their estimated one.",ai_preparedness_WLD = ai_preparedness_USA + ln(sum of workforce × exp(b × (ai_preparedness − ai_preparedness_USA)) / sum of workforce) / b,ai_preparedness|ai_start_per_preparedness

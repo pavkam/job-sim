@@ -41,8 +41,8 @@ How many of those out of work have been so for a year or longer? Nothing was fit
 <!-- example:crises-long -->
 | Crisis | Before | Then, real | Then, model |
 | --- | --- | --- | --- |
-| Greece 2013 | 50.4% | 68.9% | 67.5% |
-| Spain 2013 | 21.0% | 48.4% | 47.6% |
+| Greece 2013 | 50.4% | 68.9% | 67.2% |
+| Spain 2013 | 21.0% | 48.4% | 47.5% |
 | United States 2009 | 9.9% | 16.3% | 6.9% |
 <!-- /example -->
 
@@ -62,13 +62,13 @@ In percent of GDP in the first year, or in points: what really happened, the mod
 <!-- example:crises-money -->
 | Real / model / model with output kept | Greece 2008 to 2013 | Spain 2007 to 2013 | United States 2007 to 2009 | Germany 2008 to 2009 | Brazil 2014 to 2016 | Thailand 1997 to 1998 | Saudi Arabia 2016 to 2018 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| GDP, change | −27.0 / −20.6 / −8.6 | −7.7 / −14.2 / −5.6 | −2.5 / −3.4 / −1.4 | −5.6 / −0.3 / 0.0 | −6.7 / −2.2 / −0.8 | −7.6 / −1.9 / −0.2 | 4.4 / −0.7 / −0.1 |
-| Spending of households, change | −15.1 / −11.2 / −5.9 | −3.2 / −6.1 / −3.0 | −0.7 / −1.9 / −1.0 | −0.9 / −0.1 / 0.0 | −3.0 / −1.3 / −0.7 | −5.3 / −0.7 / −0.2 | −2.3 / −0.3 / −0.1 |
-| Investment, change | −14.9 / −9.7 / −5.1 | −13.6 / −8.8 / −4.4 | −4.0 / −1.4 / −0.6 | no record / −0.1 / 0.0 | no record / −0.7 / −0.2 | no record / −0.8 / 0.0 | no record / −0.4 / −0.1 |
-| Taxes and social contributions, change | −5.5 / −7.9 / −6.2 | −5.9 / −7.0 / −5.8 | −4.4 / −1.3 / −1.2 | −1.2 / −0.1 / −0.1 | −1.6 / −0.7 / −0.4 | no record / −0.3 / −0.1 | no record / −0.3 / −0.2 |
-| Public debt, change | 20.9 / 18.8 / 15.0 | 56.6 / 29.2 / 25.2 | 20.0 / 0.8 / 0.7 | 3.2 / 0.1 / 0.1 | 10.6 / 0.5 / 0.3 | 5.6 / 0.3 / 0.2 | 5.3 / 0.3 / 0.3 |
-| Inequality (Gini), change | 2.5 / 2.2 / 3.1, fitted | 2.0 / 1.2 / 2.0, fitted | −0.2 / 0.4 / 0.4 | no record / 0.0 / 0.0 | no record / 0.2 / 0.3 | no record / 0.1 / 0.1 | no record / 0.0 / 0.1 |
-| Loans not paid back, change | 25.3 / 6.8 / 6.8 | no record / 4.6 / 4.6 | no record / 1.4 / 1.4 | no record / 0.1 / 0.1 | no record / 0.5 / 0.5 | no record / 0.4 / 0.4 | no record / 0.2 / 0.2 |
+| GDP, change | −27.0 / −20.7 / −8.6 | −7.7 / −14.3 / −5.5 | −2.5 / −3.4 / −1.3 | −5.6 / −0.3 / 0.0 | −6.7 / −2.2 / −0.7 | −7.6 / −1.8 / −0.2 | 4.4 / −0.7 / −0.3 |
+| Spending of households, change | −15.1 / −11.3 / −6.0 | −3.2 / −6.1 / −3.0 | −0.7 / −1.9 / −1.0 | −0.9 / −0.1 / 0.0 | −3.0 / −1.4 / −0.7 | −5.3 / −0.7 / −0.2 | −2.3 / −0.3 / −0.2 |
+| Investment, change | −14.9 / −9.8 / −5.2 | −13.6 / −8.8 / −4.3 | −4.0 / −1.5 / −0.5 | no record / −0.1 / 0.0 | no record / −0.7 / −0.2 | no record / −0.7 / 0.0 | no record / −0.4 / −0.1 |
+| Taxes and social contributions, change | −5.5 / −7.9 / −6.2 | −5.9 / −7.0 / −5.8 | −4.4 / −1.3 / −1.2 | −1.2 / −0.1 / −0.1 | −1.6 / −0.7 / −0.5 | no record / −0.3 / 0.0 | no record / 0.0 / 0.0 |
+| Public debt, change | 20.9 / 18.9 / 15.1 | 56.6 / 29.3 / 25.3 | 20.0 / 0.8 / 0.7 | 3.2 / 0.1 / 0.1 | 10.6 / 0.5 / 0.4 | 5.6 / 0.3 / 0.2 | 5.3 / 0.1 / 0.0 |
+| Inequality (Gini), change | 2.5 / 2.2 / 3.1, fitted | 2.0 / 1.2 / 2.0, fitted | −0.2 / 0.4 / 0.4 | no record / 0.0 / 0.0 | no record / 0.2 / 0.3 | no record / 0.1 / 0.1 | no record / 0.1 / 0.1 |
+| Loans not paid back, change | 25.3 / 6.9 / 6.9 | no record / 4.6 / 4.6 | no record / 1.4 / 1.4 | no record / 0.1 / 0.1 | 0.8 / 0.5 / 0.5 | no record / 0.4 / 0.4 | 0.6 / 0.2 / 0.2 |
 <!-- /example -->
 
 - **What we expected for GDP, written before we saw the real series:** a lost job takes only its pay out of what can be produced, so the model should lose clearly less GDP than jobs, about 13% in Greece. If the real loss was larger, that is a miss to report, not a number to tune away.

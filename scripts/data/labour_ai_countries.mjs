@@ -153,6 +153,23 @@ for (const [iso3, , region, level] of countries) {
   facts.push([iso3, 'ai_preparedness', '', value, 'index', 2023, 'imf_aipi', q('median of ' + peers.length + ' countries: ' + level + (same.length >= 3 ? ', ' + region : '')), 'estimated', 'm_ai_preparedness_fill', q('The IMF gives no index for this country.')].join(','));
   checks.push([iso3, 'ai_preparedness', '', 'range', '', '', '', 'agrees', ME, today, q('Between 0 and 1; estimated from ' + peers.length + ' countries')].join(','));
 }
+// The world: the index at which the formula gives the average start of all countries, weighted by their workforce
+const workforce = {};
+for (const r of JSON.parse(await download('wb_SL.TLF.TOTL.IN.json', 'https://api.worldbank.org/v2/country/all/indicator/SL.TLF.TOTL.IN?format=json&per_page=20000&date=2024'))[1]) {
+  if (r.value) {
+    workforce[r.countryiso3code] = r.value;
+  }
+}
+{
+  const indexOf = Object.fromEntries(facts.map((f) => f.split(',')).map((c) => [c[0], Number(c[3])]));
+  const counted = Object.keys(indexOf).filter((c) => workforce[c]);
+  const total = counted.reduce((s, c) => s + workforce[c], 0);
+  const start = counted.reduce((s, c) => s + workforce[c] * Math.exp(firmFit.b * (indexOf[c] - aipi.USA)), 0) / total;
+  const world = aipi.USA + Math.log(start) / firmFit.b;
+  facts.push(['WLD', 'ai_preparedness', '', r3(world), 'index', 2023, 'imf_aipi', q('from ' + counted.length + ' countries weighted by workforce (World Bank SL.TLF.TOTL.IN, 2024)'), 'estimated', 'm_ai_preparedness_world', q('Not a measured index: the world starts at ' + r2(start) + ' of the US start with the default slope ' + r2(firmFit.b) + '.')].join(','));
+  checks.push(['WLD', 'ai_preparedness', '', 'range', '', '', '', world > 0 && world < aipi.USA ? 'agrees' : 'differs_open', ME, today, q('Between 0 and the US index')].join(','));
+  console.log('World: index ' + r3(world) + ', start ' + r2(start) + ' of the US, from ' + counted.length + ' countries and ' + Math.round(total / 1e6) + ' million in the workforce');
+}
 await writeFile('data/facts/labour_ai_countries.csv', head + '\n' + facts.join('\n') + '\n');
 await writeFile('data/checks/labour_ai_countries.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.join('\n') + '\n');
 

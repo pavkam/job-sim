@@ -1,33 +1,44 @@
 import type { ExplanationStep } from '../contract';
+import { Formula } from './Formula';
 import { shortSteps } from './methodParts';
 import { MethodText } from './MethodText';
-import { plainFormula, plainText } from './plain';
+import { plainText } from './plain';
 import styles from './Method.module.css';
 
-/** How a fact came about: a few short steps to read, and everything else for those who unfold it. */
+/**
+ * How a fact came about: a few short steps to read, each with its formula as maths, and everything else for those who unfold
+ * it. Where there is a formula, the words shrink to the first sentence: the formula says the rest.
+ */
 export function Method({ steps }: { readonly steps: readonly ExplanationStep[] }) {
-  const short = steps.flatMap(({ text }) => shortSteps(text));
-  const full = steps.some(({ text, formula }) => formula ?? !short.includes(plainText(text)));
+  const parts = steps.map(step => {
+    const short = shortSteps(step.text);
+    return { step, short: step.formula ? short.slice(0, 1) : short };
+  });
+  const full = parts.some(({ step, short }) => !short.includes(plainText(step.text)));
   return (
     <section className={styles.method}>
       <h3>How it was worked out</h3>
-      {short.length === 1 ? (
-        <p>{short[0]}</p>
-      ) : (
-        <ol>
-          {short.map(step => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
-      )}
+      {parts.map(({ step, short }) => (
+        <div key={step.text} className={styles.step}>
+          {short.length === 1 ? (
+            <p>{short[0]}</p>
+          ) : (
+            <ol>
+              {short.map(words => (
+                <li key={words}>{words}</li>
+              ))}
+            </ol>
+          )}
+          {step.formula && (
+            <Formula formula={step.formula} math={step.formulaMath} where={step.where} />
+          )}
+        </div>
+      ))}
       {full && (
         <details>
           <summary>The method in full</summary>
-          {steps.map(({ text, formula }) => (
-            <div key={text}>
-              <MethodText text={text} />
-              {formula && <p className={styles.formula}>{plainFormula(formula)}</p>}
-            </div>
+          {steps.map(({ text }) => (
+            <MethodText key={text} text={text} />
           ))}
         </details>
       )}

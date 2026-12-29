@@ -4,7 +4,7 @@ This is a teaching model. It shows how job losses travel through an economy and 
 Every number in it is a fact from `data/facts` or an effect from `data/effects`. Rules without a source are listed under "Our own rules".
 
 ## The idea in ten lines
-1. You draw how many jobs disappear and appear in each group of work, year by year.
+1. Your scenario says how many jobs disappear and appear in each group of work, year by year. You answer a few questions or draw it yourself.
 2. Those who lose a job get benefits for as long as their country pays them, then nothing.
 3. They spend less, so companies sell less, buy less from each other and let more people go.
 4. People look for other work, usually paid less. Where many crowd in, pay falls, and cheaper work makes companies hire a few more.
@@ -68,7 +68,7 @@ How the model is run through Greece 2008 to 2013, Spain 2007 to 2013 and the Uni
 | Where a country has no evidence of its own, the effect comes from others, mostly rich countries | how work, family and informal jobs cushion a loss in poor countries |
 | A fifth of any extra profit reaches households as dividends (`profit_payout_households`), and they spend 35% of that (`mpc_dividends`) | gains on shares and what owners abroad get. Where households spend about as much as before the shock, it decides whether that is a little more or a little less |
 | Drawn jobs fill no faster than people there usually find work, and stay open when almost nobody is left without work | companies that pay more to find people, and people who come from abroad |
-| Jobs come back only if you draw them, or if customers or lower pay bring them back | the recovery most countries see. The unemployment line stays high longer than it would |
+| Jobs come back only if your scenario has them, or if customers or lower pay bring them back | the recovery most countries see. The unemployment line stays high longer than it would |
 | Nobody drifts out of the workforce for good because they were out of work for long. In Greece and Spain participation doesn't show it, in the United States it fell, partly because people got older | people who give up for good in some countries |
 | `lasting_pay_loss` cuts pay at once for everyone who finds a job. The studies measure it 3 to 6 years later, for people with long service, and it includes time out of work | pay falls somewhat too much |
 | The drops in spending come from studies of food | other spending may fall more |

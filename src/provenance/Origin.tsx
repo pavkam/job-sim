@@ -3,6 +3,8 @@ import { Link } from 'react-router';
 import type { Explanation, Question } from '../contract';
 import { sayChance, sayRange } from '../design/values';
 import { EffectEntry } from './EffectEntry';
+import { Equations } from './Equations';
+import { Formula } from './Formula';
 import { hasNumber } from '../how/effects';
 import { FEW, kindsOf } from './groups';
 import { RecordEntry } from './RecordEntry';
@@ -120,7 +122,9 @@ export function Origin({ question, what, explanation }: Props) {
                   )}
                   <span className={amount === undefined ? styles.wide : undefined}>
                     {step.text}
-                    {step.formula && <span className={styles.formula}>{step.formula}</span>}
+                    {step.formula && (
+                      <Formula formula={step.formula} math={step.formulaMath} where={step.where} />
+                    )}
                   </span>
                 </li>
               );
@@ -128,6 +132,8 @@ export function Origin({ question, what, explanation }: Props) {
           </ol>
         </section>
       )}
+
+      {simulated && explanation.equations && <Equations equations={explanation.equations} />}
 
       {facts.length > 0 && (
         <section>

@@ -1,8 +1,8 @@
 # Five crises outside the rich West, to test the country rules
 
 The model is compared today only with the US 2007-09, Greece and Spain. This file adds Germany 2008-10, Brazil 2014-17, Thailand 1997-99, Nigeria 2015-17 and Saudi Arabia 2015-17. Each has a year before and a year after.
-- **Records:** `data/episodes/labour_crises.csv`, 311 rows.
-- **Checks:** `data/episodes/checks/crises.csv`. Every record has a range check, and 78 have a second source.
+- **Records:** `data/episodes/labour_crises.csv`, 336 rows.
+- **Checks:** `data/episodes/checks/crises.csv`. Every record has a range check, and 84 have a second source.
 - **Script:** `scripts/data/labour_crises.mjs`. Nothing reads these records until the comparison (`src/engine/compare.ts`) lists the countries.
 
 ## What happened, by year
@@ -38,6 +38,10 @@ Sources:
 - OECD Global Revenue Statistics for taxes.
 - IMF MFS policy rates; for Germany the ECB rate at year end (`m_policy_rate_year_end`).
 - World Bank bad loans (FB.AST.NPER.ZS, nonperforming loans to gross loans) for Brazil, Nigeria and Saudi Arabia, checked only for range.
+- Bad loans for Germany 2007-11 and Thailand 1998-2000 from the World Bank's Global Financial Development Database (GFDD.SI.02), because WDI has none.
+  - Thailand peaks at 42.9% in 1998, then 38.6% and 17.7%. Kawai and Takayasu's monthly table gives 38.5% for December 1999 (agrees) and 44.0% for January 1999.
+  - Thailand 1996 (11.5%, commercial banks) is from their text; nothing has 1997.
+  - Germany (2.7% to 3.3%) is checked against the ECB's banking data, which runs 0.6 to 1.4 points lower because it divides by bonds as well as loans.
 - Household consumption (share of GDP), pay and bad loans are in the records but not in the table.
 
 **The job losses that start a run.** The comparison makes the model's jobs follow the real ones, so these are the inputs:

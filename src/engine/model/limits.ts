@@ -187,6 +187,17 @@ function largestMove(
 
 /** The limits of the records that ship with the engine. */
 const RECORDS = [...parseCsv(labourCsv), ...parseCsv(crisesCsv), ...parseCsv(economyCsv)];
+
+/** One record of the real crises in data/episodes. Throws when there is none, so a rule never runs on a number that isn't there. */
+export function episodeRecord(iso3: string, indicator: IndicatorId, year: number): number {
+  const found = RECORDS.find(
+    one => one.iso3 === iso3 && one.indicator === indicator && one.year === String(year),
+  );
+  if (found?.value === undefined || found.value === '') {
+    throw new Error(`No ${indicator} for ${iso3} in ${year} in data/episodes`);
+  }
+  return Number(found.value);
+}
 export const LIMITS: readonly Limit[] = limitsOf(RECORDS);
 
 /** The figures that have no limit yet, and the crises whose records they wait for. */

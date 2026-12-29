@@ -195,14 +195,6 @@ const SAID: Readonly<Record<string, Said>> = {
     times,
     'People in this kind of work lose their job # as often as the average worker in the US.',
   ],
-  informal_work_from: [
-    percent,
-    'Where more than # of all work is informal, people who lose a job fall back on it.',
-  ],
-  informal_work_entry: [
-    percent,
-    'Each month, up to # of those without income take informal work, the more common it is the more.',
-  ],
   informal_pay_loss: [percent, 'Informal work pays # less than the job they had.'],
   informal_still_looking: [
     percent,

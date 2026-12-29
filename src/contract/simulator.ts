@@ -4,7 +4,16 @@ import type { GroupId, Iso3, NodeId } from './ids';
 import type { MetricId } from './metrics';
 import type { CrisisComparison } from './comparison';
 import type { Contrast } from './contrast';
-import type { EffectRecord, FactKey, FactRecord, Quality, Unit } from './provenance';
+import type {
+  EffectRecord,
+  EquationRecord,
+  FactKey,
+  FactRecord,
+  FormulaPart,
+  MathNode,
+  Quality,
+  Unit,
+} from './provenance';
 import type { DifferenceRanges, Ranges } from './range';
 import type { CauseShare, Run, WorldRun } from './run';
 import type { Scenario } from './scenario';
@@ -79,6 +88,10 @@ export interface ExplanationStep {
   /** Plain words. */
   readonly text: string;
   readonly formula?: string;
+  /** The formula as maths, where the data build made it. The plain formula stays what is read aloud. */
+  readonly formulaMath?: MathNode;
+  /** What each part of the formula means. */
+  readonly where?: readonly FormulaPart[];
   readonly value?: number;
   readonly unit?: Unit;
   /** The value stands by itself. The others between the first and the last step are changes. */
@@ -104,4 +117,6 @@ export interface Explanation {
   readonly causes: readonly CauseShare[];
   /** What the number can't tell. */
   readonly limits: string;
+  /** The rules of the model that make this number what it is, as maths. */
+  readonly equations?: readonly EquationRecord[];
 }

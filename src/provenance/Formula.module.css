@@ -62,3 +62,21 @@
 .part i {
   color: var(--ink);
 }
+
+.rules {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rule {
+  display: block;
+  font-weight: var(--weight-strong);
+}
+
+.label {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}

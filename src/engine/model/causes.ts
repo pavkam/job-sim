@@ -27,8 +27,7 @@ export const PLACE_EFFECTS = {
     'reemployment_long_ratio',
     'downgrade_share',
     'upward_moves',
-    'informal_work_entry',
-    'informal_work_from',
+    'informal_absorption_share',
     'support_counts_from',
   ],
   leftWorkforce: ['exit_workforce', 'return_to_workforce', 'early_retirement'],
@@ -135,7 +134,7 @@ export const CAUSES = {
       up: 'People without income take informal work',
       down: 'People without income take informal work',
       only: true,
-      effects: ['informal_work_entry', 'informal_work_from'],
+      effects: ['informal_absorption_share', 'informal_pay_crowding'],
     },
     {
       id: 'hiring',
@@ -182,8 +181,8 @@ export const CAUSES = {
       effects: [
         'lasting_pay_loss',
         'informal_pay_loss',
-        'informal_work_entry',
-        'informal_work_from',
+        'informal_pay_crowding',
+        'informal_absorption_share',
       ],
     },
     {

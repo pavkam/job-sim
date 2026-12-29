@@ -7,6 +7,7 @@ import type {
   Fact,
   Iso3,
   MethodRecord,
+  EquationRecord,
   Quality,
   SourceRecord,
 } from '../contract';
@@ -64,6 +65,8 @@ export interface PackedEpisode extends PackedRecord {
 export interface LibraryFile {
   readonly sources: Readonly<Record<string, SourceRecord>>;
   readonly methods: Readonly<Record<string, MethodRecord>>;
+  /** The rules of docs/model/equations.md by label. Absent in older files. */
+  readonly equations?: Readonly<Record<string, EquationRecord>>;
 }
 
 /** An effect as effects.json holds it: with the IDs of its sources. */

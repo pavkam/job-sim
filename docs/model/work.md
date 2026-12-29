@@ -2,7 +2,7 @@
 
 ## In plain words
 
-Everyone who works or looks for work at the start is in one of eight groups of work, or out of work. When a job ends, the person goes onto unemployment benefits if their country gives them, onto basic income support if it has that, or onto nothing. Each month some of them find work again, mostly in their own kind of work, some in another, usually for less pay. The longer someone is out of work, the less likely they are to find a job. Some stop looking for a while, a few retire, and where most work is informal, people without income take informal work to get by.
+Everyone who works or looks for work at the start is in one of eight groups of work, or out of work. When a job ends, the person goes onto unemployment benefits if their country gives them, onto basic income support if it has that, or onto nothing. Each month some of them find work again, mostly in their own kind of work, some in another, usually for less pay. The longer someone is out of work, the less likely they are to find a job. Some stop looking for a while, a few retire, and people without income take informal work to get by, more where more of all work is informal.
 
 Three things end jobs: the losses you draw, customers who buy less, and pay that rises again after it fell. Three things open them: the new jobs you draw, customers who come back, and pay that fell, which makes hiring cheaper.
 
@@ -15,7 +15,7 @@ Three things end jobs: the losses you draw, customers who buy less, and pay that
 
 ## Jobs that end
 
-**Drawn.** In each month of year $y$, a group loses a twelfth of the share you drew for that year:
+**Drawn.** In each month of year $y$, a group loses a twelfth of the share your scenario has for that year:
 
 $$
 L_{g,m} = \frac{\ell_{g,y}}{12}\,J^0_g
@@ -120,18 +120,24 @@ Someone out of work because of the shock who gets such a place pushes the person
 
 - **Retiring at once.** `early_retirement` of those laid off retire and stay away. Laid off means jobs drawn as lost and jobs lost because sales fell (`dismiss`). Those who lose a place in normal turnover, those hired only while pay was low and let go when it rises, and those whose place the state takes over don't retire at once, and the illness, crime and early deaths below don't follow them either.
 - **Stopping to look.** Each month `exit_workforce` of those out of work because of the shock stop looking. Of those, `return_to_workforce` start again each month, with the same rights and chances as others who lost their job when they did. While they don't look they get neither benefits nor support, but their savings last as long.
-- **Informal work.** Where more than `informal_work_from` of all work is informal, people without income fall back on it:
+- **Informal work.** People without income fall back on informal work, the more where more of all work is informal, and fewer where more have already crowded in:
 
 $$
-\iota = \iota_{\max}\,\min\!\Big(1, \max\Big(0, \frac{s - s_0}{1 - s_0}\Big)\Big)
+a = \min\Big(0.99,\ a_{\text{BRA}}\,\frac{s}{s_{\text{BRA}}}\Big), \qquad \iota = 1 - (1 - a)^{1/T}, \qquad k_m = \max\Big(0,\ 1 + \kappa\,\frac{I_m}{s\,E^0}\Big)
 $$
 
-- $\iota$: chance in a month that someone without income takes informal work (`intoInformal`).
-- $\iota_{\max}$: `informal_work_entry`, the chance where all work is informal. $s$: the country's `informal_share`. $s_0$: `informal_work_from`.
+$$
+\iota_m = \min\Big(\iota\,k_m,\ \frac{\max(0,\ a\,k_m\,(I_m + N_m) - I_m)}{N_m}\Big)
+$$
 
-They stay in their group, count as working and earn `informal_pay_loss` less than before. They compete for the jobs that come back or open in their group and for the new jobs drawn, not for places in normal turnover, and `informal_still_looking` of them also hold pay down like others who look. No company hired them, so they add nothing to what is produced: they share what customers already spend. For debt, homes and crime they count as without work for the part of their pay they lost. In normal times that way is open too, and still some people are out of work. So people fall back on informal work only while more people look for a job than before the shock, and where new jobs leave fewer looking, that many in informal work look for a job again.
+- $a$: part of those who lost their place who work informally some years later (`absorbed`). $a_{\text{BRA}}$: `informal_absorption_share`, 0.4, measured in Brazil, where $s_{\text{BRA}}$ = 40.7% of all work was informal in 2014 (data/episodes). $s$: the country's `informal_share`. There is no threshold: where little work is informal, few find it.
+- $T$: the months after which `informal_absorption_share` was measured, 60. With a chance $\iota$ each month, $a$ of a group without income would have taken informal work after $T$ months.
+- $k_m$: what crowding leaves of informal pay (`crowded`). $\kappa$: `informal_pay_crowding`, −0.85, the per cent that informal pay falls for each per cent more informal workers. $I_m$: people who fell back on informal work. $s\,E^0$: those in informal work at the start.
+- $\iota_m$: the chance in month $m$. Where crowding has cut informal pay, fewer take it up, and at most $a\,k_m$ of all who lost their place and are without income or in informal work ($I_m + N_m$) are in informal work. $N_m$: people without income.
 
-**Why.** `exit_workforce` is the median monthly flow from unemployment out of the workforce in 31 European countries (Eurostat). `return_to_workforce` was set so that the model matches unemployment and the workforce of Greece in 2013. `early_retirement` and all four rules on informal work are our judgement: we found no study that measures the move into informal work after a layoff. Without the rule, unemployment in India rose by 18 points and stayed there. Before people looked for a job again once fewer were looking than in normal times, India ended the story "Two hard years" with more people at work than without them. `informal_still_looking` is the middle of nothing and everything, because nobody has measured it.
+They stay in their group, count as working and earn $1 - (1 - \ell)\,k_m$ less than before, $\ell$ = `informal_pay_loss`. They compete for the jobs that come back or open in their group and for the new jobs drawn, not for places in normal turnover, and `informal_still_looking` of them also hold pay down like others who look. No company hired them, so they add nothing to what is produced: they share what customers already spend. For debt, homes and crime they count as without work for the part of their pay they lost. In normal times that way is open too, and still some people are out of work. So people fall back on informal work only while more people look for a job than before the shock, and where new jobs leave fewer looking, that many in informal work look for a job again.
+
+**Why.** `exit_workforce` is the median monthly flow from unemployment out of the workforce in 31 European countries (Eurostat). `return_to_workforce` was set so that the model matches unemployment and the workforce of Greece in 2013. `early_retirement` is our judgement. Of those who lost formal jobs to Brazil's tariff cuts, 0.41 worked informally by 2000 and nearly all by 2010 (Dix-Carneiro and Kovak 2019), 0.43 where labour inspection was strict and nearly all where it was weak (Ponczek and Ulyssea 2022). In a downturn fewer formal workers move to informal work at first (Bosch and Maloney 2008), and in Brazil 2015-17, South Africa 2009, Colombia and Mexico 2020 informal work shrank too. So the model reaches 0.4 after five years, not in the first. That it scales with the informal share of each country, and that lower pay slows entry, is our judgement. Informal pay falls 0.85% for 1% more informal workers (Dix-Carneiro and Kovak, Brazil by 2000; gone by 2010, so an upper bound). Without the rule, unemployment in India rose by 18 points and stayed there. Before people looked for a job again once fewer were looking than in normal times, India ended the story "Two hard years" with more people at work than without them. `informal_still_looking` is the middle of nothing and everything, because nobody has measured it.
 
 Illness, crime and early deaths after a layoff are on [Illness, crime and early deaths](health.md).
 
@@ -147,21 +153,21 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 | Month | Office jobs | Benefits | No income | Stopped looking | Unemployment |
 | --- | --- | --- | --- | --- | --- |
 | 0 | 14,049,721 | 2,051,365 | 5,546,283 | 0 | 4.28% |
-| 1 | 13,932,641 | 2,090,239 | 5,612,470 | 11,917 | 4.34% |
-| 12 | 12,670,303 | 2,402,454 | 6,437,850 | 157,809 | 4.99% |
-| 24 | 12,721,883 | 2,309,807 | 6,457,620 | 156,764 | 4.95% |
-| 60 | 12,709,870 | 2,282,612 | 6,367,977 | 150,113 | 4.88% |
+| 1 | 13,932,689 | 2,090,239 | 5,612,417 | 11,917 | 4.34% |
+| 12 | 12,673,190 | 2,401,526 | 6,433,094 | 157,284 | 4.98% |
+| 24 | 12,728,727 | 2,303,071 | 6,435,049 | 153,445 | 4.93% |
+| 60 | 12,726,072 | 2,256,813 | 6,268,556 | 134,385 | 4.81% |
 
 - In month 1, 117,081 office jobs end. 3% retire at once. Of the rest, 37% have a right to benefits. Basic support replaces only 6% of pay there, less than the 10% from which it counts, so the others have no income.
-- By month 12 all 1,404,972 drawn jobs are gone, but office work has only 1,379,418 fewer jobs: some of those laid off found office work again.
-- Unemployment rises by 0.7 points in the first year, less than the 0.8 points of the workforce that the drawn losses alone would make, because people find work, trade places and stop looking. After five years it is 4.88%. In this story no new jobs are drawn, so the only jobs that open are those that lower pay opens and those that customers bring back.
-- After two years 190,000 people have been out of work for a year or longer because of the shock.
+- By month 12 all 1,404,972 drawn jobs are gone, but office work has only 1,376,531 fewer jobs: some of those laid off found office work again.
+- Unemployment rises by 0.7 points in the first year, less than the 0.8 points of the workforce that the drawn losses alone would make, because people find work, trade places and stop looking. After five years it is 4.81%. In this story no new jobs are drawn, so the only jobs that open are those that lower pay opens and those that customers bring back.
+- After two years 187,000 people have been out of work for a year or longer because of the shock.
 <!-- /example -->
 
 ## What it leaves out
 
 - People who give up for good because they were out of work for long. In Greece and Spain participation doesn't show it; in the United States it fell, partly because people got older.
-- Jobs come back only if you draw them, or if customers or lower pay bring them back. Most countries recover by themselves, so the unemployment line stays high longer than it would.
+- Jobs come back only if your scenario has them, or if customers or lower pay bring them back. Most countries recover by themselves, so the unemployment line stays high longer than it would.
 - New jobs fill no faster than people there usually find work, and stay open when almost nobody is left without work. Companies that pay more to find people, and people who come from abroad, are missing.
 - After a layoff people move down a little more often than up, and nobody at work changes the kind of work. The first is measured, the second isn't true: people at work move up the ladder. So those out of work still gather a little where pay is low.
 - `lasting_pay_loss` cuts pay at once for everyone who finds a job. The studies measure it 3 to 6 years later, for people with long service, and it includes time out of work. So pay falls somewhat too much.

@@ -12,6 +12,7 @@ DEU,public_debt,,0.636871,share_of_gdp,2007,imf_weo,"WEO GGXWDG_NGDP, general go
 DEU,tax_revenue,,0.350976,share_of_gdp,2007,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
 DEU,inflation,,0.022983,share,2007,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
 DEU,policy_rate,,0.04,share,2007,ecb_mrr,"ECB FM.B.U2.EUR.4F.KR.MRR_FR.LEV (from October 2008) and MRR_MBR (before), rate in force on 31 December 2007",measured,m_policy_rate_year_end,"The euro area main refinancing rate, which the European Central Bank sets for Germany."
+DEU,bad_loans,,0.027,share,2007,wb_gfdd,GFDD.SI.02 (World Bank source 32),measured,,Bank nonperforming loans to gross loans; WDI has none for this year.
 DEU,employment,,38191245,people,2008,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 DEU,workforce,,41291403,people,2008,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 DEU,participation_rate,,0.59087,share,2008,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
@@ -25,6 +26,7 @@ DEU,public_debt,,0.651703,share_of_gdp,2008,imf_weo,"WEO GGXWDG_NGDP, general go
 DEU,tax_revenue,,0.355812,share_of_gdp,2008,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
 DEU,inflation,,0.026284,share,2008,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
 DEU,policy_rate,,0.025,share,2008,ecb_mrr,"ECB FM.B.U2.EUR.4F.KR.MRR_FR.LEV (from October 2008) and MRR_MBR (before), rate in force on 31 December 2008",measured,m_policy_rate_year_end,"The euro area main refinancing rate, which the European Central Bank sets for Germany."
+DEU,bad_loans,,0.029,share,2008,wb_gfdd,GFDD.SI.02 (World Bank source 32),measured,,Bank nonperforming loans to gross loans; WDI has none for this year.
 DEU,employment,,38072841,people,2009,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 DEU,workforce,,41329614,people,2009,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 DEU,participation_rate,,0.59211,share,2009,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
@@ -38,6 +40,7 @@ DEU,public_debt,,0.723624,share_of_gdp,2009,imf_weo,"WEO GGXWDG_NGDP, general go
 DEU,tax_revenue,,0.364027,share_of_gdp,2009,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
 DEU,inflation,,0.003127,share,2009,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
 DEU,policy_rate,,0.01,share,2009,ecb_mrr,"ECB FM.B.U2.EUR.4F.KR.MRR_FR.LEV (from October 2008) and MRR_MBR (before), rate in force on 31 December 2009",measured,m_policy_rate_year_end,"The euro area main refinancing rate, which the European Central Bank sets for Germany."
+DEU,bad_loans,,0.033,share,2009,wb_gfdd,GFDD.SI.02 (World Bank source 32),measured,,Bank nonperforming loans to gross loans; WDI has none for this year.
 DEU,employment,,38461934,people,2010,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 DEU,workforce,,41376049,people,2010,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 DEU,participation_rate,,0.59312,share,2010,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
@@ -51,6 +54,7 @@ DEU,public_debt,,0.810337,share_of_gdp,2010,imf_weo,"WEO GGXWDG_NGDP, general go
 DEU,tax_revenue,,0.351715,share_of_gdp,2010,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
 DEU,inflation,,0.011038,share,2010,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
 DEU,policy_rate,,0.01,share,2010,ecb_mrr,"ECB FM.B.U2.EUR.4F.KR.MRR_FR.LEV (from October 2008) and MRR_MBR (before), rate in force on 31 December 2010",measured,m_policy_rate_year_end,"The euro area main refinancing rate, which the European Central Bank sets for Germany."
+DEU,bad_loans,,0.032,share,2010,wb_gfdd,GFDD.SI.02 (World Bank source 32),measured,,Bank nonperforming loans to gross loans; WDI has none for this year.
 DEU,employment,,39328684,people,2011,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 DEU,workforce,,41824342,people,2011,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 DEU,participation_rate,,0.59853,share,2011,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
@@ -64,6 +68,7 @@ DEU,public_debt,,0.784751,share_of_gdp,2011,imf_weo,"WEO GGXWDG_NGDP, general go
 DEU,tax_revenue,,0.358782,share_of_gdp,2011,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
 DEU,inflation,,0.020752,share,2011,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
 DEU,policy_rate,,0.01,share,2011,ecb_mrr,"ECB FM.B.U2.EUR.4F.KR.MRR_FR.LEV (from October 2008) and MRR_MBR (before), rate in force on 31 December 2011",measured,m_policy_rate_year_end,"The euro area main refinancing rate, which the European Central Bank sets for Germany."
+DEU,bad_loans,,0.0303,share,2011,wb_gfdd,GFDD.SI.02 (World Bank source 32),measured,,Bank nonperforming loans to gross loans; WDI has none for this year.
 BRA,employment,,91019343,people,2013,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 BRA,workforce,,97945037,people,2013,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 BRA,participation_rate,,0.64313,share,2013,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
@@ -164,6 +169,7 @@ THA,household_consumption,,0.517089,share_of_gdp,1996,wb_wdi_2,NE.CON.PRVT.ZS,me
 THA,government_spending,,0.179617,share_of_gdp,1996,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
 THA,public_debt,,0.151934,share_of_gdp,1996,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
 THA,inflation,,0.058051,share,1996,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+THA,bad_loans,,0.115,share,1996,kawai_takayasu_2000,"p. 11 (PDF): end-1996, B487 billion in NPLs on the books of commercial banks, 11.5% of gross loans",measured,,"Commercial banks only, as the study reports it; Thai rules then classified loans loosely, so this understates."
 THA,employment,,33320485,people,1997,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 THA,workforce,,33613935,people,1997,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 THA,participation_rate,,0.74728,share,1997,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
@@ -184,6 +190,7 @@ THA,household_consumption,,0.516751,share_of_gdp,1998,wb_wdi_2,NE.CON.PRVT.ZS,me
 THA,government_spending,,0.239215,share_of_gdp,1998,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
 THA,public_debt,,0.498809,share_of_gdp,1998,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
 THA,inflation,,0.079947,share,1998,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+THA,bad_loans,,0.429,share,1998,wb_gfdd,GFDD.SI.02 (World Bank source 32),measured,,Bank nonperforming loans to gross loans; WDI has none for this year.
 THA,employment,,33172112,people,1999,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 THA,workforce,,34186775,people,1999,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 THA,participation_rate,,0.73079,share,1999,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
@@ -194,6 +201,7 @@ THA,household_consumption,,0.531886,share_of_gdp,1999,wb_wdi_2,NE.CON.PRVT.ZS,me
 THA,government_spending,,0.264719,share_of_gdp,1999,imf_weo,"WEO GGX_NGDP, general government, % of GDP",measured,,
 THA,public_debt,,0.565852,share_of_gdp,1999,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
 THA,inflation,,0.002847,share,1999,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+THA,bad_loans,,0.386,share,1999,wb_gfdd,GFDD.SI.02 (World Bank source 32),measured,,Bank nonperforming loans to gross loans; WDI has none for this year.
 THA,employment,,34001852,people,2000,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 THA,workforce,,34834037,people,2000,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 THA,participation_rate,,0.73111,share,2000,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
@@ -206,6 +214,7 @@ THA,government_spending,,0.193461,share_of_gdp,2000,imf_weo,"WEO GGX_NGDP, gener
 THA,public_debt,,0.578256,share_of_gdp,2000,imf_weo,"WEO GGXWDG_NGDP, general government, % of GDP",measured,,
 THA,tax_revenue,,0.152622,share_of_gdp,2000,oecd_rs_global,"OECD Global Revenue Statistics, sector S13 general government, total taxes including social contributions, % of GDP",measured,,
 THA,inflation,,0.01592,share,2000,wb_wdi_2,FP.CPI.TOTL.ZG,measured,,Rise of consumer prices over the year before.
+THA,bad_loans,,0.177,share,2000,wb_gfdd,GFDD.SI.02 (World Bank source 32),measured,,Bank nonperforming loans to gross loans; WDI has none for this year.
 NGA,employment,,80773764,people,2014,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 NGA,workforce,,84054830,people,2014,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 NGA,participation_rate,,0.81342,share,2014,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.

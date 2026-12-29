@@ -1,5 +1,5 @@
 /** Writes what the app loads (public/data) and a database to ask questions of (data/build/job-shock.sqlite). */
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { SUMMARY_INDICATORS } from '../../src/contract/country.ts';
@@ -20,6 +20,7 @@ import { coverageOf } from './coverage.ts';
 import { isOwnCheck } from './entered.ts';
 import { noticesOf, sourcesOf } from './sources.ts';
 import { OPTIONAL, TABLES, type Data, type Row, type TableId } from './data.ts';
+import { equationsOf, spokenOf } from './equations.ts';
 import { mathOf, whereOf } from './formulas.ts';
 
 type Cells = Row['cells'];
@@ -168,6 +169,20 @@ export function writeApp(data: Data, folder: string, root: string): void {
           },
         ];
       }),
+    ),
+    equations: Object.fromEntries(
+      equationsOf(readFileSync(join(root, 'docs/model/equations.md'), 'utf8')).map(
+        ({ label, title, spoken, math, where }) => [
+          label,
+          {
+            label,
+            title,
+            spoken,
+            math,
+            where: where.map(part => ({ ...part, name: spokenOf(part.name) })),
+          },
+        ],
+      ),
     ),
   } satisfies LibraryFile);
   save(

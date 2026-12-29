@@ -390,3 +390,4 @@ ZMB,ai_preparedness,,range,,,,agrees,job-shock-research,2026-12-29,"Between 0 an
 ZMB,ai_preparedness,,second_source,,,,no_second_source,job-shock-research,2026-12-29,"No other index of the same kind. Use that follows it: Claude conversations per person aged 15-64 are 0.03 of the US (February 2026)"
 ZWE,ai_preparedness,,range,,,,agrees,job-shock-research,2026-12-29,"Between 0 and 1"
 ZWE,ai_preparedness,,second_source,,,,no_second_source,job-shock-research,2026-12-29,"No other index of the same kind. Use that follows it: Claude conversations per person aged 15-64 are 0.04 of the US (February 2026)"
+WLD,ai_preparedness,,range,,,,agrees,job-shock-research,2026-12-29,"Between 0 and the US index"

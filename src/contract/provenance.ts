@@ -48,7 +48,28 @@ export interface MethodRecord {
   /** The formula as MathML, made from data/formulas when the data is built. The plain formula stays what is read aloud. */
   readonly formulaMath?: MathNode;
   /** What each part of the formula means, where its name isn't plain. */
-  readonly where?: readonly { readonly name: string; readonly what: string }[];
+  readonly where?: readonly FormulaPart[];
+}
+
+/** What a part of a formula means. */
+export interface FormulaPart {
+  /** In plain characters, as it is read aloud. */
+  readonly name: string;
+  readonly what: string;
+  /** The name as maths, where it has an index or a Greek letter. */
+  readonly math?: MathNode;
+}
+
+/** A rule of the model as maths, read from docs/model/equations.md when the data is built. */
+export interface EquationRecord {
+  /** As on that page: C4. */
+  readonly label: string;
+  /** "Unemployment is out of work over the workforce". */
+  readonly title: string;
+  /** The rule in plain characters, read aloud. */
+  readonly spoken: string;
+  readonly math: MathNode;
+  readonly where: readonly FormulaPart[];
 }
 
 export interface CheckRecord {

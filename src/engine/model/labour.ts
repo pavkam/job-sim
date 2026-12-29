@@ -14,6 +14,7 @@ import {
 } from '../../contract';
 import type { Book } from './book';
 import { Ledger } from './ledger';
+import { episodeRecord } from './limits';
 import type { Work } from './month';
 import { clamp, sumOf } from './numbers';
 import type { Rules } from './rules';
@@ -86,9 +87,31 @@ export function beginLabour(input: LabourInput) {
   const supportReach = clamp(fact('assistance_coverage'), 0, 1);
   const supported = supportRate >= e.supportFrom ? supportReach : 0;
   const deathRate = fact('working_age_death_rate') / 100_000 / 12;
-  /** Chance in a month that someone without income takes informal work, where most people work that way. */
-  const intoInformal =
-    e.informalMove * clamp((fact('informal_share') - e.informalFrom) / (1 - e.informalFrom), 0, 1);
+  /**
+   * Of those who lost a formal job, the part who work informally after `informalMonths` (informal_absorption_share): 0.4 in Brazil,
+   * where 40.7% of work was informal in 2014 (data/episodes). Elsewhere in proportion to how much of all work is informal, at most
+   * nearly all. So there is no threshold: where little work is informal, few find it.
+   */
+  const absorbed = clamp(
+    (e.informalAbsorbed * fact('informal_share')) / episodeRecord('BRA', 'informal_share', 2014),
+    0,
+    0.99,
+  );
+  /**
+   * Chance in a month that someone without income takes informal work: after a year about a quarter of `absorbed` have, after
+   * `informalMonths` all of it, and later a little more, as in Brazil, where by twenty years on nearly all had.
+   */
+  const intoInformal = 1 - (1 - absorbed) ** (1 / e.informalMonths);
+  /** People in informal work at the start. Those who fall back share what its customers spend with them. */
+  const informal0 = fact('informal_share') * working0;
+  /**
+   * The part of their old pay that those who fell back on informal work lose. More of them crowd the same customers, so the pay
+   * of each falls by informal_pay_crowding per cent for each per cent more informal workers.
+   */
+  /** What crowding leaves of the pay in informal work: 1 at the start, 0 where it would feed nobody more. */
+  const crowded = (): number =>
+    informal0 > 0 ? Math.max(0, 1 + (e.informalCrowding * sumOf(informal)) / informal0) : 0;
+  const informalLost = (): number => 1 - (1 - e.informalLoss) * crowded();
   const crimeRate = (e.crime * fact('theft_rate')) / 100_000 / 12;
   const dropWith = (part: number): number =>
     clamp(e.dropNoIncome - e.dropPerPay * part, 0, e.dropNoIncome);
@@ -590,8 +613,13 @@ export function beginLabour(input: LabourInput) {
     for (let at = 0; at < covered.length; at++) {
       without += covered[at]! * (1 - onMoney[at % BINS]!) + others[at]! * (1 - reached);
     }
-    const wanted = without * intoInformal;
-    return wanted > 0 ? intoInformal * clamp(lookingMore() / wanted, 0, 1) : 0;
+    // Where crowding has taken part of what informal work pays, fewer take it up. And informal work feeds only so many: of all who
+    // lost their place, at most `absorbed` times what crowding leaves of its pay work there.
+    const already = sumOf(informal);
+    const room = Math.max(0, absorbed * crowded() * (already + without) - already);
+    const chance = without > 0 ? Math.min(intoInformal * crowded(), room / without) : 0;
+    const wanted = without * chance;
+    return wanted > 0 ? chance * clamp(lookingMore() / wanted, 0, 1) : 0;
   }
 
   /** Where new jobs leave fewer people looking than in normal times, that many of those in informal work look for a job again. */
@@ -660,7 +688,7 @@ export function beginLabour(input: LabourInput) {
       // For everyone laid off as long as the studies saw it last. After that for as many as are still out of work because of the
       // shock: no study says that it ends for them. Less for those who get money from the state.
       // Those in informal work count for the part of their pay that they lost.
-      const inWorseWork = informal[g]! * e.informalLoss;
+      const inWorseWork = informal[g]! * informalLost();
       const stillOut = (poolAll > 0 ? (pool / poolAll) * more : 0) + inWorseWork;
       const tempted = pool + inWorseWork;
       const crime =
@@ -1099,19 +1127,20 @@ export function beginLabour(input: LabourInput) {
       const now = payMass[h]! * wage[h]!;
       const usual = jobs[h]! * income[h]!;
       const informalUsual = informal[h]! * income[h]!;
-      const informalLost = informalUsual * e.informalLoss;
-      const earned = now + informalUsual - informalLost;
+      const informalLostNow = informalUsual * informalLost();
+      const earned = now + informalUsual - informalLostNow;
       labourIncome += earned;
       jobsPart += (jobs[h]! - jobs0[h]!) * income[h]! + informalUsual;
       crowdPart += now - agreedPay[h]!;
       overallPart += payMass[h]! * (wageOverall - 1);
-      newPart += agreedPay[h]! - usual - informalLost;
+      newPart += agreedPay[h]! - usual - informalLostNow;
       const savedUsual = onHours[h]! * income[h]!;
       const savedPay = onHours[h]! * Math.min(income[h]!, savedCost(h));
       paidByState += savedPay;
       const stateUsual = hiredByState[h]! * income[h]!;
       const stateLost = stateUsual - hiredByState[h]! * statePay;
-      const gap = (usual - now + informalLost + savedUsual - savedPay + stateLost) * start.mpc[h]!;
+      const gap =
+        (usual - now + informalLostNow + savedUsual - savedPay + stateLost) * start.mpc[h]!;
       payGap += gap;
       payGapBy[h] = gap;
       atUsualPay += usual + informalUsual + savedUsual + stateUsual;
@@ -1151,7 +1180,7 @@ export function beginLabour(input: LabourInput) {
         sumOf(jobs) -
         sumOf(onHours) -
         sumOf(hiredByState) -
-        sumOf(informal) * (1 - e.informalLoss)) /
+        sumOf(informal) * (1 - informalLost())) /
       total;
     /** Share by which pay fell, without the change that comes from which jobs remain. */
     const payLost = base.averagePay > 0 ? -(crowdEach + newEach) / base.averagePay : 0;

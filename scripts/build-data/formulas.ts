@@ -10,8 +10,8 @@ export interface WherePart {
 }
 
 /** MathML for the panel, as a tree that React draws: no HTML is parsed when the app runs. Wide formulas break at equals signs. */
-export const mathOf = (tex: string): MathNode =>
-  treeOf(temml.renderToString(tex, { displayMode: true, throwOnError: true, wrap: '=' }));
+export const mathOf = (tex: string, inline = false): MathNode =>
+  treeOf(temml.renderToString(tex, { displayMode: !inline, throwOnError: true, wrap: '=' }));
 
 const ENTITIES: Readonly<Record<string, string>> = {
   amp: '&',

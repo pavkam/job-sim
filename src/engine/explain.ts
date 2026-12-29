@@ -15,6 +15,7 @@ import {
   PLACE_NAMES,
   type Country,
   type EffectRecord,
+  type EquationRecord,
   type Explanation,
   type ExplanationStep,
   type FactKey,
@@ -235,9 +236,11 @@ export function explainFacts(
     ...new Map(
       facts.flatMap(({ method }) => (method ? [[method.id, method] as const] : [])),
     ).values(),
-  ].map(({ explanation, formula }) => ({
+  ].map(({ explanation, formula, formulaMath, where }) => ({
     text: explanation,
     ...(formula !== '' && { formula }),
+    ...(formulaMath && { formulaMath }),
+    ...(where && { where }),
   }));
   return {
     title: only?.label ?? country.name,
@@ -270,6 +273,26 @@ function ofMoney({ money }: Run): string | undefined {
   }
   return `The interest rate follows that of ${money.decidedBy ?? 'the currency it is tied to'}, which this country’s slump doesn’t move. ${missing}`;
 }
+
+/** The maths of a rule for a step that it says in words. */
+const asMaths = (equation: EquationRecord | undefined) =>
+  equation && { formulaMath: equation.math, where: equation.where };
+
+/**
+ * The rules of docs/model/equations.md, by their labels there, that make each number what it is. C9, that every number out
+ * of a run is its start plus the parts that pushed it, stands with the last step instead.
+ */
+const EQUATIONS_OF: Partial<Record<MetricId, readonly string[]>> = {
+  employed: ['C3'],
+  unemploymentRate: ['C4'],
+  jobsLostShock: ['C6'],
+  gdp: ['C7', 'C8'],
+  taxRevenue: ['C10', 'C16'],
+  budgetBalance: ['C11'],
+  publicDebt: ['C12'],
+  interestCost: ['C13'],
+  gini: ['C14'],
+};
 
 export function explainRun(
   country: Country,
@@ -308,6 +331,7 @@ export function explainRun(
         {
           text: 'In this month, each number rounded',
           formula: figure.of === 'gap' ? 'highest ÷ lowest' : 'start + all changes',
+          ...(figure.of !== 'gap' && asMaths(sources.library.equations?.C9)),
           value,
           unit,
         },
@@ -339,6 +363,11 @@ export function explainRun(
       .map(effect => markBorrowed(effect, country))
       .map(effect => withSources(effect, sources.library)),
     causes,
+    ...(figure.of === 'metric' && {
+      equations: (EQUATIONS_OF[figure.id] ?? []).flatMap(
+        label => sources.library.equations?.[label] ?? [],
+      ),
+    }),
     limits: [
       OF_A_PLACE[figure.id],
       run.scenario.policy === undefined ? undefined : OF_AN_ANSWER[figure.id],

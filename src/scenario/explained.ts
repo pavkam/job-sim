@@ -1,5 +1,6 @@
 import {
   factKey,
+  WORLD,
   type EffectRecord,
   type Explanation,
   type FactKey,
@@ -24,12 +25,13 @@ export const keysOf = ({ occupations }: Taxonomy): FactKey[] => [
 /** Where the use of AI begins, and how we know. */
 function startWords(from: number, { facts }: Explanation): string {
   const us = 'share of work that is in firms with AI today. In the US it is 32%.';
-  if (!facts.some(({ key }) => key === factKey('ai_preparedness'))) {
+  const readiness = facts.find(({ key }) => key === factKey('ai_preparedness'));
+  if (!readiness) {
     return `For AI we begin with the ${us} We have no number for this place and take that of the US.`;
   }
   return from === AI_START
     ? `For AI we go on from the ${us}`
-    : `For AI we go on from the ${us} Elsewhere nobody counted it in the same way. But where a country is more ready for AI, more firms use it. By how ready this country is, we begin with ${sayWhole(from)}.`;
+    : `For AI we go on from the ${us} Elsewhere nobody counted it in the same way. But where a country is more ready for AI, more firms use it. ${readiness.iso3 === WORLD ? 'For the whole world we begin with the average of all countries, by how many people work in each:' : 'By how ready this country is, we begin with'} ${sayWhole(from)}.`;
 }
 
 /** What the (i) of the builder says besides the records: how the answers become curves, and which numbers are only ours. */

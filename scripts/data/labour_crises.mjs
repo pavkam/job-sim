@@ -60,6 +60,14 @@ const gdp = wdi('NY.GDP.MKTP.KD');
 const cons = wdi('NE.CON.PRVT.ZS');
 const cpi = wdi('FP.CPI.TOTL.ZG');
 const npl = wdi('FB.AST.NPER.ZS');
+// Where WDI has no bad loans, the World Bank's Global Financial Development Database (source 32) often has them: Germany, and Thailand from 1998
+const gfdd = series();
+for (const r of JSON.parse(fetchTo('gfdd_SI.02.json', 'https://api.worldbank.org/v2/country/' + ISOS.join(';') + '/indicator/GFDD.SI.02?source=32&format=json&per_page=2000&date=1995:2019'))[1] ?? []) {if (r.value !== null) {put(gfdd, r.countryiso3code, r.date, Number(r.value));}}
+// The second source for Germany: the ECB's consolidated banking data, all banks in Germany, gross non-performing debt instruments as % of all gross debt instruments
+const cbd = series();
+for (const r of table(fetchTo('ecb_cbd2_de_npl.csv', 'https://data-api.ecb.europa.eu/service/data/CBD2/A.DE.W0.67._Z._Z.A.A.I3614._Z._Z._Z._Z._Z._Z.PC?format=csvdata'))) {if (r.OBS_VALUE !== '' && Number(r.OBS_VALUE) > 0) {put(cbd, 'DEU', r.TIME_PERIOD, Number(r.OBS_VALUE));}}
+// Thailand in the crisis, from Kawai and Takayasu (World Bank and ADB, 2000), read from the PDF: end-1996 commercial banks, and December 1999 all financial institutions (NPLs and total loans in baht million)
+const KT = { y1996: 11.5, nplDec1999: 2073967, loansDec1999: 5381049, jan1999: [2349592, 5341347] };
 const poverty = wdi('SI.POV.DDAY');
 
 // IMF WEO, MFS interest rates; OECD Global Revenue Statistics; ECB
@@ -148,7 +156,19 @@ for (const iso of ISOS) {
       if (iso === 'DEU') {add(iso, 'policy_rate', '', pr / 100, 'share', y, 'ecb_mrr', 'ECB FM.B.U2.EUR.4F.KR.MRR_FR.LEV (from October 2008) and MRR_MBR (before), rate in force on 31 December ' + y, 'measured', 'm_policy_rate_year_end', 'The euro area main refinancing rate, which the European Central Bank sets for Germany.');} else {add(iso, 'policy_rate', '', pr / 100, 'share', y, 'imf_mfs_ir', 'IMF MFS_IR MFS166_RT_PT_A_PT (monetary policy-related rate), yearly', 'measured');}
     } else {lack(iso, 'policy_rate ' + y, 'IMF MFS_IR has no policy rate' + (mmrt.get(iso)?.get(y) !== undefined ? ' (money market rate ' + mmrt.get(iso).get(y).toFixed(2) + '%, not used in its place)' : ''));}
     const bl = npl.get(iso)?.get(y);
-    if (bl !== undefined) {add(iso, 'bad_loans', '', Number((bl / 100).toFixed(6)), 'share', y, 'wb_wdi_2', 'FB.AST.NPER.ZS', 'measured', '', 'Bank nonperforming loans to gross loans');} else {lack(iso, 'bad_loans ' + y, 'WDI has none');}
+    const gf = gfdd.get(iso)?.get(y);
+    if (bl !== undefined) {add(iso, 'bad_loans', '', Number((bl / 100).toFixed(6)), 'share', y, 'wb_wdi_2', 'FB.AST.NPER.ZS', 'measured', '', 'Bank nonperforming loans to gross loans');}
+    else if (gf !== undefined) {
+      add(iso, 'bad_loans', '', gf / 100, 'share', y, 'wb_gfdd', 'GFDD.SI.02 (World Bank source 32)', 'measured', '', 'Bank nonperforming loans to gross loans; WDI has none for this year.');
+      const eb = cbd.get(iso)?.get(y);
+      if (eb !== undefined) {checks.push({ iso3: iso, indicator: 'bad_loans', category: '', year: y, check: 'second_source', second_source_id: 'ecb_cbd2', second_value: Number((eb / 100).toFixed(6)), difference_pct: Number((eb - gf).toFixed(2)), result: 'differs_explained', checked_by: ME, checked_on: today, note: 'ECB CBD2 I3614, all banks in Germany: ' + eb.toFixed(2) + '% against ours ' + gf.toFixed(2) + '%. Difference in percentage points. The ECB divides by all debt instruments, bonds included, not loans alone, so its share is lower; both move the same way.' });}
+      if (iso === 'THA' && y === 1999) {const kt = (100 * KT.nplDec1999) / KT.loansDec1999; checks.push({ iso3: iso, indicator: 'bad_loans', category: '', year: y, check: 'second_source', second_source_id: 'kawai_takayasu_2000', second_value: Number((kt / 100).toFixed(6)), difference_pct: Number((kt - gf).toFixed(2)), result: Math.abs(kt - gf) <= 1 ? 'agrees' : 'differs_open', checked_by: ME, checked_on: today, note: 'Kawai and Takayasu, p. 23 (PDF), table of NPLs 1999, December, all financial institutions: ' + kt.toFixed(1) + '%. Difference in percentage points; 1 or less counts as agreeing' });}
+      if (iso === 'THA' && y === 1998) {const kt = (100 * KT.jan1999[0]) / KT.jan1999[1]; checks.push({ iso3: iso, indicator: 'bad_loans', category: '', year: y, second_year: 1999, check: 'second_source', second_source_id: 'kawai_takayasu_2000', second_value: Number((kt / 100).toFixed(6)), difference_pct: Number((kt - gf).toFixed(2)), result: 'differs_explained', checked_by: ME, checked_on: today, note: 'Kawai and Takayasu, p. 23 (PDF), commercial banks in January 1999, the first month of their table: ' + kt.toFixed(1) + '%. A month later and still rising, so higher. Their text (p. 11) also says 49% of commercial bank loans at end-1998, measured on a three-month basis; that figure is not traced against ours.' });}
+      if (!(iso === 'THA' && (y === 1998 || y === 1999)) && eb === undefined) {checks.push({ iso3: iso, indicator: 'bad_loans', category: '', year: y, check: 'second_source', second_source_id: '', second_value: '', difference_pct: '', result: 'no_second_source', checked_by: ME, checked_on: today, note: 'No second source found for this year' });}
+    } else if (iso === 'THA' && y === 1996) {
+      add(iso, 'bad_loans', '', KT.y1996 / 100, 'share', y, 'kawai_takayasu_2000', 'p. 11 (PDF): end-1996, B487 billion in NPLs on the books of commercial banks, 11.5% of gross loans', 'measured', '', 'Commercial banks only, as the study reports it; Thai rules then classified loans loosely, so this understates.');
+      checks.push({ iso3: iso, indicator: 'bad_loans', category: '', year: y, check: 'second_source', second_source_id: '', second_value: '', difference_pct: '', result: 'no_second_source', checked_by: ME, checked_on: today, note: 'Neither WDI nor GFDD has Thailand before 1998' });
+    } else {lack(iso, 'bad_loans ' + y, 'neither WDI nor GFDD has it');}
     if (poverty.get(iso)?.get(y) === undefined) {lack(iso, 'poverty ' + y, 'no World Bank poverty survey that year (also not a contract indicator)');}
   }
 }
@@ -163,7 +183,7 @@ for (const r of rows) {
   checks.push({ iso3: r.iso3, indicator: r.indicator, category: r.category, year: r.year, check: 'range', second_source_id: '', second_value: '', difference_pct: '', result: ok ? 'agrees' : 'differs_open', checked_by: ME, checked_on: today, note: 'Between ' + lo + ' and ' + hi + (JUMPS.has(r.indicator) ? ', and within 25% of the year before' : '') + (ok ? '' : '; outside, not explained') });
 }
 const HEAD = ['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source_id', 'locator', 'quality', 'method_id', 'note'];
-const CH = ['iso3', 'indicator', 'category', 'year', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'];
+const CH = ['iso3', 'indicator', 'category', 'year', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note', 'second_year'];
 writeFileSync('data/episodes/labour_crises.csv', toCsv(HEAD, rows));
 writeFileSync('data/episodes/checks/crises.csv', toCsv(CH, checks));
 const n = (r) => checks.filter((c) => c.result === r).length;

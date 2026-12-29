@@ -135,21 +135,21 @@ flowchart LR
 ## Example
 
 <!-- example:spending -->
-The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept. An office worker spends $49,630 a year at the start and earns $50,190 after tax.
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept. An office worker spends $49,550 a year at the start and earns $50,110 after tax.
 
-- Laid off without benefits, they spend 22% less: $10,920 a year.
-- With benefits that replace 38% of pay, the drop is $0.22 - 0.27 \times 0.38 = 0.117$: $5,827 a year.
-- After benefits (6 months) and savings (2 months) run out, it is $50,190 × 0.6 = $30,110 a year, 61% of what they spent.
+- Laid off without benefits, they spend 22% less: $10,900 a year.
+- With benefits that replace 38% of pay, the drop is $0.22 - 0.27 \times 0.38 = 0.117$: $5,817 a year.
+- After benefits (6 months) and savings (2 months) run out, it is $50,110 × 0.6 = $30,060 a year, 61% of what they spent.
 
 Household spending of the whole country, from the engine, in billions of dollars a year:
 
 | Month | Out of work | Lower pay | Owners | Rest | All, change |
 | --- | --- | --- | --- | --- | --- |
-| 12 | −27.1 | −28.7 | +2.6 | −1.7 | −54.9 |
-| 24 | −32.6 | −60.9 | +7.5 | −0.3 | −86.2 |
-| 60 | −31.3 | −74.6 | +12.5 | −0.2 | −93.6 |
+| 12 | −26.9 | −28.6 | +2.6 | −2.0 | −53.1 |
+| 24 | −31.8 | −60.2 | +7.8 | −0.6 | −73.7 |
+| 60 | −27.5 | −67.7 | +13.7 | −2.2 | −60.0 |
 
-In month 12 lower pay weighs more, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.4% less after five years, and companies have 352,505 fewer jobs because their sales fell.
+In month 12 lower pay weighs more, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.3% less after five years, and companies have 203,739 fewer jobs because their sales fell.
 <!-- /example -->
 
 ## What it leaves out

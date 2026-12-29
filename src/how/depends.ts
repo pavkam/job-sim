@@ -85,8 +85,6 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   illness_normal_entry: 'How many fall too ill to work anyway',
   informal_pay_loss: 'How much less informal work pays',
   informal_still_looking: 'How much people in informal work still hold pay down',
-  informal_work_entry: 'How many without income take informal work',
-  informal_work_from: 'How common informal work must be before people fall back on it',
   investment_response: 'How much less companies invest when they sell less',
   job_multiplier: 'How many jobs nearby go with a lost factory job',
   jobs_adjust_months: 'How fast companies cut jobs when they sell less',

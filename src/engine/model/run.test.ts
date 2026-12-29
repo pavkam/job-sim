@@ -320,18 +320,25 @@ describe('the model', () => {
     expect(fellIll).toBeLessThanOrEqual(1.05 * laidOff * mostIll);
   });
 
-  it('lets people fall back on informal work only where most work is informal, for less pay', () => {
+  it('lets people fall back on informal work the more, the more work is informal, for less pay', () => {
     const inCountry = (informal: number): Run =>
       exampleRun(exampleCountry('USA', { informal_share: informal }), shocked({ lost: 0.03 }));
-    const [formal, middle, mostly] = [0.1, 0.45, 0.9].map(inCountry) as [Run, Run, Run];
-    expect(middle.metrics.unemploymentRate.values).toEqual(formal.metrics.unemploymentRate.values);
-    expect(lastOf(mostly, 'unemploymentRate')).toBeLessThan(lastOf(formal, 'unemploymentRate'));
-    expect(formal.informal.every(count => count === 0)).toBe(true);
-    expect(mostly.informal.at(-1)!).toBeGreaterThan(0);
+    const [none, formal, middle, mostly] = [0, 0.1, 0.45, 0.9].map(inCountry) as [
+      Run,
+      Run,
+      Run,
+      Run,
+    ];
+    expect(none.informal.every(count => count === 0)).toBe(true);
+    expect(formal.informal.at(-1)!).toBeGreaterThan(0);
+    expect(middle.informal.at(-1)!).toBeGreaterThan(formal.informal.at(-1)!);
+    expect(mostly.informal.at(-1)!).toBeGreaterThan(middle.informal.at(-1)!);
+    expect(lastOf(middle, 'unemploymentRate')).toBeLessThan(lastOf(formal, 'unemploymentRate'));
+    expect(lastOf(mostly, 'unemploymentRate')).toBeLessThan(lastOf(middle, 'unemploymentRate'));
     // The new work pays less. Average pay as a whole need not fall more, because fewer people crowd into the other jobs.
     const byNewJobs = (result: Run): number =>
       result.metrics.averagePay.causes.find(({ id }) => id === 'newJobs')!.values[result.months]!;
-    expect(byNewJobs(mostly)).toBeLessThan(byNewJobs(formal));
+    expect(byNewJobs(mostly)).toBeLessThan(byNewJobs(none));
     // Still worse than no shock.
     expect(lastOf(mostly, 'gdp')).toBeLessThan(0);
     expect(lastOf(mostly, 'labourIncome')).toBeLessThan(0);
@@ -658,11 +665,14 @@ describe('the host', () => {
 
   it('adds up the world, and every country of it can be opened', async () => {
     const scenario = shocked({ where: WORLD, lost: 0.03 });
-    const { countries, series, total } = await host.world(scenario);
+    const { countries, series, total, informal } = await host.world(scenario);
     expectConserved(total);
     const alone = await host.runInWorld(scenario, countries[1]!);
     const at = total.months + 1 + 40;
     expect(series.unemploymentRate[at]).toBeCloseTo(alone.metrics.unemploymentRate.values[40]!, 6);
+    // Who fell back on informal work, by country, so that the map can count the jobs that companies lost.
+    expect(informal[at]).toBeCloseTo(alone.informal[40]!, -1);
+    expect(informal.length).toBe(series.employed.length);
   });
 
   it('does not run again for a question about the run on screen', async () => {
@@ -1005,7 +1015,9 @@ describe('who gets the jobs, what they pay and what they add', () => {
       created: yearly(3, 0.2),
       pay: quiet.groups.office.pay.map(() => 0.9),
     };
-    const result = exampleRun(country, { ...quiet, groups: { ...quiet.groups, office } });
+    // Without informal work, which keeps some of those laid off in their group.
+    const formal = exampleCountry('USA', { informal_share: 0 });
+    const result = exampleRun(formal, { ...quiet, groups: { ...quiet.groups, office } });
     const { pay } = result.groups.office;
     const people = result.people[nodeIndex('office')]!;
     // Almost nobody is left there, so the new jobs set the pay.

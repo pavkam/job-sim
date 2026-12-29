@@ -92,7 +92,7 @@ interface Block<V extends string, Config = unknown> {
 
 ## 3. Countries, industries and cohorts as code
 
-The first version of this section said that a kind of economy only names a country. The user corrected that, and the research agrees: some rules really differ. In a slump, state spending stays flat or rises in about 80% of rich countries and falls in more than 90% of developing ones. Informal work grows in slumps, but less where it is already large, which is the opposite of today's start at `informal_work_from` (docs/research/economies.md, main 36ce1a2). These two become implementations (`state.spending: procyclical`, a labour variant for informal work), not thresholds.
+The first version of this section said that a kind of economy only names a country. The user corrected that, and the research agrees: some rules really differ. In a slump, state spending stays flat or rises in about 80% of rich countries and falls in more than 90% of developing ones. Informal work grows in slumps, but less where it is already large, which was the opposite of the first rule, which started at half of all work informal (docs/research/economies.md, main 36ce1a2). That threshold is gone: the part who fall back now grows with the informal share, and crowding lowers its pay. These two become implementations (`state.spending: procyclical`, a labour variant for informal work), not thresholds.
 
 Sketches, with the sources of the country research. Housing and support are mixes like state income and industries: town and village, or formal and informal workers, may live by different rules (India, Nigeria, Ghana). Until a block can run parts side by side, a mix of housing or support has one part.
 

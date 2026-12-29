@@ -193,6 +193,12 @@ Direction and bounds of jobs, pay and benefits ([Losing and finding work](work.m
 
 **W4. More generous benefits cost the state no less and lower no spending.** Benefits pay a share of the old pay, and each point replaced softens the drop in spending by `consumption_drop_per_replacement`, so for benefits $b_1 < b_2$: $X^{\text{welfare}}_m(b_2) \ge X^{\text{welfare}}_m(b_1)$ and $C_m(b_2) \ge C_m(b_1)$. Evidence (Gruber) for the sign. *What it leaves out:* the model has no effect of benefits on how hard people look for work, so it can't show that longer benefits may also keep some out of work longer.
 
+**W5. A little more informal work never makes a jump in who works there.** The part absorbed, $a = \min(0.99, a_{\text{BRA}}\,s / s_{\text{BRA}})$, and the chance $\iota = 1 - (1 - a)^{1/T}$ are continuous in the informal share $s$, so $I_m$ is too. Judgement: that the part absorbed grows with the informal share. The old rule began at half of all work, so Chile got nothing and Mexico almost all.
+
+**W6. No more people fall back on informal work than lost their place**: $I_m \le a\,k_m\,(I_m + N_m) \le$ the jobs lost to the shock and to lower sales. Identity: only those without income enter, and at most $a < 1$ of them.
+
+**W7. Where crowding cuts informal pay more, fewer fall back on it**: for $\kappa_1 < \kappa_2 \le 0$, $I_m(\kappa_1) \le I_m(\kappa_2)$. The fall of pay is evidence (Dix-Carneiro and Kovak 2019); that it slows entry is judgement.
+
 ## The central bank
 
 The rule that sets the rate and prices ([Prices, the central bank and interest rates](money.md)). Proofs in [rate.test.ts](../../src/engine/proofs/rate.test.ts). With $i_m$ the bank's rate, $i_0$ its start, $\bar\imath$ its floor (`rate_floor`), $P_m$ prices against the start and $\omega$ the weight of the country's own slump in the rule:
@@ -217,6 +223,26 @@ What the scenario builder draws is what the run counts ([builder.test.ts](../../
 
 **S4. The change in people at work is named line by line**: $E_m - E^0 = \sum_c \Delta E_{c,m}$, every line has words, the line of the shock is $-L^{\text{run}}_m$ and that of new jobs is $J^{\text{new}}_m$. So a gap between jobs lost and people at work, as in Argentina where informal work takes many of those who lost theirs, is always on a line of its own. Identity.
 
+## The world
+
+The world run ([The world](world.md)) runs every country together, month by month, and adds them up. Proofs in [world.test.ts](../../src/engine/proofs/world.test.ts), on three years in which every group in every country loses 3% of its jobs a year (office work 6%). With $X_s$ and $M_b$ a country's exports and imports at the start, $\lambda_b$ the share of its imports a buyer no longer buys and $\ell_s$ the share of its exports a seller can no longer sell:
+
+**G1. Every dollar not bought is a dollar not sold**: $\sum_s X_s\,\ell_s = \sum_b M_b\,\lambda_b$, for random $\lambda$. Identity of the accounts.
+
+**G2. Each country's trade is counted once.** When one buyer $b$ stops buying, the others lose exactly $M_b$ and $b$ loses nothing of its own sales. So goods that pass through another country, as Taiwan's through Hong Kong or China, are not lost twice. Identity.
+
+**G3. No country loses more than all it sells abroad**: $\lambda_b \le 1$ for all $b$ gives $\ell_s \le 1$. Identity.
+
+**G4. The world is the sum of its countries**: people in every place and every amount in dollars are the sums of the countries' own runs, month by month. Identity.
+
+**G5. The world's unemployment is that of all its people**: $u^{\text{world}}_m = \sum_c U_{c,m} / \sum_c (E_{c,m} + U_{c,m})$, not an average of the rates with fixed weights. Identity.
+
+**G6. The order of the countries doesn't matter**: a shuffled list gives the same world, to the rounding of sums. Each country's lost sales are passed on to the next month, so no country sees another's month before its own. Identity of the method.
+
+**G7. A country seen on its own in a world run is the one the world added up**: the same series, with the same lost sales abroad. Identity.
+
+*What it leaves out:* trade is passed on at its value at the start; no buyer turns to another seller and no prices of trade move.
+
 ## Open findings
 
 | | Rule | Smallest case | Where | Status |
@@ -227,6 +253,7 @@ What the scenario builder draws is what the run counts ([builder.test.ts](../../
 | F4 | C16 | at the start, taxes by kind exceed the state's income by 68% in Costa Rica, 45% in Guinea, 41% in Bolivia, 19% in Tunisia, 15% in Morocco, 14% in Barbados and Guatemala, 5% in Togo, 3% in Jamaica | the sources of taxes by kind and of the state's income don't cover the same parts of the state; [start.ts](../../src/engine/model/start.ts) takes both as they are | closed: taxes are now counted for the same part of the state as its income, in [countries_state_taxes.csv](../../data/facts/countries_state_taxes.csv), with the commit "Facts: taxes counted for the same part of the state as its income, spending and balance" |
 | F5 | M1 | any run with the answer "the state hires" (Pakistan, seed 10 of the proofs: GDP 0.16% above capacity in month 84) | capacity counts companies only, GDP also what the state's new jobs make | the code is right; the (i) of capacity should say so |
 | F6 | S3 | Italy, seed 28 of builder.test.ts (answers printed by the test): by 2045 the builder drew new jobs for 32.0% of the jobs at the start, the run filled 31.6%; the 0.33% waiting for people are in no line | the places waiting are kept inside [labour.ts](../../src/engine/model/labour.ts) (`open`) and not in the run | open |
+| F7 | G5 | the world, every group losing 3% a year for three years (office work 6%): the world's unemployment is 8.96% in month 37, its people give 8.95% | [world.ts](../../src/engine/world.ts) averages rates by the workforce at the start (`combine: 'people'`), while the workforce itself changes | closed: the world takes the people of all countries, and the causes share the small difference |
 
 ## The scenario builder
 

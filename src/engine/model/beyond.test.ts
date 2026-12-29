@@ -163,7 +163,7 @@ it('measures state debt by how fast it rises, so a slow rise over many years sta
 });
 
 it('is not calmed by informal work, which many fall back on where most work is informal', () => {
-  const { beyond, metrics, total, informal } = run(0.4, 0.9);
+  const { beyond, metrics, total, informal } = run(0.3, 0.9);
   const { values, baseline } = metrics.employed;
   expect(informal.at(-1)!).toBeGreaterThan(0.1 * total);
   expect(baseline - values.at(-1)!).toBeLessThan(jobsLimit * total);

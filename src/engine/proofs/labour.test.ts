@@ -6,10 +6,12 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { effectiveShares, GROUP_IDS, type Run, type Scenario } from '../../contract';
+import { simulate } from '../model/run';
+import { TAXONOMY } from '../taxonomy';
 import { byGroup, openProofs, told, type Case } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
-const { drawCases, runOf } = openProofs(path =>
+const { drawCases, runOf, library } = openProofs(path =>
   Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown),
 );
 
@@ -125,5 +127,78 @@ describe('benefits', () => {
         ),
       ).toBe(-1);
     }
+  }, 60_000);
+});
+
+describe('informal work', () => {
+  /** Brazil, a country where informal work is common and formal jobs are lost, under one shock drawn from the proofs. */
+  async function brazil(): Promise<{
+    scenario: Scenario;
+    country: Awaited<ReturnType<typeof library.country>>;
+  }> {
+    const [one] = await drawCases(1, 1501);
+    return {
+      scenario: only({ ...one!, scenario: { ...one!.scenario, where: 'BRA' } }, 'lost'),
+      country: await library.country('BRA'),
+    };
+  }
+
+  // Theory: the part absorbed grows in proportion to the informal share, with no threshold, so a hair more informal work moves
+  // the people in it by a hair (W5). The old rule took nobody below half of all work informal and nearly all above it.
+  it('W5 a little more informal work never makes a jump in who works there', async () => {
+    const { scenario, country } = await brazil();
+    const at = async (share: number) => {
+      const facts = {
+        ...country.facts,
+        informal_share: { ...country.facts.informal_share!, value: share },
+      };
+      const run = await runOf(scenario, { ...country, facts });
+      return run.informal[run.months]! / run.total;
+    };
+    const shares = [0.3, 0.4, 0.45, 0.49, 0.5, 0.51, 0.55, 0.6, 0.7];
+    const found = await Promise.all(shares.map(at));
+    for (let k = 1; k < shares.length; k++) {
+      const slope = Math.abs(found[k]! - found[k - 1]!) / (shares[k]! - shares[k - 1]!);
+      expect(
+        slope,
+        `from ${shares[k - 1]} to ${shares[k]}: ${found[k - 1]} to ${found[k]}`,
+      ).toBeLessThan(1);
+    }
+  }, 60_000);
+
+  // Identity: only who lost a place falls back on informal work, and of them at most `absorbed` < 1 (W6).
+  it('W6 no more people fall back on informal work than lost their place', async () => {
+    for (const one of await drawCases(20, 1601)) {
+      const run = await runOf(one.scenario);
+      const lost = (m: number) =>
+        run.metrics.jobsLostShock.values[m]! + Math.max(0, run.metrics.jobsLostKnockOn.values[m]!);
+      const m = firstMonth(run, k => run.informal[k]! <= lost(k) + 1);
+      expect(m, told(one, `informal ${run.informal[m]} in month ${m}, lost ${lost(m)}`)).toBe(-1);
+    }
+  }, 60_000);
+
+  // Theory: who falls back shares what the customers of informal work spend, so pay there falls as more come, and fewer come
+  // where it pays less (W7). Evidence for the fall (Dix-Carneiro and Kovak); that it slows entry is our judgement.
+  it('W7 where crowding cuts informal pay more, fewer fall back on informal work', async () => {
+    const { scenario, country } = await brazil();
+    const records = await library.effects();
+    const crowding = (strength: number) =>
+      records.map(one =>
+        one.id === 'informal_pay_crowding' ? { ...one, default: strength } : one,
+      );
+    const [none, some, strong] = [0, -0.85, -1].map(strength =>
+      simulate(country, scenario, crowding(strength), TAXONOMY),
+    );
+    const m = firstMonth(
+      none!,
+      k =>
+        strong!.informal[k]! <= some!.informal[k]! + 1 &&
+        some!.informal[k]! <= none!.informal[k]! + 1,
+    );
+    expect(
+      m,
+      `month ${m}: ${none!.informal[m]}, ${some!.informal[m]}, ${strong!.informal[m]}`,
+    ).toBe(-1);
+    expect(some!.informal[some!.months]!).toBeLessThan(none!.informal[none!.months]!);
   }, 60_000);
 });

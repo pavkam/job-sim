@@ -65,6 +65,7 @@ export function runWorld(
   const series = Object.fromEntries(
     WORLD_METRIC_IDS.map(id => [id, new Float32Array(entries * countries.length)]),
   ) as Record<WorldMetricId, Float32Array>;
+  const informalBy = new Float32Array(entries * countries.length);
   const allPeople = countries.reduce((sum, country) => sum + weightOf(country, 'workforce'), 0);
   const allGdp = countries.reduce((sum, country) => sum + weightOf(country, 'gdp'), 0);
   let metrics: Record<MetricId, Series> | undefined;
@@ -132,6 +133,7 @@ export function runWorld(
       add(sectors[k]!.sales, one.sales, byGdp);
     });
     WORLD_METRIC_IDS.forEach(id => series[id].set(run.metrics[id].values, c * entries));
+    informalBy.set(run.informal, c * entries);
 
     metrics ??= emptyLike(run, entries);
     for (const { id, combine } of METRICS) {
@@ -152,6 +154,7 @@ export function runWorld(
       values[m] = working === 0 ? 0 : value / working;
     });
   });
+  metrics.unemploymentRate = ofAllPeople(metrics.unemploymentRate, people);
   const all = beyondReal({ metrics, informal, total });
   const allLimits = beyondLimits({ metrics, informal, total });
   const studies = beyondSpans({ metrics });
@@ -160,6 +163,7 @@ export function runWorld(
     unrest,
     beyond,
     series,
+    informal: informalBy,
     total: {
       scenario,
       months: entries - 1,
@@ -187,6 +191,32 @@ export function runWorld(
     world,
     abroad: new Map(countries.map(({ iso3 }, c) => [iso3, { exportsLost: exportsLost[c]! }])),
   };
+}
+
+const LOOKING = [NODE_IDS.indexOf('benefits'), NODE_IDS.indexOf('noIncome')];
+
+/**
+ * The world's unemployment is that of all its people. An average of the countries' rates drifts away from it, because more
+ * people leave the workforce in one country than in another. The causes take the small difference, each by its size.
+ */
+function ofAllPeople(average: Series, people: readonly Float64Array[]): Series {
+  const values = average.values.map((_, m) => {
+    const looking = LOOKING.reduce((sum, node) => sum + people[node]![m]!, 0);
+    const working = GROUP_IDS.reduce((sum, _id, g) => sum + people[g]![m]!, 0);
+    return looking / (looking + working);
+  });
+  const baseline = values[0]!;
+  const causes = average.causes.map(cause => ({ ...cause, values: cause.values.slice() }));
+  values.forEach((value, m) => {
+    const missing = value - baseline - causes.reduce((sum, cause) => sum + cause.values[m]!, 0);
+    const size = causes.reduce((sum, cause) => sum + Math.abs(cause.values[m]!), 0);
+    if (size > 0) {
+      causes.forEach(cause => {
+        cause.values[m]! += (missing * Math.abs(cause.values[m]!)) / size;
+      });
+    }
+  });
+  return { ...average, values, baseline, causes };
 }
 
 function weightOf(country: Country, indicator: 'workforce' | 'gdp'): number {

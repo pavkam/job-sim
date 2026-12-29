@@ -36,7 +36,7 @@ export const METRICS = [
     better: 'less',
     combine: 'sum',
     name: 'Jobs lost to the shock',
-    what: 'All jobs lost so far to the losses you drew',
+    what: 'All jobs lost so far to the losses in your scenario',
   },
   {
     id: 'jobsLostKnockOn',
@@ -52,7 +52,7 @@ export const METRICS = [
     better: 'more',
     combine: 'sum',
     name: 'New jobs filled',
-    what: 'People who took one of the new jobs you drew',
+    what: 'People who took one of the new jobs in your scenario',
   },
   {
     id: 'averagePay',

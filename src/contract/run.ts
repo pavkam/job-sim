@@ -226,6 +226,11 @@ export interface WorldRun {
   readonly beyond: readonly Run['beyond'][];
   /** Value of country c at month m is at `c * (months + 1) + m`. */
   readonly series: Readonly<Record<WorldMetricId, Float32Array>>;
+  /**
+   * People who lost their place at work and fell back on informal work, by country and month, laid out as `series`. They are
+   * part of `employed`, so the jobs that companies lost are the fall of `employed` and these together.
+   */
+  readonly informal: Float32Array;
 }
 
 export interface CauseShare {
