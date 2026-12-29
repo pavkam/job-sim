@@ -4,7 +4,7 @@ import { withArticle } from '../app/names';
 import { useCountries } from '../app/simulator';
 import type { Run } from '../contract';
 import { useShockFrom, useWorldRun } from '../world/context';
-import { noLimitWords, outsideAt, reasonsAt } from './beyond';
+import { noLimitWords, outsideAt, reasonsAt, studiesAt } from './beyond';
 import type { StageClock } from './clock';
 import styles from './notice.module.css';
 import { useEntry } from './useClock';
@@ -27,6 +27,7 @@ export function NotAForecast({ run, clock, className = '' }: Props) {
   const { value: countries } = useCountries();
   const outside = world && outsideAt(world, entry);
   const reasons = reasonsAt(run, entry);
+  const studies = studiesAt(run, entry);
   const isShockBeyond = shock !== null && (outside?.countries.includes(shock) ?? false);
   const isBeyond = reasons.length > 0 || isShockBeyond;
   return (
@@ -69,8 +70,7 @@ export function NotAForecast({ run, clock, className = '' }: Props) {
               </p>
             )}
             <p>
-              The studies behind the model no longer apply here.{' '}
-              <b>Read the direction, not the numbers.</b>
+              The model was not made for this. <b>Read the direction, not the numbers.</b>
             </p>
           </>
         ) : (
@@ -96,6 +96,15 @@ export function NotAForecast({ run, clock, className = '' }: Props) {
           </p>
         )}
         <p>{noLimitWords()} have no such limit yet, since records of some crises are missing.</p>
+        {studies && (
+          <p>
+            {studies.effects === 1
+              ? 'One effect in the model is'
+              : `${studies.effects} effects in the model are`}{' '}
+            used further than the studies behind {studies.effects === 1 ? 'it' : 'them'} looked, the
+            first since {studies.since}. That makes the numbers less sure.
+          </p>
+        )}
         <Link to="/how-it-works">How it works</Link>
       </div>
     </div>

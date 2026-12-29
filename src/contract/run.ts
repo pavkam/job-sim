@@ -101,6 +101,24 @@ export interface BeyondLimit {
   readonly within?: number;
 }
 
+/**
+ * From entry `from` on, an effect is used with an input outside the span in which its study saw it: `value` against the bound
+ * `limit` it crossed. The span is `low` to `high`, of which one end may be open.
+ */
+export interface BeyondStudy {
+  readonly from: number;
+  /** Its ID in data/effects. */
+  readonly effect: string;
+  /** What the study saw, as in data/spans: 'unemployment_rate', 'unemployment_change_12m', … */
+  readonly input: string;
+  readonly low?: number;
+  readonly high?: number;
+  readonly value: number;
+  readonly limit: number;
+  /** Where the study saw it, in the words of data/spans: "US unemployment over the years the study fits." */
+  readonly measuredIn: string;
+}
+
 /** How a country's money is run. A country whose money the model keeps still has none. */
 export type MoneyRegime = 'target' | 'union' | 'peg' | 'basket' | 'dollarised';
 
@@ -149,6 +167,11 @@ export interface Run {
   readonly beyond?: Beyond;
   /** Every figure that leaves what was ever measured, earliest first. Absent while none does. Replaces `beyond` once the screen reads it. */
   readonly beyondAll?: readonly BeyondLimit[];
+  /**
+   * Every effect whose input the run takes further outside than at the start of what its study saw, earliest first. Absent while
+   * none does. Quieter than `beyondAll`: the run is not beyond all experience, one rule of it is used further out than measured.
+   */
+  readonly beyondStudies?: readonly BeyondStudy[];
   /**
    * Prices and the central bank's rate. Absent where the model keeps both as they were, as it does for most countries: then the
    * app shows no rate, rather than one nobody measured.

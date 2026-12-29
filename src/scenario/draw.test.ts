@@ -5,9 +5,17 @@ import { scenarioFor } from '../curves/useScenario';
 import { parseCsv } from '../engine/csv';
 import { TAXONOMY } from '../engine/taxonomy';
 import { decode, encode, sameSetup } from '../share/code';
-import { closes, drawScenario, softwareReach, YEARS, type Answers, type Work } from './draw';
-import { HANDS } from './judgements';
-import { AI_START, ROBOTS_START } from './judgements';
+import {
+  closes,
+  drawScenario,
+  jobsLost,
+  robotReach,
+  softwareReach,
+  YEARS,
+  type Answers,
+  type Work,
+} from './draw';
+import { AI_START, HANDS, ROBOTS_START } from './judgements';
 import { FIRST_READY, READY, readyOf } from './ready';
 import { workOf } from './workOf';
 
@@ -65,9 +73,16 @@ describe('the curves', () => {
         expect(rises(course.reach) && rises(course.use) && rises(course.lost)).toBe(true);
         course.use.forEach((value, k) => {
           expect(value).toBeLessThanOrEqual(course.reach[k]!);
-          expect(course.reach[k]!).toBeLessThan(1);
+          expect(course.reach[k]!).toBeLessThanOrEqual(1);
         });
-        expect(course.lost.at(-1)!).toBeLessThanOrEqual((change.costsJobs ?? 0) + 1e-12);
+        // Never more jobs than work done, and never fewer than the part that was asked for.
+        course.lost.forEach((value, k) => {
+          expect(value).toBeLessThanOrEqual(course.use[k]! + 1e-12);
+          expect(value).toBeGreaterThanOrEqual((change.costsJobs ?? 0) * course.use[k]! - 1e-12);
+        });
+      }
+      for (const { lost } of Object.values(drawn.draft.groups)) {
+        expect(lost.values.reduce((sum, value) => sum + value, 0)).toBeLessThanOrEqual(1 + 1e-9);
       }
     }
   });
@@ -139,6 +154,40 @@ describe('the curves', () => {
     expect(lost({ ...slow, leap }).at(-1)!).toBeGreaterThan(lost(slow).at(-1)! * 1.2);
   });
 
+  test('robots get better as AI does, so with them everything can be reached and without them work with hands can not', () => {
+    for (const one of work) {
+      expect(one.exposure * one.robots).toBeGreaterThan(0);
+      expect(robotReach(one, 1)).toBeCloseTo(one.robots);
+      const reached = [1, 2, 5, 1000].map(ability => robotReach(one, ability));
+      expect(rises(reached)).toBe(true);
+      expect(reached.at(-1)!).toBeLessThanOrEqual(one.hands);
+      expect(softwareReach(one, 1000) + robotReach(one, 1000)).toBeCloseTo(1, 3);
+    }
+    const endless = { growth: 0.6, stops: null };
+    const [alone, joined] = [
+      draw(endless),
+      draw({ ...endless, robots: { year: 2027, useYears: 5 } }),
+    ];
+    expect(joined.country.reach.at(-1)!).toBeGreaterThan(0.999);
+    expect(joined.ceiling).toBe(1);
+    expect(alone.country.reach.at(-1)!).toBeCloseTo(alone.ceiling, 2);
+    // Once AI has stopped, robots stay as good as they were when they came.
+    const late = draw({ stops: 2027, robots: { year: 2030, useYears: 5 } }).country.reach;
+    expect(late.at(-1)).toBe(late[YEARS.indexOf(2030)]);
+  });
+
+  test('a little help costs the part that was asked for, and where nothing is left to do every job goes', () => {
+    for (const part of [0, 0.25, 0.5, 1]) {
+      expect(jobsLost(0, part)).toBe(0);
+      expect(jobsLost(1, part)).toBe(1);
+      expect(jobsLost(0.001, part) / 0.001).toBeCloseTo(part, 2);
+      const steps = Array.from({ length: 101 }, (_, k) => k / 100);
+      expect(rises(steps.map(use => jobsLost(use, part)))).toBe(true);
+      expect(steps.every(use => jobsLost(use, part) <= use)).toBe(true);
+    }
+    expect(jobsLost(0.6, 0.5)).toBeGreaterThan(jobsLost(0.6, 0.25));
+  });
+
   test('robots take work with hands, and little from office clerks', () => {
     const { groups } = draw({ robots: { year: 2029, useYears: 5 } });
     const before = draw({}).groups;
@@ -147,8 +196,7 @@ describe('the curves', () => {
     expect(more('office')).toBeLessThan(more('factory') / 3);
   });
 
-  test('without jobs lost there are none, and as many come back as were asked for', () => {
-    expect(lost({ costsJobs: 0 }).every(value => value === 0)).toBe(true);
+  test('as many come back as were asked for', () => {
     const { country } = draw({ newWork: { share: 0.5, later: 2, pay: 0.8 } });
     expect(country.created.slice(0, 2)).toEqual([0, 0]);
     expect(country.created[10]!).toBeCloseTo(country.lost[8]! / 2);

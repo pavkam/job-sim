@@ -34,6 +34,9 @@ export interface SourceRecord {
   readonly licence: string;
 }
 
+/** A MathML element as [tag, attributes, ...children], or text. Built from data/formulas, drawn by React. */
+export type MathNode = string | readonly [string, Readonly<Record<string, string>>, ...MathNode[]];
+
 export interface MethodRecord {
   readonly id: string;
   readonly title: string;
@@ -42,6 +45,10 @@ export interface MethodRecord {
   readonly formula: string;
   /** Indicators or effect IDs that went in. */
   readonly inputs: readonly string[];
+  /** The formula as MathML, made from data/formulas when the data is built. The plain formula stays what is read aloud. */
+  readonly formulaMath?: MathNode;
+  /** What each part of the formula means, where its name isn't plain. */
+  readonly where?: readonly { readonly name: string; readonly what: string }[];
 }
 
 export interface CheckRecord {

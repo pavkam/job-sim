@@ -38,6 +38,8 @@ export const TABLES = {
   ],
   sources: ['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'],
   methods: ['method_id', 'title', 'explanation', 'formula', 'inputs'],
+  /** Each method's formula in TeX, see data/formulas/README.md. */
+  formulas: ['method_id', 'formula_tex', 'where'],
   checks: [
     'iso3',
     'indicator',
@@ -151,6 +153,7 @@ export function readData(root: string): Data {
       episodes: readTable('episodes'),
       sources: readTable('sources'),
       methods: readTable('methods'),
+      formulas: readTable('formulas'),
       checks: readTable('checks'),
       episode_checks: readTable('episode_checks', 'episodes/checks'),
       effects: kept,

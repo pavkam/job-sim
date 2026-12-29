@@ -1,7 +1,7 @@
 # Uptake: how fast new technology spreads
 
 **What this is.** For the scenario builder: how many years a technology needs to spread, and where AI stands today.
-- **Effects:** `use_half_years`, `robots_half_years` and `ai_use_firms_start` in `data/effects/labour_uptake.csv`.
+- **Effects:** `use_half_years`, `robots_half_years`, `ai_use_firms_start` and `use_lag_years_*` in `data/effects/labour_uptake.csv`.
 - **Script:** `scripts/data/labour_uptake.mjs`.
 
 ## Method
@@ -18,6 +18,11 @@
   - **18%:** share of firms that use it;
   - **41%:** share of work in firms where workers use it.
 
+- **use_lag_years_*.** How many years after the US a country started: the year it first reached 10% use of the internet (World Bank), less the US year (1995).
+  - **Lags by income level today:** rich 4.0, upper-middle 11.0, lower-middle 16.5, low 21.4 years.
+  - **Low end:** mobile phones, which spread faster: 2.7, 7.3, 11.0, 12.4.
+  - **Bias:** countries not yet at 10% are left out, so the lag of poor countries is if anything longer.
+
 ## What it shows
 
 - **People faster than firms.** Generative AI reached 39.5% of US adults after two years, against 20% for the internet (Bick, Blandin and Deming). Firms are slower: about one in five uses AI three years in.
@@ -27,4 +32,4 @@
 
 - **Households, not firms.** The record is mostly US households. Only a few rows are firms (container ports, payment systems).
 - **Robots.** No study measures years to half for robots outside factory cells, so that number is a guess.
-- **Other countries.** They take up new technology later, by decades on average (Comin and Hobijn). The builder applies one speed everywhere.
+- **Other countries.** The lags come from two technologies that reach people directly. Firm technology may lag more: Comin and Hobijn find decades across 166 countries.

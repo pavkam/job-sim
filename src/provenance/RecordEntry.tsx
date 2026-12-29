@@ -1,9 +1,10 @@
 import type { FactRecord } from '../contract';
 import { CheckList } from './CheckList';
+import { Formula } from './Formula';
 import { checkLines, mainCheck, sayFact, sentence, sentenceCase } from './checks';
 import { shortSteps } from './methodParts';
 import { MethodText } from './MethodText';
-import { isOwn, isSplit, originName, plainFormula, plainText } from './plain';
+import { isOwn, isSplit, originName, plainText } from './plain';
 import { CheckSign, Properties, Property } from './Properties';
 import { QualityMark } from './QualityMark';
 import { SourceLink } from './SourceLink';
@@ -93,7 +94,11 @@ export function RecordEntry({ record, name }: Props) {
                   <summary>The method in full</summary>
                   <MethodText text={method.explanation} />
                   {method.formula && (
-                    <span className={styles.formula}>{plainFormula(method.formula)}</span>
+                    <Formula
+                      formula={method.formula}
+                      math={method.formulaMath}
+                      where={method.where}
+                    />
                   )}
                 </details>
               </Property>

@@ -67,6 +67,23 @@ export const reasonsAt = (run: Run, entry: number): readonly Reason[] =>
       return { name, when: `from ${month} ${year}`, real: `${where} ${real(limit)}${time}.` };
     });
 
+/**
+ * How many effects are used further out than their studies saw, and from when. Less than a figure that is outside: the run isn't
+ * beyond all experience, but these effects are less sure. Undefined while there are none.
+ */
+export function studiesAt(
+  run: Run,
+  entry: number,
+): { readonly effects: number; readonly since: string } | undefined {
+  const outside = (run.beyondStudies ?? []).filter(({ from }) => entry >= from);
+  const [first] = outside;
+  if (!first) {
+    return undefined;
+  }
+  const { month, year } = dateWords(run, first.from);
+  return { effects: new Set(outside.map(({ effect }) => effect)).size, since: `${month} ${year}` };
+}
+
 interface Outside {
   /** The countries of a world run that are outside in this month, in the order of the run. */
   readonly countries: readonly string[];

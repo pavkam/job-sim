@@ -1,0 +1,64 @@
+.plain {
+  display: block;
+  color: var(--ink-soft);
+}
+
+.formula {
+  display: block;
+  margin-top: var(--space-1);
+}
+
+/* A wide formula scrolls inside the panel rather than leaving it, also on a phone. */
+.math {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: var(--space-half) 0;
+  color: var(--ink);
+  /*
+   * A shade at an edge where the formula goes on, so a reader sees there is more. The plate-coloured covers scroll with the
+   * formula and hide the shade once its end is reached.
+   */
+  background:
+    linear-gradient(to right, var(--plate) 40%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--plate) 40%, transparent) right / 2rem 100% no-repeat local,
+    linear-gradient(to right, rgb(13 59 69 / 0.22), transparent) left / 1rem 100% no-repeat scroll,
+    linear-gradient(to left, rgb(13 59 69 / 0.22), transparent) right / 1rem 100% no-repeat scroll;
+}
+
+.math math {
+  font-size: 1.05em;
+}
+
+/* Words and numbers in the app's own letters; only the signs keep the browser's maths font. */
+.math mtext,
+.math mn {
+  font-family: var(--font);
+}
+
+/* Read aloud instead of the maths, which screen readers say unevenly. */
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.where {
+  display: grid;
+  gap: 2px;
+  margin-top: var(--space-half);
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}
+
+.whereTitle {
+  font-style: italic;
+}
+
+.part i {
+  color: var(--ink);
+}

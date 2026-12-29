@@ -26,7 +26,7 @@ export interface Answers {
   readonly useYears: number;
   /** The first year in which robots are sold, and the years until half of what they can do is in use. */
   readonly robots: { readonly year: number; readonly useYears: number } | null;
-  /** The part of the time saved that costs jobs. With the rest companies make more. */
+  /** The part of the time saved that costs jobs while AI does little of a job. With the rest companies make more. See `jobsLost`. */
   readonly costsJobs: number;
   /** New jobs for each one lost, how many years later, and their pay against the old one. */
   readonly newWork: { readonly share: number; readonly later: number; readonly pay: number };
@@ -40,7 +40,7 @@ export interface Work {
   readonly people: number;
   /** Share of its tasks that today's AI can do, 0 to 1. */
   readonly exposure: number;
-  /** Shares of its tasks that need hands, and that robots could do: a part of those, so that no task is counted twice. */
+  /** Shares of its tasks that need hands, and that robots could do when they come: a part of those, so that no task is counted twice. */
   readonly hands: number;
   readonly robots: number;
 }
@@ -64,6 +64,8 @@ export interface Course {
 export interface Drawn {
   readonly draft: CurveDraft;
   readonly country: Course;
+  /** What AI and robots could do if they got better without end. Without robots work with hands stays out of reach. */
+  readonly ceiling: number;
   readonly groups: Readonly<Record<GroupId, Course>>;
 }
 
@@ -91,10 +93,23 @@ export function abilityOf({ growth, stops, leap }: Answers): number[] {
  * Share of the tasks that software can do. Each doubling of its ability takes the same part of what is left, so today it is the
  * published exposure and it never falls. Work with hands is out of its reach.
  */
-export function softwareReach({ exposure, hands }: Work, ability: number): number {
-  const desk = 1 - hands;
-  return desk <= 0 ? 0 : desk * (1 - (1 - Math.min(1, exposure / desk)) ** ability);
-}
+export const softwareReach = ({ exposure, hands }: Work, ability: number): number =>
+  partOf(1 - hands, exposure, ability);
+
+/** The same law for robots and the work with hands. AI steers them, so they get better as it does. When they come, their ability is 1. */
+export const robotReach = ({ robots, hands }: Work, ability: number): number =>
+  partOf(hands, robots, ability);
+
+/** What is reached of `all`, when `today` of it is reached with an ability of 1. */
+const partOf = (all: number, today: number, ability: number): number =>
+  all <= 0 ? 0 : all * (1 - (1 - Math.min(1, today / all)) ** ability);
+
+/**
+ * Jobs lost in an occupation in which AI and robots do `use` of the work. A little help makes people faster, and `costsJobs` of
+ * the time saved costs jobs. The more is done, the more of it does, because nobody pays for a job in which nothing is left to do.
+ */
+export const jobsLost = (use: number, costsJobs: number): number =>
+  use * (costsJobs + (1 - costsJobs) * use);
 
 /** What is in use follows what is possible: every year a part of the gap closes. Nothing spreads before the year `first`. */
 function follow(possible: readonly number[], years: number, start: number, first = 0): number[] {
@@ -112,30 +127,27 @@ const average = (list: readonly Work[], of: (work: Work) => number): number => {
 function courseOf(answers: Answers, one: Work, ability: readonly number[]) {
   const { robots, useYears } = answers;
   const software = ability.map(value => softwareReach(one, value));
-  const machines = YEARS.map(year =>
-    robots && year >= robots.year ? Math.min(one.robots, one.hands) : 0,
+  const come = robots ? YEARS.indexOf(robots.year) : -1;
+  const machines = ability.map((value, k) =>
+    come < 0 || k < come ? 0 : robotReach(one, value / ability[come]!),
   );
   const [bySoftware, byRobots] = [
     follow(software, useYears, AI_START),
-    follow(
-      machines,
-      robots?.useYears ?? useYears,
-      ROBOTS_START,
-      robots ? YEARS.indexOf(robots.year) : 0,
-    ),
+    follow(machines, robots?.useYears ?? useYears, ROBOTS_START, Math.max(0, come)),
   ];
   // Robots do only what needs hands, software only what doesn't. So the two never do the same task twice.
+  const use = bySoftware.map((value, k) => value + byRobots[k]!);
   return {
     reach: software.map((value, k) => value + machines[k]!),
-    use: bySoftware.map((value, k) => value + byRobots[k]!),
+    use,
+    lost: use.map(value => jobsLost(value, answers.costsJobs)),
   };
 }
 
-/** Values of a year that say how much was added since the year before. */
-const added = (totals: readonly number[]) => totals.map((value, k) => value - (totals[k - 1] ?? 0));
-
-function toLine(yearly: readonly number[]): Line {
-  const values = yearly.map(value => rounded(Math.max(0, value), SHARE_STEPS));
+/** From running totals. They are rounded before the years are taken apart, so that the years never add up to more than all. */
+function toLine(totals: readonly number[]): Line {
+  const steps = totals.map(value => rounded(value, SHARE_STEPS));
+  const values = steps.map((value, k) => rounded(value - (steps[k - 1] ?? 0), SHARE_STEPS));
   const first = values.findIndex(value => value > 0);
   return {
     start: SPAN.from + Math.max(0, first),
@@ -145,7 +157,7 @@ function toLine(yearly: readonly number[]): Line {
 }
 
 /**
- * How much of the lost jobs of its group each occupation takes: by what AI and robots do of its work in the last year. Only the
+ * How much of the lost jobs of its group each occupation takes: by what it has lost itself by the last year. Only the
  * proportions inside a group count, so the largest of each is 1.
  */
 function weightsOf(work: readonly Work[], of: (work: Work) => number): Record<string, number> {
@@ -160,29 +172,29 @@ function weightsOf(work: readonly Work[], of: (work: Work) => number): Record<st
 
 export function drawScenario(answers: Answers, work: readonly Work[]): Drawn {
   const ability = abilityOf(answers);
-  const { costsJobs, newWork } = answers;
+  const { newWork } = answers;
   const paths = new Map(work.map(one => [one, courseOf(answers, one, ability)]));
 
   const over = (list: readonly Work[]): Course => {
-    const yearly = (which: 'reach' | 'use') =>
+    const yearly = (which: 'reach' | 'use' | 'lost') =>
       YEARS.map((_, k) => average(list, one => paths.get(one)![which][k]!));
-    const use = yearly('use');
-    const lost = use.map(value => costsJobs * value);
+    const lost = yearly('lost');
     const created = YEARS.map((_, k) => newWork.share * (lost[k - newWork.later] ?? 0));
-    return { reach: yearly('reach'), use, lost, created };
+    return { reach: yearly('reach'), use: yearly('use'), lost, created };
   };
 
   const groups = mapGroups(id => over(work.filter(({ group }) => group === id)));
   const pay = YEARS.map(() => rounded(newWork.pay, DIAL_STEPS));
   return {
     country: over(work),
+    ceiling: answers.robots ? 1 : average(work, ({ hands }) => 1 - hands),
     groups,
     draft: {
       ...SPAN,
-      lossesByOccupation: weightsOf(work, one => paths.get(one)!.use.at(-1)!),
+      lossesByOccupation: weightsOf(work, one => paths.get(one)!.lost.at(-1)!),
       groups: mapGroups(id => ({
-        lost: toLine(added(groups[id].lost)),
-        created: toLine(added(groups[id].created)),
+        lost: toLine(groups[id].lost),
+        created: toLine(groups[id].created),
         pay,
       })),
     },

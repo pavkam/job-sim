@@ -155,6 +155,8 @@ over the crises of [crises.ts](../../src/engine/crises.ts), and only where every
 
 **B3. The list is earliest first, each entry above its limit, and the one for jobs is the month of `Run.beyond`.** Identity of the code.
 
+**B4. An effect is outside its study from the first month its input $x$ lies further outside the span $[a, b]$ in `data/spans` than at the start**: $\operatorname{dist}(x_m, [a, b]) > \operatorname{dist}(x_0, [a, b])$. Judgement: a country's own starting level was the model's to take, not the run's doing. Proofs in [spans.test.ts](../../src/engine/model/spans.test.ts): every file of `data/spans` is read, every input with a span is checked or named as not read, the first month crosses the bound and the month before does not, and a start outside alone flags nothing.
+
 ## Money
 
 Direction and bounds of the money block: what companies make, GDP and the loop of spending and jobs. Proofs in [money.test.ts](../../src/engine/proofs/money.test.ts).

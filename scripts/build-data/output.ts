@@ -20,6 +20,7 @@ import { coverageOf } from './coverage.ts';
 import { isOwnCheck } from './entered.ts';
 import { noticesOf, sourcesOf } from './sources.ts';
 import { OPTIONAL, TABLES, type Data, type Row, type TableId } from './data.ts';
+import { mathOf, whereOf } from './formulas.ts';
 
 type Cells = Row['cells'];
 const text = (cells: Cells, column: string): string => cells[column] ?? '';
@@ -133,6 +134,7 @@ export function writeApp(data: Data, folder: string, root: string): void {
   save(ALL_COUNTRIES, Object.fromEntries(able) satisfies AllCountriesFile);
   const byId = (rows: readonly Row[], column: string): Record<string, Cells> =>
     Object.fromEntries(rows.map(({ cells }) => [text(cells, column), cells]));
+  const formulas = byId(data.tables.formulas, 'method_id');
   save('library.json', {
     sources: Object.fromEntries(
       Object.entries(byId(data.tables.sources, 'source_id')).map(([id, cells]) => [
@@ -148,16 +150,24 @@ export function writeApp(data: Data, folder: string, root: string): void {
       ]),
     ),
     methods: Object.fromEntries(
-      Object.entries(byId(data.tables.methods, 'method_id')).map(([id, cells]) => [
-        id,
-        {
+      Object.entries(byId(data.tables.methods, 'method_id')).map(([id, cells]) => {
+        const tex = text(formulas[id] ?? {}, 'formula_tex');
+        const inputs = listOf(text(cells, 'inputs'));
+        return [
           id,
-          title: text(cells, 'title'),
-          explanation: text(cells, 'explanation'),
-          formula: text(cells, 'formula'),
-          inputs: listOf(text(cells, 'inputs')),
-        },
-      ]),
+          {
+            id,
+            title: text(cells, 'title'),
+            explanation: text(cells, 'explanation'),
+            formula: text(cells, 'formula'),
+            inputs,
+            ...(tex && {
+              formulaMath: mathOf(tex),
+              where: whereOf(tex, text(formulas[id] ?? {}, 'where'), inputs),
+            }),
+          },
+        ];
+      }),
     ),
   } satisfies LibraryFile);
   save(

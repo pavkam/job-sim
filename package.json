@@ -71,6 +71,7 @@
     "globals": "17.15.1",
     "jsdom": "31.3.0",
     "prettier": "3.10.3",
+    "temml": "0.14.1",
     "topojson-server": "3.0.1",
     "topojson-simplify": "3.0.3",
     "typescript": "6.0.3",

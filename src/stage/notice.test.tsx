@@ -7,7 +7,7 @@ import { toShocks } from '../curves/shape';
 import { STORIES } from '../curves/stories';
 import { exampleHost } from '../engine/example';
 import { MISSING_LIMITS } from '../engine/model/limits';
-import { NO_LIMIT_YET, outsideAt, reasonsAt } from './beyond';
+import { NO_LIMIT_YET, outsideAt, reasonsAt, studiesAt } from './beyond';
 import { StageClock } from './clock';
 import { NotAForecast } from './NotAForecast';
 import { dateWords } from './words';
@@ -86,6 +86,28 @@ test('a figure that builds up says within how many years it rose in the real cri
   expect(reasonsAt({ ...run, beyondAll: [debt] }, 20)[0]?.real).toBe(
     'In Somewhere from 2008 to 2013 it grew by 70% of GDP within 5 years.',
   );
+});
+
+test('effects used further than their studies looked are counted once each, and alone they are no alarm', () => {
+  const study = (effect: string, from: number) => ({
+    from,
+    effect,
+    input: 'unemployment_rate',
+    high: 0.1,
+    value: 0.11,
+    limit: 0.1,
+    measuredIn: 'Somewhere',
+  });
+  const run: Run = {
+    ...calm,
+    beyondAll: [],
+    beyondStudies: [study('one', 10), study('two', 20), study('one', 30)],
+  };
+  const { month, year } = dateWords(run, 10);
+  expect(studiesAt(run, 9)).toBeUndefined();
+  expect(studiesAt(run, 10)).toEqual({ effects: 1, since: `${month} ${year}` });
+  expect(studiesAt(run, 40)?.effects).toBe(2);
+  expect(reasonsAt(run, 40)).toEqual([]);
 });
 
 test('the notice names exactly the figures for which the engine has no limit', () => {

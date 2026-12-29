@@ -25,6 +25,8 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   household_writeoff_rate_slump: 'How much household debt lenders write off in a deep slump',
   household_net_repayment_slump: 'How much households pay back in a deep slump',
   rate_cut_bank_strain: 'How much more the central bank cuts when banks are in trouble',
+  informal_absorption_share: 'How many who lose formal jobs end up in informal work',
+  informal_pay_crowding: 'How much informal pay falls when more people need informal work',
   loan_spread_bad_loans: 'How much dearer home loans get when bad loans pile up',
   household_lending_tightening: 'How much banks tighten home loans when bad loans rise',
   household_credit_supply: 'How much less households borrow when banks tighten',
@@ -146,6 +148,12 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   use_half_years: 'How many years a new technology needs to reach half of its users',
   robots_half_years: 'How many years robots need to reach half of the firms',
   ai_use_firms_start: 'How far firms have taken up AI already',
+  use_lag_years_rich: 'How many years after the US rich countries take up new technology',
+  use_lag_years_upper_middle:
+    'How many years after the US upper-middle-income countries take up new technology',
+  use_lag_years_lower_middle:
+    'How many years after the US lower-middle-income countries take up new technology',
+  use_lag_years_low: 'How many years after the US low-income countries take up new technology',
   jobs_per_output_years_industry: 'How many jobs industry cuts over years when it makes less',
   jobs_per_output_years_building: 'How many jobs building firms cut over years when they make less',
   profits_in_inequality: 'How much of the profits shows up in inequality',

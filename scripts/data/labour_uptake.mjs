@@ -66,6 +66,44 @@ const list = (ts) => ts.map((t) => t.name.toLowerCase() + ' ' + t.years).join(',
 console.log('Since 1980: ' + list(recent));
 console.log('All ' + spread.length + ': ' + list(spread));
 
+// How many years after the US other countries reached 10% use of the internet and of mobile phones, by income level today
+async function worldBank(name, url) {
+  const path = RAW + '/' + name;
+  if (!(process.env.RESUME && existsSync(path))) {
+    const res = await fetch(url, { headers: { 'User-Agent': UA } });
+    if (!res.ok) {
+      throw new Error(url + ': ' + res.status);
+    }
+    await writeFile(path, await res.text());
+  }
+  return JSON.parse(await readFile(path, 'utf8'));
+}
+const countries = await worldBank('wb_countries.json', 'https://api.worldbank.org/v2/country?format=json&per_page=400');
+const income = Object.fromEntries(countries[1].filter((c) => c.region?.id !== 'NA' && c.incomeLevel?.id !== 'NA').map((c) => [c.id, c.incomeLevel.id]));
+async function lags(code, from) {
+  const json = await worldBank('wb_' + code + '.json', 'https://api.worldbank.org/v2/country/all/indicator/' + code + '?format=json&per_page=20000&date=' + from + ':2025');
+  const byCountry = {};
+  for (const r of json[1]) {
+    if (r.value !== null && income[r.countryiso3code]) {
+      (byCountry[r.countryiso3code] ??= []).push([Number(r.date), r.value]);
+    }
+  }
+  const us = reaches(byCountry.USA, 10);
+  const out = {};
+  for (const [iso, points] of Object.entries(byCountry)) {
+    const year = reaches(points, 10);
+    if (year !== null) {
+      (out[income[iso]] ??= []).push(year - us);
+    }
+  }
+  return { us, out, reached: Object.values(out).flat().length, all: Object.keys(byCountry).length };
+}
+const internet = await lags('IT.NET.USER.ZS', 1990);
+const mobile = await lags('IT.CEL.SETS.P2', 1980);
+console.log('Internet: US at 10% in ' + internet.us.toFixed(1) + '; mobile ' + mobile.us.toFixed(1));
+const LEVELS = { HIC: 'rich', UMC: 'upper_middle', LMC: 'lower_middle', LIC: 'low' };
+const LEVEL_WORDS = { HIC: 'high-income', UMC: 'upper-middle-income', LMC: 'lower-middle-income', LIC: 'low-income' };
+
 const q = (s) => '"' + String(s).replaceAll('"', '""') + '"';
 const OWID = 'owid_us_tech_adoption';
 const EFFECTS = [
@@ -73,5 +111,9 @@ const EFFECTS = [
   ['robots_half_years', 'new_technology', 'technology_use', 'years', allHigh, Math.max(...recentYears), Math.max(...all), 'years from 10% to 50% use, for robots that do work by hand', 0, 'WLD', OWID + '|census_abs_2018_tech', 'Our estimate (scripts/data/labour_uptake.mjs) from the same US record: default the slow quarter of all ' + spread.length + ' technologies, low the slowest since 1980, high the slowest of all (' + spread.at(-1).name.toLowerCase() + '). Census, Annual Business Survey 2018 results (2020 slides, PDF p. 16): robotics used by 1.0% of US firms, 6.8% weighted by employment', 'low', 'A guess by a stated rule: robots are machines bought by firms and fitted to each workplace, and in 2018 they were in 1% of US firms, so they spread like the slow household machines, not like software. No study measures years to half for robots that work outside a factory cell.'],
   ['ai_use_firms_start', 'new_technology', 'technology_use', 'share', 0.32, 0.18, 0.41, 'share of work in firms that already use AI', 0, 'USA', 'census_ces_wp_26_25|census_btos_ai_2026', 'Census CES-WP-26-25 abstract (BTOS AI supplement, November 2025 to January 2026): 18% of firms used AI in a business function, 32% weighted by employment; in 41% of firms weighted by employment, workers use AI in work-related tasks. Census story of May 2026: 17% to 20% from December 2025 to May 2026, 37% of firms with 250 or more employees', 'medium', 'Where the spread of AI stands today in the US, as the start of the curve. Default weighted by employment, because jobs are what the model counts; low counts firms; high counts firms where workers use it, also without the firm adopting it. AI-related cuts of employment were rare: 2% of firms.'],
 ];
+for (const [level, name] of Object.entries(LEVELS)) {
+  const [i, m] = [internet.out[level], mobile.out[level]];
+  EFFECTS.push(['use_lag_years_' + name, 'new_technology', 'technology_use', 'years', quantile(i, 0.5), quantile(m, 0.5), quantile(i, 0.75), 'years after the US that a country starts to take up a new technology', 0, level, 'wb_wdi_2', 'Our calculation (scripts/data/labour_uptake.mjs): World Bank IT.NET.USER.ZS (internet users, % of people) and IT.CEL.SETS.P2 (mobile subscriptions per 100 people), the year each country first reached 10%, less the year the US did; ' + i.length + ' ' + LEVEL_WORDS[level] + ' countries for the internet, ' + m.length + ' for mobile phones', 'medium', 'Default the middle lag for the internet, low the middle lag for mobile phones (which spread faster and need no wires), high the slow quarter for the internet. Income levels are those of today. Countries that have not reached 10% yet are left out, so for poor countries the lag is if anything longer. Comin and Hobijn (AER 2010) find lags of decades across 166 countries for older technologies.']);
+}
 await writeFile('data/effects/labour_uptake.csv', 'effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note\n' + EFFECTS.map((e) => e.map((v, i) => ([7, 11, 13].includes(i) ? q(v) : v)).join(',')).join('\n') + '\n');
 console.log(EFFECTS.map((e) => e[0] + ' ' + e[4] + ' (' + e[5] + '-' + e[6] + ')').join('\n'));

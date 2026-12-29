@@ -82,21 +82,21 @@ export const STEPS: readonly Step[] = [
     id: 'people',
     name: 'Jobs',
     question: 'What do companies do with the time saved?',
-    text: 'If a task takes half the time, a company can make more, or let people go.',
+    text: 'If a task takes half the time, a company can make more, or let people go. Where nothing is left to do, the job goes.',
     choices: [
       {
         name: 'Mostly make more',
-        text: 'A quarter of the time saved costs jobs.',
+        text: 'At first only a quarter of the time saved costs jobs.',
         give: answers => ({ ...answers, costsJobs: 0.25 }),
       },
       {
         name: 'Half and half',
-        text: 'Half of the time saved costs jobs.',
+        text: 'At first half of the time saved costs jobs.',
         give: answers => ({ ...answers, costsJobs: 0.5 }),
       },
       {
         name: 'Mostly let people go',
-        text: 'Most of the time saved costs jobs.',
+        text: 'Most of the time saved costs jobs from the start.',
         give: answers => ({ ...answers, costsJobs: 0.8 }),
       },
     ],

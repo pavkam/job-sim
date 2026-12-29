@@ -53,10 +53,12 @@ interface Props {
   readonly step: StepId;
   readonly robots: boolean;
   readonly marks: readonly Mark[];
+  /** How far AI can get without robots, or 1. */
+  readonly ceiling: number;
 }
 
 /** All work of a country from now on: what AI could do of it, what it does, and what that means for jobs. */
-export function Picture({ course, step, robots, marks }: Props) {
+export function Picture({ course, step, robots, marks, ceiling }: Props) {
   const [ref, size] = useSize<HTMLDivElement>();
   const target = useMemo(() => LAYERS.flatMap(layer => course[layer]), [course]);
   const shown = useGlide(target, false);
@@ -68,7 +70,7 @@ export function Picture({ course, step, robots, marks }: Props) {
   const nameOf = (layer: Layer) => (robots ? WITH_ROBOTS[layer] : undefined) ?? NAMES[layer];
 
   const { width = 0, height = 0 } = size ?? {};
-  const right = robots ? RIGHT + 48 : RIGHT;
+  const right = robots ? RIGHT + 60 : RIGHT;
   const low = height - BOTTOM;
   const x = (k: number) => LEFT + (k * (width - LEFT - right)) / (YEARS.length - 1);
   const y = (share: number) => low - share * (low - TOP);
@@ -78,6 +80,7 @@ export function Picture({ course, step, robots, marks }: Props) {
     LAYERS.map(layer => y(of(layer).at(-1)!)),
     low - 4,
   );
+  const hands = width - right - LEFT < 220 ? 'Needs robots' : 'Work with hands needs robots';
   const words = LAYERS.map(layer => `${nameOf(layer)}: ${said(layer)}`).join('. ');
 
   return (
@@ -90,6 +93,11 @@ export function Picture({ course, step, robots, marks }: Props) {
           aria-label={[
             `Shares of all work and all jobs by ${SPAN.to}. ${words}`,
             ...marks.map(({ year, words }) => `${year}: ${words}`),
+            ...(ceiling < 1
+              ? [
+                  `Without robots AI can't do more than ${sayWhole(ceiling)}, because work with hands needs them`,
+                ]
+              : []),
           ].join('. ')}
           data-about={ABOUT[step]}
         >
@@ -107,6 +115,14 @@ export function Picture({ course, step, robots, marks }: Props) {
               <path className={styles.edge} d={edge(of(layer)) ?? ''} />
             </g>
           ))}
+          {ceiling < 1 && (
+            <g className={styles.mark}>
+              <line x1={LEFT} x2={width - right} y1={y(ceiling)} y2={y(ceiling)} />
+              <text x={width - right - 6} y={y(ceiling) - 11} dy="0.32em" textAnchor="end">
+                {hands}
+              </text>
+            </g>
+          )}
           {marks.map((mark, row) => {
             const at = x(mark.year - SPAN.from);
             // Above the names at the right end there is room up to the edge.

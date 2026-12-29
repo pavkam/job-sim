@@ -44,6 +44,7 @@ function dataWith(tables: Partial<Data['tables']>): Data {
       episodes: [],
       sources: rows(source),
       methods: [],
+      formulas: [],
       checks: [],
       episode_checks: [],
       effects: [],

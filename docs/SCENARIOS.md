@@ -28,8 +28,8 @@ The form, for occupation $o$ in year $t$:
 - ability $C_t$: today is 1. It grows by $g$ a year until it stops. In the year of the jump it is multiplied by $J$.
 - reach $R_{o,t}$, between 0 and 1: the share of the tasks of $o$ that AI can do at ability $C_t$. It rises with `automation_exposure` and never falls.
 - use $U_{o,t}$: $U_{o,t} = U_{o,t-1} + k_t\,(R_{o,t} - U_{o,t-1})$. $k_t$ follows the spread of past technologies, slowly, then fast, then slowly: it starts from the share of work in US firms with AI today and is set so that half of the rest is in use after the years that the player chose. `docs/model/equations.md` has the formula.
-- robots: the same two steps with their own exposure and slower, since machines have to be built. They start at 10% in the year they come, which is our choice.
-- jobs lost in the year: $d\,(U_{o,t} - U_{o,t-1})$ for software and robots together, never the same task twice, where $d$ is the part of the saved time that costs jobs.
+- robots: the same two steps with their own exposure and slower, since machines have to be built. They start at 10% in the year they come, which is our choice. In that year they can do the published share. Then they get better exactly as AI does, because AI steers them, and in the end they can do all work with hands. So with robots everything can be reached. Without them work with hands stays out of reach, and the picture says so. Our judgement.
+- jobs lost up to a year: $L(U) = U\,(d + (1 - d)\,U)$ for software and robots together, never the same task twice, where $d$ is the part of the saved time that costs jobs while AI does little of a job. A little help makes people faster. But whoever has nothing left to do isn't needed, so at $U = 1$ every job is gone, whatever $d$ is. Our judgement, no study has measured it.
 
 The dials are the player's. Every fixed number in between has a source, or says that it is our own judgement, as everywhere.
 

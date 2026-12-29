@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, test } from 'vitest';
-import { emptyScenario, NODE_COUNT } from '../contract';
+import { emptyScenario, GROUP_IDS, NODE_COUNT } from '../contract';
 import type { Run } from '../contract';
-import { toShocks } from '../curves/shape';
+import { mapGroups, toShocks } from '../curves/shape';
 import { STORIES } from '../curves/stories';
 import { exampleHost } from '../engine/example';
 import { LAST_STEPS_MONTHS } from './choreography';
@@ -44,6 +44,30 @@ describe('the stage on a phone', () => {
       }
     });
   });
+
+  test.each([
+    [390, 500],
+    [360, 384],
+  ])(
+    'also when most jobs are gone, nobody without work stands outside at %i x %i',
+    async (width, height) => {
+      const empty = emptyScenario('USA', 2027, 2045);
+      const gone = await exampleHost().run({
+        ...empty,
+        groups: mapGroups(id => ({
+          ...empty.groups[id],
+          lost: empty.groups[id].lost.map(() => 0.045),
+        })),
+      });
+      const { layout, plan } = castFor(gone, width, height);
+      expect(layout.placesFit).toBe(true);
+      for (let node = GROUP_IDS.length; node < GROUP_IDS.length + 4; node += 1) {
+        const plate = layout.plates[node]!;
+        const [, y] = seatAt(layout, node, Math.max(0, plan.mostSeats[node]! - 1));
+        expect(y).toBeLessThanOrEqual(plate.y + plate.height + 0.01);
+      }
+    },
+  );
 
   test('walkers stay on the screen and go smoothly from seat to seat', () => {
     const { layout, plan } = castFor(run, 390, 500);

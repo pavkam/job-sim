@@ -112,6 +112,7 @@ export function ScenarioScreen({
             step={step.id}
             robots={answers.robots !== null}
             marks={marks}
+            ceiling={drawn.ceiling}
           />
           <h3>Jobs lost by {SPAN.to}, by kind of work</h3>
           <Groups groups={drawn.groups} />

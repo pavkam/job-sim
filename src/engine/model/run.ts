@@ -21,6 +21,7 @@ import {
 import type { PackedEffect } from '../files';
 import { hash, random } from '../random';
 import { beyondLimits, beyondReal } from './beyond';
+import { beyondSpans } from './spans';
 import { Book } from './book';
 import { readEffects, type Effects } from './effects';
 import { Distribution } from './distribution';
@@ -446,6 +447,7 @@ export function beginRun(
     const pieces = { metrics: book.series, informal: informalOut, total, ...(money && { money }) };
     const beyond = beyondReal(pieces);
     const beyondAll = beyondLimits(pieces);
+    const beyondStudies = beyondSpans(pieces);
     return {
       scenario,
       months,
@@ -469,6 +471,7 @@ export function beginRun(
       })),
       ...(beyond && { beyond }),
       ...(beyondAll.length > 0 && { beyondAll }),
+      ...(beyondStudies.length > 0 && { beyondStudies }),
       ...(money && { money }),
     };
   }

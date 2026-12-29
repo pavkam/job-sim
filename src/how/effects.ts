@@ -104,6 +104,14 @@ const SAID: Readonly<Record<string, Said>> = {
     value => points(value * 50),
     'When half of all banks tighten their terms for a year, household borrowing grows # less a year.',
   ],
+  informal_absorption_share: [
+    percent,
+    'Some years after losing a formal job, # of people work informally; the others are out of work.',
+  ],
+  informal_pay_crowding: [
+    value => percent(Math.abs(value) * 0.1),
+    'When a tenth more people look for informal work, informal pay falls by # for some years.',
+  ],
   rate_cut_bank_strain: [
     value => points(Math.abs(value)),
     'While banks are under strain, the central bank keeps its rate # below what prices and jobs alone call for.',
@@ -253,6 +261,10 @@ const SAID: Readonly<Record<string, Said>> = {
     'A new technology goes from 10% to 50% of its users in # (US, since 1980).',
   ],
   robots_half_years: [years, 'Robots go from 10% to 50% of firms in #. A guess of ours.'],
+  use_lag_years_rich: [years, 'A rich country starts to take up a new technology # after the US.'],
+  use_lag_years_upper_middle: [years, 'An upper-middle-income country starts # after the US.'],
+  use_lag_years_lower_middle: [years, 'A lower-middle-income country starts # after the US.'],
+  use_lag_years_low: [years, 'A low-income country starts # after the US.'],
   ai_use_firms_start: [percent, 'Today # of the work in US firms is in firms that already use AI.'],
   worry_output: [
     percent,

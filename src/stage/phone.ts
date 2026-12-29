@@ -2,7 +2,7 @@
 import { GROUP_IDS, NODE_COUNT } from '../contract';
 import { SEAT_RATIO } from '../design/figure';
 import type { Choreography } from './choreography';
-import { NOTICE_LINE, packRows, seatInOneRow } from './layout';
+import { LEAST_SEAT, NOTICE_LINE, packRows, seatInOneRow } from './layout';
 import type { Box, Seating, StageLayout } from './layout';
 
 const MARGIN = 16;
@@ -73,8 +73,10 @@ export function layOutPhone(
   const deep = (seat: number) =>
     Math.ceil(most / Math.max(1, Math.floor(inner / seat))) * seat * SEAT_RATIO;
   const room = placeHeight - PLACE_HEAD - 4;
+  // With few figures left their seats at work are large. Then those without work may stand as close as can still be read.
+  const closest = Math.min(best.seat * CLOSEST, LEAST_SEAT);
   let seat = best.seat;
-  while (deep(seat) > room && seat * 0.97 > best.seat * CLOSEST) {
+  while (deep(seat) > room && seat * 0.97 > closest) {
     seat *= 0.97;
   }
   for (let k = GROUP_IDS.length; k < NODE_COUNT; k += 1) {

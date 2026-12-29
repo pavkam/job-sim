@@ -45,7 +45,7 @@ export const READY: readonly Ready[] = [
   {
     id: 'robots',
     name: 'Robots join in',
-    text: 'From 2029 machines also take work in factories, transport and shops.',
+    text: 'From 2029 machines also take work in factories, transport and shops, and get better every year.',
     answers: {
       growth: 0.1,
       stops: null,

@@ -125,7 +125,7 @@ export const DIALS: readonly DialOf[] = [
     meaning: value =>
       value >= NEVER
         ? 'Work with hands stays with people'
-        : 'They start with work that repeats itself',
+        : 'From then on they get better as AI does',
   },
   {
     id: 'robotsUse',
@@ -151,7 +151,7 @@ export const DIALS: readonly DialOf[] = [
   {
     id: 'costsJobs',
     step: 'people',
-    label: 'Time saved that costs jobs',
+    label: 'Time saved that costs jobs at first',
     min: 0,
     max: 1,
     by: 0.05,
@@ -160,10 +160,10 @@ export const DIALS: readonly DialOf[] = [
     words: sayWhole,
     meaning: value =>
       value === 0
-        ? 'Everyone stays and does something else'
+        ? 'Nobody goes until AI does much of a job'
         : value === 1
           ? 'Every hour saved is an hour less paid'
-          : 'With the rest, people do other things',
+          : 'More of it, the more AI does of a job',
   },
   {
     id: 'share',

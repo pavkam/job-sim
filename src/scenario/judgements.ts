@@ -15,7 +15,7 @@ const OURS: SourceRecord = {
 
 /**
  * Share of the tasks that need a body on the spot, by occupation of data/taxonomy/occupations.csv. Software alone never does them,
- * however good it gets. What robots can do of it is published: `robot_exposure`.
+ * however good it gets. What robots can do of it when they come is published: `robot_exposure`.
  */
 export const HANDS: Readonly<Record<string, number>> = {
   farm_market: 0.65,
@@ -71,7 +71,8 @@ export const SPREAD: readonly string[] = [
 ];
 
 const ours = (
-  record: Pick<EffectRecord, 'id' | 'cause' | 'outcome' | 'default' | 'low' | 'high' | 'note'>,
+  record: Pick<EffectRecord, 'id' | 'cause' | 'outcome' | 'default' | 'low' | 'high' | 'note'> &
+    Partial<Pick<EffectRecord, 'unit'>>,
 ): EffectRecord => ({
   form: 'share',
   unit: 'share of tasks',
@@ -106,4 +107,32 @@ const HANDS_SHARE = ours({
   note: 'Our own judgement for each of 39 occupations, from 3% for software developers to 85% for cleaners. No study behind it yet. Where robots can do more with hands than this, their published share counts.',
 });
 
-export const JUDGED: readonly EffectRecord[] = [SCORE_AS_SHARE, HANDS_SHARE];
+/** `robotReach` in draw.ts: robots get better exactly as AI does. */
+const ROBOTS_IMPROVE = ours({
+  id: 'ai_robots_improve',
+  cause: 'better AI',
+  outcome: 'how much of the work with hands robots can do',
+  default: 1,
+  low: 0,
+  high: 1,
+  note: 'Our own judgement. AI is what steers a robot, so robots get better in step with it from the year they come. They start with the published share and can reach all work with hands. Nobody has measured how much of a gain in AI reaches robots. At the low end they would stay as they are today.',
+});
+
+/** `jobsLost` in draw.ts: when AI and robots do everything, everyone is gone. */
+const NOTHING_LEFT = ours({
+  id: 'ai_nothing_left_to_do',
+  cause: 'having nothing left to do',
+  outcome: 'the jobs lost in an occupation',
+  default: 1,
+  low: 0.5,
+  high: 1,
+  unit: 'share of jobs',
+  note: 'Our own judgement. A little help makes people faster, and companies can use the time for something else. But nobody is paid for a job in which nothing is left to do. So the more AI and robots do of a job, the more of the time saved costs jobs, up to all of it. We found no study that measured this rise. At the low end only half of these jobs would go.',
+});
+
+export const JUDGED: readonly EffectRecord[] = [
+  SCORE_AS_SHARE,
+  HANDS_SHARE,
+  ROBOTS_IMPROVE,
+  NOTHING_LEFT,
+];
