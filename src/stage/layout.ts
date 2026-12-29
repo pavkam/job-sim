@@ -1,6 +1,6 @@
 /** Where everything on the stage stands, in CSS pixels. Measures from DESIGN.md, Watch. */
 import { GROUP_IDS, NODE_COUNT } from '../contract';
-import { SEAT_RATIO } from '../design/figure';
+import { FIGURE_IN_SEAT, SEAT_RATIO } from '../design/figure';
 import type { Choreography } from './choreography';
 
 export interface Box {
@@ -65,10 +65,19 @@ export interface Opened {
   readonly group: number;
   /** Its name, and what stands beside it. */
   readonly head: Box;
-  /** The words of each occupation, left of its people. */
+  /** One row for each occupation, with the room for its people. */
   readonly words: readonly Box[];
   /** The rule by which they lose their jobs. */
   readonly rule: Box;
+  /** Widths of the grid that the head and all rows share: the arrow, the name, the number. The people follow. */
+  readonly columns: {
+    readonly arrow: number;
+    readonly name: number;
+    readonly number: number;
+    readonly gap: number;
+  };
+  /** From the top of a row to its first line of words, which is level with its first line of people. */
+  readonly firstLine: number;
 }
 
 const MARGIN = 24;
@@ -355,16 +364,56 @@ export function seatAt(layout: StageLayout, node: number, seat: number): readonl
     : [x + second * seatWidth, y + first * seatHeight];
 }
 
-/** On a low screen and on others. */
-const OPEN_HEAD = [26, 30] as const;
-const OPEN_RULE = [22, 24] as const;
-/** More room for words than the name of a group needs. */
-const MORE_WORDS = 120;
-/** A line of 14. A longer name than this takes two of them, and the numbers under it one more. */
+/** The inside distance of an opened plate, the same on all four sides. In a very low window it is half of it. */
+const CARD_PAD = [8, 16] as const;
+const CARD_LOW = 480;
+/** The arrow hangs left of the name, inside the plate. */
+const CARD_ARROW = 16;
+const OPEN_HEAD = 24;
+const OPEN_RULE = 20;
+/** A line of 14, and the air above and below the words of a row. */
 const WORDS_LINE = 17;
-const LONG_NAME = 42;
-/** Room for the arrow, which hangs left of the name. */
-const CARD_AIR = 16;
+const WORDS_AIR = [2, 4] as const;
+/** No row gets more room than this for nothing. */
+const MOST_AIR = 16;
+/** A letter of an occupation, and the (i) behind the last one. */
+const LETTER = 6.8;
+const SIGN = 24;
+const NAME_LEAST = 200;
+const NAME_MOST = 304;
+/** For the people of a row, and above them the pay of the group with "Change its curve". */
+const PEOPLE_LEAST = 216;
+const NUMBER_WIDTH = 54;
+const COLUMN_GAP = 16;
+
+/** The room of an opened group, before anyone knows how many occupations stand in it. */
+function cardOf(closed: StageLayout) {
+  const { x, width } = closed.plates[0]!;
+  const low = closed.height < 560;
+  const line = low ? 20 : 24;
+  const gap = low ? 4 : 8;
+  const others = GROUP_IDS.length - 1;
+  const pad = CARD_PAD[closed.height < CARD_LOW ? 0 : 1];
+  const plateX = closed.names[0]!.x - CARD_ARROW;
+  const height = closed.height - 2 * AIR - UNIT_LINE - others * (line + gap);
+  return {
+    line,
+    gap,
+    pad,
+    plateX,
+    height,
+    air: WORDS_AIR[low ? 0 : 1],
+    right: x + width,
+    /** For the rows of occupations. */
+    room: height - 2 * pad - OPEN_HEAD - OPEN_RULE,
+  };
+}
+
+/** How many occupations an opened group has room for, with "Everyone else". */
+export function rowsInCard(closed: StageLayout): number {
+  const { room, air } = cardOf(closed);
+  return Math.max(3, Math.floor(room / (2 * WORDS_LINE + 2 * air)));
+}
 
 /** Makes room for the occupations of one group. The places and the country stay as they are. */
 export function openUp(
@@ -374,38 +423,45 @@ export function openUp(
   teamNames: readonly (string | undefined)[],
 ): StageLayout {
   const crowd = closed.plates[group]!;
-  const right = crowd.x + crowd.width;
-  const { x: left, width: namesWidth } = closed.names[group]!;
-  const low = closed.height < 560;
-  const line = low ? 20 : 28;
-  const gap = low ? 4 : 8;
-  const others = GROUP_IDS.length - 1;
-  const block = closed.height - 2 * AIR - UNIT_LINE - others * (line + gap);
+  const { line, gap, pad, plateX, height: block, air, right, room } = cardOf(closed);
+  const left = plateX + pad;
+  const across = right - pad - left;
   const teams = mostSeats.slice(NODE_COUNT);
-
-  // The people keep their size, unless there are too many for the room.
-  const wordsWidth = namesWidth + MORE_WORDS;
-  const teamX = left + wordsWidth + AIR;
-  const across = right - AIR - teamX;
-  const headHeight = OPEN_HEAD[low ? 0 : 1];
-  const ruleHeight = OPEN_RULE[low ? 0 : 1];
-  const room = block - headHeight - ruleHeight;
-  const words = teams.map(
-    (_, k) => ((teamNames[k]?.length ?? 0) > LONG_NAME ? 3 : 2) * WORDS_LINE + 1,
-  );
-  // Words alone never make people smaller.
-  const squeeze = Math.min(1, room / words.reduce((sum, value) => sum + value, 0));
-  const least = words.map(height => height * squeeze);
-  let seat = closed.seatWidth;
-  const rowsAt = (width: number) =>
-    teams.map(most => Math.max(1, Math.ceil(most / Math.max(1, Math.floor(across / width)))));
-  const heightsAt = (width: number) =>
-    rowsAt(width).map((rows, k) => Math.max(least[k]!, rows * width * SEAT_RATIO + ROW_AIR));
   const total = (heights: readonly number[]) => heights.reduce((sum, value) => sum + value, 0);
-  while (total(heightsAt(seat)) > room + 0.01 && seat > 1) {
-    seat *= 0.98;
+  const long = teams.map((_, k) => (teamNames[k] ?? 'Everyone else').length * LETTER + SIGN);
+
+  /** Everything in one grid: name, number, people. Text and people begin at the top of their row, on one line. */
+  const gridFor = (name: number) => {
+    const people = left + CARD_ARROW + name + NUMBER_WIDTH + 2 * COLUMN_GAP;
+    const wide = right - pad - people;
+    const words = long.map(width => (width > name ? 3 : 2) * WORDS_LINE);
+    const rowsAt = (seat: number) =>
+      teams.map(most => Math.max(1, Math.ceil(most / Math.max(1, Math.floor(wide / seat)))));
+    const heightsAt = (seat: number) => {
+      const deep = seat * SEAT_RATIO;
+      const shift = Math.max(0, deep - WORDS_LINE) / 2;
+      return rowsAt(seat).map(
+        (rows, k) => 2 * air + Math.max(shift + words[k]!, Math.max(0, -shift) + rows * deep),
+      );
+    };
+    // The people keep their size, unless there are too many for the room.
+    let seat = closed.seatWidth;
+    while (total(heightsAt(seat)) > room + 0.01 && seat > 1) {
+      seat *= 0.98;
+    }
+    return { name, people, seat, rows: rowsAt(seat), heights: heightsAt(seat) };
+  };
+  // Names stay on one line as long as nobody gets smaller for it.
+  const most = across - CARD_ARROW - NUMBER_WIDTH - 2 * COLUMN_GAP - PEOPLE_LEAST;
+  let grid = gridFor(Math.max(NAME_LEAST, Math.min(NAME_MOST, most, Math.max(...long))));
+  for (let name = grid.name - 8; name >= NAME_LEAST && grid.seat < closed.seatWidth; name -= 8) {
+    const next = gridFor(name);
+    if (next.seat > grid.seat * 1.02) {
+      grid = next;
+    }
   }
-  const spare = Math.max(0, room - total(heightsAt(seat))) / teams.length;
+  const { seat } = grid;
+  const spare = Math.min(MOST_AIR, Math.max(0, room - total(grid.heights)) / teams.length);
 
   const plates = [...closed.plates];
   const names = [...closed.names];
@@ -414,33 +470,35 @@ export function openUp(
   let opened: Opened | undefined;
   GROUP_IDS.forEach((_, g) => {
     if (g === group) {
-      plates[g] = {
-        x: left - CARD_AIR,
-        y,
-        width: right - left + CARD_AIR,
-        height: block,
-      };
-      const head = { x: left, y, width: right - left - AIR, height: headHeight };
+      plates[g] = { x: plateX, y, width: right - plateX, height: block };
+      const head = { x: left, y: y + pad, width: across, height: OPEN_HEAD };
       names[g] = head;
-      let teamY = y + headHeight;
-      const rows = rowsAt(seat);
-      const boxes = heightsAt(seat).map((needed, k) => {
+      let teamY = head.y + OPEN_HEAD;
+      const deep = seat * SEAT_RATIO;
+      const boxes = grid.heights.map((needed, k) => {
         const height = needed + spare;
-        const tall = rows[k]! * seat * SEAT_RATIO;
         seating.push({
-          x: teamX + seat / 2,
-          y: teamY + (height - tall) / 2 + seat * SEAT_RATIO,
+          x: grid.people + seat / 2,
+          // The figure is a little lower than its seat, so its middle is on the middle of the first line.
+          y: teamY + air + (Math.max(deep, WORDS_LINE) + deep * FIGURE_IN_SEAT) / 2,
           seatWidth: seat,
-          seatHeight: seat * SEAT_RATIO,
+          seatHeight: deep,
           along: 'columns',
-          run: rows[k]!,
+          run: grid.rows[k]!,
         });
-        const box = { x: left, y: teamY, width: wordsWidth, height };
-        plates.push({ x: teamX - AIR, y: teamY, width: right - teamX + AIR, height });
+        const box = { x: left, y: teamY, width: across, height };
+        plates.push({ x: grid.people - AIR, y: teamY, width: right - grid.people + AIR, height });
         teamY += height;
         return box;
       });
-      opened = { group, head, words: boxes, rule: { ...head, y: teamY, height: ruleHeight } };
+      opened = {
+        group,
+        head,
+        words: boxes,
+        rule: { ...head, y: teamY, height: OPEN_RULE },
+        columns: { arrow: CARD_ARROW, name: grid.name, number: NUMBER_WIDTH, gap: COLUMN_GAP },
+        firstLine: air + Math.max(0, deep - WORDS_LINE) / 2,
+      };
       y += block + gap;
       return;
     }

@@ -1,10 +1,11 @@
 import { useNavigate } from 'react-router';
 import { formatMoney, formatPeople } from '../app/format';
-import { factKey, GROUP_IDS, WORLD } from '../contract';
-import type { Run, Taxonomy } from '../contract';
+import { factKey, WORLD } from '../contract';
+import type { GroupId, Run, Taxonomy } from '../contract';
 import { InfoButton } from '../provenance/InfoButton';
 import type { StageClock } from './clock';
 import { Explain } from './Explain';
+import { gridOf } from './grid';
 import type { Box, Opened } from './layout';
 import type { Team } from './open';
 import { usePlaceIn } from './place';
@@ -19,9 +20,6 @@ interface Props {
   readonly teams: readonly Team[];
   readonly opened: Opened;
 }
-
-/** From here on the pay has a line of its own, also under a name of two lines. */
-const ROOM_FOR_PAY = 76;
 
 const place = ({ x, y, width, height }: Box) => ({ left: x, top: y, width, height });
 
@@ -57,25 +55,29 @@ export function SharedBy({ run, teams }: Pick<Props, 'run' | 'teams'>) {
   );
 }
 
+/** Leads to the curve of a group. At the right end of its head. */
+export function ChangeCurve({ run, group }: { readonly run: Run; readonly group: GroupId }) {
+  const navigate = useNavigate();
+  return (
+    <button
+      type="button"
+      className={styles.changeCurve}
+      onClick={() => void navigate(`/country/${run.scenario.where}/shape`, { state: { group } })}
+    >
+      Change its curve
+    </button>
+  );
+}
+
 /** The words of an opened group: its occupations with their people, and by which rule they lose their jobs. */
 export function Occupations({ run, clock, taxonomy, teams, opened }: Props) {
   const entry = useEntry(clock);
-  const navigate = useNavigate();
   const inPlace = usePlaceIn();
   const { where } = run.scenario;
-  const group = GROUP_IDS[opened.group]!;
   const pays = usePays(run, taxonomy, teams);
   const nameOf = (id: string) => taxonomy.occupations.find(one => one.id === id)?.name ?? id;
   return (
     <div className={styles.occupations}>
-      <div className={styles.openHead} style={place(opened.head)}>
-        <button
-          type="button"
-          onClick={() => void navigate(`/country/${where}/shape`, { state: { group } })}
-        >
-          Change its curve
-        </button>
-      </div>
       <ul>
         {teams.map(({ ids, name, people }, k) => {
           const box = opened.words[k]!;
@@ -83,11 +85,11 @@ export function Occupations({ run, clock, taxonomy, teams, opened }: Props) {
           const title = name ?? 'Everyone else';
           // The (i) stays with the last word, never alone on the next line.
           const lastWord = title.lastIndexOf(' ') + 1;
-          const yearly =
-            pay === undefined ? undefined : `${formatMoney(pay, 'word', { steady: true })} a year`;
-          const ownLine = box.height >= ROOM_FOR_PAY;
           return (
-            <li key={ids[0]} style={place(box)}>
+            <li
+              key={ids[0]}
+              style={{ ...place(box), ...gridOf(opened), paddingTop: opened.firstLine }}
+            >
               <h4>
                 {title.slice(0, lastWord)}
                 <span className={styles.together}>
@@ -113,17 +115,21 @@ export function Occupations({ run, clock, taxonomy, teams, opened }: Props) {
                   )}
                 </span>
               </h4>
-              <p>
-                <b>{formatPeople(people[entry]!, 'short', { steady: true })}</b>,{' '}
-                {changeInPeople(people[entry]!, people[0]!)}
-                {yearly !== undefined && !ownLine && <>, {yearly}</>}
+              <p className={styles.openNumber}>
+                {formatPeople(people[entry]!, 'short', { steady: true })}
               </p>
-              {yearly !== undefined && ownLine && <p>{yearly}</p>}
+              <p className={styles.openMore}>
+                {changeInPeople(people[entry]!, people[0]!)}
+                {pay !== undefined && `, ${formatMoney(pay, 'word', { steady: true })} a year`}
+              </p>
             </li>
           );
         })}
       </ul>
-      <p className={styles.openRule} style={place(opened.rule)}>
+      <p
+        className={styles.openRule}
+        style={{ ...place(opened.rule), paddingLeft: opened.columns.arrow }}
+      >
         <SharedBy run={run} teams={teams} />
       </p>
     </div>

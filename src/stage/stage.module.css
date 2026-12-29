@@ -140,11 +140,31 @@
   font-size: var(--text-s);
 }
 
-.group[data-open='true'] {
-  flex-direction: row;
-  gap: 12px;
-  align-items: center;
-  justify-content: flex-start;
+/* One grid for the head and every occupation: the name, its number, and the rest (grid.ts). */
+.group[data-open='true'],
+.occupations li {
+  display: grid;
+  align-items: baseline;
+  align-content: start;
+}
+
+.group[data-open='true'] .changeCurve {
+  position: absolute;
+  right: 0;
+}
+
+.stage :is(.openNumber, .openMore) {
+  margin: 0;
+}
+
+.stage .openNumber {
+  color: var(--ink);
+  font-weight: var(--weight-strong);
+  text-align: right;
+}
+
+.openMore {
+  grid-column: 1 / 3;
 }
 
 .stage[data-moving='true'] :is(.plate, .group) {
@@ -177,15 +197,11 @@
 }
 
 .occupations li,
-.openHead,
 .openRule {
   position: absolute;
 }
 
 .occupations li {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
   border-top: 1px solid var(--line);
 }
 
@@ -205,11 +221,6 @@
   line-height: 17px;
 }
 
-.occupations p b {
-  color: var(--ink);
-  font-weight: var(--weight-strong);
-}
-
 .occupations :is(h4, .openRule) button {
   color: var(--ink-soft);
 }
@@ -218,14 +229,7 @@
   white-space: nowrap;
 }
 
-.openHead {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  pointer-events: none;
-}
-
-.openHead button {
+.changeCurve {
   padding: 0;
   border: 0;
   background: none;
@@ -233,10 +237,10 @@
   font: inherit;
   font-size: var(--text-s);
   font-weight: var(--weight-strong);
+  line-height: var(--lead-m);
   text-decoration: underline;
   text-underline-offset: 0.3em;
   cursor: pointer;
-  pointer-events: auto;
 }
 
 .occupations .openRule {

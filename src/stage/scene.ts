@@ -1,10 +1,10 @@
-import { GROUP_IDS, trackFigures } from '../contract';
-import type { GroupId, Run } from '../contract';
+import { GROUP_IDS, NODE_COUNT, trackFigures } from '../contract';
+import type { GroupId, Occupation, Run } from '../contract';
 import { choreograph } from './choreography';
 import type { Choreography } from './choreography';
-import { layOut, LEAST_SEAT, openUp } from './layout';
+import { layOut, LEAST_SEAT, openUp, rowsInCard } from './layout';
 import type { StageLayout } from './layout';
-import { openGroup } from './open';
+import { openGroup, teamsOf } from './open';
 import type { Team } from './open';
 import { isPhone, layOutPhone } from './phone';
 
@@ -65,6 +65,30 @@ export function castFor(
     }
     // Seats grow with the root of the people per figure. A cautious leap saves trying every step.
     each = roundUp(each * Math.max(1.01, (LEAST_SEAT / layout.seatWidth) ** 1.6));
+  }
+}
+
+/** Smaller than this beside the others, people in an opened group are no longer the same people. */
+const LEAST_BESIDE = 0.8;
+const LEAST_ROWS = 3;
+
+/** One group opened into as many occupations as have room with people in their size. */
+export function openIn(
+  closed: Cast,
+  group: GroupId,
+  run: Pick<Run, 'occupations'>,
+  occupations: readonly Occupation[],
+): { readonly cast: Cast; readonly teams: readonly Team[] } {
+  for (let rows = rowsInCard(closed.layout); ; rows -= 1) {
+    const teams = teamsOf(run, occupations, group, rows);
+    if (teams.length === 0) {
+      return { cast: closed, teams };
+    }
+    const cast = openCast(closed, group, teams);
+    const seat = cast.layout.seating[NODE_COUNT]!.seatWidth;
+    if (seat >= closed.layout.seatWidth * LEAST_BESIDE || rows <= LEAST_ROWS) {
+      return { cast, teams };
+    }
   }
 }
 

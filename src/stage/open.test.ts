@@ -8,7 +8,7 @@ import { LAST_STEPS_MONTHS, restAt } from './choreography';
 import { seatAt } from './layout';
 import { legAt, newSpot, place } from './moment';
 import { teamsOf } from './open';
-import { castFor, openCast } from './scene';
+import { castFor, openCast, openIn } from './scene';
 import type { Cast } from './scene';
 
 let taxonomy: Taxonomy;
@@ -135,7 +135,7 @@ describe('a group opened into its occupations', () => {
     for (const run of runs) {
       const closed = castFor(run, width, height);
       for (const id of GROUP_IDS) {
-        const { layout, plan } = openCast(closed, id, teamsOf(run, taxonomy.occupations, id));
+        const { layout, plan } = openIn(closed, id, run, taxonomy.occupations).cast;
         const { words, rule } = layout.opened!;
         words.forEach(({ height: room }) => expect(room).toBeGreaterThanOrEqual(33));
         expect(layout.seating[NODE_COUNT]!.seatWidth, id).toBeGreaterThan(

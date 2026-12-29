@@ -24,13 +24,13 @@ import { StageClock } from './clock';
 import { CountryGround } from './CountryGround';
 import { Explain } from './Explain';
 import { FigureIcon } from './FigureIcon';
+import { gridOf } from './grid';
 import { GroupSheet } from './GroupSheet';
 import { isNarrow, isUpright, LEAST_MAP, OTHER_LINE, withPassage } from './layout';
 import { NotAForecast } from './NotAForecast';
 import type { Box } from './layout';
 import { MoneyChart } from './MoneyChart';
-import { Occupations } from './Occupations';
-import { teamsOf } from './open';
+import { ChangeCurve, Occupations } from './Occupations';
 import type { Team } from './open';
 import { isPhone } from './phone';
 import { PhoneBand } from './PhoneBand';
@@ -44,7 +44,7 @@ import { quietMonths } from './quiet';
 import { useRanges } from './ranges';
 import { Reading } from './Reading';
 import { AbroadButton } from '../world/AbroadButton';
-import { castFor, openCast } from './scene';
+import { castFor, openIn } from './scene';
 import type { Cast } from './scene';
 import { Speaking } from './Speaking';
 import { useSpoken } from './spoken';
@@ -599,25 +599,29 @@ function PeopleStage({
   const { value: taxonomy } = useLoaded(useMemo(() => taxonomyOf(simulator), [simulator]));
   const { open: sheetOpen } = useSheetState();
   const { group, moving, show } = useOpened(sheetOpen || closer !== false);
-  const teams = useMemo(
-    () => (group && taxonomy ? teamsOf(run, taxonomy.occupations, group) : []),
-    [run, taxonomy, group],
+  const { cast: opened, teams } = useMemo(
+    () =>
+      group && taxonomy
+        ? openIn(closed, group, run, taxonomy.occupations)
+        : { cast: closed, teams: [] },
+    [run, taxonomy, group, closed],
   );
   // In low windows the working people, resentment and unrest make way for the list (DESIGN.md).
   const hasMood = !policyList || windowSize().height >= ROOM_FOR_MOOD_AND_LIST;
-  const cast = useMemo(() => {
-    const opened = group && teams.length > 0 ? openCast(closed, group, teams) : closed;
-    // The list has words where people cross, so they go around it.
-    return pill && !opened.layout.narrow
-      ? {
-          ...opened,
-          layout: withPassage(opened.layout, {
-            below: hasMood ? MOOD_WITH_GAP : 0,
-            open: policyList,
-          }),
-        }
-      : opened;
-  }, [closed, group, teams, pill, policyList, hasMood]);
+  const cast = useMemo(
+    () =>
+      // The list has words where people cross, so they go around it.
+      pill && !opened.layout.narrow
+        ? {
+            ...opened,
+            layout: withPassage(opened.layout, {
+              below: hasMood ? MOOD_WITH_GAP : 0,
+              open: policyList,
+            }),
+          }
+        : opened,
+    [opened, pill, policyList, hasMood],
+  );
   const [units, setUnits] = useState<MarkUnits | null>(null);
   const keepUnits = useCallback(
     (next: MarkUnits) =>
@@ -829,6 +833,9 @@ function PayWords({ run, group, entry }: PayProps) {
   );
 }
 
+/** The mark of the other future goes a little further than the people. */
+const MARK_AIR = 1;
+
 /** A mark in every row where its people would end in the other future. */
 function OtherEdges({
   run,
@@ -864,15 +871,20 @@ function OtherEdges({
     })),
   ].filter(({ node }) => node !== layout.opened?.group);
   return rows.map(({ id, node, count }) => {
-    const { x, seatWidth, run: deep } = layout.seating[node]!;
+    const { x, y, seatWidth, seatHeight, run: deep } = layout.seating[node]!;
     const plate = layout.plates[node]!;
     const columns = count / peoplePerFigure / deep;
     const at = Math.min(x + (columns - 0.5) * seatWidth, plate.x + plate.width - 4);
+    // Among the occupations it is as high as their people, who don't fill their row.
+    const [top, height] =
+      node < NODE_COUNT
+        ? [plate.y + 4, plate.height - 8]
+        : [y - seatHeight - MARK_AIR, deep * seatHeight + 2 * MARK_AIR];
     return (
       <div
         key={id}
         className={styles.otherEdge}
-        style={{ top: plate.y + 4, height: plate.height - 8, transform: `translateX(${at}px)` }}
+        style={{ top, height, transform: `translateX(${at}px)` }}
       />
     );
   });
@@ -936,7 +948,10 @@ function Counters({ run, clock, cast: { layout, peoplePerFigure }, units, onOpen
             className={styles.group}
             data-line={layout.opened !== undefined && !isOpen}
             data-open={isOpen}
-            style={place(layout.names[g]!)}
+            style={{
+              ...place(layout.names[g]!),
+              ...(isOpen && layout.opened && gridOf(layout.opened)),
+            }}
           >
             <h3 title={GROUP_NAMES[id]}>
               {tour ? (
@@ -964,10 +979,22 @@ function Counters({ run, clock, cast: { layout, peoplePerFigure }, units, onOpen
                 />
               )}
             </h3>
-            <p data-away={tour !== null && tour.step < 2}>
-              {formatPeople(people[entry]!, 'short', { steady: true })},{' '}
-              <PayWords run={run} group={id} entry={entry} />
-            </p>
+            {isOpen ? (
+              <>
+                <p className={styles.openNumber}>
+                  {formatPeople(people[entry]!, 'short', { steady: true })}
+                </p>
+                <p>
+                  <PayWords run={run} group={id} entry={entry} />
+                </p>
+                <ChangeCurve run={run} group={id} />
+              </>
+            ) : (
+              <p data-away={tour !== null && tour.step < 2}>
+                {formatPeople(people[entry]!, 'short', { steady: true })},{' '}
+                <PayWords run={run} group={id} entry={entry} />
+              </p>
+            )}
           </div>
         );
       })}

@@ -16,14 +16,18 @@ export interface Team {
   readonly people: Float64Array;
 }
 
-/** So many occupations have a row of their own. The rest share one. */
-const OWN_ROWS = 5;
+/** Rows where nobody says how many there is room for, as in the sheet of a phone. */
+const ROWS = 6;
 
-/** The largest occupations of a group at the start, and everyone else. Those that a country doesn't have are left out. */
+/**
+ * The largest occupations of a group at the start, and everyone else in the last of the rows. Those that a country doesn't
+ * have are left out.
+ */
 export function teamsOf(
   run: Pick<Run, 'occupations'>,
   occupations: readonly Occupation[],
   group: GroupId,
+  rows = ROWS,
 ): Team[] {
   const all = occupations
     .filter(one => one.group === group && one.parent === undefined)
@@ -34,12 +38,12 @@ export function teamsOf(
     }))
     .filter(({ people }) => people.some(count => count > 0))
     .sort((a, b) => b.people[0]! - a.people[0]!);
-  if (all.length <= OWN_ROWS + 1) {
+  if (all.length <= rows) {
     return all;
   }
-  const rest = all.slice(OWN_ROWS);
+  const rest = all.slice(rows - 1);
   return [
-    ...all.slice(0, OWN_ROWS),
+    ...all.slice(0, rows - 1),
     {
       ids: rest.flatMap(({ ids }) => ids),
       people: rest[0]!.people.map((_, m) => rest.reduce((sum, { people }) => sum + people[m]!, 0)),
