@@ -321,6 +321,7 @@ export function findMoments(run: Run): Moment[] {
     });
   }
 
+  const isWorld = run.scenario.where === WORLD;
   const balance = start('budgetBalance');
   const lessTax = (entry: number) => value('taxRevenue', entry) < start('taxRevenue') * 0.99;
   addWhile(
@@ -335,8 +336,8 @@ export function findMoments(run: Run): Moment[] {
     {
       text:
         balance < 0
-          ? 'Less tax comes in. The state now borrows more than twice as much as before.'
-          : 'Less tax comes in. The state now spends more than it has.',
+          ? `Less tax comes in. ${isWorld ? 'States now borrow' : 'The state now borrows'} more than twice as much as before.`
+          : `Less tax comes in. ${isWorld ? 'States now spend more than they have' : 'The state now spends more than it has'}.`,
       figure: metric('budgetBalance'),
       name: 'State budget',
       mark: metric('taxRevenue'),

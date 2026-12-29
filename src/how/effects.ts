@@ -112,6 +112,14 @@ const SAID: Readonly<Record<string, Said>> = {
     value => percent(Math.abs(value) * 0.1),
     'When a tenth more people look for informal work, informal pay falls by # for some years.',
   ],
+  cost_price_pass_through: [
+    percent,
+    'When a business gets cheaper to run, # of the saving reaches the prices its buyers pay after some years.',
+  ],
+  cost_disease_relative_price: [
+    value => points(Math.abs(value)),
+    'For each point a year that a business gets more productive than the rest, its prices fall # against the others.',
+  ],
   rate_cut_bank_strain: [
     value => points(Math.abs(value)),
     'While banks are under strain, the central bank keeps its rate # below what prices and jobs alone call for.',

@@ -6,27 +6,45 @@ import {
   type Taxonomy,
 } from '../contract';
 import { sayWhole } from '../design/values';
-import { SPAN, type Answers, type Drawn } from './draw';
-import { JUDGED, SPREAD } from './judgements';
+import { SPAN, yearsFrom, type Answers, type Drawn } from './draw';
+import { AI_START, JUDGED, SPREAD } from './judgements';
 
 /** Records behind the picture: how many people work in each occupation, and what today's AI and robots can do of it. */
-export const keysOf = ({ occupations }: Taxonomy): FactKey[] =>
-  occupations
+export const keysOf = ({ occupations }: Taxonomy): FactKey[] => [
+  factKey('ai_preparedness'),
+  ...occupations
     .filter(({ parent }) => parent === undefined)
     .flatMap(({ id }) => [
       factKey('automation_exposure', id),
       factKey('robot_exposure', id),
       factKey('employment_by_occupation', id),
-    ]);
+    ]),
+];
+
+/** Where the use of AI begins, and how we know. */
+function startWords(from: number, { facts }: Explanation): string {
+  const us = 'share of work that is in firms with AI today. In the US it is 32%.';
+  if (!facts.some(({ key }) => key === factKey('ai_preparedness'))) {
+    return `For AI we begin with the ${us} We have no number for this place and take that of the US.`;
+  }
+  return from === AI_START
+    ? `For AI we go on from the ${us}`
+    : `For AI we go on from the ${us} Elsewhere nobody counted it in the same way. But where a country is more ready for AI, more firms use it. By how ready this country is, we begin with ${sayWhole(from)}.`;
+}
 
 /** What the (i) of the builder says besides the records: how the answers become curves, and which numbers are only ours. */
 export function explained(
   found: Explanation,
   answers: Answers,
-  { country, ceiling }: Drawn,
+  { country, ceiling, from }: Drawn,
   effects: readonly EffectRecord[],
 ): Explanation {
   const last = (values: readonly number[]) => values.at(-1)!;
+  const half = Math.round(yearsFrom(from, answers.useYears));
+  const later =
+    from < AI_START
+      ? ` So a later start makes the whole curve later: what takes ${answers.useYears} years in the US takes about ${half} here.`
+      : '';
   const step = (text: string, value: number, formula?: string) => ({
     text,
     value,
@@ -52,9 +70,9 @@ export function explained(
         'reach = (1 - hands) x (1 - (1 - score / (1 - hands)) ^ ability) + hands x (1 - (1 - robots when they come / hands) ^ ability since then)',
       ),
       step(
-        'What companies really use by then. New technology spreads slowly at first, then fast, then slowly again. For AI we go on from the share of work that is in US firms with AI today, 32%. For robots we begin with 10% in the year they come, which is our choice. The years until half is in use are your answer. The records of past technologies count from 10% of users to 50%. AI is past 10% already, so the same speed takes fewer years from today: 7 years in the records are about 5 in our curve. We use the start and the speeds of the United States for every country. That is our judgement too, and poorer countries have often been later.',
+        `What companies really use by then. New technology spreads slowly at first, then fast, then slowly again. ${startWords(from, found)} For robots we begin with 10% in the year they come, which is our choice, and everywhere the same. How fast it goes is your answer. The records of past technologies count from 10% of users to 50%. In the US AI is past 10% already, so 7 years in the records are about 5 there. We use the speeds of the US for every country. That is our judgement too.${later}`,
         last(country.use),
-        'use = use before + part x (reach - use before); part = 1 - (1 - spread) / (1 - spread a year before); spread = 1 / (1 + (1 - start) / start x e ^ (-rate x years)); rate = ln((1 + start) / start) / years until half',
+        'use = use before + part x (reach - use before); part = 1 - (1 - spread) / (1 - spread a year before); spread = 1 / (1 + (1 - start) / start x e ^ (-rate x years)); rate = ln((1 + start in the US) / start in the US) / years until half in the US',
       ),
       step(
         `Jobs lost by then. While AI does little of a job, ${sayWhole(answers.costsJobs)} of the time saved costs jobs, as you chose. The more it does, the more of the time saved costs jobs. Where nothing is left to do, every job goes. That is our own judgement, no study has measured it. We work this out for each occupation and then add up.`,
@@ -64,6 +82,6 @@ export function explained(
     ],
     effects: [...found.effects, ...effects.filter(({ id }) => SPREAD.includes(id)), ...JUDGED],
     limits:
-      'This is a picture of your answers, not a forecast. The scores for AI are published, but they say how well a task suits AI, not that AI does it. Reading them as a share of the work is our own judgement. So is how much of a job needs hands. The shares for robots are published too, from the tasks of jobs in the United States: they say what a robot can do, not that it pays to buy one. That robots get better in step with AI, and that jobs go faster the less is left to do, is our own judgement. How fast things spread is known mostly from households in the United States, and for robots only as a guess. Nobody knows how fast AI will get better or how fast companies will use it.',
+      'This is a picture of your answers, not a forecast. The scores for AI are published, but they say how well a task suits AI, not that AI does it. Reading them as a share of the work is our own judgement. So is how much of a job needs hands. The shares for robots are published too, from the tasks of jobs in the United States: they say what a robot can do, not that it pays to buy one. That robots get better in step with AI, and that jobs go faster the less is left to do, is our own judgement. How fast things spread is known mostly from households in the United States, and for robots only as a guess. How much of the work in other countries is in firms with AI follows from an index of how ready they are, which fits rich countries best. Nobody knows how fast AI will get better or how fast companies will use it.',
   };
 }

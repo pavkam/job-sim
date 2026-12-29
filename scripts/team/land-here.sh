@@ -9,6 +9,11 @@ git rebase -q main
 scripts/team/packages.sh
 scripts/team/check-landing.sh HEAD
 npx tsc -b
+# Data that lacks its formula, its source or its check turns main red for everyone.
+if ! git diff --quiet main HEAD -- data scripts/build-data; then
+  npm run --silent data
+  npx vitest run --project logic scripts/build-data
+fi
 git -C "$main_tree" merge -q --ff-only "$(git rev-parse HEAD)"
 (cd "$main_tree" && scripts/team/packages.sh)
 git log --oneline -1

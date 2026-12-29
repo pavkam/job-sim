@@ -1,6 +1,6 @@
 /** What the closer look shows, worked out from a run. No screen, no React, so it can be tested on its own. */
 import { formatMoney } from '../app/format';
-import { causesAt, POLICIES } from '../contract';
+import { causesAt, POLICIES, WORLD } from '../contract';
 import { sectorShortName } from '../design/sectorNames';
 import { mostOf } from '../design/values/most';
 import type { MetricId, Run, Series } from '../contract';
@@ -299,16 +299,21 @@ export function reasonFor(view: ViewId, run: Run, entry: number, hardest?: strin
       : 'No jobs are lost or created in these curves.';
   }
   const bad = metric === 'mortgageDefaults' || metric === 'resentment' ? change > 0 : change < 0;
-  const reason = lower(main.name);
+  // The whole world has many states.
+  const isWorld = run.scenario.where === WORLD;
+  const reason = isWorld
+    ? lower(main.name).replace(/^the state (\w+)s\b/, view === 'state' ? 'they $1' : 'states $1')
+    : lower(main.name);
   if (view === 'state' && bad) {
     // A rounded amount, so that the sentence doesn't change every month.
     const amount = formatMoney(Number(Math.abs(change).toPrecision(1)));
     const now = at(series, entry);
     return now < 0
-      ? `The state borrows about ${amount} more a year, mostly because ${reason}.`
-      : `The state has about ${amount} less a year, mostly because ${reason}.`;
+      ? `${isWorld ? 'All states together borrow' : 'The state borrows'} about ${amount} more a year, mostly because ${reason}.`
+      : `${isWorld ? 'All states together have' : 'The state has'} about ${amount} less a year, mostly because ${reason}.`;
   }
-  const head = `${bad ? worse : better}, mostly because ${reason}.`;
+  const says = bad ? worse : better;
+  const head = `${isWorld && view === 'state' ? 'All states together have more to spend' : says}, mostly because ${reason}.`;
   return view === 'business' && hardest && bad ? `Hit hardest: ${lower(hardest)}. ${head}` : head;
 }
 

@@ -1,6 +1,6 @@
 /** What can be turned in each step, with the words beside it. */
 import { sayWhole } from '../design/values';
-import { SPAN, type Answers } from './draw';
+import { SPAN, yearsFrom, type Answers } from './draw';
 
 export type StepId = 'ability' | 'use' | 'robots' | 'people' | 'newWork';
 
@@ -14,8 +14,9 @@ export interface DialOf {
   /** Undefined while there is nothing to turn, such as the size of a leap that doesn't come. */
   readonly read: (answers: Answers) => number | undefined;
   readonly write: (answers: Answers, value: number) => Answers;
-  readonly words: (value: number) => string;
-  readonly meaning: (value: number) => string;
+  /** `from` is the share of work in firms with AI today: a country further back needs longer for the same way. */
+  readonly words: (value: number, from: number) => string;
+  readonly meaning: (value: number, from: number) => string;
 }
 
 /** One place past the last year of the slider stands for "never". */
@@ -95,16 +96,18 @@ export const DIALS: readonly DialOf[] = [
     by: 1,
     read: ({ useYears }) => useYears,
     write: (answers, useYears) => ({ ...answers, useYears }),
-    words: years,
+    words: (value, from) => years(Math.round(yearsFrom(from, value))),
     // From use_half_years: phones 7.1 years from 10% to 50%, the internet 8.3, home computers 14.8. From today's 32% that is 5, 5 and 10.
-    meaning: value =>
-      value < 3
-        ? 'Faster than phones or the internet were'
-        : value < 8
-          ? 'About as fast as phones and the internet'
-          : value < 12
-            ? 'About as slow as home computers'
-            : 'Slower than home computers were',
+    meaning: (value, from) =>
+      `${
+        value < 3
+          ? 'Faster than phones or the internet'
+          : value < 8
+            ? 'As fast as phones and the internet'
+            : value < 12
+              ? 'As slow as home computers'
+              : 'Slower than home computers'
+      }${yearsFrom(from, 1) > 1.1 ? ', but begun later' : ''}`,
   },
   {
     id: 'robotsYear',

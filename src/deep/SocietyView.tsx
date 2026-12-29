@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { formatMoney, formatPeople } from '../app/format';
-import { GROUP_IDS, nodeIndex } from '../contract';
-import type { Run } from '../contract';
+import { GROUP_IDS, nodeIndex, WORLD } from '../contract';
+import type { Run, WorldRun } from '../contract';
 import type { GroupId } from '../contract';
 import { groupColor } from '../design/tokens';
 import type { StageClock } from '../stage/clock';
@@ -13,6 +13,7 @@ import { countsSpending } from '../app/facts';
 import { useCountry } from '../app/simulator';
 import { COIN_KEYS, fifthCoins, inequalityWords } from './logic';
 import { SmallChart } from './SmallChart';
+import { useWorldRun } from '../world/context';
 
 interface Props {
   readonly run: Run;
@@ -40,7 +41,16 @@ const PAY_NAMES: Readonly<Record<GroupId, string>> = {
   executive: 'Managers',
 };
 
+/** In a run of the whole world unrest belongs to single countries, as on the map. */
+function unrestInWorld({ unrest }: WorldRun, entry: number): string {
+  const now = unrest.filter(times => times.some(({ from, to }) => entry >= from && entry <= to));
+  return now.length === 0
+    ? 'In this run, no country has serious unrest now.'
+    : `In this run, ${now.length === 1 ? '1 country has' : `${now.length} countries have`} serious unrest now.`;
+}
+
 function UnrestWords({ run, entry }: { readonly run: Run; readonly entry: number }) {
+  const world = useWorldRun();
   const now = run.unrest.find(({ from, to }) => entry >= from && entry <= to);
   const next = run.unrest.find(({ from }) => from > entry);
   const when = (at: number) => {
@@ -48,7 +58,9 @@ function UnrestWords({ run, entry }: { readonly run: Run; readonly entry: number
     return `${month} ${year}`;
   };
   let words: string;
-  if (now) {
+  if (run.scenario.where === WORLD && world) {
+    words = unrestInWorld(world, entry);
+  } else if (now) {
     words = `Unrest, since ${when(now.from)}.`;
   } else if (next) {
     words = `In this run, unrest breaks out in ${when(next.from)}.`;

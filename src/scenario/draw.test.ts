@@ -12,10 +12,18 @@ import {
   robotReach,
   softwareReach,
   YEARS,
+  yearsFrom,
   type Answers,
   type Work,
 } from './draw';
-import { AI_START, HANDS, ROBOTS_START } from './judgements';
+import {
+  AI_START,
+  HANDS,
+  ROBOTS_START,
+  START_PER_READINESS,
+  startAt,
+  US_READINESS,
+} from './judgements';
 import { FIRST_READY, READY, readyOf } from './ready';
 import { workOf } from './workOf';
 
@@ -109,6 +117,42 @@ describe('the curves', () => {
       row => row.effect_id === 'ai_use_firms_start',
     );
     expect(Number(today?.default)).toBe(AI_START);
+  });
+
+  test('a country that is less ready for AI begins with less and is later at every point, at the speed of the US', () => {
+    const effect = parseCsv(readFileSync('data/effects/labour_ai_countries.csv', 'utf8')).find(
+      row => row.effect_id === 'ai_start_per_preparedness',
+    );
+    expect(Number(effect?.default)).toBe(START_PER_READINESS);
+    const index = new Map(
+      parseCsv(readFileSync('data/facts/labour_ai_countries.csv', 'utf8'))
+        .filter(row => row.indicator === 'ai_preparedness')
+        .map(row => [row.iso3, Number(row.value)]),
+    );
+    expect(index.get('USA')).toBe(US_READINESS);
+    expect(startAt(US_READINESS)).toBe(AI_START);
+    expect(startAt(undefined)).toBe(AI_START);
+    for (const value of index.values()) {
+      expect(startAt(value)).toBeGreaterThan(0);
+      expect(startAt(value)).toBeLessThan(0.5);
+    }
+    const [us, india] = [AI_START, startAt(index.get('IND'))].map(
+      from => drawScenario(plain, work, from).country,
+    );
+    expect(us!.use).toEqual(draw({}).country.use);
+    expect(us!.reach).toEqual(india!.reach);
+    india!.use.forEach((value, k) => expect(value).toBeLessThan(us!.use[k]!));
+    // Half of the rest has it after the years that the dial shows for this country.
+    const from = startAt(index.get('IND'));
+    const years = yearsFrom(from, 5);
+    expect(years).toBeGreaterThan(8);
+    const left = (time: number) =>
+      Array.from({ length: time }, (_, k) => 1 - closes(5, AI_START, k + 1, from)).reduce(
+        (product, part) => product * part,
+        1,
+      );
+    expect(left(Math.floor(years))).toBeGreaterThan(0.5);
+    expect(left(Math.ceil(years))).toBeLessThan(0.5);
   });
 
   test('the ready-made speeds lie where past technologies were', () => {

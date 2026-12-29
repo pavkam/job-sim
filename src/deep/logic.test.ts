@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { POLICIES, causesAt, emptyScenario } from '../contract';
+import { POLICIES, causesAt, emptyScenario, WORLD } from '../contract';
 import { toShocks } from '../curves/shape';
 import { FIRST_STORY } from '../curves/stories';
 import { exampleCountry, exampleRun } from '../engine/example';
@@ -92,6 +92,13 @@ test('the sentence names no cause before the losses start, and the main cause la
   // One reason, never a second "because".
   expect(reasonFor('business', run, 120).match(/because/g)).toHaveLength(1);
   expect(reasonFor('state', run, 120)).toMatch(/^The state (borrows|has) about \$\d/);
+});
+
+test('the whole world has many states', () => {
+  const world = { ...run, scenario: { ...run.scenario, where: WORLD } };
+  const said = reasonFor('state', world, 120);
+  expect(said).toMatch(/^All states together (borrow|have) about \$\d/);
+  expect(said).not.toMatch(/the state /i);
 });
 
 test('business gives the same reason as the (i) of the GDP', () => {

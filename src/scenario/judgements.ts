@@ -61,11 +61,25 @@ export const HANDS: Readonly<Record<string, number>> = {
 
 /** Share of work that is in firms with AI today: `ai_use_firms_start` of data/effects. Its spread goes on from there. */
 export const AI_START = 0.32;
+/**
+ * That is counted in the US. Elsewhere it goes with how ready a country is for AI (`ai_preparedness`): the more ready, the more of its
+ * firms use AI already. `ai_start_per_preparedness` of data/effects, against the index of the US.
+ */
+export const START_PER_READINESS = 5.29;
+export const US_READINESS = 0.771;
+/** Nowhere is it in use everywhere already. No country comes near. */
+const MOST_START = 0.95;
+/** Where no index is known, the start of the US stands in. */
+export const startAt = (readiness: number | undefined): number =>
+  readiness === undefined
+    ? AI_START
+    : Math.min(MOST_START, AI_START * Math.exp(START_PER_READINESS * (readiness - US_READINESS)));
 /** The records of how fast technologies spread begin when 10% have them. So robots do too, in the year they come. */
 export const ROBOTS_START = 0.1;
 /** The records of data/effects behind the speed, for the (i). */
 export const SPREAD: readonly string[] = [
   'ai_use_firms_start',
+  'ai_start_per_preparedness',
   'use_half_years',
   'robots_half_years',
 ];

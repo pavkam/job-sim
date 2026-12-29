@@ -652,6 +652,22 @@ export const INDICATORS = [
     what: 'What this kind of business adds to GDP',
   },
   {
+    id: 'sector_automatable_cost_share',
+    unit: 'share',
+    by: 'sector',
+    topic: 'economy',
+    need: 'app',
+    what: 'Part of what this kind of business sells that pays for work AI or robots could do',
+  },
+  {
+    id: 'sector_scarce_cost_share',
+    unit: 'share',
+    by: 'sector',
+    topic: 'economy',
+    need: 'app',
+    what: 'Part of what this kind of business sells that pays for land, energy and materials',
+  },
+  {
     id: 'sector_firms',
     unit: 'count',
     by: 'sector',

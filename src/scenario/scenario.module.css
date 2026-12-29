@@ -450,9 +450,20 @@
     background: var(--deep);
   }
 
+  /* Each as wide as its words need, and the rest shared, so that both have the same air at their ends. */
   .ways button {
-    flex: 1;
+    flex: auto;
     justify-content: center;
     padding-inline: var(--space-1);
+  }
+
+  .go {
+    gap: var(--space-1);
+  }
+}
+
+@media (max-width: 359px) {
+  .go svg {
+    display: none;
   }
 }

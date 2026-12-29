@@ -1,8 +1,9 @@
 import { create } from 'zustand';
-import type { Country, Iso3, Taxonomy } from '../contract';
+import { factOf, type Country, type Iso3, type Taxonomy } from '../contract';
 import { nameDraft } from '../curves/names';
 import type { CurveDraft } from '../curves/shape';
 import { drawScenario, type Answers, type Drawn } from './draw';
+import { startAt } from './judgements';
 import { FIRST_READY, READY, readyOf } from './ready';
 import { workOf } from './workOf';
 
@@ -43,7 +44,13 @@ const known = new WeakMap<Answers, WeakMap<Country, Drawn>>();
 export function drawnFor(answers: Answers, country: Country, taxonomy: Taxonomy): Drawn {
   const byCountry = known.get(answers) ?? new WeakMap<Country, Drawn>();
   known.set(answers, byCountry);
-  const drawn = byCountry.get(country) ?? drawScenario(answers, workOf(country, taxonomy));
+  const drawn =
+    byCountry.get(country) ??
+    drawScenario(
+      answers,
+      workOf(country, taxonomy),
+      startAt(factOf(country, 'ai_preparedness')?.value),
+    );
   byCountry.set(country, drawn);
   remember(drawn.draft, answers, country.iso3);
   return drawn;

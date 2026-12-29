@@ -27,6 +27,8 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   rate_cut_bank_strain: 'How much more the central bank cuts when banks are in trouble',
   informal_absorption_share: 'How many who lose formal jobs end up in informal work',
   informal_pay_crowding: 'How much informal pay falls when more people need informal work',
+  cost_price_pass_through: 'How much of a saving in costs reaches prices',
+  cost_disease_relative_price: 'How prices follow productivity between kinds of business',
   loan_spread_bad_loans: 'How much dearer home loans get when bad loans pile up',
   household_lending_tightening: 'How much banks tighten home loans when bad loans rise',
   household_credit_supply: 'How much less households borrow when banks tighten',

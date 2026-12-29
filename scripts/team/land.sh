@@ -21,6 +21,9 @@ else
   (cd "$tree" && npm ci --silent --no-audit --no-fund) || { echo "The new packages could not be installed."; exit 1; }
 fi
 (cd "$tree" && npm run --silent data) || { echo "The merged data does not build."; exit 1; }
+if ! git -C "$tree" diff --quiet main HEAD -- data scripts/build-data; then
+  (cd "$tree" && npx vitest run --project logic scripts/build-data) || { echo "A test of the data fails, see above. A new method needs its formula in data/formulas/methods.csv."; exit 1; }
+fi
 # The hub's main worktree stays clean, so a fast-forward there is safe.
 git merge -q --ff-only "$(git -C "$tree" rev-parse HEAD)"
 scripts/team/packages.sh

@@ -63,21 +63,31 @@ export interface Course {
 
 export interface Drawn {
   readonly draft: CurveDraft;
+  /** Share of the work that is in firms with AI in the country today. */
+  readonly from: number;
   readonly country: Course;
   /** What AI and robots could do if they got better without end. Without robots work with hands stays out of reach. */
   readonly ceiling: number;
   readonly groups: Readonly<Record<GroupId, Course>>;
 }
 
+/** How long it takes from `start` until half of the rest has it, counted in the time that a speed of 1 needs. */
+const wayFrom = (start: number) => Math.log((1 + start) / start);
+
 /**
  * Part of the gap that closes in year `k` after the start, 1 for the first. New technology spreads slowly at first, then fast, then
- * slowly again (a logistic curve). It begins with `start` of all, and after `years` half of the rest has it.
+ * slowly again (a logistic curve). It begins with `start` of all, and after `years` half of the rest has it. A country where less is
+ * in use today, `from`, goes the same way at the same speed, but from further back.
  */
-export function closes(years: number, start: number, k: number): number {
-  const rate = Math.log((1 + start) / start) / years;
-  const left = (time: number) => 1 / (1 + (start / (1 - start)) * Math.exp(rate * time));
+export function closes(years: number, start: number, k: number, from = start): number {
+  const rate = wayFrom(start) / years;
+  const left = (time: number) => 1 / (1 + (from / (1 - from)) * Math.exp(rate * time));
   return 1 - left(k) / left(k - 1);
 }
+
+/** Years until half of the rest uses AI in a country that begins with `from`, when it takes `years` in the US. */
+export const yearsFrom = (from: number, years: number): number =>
+  (years * wayFrom(from)) / wayFrom(AI_START);
 
 /** How good AI is in each year of the span. Today, the year before it, is 1. */
 export function abilityOf({ growth, stops, leap }: Answers): number[] {
@@ -112,10 +122,15 @@ export const jobsLost = (use: number, costsJobs: number): number =>
   use * (costsJobs + (1 - costsJobs) * use);
 
 /** What is in use follows what is possible: every year a part of the gap closes. Nothing spreads before the year `first`. */
-function follow(possible: readonly number[], years: number, start: number, first = 0): number[] {
+function follow(
+  possible: readonly number[],
+  years: number,
+  start: number,
+  { first = 0, from = start }: { readonly first?: number; readonly from?: number },
+): number[] {
   let used = 0;
   return possible.map((value, k) =>
-    k < first ? 0 : (used += closes(years, start, k - first + 1) * (value - used)),
+    k < first ? 0 : (used += closes(years, start, k - first + 1, from) * (value - used)),
   );
 }
 
@@ -124,7 +139,7 @@ const average = (list: readonly Work[], of: (work: Work) => number): number => {
   return people > 0 ? list.reduce((sum, one) => sum + one.people * of(one), 0) / people : 0;
 };
 
-function courseOf(answers: Answers, one: Work, ability: readonly number[]) {
+function courseOf(answers: Answers, one: Work, ability: readonly number[], from: number) {
   const { robots, useYears } = answers;
   const software = ability.map(value => softwareReach(one, value));
   const come = robots ? YEARS.indexOf(robots.year) : -1;
@@ -132,8 +147,8 @@ function courseOf(answers: Answers, one: Work, ability: readonly number[]) {
     come < 0 || k < come ? 0 : robotReach(one, value / ability[come]!),
   );
   const [bySoftware, byRobots] = [
-    follow(software, useYears, AI_START),
-    follow(machines, robots?.useYears ?? useYears, ROBOTS_START, Math.max(0, come)),
+    follow(software, useYears, AI_START, { from }),
+    follow(machines, robots?.useYears ?? useYears, ROBOTS_START, { first: Math.max(0, come) }),
   ];
   // Robots do only what needs hands, software only what doesn't. So the two never do the same task twice.
   const use = bySoftware.map((value, k) => value + byRobots[k]!);
@@ -170,10 +185,15 @@ function weightsOf(work: readonly Work[], of: (work: Work) => number): Record<st
   );
 }
 
-export function drawScenario(answers: Answers, work: readonly Work[]): Drawn {
+/** `from` is the share of work that is in firms with AI in the country today. */
+export function drawScenario(
+  answers: Answers,
+  work: readonly Work[],
+  from: number = AI_START,
+): Drawn {
   const ability = abilityOf(answers);
   const { newWork } = answers;
-  const paths = new Map(work.map(one => [one, courseOf(answers, one, ability)]));
+  const paths = new Map(work.map(one => [one, courseOf(answers, one, ability, from)]));
 
   const over = (list: readonly Work[]): Course => {
     const yearly = (which: 'reach' | 'use' | 'lost') =>
@@ -186,6 +206,7 @@ export function drawScenario(answers: Answers, work: readonly Work[]): Drawn {
   const groups = mapGroups(id => over(work.filter(({ group }) => group === id)));
   const pay = YEARS.map(() => rounded(newWork.pay, DIAL_STEPS));
   return {
+    from,
     country: over(work),
     ceiling: answers.robots ? 1 : average(work, ({ hands }) => 1 - hands),
     groups,

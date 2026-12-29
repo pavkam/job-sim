@@ -97,7 +97,7 @@ export function ScenarioScreen({
         </fieldset>
         <section className={styles.picture} aria-label="What your answers mean">
           <h2>
-            All work in {place}
+            All work in {place}{' '}
             <InfoButton
               name={`Work done by AI, ${country.iso3 === WORLD ? 'the whole world' : country.name}`}
               what="How much of all work AI and robots could do, how much of it companies let them do, and how many jobs that costs. It follows from your answers."
@@ -126,8 +126,8 @@ export function ScenarioScreen({
               <Dial
                 key={dial.id}
                 label={dial.label}
-                words={dial.words(value)}
-                meaning={dial.meaning(value)}
+                words={dial.words(value, drawn.from)}
+                meaning={dial.meaning(value, drawn.from)}
                 value={value}
                 min={dial.min}
                 max={dial.max}

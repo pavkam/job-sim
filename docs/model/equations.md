@@ -205,6 +205,18 @@ The rule that sets the rate and prices ([Prices, the central bank and interest r
 
 **R4. The causes of the rate and of prices add up to their change**, as C9 for every series.
 
+## The builder and the run
+
+What the scenario builder draws is what the run counts ([builder.test.ts](../../src/engine/proofs/builder.test.ts)), checked for 40 random sets of answers in random countries. With $L^{\text{run}}_m$ the run's jobs lost to the shock, $J^{\text{new}}_m$ its new jobs filled, and $\ell_{g,k}$, $c_{g,k}$ the builder's running shares of group $g$ lost and created by the end of year $k$:
+
+**S1. The jobs lost to the shock are those drawn**: $L^{\text{run}}_{12(k+1)} = \sum_g P_{g,0}\,\ell_{g,k}$, up to the rounding of the builder's shares. Identity.
+
+**S2. No more new jobs are filled than were drawn**: $J^{\text{new}}_{12(k+1)} \le \sum_g P_{g,0}\,c_{g,k}$. Identity.
+
+**S3. Every new job drawn is filled or shown as waiting.** A job drawn but not yet filled is real (it takes time to find someone), but it must be named, or the builder's "new jobs" and the sum behind people at work disagree without a word. Open: finding F6.
+
+**S4. The change in people at work is named line by line**: $E_m - E^0 = \sum_c \Delta E_{c,m}$, every line has words, the line of the shock is $-L^{\text{run}}_m$ and that of new jobs is $J^{\text{new}}_m$. So a gap between jobs lost and people at work, as in Argentina where informal work takes many of those who lost theirs, is always on a line of its own. Identity.
+
 ## Open findings
 
 | | Rule | Smallest case | Where | Status |
@@ -214,6 +226,7 @@ The rule that sets the rate and prices ([Prices, the central bank and interest r
 | F3 | C15 | Lithuania, seed 1 of the proofs: jobs lost as a result are −3 in month 2 | the series is net of jobs that customers bring back | closed: the metric's words say that below zero it is jobs gained |
 | F4 | C16 | at the start, taxes by kind exceed the state's income by 68% in Costa Rica, 45% in Guinea, 41% in Bolivia, 19% in Tunisia, 15% in Morocco, 14% in Barbados and Guatemala, 5% in Togo, 3% in Jamaica | the sources of taxes by kind and of the state's income don't cover the same parts of the state; [start.ts](../../src/engine/model/start.ts) takes both as they are | closed: taxes are now counted for the same part of the state as its income, in [countries_state_taxes.csv](../../data/facts/countries_state_taxes.csv), with the commit "Facts: taxes counted for the same part of the state as its income, spending and balance" |
 | F5 | M1 | any run with the answer "the state hires" (Pakistan, seed 10 of the proofs: GDP 0.16% above capacity in month 84) | capacity counts companies only, GDP also what the state's new jobs make | the code is right; the (i) of capacity should say so |
+| F6 | S3 | Italy, seed 28 of builder.test.ts (answers printed by the test): by 2045 the builder drew new jobs for 32.0% of the jobs at the start, the run filled 31.6%; the 0.33% waiting for people are in no line | the places waiting are kept inside [labour.ts](../../src/engine/model/labour.ts) (`open`) and not in the run | open |
 
 ## The scenario builder
 
@@ -230,7 +243,7 @@ U_{o,t} = U_{o,t-1} + k_t\,(R_{o,t} - U_{o,t-1}), \qquad U_{o,t_0 - 1} = 0
 $$
 
 $$
-k_t = 1 - \frac{1 - s(t)}{1 - s(t-1)}, \qquad s(t) = \frac{1}{1 + \frac{1-a}{a}\,e^{-r t}}, \qquad r = \frac{1}{h}\ln\frac{1 + a}{a}
+k_t = 1 - \frac{1 - s(t)}{1 - s(t-1)}, \qquad s(t) = \frac{1}{1 + \frac{1-a_c}{a_c}\,e^{-r t}}, \qquad r = \frac{1}{h}\ln\frac{1 + a_{\text{US}}}{a_{\text{US}}}
 $$
 
 $$
@@ -241,7 +254,7 @@ $$
 
 - $C_t$: what AI can do, today 1. $g$: growth a year, $J$: the jump. The player's dials.
 - $R_{o,t}$: the share of the tasks of $o$ that AI can do. $h_o$: the share of its tasks that need hands, which software can't reach (our judgement, in `src/scenario/judgements.ts`). Each step of ability takes the same share of the tasks still within reach, so $R = e_o$ today for every $h_o$, it rises with ability and exposure and stays below $1 - h_o$. With $h_o = 0$ it is $1 - (1 - e_o)^{C_t}$. It needs $e_o \le 1 - h_o$, or the power of a negative number is not defined. Judgement. Proposed by the builder on 2026-12-29 and accepted: better software alone would otherwise reach half of a driver's tasks.
-- $U_{o,t}$: the share in use, beyond what the start year already has. $h$: years until half of what AI can do is in use, the player's dial. Adoption is S-shaped: $s(t)$ is the logistic share of companies that use it, starting at $a$ (from data/effects/labour_uptake.csv, 0.32 for AI; 0.1 for robots, whose $t$ counts from the year they come). With $R$ fixed, $U_t = R\,\frac{s(t) - a}{1 - a}$, so exactly half is in use after $h$ years, and since $s$ rises and stays below 1, $0 < k_t < 1$: $U$ never passes $R$ and never falls while $R$ doesn't. Changed on 2026-12-29 (756c74cc) from a constant $k$, which was fastest in the first year. Judgement for the shape, evidence for $a$.
+- $U_{o,t}$: the share in use, beyond what the start year already has. $h$: years until half of what AI can do is in use, the player's dial. Adoption is S-shaped: $s(t)$ is the logistic share of companies that use it. Its speed is that of the United States, $r = \ln\frac{1 + a_{\text{US}}}{a_{\text{US}}} / h$ with $a_{\text{US}} = 0.32$ (data/effects/labour_uptake.csv), and only its start moves by country: $a_c = \min\big(0.95,\ a_{\text{US}}\,e^{5.29\,(p_c - 0.771)}\big)$, with $p_c$ the IMF's AI preparedness index ($a_c = a_{\text{US}}$ without one). With $R$ fixed, $U_t = R\,\frac{s(t) - a_c}{1 - a_c}$, so half is in use after $h\,\ln\frac{1 + a_c}{a_c} / \ln\frac{1 + a_{\text{US}}}{a_{\text{US}}}$ years, $h$ itself in the United States. Since $s$ rises and stays below 1, $0 < k_t < 1$: $U$ never passes $R$ and never falls while $R$ doesn't. For robots $a = 0.1$, with $t$ from the year they come. Changed on 2026-12-29 (756c74cc from a constant $k$; c46d640d the start by country). Judgement for the shape and the speed, evidence for $a$.
 - Robots: $r_o = (1 - e_o)\,\rho_o$ of the tasks today, with $\rho_o$ the published robot exposure, and $h_o = \max(\text{our judgement}, r_o)$. Their reach $Q_{o,t}$ follows the same law as software on the work with hands, because AI steers them: their ability is AI's measured from the year $T$ they come, $C_t / C_T$, so it is 1 in that year and a leap in $T$ counts as already in it. If AI stops before $T$, robots stay at $r_o$. $Q \le h_o$ and $R \le 1 - h_o$, so $U^{\text{AI}} + U^{\text{robots}} \le 1$ and the two never do the same task; with robots and ability without end, all work is reached, without robots at most $1 - h_o$. Changed on 2026-12-29 (7c3130a4 the robot exposure, 040144df robots improve with AI, on the user's word). Judgement.
 - The ILO score $e_o$ is read as the share of tasks that AI can do today. No published step from score to share was found; the ILO says itself that exposure is not automation. A factor on $e_o$ would be the same as a lower ability today, which the growth dial already covers. Judgement (its record is named ai score as share in `src/scenario/judgements.ts`: 1, from 0.3 to 1).
 - $L(U)$: the share of an occupation's jobs lost when AI and robots do $U$ of its work. $d$, the player's dial, is the part of the time saved that costs jobs while little is done; the more is done, the more of it costs jobs, because nobody pays for a job in which nothing is left to do. $L(0) = 0$, $L(1) = 1$ for every $d$ (all work done, all jobs gone), $L' = d + 2(1 - d)U \ge 0$, and $dU \le U^2 + dU(1 - U) = L \le U$: never more jobs lost than work done. $d = 1$ is the earlier $L = dU$; $d = 0$ still loses $U^2$. $s_{g,t}$, the scenario's `lost` share, is the yearly step of the group's total, so its years add up to $\sum_o w_o L(U_o) \le 1$. Changed on 2026-12-29 (040144df, on the user's word) from $dU$. Judgement: the simplest mix of "companies let go in proportion" and "companies keep people until little is left" that ends at all jobs gone; no published form was found.
