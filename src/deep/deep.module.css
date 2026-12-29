@@ -243,7 +243,7 @@
   max-width: 44rem;
   margin: 0;
   font-size: var(--text-l);
-  line-height: 1.75rem;
+  line-height: 1.625rem;
   animation: appear var(--medium) var(--ease) both;
 }
 
@@ -389,7 +389,7 @@
 
 .change small {
   color: var(--on-deep-soft);
-  font-size: 0.75rem;
+  font-size: var(--text-s);
 }
 
 .theft {
@@ -517,7 +517,7 @@
 .payName {
   min-width: 0;
   font-size: var(--text-s);
-  line-height: 1.1rem;
+  line-height: 1rem;
 }
 
 /* The dark group colours disappear on the deep ground, so the bars stand on a strip of plate. */

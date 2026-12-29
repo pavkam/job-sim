@@ -128,7 +128,7 @@ export function Occupations({ run, clock, taxonomy, teams, opened }: Props) {
       </ul>
       <p
         className={styles.openRule}
-        style={{ ...place(opened.rule), paddingLeft: opened.columns.arrow }}
+        style={{ ...place(opened.rule), paddingLeft: opened.columns.arrow, paddingTop: 4 }}
       >
         <SharedBy run={run} teams={teams} />
       </p>

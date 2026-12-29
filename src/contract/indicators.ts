@@ -452,7 +452,7 @@ export const INDICATORS = [
   },
   {
     id: 'company_debt',
-    unit: 'share',
+    unit: 'share_of_gdp',
     by: '',
     topic: 'economy',
     need: 'app',

@@ -47,7 +47,7 @@
   margin-top: var(--space-1);
   color: var(--ink-soft);
   font-size: var(--text-s);
-  line-height: 1.25rem;
+  line-height: 1.125rem;
 }
 
 .answer {
@@ -75,7 +75,7 @@
 .rests {
   color: var(--ink-soft);
   font-size: var(--text-s);
-  line-height: 1.25rem;
+  line-height: 1.125rem;
 }
 
 .text {
@@ -120,7 +120,7 @@
 .title p {
   color: var(--on-deep-soft);
   font-size: var(--text-s);
-  line-height: 1.25rem;
+  line-height: 1.125rem;
 }
 
 .date {
@@ -434,7 +434,7 @@
   margin: 0 var(--space-3);
   border-top: 1px solid var(--line);
   font-size: var(--text-xl);
-  font-size: 1.5rem;
+  font-size: 1.375rem;
   font-weight: var(--weight-strong);
   letter-spacing: -0.01em;
   line-height: 1.3;
@@ -471,7 +471,7 @@
   align-items: center;
   color: var(--on-deep-soft);
   font-size: var(--text-s);
-  line-height: 1.25rem;
+  line-height: 1.125rem;
 }
 
 /* 50 seats side by side in 2 rows, or 25 in 4. A seat is 1.8 times as high as wide. */

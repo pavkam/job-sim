@@ -252,7 +252,7 @@
 
 .table .value[data-range='true'] {
   font-size: var(--text-s);
-  line-height: 18px;
+  line-height: 17px;
   white-space: normal;
 }
 
@@ -300,13 +300,13 @@
 
 .table tbody th,
 .table .value {
-  line-height: 20px;
+  line-height: 18px;
   white-space: nowrap;
 }
 
 .table tbody th small {
   display: block;
-  line-height: 18px;
+  line-height: 17px;
   white-space: nowrap;
 }
 
@@ -332,7 +332,7 @@
 .table thead th {
   padding-top: 4px;
   padding-bottom: 6px;
-  line-height: 20px;
+  line-height: 18px;
   vertical-align: bottom;
 }
 
@@ -349,7 +349,7 @@
 
 .note {
   margin-top: var(--space-1);
-  line-height: 20px;
+  line-height: 18px;
 }
 
 /* Narrow (phone, and the panel of a tablet): the title and × on one row, the two moments in a row of their own below, one
@@ -413,7 +413,7 @@
   }
 
   .table .value[data-range='true'] {
-    line-height: 20px;
+    line-height: 18px;
     white-space: nowrap;
   }
 }

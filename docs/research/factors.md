@@ -1,0 +1,63 @@
+# What the model leaves out: other economic and fiscal factors
+
+Written on 2026-12-29: what the simulation leaves out that would change its answers, ranked for investigation. Nothing here is built. Sources were opened on 2026-12-29; where only an abstract was read, that is said. What is already designed elsewhere (`MONEY.md`, `ARCHITECTURE.md` section 4, `research/economies.md`, household debt and worry, who buys what) isn't repeated; where a piece is missing there, the factor says so.
+
+**Rank** = how much it would change what the app shows × how sure the evidence is ÷ effort. Each is scored 1 to 3 (effort: small 1, medium 2, large 3). The scores are our judgement.
+
+| # | Factor | What it changes | Change | Evidence | Effort |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Babies die when incomes fall in poor countries | early deaths | large in poor countries | good | small |
+| 2 | Profits that leave the country | GDP vs what residents earn, owners' spending, taxes | large in a few countries | good | small |
+| 3 | Older workers retire early, disability claims rise | who is "out of work", state costs | medium | good | small to medium |
+| 4 | The state cuts back when lenders lose trust | state spending, GDP, debt | large in crises | medium | medium |
+| 5 | Oil and metal prices fall when the world buys less | state income and profits of exporters | large for exporters | medium | medium |
+| 6 | Bank losses land on the state | public debt | large where banks are big | good on size, weak on the trigger | medium |
+| 7 | A slump leaves a lasting scar | what can be made years later | large over decades | medium, disputed | medium |
+| 8 | Companies with debts cut more and fail | jobs, bad loans | medium | medium | medium |
+| 9 | People emigrate | unemployment, taxes, money sent home | medium in open labour markets | medium | medium |
+| 10 | Hard-hit towns | where losses sit, local services, homes | medium, mostly distribution | good | large |
+| 11 | Young people who start in a slump | pay of new workers for ten years | small to medium | good | medium |
+| 12 | A partner starts to work | household income | small | medium | medium |
+
+## 1. Babies die when incomes fall in poor countries
+**What happens.** When a poor country's income falls below its trend, more infants die in their first year, girls more than boys. **In the model** the early-deaths part follows laid-off adults only, from studies of rich countries; infants are missing. It would read GDP per head from `output`. **Size.** Baird, Friedman and Schady (World Bank PRWP 4346, read; REStat 2011): 1.7 million births in 59 developing countries; "a one-percent increase in per capita GDP is associated with a decrease in infant mortality of between 0.18 and 0.44 deaths per thousand children born" (PDF p. 13). In falls of 5.9% on average, girls' mortality rose by 7.4 per 1,000 and boys' by 1.5 (PDF p. 28). **Countries:** low and lower-middle income. **Data:** World Bank infant mortality and births (codes to be checked against the listing). **Counted twice?** No: adults are another group. Not for rich countries, which the study doesn't cover. **User sees:** a sober count of infant deaths beside the adult ones, with its range.
+
+## 2. Profits that leave the country
+**What happens.** Where companies are owned abroad, the profits they make when they keep output without people go to owners abroad, not to people who spend in the country. **In the model** half of extra profit reaches owners at home (`profit_payout`), wherever the owners live; it matters most with the "output kept" dial high. **Size.** Ireland, 2024: GDP €562.8 billion, modified gross national income (GNI*) €321.1 billion (CSO, Annual National Accounts 2024, key findings): about 43% of GDP doesn't stay. **Countries:** Ireland, Luxembourg, others with large foreign-owned or mining companies. **Data:** World Bank `NY.GSR.NFCY.CD`, net primary income (checked in the World Bank's listing), over GDP. **Counted twice?** With the profit-tax answer's tax-haven case (0.64); taxes on profits are still paid at home, in part. **User sees:** "of extra profits, X% go to owners abroad" in the (i) of owners' spending.
+
+## 3. Older workers retire early, disability claims rise
+**What happens.** Older people who lose work claim a pension early or apply for disability benefits; they leave the workforce for good and the state pays longer. **In the model** nobody leaves for good because they were out of work long (`work.md`, Leaving); illness is the only exit. **Size.** Maestas, Mullen and Strand (AER P&P 2015, author manuscript read): in the United States, one point more unemployment brought 3.1% more disability applications (1992-2012, Table 1), 1.3% in 2006-2012; most extra claims were denied at first. Early pensions: size not yet read. **Countries:** rich countries with early pensions or open disability schemes. **Data:** OECD pension ages and disability spending (to find). **Counted twice?** With "too ill to work": a person must take one route only. **User sees:** a new exit, "retired early", and its cost on the state chart.
+
+## 4. The state cuts back when lenders lose trust
+**What happens.** When debt rises and bond buyers ask more, a state cuts spending and raises taxes in the slump, which deepens it. **In the model** the state doesn't react by itself; `research/economies.md` adds a fixed procyclical share for poor countries (`state_spending_elasticity_*`). Missing: the cut that rich countries and euro members made after 2010, driven by debt and yields (`public_debt`, `government_bond_yield_10y`, `monetary_regime` union). **Size.** Blanchard and Leigh (AER 2013, abstract read): stronger planned consolidation came with lower growth than forecast; "fiscal multipliers were substantially higher than implicitly assumed". Size of the reaction itself: unknown; it would be our rule. **Countries:** euro members, high-debt states, countries under IMF programmes. **Counted twice?** With `state_spending_elasticity_rich`: one rule, not two. No switch at a threshold. **User sees:** the state's spending line bending down, with "cuts because borrowing got dearer" as a cause.
+
+## 5. Oil and metal prices fall when the world buys less
+**What happens.** A world slump lowers demand for oil and ores, their prices fall, and exporting states and companies earn less; importers gain. **In the model** the world run passes on volumes only; world prices are left out (`world.md`, `MONEY.md` section 8). The `commodity` state income of the country work needs this price. **Size.** Kilian (AER 2009, abstract read): global demand for industrial commodities is one of three drivers of the real oil price, and drove the surge before 2008. Size in our units: unknown. **Countries:** Saudi Arabia (54.6% of state revenue from oil, `resource_share_revenue`), Nigeria (35.3%), most of the 101 countries that depend on commodities (UNCTAD, in `economies.md`). **Data:** World Bank oil rents `NY.GDP.PETR.RT.ZS` (checked in the listing). **Counted twice?** Lower volumes are already lost exports; add only the price. Also mends Nigeria's falling debt (`MODEL.md`). **User sees:** in a world run, oil states hit through prices, not jobs.
+
+## 6. Bank losses land on the state
+**What happens.** When enough loans fail, the state rescues banks and its debt jumps. **In the model** banks lose part of failed loans and lend less (`homes.md`), but no rescue: `crises.md` says public debt rose "far more" in 2008-2013 partly for that reason. **Size.** Laeven and Valencia (IMF WP/18/206, read): median gross fiscal cost of a banking crisis 6.7% of GDP in high-income and 10% in other countries; public debt rose 21.1 and 16.4 points from the year before to three years after. **Countries:** where bank assets are large against GDP. **Counted twice?** The rescue shouldn't also undo the cut in lending. When the rescue starts is our rule. **User sees:** a step in state debt labelled "banks rescued", shown as one possible path.
+
+## 7. A slump leaves a lasting scar
+**What happens.** Less investment means fewer machines; people out of work for years lose skills or give up; GDP stays below where it was. **In the model** investment is spending only (`companies.md`): it never changes what can be made later, and nobody gives up for good. **Size.** Cerra, Fatás and Saxena (Hysteresis and Business Cycles, read): after crises output stays about 5% lower for currency crises, 10% for banking crises and 15% for both (from Cerra and Saxena 2008). Studies disagree how much the slump itself causes. **Counted twice?** With `lasting_pay_loss` and with factor 3. **User sees:** GDP that doesn't come back even when jobs are drawn back.
+
+## 8. Companies with debts cut more and fail
+**What happens.** When sales fall, firms with heavy debts lay off more and some go bankrupt; their loans fail. **In the model** company loans other than offices are missing (`companies.md`). **Size.** Giroud and Mueller (QJE 2017, abstract read): when local demand fell, establishments of more highly levered firms had "significantly larger employment losses". Number not in the abstract. **Data:** BIS credit to companies (open). **Counted twice?** With banks that lend less (household debt task). **User sees:** company loans in "bad loans", and a few more layoffs where firms owe much.
+
+## 9. People emigrate
+**What happens.** Citizens move abroad to find work: unemployment at home is lower, but so are taxes and spending, and money comes back later. **In the model** foreign workers who leave and migrants who go home inside China or India are designed (`economies.md`); own citizens who leave are not. **Size.** Beyer and Smets (Economic Policy 2015, abstract read): moving accounts for about 50% of the long-run adjustment to shocks in one region, in Europe and the US; Europe takes twice as long, and for shocks to a whole country moving matters less in Europe. **Data:** UN and Eurostat migration. **Counted twice?** With foreign workers who leave and `remittance_host_income`. **User sees:** a new place for figures, "moved abroad".
+
+## 10. Hard-hit towns
+**What happens.** Lost jobs cluster in some towns; local shops, homes and public budgets fall there with them, and the town recovers slowly. **In the model** a country is one place with one firm per kind of business. **Size.** Moretti (AER P&P 2010, read): each extra factory job in a city brings 1.6 local jobs; 2.5 for a skilled job, 1 for an unskilled one. That ratio also helps the "who buys what" work. **Counted twice?** The national loop already holds most of the total; towns mostly change where it sits. **User sees:** a map inside the country, only where regional data exist.
+
+## 11. Young people who start in a slump
+**What happens.** Those who start work in a slump earn less for about ten years. **In the model** nobody enters or ages (flat baseline), so this needs entrants first. **Size.** Kahn (Labour Economics 2010, abstract read): "large, negative wage effects … which persist for the entire period studied". Oreopoulos, von Wachter and Heisz (AEJ Applied 2012, abstract read): declines lasting ten years, worse for the less advantaged. **User sees:** pay of new workers, if entrants are ever added.
+
+## 12. A partner starts to work
+**What happens.** When one earner loses a job, the partner works more. **Size.** Stephens (JOLE 2002, abstract read): in the US, wives' extra work makes up "over 25% of the husbands' lost income" in the long run. Bhalotra and Umaña-Aponte (IZA DP 4879, abstract read): in Asia and Latin America women work more in downturns, in Africa less; self-employment rises everywhere. **Counted twice?** Yes, largely: the measured drop in spending already includes a partner's pay (`spending.md`). Only worth it with couples modelled.
+
+## Often mentioned, but we would leave them out
+- **People and firms paying less tax in a slump.** The evidence runs both ways: in the 2020 recession the EU's VAT compliance gap fell in most states, which the Commission explains by support tied to paying taxes (VAT gap in the EU, 2023 report, PDF p. 6).
+- **A recovery that comes by itself.** New jobs are a dial the user draws; jobs that return on their own would count the same jobs twice.
+- **Births and population.** Fewer births in a slump reach the workforce only after 2045 and conflict with the flat baseline.
+- **Votes and populism.** The swing in votes is measured, but turning votes into policy would be a rule invented by us.
+- **Minimum wages and unions as their own factor.** Pay that hardly falls is already designed in `MONEY.md` (`nominal_wage_rigidity`); a second floor would count it twice.

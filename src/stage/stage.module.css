@@ -210,7 +210,7 @@
   color: var(--ink);
   font-size: var(--text-s);
   font-weight: var(--weight-strong);
-  line-height: 17px;
+  line-height: 16px;
 }
 
 .occupations p {
@@ -218,7 +218,7 @@
   color: var(--ink-soft);
   font-size: var(--text-s);
   font-variant-numeric: tabular-nums;
-  line-height: 17px;
+  line-height: 16px;
 }
 
 .occupations :is(h4, .openRule) button {
@@ -244,8 +244,6 @@
 }
 
 .occupations .openRule {
-  display: flex;
-  align-items: center;
   border-top: 1px solid var(--line);
 }
 
@@ -491,7 +489,7 @@
   display: flex;
   justify-content: center;
   color: var(--ink);
-  line-height: 20px;
+  line-height: 18px;
 }
 
 /* The first line of the band on a tablet: the date, what happens now, and what could be done. */
@@ -548,7 +546,7 @@
 .mood div {
   display: flex;
   justify-content: space-between;
-  line-height: 1.75rem;
+  line-height: 1.625rem;
 }
 
 .mood dd {
@@ -936,7 +934,7 @@ button.beyond[popovertarget] {
   color: var(--on-deep);
   font-size: var(--text-l);
   font-weight: var(--weight-strong);
-  line-height: 1.625rem;
+  line-height: 1.5rem;
 }
 
 .lines {

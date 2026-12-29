@@ -172,7 +172,7 @@ export function WatchScreen({ run, playing = false, clock: given, start, resume,
 }
 
 /** The month above the middle, as in stage.module.css. */
-const DATE_HEIGHT = 56;
+const DATE_HEIGHT = 52;
 
 /** In a low window: 48 for the lines of the charts, the stage gives the rest (DESIGN.md). */
 const LOW_BAND = 204;
@@ -189,7 +189,7 @@ const PAGE_MARGIN = 24;
 /** The band on a tablet, as its rows stand in stage.module.css. */
 const TABLET_HEAD = 48;
 const TABLET_TIME = 52;
-const TABLET_NUMBER = 68;
+const TABLET_NUMBER = 62;
 const TABLET_LINES = 48;
 const TABLET_AIR = 44;
 
@@ -786,7 +786,7 @@ function PeopleStage({
 }
 
 /** The three lines of the mood, and the gap above them. */
-const MOOD_WITH_GAP = 92;
+const MOOD_WITH_GAP = 86;
 const ROOM_FOR_UNIT = 372;
 /** From this height of the window the mood stays beside the list of "What could be done?" (UX, task 230). */
 const ROOM_FOR_MOOD_AND_LIST = 880;

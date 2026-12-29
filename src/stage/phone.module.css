@@ -31,7 +31,7 @@
   color: var(--ink);
   font-size: var(--text-s);
   font-weight: var(--weight-strong);
-  line-height: 17px;
+  line-height: 16px;
 }
 
 .rowLow b {
@@ -99,7 +99,7 @@
   margin: 0;
   color: var(--ink-soft);
   font-size: var(--text-s);
-  line-height: 20px;
+  line-height: 18px;
 }
 
 .sheet header > button {
@@ -153,7 +153,7 @@
 .sheet li small {
   display: block;
   color: var(--ink-soft);
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .sheet li b {
@@ -163,7 +163,7 @@
 
 .sheet .sharedBy {
   padding-block: 4px;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .place {
@@ -178,7 +178,7 @@
 .place span {
   color: var(--ink);
   font-size: var(--text-s);
-  line-height: 17px;
+  line-height: 16px;
 }
 
 .foot {
@@ -190,7 +190,7 @@
   height: 88px;
   padding-top: 4px;
   color: var(--ink-soft);
-  font-size: 13px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -267,7 +267,7 @@
 
 .controls h2 {
   flex: 1;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 24px;
   white-space: nowrap;
 }
@@ -296,7 +296,7 @@
   align-items: center;
   padding: 0 16px;
   color: var(--on-deep-soft);
-  font-size: 13px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 

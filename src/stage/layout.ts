@@ -91,14 +91,14 @@ const ROW_LEAST = 40;
 const UNIT_LINE = 28;
 const SEAT_MOST = 20;
 /** Place names and counts stand above the figures. The fine places have one line more, for their unit. */
-const PLACE_HEAD = 56;
-const FINE_HEAD = 80;
+const PLACE_HEAD = 54;
+const FINE_HEAD = 72;
 /** For the number of the other future. */
-export const OTHER_LINE = 20;
+export const OTHER_LINE = 18;
 /** In the middle column: the date and a sentence of two lines above the country, one more when nobody walks. Below, the way to other countries and the mood. */
-const WORDS_ABOVE = 172;
-const MOVED_LINES = 52;
-const MOOD_BELOW = 116;
+const WORDS_ABOVE = 160;
+const MOVED_LINES = 48;
+const MOOD_BELOW = 110;
 /** The pill of "What could be done?" with its gap: the map gives up this much for it (DESIGN.md). */
 const PILL_ROOM = 48;
 /** The short story has longer words above the country, and one line below it instead of all that. */
@@ -332,7 +332,7 @@ export function layOut(
     placesFit: spare >= 0 || isLeast,
     heads: plates.map((_, node) => (node < GROUP_IDS.length ? 0 : headOf(node - GROUP_IDS.length))),
     pad: columns.pad,
-    unitY: height - AIR - 20,
+    unitY: height - AIR - 18,
   };
 }
 
@@ -369,21 +369,22 @@ const CARD_PAD = [8, 16] as const;
 const CARD_LOW = 480;
 /** The arrow hangs left of the name, inside the plate. */
 const CARD_ARROW = 16;
-const OPEN_HEAD = 24;
-const OPEN_RULE = 20;
-/** A line of 14, and the air above and below the words of a row. */
-const WORDS_LINE = 17;
+/** A line of words, and as much air below it as a row has above its own. */
+const OPEN_HEAD = 26;
+const OPEN_RULE = 22;
+/** A line of 13, and the air above and below the words of a row. */
+const WORDS_LINE = 16;
 const WORDS_AIR = [2, 4] as const;
 /** No row gets more room than this for nothing. */
 const MOST_AIR = 16;
 /** A letter of an occupation, and the (i) behind the last one. */
-const LETTER = 6.8;
-const SIGN = 24;
+const LETTER = 6.1;
+const SIGN = 21;
 const NAME_LEAST = 200;
-const NAME_MOST = 304;
+const NAME_MOST = 344;
 /** For the people of a row, and above them the pay of the group with "Change its curve". */
-const PEOPLE_LEAST = 216;
-const NUMBER_WIDTH = 54;
+const PEOPLE_LEAST = 196;
+const NUMBER_WIDTH = 50;
 const COLUMN_GAP = 16;
 
 /** The room of an opened group, before anyone knows how many occupations stand in it. */

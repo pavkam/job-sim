@@ -212,11 +212,11 @@
 
 .table tbody tr {
   position: relative;
-  height: 2rem;
+  height: 1.75rem;
 }
 
 .table tbody tr.head {
-  height: 2.75rem;
+  height: 2.5rem;
   font-weight: var(--weight-strong);
 }
 

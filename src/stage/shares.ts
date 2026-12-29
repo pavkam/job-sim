@@ -24,4 +24,4 @@ export function ofWorkers(
 }
 
 /** Letters of the small text that fit beside the stroke of the other run. */
-export const lettersIn = (width: number) => Math.floor((width - 18) / 6.8);
+export const lettersIn = (width: number) => Math.floor((width - 18) / 6.3);

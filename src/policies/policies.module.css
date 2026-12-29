@@ -30,7 +30,7 @@
   gap: var(--space-1);
   color: inherit;
   font-size: var(--text-s);
-  line-height: 20px;
+  line-height: 18px;
 }
 
 /* In the band of a phone, as the pill there. */
@@ -190,7 +190,7 @@
   margin: var(--space-1) 0 0;
   color: var(--ink-soft);
   font-size: var(--text-s);
-  line-height: 20px;
+  line-height: 18px;
 }
 
 .all {
@@ -268,7 +268,7 @@
   margin-top: var(--space-1);
   background: var(--ground);
   font-size: var(--text-s);
-  line-height: 20px;
+  line-height: 18px;
 }
 
 .sentences p {

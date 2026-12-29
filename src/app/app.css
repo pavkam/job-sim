@@ -52,6 +52,13 @@ select {
   outline-offset: 2px;
 }
 
+/* Below 16 a phone zooms in on what someone types. */
+@media (max-width: 640px) {
+  input:not([type='range'], [type='radio']) {
+    font-size: 1rem;
+  }
+}
+
 /* A title or a screen that gets the focus only so that Tab goes on from there. Nothing can be done with it. */
 :is(main, h1, h3)[tabindex='-1']:focus-visible {
   outline: 0;

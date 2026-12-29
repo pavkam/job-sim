@@ -24,9 +24,9 @@
 
 .big {
   margin-top: var(--space-1) !important;
-  font-size: 28px;
+  font-size: 25px;
   font-weight: var(--weight-strong);
-  line-height: 36px;
+  line-height: 32px;
 }
 
 .soft {

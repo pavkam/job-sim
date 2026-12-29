@@ -266,13 +266,13 @@
 
   .name {
     padding-left: var(--space-2);
-    font-size: 2.5rem;
-    line-height: 2.75rem;
+    font-size: 2.25rem;
+    line-height: 2.5rem;
   }
 
   .name[data-long='true'] {
-    font-size: 1.75rem;
-    line-height: 2rem;
+    font-size: 1.5625rem;
+    line-height: 1.875rem;
   }
 
   .panel {
@@ -280,8 +280,8 @@
   }
 
   .panel h2 {
-    font-size: 1.5rem;
-    line-height: 2rem;
+    font-size: 1.375rem;
+    line-height: 1.875rem;
   }
 
   .tabs {

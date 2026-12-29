@@ -22,6 +22,18 @@ const ONE_MORE = 'With one more in 100 without work,';
 
 /** # stands for the number. */
 const SAID: Readonly<Record<string, Said>> = {
+  company_default_output: [
+    percent,
+    'For each 1% that output falls below its trend, # of bank loans go bad.',
+  ],
+  bank_rescue_threshold: [
+    percent,
+    'The state rescues its banks once about # of their loans have gone bad.',
+  ],
+  bank_rescue_cost_per_bad_loans: [
+    value => percent(value / 100),
+    'Each point of bad loans at their peak costs the state about # of a year of output to rescue the banks.',
+  ],
   consumption_drop_job_loss: [
     percent,
     'In the first months out of work, with benefits, households spend # less.',

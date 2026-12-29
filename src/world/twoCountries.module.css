@@ -15,9 +15,9 @@
 
 .two .when {
   margin: 0;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: var(--weight-text);
-  line-height: 24px;
+  line-height: 22px;
 }
 
 .two .when button {
@@ -59,8 +59,8 @@
 }
 
 .name {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 22px;
 }
 
 .two[data-least='true'] .name {
@@ -70,17 +70,17 @@
 }
 
 .smaller {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: var(--weight-strong);
-  line-height: 32px;
+  line-height: 30px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 /* Window pixels, not page pixels: see src/app/bigScreen.ts. */
 :where(:root[data-low~='820']) .smaller {
-  font-size: 20px;
-  line-height: 28px;
+  font-size: 18px;
+  line-height: 26px;
 }
 
 .jobs {
@@ -89,8 +89,8 @@
 }
 
 .why {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 22px;
   text-wrap: balance;
 }
 
@@ -104,7 +104,7 @@
 
 .why[data-small='true'] {
   font-size: var(--text-s);
-  line-height: 20px;
+  line-height: 18px;
 }
 
 .reasons {

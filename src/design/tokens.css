@@ -49,18 +49,18 @@
 
   /* Type */
   --font: 'Jost Variable', 'Avenir Next', 'Century Gothic', sans-serif;
-  --text-s: 0.875rem;
-  --text-m: 1rem;
-  --text-l: 1.25rem;
-  --text-xl: 1.75rem;
-  --text-2xl: 2.5rem;
-  --text-3xl: 4rem;
-  --lead-s: 1.25rem;
-  --lead-m: 1.5rem;
-  --lead-l: 1.75rem;
-  --lead-xl: 2.25rem;
-  --lead-2xl: 3rem;
-  --lead-3xl: 4rem;
+  --text-s: 0.8125rem;
+  --text-m: 0.875rem;
+  --text-l: 1.125rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3.625rem;
+  --lead-s: 1.125rem;
+  --lead-m: 1.375rem;
+  --lead-l: 1.625rem;
+  --lead-xl: 2rem;
+  --lead-2xl: 2.75rem;
+  --lead-3xl: 3.75rem;
   --weight-text: 420;
   --weight-strong: 600;
 
