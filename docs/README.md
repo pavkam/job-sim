@@ -60,6 +60,8 @@ Each step happens every month, in the order on [The month](model/month.md), and 
 | How do the curves I draw become job losses? | [From curves to monthly losses](app/curves.md) |
 | How many people is one figure, and when does it walk? | [People as figures](app/figures.md) |
 | How does a link carry a whole run, and does the app work offline? | [Links, offline use and the way back](app/links.md) |
+| How do I add a country that works differently, such as Singapore or Ghana? | [How to add a country as code](engine/countries.md) |
+| How do I add a kind of business that works by other rules? | [How to add an industry as code](engine/industries.md) |
 | How the engine's code is cut, and where it is going | [ARCHITECTURE.md](ARCHITECTURE.md) |
 
 **Everything else:**
