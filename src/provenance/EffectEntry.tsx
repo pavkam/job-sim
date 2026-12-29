@@ -24,7 +24,7 @@ export function EffectEntry({ parts }: Props) {
   return (
     <li className={styles.effect}>
       <p>{sayEffect(parts).sentence}</p>
-      {bands.length > 1 && <p className={styles.line}>Of 100 people, lowest income first:</p>}
+      {bands.length > 1 && <p className={styles.line}>People by income, the lowest first:</p>}
       {bands.map(({ name, part }) => (
         <div key={name} className={styles.band} data-named={bands.length > 1}>
           {bands.length > 1 && <span>{name}</span>}

@@ -6,9 +6,14 @@ async function read(page: Page) {
     .split('\n')
     .map(line => line.trim())
     .filter(Boolean);
-  const groups = lines
-    .filter(line => /^[\d.,]+[mk]?, (same pay|pay )/.test(line))
-    .map(line => parseShown(line));
+  // The people of a group, a comma for screen readers, the bar of the pay without words, then its pay.
+  const groups = lines.flatMap((line, i) =>
+    /^[\d.,]+[mk]?$/.test(line) &&
+    lines[i + 1] === ',' &&
+    /^(same pay|pay )/.test(lines[i + 2] ?? '')
+      ? [parseShown(line)]
+      : [],
+  );
   const after = (label: string) =>
     lines.flatMap((line, i) => (line === label ? [parseShown(lines[i + 1] ?? '')] : []));
   return {

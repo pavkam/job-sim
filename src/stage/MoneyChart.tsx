@@ -124,7 +124,7 @@ export function MoneyChart({ id, run, clock, ranges }: Props) {
         )}
         <span>
           {id === 'gini' && value >= MOST_TIMES
-            ? 'lowest 20 have almost nothing'
+            ? 'lowest 20% have almost nothing'
             : isBeyond(run)
               ? TOO_EXTREME
               : metricChange(id, value, baseline, words, entry < lastChange)}
@@ -184,7 +184,7 @@ function Counted({ iso3, gini }: { readonly iso3: string; readonly gini: string 
 function shownSeries(run: Run, id: MetricId) {
   if (id === 'gini') {
     const values = fifthsRatio(run);
-    const short = 'Highest 20 to lowest 20';
+    const short = 'Highest to lowest 20%';
     const name = isWorld(run) ? `${short}, in a typical country` : short;
     return { name, short, values, baseline: values[0]! };
   }

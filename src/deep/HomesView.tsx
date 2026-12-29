@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { formatMoney, formatPercent } from '../app/format';
 import type { MetricId, Run } from '../contract';
+import { sayWhole } from '../design/values';
 import type { StageClock } from '../stage/clock';
 import { Explain } from '../stage/Explain';
 import styles from './deep.module.css';
@@ -45,7 +46,7 @@ export function HomesView({ run, clock, entry }: Props) {
       <div className={styles.columns}>
         <section aria-label="Homes">
           <h3 className={styles.count}>
-            Of 100 home loans, {unpaid} are not being repaid{' '}
+            Not repaid: {sayWhole(run.metrics.mortgageDefaults.values[entry] ?? 0)} of home loans{' '}
             <Explain
               run={run}
               entry={entry}
@@ -57,7 +58,7 @@ export function HomesView({ run, clock, entry }: Props) {
             className={styles.houses}
             viewBox="0 0 200 160"
             role="img"
-            aria-label={`${unpaid} of 100 houses dark`}
+            aria-label={`${unpaid}% of the houses are dark`}
           >
             {Array.from({ length: 100 }, (_, k) => (
               <path
@@ -71,7 +72,7 @@ export function HomesView({ run, clock, entry }: Props) {
         </section>
         <section aria-label="Offices">
           <h3 className={styles.count}>
-            Of 100 offices, {empty} stand empty{' '}
+            Empty: {sayWhole(run.metrics.officeVacancy.values[entry] ?? 0)} of offices{' '}
             <Explain
               run={run}
               entry={entry}
@@ -83,7 +84,7 @@ export function HomesView({ run, clock, entry }: Props) {
             className={styles.tower}
             viewBox="0 0 120 160"
             role="img"
-            aria-label={`${empty} of 100 windows dark`}
+            aria-label={`${empty}% of the windows are dark`}
           >
             <rect className={styles.towerBody} x={10} y={0} width={100} height={160} rx={2} />
             {Array.from({ length: 100 }, (_, k) => (
@@ -100,7 +101,7 @@ export function HomesView({ run, clock, entry }: Props) {
         </section>
       </div>
       <div className={styles.charts}>
-        {chart('housePrices', 'House prices', value => `${Math.round(value * 100)} (start 100)`)}
+        {chart('housePrices', 'House prices', value => `${sayWhole(value)} of the start`)}
         {chart('badLoans', 'Bad loans', value => `${formatPercent(value)} of loans`)}
         {chart('bankLosses', 'Bank losses', value => formatMoney(value))}
         {chart(

@@ -13,6 +13,7 @@ import {
   NUMBERS,
   QUESTION,
   QUESTIONS,
+  SCENARIO,
   SHAPE,
   SOURCES,
   TABLES,
@@ -47,6 +48,7 @@ function Page() {
               <Route path="country/:iso3" element={null} />
             </Route>
             <Route element={<SharedLink />}>
+              <Route path="country/:iso3/scenario" element={<SCENARIO.Screen />} />
               <Route path="country/:iso3/shape" element={<SHAPE.Screen />} />
               <Route path="country/:iso3/watch" element={<WATCH.Screen />} />
               <Route path="country/:iso3/abroad" element={<ABROAD.Screen />} />

@@ -9,6 +9,7 @@ import type { Sure } from './sure';
 import { SourceLink } from './RecordEntry';
 import { effectWords } from './words';
 import styles from './HowSure.module.css';
+import { sayWhole } from '../design/values';
 
 interface Props {
   readonly question: Simulated;
@@ -21,17 +22,14 @@ interface Props {
   readonly settled: boolean;
 }
 
-/** "9 of 10" */
-const partOf = ({ share }: Ranges) => `${Math.round(share * 10)} of 10`;
-
-/** "2% to 9% lower in 9 of 10 runs", under the big number. */
+/** "2% to 9% lower in 90% of runs", under the big number. */
 export function SureLine({ ranges, sure }: Pick<Props, 'ranges' | 'sure'>) {
   return (
     ranges &&
     sure &&
     sure.verdict !== 'still' && (
       <p>
-        {sure.words} in {partOf(ranges)} runs
+        {sure.words} in {sayWhole(ranges.share)} of runs
       </p>
     )
   );
@@ -106,7 +104,7 @@ function Answer({ ranges, sure }: { readonly ranges: Ranges; readonly sure: Sure
     <>
       <p>
         {leadOf(sure)}we ran this {ranges.draws} times with weaker and stronger effects, and in{' '}
-        {partOf(ranges)} runs it is <strong>{sure.words}</strong>
+        {sayWhole(ranges.share)} of runs it is <strong>{sure.words}</strong>
         {verdict === 'still' ? ' as without the shock.' : ' than without the shock.'}
       </p>
       {verdict !== 'still' && verdict !== 'narrow' && (

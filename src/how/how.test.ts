@@ -88,8 +88,8 @@ test('a sentence holds the number that is used, and the range beside it', () => 
     ]),
   ).toMatchObject({
     sentence:
-      'Of every $100 less in income, people spend $40 to $90 less. The poor more, the rich less.',
-    range: '$30 to $100',
+      'When people have less income, they spend less too, by 40% to 90% of what they lost. The poor more, the rich less.',
+    range: '30% to 100%',
   });
 });
 
@@ -219,7 +219,7 @@ test('the sheet of a comparison says how the model came to its number, and bring
   );
   expect(steps[1]?.text).toContain('followed the real one up to 2013');
   expect(steps.at(-1)?.text).toContain('proves nothing');
-  expect(behindJobs(crisis).what).toContain('24 fewer had it in 2013');
+  expect(behindJobs(crisis).what).toContain('In 2013, 24% fewer people had work');
 });
 
 test('the sheet of an effect holds all its bands', () => {

@@ -89,7 +89,8 @@ export function TopBar() {
         )}
         {iso3 && !summary && (
           <nav className={styles.switch} aria-label="Simulation">
-            <NavLink to={`/country/${iso3}/shape`}>Shape</NavLink>
+            <NavLink to={`/country/${iso3}/scenario`}>Scenario</NavLink>
+            {step === 'shape' && <NavLink to={`/country/${iso3}/shape`}>Curves</NavLink>}
             <NavLink to={`/country/${iso3}/watch`}>Watch</NavLink>
           </nav>
         )}

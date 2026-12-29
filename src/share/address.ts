@@ -1,5 +1,7 @@
 /** The part of an address behind the question mark: ?s=CURVES&v=DATA&at=2033-07&c=CURVES_COMPARED_WITH&with=DEU */
 import { POLICY_IDS, type PolicyId } from '../contract';
+import type { Answers } from '../scenario/draw';
+import { readAnswers, writeAnswers } from '../scenario/link';
 import { decode, encode, type Setup } from './code';
 import { STAMP } from './stamp';
 
@@ -15,6 +17,8 @@ export interface Shared {
   readonly policy?: PolicyId;
   /** Another country under the same curves, beside this one. */
   readonly beside?: string;
+  /** The answers about AI that drew the curves. */
+  readonly answers?: Answers;
 }
 
 export type Opened = Shared | 'damaged' | undefined;
@@ -67,10 +71,11 @@ export function toSearch(
   other?: Setup,
   policy?: PolicyId,
   beside?: string,
+  answers?: Answers,
 ): string {
   // After the last month the stage still shows it, so the end needs a word of its own.
   const at = month >= monthsOf(setup) ? 'end' : monthWords(setup.draft.from, Math.floor(month));
-  return `?s=${encode(setup)}&v=${STAMP}${month > 0 ? `&at=${at}` : ''}${within ? `&within=${within}` : ''}${other ? `&c=${encode(other)}` : ''}${policy ? `&p=${policy}` : ''}${beside ? `&with=${beside}` : ''}`;
+  return `?s=${encode(setup)}&v=${STAMP}${month > 0 ? `&at=${at}` : ''}${within ? `&within=${within}` : ''}${other ? `&c=${encode(other)}` : ''}${policy ? `&p=${policy}` : ''}${beside ? `&with=${beside}` : ''}${answers ? `&a=${writeAnswers(answers)}` : ''}`;
 }
 
 export function fromSearch(search: string): Opened {
@@ -98,12 +103,18 @@ export function fromSearch(search: string): Opened {
   if (country !== null && !/^[A-Z]{3}$/.test(country)) {
     return 'damaged';
   }
+  const text = query.get('a');
+  const answers = text === null ? undefined : readAnswers(text);
+  if (text !== null && !answers) {
+    return 'damaged';
+  }
   const shared = {
     setup,
     older: query.get('v') !== STAMP,
     ...(other && { other }),
     ...(policy && { policy }),
     ...(country !== null && { beside: country }),
+    ...(answers && { answers }),
   };
   const at = query.get('at');
   if (at === null) {

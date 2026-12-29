@@ -43,9 +43,9 @@ export interface LessonQuestion {
   readonly setup: Setup;
   /** Who can be hit, shown as 100 figures. */
   readonly groups: readonly GroupId[];
-  /** Of 100. */
+  /** In percent. */
   readonly lost: number;
-  /** The same in the list of questions, after "10 of 100". */
+  /** The same in the list of questions, after "10%". */
   readonly who: string;
   readonly caption: string;
   readonly title: string;
@@ -104,14 +104,14 @@ const whole = (share: number) => formatPercent(Math.abs(share), 0);
 export const QUESTIONS: readonly LessonQuestion[] = [
   {
     id: 'spending',
-    question: 'One in ten desk jobs goes. How much smaller does the economy get?',
+    question: '10% of desk jobs go. How much smaller does the economy get?',
     setting: 'United States, all of them in 2027. The companies still produce as much.',
     where: 'USA',
     setup: losing(DESK, 0.1),
     groups: DESK,
     lost: 10,
-    who: 'desk workers',
-    caption: '100 people at desks. 10 lose their job.',
+    who: 'of desk workers',
+    caption: '100 people at desks. 10% lose their job.',
     title: 'Economy (GDP)',
     figure: { of: 'metric', id: 'gdp' },
     scale: 0.1,
@@ -122,14 +122,14 @@ export const QUESTIONS: readonly LessonQuestion[] = [
   },
   {
     id: 'shops',
-    question: 'Three in ten office workers lose their job. What happens to pay in shops?',
+    question: '30% of office workers lose their job. What happens to pay in shops?',
     setting: 'United States, all of them in 2027. No job in a shop goes.',
     where: 'USA',
     setup: losing(['office'], 0.3),
     groups: ['office'],
     lost: 30,
-    who: 'office workers',
-    caption: '100 people in offices. 30 lose their job.',
+    who: 'of office workers',
+    caption: '100 people in offices. 30% lose their job.',
     title: 'Pay in shops, food and hotels',
     figure: { of: 'pay', id: 'services' },
     scale: 0.15,
@@ -141,14 +141,14 @@ export const QUESTIONS: readonly LessonQuestion[] = [
   },
   {
     id: 'profits',
-    question: 'Companies can do without one in ten people. What happens to their profits?',
+    question: 'Companies can do without 10% of their people. What happens to their profits?',
     setting: 'Germany, in every kind of work, all in 2027.',
     where: 'DEU',
     setup: losing(GROUP_IDS, 0.1),
     groups: GROUP_IDS,
     lost: 10,
-    who: 'people in Germany',
-    caption: '100 working people. 10 lose their job.',
+    who: 'of people in Germany',
+    caption: '100 working people. 10% lose their job.',
     title: 'Profits',
     figure: { of: 'metric', id: 'profits' },
     scale: 0.4,
@@ -162,21 +162,21 @@ export const QUESTIONS: readonly LessonQuestion[] = [
   },
   {
     id: 'benefits',
-    question: 'One in ten jobs goes. How much spending do unemployment benefits save?',
+    question: '10% of jobs go. How much spending do unemployment benefits save?',
     setting: 'France, all of them in 2027. Unemployment benefits as they are today.',
     where: 'FRA',
     setup: losing(GROUP_IDS, 0.1),
     groups: GROUP_IDS,
     lost: 10,
-    who: 'people in France',
-    caption: '100 working people. 10 lose their job.',
+    who: 'of people in France',
+    caption: '100 working people. 10% lose their job.',
     title: 'Household spending',
     figure: { of: 'metric', id: 'consumption' },
     scale: 0.06,
     given: { name: 'without them', setup: losing(GROUP_IDS, 0.1, 0) },
     why: ({ line, given }) => {
       const gap = (line[MONTHS]! - given![MONTHS]!) * 100;
-      return `What counts is the gap between the two lines. Benefits replace a part of the lost pay, so people go on buying: at the end that saves $${gap.toFixed(2)} of every $100 spent. That spending ends about where it was has another reason. Here the companies make as much as before and pay fewer wages, and their owners spend part of the higher profits.`;
+      return `What counts is the gap between the two lines. Benefits replace a part of the lost pay, so people go on buying: at the end that saves ${gap.toFixed(1)}% of all spending. That spending ends about where it was has another reason. Here the companies make as much as before and pay fewer wages, and their owners spend part of the higher profits.`;
     },
     term: 'an automatic stabiliser',
     termIs: 'Economists call this',
@@ -184,18 +184,18 @@ export const QUESTIONS: readonly LessonQuestion[] = [
   {
     id: 'tenfold',
     question: 'Ten times as many jobs go. Is the harm ten times as large?',
-    setting: 'United States, 1 in 100 jobs, and then 10 in 100, all in 2027.',
+    setting: 'United States, 1% of jobs, and then 10%, all in 2027.',
     where: 'USA',
     setup: losing(GROUP_IDS, 0.1),
     groups: GROUP_IDS,
     lost: 10,
-    who: 'not 1, in the US',
-    caption: '100 working people. 10 lose their job, not 1.',
+    who: 'not 1%, in the US',
+    caption: '100 working people. 10% lose their job, not 1%.',
     title: 'Economy (GDP)',
     figure: { of: 'metric', id: 'gdp' },
     scale: 0.1,
     given: {
-      name: '1 in 100 jobs',
+      name: '1% of jobs',
       setup: losing(GROUP_IDS, 0.01),
       times: { by: 10, name: 'ten times that' },
     },
@@ -208,14 +208,14 @@ export const QUESTIONS: readonly LessonQuestion[] = [
   {
     id: 'mexico',
     question: 'Jobs go only in the United States. What happens to Mexico?',
-    setting: 'One in ten jobs there goes in 2027. In Mexico, none.',
+    setting: '10% of jobs there go in 2027. In Mexico, none.',
     where: 'USA',
     seenIn: 'MEX',
     setup: losing(GROUP_IDS, 0.1),
     groups: GROUP_IDS,
     lost: 10,
     who: 'in the US, none in Mexico',
-    caption: '100 working people in the United States. 10 lose their job.',
+    caption: '100 working people in the United States. 10% lose their job.',
     title: 'Economy (GDP) of Mexico',
     figure: { of: 'metric', id: 'gdp' },
     scale: 0.1,

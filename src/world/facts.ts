@@ -3,6 +3,7 @@ import { formatPeople, formatPercent } from '../app/format';
 import { HARD_TO_RANK } from '../contract';
 import type { WorldMetricId, WorldRun } from '../contract';
 import { mapRamp } from '../design/tokens';
+import { sayLevel } from '../design/values';
 
 export interface WorldFact {
   readonly id: string;
@@ -118,7 +119,7 @@ export const WORLD_FACTS: readonly WorldFact[] = [
     listName: 'Most resentment',
     metric: 'resentment',
     value: (world, c, m) => at(world, 'resentment', c, m),
-    format: value => `${Math.round(value * 100)} of 100`,
+    format: value => sayLevel(value),
   },
 ];
 

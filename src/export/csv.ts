@@ -71,10 +71,10 @@ export function runCsv(run: Run, about: About): string {
       at: (m: number) => run.groups[id].pay[m]!,
     })),
     ...['Lowest', 'Second', 'Middle', 'Fourth', 'Highest'].map((name, fifth) => ({
-      name: `Share of all income, ${name.toLowerCase()} 20 of 100 (share, 0 to 1)`,
+      name: `Share of all income, ${name.toLowerCase()} 20% (share, 0 to 1)`,
       at: (m: number) => run.fifths[fifth]![m]!,
     })),
-    { name: 'Highest 20 to lowest 20 (times)', at: (m: number) => ratio[m]! },
+    { name: 'Highest to lowest 20% (times)', at: (m: number) => ratio[m]! },
     {
       name: 'Chance of unrest within a year, lowest (share, 0 to 1)',
       at: (m: number) => run.unrestRange.low[m]!,

@@ -1,0 +1,195 @@
+/** What can be turned in each step, with the words beside it. */
+import { sayWhole } from '../design/values';
+import { SPAN, type Answers } from './draw';
+
+export type StepId = 'ability' | 'use' | 'robots' | 'people' | 'newWork';
+
+export interface DialOf {
+  readonly id: string;
+  readonly step: StepId;
+  readonly label: string;
+  readonly min: number;
+  readonly max: number;
+  readonly by: number;
+  /** Undefined while there is nothing to turn, such as the size of a leap that doesn't come. */
+  readonly read: (answers: Answers) => number | undefined;
+  readonly write: (answers: Answers, value: number) => Answers;
+  readonly words: (value: number) => string;
+  readonly meaning: (value: number) => string;
+}
+
+/** One place past the last year of the slider stands for "never". */
+const NEVER = SPAN.to + 1;
+const years = (value: number) => (value === 1 ? '1 year' : `${value} years`);
+/** Sliders count in floating point. */
+const round = (value: number) => Math.round(value * 1000) / 1000;
+
+export const FIRST_LEAP = { year: 2030, times: 3 };
+export const FIRST_ROBOTS = { year: 2029, useYears: 6 };
+
+export const DIALS: readonly DialOf[] = [
+  {
+    id: 'growth',
+    step: 'ability',
+    label: 'AI gets better by',
+    min: 0,
+    max: 0.6,
+    by: 0.05,
+    read: ({ growth }) => growth,
+    write: (answers, value) => ({ ...answers, growth: round(value) }),
+    words: value => `${sayWhole(value)} a year`,
+    meaning: value =>
+      value === 0
+        ? 'It stays as good as today'
+        : `Twice as good after ${years(Math.max(1, Math.round(Math.log(2) / Math.log(1 + value))))}`,
+  },
+  {
+    id: 'stops',
+    step: 'ability',
+    label: 'It stops improving',
+    min: SPAN.from,
+    max: NEVER,
+    by: 1,
+    read: ({ stops }) => stops ?? NEVER,
+    write: (answers, value) => ({ ...answers, stops: value >= NEVER ? null : value }),
+    words: value => (value >= NEVER ? 'never' : `after ${value}`),
+    meaning: value =>
+      value >= NEVER ? 'It gets better every year' : 'Companies still catch up after that',
+  },
+  {
+    id: 'leapYear',
+    step: 'ability',
+    label: 'A sudden leap',
+    min: SPAN.from,
+    max: NEVER,
+    by: 1,
+    read: ({ leap }) => leap?.year ?? NEVER,
+    write: (answers, year) => ({
+      ...answers,
+      leap: year >= NEVER ? null : { times: answers.leap?.times ?? FIRST_LEAP.times, year },
+    }),
+    words: value => (value >= NEVER ? 'none' : `in ${value}`),
+    meaning: value => (value >= NEVER ? 'No big breakthrough' : 'One big breakthrough'),
+  },
+  {
+    id: 'leapTimes',
+    step: 'ability',
+    label: 'The leap makes it',
+    min: 1.5,
+    max: 5,
+    by: 0.5,
+    read: ({ leap }) => leap?.times,
+    write: (answers, times) => ({
+      ...answers,
+      leap: { year: answers.leap?.year ?? FIRST_LEAP.year, times: round(times) },
+    }),
+    words: value => `${value} times as good`,
+    meaning: () => 'Within that one year',
+  },
+  {
+    id: 'useYears',
+    step: 'use',
+    label: 'Half of it is in use after',
+    min: 1,
+    max: 20,
+    by: 1,
+    read: ({ useYears }) => useYears,
+    write: (answers, useYears) => ({ ...answers, useYears }),
+    words: years,
+    meaning: value => `Half of the rest after ${years(value)} more, and so on`,
+  },
+  {
+    id: 'robotsYear',
+    step: 'robots',
+    label: 'Robots come',
+    min: SPAN.from,
+    max: NEVER,
+    by: 1,
+    read: ({ robots }) => robots?.year ?? NEVER,
+    write: (answers, year) => ({
+      ...answers,
+      robots:
+        year >= NEVER
+          ? null
+          : { useYears: answers.robots?.useYears ?? FIRST_ROBOTS.useYears, year },
+    }),
+    words: value => (value >= NEVER ? 'never' : `from ${value}`),
+    meaning: value =>
+      value >= NEVER
+        ? 'Work with hands stays with people'
+        : 'They start with work that repeats itself',
+  },
+  {
+    id: 'robotsUse',
+    step: 'robots',
+    label: 'Half of them are at work after',
+    min: 1,
+    max: 20,
+    by: 1,
+    read: ({ robots }) => robots?.useYears,
+    write: (answers, useYears) => ({
+      ...answers,
+      robots: { year: answers.robots?.year ?? FIRST_ROBOTS.year, useYears },
+    }),
+    words: years,
+    meaning: () => 'Machines have to be built and paid for',
+  },
+  {
+    id: 'costsJobs',
+    step: 'people',
+    label: 'Time saved that costs jobs',
+    min: 0,
+    max: 1,
+    by: 0.05,
+    read: ({ costsJobs }) => costsJobs,
+    write: (answers, value) => ({ ...answers, costsJobs: round(value) }),
+    words: sayWhole,
+    meaning: value =>
+      value === 0
+        ? 'Everyone stays and does something else'
+        : value === 1
+          ? 'Every hour saved is an hour less paid'
+          : 'With the rest, people do other things',
+  },
+  {
+    id: 'share',
+    step: 'newWork',
+    label: 'New jobs for the lost ones',
+    min: 0,
+    max: 1,
+    by: 0.05,
+    read: ({ newWork }) => newWork.share,
+    write: (answers, value) => ({
+      ...answers,
+      newWork: { ...answers.newWork, share: round(value) },
+    }),
+    words: sayWhole,
+    meaning: value =>
+      value === 0 ? 'None come' : value === 1 ? 'As many as were lost' : 'The rest never come back',
+  },
+  {
+    id: 'later',
+    step: 'newWork',
+    label: 'They come',
+    min: 0,
+    max: 10,
+    by: 1,
+    read: ({ newWork }) => newWork.later,
+    write: (answers, later) => ({ ...answers, newWork: { ...answers.newWork, later } }),
+    words: value => (value === 0 ? 'in the same year' : `${years(value)} later`),
+    meaning: () => 'After the old job is gone',
+  },
+  {
+    id: 'pay',
+    step: 'newWork',
+    label: 'They pay',
+    min: 0.3,
+    max: 1.5,
+    by: 0.05,
+    read: ({ newWork }) => newWork.pay,
+    write: (answers, value) => ({ ...answers, newWork: { ...answers.newWork, pay: round(value) } }),
+    words: value => `${sayWhole(value)} of the old pay`,
+    meaning: value =>
+      value < 1 ? 'Less than before' : value > 1 ? 'More than before' : 'The same as before',
+  },
+];

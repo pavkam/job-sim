@@ -13,41 +13,41 @@ import {
 import type { PeopleRow } from '../charts/HundredPeople';
 import { groupShortName } from '../design/tokens';
 import { countsSpending } from './facts';
-import { formatPercent } from './format';
+import { sayWhole } from '../design/values';
 
 export const QUESTIONS = [
   {
     id: 'work',
     name: 'What they do',
     title: 'What working people do',
-    what: 'Out of 100 people who work, how many do each kind of work.',
+    what: 'Of all people who work, how many do each kind of work. Each figure is 1% of them.',
   },
   {
     id: 'pay',
     name: 'What they earn',
     title: 'Who earns how much',
-    what: 'All income of a year as 100 coins, shared out over five equal parts of the people.',
+    what: 'All income of a year, shared out over five equal parts of the people. Each coin is 1% of it.',
   },
   {
     id: 'tax',
     name: 'Who pays the tax',
     title: 'Who pays the tax',
-    what: 'All tax of a year as 100 coins, and who pays how many of them.',
+    what: 'All tax of a year, and who pays how much of it. Each coin is 1%.',
   },
   {
     id: 'wealth',
     name: 'Who owns the wealth',
     title: 'Who owns the wealth',
-    what: 'Everything people own, less their debts, as 100 coins, and who has how many of them.',
+    what: 'Everything people own, less their debts, and who has how much of it. Each coin is 1%.',
   },
 ] as const;
 
 export type QuestionId = (typeof QUESTIONS)[number]['id'];
 
-/** Two more columns in "What they do": what each kind of work makes and spends, of every $100. Our estimate. */
+/** Two more columns in "What they do": what each kind of work makes and spends, as shares. Our estimate. */
 export interface MoneyColumns {
-  /** Each head on two lines: people, made and, where the estimates agree, spent. */
-  readonly heads: readonly (readonly [string, string])[];
+  /** People, made and, where the estimates agree, spent. */
+  readonly heads: readonly string[];
   /** Records behind the two money columns, for their one (i). */
   readonly keys: readonly FactKey[];
 }
@@ -82,19 +82,19 @@ export function hundredByGroup(country: Country): GroupCount[] | undefined {
 const MONEY = {
   pay: {
     indicator: 'income_share_by_band',
-    coin: 'of every $100 earned',
+    coin: 'of all income',
     order: 'from the lowest income to the highest',
     top: 'gets',
   },
   tax: {
     indicator: 'tax_share_by_band',
-    coin: 'of every $100 of tax',
+    coin: 'of all tax',
     order: 'from the lowest income to the highest',
     top: 'pays',
   },
   wealth: {
     indicator: 'wealth_share_by_band',
-    coin: 'of every $100 owned',
+    coin: 'of all wealth',
     order: 'from the least wealth to the most',
     top: 'owns',
   },
@@ -103,19 +103,17 @@ const MONEY = {
 /** Where the survey counted what people spend. */
 const SPENT = {
   indicator: MONEY.pay.indicator,
-  coin: 'of every $100 spent',
+  coin: 'of all spending',
   order: 'from those who spend least to those who spend most. What people earn is less equal',
   top: 'spends',
 } as const;
 
-const FIFTHS = ['Lowest 20', 'Second 20', 'Middle 20', 'Fourth 20', 'Highest 20'] as const;
+const FIFTHS = ['Lowest 20%', 'Second 20%', 'Middle 20%', 'Fourth 20%', 'Highest 20%'] as const;
 
-/** Of every $100: whole dollars, and "under $1" for less than half a dollar. */
-export function dollarsOf(share: number): string {
-  return share < 0.005 ? 'under $1' : '$' + String(Math.round(share * 100));
-}
+/** Of a group that exists: "13%", and "under 1%" instead of nothing. */
+export const partOfAll = (share: number): string => sayWhole(Math.max(share, 1e-9));
 
-/** Who the workers of a group are, for a sentence such as "27 of 100 workers are professionals". */
+/** Who the workers of a group are, for a sentence such as "27% of workers are professionals". */
 const WHO: Readonly<Record<GroupId, string>> = {
   farming: 'work in farming and fishing',
   factory: 'work in factories and production',
@@ -127,7 +125,7 @@ const WHO: Readonly<Record<GroupId, string>> = {
   executive: 'are managers or lawmakers',
 };
 
-/** A group that spends more than twice what it makes, by over $10 of every $100: one of our two estimates is wrong there. */
+/** A group that spends more than twice what it makes, by over 10% of the whole: one of our two estimates is wrong there. */
 export const contradicts = (made: number, spent: number) => spent > 2 * made && spent - made > 0.1;
 
 /**
@@ -152,19 +150,15 @@ export function moneyByGroup(country: Country, groups: readonly GroupCount[]) {
     }
   });
   const { id, count } = groups[far]!;
-  const said = `${count} of 100 workers ${WHO[id]} and make about ${dollarsOf(made[far]!)} of every $100 of GDP.`;
+  const said = `${count}% of workers ${WHO[id]} and make about ${partOfAll(made[far]!)} of GDP.`;
   return {
-    made: made.map(dollarsOf),
-    spent: spending ? spent.map(dollarsOf) : undefined,
+    made: made.map(partOfAll),
+    spent: spending ? spent.map(partOfAll) : undefined,
     caption: spending
       ? said
       : `${said} How much each kind of work spends can’t be estimated here yet.`,
     columns: {
-      heads: [
-        ['of 100', 'people'],
-        ['of $100', 'of GDP'],
-        ...(spending ? [['of $100', 'spent'] as const] : []),
-      ],
+      heads: ['People', 'GDP', ...(spending ? ['Spending'] : [])],
       keys: GROUP_IDS.flatMap(group => [
         factKey('gdp_share_by_group', group),
         ...(spending ? [factKey('consumption_share_by_group', group)] : []),
@@ -191,12 +185,7 @@ export function answer(
       return undefined;
     }
     const people = groups.map(({ id, count }) =>
-      // The group exists, so fewer than half a person is "under 1", never "0".
-      marked(
-        country,
-        [factKey('employment_by_group', id)],
-        count === 0 ? 'under 1' : String(count),
-      ),
+      marked(country, [factKey('employment_by_group', id)], partOfAll(count / 100)),
     );
     const money = moneyByGroup(country, groups);
     return {
@@ -235,9 +224,9 @@ export function answer(
   return {
     title: `If ${whose} people were 100`,
     caption: [
-      `Each coin is $1 ${coin}, ${order}.`,
-      fifths[0]! < 0 ? 'The lowest 20 owe more than they own.' : '',
-      known ? `The highest 1 alone ${top} $${formatPercent(top1, 0).replace('%', '')}.` : '',
+      `Each coin is 1% ${coin}, ${order}.`,
+      fifths[0]! < 0 ? 'The lowest 20% owe more than they own.' : '',
+      known ? `The highest 1% alone ${top} ${sayWhole(top1)}.` : '',
     ]
       .filter(Boolean)
       .join(' '),
@@ -247,7 +236,7 @@ export function answer(
       value: marked(
         country,
         tenths.slice(2 * k, 2 * k + 2).map(band => factKey(indicator, band)),
-        `$${coins[k]}`,
+        `${coins[k]}%`,
       ),
     })),
     coins,
@@ -260,7 +249,7 @@ const GAP_BANDS = ['d1', 'd2', 'd9', 'd10'].map(band => factKey('income_share_by
 /** The Gini index belongs to the same question, but only the (i) shows it. */
 export const GAP_KEYS: readonly FactKey[] = [...GAP_BANDS, 'gini'];
 
-/** What the lowest and the highest 20 have of everything, as parts of 1. */
+/** What the lowest and the highest 20% have of everything, as parts of 1. */
 export function sharesOf(country: Country) {
   const [d1, d2, d9, d10] = GAP_BANDS.map(key => country.facts[key]?.value);
   return d1 === undefined || d2 === undefined || d9 === undefined || d10 === undefined
@@ -268,7 +257,7 @@ export function sharesOf(country: Country) {
     : { lowest: d1 + d2, highest: d9 + d10 };
 }
 
-/** How many times as much the highest 20 get as the lowest 20. */
+/** How many times as much the highest 20% get as the lowest 20%. */
 export function gapOf(country: Country): Fact | undefined {
   const facts = GAP_BANDS.flatMap(key => country.facts[key] ?? []);
   const shares = sharesOf(country);

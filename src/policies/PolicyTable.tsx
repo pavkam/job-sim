@@ -317,7 +317,7 @@ export function PolicyTable({ run, clock, left }: Props) {
         )}
         <p className={styles.note}>
           {anyRange
-            ? 'Bars: 9 of 10 runs. Bold: sure of the direction, thin: could go either way. '
+            ? 'Bars: 90% of runs. Bold: sure of the direction, thin: could go either way. '
             : ''}
           The order says nothing. Some answers help early, others late. {LEFT_OUT} {why}
         </p>

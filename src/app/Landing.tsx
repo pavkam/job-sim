@@ -15,7 +15,8 @@ function titleOf(pathname: string, nameOf: (iso3: string) => string): string {
       const name = nameOf(iso3);
       return (
         {
-          shape: `Shape, ${name}`,
+          scenario: `Scenario, ${name}`,
+          shape: `Curves, ${name}`,
           watch: `Watch, ${name}`,
           abroad: `Shock in ${withArticle(name)}`,
         }[step ?? ''] ?? name

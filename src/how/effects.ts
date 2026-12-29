@@ -18,7 +18,7 @@ const odds = (value: number) => percent(Math.exp(value) - 1);
 
 type Said = readonly [number: (value: number) => string, sentence: string];
 
-const ONE_MORE = 'With one more in 100 without work,';
+const ONE_MORE = 'With unemployment 1 point higher,';
 
 /** # stands for the number. */
 const SAID: Readonly<Record<string, Said>> = {
@@ -182,8 +182,8 @@ const SAID: Readonly<Record<string, Said>> = {
   ],
   lasting_pay_loss: [percent, 'People who find work again earn # less than before, for years.'],
   mpc_by_band: [
-    value => `$${digits(value * 100, 0)}`,
-    'Of every $100 less in income, people spend # less. The poor more, the rich less.',
+    percent,
+    'When people have less income, they spend less too, by # of what they lost. The poor more, the rich less.',
   ],
   consumption_drop_no_income: [percent, 'People without pay spend # less.'],
   consumption_drop_per_replacement: [
@@ -200,8 +200,8 @@ const SAID: Readonly<Record<string, Said>> = {
   ],
   mpc_dividends: [percent, 'Households spend # of a change in their dividends.'],
   precautionary_saving: [
-    plain,
-    `${ONE_MORE} people still in work save # more of every 100 they earn.`,
+    asPercent,
+    `${ONE_MORE} people still in work save another # of their pay.`,
   ],
   jobs_per_output_first_year: [
     asPercent,
@@ -212,24 +212,24 @@ const SAID: Readonly<Record<string, Said>> = {
     'If companies make 1% less for years, they cut # of their jobs after five years.',
   ],
   precautionary_saving_ceiling: [
-    plain,
-    'However many lose their jobs, people still in work save at most # more of every 100 they earn.',
+    asPercent,
+    'However many lose their jobs, people still in work save at most another # of their pay.',
   ],
   worry_per_unemployment_rise: [
     plain,
-    'If unemployment rose by 1 point over the year, worry about jobs rises by # of 100.',
+    'If unemployment rose by 1 point over the year, worry about jobs rises by # points.',
   ],
   worry_per_unemployment_level: [
     plain,
-    'At the same speed, each point of unemployment adds # of 100 to worry about jobs.',
+    'At the same speed, each point of unemployment adds # points to worry about jobs.',
   ],
   expected_unemployment_per_worry: [
     plain,
     'Each point of worry means people expect # points more unemployment a year later.',
   ],
   large_purchases_per_worry: [
-    plain,
-    'Each point of worry means # in 100 more people put off a large purchase.',
+    asPercent,
+    'With each point of worry, another # of people put off a large purchase.',
   ],
   worry_output: [
     percent,
@@ -328,13 +328,13 @@ const SAID: Readonly<Record<string, Said>> = {
     'With unemployment above about #, most jobs found thanks to training are taken from others.',
   ],
   almp_displacement: [
-    value => digits(value * 100, 0),
-    'Of 100 jobs that people find thanks to training, others without work would have got #.',
+    percent,
+    '# of the jobs that people find thanks to training, others without work would have got.',
   ],
   almp_cost_per_place: [percent, 'A place in training for a year costs # of a year’s average pay.'],
   public_jobs_crowding_out: [
-    value => digits(value * 100, 0),
-    'For every 100 jobs that the state creates, companies have # fewer.',
+    percent,
+    'When the state creates jobs, companies have fewer, by # of that number.',
   ],
   public_jobs_after: [
     percent,
@@ -349,8 +349,8 @@ const SAID: Readonly<Record<string, Said>> = {
     'One person on shorter hours for a year costs the state # of a year’s average pay.',
   ],
   stw_jobs_saved: [
-    value => digits(value * 100, 0),
-    'For every 100 people on shorter hours, # jobs are saved. The others would have kept theirs.',
+    percent,
+    'Of the people on shorter hours, # keep a job that would have gone. The others would have kept theirs.',
   ],
   stw_after_end: [months, 'Saved jobs last # longer than the money for shorter hours.'],
   benefit_duration_search: [
@@ -396,17 +396,17 @@ const SAID: Readonly<Record<string, Said>> = {
   office_vacancy_jobs: [asPercent, 'With 1% fewer office jobs, # of the offices empty.'],
   office_loan_default_vacancy: [
     asPercent,
-    'With one more in 100 offices empty, # more of the loans on them fail.',
+    'With another 1% of offices empty, # more of the loans on them fail.',
   ],
   bank_loss_given_default: [percent, 'Banks lose # of a loan that fails.'],
   credit_threshold: [points, 'Banks hold back once bad loans have risen by #.'],
   credit_tightening: [percent, 'Each further point of bad loans cuts investment by #.'],
   investment_response: [asPercent, 'If companies sell 1% less, they invest # less.'],
-  resentment_without_work: [points, `${ONE_MORE} resentment rises by # of 100.`],
-  resentment_pay: [points, 'With pay 1% lower, resentment rises by # of 100.'],
+  resentment_without_work: [points, `${ONE_MORE} resentment rises by #.`],
+  resentment_pay: [points, 'With pay 1% lower, resentment rises by #.'],
   resentment_inequality: [
     points,
-    'With inequality (Gini) one point higher, resentment rises by # of 100.',
+    'With inequality (Gini) one point higher, resentment rises by #.',
   ],
   owners_share: [percent, 'We spread what owners get from profits among # of the workforce.'],
   violence_in_policing: [

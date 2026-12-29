@@ -11,7 +11,7 @@ export function WhoseJobs({ question }: { readonly question: LessonQuestion }) {
     <span className={styles.hundred}>
       <JobsOf question={question} columnsAt={columnsAt} />
       <span>
-        <b>{question.lost} of 100</b> {question.who}
+        <b>{question.lost}%</b> {question.who}
       </span>
     </span>
   );

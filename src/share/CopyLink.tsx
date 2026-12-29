@@ -9,11 +9,12 @@ const SAID_MS = 2000;
 
 /** In the top bar on every screen that shows someone's curves. */
 export function CopyLink({ className }: { readonly className?: string | undefined }) {
+  const scenario = useMatch('/country/:iso3/scenario');
   const shape = useMatch('/country/:iso3/shape');
   const watch = useMatch('/country/:iso3/watch');
   const abroad = useMatch('/country/:iso3/abroad');
   const { search } = useLocation();
-  return (shape ?? watch ?? abroad) && fromSearch(search) !== 'damaged' ? (
+  return (scenario ?? shape ?? watch ?? abroad) && fromSearch(search) !== 'damaged' ? (
     <Button className={className} />
   ) : null;
 }
@@ -35,7 +36,7 @@ function Button({ className = '' }: { readonly className?: string | undefined })
 
   const copy = async () => {
     // As it is at this moment, also while it plays.
-    const month = pathname.endsWith('/shape') ? 0 : useArrival.getState().month;
+    const month = /\/(scenario|shape)$/.test(pathname) ? 0 : useArrival.getState().month;
     const link = linkTo(pathname, search, month);
     try {
       await navigator.clipboard.writeText(link);

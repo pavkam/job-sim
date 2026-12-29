@@ -17,11 +17,11 @@ export function TableKey({
       </p>
       <h3>Bold and thin</h3>
       <p>
-        <b>Bold</b>: in 9 of 10 runs with weaker and stronger effects the difference goes the same
+        <b>Bold</b>: in 90% of runs with weaker and stronger effects the difference goes the same
         way. Thin: it could also go the other way.
       </p>
       <h3>Bars</h3>
-      <p>From the lowest to the highest of those 9 runs. The upright line is no difference.</p>
+      <p>From the lowest to the highest of those runs. The upright line is no difference.</p>
       <h3>“Hardly any” and “open”</h3>
       <p>
         “Hardly any” is a difference that rounds to nothing. Where the debt could end up lower or

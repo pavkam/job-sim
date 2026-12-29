@@ -53,11 +53,11 @@ export const emptyWords = (place: string) =>
   `We found no numbers for this in ${place} yet. As soon as a source is found and checked, they stand here.`;
 
 const FIFTHS = [
-  { name: 'Lowest 20', tenths: ['d1', 'd2'] },
-  { name: 'Second 20', tenths: ['d3', 'd4'] },
-  { name: 'Middle 20', tenths: ['d5', 'd6'] },
-  { name: 'Fourth 20', tenths: ['d7', 'd8'] },
-  { name: 'Highest 20', tenths: ['d9', 'd10'] },
+  { name: 'Lowest 20%', tenths: ['d1', 'd2'] },
+  { name: 'Second 20%', tenths: ['d3', 'd4'] },
+  { name: 'Middle 20%', tenths: ['d5', 'd6'] },
+  { name: 'Fourth 20%', tenths: ['d7', 'd8'] },
+  { name: 'Highest 20%', tenths: ['d9', 'd10'] },
 ] as const;
 
 type Cells = readonly MaybeCell[];
@@ -289,7 +289,7 @@ const sources: Table = {
   title: ['Where income in ', ' comes from'],
   head: 'People',
   explain:
-    'Of every $100 of income, in a line from the lowest income to the highest. A group is the average of its two tenths.',
+    'What income is made of, in a line from the lowest income to the highest. A group is the average of its two tenths.',
   members: ['tenth', 'tenths'],
   empty: place =>
     `How much of each income comes from wages, business, rent, pensions and benefits is published only for some countries, most of them rich, and ${place} is not among them yet.`,
@@ -461,7 +461,7 @@ const workMoney: Table = {
       unit: 'share',
       bar: true,
       how: 'What the households of each kind of work spend, of all household spending.',
-      away: 'Where a kind of work would spend more than twice what it makes, by over $10 of every $100, one of our two estimates is wrong, so spending is left out here.',
+      away: 'Where a kind of work would spend more than twice what it makes, by over 10% of the whole, one of our two estimates is wrong, so spending is left out here.',
     },
     // No column for investment: nobody has measured it by kind of work, and our share only repeated GDP (task 259, B10).
   ],

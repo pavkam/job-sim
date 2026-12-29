@@ -6,6 +6,7 @@ import { withArticle } from '../app/names';
 import { useCountry } from '../app/simulator';
 import { useSize } from '../curves/useSize';
 import { color } from '../design/tokens';
+import { sayWhole } from '../design/values';
 import { countryShape, type CountryShape } from '../map/countryShape';
 import { usePixelRatio } from '../stage/usePixelRatio';
 import { dateWords } from '../stage/words';
@@ -188,7 +189,7 @@ function OneCountry({
       </p>
       <p className={styles.smaller}>{oneDecimalShare(smallerAt(run, month))}% smaller</p>
       {hasJobs && (
-        <p className={styles.jobs}>{Math.round(jobsGoneAt(run, month))} of 100 jobs gone</p>
+        <p className={styles.jobs}>{sayWhole(jobsGoneAt(run, month) / 100)} of jobs gone</p>
       )}
     </div>
   );
@@ -310,7 +311,7 @@ function useCuts(what: string) {
 
 /**
  * The middle with two countries (DESIGN.md, "Two countries"): both outlines, under each how much smaller the economy is
- * and how many of 100 jobs are gone, and one sentence on which is hit harder. It speaks of one month, the one in which
+ * and how many percent of the jobs are gone, and one sentence on which is hit harder. It speaks of one month, the one in which
  * the harder-hit economy is lowest, and stays there while the run plays.
  */
 export function BothCountries({

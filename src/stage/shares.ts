@@ -1,26 +1,16 @@
-/** Beside another country people are counted out of those who had work before the shock. */
+/** Beside another country, crime and early deaths are counted per 100,000 of those who had work before the shock. */
 import type { Run } from '../contract';
 
-const DIGITS = { 100: 1, 100_000: 0 } as const;
+const OF = 100_000;
 
-/** 4.7 million as "3.2" of 100 workers. The run of another country is scaled to this one, so both have the same start. */
-export function ofWorkers(
-  run: Run,
-  people: number,
-  of: keyof typeof DIGITS,
-  digits: number = DIGITS[of],
-): string {
-  const start = run.metrics.employed.values[0]!;
-  const share = (people / Math.max(1, start)) * of;
-  const least = 10 ** -digits;
+/** 116,000 as "58" of 100,000 workers. The run of another country is scaled to this one, so both have the same start. */
+export function ofWorkers(run: Run, people: number): string {
+  const share = (people / Math.max(1, run.metrics.employed.values[0]!)) * OF;
   // A few people are not nobody.
-  if (share <= 0 || share < least / 2) {
-    return share <= 0 ? '0' : `<${least}`;
+  if (share > 0 && share < 0.5) {
+    return 'under 1';
   }
-  return share.toLocaleString('en-US', {
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
-  });
+  return Math.max(0, share).toLocaleString('en-US', { maximumFractionDigits: 0 });
 }
 
 /** Letters of the small text that fit beside the stroke of the other run. */

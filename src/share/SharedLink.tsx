@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo } from 'react';
-import { Link, Outlet, useLocation, useMatch } from 'react-router';
+import { Link, Outlet, useLocation } from 'react-router';
 import { useVisit } from '../app/visit';
 import { useScenario } from '../curves/useScenario';
+import { answersOf, remember, useBuilder } from '../scenario/useBuilder';
 import { besideIn, comparedIn, fromSearch, policyIn, shockIn, toSearch } from './address';
 import { useArrival } from './arrival';
 import type { Setup } from './code';
@@ -28,6 +29,10 @@ export function SharedLink() {
     }
     if (link) {
       open(link.setup, link.other, link.policy);
+      if (link.answers) {
+        useBuilder.getState().give(link.answers);
+        remember(useScenario.getState().curves.draft, link.answers);
+      }
       if (link.beside) {
         standBeside(link.beside);
       } else if (useScenario.getState().beside !== null) {
@@ -84,9 +89,11 @@ function useSetup(): Setup {
 function AddressWriter() {
   const { pathname, search, key } = useLocation();
   const within = shockIn(search);
-  const shape = useMatch('/country/:iso3/shape') !== null;
+  // Before the run there is no month yet.
+  const shape = /\/(scenario|shape)$/.test(pathname);
   const month = useArrival(state => (shape ? 0 : state.month));
   const setup = useSetup();
+  const answers = answersOf(setup.draft);
   const compared = useScenario(state => state.compared.other);
   const other = comparedIn(pathname, within, compared);
   const chosen = useScenario(state => state.policy);
@@ -106,10 +113,10 @@ function AddressWriter() {
       window.history.replaceState(
         window.history.state,
         '',
-        `#${pathname}${toSearch(setup, month, within, other, policy, country)}`,
+        `#${pathname}${toSearch(setup, month, within, other, policy, country, answers)}`,
       );
     }, CALM_MS);
     return () => clearTimeout(timer);
-  }, [pathname, key, setup, month, within, other, policy, country]);
+  }, [pathname, key, setup, month, within, other, policy, country, answers]);
   return null;
 }

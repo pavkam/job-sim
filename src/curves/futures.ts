@@ -3,6 +3,7 @@ import type { Iso3 } from '../contract';
 import { sameSetup, type Setup } from '../share/code';
 import type { Kept } from '../share/kept';
 import type { CurveDraft } from './shape';
+import { nameOf } from './names';
 import { STORIES, storyOf } from './stories';
 import type { History } from './history';
 
@@ -73,7 +74,7 @@ export function watch(
   const known = state.watched.find(one => sameFuture(one, setup));
   const now = known ?? {
     ...setup,
-    name: nameFor(storyOf(curves.draft)?.name ?? OWN, state.watched),
+    name: nameFor(nameOf(curves.draft) ?? OWN, state.watched),
   };
   const stays = state.picked && state.other !== null && !sameFuture(state.other, setup);
   return {

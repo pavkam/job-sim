@@ -53,7 +53,7 @@ const FACTS: readonly ShownFact[] = [
   single('People', 'population', value => formatPeople(value)),
   single('Out of work', 'unemployment_rate', value => formatPercent(value)),
   {
-    name: 'Income, highest 20 to lowest 20',
+    name: 'Income, highest to lowest 20%',
     named: country => ({ name: gapName(country), what: gapWhat(country) }),
     keys: GAP_KEYS,
     derive: gapWorkedOut,
@@ -123,16 +123,14 @@ function Heads({ columns, iso3, place }: HeadsProps) {
           estimate
           <InfoButton
             name={`GDP and spending by kind of work, ${place}`}
-            what="Of every $100 of GDP, how much each kind of work makes, and of every $100 that households spend, how much the households of each kind of work spend. On the page they are rounded to whole dollars, so a column can come to a little more or less than $100."
+            what="How much of GDP each kind of work makes, and how much of all household spending the households of each kind of work spend. On the page they are rounded to whole percents, so a column can come to a little more or less than 100%."
             question={{ kind: 'facts', iso3: iso3, keys: columns.keys }}
           />
         </span>
       </div>
-      {columns.heads.map(([first, second]) => (
-        <span key={second} className={styles.head}>
-          {first}
-          <br />
-          {second}
+      {columns.heads.map(head => (
+        <span key={head} className={styles.head}>
+          {head}
         </span>
       ))}
     </div>
@@ -227,9 +225,7 @@ function Summary({ country }: { readonly country: Country }) {
             )}
             {found.caption && (
               <p className={styles.note}>
-                {groups
-                  ? found.caption
-                  : found.caption.replace('Each coin is $1 of every', 'Dollars of every')}
+                {groups ? found.caption : found.caption.replace('Each coin is 1% of', 'Shares of')}
               </p>
             )}
           </>
@@ -265,8 +261,8 @@ function Summary({ country }: { readonly country: Country }) {
         </p>
       ) : (
         <div className={styles.foot}>
-          <Link to={`/country/${country.iso3}/shape`} className={styles.go}>
-            Shape a job shock
+          <Link to={`/country/${country.iso3}/scenario`} className={styles.go}>
+            What if AI works here?
           </Link>
         </div>
       )}

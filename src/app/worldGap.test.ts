@@ -9,14 +9,14 @@ const place = (iso3: string, counts?: Fact['counts']) =>
   }) as unknown as Country;
 
 test('the world’s gap is named as that of a typical country, and its (i) says the gap of all people is larger', () => {
-  expect(gapName(place('WLD'))).toBe('Income, highest 20 to lowest 20, in a typical country');
+  expect(gapName(place('WLD'))).toBe('Income, highest to lowest 20%, in a typical country');
   expect(gapWhat(place('WLD'))).toMatch(/all people of the world together is larger/);
-  expect(gapName(place('DEU'))).toBe('Income, highest 20 to lowest 20');
+  expect(gapName(place('DEU'))).toBe('Income, highest to lowest 20%');
   expect(gapWhat(place('DEU'))).toMatch(/after tax/);
 });
 
 test('where the survey counts spending, the gap is not called one of pay', () => {
-  expect(gapName(place('IND', 'spending'))).toBe('Spending, highest 20 to lowest 20');
+  expect(gapName(place('IND', 'spending'))).toBe('Spending, highest to lowest 20%');
   expect(gapWhat(place('IND', 'spending'))).toMatch(/what people spend, not what they earn/);
 });
 

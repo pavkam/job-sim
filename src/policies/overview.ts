@@ -70,8 +70,8 @@ export const MEASURES: readonly Measure[] = [
   },
   {
     id: 'gap',
-    name: 'Highest 20 to lowest 20',
-    what: 'How many times as much the highest-paid 20 in 100 earn as the lowest-paid 20, in this month.',
+    name: 'Highest to lowest 20%',
+    what: 'How many times as much the highest-paid 20% earn as the lowest-paid 20%, in this month.',
     figure: { of: 'gap', id: 'fifths' },
     read: (run, entry) => at(run.fifths[4]!, entry) / Math.max(1e-9, at(run.fifths[0]!, entry)),
     format: value => `${value.toFixed(1)} times`,

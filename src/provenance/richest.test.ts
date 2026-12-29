@@ -14,10 +14,10 @@ const wordsFor = async (iso3: string, keys: readonly FactKey[] = bands) =>
 
 test('income shares say that surveys miss the richest, with both numbers of the country', async () => {
   const germany = await wordsFor('DEU');
-  expect(germany).toMatch(/^Surveys miss the richest\. Here the highest 10 of 100 people get \$/);
-  const [ours, theirs] = [...germany!.matchAll(/\$(\d+) of every/g)].map(([, share]) =>
-    Number(share),
+  expect(germany).toMatch(
+    /^Surveys miss the richest\. Here the highest 10% of people have \d+% of all income/,
   );
+  const [ours, theirs] = [...germany!.matchAll(/(\d+)% of all/g)].map(([, share]) => Number(share));
   expect(theirs).toBeGreaterThan(ours!);
   expect(await wordsFor('IND')).toMatch(/^This counts what people spend/);
 });

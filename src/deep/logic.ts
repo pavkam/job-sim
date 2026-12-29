@@ -258,7 +258,7 @@ export function businessScale(run: Run): {
 /** The round shares that the whole width of the business bars can stand for. */
 const BUSINESS_STEPS = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1] as const;
 
-/** Coins of every 100 dollars earned that go to each fifth, poorest first. */
+/** Of 100 coins, each 1% of all that is earned, those that go to each fifth, poorest first. */
 export function fifthCoins(run: Run, entry: number): number[] {
   return shareOut(
     run.fifths.map(fifth => fifth[entry] ?? 0),
@@ -266,16 +266,16 @@ export function fifthCoins(run: Run, entry: number): number[] {
   );
 }
 
-/** "The highest 20 earn 8 times as much as the lowest 20." */
+/** "The highest 20% earn 8 times as much as the lowest 20%." */
 export function inequalityWords(run: Run, entry: number, verb: 'earn' | 'spend' = 'earn'): string {
   const lowest = run.fifths[0]?.[entry] ?? 0;
   const highest = run.fifths[4]?.[entry] ?? 0;
   if (!(lowest > 0)) {
-    return `The lowest 20 in 100 ${verb} almost nothing.`;
+    return `The lowest 20% ${verb} almost nothing.`;
   }
   const times = highest / lowest;
   const words = times < 10 ? times.toFixed(1).replace(/\.0$/, '') : String(Math.round(times));
-  return `The highest 20 in 100 ${verb} ${words} times as much as the lowest 20.`;
+  return `The highest 20% ${verb} ${words} times as much as the lowest 20%.`;
 }
 
 /** A fixed shuffled order of 0..count-1, so that the same houses and windows go dark in every run. */

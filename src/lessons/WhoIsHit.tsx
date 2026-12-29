@@ -38,7 +38,7 @@ export function WhoIsHit({ question: { where, groups, lost, caption }, time }: P
         <InfoButton
           question={{ kind: 'facts', iso3: where, keys: groups.map(shareKey) }}
           name={`Who works in what, ${country?.name ?? where}`}
-          what="Out of 100 people whose jobs can go in this question, how many do each kind of work."
+          what="Of all people whose jobs can go in this question, how many do each kind of work. Each figure is 1% of them."
         />
       </figcaption>
     </figure>

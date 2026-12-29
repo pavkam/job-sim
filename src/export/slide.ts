@@ -125,7 +125,7 @@ export function shockWords(run: Run): string {
 function shown(run: Run, id: MetricId) {
   if (id === 'gini') {
     const values = fifthsRatio(run);
-    return { name: 'Highest 20 to lowest 20', values, baseline: values[0]! };
+    return { name: 'Highest to lowest 20%', values, baseline: values[0]! };
   }
   return { name: metricInfo(id).name, ...run.metrics[id] };
 }
@@ -189,7 +189,7 @@ function chart(
   const px = (m: number) => x + (m / run.months) * width;
   const py = (value: number) => top + (1 - (value - low) / Math.max(1e-12, high - low)) * height;
   if (range) {
-    // How far it may be off: 9 of 10 runs with weaker and stronger effects lie in the lighter band.
+    // How far it may be off: 90% of runs with weaker and stronger effects lie in the lighter band.
     ctx.fillStyle = color.createdPale;
     ctx.beginPath();
     for (let m = 0; m <= run.months; m += 1) {
@@ -376,7 +376,7 @@ export function drawSlide(
     ctx.fillStyle = color.createdPale;
     ctx.fillRect(chartsLeft, legendY + 16, 36, 14);
     ctx.fillStyle = color.ink;
-    ctx.fillText('9 of 10 runs with weaker and stronger effects', chartsLeft + 48, legendY + 30);
+    ctx.fillText('90% of runs with weaker and stronger effects', chartsLeft + 48, legendY + 30);
   } else if (text.rangePending) {
     ctx.fillStyle = color.inkSoft;
     ctx.fillText('How sure this is, we haven’t worked out yet.', chartsLeft, legendY + 30);

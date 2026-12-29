@@ -50,17 +50,17 @@ test('the sentence says which future has more work', () => {
   expect(differenceWords(desk, { run: desk, name: 'Desk' }, entry)).toMatch(/^About as many/);
 });
 
-test('two countries are compared only in shares: of 100 workers, changes in per cent', () => {
+test('two countries are compared only in shares: parts of the workers, changes in percent', () => {
   const own = exampleRun(exampleCountry('USA'), emptyScenario('USA', 2027, 2045));
   const other = exampleRun(exampleCountry('DEU'), emptyScenario('DEU', 2027, 2045));
   expect(isOtherCountry(own, other)).toBe(true);
   expect(isOtherCountry(own, own)).toBe(false);
   const words = COUNTRY_ROWS.map(row => row.words(other, 0));
-  expect(words[0]).toBe('100 of 100');
+  expect(words[0]).toBe('100% of the start');
   for (const said of words) {
     expect(said).not.toMatch(/million|billion|trillion|\$/);
   }
   expect(countryDifferenceWords(own, { run: other, name: 'Germany' }, 'the United States', 0)).toBe(
-    'About as many of 100 jobs are gone in the United States as in Germany.',
+    'About the same share of jobs is gone in the United States as in Germany.',
   );
 });

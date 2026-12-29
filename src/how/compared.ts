@@ -156,7 +156,7 @@ export function behindJobs(crisis: CrisisComparison): Explanation {
   const percent = (share: number) => `${(Math.abs(share) * 100).toFixed(1)}%`;
   return sheetOf(
     `Jobs lost, ${name}`,
-    `Of 100 people with work in ${from}, ${Math.round(Math.abs(jobs) * 100)} fewer had it in ${to}. The model was given this. It is not one of its results.${
+    `In ${to}, ${Math.round(Math.abs(jobs) * 100)}% fewer people had work than in ${from}. The model was given this. It is not one of its results.${
       second
         ? ` By our record ${percent(jobs)} of the jobs went. ${named(second.who)} says ${percent(second.values[1]! / second.values[0]! - 1)}. The model was given ours.`
         : ''

@@ -13,6 +13,7 @@ import {
   type LessonQuestion,
 } from './questions';
 import styles from './lessons.module.css';
+import { sayWhole } from '../design/values';
 
 interface Props {
   readonly question: LessonQuestion;
@@ -63,8 +64,8 @@ export function Because({ question, answer, guessed, ranges, sure, isWithin, onH
       </p>
       {ranges && sure && (
         <p className={styles.late}>
-          In {Math.round(ranges.share * 10)} of 10 runs with weaker and stronger effects:{' '}
-          {sure.words}. {isWithin && 'Your guess lies within that. '}
+          In {sayWhole(ranges.share)} of runs with weaker and stronger effects: {sure.words}.{' '}
+          {isWithin && 'Your guess lies within that. '}
           <button type="button" className={styles.text} onClick={onHowSure}>
             How sure is this?
           </button>

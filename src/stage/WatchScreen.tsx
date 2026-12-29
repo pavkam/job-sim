@@ -939,24 +939,15 @@ interface CountersProps {
   readonly onOpen: (group: GroupId) => void;
 }
 
-/** "0.2 of 100 workers", "3.2 of 100 supported" */
-const IN_SHARES: Readonly<Partial<Record<string, string>>> = {
-  more: 'workers',
-  'with support': 'supported',
-};
-
 /** The stroke of the other run and the air behind it, which the first line doesn't have. */
 const STROKE = 9;
 
-/** In a narrow place the whole is said by the places beside it: "11.5 no income", "16 of 100,000". */
-function inShares(shown: string, all: string, word: string, letters: number): string {
-  const who = IN_SHARES[word] ?? word;
-  const whole = ` of ${all} ${who}`;
-  if (shown.length + whole.length <= letters) {
-    return whole;
-  }
-  // The share needs its whole more than its word: "2.8 supported" would read as a count (tester, task 179).
-  return ` of ${all}`;
+/** The longest that fits: "3.2% of workers, no income", "3.2% of workers", "3.2%", or "16 of 100,000 workers", "16 of 100,000". */
+function inShares(shown: string, word: string, fine: boolean, letters: number): string {
+  const [first, ...shorter] = fine
+    ? [' of 100,000 workers', ' of 100,000']
+    : [...(word === 'more' ? [] : [` of workers, ${word}`]), ' of workers', ''];
+  return [first, ...shorter].find(one => shown.length + one.length <= letters) ?? shorter.at(-1)!;
 }
 
 /** Where the state pays no benefits, everyone out of work is without an income from the first day. */
@@ -1053,16 +1044,18 @@ function Counters({ run, clock, cast: { layout, peoplePerFigure }, units, onOpen
         /** Beside another country only shares can be compared, in one unit through the whole run. */
         const amount = (people: number, form: 'word' | 'short') =>
           isPair
-            ? ofWorkers(run, people, fine ? 100_000 : 100)
+            ? fine
+              ? ofWorkers(run, people)
+              : sayPercent(people / run.metrics.employed.values[0]!, { steady: true })
             : formatPeople(people, form, { steady: true });
         const shown = amount(now, fine && !borrowed.includes(id) ? 'word' : 'short');
         const room = box.width - 2 * layout.pad;
         const isDoubted = borrowed.includes(id) && now > 0;
         const more = isPair
-          ? inShares(shown, fine ? '100,000' : '100', word, lettersIn(room + STROKE))
+          ? inShares(shown, word, fine, lettersIn(room + STROKE))
           : word && ` ${word}`;
         // Where the word had to go, the title says which of the two "Out of work" boxes this is (tester, task 179).
-        const dropped = isPair && more === ` of ${fine ? '100,000' : '100'}` && word !== 'more';
+        const dropped = isPair && !fine && word !== 'more' && !more.includes(word);
         const title =
           dropped && id === 'benefits'
             ? 'With support'

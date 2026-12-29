@@ -2,6 +2,7 @@
 import { formatMoney, formatPeople, formatPercent } from '../app/format';
 import { nodeIndex } from '../contract';
 import type { MetricId, NodeId, Run, SimulatedFigure } from '../contract';
+import { sayPercent, sayWhole } from '../design/values';
 import { changeWords, MOST_TIMES, timesWords, unrestWords } from '../stage/words';
 
 export interface FutureRow {
@@ -65,7 +66,7 @@ export const FUTURE_ROWS: readonly FutureRow[] = [
   metric('mortgageDefaults', 'Home loans not paid', share),
   {
     id: 'gini',
-    name: 'Highest 20 to lowest 20',
+    name: 'Highest to lowest 20%',
     figure: { of: 'gap', id: 'fifths' },
     words: (run, entry) => timesWords(timesIn(run)[entry]!),
     values: run => [timesIn(run)],
@@ -126,11 +127,10 @@ export const isOtherCountry = (run: Run, other: Run) => other.scenario.where !==
 
 const workersAtStart = (run: Run) => run.metrics.employed.values[0] ?? 0;
 
-/** "8.1 of 100 workers", the unit of a country comparison: those who had work before the shock. */
-const ofWorkers = (run: Run, value: number, per = 100) => {
+/** The unit of a country comparison: a part of those who had work before the shock. */
+const ofWorkers = (run: Run, value: number) => {
   const start = workersAtStart(run);
-  const share = start > 0 ? (value / start) * per : 0;
-  return share >= 10 ? Math.round(share).toString() : share.toFixed(1);
+  return start > 0 ? value / start : 0;
 };
 
 /** As FUTURE_ROWS, but only in shares: two countries are never compared in amounts (DESIGN.md, "Two countries"). */
@@ -139,19 +139,20 @@ export const COUNTRY_ROWS: readonly FutureRow[] = FUTURE_ROWS.map(row => {
     case 'employed':
       return {
         ...row,
-        words: (run, entry) => `${ofWorkers(run, run.metrics.employed.values[entry]!)} of 100`,
+        words: (run, entry) =>
+          `${sayPercent(ofWorkers(run, run.metrics.employed.values[entry]!))} of the start`,
       };
     case 'noIncome':
       return {
         ...row,
         words: (run, entry) =>
-          `${ofWorkers(run, run.people[nodeIndex('noIncome')]![entry]!)} of 100 workers`,
+          `${sayPercent(ofWorkers(run, run.people[nodeIndex('noIncome')]![entry]!))} of workers`,
       };
     case 'diedEarly':
       return {
         ...row,
         words: (run, entry) =>
-          `${ofWorkers(run, run.people[nodeIndex('diedEarly')]![entry]!, 100_000)} of 100,000 more`,
+          `${Math.round(ofWorkers(run, run.people[nodeIndex('diedEarly')]![entry]!) * 100_000)} of 100,000 more`,
       };
     case 'averagePay':
     case 'consumption':
@@ -170,7 +171,7 @@ export const COUNTRY_ROWS: readonly FutureRow[] = FUTURE_ROWS.map(row => {
 
 const capitalFirst = (words: string) => words.charAt(0).toUpperCase() + words.slice(1);
 
-/** The largest difference of two countries in one sentence, in jobs per 100 workers. */
+/** The largest difference of two countries in one sentence, in the share of jobs that are gone. */
 export function countryDifferenceWords(
   run: Run,
   other: { readonly run: Run; readonly name: string },
@@ -179,15 +180,11 @@ export function countryDifferenceWords(
 ): string {
   const gone = (one: Run) => {
     const start = workersAtStart(one);
-    return start > 0 ? ((start - one.metrics.employed.values[entry]!) / start) * 100 : 0;
+    return start > 0 ? Math.max(0, start - one.metrics.employed.values[entry]!) / start : 0;
   };
-  const here = gone(run);
-  const there = gone(other.run);
-  if (Math.round(here) === Math.round(there)) {
-    return `About as many of 100 jobs are gone in ${ownName} as in ${other.name}.`;
+  const [here, there] = [sayWhole(gone(run)), sayWhole(gone(other.run))];
+  if (here === there) {
+    return `About the same share of jobs is gone in ${ownName} as in ${other.name}.`;
   }
-  // Above nothing but below a half, a 0 would read as if no job had gone.
-  const count = (share: number) =>
-    share > 0 && Math.round(share) === 0 ? 'fewer than 1' : String(Math.round(share));
-  return `${capitalFirst(count(here))} of 100 jobs are gone in ${ownName}, ${count(there)} in ${other.name}.`;
+  return `${capitalFirst(here)} of jobs are gone in ${ownName}, ${there} in ${other.name}.`;
 }

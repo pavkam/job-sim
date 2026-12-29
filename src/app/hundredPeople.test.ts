@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { WORLD, type Country, type Fact } from '../contract';
 import { exampleCountry } from '../engine/example';
-import { answer, dollarsOf, gapOf, hundredByGroup, moneyByGroup, QUESTIONS } from './hundredPeople';
+import { answer, gapOf, hundredByGroup, moneyByGroup, partOfAll, QUESTIONS } from './hundredPeople';
 import { GROUP_IDS } from '../contract';
 
 /** Shares from the lowest tenth to the highest, and the top 1% inside the last. */
@@ -36,10 +36,10 @@ test('every question has its rows, and all coins are dealt', () => {
   }
 });
 
-test('tenths add up to fifths and the highest 1 is named', () => {
+test('tenths add up to fifths and the highest 1% is named', () => {
   const found = wealthOf(withWealth(BANDS))!;
-  expect(found.rows.map(({ value }) => value)).toEqual(['$1', '$5', '$10', '$21', '$63']);
-  expect(found.caption).toContain('The highest 1 alone owns $20.');
+  expect(found.rows.map(({ value }) => value)).toEqual(['1%', '5%', '10%', '21%', '63%']);
+  expect(found.caption).toContain('The highest 1% alone owns 20%.');
 });
 
 test('only a row that rests on an estimate is marked', () => {
@@ -47,7 +47,7 @@ test('only a row that rests on an estimate is marked', () => {
   const facts = { ...country.facts };
   facts['wealth_share_by_band:d4'] = { value: 0.03, year: 2025, quality: 'estimated' };
   const values = wealthOf({ ...country, facts })!.rows.map(({ value }) => value);
-  expect(values).toEqual(['$1', '≈ $5', '$10', '$21', '$63']);
+  expect(values).toEqual(['1%', '≈ 5%', '10%', '21%', '63%']);
 });
 
 test('debt gives no coins but is said', () => {
@@ -57,7 +57,7 @@ test('debt gives no coins but is said', () => {
 });
 
 test('a contradicting top 1% is not said, and a missing tenth gives no answer', () => {
-  expect(wealthOf(withWealth([...BANDS.slice(0, 10), 0.6]))!.caption).not.toContain('highest 1');
+  expect(wealthOf(withWealth([...BANDS.slice(0, 10), 0.6]))!.caption).not.toContain('highest 1%');
   const country = exampleCountry('USA');
   const facts = Object.fromEntries(
     Object.entries(country.facts).filter(([key]) => key !== 'wealth_share_by_band:d3'),
@@ -95,7 +95,7 @@ test('a country without the facts gets no made-up hundred', () => {
   expect(gapOf(unknown)).toBeUndefined();
 });
 
-test('what each kind of work makes and spends of every $100, and the group furthest from its share of people', () => {
+test('what each kind of work makes and spends of the whole, and the group furthest from its share of people', () => {
   const country = exampleCountry('USA');
   const groups = hundredByGroup(country)!;
   const facts: Record<string, Fact> = { ...country.facts };
@@ -108,13 +108,11 @@ test('what each kind of work makes and spends of every $100, and the group furth
     facts[`consumption_share_by_group:${id}`] = { value: 1 / 8, year: 2025, quality: 'estimated' };
   });
   const money = moneyByGroup({ ...country, facts }, groups)!;
-  expect(money.made[6]).toBe('$40');
-  expect(money.spent?.[0]).toBe('$13');
-  expect(money.caption).toMatch(
-    /workers are professionals and make about \$40 of every \$100 of GDP\.$/,
-  );
-  expect(dollarsOf(0.004)).toBe('under $1');
-  // Farmers who make $2 and spend $53: one estimate is wrong, so spending stays away.
+  expect(money.made[6]).toBe('40%');
+  expect(money.spent?.[0]).toBe('13%');
+  expect(money.caption).toMatch(/workers are professionals and make about 40% of GDP\.$/);
+  expect(partOfAll(0.004)).toBe('under 1%');
+  // Farmers who make 2% and spend 53%: one estimate is wrong, so spending stays away.
   facts['gdp_share_by_group:farming'] = { value: 0.02, year: 2025, quality: 'estimated' };
   facts['consumption_share_by_group:farming'] = { value: 0.53, year: 2025, quality: 'estimated' };
   const torn = moneyByGroup({ ...country, facts }, groups)!;

@@ -7,7 +7,7 @@ import type { Compared, Future } from './futures';
 import { historyReducer, startHistory } from './history';
 import type { History, HistoryAction } from './history';
 import { DIAL_STEPS, respanDraft, rounded, toShocks } from './shape';
-import type { Span } from './shape';
+import type { CurveDraft, Span } from './shape';
 import { FIRST_STORY } from './stories';
 
 /** What someone has set, shared by Shape and Watch. It stays when they change the country, to compare. */
@@ -29,6 +29,8 @@ interface ScenarioState {
   readonly open: (setup: Setup, other?: Setup, policy?: PolicyId) => void;
   /** Curves and dials that were kept. Undo brings back the curves before. */
   readonly take: (setup: Setup) => void;
+  /** Curves that the answers about AI drew. Undo brings back only curves that a hand has drawn, not every turn of a dial. */
+  readonly build: (draft: CurveDraft, byHand: boolean) => void;
   readonly compareWith: (other: Future | null) => void;
   /** Null takes the answer back, and a comparison chosen before returns. */
   readonly choosePolicy: (policy: PolicyId | null) => void;
@@ -94,6 +96,15 @@ export const useScenario = create<ScenarioState>()(set => ({
       outputKept,
       benefits,
     })),
+  build: (draft, byHand) =>
+    set(({ curves }) => {
+      const kept = byHand ? historyReducer(curves, { type: 'mark' }) : curves;
+      return {
+        curves: historyReducer(kept, { type: 'change', change: () => draft }),
+        // The machines do the work of those who went, so nothing less is made.
+        outputKept: 1,
+      };
+    }),
   compareWith: other =>
     set(({ compared }) => ({
       compared: { ...compared, other, picked: other !== null },

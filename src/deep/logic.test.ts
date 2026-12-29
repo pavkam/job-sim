@@ -57,9 +57,7 @@ test('houses and windows go dark in a fixed order that holds every number once',
 test('inequality is said in words', () => {
   const fifths = [0.05, 0.1, 0.15, 0.25, 0.45].map(share => new Float64Array([share]));
   const run = { fifths } as unknown as Parameters<typeof inequalityWords>[0];
-  expect(inequalityWords(run, 0)).toBe(
-    'The highest 20 in 100 earn 9 times as much as the lowest 20.',
-  );
+  expect(inequalityWords(run, 0)).toBe('The highest 20% earn 9 times as much as the lowest 20%.');
 });
 
 test('both sides of the state hold the same number of coins in every month, with borrowing as rings', () => {

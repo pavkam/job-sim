@@ -15,6 +15,7 @@ import {
   HOW,
   MAP,
   placeAt,
+  SCENARIO,
   SCREENS,
   SHAPE,
   SOURCES,
@@ -61,11 +62,13 @@ function dataFor(simulator: Simulator, { pathname, search }: Pick<Path, 'pathnam
   if (screen === MAP) {
     waits.push(loadLayers());
   }
-  if (screen === MAP || screen === SHAPE || screen === WATCH || screen === ABROAD) {
+  if ([MAP, SCENARIO, SHAPE, WATCH, ABROAD].some(one => one === screen)) {
     wait(countryOf(simulator, iso3));
   }
-  if (screen === TABLES) {
+  if (screen === TABLES || screen === SCENARIO) {
     wait(taxonomyOf(simulator));
+  }
+  if (screen === TABLES) {
     wait(countryOf(simulator, placeAt(pathname).iso3 ?? FIRST_COUNTRY));
   }
   if (screen === FIRST) {

@@ -49,7 +49,7 @@ export function BillPanel({ run, policy, place, question }: Props) {
   const until = withIt.scenario.to;
   const rangeWords =
     range &&
-    `9 of 10 runs: ${money(range.low)} ${range.low < 0 ? 'less' : 'more'} to ${money(range.high)} ${range.high < 0 ? 'less' : 'more'}`;
+    `90% of runs: ${money(range.low)} ${range.low < 0 ? 'less' : 'more'} to ${money(range.high)} ${range.high < 0 ? 'less' : 'more'}`;
   return (
     <section className={styles.bill} aria-label={`The bill of ${answer.name}`}>
       <h2>{answer.name}</h2>

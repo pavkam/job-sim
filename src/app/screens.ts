@@ -4,6 +4,9 @@ import { later, type Later } from './later';
 
 export const MAP = later(async () => (await import('./MapScreen')).MapScreen);
 export const SHAPE = later(async () => (await import('../curves/ShapeRoute')).ShapeRoute);
+export const SCENARIO = later(
+  async () => (await import('../scenario/ScenarioRoute')).ScenarioRoute,
+);
 export const WATCH = later(async () => (await import('../stage/WatchRoute')).WatchRoute);
 export const ABROAD = later(async () => (await import('../world/AbroadRoute')).AbroadRoute);
 export const FIRST = later(async () => (await import('../stage/FirstVisit')).FirstVisit);
@@ -24,6 +27,7 @@ export const NUMBERS = import.meta.env.DEV
 
 export const SCREENS: readonly Later[] = [
   MAP,
+  SCENARIO,
   SHAPE,
   WATCH,
   ABROAD,
@@ -48,6 +52,7 @@ export function placeAt(pathname: string): Place {
   }
   if (area === 'country') {
     const screens: Readonly<Record<string, Later>> = {
+      scenario: SCENARIO,
       shape: SHAPE,
       watch: WATCH,
       abroad: ABROAD,

@@ -21,11 +21,11 @@ interface Props {
 }
 
 const FIFTHS = [
-  { id: 'lowest', name: 'Lowest 20' },
-  { id: 'second', name: 'Second 20' },
-  { id: 'middle', name: 'Middle 20' },
-  { id: 'fourth', name: 'Fourth 20' },
-  { id: 'highest', name: 'Highest 20' },
+  { id: 'lowest', name: 'Lowest 20%' },
+  { id: 'second', name: 'Second 20%' },
+  { id: 'middle', name: 'Middle 20%' },
+  { id: 'fourth', name: 'Fourth 20%' },
+  { id: 'highest', name: 'Highest 20%' },
 ] as const;
 
 /** The shortest names of the groups (DESIGN.md, Phone and Watch), so that a name and its (i) fit on one line. */
@@ -128,24 +128,24 @@ export function SocietyView({ run, clock, entry }: Props) {
         </section>
         <section aria-label="Who earns what">
           <h3 className={styles.count}>
-            Of every $100 {bySpending ? 'spent' : 'earned'}{' '}
+            All {bySpending ? 'spending' : 'income'}, in coins of 1%{' '}
             <Explain
               run={run}
               entry={entry}
               figure={{ of: 'gap', id: 'fifths' }}
-              name="Highest 20 to lowest 20"
+              name="Highest to lowest 20%"
             />
           </h3>
           <ol className={styles.fifths}>
             {FIFTHS.map(({ id, name }, k) => (
               <li key={id}>
                 <span>{name}</span>
-                <span className={styles.fifthCoins} aria-label={`$${coins[k]}`}>
+                <span className={styles.fifthCoins} aria-label={`${coins[k]}%`}>
                   {COIN_KEYS.slice(0, coins[k] ?? 0).map(key => (
                     <span key={key} className={styles.coin} />
                   ))}
                 </span>
-                <strong>${coins[k]}</strong>
+                <strong>{coins[k]}%</strong>
               </li>
             ))}
           </ol>

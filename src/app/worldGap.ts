@@ -8,7 +8,7 @@ import { countsSpending } from './facts';
 import { formatValue } from './format';
 import { gapOf, sharesOf } from './hundredPeople';
 
-const GAP = 'highest 20 to lowest 20';
+const GAP = 'highest to lowest 20%';
 
 export const gapName = (country: Country) =>
   country.iso3 === WORLD
@@ -16,7 +16,7 @@ export const gapName = (country: Country) =>
     : `${countsSpending(country) ? 'Spending' : 'Income'}, ${GAP}`;
 
 const MEANS =
-  'How many times as much the 20 of 100 people with the most have as the 20 with the least.';
+  'How many times as much the 20% of people with the most have as the 20% with the least.';
 
 /** What the (i) says first. */
 export function gapWhat(country: Country): string {
@@ -46,8 +46,8 @@ export function gapWorkedOut(country: Country, explanation: Explanation): Explan
     unit: 'ratio',
     quality: gap.quality,
     steps: [
-      { text: `The highest 20 of 100 people have ${highest}% of all ${all}.` },
-      { text: `The lowest 20 have ${lowest}%.` },
+      { text: `The highest 20% of people have ${highest}% of all ${all}.` },
+      { text: `The lowest 20% have ${lowest}%.` },
       { text: `${highest} divided by ${lowest} is ${formatValue(gap.value, 'ratio')}, rounded.` },
     ],
   };

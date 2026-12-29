@@ -21,7 +21,7 @@ function addressOf(pathname: string, search: string): string {
   if (!/^\/country\/\w+\/./.test(pathname) || fromSearch(search) === 'damaged') {
     return pathname;
   }
-  const month = pathname.endsWith('/shape') ? 0 : useArrival.getState().month;
+  const month = /\/(scenario|shape)$/.test(pathname) ? 0 : useArrival.getState().month;
   const link = linkTo(pathname, search, month);
   return link.slice(link.indexOf('#') + 1);
 }

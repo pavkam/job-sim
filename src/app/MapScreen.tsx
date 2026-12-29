@@ -45,12 +45,15 @@ function useWindowSize() {
   return size;
 }
 
+/** Below this height the ground above the figures is lower, or the last kind of work hides behind the button. As in the styles. */
+const LOW = 800;
+
 /** Where a chosen country stands: left of its figures, or in a narrow window above them, beside its name. */
 function countryInset(width: number, height: number): Inset {
   if (width > STACKED) {
     return { left: 24, top: 152, right: Math.round(width / 2) + 24, bottom: 48 };
   }
-  const ground = width <= PHONE ? 192 : 240;
+  const ground = width <= PHONE ? 192 : height <= LOW ? 208 : 240;
   return { left: Math.round(width * 0.52), top: 60, right: 16, bottom: height - ground + 12 };
 }
 

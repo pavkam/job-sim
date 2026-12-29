@@ -6,6 +6,7 @@ import { groupShortName } from '../design/tokens';
 import { FigureIcon } from '../stage/FigureIcon';
 import { CountryCurve } from './CountryCurve';
 import type { History, HistoryAction } from './history';
+import { nameOf } from './names';
 import { STORIES, storyOf } from './stories';
 import type { Story } from './stories';
 import styles from './stories.module.css';
@@ -73,7 +74,7 @@ export function StoryMenu({ curves, dispatch, workers }: Props) {
           aria-controls={panelId}
           onClick={() => setOpen(!open)}
         >
-          {story?.name ?? 'Your own'}
+          {nameOf(curves.draft) ?? 'Your own'}
           <svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true">
             <path d="M2 4l4 4 4-4" />
           </svg>
