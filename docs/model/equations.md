@@ -243,6 +243,14 @@ The world run ([The world](world.md)) runs every country together, month by mont
 
 *What it leaves out:* trade is passed on at its value at the start; no buyer turns to another seller and no prices of trade move.
 
+## Debts and society
+
+What follows a loss of jobs ([Homes, loans and banks](homes.md), [Health and crime](health.md), [Inequality, resentment and unrest](society.md)). Proofs in [society.test.ts](../../src/engine/proofs/society.test.ts), on 20 drawn cases with their losses scaled by $\lambda \in \{\tfrac12, 1, \tfrac32\}$, nothing created, no answer of the state and output kept at most 1. That nothing moves without a shock is L1, that nothing falls below zero C15.
+
+**D1. A larger loss never lowers what follows it.** Arrears on home loans, bad loans and bank losses, the costs of crime, insurance, police and health, resentment, the chance of unrest and its damage, and the people in prison, too ill to work or dead all rise with the share without work and with the fall of house prices; a larger loss leaves more without work and prices lower. So for $\lambda_1 < \lambda_2$, every month: $Z_m(\lambda_2) \ge Z_m(\lambda_1)$ for each of them, and house prices $H_m(\lambda_2) \le H_m(\lambda_1)$. Evidence for the signs (the effects on the pages named above); the order follows from them. *Not in it:* empty offices. They follow the jobs at desks, and a loss elsewhere lowers the pay of desk work as more people look for it, so a few more are hired there: in France, seed 1507, the office jobs are 62 more with the larger loss in month 52, and empty offices 0.0002% less. That is the wage curve (W1) at work, not a fault.
+
+**D2. Nobody who died comes back**: the people in the place of early deaths never fall from one month to the next. Identity.
+
 ## Open findings
 
 | | Rule | Smallest case | Where | Status |

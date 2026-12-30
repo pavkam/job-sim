@@ -1,8 +1,10 @@
-import { act, cleanup, render, renderHook, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { SimulatorContext } from '../app/simulator';
-import { emptyScenario, type Run, type Simulator } from '../contract';
+import { emptyScenario, type Progress, type Run, type Scenario, type Simulator } from '../contract';
+import { useScenario } from '../curves/useScenario';
+import { useWatch } from '../curves/useWatch';
 import { exampleCountry, exampleHost } from '../engine/example';
 import { SIGN_AFTER, SIGN_LEAST, useWaitSign } from './useWaitSign';
 import { WatchRoute } from './WatchRoute';
@@ -79,4 +81,72 @@ test('a run whose place another took is asked for again, so nobody waits for eve
   asked[1]!(await exampleHost().run(emptyScenario('USA', 2027, 2030)));
   await pass(10);
   expect(screen.getByText('the run plays')).toBeDefined();
+});
+
+/** Watch and the screen before it, with a simulator that keeps each run until it is answered or cancelled. */
+function openWithWayBack() {
+  const asked: { scenario: Scenario; tell: (progress: Progress) => void }[] = [];
+  const open = new Map<string, (run: Run | undefined) => void>();
+  const simulator = {
+    countries: () => Promise.resolve([exampleCountry('USA')]),
+    country: () => Promise.resolve(exampleCountry('USA')),
+    range: () => Promise.resolve(undefined),
+    run: (scenario: Scenario, tell: (progress: Progress) => void) =>
+      new Promise<Run | undefined>(resolve => {
+        asked.push({ scenario, tell });
+        open.set(JSON.stringify(scenario), resolve);
+      }),
+    cancel: (scenario: Scenario) => open.get(JSON.stringify(scenario))?.(undefined),
+  } as unknown as Simulator;
+  function Before() {
+    const { watch } = useWatch('USA');
+    return <button onClick={watch}>Watch what happens</button>;
+  }
+  render(
+    <SimulatorContext value={simulator}>
+      <MemoryRouter initialEntries={['/country/USA/watch']}>
+        <Routes>
+          <Route path="/country/:iso3/watch" element={<WatchRoute />} />
+          <Route path="/country/:iso3/:screen" element={<Before />} />
+        </Routes>
+      </MemoryRouter>
+    </SimulatorContext>,
+  );
+  return asked;
+}
+const CALM = 5000;
+
+test('the way back stops the run, and it begins again only when someone watches again', async () => {
+  const asked = openWithWayBack();
+  await pass(SIGN_AFTER + 50);
+  act(() => asked[0]!.tell({ part: 0.25, doing: 'months', done: 54, of: 216 }));
+  expect(screen.getByRole('progressbar').getAttribute('aria-valuetext')).toBe('Month 54 of 216');
+  fireEvent.click(screen.getByRole('link', { name: /^Back to the/ }));
+  await pass(CALM);
+  expect(asked).toHaveLength(1);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Watch what happens' }));
+  await pass(10);
+  expect(asked).toHaveLength(2);
+  expect(asked[1]!.scenario).toEqual(asked[0]!.scenario);
+});
+
+test('after the way back a changed scenario is worked out ahead again', async () => {
+  const asked = openWithWayBack();
+  await pass(SIGN_AFTER + 50);
+  fireEvent.click(screen.getByRole('link', { name: /^Back to the/ }));
+  await pass(CALM);
+  act(() => useScenario.setState({ benefits: 0.5 }));
+  await pass(CALM);
+  expect(asked).toHaveLength(2);
+  act(() => useScenario.setState({ benefits: 1 }));
+});
+
+test('the way back opened in a new tab stops nothing', async () => {
+  const asked = openWithWayBack();
+  await pass(SIGN_AFTER + 50);
+  fireEvent.click(screen.getByRole('link', { name: /^Back to the/ }), { metaKey: true });
+  await pass(10);
+  expect(screen.queryByRole('link', { name: /^Back to the/ })).not.toBeNull();
+  expect(asked).toHaveLength(1);
 });

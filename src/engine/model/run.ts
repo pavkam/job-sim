@@ -14,6 +14,7 @@ import {
   type GroupSeries,
   type IndicatorId,
   type MetricId,
+  type Progress,
   type Run,
   type Scenario,
   type Taxonomy,
@@ -71,11 +72,15 @@ export function simulate(
   records: readonly PackedEffect[],
   taxonomy: Taxonomy,
   abroad?: Abroad,
+  report?: (progress: Progress) => void,
 ): Run {
   const simulation = beginRun(country, scenario, records, taxonomy, abroad);
   const months = yearCount(scenario) * 12;
   for (let month = 1; month <= months; month++) {
     simulation.step(month);
+    if (month % 12 === 0) {
+      report?.({ part: month / months, doing: 'months', done: month, of: months });
+    }
   }
   return simulation.finish();
 }

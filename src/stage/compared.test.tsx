@@ -36,6 +36,7 @@ const host: Simulator = {
   rangeOfDifference: never,
   comparison: never,
   contrast: never,
+  cancel: () => undefined,
   dispose: () => undefined,
 };
 let run: Run;

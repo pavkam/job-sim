@@ -1,7 +1,7 @@
 /** Runs that were computed a moment ago: Shape begins before Watch opens, and two futures are shown side by side. */
 import type { Contrast, Iso3, Ranges, Run, Scenario, Simulator, WorldRun } from '../contract';
 import { countryShape } from '../map/countryShape';
-import { withProgress, type Job } from '../world/progress';
+import { tellsLike, withProgress, type Job, type Tell } from '../world/progress';
 
 const KEEP = 6;
 
@@ -11,14 +11,20 @@ type Ask<T, Rest extends readonly unknown[] = []> = (
   ...rest: Rest
 ) => Promise<T | undefined>;
 
-/** The same question again gets the same answer, for the last few scenarios. */
-function remembering<T, Rest extends readonly unknown[] = []>(ask: Ask<T, Rest>): Ask<T, Rest> {
+type Work<T, Rest extends readonly unknown[]> = (
+  tell: Tell,
+  ...asked: Parameters<Ask<T, Rest>>
+) => Promise<T | undefined>;
+
+/** The same question again gets the same answer, for the last few scenarios. `progressOf` its promise says how far it is. */
+function remembering<T, Rest extends readonly unknown[] = []>(work: Work<T, Rest>): Ask<T, Rest> {
   const recent = new WeakMap<Simulator, Map<string, Promise<T | undefined>>>();
   return (simulator, scenario, ...rest) => {
     const answers = recent.get(simulator) ?? new Map<string, Promise<T | undefined>>();
     recent.set(simulator, answers);
     const key = JSON.stringify([scenario, rest]);
-    const answer = answers.get(key) ?? ask(simulator, scenario, ...rest);
+    const answer =
+      answers.get(key) ?? withProgress(tell => work(tell, simulator, scenario, ...rest)).promise;
     // The last one used is the last one to go.
     answers.delete(key);
     answers.set(key, answer);
@@ -38,24 +44,24 @@ function remembering<T, Rest extends readonly unknown[] = []>(ask: Ask<T, Rest>)
 }
 
 /** The run, together with the outline, so that the country and its people appear at once. */
-export const runFor = remembering<Run>(async (simulator, scenario) => {
-  const run = simulator.run(scenario);
+export const runFor = remembering<Run>(async (tell, simulator, scenario) => {
+  const run = simulator.run(scenario, tell);
   const outline = countryShape(scenario.where, { width: 100, height: 100 }).catch(() => null);
   await Promise.all([run, outline]);
   return run;
 });
 
 /** How far the lines of a run may be off. It takes seconds, and the simulator puts everything else first. */
-export const rangeFor = remembering<Ranges>((simulator, scenario) => simulator.range(scenario));
+export const rangeFor = remembering<Ranges>((_, simulator, scenario) => simulator.range(scenario));
 
 /** Why the same shock hits another country harder, or less. Only the newest question is answered, so it isn't asked twice. */
-export const contrastFor = remembering<Contrast, [iso3: Iso3]>((simulator, scenario, iso3) =>
+export const contrastFor = remembering<Contrast, [iso3: Iso3]>((_, simulator, scenario, iso3) =>
   simulator.contrast(scenario, iso3),
 );
 
 /** A country in the world with the shock of the scenario elsewhere. */
-export const runInWorldFor = remembering<Run, [iso3: Iso3]>((simulator, scenario, iso3) =>
-  simulator.runInWorld(scenario, iso3),
+export const runInWorldFor = remembering<Run, [iso3: Iso3]>((tell, simulator, scenario, iso3) =>
+  simulator.runInWorld(scenario, iso3, tell),
 );
 
 interface WorldJob extends Job<WorldRun | undefined> {
@@ -73,7 +79,11 @@ export function worldFor(simulator: Simulator, scenario: Scenario): WorldJob {
     return known.job;
   }
   const started = withProgress(tell => simulator.world(scenario, tell));
-  const job = { ...started, total: started.promise.then(world => world?.total) };
+  const total = tellsLike(
+    started.promise.then(world => world?.total),
+    started,
+  );
+  const job = { ...started, total };
   newest.set(simulator, { key, job });
   const forget = () => {
     if (newest.get(simulator)?.job === job) {

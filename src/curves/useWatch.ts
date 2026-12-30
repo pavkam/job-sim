@@ -4,6 +4,7 @@ import { useSimulator } from '../app/simulator';
 import { WORLD, type Iso3 } from '../contract';
 import { useKept } from '../share/kept';
 import { rangeFor, runFor, worldFor } from '../stage/runs';
+import { goOn, isStopped } from '../stage/stopped';
 import { scenarioFor, useScenario } from './useScenario';
 
 /** After the last change, before the run is computed ahead. */
@@ -28,9 +29,14 @@ export function useWatch(iso3: Iso3): { readonly busy: boolean; readonly watch: 
     const ahead = () =>
       iso3 === WORLD
         ? worldFor(simulator, scenario).promise
-        : runFor(simulator, scenario).then(() => rangeFor(simulator, scenario));
+        : runFor(simulator, scenario).then(run => run && rangeFor(simulator, scenario));
     const timer = setTimeout(
-      () => void ahead().catch(() => null),
+      () => {
+        // Whoever came back because it took too long doesn't want it to begin again.
+        if (!isStopped(simulator, { kind: iso3 === WORLD ? 'world' : 'run', scenario })) {
+          ahead().catch(() => null);
+        }
+      },
       iso3 === WORLD ? WORLD_CALM_MS : CALM_MS,
     );
     return () => clearTimeout(timer);
@@ -40,6 +46,7 @@ export function useWatch(iso3: Iso3): { readonly busy: boolean; readonly watch: 
   const watch = async () => {
     keep({ draft, outputKept, benefits }, iso3);
     setBusy(true);
+    goOn(simulator);
     // Watch comes with the run, or says how far it is if that takes long (src/app/ahead.ts).
     await navigate(`/country/${iso3}/watch`);
   };

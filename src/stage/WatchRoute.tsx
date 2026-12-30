@@ -11,12 +11,22 @@ import { isSameMonth, useArrival } from '../share/arrival';
 import { OtherContext, type OtherFuture } from './other';
 import { WITHOUT_IT } from '../policies/words';
 import { PlaceContext } from './place';
-import { besideFor, firstOf, policyFor, secondOf, worldOf, type Watched } from './watched';
+import {
+  besideFor,
+  firstOf,
+  isLeft,
+  leave,
+  policyFor,
+  secondOf,
+  worldOf,
+  type Watched,
+} from './watched';
+import { goOn } from './stopped';
 import { WorldRunContext } from '../world/context';
 import { scaledTo } from '../world/twoCountries';
 import { useOfferRun } from '../export/current';
 import { AskedContext, type Asked } from './asked';
-import { useProgress } from '../world/progress';
+import { inTurn } from '../world/progress';
 import { WorldWait } from '../world/WorldWait';
 import { NoRun } from './NoRun';
 import { WatchScreen } from './WatchScreen';
@@ -85,6 +95,9 @@ export function WatchRoute() {
     }),
     [iso3, within, draft, outputKept, benefits, other, chosen, neighbour],
   );
+  // Whoever comes here wants to see it, also after having stopped it before.
+  useLayoutEffect(() => goOn(simulator), [simulator]);
+  const isStopped = useCallback(() => isLeft(simulator, watched), [simulator, watched]);
   const policy = policyFor(watched);
   const otherCountry = besideFor(watched);
   const otherPlace = countries?.find(one => one.iso3 === otherCountry)?.name ?? otherCountry ?? '';
@@ -93,17 +106,27 @@ export function WatchRoute() {
     failed,
     reason,
     times,
-  } = useAsked(useCallback(() => firstOf(simulator, watched), [simulator, watched]));
+    promise: first,
+  } = useAsked(
+    useCallback(() => firstOf(simulator, watched), [simulator, watched]),
+    true,
+    isStopped,
+  );
   const isPair = within === null && (other !== null || policy !== null || otherCountry !== null);
-  const { value: otherRun, failed: otherFailed } = useAsked(
+  const {
+    value: otherRun,
+    failed: otherFailed,
+    promise: second,
+  } = useAsked(
     useCallback(() => secondOf(simulator, watched), [simulator, watched]),
     isPair,
+    isStopped,
   );
+  const both = useMemo(() => inTurn(isPair ? [first, second] : [first]), [isPair, first, second]);
   const { job } = useMemo(
     () => ({ times, job: worldOf(simulator, watched) }),
     [simulator, watched, times],
   );
-  const progress = useProgress(job);
   const { value: world } = useLoaded(job.promise);
   // Inside a world run the (i) asks about this country in that world, not about its own run without a shock.
   const asked = useMemo(
@@ -164,7 +187,7 @@ export function WatchRoute() {
   }
   const back = within
     ? { to: `/country/${within}/abroad`, name: 'Back to the world' }
-    : backToScenario(iso3, draft);
+    : { ...backToScenario(iso3, draft), onLeave: () => leave(simulator, watched) };
 
   if (country?.cannotRun) {
     return <Navigate to={`/country/${iso3}`} replace />;
@@ -207,7 +230,7 @@ export function WatchRoute() {
       ) : iso3 === WORLD ? (
         <WorldWait
           from={scenarioFor(iso3, { draft, outputKept, benefits }).from}
-          progress={progress}
+          job={both}
           signed={signed}
           back={back}
         />
@@ -217,7 +240,7 @@ export function WatchRoute() {
             <h2 className={styles.date}>
               January <b>{draft.from}</b>
             </h2>
-            <Waiting back={back}>
+            <Waiting job={both} back={back}>
               Working out who finds other work, what people spend and what companies sell, month by
               month
             </Waiting>

@@ -14,6 +14,7 @@ import {
   WORLD,
   yearCount,
   type GroupId,
+  type Progress,
   type Run,
   type Scenario,
   type Simulator,
@@ -27,6 +28,9 @@ import modelOverview from '../../../docs/MODEL.md?raw';
 import { CAUSES, type CauseInfo } from './causes';
 import { chooseEffect, markBorrowed, readEffects } from './effects';
 import { simulate } from './run';
+
+/** Progress through the months of a world, for the messages that a fake worker sends. */
+const months = (part: number): Progress => ({ part, doing: 'months', done: part * 100, of: 100 });
 import { prepare } from './start';
 
 /** docs/MODEL.md and the pages of docs/model, which together describe the model. */
@@ -739,26 +743,55 @@ describe('the way to the worker', () => {
       expect([call, args]).toEqual(['world', [scenario]]);
       // As with a real worker, no message arrives before the call is over.
       queueMicrotask(() => {
-        [0.1, 0.6].forEach(progress => answer({ id, progress }));
+        [0.1, 0.6].forEach(part => answer({ id, progress: months(part) }));
         answer({ id, ok: true, value: 'the world' });
       });
     });
     const simulator = createSimulator(port);
     const scenario = shocked({ where: WORLD });
     const heard: number[] = [];
-    expect(await simulator.world(scenario, part => heard.push(part))).toBe('the world');
+    expect(await simulator.world(scenario, ({ part }) => heard.push(part))).toBe('the world');
     expect(heard).toEqual([0.1, 0.6]);
+  });
+
+  it('stops waiting for a scenario that is cancelled, and asks again for it later', async () => {
+    const { port, answer } = examplePort();
+    const simulator = createSimulator(port);
+    const scenario = shocked({ lost: 0.05 });
+    const first = simulator.run(scenario);
+    const waiting = simulator.run(shocked({ lost: 0.05 }));
+    const other = simulator.world(shocked({ where: WORLD }));
+    simulator.cancel(scenario);
+    expect(await first).toBeUndefined();
+    expect(await waiting).toBeUndefined();
+    // A late answer to a cancelled call is dropped, others are still answered.
+    answer({ id: 0, ok: true, value: 'too late' });
+    answer({ id: 1, ok: true, value: 'the world' });
+    expect(await other).toBe('the world');
+    const again = simulator.run(scenario);
+    answer({ id: 2, ok: true, value: 'the run' });
+    expect(await again).toBe('the run');
+  });
+
+  it('tells how far a run of one country is, a year at a time', async () => {
+    const heard: Progress[] = [];
+    await exampleHost().run(shocked({ lost: 0.03 }), progress => heard.push(progress));
+    expect(heard.map(({ doing }) => doing)).toEqual(heard.map(() => 'months'));
+    expect(heard.at(-1)).toMatchObject({ part: 1, done: heard.at(-1)!.of });
+    expect(heard.map(({ part }) => part)).toEqual(
+      [...heard.map(({ part }) => part)].sort((a, b) => a - b),
+    );
   });
 
   it('tells nothing more to an older call once a newer one is made', () => {
     const { port, answer } = examplePort();
     const simulator = createSimulator(port);
     const heard: number[] = [];
-    void simulator.world(shocked({ where: WORLD }), part => heard.push(part));
-    answer({ id: 0, progress: 0.2 });
+    void simulator.world(shocked({ where: WORLD }), ({ part }) => heard.push(part));
+    answer({ id: 0, progress: months(0.2) });
     void simulator.world(shocked({ where: WORLD, lost: 0.05 }));
-    answer({ id: 0, progress: 0.4 });
-    answer({ id: 1, progress: 0.4 });
+    answer({ id: 0, progress: months(0.4) });
+    answer({ id: 1, progress: months(0.4) });
     expect(heard).toEqual([0.2]);
   });
 
@@ -767,9 +800,9 @@ describe('the way to the worker', () => {
     const { port, answer } = examplePort(() => asked++);
     const simulator = createSimulator(port);
     const [first, second]: [number[], number[]] = [[], []];
-    const one = simulator.world(shocked({ where: WORLD }), part => first.push(part));
-    const same = simulator.world(shocked({ where: WORLD }), part => second.push(part));
-    answer({ id: 0, progress: 0.3 });
+    const one = simulator.world(shocked({ where: WORLD }), ({ part }) => first.push(part));
+    const same = simulator.world(shocked({ where: WORLD }), ({ part }) => second.push(part));
+    answer({ id: 0, progress: months(0.3) });
     answer({ id: 0, ok: true, value: 'the world' });
     expect(await Promise.all([one, same])).toEqual(['the world', 'the world']);
     expect([asked, first, second]).toEqual([1, [0.3], [0.3]]);
@@ -793,7 +826,7 @@ describe('the way to the worker', () => {
     const host = exampleHost();
     const heard: number[] = [];
     const total = host.run(shocked({ where: WORLD }));
-    await host.world(shocked({ where: WORLD }), part => heard.push(part));
+    await host.world(shocked({ where: WORLD }), ({ part }) => heard.push(part));
     expect(heard.length).toBeGreaterThan(10);
     expect((await total).scenario.where).toBe(WORLD);
   });
@@ -816,12 +849,16 @@ describe('the way to the worker', () => {
     expect(await host.run({ ...one })).toEqual(await exampleHost().run(one));
   });
 
-  it('hears of progress that only grows and stays below 1', async () => {
-    const heard: number[] = [];
-    await exampleHost().world(shocked({ where: WORLD }), part => heard.push(part));
+  it('hears of progress that only grows and stays below 1, first months, then countries', async () => {
+    const told: Progress[] = [];
+    await exampleHost().world(shocked({ where: WORLD }), progress => told.push(progress));
+    const heard = told.map(({ part }) => part);
     expect(heard.length).toBeGreaterThan(10);
     expect(heard).toEqual([...heard].sort((a, b) => a - b));
     expect(heard.every(part => part >= 0 && part < 1)).toBe(true);
+    const doing = told.map(({ doing }) => doing);
+    expect(doing.indexOf('countries')).toBeGreaterThan(doing.lastIndexOf('months'));
+    expect(told.every(({ done, of }) => done >= 0 && done <= of)).toBe(true);
   });
 });
 

@@ -1,4 +1,4 @@
-import type { Simulator } from '../contract';
+import type { Progress, Simulator } from '../contract';
 import type { Call, Request, Response } from './messages';
 
 export interface PortEvents {
@@ -41,7 +41,9 @@ export function createSimulator(port: Port): Simulator {
     {
       resolve: (value: never) => void;
       reject: (error: Error) => void;
-      onProgress: ((part: number) => void) | undefined;
+      onProgress: ((progress: Progress) => void) | undefined;
+      /** The scenario asked about, for `cancel`. */
+      key: string | undefined;
     }
   >();
   let next = 0;
@@ -79,7 +81,7 @@ export function createSimulator(port: Port): Simulator {
     close(`The simulator could not start or broke off${message ? `: ${message}` : ''}`),
   );
   const askAndFollow = <T>(
-    onProgress: ((part: number) => void) | undefined,
+    onProgress: ((progress: Progress) => void) | undefined,
     call: Call,
     ...args: readonly unknown[]
   ): Promise<T> =>
@@ -89,22 +91,26 @@ export function createSimulator(port: Port): Simulator {
         return;
       }
       const id = next++;
-      open.set(id, { resolve, reject, onProgress });
+      const key = CANCELLED.includes(call) ? JSON.stringify(args[0]) : undefined;
+      open.set(id, { resolve, reject, onProgress, key });
       port.postMessage({ id, call, args });
     });
   const ask = <T>(call: Call, ...args: readonly unknown[]): Promise<T> =>
     askAndFollow<T>(undefined, call, ...args);
 
-  const run = newestOnly((...args) => ask('run', ...args));
+  type Told = ((progress: Progress) => void) | undefined;
+  const run = newestOnly((scenario, onProgress) =>
+    askAndFollow(onProgress as Told, 'run', scenario),
+  );
   const world = newestOnly((scenario, onProgress) =>
-    askAndFollow(onProgress as ((part: number) => void) | undefined, 'world', scenario),
+    askAndFollow(onProgress as Told, 'world', scenario),
   );
   /** The newest world call while it isn't answered. Equal calls share it. */
   let newestWorld:
     | {
         readonly key: string;
         readonly answer: ReturnType<Simulator['world']>;
-        readonly listeners: Set<(part: number) => void>;
+        readonly listeners: Set<(progress: Progress) => void>;
       }
     | undefined;
   let newestRange = 0;
@@ -168,15 +174,15 @@ export function createSimulator(port: Port): Simulator {
     taxonomy: () => ask('taxonomy'),
     countries: () => ask('countries'),
     country: iso3 => ask('country', iso3),
-    run: scenario => run(scenario) as ReturnType<Simulator['run']>,
+    run: (scenario, onProgress) => run(scenario, onProgress) as ReturnType<Simulator['run']>,
     world: (scenario, onProgress) => {
       const key = JSON.stringify(scenario);
       if (newestWorld?.key !== key) {
-        const listeners = new Set<(part: number) => void>();
+        const listeners = new Set<(progress: Progress) => void>();
         // Only the newest call is told, so that a progress line doesn't run twice while someone drags.
-        const tell = (part: number): void => {
+        const tell = (progress: Progress): void => {
           if (newestWorld?.listeners === listeners) {
-            listeners.forEach(listener => listener(part));
+            listeners.forEach(listener => listener(progress));
           }
         };
         const forget = (): void => {
@@ -219,7 +225,25 @@ export function createSimulator(port: Port): Simulator {
         true,
       );
     },
-    runInWorld: (scenario, iso3) => ask('runInWorld', scenario, iso3),
+    runInWorld: (scenario, iso3, onProgress) =>
+      askAndFollow(onProgress, 'runInWorld', scenario, iso3),
+    cancel: scenario => {
+      const key = JSON.stringify(scenario);
+      run.drop(key);
+      world.drop(key);
+      if (newestWorld?.key === key) {
+        newestWorld = undefined;
+      }
+      open.forEach((waiting, id) => {
+        if (waiting.key === key) {
+          open.delete(id);
+          waiting.resolve(undefined as never);
+        }
+      });
+      if (open.size === 0) {
+        wakeIdle();
+      }
+    },
     explain: question => ask('explain', question),
     effects: () => ask('effects'),
     comparison: () => ask('comparison'),
@@ -230,13 +254,20 @@ export function createSimulator(port: Port): Simulator {
   };
 }
 
-/** One call at a time, with only the newest waiting behind it. A replaced call resolves to undefined. */
-export function newestOnly(
-  call: (...args: readonly unknown[]) => Promise<unknown>,
-): (...args: readonly unknown[]) => Promise<unknown> {
+/** The calls that `cancel` stops waiting for. */
+const CANCELLED: readonly Call[] = ['run', 'world', 'runInWorld'];
+
+/**
+ * One call at a time, with only the newest waiting behind it. A replaced call resolves to undefined, and so does a waiting one
+ * that `drop` is given the scenario of.
+ */
+export function newestOnly(call: (...args: readonly unknown[]) => Promise<unknown>): {
+  (...args: readonly unknown[]): Promise<unknown>;
+  drop(key: string): void;
+} {
   let busy = false;
-  let waiting: { start: () => void; drop: () => void } | undefined;
-  return (...args) =>
+  let waiting: { start: () => void; drop: () => void; key: string } | undefined;
+  const ask = (...args: readonly unknown[]): Promise<unknown> =>
     new Promise((resolve, reject) => {
       const start = (): void => {
         busy = true;
@@ -254,6 +285,14 @@ export function newestOnly(
         return;
       }
       waiting?.drop();
-      waiting = { start, drop: () => resolve(undefined) };
+      waiting = { start, drop: () => resolve(undefined), key: JSON.stringify(args[0]) };
     });
+  return Object.assign(ask, {
+    drop: (key: string): void => {
+      if (waiting?.key === key) {
+        waiting.drop();
+        waiting = undefined;
+      }
+    },
+  });
 }

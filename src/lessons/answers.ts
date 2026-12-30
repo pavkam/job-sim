@@ -32,8 +32,8 @@ export function answerJob(simulator: Simulator, question: LessonQuestion): Job<A
       runBeside: async (scenario: Scenario, iso3: Iso3) => {
         // The world keeps the simulator busy for seconds, and the people of the country are shown at once.
         await simulator.country(scenario.where);
-        await insist(() => simulator.world(scenario, tell));
-        return simulator.runInWorld(scenario, iso3);
+        await insist(() => simulator.world(scenario, ({ part }) => tell(part)));
+        return insist(() => simulator.runInWorld(scenario, iso3));
       },
     }),
   );

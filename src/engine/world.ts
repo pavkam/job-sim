@@ -16,6 +16,7 @@ import {
   type Scenario,
   type Series,
   type WorldMetricId,
+  type Progress,
   type WorldRun,
 } from '../contract';
 import { beyondLimits, beyondReal } from './model/beyond';
@@ -31,7 +32,7 @@ export function scenarioIn(scenario: Scenario, iso3: string): Scenario {
 }
 
 /** Hears which part of the work is done, 0 to 1. */
-export type Report = (part: number) => void;
+export type Report = (progress: Progress) => void;
 /** About how much of the work is done when all months are calculated. The rest is adding up. */
 const MONTHS_PART = 0.8;
 
@@ -87,7 +88,12 @@ export function runWorld(
   for (let month = 1; month < entries; month++) {
     running.forEach(one => one.step(month));
     if (month % 6 === 0) {
-      report((MONTHS_PART * month) / entries);
+      report({
+        part: (MONTHS_PART * month) / entries,
+        doing: 'months',
+        done: month,
+        of: entries - 1,
+      });
     }
     if (month + 1 < entries) {
       const lost = passOn(running.map(one => one.importsLost()));
@@ -98,7 +104,12 @@ export function runWorld(
   countries.forEach((country, c) => {
     const run = running[c]!.finish();
     if (c % 20 === 0) {
-      report(MONTHS_PART + ((1 - MONTHS_PART) * c) / countries.length);
+      report({
+        part: MONTHS_PART + ((1 - MONTHS_PART) * c) / countries.length,
+        doing: 'countries',
+        done: c,
+        of: countries.length,
+      });
     }
     const byPeople = weightOf(country, 'workforce') / allPeople;
     const byGdp = weightOf(country, 'gdp') / allGdp;

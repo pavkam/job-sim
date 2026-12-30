@@ -18,6 +18,17 @@ import type { DifferenceRanges, Ranges } from './range';
 import type { CauseShare, Run, WorldRun } from './run';
 import type { Scenario } from './scenario';
 
+/** How far a slow answer has come. */
+export interface Progress {
+  /** Of the whole answer, 0 to 1. */
+  readonly part: number;
+  /** What is being worked through now: the months of the run, the countries of the world after its months, or the draws of a range. */
+  readonly doing: 'months' | 'countries' | 'draws';
+  /** How many of those are done, and how many there are. */
+  readonly done: number;
+  readonly of: number;
+}
+
 export interface Simulator {
   taxonomy(): Promise<Taxonomy>;
   /** Every country that can be simulated with its summary facts, and WORLD. */
@@ -28,7 +39,7 @@ export interface Simulator {
    * Call it as often as you like while someone drags. One run is computed at a time and only the newest call waits behind
    * it: a call that a newer one replaces while it waits resolves to undefined. So results keep coming during a drag, in order.
    */
-  run(scenario: Scenario): Promise<Run | undefined>;
+  run(scenario: Scenario, onProgress?: (progress: Progress) => void): Promise<Run | undefined>;
   /**
    * How far the lines of `run(scenario)` may be off. Takes a few seconds in small pieces, which wait while anything else is asked
    * for, so a drag stays fast. Undefined when a newer range was asked for, and for WORLD, which would take minutes.
@@ -49,11 +60,20 @@ export interface Simulator {
   /** Every country at once, with trade between them. If `scenario.where` is one country, only that one is hit directly. */
   world(
     scenario: Scenario,
-    /** Told now and then which part of the work is done, 0 to 1. Equal calls share one answer and all hear it. Not told when the answer is already there or another scenario was asked for. */
-    onProgress?: (part: number) => void,
+    /** Told now and then how far the work is. Equal calls share one answer and all hear it. Not told when the answer is already there or another scenario was asked for. */
+    onProgress?: (progress: Progress) => void,
   ): Promise<WorldRun | undefined>;
-  /** The full run of one country inside `world(scenario)`. */
-  runInWorld(scenario: Scenario, iso3: Iso3): Promise<Run>;
+  /** The full run of one country inside `world(scenario)`. Undefined when it was cancelled. Told how far the world is, if it has to run. */
+  runInWorld(
+    scenario: Scenario,
+    iso3: Iso3,
+    onProgress?: (progress: Progress) => void,
+  ): Promise<Run | undefined>;
+  /**
+   * Nobody waits any more for `run`, `world` or `runInWorld` of this scenario: each call that waits for it resolves to undefined
+   * at once, and the next call of the same scenario starts it again. Work already begun may finish unseen.
+   */
+  cancel(scenario: Scenario): void;
   /** Everything behind a number, for the (i). Loaded only when asked. */
   explain(question: Question): Promise<Explanation>;
   /** Every effect in use, with its range and sources. Our own rules have the source `team_model`. */

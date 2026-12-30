@@ -21,6 +21,7 @@ const simulator: Simulator = {
   rangeOfDifference: never,
   comparison: never,
   contrast: never,
+  cancel: () => undefined,
   dispose: () => undefined,
 };
 

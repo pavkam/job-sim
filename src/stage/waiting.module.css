@@ -36,6 +36,13 @@
   transition: transform 200ms linear;
 }
 
+/* The numbers change in place, and the line is there before the first. */
+.waiting .far {
+  min-height: 1lh;
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+}
+
 /* Watch of one country, before its first picture: in the middle, the date where it will stand. */
 .alone {
   position: relative;

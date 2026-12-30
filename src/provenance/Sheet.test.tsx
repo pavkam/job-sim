@@ -63,6 +63,7 @@ function show(explain: (question: Question) => Explanation, content: React.React
     rangeOfDifference: never,
     comparison: never,
     contrast: never,
+    cancel: () => undefined,
     dispose: () => undefined,
   };
   render(

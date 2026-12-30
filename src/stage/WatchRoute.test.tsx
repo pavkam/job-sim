@@ -62,6 +62,7 @@ function simulatorWith(held: Promise<void>): Simulator {
     rangeOfDifference: never,
     comparison: never,
     contrast: never,
+    cancel: () => undefined,
     dispose: () => undefined,
   };
 }

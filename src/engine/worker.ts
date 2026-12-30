@@ -1,14 +1,19 @@
 import { download } from './data/download';
 import { createHost } from './host';
-import type { Request, Response } from './messages';
+import type { Progress } from '../contract';
+import type { Call, Request, Response } from './messages';
 
 const host = createHost(path => download(path, name => fetch(new URL(name, self.name))));
 
+/** How many arguments come before the report, for the calls that have one. */
+const FOLLOWED: Partial<Record<Call, number>> = { run: 1, world: 1, runInWorld: 2 };
+
 async function answer({ id, call, args }: Request): Promise<Response> {
   try {
-    const report = (progress: number): void =>
+    const report = (progress: Progress): void =>
       self.postMessage({ id, progress } satisfies Response);
-    const all = call === 'world' ? [args[0], report] : args;
+    // The calls that can take long hear how far they are. Their report comes after their own arguments.
+    const all = FOLLOWED[call] === undefined ? args : [...args.slice(0, FOLLOWED[call]), report];
     const value = await (host[call] as (...all: readonly unknown[]) => unknown)(...all);
     return { id, ok: true, value };
   } catch (error) {

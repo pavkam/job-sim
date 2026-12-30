@@ -28,6 +28,7 @@ function slowSimulator() {
     rangeOfDifference: never,
     comparison: never,
     contrast: never,
+    cancel: () => undefined,
     dispose: () => undefined,
   };
   return { simulator, arrive: () => post.arrive?.([]) };

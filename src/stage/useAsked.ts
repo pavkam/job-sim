@@ -7,13 +7,22 @@ const MOST = 5;
 interface Asked<T> extends Loaded<T | undefined> {
   /** How often it was asked again. */
   readonly times: number;
+  /** What is waited for now. */
+  readonly promise: Promise<T | undefined>;
 }
+
+const never = () => false;
 
 /**
  * The answer to a question to the simulator. A call whose place a newer one took answers with undefined. Then this asks again,
- * so that nobody waits for an answer that never comes. `expected` is false where undefined is the answer.
+ * so that nobody waits for an answer that never comes, unless someone stopped it. `expected` is false where undefined is
+ * the answer.
  */
-export function useAsked<T>(ask: () => Promise<T | undefined>, expected = true): Asked<T> {
+export function useAsked<T>(
+  ask: () => Promise<T | undefined>,
+  expected = true,
+  isStopped: () => boolean = never,
+): Asked<T> {
   const [again, setAgain] = useState({ ask, times: 0 });
   const times = again.ask === ask ? again.times : 0;
   const { promise } = useMemo(() => ({ times, promise: ask() }), [ask, times]);
@@ -22,7 +31,7 @@ export function useAsked<T>(ask: () => Promise<T | undefined>, expected = true):
     let current = true;
     promise.then(
       answer => {
-        if (current && expected && answer === undefined && times < MOST) {
+        if (current && expected && answer === undefined && times < MOST && !isStopped()) {
           setAgain({ ask, times: times + 1 });
         }
       },
@@ -31,6 +40,11 @@ export function useAsked<T>(ask: () => Promise<T | undefined>, expected = true):
     return () => {
       current = false;
     };
-  }, [promise, expected, ask, times]);
-  return { ...loaded, failed: loaded.failed === true || (expected && times === MOST), times };
+  }, [promise, expected, ask, times, isStopped]);
+  return {
+    ...loaded,
+    failed: loaded.failed === true || (expected && times === MOST),
+    times,
+    promise,
+  };
 }

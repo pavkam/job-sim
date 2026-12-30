@@ -60,6 +60,7 @@ function open(iso3 = 'USA') {
     rangeOfDifference: never,
     comparison: never,
     contrast: never,
+    cancel: () => undefined,
     dispose: () => undefined,
   };
   render(

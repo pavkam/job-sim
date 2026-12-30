@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useLayoutEffect, useMemo } from 'react';
 import { useLocation, useParams } from 'react-router';
 import { withArticle } from '../app/names';
 import { useCountries, useSimulator } from '../app/simulator';
@@ -9,14 +9,15 @@ import { useArrival } from '../share/arrival';
 import { AskedContext } from '../stage/asked';
 import { NoRun } from '../stage/NoRun';
 import { PlaceContext } from '../stage/place';
-import { worldFor } from '../stage/runs';
+import { goOn, isStopped, stop, type Question } from '../stage/stopped';
+import { abroadOf } from '../stage/watched';
 import { useAsked } from '../stage/useAsked';
 import { useWaitSign } from '../stage/useWaitSign';
 import { WatchScreen } from '../stage/WatchScreen';
 import stageStyles from '../stage/stage.module.css';
 import { useOfferRun } from '../export/current';
 import { ShockFromContext, WorldRunContext } from './context';
-import { useProgress } from './progress';
+import { progressOf } from './progress';
 import { WorldWait } from './WorldWait';
 import styles from './world.module.css';
 
@@ -45,13 +46,19 @@ export function AbroadRoute() {
     () => scenarioFor(iso3, { draft, outputKept, benefits }),
     [iso3, draft, outputKept, benefits],
   );
-  const ask = useCallback(() => worldFor(simulator, scenario).promise, [simulator, scenario]);
-  const { value: world, failed, reason, times } = useAsked(ask);
-  const { job } = useMemo(
-    () => ({ times, job: worldFor(simulator, scenario) }),
-    [simulator, scenario, times],
+  const question = useMemo<Question>(() => ({ kind: 'world', scenario }), [scenario]);
+  // Whoever comes here wants to see it, also after having stopped it before.
+  useLayoutEffect(() => goOn(simulator), [simulator]);
+  const {
+    value: world,
+    failed,
+    reason,
+    promise,
+  } = useAsked(
+    useCallback(() => abroadOf(simulator, scenario), [simulator, scenario]),
+    true,
+    useCallback(() => isStopped(simulator, question), [simulator, question]),
   );
-  const progress = useProgress(job);
   const signed = useWaitSign(!world);
   useOfferRun(world?.total);
   const place = countries?.find(country => country.iso3 === iso3)?.name ?? '';
@@ -93,9 +100,13 @@ export function AbroadRoute() {
       ) : (
         <WorldWait
           from={scenario.from}
-          progress={progress}
+          job={progressOf(promise)}
           signed={signed}
-          back={{ to: `/country/${iso3}/watch`, name: `Back to ${withArticle(place || iso3)}` }}
+          back={{
+            to: `/country/${iso3}/watch`,
+            name: `Back to ${withArticle(place || iso3)}`,
+            onLeave: () => stop(simulator, [question]),
+          }}
         />
       )}
     </main>

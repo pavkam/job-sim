@@ -27,7 +27,7 @@ export interface Host {
   readonly taxonomy: () => Taxonomy;
   readonly countries: () => Promise<Country[]>;
   readonly country: (iso3: string) => Promise<Country>;
-  readonly run: (scenario: Scenario) => Promise<Run>;
+  readonly run: (scenario: Scenario, report?: Report) => Promise<Run>;
   /** The next piece of the ranges: how much is done, or all of them. Undefined for WORLD, which has none. */
   readonly rangePart: (scenario: Scenario) => Promise<Ranges | number | undefined>;
   /** The next piece of the ranges of a difference, in the same way. */
@@ -41,7 +41,7 @@ export interface Host {
     other: string,
   ) => Promise<Contrast | number | undefined>;
   readonly world: (scenario: Scenario, report?: Report) => Promise<WorldRun>;
-  readonly runInWorld: (scenario: Scenario, iso3: string) => Promise<Run>;
+  readonly runInWorld: (scenario: Scenario, iso3: string, report?: Report) => Promise<Run>;
   readonly explain: (question: Question) => Promise<Explanation>;
   readonly effects: () => Promise<EffectRecord[]>;
   readonly comparison: () => Promise<CrisisComparison[]>;
@@ -101,15 +101,15 @@ export function createHost(load: Load): Host {
   });
   const world = (scenario: Scenario, report?: Report): Promise<WorldRun> =>
     linked(scenario, report).then(({ world: all }) => all);
-  const run = keepLast(async (scenario: Scenario): Promise<Run> => {
+  const run = keepLast(async (scenario: Scenario, report?: Report): Promise<Run> => {
     if (scenario.where === WORLD) {
-      return (await world(scenario)).total;
+      return (await world(scenario, report)).total;
     }
     const [country, effects] = await Promise.all([
       library.country(scenario.where),
       library.effects(),
     ]);
-    return simulate(country, scenario, effects, TAXONOMY);
+    return simulate(country, scenario, effects, TAXONOMY, undefined, report);
   }, 2);
   const ranged = keepLast(async (scenario: Scenario): Promise<RangeWork> => {
     const [country, effects] = await Promise.all([
@@ -151,8 +151,8 @@ export function createHost(load: Load): Host {
     }
     return contrasted.work;
   };
-  const runInWorld = async (scenario: Scenario, iso3: string): Promise<Run> => {
-    const { world: all, abroad } = await linked(scenario);
+  const runInWorld = async (scenario: Scenario, iso3: string, report?: Report): Promise<Run> => {
+    const { world: all, abroad } = await linked(scenario, report);
     if (iso3 === WORLD) {
       return all.total;
     }
