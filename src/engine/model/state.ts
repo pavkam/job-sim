@@ -41,7 +41,7 @@ export function beginState(e: Rules, setup: StateSetup): State {
   function step(
     month: number,
     { without, labourIncome, jobsPart }: Work,
-    { wantedSpending, bySales, byBanks, byTax, lostAbroad, byRateInvesting }: Wanted,
+    { wantedSpending, bySales, byBanks, byTax, lostAbroad, byRateInvesting, ...built }: Wanted,
     now: PeopleNow,
     book: Book,
   ): void {
@@ -50,8 +50,10 @@ export function beginState(e: Rules, setup: StateSetup): State {
     const jobsMove = Math.max(0, 1 + jobsPart / setup.start.labourIncome);
     const payMove = jobsMove > 0 ? Math.max(0, incomeMove / jobsMove) : 0;
     // What is sold abroad needs imported parts too, so losing those sales also lowers imports.
+    const homes = built.byHomesNew + built.byHomesRepair;
     const wanted =
       wantedSpending +
+      homes +
       bySales +
       byBanks +
       byTax +
@@ -70,7 +72,7 @@ export function beginState(e: Rules, setup: StateSetup): State {
       spending:
         (setup.taxes.consumption * book.change('consumption', month)) / setup.start.consumption +
         customs * wantedSpending,
-      investment: customs * (bySales + byBanks + byTax + byRateInvesting),
+      investment: customs * (homes + bySales + byBanks + byTax + byRateInvesting),
       abroad: -customs * lostAbroad * setup.start.exports,
     });
     book.add('taxOnProfits', month, {

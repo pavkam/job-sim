@@ -59,7 +59,12 @@ export const CUT_EFFECTS: readonly (readonly [id: string, words: string, half: s
 
 /** construction_cut_<buyer>: how building for each kind of buyer moves in a slump, and against what. */
 export const BUILD_EFFECTS: readonly (readonly [id: string, words: string, against: string])[] = [
-  ['construction_cut_homes_new', 'new homes', 'real household income'],
+  ['construction_cut_homes_new', 'new homes, for good', 'real household income'],
+  [
+    'construction_cut_homes_new_wait',
+    'new homes while income stays below its own slow average',
+    'real household income',
+  ],
   [
     'construction_cut_homes_renovation',
     'repairs and improvements of homes',

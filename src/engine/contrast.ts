@@ -32,7 +32,7 @@ const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
   homeLoans: ['mortgage_default_rate', 'bad_loans', 'savings_months'],
   taxes: ['tax_revenue', 'tax_by_type'],
   exports: ['exports'],
-  investment: ['investment'],
+  investment: ['investment', 'construction_share_by_buyer'],
   spending: [
     'household_consumption',
     'government_consumption',

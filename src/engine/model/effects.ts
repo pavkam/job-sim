@@ -35,6 +35,11 @@ export const EVIDENCE_ONLY: readonly string[] = [
   'precautionary_saving',
   // Our old rule for jobs that follow sales, replaced by jobs_per_output_*. It leaves data/effects/model.csv.
   'jobs_per_sales',
+  // How builders lost businesses and the state in real slumps. Businesses build by the model's investment, and the state keeps its
+  // budget, so its cuts wait for a rule that cuts it.
+  'construction_cut_business',
+  'construction_cut_state',
+  'construction_cut_state_late',
   // Not read by any implementation yet (docs/MONEY.md, 2.2).
   'cost_pass_through',
   'shortage_inflation',

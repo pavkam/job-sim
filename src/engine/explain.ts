@@ -59,7 +59,13 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
   employed: [...JOBS, 'informal_share'],
   unemploymentRate: ['workforce', 'unemployment_rate', 'informal_share'],
   jobsLostShock: JOBS,
-  jobsLostKnockOn: [...JOBS, 'employment_by_sector', 'group_by_sector', ...TRADE],
+  jobsLostKnockOn: [
+    ...JOBS,
+    'employment_by_sector',
+    'group_by_sector',
+    'construction_share_by_buyer',
+    ...TRADE,
+  ],
   jobsCreated: [...JOBS, 'job_finding_rate'],
   averagePay: [
     'average_pay',
@@ -85,7 +91,7 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
     'spending_share_by_band',
     'eating_out_cheap_share_by_band',
   ],
-  investment: ['gdp', 'investment'],
+  investment: ['gdp', 'investment', 'construction_share_by_buyer'],
   capacity: ['gdp', 'employment_by_group', 'pay_by_group', 'employment_by_sector'],
   gdp: [
     'gdp',

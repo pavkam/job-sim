@@ -149,5 +149,10 @@ export function withExampleFacts(
     kinds.forEach((kind, j) => set('spending_share_by_band', weights[j]! / sum, band, kind));
     set('eating_out_cheap_share_by_band', 0.8 - 0.05 * k, band);
   });
+  shares(
+    'construction_share_by_buyer',
+    ['homes_new', 'homes_renovation', 'business', 'state'],
+    () => between(0.5, 1.5),
+  );
   return facts;
 }

@@ -32,6 +32,15 @@ export interface Wanted {
   readonly wantedSpending: number;
   readonly bySales: number;
   readonly byBanks: number;
+  /**
+   * What households build and repair less than at the start, US dollars a year, because they earn less (byHomes...) and because banks
+   * lend less for new homes (part of byBanks, as bySales and byBanks are for businesses).
+   */
+  readonly byHomesNew: number;
+  readonly byHomesRepair: number;
+  readonly byBanksHomes: number;
+  /** What builders sell less to each of their buyers, US dollars a year: new homes, repairs, businesses and the state (BUILDERS_BUYERS). */
+  readonly building: Float64Array;
   /** Share of the exports that other countries no longer buy. */
   readonly lostAbroad: number;
   /** What the central bank's rate changes in what households and companies spend. The first is part of wantedSpending. */

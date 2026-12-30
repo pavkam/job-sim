@@ -42,11 +42,18 @@ export function beginOutput(setup: OutputSetup): Output {
 
   function step(month: number, wanted: Wanted, now: PeopleNow, book: Book): void {
     const { byJobless, byPay, byHomes, byPolicy, byRate, wantedSpending } = wanted;
-    const { bySales, byBanks, byTax, lostAbroad, byRateInvesting } = wanted;
+    const { bySales, byBanks, byTax, lostAbroad, byRateInvesting, byHomesNew, byHomesRepair } =
+      wanted;
+    const { gdp, investment } = setup.start;
+    const invested = setup.sectors.invested * gdp;
     const investmentMove =
-      setup.start.investment > 0
-        ? (byBanks + bySales + byTax + byRateInvesting) / setup.start.investment
+      invested > 0
+        ? (byBanks - wanted.byBanksHomes + bySales + byTax + byRateInvesting) / invested
         : 0;
+    // Per dollar a year: new homes with what banks lend less for them, and repairs.
+    const homesNewMove = (byHomesNew + wanted.byBanksHomes) / gdp;
+    const homesRepairMove = byHomesRepair / gdp;
+    const homes = byHomesNew + byHomesRepair;
     let demandGdp = 0;
     let capacityLost = 0;
     let capacityAdded = 0;
@@ -62,7 +69,13 @@ export function beginOutput(setup: OutputSetup): Output {
       }
       const move =
         bought +
-        investmentMove * setup.sectors.byInvestment[s]! -
+        investmentMove * setup.sectors.byInvestment[s]! +
+        (setup.sectors.building[0]! > 0
+          ? (homesNewMove / setup.sectors.building[0]!) * setup.sectors.byHomesNew[s]!
+          : 0) +
+        (setup.sectors.building[1]! > 0
+          ? (homesRepairMove / setup.sectors.building[1]!) * setup.sectors.byHomesRepair[s]!
+          : 0) -
         lostAbroad * setup.sectors.byExports[s]!;
       setup.sales[s] = Math.max(0, 1 + move);
       let work = 0;
@@ -105,7 +118,7 @@ export function beginOutput(setup: OutputSetup): Output {
     const forHomes = Math.max(0, setup.start.consumption + wantedSpending);
     const forInvestment = Math.max(
       0,
-      setup.start.investment + bySales + byBanks + byTax + byRateInvesting,
+      investment + homes + bySales + byBanks + byTax + byRateInvesting,
     );
     const buyers = Math.max(
       1,
@@ -132,6 +145,7 @@ export function beginOutput(setup: OutputSetup): Output {
     });
     book.add('investment', month, {
       sales: bySales,
+      homes,
       credit: byBanks,
       policy: byTax,
       rate: byRateInvesting,

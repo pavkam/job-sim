@@ -280,6 +280,18 @@ What follows a loss of jobs ([Homes, loans and banks](homes.md), [Health and cri
 
 **D2. Nobody who died comes back**: the people in the place of early deaths never fall from one month to the next. Identity.
 
+## Worry
+
+Worry about jobs and the saving it brings ([Spending](spending.md)), proved in [worry.test.ts](../../src/engine/proofs/worry.test.ts). With $w_m$ the worry index, $\omega$ = `worry_output`, $\bar s$ = `precautionary_saving_ceiling` and $\Delta C^{\text{worry}}_m$ the part of spending due to it:
+
+**K1. No shock, no worry**: $w$, the capacity worry takes and $\Delta C^{\text{worry}}$ are exactly 0 in every month (USA, Germany, India, Nigeria). Identity.
+
+**K2. Worry stays an index and takes little**: $0 \le w_m \le 1$, and capacity loses at most $\omega\,w_m$ of what people could make without worry, new jobs included, in 24 drawn cases. Identity of the rule; $\omega$ is our guess (0 to 2%).
+
+**K3. Those in work only save out of worry, and at most the ceiling**: $0 \le -\Delta C^{\text{worry}}_m \le \bar s\,Y_L^0 \max_g W_{g,m}/W_{g,0}$, since nobody in work earns more than the start's whole workforce at the pay of the month (cases without an answer of the state, which would pay people too). Identity; $\bar s$ is evidence.
+
+**K4. A faster loss worries more**: 6% of jobs in one year gives a higher peak of worry than 2% a year for three years, in the USA, Germany, Brazil and Japan. Worry follows the speed of the rise more than its level (`worry_per_unemployment_rise` against `worry_per_unemployment_level`, evidence), so this holds for these weights, not for all.
+
 ## Ranges
 
 The band around a line is the spread of 200 runs, each with every effect drawn between its low and its high ([Ranges](ranges.md)). Effects measured in the same crises or working through the same channel are likely wrong together, so they are drawn together (data/ties, by research). With $u_i$ an effect's own evenly spread position, $v_g$ its group's, $\ell_i$ its loading and $d_i = \pm 1$ its direction in the group, the position used is

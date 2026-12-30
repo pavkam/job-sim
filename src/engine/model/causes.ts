@@ -324,6 +324,19 @@ export const CAUSES = {
       effects: ['investment_response'],
     },
     {
+      id: 'homes',
+      up: 'Households earn more, so they build and repair more homes',
+      down: 'Households earn less, so they build and repair fewer homes',
+      moves: 'same',
+      from: 'labourIncome',
+      effects: [
+        'construction_cut_homes_new',
+        'construction_cut_homes_new_wait',
+        'construction_homes_wait_months',
+        'construction_cut_homes_renovation',
+      ],
+    },
+    {
       id: 'credit',
       up: 'Banks lend more',
       down: 'Banks lend less',

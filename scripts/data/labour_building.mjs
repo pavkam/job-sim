@@ -28,6 +28,10 @@ const FILES = {
   'gdp.json': EU + 'nama_10_gdp?format=JSON&lang=EN&unit=CLV10_MNAC&unit=CP_MNAC&na_item=B1GQ' + YQ,
   'gov.json': EU + 'gov_10a_main?format=JSON&lang=EN&unit=MIO_NAC&sector=S13&na_item=P51G' + YQ,
   'ki_inc.json': EU + 'nasa_10_ki?format=JSON&lang=EN&na_item=B7G_R_HAB_2010&sector=S14_S15' + years(2006, 2014),
+  // Thirty years, for the long run of homes against income and how fast the waiting part fades
+  'long_an6.json': EU + 'nama_10_an6?format=JSON&lang=EN&unit=CLV10_MNAC&asset10=N111G' + years(1995, 2024),
+  'long_ki.json': EU + 'nasa_10_ki?format=JSON&lang=EN&na_item=B7G_R_HAB_2010&sector=S14_S15' + years(1995, 2024),
+  'long_pop.json': EU + 'nama_10_pe?format=JSON&lang=EN&unit=THS_PER&na_item=POP_NC' + years(1995, 2024),
 };
 mkdirSync(RAW, { recursive: true });
 for (const [name, url] of Object.entries(FILES)) {
@@ -376,8 +380,126 @@ const renE = { d: newE.d * RATIO, lo: newE.lo * Math.min(ratio.US, ratio.UK), hi
 const change = (a, b) => pct(b / a - 1);
 const readings = (b) => 'US 2007-2012 (C30, current dollars) ' + change(us07[b], us12[b]) + '; UK 2007-2012 (ONS Table 2b, volume) ' + change(uk07[b], uk12[b]);
 const slopeWords = (s, x, t0, t1) => 'across ' + s.n + ' European countries, ' + t0 + ' to ' + t1 + ', the change in its volume (nama_10_an6, nama_10_a64_p5) against the change in ' + (x === 'gdp' ? 'GDP (nama_10_gdp, chain-linked volumes)' : 'real household income per head (nasa_10_ki, B7G_R_HAB_2010)') + ': slope ' + r2(s.b) + ', standard error ' + r2(s.se) + ', and a fall of ' + pct(-s.a) + ' common to all countries; the middle country changed ' + pct(Math.exp(s.mid) - 1);
+// The long run and the waiting part. Investment in dwellings per head (log) on real income per head (log) and on how far income
+// stands from its own slow average, within each country: whoever puts off a home builds it later, so the second part fades as the
+// average catches up. The speed is the one that fits best.
+const longOf = (name) => {
+  const j = JSON.parse(readFileSync(RAW + '/' + name, 'utf8'));
+  return (codes) => {
+    let k = 0;
+    for (let i = 0; i < j.id.length; i++) {
+      const v = codes[j.id[i]] === undefined && j.size[i] === 1 ? 0 : j.dimension[j.id[i]].category.index[codes[j.id[i]]];
+      if (v === undefined) {
+        return undefined;
+      }
+      k = k * j.size[i] + v;
+    }
+    return j.value[String(k)];
+  };
+};
+const [lAn6, lKi, lPop] = ['long_an6.json', 'long_ki.json', 'long_pop.json'].map(longOf);
+const longRows = {};
+for (const g of Object.keys(ISO2)) {
+  const list = [];
+  for (let y = 1995; y <= 2024; y++) {
+    const [h, inc, pop] = [lAn6, lKi, lPop].map((at) => at({ geo: g, time: String(y) }));
+    if ([h, inc, pop].every((v) => Number.isFinite(v) && v > 0)) {
+      list.push({ y, lh: Math.log(h / pop), ly: Math.log(inc) });
+    }
+  }
+  if (list.length >= 12) {
+    longRows[g] = list;
+  }
+}
+function invertSmall(a) {
+  const n = a.length;
+  const m = a.map((r, i) => [...r, ...Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))]);
+  for (let i = 0; i < n; i++) {
+    let p = i;
+    for (let k = i + 1; k < n; k++) {
+      if (Math.abs(m[k][i]) > Math.abs(m[p][i])) {
+        p = k;
+      }
+    }
+    [m[i], m[p]] = [m[p], m[i]];
+    const d = m[i][i];
+    for (let j = 0; j < 2 * n; j++) {
+      m[i][j] /= d;
+    }
+    for (let k = 0; k < n; k++) {
+      if (k !== i) {
+        const f = m[k][i];
+        for (let j = 0; j < 2 * n; j++) {
+          m[k][j] -= f * m[i][j];
+        }
+      }
+    }
+  }
+  return m.map((r) => r.slice(n));
+}
+/** Country means out, errors clustered by country. The first three years only start the average. */
+function longFit(years, only) {
+  const obs = [];
+  for (const [g, list] of Object.entries(longRows).filter(([g]) => !only || only.has(g))) {
+    let average = list[0].ly;
+    const own = [];
+    list.forEach((r, k) => {
+      average += (r.ly - average) / years;
+      if (k >= 3) {
+        own.push({ g, yv: r.lh, x: [r.ly, r.ly - average] });
+      }
+    });
+    const mean = own.reduce((m, r) => ({ yv: m.yv + r.yv / own.length, x: m.x.map((v, i) => v + r.x[i] / own.length) }), { yv: 0, x: [0, 0] });
+    obs.push(...own.map((r) => ({ g, yv: r.yv - mean.yv, x: r.x.map((v, i) => v - mean.x[i]) })));
+  }
+  const xx = [[0, 0], [0, 0]];
+  const xy = [0, 0];
+  for (const r of obs) {
+    for (let i = 0; i < 2; i++) {
+      xy[i] += r.x[i] * r.yv;
+      for (let j = 0; j < 2; j++) {
+        xx[i][j] += r.x[i] * r.x[j];
+      }
+    }
+  }
+  const inv = invertSmall(xx);
+  const b = inv.map((r) => r[0] * xy[0] + r[1] * xy[1]);
+  let sse = 0;
+  const score = {};
+  for (const r of obs) {
+    const e = r.yv - r.x[0] * b[0] - r.x[1] * b[1];
+    sse += e * e;
+    const s = (score[r.g] ??= [0, 0]);
+    s[0] += r.x[0] * e;
+    s[1] += r.x[1] * e;
+  }
+  const meat = [[0, 0], [0, 0]];
+  for (const s of Object.values(score)) {
+    for (let i = 0; i < 2; i++) {
+      for (let j = 0; j < 2; j++) {
+        meat[i][j] += s[i] * s[j];
+      }
+    }
+  }
+  const groups = Object.keys(score).length;
+  const c = (groups / (groups - 1)) * ((obs.length - 1) / (obs.length - 2));
+  const se = [0, 1].map((i) => Math.sqrt(c * [0, 1].reduce((s, k) => s + inv[i][k] * [0, 1].reduce((t, l) => t + meat[k][l] * inv[l][i], 0), 0)));
+  return { b, se, sse, n: obs.length, groups };
+}
+const speeds = [3, 4, 5, 6, 7, 8, 9, 10, 12, 15].map((years) => ({ years, ...longFit(years) }));
+const best = speeds.reduce((a, s) => (s.sse < a.sse ? s : a));
+// Speeds that fit within 1% of the best one
+const close = speeds.filter((s) => s.sse <= best.sse * 1.01).map((s) => s.years);
+const WEST = new Set(['BE', 'DK', 'DE', 'IE', 'EL', 'ES', 'FR', 'IT', 'CY', 'LU', 'MT', 'NL', 'AT', 'PT', 'FI', 'SE']);
+const west = longFit(best.years, WEST);
+console.log('homes in the long run', JSON.stringify({ best, close, west: { b: west.b, se: west.se, groups: west.groups } }));
+// The long run of all dwellings goes to new homes and repairs alike, near one to one. The waiting part is that of new homes:
+// repairs keep their own cut, which doesn't fade.
+const waitNew = { d: best.b[1] / (1 - REN), lo: (best.b[1] - best.se[1]) / (1 - REN), hi: (best.b[1] + best.se[1]) / (1 - REN) };
 const effects = [
-  ['construction_cut_homes_new', 'household_income_change', 'homes_new_construction', 'elasticity', r2(newE.d), r2(newE.lo), r2(newE.hi), q('% change in building of new homes per 1% change in real household income'), 6, 'WLD', 'eurostat_nama_an6|eurostat_nasa_10_ki|census_c30|ons_construction_output', q('Our calculation (scripts/data/labour_building.mjs): investment in dwellings ' + slopeWords(homes, 'income', '2007', '2012') + '. Split between new homes and improvements by their shares (' + r3(1 - REN) + ' and ' + r3(REN) + ') and by how much less improvements moved: ' + r2(ratio.US) + ' times new homes in the US, ' + r2(ratio.UK) + ' in the UK. Readings: ' + readings('homes_new')), 'low', q('Moves against household income. When real household income falls 1%, about ' + r2(newE.d) + '% fewer new homes are built. Over and above it, new homes fell for reasons common to all countries in 2008-2012, when credit dried up (' + pct(-homes.a) + ' for dwellings as a whole): a slump that starts in banks hits builders harder than this says.')],
+  ['construction_cut_homes_new', 'household_income_change', 'homes_new_construction', 'elasticity', r2(best.b[0]), 0.6, r2(Math.max(1.4, best.b[0] + best.se[0])), q('% change in building of new homes per 1% change in real household income, for good'), 6, 'WLD', 'eurostat_nama_an6|eurostat_nasa_10_ki|eurostat_nama_pe|carliner_1972', q('Our calculation (scripts/data/labour_building.mjs): investment in dwellings per head on real household income per head (nasa_10_ki, B7G_R_HAB_2010) and on its distance from its own slow average, within each of ' + best.groups + ' European countries, ' + best.n + ' country years 1998-2024: ' + r2(best.b[0]) + ' (standard error ' + r2(best.se[0]) + '). Low: Carliner (IRP DP 144-72), PDF p. 1: the income elasticity of housing demand "is around .6 or .7 for owners"; high: the 1.25 to 1.46 for owners of the earlier studies he cites (PDF p. 2)'), 'medium', q('The long run: in step with income, as homes are what people buy more of when they earn more. Over and above it comes construction_cut_homes_new_wait, which fades. In a crash of five years both together are about ' + r2(newE.d) + ' (2007-2012 across Europe).')],
+  ['construction_cut_homes_new_wait', 'household_income_change', 'homes_new_construction', 'elasticity', r2(waitNew.d), r2(waitNew.lo), r2(waitNew.hi), q('% change in building of new homes per 1% that real household income stands from its own slow average'), 6, 'WLD', 'eurostat_nama_an6|eurostat_nasa_10_ki|eurostat_nama_pe', q('Our calculation, as construction_cut_homes_new: ' + r2(best.b[1]) + ' (standard error ' + r2(best.se[1]) + ') for all dwellings, over the ' + r3(1 - REN) + ' of them that are new homes, since repairs keep their own cut. Low and high one standard error'), 'low', q('The part that waits: whoever puts off a home builds it later, and a smaller stock wears out less. It fades as the slow average of income (construction_homes_wait_months) catches up. In the 16 western countries alone it is larger, ' + r2(west.b[1]) + ' for all dwellings with the long run ' + r2(west.b[0]) + ' (standard errors ' + r2(west.se[1]) + ', ' + r2(west.se[0]) + '): thirty years pin the long run down poorly.')],
+  ['construction_homes_wait_months', 'household_income_change', 'homes_new_construction', 'months', best.years * 12, Math.min(...close) * 12, Math.max(...close) * 12, q('months in which the slow average of household income closes most of its gap to income'), 0, 'WLD', 'eurostat_nama_an6|eurostat_nasa_10_ki|eurostat_nama_pe', q('Our calculation, as construction_cut_homes_new: the speed of the slow average that fits best among 3 to 15 years; low and high are the speeds that fit within 1% as well'), 'low', q('How long people wait with building: after a fall of income the extra cut is gone after about ' + best.years + ' years. Data since 1995 only, so Sweden and Finland after 1990 are not in it.')],
   ['construction_cut_homes_renovation', 'household_income_change', 'homes_renovation_construction', 'elasticity', r2(renE.d), r2(renE.lo), r2(renE.hi), q('% change in repairs and improvements of homes per 1% change in real household income'), 6, 'WLD', 'eurostat_nama_an6|eurostat_nasa_10_ki|census_c30|ons_construction_output', q('Our calculation: ' + r2(RATIO) + ' times the cut of new homes (mean of the US and the UK, 2007-2012). Readings: ' + readings('homes_renovation')), 'low', q('Moves against household income. Repairs and improvements fall much less than new homes: a roof that leaks is mended, and those who cannot sell their home improve it. This is the part of building that holds up in a slump.')],
   ['construction_cut_business', 'gdp_change', 'business_construction', 'elasticity', r2(business.b), r2(business.b - business.se), r2(business.b + business.se), q('% change in building for businesses per 1% change in GDP'), 12, 'WLD', 'eurostat_nama_an6|eurostat_nama_a64_p5|eurostat_nama|census_c30|ons_construction_output', q('Our calculation: other buildings and structures less those of public administration, education and health, ' + slopeWords(business, 'gdp', '2007', '2012') + '. Readings: ' + readings('business')), 'medium', q('Moves against GDP, not against household income: firms build when they expect to sell more. It comes with a delay, as projects under way are finished.')],
   ['construction_cut_state', 'gdp_change', 'state_construction', 'elasticity', r2(stateEarly.b), r2(stateEarly.b - stateEarly.se), r2(stateEarly.b + stateEarly.se), q('% change in public building per 1% change in GDP, in the first two years of a slump'), 0, 'WLD', 'eurostat_nama_a64_p5|eurostat_nama_an6|eurostat_nama|census_c30|ons_construction_output', q('Our calculation: other buildings and structures of public administration, education and health, ' + slopeWords(stateEarly, 'gdp', '2007', '2009') + '. Readings: ' + readings('state') + '; US 2007-2009 ' + change(us07.state, usBuyers(2009).state)), 'low', q('Does not move with household income. In the first two years of the slump the state kept building or built more, to support jobs: in the middle country public building rose ' + pct(Math.exp(stateEarly.mid) - 1) + ' from 2007 to 2009. The slope is small and uncertain.')],
@@ -388,6 +510,7 @@ const effects = [
 const sources = [
   ['census_c30', 'Construction spending (value of construction put in place), monthly, not seasonally adjusted: private (privtime) and public (pubtime) by type', 'U.S. Census Bureau', 'https://www.census.gov/construction/c30/historical_data.html', today, 'Public domain (U.S. federal government work)'],
   ['ons_construction_output', 'Output in the construction industry: Tables 2b (volume) and 4 (current prices) by sector, Great Britain', 'Office for National Statistics', 'https://www.ons.gov.uk/businessindustryandtrade/constructionindustry/datasets/outputintheconstructionindustry', today, 'quoted for figures, under the Open Government Licence v3.0'],
+  ['carliner_1972', 'Carliner, Income elasticity of housing demand (Institute for Research on Poverty, Discussion Paper 144-72)', 'University of Wisconsin-Madison', 'https://www.irp.wisc.edu/publications/dps/pdfs/dp14472.pdf', today, 'quoted: short quotations for reference'],
   ['eurostat_nama_an6', 'Gross fixed capital formation by asset (nama_10_an6): dwellings and other buildings and structures, current prices and chain-linked volumes', 'Eurostat', EU + 'nama_10_an6', today, 'CC BY 4.0'],
   ['eurostat_nama_a64_p5', 'Capital formation by industry and asset (nama_10_a64_p5): dwellings and other buildings and structures, all industries and O, P, Q', 'Eurostat', EU + 'nama_10_a64_p5', today, 'CC BY 4.0'],
 ];

@@ -3,7 +3,7 @@ import { factKey, GROUP_IDS, type FactKey, type GroupId } from '../../contract';
 import { EXAMPLE_EFFECTS, exampleCountry } from '../example';
 import { TAXONOMY } from '../taxonomy';
 import { readEffects } from './effects';
-import { prepare } from './start';
+import { BUILDERS_BUYERS, prepare } from './start';
 
 const GROUPS: Readonly<Record<GroupId, number>> = {
   farming: 0.3,
@@ -70,4 +70,33 @@ it('lets farmers earn no more than farming makes, and gives the rest of all pay 
       6,
     );
   }
+});
+
+it('splits what builders sell to final buyers by the four buyers, which add up to all investment with the state’s building', () => {
+  const given = [0.3, 0.2, 0.4, 0.1];
+  const country = exampleCountry('PER', {
+    ...people,
+    ...Object.fromEntries(
+      BUILDERS_BUYERS.map((buyer, k) => [factKey('construction_share_by_buyer', buyer), given[k]!]),
+    ),
+  });
+  const { sectors, investment, gdp } = prepare(
+    country,
+    readEffects(EXAMPLE_EFFECTS, country),
+    TAXONOMY,
+  );
+  const all = sectors.building.reduce((a, b) => a + b, 0);
+
+  expect(all).toBeGreaterThan(0);
+  sectors.building.forEach((part, k) => expect(part / all).toBeCloseTo(given[k]!, 9));
+  expect(
+    sectors.invested + sectors.building[0]! + sectors.building[1]! + sectors.building[3]!,
+  ).toBeCloseTo(investment / gdp, 9);
+  // New homes and repairs sell only through builders and their suppliers, and move GDP by what is made at home.
+  const made = (row: Float64Array) =>
+    row.reduce((sum, value, s) => sum + value * sectors.valueAdded[s]!, 0);
+  expect(made(sectors.byHomesNew) / sectors.building[0]!).toBeCloseTo(
+    made(sectors.byInvestment) / sectors.invested,
+    9,
+  );
 });

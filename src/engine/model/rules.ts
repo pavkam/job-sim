@@ -49,6 +49,13 @@ export function readRules(effects: Effects) {
     payoutMonths: Math.max(1, effects.of('profit_payout_months')),
     wealth: effects.maybe('housing_wealth_effect') ?? 0,
     investment: effects.of('investment_response'),
+    /** How much less builders build for households, per log point less that households earn, and how many months that takes. */
+    homesNew: effects.of('construction_cut_homes_new'),
+    homesRepair: effects.of('construction_cut_homes_renovation'),
+    homesMonths: Math.max(1, effects.lag('construction_cut_homes_new')),
+    /** And the part that waits: over and above, against the slow average of what they earn, which follows in this many months. */
+    homesWait: effects.of('construction_cut_homes_new_wait'),
+    homesWaitMonths: Math.max(1, effects.of('construction_homes_wait_months')),
     credit: effects.of('credit_tightening'),
     creditFrom: effects.of('credit_threshold') / 100,
     incomeTax: effects.of('tax_elasticity'),

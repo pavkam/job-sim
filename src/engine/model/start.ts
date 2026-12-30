@@ -61,8 +61,20 @@ export interface SectorStart {
    * that GDP moves by exactly the part of it that is met at home.
    */
   passOn(first: ArrayLike<number>, part: number): Float64Array;
-  /** By how much sales fall per 1 that investment or exports fall, all suppliers included. */
+  /**
+   * By how much sales fall per 1 that investment or exports fall, all suppliers included. Investment is that of businesses: homes
+   * that households build or repair are buyers of their own (byHomesNew, byHomesRepair), and so is the state as a builder.
+   */
   readonly byInvestment: Float64Array;
+  readonly byHomesNew: Float64Array;
+  readonly byHomesRepair: Float64Array;
+  /**
+   * What builders sell to each of their four buyers (BUILDERS_BUYERS), as a share of GDP: the part of their sales that is neither
+   * households' own purchases, exports nor other businesses, split by construction_share_by_buyer.
+   */
+  readonly building: Float64Array;
+  /** Investment of businesses, a share of GDP: all investment less new homes, repairs and the state's building. */
+  readonly invested: number;
   readonly byExports: Float64Array;
   /** Where the data give a kind of business less to sell than goes abroad, see placeExports. Absent where all fits. */
   readonly oversold?: Oversold;
@@ -326,6 +338,12 @@ interface Demand {
   readonly kept: number;
 }
 
+/** Builders' buyers, in the order of construction_share_by_buyer's categories. */
+export const BUILDERS_BUYERS = ['homes_new', 'homes_renovation', 'business', 'state'] as const;
+const BUILT_BY_BUSINESS = 2;
+const BUILT_BY_STATE = 3;
+const BUILDING = 'construction';
+
 function prepareSectors(
   { sectors }: Taxonomy,
   groupJobs: readonly number[],
@@ -366,8 +384,26 @@ function prepareSectors(
     const sum = Math.max(1, household[s]! + abroad[s]! + business);
     const rest = 1 - (household[s]! + abroad[s]! + business) / sum;
     toBusiness[s]!.forEach((part, t) => (toBusiness[s]![t] = part / sum));
-    return { c: household[s]! / sum, x: abroad[s]! / sum, i: rest * invests };
+    return { c: household[s]! / sum, x: abroad[s]! / sum, i: rest * invests, rest };
   });
+  // Builders' rest goes to their four buyers. Where the shares are missing, it stays with investment and the state as before.
+  const builders = ids.indexOf(BUILDING);
+  const shares = BUILDERS_BUYERS.map(buyer =>
+    Math.max(0, maybe('construction_share_by_buyer', buyer) ?? 0),
+  );
+  const shared = shares.reduce((a, b) => a + b, 0);
+  const building = new Float64Array(BUILDERS_BUYERS.length);
+  if (builders >= 0 && shared > 0) {
+    const own = direct[builders]!;
+    shares.forEach((share, k) => (building[k] = (own.rest * share * sales[builders]!) / shared));
+    own.i = (own.rest * shares[BUILT_BY_BUSINESS]!) / shared;
+  }
+  const atBuilders = Float64Array.from(ids, (_, s) => (s === builders ? 1 : 0));
+  // Never below a tenth of all investment, where the sources disagree on how large building is.
+  const invested = Math.max(
+    0.1 * demand.investment,
+    demand.investment - building[0]! - building[1]! - building[BUILT_BY_STATE]!,
+  );
 
   const passOn = (first: ArrayLike<number>, part: number): Float64Array => {
     let reaction = Float64Array.from(first);
@@ -391,8 +427,12 @@ function prepareSectors(
     passOn,
     byInvestment: passOn(
       direct.map(({ i }) => i),
-      demand.investment,
+      invested,
     ),
+    byHomesNew: passOn(atBuilders, building[0]!),
+    byHomesRepair: passOn(atBuilders, building[1]!),
+    building,
+    invested,
     ...placeExports(
       ids,
       valueAdded,

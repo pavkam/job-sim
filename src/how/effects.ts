@@ -619,6 +619,10 @@ const SAID: Readonly<Record<string, Said>> = {
   loan_default_unemployment: [asPercent, `${ONE_MORE} # more of all other loans fail.`],
   house_price_unemployment: [percent, `${ONE_MORE} homes lose # of their value.`],
   house_price_adjust_months: [months, 'House prices need about # to follow.'],
+  construction_homes_wait_months: [
+    months,
+    'Households who put off building a home after their income fell build it later: the extra cut is mostly gone after about #.',
+  ],
   office_vacancy_jobs: [asPercent, 'With 1% fewer office jobs, # of the offices empty.'],
   office_loan_default_vacancy: [
     asPercent,

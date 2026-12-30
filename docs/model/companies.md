@@ -60,6 +60,27 @@ $$
 
 Both compound: each further step takes a share of what is left, so investment never falls to nothing. It didn't in reality either: among 159 countries since 1970, the worst fall within ten years was 36% in the median, 66% in Greece, and 80% to 95% only in war or when a state fell apart (World Bank, our calculation).
 
+## Builders and their four buyers
+
+What builders sell to final buyers, after households' own purchases, exports and other businesses, goes to four buyers by `construction_share_by_buyer`: new homes, repairs and improvements of homes, businesses, and the state. Only the businesses' part is in $I$ above, which is all investment less the other three. The other two that move are households':
+
+$$
+q \leftarrow q + \frac{\ln(1 + y) - q}{m}, \qquad
+\bar q \leftarrow \bar q + \frac{q - \bar q}{w}, \qquad
+\Delta H^{\text{new}} = H^{\text{new},0}\big(e^{\,\eta_N q + \eta_W (q - \bar q) + p^{\text{banks}}} - 1\big), \qquad
+\Delta H^{\text{repair}} = H^{\text{repair},0}\big(e^{\,\eta_R q} - 1\big)
+$$
+
+- $y$: change in labour income last month, as a share of the start. $q$ follows it over $m$ months, the lag of `construction_cut_homes_new` (6).
+- $\eta_N$: `construction_cut_homes_new` (1.03), the long run: homes in step with income. $\eta_W$: `construction_cut_homes_new_wait` (3.97), the part that waits: whoever puts off a home builds it later. It acts while income stands below $\bar q$, its slow average, which follows over $w$ months (`construction_homes_wait_months`, 84). All three come from 31 European countries, 1998-2024. In a crash of five years both parts together are about 4, as measured in Europe 2007-12.
+- $\eta_R$: `construction_cut_homes_renovation` (0.91), from the same crash, checked against the United States and the United Kingdom. Repairs don't wait.
+- Banks lend as much less for new homes as for businesses, by the same $p^{\text{banks}}$, so credit isn't counted twice. What they hold back from homes stands with credit in the (i), what households can't pay for with the step "homes".
+- The state builds as before, because the model's state keeps its budget. `construction_cut_state` and `construction_cut_state_late` wait for a rule that cuts it, as `construction_cut_business` (2.26 per 1% of GDP) is evidence next to $\varepsilon_I$.
+
+Each buyer's change reaches builders and, through what builders buy, makers of materials and the rest of their suppliers. New homes and repairs move GDP per dollar as investment does.
+
+The crises of Spain and Ireland were a housing bubble bursting: building fell first and the job losses followed. A run starts from jobs that go, so it shows only a third of their fall in building (Spain 2007-13: construction jobs −23% in the run, −62% in reality; Ireland 2007-12: −19% and −65%). That would take a shock to building itself, not a stronger effect.
+
 ## GDP and profits
 
 $$

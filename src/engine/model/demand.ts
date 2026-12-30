@@ -39,6 +39,14 @@ export interface Demand {
 
 export function beginDemand(e: Rules, setup: DemandSetup): Demand {
   const byBuyer = new Float64Array(BUYERS);
+  const building = new Float64Array(4);
+  const { sectors, gdp } = setup.start;
+  // Investment of businesses, and what households build and repair, US dollars a year at the start.
+  const invested = sectors.invested * gdp;
+  const homesNew0 = sectors.building[0]! * gdp;
+  const homesRepair0 = sectors.building[1]! * gdp;
+  // Households follow what they earn after some months.
+  const homes = { push: 0, average: 0 };
 
   function askFor(
     month: number,
@@ -93,10 +101,32 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const pushBySales = e.investment * Math.log(Math.max(0.01, 1 + slump));
     const pushByBanks = -e.credit * 100 * Math.max(0, badLoans - e.creditFrom);
     const push = pushBySales + pushByBanks + now.taxPush;
-    const perPush = push === 0 ? 0 : (setup.start.investment * Math.expm1(push)) / push;
+    const perPush = push === 0 ? 0 : (invested * Math.expm1(push)) / push;
     const bySales = pushBySales * perPush;
-    const byBanks = pushByBanks * perPush;
     const byTax = now.taxPush * perPush;
+    // Households build and repair by what they earn, against the start. Banks lend as little for new homes as for businesses.
+    const earned =
+      setup.start.labourIncome > 0
+        ? book.change('labourIncome', month - 1) / setup.start.labourIncome
+        : 0;
+    homes.push += (Math.log(Math.max(0.01, 1 + earned)) - homes.push) / e.homesMonths;
+    // In step with income for good, and more for as long as income stands below its own slow average: who waits builds later.
+    homes.average += (homes.push - homes.average) / e.homesWaitMonths;
+    const pushIncome = e.homesNew * homes.push + e.homesWait * (homes.push - homes.average);
+    const pushNew = pushIncome + pushByBanks;
+    const perPushNew = pushNew === 0 ? 0 : (homesNew0 * Math.expm1(pushNew)) / pushNew;
+    const byHomesNew = pushIncome * perPushNew;
+    const byBanksHomes = pushByBanks * perPushNew;
+    const byHomesRepair = homesRepair0 * Math.expm1(e.homesRepair * homes.push);
+    const byBanks = pushByBanks * perPush + byBanksHomes;
+    const businessMove =
+      invested > 0
+        ? (bySales + byTax + pushByBanks * perPush + money.investmentPush) / invested
+        : 0;
+    building[0] = byHomesNew + byBanksHomes;
+    building[1] = byHomesRepair;
+    building[2] = businessMove * sectors.building[2]! * gdp;
+    building[3] = 0;
     const lostAbroad = setup.abroad?.exportsLost[month] ?? 0;
 
     return {
@@ -112,6 +142,10 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       wantedSpending,
       bySales,
       byBanks,
+      byHomesNew,
+      byHomesRepair,
+      byBanksHomes,
+      building,
       byTax,
       lostAbroad,
       byRateInvesting: money.investmentPush,

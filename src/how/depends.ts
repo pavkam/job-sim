@@ -126,6 +126,7 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   fertility_after_job_loss: 'How many fewer children people have after losing a job',
   fiscal_multiplier: 'How much public spending adds to the economy',
   house_price_adjust_months: 'How fast house prices follow',
+  construction_homes_wait_months: 'How long households put off building homes',
   house_price_unemployment: 'How much homes lose when people are out of work',
   household_sharing: 'How much people share within a household',
   illness_after_job_loss: 'How many more fall ill after losing a job',

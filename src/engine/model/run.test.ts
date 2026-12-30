@@ -194,6 +194,14 @@ describe('the model', () => {
     expect(result.unrest).toEqual([]);
   });
 
+  it('leaves building of homes as it is without a shock, and builds fewer when households earn less', () => {
+    const homesOf = (result: ReturnType<typeof run>) =>
+      result.metrics.investment.causes.find(({ id }) => id === 'homes')!.values;
+    expect([...homesOf(run({ lost: 0 }))].every(value => value === 0)).toBe(true);
+    const hit = homesOf(run({ lost: 0.05 }));
+    expect(hit[24]!).toBeLessThan(0);
+  });
+
   it('gives the same run for the same input', () => {
     expect(run({ lost: 0.05 })).toEqual(run({ lost: 0.05 }));
   });
