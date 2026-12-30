@@ -4,7 +4,7 @@ Script: `scripts/data/benefit_laws.mjs`, then `scripts/data/economy_fill.mjs`. R
 
 ## Why
 
-The OECD's tax-benefit model covers 39 countries. The other 198 places had the middle value of others: 59% of the pay for 9 months. In about 57 of them anybody has a right to a benefit, so only there the guess matters. We now read the rules of 14 countries. In Egypt and Indonesia they change nothing in a run yet, because the ILO counts nobody there who gets a benefit. For Indonesia that is out of date: the ILO's figure is of 2022, and the first benefits were paid in 2023.
+The OECD's tax-benefit model covers 39 countries. The other 198 places had the middle value of others: 59% of the pay for 9 months. In about 57 of them anybody has a right to a benefit, so only there the guess matters. We now read the rules of 27 countries. In Egypt and Indonesia they change nothing in a run yet, because the ILO counts nobody there who gets a benefit. For Indonesia that is out of date: the ILO's figure is of 2022, and the first benefits were paid in 2023.
 
 ## What was found
 
@@ -24,26 +24,39 @@ The OECD's tax-benefit model covers 39 countries. The other 198 places had the m
 | South Africa* | 44% | 8 | 44% for 238 days, then 20% to a year |
 | China* | 32% | 24 | the same throughout |
 | Russia* | 22% | 3 | 22% for 3 months, 9% for 3 |
+| Azerbaijan | 100% | 2 | 100, 80 and 70%, two months each |
+| Algeria* | 69% | 9 | 69, 55, 42 and 35%, nine months each |
+| Cabo Verde | 65% | 4 | the same throughout |
+| Laos | 60% | 12 | the same throughout |
+| North Macedonia | 50% | 10* | the same throughout |
+| Moldova | 50% | 9 | the same throughout |
+| Uzbekistan | 50% | 3 | 75, 50 and 50% |
+| Bosnia and Herzegovina | 40% | 12 | the same throughout |
+| Ukraine* | 44% | 3 | the same throughout, under martial law |
+| Tunisia* | 44% | 12 | the same throughout |
+| Colombia* | 30% | 2 | 40, 30, 20 and 10% |
+| Serbia* | 29% | 9 | the same throughout |
+| Albania* | 21% | 12 | the same throughout |
 
 \* Ours, marked as estimated: a highest or fixed sum decides, and we set it against average pay.
 
-**The highest sum matters more than the share.** Russia's law names 75%, but never more than 12,792 roubles a month, which was a fifth of average pay. In Argentina, Thailand and South Africa the limit decides too.
+**The highest sum matters more than the share.** Russia's law names 75%, but never more than 12,792 roubles a month, which was a fifth of average pay. In Ukraine the law names 70%, but never more than the minimum wage. In Argentina, Thailand, South Africa and Tunisia the limit decides too. Albania and Bosnia pay everybody the same sum.
 
-**The same person everywhere:** the one of the OECD's table. Single, average pay, insured for long. That table gives Spain 24 months, which its law pays only from 2,160 days of insurance on, so the OECD's person has been insured for about six years or more. After five years Viet Nam pays 5 months, not 12, Iran 12, not 36, and China 18, not 24. The young and those just hired get less than our figures say.
+**The same person everywhere:** the one of the OECD's table. Single, average pay, insured for long. How long shows in Croatia: in that table the benefit ends after month 14, and the Croatian law pays 420 days to those with more than 20 and up to 25 years of work. After five years Viet Nam pays 5 months, not 12, Iran 12, not 36, China 18, not 24, Algeria 12, not 36, and Serbia and Bosnia about 3, not 9 and 12. The young and those just hired get less than our figures say.
 
-**Who may claim.** Oman and Indonesia pay their own citizens only. In Bahrain workers from abroad may claim while they live there legally.
+**Who may claim.** Oman, Indonesia and Algeria pay their own citizens only. In Bahrain workers from abroad may claim while they live there legally.
 
 ## How sure
 
-- **Test.** Read the same way, the laws of Spain and Germany give 24 and 12 months, as the OECD has them. We didn't test the shares.
+- **Test.** Read the same way, the laws of Spain, Germany and Croatia end after 24, 12 and 14 months, as the OECD has them. We didn't test the shares.
 - **Before and after tax.** The laws count pay before deductions, the OECD after them. So our shares are rather low beside the OECD's. The flat British benefit shows how much: 95.55 pounds a week are about 9% of the pay that the OECD takes as average, before tax. The OECD's figure after tax is 11%.
-- **Two rows have a second source** that agrees: Viet Nam and Chile. The others were read in one place.
-- **Weakest:** China (90% of the minimum wage is an aim, provinces may pay less), Russia (limit of 2023, pay of 2021), Argentina (prices rise so fast that the share depends on the month), Iran (text of 1990, and the minimum wage may lift the benefit).
-- **Not the law itself:** Egypt (translation by a law firm), Thailand (public broadcaster), Russia (the paper of the parliament).
+- **Three rows have a second source** that agrees: Viet Nam, Chile and Ukraine. The others were read in one place.
+- **Weakest:** China (90% of the minimum wage is an aim, provinces may pay less), Russia (limit of 2023, pay of 2021), Argentina (prices rise so fast that the share depends on the month), Iran (text of 1990, and the minimum wage may lift the benefit), Albania (table last changed in 2019), Tunisia (pay and minimum wage of 2019), Laos (text of 2013), Algeria (average pay is itself an estimate), North Macedonia (the table gives only some lengths, 10 months are ours).
+- **Not the law itself:** Egypt (translation by a law firm), Thailand (public broadcaster), Russia (the paper of the parliament), Uzbekistan (a business newspaper), Algeria, Tunisia and Cabo Verde (the French office for social security abroad), Serbia, Moldova, Bosnia, North Macedonia, Albania and Azerbaijan (tables of the Council of Europe, filled in by the governments).
 - Bahrain's law of 2006 says 6 months and at most 500 dinars. A law of 2019 made that 9 months and 1,000 dinars.
 
 ## What is missing
 
-Ukraine, Mexico, Belarus, Malaysia, Colombia, Kazakhstan, Algeria, Tanzania, Venezuela, Tunisia, Uzbekistan and about 30 smaller places. They keep the middle value of similar countries, which now counts these 14 laws too and fell to 52 to 60% for 6 to 9 months.
+Mexico, Belarus, Malaysia, Kazakhstan, Tanzania, Venezuela and about 20 smaller places. They keep the middle value of similar countries, which now counts these 27 laws too and is mostly 50 to 60% for 7.5 to 9 months.
 
 The world's handbook of these rules, the ISSA's country profiles, bars programs like ours and allows short excerpts only. The American edition and the ILO's page on social protection refuse programs too. So each law has to be found on its own.

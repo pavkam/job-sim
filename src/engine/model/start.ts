@@ -67,6 +67,8 @@ export interface SectorStart {
    * that GDP moves by exactly the part of it that is met at home.
    */
   passOn(first: ArrayLike<number>, part: number): Float64Array;
+  /** The same without the scale: of what each kind of business sells, the part behind these first purchases. Never above 1. */
+  behind(first: ArrayLike<number>): Float64Array;
   /**
    * By how much sales fall per 1 that investment or exports fall, all suppliers included. Investment is that of businesses: homes
    * that households build or repair are buyers of their own (byHomesNew, byHomesRepair), and so is the state as a builder.
@@ -476,13 +478,17 @@ function prepareSectors(
     state: Float64Array.from(direct, ({ state }) => state),
   };
 
-  const passOn = (first: ArrayLike<number>, part: number): Float64Array => {
+  const behind = (first: ArrayLike<number>): Float64Array => {
     let reaction = Float64Array.from(first);
     for (let round = 0; round < 60; round++) {
       reaction = Float64Array.from(first, (own, s) =>
         toBusiness[s]!.reduce((sum, weight, t) => sum + weight * reaction[t]!, own),
       );
     }
+    return reaction;
+  };
+  const passOn = (first: ArrayLike<number>, part: number): Float64Array => {
+    const reaction = behind(first);
     // Scaled so that GDP moves by exactly the part of this demand that is met at home.
     const found = reaction.reduce((sum, value, s) => sum + value * valueAdded[s]!, 0);
     const wanted = part * demand.kept;
@@ -496,6 +502,7 @@ function prepareSectors(
     jobs: jobsBySector(ids, groupJobs, maybe),
     household: Float64Array.from(direct, ({ c }) => c),
     passOn,
+    behind,
     byInvestment: passOn(
       direct.map(({ i }) => i),
       invested,

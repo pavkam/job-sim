@@ -17,6 +17,7 @@ import { InOther } from './InOther';
 import { useOther } from './other';
 import { AboutSign } from './AboutSign';
 import { useAsked } from './asked';
+import { NumberButton } from './NumberButton';
 import { usePlaceIn } from './place';
 import { bandAround, extentOf, rangeInWords, rangeOf } from './ranges';
 import { roughChange, roughFrom, roughMoney } from './rough';
@@ -117,11 +118,10 @@ export function MoneyChart({ id, run, clock, ranges }: Props) {
         </span>
         <Explain run={run} entry={entry} figure={asks} name={name} />
       </h3>
-      <button
-        type="button"
+      <NumberButton
+        of={short}
+        does="Why it moved"
         className={styles.why}
-        aria-haspopup="dialog"
-        title="Why it moved"
         onClick={() =>
           open({
             question: { kind: 'simulated', ...asked, month: entry, figure: asks },
@@ -165,7 +165,7 @@ export function MoneyChart({ id, run, clock, ranges }: Props) {
             />
           )}
         </span>
-      </button>
+      </NumberButton>
       {beside && (
         <InOther
           said={

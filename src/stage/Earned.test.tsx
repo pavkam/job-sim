@@ -94,6 +94,9 @@ test('with little room each row says what the switch asks for, and keeps its (i)
   expect(row('Middle person').textContent).toContain(change);
   expect(row('Middle person').textContent).not.toContain(amount);
   expect(row('Middle person').querySelectorAll('button')).toHaveLength(2);
+  // The line itself has no change to tell.
+  const poor = run.earn!.belowPovertyLine!.values[MONTH]!;
+  expect(row('Poverty line').textContent).toContain(`${formatPercent(poor)} below it`);
 });
 
 test('the poverty line says how many live below it, where the run knows', () => {
@@ -110,12 +113,12 @@ test('the poverty line says how many live below it, where the run knows', () => 
 
 test('only average pay has causes, so only its number opens why it moved', () => {
   show(run);
-  fireEvent.click(row('Average').querySelector('button[title="Why it moved"]')!);
+  fireEvent.click(screen.getByRole('button', { name: /^Average, why it moved: / }));
   expect(open.mock.lastCall?.[0]).toMatchObject({
     tab: 'why',
     question: { figure: { of: 'metric', id: 'averagePay' }, month: MONTH },
   });
-  fireEvent.click(row('Middle person').querySelector('button[title="What this number is"]')!);
+  fireEvent.click(screen.getByRole('button', { name: /^Middle person, what this number is: / }));
   expect(open.mock.lastCall?.[0]).toMatchObject({
     tab: 'origin',
     question: { figure: { of: 'earn', id: 'medianPay' }, month: MONTH },

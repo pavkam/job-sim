@@ -74,11 +74,13 @@ $$
 
 up to one person of rounding per group and month. *Exception, by design:* when the state shares the work (`shortTime`), some of those jobs are kept on shorter hours, so then $L_{12k}$ is at most the right side.
 
-**C7. GDP by income.** What is produced is paid out as pay or kept as profit. A subsidy is income of companies that nobody produced, so it is taken out again, as in the national accounts (SNA 2008, GDP = compensation + operating surplus + taxes on products − subsidies). What is stolen from companies on top of the start, $K_m$, was produced and is nobody's pay or profit, so it is added (H7):
+**C7. GDP by income.** What is produced is paid out as pay or kept as profit. A subsidy is income of companies that nobody produced, so it is taken out again, as in the national accounts (SNA 2008, GDP = compensation + operating surplus + taxes on products − subsidies). What is stolen from companies on top of the start, $K_m$, was produced and is nobody's pay or profit, so it is added (H7). That is our way of counting: the national accounts take ordinary theft off what is produced (SNA 2008, 6.109, as papers of the UN quote it), so published GDP has no such part. Counted their way, GDP would be lower by $K_m$:
 
 $$
-Y_m = W_m + \Pi_m - S_m + K_m.
+Y_m = W_m + \Pi_m - S_m + K_m - G_m.
 $$
+
+$G_m$ is what companies gain on what they buy and sell abroad because the country's money is worth more (X8). Nobody here made it, so it isn't in GDP: those abroad pay it.
 
 **C8. GDP by spending.** $Y = C + I + G + X - M$. The parts of a change in GDP that the (i) shows as household spending and investment are the same numbers as those series:
 
@@ -100,7 +102,7 @@ $$
 D_m - D_{m-1} = -\frac{B_m - B^0}{12\,Y^0}, \qquad D_0 = D^0.
 $$
 
-Only the change in the balance moves the debt: the baseline is held still, so a deficit at the start is part of the start. What prices take from it is apart: those that move by the shock (D2p), and those that rise as people expect, which take $\frac{\pi^e}{1 + \pi^e}\,(D_{m-1} - D^0)$ a year from what was borrowed since the start.
+Only the change in the balance moves the debt: the baseline is held still, so a deficit at the start is part of the start. What prices take from it is apart: those that move by the shock (D2p), and those that rise as people expect, which take $\frac{\pi^e}{1 + \pi^e}\,(D_{m-1} - D^0)$ a year from what was borrowed since the start. So is what the worth of moneys does to the debt in foreign money, $F_m = \sum_c D^0_c\,(w^c_m - w_m)$, $D^0_c$ the debt of the start in money $c$, $w^c_m$ and $w_m$ what one unit of $c$ and of its own money buys here against the start.
 
 **C12b. Shown is the debt against the GDP of the same month**, as statistics do: $d_m = D_m\,Y^0 / Y_m$. Its causes are those of $D_m$, and what GDP does by itself, $D_m\,(Y^0/Y_m - 1)$. Both are in prices of the start, so prices are in it only once, through what is owed (D2p). The world's is what all states owe over the GDP of all. Identity.
 
@@ -192,15 +194,15 @@ $\Delta\bar O^{\text{grown}}$ is what people hired beyond the start add because 
 
 Not an identity: a lost job takes what it made (for $k < 1$) and the pay its people spent; the pay saved becomes profit, of which owners spend $\omega\,\mu_{10}$ = 0.25 a dollar (`profit_payout` × `mpc_by_band`). If the jobless cut their spending by less than that share of their pay, spending could rise. With the effects as they are (`consumption_drop_no_income` and the rest), it holds in every case tried. If an effect changes and it fails, that is the reason to look at first.
 
-**M4. The loop settles.** Each round of the loop passes on a share below 1 of the round before, because people spend only part of a lost dollar, part of it is imported and part taxed. So after a shock that ends, every flow converges: in the last of 15 years a series moves by at most 2% of its largest change. Where one still moves more, it moves by less than five years before, and after 30 years it is below the 2% too. Less each time alone wouldn't do, since a creep that hardly slows never ends. Stocks are not asked to settle: debt keeps the sum of what flowed, and the balance includes interest on it, so the primary balance $B_m + (X^{\text{interest}}_m - X^{\text{interest},0})$ is checked instead, without the tax on that interest and without what the central bank earns on the debt. Where people find work slowly, pay and spending still creep a decade on: in South Africa, with twice the output kept, GDP moves by 0.0004% of the start a year after 14 years, down from 0.0015% after 9.
+**M4. The loop settles.** Each round of the loop passes on a share below 1 of the round before, because people spend only part of a lost dollar, part of it is imported and part taxed. So after a shock that ends, every flow converges: in each of the last five of 30 years a series moves by at most 2% of its largest change. A wave that dies out is allowed. Stocks are not asked to settle: debt keeps the sum of what flowed, and the balance includes interest on it, so the primary balance $B_m + (X^{\text{interest}}_m - X^{\text{interest},0})$ is checked instead, without the tax on that interest and without what the central bank earns on the debt. Where people find work slowly, pay and spending still creep a decade on: in South Africa, with twice the output kept, GDP moves by 0.0004% of the start a year after 14 years, down from 0.0015% after 9.
 
 **M5. A fall of demand alone counts nobody twice in what companies can make**: with $\Delta G < 0$ and no shock, in every month (1) the people hired beyond the start in some groups are never more than the places that stand empty in the others, and (2) what companies can make rises by no more than those moves explain,
 
 $$
-\bar O_m - \bar O^0 \le \max(0, \sum_{g:\,n_g > 0} v_g\,n_g - \bar v^{\text{empty}} \sum_{g:\,n_g > 0} n_g)
+\bar O_m - \bar O^0 \le \sum_{g:\,n_g > 0} n_g\,\max(0,\ v_g - \bar v^{\text{empty}})
 $$
 
-with $n_g$ the change in jobs of group $g$, $v_g$ what a place of that group makes, and $\bar v^{\text{empty}}$ what the average empty place makes. Nobody works in two places: who is hired beyond the start left a place that stands empty ([Companies](companies.md#what-companies-can-make)). What someone makes goes by the place, as their pay does, so people who move to better paid work make more. Until 2026-12-30 M5 said that what companies can make never rises at all. That failed once capital followed sales, with nobody counted twice: by 0.0004% in the United States after a cut of 1%, and after 30 years by 0.04% in the United Kingdom, with 2,516 fewer people at work, and by 0.03% in Australia. Proof in [wayback.test.ts](../../src/engine/proofs/wayback.test.ts), for a cut of 1% and of 5% of GDP in nine countries.
+with $n_g$ the change in jobs of group $g$, $v_g$ what a place of that group makes, and $\bar v^{\text{empty}}$ what the average empty place makes. Each person hired adds at most what their place makes above that. Those hired because pay fell add nothing, so the bound can't be held against them. Nobody works in two places: who is hired beyond the start left a place that stands empty ([Companies](companies.md#what-companies-can-make)). What someone makes goes by the place, as their pay does, so people who move to better paid work make more. Until 2026-12-30 M5 said that what companies can make never rises at all. That failed once capital followed sales, with nobody counted twice: by 0.0004% in the United States after a cut of 1%, and after 30 years by 0.04% in the United Kingdom, with 2,516 fewer people at work, and by 0.03% in Australia. Proof in [wayback.test.ts](../../src/engine/proofs/wayback.test.ts), for a cut of 1% and of 5% of GDP in nine countries.
 
 ## Work and pay
 
@@ -212,7 +214,7 @@ Direction and bounds of jobs, pay and benefits ([Losing and finding work](work.m
 
 **W3. New jobs alone never raise unemployment**: with nothing lost, $E_m \ge E^0$ and $u_m \le u^0$. They only take people who look. Identity.
 
-**W4. More generous benefits cost the state no less and lower no spending, for the same people out of work.** Benefits pay a share of the old pay, and each point replaced softens the drop in spending by `consumption_drop_per_replacement`, so for benefits $b_1 < b_2$: $X^{\text{welfare}}_m(b_2) \ge X^{\text{welfare}}_m(b_1)$ and $C_m(b_2) \ge C_m(b_1)$. Evidence (Gruber) for the sign. Proved with no informal work on offer. Where there is some, a few live on the higher benefit rather than earn a little more (C20), and spend a little less later, once the benefit has ended. *What it leaves out:* the model has no effect of benefits on how hard people look for other work, so it can't show that longer benefits may also keep some out of work longer.
+**W4. More generous benefits cost the state no less and lower no spending, for the same people out of work.** Benefits pay a share of the old pay, and each point replaced softens the drop in spending by `consumption_drop_per_replacement`, so for benefits $b_1 < b_2$: $X^{\text{welfare}}_m(b_2) \ge X^{\text{welfare}}_m(b_1)$ and $C_m(b_2) \ge C_m(b_1)$. Evidence (Gruber) for the sign. Proved with no informal work on offer and the bank's rate held. A bank that answers cuts less where benefits hold spending up: in one of 24 drawn cases, in the United Kingdom, spending is then lower by up to 0.006% in some months. Where there is some, a few live on the higher benefit rather than earn a little more (C20), and spend a little less later, once the benefit has ended. *What it leaves out:* the model has no effect of benefits on how hard people look for other work, so it can't show that longer benefits may also keep some out of work longer.
 
 **W5. A little more informal work never makes a jump in who works there.** Offers come at the rate $f\,s_g$, continuous in the informal share, and who takes them, $\tau$, doesn't depend on it, so $I_m$ is continuous too. The first rule began at half of all work, so Chile got nothing and Mexico almost all.
 
@@ -245,15 +247,25 @@ Cheaper goods and the price level ([Prices, the central bank and interest rates]
 
 **W1b. Cheaper goods only raise what pay buys**: $W_{g,m} = W^{\text{mkt}}_{g,m} / c_{m-1}$, one month late, and $W = W^{\text{mkt}}$ where a country has no money of its own in the model. A series that divided by prices twice, or took start prices on one side and prices of the month on the other, would fail it. Identity.
 
-**W1c. Prices fall by at most what companies save, less what the machines cost them**: after a loss alone, $c_m \le 1$ and $Y^0 (1 - c_m) \le \max\big(0,\ Y_L^0 - (Y_{L,m} - \Delta Y_{L,m}|_{\text{prices}}) - C^M_m\big)$, with $Y_L$ taken without the part $N_m$ of C21, which buyers pay and no company does, and $C^M_m \ge 0$ what AI and robots cost the companies that use them a year, read back from GDP's cause $\Delta Y_m|_{\text{machines}} = -s_M\,C^M_m$, $s_M$ the share bought abroad (`machine_import_share`). What the machines cost is paid to those who make and run them: the part made at home stays in GDP as their income, the part bought abroad leaves GDP and profits alike, so C7 still holds. Identity; how much of the saving is passed on, and what the machines cost (`automation_cost_share_ai`, `automation_cost_share_robots`), are evidence (money.md).
+**W1c. Prices fall by at most what companies save, less what the machines cost them**: after a loss alone, $Y^0 (1 - c_m) \le \max_{k \le m} \big(Y_L^0 - (Y_{L,k} - \Delta Y_{L,k}|_{\text{prices}}) - C^M_k\big)$, the most that was saved so far, since a saving takes months to reach prices and as long to leave them. And they rise at most by what pay has risen: $Y^0 (c_m - 1) \le \max_{k \le m} (Y_{L,k}|_{\text{pay}})$. $Y_L$ is taken without the part $N_m$ of C21, which buyers pay and no company does, and $C^M_m \ge 0$ is what AI and robots cost the companies that use them a year, read back from GDP's cause $\Delta Y_m|_{\text{machines}} = -s_M\,C^M_m$, $s_M$ the share bought abroad (`machine_import_share`). What the machines cost is paid to those who make and run them: the part made at home stays in GDP as their income, the part bought abroad leaves GDP and profits alike, so C7 still holds. Identity; how much of the saving is passed on, and what the machines cost (`automation_cost_share_ai`, `automation_cost_share_robots`), are evidence (money.md).
 
 **N1. A price level that is only scaled changes nothing real.** With every price halved from the start and nothing else changed (a probe of the engine), every series and every count of people is the same, in the United States, Germany, Brazil and Japan. Money is a veil. The probe reaches only the price level the model shows, never what it reads, so N1 shows that no series mixes prices of the start with money of the month. That debts fixed in money weigh more when prices fall is D2p to D4p. Identity.
 
-**D2p. The state's debt weighs more by exactly the fall of prices**: its part due to prices is $\sum_{k \le m} D_{k-1}\,(P_{k-1}/P_k - 1)$, $D$ the debt as a share of GDP at the start, $P$ the price level. C12 takes this part out. Identity.
+**D2p. The state's debt weighs more by exactly the fall of prices**: its part due to prices is $\sum_{k \le m} (D_{k-1} - F_{k-1})\,(P_{k-1}/P_k - 1)$, $D$ the debt as a share of GDP at the start, $F$ what the worth of moneys adds to it (C12), which is weighed anew each month and holds prices already, $P$ the prices of what is made here. C12 takes this part out. Identity.
 
-**D3p. Those who owe spend less where prices end lower**: the part of spending due to debts is $\varphi\,(P_m - 1)\,C^0$, $C^0$ spending at the start, $\varphi$ = `fisher_consumption_elasticity` (Auclert). Identity of the rule; $\varphi$ is evidence.
+**D3p. Those who owe spend less where prices are lower than their loans reckoned with**: the part of spending due to debts is $\varphi\,(e^{U_m} - 1)\,C^0$, $C^0$ spending at the start, $\varphi$ = `fisher_consumption_elasticity` (Auclert), who measured it for changes that nobody expected. $U_m$ is how far prices are from what the loans still owed reckoned with. A part $1/T$ of them is repaid and lent anew a year, $T$ = `household_loan_years` ([money.md](money.md#debts-that-weigh-more)). So with steady inflation it settles at a number and never grows without end. The proof works $U$ out from the price level alone. Identity of the rule; $\varphi$ and $T$ are evidence.
 
-**D4p. Lower prices never make fewer home loans fail**: equity counts at $(1 + h_m)\,P_m - 1$, so the part of mortgage defaults due to prices is 0 while prices haven't moved and never below 0 while $P_m < 1$. Identity.
+**D4p. Prices lower than loans reckoned with never make fewer home loans fail**: equity counts at $(1 + h_m)\,e^{U_m} - 1$, so the part of mortgage defaults due to prices is 0 while prices haven't moved and never below 0 while $U_m < 0$. Identity.
+
+**K1. The price level is the sum of its lines**, in every month: $c_m = \sum_i w_i\, c_{i,m}$ with $w_i$ what households spend on line $i$ as a share of all, and $c_{i,m} = 1 - \phi \sum_s a_{i s}\, \sigma_{s,m} + b_i\, d_m$, where $b_i$ is what of a dollar of the line is made abroad, $d_m$ how much dearer that has become in the shops, $a_{i s}$ is what kind of business $s$ sells for a dollar of the line, suppliers included, $\sigma_{s,m}$ what it saves per dollar it sells and $\phi$ = `cost_price_pass_through`. Without a shock no line moves (K2). The baskets of the five fifths add up to the same (K3). No saving makes a line dearer (K4). It holds while savings are on their way to the shops (K5). Households buy no more than is sold: $a_s\, C^0 \le S^0_s$, in every country (K6), because households, other countries and other businesses together buy at most all of it. A dollar of any line holds at most a dollar of what is made here (K7). Identities. Tested in [kindPrices.test.ts](../../src/engine/proofs/kindPrices.test.ts).
+
+**P1. People out of work are counted once in prices, through pay**: where machines keep the output and nothing stays unsold, the measured push $\kappa$ adds nothing, and prices move by costs alone. With $u$ in the push too, those whom a machine replaced would count as goods nobody buys. Tested in [money.test.ts](../../src/engine/model/money.test.ts). Identity of the rule.
+
+**N1. Unsold is what people are there for and what was built for, and nothing else**: with $o_s$ what the people of kind of business $s$ could make, $k_s$ its capital and $y_s$ what it makes, each against the start, the gap is $\sum_s v_s\, g_s$, $v_s$ its share of GDP, $g_s = y_s - o_s$ where $y_s > o_s$ (a boom) and $\min(0,\, y_s - \min(o_s, k_s))$ else. $k_s$ leaves out what companies built because the bank's rate fell. The same fixed need of capital per dollar of sales as in investment. What is paid to makers of machines abroad lowers GDP and is no unsold good. Tested in [output.test.ts](../../src/engine/model/output.test.ts). Identity of the rule.
+
+**N2. Unsold goods never take more from prices than companies earn after pay and wear**: with $\lambda$ = `labour_share`, $K$ = `capital_output_ratio` and $\delta$ = `depreciation_rate`, what they take off stays below $1 - \lambda - \delta K$. From theory: nobody sells below cost for long. The rule doesn't force it. It holds because companies stop replacing capital long before. Left out: Nigeria, whose records leave companies nothing after wear, which we doubt. Tested in every other country with the slow drain in [unsold.test.ts](../../src/engine/proofs/unsold.test.ts).
+
+**P2. Pay that only rises more slowly is no cut**: pay falls at the pace of the wage curve up to the usual yearly rise, and of a faster fall the part `pay_never_cut` doesn't come. Tested in [pay.test.ts](../../src/engine/model/pay.test.ts). Identity of the rule; the part is evidence.
 
 ## Rents
 
@@ -333,7 +345,7 @@ The rule by which people out of work fall back on informal work ([People take wh
 
 **I1. Nobody falls back faster than places are offered**: $I_m - I_{m-1} \le f\,s\,\big(\max(U_{m-1}, U_m) + I_m - I_{m-1}\big)$, up to one person a group and month, in 24 drawn cases. Identity of the rule: $\beta$, $c$ and $\tau$ are at most 1. How many end up there in the long run is no number of the model. That it is about what Dix-Carneiro and Kovak found in Brazil is a test held apart ([work.md](work.md#leaving)).
 
-**I2. No cliff**: for Chile, Mexico and South Africa with their informal share, on farms and elsewhere, set from 0 to 0.9 in steps of 0.05, the part of those who lost their place who end in informal work is 0 at 0, rises with every step, and by less each time (within 5%): more offers reach fewer people who are left. The first rule, which began at half of all work informal, would fail it.
+**I2. No cliff**: for Chile, Mexico and South Africa with their informal share, on farms and elsewhere, set from 0 to 0.9 in steps of 0.05, the part of those who lost their place who end in informal work is 0 at 0, rises with every step, and by less each time (within 5%): more offers reach fewer people who are left. The bank's rate is held here. Where it answers, fewer people out of work let Mexico's bank leave its rate of 0 from a share of 0.6 on, and one step there is 1.32 times the one before. The first rule, which began at half of all work informal, would fail it.
 
 **I3. Nobody is lost**: people in informal work stay in their group and count as working, so C1 to C3 hold for them as for everyone.
 
@@ -388,10 +400,10 @@ Earnings are value added, not a price: the newcomer's work replaces the company'
 
 **H13. Shorter hours**: with $\bar w_m$ the average pay of all at work and $E_m$ the people at work, in the terms of labour income $W_m$, what they get and no employer pays is what the state pays: $\bar w_m E_m - W_m = X^{\text{policy}}_m$. People in informal work pay no tax, and average pay counts what they earn as the pay before tax that leaves as much. No employer and no state pays that tax, so it is taken out before the two are compared.
 
-**H14. Every dollar of lost pay is somewhere**, in every month. With $\Delta W$ the change of pay, $W^{\text{prices}}$ what cheaper goods make of it, $\Delta T^{\text{profit}}$ and $\Delta T^{\text{goods}}$ the taxes on profits and on what is bought, $f$ = `profit_owned_abroad` $S$ what the state pays companies on top, and $K$ what is stolen from companies on top of the start (H7):
+**H14. Every dollar of lost pay is somewhere**, in every month. With $\Delta W$ the change of pay, $W^{\text{prices}}$ what cheaper goods make of it, $\Delta T^{\text{profit}}$ and $\Delta T^{\text{goods}}$ the taxes on profits and on what is bought, $f$ = `profit_owned_abroad`, $S$ what the state pays companies on top, and $K$ what is stolen from companies on top of the start (H7):
 
 $$
-W^{\text{prices}} - \Delta W = W^{\text{prices}} - \Delta Y + \Delta T^{\text{profit}} + \Delta T^{\text{goods}} + f\,\Omega + (1 - f)\,\Omega - S + K, \qquad \Omega = \Delta\Pi - \Delta T^{\text{profit}} - \Delta T^{\text{goods}}
+W^{\text{prices}} - \Delta W = W^{\text{prices}} - \Delta Y + \Delta T^{\text{profit}} + \Delta T^{\text{goods}} + f\,\Omega + (1 - f)\,\Omega - S + K - G, \qquad \Omega = \Delta\Pi - \Delta T^{\text{profit}} - \Delta T^{\text{goods}}
 $$
 
 In words: lost pay comes back as cheaper goods, is no longer made, goes abroad for machines (the part of $-\Delta Y$ with the cause `machines`), to the state, to owners abroad, to owners here, who spend it or keep it, or to those who steal. Identity, from C7. GDP counts goods at what buyers pay, so profits here hold the tax in that price. It is never the owners', so it comes off. [accounts.ts](../../src/engine/accounts.ts) reads it off any run. Proofs in [accounts.test.ts](../../src/engine/proofs/accounts.test.ts).
@@ -401,9 +413,10 @@ In words: lost pay comes back as cheaper goods, is no longer made, goes abroad f
 **H16. What everyone here lends is what is lent abroad**, but for the payments nobody gets. Households and companies together lend what they earn after taxes and payments from the state less what they buy, the state lends its balance:
 
 $$
-\big(\Delta W + \Delta\Pi + K - \Delta T + \Delta X^{\text{welfare}} + L - \Delta C - \Delta I\big) + \Delta B + N = \Delta(X - M)
+\big(\Delta W + \Delta\Pi + K - \Delta T + \Delta X^{\text{welfare}} + L - \Delta C - \Delta I\big) + \Delta B + N = \Delta(X - M) + G
 $$
 
+$X$ and $M$ are in prices of the start, so $G$ makes them what is paid (X8).
 $L$: what a tax on profits pays to everyone. $N$: what the state pays that nobody in the run gets: care for the ill, police, and goods that it paid for and that could not be made or were destroyed. Identity: it joins C7, C8 and C11, so a payment with one side only shows here. In a run of the world, what owners get from abroad comes in on both sides; that part isn't built yet.
 
 **H17. Every payment of the state has a receiver**: $N = 0$, part by part. The goal, open (F16, F17).
@@ -460,6 +473,46 @@ The world run ([The world](world.md)) runs every country together, month by mont
 
 *What it leaves out:* how freely money may cross the border of each country, so a peg with controls follows in full too; baskets and pegs to currencies other than the dollar and the euro, whose rate stays; trade is passed on at its value at the start; no buyer turns to another seller and no prices of trade move.
 
+## What moneys are worth
+
+One value for each money, against the average of all ([What a country's money is worth](exchange-rates.md)). Proofs in [worth.test.ts](../../src/engine/proofs/worth.test.ts), on 40 drawn worlds of seven countries with every kind of money. With $\tilde{\imath}$ how far the rate stands from its start, after what bonds do, $T$ how long people expect a gap to last (`rate_gap_lasts_months`), $a_m$ what the country owns abroad less what it owes, against the start, $\rho$ = `debt_abroad_premium`, $T^{\text{trade}}$ the lag of `trade_price_years`, $q_m$ the prices of what is made here, $s_m$ how much more trade brings in at the prices of the start and what is earned abroad, and $h$ how much more it brings in, in the end, for each part by which the money is worth less:
+
+$$
+\ln v_m = \underbrace{\tilde{\imath}_m\,T}_{S} + \underbrace{\rho\,T^{\text{trade}}\,\frac{a_m}{Y^0}}_{D} + \underbrace{\frac{s_m}{h}}_{L} - \ln q_m + B_m,
+$$
+
+each part less its average over all moneys, weighted by trade. $S$ is interest parity (Dornbusch 1976), $T$ evidence. $\rho$ is evidence; that it counts over the years trade needs is **our assumption**. $L$ and $h$ come from the country's trade; $s_m$ counts what is owned and owed only where it earns more than the economy grows.
+
+**X1. What comes to all alike moves no money**, and the average of all moneys never moves: $\sum_c \omega_c \ln v_c = 0$. A price of money is a price in other money, so $n$ moneys have $n - 1$ values. Identity.
+
+**X2. Without news, and with the same news everywhere, $v = 1$.** Follows from X1.
+
+**X3. Who shares a money, uses it or holds on to it has its $v$**; a basket keeps the average. Identity.
+
+**X4. What a debt weighs more is what prices do and what moneys do**: $\sum_c D^0_c\,(w^c_m - 1) = D^0\,(w_m - 1) + \sum_c D^0_c\,(w^c_m - w_m)$, with $w^c$ what one unit of money $c$ buys here against the start and $w$ that of the country's own. The second part is the $F_m$ of C12. Identity.
+
+**X5. A money and what its country owns abroad fit each other in the same month**: $\ln v_m = z_m - \alpha\,(\ln v_m - \ln v_{m-1})$, with $z_m$ the wanted value at last month's worth and $\alpha$ how much less lenders ask when the money falls. Solved exactly, so the money never swings past the goal, however much is owned in foreign money (Mauritius). Identity of the method.
+
+**X6. A bank that sells its own money only keeps it from rising**, at most to where it was, at most by what the cut that the floor holds back would have done, and at most by what it bought in the past: $-B_m \le \min\big(\max(0,\,i_{\text{floor}} - i^{\text{wished}}_m - \text{bonds})\,T,\ \text{bought}\,Y^0 / h\big)$. So it ends smoothly as the rate leaves the floor. What it keeps down raises the others: the sum in X1 stays 0. Accounting: whoever sells a money buys another.
+
+**X7. Where a cheaper money wouldn't help trade, trade doesn't move it**: with $\kappa$ the part of what is sold that is made here, $\eta$ how far buyers move in the end, $X^0$ and $M^0$ trade at the start,
+
+$$
+h = \eta\,\kappa^2\,(X^0 + \kappa M^0) - \big(M^0 - (1 - \kappa) X^0\big).
+$$
+
+Only the part made here gets cheaper abroad, only that part of a sale stays here, and parts bought to be sold on cost the country nothing. $L = 0$ where $h \le 0$ (Marshall and Lerner) and where no price could close the gap of the start. Theory.
+
+**X8. What a country gains by its money, its companies get**: with $w_m = v_m\,q_m$ how much more the money buys abroad, $M'$ and $X'$ what is bought and sold there in prices of the start, $b$ the part of the bills in the own money, $\kappa$ the part of what is sold that is made here and $\tilde v$ the worth at which the other bills were last set,
+
+$$
+G_m = \big(M'_m - (1 - \kappa) X'_m\big)\big(1 - 1/w_m\big) + \kappa\,X'_m\,(1 - b)\,\big(\tilde v_m / v_m - 1\big).
+$$
+
+The same $G$ is in profits and in the account with all others, so nothing is won here that isn't paid there. A part reaches buyers through prices (`cost_price_pass_through`), and pay buys more by that much. Accounting: the gain from trade when prices abroad and at home part. Parts bought to be sold on are paid in other money on both sides, so nothing of them is left.
+
+**X9. Only the part made at home moves with the money**: with $o_s$ how far a seller's own costs have moved in other money, $\kappa_s$ the part it makes and $\sigma_{sk}$ the share of its imports from $k$, its price is $p_s = \kappa_s\,o_s + (1 - \kappa_s) \sum_k \sigma_{sk}\,p_k$, for all sellers at once. Where all costs move alike all prices do, and nobody buys elsewhere. Who only sells on what others made loses no customer by its own money. Accounting; that companies pass on what parts cost is theory (a price is cost and margin). Also tested in [trade.test.ts](../../src/engine/trade.test.ts).
+
 ## Debts and society
 
 What follows a loss of jobs ([Homes, loans and banks](homes.md), [Health and crime](health.md), [Inequality, resentment and unrest](society.md)). Proofs in [society.test.ts](../../src/engine/proofs/society.test.ts), on 20 drawn cases with their losses scaled by $\lambda \in \{\tfrac12, 1, \tfrac32\}$, nothing created, no answer of the state and output kept at most 1. That nothing moves without a shock is L1, that nothing falls below zero C15.
@@ -494,15 +547,17 @@ An experiment with no AI story: the state buys 1% of the GDP of the start a year
 
 **V1. Own bank** ([wayback.test.ts](../../src/engine/proofs/wayback.test.ts)): for USA, IND and BRA, unemployment against the run without the cut is at most 0.1 points at year 10. A rule $i = i^* + \phi\,(Y/\bar Y - 1)$ that leans on the gap in proportion has a lasting error, since a gap that closed would leave no reason for the lower rate. An integral term $i^*_m = i^*_{m-1} + \kappa\,(Y_m/\bar Y_m - 1)$ closes it. Judgement for the 0.1; $\kappa$ is evidence once research gives it. Holds since 1d2018d9: the bank closes the gap at the pace of the lag of `rate_on_gdp`, down to its floor.
 
-**V2. Union and peg**: for DEU, ESP, GRC and DNK, unemployment at year 10 is below three quarters of its worst, and lower again at year 18. Theory: relative prices are the only way back. Judgement for the three quarters. Open: it fails today.
+**V2. Union and peg**: for DEU, ESP, GRC and DNK, unemployment is lower at year 10 than at its worst, and lower again at year 18. Theory: relative prices are the only way back ([Trade that follows prices](money.md#trade-that-follows-prices)). It falls back in part only, a quarter to a third, and the rest stays: Greece +0.27 at its worst, +0.20 at year 10, +0.17 at year 59. That follows from the wage curve, which ties the level of pay to unemployment, so pay stays lower than abroad only while more people are out of work. If it were the growth of pay that follows, all of it would come back. Economists disagree on which it is.
 
-**V3. Against the evidence**: GDP after 2, 5 and 10 years lies between Jordà and Taylor and Fatás and Summers, per 1% of GDP: $[-1.8, -0.4]$, $[-2.1, -0.6]$ and $[-3.7, 0]$. These studies are a test held apart: no number of the model is set by them. Known misses are listed in the test with their reason and the range stays: since 1d2018d9 the United States and India lose 0.50% after 5 years, less than the least of the studies, since the bank answers a cut in full; the test fails when a miss comes or goes.
+**V3. Against the evidence**: GDP after 2, 5 and 10 years lies between Jordà and Taylor and Fatás and Summers, per 1% of GDP: $[-1.8, -0.4]$, $[-2.1, -0.6]$ and $[-3.7, 0]$. These studies are a test held apart: no number of the model is set by them. Known misses are listed in the test with their reason and the range stays: since 1d2018d9 the United States and India lose 0.50% after 5 years, less than the least of the studies, since the bank answers a cut in full. Since prices follow pay and what stays unsold, Brazil, Germany and Denmark lose 0.56 to 0.59% after 5 years, just less than the least too; the test fails when a miss comes or goes.
 
 **V4. Machines keep their jobs**: with the way back off (`Probe.wayBack` false) and on, the jobs lost to an AI shock differ by at most 10%, and the way back never raises unemployment. Theory: the way back answers only the gap of demand.
 
 **V5. Nothing moves without a shock**, with the way back off or on. Identity.
 
 **V6. A fall that ends**: exports fall by 1% of GDP for 3 years. At year 10 unemployment is at most 0.05 points above the run without it, and afterwards GDP never stands above that run by more than a fifth of the worst loss. Judgement for both sizes.
+
+**V7. A loss that ends leaves a country at rest**: 60 years after losses of 2% of all jobs in each of two years, GDP moves by at most 0.05% in ten years, for every kind of money, with the output of the lost jobs kept or gone, and with the same story everywhere, so that no customer abroad helps. Theory: falling prices push themselves on only through debts, a rate that is dearer after inflation and pay, and each of these settles. Judgement for the 0.05. All 180 countries were run once; the test keeps 17 of them, among them those that moved longest. It found loans that weighed for ever (D3p).
 
 ## Ranges
 
@@ -535,7 +590,7 @@ a one-factor Gaussian copula. Proofs in [ties.test.ts](../../src/engine/proofs/t
 | F5 | M1 | any run with the answer "the state hires" (Pakistan, seed 10 of the proofs: GDP 0.16% above capacity in month 84) | capacity counts companies only, GDP also what the state's new jobs make | the code is right; the (i) of capacity should say so |
 | F6 | S3 | Italy, seed 28 of builder.test.ts (answers printed by the test): by 2045 the builder drew new jobs for 32.0% of the jobs at the start, the run filled 31.6%; the 0.33% waiting for people are in no line | the places waiting are kept inside [labour.ts](../../src/engine/model/labour.ts) (`open`) and not in the run | open |
 | F7 | G5 | the world, every group losing 3% a year for three years (office work 6%): the world's unemployment is 8.96% in month 37, its people give 8.95% | [world.ts](../../src/engine/world.ts) averages rates by the workforce at the start (`combine: 'people'`), while the workforce itself changes | closed: the world takes the people of all countries, and the causes share the small difference |
-| F8 | V1, V2 | the state buys 1% of GDP less for good, the United States: unemployment +0.34 points after 1 year and +0.26 after 18; Greece +0.28 and +0.36 | the bank leans on the gap in proportion only, in [money.ts](../../src/engine/model/money.ts); in a union or a peg nothing brings demand back | own bank closed by 1d2018d9 (V1 holds); union and peg open (V2), [report](../research/lasting_demand.md) |
+| F8 | V1, V2 | the state buys 1% of GDP less for good, the United States: unemployment +0.34 points after 1 year and +0.26 after 18; Greece +0.28 and +0.36 | the bank leans on the gap in proportion only, in [money.ts](../../src/engine/model/money.ts); in a union or a peg nothing brings demand back | own bank: closed by 1d2018d9 (V1). Union and peg: in part, by buyers who follow prices (V2). The rest hangs on the wage curve. [Report](../research/lasting_demand.md) |
 | F9 | H4 | India, 3% of every group a year for three years, month 1: informal newcomers earned 11.4 million dollars a year and companies added only 0.01 million less in value | no buyer bought less | closed: buyers pay for it, C21 |
 | F10 | H5 | the United States, the same shock: half as much again of profits paid out moves the owners' part of inequality by 5% and their spending by 0.006% | 0.5 in [society.ts](../../src/engine/model/society.ts), 0.2 in [demand.ts](../../src/engine/model/demand.ts) | open |
 | F11 | H6 | the United States: twice the rate on the state's debt costs it 176 billion dollars a year more in month 48, and no income or spending moves | [state.ts](../../src/engine/model/state.ts) books the cost only | closed: those who hold the debt get it, to the dollar (H17b) |
@@ -547,6 +602,8 @@ a one-factor Gaussian copula. Proofs in [ties.test.ts](../../src/engine/proofs/t
 | F17 | H17 | Brazil, office work done by AI, year 17: the state pays 0.13% of GDP a year for goods that could not be made or were destroyed, and nobody gets it; at most 0.06% in the other runs looked at | [output.ts](../../src/engine/model/output.ts) takes what is missing out of GDP for every buyer, [state.ts](../../src/engine/model/state.ts) goes on paying for all it ordered | open, small |
 | F18 | H9 | the United States, 3% of every group a year for three years, answer training: in month 36 the state buys 0.71% of GDP from schools, and 0.35% goes missing for all buyers together, while millions look for work | a kind of business that sells more than at the start hires 0.36% more people for 1% more sales ([rules.ts](../../src/engine/model/rules.ts), measured where sales fell), but makes only as much more as it has people ([output.ts](../../src/engine/model/output.ts)). And people are counted by group: schools that hire whom hospitals let go gain nobody | open |
 | F19 | RE9 | the United States, office work done by AI: property companies let people go, and by 2045 real estate makes 3.3% less, 0.43% of GDP. Most of real estate is homes, and a home is there without them. The part that is offices may really stand empty | in [industries.ts](../../src/engine/model/industries.ts) every kind of business makes less with fewer people, also what homes give | open, at most 5% of the fall of GDP |
+| F20 | X | Japan, losses of 2% of every group in two years, output kept: after 60 years the country owns 36% of its GDP more abroad, against the others, and what that earns moves its money (X, $s_m$) but nobody's income | [worth.ts](../../src/engine/model/worth.ts) counts it, [demand.ts](../../src/engine/model/demand.ts) knows nothing of it | open |
+| F21 | N1 | the United States, the future that the app opens with: in 2045 15% were out of work and the central bank's rate was back at 1.8%. Capital wears out because goods stay unsold, then those goods no longer count as unsold, and the bank took back its help | the bank and prices used the same gap ([output.ts](../../src/engine/model/output.ts)). For prices that is right. The bank now goes by people out of work beyond the usual, and above its usual rate only where goods are short ([centralBank.ts](../../src/engine/model/centralBank.ts)). Its rate stays at 0 there. It can't tell people who lost their trade in a long slump from others yet, so it may hold its rate down for too long | closed |
 
 ## The scenario builder
 

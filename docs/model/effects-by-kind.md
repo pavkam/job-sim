@@ -33,7 +33,6 @@ Kinds: **a** accounting or a rule written down (law, a central bank's rule); **b
 | lasting_pay_loss | 1.4 | 0.2 | c | earnings lost years after a layoff (high) |
 | inflation_anchoring | 1.1 | 0.4 | c | |
 | credit_threshold | 1.1 | 0.4 | **d** (ours) | with credit_tightening |
-| phillips_kink | 1.0 | 0.4 | **d** (ours) | where prices stop falling |
 | qe_points | 0.9 | 0.4 | c | |
 | fisher_consumption_elasticity | 0.9 | 0.4 | c, ought to be b | debt deflation; by theory from each country's household debts |
 | loan_default_unemployment | 0.8 | 0.3 | **d** (ours) | other loans failing per point of unemployment |
@@ -60,7 +59,7 @@ Below these, nothing moves GDP or jobs by more than 0.2 points, tiers, health, u
 | 3. rate_on_gdp | The rate works through what it moves: debt service of households (cash), the user cost of capital in investment (row 9), homes (row 8), and the exchange rate. No reduced form on top. | household_debt_service_ratio, company_debt_service_ratio, capital_output_ratio, government_bond_yield_10y | **all four held, unread** |
 | 4. mortgage_arrears_without_work, loan_default_unemployment | A household falls behind when income after needs is below debt service and its liquid savings are used up; companies fail when profits no longer cover debt service, Φ((ln s − ln π)/σ). σ is the one behaviour number. | liquid_savings_months, mortgage_share, homeowner_share (all by group), household_debt_service_ratio, company_debt, company_debt_service_ratio, benefits | **all held, unread**, except company_debt (read) |
 | 5. house_price_unemployment | Price = rent ÷ (rate − growth + upkeep) (user cost): prices follow rents, which follow incomes, and the long rate. | government_bond_yield_10y, rent share of budgets, home_ownership_rate | **bond yield and ownership held, unread**; rents in budgets (read) |
-| 6. phillips_slope + phillips_kink | Prices follow unit labour costs: pay (wage_curve, c) over output per worker, times a markup; cost_price_pass_through and inflation_anchoring stay as c. The kink goes: downward rigidity is already in the wage curve's floor. | labour_share, import share of consumption | read |
+| 6. phillips_slope | Prices follow pay (wage_curve, c) through costs, with the cuts that never come (pay_never_cut, c). **Done**, the bend is gone. The slope is left for what companies can't sell. | labour_share | read |
 | 7. precautionary_saving_rise_later | Buffer stock: households rebuild liquid savings towards a target number of months of income, the target rising with the chance of losing a job. | liquid_savings_months by group, job_finding_rate, unemployment_rate | **liquid savings held, unread**; the others read |
 | 8. investment_response_wait / _long | **Done.** Capital of each kind of business follows the sales it expects, and what it invests closes the gap. The old numbers are tests. | capital_per_value_added, business_capital_to_gdp, state_investment_share_gdp | **read** |
 | 9. construction_cut_homes_* | Stock of dwellings: new building = δ_H·H + (H* − H)/T_H, H* from households and incomes . | dwellings stock and its wear | **to read** (Eurostat N111N, BEA) |

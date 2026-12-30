@@ -11,12 +11,12 @@ How a job loss becomes lower state income, step by step, with the page that expl
 <!-- example:ghana -->
 Ghana, where 90% of work is informal. 10% of the jobs in shops, food and hotels end in 2027, spread over the year, 80% of output kept. After one year, from the engine:
 
-1. **Jobs end.** 372,913 jobs are drawn as lost, and companies cut 50,363 more because they sell less. [Losing and finding work](model/work.md#jobs-that-end)
-2. **Little to live on.** Nobody who loses a job has a right to unemployment benefits, and basic support replaces 7% of pay, too little to count as income. People without work and without benefits: 473,702 at the start, 787,699 now. [Benefits, support or nothing](model/work.md#benefits-support-or-nothing)
-3. **Informal work.** Many fall back on informal work, at lower pay: 35,899 people after a year. So unemployment rises only from 3.2% to 5.4%. [Leaving](model/work.md#leaving)
-4. **Pay falls.** All pay together changes by −$2,115 million a year: −$1,237 million because there are fewer jobs, −$912 million because pay is lower, in informal work and where people crowd in. [Pay](model/pay.md)
-5. **Spending falls.** Household spending changes by −$1,821 million a year. [Spending and the loop to jobs](model/spending.md)
-6. **The state collects less.** Its income changes by −$282 million a year: −$136 million in tax on pay, −$143 million in tax on spending and −$1 million in tax on profits, which rise when companies pay less. [The state](model/state.md#taxes)
+1. **Jobs end.** 372,913 jobs are drawn as lost, and companies cut 50,292 more because they sell less. [Losing and finding work](model/work.md#jobs-that-end)
+2. **Little to live on.** Nobody who loses a job has a right to unemployment benefits, and basic support replaces 7% of pay, too little to count as income. People without work and without benefits: 473,702 at the start, 787,641 now. [Benefits, support or nothing](model/work.md#benefits-support-or-nothing)
+3. **Informal work.** Many fall back on informal work, at lower pay: 35,896 people after a year. So unemployment rises only from 3.2% to 5.4%. [Leaving](model/work.md#leaving)
+4. **Pay falls.** All pay together changes by −$2,096 million a year: −$1,237 million because there are fewer jobs, −$912 million because pay is lower, in informal work and where people crowd in. [Pay](model/pay.md)
+5. **Spending falls.** Household spending changes by −$1,816 million a year. [Spending and the loop to jobs](model/spending.md)
+6. **The state collects less.** Its income changes by −$281 million a year: −$134 million in tax on pay, −$142 million in tax on spending and −$2 million in tax on profits, which rise when companies pay less. [The state](model/state.md#taxes)
 <!-- /example -->
 
 Each step happens every month, in the order on [The month](model/month.md), and each feeds the next month: less spending means fewer sales, which costs more jobs.

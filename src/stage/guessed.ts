@@ -10,6 +10,8 @@ export const STARTS_FROM: Partial<Readonly<Record<MetricId | EarnId, readonly In
   consumption: ['gdp', 'household_consumption'],
   taxRevenue: ['gdp', 'tax_revenue'],
   welfareCost: ['gdp', 'welfare_spending'],
+  publicDebt: ['public_debt'],
+  debtOwed: ['gdp', 'public_debt'],
   averagePay: ['average_pay'],
   informalIncome: ['pay_by_group', 'informal_share'],
   gini: ['income_share_by_band'],

@@ -95,7 +95,7 @@ export const LINKS: readonly ModelLink[] = [
       'precautionary_saving_rise_later',
       'precautionary_saving_ceiling',
       'phillips_slope',
-      'phillips_kink',
+      'pay_never_cut',
       'inflation_anchoring',
       'rate_rule_inflation',
       'rate_smoothing',
@@ -358,8 +358,32 @@ export const LIMITS: readonly { readonly simple: string; readonly lost: string }
   },
   {
     simple:
-      'Exchange rates stand still, and the central bank’s rate doesn’t change what home loans cost.',
-    lost: 'The cushion of a cheaper currency or, for poor countries, one more shock.',
+      'What a country’s money is worth moves with interest, prices, trade and what the country owes abroad. But nobody flees into the dollar when the world is in trouble, and a money tied to another never breaks loose.',
+    lost: 'Sudden falls of a money, which hit poor countries hardest.',
+  },
+  {
+    simple:
+      'A central bank whose rate was low at the start can hardly cut it. Others can, so its country’s money gets dearer and it sells less abroad. Countries tied to the dollar sell less too when the dollar rises.',
+    lost: 'What such countries would do about it. Thailand and Jordan lose more here than we think is likely.',
+  },
+  {
+    simple:
+      'Where prices rose fast at the start, as in Turkey, the central bank keeps its rate high all the time.',
+    lost: 'The cuts that would follow once prices calm down. Turkey loses too much here.',
+  },
+  {
+    simple:
+      'Once goods are short, a central bank here looks only at that, and no longer at people out of work.',
+    lost: 'A steady course. Brazil, Colombia and some others go up and down in waves of about 1% that aren’t real.',
+  },
+  {
+    simple:
+      'Some countries buy far more abroad than they sell, or only pass on what others made. There trade doesn’t move what their money is worth.',
+    lost: 'What would move it instead, such as money that migrants send home.',
+  },
+  {
+    simple: 'The central bank’s rate doesn’t change what home loans cost.',
+    lost: 'The help that a lower rate gives to people with a loan on their home.',
   },
   {
     simple: 'People stand alone, not as couples or families.',

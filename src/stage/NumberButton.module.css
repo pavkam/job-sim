@@ -1,0 +1,4 @@
+/* What stands in it is laid out by the button. */
+.shown {
+  display: contents;
+}

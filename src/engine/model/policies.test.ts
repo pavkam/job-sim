@@ -436,7 +436,7 @@ describe('what an answer costs in the end', () => {
   );
 
   it.each(cases)(
-    '%s, %s: paid, less what comes back, plus interest and bank rescues, is what the state owes more',
+    '%s, %s: paid, less what comes back, plus interest and bank rescues, is what the state owes more at the same prices',
     (policy, _, where) => {
       const [without, withIt] = [
         exampleRun(where, scenarioWith(0.03)),
@@ -458,7 +458,10 @@ describe('what an answer costs in the end', () => {
         over('taxRevenue') +
         // Kept as a share of a year of GDP.
         atEnd('bankRescue') * without.metrics.gdp.baseline;
-      const owed = atEnd('debtOwed');
+      // The debt is owed in money, so other prices make the same debt weigh more or less.
+      const byPrices = ({ metrics }: Run): number =>
+        metrics.debtOwed.causes.find(({ id }) => id === 'prices')!.values.at(-1)!;
+      const owed = atEnd('debtOwed') - (byPrices(withIt) - byPrices(without));
       expect(Math.abs(parts - owed)).toBeLessThan(1e-6 * without.metrics.gdp.baseline);
     },
   );

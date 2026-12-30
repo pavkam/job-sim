@@ -129,15 +129,15 @@ describe('the countries of model/', () => {
     ).toEqual([]);
   });
 
-  it('bring their own rule: with money of its own, Germany would get its whole gap answered', () => {
+  it('bring their own rule: with money of its own, Saudi Arabia would answer its slump', () => {
     const alone: Country = {
-      ...germany,
-      currency: { ...germany.currency, usedIn: () => ownCurrency(0.025) },
+      ...saudiArabia,
+      currency: { ...saudiArabia.currency, usedIn: () => ownCurrency(0.045) },
     };
     const rateOf = (country: Country) =>
-      simulation({ countries: [country], scenario: lost('DEU', 0.002) }).get('DEU')!.money!
+      simulation({ countries: [country], scenario: lost('SAU', 0.002) }).get('SAU')!.money!
         .policyRate!.values;
-    expect(Math.min(...rateOf(alone))).toBeLessThan(Math.min(...rateOf(germany)));
+    expect(Math.min(...rateOf(alone))).toBeLessThan(Math.min(...rateOf(saudiArabia)));
   });
 
   it('have the rate of the money they hold on to or use, which no slump of their own moves', () => {
@@ -174,7 +174,8 @@ describe('the countries of model/', () => {
     const scenario = lost('USA', 0.02);
     const together = simulation({ countries: COUNTRIES, scenario });
     const quiet = simulation({ countries: [brazil], scenario: emptyScenario('BRA', 2026, 2035) });
-    const gdp = (runs: typeof together) => runs.get('BRA')!.metrics.gdp.values.at(-1)!;
+    // At the bottom of the slump. Years later its money has moved and Brazil may stand a little above.
+    const gdp = (runs: typeof together) => Math.min(...runs.get('BRA')!.metrics.gdp.values);
     expect(gdp(together)).toBeLessThan(gdp(quiet));
   });
 });

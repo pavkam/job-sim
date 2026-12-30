@@ -72,7 +72,7 @@ export function behindPrices(crisis: PriceCrisis): Explanation {
       [
         `Without the crisis prices rise by ${usualWords(crisis)}. Nobody knows how they would really have gone on.`,
         'We gave the model how many people were really out of work, spread evenly over the months between the yearly numbers. Nothing else of the crisis.',
-        'More people out of work slow prices down, up to a limit. What people expect follows slowly, and what counts as normal unemployment follows too.',
+        'With more people out of work, more goods find no buyer, and that slows prices down. Where pay would have to be cut for it, a part of the cuts never comes, and prices fall by less. What people expect follows slowly.',
         'What really happened is the rise of consumer prices of each year, one after another.',
         fitted
           ? 'We set the limit in our rule by this crisis and others, so it proves little that this fits.'

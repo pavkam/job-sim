@@ -9,16 +9,15 @@ import {
   stillMoney,
   type Currency,
 } from './currency';
-import { beginMoney, PUSH_PER_EFFECT } from './money';
+import { beginMoney, PUSH_PER_EFFECT, type Money, type MoneySetup } from './money';
 import type { Work } from './month';
 
 /** All the bank reads of the labour market itself. */
-const NOBODY_INFORMAL = { informalNet: 0 } as Work;
+const NOBODY_INFORMAL = { paySaved: 0 } as Work;
 
 /** The money effects at the defaults of data/effects/money.csv. */
 const RULES: Record<string, number> = {
   phillips_slope: -0.2,
-  phillips_kink: 0.05,
   inflation_anchoring: 0.8,
   rate_rule_inflation: 1.5,
   rate_smoothing: 0.85,
@@ -28,13 +27,13 @@ const RULES: Record<string, number> = {
   rate_unemployment_fade: 0.01,
   rate_on_gdp: -0.006,
   cost_price_pass_through: 0.85,
-  // Normal unemployment stands still here, but in the test of its own.
-  nairu_follow_speed: 0,
+  household_loan_years: 18,
+  pay_never_cut: 0.28,
 };
 const effects = { of: (id: string) => RULES[id]! } as unknown as Effects;
 /**
- * A book whose unemployment stands this far above its start, with GDP below what companies can make by twice as much (Okun), so
- * that the rule on the output gap cuts as the rule on unemployment would.
+ * A book whose unemployment stands this far above its start, which is what the bank looks at, with GDP below what companies can make
+ * by twice as much (Okun), which is what prices go by.
  */
 const bookWith = (gap: number) =>
   ({
@@ -57,9 +56,26 @@ const setup = {
   gdp0: 1000,
   consumption0: 600,
   investment0: 200,
+  // Room enough for pay to fall behind prices without a cut in money.
+  usualRise: 1,
 };
+/** Money that sees how far GDP in the book of the month stands from what companies can make. */
+function begin(currency: Currency, own: MoneySetup): Money {
+  let book: Book | undefined;
+  const money = beginMoney(currency, {
+    ...own,
+    gap: () => (book ? (book.change('gdp', 0) - book.change('capacity', 0)) / setup.gdp0 : 0),
+  });
+  return {
+    ...money,
+    step(month, work, now) {
+      book = now;
+      return money.step(month, work, now);
+    },
+  };
+}
 const run = (use: keyof typeof CURRENCIES | Currency, gap: number, months: number, more = {}) => {
-  const money = beginMoney(typeof use === 'string' ? CURRENCIES[use] : use, { ...setup, ...more });
+  const money = begin(typeof use === 'string' ? CURRENCIES[use] : use, { ...setup, ...more });
   let now = money.step(1, NOBODY_INFORMAL, bookWith(gap));
   for (let m = 2; m <= months; m++) {
     now = money.step(m, NOBODY_INFORMAL, bookWith(gap));
@@ -70,14 +86,14 @@ const run = (use: keyof typeof CURRENCIES | Currency, gap: number, months: numbe
 describe('money', () => {
   it('passes a part of the pay companies save on to prices over some years, and counts it as inflation', () => {
     // 10 a year saved on what is still made, with nobody out of work: prices fall by the part passed on, and nothing else moves them.
-    const money = beginMoney(CURRENCIES.peg, { ...setup, savedPay: () => 10, months: 120 });
+    const money = begin(CURRENCIES.peg, { ...setup, savedPay: () => 10, months: 120 });
     let now = money.step(1, NOBODY_INFORMAL, bookWith(0));
     for (let m = 2; m <= 120; m++) {
       now = money.step(m, NOBODY_INFORMAL, bookWith(0));
     }
     // Within some years nearly all of it: a twenty-fourth of what is left each month.
-    expect(now.cheaper).toBeGreaterThan(0.99 * 0.85 * 10);
-    expect(now.cheaper).toBeLessThan(0.85 * 10);
+    expect(now.costLevel).toBeLessThan(1 - (0.99 * 0.85 * 10) / 1000);
+    expect(now.costLevel).toBeGreaterThan(1 - (0.85 * 10) / 1000);
     // Prices also follow what people come to expect, so they end a little below what the saving alone gives.
     expect(now.priceLevel).toBeLessThan(1 - (0.85 * 10) / 1000 + 1e-4);
     expect(now.priceLevel).toBeGreaterThan(1 - (2 * 0.85 * 10) / 1000);
@@ -88,11 +104,12 @@ describe('money', () => {
     expect(parts).toBeCloseTo(run.priceLevel.values[120]! - 1, 10);
   });
 
-  it('leaves prices and the rate where they started where nothing is known of the money, and needs the effects for any other', () => {
-    const money = beginMoney(stillMoney, {});
+  it('keeps everything where it started for a money without a bank, and needs the effects for any other', () => {
+    const money = beginMoney({ kind: 'none', decides: {} }, {});
     const first = money.step(1, NOBODY_INFORMAL, {} as Book);
-    const { expectedRate, ...rest } = first;
+    const { expectedRate, expectedMoved, ...rest } = first;
     expect(expectedRate(5)).toBeUndefined();
+    expect(expectedMoved(5)).toBe(0);
     expect(rest).toEqual({
       inflation: 0,
       priceLevel: 1,
@@ -101,11 +118,17 @@ describe('money', () => {
       ratePush: 0,
       spendingPush: 0,
       investmentPush: 0,
-      cheaper: 0,
       costLevel: 1,
+      homeCost: 1,
+      homePrice: 1,
+      importsDearer: 0,
+      pricesAgainstLoans: 0,
+      rateMoved: 0,
+      value: 1,
     });
     expect(money.step(2, NOBODY_INFORMAL, {} as Book)).toBe(first);
     expect(() => beginMoney(CURRENCIES.basket, {})).toThrow(/needs the effects/);
+    expect(() => beginMoney(stillMoney, {})).toThrow(/needs the effects/);
   });
 
   it('moves nothing without a slump', () => {
@@ -122,54 +145,65 @@ describe('money', () => {
     }
   });
 
-  it('lowers prices no further once unemployment is past the kink, because pay is seldom cut', () => {
-    // Ten points more out of work push as hard as five: in the long run a quarter more, once expectations follow.
-    const deep = run('target', 0.1, 360);
-    expect(deep.inflation).toBeCloseTo((-0.2 * 0.05) / 0.8, 5);
-    expect(run('target', 0.05, 360).inflation).toBeCloseTo(deep.inflation, 8);
-    // Fourteen years of a deep slump take prices about 1.2% a year below their path, not a quarter in all.
-    expect(1 - run('target', 0.1, 168).priceLevel).toBeLessThan(0.17);
+  it('lowers prices for goods that companies can’t sell, and not for people whose work machines do', () => {
+    const inBook = (unemployed: number, gdp: number, capacity: number) =>
+      ({
+        change: (id: string) => ({ unemploymentRate: unemployed, gdp, capacity })[id] ?? 0,
+        part: () => 0,
+      }) as unknown as Book;
+    const inflation = (book: Book): number => {
+      const money = begin(CURRENCIES.peg, setup);
+      let now = money.step(1, NOBODY_INFORMAL, book);
+      for (let m = 2; m <= 120; m++) {
+        now = money.step(m, NOBODY_INFORMAL, book);
+      }
+      return now.inflation;
+    };
+    // Ten points out of work, and companies sell all they can make: nothing is unsold.
+    expect(inflation(inBook(0.1, 0, 0))).toBeCloseTo(0, 12);
+    expect(inflation(inBook(0.1, -20, -20))).toBeCloseTo(0, 12);
+    expect(inflation(inBook(0, -20, 0))).toBeLessThan(-0.003);
   });
 
-  it('lets the push of a lasting slump fade, as normal unemployment follows it', () => {
-    RULES.nairu_follow_speed = 0.1;
-    try {
-      const early = run('target', 0.05, 24);
-      const late = run('target', 0.05, 360);
-      expect(early.inflation).toBeLessThan(0);
-      // After thirty years at five points more, normal unemployment has nearly caught up: the push is nearly gone.
-      expect(late.inflation).toBeLessThan(0);
-      expect(Math.abs(late.inflation)).toBeLessThan(0.2 * Math.abs(early.inflation));
-    } finally {
-      RULES.nairu_follow_speed = 0;
+  it('lowers prices through pay by the part of pay in what is made, once', () => {
+    // Pay falls by 30 a year of 600: prices by the part passed on. The push of unsold goods leaves the part of pay to pay.
+    const paid = { paySaved: 30 } as Work;
+    const money = begin(CURRENCIES.peg, { ...setup, payShare: 0.6, months: 240 });
+    for (let m = 1; m <= 240; m++) {
+      money.step(m, paid, bookWith(0));
     }
+    const { causes } = money.finish!().priceLevel;
+    const byPay = causes.find(({ id }) => id === 'pay')!.values[240]!;
+    expect(byPay).toBeCloseTo((-0.85 * 30) / 1000, 3);
+    const push = (payShare: number): number => run('peg', 0.01, 2, { payShare }).inflation;
+    expect(push(0.6) / push(0)).toBeCloseTo(1 - 0.85 * 0.6, 2);
   });
 
   it('lowers prices a little and the rate by the rule, at most to the floor', () => {
-    // One point more unemployment: the curve lowers inflation by 0.2 points, a quarter more once expectations follow.
+    // GDP 2% below what companies can make: the curve lowers inflation by 0.4 points, a quarter more once expectations follow.
     const now = run('target', 0.01, 240);
-    expect(now.inflation).toBeCloseTo(-0.002 / 0.8, 5);
+    expect(now.inflation).toBeCloseTo(-0.004 / 0.8, 5);
     // A gap that lasts: the bank cuts on until the floor, since its cut never closes a gap that stays.
     expect(now.policyRate).toBe(0);
     expect(run('target', 0.1, 120).policyRate).toBe(0);
-    // It moves to the rate that closes the gap over the 18 months until its rate is felt in full: with GDP 2% below what
-    // companies can make and 0.6% of GDP per point of rate, 2/0.6 points over 18 months. The first month in full, then by less,
+    // It moves to the rate that closes the gap over the 18 months until its rate is felt in full: with 1% of the
+    // people out of work and 0.6% of GDP per point of rate, 1/0.6 points over 18 months. The first month in full, then by less,
     // since a part of its help is on its way.
-    const money = beginMoney(CURRENCIES.target, { ...setup, months: 12 });
+    const money = begin(CURRENCIES.target, { ...setup, months: 12 });
     for (let m = 1; m <= 12; m++) {
       money.step(m, NOBODY_INFORMAL, bookWith(0.01));
     }
     const closing = money.finish!().policyRate!.causes.find(({ id }) => id === 'sales')!.values;
-    expect(closing[2]).toBeCloseTo(-0.02 / 0.6 / CLOSE_WITHIN, 10);
+    expect(closing[1]).toBeCloseTo(-0.01 / 0.6 / CLOSE_WITHIN, 10);
     expect(closing[12]! - closing[11]!).toBeLessThan(0);
-    expect(closing[12]! - closing[11]!).toBeGreaterThan(closing[2]!);
+    expect(closing[12]! - closing[11]!).toBeGreaterThan(closing[1]!);
     // Cheaper money pushes spending and investment up, by their shares.
     expect(now.spendingPush).toBeGreaterThan(0);
     expect(now.spendingPush / now.investmentPush).toBeCloseTo(3, 6);
   });
 
   it('hands the run its rate and prices, with causes that add up, and says who decides', () => {
-    const money = beginMoney(CURRENCIES.union, { ...setup, months: 120 });
+    const money = begin(CURRENCIES.union, { ...setup, months: 120 });
     for (let m = 1; m <= 120; m++) {
       money.step(m, NOBODY_INFORMAL, bookWith(m < 60 ? 0.08 : 0.02));
     }
@@ -187,7 +221,7 @@ describe('money', () => {
     }
     expect(made.priceLevel.values[120]).toBeLessThan(1);
     const franc = followingCurrency('peg', 0.04, { decidedBy: 'the European Central Bank' });
-    const peg = beginMoney(franc, { ...setup, months: 12 });
+    const peg = begin(franc, { ...setup, months: 12 });
     expect(peg.finish!()).toMatchObject({
       regime: 'peg',
       decidedBy: 'the European Central Bank',
@@ -209,9 +243,10 @@ describe('money', () => {
   });
 
   it("gives a basket and another country's currency the rate from abroad, as a peg", () => {
-    const plain = ({ expectedRate, ...rest }: ReturnType<typeof run>) => ({
+    const plain = ({ expectedRate, expectedMoved, ...rest }: ReturnType<typeof run>) => ({
       ...rest,
       in5: expectedRate(5),
+      moved5: expectedMoved(5),
     });
     const peg = run('peg', 0.03, 120);
     expect(plain(run('basket', 0.03, 120))).toEqual(plain(peg));
@@ -219,13 +254,22 @@ describe('money', () => {
     expect(peg.policyRate).toBe(0.04);
   });
 
-  /** GDP that lacks 2% for good, but for what the bank's help makes of it: the gap a month later. */
+  /** GDP that lacks 2% for good and leaves 2% of the people without work, but for what the bank's help makes of it: the gap a month later. */
   const lastingGap = (use: 'target' | 'union', months: number, more = {}) => {
-    const money = beginMoney(CURRENCIES[use], { ...setup, ...more });
+    // With prices that stand still, to see alone what the bank does about the gap.
+    const still = { of: (id: string) => (id === 'phillips_slope' ? 0 : RULES[id]!) };
+    const money = begin(CURRENCIES[use], {
+      ...setup,
+      effects: still as unknown as Effects,
+      ...more,
+    });
     const gaps = [-0.02];
     for (let m = 1; m <= months; m++) {
       const gdp = gaps.at(-1)! * 1000;
-      const book = { change: (id: string) => (id === 'gdp' ? gdp : 0), part: () => 0 };
+      const book = {
+        change: (id: string) => (id === 'gdp' ? gdp : id === 'unemploymentRate' ? -gdp / 1000 : 0),
+        part: () => 0,
+      };
       const now = money.step(m, NOBODY_INFORMAL, book as unknown as Book);
       gaps.push(-0.02 + (now.spendingPush + now.investmentPush) / PUSH_PER_EFFECT / 1000);
     }
@@ -242,14 +286,30 @@ describe('money', () => {
     expect(slow.at(-1)).toBeCloseTo(0, 6);
   });
 
+  it('takes back its help once people have work, and goes above its usual rate only where goods are short', () => {
+    const money = (unsold: number) => {
+      const own = beginMoney(CURRENCIES.target, { ...setup, months: 240, gap: () => unsold });
+      let rate = 0;
+      for (let m = 1; m <= 240; m++) {
+        // Two years of a slump, then fewer people out of work than usual.
+        const people = m <= 24 ? 0.02 : -0.01;
+        const book = { change: () => people, part: () => 0 } as unknown as Book;
+        rate = own.step(m, NOBODY_INFORMAL, book).policyRate;
+      }
+      return rate;
+    };
+    expect(money(0)).toBeCloseTo(0.04, 4);
+    expect(money(0.01)).toBeGreaterThan(0.045);
+  });
+
   it("closes the union's gap, not that of one member: with a quarter of the union, three quarters of it stay", () => {
     expect(lastingGap('union', 480).at(-1)).toBeCloseTo(-0.02 * 0.75, 6);
   });
 
   it('lets a union member move its bank by its weight, and a peg not at all', () => {
     // The first move, before any help is felt.
-    const own = run('target', 0.01, 2).policyRate - 0.04;
-    expect(run('union', 0.01, 2).policyRate - 0.04).toBeCloseTo(0.25 * own, 10);
+    const own = run('target', 0.01, 1).policyRate - 0.04;
+    expect(run('union', 0.01, 1).policyRate - 0.04).toBeCloseTo(0.25 * own, 10);
     const pegged = run('peg', 0.01, 240);
     expect(pegged.policyRate).toBe(0.04);
     // Prices fall all the same, so money gets dearer after inflation and spending falls.
@@ -257,20 +317,42 @@ describe('money', () => {
     expect(pegged.spendingPush).toBeLessThan(0);
   });
 
+  it('lets prices fall less once pay would have to be cut in money', () => {
+    // 20% of GDP stays unsold: prices would fall by 4% a year and more.
+    const fall = (usualRise: number) => run('peg', 0.1, 24, { usualRise }).inflation;
+    expect(run('peg', 0.1, 1, { usualRise: 0.02 }).inflation).toBeCloseTo(0, 12);
+    const [free, held] = [fall(1), fall(0.02)];
+    expect(free).toBeLessThan(-0.04);
+    expect(held).toBeGreaterThan(free);
+    expect(held).toBeLessThan(-0.02);
+    // The less pay usually rises, the sooner it takes cuts. A small slump needs none.
+    expect(fall(0)).toBeGreaterThan(held);
+    expect(run('peg', 0.005, 24, { usualRise: 0.02 }).inflation).toBe(
+      run('peg', 0.005, 24, { usualRise: 1 }).inflation,
+    );
+  });
+
+  it('lets a union cut in full where the same happens to all its members', () => {
+    const own = run('target', 0.01, 60).policyRate;
+    expect(run('union', 0.01, 60, { alone: false }).policyRate).toBe(own);
+    expect(run('union', 0.01, 60, { alone: true }).policyRate).toBeGreaterThan(own);
+    expect(run('peg', 0.01, 60, { alone: false }).policyRate).toBe(0.04);
+  });
+
   it('feels a held rate in full within about half a year, and buys bonds for part of a cut below the floor', () => {
     const held = run({ ...CURRENCIES.peg, bank: holds(0.01) }, 0, FELT_WITHIN * 6);
     expect(held.ratePush).toBeCloseTo(1, 2);
     const deep = run('target', 0.1, 240);
-    // The rule wants far below zero; bonds stand in for qe_points of it. Expected inflation, a quarter point lower past the
-    // kink, takes back a little.
+    // The rule wants far below zero; bonds stand in for qe_points of it. Expected inflation, a point lower for
+    // the 20% of GDP that stay unsold, takes back a little.
     expect(deep.policyRate).toBe(0);
-    expect(deep.realRate).toBeCloseTo(0 - 0.012 - 0.04 + (0.2 * 0.2 * 0.05) / 0.8, 4);
+    expect(deep.realRate).toBeCloseTo(0 - 0.012 - 0.04 + (0.2 * 0.2 * 0.2) / 0.8, 4);
   });
 
   it('shows no rate where nobody publishes it, and takes that of the bank it follows', () => {
     const line = (value: number) => new Float64Array(13).fill(value);
     const anchor = { rate: 0.04, change: line(-0.01), bonds: line(0), lasts: line(6) };
-    const unknown = beginMoney(followingCurrency('peg', undefined, {}, { follows: 'USD' }), {
+    const unknown = begin(followingCurrency('peg', undefined, {}, { follows: 'USD' }), {
       ...setup,
       months: 12,
       abroad: () => ({ anchor }),
@@ -281,7 +363,7 @@ describe('money', () => {
     // A point lower for 6 months, then back within 18: over the year that is (6 + 6 - (0 + 1 + ... + 5) / 18) / 12 of the point.
     expect(now.expectedRate(1)).toBeCloseTo(0.04 - (0.01 * (12 - 15 / 18)) / 12, 12);
     expect(unknown.finish!().policyRate).toBeUndefined();
-    const alone = beginMoney(followingCurrency('peg', undefined, {}, { follows: 'USD' }), setup);
+    const alone = begin(followingCurrency('peg', undefined, {}, { follows: 'USD' }), setup);
     expect(alone.step(1, NOBODY_INFORMAL, bookWith(0)).expectedRate(1)).toBeUndefined();
   });
 });

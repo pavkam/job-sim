@@ -55,7 +55,7 @@ export function togetherChange(
 }
 
 /** Between what and what it may be, in the words of its line. */
-export const togetherRange = (id: TogetherId, range: Ends, baseline: number, entry: number) =>
+export const togetherRange = (id: MetricId, range: Ends, baseline: number, entry: number) =>
   id === 'publicDebt'
     ? `(${formatPercent(range.low[entry]!, 0)} to ${formatPercent(range.high[entry]!, 0)})`
     : rangeInWords(range, baseline, entry);

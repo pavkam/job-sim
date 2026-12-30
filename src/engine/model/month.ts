@@ -25,6 +25,8 @@ export interface Work {
   readonly pricesGain: number;
   /** What buyers pay people who fell back on informal work and no longer spend at companies, dollars a year (informal.ts). */
   readonly informalNet: number;
+  /** What companies pay less for the same work because more people look for it, dollars a year. */
+  readonly paySaved: number;
 }
 
 /** Changes in what is asked for, US dollars a year: spending of households by reason, then investment. */
@@ -61,6 +63,8 @@ export interface Wanted {
   readonly informalNet: number;
   /** Share of the exports that other countries no longer buy. */
   readonly lostAbroad: number;
+  /** What people here buy at home instead of abroad because goods from here got cheaper against those, dollars a year. */
+  readonly replaced: number;
   /** What the central bank's rate changes in what households and companies spend. The first is part of wantedSpending. */
   readonly byRate: number;
   readonly byRateInvesting: number;
@@ -75,6 +79,8 @@ export interface Wanted {
    * wantedSpending. Sales of each kind of business follow it, because each buyer cuts other things first.
    */
   readonly byBuyer: Float64Array;
+  /** The capital each kind of business has and would also have at the bank's usual rate, against its start. Read only. */
+  readonly capital: Float64Array;
 }
 
 /**
@@ -95,10 +101,17 @@ export interface MoneyNow {
   /** What the rate adds to what households and companies spend, dollars a year. */
   readonly spendingPush: number;
   readonly investmentPush: number;
-  /** Of the pay companies save on what they still make, what reaches the prices of what they sell, dollars a year. */
-  readonly cheaper: number;
   /** What households pay against the start for the same goods, from costs alone: what they buy from abroad doesn't get cheaper. */
   readonly costLevel: number;
+  /** Prices against those that people reckoned with when they took the loans that they still owe: 0 where all came as expected. */
+  readonly pricesAgainstLoans: number;
+  /** What the country's money is worth against all others, 1 at the start (worth.ts). */
+  readonly value: number;
+  /** What is made here costs against the start, in the country's own money: all of it, and from what it costs to make it alone. */
+  readonly homePrice: number;
+  readonly homeCost: number;
+  /** How much dearer what is bought abroad is in the shops by now, because the money is worth less. Below 0 cheaper. */
+  readonly importsDearer: number;
   /**
    * The mean of the rate people expect over the coming years, a share a year: the bank's rule as they see it. The rate stays as far
    * from its start as now while the gap lasts, as long as its shrinking over the past year says, then comes back to the start
@@ -106,6 +119,9 @@ export interface MoneyNow {
    * rate and its anchor isn't in the run: a change of it is still known (`realRate`), its level isn't.
    */
   readonly expectedRate: (years: number) => number | undefined;
+  /** How far the bank's rate and that mean have moved from their start: known also where nobody publishes the rate. */
+  readonly rateMoved: number;
+  readonly expectedMoved: (years: number) => number;
 }
 
 /** Who buys: the 8 groups first, then owners, then what everyone shares alike. */

@@ -61,6 +61,10 @@ Every shown number, chart and table has a small (i). One click opens the same pa
 - `scripts/team` is for a team of agents that works without a remote. Others open a pull request, see `CONTRIBUTING.md`.
 - End commit messages with the attribution line your own session gives you.
 
+## Tasks
+- A task on the board is a piece that lands within two hours. One at a time each. Claim it when you begin, close it when it is on `main`.
+- What turns out larger is split: land what works, make tasks of the rest and tell the lead. A theme is a lane, never a claimed task.
+
 ## Checks
 - Before landing, about five minutes: types, lint, the tests that reach your change, one look at the running thing.
 - Heavy commands (whole lint or check, builds, browsers, videos) go through `scripts/team/heavy.sh <command>`, which runs two at a time from four cores on, else one. A landing has a place of its own and waits only for other landings. Whole test projects count as heavy too. Others work on the same computers. Lint only the files you changed while you work, and close browsers and dev servers that you don't need.

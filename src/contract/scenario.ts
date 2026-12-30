@@ -62,6 +62,9 @@ export interface Scenario {
 export function yearCount(scenario: Pick<Scenario, 'from' | 'to'>): number {
   return scenario.to - scenario.from + 1;
 }
+export function monthCount(scenario: Pick<Scenario, 'from' | 'to'>): number {
+  return yearCount(scenario) * 12;
+}
 
 /**
  * The shares the engine uses: never negative, and losses stop when the group's starting jobs are used up.

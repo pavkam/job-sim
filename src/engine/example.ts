@@ -31,6 +31,9 @@ import costsCsv from '../../data/effects/costs_technology.csv?raw';
 import automationCsv from '../../data/effects/automation_cost.csv?raw';
 import debtServiceCsv from '../../data/effects/debt_service.csv?raw';
 import earlyExitCsv from '../../data/effects/early_exit.csv?raw';
+import tradePricesCsv from '../../data/effects/trade_prices.csv?raw';
+import rateGapCsv from '../../data/effects/rate_gap.csv?raw';
+import debtAbroadCsv from '../../data/effects/debt_abroad.csv?raw';
 import rentsCsv from '../../data/effects/economy_rents.csv?raw';
 import { parseCsv } from './csv';
 import { withExampleFacts } from './exampleFacts';
@@ -74,6 +77,9 @@ const sourced = [
   ...parseCsv(costsCsv),
   ...parseCsv(automationCsv),
   ...parseCsv(debtServiceCsv),
+  ...parseCsv(tradePricesCsv),
+  ...parseCsv(rateGapCsv),
+  ...parseCsv(debtAbroadCsv),
   ...parseCsv(labourCapitalCsv),
   ...parseCsv(labourLongrunCsv),
   ...parseCsv(earlyExitCsv),

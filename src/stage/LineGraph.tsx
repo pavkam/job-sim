@@ -22,6 +22,8 @@ export interface GraphLine {
   readonly values: Float64Array;
   /** The same in the run beside it. */
   readonly theirs?: Float64Array | undefined;
+  /** Not of the run but what it is held against: dashed all the way. */
+  readonly isAside?: boolean;
 }
 
 interface Props {
@@ -165,11 +167,21 @@ export function LineGraph({
               {start !== undefined && (
                 <line className={styles.start} x1={0} x2={width} y1={y(start)} y2={y(start)} />
               )}
-              {lines.map(({ id }, at) => (
+              {lines.map(({ id, isAside }, at) => (
                 <g key={id} data-line={id} data-behind={isBehind(id)}>
                   {paths[at]!.theirs && <path className={styles.theirs} d={paths[at]!.theirs} />}
-                  <path className={styles.ahead} d={paths[at]!.own} />
-                  <path className={styles.played} d={paths[at]!.own} clipPath={`url(#${clipId})`} />
+                  {isAside ? (
+                    <path className={styles.aside} d={paths[at]!.own} />
+                  ) : (
+                    <>
+                      <path className={styles.ahead} d={paths[at]!.own} />
+                      <path
+                        className={styles.played}
+                        d={paths[at]!.own}
+                        clipPath={`url(#${clipId})`}
+                      />
+                    </>
+                  )}
                 </g>
               ))}
             </g>

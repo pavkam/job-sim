@@ -2,7 +2,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { SUMMARY_INDICATORS } from '../../src/contract/country.ts';
+import { detailOf, SUMMARY_INDICATORS } from '../../src/contract/country.ts';
 import { INDICATORS } from '../../src/contract/indicators.ts';
 import type {
   AllCountriesFile,
@@ -146,13 +146,12 @@ export function writeApp(data: Data, coverage: Coverage, folder: string, root: s
     const iso3 = text(cells, 'iso3');
     const own = Object.entries(packed.get(iso3) ?? {});
     const guessed = own.filter(([, [, , quality]]) => quality === 'estimated').length;
-    const share = own.length === 0 ? 1 : guessed / own.length;
     return {
       iso3,
       name: text(cells, 'name'),
       region: text(cells, 'region'),
       incomeLevel: text(cells, 'income_level'),
-      detail: share < 0.35 ? 'rich' : share < 0.7 ? 'standard' : 'filled',
+      detail: detailOf(guessed, own.length),
       facts: Object.fromEntries(own.filter(([key]) => summary.includes(key.split(':')[0] ?? ''))),
     };
   });

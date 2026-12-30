@@ -122,23 +122,14 @@ describe('direction', () => {
   });
 });
 
-/** A series that hasn't settled: how far it moved in the last year and in the year five years before. */
-interface Moving {
-  readonly id: string;
-  readonly moved: number;
-  readonly before: number;
-  readonly told: string;
-}
-
 describe('the loop of spending and jobs', () => {
   // Theory: each round of the loop passes on a share below 1 of the round before (people spend part of a lost dollar, part
   // of it is imported, part is taxed), so after a shock that ends the flows settle (M4). Stocks such as debt keep the sum of
   // what flowed, so they are not asked to settle. Nor is the balance of the state: it pays interest on that stock, which
   // grows as long as there is a deficit. Its primary balance, without the interest on the new debt, settles. The tax on that
-  // interest and what the central bank earns on the debt follow the same stock, so they are left out too. Where people
-  // find work slowly (South Africa, the Comoros), pay and spending still creep a decade on. Such a series must move less than
-  // five years before, and after 30 years it must have settled like the others: less each time alone would allow a creep for good.
-  it('M4 settles after a shock that ends: after 15 years, or slowly and by year 30', async () => {
+  // interest and what the central bank earns on the debt follow the same stock, so they are left out too. A wave that dies out is allowed, so
+  // the proof looks at the end and not at whether each year is calmer than the last.
+  it('M4 settles after a shock that ends: in each of the last five of 30 years every flow hardly moves', async () => {
     const ids: readonly MetricId[] = [
       'gdp',
       'consumption',
@@ -150,7 +141,8 @@ describe('the loop of spending and jobs', () => {
       'taxRevenue',
       'housePrices',
     ];
-    const stillMoving = async (one: Case, years: number): Promise<Moving[]> => {
+    const years = 30;
+    for (const one of await drawCases(16, 701)) {
       const scenario = {
         ...one.scenario,
         to: one.scenario.from + years - 1,
@@ -163,7 +155,6 @@ describe('the loop of spending and jobs', () => {
         })),
       };
       const run = await runOf(scenario);
-      const last = run.months;
       const { budgetBalance, interestCost, taxRevenue } = run.metrics;
       const part = (id: MetricId, cause: string) =>
         run.metrics[id].causes.find(one => one.id === cause)!.values;
@@ -185,26 +176,19 @@ describe('the loop of spending and jobs', () => {
           baseline: budgetBalance.baseline,
         },
       };
-      return [...ids, 'primaryBalance' as const].flatMap(id => {
+      for (const id of [...ids, 'primaryBalance' as const]) {
         const { values, baseline } =
           id === 'primaryBalance' || id === 'taxRevenue' ? withoutDebt[id] : run.metrics[id];
         const largest = Math.max(...Array.from(values, v => Math.abs(v - baseline)));
-        const moved = Math.abs(values[last]! - values[last - 12]!);
-        const before = Math.abs(values[last - 60]! - values[last - 72]!);
-        const words = `${id} moved by ${moved} in year ${years}, ${before} five years before, its largest change was ${largest}`;
-        return moved <= 0.02 * largest
-          ? []
-          : [{ id, moved, before, told: told({ ...one, scenario }, words) }];
-      });
-    };
-    for (const one of await drawCases(16, 701)) {
-      const slow = await stillMoving(one, 15);
-      for (const { moved, before, told: words } of slow) {
-        expect(moved, words).toBeLessThan(before);
-      }
-      if (slow.length > 0) {
-        const never = await stillMoving(one, 30);
-        expect(never.map(({ told: words }) => words)).toEqual([]);
+        for (let year = years - 4; year <= years; year++) {
+          const moved = Math.abs(values[12 * year]! - values[12 * (year - 1)]!);
+          const words = `${id} moved by ${moved} in year ${year}, its largest change was ${largest}`;
+          // People are whole numbers: a handful of them is no wave.
+          const handful = id === 'unemploymentRate' ? 5 / run.total : 0;
+          expect(moved, told({ ...one, scenario }, words)).toBeLessThanOrEqual(
+            Math.max(handful, 0.02 * largest),
+          );
+        }
       }
     }
   });

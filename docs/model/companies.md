@@ -135,17 +135,17 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
-| What can be made | −54.6 | −36.6 |
-| GDP | −149.2 (−0.48%) | −57.5 (−0.19%) |
-| of that: households buy less | −112.0 | −23.9 |
-| investment | −44.7 | −18.5 |
-| less imported | +18.5 | +2.0 |
-| Profits | +45.5 | +185.2 |
-| of that: pay saved | +195.8 | +245.1 |
-| sales lost | −149.5 | −59.3 |
-| lost to theft | −0.9 | −0.5 |
+| What can be made | −54.5 | −2.6 |
+| GDP | −134.3 (−0.44%) | −14.7 (−0.05%) |
+| of that: households buy less | −100.5 | +24.6 |
+| investment | −39.2 | +2.8 |
+| less imported | +16.5 | −12.2 |
+| Profits | +51.8 | +119.0 |
+| of that: pay saved | +187.2 | +135.5 |
+| sales lost | −134.6 | −16.1 |
+| lost to theft | −0.9 | −0.4 |
 
-With 80% kept, companies can still make more than customers want, so GDP falls only by what they don't buy. Profits rise, because companies save more in pay than they lose in sales. Bad loans rise by 0.5 points, below the threshold of 1 point, so banks don't lend less.
+With 80% kept, companies can still make more than customers want, so GDP falls only by what they don't buy. Profits rise, because companies save more in pay than they lose in sales. Bad loans rise by 0.4 points, below the threshold of 1 point, so banks don't lend less.
 <!-- /example -->
 
 ## What it leaves out

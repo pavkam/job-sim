@@ -19,6 +19,7 @@ import { Ledger } from './ledger';
 import type { Work } from './month';
 import { clamp, sumOf } from './numbers';
 import type { Rules } from './rules';
+import { payStep } from './pay';
 import type { Start } from './start';
 
 const GROUPS = GROUP_IDS.length;
@@ -58,6 +59,8 @@ export interface LabourInput {
    * Pay holds in money terms, so it buys this much more; the profits of companies are less by as much. Without it nothing changes.
    */
   readonly pricesFell?: () => number;
+  /** How fast prices usually rise here, a share a year, and pay with them. */
+  readonly usualRise: number;
 }
 
 export function beginLabour(input: LabourInput) {
@@ -1206,14 +1209,19 @@ export function beginLabour(input: LabourInput) {
 
   function movePay(): void {
     const seekingAll = sumOf(applicants) + e.informalLooking * sumOf(informal) + allBefore();
-    wageOverall +=
-      (wageFor(seekingAll, sumOf(jobs), unemployed0, working0) - wageOverall) / e.payMonths;
+    wageOverall += payStep(
+      wageOverall,
+      wageFor(seekingAll, sumOf(jobs), unemployed0, working0),
+      input.usualRise,
+      e,
+    );
     for (let h = 0; h < GROUPS; h++) {
       const usual = (unemployed0 * jobs0[h]!) / working0;
       // Who took informal work still looks for one of these jobs, so they hold pay down too.
       const seeking =
         applicants[h]! + e.informalLooking * informal[h]! + (allBefore() * jobs0[h]!) / working0;
-      wage[h]! += (wageFor(seeking, jobs[h]!, usual, jobs0[h]!) - wage[h]!) / e.payMonths;
+      const heads = wageFor(seeking, jobs[h]!, usual, jobs0[h]!);
+      wage[h]! += payStep(wage[h]!, heads, input.usualRise, e);
     }
   }
 
@@ -1395,6 +1403,7 @@ export function beginLabour(input: LabourInput) {
       payLost,
       pricesGain,
       informalNet: paidByBuyers.fromCompanies,
+      paySaved: -crowdPart,
     };
   }
   /**

@@ -127,7 +127,9 @@ export const CONTRAST_WORDS: Readonly<Record<ContrastCause, Words>> = {
   exports: {
     name: 'Exports',
     facts: {
-      exports: { less: 'it trades less with other countries, so more of the loss stays at home' },
+      exports: {
+        less: 'it sells less to other countries, so more of what it makes needs buyers at home',
+      },
     },
   },
   investment: {

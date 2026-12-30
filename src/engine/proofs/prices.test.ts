@@ -17,6 +17,30 @@ const load = (path: string) =>
 const { drawCases, runOf } = openProofs(load);
 const library = openLibrary(load);
 
+/**
+ * Prices against those that people reckoned with when they took the loans they still owe, worked out from inflation alone, as
+ * docs/model/equations.md says: a part 1/T of all loans is repaid a year and lent anew at the prices and hopes of the day.
+ */
+async function againstLoans(run: Run): Promise<number[]> {
+  const effects = await library.effects();
+  const of = (id: string): number => effects.find(one => one.id === id)!.default;
+  const repaid = 1 / (12 * of('household_loan_years'));
+  const ignored = of('inflation_anchoring');
+  const prices = run.money!.priceLevel.values;
+  let [expected, reckoned, away] = [0, 0, 0];
+  /** Inflation of a month, as a change since the start: a year at the pace of that month. */
+  const inflation = (m: number): number => (m < 1 ? 0 : (prices[m]! / prices[m - 1]!) ** 12 - 1);
+  return Array.from(prices, (_, m) => {
+    if (m === 0) {
+      return 0;
+    }
+    expected += ((1 - ignored) * inflation(m - 1) - expected) / 12;
+    away = (away + Math.log((1 + inflation(m)) / (1 + reckoned)) / 12) * (1 - repaid);
+    reckoned += repaid * (expected - reckoned);
+    return Math.exp(away) - 1;
+  });
+}
+
 /** The case's losses alone, with nothing created, no answer of the state and output kept at most 1. */
 const lossOnly = (one: Case): Scenario => ({
   ...one.scenario,
@@ -41,8 +65,9 @@ const firstMonth = (run: Run, holds: (m: number) => boolean): number => {
 describe('pay and prices', () => {
   // Theory: the pay the labour market sets falls after a loss of jobs alone (W1, labour.test.ts); cheaper goods raise only
   // what that pay buys, pay_m = marketPay_m / costLevel_(m-1), one month late, and nothing else does (W1b); and prices fall at
-  // most by what companies save: Y0 (1 - costLevel_m) <= the labour income lost at the pay the market sets, with what people
-  // earn in informal work, which no company pays (W1c).
+  // most by what companies save: Y0 (1 - costLevel_m) <= the most that labour income has been lower so far at the pay the market
+  // sets, with what people earn in informal work, which no company pays, since a saving takes months to get to prices and to
+  // leave them. They rise at most by what pay has risen (W1c).
   it('W1b, W1c cheaper goods only raise what pay buys, and prices fall by at most what companies save', async () => {
     let cheaper = 0;
     let priced = 0;
@@ -74,6 +99,9 @@ describe('pay and prices', () => {
         if (machineCost(run.months) > 0) {
           priced++;
         }
+        const pay = labourIncome.causes.find(({ id }) => id === 'pay')!.values;
+        let mostSaved = 0;
+        let mostPaid = 0;
         const w1c = firstMonth(run, m => {
           // Buyers pay those in informal work, not companies.
           const saved =
@@ -81,10 +109,12 @@ describe('pay and prices', () => {
             (labourIncome.values[m]! - (prices?.values[m] ?? 0)) +
             labourIncome.causes.find(({ id }) => id === 'informal')!.values[m]!;
           const passed = gdp.baseline * (1 - cost[m]!);
+          mostSaved = Math.max(mostSaved, saved - machineCost(m));
+          mostPaid = Math.max(mostPaid, pay[m]!);
           return (
-            cost[m]! <= 1 + 1e-12 &&
             machineCost(m) >= -1e-6 &&
-            passed <= Math.max(0, saved - machineCost(m)) * (1 + 1e-9) + 1e-6
+            passed <= mostSaved * (1 + 1e-9) + 1e-6 &&
+            -passed <= mostPaid * (1 + 1e-9) + 1e-6
           );
         });
         expect(
@@ -141,9 +171,10 @@ describe('debts owed in money', () => {
     run.metrics[metric].causes.find(cause => cause.id === id)?.values;
 
   // Theory: a debt is owed in money. When prices go from P_(m-1) to P_m the debt of last month weighs P_(m-1)/P_m as much in
-  // prices of the start, so the part of the state's debt due to prices is the running sum of D_(m-1) (P_(m-1)/P_m - 1) (D2p).
-  // And those who owe cut spending by Auclert's measure of the whole: c_debts = phi (P_m - 1) C_0, phi =
-  // fisher_consumption_elasticity, C_0 spending at the start (D3p).
+  // prices of the start, so the part of the state's debt due to prices is the running sum of (D - F)_(m-1) (P_(m-1)/P_m - 1), P the
+  // prices of what is made here. F, what the worth of moneys adds to the debt, is weighed anew each month and holds them already (D2p).
+  // And those who owe cut spending by Auclert's measure of the whole: c_debts = phi (e^U_m - 1) C_0, phi =
+  // fisher_consumption_elasticity, C_0 spending at the start, U_m how far prices are from what loans still owed reckoned with (D3p).
   it('D2p, D3p prices change the weight of debts, and nothing else does it', async () => {
     const phi = (await library.effects()).find(
       ({ id }) => id === 'fisher_consumption_elasticity',
@@ -154,26 +185,31 @@ describe('debts owed in money', () => {
       if (run.money === undefined) {
         continue;
       }
-      const P = run.money.priceLevel.values;
+      const P = run.money.homePrice;
       const debt = run.metrics.debtOwed.values;
+      const byMoneys = causeOf(run, 'debtOwed', 'moneys')!;
       const prices = causeOf(run, 'debtOwed', 'prices')!;
       let sum = 0;
       const d2 = firstMonth(run, m => {
         if (m > 0) {
-          sum += debt[m - 1]! * (P[m - 1]! / P[m]! - 1);
+          sum += (debt[m - 1]! - byMoneys[m - 1]!) * (P[m - 1]! / P[m]! - 1);
         }
         return Math.abs(prices[m]! - sum) <= 1e-9 * Math.max(1e-6, Math.abs(debt[m]!));
       });
       expect(d2, told(one, `month ${d2}: prices part ${prices[d2]}, expected ${sum}`)).toBe(-1);
       const debts = causeOf(run, 'consumption', 'debts')!;
       const c0 = run.metrics.consumption.baseline;
+      const away = await againstLoans(run);
       const d3 = firstMonth(
         run,
         m =>
-          Math.abs(debts[m]! - phi * (P[m]! - 1) * c0) <=
-          1e-9 * c0 * Math.max(1e-6, Math.abs(P[m]! - 1)),
+          Math.abs(debts[m]! - phi * away[m]! * c0) <=
+          1e-9 * c0 * Math.max(1e-6, Math.abs(away[m]!)),
       );
-      expect(d3, told(one, `month ${d3}: debts ${debts[d3]}, price level ${P[d3]}`)).toBe(-1);
+      expect(
+        d3,
+        told(one, `month ${d3}: debts ${debts[d3]}, prices against loans ${away[d3]}`),
+      ).toBe(-1);
       if (prices.some(value => value !== 0)) {
         moved++;
       }
@@ -182,8 +218,8 @@ describe('debts owed in money', () => {
   });
 
   // Theory: a home is under water when its loan is more than it is worth; the loan is in money, so equity counts at
-  // (1 + housePrices) P - 1, and prices below those of the start leave more homes under water: the part of mortgage defaults
-  // due to prices is zero while prices haven't moved, and never below zero while they are lower than at the start (D4p).
+  // (1 + housePrices) e^U - 1, and prices below those that loans reckoned with leave more homes under water: the part of mortgage
+  // defaults due to prices is zero while prices haven't moved, and never below zero while U is (D4p).
   it('D4p lower prices never make fewer home loans fail', async () => {
     for (const one of await drawCases(24, 1901)) {
       const run = await runOf(one.scenario);
@@ -191,13 +227,18 @@ describe('debts owed in money', () => {
       if (run.money === undefined || part === undefined) {
         continue;
       }
-      const P = run.money.priceLevel.values;
+      const away = await againstLoans(run);
       const scale = Math.max(1e-9, ...run.metrics.mortgageDefaults.values.map(Math.abs));
       const d4 = firstMonth(run, m => {
-        const still = P.slice(0, m + 1).every(level => level === 1);
-        return still ? part[m] === 0 : P[m]! >= 1 || part[m]! >= -1e-9 * scale;
+        const still = away.slice(0, m + 1).every(one => one === 0);
+        return still
+          ? Math.abs(part[m]!) <= 1e-9 * scale
+          : away[m]! >= 0 || part[m]! >= -1e-9 * scale;
       });
-      expect(d4, told(one, `month ${d4}: prices part ${part[d4]}, price level ${P[d4]}`)).toBe(-1);
+      expect(
+        d4,
+        told(one, `month ${d4}: prices part ${part[d4]}, prices against loans ${away[d4]}`),
+      ).toBe(-1);
     }
   });
 });

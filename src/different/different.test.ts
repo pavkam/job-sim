@@ -137,12 +137,16 @@ test('says of each fact whether a run reads it', () => {
 });
 
 const { draft } = STORIES.find(({ id }) => id === 'desk')!;
-const run = (country: Country): Run =>
+/** `alone`: the losses come to this country only, and not to all others too. */
+const run = (country: Country, alone = false): Run =>
   simulate(
     country,
     { ...emptyScenario(country.iso3, draft.from, draft.to), groups: toShocks(draft) },
     effects,
     TAXONOMY,
+    undefined,
+    undefined,
+    { alone },
   );
 const isPlace = (id: MetricId | PlaceId): id is PlaceId =>
   (PLACE_IDS as readonly string[]).includes(id);
@@ -188,8 +192,10 @@ test('why it matters is what a run does with it, in every country where we say s
       if (!why || whyIn(country, side) === undefined) {
         return [];
       }
-      const other = run(inTheMiddle(country, thing.keys, middle));
-      const more = changeIn(own, why.of) - changeIn(other, why.of);
+      // A bank of many countries does less for one of them only where that one alone is in trouble, as the sentence says.
+      const alone = id === 'rate_euro';
+      const other = run(inTheMiddle(country, thing.keys, middle), alone);
+      const more = changeIn(alone ? run(country, true) : own, why.of) - changeIn(other, why.of);
       return (why.then === 'higher' ? more : -more) > 0
         ? []
         : [`${country.iso3} ${id} ${isMore ? 'more' : 'less'}: ${why.of} ${more}`];

@@ -159,7 +159,7 @@ const middle = (list) => {
 const say = (used) => used.map((x) => x.year + ' ' + pct(x.revenue) + '/' + pct(x.mining)).join(', ');
 
 const LEAST = 0.01;
-const places = [...now.keys()].filter((k) => k.endsWith('mining') && !k.startsWith('WLD') && now.get(k) > 0).map((k) => k.slice(0, 3)).sort();
+const places = [...now.keys()].filter((k) => k.endsWith('mining') && !k.startsWith('WLD')).map((k) => k.slice(0, 3)).sort();
 const known = new Map();
 for (const c of places) {
   const outlook = middle([2021, 2022, 2023, 2024, 2025].map((y) => imfIn(c, y)).filter(Boolean));

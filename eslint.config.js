@@ -6,6 +6,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import traced from './scripts/lint/traced-numbers.js';
 
 export default defineConfig([
   globalIgnores(['dist', 'data', 'public', 'test-results', 'playwright-report', 'captures']),
@@ -70,6 +71,13 @@ export default defineConfig([
     // The worker around the engine loads the data files. The engine itself never does.
     files: ['src/engine/worker.ts'],
     rules: { 'no-restricted-globals': 'off' },
+  },
+  {
+    // Numbers of the world are made and worked with by model/kit, so that each knows its source and its error.
+    files: ['model/**/*.ts'],
+    ignores: ['model/kit/**', '**/*.test.ts'],
+    plugins: { traced },
+    rules: { 'traced/bare-numbers': 'error', 'traced/untraced': 'error' },
   },
   prettier,
   {

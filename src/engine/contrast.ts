@@ -3,6 +3,8 @@
  * average of both directions, is the part of the gap that this group explains.
  */
 import type { PackedEffect } from './files';
+import { ownCode } from './model/currency';
+import { definitionOf } from './model/define';
 import { chooseEffect } from './model/effects';
 import {
   CONTRAST_CAUSES,
@@ -12,6 +14,8 @@ import {
   type ContrastMetric,
   type ContrastPart,
   type Country,
+  type Fact,
+  factKey,
   type IndicatorId,
   type Run,
   WORLD,
@@ -71,7 +75,8 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     'debt_maturity',
     'public_debt_held_by',
   ],
-  exports: ['exports'],
+  // With the money that they are billed in.
+  exports: ['exports', 'exports_billed_in'],
   investment: [
     'investment',
     'machine_import_share',
@@ -93,9 +98,9 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     'spending_share_by_band',
     'eating_out_cheap_share_by_band',
     'income_share_by_band',
+    'consumption_share_by_band',
     'gini',
     // Who rents, and how fast a rent follows what people can pay.
-    'consumption_share_by_band',
     'actual_rent_share',
     'actual_rent_share_by_income',
     'home_tenure_by_income',
@@ -116,6 +121,19 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     'inflation',
     'inflation_expected',
     'inflation_target',
+    // What its money is worth: the rate of the others, what is owned and owed abroad and in which money, and what a bank did at zero.
+    'policy_rate_abroad',
+    'foreign_assets_share_gdp',
+    'foreign_liabilities_share_gdp',
+    'foreign_owned_in_currency',
+    'foreign_owed_in_currency',
+    'investment_income_received_share_gdp',
+    'investment_income_paid_share_gdp',
+    'state_debt_in_currency',
+    'trend_growth_real',
+    'trend_growth_prices',
+    'money_held_down',
+    'money_held_down_bought',
   ],
 };
 
@@ -184,6 +202,26 @@ const importsOf = (country: Country): number =>
 const perWorker = (country: Country): number =>
   shareOf(country, 'gdp') / shareOf(country, 'workforce');
 
+/** What is counted by the money it is in. */
+const BY_MONEY: readonly IndicatorId[] = [
+  'exports_billed_in',
+  'state_debt_in_currency',
+  'foreign_owned_in_currency',
+  'foreign_owed_in_currency',
+];
+/**
+ * What a country bills, owns and owes in its own money, called so also where that is the dollar or the euro. Lent to another country,
+ * it is in that one's own money: the United States owe in their own, so with their facts Germany does too.
+ */
+function inOwnMoney(country: Country): readonly (readonly [string, Fact])[] {
+  const code = ownCode(definitionOf(country).money.currency);
+  return Object.entries(country.facts).map(([key, fact]) =>
+    code !== undefined && BY_MONEY.some(id => key === factKey(id, code))
+      ? [key.replace(`:${code}`, ':own'), fact]
+      : [key, fact],
+  );
+}
+
 /**
  * The country with one group of facts of the other. Imports take what is left, as always. Where that would be less than either of
  * the two imports, people at home buy the rest, because no country lives without buying abroad.
@@ -192,8 +230,8 @@ export function withFactsOf(country: Country, giver: Country, cause: ContrastCau
   const mixed: Country = {
     ...country,
     facts: Object.fromEntries([
-      ...Object.entries(country.facts).filter(([key]) => !isIn(cause, key)),
-      ...Object.entries(giver.facts).filter(([key]) => isIn(cause, key)),
+      ...inOwnMoney(country).filter(([key]) => !isIn(cause, key)),
+      ...inOwnMoney(giver).filter(([key]) => isIn(cause, key)),
     ]),
   };
   const missing = Math.min(importsOf(country), importsOf(giver)) - importsOf(mixed);

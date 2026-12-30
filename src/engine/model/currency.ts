@@ -17,6 +17,8 @@ export interface Currency {
   readonly decides: Decides;
   /** The currency that people here pay with, where others hold on to it, use it or share it: USD. */
   readonly code?: string;
+  /** The currency that people here pay with, where another country makes it. */
+  readonly paysIn?: string;
   /** The currency whose bank sets the rate here too. */
   readonly follows?: string;
   /** Where several countries share it, this one's part of their GDP. */
@@ -55,7 +57,7 @@ export const followingCurrency = (
   kind: 'peg' | 'basket' | 'dollarised',
   rate: number | undefined,
   decides: Decides,
-  codes: Pick<Currency, 'follows' | 'code'> = {},
+  codes: Pick<Currency, 'follows' | 'code' | 'paysIn'> = {},
 ): Currency => ({
   kind,
   ...(rate !== undefined && { rate }),
@@ -64,5 +66,11 @@ export const followingCurrency = (
   ...codes,
 });
 
-/** Nothing is known of how this money works, so prices and the rate stay as they are, and nothing reads the rate. */
-export const stillMoney: Currency = { kind: 'none', decides: {} };
+/**
+ * Nothing is known of how the bank of this money decides, so the rate stays as it is. Prices need no bank to move: they follow what
+ * companies can't sell and what it costs to make it, as everywhere.
+ */
+export const stillMoney: Currency = { kind: 'none', bank: follows, decides: {} };
+
+/** What people here pay with, where it is known by a code: a debt or a bill in it is one in their own money. */
+export const ownCode = ({ code, paysIn }: Currency): string | undefined => paysIn ?? code;

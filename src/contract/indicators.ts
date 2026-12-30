@@ -1872,6 +1872,46 @@ export const INDICATORS = [
     what: 'Share of the fund a year that its rule lets the budget take',
   },
   {
+    id: 'swf_in_rule',
+    unit: 'share',
+    by: 'part',
+    topic: 'economy',
+    need: 'app',
+    what: "Which income of the state goes into its fund, by the fund's rule: 1 at the rule that holds",
+  },
+  {
+    id: 'swf_out_rule',
+    unit: 'share',
+    by: 'part',
+    topic: 'economy',
+    need: 'app',
+    what: "When the budget may take money out of the state's fund: 1 at the rule that holds",
+  },
+  {
+    id: 'swf_return_share',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of what the fund is expected to earn in the long run that the budget may take',
+  },
+  {
+    id: 'swf_loan_limit',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Most that the state may owe its own fund, as a share of the fund',
+  },
+  {
+    id: 'swf_out_per_in',
+    unit: 'ratio',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'What the budget takes out of the fund in a year for each dollar of oil income that goes in',
+  },
+  {
     id: 'unemployment_worry',
     unit: 'share',
     by: '',
@@ -2609,6 +2649,21 @@ const ANSWER_NAMES: Readonly<Record<string, string>> = {
   no_number: 'A rule without a number for debt or deficit as a share of GDP',
   unread: 'A rule whose number we have not read',
 };
+const FUND_IN_NAMES: Readonly<Record<string, string>> = {
+  all: 'All that the state gets from oil, gas or ores',
+  above_price: 'Only what comes in above the price or income that the budget counts on',
+  surplus: "What the budget doesn't need",
+  none: 'The state has no such fund',
+};
+const FUND_OUT_NAMES: Readonly<Record<string, string>> = {
+  return: 'About what the fund earns in the long run, or a part of it',
+  shortfall: 'What oil brings in less than planned',
+  budget: 'What the budget of the year says',
+  ceiling: 'Up to a limit that follows what came in the year before',
+  loan: 'Only as a loan that must be paid back',
+  emergency: 'Only in hard times or an emergency',
+  need: 'What the state asks for',
+};
 /** m1 to m61: the month without work from which something holds. */
 const MONTH_NAMES: Readonly<Record<string, string>> = Object.fromEntries(
   Array.from({ length: 61 }, (_, i) => [`m${i + 1}`, `From month ${i + 1}`]),
@@ -2641,6 +2696,8 @@ export const PART_NAMES: Readonly<Partial<Record<string, Readonly<Record<string,
   budget_rule_years: RULE_NAMES,
   spending_growth_limit: GROWTH_NAMES,
   budget_rule_state: ANSWER_NAMES,
+  swf_in_rule: FUND_IN_NAMES,
+  swf_out_rule: FUND_OUT_NAMES,
   loans_in_foreign_currency_by_borrower: BORROWER_NAMES,
   foreign_owed_in_currency: MONEY_NAMES,
   money_held_down: HELD_NAMES,

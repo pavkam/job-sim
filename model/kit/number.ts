@@ -1,29 +1,22 @@
 /**
  * A number of the world and where it comes from. A plain number in a country doesn't compile: it needs a unit, a source, the place in
- * that source and a year, and an estimate also needs its method.
+ * that source and a year, and an estimate also needs its method. Only the functions here can make one. What is worked out from such
+ * numbers is one too, and keeps the whole calculation: `poor.divide(everyone).annotate('Share of people who are poor')`.
  */
 import type { AnyName } from './names';
+import { productOf, quotientOf, type Product, type Quotient, type Unit } from './units';
 
-export type Unit =
-  | 'share'
-  | 'of GDP'
-  | 'people'
-  | 'dollars a year'
-  | 'dollars'
-  | 'months'
-  | 'years'
-  | 'ratio'
-  | 'index'
-  | 'count'
-  | 'per 100,000'
-  | 'per million'
-  | 'a year';
+export type { Unit } from './units';
 
 /** One text for all, or one for each cell of a table, by the names of its axes joined with a point: `d1.wages`. `rest` holds for the others. */
 export type Text = string | Readonly<Record<string, string>>;
 
+/** Only `source` below makes one, so nobody can name a source that isn't in the register. */
+const registered: unique symbol = Symbol('in the register');
+
 /** Where a number stands: its source, the code, table or page in it, and the year it is for. */
 export interface Place {
+  readonly [registered]: true;
   readonly source: Source;
   readonly at: Text;
   readonly year: number;
@@ -31,6 +24,7 @@ export interface Place {
 }
 
 export interface Source {
+  readonly [registered]: true;
   readonly title: string;
   readonly publisher: string;
   readonly url: string;
@@ -38,12 +32,33 @@ export interface Source {
   readonly read: string;
   readonly at: (place: Text, year: number, note?: Text) => Place;
 }
-export const source = (own: Omit<Source, 'at'>): Source => {
+/** Puts a source into the register, which is model/sources.ts. */
+export const source = (own: Omit<Source, 'at' | typeof registered>): Source => {
+  if (!isDay(own.read)) {
+    throw new Error(`${own.title} needs the day it was read, such as 2026-12-28`);
+  }
   const made: Source = {
     ...own,
-    at: (at, year, note) => ({ source: made, at, year, ...(note !== undefined && { note }) }),
+    [registered]: true,
+    at: (at, year, note) => {
+      if (!Number.isInteger(year) || year < 1900 || year > 2100) {
+        throw new Error(`${own.title}: ${year} is no year`);
+      }
+      return { [registered]: true, source: made, at, year, ...(note !== undefined && { note }) };
+    },
   };
   return made;
+};
+const isDay = (text: string): boolean => {
+  const day = new Date(`${text}T00:00:00Z`);
+  return !Number.isNaN(day.getTime()) && day.toISOString().startsWith(text) && text.length === 10;
+};
+/** A page of ours can explain an estimate. It can't be where a published number stands. */
+const published = (from: Place): Place => {
+  if (!/^https?:/.test(from.source.url)) {
+    throw new Error(`${from.source.title} is ours, so its numbers are estimated`);
+  }
+  return from;
 };
 
 export interface Method {
@@ -62,8 +77,352 @@ export interface Part {
   readonly method?: Method;
   readonly value: unknown;
 }
-export interface Known<U extends Unit, V = number> extends Quantity<U, V> {
+
+/** The source gives no error. That isn't an error of 0: everything worked out from this number says so. */
+export const notStated = 'not stated';
+/**
+ * How far off a number may be. A plain number is one standard error, in the unit of the value: about two times in three the truth
+ * lies no further away. `covers` is the interval that a source gives. A low and a high alone are the ends of what we think possible,
+ * and become a standard error through the triangle that the ranges of the engine draw from.
+ */
+export type Spread =
+  number | { readonly low: number; readonly high: number; readonly covers?: 0.9 | 0.95 | 0.99 };
+export type ErrorSaid = Spread | typeof notStated;
+const STANDARD_ERRORS = { 0.9: 1.6449, 0.95: 1.96, 0.99: 2.5758 } as const;
+
+/** One standard error, whichever way the error was said. */
+export function standardError(value: number, said: Spread): number {
+  if (typeof said === 'number') {
+    return said;
+  }
+  const { low, high, covers } = said;
+  return covers === undefined
+    ? Math.sqrt(((high - low) ** 2 - (value - low) * (high - value)) / 18)
+    : (high - low) / 2 / STANDARD_ERRORS[covers];
+}
+
+/** How a number came about: given, or worked out from others. */
+export interface Made {
+  readonly how: 'given' | 'exact' | 'named' | 'times' | 'over' | 'plus' | 'minus' | 'sum';
+  readonly of: readonly Single[];
+}
+/** Only this file has the seal, so an object put together elsewhere never passes for a number of the world. */
+const seal: unique symbol = Symbol('made here');
+/** Any number or table of the world, to look at. */
+export interface Sealed {
+  readonly [seal]: true;
+  readonly unit: Unit;
+  readonly value: unknown;
   readonly parts: readonly Part[];
+}
+/** Any single number, to look at. To work with one its unit has to be known. */
+export interface Single extends Sealed {
+  readonly value: number;
+  readonly made: Made;
+  readonly what: string | undefined;
+  readonly said: ErrorSaid | undefined;
+  slopes(): ReadonlyMap<Single, number>;
+  /** The same with every step taken as a rise: what a slope is measured against to see that it cancelled out. */
+  reach(): ReadonlyMap<Single, number>;
+  error(): Uncertainty;
+}
+/** Tables hold many numbers, so they have to be opened with `cell` first. */
+interface OneNumber {
+  readonly value: number;
+}
+/** What one number that was given adds to the error of a result. */
+export interface Adds {
+  readonly input: Single;
+  /** How far the result moves when this input moves by 1. */
+  readonly slope: number;
+  /** The square of what it adds. These add up to the square of the whole error. */
+  readonly squared: number;
+}
+export interface Uncertainty {
+  /** One standard error, from all inputs that state one. With others in `notStated` the true one is larger. */
+  readonly atLeast: number;
+  readonly adds: readonly Adds[];
+  readonly notStated: readonly Single[];
+}
+
+interface Making<U extends Unit, V> {
+  readonly unit: U;
+  readonly value: V;
+  readonly parts: readonly Part[];
+  readonly made?: Made;
+  readonly what?: string;
+  readonly said?: ErrorSaid;
+  readonly slopes?: ReadonlyMap<Single, number>;
+  readonly reach?: ReadonlyMap<Single, number>;
+}
+const GIVEN: Made = { how: 'given', of: [] };
+/** What rounding leaves of an input that cancels out, against all its ways into the result. */
+const NOTHING = 1e-13;
+/** Lets a pair of units through only if they make another unit. */
+type Makes<U> = [U] extends [never] ? never : unknown;
+let make: <U extends Unit, V>(from: Making<U, V>) => Known<U, V>;
+
+class Known<U extends Unit, V = number> implements Sealed {
+  readonly [seal] = true;
+  readonly unit: U;
+  readonly value: V;
+  /** Where it comes from. Empty where it was worked out: then `made` leads to numbers that have a source. */
+  readonly parts: readonly Part[];
+  readonly made: Made;
+  /** What the number is, in words. */
+  readonly what: string | undefined;
+  /** The error as the source or we put it. Undefined for what was worked out, see `error()`. */
+  readonly said: ErrorSaid | undefined;
+  /** How the value moves with each number that was given. One that is used twice stands here once. */
+  readonly #slopes: ReadonlyMap<Single, number> | undefined;
+  readonly #reach: ReadonlyMap<Single, number> | undefined;
+  readonly #cells = new Map<string, unknown>();
+
+  static {
+    make = from => new Known(from);
+  }
+
+  private constructor({
+    unit,
+    value,
+    parts,
+    made = GIVEN,
+    what,
+    said,
+    slopes,
+    reach,
+  }: Making<U, V>) {
+    this.unit = unit;
+    this.value = value;
+    this.parts = parts;
+    this.made = made;
+    this.what = what;
+    this.said = said;
+    this.#slopes = slopes;
+    this.#reach = reach;
+    Object.freeze(this);
+  }
+
+  /** One cell of a table, or one row of a larger one. The same cell is always the same number. */
+  cell<K extends keyof V & string>(name: K): Known<U, NonNullable<V[K]>> {
+    const before = this.#cells.get(name) as Known<U, NonNullable<V[K]>> | undefined;
+    if (before !== undefined) {
+      return before;
+    }
+    const parts = this.parts.flatMap(({ value, from, ...rest }) => {
+      const own = (value as Readonly<Record<string, unknown>>)[name];
+      const { at, note } = from;
+      const place = {
+        ...from,
+        at: textAt(at, name),
+        ...(note !== undefined && { note: textAt(note, name) }),
+      };
+      return own === undefined ? [] : [{ ...rest, from: place, value: own }];
+    });
+    const value = this.value[name];
+    if (value === undefined || value === null || parts.length === 0) {
+      throw new Error(`This table has no ${name}`);
+    }
+    const cell = make<U, NonNullable<V[K]>>({
+      unit: this.unit,
+      value,
+      parts,
+      said: notStated,
+    });
+    this.#cells.set(name, cell);
+    return cell;
+  }
+
+  multiply<B extends Unit>(
+    this: OneNumber,
+    by: Known<B> & Makes<Product<U, B>>,
+  ): Known<Product<U, B>> {
+    const [a, b] = [this as Single, by as Single];
+    const unit = productOf(a.unit, b.unit) as Product<U, B>;
+    return calculated('times', [a, b], unit, [b.value, a.value]);
+  }
+  divide<B extends Unit>(
+    this: OneNumber,
+    by: Known<B> & Makes<Quotient<U, B>>,
+  ): Known<Quotient<U, B>> {
+    const [a, b] = [this as Single, by as Single];
+    if (b.value === 0) {
+      throw new Error(`Divided by 0: ${b.what ?? b.unit}`);
+    }
+    const unit = quotientOf(a.unit, b.unit) as Quotient<U, B>;
+    return calculated('over', [a, b], unit, [1 / b.value, -a.value / b.value / b.value]);
+  }
+  plus(this: OneNumber, other: Known<U>): Known<U> {
+    const both = [this as Single, other as Single] as const;
+    return calculated('plus', both, sameUnit<U>(both), [1, 1]);
+  }
+  minus(this: OneNumber, other: Known<U>): Known<U> {
+    const both = [this as Single, other as Single] as const;
+    return calculated('minus', both, sameUnit<U>(both), [1, -1]);
+  }
+  /** Says what this number is. It then stands under this name in every formula that uses it, with a line of its own. */
+  annotate(this: OneNumber, what: string): Known<U> {
+    const own = this as Known<U>;
+    return make({
+      unit: own.unit,
+      value: own.value,
+      parts: own.parts,
+      made: { how: 'named', of: [own] },
+      what: worded(what, 'A note'),
+      slopes: own.slopes(),
+      reach: own.reach(),
+    });
+  }
+
+  /** How far the value moves when a number that was given moves by 1. */
+  slopes(): ReadonlyMap<Single, number> {
+    if (typeof this.value !== 'number') {
+      throw new Error('A table has many numbers. Take one with cell()');
+    }
+    return this.#slopes ?? new Map<Single, number>([[this as unknown as Single, 1]]);
+  }
+  reach(): ReadonlyMap<Single, number> {
+    return this.#reach ?? this.slopes();
+  }
+  /**
+   * How far off the value may be, from what it was worked out of: the square root of the sum of (slope x error) squared. It holds
+   * where the inputs are wrong independently of each other and by little against their size.
+   */
+  error(): Uncertainty {
+    const adds: Adds[] = [];
+    const without: Single[] = [];
+    const reach = this.reach();
+    for (const [input, slope] of this.slopes()) {
+      const { said, value } = input;
+      // Only what cancels out is left out. An input of 0 is as unsure as any other.
+      if (Math.abs(slope) <= NOTHING * reach.get(input)!) {
+        continue;
+      }
+      if (said === undefined || said === notStated) {
+        without.push(input);
+      } else {
+        adds.push({ input, slope, squared: (slope * standardError(value, said)) ** 2 });
+      }
+    }
+    adds.sort((a, b) => b.squared - a.squared);
+    const atLeast = Math.sqrt(adds.reduce((sum, { squared }) => sum + squared, 0));
+    return { atLeast, adds, notStated: without };
+  }
+}
+export type { Known };
+
+/** The one place where numbers are worked out, so that going through a calculation again gives the same to the last bit. */
+export function worked(how: Made['how'], of: readonly number[]): number {
+  const [a = 0, b = 0] = of;
+  switch (how) {
+    case 'times':
+      return a * b;
+    case 'over':
+      return a / b;
+    case 'plus':
+      return a + b;
+    case 'minus':
+      return a - b;
+    case 'sum':
+      return of.reduce((total, one) => total + one, 0);
+    default:
+      return a;
+  }
+}
+
+const textAt = (text: Text, name: string): Text => {
+  if (typeof text === 'string') {
+    return text;
+  }
+  const inside = Object.entries(text).flatMap(([cell, own]) =>
+    cell === 'rest'
+      ? [[cell, own]]
+      : cell.startsWith(`${name}.`)
+        ? [[cell.slice(name.length + 1), own]]
+        : [],
+  );
+  return (
+    text[name] ??
+    (inside.length === 1 && text.rest !== undefined
+      ? text.rest
+      : (Object.fromEntries(inside) as Text))
+  );
+};
+const worded = (text: string, who: string): string => {
+  if (text.trim().length < 3) {
+    throw new Error(`${who} needs words`);
+  }
+  return text;
+};
+const sameUnitOf = (all: readonly Sealed[]): Unit | undefined =>
+  all.every(({ unit }) => unit === all[0]!.unit) ? all[0]!.unit : undefined;
+const sameUnit = <U extends Unit>(all: readonly Single[]): U | undefined =>
+  sameUnitOf(all) as U | undefined;
+
+function calculated<U extends Unit>(
+  how: Made['how'],
+  of: readonly Single[],
+  unit: U | undefined,
+  moves: readonly number[],
+): Known<U> {
+  if (unit === undefined) {
+    throw new Error(`These units make no sense together: ${of.map(one => one.unit).join(', ')}`);
+  }
+  const value = worked(
+    how,
+    of.map(one => one.value),
+  );
+  if (!Number.isFinite(value)) {
+    throw new Error('This has no finite result');
+  }
+  const slopes = new Map<Single, number>();
+  const reach = new Map<Single, number>();
+  of.forEach((one, k) => {
+    for (const [input, slope] of one.slopes()) {
+      slopes.set(input, (slopes.get(input) ?? 0) + slope * moves[k]!);
+    }
+    for (const [input, most] of one.reach()) {
+      reach.set(input, (reach.get(input) ?? 0) + Math.abs(most * moves[k]!));
+    }
+  });
+  return make({ unit, value, parts: [], made: { how, of }, slopes, reach });
+}
+/** All of them together. */
+export const sum = <U extends Unit>(...all: readonly [Known<U>, ...Known<U>[]]): Known<U> =>
+  calculated(
+    'sum',
+    all,
+    sameUnit<U>(all),
+    all.map(() => 1),
+  );
+/** The same number in a country that uses it as its own, with what that means there. */
+export const lent = <U extends Unit>(known: Known<U>, note: string, method: Method): Known<U> =>
+  make({
+    unit: known.unit,
+    value: known.value,
+    parts: known.parts.map(part => ({ ...part, from: { ...part.from, note }, method })),
+    made: { how: 'named', of: [known] },
+    what: note,
+    slopes: known.slopes(),
+    reach: known.reach(),
+  });
+
+function checked(value: number, said: ErrorSaid): void {
+  if (!Number.isFinite(value)) {
+    throw new Error('A number has to be finite');
+  }
+  if (said === notStated) {
+    return;
+  }
+  const fine =
+    typeof said === 'number'
+      ? said > 0 && said < Infinity
+      : said.low < said.high && said.low <= value && value <= said.high;
+  if (!fine) {
+    throw new Error(
+      'An error is above 0, or a low and a high around the value. Without one, say notStated',
+    );
+  }
 }
 
 /** Every name in a table must be a name of the world, so a misspelled one doesn't compile. */
@@ -86,13 +445,24 @@ export const per100k = quantity('per 100,000');
 export const perMillion = quantity('per million');
 export const aYear = quantity('a year');
 export const count = quantity('count');
+export const dollarsAYearEach = quantity('dollars a year each');
+export const monthsAYear = quantity('months a year');
 
 const known =
   (quality: Part['quality']) =>
-  <U extends Unit, V>(is: Quantity<U, V>, from: Place, method?: Method): Known<U, V> => ({
-    ...is,
-    parts: [{ quality, from, value: is.value, ...(method && { method }) }],
-  });
+  <U extends Unit, V>(is: Quantity<U, V>, from: Place, method?: Method): Known<U, V> =>
+    make({
+      ...is,
+      parts: [
+        {
+          quality,
+          from: quality === 'estimated' ? from : published(from),
+          value: is.value,
+          ...(method && { method }),
+        },
+      ],
+      said: notStated,
+    });
 /** Published for this country. With a method where we worked it out from published numbers. */
 export const measured = known('measured');
 /** The publisher's own estimate. */
@@ -103,6 +473,40 @@ export const estimated = <U extends Unit, V>(
   method: Method,
   from: Place,
 ): Known<U, V> => known('estimated')(is, from, method);
+
+/** A number that somebody published, with its error, the place where it stands, and what it is. */
+export const statistic = <U extends Unit>(
+  is: Quantity<U>,
+  error: ErrorSaid,
+  from: Place,
+  description: string,
+): Known<U> => {
+  checked(is.value, error);
+  return make({
+    ...is,
+    parts: [{ quality: 'measured', from: published(from), value: is.value }],
+    what: worded(description, 'A statistic'),
+    said: error,
+  });
+};
+/** A number of ours. It says why, and how far off it may be: nobody else can. */
+export const assumption = <U extends Unit>(
+  is: Quantity<U>,
+  error: Spread,
+  reason: string,
+): Known<U> => {
+  checked(is.value, error);
+  return make({ ...is, parts: [], what: worded(reason, 'An assumption'), said: error });
+};
+/** A number that is right by definition, such as 12 months in a year. They stand together in model/definitions.ts. */
+export const definition = <U extends Unit>(is: Quantity<U>, reason: string): Known<U> =>
+  make({
+    ...is,
+    parts: [],
+    made: { how: 'exact', of: [] },
+    what: worded(reason, 'A definition'),
+    slopes: new Map(),
+  });
 
 type Both<T> = (T extends unknown ? (one: T) => void : never) extends (all: infer A) => void
   ? A
@@ -120,10 +524,16 @@ const merged = (a: Cells, b: Cells): Cells => {
   return all;
 };
 /** One table from several places. Together they fill every cell, or it doesn't compile. No cell may come twice. */
-export const joined = <U extends Unit, P extends readonly Known<U, unknown>[]>(
+export const joined = <const P extends readonly [Sealed, ...Sealed[]]>(
   ...parts: P
-): Known<U, Both<P[number]['value']>> => ({
-  unit: parts[0]!.unit,
-  value: parts.map(one => one.value as Cells).reduce(merged) as never,
-  parts: parts.flatMap(one => one.parts),
-});
+): Known<P[number]['unit'], Both<P[number]['value']>> => {
+  if (sameUnitOf(parts) === undefined) {
+    throw new Error('One table has one unit');
+  }
+  return make({
+    unit: parts[0].unit,
+    value: parts.map(one => one.value as Cells).reduce(merged) as never,
+    parts: parts.flatMap(one => one.parts),
+    said: notStated,
+  });
+};

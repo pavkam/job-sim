@@ -37,7 +37,15 @@ export function linkBanks(currencies: readonly Currency[], months: number): Link
       .filter(([, { members, weight }]) => members.length > 1 && weight > 0)
       .map(([code, { members, weight }]) => [
         code,
-        { members, weight, inflation: line(), outputGap: line(), above: line(), felt: line() },
+        {
+          members,
+          weight,
+          inflation: line(),
+          outputGap: line(),
+          short: line(),
+          above: line(),
+          felt: line(),
+        },
       ]),
   );
   const anchors = new Map(
@@ -63,11 +71,20 @@ export function linkBanks(currencies: readonly Currency[], months: number): Link
           : undefined;
     }),
     pass: (told, month) => {
-      for (const { members, weight, inflation, outputGap, above, felt } of together.values()) {
+      for (const {
+        members,
+        weight,
+        inflation,
+        outputGap,
+        short,
+        above,
+        felt,
+      } of together.values()) {
         const mean = (of: (one: MoneyTold) => number) =>
           members.reduce((sum, k) => sum + currencies[k]!.weight! * of(told[k]!), 0) / weight;
         inflation[month] = mean(one => one.inflation);
         outputGap[month] = mean(one => one.outputGap);
+        short[month] = mean(one => Math.max(0, one.unsold));
         above[month] = mean(one => one.above);
         felt[month] = mean(one => one.felt);
       }

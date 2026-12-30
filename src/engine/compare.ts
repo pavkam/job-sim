@@ -134,7 +134,18 @@ export function followJobs(
 ): Run {
   const net: number[] = [];
   const runWith = (all: readonly number[]): Run =>
-    simulate(country, sameForAll(iso3, from + 1, all, outputKept), effects, TAXONOMY);
+    // It hit this country, or this one more than others, so what got cheaper here won customers.
+    simulate(
+      country,
+      sameForAll(iso3, from + 1, all, outputKept),
+      effects,
+      TAXONOMY,
+      undefined,
+      undefined,
+      {
+        alone: true,
+      },
+    );
   const jobs0 = history.get('employment', from);
   for (let year = from + 1; year <= to; year++) {
     const wanted = history.get('employment', year) / jobs0;

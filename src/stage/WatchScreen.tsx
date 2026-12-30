@@ -25,6 +25,8 @@ import { useSheet, useSheetState } from '../provenance/openSheet';
 import { Caption } from './Caption';
 import { StageClock } from './clock';
 import { CountryGround } from './CountryGround';
+import { Costs } from './Costs';
+import { costsIn } from './costLines';
 import { Earned } from './Earned';
 import { Explain } from './Explain';
 import { FigureIcon } from './FigureIcon';
@@ -111,8 +113,23 @@ const ROOM_BESIDE = 1440;
 
 /** What people earn stands beside it, both with one number a row, and from the wider ones first the left and then both with two. */
 const ROOM_FOR_EARNED = { compact: 744, mixed: 1280, wide: 1360 };
-const sizeBeside = (width: number) =>
-  width >= ROOM_FOR_EARNED.wide ? 'wide' : width >= ROOM_FOR_EARNED.mixed ? 'mixed' : 'compact';
+/** What things cost is the third. Beside it the others say one number a row, until there is room for two. */
+const ROOM_FOR_COSTS = { compact: 1360, wide: 1680 };
+
+/** How the graphs share the row with the tiles that are left, as in stage.module.css. */
+function sharing(width: number, isEarned: boolean, isCosts: boolean) {
+  if (isCosts) {
+    return isEarned ? (width >= ROOM_FOR_COSTS.wide ? 'three' : 'threeCompact') : 'costs';
+  }
+  if (!isEarned) {
+    return undefined;
+  }
+  return width >= ROOM_FOR_EARNED.wide
+    ? 'wide'
+    : width >= ROOM_FOR_EARNED.mixed
+      ? 'mixed'
+      : 'compact';
+}
 
 const CHARTS: readonly MetricId[] = [
   'gdp',
@@ -304,7 +321,9 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
         : !low && width >= (other ? ROOM_BESIDE : ROOM_FOR_TOGETHER));
   const isEarned =
     isTogether && !other && run.earn !== undefined && (phone || width >= ROOM_FOR_EARNED.compact);
-  const sizes = sizeBeside(width);
+  const isCosts =
+    isTogether && !other && costsIn(run).length > 0 && (phone || width >= ROOM_FOR_COSTS.compact);
+  const graphs = sharing(width, isEarned, isCosts);
   const sinceLine = run.money === undefined ? 0 : SINCE_LINE;
   const hasInformal = useMemo(() => showsInformal(run), [run]);
   const band = phone
@@ -402,6 +421,7 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
           >
             {isTogether && <Together run={run} clock={clock} size="phone" />}
             {isEarned && <Earned run={run} clock={clock} size="phone" />}
+            {isCosts && <Costs run={run} clock={clock} size="phone" />}
             {charts}
           </PhoneBand>
         ) : (
@@ -454,14 +474,20 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
             <div
               className={styles.charts}
               data-together={isTogether && (other ? 'compared' : 'alone')}
-              data-earned={isEarned && sizes}
+              data-graphs={graphs}
             >
               {isTogether && (
                 <Together
                   run={run}
                   clock={clock}
                   ranges={ranges}
-                  size={isEarned && sizes === 'compact' ? 'compact' : narrow ? 'tablet' : 'wide'}
+                  size={
+                    graphs === 'compact' || graphs === 'threeCompact'
+                      ? 'compact'
+                      : narrow
+                        ? 'tablet'
+                        : 'wide'
+                  }
                 />
               )}
               {isEarned && (
@@ -469,9 +495,10 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
                   run={run}
                   clock={clock}
                   ranges={ranges}
-                  size={sizes === 'wide' ? 'wide' : 'compact'}
+                  size={graphs === 'wide' || graphs === 'three' ? 'wide' : 'compact'}
                 />
               )}
+              {isCosts && <Costs run={run} clock={clock} />}
               {charts}
             </div>
           </section>

@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from 'react';
 import { withArticle } from '../app/names';
 import { WORLD } from '../contract';
-import type { Ranges, Run, SimulatedFigure } from '../contract';
+import type { MetricId, Ranges, Run, SimulatedFigure } from '../contract';
 import { SignSwitch } from '../design/SignSwitch';
 import { useSheet } from '../provenance/openSheet';
 import { AboutSign } from './AboutSign';
@@ -10,6 +10,7 @@ import type { StageClock } from './clock';
 import { Explain } from './Explain';
 import { LineGraph } from './LineGraph';
 import { RoughSign } from './MoneyChart';
+import { NumberButton } from './NumberButton';
 import { useOther, whereWords, type OtherFuture } from './other';
 import { usePlaceIn } from './place';
 import { rangeOf } from './ranges';
@@ -93,7 +94,7 @@ export function Together({ run, clock, ranges, size: room = 'wide' }: Props) {
           {isWorld ? 'The economy and the states of the world' : 'The economy and the state'}
           <span className={styles.which}>
             {front && ranges ? (
-              <Far run={run} clock={clock} ranges={ranges} id={front} />
+              <Far run={run} clock={clock} ranges={ranges} id={front} inWhat={inWhat} />
             ) : inWhat === 'change' ? (
               ', each against its start'
             ) : (
@@ -130,6 +131,7 @@ export function Together({ run, clock, ranges, size: room = 'wide' }: Props) {
               id={id}
               run={run}
               clock={clock}
+              inWhat={inWhat}
               top={(tops[at] ?? 0) - row / 2}
               row={row}
               says={
@@ -162,8 +164,8 @@ function linesIn(run: Run, inWhat: InWhat): Lines {
   };
 }
 
-/** The same in the run beside it: how far from the start, and of the debt how much it is. */
-function thereWords({ run }: OtherFuture, id: TogetherId, entry: number): string {
+/** The same in the run beside it: how far from the start, and of the debt how much of GDP it is. */
+function thereWords({ run }: OtherFuture, id: MetricId, entry: number): string {
   const { values, baseline } = shownSeries(run, id, undefined);
   const value = values[entry]!;
   if (roughFrom(run, id, entry) !== undefined) {
@@ -180,18 +182,28 @@ function Far({
   clock,
   ranges,
   id,
-}: Omit<Props, 'ranges' | 'size'> & { readonly ranges: Ranges; readonly id: TogetherId }) {
+  inWhat,
+}: Omit<Props, 'ranges' | 'size'> & {
+  readonly ranges: Ranges;
+  readonly id: TogetherId;
+  readonly inWhat: InWhat;
+}) {
   const entry = useEntry(clock);
-  const { short, values, baseline } = shownSeries(run, id, undefined);
-  const range = rangeOf(ranges, id);
+  const { short } = shownSeries(run, id, undefined);
+  const series = seriesFor(id, inWhat);
+  const { values, baseline } = run.metrics[series];
+  const range = rangeOf(ranges, series);
   const far =
-    range && roughFrom(run, id, entry) === undefined && togetherRange(id, range, baseline, entry);
-  const change = togetherChange(id, values[entry]!, baseline);
+    range &&
+    roughFrom(run, id, entry) === undefined &&
+    togetherRange(series, range, baseline, entry);
+  const change = togetherChange(series, values[entry]!, baseline);
   return `, ${[short, change, far].filter(Boolean).join(' ')}`;
 }
 
 interface NameProps extends Omit<Props, 'ranges' | 'size'> {
   readonly id: TogetherId;
+  readonly inWhat: InWhat;
   readonly top: number;
   readonly row: number;
   readonly says: 'both' | 'change' | 'amount';
@@ -200,17 +212,21 @@ interface NameProps extends Omit<Props, 'ranges' | 'size'> {
 }
 
 /** At the end of its line: the name, how much it is now, and how far that is from the start. */
-function Name({ id, run, clock, top, row, says, isBehind, onFront }: NameProps) {
+function Name({ id, inWhat, run, clock, top, row, says, isBehind, onFront }: NameProps) {
   const entry = useEntry(clock);
   const asked = useAsked(run);
   const open = useSheet();
   const inPlace = usePlaceIn();
   const other = useOther();
-  const figure: SimulatedFigure = { of: 'metric', id };
-  const spoken = useSpoken(figure);
-  const { name, short, values, baseline } = useMemo(
-    () => shownSeries(run, id, undefined),
-    [run, id],
+  /** In dollars the row of the debt is about what the state owes, as its line is. */
+  const series = seriesFor(id, inWhat);
+  const isShare = series === 'publicDebt';
+  const figure: SimulatedFigure = { of: 'metric', id: series };
+  const spoken = useSpoken({ of: 'metric', id });
+  const { short } = shownSeries(run, id, undefined);
+  const { name, values, baseline } = useMemo(
+    () => shownSeries(run, series, undefined),
+    [run, series],
   );
   const value = values[entry]!;
   const isRough = roughFrom(run, id, entry) !== undefined;
@@ -233,10 +249,10 @@ function Name({ id, run, clock, top, row, says, isBehind, onFront }: NameProps) 
         <span title={name}>{short}</span>
         <Explain run={run} entry={entry} figure={figure} name={name} />
       </span>
-      <button
-        type="button"
-        aria-haspopup="dialog"
-        title="Why it moved"
+      <NumberButton
+        of={short}
+        does="Why it moved"
+        className={styles.number}
         onClick={() =>
           open({
             question: { kind: 'simulated', ...asked, month: entry, figure },
@@ -246,25 +262,25 @@ function Name({ id, run, clock, top, row, says, isBehind, onFront }: NameProps) 
           })
         }
       >
-        {(says !== 'change' || id === 'publicDebt') && (
+        {(says !== 'change' || isShare) && (
           <strong>
-            {!isRough && <AboutSign run={run} id={id} />}
-            {isRough ? roughMoney(value) : togetherWords(id, value)}
+            {!isRough && <AboutSign run={run} id={series} />}
+            {isRough ? roughMoney(value) : togetherWords(series, value)}
           </strong>
         )}{' '}
-        {(says === 'both' || (says === 'change' && id !== 'publicDebt')) && (
+        {(says === 'both' || (says === 'change' && !isShare)) && (
           <span>
             {isRough && <RoughSign />}
             {isRough
               ? roughChange(value, baseline)
-              : togetherChange(id, value, baseline, entry < lastChange || !isWhole(run))}
+              : togetherChange(series, value, baseline, entry < lastChange || !isWhole(run))}
           </span>
         )}
-      </button>
+      </NumberButton>
       {other && (
         <span className={styles.there}>
           <span className={styles.hidden}>{whereWords(other, '', Infinity).trim()}: </span>
-          {thereWords(other, id, entry)}
+          {thereWords(other, series, entry)}
         </span>
       )}
     </li>

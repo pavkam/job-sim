@@ -1,5 +1,5 @@
 method_id,title,explanation,formula,inputs
-m_benefit_laws,What the law pays those who lose their job,"We read the law, or the page of the office that pays. Many laws pay more or longer to some than to others, so we always take the same person, the one of the OECD table: single, without children, with average pay, insured for long, younger than 50, laid off by the employer and claiming for the first time. The note says what somebody gets after five years, where that is less.
+m_benefit_laws,What the law pays those who lose their job,"We read the law, or the page of the office that pays. Many laws pay more or longer to some than to others, so we always take the same person, the one of the OECD table: single, without children, with average pay, insured for 20 to 25 years, younger than 50, laid off by the employer and claiming for the first time. The note says what somebody gets after five years, where that is less.
 
 Where a limit decides
 Many laws name a share of the pay and a highest sum. Where the pay of the average employee is above the limit, we divide the highest sum by that pay. Such a rate is ours and marked as estimated, because pay and limit are often of different years.

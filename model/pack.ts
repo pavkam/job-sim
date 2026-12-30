@@ -2,11 +2,11 @@
  * A country of the graph as the engine and the app read it: one flat list of facts, each with its year, its origin and its method.
  * Functions can't travel to the worker of the app, so the build ships these facts, and the engine makes the same objects from them.
  */
-import type { Country as EngineCountry, Fact } from '../src/contract';
+import { detailOf, type Country as EngineCountry, type Fact } from '../src/contract';
 import { SECTIONS, type Section } from './bridge';
 import type { Country } from './kit/country';
 import type { Outward } from './kit/link';
-import type { Known, Method, Part, Source, Text, Unit } from './kit/number';
+import type { Method, Part, Sealed, Source, Text } from './kit/number';
 import { OUTWARD } from './links';
 import { detailPublishedLowered } from './methods';
 import { exposure } from './work/exposure';
@@ -21,7 +21,6 @@ export interface Packed {
   readonly note: string;
   readonly method?: Method;
 }
-type Table = Known<Unit, unknown>;
 const LINKS = {
   sellsTo: 'exports_to',
   holdsStateBondsOf: 'holds_state_bonds_in',
@@ -45,7 +44,13 @@ const textOf = (text: Text | undefined, cell: string): string =>
 
 export function factsOf(country: Country): ReadonlyMap<string, Packed> {
   const facts = new Map<string, Packed>();
-  const add = (indicator: string, known: Table): void => {
+  const add = (indicator: string, known: Sealed): void => {
+    if (known.parts.length === 0) {
+      // The app shows one source for each fact. A number that was worked out has several, and an assumption has none.
+      throw new Error(
+        `${country.code}: ${indicator} is an assumption or worked out, and the app can't show that yet`,
+      );
+    }
     for (const { quality, from, method, value } of known.parts) {
       for (const [names, one] of cellsOf(value)) {
         const key = names.length === 0 ? indicator : `${indicator}:${names.join('|')}`;
@@ -66,7 +71,7 @@ export function factsOf(country: Country): ReadonlyMap<string, Packed> {
     }
   };
   for (const section of Object.keys(SECTIONS) as Section[]) {
-    const own = (country[section] ?? {}) as Readonly<Record<string, Table | undefined>>;
+    const own = (country[section] ?? {}) as Readonly<Record<string, Sealed | undefined>>;
     const names: Readonly<Record<string, string>> = SECTIONS[section];
     for (const [name, known] of Object.entries(own)) {
       const indicator = names[name];
@@ -119,13 +124,12 @@ export function forEngine(country: Country): EngineCountry {
       }
     }
   }
-  const share = guessed / own.size;
   return {
     iso3: country.code,
     name: country.name,
     region: country.region,
     incomeLevel: country.incomeLevel,
-    detail: share < 0.35 ? 'rich' : share < 0.7 ? 'standard' : 'filled',
+    detail: detailOf(guessed, own.size),
     facts,
   };
 }

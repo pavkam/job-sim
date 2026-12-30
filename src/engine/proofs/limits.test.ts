@@ -213,7 +213,9 @@ describe('a small shock', () => {
     const failed: string[] = [];
     for (const where of ['USA', 'DEU', 'IND', 'BRA', 'JPN', 'NGA']) {
       const [e0, e1, e2] = await Promise.all(
-        [0.00025, 0.0005, 0.001].map(e => runOf(evenShock(where, 2027, 2031, e))),
+        // So small that the first term of the curvature leads: at 0.001 the second cancels most of it in Japan, and the ratio there is
+        // nearer to 2 than at half of it. And below the steps in which rents in Germany move: from 0.000125 on one more is taken.
+        [0.000015625, 0.00003125, 0.0000625].map(e => runOf(evenShock(where, 2027, 2031, e))),
       );
       const change = (run: Run, id: MetricId, m: number): number =>
         run.metrics[id].values[m]! - run.metrics[id].baseline;
@@ -239,9 +241,12 @@ describe('a small shock', () => {
           // debt that rose and fell again, R is still far from 2 at the finest step although nothing has a kink.
           const [far, nearer] = [Math.abs(small - 2), Math.abs(smaller - 2)];
           const limit = 2 * smaller - small;
-          if (!(Math.abs(limit - 2) < 0.05 && nearer <= 0.6 * far + 0.002)) {
+          // Whole people round, one a group, in both numbers of a ratio that is near 2.
+          const rounding =
+            id === 'employed' ? (3 * GROUP_IDS.length) / Math.abs(change(e0!, id, m)) : 0;
+          if (!(Math.abs(limit - 2) < 0.05 && nearer <= 0.6 * far + 0.002 + rounding)) {
             failed.push(
-              `${where} ${id} month ${m}: R(0.0005) = ${small}, R(0.00025) = ${smaller}, limit ${limit}`,
+              `${where} ${id} month ${m}: R(0.00003125) = ${small}, R(0.000015625) = ${smaller}, limit ${limit}`,
             );
           }
         }

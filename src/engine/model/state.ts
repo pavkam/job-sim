@@ -1,4 +1,5 @@
 /** The state's books: taxes, what it pays, interest and debt. Today's rules, the standard implementation. */
+import { byMoneys, type ByMoney } from './claims';
 import { againstGdp } from './debt';
 import type { Book } from './book';
 import type { PeopleNow, Wanted, Work } from './month';
@@ -22,6 +23,9 @@ export interface StateSetup {
   readonly profits0: number;
   /** Prices of this month against the start, where the country has money of its own. */
   readonly priceLevel?: () => number;
+  /** What the state owed at the start by the money it is written in, dollars, and what a debt in each weighs this month. */
+  readonly owes?: ByMoney;
+  readonly weigh?: () => ByMoney;
   /** What one person on benefits gets, by group, and on basic support, dollars a year. */
   readonly benefitPay: readonly number[];
   readonly supportPay: number;
@@ -45,15 +49,33 @@ export interface State {
   step(month: number, work: Work, wanted: Wanted, now: PeopleNow, book: Book): void;
   /** Share by which the country buys less from abroad than at the start, after the last step. */
   importsMoved(): number;
+  /** The same by what people and companies want alone, and with what they buy at home instead. */
+  importsLost(): { readonly byDemand: number; readonly inAll: number };
 }
 
 export function beginState(e: Rules, setup: StateSetup): State {
-  const state = { importsMoved: 0, pricesBefore: 1, debtByPrices: 0, wornAway: 0 };
+  const state = {
+    importsMoved: 0,
+    byDemand: 0,
+    instead: 0,
+    pricesBefore: 1,
+    debtByPrices: 0,
+    wornAway: 0,
+  };
 
   function step(
     month: number,
     { without, labourIncome, jobsPart, informalNet }: Work,
-    { wantedSpending, bySales, byBanks, byTax, lostAbroad, byRateInvesting, ...built }: Wanted,
+    {
+      wantedSpending,
+      bySales,
+      byBanks,
+      byTax,
+      lostAbroad,
+      replaced,
+      byRateInvesting,
+      ...built
+    }: Wanted,
     now: PeopleNow,
     book: Book,
   ): void {
@@ -73,7 +95,15 @@ export function beginState(e: Rules, setup: StateSetup): State {
       lostAbroad * setup.start.exports;
     const imports = setup.start.imports > 0 ? (wanted * (1 - setup.kept)) / setup.start.imports : 0;
     const customs = wanted === 0 ? 0 : setup.taxes.onImports(imports) / wanted;
-    state.importsMoved = imports;
+    // Buyers who take goods from here instead of foreign ones, less the parts from abroad that those need in turn.
+    const instead = setup.start.imports > 0 ? (replaced * setup.kept) / setup.start.imports : 0;
+    // Whom the others lose to is found by prices (trade.ts); only the parts are bought on top.
+    state.byDemand = -imports;
+    state.instead = instead;
+    state.importsMoved =
+      imports + (setup.start.imports > 0 ? replaced / setup.start.imports - instead : 0);
+    const customsInstead =
+      setup.taxes.onImports(imports - instead) - setup.taxes.onImports(imports);
     book.add('taxOnPay', month, {
       pay: setup.taxes.onPay({ jobs: jobsMove, pay: payMove, income: incomeMove }),
     });
@@ -83,6 +113,7 @@ export function beginState(e: Rules, setup: StateSetup): State {
         customs * wantedSpending,
       investment: customs * (homes + bySales + byBanks + byTax + byRateInvesting),
       abroad: -customs * lostAbroad * setup.start.exports,
+      instead: customsInstead,
     });
     book.add('taxOnProfits', month, {
       profits: setup.taxes.onProfits(
@@ -98,7 +129,9 @@ export function beginState(e: Rules, setup: StateSetup): State {
       others: byHolder.others,
       reserves: onReserves,
     });
-    book.add('interestAbroad', month, { lenders: byHolder.abroad });
+    // Who lends in foreign money is taken to live abroad. What the state owes them weighs more when its own money falls.
+    const inOtherMoney = book.part('debtOwed', 'moneys', month - 1) * setup.rateOnDebt;
+    book.add('interestAbroad', month, { lenders: byHolder.abroad + inOtherMoney });
     const taxOnInterest = setup.taxes.onInterest(
       book.change('interestHere', month),
       setup.start.labourIncome,
@@ -173,7 +206,9 @@ export function beginState(e: Rules, setup: StateSetup): State {
     // The debt is owed in money: when prices fall, what was owed last month weighs more in prices of the start.
     const prices = setup.priceLevel?.() ?? 1;
     const weighsMore = state.pricesBefore / prices;
-    const owed = book.series.debtOwed.values[month - 1]! * (weighsMore - 1);
+    // What is owed in foreign money is weighed anew each month, at what it and prices are worth then.
+    const moneysBefore = book.part('debtOwed', 'moneys', month - 1);
+    const owed = (book.series.debtOwed.values[month - 1]! - moneysBefore) * (weighsMore - 1);
     state.pricesBefore = prices;
     // What was borrowed since the start weighs less each year as prices rise as people expect. Its interest is counted in money.
     const worn = setup.debt.wornAway();
@@ -184,12 +219,15 @@ export function beginState(e: Rules, setup: StateSetup): State {
     const parts = {
       balance:
         book.change('debtOwed', month - 1) -
-        byPricesBefore +
+        byPricesBefore -
+        moneysBefore +
         wornBefore -
         book.change('bankRescue', month - 1) * setup.gdp0 -
         book.change('budgetBalance', month) / 12,
       prices: state.debtByPrices,
       inflation: -state.wornAway,
+      // The old debt in foreign money. New debt is taken to be made in its own.
+      moneys: setup.owes && setup.weigh ? byMoneys(setup.owes, setup.weigh()) : 0,
       // Paid at once, so it isn't part of the yearly balance. Its interest is, and what falling prices add to it is in `prices`.
       rescue: book.change('bankRescue', month) * setup.gdp0,
     };
@@ -206,11 +244,21 @@ export function beginState(e: Rules, setup: StateSetup): State {
       ),
     );
     setup.debt.borrow({
-      borrows: book.change('debtOwed', month) - book.change('debtOwed', month - 1) - owed + worn,
+      // A money that falls makes old debt in other moneys weigh more. That is no new loan.
+      borrows:
+        book.change('debtOwed', month) -
+        parts.moneys -
+        (book.change('debtOwed', month - 1) - moneysBefore) -
+        owed +
+        worn,
       weighsMore,
       expectedMoved: setup.expectedMoved(),
     });
   }
 
-  return { step, importsMoved: () => state.importsMoved };
+  return {
+    step,
+    importsMoved: () => state.importsMoved,
+    importsLost: () => ({ byDemand: state.byDemand, inAll: state.byDemand + state.instead }),
+  };
 }

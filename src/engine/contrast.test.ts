@@ -58,11 +58,10 @@ async function ask(own: Iso3, other: Iso3): Promise<Contrast> {
 const lastMonth = ({ changes }: Contrast): number => changes.gdp.own.length - 1;
 
 test('the reasons are what the runs with facts of the other country say, and nearly add up', async () => {
-  const contrast = await contrastOf('USA', 'DEU');
+  const contrast = await contrastOf('USA', 'IND');
   const month = lastMonth(contrast);
   expect(contrast.parts.map(({ cause }) => cause)).toEqual([...CONTRAST_CAUSES]);
-  // GDP falls further in the United States. Which side loses more jobs isn't asked: more of Germany's people do the work that is
-  // hit, but its rate is set for the whole euro area, and with its low benefits more Americans take informal work.
+  // GDP falls further in the United States, where more people work at desks. Which side loses more jobs isn't asked.
   const jobs = contrastAt(contrast, 'employed', month);
   expect(jobs.harder === undefined ? jobs.reasons.length === 0 : jobs.reasons.length > 0).toBe(
     true,
@@ -96,7 +95,7 @@ test('benefits decide how many need informal work, by what the law of each count
 });
 
 test('asked the other way round it gives the same reasons for the same country', async () => {
-  const [one, back] = [await contrastOf('USA', 'DEU'), await contrastOf('DEU', 'USA')];
+  const [one, back] = [await contrastOf('USA', 'IND'), await contrastOf('IND', 'USA')];
   const [a, b] = [contrastAt(one, 'gdp', lastMonth(one)), contrastAt(back, 'gdp', lastMonth(back))];
   expect([a.harder, b.harder]).toEqual(['own', 'other']);
   expect(b.gap).toBeCloseTo(-a.gap);
@@ -204,7 +203,10 @@ test('each sentence about a fact says what the model does with it', async () => 
   const effects = await library.effects();
   const lossIn = (country: Country): number => {
     const { metrics, months } = simulate(country, shockIn(country.iso3), effects, TAXONOMY);
-    return 1 - metrics.gdp.values[months]! / metrics.gdp.baseline;
+    // Over the whole run. In its last month what a country can make decides, and people without benefits make a little more in
+    // informal work, while the sentences are about what a country loses until then.
+    const made = metrics.gdp.values.slice(1, months + 1).reduce((sum, value) => sum + value, 0);
+    return 1 - made / (months * metrics.gdp.baseline);
   };
   const places = [
     'USA',
@@ -229,7 +231,8 @@ test('each sentence about a fact says what the model does with it', async () => 
         continue;
       }
       expect(more === undefined, `${id}: one direction`).toBe(less !== undefined);
-      // How much more is lost with more of it, over each country and the next.
+      // In how many countries more is lost with more of it than less, each beside the next. By number and not by size: where a bank has
+      // much room to cut, as in Indonesia, people who stay out of work for longer make it cut more, and that one would outweigh all.
       const withMore = countries.reduce((sum, country, k) => {
         const given = countries[(k + 1) % countries.length]!.facts[id];
         const own = country.facts[id];
@@ -237,7 +240,7 @@ test('each sentence about a fact says what the model does with it', async () => 
           return sum;
         }
         const lost = lossIn({ ...country, facts: { ...country.facts, [id]: given } }) - losses[k]!;
-        return sum + (given.value > own.value ? lost : -lost);
+        return sum + Math.sign(given.value > own.value ? lost : -lost);
       }, 0);
       expect(Math.sign(withMore), `${id}: ${more ?? less}`).toBe(more === undefined ? -1 : 1);
     }

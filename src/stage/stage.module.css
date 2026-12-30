@@ -1036,16 +1036,30 @@
   grid-template-columns: minmax(0, 3.3fr) repeat(3, minmax(0, 1fr));
 }
 
-.charts[data-earned='mixed'] {
+.charts[data-graphs='mixed'] {
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) repeat(2, 160px);
 }
 
-.charts[data-earned='compact'] {
+.charts[data-graphs='compact'] {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) repeat(2, 150px);
   gap: var(--space-2);
 }
 
-.charts[data-earned='wide'] {
+.charts[data-graphs='costs'] {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) repeat(3, 150px);
+  gap: var(--space-2);
+}
+
+.charts[data-graphs='threeCompact'] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 0.98fr) repeat(2, 150px);
+  gap: 20px;
+}
+
+.charts[data-graphs='three'] {
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.6fr) minmax(0, 1.1fr) repeat(2, 160px);
+}
+
+.charts[data-graphs='wide'] {
   grid-template-columns: minmax(0, 3.6fr) minmax(0, 3.3fr) repeat(2, minmax(160px, 1fr));
 }
 
@@ -1065,7 +1079,7 @@
 }
 
 /* The yellow line of the chart, beside the white one of the other future. */
-.chart[data-compared='true'] .why > span::before {
+.chart[data-compared='true'] .why > span > span::before {
   display: inline-block;
   width: 12px;
   height: 2px;
@@ -1122,16 +1136,16 @@
 }
 
 /* Two graphs share a row, and below them two numbers. Not held upright, all four stand beside each other. */
-.band[data-narrow='true'] .charts[data-earned='compact'] {
+.band[data-narrow='true'] .charts[data-graphs='compact'] {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) repeat(2, auto);
   gap: 8px 20px;
 }
 
-.band[data-upright='true'] .charts[data-earned='compact'] {
+.band[data-upright='true'] .charts[data-graphs='compact'] {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
 }
 
-.band[data-upright='true'] .charts[data-earned='compact'] > :first-child {
+.band[data-upright='true'] .charts[data-graphs='compact'] > :first-child {
   grid-column: auto;
 }
 
@@ -1184,7 +1198,7 @@
 }
 
 @media (max-width: 640px) {
-  .why > span:has(.typical) {
+  .why > span > span:has(.typical) {
     white-space: normal;
   }
 }

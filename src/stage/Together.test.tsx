@@ -53,6 +53,7 @@ function show(
   );
 }
 const row = (name: string) => screen.getByText(name).closest('li')!;
+const number = (name: string) => screen.getByRole('button', { name: new RegExp(`^${name}, `) });
 
 test('each line has its name, how much it is now, how far from the start, and its (i)', () => {
   show(run);
@@ -75,11 +76,47 @@ test('each line has its name, how much it is now, how far from the start, and it
 
 test('the number opens why it moved', () => {
   show(run);
-  fireEvent.click(row('GDP').querySelector('button[title="Why it moved"]')!);
+  fireEvent.click(number('GDP'));
   expect(open.mock.lastCall?.[0]).toMatchObject({
     tab: 'why',
     question: { month: MONTH, figure: { of: 'metric', id: 'gdp' } },
   });
+});
+
+test('read aloud, a number says which line it is, what it is now and what a press does', () => {
+  show(run);
+  const { values, baseline } = run.metrics.gdp;
+  const words = (value: number) => metricWords('gdp', value);
+  const now = values[MONTH]!;
+  const said = `${words(now)} ${metricChange('gdp', now, baseline, words)}`;
+  expect(
+    screen.getByRole('button', {
+      name: name => name.startsWith('GDP, why it moved: ') && name.endsWith(said),
+    }),
+  ).toBeTruthy();
+  // Said once, and still there under the pointer.
+  expect(number('GDP').title).toBe('');
+  expect(number('GDP').querySelector('[title="Why it moved"]')).toBeTruthy();
+});
+
+test('in dollars the debt is in dollars too, and its panel is about what the state owes', async () => {
+  const beside = await exampleHost().run(
+    scenarioFor('USA', { draft: STORIES[1]!.draft, outputKept: 0.8, benefits: 1 }),
+  );
+  show(run, undefined, { name: 'Another future', run: beside });
+  fireEvent.click(screen.getByRole('button', { name: 'All in dollars' }));
+  const { values, baseline } = run.metrics.debtOwed;
+  const words = (value: number) => metricWords('debtOwed', value);
+  expect(row('State debt').textContent).toContain(words(values[MONTH]!));
+  expect(row('State debt').textContent).toContain(
+    metricChange('debtOwed', values[MONTH]!, baseline, words),
+  );
+  expect(row('State debt').textContent).not.toContain('of GDP');
+  fireEvent.click(number('State debt'));
+  expect(open.mock.lastCall?.[0]).toMatchObject({
+    question: { month: MONTH, figure: { of: 'metric', id: 'debtOwed' } },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Each against its start, in percent' }));
 });
 
 test('dollars are one click away, and the choice stays for the next run', () => {
@@ -143,7 +180,7 @@ test('beside another country only changes are compared, so there are no dollars 
   expect(screen.queryByRole('button', { name: 'All in dollars' })).toBeNull();
 });
 
-test('on a phone each row says one thing: the change, or with $ the amount, and always how large the debt is', () => {
+test('on a phone each row says one thing: the change, or with $ the amount, of the debt how large it is', () => {
   show(run, undefined, null, 'phone');
   const { values, baseline } = run.metrics.gdp;
   const words = (value: number) => metricWords('gdp', value);
@@ -158,5 +195,8 @@ test('on a phone each row says one thing: the change, or with $ the amount, and 
   fireEvent.click(screen.getByRole('button', { name: 'All in dollars' }));
   expect(row('GDP').textContent).toContain(amount);
   expect(row('GDP').textContent).not.toContain(change);
+  expect(row('State debt').textContent).toContain(
+    metricWords('debtOwed', run.metrics.debtOwed.values[MONTH]!),
+  );
   fireEvent.click(screen.getByRole('button', { name: 'Each against its start, in percent' }));
 });

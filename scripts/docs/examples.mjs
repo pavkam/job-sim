@@ -77,6 +77,10 @@ const dollars = x => (x < 0 ? MINUS : '') + '$' + Math.round(Math.abs(sig(x))).t
 const pct = (x, digits = 1) => signed((x * 100).toFixed(digits)) + '%';
 const points = (x, digits = 1) => signed((x * 100).toFixed(digits));
 const bn = (x, digits = 1) => plus(x, (x / 1e9).toFixed(digits));
+/** So that a sentence stays true when a number turns: "2.1% less", "0.3% more". */
+const moreOrLess = x => `${pct(Math.abs(x))} ${x < 0 ? 'less' : 'more'}`;
+const knockOn = lost =>
+  `${whole(Math.abs(lost))} ${lost < 0 ? 'more jobs because their sales rose' : 'fewer jobs because their sales fell'}`;
 const thousands = x => whole(Math.round(x / 1000) * 1000);
 const table = (head, rows) =>
   [`| ${head.join(' | ')} |`.replace('|  |', '| |'), `| ${head.map(() => '---').join(' | ')} |`, ...rows.map(r => `| ${r.join(' | ')} |`)].join('\n');
@@ -280,7 +284,7 @@ const examples = {
       '',
       table(['Month', 'Out of work', 'Lower pay', 'Worry of those in work', 'Owners', 'Central bank', 'Rest', 'All, change'], rows),
       '',
-      `${bigger(12) === bigger(END) ? `In month 12 and in month ${END} ${bigger(END)} weighs most` : `In month 12 ${bigger(12)} weighs most, in month ${END} ${bigger(END)}`}. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend ${pct(-change('consumption', END) / baseline('consumption'))} less after five years, and companies have ${whole(value('jobsLostKnockOn', END))} fewer jobs because their sales fell.`,
+      `${bigger(12) === bigger(END) ? `In month 12 and in month ${END} ${bigger(END)} weighs most` : `In month 12 ${bigger(12)} weighs most, in month ${END} ${bigger(END)}`}. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend ${moreOrLess(change('consumption', END) / baseline('consumption'))} after five years, and companies have ${knockOn(value('jobsLostKnockOn', END))}.`,
     ].join('\n');
   },
 

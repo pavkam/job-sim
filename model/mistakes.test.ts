@@ -3,6 +3,7 @@
  * themselves. The tests below hold what types can't see.
  */
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { INDICATORS } from '../src/contract';
@@ -11,13 +12,32 @@ import { germany } from './countries/germany';
 import { usa } from './countries/usa';
 import type { Country } from './kit/country';
 import * as names from './kit/names';
-import { estimated, joined, measured, ofGdp, share } from './kit/number';
+import {
+  assumption,
+  dollarsAYear,
+  estimated,
+  joined,
+  measured,
+  notStated,
+  ofGdp,
+  people,
+  share,
+  source,
+  statistic,
+  type Known,
+} from './kit/number';
 import { factsOf } from './pack';
 import { euroCountry } from './regions/euro';
-import { worldBank } from './sources';
+import * as sources from './sources';
 import { normalTaxation } from './taxation/normal';
 
+const ROOT = join(import.meta.dirname, '..');
+const { worldBank } = sources;
 const here = worldBank.at('A.CODE', 2025);
+const crowd = measured(people(200), here);
+const part = measured(share(0.5), here);
+const money = measured(dollarsAYear(8000), here);
+const tenths = measured(share({ d1: 0.4, d2: 0.6 }), here);
 
 export const mistakes = [
   // @ts-expect-error A plain number says neither its unit nor its source.
@@ -41,11 +61,51 @@ export const mistakes = [
         measured(ofGdp({ social: 0.1 }), here),
       ),
     }),
+  // @ts-expect-error A number put together by hand has no seal, however complete it looks.
+  (): Known<'share'> => ({ ...part }),
+  // @ts-expect-error A bare number has no unit and no source.
+  () => crowd.multiply(0.5),
+  // @ts-expect-error Dollars and people don't add up.
+  () => money.plus(crowd),
+  // @ts-expect-error People times people are nothing.
+  () => crowd.multiply(crowd),
+  // @ts-expect-error A table is many numbers: take one with cell().
+  () => tenths.multiply(part),
+  // @ts-expect-error A statistic says its error, or that its source states none.
+  () => statistic(share(0.05), here, 'Share of people'),
+  // @ts-expect-error Nobody else can state the error of our own assumption.
+  () => assumption(share(0.05), notStated, 'We think so'),
+  // @ts-expect-error An assumption says why.
+  () => assumption(share(0.05), 0.01),
+  (): Known<'people'> =>
+    // @ts-expect-error People divided by people are a share.
+    crowd.divide(crowd),
+  // @ts-expect-error A source that isn't in the register.
+  () => measured(share(0.05), { source: worldBank, at: 'A.CODE', year: 2025 }),
   // @ts-expect-error A country with the euro still has to say what is its own.
   () => euroCountry({ name: 'France', code: 'FRA' }),
 ];
 
 describe('what types don’t see', () => {
+  it('keeps a register of sources: each once, opened on a day, at an address', () => {
+    const all = Object.values(sources);
+    const today = new Date().toISOString().slice(0, 10);
+    const wrong = all.filter(({ url, read }) => {
+      const found = /^https?:/.test(url) ? URL.canParse(url) : existsSync(join(ROOT, url));
+      return !found || read < '2026-12-01' || read > today;
+    });
+    expect(wrong.map(({ title }) => title)).toEqual([]);
+  });
+
+  it('takes no number of ours for a published one, no day and no year that is none', () => {
+    expect(() => measured(share(0.5), sources.teamModel.at('A rule', 2025))).toThrow(/is ours/);
+    expect(() => worldBank.at('A.CODE', 20.25)).toThrow(/is no year/);
+    const { title, publisher, url } = worldBank;
+    expect(() => source({ title, publisher, url, read: '2026-02-30' })).toThrow(
+      /the day it was read/,
+    );
+  });
+
   it('names every row and column of the large tables as the world does', () => {
     const AXES: Readonly<Record<string, readonly string[]>> = {
       group: names.GROUPS,
@@ -71,7 +131,7 @@ describe('what types don’t see', () => {
     const said = execFileSync(
       'npx',
       ['tsc', '-p', 'tsconfig.model.json', '--noEmit', '--incremental', 'false', '--diagnostics'],
-      { cwd: join(import.meta.dirname, '..'), encoding: 'utf8' },
+      { cwd: ROOT, encoding: 'utf8' },
     );
     const of = (name: string): number =>
       Number(new RegExp(`${name}:\\s+([\\d.]+)`).exec(said)?.[1] ?? Number.NaN);

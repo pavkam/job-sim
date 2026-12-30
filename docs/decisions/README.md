@@ -6,6 +6,7 @@ Short records of choices that aren't obvious, each with why we made it, what els
 | --- |
 | [Theory and the country’s own facts first, studies as a test](theory-first.md) |
 | [The world is a graph of typed objects, not a pile of tables](world-as-code.md) |
+| [A number knows where it comes from, and what it was made of](traced-numbers.md) |
 | [A country without the shock stays still](flat-baseline.md) |
 | [Whole people, by rounding running totals](whole-people.md) |
 | [Debts, crime and unrest follow "without work", not the unemployment rate](without-work.md) |

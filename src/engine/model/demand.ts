@@ -1,4 +1,5 @@
 /** What households, companies and other countries want to buy, compared with the start, by reason. */
+import type { Pull } from './pull';
 import type { Abroad } from './run';
 import type { Book } from './book';
 import { beginCapital } from './capital';
@@ -27,6 +28,8 @@ export interface DemandSetup {
   /** Part of the profits that belongs to owners abroad. */
   readonly ownedAbroad: number;
   readonly abroad: Abroad | undefined;
+  /** What prices do to trade. */
+  readonly pull: Pull;
   /** What each kind of business makes by month against the start, read only: capital follows it. */
   readonly sectorSales: readonly Float64Array[];
   /** Capital of each kind at the start as years of what it adds, and of all together as years of GDP. */
@@ -73,8 +76,11 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     gapMonths: e.capitalGapMonths,
   });
   const made = new Float64Array(sectors.count);
-  /** Last month, in US dollars a year: what was asked for to go into the capital, and all investment that was asked for. */
-  const asked = { capital: invested, all: setup.start.investment };
+  /**
+   * Last month, in US dollars a year: what was asked for to go into the capital, the same without what the bank's rate added, and all
+   * investment that was asked for.
+   */
+  const asked = { capital: invested, atUsualRate: invested, all: setup.start.investment };
 
   function askFor(
     month: number,
@@ -117,9 +123,9 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const byWorry = -sumOf(now.savedOutOfWorry);
     // Pay that buys more is spent as pay is.
     const byPrices = (1 - setup.start.taxOnPay) * pricesGain * (sumOf(setup.start.mpc) / GROUPS);
-    // Debts are owed in money. When prices end lower than people expected, those who owe pay more of what they have and cut
-    // more than those owed to them spend more: Auclert's measure of the whole, per share of the price level.
-    const byDebts = e.fisher * (money.priceLevel - 1) * setup.start.consumption;
+    // Debts are owed in money. When prices are lower than people expected when they borrowed, those who owe pay more of what they
+    // have and cut more than those owed to them spend more: Auclert's measure of the whole, per share of the price level.
+    const byDebts = e.fisher * money.pricesAgainstLoans * setup.start.consumption;
     const wantedSpending =
       byJobless +
       byPay +
@@ -147,7 +153,8 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     // Of what was asked for last month, all buyers got the same part. That part went into the capital.
     if (month > 1 && asked.all > 0) {
       const delivered = Math.max(0, setup.start.investment + book.change('investment', month - 1));
-      capital.build(invested > 0 ? (asked.capital * delivered) / asked.all / invested : 0);
+      const part = invested > 0 ? delivered / asked.all / invested : 0;
+      capital.build(asked.capital * part, asked.atUsualRate * part);
     }
     // Each kind of business goes by what it sells itself: it replaces what wears out and closes the gap to what it needs.
     for (let s = 0; s < sectors.count; s++) {
@@ -181,8 +188,15 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     building[2] = businessMove * sectors.building[2]! * gdp;
     building[3] = 0;
     asked.capital = Math.max(0, invested + businesses);
+    asked.atUsualRate = Math.max(0, invested + businesses - money.investmentPush);
     asked.all = setup.start.investment + businesses + byHomesNew + byBanksHomes + byHomesRepair;
-    const lostAbroad = setup.abroad?.exportsLost[month] ?? 0;
+    setup.pull.step(money);
+    // Never more than all: what other countries no longer buy, less what they buy because goods from here got cheaper.
+    const lostAbroad = Math.min(
+      1,
+      (setup.abroad?.exportsLost[month] ?? 0) - setup.pull.exports(month),
+    );
+    const replaced = Math.min(1, setup.pull.replaced(month)) * Math.max(0, setup.start.imports);
 
     return {
       byJobless,
@@ -207,10 +221,12 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byTax,
       informalNet,
       lostAbroad,
+      replaced,
       byRateInvesting: money.investmentPush,
       byPrices,
       byDebts,
       byBuyer,
+      capital: capital.atUsualRate,
     };
   }
 

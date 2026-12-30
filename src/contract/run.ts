@@ -132,8 +132,11 @@ export interface BeyondStudy {
   readonly measuredIn: string;
 }
 
-/** How a country's money is run. A country whose money the model keeps still has none. */
-export type MoneyRegime = 'target' | 'union' | 'peg' | 'basket' | 'dollarised';
+/** How a country's money is run. `unknown`: nothing is known of how its bank decides, so its rate stays and is absent; prices move. */
+export type MoneyRegime = 'target' | 'union' | 'peg' | 'basket' | 'dollarised' | 'unknown';
+
+/** What households buy, in four lines: food at home, power and water; rent and upkeep; clothes, cars and other goods; all else. */
+export type KindLine = 'necessities' | 'homes' | 'goods' | 'services';
 
 /** Rents at market prices, by month. In dollars a year at prices of the start, against the start. */
 export interface RunRents {
@@ -161,6 +164,23 @@ export interface RunMoney {
    * GDP at the start. Pay and labour income buy 1 / (last month's) - 1 more by it; profits are less by as much.
    */
   readonly costLevel: Float64Array;
+  /**
+   * What is made here costs this much of the start, without what is bought abroad: `priceLevel` moves also with the worth of the
+   * country's money. GDP and debts are counted in these prices.
+   */
+  readonly homePrice: Float64Array;
+  /**
+   * What the country's money is worth against all others, 1 at the start and more when it buys more. Of a member of a union or a money
+   * tied to another, the worth of that money. In a run of one country it stays at 1 until its bank can do less than those abroad.
+   */
+  readonly worth: Float64Array;
+  /**
+   * What each line of the things households buy costs, read like `priceLevel`, which is their sum by what households spend on them.
+   * Absent where nobody publishes which business buys from which. `homes` is absent as long as rents aren't in the run.
+   */
+  readonly kinds?: Readonly<Record<Exclude<KindLine, 'homes'>, Series>> & {
+    readonly homes?: Series;
+  };
 }
 
 /**

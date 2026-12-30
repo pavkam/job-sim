@@ -10,6 +10,8 @@ export function readRules(effects: Effects) {
     jobsLaterBuilding: effects.of('jobs_per_output_years_building'),
     jobsMonths: effects.of('jobs_adjust_months'),
     payMonths: effects.of('pay_adjust_months'),
+    /** The share of all cuts of pay in money terms that never come. */
+    neverCut: clamp(effects.of('pay_never_cut'), 0, 1),
     homeMonths: effects.of('house_price_adjust_months'),
     floor: effects.of('unemployment_floor'),
     wageCurve: effects.of('wage_curve'),
@@ -49,6 +51,11 @@ export function readRules(effects: Effects) {
     // Off until the data has housing wealth as a share of GDP: wealth_effect_housing is per dollar of it.
     wealth: 0,
     fisher: effects.of('fisher_consumption_elasticity'),
+    /** How far buyers move between goods from here and from abroad per 1% that their prices move apart: soon, and in the end. */
+    tradeSoon: Math.min(effects.of('trade_price_first_year'), effects.of('trade_price_years')),
+    tradeInTheEnd: effects.of('trade_price_years'),
+    // A slow average that takes in 1/n a month has made 95% of its way after three times n months.
+    tradeMonths: Math.max(1, effects.lag('trade_price_years') / 3),
     salesExpectedMonths: Math.max(1, effects.of('sales_expected_months')),
     capitalGapMonths: Math.max(1, effects.of('capital_gap_months')),
     /** How much less builders build for households, per log point less that households earn, and how many months that takes. */

@@ -32,21 +32,21 @@ They are rows in `data/effects/model.csv` with a low and a high like all others 
 A few choices are only in the code and have no range, because they shape the calculation more than they claim something about the world: the chance of a job falls evenly over the first 8 months, at most 20% of a group's people out of work fall ill or die in one month, those who come back from illness or prison look for work like someone who has been out for 12 months, offices empty over about 12 months, a change in the central bank's rate is felt in full after 6 months, and jobs move from their first-year to their five-year response to lost sales in a straight line between months 12 and 60. See [the decision](../decisions/our-own-rules.md).
 
 <!-- example:effects -->
-Which effects matter most, ours or not, found by moving each from its low to its high for the United States, which loses 10% of its jobs in two years with output kept. GDP after five years is 5.6% lower with all defaults. Read the order, not the sizes:
+Which effects matter most, ours or not, found by moving each from its low to its high for the United States, which loses 10% of its jobs in two years with output kept. GDP after five years is 5.1% lower with all defaults. Read the order, not the sizes:
 
 | Effect | Ours | GDP lost at its low and high |
 | --- | --- | --- |
-| `rate_on_gdp` | no | 6.9% to 1.6% |
-| `capital_gap_months` | no | 1.5% to 5.6% |
-| `credit_tightening` | yes | 4.1% to 7.6% |
-| `mortgage_arrears_without_work` | yes | 4.3% to 7.5% |
-| `phillips_slope` | no | 5.0% to 7.1% |
-| `labour_demand_elasticity` | no | 6.7% to 4.6% |
-| `wage_curve` | no | 5.1% to 7.1% |
-| `mpc_by_band` | no | 4.7% to 6.6% |
-| `jobs_per_output_years` | no | 5.2% to 7.1% |
+| `rate_on_gdp` | no | 6.4% to 1.3% |
+| `capital_gap_months` | no | 1.1% to 5.1% |
+| `credit_tightening` | yes | 3.6% to 7.1% |
+| `mortgage_arrears_without_work` | yes | 3.8% to 7.0% |
+| `labour_demand_elasticity` | no | 6.2% to 4.0% |
+| `house_price_unemployment` | yes | 4.4% to 6.2% |
+| `wage_curve` | no | 4.6% to 6.4% |
+| `automation_cost_share_ai` | no | 4.2% to 5.9% |
+| `jobs_per_output_years` | no | 4.7% to 6.4% |
 
-The chance of unrest is the least certain result. Each rule alone moves it, in the same run: `unrest_base` from 1.1% to 10.6%, `unrest_unemployment` from 2.6% to 8.1%, `labour_demand_elasticity` from 5.1% to 3.8%. Never show it without its range.
+The chance of unrest is the least certain result. Each rule alone moves it, in the same run: `unrest_base` from 1.1% to 10.4%, `unrest_unemployment` from 2.5% to 7.8%, `labour_demand_elasticity` from 5.0% to 3.7%. Never show it without its range.
 <!-- /example -->
 
 How the band of 200 runs varies all effects at once is on [Less sure: the range](ranges.md).
@@ -60,7 +60,7 @@ Ten times the losses do more than ten times the harm, mostly through these links
 - **Homes.** Falling prices leave more owners owing more than the home is worth, which adds defaults.
 - **Unrest.** Its chance rises along a curve (logistic), and damages output.
 
-A few links work the other way and soften a big shock: beyond 5 points more out of work prices fall no further (`phillips_kink`), and what people in work save out of worry stops at a ceiling (`precautionary_saving_ceiling`).
+A few links work the other way and soften a big shock: a part of the cuts in pay that a deep slump would bring never comes (`pay_never_cut`), so prices fall less, and what people in work save out of worry stops at a ceiling (`precautionary_saving_ceiling`).
 The test measures GDP lost, bad loans and the chance of unrest.
 
 ## In the code

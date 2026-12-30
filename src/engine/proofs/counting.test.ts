@@ -213,7 +213,10 @@ describe('money', () => {
           (sum, id) => sum + at(run, id, m) - run.metrics[id].baseline,
           0,
         );
-        const sum = at(run, 'labourIncome', m) + at(run, 'profits', m) - subsidy + stolen;
+        // What a country gains when its money moves, those abroad pay: nobody here made it.
+        const byMoney =
+          run.metrics.profits.causes.find(cause => cause.id === 'moneys')?.values[m] ?? 0;
+        const sum = at(run, 'labourIncome', m) + at(run, 'profits', m) - subsidy + stolen - byMoney;
         return apart(sum, at(run, 'gdp', m)) < EXACT
           ? undefined
           : `pay + profits - subsidies + stolen ${sum}, GDP ${at(run, 'gdp', m)}`;
@@ -305,8 +308,8 @@ describe('money', () => {
   });
 
   // Theory: what the state borrows is what it owes more. The balance is a yearly rate, so a month adds a twelfth (C12). The debt
-  // is owed in money, so where prices move it also weighs more or less in prices of the start: that part is apart. So is what
-  // rescuing banks costs, which is paid at once.
+  // is owed in money, so where prices move it also weighs more or less in prices of the start, and where a money falls, so does what
+  // is owed in others: those parts are apart. So is what rescuing banks costs, which is paid at once.
   it('C12 the deficit and what rescuing banks costs are the change in debt', () => {
     inEveryCase(({ run }) => {
       const { gdp, budgetBalance, debtOwed, bankRescue } = run.metrics;
@@ -321,7 +324,9 @@ describe('money', () => {
           bankRescue.values[m]! -
           bankRescue.values[m - 1]! -
           (budgetBalance.values[m]! - budgetBalance.baseline) / 12 / gdp.baseline;
-        const byPrices = debtOwed.causes.filter(({ id }) => id === 'prices' || id === 'inflation');
+        const byPrices = debtOwed.causes.filter(({ id }) =>
+          ['prices', 'inflation', 'moneys'].includes(id),
+        );
         const prices = debtOwed.values.map((_, k) =>
           byPrices.reduce((sum, { values }) => sum + values[k]!, 0),
         );

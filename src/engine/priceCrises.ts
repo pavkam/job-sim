@@ -3,42 +3,45 @@ import {
   factOf,
   type Country,
   type EffectRecord,
-  type FactRecord,
   type IndicatorId,
   type PriceCrisis,
 } from '../contract';
 import { History } from './compare';
-import { recordsOf, withSources, type Sources } from './explain';
+import { withSources, type Sources } from './explain';
 import type { PackedEffect, PackedEpisode } from './files';
 import type { Book } from './model/book';
 import { chooseEffect, readEffects, type Effects } from './model/effects';
 import { ownCurrency } from './model/currency';
 import { beginMoney } from './model/money';
 import type { Work } from './model/month';
+import { payStep } from './model/pay';
 
 export interface PriceSlump {
   readonly iso3: string;
   /** Last year before it. */
   readonly from: number;
   readonly to: number;
-  /** The bend of the price curve was chosen to fit it: phillips_kink in data/effects/money.csv. */
-  readonly fitted: boolean;
-  /** Its central bank had no aim for prices yet, so without the crisis they rise as in these years. */
-  readonly noTarget?: { readonly from: number; readonly to: number };
 }
 
 export const PRICE_SLUMPS: readonly PriceSlump[] = [
-  { iso3: 'GRC', from: 2008, to: 2016, fitted: true },
-  { iso3: 'ESP', from: 2008, to: 2016, fitted: true },
-  { iso3: 'USA', from: 2007, to: 2012, fitted: true },
-  // Its aim of 2% is of January 2013.
-  { iso3: 'JPN', from: 1997, to: 2012, fitted: false, noTarget: { from: 1992, to: 1996 } },
+  { iso3: 'GRC', from: 2008, to: 2016 },
+  { iso3: 'ESP', from: 2008, to: 2016 },
+  { iso3: 'USA', from: 2007, to: 2012 },
+  { iso3: 'JPN', from: 1997, to: 2012 },
 ];
+/** Without the slump prices would have gone on rising as in the years before it, so many of them: what people there were used to. */
+const YEARS_BEFORE = 5;
 
 const UNEMPLOYMENT: IndicatorId = 'unemployment_rate_national';
 const INFLATION: IndicatorId = 'inflation';
 /** What moves prices when only unemployment is given. */
-const MOVES = ['phillips_slope', 'phillips_kink', 'inflation_anchoring', 'nairu_follow_speed'];
+const MOVES = [
+  'phillips_slope',
+  'inflation_anchoring',
+  'wage_curve',
+  'pay_adjust_months',
+  'cost_price_pass_through',
+];
 
 const yearsOf = (from: number, to: number): number[] =>
   Array.from({ length: to - from + 1 }, (_, k) => from + k);
@@ -55,19 +58,41 @@ export function pricesAfter(
   history: History,
   effects: Effects,
   usual: number,
+  payShare: number,
 ): { readonly model: number; readonly real: number } {
-  const money = beginMoney(ownCurrency(0), { effects });
   const outOfWork = (year: number): number => history.get(UNEMPLOYMENT, year);
+  const unemployment0 = outOfWork(from);
+  const rules = {
+    payMonths: effects.of('pay_adjust_months'),
+    neverCut: effects.of('pay_never_cut'),
+    curve: effects.of('wage_curve'),
+  };
+  let pay = 1;
+  const now = { above: 0 };
+  const setup = {
+    effects,
+    gdp0: 1,
+    payShare,
+    unemployment0,
+    usualRise: usual,
+    savedPay: () => 0,
+    // Everybody who lost work counts as goods unsold: nobody knows how much companies there could still make.
+    gap: () => -now.above / (1 - unemployment0),
+  };
+  const money = beginMoney(ownCurrency(0), setup);
   let model = 1;
   let real = 1;
   for (const year of yearsOf(from + 1, to)) {
-    const [before, now] = [outOfWork(year - 1), outOfWork(year)];
+    const [before, after] = [outOfWork(year - 1), outOfWork(year)];
     for (let m = 1; m <= 12; m++) {
-      const above = before + ((now - before) * m) / 12 - outOfWork(from);
+      const above = before + ((after - before) * m) / 12 - outOfWork(from);
+      now.above = above;
+      pay =
+        pay + payStep(pay, ((unemployment0 + above) / unemployment0) ** rules.curve, usual, rules);
       const { inflation } = money.step(
         (year - from - 1) * 12 + m,
-        {} as Work,
-        { change: () => above, part: () => 0 } as unknown as Book,
+        { paySaved: payShare * (1 - pay) } as Work,
+        { change: () => above } as unknown as Book,
       );
       model *= (1 + usual + inflation) ** (1 / 12);
     }
@@ -83,17 +108,10 @@ export function comparePrices(
   effects: readonly PackedEffect[],
   sources: Sources,
 ): PriceCrisis {
-  const { iso3, from, to, fitted, noTarget } = slump;
+  const { iso3, from, to } = slump;
   const history = new History(iso3, episodes, sources.library);
-  const usual = noTarget
-    ? meanInflation(history, noTarget.from, noTarget.to)
-    : factOf(country, 'inflation_target')?.value;
-  if (usual === undefined) {
-    throw new Error(`No inflation_target for ${iso3}`);
-  }
-  const usualRecords: FactRecord[] = noTarget
-    ? history.records([INFLATION], yearsOf(noTarget.from, noTarget.to))
-    : recordsOf(country, 'inflation_target', sources);
+  const before = { from: from - YEARS_BEFORE + 1, to: from };
+  const usual = meanInflation(history, before.from, before.to);
   return {
     iso3,
     name: country.name,
@@ -105,13 +123,19 @@ export function comparePrices(
       ),
     ),
     usual,
-    usualFrom: noTarget ?? 'target',
-    fitted,
+    usualFrom: before,
+    fitted: false,
     without: (1 + usual) ** (to - from) - 1,
-    ...pricesAfter(slump, history, readEffects(effects, country), usual),
+    ...pricesAfter(
+      slump,
+      history,
+      readEffects(effects, country),
+      usual,
+      factOf(country, 'labour_share')?.value ?? 0.6,
+    ),
     records: [
       ...history.records([INFLATION], yearsOf(from + 1, to)),
-      ...usualRecords,
+      ...history.records([INFLATION], yearsOf(before.from, before.to)),
       ...history.records([UNEMPLOYMENT], yearsOf(from, to)),
     ],
     effects: MOVES.flatMap((id): EffectRecord[] => {

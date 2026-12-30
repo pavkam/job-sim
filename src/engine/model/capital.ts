@@ -28,10 +28,18 @@ export interface Capital {
    * start. Never below 0: capital that is there can only wear out.
    */
   want(sales: ArrayLike<number>): number;
-  /** Adds what was really invested, against the start, in the mix that was wanted, and takes off a month of wear. */
-  build(invested: number): void;
+  /**
+   * Adds what was really invested, against the start, in the mix that was wanted, and takes off a month of wear. `atUsualRate` is the
+   * same without what the bank's rate added or took.
+   */
+  build(invested: number, atUsualRate?: number): void;
   /** Capital of each kind against its start. Read only. */
   readonly stock: Float64Array;
+  /**
+   * Of that, what companies would also have with the bank's rate as at the start. What they build beyond it because loans are cheap
+   * isn't there to sell more, so a bank that took it for unsold goods would answer its own rate. Read only.
+   */
+  readonly atUsualRate: Float64Array;
   /**
    * Share of the capital that has to be replaced in a year for it to stay as at the start: what is invested over what is there.
    * That is wear, and the growth that a run without a shock leaves out.
@@ -44,6 +52,10 @@ export function beginCapital(setup: CapitalSetup): Capital {
   const stock = new Float64Array(count).fill(1);
   const expected = new Float64Array(count).fill(1);
   const wanted = new Float64Array(count).fill(1);
+  /** The capital, and what is wanted, if the rate had never moved: only what is asked for because of the rate is left out. */
+  const usual = new Float64Array(count).fill(1);
+  const wantedUsual = new Float64Array(count).fill(1);
+  const atUsualRate = new Float64Array(count).fill(1);
   /** Share of the capital of companies that each kind has at the start. */
   const share = Float64Array.from(
     { length: count },
@@ -60,6 +72,7 @@ export function beginCapital(setup: CapitalSetup): Capital {
 
   return {
     stock,
+    atUsualRate,
     replaced,
     want(sales) {
       // Counted from 1, so that nothing moves by a rounding where sales stand still.
@@ -68,16 +81,20 @@ export function beginCapital(setup: CapitalSetup): Capital {
         expected[s]! += (sales[s]! - expected[s]!) * news;
         // What wears out is replaced, and the gap to what the expected sales need is closed bit by bit.
         wanted[s] = Math.max(0, stock[s]! + (expected[s]! - stock[s]!) * perGap);
+        wantedUsual[s] = Math.max(0, usual[s]! + (expected[s]! - usual[s]!) * perGap);
         total += share[s]! * (wanted[s]! - 1);
       }
       total = Math.max(0, total);
       return total;
     },
-    build(invested) {
+    build(invested, withoutRate = invested) {
       for (let s = 0; s < count; s++) {
         // Where nobody wants to invest, what is invested all the same goes to all alike.
         const own = total > 0 ? (wanted[s]! * invested) / total : invested;
         stock[s]! += ((own - stock[s]!) * replaced) / 12;
+        const ownUsual = total > 0 ? (wantedUsual[s]! * withoutRate) / total : withoutRate;
+        usual[s]! += ((ownUsual - usual[s]!) * replaced) / 12;
+        atUsualRate[s] = Math.min(stock[s]!, usual[s]!);
       }
     },
   };

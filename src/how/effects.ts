@@ -346,6 +346,10 @@ const SAID: Readonly<Record<string, Said>> = {
     percent,
     'AI costs a company about # of the yearly pay of the work it takes over. This one is our estimate.',
   ],
+  household_loan_years: [
+    plain,
+    'The loans of households run for # more years on average. Then they are repaid, and new ones are taken at the prices of the day.',
+  ],
   ai_setup_cost: [
     dollars,
     'To build one AI system for one task, a company in the US pays about #. Subscribing to a ready one costs far less.',
@@ -363,10 +367,6 @@ const SAID: Readonly<Record<string, Said>> = {
   ai_use_price_fall: [
     times,
     'Using AI that does equally well in a test got about # cheaper each year. The price of a seat did not.',
-  ],
-  nairu_follow_speed: [
-    percent,
-    'While unemployment stays high, the level it settles back to closes # of the gap each year, so weak demand pushes prices down less and less.',
   ],
   fisher_consumption_elasticity: [
     plain,
@@ -866,11 +866,11 @@ const SAID: Readonly<Record<string, Said>> = {
   ],
   phillips_slope: [
     value => points(Math.abs(value)),
-    'With unemployment one point higher, yearly inflation is # lower.',
+    'When companies can’t sell 1% of what they could make, yearly inflation is # lower.',
   ],
-  phillips_kink: [
-    value => points(value * 100),
-    'Beyond # more out of work than at the start, more unemployment lowers inflation no further.',
+  pay_never_cut: [
+    percent,
+    'Of the cuts in pay that a slump would bring, # never come: hardly anyone takes less money than the year before. Pay that only rises more slowly is no cut.',
   ],
   inflation_anchoring: [
     percent,
@@ -897,6 +897,10 @@ const SAID: Readonly<Record<string, Said>> = {
     'Where inflation stands # above what people expect, the central bank cuts less for the jobless, and from twice that not at all.',
   ],
   rate_floor: [percent, 'The central bank sets its rate no lower than #.'],
+  debt_abroad_premium: [
+    points,
+    'For net debt abroad as large as a year of GDP, investors ask # a year more on state bonds.',
+  ],
   qe_points: [points, 'Buying bonds can stand in for at most # of cuts below that floor.'],
   rate_on_gdp: [
     value => percent(Math.abs(value)),

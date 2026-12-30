@@ -92,6 +92,8 @@ m_pay_spread_fill,"s_c = \operatorname{median}_{j \in g(c)} s_j","s_c: spread wi
 m_poverty_line,"L = \dfrac{365\; l \; P_{2021} \; (C_{2025} / C_{2021})}{e_{2025}}","L: poverty line in US dollars a year | l: line in international dollars of 2021 a day | P: price level of the country in 2021 | C: consumer prices | e: units of its money for one US dollar",,
 m_poverty_line_gdp,"L = 365\; l \; \dfrac{Y_{\$}}{Y_{PPP}}","L: poverty line in US dollars a year | l: line in international dollars of 2021 a day | Y with dollar sign: GDP of 2025 in US dollars | Y with PPP: the same GDP in international dollars of 2021",,
 m_swf_equity_share,\text{share} = \dfrac{\text{shares}}{\text{fund value}},
+m_fund_abroad_part,\text{share abroad} = \dfrac{\text{foreign part}}{\text{whole fund}},,,
+m_fund_out_in,\text{out for each dollar in} = \dfrac{\text{paid to the budget}}{\text{oil income put in}},,,
 m_pairs_floor,\text{other} = \sum \text{pairs with value} < 0.001\;\text{GDP of the holder},
 m_sector_estimate,"V_G = E_G\, p_G","V_G: value added of a broad group | E_G: its employment | p_G: its relative productivity; the results are scaled to the World Bank shares of agriculture, industry and services",,
 m_household_split,"\begin{aligned} H &= D\, h \\ C &= D\,(1 - h) \end{aligned}",H: mortgage debt | C: consumer debt | D: all household debt | h: the share of loans to households that are for buying a house,,
@@ -278,3 +280,4 @@ m_actual_rent_accounts,"s = \dfrac{R}{C}","R: rents that tenants really paid in 
 m_actual_rent_total,"s = \alpha \sum_{q=1}^{5} w_q\, s_q","s_q: rent as a share of the spending of fifth q [actual_rent_share_by_income] | w_q: part of all spending that the fifth has [consumption_share_by_band] | \alpha: share in the national accounts over share in surveys, the middle country",,
 m_benefit_laws,"r = \dfrac{\min(s\,p,\; c)}{p}, \quad n = \max\{\, m : r_m \ge 0.9\, r_2 \,\}","r: share of the old pay that is paid | s: share named in the law | p: average pay | c: highest sum in the law | n: months that benefits last | r_m: the share paid in month m",,
 m_benefit_steps_oecd,"\{\, (m, r_m) : r_m \ne r_{m-1} \,\}","m: month without work | r_m: the share of the old pay after tax that is paid in month m",,
+m_tax_laws,"r_i = \dfrac{T(b_{i+1}) - T(b_i)}{b_{i+1} - b_i}, \quad f_i = \dfrac{b_i}{P}",r_i: rate of step i [income_tax_rate] | T: the tax by the law at a pay | b_i: a pay where the rule changes | f_i: where step i begins [income_tax_from] | P: average pay [tax_average_pay],,

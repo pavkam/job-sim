@@ -116,7 +116,7 @@ export const QUESTIONS: readonly LessonQuestion[] = [
     figure: { of: 'metric', id: 'gdp' },
     scale: 0.1,
     why: () =>
-      'People who lose their pay buy less. So others sell less, earn less, and buy less too. Companies that sell less build less, households build fewer homes, and banks lend less to both. Each round is smaller than the one before. The central bank then makes borrowing cheaper. That brings much of the spending back within a few years, and much of the building. But banks go on lending less, and fewer homes are built.',
+      'People who lose their pay buy less. So others sell less, earn less, and buy less too. Companies that sell less build less, households build fewer homes, and banks lend less to both. Each round is smaller than the one before. The central bank then makes borrowing much cheaper. After some years people spend as much as before again, and nearly as much is built. What is still missing in the end is mostly money for the new machines, which goes to their makers abroad.',
     term: 'the multiplier',
     termIs: 'Economists call this',
   },
@@ -221,7 +221,7 @@ export const QUESTIONS: readonly LessonQuestion[] = [
     scale: 0.12,
     given: { name: 'United States' },
     why: () =>
-      'The United States buys less from Mexico, so companies there sell less, and let people go in turn. The other countries buy less too, so in the first years the United States itself falls a little further than in question 5.',
+      'The United States buys less from Mexico, so companies there sell less, and let people go in turn. At first Mexico loses less than the United States. Later it turns round. With so many people out of work, pay and prices fall in the United States, by more than in Mexico. So American goods win customers, and Mexico doesn’t get all of its own back. That is also why the United States falls less than in question 5, where all countries lose jobs.',
     term: 'spillover',
     termIs: 'Economists call this',
     restsOn: ['jobs_per_output_first_year', 'jobs_per_output_years'],

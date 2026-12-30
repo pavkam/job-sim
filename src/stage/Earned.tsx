@@ -18,6 +18,7 @@ import {
 } from './earnLines';
 import { Explain } from './Explain';
 import { LineGraph } from './LineGraph';
+import { NumberButton } from './NumberButton';
 import { usePlaceIn } from './place';
 import { rangeInWords, rangeOf } from './ranges';
 import { useSpoken } from './spoken';
@@ -106,6 +107,13 @@ export function Earned({ run, clock, ranges, size = 'wide' }: Props) {
                 top={(tops[at] ?? 0) - row / 2}
                 row={row}
                 says={size === 'wide' ? 'both' : inWhat === 'money' ? 'amount' : 'change'}
+                below={
+                  size === 'wide'
+                    ? 'too'
+                    : size === 'compact' && inWhat === 'change'
+                      ? 'instead'
+                      : undefined
+                }
                 isBehind={front !== null && front !== id}
                 onFront={setFront}
               />
@@ -140,12 +148,24 @@ interface NameProps {
   readonly top: number;
   readonly row: number;
   readonly says: 'both' | 'change' | 'amount';
+  /** Whether the poverty line says how many live below it, beside how much it is or instead: it has no change to tell. */
+  readonly below: 'too' | 'instead' | undefined;
   readonly isBehind: boolean;
   readonly onFront: (id: EarnedId | null) => void;
 }
 
 /** At the end of its line: the name, how much it is now, and how far that is from the start. */
-function Name({ id, run, clock, top, row, says, isBehind, onFront }: NameProps) {
+function Name({
+  id,
+  run,
+  clock,
+  top,
+  row,
+  says,
+  below: isBelowSaid,
+  isBehind,
+  onFront,
+}: NameProps) {
   const entry = useEntry(clock);
   const asked = useAsked(run);
   const open = useSheet();
@@ -159,9 +179,9 @@ function Name({ id, run, clock, top, row, says, isBehind, onFront }: NameProps) 
     () => values.findLastIndex(one => Math.abs(one / baseline - 1) >= 0.0005),
     [values, baseline],
   );
-  /** It stands still, so what it says instead is how many live below it. */
   const isLine = id === 'povertyLine';
-  const below = isLine && says === 'both' ? run.earn?.belowPovertyLine : undefined;
+  const below = isLine && isBelowSaid ? run.earn?.belowPovertyLine : undefined;
+  const isShort = below !== undefined && isBelowSaid === 'instead';
   return (
     <li
       style={{ top, height: row }}
@@ -178,10 +198,10 @@ function Name({ id, run, clock, top, row, says, isBehind, onFront }: NameProps) 
         <Explain run={run} entry={entry} figure={figure} name={name} />
       </span>
       <span className={styles.says}>
-        <button
-          type="button"
-          aria-haspopup="dialog"
-          title={id === 'averagePay' ? 'Why it moved' : 'What this number is'}
+        <NumberButton
+          of={short}
+          does={id === 'averagePay' ? 'Why it moved' : 'What this number is'}
+          className={styles.number}
           onClick={() =>
             open({
               question: { kind: 'simulated', ...asked, month: entry, figure },
@@ -192,7 +212,7 @@ function Name({ id, run, clock, top, row, says, isBehind, onFront }: NameProps) 
             })
           }
         >
-          {(says !== 'change' || isLine) && (
+          {(says !== 'change' || (isLine && !isShort)) && (
             <strong>
               <AboutSign run={run} id={id} />
               {id === 'topTenthPay' && 'from '}
@@ -210,11 +230,11 @@ function Name({ id, run, clock, top, row, says, isBehind, onFront }: NameProps) 
               )}
             </span>
           )}
-        </button>
+        </NumberButton>
         {below && (
           <span>
             <AboutSign run={run} id="belowPovertyLine" />
-            {formatPercent(below.values[entry]!)} live below it
+            {formatPercent(below.values[entry]!)} {isShort ? 'below it' : 'live below it'}
             <Explain
               run={run}
               entry={entry}

@@ -11,8 +11,11 @@ import type { Rules } from './rules';
 export interface HousingSetup {
   /** Share of mortgages unpaid at the start. */
   readonly mortgageDefaults0: number;
-  /** Prices of this month against the start, where the country has money of its own. A loan is owed in money, the home is worth it in prices of the day. */
-  readonly priceLevel?: () => number;
+  /**
+   * Prices of this month against those that people reckoned with when they took the loans they still owe, 0 where they came as
+   * expected. A loan is owed in money, the home is worth it in prices of the day.
+   */
+  readonly pricesAgainstLoans?: () => number;
 }
 
 export interface Housing {
@@ -33,7 +36,7 @@ function mortgageMarket(e: Rules, setup: HousingSetup): Housing {
       // for those who would walk away: many where a bank can't ask for more than the home, few where they still owe the rest.
       // The loan stays as it was in money while the home is worth its price of the day, so falling prices sink a home under its
       // loan as a fall of its own price does.
-      const prices = setup.priceLevel?.() ?? 1;
+      const prices = 1 + (setup.pricesAgainstLoans?.() ?? 0);
       const deepAtStart = Math.min(1, Math.max(0, -homes) / e.equity);
       const deep = Math.min(1, Math.max(0, 1 - (1 + homes) * prices) / e.equity);
       const out = clamp(incomeLost, 0, 1);

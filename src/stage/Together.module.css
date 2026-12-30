@@ -43,6 +43,26 @@
   --own: var(--debt);
 }
 
+.together [data-line='necessities'] {
+  --own: var(--gdp);
+}
+
+.together [data-line='homes'] {
+  --own: var(--debt);
+}
+
+.together [data-line='goods'] {
+  --own: var(--welfare);
+}
+
+.together [data-line='usual'] {
+  --own: var(--on-deep-soft);
+}
+
+.together [data-line='services'] {
+  --own: var(--tax);
+}
+
 .together header {
   display: flex;
   gap: var(--space-2);
@@ -97,6 +117,13 @@
 .start {
   stroke: var(--on-deep-soft);
   stroke-width: 1;
+}
+
+/* Without the shock, where prices rise too. */
+.aside {
+  stroke: var(--own);
+  stroke-dasharray: 5 4;
+  stroke-width: 1.5;
 }
 
 .head {
@@ -179,13 +206,17 @@
   background: var(--own);
 }
 
+.names [data-line='usual'] i {
+  background: repeating-linear-gradient(90deg, var(--own) 0 4px, transparent 4px 6px);
+}
+
 .name {
   display: flex;
   align-items: center;
   min-width: 0;
 }
 
-.names li button[title] {
+.names li .number {
   padding: 0;
   border: 0;
   background: none;
@@ -201,7 +232,7 @@
   font-weight: var(--weight-strong);
 }
 
-.names li button[title]:hover strong {
+.names li .number:hover strong {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -308,6 +339,39 @@
   grid-template-columns: 10px 7.5rem minmax(0, 1fr);
 }
 
+.missing {
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}
+
+/* One reads it with what is chosen: "against no shock". */
+.against {
+  display: flex;
+  gap: var(--space-half);
+  align-items: center;
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}
+
+.together[data-graph='costs']:has(.missing) {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.together[data-graph='costs'] .body {
+  gap: 12px;
+}
+
+.together[data-graph='costs'] .names {
+  width: 13.5rem;
+}
+
+.together[data-graph='costs'] .names li {
+  grid-template-columns: 10px 6.75rem minmax(0, 1fr);
+  gap: 6px;
+}
+
 /* The first number to swipe to. The next one looks in at the edge. */
 .together[data-size='phone'] {
   flex: 0 0 calc(100% - 44px);
@@ -338,7 +402,7 @@
 }
 
 /* The whole row opens the reason. */
-.together[data-size='phone'] .names li button[title]::after {
+.together[data-size='phone'] .names li .number::after {
   position: absolute;
   inset: 0;
   content: '';

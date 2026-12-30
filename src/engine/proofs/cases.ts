@@ -117,3 +117,20 @@ export function told(one: Case, what: string): string {
 export function apart(a: number, b: number, floor = 1): number {
   return Math.abs(a - b) / Math.max(floor, Math.abs(a), Math.abs(b));
 }
+
+/**
+ * The country with a money tied to the dollar, so that its bank holds the rate in a run of it alone. For what a proof says with
+ * all else equal: a bank that answers people out of work would move the rest as well.
+ */
+export function withBankHeld(country: Country): Country {
+  const facts = Object.fromEntries(
+    Object.entries(country.facts).filter(([key]) => !key.startsWith('monetary_regime:')),
+  );
+  return {
+    ...country,
+    facts: {
+      ...facts,
+      'monetary_regime:peg|USD|none': { value: 1, year: 2025, quality: 'estimated' },
+    },
+  };
+}

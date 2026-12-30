@@ -74,8 +74,15 @@ const argFirst = capped(0.75, minimum('ARG', 2024), pay('ARG', 2024));
 const ZAF_CEILING = 17712;
 const zafRate = (own) => (29.2 + (30.8 * 0.4 * ZAF_CEILING) / (0.4 * ZAF_CEILING + own)) / 100;
 
-// The case is that of the OECD's rows: single, no children, average pay, insured for long, younger than 50, first claim, laid off by the employer.
+// The case is that of the OECD's rows: single, no children, average pay, insured for 20 to 25 years (see the tests below), younger than 50, first claim,
+// laid off by the employer.
+// ourLength: the source doesn't name the length for these years, we worked it out. shared: one document for several countries.
 // own: the law's own share, no cap or floor changes it at average pay. Else the rate is ours, worked out with average pay.
+const COE = { shared: 'coe', title: 'MISSCEO 2022, comparative table on unemployment', publisher: 'Council of Europe', url: 'https://rm.coe.int/missceo-2022-unemployment-en/1680af75b7' };
+const uzbCap = 3813000;
+const dzaPay = (Number(readTable('data/facts/labour.csv').find((r) => r.iso3 === 'DZA' && r.indicator === 'average_pay').value) / 12) * JSON.parse(readFileSync(fetchTo('https://api.worldbank.org/v2/country/DZA/indicator/PA.NUS.FCRF?format=json&date=2023:2025', 'dza_rate.json'), 'utf8'))[1].find((r) => r.date === '2025').value;
+const dzaBase = (dzaPay + minimum('DZA', 2024)) / 2 / dzaPay;
+const colFull = (1.5 * minimum('COL', 2024)) / pay('COL', 2024);
 const LAWS = {
   BRA: {
     year: 2026, own: false, steps: flat((1777.74 + 0.5 * (braPay - 2222.17)) / braPay, 5),
@@ -169,6 +176,78 @@ const LAWS = {
     more: [{ file: 'CHN_level', url: 'https://www.ndrc.gov.cn/fggz/jyysr/jysrsbxf/202206/t20220627_1328819.html', title: 'Unemployment benefit to rise step by step to 90% of the minimum wage', publisher: 'National Development and Reform Commission, China', words: '逐步将失业保险金标准提高至最低工资标准的 90%' }],
     note: 'Each province sets the sum. We take the 90% of the minimum wage that the state aims at, so many provinces may pay less. The minimum wage is the middle one of the regional ones, from the ILO. After ten years of insurance; after five years: 18 months',
   },
+  UKR: {
+    year: 2022, own: false, steps: flat(capped(0.7, minimum('UKR', 2022), pay('UKR', 2022)), 3),
+    title: 'The unemployed under martial law, what the law changes', publisher: 'Ukrainian Parliament Commissioner for Human Rights', url: 'https://www.ombudsman.gov.ua/news_details/status-bezrobitnogo-v-umovah-voyennogo-chasu-noveli-zakonodavstva',
+    words: 'від 18 до 24 років - 70 відсотків', also: ['тривалість виплати допомоги по безробіттю не може перевищувати 90 календарних днів', 'максимальний розмір допомоги по безробіттю не може перевищувати розміру мінімальної заробітної плати'],
+    note: 'The rule under martial law. The minimum wage is the most that is paid and decides at average pay. Before the war it was a year. The same at five years',
+  },
+  SRB: {
+    ...COE, year: 2022, own: false, steps: flat(((1053 * 365) / 12 / 54650) * 0.5, 9),
+    words: 'fixed amount of 1,053 RSD (in January 2022)', also: ['Maximum – 54,650 RSD', 'Maximum – 35,358 RSD (50% of the', '9 months, if insured from 15 to 25 years'],
+    note: 'Someone with average pay gets 1,053 dinars a day before deductions. The table says that the most, 54,650 a month, is half of the average wage after deductions. Up to five years: 3 months',
+  },
+  MDA: {
+    ...COE, year: 2022, own: true, steps: flat(0.5, 9),
+    words: 'Due to employer decision– 50% of the average monthly insured income', also: ['15 or more years of affiliation: 9 months'],
+    note: 'Never more than the average wage. Up to ten years: 5 months',
+  },
+  BIH: {
+    ...COE, year: 2022, own: true, steps: flat(0.4, 12),
+    words: 'currently amount to 40% of the average net salary paid in the Federation of BiH', also: ['12 months for 15-25 years'],
+    note: 'The Federation, the larger of the two parts of the country. The same sum for everybody. Republika Srpska: 50% of own pay for 12 months. Up to five years: 3 months',
+  },
+  MKD: {
+    ...COE, year: 2022, own: true, ourLength: true, steps: flat(0.5, 10),
+    words: '50% of reference earnings for workers who have the right to benefit for up to 12 months', also: ['6 months duration for those with 10 to 12.5 years of employment insurance', '12 months payment for those with more than 25 years'],
+    note: 'The length is ours: the table names 6 months for 10 to 12.5 years and 12 months from 25 years on, which is one more month for each 2.5 years. Never more than 80% of the average wage after deductions',
+  },
+  ALB: {
+    ...COE, year: 2019, own: false, steps: flat(11000 / pay('ALB', 2019), 12),
+    words: 'Flat-rate benefit equal to 11000 ALL (84 EUR) per month', also: ['For 12 months, where up to the time of entitlement'],
+    note: 'One sum for everybody, set against average pay of the same year. The same at five years',
+  },
+  AZE: {
+    ...COE, year: 2022, own: true, steps: [[1, 1], [3, 0.8], [5, 0.7], [7, 0]],
+    words: 'For the first 2 calendar months: 100 percent of the average monthly salary of the insured person, For the 3rd-4th calendar months: 80 percent, For 5-6 calendar months: - 70 percent',
+    note: 'First claim. The same at five years',
+  },
+  DZA: {
+    year: 2026, own: false, steps: [[1, dzaBase], [10, 0.8 * dzaBase], [19, 0.6 * dzaBase], [28, 0.5 * dzaBase], [37, 0]],
+    title: 'Social security of employees in Algeria', publisher: 'CLEISS', url: 'https://www.cleiss.fr/docs/regimes/regime_algerie_salaries.html',
+    words: 'Salaire mensuel de référence = (Salaire mensuel moyen des 12 derniers mois + SNMG) / 2', also: ['1ère période 100 % 2 e période 80 % 3 e période 60 % 4 e période 50 %', 'être de nationalité algérienne et résider en Algérie', '12 mois minimum et 36 mois maximum'],
+    note: 'Algerians only, and only after layoffs for economic reasons. Counted on the mean of own pay and the minimum wage, so we set it against average pay (2025, ours) and the minimum wage of 2024. After five years: 12 months',
+  },
+  TUN: {
+    year: 2019, own: false, steps: flat(minimum('TUN', 2019) / pay('TUN', 2019), 12),
+    title: 'Social security of employees in Tunisia', publisher: 'CLEISS', url: 'https://www.cleiss.fr/docs/regimes/regime_tunisie_salaries.html',
+    words: 'représente le montant du dernier salaire perçu dans la limite du SMIG, et est versée pendant 12 mois maximum',
+    note: 'The last pay, but never more than the minimum wage, which decides at average pay. Both of 2019, the newest pay at the ILO. Only when a company closes or cuts jobs for economic reasons. The same at five years',
+  },
+  CPV: {
+    year: 2024, own: true, steps: flat(0.65, 4),
+    title: 'Social security of employees in Cabo Verde', publisher: 'CLEISS', url: 'https://www.cleiss.fr/docs/regimes/regime_capvert.html',
+    words: 'équivaut à 65 % de ce montant', also: ['Entre 35 ans et moins de 50 ans Jusqu\'à 24 mois 3 mois Plus de 24 mois 4 mois', 'ne peut excéder 2,5 fois le salaire mensuel minimum légal'],
+    note: 'Aged 35 to 49. Never more than 2.5 times the minimum wage; we have no recent average pay to test that. The same at five years',
+  },
+  COL: {
+    year: 2024, own: false, steps: [[1, 0.4 * colFull], [2, 0.3 * colFull], [3, 0.2 * colFull], [4, 0.1 * colFull], [5, 0]],
+    title: 'Law 2225 of 2022 on the protection of the unemployed, article 4', publisher: 'Ministry of Foreign Affairs of Colombia', url: 'https://cancilleria.gov.co/sites/default/files/Normograma/docs/ley_2225_2022.htm',
+    words: '40% de 1.5 salarios m', also: ['30% de 1.5 salarios m', '20% de 1.5 salarios m', '10% de 1.5 salarios m'],
+    note: 'One and a half minimum wages in four falling parts, for members of the two lower classes of the family funds, as long as the fund has money. Minimum wage and average pay both of 2024. The same at five years',
+  },
+  LAO: {
+    year: 2013, own: true, steps: flat(0.6, 12),
+    title: 'Law on social security of 2013, articles 44 to 46, in English', publisher: 'FAOLEX', url: 'https://faolex.fao.org/docs/pdf/lao208893.pdf',
+    words: '60 percents of the average of the last six months before being unemployed', also: ['12 months period, If the length of the insured period is 145 months and more'],
+    note: 'After 12 years of insurance. After one to three years: 3 months. Text of 2013',
+  },
+  UZB: {
+    year: 2025, own: true, steps: [[1, 0.75], [2, 0.5], [4, 0]], cap: uzbCap, at: pay('UZB', 2022),
+    title: 'How unemployment benefits change in Uzbekistan', publisher: 'Spot.uz', url: 'https://www.spot.uz/ru/2025/08/09/unemployment-benefit/',
+    words: 'выплачивается в размере 50% от среднемесячной зарплаты', also: ['в размере 75% от среднемесячной зарплаты', 'в течение 3 месяцев'],
+    note: 'A business newspaper on the decree. Never more than three times the minimum wage, which average pay of 2022 does not reach. The same at five years',
+  },
 };
 const METHOD = 'm_benefit_laws';
 const facts = [];
@@ -189,29 +268,32 @@ const byRule = (steps) => {
 };
 const SECOND = {
   VNM: { file: 'VNM_second', url: 'https://english.luatvietnam.vn/legal-updates/changes-to-unemployment-allowance-entitlements-from-january-1-2026-892-102953-article.html', id: 'benefit_law_second_vnm', title: 'Changes to unemployment allowance entitlements from January 1, 2026', publisher: 'LuatVietnam', words: ['equal to 60% of the average monthly wage', 'Maximum duration: 12 months'], rate: 0.6, months: 12 },
+  UKR: { file: 'UKR_second', url: 'https://news.dtkt.ua/society/community/87611-iakii-maksimalnii-termin-nadannia-dopomogi-po-bezrobittiu-pid-cas-diyi-vs', id: 'benefit_law_second_ukr', title: 'The longest time of unemployment benefits under martial law', publisher: 'Debet-Kredit', words: ['не може перевищувати 90 календарних днів'], months: 3 },
   CHL: { file: 'CHL_second', url: 'https://www.chileatiende.gob.cl/fichas/62932-solicitud-del-pago-del-seguro-de-cesantia', id: 'benefit_law_second_chl', title: 'Asking for the unemployment insurance to be paid', publisher: 'ChileAtiende', words: ['Segundo mes: 60%', 'Tercer mes: 45%'], rate: 0.6, months: 2 },
 };
 for (const [iso, law] of Object.entries(LAWS)) {
-  const text = textOf(fetchTo(law.url, iso));
+  const text = textOf(fetchTo(law.url, law.shared?.toUpperCase() ?? iso));
   [law.words, ...(law.also ?? [])].forEach((w) => quoteFrom(text, iso, w));
   if (law.at !== undefined && (law.cap < law.steps[0][1] * law.at || (law.floor ?? 0) > law.steps[0][1] * law.at)) {
     throw new Error(iso + ': a limit of the law decides at average pay, so the rate is not its own share');
   }
-  const id = 'benefit_law_' + iso.toLowerCase();
-  sources.push([id, law.title, law.publisher, law.url, READ, 'quoted for figures']);
+  const id = 'benefit_law_' + (law.shared ?? iso.toLowerCase());
+  if (!sources.some(([known]) => known === id)) {
+    sources.push([id, law.title, law.publisher, law.url, READ, 'quoted for figures']);
+  }
   const others = (law.more ?? []).map((m) => {
     const name = 'benefit_law_' + m.file.toLowerCase();
     quoteFrom(textOf(fetchTo(m.url, m.file), m.encoding), m.file, m.words);
     sources.push([name, m.title, m.publisher, m.url, READ, 'quoted for figures']);
     return name + ': "' + m.words + '"';
   });
-  const locator = ['"' + law.words + '"', ...others].join('; ');
+  const locator = [...[law.words, ...(law.also ?? [])].map((w) => '"' + w + '"'), ...others].join('; ');
   const { rate, months } = byRule(law.steps);
   const add = (indicator, category, value, unit, quality) => facts.push([iso, indicator, category, note4(value), unit, law.year, id, locator, quality, METHOD, law.note]);
   add('benefit_replacement', '', rate, 'share', law.own ? 'measured' : 'estimated');
-  add('benefit_months', '', months, 'months', law.own ? 'measured' : 'estimated');
+  add('benefit_months', '', months, 'months', law.own && !law.ourLength ? 'measured' : 'estimated');
   const changes = law.steps.filter(([, value], i) => i === 0 || note4(value) !== note4(law.steps[i - 1][1]));
-  changes.forEach(([from, value]) => add('benefit_steps', 'm' + from, value, 'share', law.own || value === 0 ? 'measured' : 'estimated'));
+  changes.forEach(([from, value]) => add('benefit_steps', 'm' + from, value, 'share', (value === 0 ? !law.ourLength : law.own) ? 'measured' : 'estimated'));
   const second = SECOND[iso];
   if (second) {
     const words = textOf(fetchTo(second.url, second.file));
@@ -267,7 +349,12 @@ for (const [iso, months] of [...table].sort()) {
 if (table.size !== known.size) {
   throw new Error('The table has ' + table.size + ' of ' + known.size + ' countries');
 }
-// Does our way of reading a law give what the OECD's model gives? Two laws of countries that it has.
+// Does our way of reading a law give what the OECD's model gives? Three laws of countries that it has. The Croatian one fixes the years of
+// insurance: 420 days are for more than 20 and up to 25 years, and the OECD's benefit ends after month 14.
+quoteFrom(textOf(fetchTo('https://faolex.fao.org/docs/pdf/cro197921.pdf', 'HRV_test')), 'HRV', '420 dana ako je provela na radu više od 20 godina i 13. 450 dana ako je provela na radu više od 25 godina');
+if (facts.find((f) => f[0] === 'HRV' && f[1] === 'benefit_steps' && Number(f[3]) === 0)?.[2] !== 'm15') {
+  throw new Error('The benefit of Croatia in the table does not end after 420 days');
+}
 quoteFrom(textOf(fetchTo('https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724', 'ESP_test')), 'ESP', 'Desde 1.800 hasta 1.979 600 Desde 1.980 hasta 2.159 660 Desde 2.160 720');
 quoteFrom(textOf(fetchTo('https://www.gesetze-im-internet.de/sgb_3/__147.html', 'DEU_test')), 'DEU', '20 10 24 12 30 50. 15');
 const oecdMonths = new Map(readTable('data/facts/economy_oecd.csv').filter((r) => r.indicator === 'benefit_months').map((r) => [r.iso3, Number(r.value)]));
@@ -276,7 +363,7 @@ if (oecdMonths.get('ESP') !== 24 || oecdMonths.get('DEU') !== 12) {
 }
 
 const methods = [
-  [METHOD, 'What the law pays those who lose their job', 'We read the law, or the page of the office that pays. Many laws pay more or longer to some than to others, so we always take the same person, the one of the OECD table: single, without children, with average pay, insured for long, younger than 50, laid off by the employer and claiming for the first time. The note says what somebody gets after five years, where that is less.\n\nWhere a limit decides\nMany laws name a share of the pay and a highest sum. Where the pay of the average employee is above the limit, we divide the highest sum by that pay. Such a rate is ours and marked as estimated, because pay and limit are often of different years.\n\nBefore or after deductions\nThe laws count the pay before taxes and contributions, the OECD what is left after them. Our shares are therefore rather low beside those of the OECD.\n\nMonths\nBenefits that change from week to week are turned into the mean of each month. As with the OECD, the days one waits for the first payment are left out. The rate is that of the second month. The number of months counts those that still pay at least 90% of it.', 'rate = min(share x pay, highest sum) / pay; months = max{ m : rate(m) >= 0.9 x rate(2) }', 'average pay of employees and minimum wage in local money, ILOSTAT ' + PAY + ' and ' + MINIMUM],
+  [METHOD, 'What the law pays those who lose their job', 'We read the law, or the page of the office that pays. Many laws pay more or longer to some than to others, so we always take the same person, the one of the OECD table: single, without children, with average pay, insured for 20 to 25 years, younger than 50, laid off by the employer and claiming for the first time. The note says what somebody gets after five years, where that is less.\n\nWhere a limit decides\nMany laws name a share of the pay and a highest sum. Where the pay of the average employee is above the limit, we divide the highest sum by that pay. Such a rate is ours and marked as estimated, because pay and limit are often of different years.\n\nBefore or after deductions\nThe laws count the pay before taxes and contributions, the OECD what is left after them. Our shares are therefore rather low beside those of the OECD.\n\nMonths\nBenefits that change from week to week are turned into the mean of each month. As with the OECD, the days one waits for the first payment are left out. The rate is that of the second month. The number of months counts those that still pay at least 90% of it.', 'rate = min(share x pay, highest sum) / pay; months = max{ m : rate(m) >= 0.9 x rate(2) }', 'average pay of employees and minimum wage in local money, ILOSTAT ' + PAY + ' and ' + MINIMUM],
   ['m_benefit_steps_oecd', 'Unemployment benefits month by month', 'The OECD works out from the rules of each country what is left of the pay after tax in each month without work, up to month 60. We write down each month in which that share changes. It is for a single person without children who earned the average wage. Social assistance is left out, because it is a fact of its own.', 'steps = { (m, rate(m)) : rate(m) differs from rate(m - 1) }', 'OECD DF_NRR'],
 ];
 const csv = (list) => list.map((r) => r.map((x) => quote(String(x))).join(',')).join('\n') + '\n';

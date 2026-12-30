@@ -6,22 +6,58 @@ When many people lose their work, they buy less, and prices rise more slowly tha
 
 Not every country can do this. In a currency union like the euro, one bank sets the rate for all members, so a slump in one country moves it only by that country's part of the union. A country whose currency is tied to another's, like Saudi Arabia to the US dollar, or that uses another's money, like Ecuador, takes that country's rate, whatever happens at home. In a slump of its own no cut comes. Prices still fall there, so borrowing gets dearer after inflation just when it hurts. In a slump that the other country shares, its cut arrives too, a month later. And a country without a slump gets the low rate all the same, so its people borrow and buy more.
 
-Every country whose kind of money is known uses this block. A country without that record, or one that sets its own rate and doesn't publish it, keeps money `none`: prices stand still and the rate stays where it started. Where a country follows another's bank and nobody publishes its own rate, the run shows no rate. **Our assumption:** in a run of the world its rate begins where that of the bank it follows does, with nothing added. In a run of that country alone the level isn't known and nothing reads it. Unions whose bank holds its currency to another, like the two CFA francs and the Eastern Caribbean dollar, take that rate as a peg does.
+Every country whose kind of money is known uses this block. In a country without that record, or one that sets its own rate and doesn't publish it, prices move as everywhere, since they need no bank. Its rate is `unknown`: it stays where it was and the run shows none. Where a country follows another's bank and nobody publishes its own rate, the run shows no rate. **Our assumption:** in a run of the world its rate begins where that of the bank it follows does, with nothing added. In a run of that country alone the level isn't known and nothing reads it. Unions whose bank holds its currency to another, like the two CFA francs and the Eastern Caribbean dollar, take that rate as a peg does.
 
 ## Prices
 
 Every number here is a change from the start. Without a shock nothing moves, and the model needs no guess of the neutral rate.
 
+People out of work are no unsold goods. Where machines do their work, companies make as much as before. So unemployment moves prices in one way only, through pay, and it is counted once:
+
+1. More people look for work, so pay is lower (`wage_curve`, over `pay_adjust_months`).
+2. Then things cost less to make, and companies pass a part of that on.
+3. Beside it, companies that can't sell all they could make ask less for it.
+4. And where machines do the work for less, that saving reaches prices too.
+
 $$
-\pi_m = \pi^e_m + \kappa\,\min(\Delta u_m - n_m, k) + \Big(\frac{1 - C_m/Y_0}{1 - C_{m-1}/Y_0}\Big)^{12} - 1, \qquad \pi^e_m = \pi^e_{m-1} + \frac{(1 - a)\,\pi_{m-1} - \pi^e_{m-1}}{12}
+\pi_m = \pi^e_m + (1 - p\,\lambda)\,\kappa\,x_m + \Big(\frac{1 - C_m/Y_0}{1 - C_{m-1}/Y_0}\Big)^{12} - 1, \qquad \pi^e_m = \pi^e_{m-1} + \frac{(1 - a)\,\pi_{m-1} - \pi^e_{m-1}}{12}
 $$
 
-- $\pi_m$: yearly inflation in month $m$, compared with the start. $\Delta u_m$: unemployment above its start, this month.
-- $n_m$: how far normal unemployment has followed it. Where unemployment stays high, people long out of work push pay and prices down less (hysteresis): $n_m = n_{m-1} + f\,(\Delta u_{m-12} - n_{m-1})$, with $f = 1 - (1 - $ `nairu_follow_speed`$)^{1/12}$. The speed is 0.1 of the gap a year (0 to 0.24), after a year, from Ball (1999, Table 5, 19 OECD countries in the early 1980s); Ball and Mazumder (2011) find the same in long-term unemployment. With it the four crises below are missed by 6.9 points in all instead of 7.6. Where unemployment rises far past the bend, the push fades only once normal unemployment has come within 5 points, so after many years.
-- $\kappa$: `phillips_slope`, flat: −0.2 points of inflation per point of unemployment.
-- $k$: `phillips_kink`, 5 points. Beyond it, more unemployment lowers inflation no further, because pay is seldom cut in money terms, so the curve bends. The shape is from Doser, Nunes, Rao and Sheremirov (Boston Fed WP 17-11, Table 1), who put the bend at 1.95 points in US data; Daly and Hobijn (FRBSF WP 2013-08) find the same. The 5 is **our own fit** to three crises, below. The paper's 1.95 is the low end of its range, and 20, in effect a straight curve, is the high end.
+- $\pi_m$: yearly inflation in month $m$, compared with the start.
+- $x_m = -y_m\,(1 - u_0)$: what stays unsold, with $y_m$ what companies made last month against what they could make with the people and the capital that they have (next paragraph). $u_0$ is unemployment at the start: it turns a share of GDP into the points of unemployment that $\kappa$ was measured in.
+- $\kappa$: `phillips_slope`, −0.2 points of inflation per point.
+- $1 - p\,\lambda$: in the studies behind $\kappa$ a slump also lowered pay. Here pay has its own way to prices, so its part is taken out: $p$ = `cost_price_pass_through`, $\lambda$ = `labour_share`.
 - $\pi^e$: what people expect. $a$: `inflation_anchoring`, the part of a change that they leave out, because they trust the bank's target. They follow the rest within about a year.
 - Prices against their path without the shock grow by $(1 + \pi_m)^{1/12}$ a month.
+
+**Pay is seldom cut in money.** Where pay usually rises by 2% a year, a slump can take 2 points a year from it and nobody gets less money than before. Only a faster fall needs cuts, and a part of them never comes: `pay_never_cut`, 0.28 (0.04 in Ireland to 0.58 in Portugal), from Dickens and others (ECB Working Paper 697, p. 21), who find that 28% of the cuts that would have taken place are prevented. The usual rise is what people in the country expect of prices (`inflation_expected`), else its bank's target, else today's inflation. So the floor bites where prices hardly rise, as in Japan. The push of unsold goods stops there too: pay falls along with those prices, or companies would sell for less than things cost to make. Once prices would fall by more than pay usually rises, the same part of the fall never comes. *Not yet:* that pay usually rises with what people make, the legal minimum and agreements.
+
+**What nobody built for isn't unsold.** Companies replace only the machines and buildings that their sales need ([companies.md](companies.md)). So in a long slump capital wears out until it fits what is sold, and by then nothing stands idle that could press on prices. For each kind of business, what it could make in normal times is what its people could make, at most what its capital was built for, each dollar of capital as at the start. Where it makes more than that, people run the same machines longer: that is neither unsold nor a boom. What companies build only because loans are cheap doesn't count either: a bank that took it for unsold goods would answer its own rate. And the gap counts goods, not GDP: what is paid to makers of machines abroad lowers GDP, but nothing stays unsold for it. Prices read this, and the bank only where goods are short. What is really made doesn't change by it. Without it, unsold goods pushed prices in the United States down for 18 years without end, 23 of 41 points by 2045 in the future that the app opens with. With it they take 1 of 14.
+
+**Below cost nobody sells for long.** So unsold goods can take from a price the margin over pay and wear and no more. The rule doesn't hold prices there, because capital has worn out long before. A proof watches it in every country (N2 in [equations.md](equations.md)).
+
+**No normal unemployment that follows, and no bend.** Until 2026-12-30 prices followed unemployment itself. Two numbers then kept them from falling too far: a bend after 5 points, which we had fitted to three crises, and a normal unemployment that crept after the real one. Neither is needed now, and by our own rule no number may be fitted to a crisis.
+
+### What things cost, by kind of thing
+
+Households' budgets give four lines: necessities (food at home, power, water), homes (rent, upkeep), goods (clothes, furniture, cars) and services (all else). [kindPrices.ts](../../src/engine/model/kindPrices.ts) follows each dollar to who makes it, all suppliers included (`sector_inputs`).
+
+- **How much households buy from each kind of business here** is one number in the whole engine, that of the table of who sells to whom (`sector_household_share`). The budgets only split it by line and by fifth of income. So households never buy more than is sold, and a dollar holds at most a dollar made here.
+- **What they spend beyond that** is made abroad or is tax on goods, and costs what it did. *Not yet:* a tax that is a share of the price falls with it.
+- **What a line costs less** is what its makers save per dollar they sell: fewer people, less what the machines cost, and lower pay for those who stay. Of that `cost_price_pass_through` reaches the shops over two years.
+- **The price level is the sum of the lines**, by what households spend on each. Nothing is scaled afterwards, so a line never gets dearer because another gets cheaper. What companies save on exports or on machines they sell to each other is in no household's prices.
+- **Unsold goods and what people expect** move all lines alike. *Not yet:* each kind of business by its own unsold goods.
+- **Homes** are in the level by what they cost to run, and the line isn't shown: a rent follows what tenants can pay and the law. It waits for the rents.
+
+### Debts that weigh more
+
+A loan is owed in money. Its rate already holds the inflation that people expected on that day, so it weighs more only by what nobody expected. Each year one part in $T$ = `household_loan_years` (18, from the Bank for International Settlements) is repaid and lent anew, at the prices and hopes of the day:
+
+$$
+U_m = \Big(U_{m-1} + \tfrac{1}{12}\ln\frac{1 + \pi_m}{1 + \ell_{m-1}}\Big)\Big(1 - \tfrac{1}{12T}\Big), \qquad \ell_m = \ell_{m-1} + \frac{\pi^e_m - \ell_{m-1}}{12T}
+$$
+
+$\ell$ is the inflation that the loans still owed reckoned with, and $e^{U_m} - 1$ how far prices are from it. Those who owe spend less by `fisher_consumption_elasticity` of that, and more homes are worth less than their loan. Before, every loan weighed for ever by the prices of the start. Then falling prices cut spending, which cut prices, without an end: 60 years after a loss of two years GDP in the Comoros still fell, faster each year. The state's debt keeps all of it, since it isn't repaid.
 
 ### What gets cheaper
 
@@ -29,31 +65,30 @@ $$
 C_m = C_{m-1} + \frac{p\,S_{m-1} - C_{m-1}}{24}, \qquad G_m = L_m\,\frac{C_m}{Y_0 - C_m}
 $
 
-- $S_m$: the pay of the jobs lost to the shock whose work is still done (the output kept), less what the machines doing it cost, dollars a year. It costs companies that much less to make what they sell.
+- $S_m$: what companies save on pay a year, in two parts. One is the pay of the jobs lost to the shock whose work is still done (the output kept), less what the machines doing it cost. The other is what lower pay saves them on everyone who still works for them. It costs companies that much less to make what they sell. Where few people look for work, pay is higher and $S_m$ can fall below 0: then things get dearer.
 - The machines cost a part of the pay they replace each year: `automation_cost_share_ai` 0.5 (0.1 to 0.9, our estimate, since no study gives it) for AI, `automation_cost_share_robots` 0.25 (0.1 to 0.72) for robots, from a robot's price over its life against the pay of factory work. The scenario says, by group and year, what share of the losses robots take (`robotShare`); without it all is AI. That money is income of the makers. The part bought abroad, `machine_import_share` (software, computers and machines, FIGARO; the import share of all that is bought where FIGARO has no row), leaves GDP and profits alike: GDP's cause "Companies pay for AI and robots. Part of that money goes to makers abroad". The part made at home stays in GDP as the makers' income, in profits. In a world run that money doesn't yet arrive in the countries that make the machines.
 - $p$: `cost_price_pass_through`, 0.85 (0.55 to 1): the part of a saving in costs that reaches the prices buyers pay. Nordhaus (2008) finds at least 95% over decades; Ganapati, Shapiro and Walker (2020) 70% within a year or two; Amiti, Itskhoki and Konings (2019) 65%, large firms 55%. It comes over its lag of 24 months, the "some years" of the record. Sources in [costs_technology.md](../research/costs_technology.md).
 - $C_m$: what companies give up by selling for less, dollars a year. Prices fall by $C_m/Y_0$ against what is made, and that fall is inflation like any other, for those who expect it and for the bank.
 - $G_m$: pay holds in money terms, so the same pay $L_m$ buys $1/P - 1$ more where prices are $P$ of what they were. It is a part of labour income ("What companies make with fewer people costs less than it would, so the same pay buys more"), and households spend it as they spend pay. Profits are GDP less pay and what is stolen, so they are less by as much: what is made still adds up to what people and companies have.
-- Not yet: benefits and pensions also buy more, the state pays less for what it buys, and buyers abroad get cheaper exports. Prices by kind of business, held by what they pay for land, energy and materials (`sector_scarce_cost_share`), are the next step. Under the money `none` prices stand still, so nothing gets cheaper there.
+- Not yet: benefits and pensions also buy more, the state pays less for what it buys, and buyers abroad get cheaper exports. Prices by kind of business, held by what they pay for land, energy and materials (`sector_scarce_cost_share`), are the next step.
 
 **Why.** The slope is small and was small even in the early 1980s (Hazell, Herreño, Nakamura and Steinsson). What differs between countries is how firmly expectations are anchored, not the slope (IMF World Economic Outlook, April 2013, chapter 3). The sources and pages are in [MONEY.md](../MONEY.md), section 2.
 
 ### Tested on real crises
 
-The unemployment that really happened goes into the price block, and its prices are set beside the real ones (World Bank, `SL.UEM.TOTL.NE.ZS` and `FP.CPI.TOTL.ZG`). Without the crisis, prices would have risen at the bank's target of 2% a year. Japan had no target, so it gets its mean of 1992 to 1996, 0.74%. `src/engine/priceCrises.ts` works it out from `data/episodes/price_crises.csv`, for this test and for *How it works*.
+The unemployment that really happened goes in, and prices come out beside the real ones (World Bank, `SL.UEM.TOTL.NE.ZS` and `FP.CPI.TOTL.ZG`). Pay follows unemployment by the model's rule. Everybody who lost work counts as goods unsold, because nobody knows how much companies there could still make. Without the crisis prices would have gone on as in the five years before it. No number of the model is chosen for this table. `src/engine/priceCrises.ts` works it out, for the test and for *How it works*.
 
-| Prices at the end, against the start | Unemployment rose by at most | Real | Straight curve | Bend at 1.95 | Bend at 5 |
-| --- | --- | --- | --- | --- | --- |
-| Greece 2009–2016 | 20 points | +5.9% | −3.7% | +13.2% | +7.9% |
-| Spain 2009–2016 | 14.8 points | +7.9% | +0.4% | +13.0% | +7.2% |
-| United States 2008–2012 | 5 points | +10.7% | +6.6% | +8.3% | +6.6% |
-| Japan 1998–2012 | 2 points | −3.3% | +9.0% | +9.0% | +9.0% |
+| Prices at the end, against the start | Unemployment rose by at most | Usual rise a year | Real | Model |
+| --- | --- | --- | --- | --- |
+| Greece 2008–2016 | 20 points | 3.3% | +5.9% | +8.2% |
+| Spain 2008–2016 | 14.8 points | 3.4% | +7.9% | +13.6% |
+| United States 2007–2012 | 5 points | 2.9% | +10.7% | +9.9% |
+| Japan 1997–2012 | 2 points | 0.7% | −3.3% | +7.2% |
 
-- Against the path without the crisis, with the bend at 5: Greece ends 7.9% below it in the model and 9.6% below in reality, so the model falls a little less; Spain 8.5% against 7.9% and the United States 3.5% below against 0.3% above, so there it falls more; Japan 2.4% against 13.4%, the miss the other way. So a long, deep slump in the model lowers prices by about a point a year, as these crises did, and not faster.
-- Over Greece, Spain and the US the bend at 5 misses by 6.9 points in all, the bend at 1.95 by 14.7 and the straight curve by 21.2.
-- **Not sure:** if the path without the crisis is the inflation of the five years before, about 3.2% a year in Greece and Spain, the straight curve fits better.
-- **Japan fits no version.** Its unemployment rose by 2 points at most. Prices fell because people came to expect them to, and the block holds expectations at the target.
-- Greece raised its VAT and cut its minimum wage by law. Neither is in the block.
+- In Greece and the United States the model comes within about 2 points. In Spain it lets prices fall too little, by almost 6.
+- **Japan it misses by more than 10 points.** Its unemployment rose by 2 points at most. Prices fell because people came to expect them to, and the model holds what people expect near the bank's target.
+- Greece raised its VAT and cut its minimum wage by law. Neither is in here.
+- A long slump also takes away a part of what companies can make: people forget their trade, machines are never bought. The model counts the machines, but this test can't, because it only knows who lost work. So it counts too much as unsold where a slump was long.
 
 ## The central bank's rule
 
@@ -63,10 +98,11 @@ $$
 
 - $i_0$: the bank's rate at the start (`policy_rate`). $p_m$: how far prices make it move the rate, $c_m$: how far the gap does.
 - $\phi_\pi = 1.5$: `rate_rule_inflation`, the Fed's rule on prices.
-- The answer to the gap is worked out, not taken from a rule of thumb. $y_m$ is last month's GDP against what companies can make in normal times, as a share of GDP at the start: $y_m = \big(\Delta Y_{m-1} - (\Delta\bar O_{m-1} - \Delta\bar O^{\text{grown}}_{m-1} - \Delta\bar O^{\text{moved}}_{m-1})\big)/Y^0$. Jobs lost because companies need fewer people leave that where it was, so only customers who are missing make the bank cut. People hired beyond the start because sales rose are left out of it, and so is what their empty old places lose ([Companies](companies.md#what-companies-can-make)): they are the boom itself. Counted in, GDP could never stand above what companies can make, so the bank would only ever cut and never raise its rate again.
+- The answer to the gap is worked out, not taken from a rule of thumb. $y_m$ is people: the part of all who look for work that is out of work beyond the start, below 0 in a slump. People can be put to work again however many machines have worn out meanwhile, since machines can be bought again, and a low rate is what gets them bought. Prices go by something else, the [goods that nobody buys](#prices). Until 2026-12-30 the bank read those too. In a long slump capital wears out until nothing counts as unsold, so the bank took back its help with 15% of the people out of work.
+- Where goods are short, more is asked for than can be made (N1 in [equations.md](equations.md)), $y_m$ is that shortage. Only then does the bank go above its usual rate for the gap. Where people have work again and nothing is short, it takes back its help and no more.
 - $b$ is what a point of the bank's real rate does to GDP once it is felt in full, `rate_on_gdp` (−0.006 of GDP), and $T$ = 18 months is how long that takes, its lag. So a bank that sees a gap of 1% of GDP knows that it takes $1/0.6 \approx 1.7$ points of rate.
 - $h_m$ is the part of the bank's help for the gap that is felt by now, bonds included. Today's GDP already holds it, so the gap without help is today's gap and that part. The bank moves to the rate that closes this over $T$. So it counts what it has ordered and nobody feels yet, goes on while the gap lasts, and comes back as the gap closes.
-- In a union the gap is that of all members, of which this country is the part $\omega$, and the help reaches them all. So the bank doesn't cut until one member's gap is closed: that member keeps a part of it.
+- In a union the gap is that of all members. For a slump of this country alone, it is the part $\omega$ of them, and the help reaches them all. So the bank doesn't cut until one member's gap is closed: that member keeps a part of it.
 - Where the rate sits at its floor, $c_m$ is what the bank would do if it could. It never goes beyond the rate that would close the gap, so it doesn't grow with the time spent at the floor.
 - The Fed's rule of thumb on the gap, `rate_rule_output_gap` ($\phi_y = 1$), is no longer in the rule. It is evidence the bank is held against: where a gap stays open, the rule of thumb holds the rate still, while the bank above goes on until the gap has closed or the floor is reached.
 - What people expect of the rate over the coming $n$ years is the mean of a path: the bank's rate stays where it is away from the start while the gap lasts, as long as it took to close at last year's pace, then comes back to the start over $T$. Never below the floor. The state's interest is to read it.
@@ -113,31 +149,26 @@ $$
 - $r_m$: the real rate against the start, after bond buying $b_m$. $F_m$: how much of it is felt, in points, within about six months.
 - $\beta$: `rate_on_gdp`, −0.6% of GDP per point. $Y_0$: GDP at the start.
 - $s_m$: in a slump money pushes less (Tenreyro and Thwaites 2016). $\sigma$ = `rate_on_gdp_slump`, 0.6, in full where unemployment rose by half a point or more over the past year, and gradually below that, so that a tiny rise doesn't start a cycle of its own.
-- $c = 0.6$: a rate held a point higher would otherwise cost the US 1.0% of GDP after 18 months, because what people buy less costs jobs, which cost spending again. With it, the model gives 0.60% after 18 months and 0.66% after two years. Iacoviello and Navarro find about 0.7% after two years for the US.
+- $c = 0.6$: what people buy less costs jobs, which cost spending again, so the first push is smaller than all that follows from it. Measured on the United States with a surprise of one point that fades as fast as the bank's own rule lets it (`rate_smoothing`), with the dollar free to move: GDP is lowest after about a year, at −0.53%, and back after three. Peersman and Smets find the lowest point after 3 to 5 quarters, Iacoviello and Navarro about −0.7% after two years. Without any $c$ it is −0.63%, so little hangs on it. Before 2026-12-30 it was measured with a rate held a point higher for good. That says little now: with a rate that never answers, prices and investment go on falling.
 - The push is split between household spending (`byRate`) and investment (`byRateInvesting`), by their shares at the start. In the books it is the reason "Borrowing costs more after inflation, so people buy less" or "Borrowing is cheaper, so people buy more".
 
-## Example
+## Trade that follows prices
 
-Tested by switching the three countries on in a copy of the code, on 29 December 2026, before the curve had its bend and before the rule that holds the bank back where prices already rise fast: a tenth of all jobs lost in 2026 and 2027, half the output kept. It is still to be measured again with the code as it is now.
+Where goods from here get cheaper than those of others, buyers at home and abroad move to them, some soon and more over the years. Each buyer moves away from a seller by how much dearer that seller got than all it buys from, itself included. So what one country wins another loses, and all moves of a buyer add up to nothing.
 
-| | GDP after 5 years | Unemployment after 5 years | Rate |
-| --- | --- | --- | --- |
-| United States, money `none` | −6.5% | 13.6% | 3.875% throughout |
-| United States, `target` | −5.5% | 12.5% | 0 from the second year |
-| Germany, money `none` | −5.0% | 11.6% | 2.5% throughout |
-| Germany, `union` (28% of the euro area) | −5.0% | 11.1% | 0 from the second year |
-| Saudi Arabia, money `none` | −5.0% | 11.3% | 4.5% throughout |
-| Saudi Arabia, `peg` | −5.0% | 11.4% | 4.5% throughout |
-
-In Germany and Saudi Arabia GDP is held by what can still be made, so cheaper money moves jobs but hardly output.
+- How far: `trade_price_first_year` in the first year, `trade_price_years` in the end.
+- Prices count as they are in the seller's money and by what that money is worth. A bill in the money of a third country is set anew only over time, so at first the worth of the money on the bill counts (`exports_billed_in`). Why a money is worth more or less: [What a country's money is worth](exchange-rates.md).
+- **In a run of one country a story happens everywhere.** The rest of the world gets the same machines, so prices abroad fall as at home and nobody has a reason to buy elsewhere, until the bank here can't cut any more and those abroad can. That is our assumption. Only what happens to one country alone, as a real crisis or a cut by its state, wins it customers. In a run of the world every country has prices of its own, and trade follows them.
+- The same holds for a bank that several countries share. A slump of one country alone moves it by that country's part of the union, but a story that hits all members alike moves it in full.
 
 ## What it leaves out, for now
 
 - **Prices far out are less sure than the rest.** With jobs that never come back, prices fall below their path for many years. Against the year before, with the rise people expect, that is at worst about −0.3% a year in the United States in the robots story, and −0.8% in Germany. Japan had −0.28% a year from 1999 to 2012 and −1.35% in 2009 (World Bank `FP.CPI.TOTL.ZG`): no country has had it so long, and a bank or a government would probably act before. The (i) of prices says so.
-- Pay that hardly falls in money terms, and shortages that raise prices (`shortage_inflation`) come in later landings, as do home loans, home prices and the value of the currency.
+- Shortages that raise prices (`shortage_inflation`) come later.
+- **People who are long out of work forget their trade.** That takes away from what a country can make, and they press less on the pay of others. Without it pay falls too much in a long slump.
+- A home loan taken today is still held against what homes were worth at the start, so homes that stay cheaper put too many new loans under water.
 - A basket (`basket`) or another country's currency (`dollarised`) works like a peg: the rate comes from abroad, and a slump here doesn't move it. The bank followed is that of the dollar or the euro, or the one that the fact `anchor_currency` names (India, South Africa, Australia, Switzerland, Hong Kong). For a basket, and where no such fact is known, nobody says whose bank to follow, so the rate stays also in a run of the world.
 - **The seven real crises don't test it.** With the jobs of each crisis given and two to six years, every figure was the same with money and without it, to three decimals, when this was measured before money was switched on. The rule is checked on Brazil's rate in 2015 to 2017 instead: run on the real inflation and unemployment it gives 13.6%, 13.8% and 6.2% at the end of each year, against the real 14.25%, 13.75% and 7%.
-- **No currency yet.** A slump that makes the currency fall raises the prices of what comes from abroad and holds the bank back. Brazil in 2015 raised its rate while unemployment rose for that reason. Here only inflation that already stands high at the start can hold it back. It is on the list for later.
 - **A point of rate moves every country the same.** Where few people and companies borrow from banks, a cut should help less. Mishra and Montiel (IMF WP 12/143, p. 6) say that link "is likely to be weak" when the formal financial sector is small, but give no size. Brandão-Marques and others (IMF WP 20/35, abstract) find that a modern framework "matters more for monetary transmission than financial development". Without a number, no country is scaled by its credit. This is open.
 
 ## In the code

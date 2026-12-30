@@ -8,8 +8,10 @@ import type { MoneyRules } from './money';
 export interface BankSees {
   /** Inflation now, a year, as a change since the start. */
   readonly inflation: number;
-  /** GDP above what companies can make in normal times, over GDP at the start: the output gap. */
+  /** Below 0 the part of the people who are out of work beyond the usual, above 0 fewer than usual or, where goods are short, those. */
   readonly outputGap: number;
+  /** What is asked for beyond what can be made, over GDP at the start, 0 where nothing is short. */
+  readonly short: number;
   /** The part of its currency's GDP that this is about, where a bank hears of several countries together. */
   readonly weight?: number;
   /** Inflation above what people expect, where it isn't that of the one country the bank began with. */
@@ -36,6 +38,8 @@ export interface BankAtWork {
 /** What a bank needs to begin: the rules of money, and how far inflation stood above what people expect. */
 export interface BankSetup {
   readonly rules: MoneyRules;
+  /** Whether what happens here happens in this country alone. Otherwise all members of a union are hit alike. */
+  readonly alone?: boolean;
   readonly inflationAbove0: number | undefined;
 }
 
@@ -49,11 +53,13 @@ export const FELT_WITHIN = 6;
 
 /**
  * Leans against inflation and closes the gap between what companies could make and what they sell. A bank of several countries looks
- * at all of them together, so one country moves it by its `weight`, its part of their GDP.
+ * at all of them together, so a slump of one country alone moves it by its `share`, its part of their GDP.
  */
 export const leansAgainst =
-  (weight: number): BankRule =>
-  ({ rules: e, inflationAbove0: above0 }) => {
+  (share: number): BankRule =>
+  ({ rules: e, inflationAbove0: above0, alone = true }) => {
+    // Where all members go through the same, this country's gap stands for that of the union.
+    const weight = alone ? share : 1;
     const at = {
       forPrices: 0,
       /** How far the bank has moved its rate to close the gap. */
@@ -63,7 +69,7 @@ export const leansAgainst =
     };
     return {
       moves: weight !== 0,
-      wish({ inflation, outputGap, weight: seen = weight, above: aboveAll }) {
+      wish({ inflation, outputGap, short, weight: seen = weight, above: aboveAll }) {
         // Smoothed. Below the floor it is kept as a wish, so the rate stays low for longer after.
         at.forPrices =
           e.smoothing * at.forPrices + (1 - e.smoothing) * seen * e.onInflation * inflation;
@@ -79,7 +85,9 @@ export const leansAgainst =
         // floor it is a wish, never more than would close the gap, so it doesn't grow while the floor holds the rate.
         const perShare = -e.onGdp * 100;
         if (perShare > 0) {
-          const needed = seen * (outputGap / perShare + at.felt);
+          const closes = seen * (outputGap / perShare + at.felt);
+          // Where all have work again it takes back its help. Above its usual rate it goes only where goods are short.
+          const needed = short > 0 ? closes : Math.min(0, closes);
           // Raising its rate in a boom costs a bank none of its word: only cuts wait for inflation.
           const pace = needed < at.forGap ? leans : 1;
           at.forGap += (pace * (needed - at.forGap)) / CLOSE_WITHIN;

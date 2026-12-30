@@ -29,20 +29,6 @@ export const li2026PartialAutomation = source({
   url: 'https://arxiv.org/abs/2603.29121',
   read: '2026-12-30',
 });
-export const ball1999 = source({
-  title:
-    'Aggregate demand and long-run unemployment. L. Ball, Brookings Papers on Economic Activity 2:1999',
-  publisher: 'Brookings Institution',
-  url: 'https://www.brookings.edu/wp-content/uploads/1999/06/1999b_bpea_ball.pdf',
-  read: '2026-12-30',
-});
-export const ballMazumder2011 = source({
-  title:
-    'Inflation dynamics and the Great Recession. L. Ball and S. Mazumder, NBER Working Paper 17044 (2011)',
-  publisher: 'National Bureau of Economic Research',
-  url: 'https://www.nber.org/papers/w17044',
-  read: '2026-12-30',
-});
 export const ecbBsiLoans = source({
   title: 'Balance sheet items of banks: loans to residents, by currency',
   publisher: 'European Central Bank',
@@ -943,6 +929,13 @@ export const bls2015 = source({
     'International Currency Exposures, Valuation Effects and the Global Financial Crisis: data for 117 countries',
   publisher: 'Benetrix, Lane and Shambaugh',
   url: 'https://agustinbenetrix.org/data/',
+  read: '2026-12-30',
+});
+export const brzozaKotlowski2016 = source({
+  title:
+    'The nonlinear nature of country risk and its implications for DSGE models. M. Brzoza-Brzezina and J. Kotlowski, NBP Working Paper 250 (2016)',
+  publisher: 'Narodowy Bank Polski',
+  url: 'https://static.nbp.pl/publikacje/materialy-i-studia/250_en.pdf',
   read: '2026-12-30',
 });
 export const davisDerr2026 = source({
@@ -4867,26 +4860,12 @@ export const peersmanSmets2001 = source({
   url: 'https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp091.pdf',
   read: '2026-12-29',
 });
-export const doser2017 = source({
+export const dickens2006 = source({
   title:
-    'Inflation Expectations and Nonlinearities in the Phillips Curve (Federal Reserve Bank of Boston Working Paper 17-11)',
-  publisher:
-    'Alexander Doser; Ricardo Nunes; Nikhil Rao; Viacheslav Sheremirov (Federal Reserve Bank of Boston)',
-  url: 'https://www.bostonfed.org/-/media/Documents/Workingpapers/PDF/2017/wp1711.pdf',
-  read: '2026-12-29',
-});
-export const dalyHobijn2014 = source({
-  title: 'Downward Nominal Wage Rigidities Bend the Phillips Curve (FRBSF Working Paper 2013-08)',
-  publisher: 'Mary C. Daly; Bart Hobijn (Federal Reserve Bank of San Francisco)',
-  url: 'https://www.frbsf.org/wp-content/uploads/wp2013-08.pdf',
-  read: '2026-12-29',
-});
-export const byrneZekaite2018 = source({
-  title:
-    'Missing wage growth in the euro area: is the wage Phillips curve non-linear? (Economic Letter Vol. 2018 No. 9)',
-  publisher: 'David Byrne; Zivile Zekaite (Central Bank of Ireland)',
-  url: 'https://centralbank.ie/docs/default-source/publications/economic-letters/vol-2018-no-9-missing-wage-growth-in-the-euro-area-is-the-wage-philips-curve-non-linear-(byrne-and-zekaite).pdf?sfvrsn=5',
-  read: '2026-12-29',
+    'How Wages Change: Micro Evidence from the International Wage Flexibility Project (ECB Working Paper 697, November 2006; Journal of Economic Perspectives 21(2), 2007)',
+  publisher: 'William T. Dickens and others (European Central Bank)',
+  url: 'https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp697.pdf',
+  read: '2026-12-30',
 });
 export const wbUemNe = source({
   title: 'Unemployment, total (% of total labor force) (national estimate), SL.UEM.TOTL.NE.ZS',

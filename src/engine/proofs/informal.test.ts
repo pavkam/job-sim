@@ -17,7 +17,7 @@ import {
 } from '../../contract';
 import { simulate } from '../model/run';
 import { TAXONOMY } from '../taxonomy';
-import { byGroup, openProofs, told, type Case } from './cases';
+import { byGroup, openProofs, told, withBankHeld, type Case } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { library, drawCases, runOf } = openProofs(path =>
@@ -103,7 +103,8 @@ describe('informal work', () => {
   // share takes in more people, and fewer than the step before (I2).
   it('I2 has no cliff: each further step of the informal share takes in more people, by less each time', async () => {
     for (const where of ['CHL', 'MEX', 'ZAF']) {
-      const country = await library.country(where);
+      // A bank that answers would change who finds work as well.
+      const country = withBankHeld(await library.country(where));
       const shares = Array.from({ length: 19 }, (_, k) => k * 0.05);
       const ends: number[] = [];
       for (const share of shares) {

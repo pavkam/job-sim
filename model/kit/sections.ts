@@ -269,6 +269,8 @@ export interface State {
   readonly owesTo?: Known<'share', Partial<By<Holder>>>;
   /** What the state spends on roads, schools, other buildings and machines. */
   readonly invests: Known<'of GDP'>;
+  /** Share of all its debt, at home and abroad, that is in each currency. */
+  readonly owesIn?: Known<'share', Partial<By<CurrencyCode>>>;
 }
 
 export interface Economy {
@@ -278,6 +280,10 @@ export interface Economy {
   readonly gdpAtHomePrices?: Known<'dollars a year'>;
   /** Real growth of GDP in the latest year. */
   readonly growth?: Known<'share'>;
+  /** How much the economy grows in a normal year, without the rise of prices. */
+  readonly usualGrowth?: Known<'share'>;
+  /** How much the prices of everything the country makes rise in a normal year. */
+  readonly usualRiseOfPrices?: Known<'share'>;
   /** Rise of consumer prices in the latest year. */
   readonly inflation?: Known<'share'>;
   /** How fast prices are expected to rise each year, on average, over the next six years. */
@@ -383,12 +389,18 @@ export interface Abroad {
   readonly earns?: Known<'of GDP', Partial<By<Claim>>>;
   /** Interest, dividends and profits that the country paid to the rest of the world in the year, by kind. */
   readonly pays?: Known<'of GDP', Partial<By<Claim>>>;
+  /** The mean rate of the central banks of other moneys, by what their countries trade. */
+  readonly rateOfOtherBanks?: Known<'share'>;
   /** Share of all software, computers and machinery sold abroad in the world that comes from this country. */
   readonly sellsMachines?: Known<'share'>;
   /** Share of all debt owed abroad, by the state, banks and companies, that is in this currency. */
   readonly debtIn?: Known<'share', Partial<By<CurrencyCode>>>;
   /** Share of the state's long-term debt abroad that is in this currency. */
   readonly stateDebtIn?: Known<'share', Partial<By<CurrencyCode>>>;
+  /** What the country owns abroad, by the money it is worth in. */
+  readonly ownsIn?: Known<'share', Partial<By<CurrencyCode>>>;
+  /** What the country owes abroad, by the money it is owed in. For the euro and the dollar no part is called own. */
+  readonly owesIn?: Known<'share', Partial<By<CurrencyCode>>>;
 }
 
 export interface Crime {

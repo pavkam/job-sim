@@ -32,15 +32,28 @@ import { beginEarnings, type Earnings } from './earnings';
 import { definitionOf, type CountryDefinition } from './define';
 import { clamp, sumOf } from './numbers';
 import { jobsPerSalesOf, readRules } from './rules';
-import { runMonth, type MoneyNow, type PeopleNow, type Stages } from './month';
+import { runMonth, type MoneyNow, type PeopleNow, type Stages, type Wanted } from './month';
 import { beginDemand } from './demand';
+import { beginPull, billedAtHome, type Away, type TradeMoved } from './pull';
 import { beginFinance } from './finance';
 import { beginHousing } from './housing';
 import { beginLabour } from './labour';
 import { industriesOf } from './industries';
 import { beginOutput } from './output';
-import type { Currency } from './currency';
-import { beginMoney, type BankAbroad, type MoneyTold } from './money';
+import { ownCode, ownCurrency, type Currency } from './currency';
+import { beginKindPrices, budgetsOf } from './kindPrices';
+import { beginMoney, PASSED_WITHIN, type BankAbroad, type MoneyTold } from './money';
+import { sharesOf, timesOf, weighs, yieldLessGrowth } from './claims';
+import {
+  beginAccount,
+  gainByMoney,
+  NOTHING_MOVED,
+  settled,
+  sumOfWorth,
+  worthOf,
+  type WorthNow,
+  type WorthTold,
+} from './worth';
 import { beginSociety, infantsAt, societyStart } from './society';
 import { beginState } from './state';
 import { beginStateDebt, HOLDERS_HERE, holdersOf } from './stateDebt';
@@ -66,6 +79,14 @@ export interface Abroad {
   readonly profitsReceived?: ArrayLike<number>;
   /** What its central bank hears from others. */
   readonly bank?: BankAbroad;
+  /** Why its money is worth more or less than at the start, by month. Absent where the others aren't run. */
+  readonly worth?: readonly WorthNow[];
+  /** What the dollar and the euro are worth against all moneys, by month, 1 at the start. */
+  readonly moneys?: { readonly dollar: ArrayLike<number>; readonly euro: ArrayLike<number> };
+  /** Share of its exports that is missing only while the buyers make less than in normal times, by month. */
+  readonly exportsInSlump?: ArrayLike<number>;
+  /** What prices here and elsewhere did to its trade. Absent where the others aren't run: their prices stand still. */
+  readonly moved?: TradeMoved;
 }
 
 /** A run that goes one month at a time, so that countries can go together and feel each other's losses. */
@@ -77,11 +98,18 @@ export interface Simulation {
   readonly imports: number;
   /** Share by which the country buys less from abroad than at the start, after the last step. */
   importsLost(): number;
+  /** How far buyers move away from what is made here because of its price and its money, after the last step (pull.ts). */
+  away(): Away;
   /** What leaves for owners abroad, compared with the start, dollars a year, after the last step. */
   profitsSent(): number;
   /** Its money, and what others hear of it after the last step. */
   readonly currency: Currency;
   moneyTold(): MoneyTold;
+  worthTold(): WorthTold;
+  /** Why its money is worth more or less than at the start. */
+  worthNow(): WorthNow;
+  /** Share of its imports that is missing only while it makes less than in normal times. */
+  importsInSlump(): number;
   /** The run up to a month that is done, or all of it. It changes nothing, so the months can go on after it. */
   finish(until?: number): Run;
   /** What people earn, of the months that are done. Apart from the run, because it takes time that a world of countries doesn't have. */
@@ -103,6 +131,16 @@ export interface Probe {
   readonly pricesTimes?: number;
   /** The state buys this share of GDP at the start a year less, from month 1, for experiments with a cut of demand alone. */
   readonly stateCut?: number;
+  /**
+   * Whether what happens here happens in this country alone, as in a crisis of the past. A drawn story happens everywhere: machines are
+   * for sale to all. By default a cut of what the state buys is alone and a story is not.
+   */
+  readonly alone?: boolean;
+  /**
+   * The banks of the others: they see the same happen to a country like this one, from the mean rate abroad, and its money stands
+   * still. The run makes this one itself.
+   */
+  readonly others?: boolean;
   /** For proofs: false turns off the way back from a lasting fall of demand. Not built yet, so off and on are the same. */
   readonly wayBack?: boolean;
 }
@@ -339,7 +377,14 @@ export function beginRun(
     taxonomy.sectors.map(({ id }) => id),
   );
   let moneyLast: MoneyNow | undefined;
+  /** How much prices, and pay with them, usually rise a year. */
+  const usualRise =
+    factOf(country, 'inflation_expected')?.value ??
+    factOf(country, 'inflation_target')?.value ??
+    factOf(country, 'inflation')?.value ??
+    0;
   const labour = beginLabour({
+    usualRise,
     country,
     scenario,
     start,
@@ -360,10 +405,7 @@ export function beginRun(
     groupMarketPay,
     jobsPerSales,
     // Last month's: money runs after the labour market. The same pay buys 1/P - 1 more where prices are P of what they were.
-    pricesFell: () => {
-      const level = moneyLast?.costLevel ?? 1;
-      return level < 1 ? 1 / level - 1 : 0;
-    },
+    pricesFell: () => 1 / (moneyLast?.costLevel ?? 1) - 1,
   });
   const {
     replaced,
@@ -480,27 +522,91 @@ export function beginRun(
     unemployment0: base.unemploymentRate,
     months,
   });
+  const alone = probe?.alone ?? probe?.stateCut !== undefined;
+  // Where FIGARO has no table, the share of all goods used that is made abroad stands in, as for machines.
+  const madeAbroad = clamp(factOf(country, 'consumption_import_share')?.value ?? 1 - kept, 0, 1);
+  const budgets = budgetsOf(country, start, taxonomy, madeAbroad);
+  const kindPrices =
+    budgets &&
+    beginKindPrices(budgets, {
+      sales: sectors.sales.map(share => share * gdp0),
+      months,
+      passOn: effects.of('cost_price_pass_through'),
+      within: PASSED_WITHIN,
+    });
+  const moneyCode = ownCode(definition.money.currency);
+  /** This month's: why the money is worth what it is, and what debts in each money weigh. */
+  let worthNow = NOTHING_MOVED;
+  /** How much more it buys abroad. What prices did here and elsewhere is in its worth too, and cancels against them. */
+  const buysAbroad = (): number => Math.exp(sumOfWorth({ ...worthNow, prices: 0 }));
+  /** What companies gain this month because of it, dollars a year. */
+  let gained = 0;
+  let weighNow = weighs({ own: 1, dollar: 1, euro: 1, homePrice: 1 });
+  const rateAbroad = factOf(country, 'policy_rate_abroad')?.value;
+  /** What other banks do about the same, month by month, from the first month in which they are asked. */
+  let others: Simulation | undefined;
+  let othersDone = 0;
+  /** How far this country and the others were apart when they parted: they count from there. */
+  let whenParted: WorthTold | undefined;
+  const wishedAbroad = (month: number): number => {
+    others ??= beginRun(
+      country,
+      scenario,
+      records,
+      taxonomy,
+      undefined,
+      { ...probe, others: true },
+      {
+        ...definition,
+        money: { ...definition.money, currency: ownCurrency(rateAbroad ?? 0) },
+      },
+    );
+    while (othersDone < month) {
+      others.step(++othersDone);
+    }
+    return others.moneyTold().wished;
+  };
   const currency = beginMoney(definition.money.currency, {
     abroad: () => abroad?.bank,
     effects,
+    alone,
     gdp0,
     consumption0: start.consumption,
     investment0: start.investment,
     inflationAbove0: () => {
+      if (probe?.others) {
+        return undefined;
+      }
       const now = factOf(country, 'inflation')?.value;
       const expected = factOf(country, 'inflation_expected')?.value;
       return now === undefined || expected === undefined ? undefined : now - expected;
     },
+    ...(abroad === undefined &&
+      !alone &&
+      !probe?.others &&
+      rateAbroad !== undefined && { rateAbroad, wishedAbroad }),
+    unemployment0: base.unemploymentRate,
+    payShare: start.labourIncome / gdp0,
+    usualRise,
     months,
+    // In a run of the world its money is held against all others, else against others that stand still.
+    worth: month => {
+      worthNow = abroad?.worth?.[month] ?? worthAlone();
+      return Math.exp(sumOfWorth(worthNow));
+    },
+    buysAbroad,
     // Read from the month before: output runs after money.
     savedPay: () => production.savedPay(),
-    // Where FIGARO has no table, the share of all goods used that is made abroad stands in, as for machines.
-    madeAtHome: 1 - clamp(factOf(country, 'consumption_import_share')?.value ?? 1 - kept, 0, 1),
+    gap: () => production.gap(),
+    ...(kindPrices && {
+      inPrices: paySaved => kindPrices.save(production.savedBy(), paySaved / start.labourIncome),
+    }),
+    madeAtHome: 1 - (budgets?.all.abroad ?? madeAbroad),
     ...(probe?.pricesTimes !== undefined && { pricesTimes: probe.pricesTimes }),
   });
   const housing = beginHousing(definition.housing, e, {
     mortgageDefaults0: base.mortgageDefaults,
-    priceLevel: () => moneyLast?.priceLevel ?? 1,
+    pricesAgainstLoans: () => moneyLast?.pricesAgainstLoans ?? 0,
   });
   const finance = beginFinance(e, {
     jobs,
@@ -551,6 +657,18 @@ export function beginRun(
     fromCompanies0: base.crimeCost,
     fromInsurers0: base.insuranceLosses,
   });
+  const priceAbroad = (homePrice: number): number =>
+    others === undefined
+      ? homePrice
+      : Math.exp(others.worthTold().prices + (whenParted?.prices ?? 0));
+  const pull = beginPull(e, {
+    kept,
+    billedAtHome: billedAtHome(country, moneyCode),
+    moved: abroad?.moved,
+    // The world run compares the prices of all countries itself. In a run of one, others go through the same until their banks can do
+    // what this one can't.
+    ...(abroad === undefined && !alone && { priceAbroad }),
+  });
   const demand = beginDemand(e, {
     start,
     gdp0,
@@ -558,6 +676,7 @@ export function beginRun(
     spentByPoorest: effects.ofBand('mpc_by_band', BAND_IDS[0]),
     ownedAbroad,
     abroad,
+    pull,
     sectorSales,
     capitalPerValueAdded: taxonomy.sectors.map(({ id }) => fact('capital_per_value_added', id)),
     capitalToGdp: fact('business_capital_to_gdp'),
@@ -581,7 +700,12 @@ export function beginRun(
     start,
     taxes: taxesAtWork,
     kept,
-    priceLevel: () => moneyLast?.priceLevel ?? 1,
+    priceLevel: () => moneyLast?.homePrice ?? 1,
+    owes: timesOf(
+      (factOf(country, 'public_debt')?.value ?? 0) * gdp0,
+      sharesOf(country, 'state_debt_in_currency', moneyCode),
+    ),
+    weigh: () => weighNow,
     gdp0,
     profits0,
     benefitPay,
@@ -599,6 +723,104 @@ export function beginRun(
     statePay,
     savedCost,
   });
+  const rateOnDebt = clamp(fact('interest_rate_debt'), 0, 1);
+  const ownedIn = sharesOf(country, 'foreign_owned_in_currency', moneyCode);
+  const owedIn = sharesOf(country, 'foreign_owed_in_currency', moneyCode);
+  const account = beginAccount({
+    gdp: gdp0,
+    exports: start.exports,
+    imports: Math.max(0, start.imports),
+    kept,
+    moves: e.tradeInTheEnd,
+    earnsLessGrowth: yieldLessGrowth(country, 'foreign_assets_share_gdp', ownedIn) ?? 0,
+    // Where nobody publishes what foreigners get, what the state pays on its debt stands for it.
+    paysLessGrowth:
+      yieldLessGrowth(country, 'foreign_liabilities_share_gdp', owedIn) ??
+      rateOnDebt -
+        (factOf(country, 'trend_growth_real')?.value ?? 0) -
+        (factOf(country, 'trend_growth_prices')?.value ?? 0),
+    owns: timesOf((factOf(country, 'foreign_assets_share_gdp', 'all')?.value ?? 0) * gdp0, ownedIn),
+    owes: timesOf(
+      (factOf(country, 'foreign_liabilities_share_gdp', 'all')?.value ?? 0) * gdp0,
+      owedIn,
+    ),
+  });
+  const worthTold = (): WorthTold => {
+    const { interest, homePrices, heldBack } = currency.told();
+    const asks =
+      ((effects.of('debt_abroad_premium') / 100) * effects.lag('trade_price_years')) / 12 / gdp0;
+    return {
+      gdp: gdp0,
+      interest,
+      prices: homePrices,
+      // It does this way what its rate can't do any more, and no more than it did in the past.
+      holds: account.room > 0 ? Math.min(heldBack, (soldToHold * gdp0) / account.room) : 0,
+      surplus: account.surplus(),
+      room: account.room,
+      asked: -asks * account.owned(),
+      askedLess: asks * account.inForeignMoney(),
+      gap: Math.max(0, start.imports) - start.exports,
+      reach: 1 / (e.tradeInTheEnd * kept),
+    };
+  };
+  const { kind: moneyKind } = definition.money.currency;
+  // Only a bank that is known to have done it when its rate was near zero, and no more a year than it bought then.
+  const bought = factOf(country, 'money_held_down_bought')?.value ?? 0;
+  const soldToHold = factOf(country, 'money_held_down', 'yes') === undefined ? 0 : bought;
+  /**
+   * What happens everywhere moves the prices, the trade and the debts of the others alike. Only what came between this country and them
+   * since their banks could no longer do the same moves its money.
+   */
+  const againstOthers = (told: WorthTold): WorthTold => {
+    const theirs = others?.worthTold() ?? told;
+    const less = (of: (one: WorthTold) => number): number => of(told) - of(theirs);
+    const now = {
+      ...told,
+      prices: less(one => one.prices),
+      surplus: less(one => one.surplus),
+      asked: less(one => one.asked),
+    };
+    if (others !== undefined) {
+      whenParted ??= now;
+    }
+    return {
+      ...now,
+      prices: now.prices - (whenParted?.prices ?? 0),
+      surplus: now.surplus - (whenParted?.surplus ?? 0),
+      asked: now.asked - (whenParted?.asked ?? 0),
+    };
+  };
+  const worthAlone = (): WorthNow => {
+    if (probe?.others || (moneyKind !== 'target' && moneyKind !== 'none')) {
+      return NOTHING_MOVED;
+    }
+    const told = alone ? worthTold() : againstOthers(worthTold());
+    const now = worthOf([told], moneyKind === 'target');
+    const held = Math.min(0, Math.max(-told.holds, -sumOfWorth(now)));
+    return settled(sumOfWorth(worthNow), held < 0 ? { ...now, held } : now, told.askedLess);
+  };
+  // Of each dollar that people and companies ask for, the part that isn't kept is bought abroad.
+  const importsInSlump = (): number =>
+    start.imports > 0 && kept > 0
+      ? (-currency.told().unsold * gdp0 * (1 - kept)) / kept / start.imports
+      : 0;
+  const trade = (month: number, { lostAbroad }: Wanted): void => {
+    const exportsLost = abroad?.exportsLost[month] ?? 0;
+    const { byDemand, inAll } = state.importsLost();
+    const parts = start.imports > 0 ? (start.exports * (1 - kept)) / start.imports : 0;
+    account.step({
+      exportsLost,
+      // The parts from abroad in what is sold more or less because of prices.
+      importsLost: byDemand + (exportsLost - lostAbroad) * parts,
+      exportsInSlump: abroad?.exportsInSlump?.[month] ?? 0,
+      importsInSlump: importsInSlump(),
+      exportsLostInAll: lostAbroad,
+      importsLostInAll: inAll,
+      profitsFromAbroad: (abroad?.profitsReceived?.[month] ?? 0) - society.profitsSent(),
+      byMoney: gained,
+      weigh: weighNow,
+    });
+  };
   const now: PeopleNow = {
     atWork,
     onBenefits,
@@ -671,11 +893,34 @@ export function beginRun(
       }
       earnings.record(month, now);
     },
-    moveMoney: (month, work) => (moneyLast = currency.step(month, work, book)),
+    moveMoney: (month, work) => {
+      moneyLast = currency.step(month, work, book);
+      kindPrices?.note(month, moneyLast.importsDearer);
+      return moneyLast;
+    },
     askFor: (month, work, badLoans, moneyNow) =>
       demand.askFor(month, work, badLoans, moneyNow, now, book),
-    makeAndSell: (month, wanted) => production.step(month, wanted, now, book),
-    keepTheBooks: (month, work, wanted) => state.step(month, work, wanted, now, book),
+    makeAndSell: (month, wanted) => {
+      gained = gainByMoney({
+        // The books of the state count what is bought abroad after this, so it is last month's.
+        bought: Math.max(0, start.imports) * (1 - state.importsLost().inAll),
+        sold: start.exports * (1 - wanted.lostAbroad),
+        kept,
+        buysAbroad: buysAbroad(),
+        onBills: pull.onBills(),
+      });
+      production.step(month, wanted, now, book, gained);
+    },
+    keepTheBooks: (month, work, wanted) => {
+      weighNow = weighs({
+        own: moneyLast?.value ?? 1,
+        dollar: abroad?.moneys?.dollar[month] ?? 1,
+        euro: abroad?.moneys?.euro[month] ?? 1,
+        homePrice: moneyLast?.homePrice ?? 1,
+      });
+      state.step(month, work, wanted, now, book);
+      trade(month, wanted);
+    },
     effort: () => labour.effort,
   };
   const step = (month: number): void => runMonth(month, stages);
@@ -717,11 +962,22 @@ export function beginRun(
       );
     }
     const all = currency.finish?.();
+    // The homes line waits for the rents.
+    const kinds = all && kindPrices?.finish(all.priceLevel, all.costLevel);
     const money = all && {
       ...all,
       ...(all.policyRate && { policyRate: cutSeries(all.policyRate) }),
       priceLevel: cutSeries(all.priceLevel),
       costLevel: cut(all.costLevel),
+      homePrice: cut(all.homePrice),
+      worth: cut(all.worth),
+      ...(kinds && {
+        kinds: {
+          necessities: cutSeries(kinds.necessities),
+          goods: cutSeries(kinds.goods),
+          services: cutSeries(kinds.services),
+        },
+      }),
     };
     const pieces = { metrics, informal, total, ...(money && { money }) };
     const beyond = beyondReal(pieces);
@@ -787,7 +1043,11 @@ export function beginRun(
     step,
     currency: definition.money.currency,
     moneyTold: () => currency.told(),
+    worthTold,
+    worthNow: () => worthNow,
+    importsInSlump,
     importsLost: () => -state.importsMoved(),
+    away: () => pull.away(),
     profitsSent: () => society.profitsSent(),
     finish,
     earn: run => earnings.finish(run.occupations),

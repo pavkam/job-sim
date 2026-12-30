@@ -1,19 +1,30 @@
 import { expect, it } from 'vitest';
 import { emptyScenario, GROUP_IDS } from '../contract';
 import { compareCrisis } from './compare';
-import { EXAMPLE_EFFECTS, exampleCountry, exampleRun } from './example';
+import { EXAMPLE_EFFECTS, exampleCountry } from './example';
 import type { PackedEpisode } from './files';
+import { simulate } from './model/run';
+import { TAXONOMY } from './taxonomy';
 
 const country = exampleCountry('USA');
 const crisis = { iso3: 'USA', from: 2026, to: 2029, fitted: ['gini'] as const };
 const quiet = emptyScenario('USA', 2027, 2029);
 const shock = { lost: [0.04, 0.03, 0], created: [0, 0, 0.02], pay: [1, 1, 1] };
 /** A crisis the model made up itself, so we know the right answer. */
-const madeUp = exampleRun(country, {
-  ...quiet,
-  outputKept: 0,
-  groups: { ...quiet.groups, ...Object.fromEntries(GROUP_IDS.map(id => [id, shock])) },
-});
+const madeUp = simulate(
+  country,
+  {
+    ...quiet,
+    outputKept: 0,
+    groups: { ...quiet.groups, ...Object.fromEntries(GROUP_IDS.map(id => [id, shock])) },
+  },
+  EXAMPLE_EFFECTS,
+  TAXONOMY,
+  undefined,
+  undefined,
+  // A real crisis hit one country, not all of them.
+  { alone: true },
+);
 
 const record = (indicator: string, year: number, value: number): PackedEpisode => ({
   iso3: 'USA',

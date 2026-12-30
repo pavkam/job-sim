@@ -160,6 +160,7 @@ function moneyOf(country: Country): CountryDefinition['money'] {
     return {
       currency: followingCurrency(kind, rate, decidedBy(BANKS[anchor], used), {
         ...(BANKS[anchor] !== undefined && { follows: anchor }),
+        ...(regime === 'dollarised' && { paysIn: anchor }),
         ...(code !== undefined && { code }),
       }),
       why,

@@ -35,6 +35,8 @@ export interface PayGoes {
   readonly subsidies: number;
   /** Stolen from companies: those who took it have it. */
   readonly stolen: number;
+  /** The same for what companies gain on what they buy and sell abroad when the country's money is worth more. */
+  readonly moneys: number;
 }
 
 /** What companies have less because more is stolen than at the start. */
@@ -68,6 +70,7 @@ export function wherePayGoes(run: Run, month: number, ownedAbroad: number): PayG
     ownersKeep: (1 - ownedAbroad) * owners - spent,
     subsidies: -part(run, 'profits', 'policy', month),
     stolen: stolenFrom(run, month),
+    moneys: 0 - part(run, 'profits', 'moneys', month),
   };
 }
 
@@ -93,7 +96,7 @@ export interface Lending {
   /** Households and companies: what they earn after taxes and payments from the state, less what they buy. */
   readonly households: number;
   readonly state: number;
-  /** What the country sells abroad less what it buys there. */
+  /** What the country sells abroad less what it buys there, at what it costs now that moneys moved. */
   readonly abroad: number;
   /** What the state pays that nobody in the run gets. With these, lending here is what is lent abroad. */
   readonly nobodyGets: {
@@ -140,7 +143,7 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
     abroad: ['abroad', 'imports', 'machines', 'missing'].reduce(
       (sum, cause) => sum + part(run, 'gdp', cause, month),
       // What lenders abroad get in interest leaves the country, as what is bought there does.
-      undelivered - of('interestAbroad'),
+      undelivered - of('interestAbroad') + part(run, 'profits', 'moneys', month),
     ),
     nobodyGets: {
       health: of('healthCost'),

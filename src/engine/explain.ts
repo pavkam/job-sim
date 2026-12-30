@@ -25,6 +25,7 @@ import {
   type FactRecord,
   type Indicator,
   type IndicatorId,
+  type KindLine,
   type MethodRecord,
   type MetricId,
   type PlaceId,
@@ -77,6 +78,12 @@ const WHO_BUYS: readonly IndicatorId[] = [
   'eating_out_cheap_share_by_band',
   'income_share_by_band',
 ];
+/** What people spend their money on, and how much of it is made abroad. */
+const WHAT_PEOPLE_BUY: readonly IndicatorId[] = [
+  'spending_share_by_band',
+  'consumption_share_by_band',
+  'consumption_import_share',
+];
 /** Who pays rent, how much of their budget it is, and how fast it follows what people can pay. */
 const WHO_RENTS: readonly IndicatorId[] = [
   'consumption_share_by_band',
@@ -95,6 +102,20 @@ const TRADE: readonly IndicatorId[] = [
   'sector_household_share',
   'sector_export_share',
   'sector_inputs',
+];
+/** What a country's money is worth against others, which decides how much it sells abroad and what it owes there. */
+const WORTH: readonly IndicatorId[] = [
+  'policy_rate_abroad',
+  'foreign_assets_share_gdp',
+  'foreign_liabilities_share_gdp',
+  'foreign_owned_in_currency',
+  'foreign_owed_in_currency',
+  'investment_income_received_share_gdp',
+  'investment_income_paid_share_gdp',
+  'trend_growth_real',
+  'trend_growth_prices',
+  'money_held_down',
+  'money_held_down_bought',
 ];
 /** The facts each series starts from. */
 /** What the state owes, for how long and to whom. */
@@ -170,8 +191,10 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
     'machine_import_share',
     'government_consumption',
     'exports',
+    'exports_billed_in',
     'employment_by_sector',
     ...TRADE,
+    ...WORTH,
   ],
   profits: ['gdp', 'labour_share', 'business_crime_cost', 'insured_theft_losses'],
   taxRevenue: ['gdp', 'tax_revenue', 'tax_by_type'],
@@ -207,8 +230,8 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
   otherStateSpending: ['gdp', 'government_spending'],
   policyCost: ['gdp'],
   budgetBalance: ['gdp', 'government_balance'],
-  debtOwed: ['gdp', 'public_debt'],
-  publicDebt: ['gdp', 'public_debt'],
+  debtOwed: ['gdp', 'public_debt', 'state_debt_in_currency'],
+  publicDebt: ['gdp', 'public_debt', 'state_debt_in_currency'],
   crimeCost: ['gdp', 'business_crime_cost'],
   insuranceLosses: ['gdp', 'insured_theft_losses'],
   officeVacancy: ['office_vacancy', 'employment_by_group'],
@@ -235,7 +258,11 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
 /** Read only where the other countries run too: who gets the profits that leave them. */
 const ARRIVING: IndicatorId = 'profit_received_abroad';
 /** How fast prices rise without the shock. */
-const USUAL_PRICES: readonly IndicatorId[] = ['inflation_expected'];
+const USUAL_PRICES: readonly IndicatorId[] = [
+  'inflation_expected',
+  'inflation_target',
+  'inflation',
+];
 
 /** What each place needs besides the facts about unemployment. */
 const PLACE_FACTS: Readonly<Record<PlaceId, readonly IndicatorId[]>> = {
@@ -285,6 +312,8 @@ const EARN_FACTS: Readonly<Record<EarnId, readonly IndicatorId[]>> = {
 export const NAMED_FACTS: ReadonlySet<IndicatorId> = new Set([
   ...OCCUPATION_FACTS,
   ARRIVING,
+  ...USUAL_PRICES,
+  ...WHAT_PEOPLE_BUY,
   ...Object.values(FACTS).flat(),
   ...Object.values(PLACE_FACTS).flat(),
   ...Object.values(EARN_FACTS).flat(),
@@ -468,6 +497,9 @@ function ofMoney({ money }: Run): string | undefined {
   }
   const missing =
     'Not in the model yet: the currency, and that a cut helps less where few people and companies borrow.';
+  if (money.regime === 'unknown') {
+    return `Nobody publishes how this country’s central bank decides, so its interest rate stays as it was. Prices move all the same: they follow pay and what companies can’t sell. ${missing}`;
+  }
   if (money.regime === 'target') {
     return `The interest rate is set by ${money.decidedBy ?? 'the central bank'} by a rule: it cuts when prices rise more slowly and when companies sell less than they could make, and less where inflation already stands far above what people expect. ${missing}`;
   }
@@ -563,7 +595,13 @@ export function explainRun(
     figure.of === 'people' && !isGroup(figure.id)
       ? { facts: PLACE_FACTS[figure.id], effects: PLACE_EFFECTS[figure.id] }
       : { facts: figure.of === 'earn' ? EARN_FACTS[figure.id] : [], effects: [] };
-  const moneySeries = figure.of === 'money' ? run.money?.[figure.id] : undefined;
+  const line = figure.of === 'money' && isPriceLine(figure.id) ? figure.id : undefined;
+  const moneySeries =
+    figure.of !== 'money'
+      ? undefined
+      : isPriceLine(figure.id)
+        ? run.money?.kinds?.[figure.id]
+        : run.money?.[figure.id];
   const tier = tierOf(run, figure);
   const causes =
     figure.of === 'metric'
@@ -611,8 +649,8 @@ export function explainRun(
       ];
   // The bill of the answer is a number of its own. Without a word, higher benefits would seem to cost nothing.
   const hasBill = figure.id === 'welfareCost' && run.scenario.policy !== undefined;
-  const isPrices = figure.of === 'money' && figure.id === 'priceLevel';
-  const since = isPrices ? sinceStart(country, run, month) : undefined;
+  const isPrices = figure.of === 'money' && figure.id !== 'policyRate';
+  const since = isPrices ? sinceStart(country, run, month, line) : undefined;
   return {
     title,
     what: hasBill
@@ -638,6 +676,8 @@ export function explainRun(
           ...(figure.of === 'earn' ? [] : FACTS[metric]),
           ...(hasArriving ? [ARRIVING] : []),
           ...(isPrices ? USUAL_PRICES : []),
+          // The level is the sum of the lines where they are known.
+          ...(isPrices && run.money?.kinds !== undefined ? [...WHAT_PEOPLE_BUY, ...TRADE] : []),
         ]),
       ].flatMap(id => recordsOf(country, id, sources)),
     ],
@@ -757,8 +797,13 @@ function effectsBehind(run: Run, first: MetricId, month: number): string[] {
 }
 
 /** What the same prices are against the first year, since they rise without the shock too. */
-function sinceStart(country: Country, run: Run, month: number): string | undefined {
-  const since = pricesSinceStart(run, country, month);
+function sinceStart(
+  country: Country,
+  run: Run,
+  month: number,
+  line?: KindLine,
+): string | undefined {
+  const since = pricesSinceStart(run, country, month, line);
   const usual = usualInflation(country);
   if (since === undefined || usual === undefined || month === 0) {
     return undefined;
@@ -771,7 +816,7 @@ function sinceStart(country: Country, run: Run, month: number): string | undefin
       : ratio >= 2
         ? `${ratio.toLocaleString('en-US', { maximumFractionDigits: 1 })} times as much as`
         : `${pct(ratio - 1)} ${ratio < 1 ? 'less' : 'more'} than`;
-  return `Prices rise without the shock too, here by about ${pct(usual, 1)} a year. So in this month things would cost ${say(since.without)} at the start. With the shock they cost ${say(since.now)} at the start. We carry on the rise that is expected for the next years, up to the end.`;
+  return `Prices rise without the shock too, here by about ${pct(usual, 1)} a year. So in this month ${line === undefined ? 'things' : 'these'} would cost ${say(since.without)} at the start. With the shock they cost ${say(since.now)} at the start. We carry on the rise that is expected for the next years, up to the end.`;
 }
 
 /**
@@ -882,6 +927,14 @@ function earnedAs(id: EarnId, of: PickedOf, { earn }: Run): Picked {
   }
 }
 
+const PRICE_LINES: Readonly<Record<KindLine, string>> = {
+  necessities: 'Necessities: food at home, power and water',
+  homes: 'Homes: rent and upkeep',
+  goods: 'Goods: clothes, furniture, cars and the like',
+  services: 'Services: care, eating out and all the rest',
+};
+const isPriceLine = (id: string): id is KindLine => id in PRICE_LINES;
+
 function pick(run: Run, figure: SimulatedFigure, isWorld: boolean): Picked {
   const of: PickedOf = (title, what, unit, metric, values) => {
     if (values === undefined) {
@@ -922,6 +975,16 @@ function pick(run: Run, figure: SimulatedFigure, isWorld: boolean): Picked {
         run.groups[figure.id].pay,
       );
     case 'money':
+      if (isPriceLine(figure.id)) {
+        const title = PRICE_LINES[figure.id];
+        return of(
+          title,
+          `${title}. With 100 for what they would cost in the same month without the job losses: 89 means 11% lower than without the shock. Each follows the pay in it, that of all suppliers included.`,
+          'index',
+          'unemploymentRate',
+          run.money?.kinds?.[figure.id]?.values,
+        );
+      }
       return figure.id === 'priceLevel'
         ? of(
             'Prices',

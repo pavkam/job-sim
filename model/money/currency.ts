@@ -4,7 +4,7 @@
  */
 import * as engine from '../../src/engine/model/currency';
 import type { Code } from '../kit/names';
-import { measured, share, type Known, type Place } from '../kit/number';
+import { lent, measured, share, type Known, type Place } from '../kit/number';
 import { monetaryRegime, policyRateCurrency } from '../methods';
 
 export interface CentralBank {
@@ -78,11 +78,7 @@ export const sharedCurrency = (own: {
       ),
     facts: country => ({
       ...factsOf(`union|none|${own.union}`, own.seen, own.bank),
-      union_gdp_weight: {
-        unit: 'share',
-        value: weightOf(country),
-        parts: own.members.parts.map(part => ({ ...part, value: weightOf(country) })),
-      },
+      union_gdp_weight: own.members.cell(country),
     }),
   };
 };
@@ -114,17 +110,12 @@ export const peggedCurrency = (own: {
 });
 
 /** The rate of the money that people pay with here, as a fact of this country. */
-const lentBy = ({ name }: Currency, rate: Known<'share'>): Known<'share'> => ({
-  ...rate,
-  parts: rate.parts.map(part => ({
-    ...part,
-    from: {
-      ...part.from,
-      note: `People here pay with ${the(name)}, so this is the rate of the bank that issues it.`,
-    },
-    method: policyRateCurrency,
-  })),
-});
+const lentBy = ({ name }: Currency, rate: Known<'share'>): Known<'share'> =>
+  lent(
+    rate,
+    `People here pay with ${the(name)}, so this is the rate of the bank that issues it.`,
+    policyRateCurrency,
+  );
 
 /** Another country's money, used here as if it were one's own. Its rate comes along, and its bank doesn't look at this country. */
 export const foreignMoney = (money: Currency, seen: Place): Currency => ({
@@ -137,7 +128,7 @@ export const foreignMoney = (money: Currency, seen: Place): Currency => ({
         decidedBy: the(money.bank.name),
         members: the(money.name),
       },
-      { follows: codeOf(money) },
+      { follows: codeOf(money), paysIn: codeOf(money) },
     ),
   facts: () =>
     factsOf(`dollarised|${codeOf(money)}|none`, seen, {

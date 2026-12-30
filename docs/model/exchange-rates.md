@@ -1,0 +1,69 @@
+# What a country's money is worth
+
+Code: [worth.ts](../../src/engine/model/worth.ts) (why a money is worth more or less), [moneys.ts](../../src/engine/moneys.ts) (all moneys of the world against each other), [claims.ts](../../src/engine/model/claims.ts) (what is owned and owed, by money), [pull.ts](../../src/engine/model/pull.ts) (what prices do to trade). Equations and proofs: [The model as equations](equations.md).
+
+## The rule
+
+Every money has one number, $v$: what it is worth against the average of all others, 1 at the start, higher when it buys more. Everything is counted against the start, so what differs between countries today stays as it is. In logs, five parts add up:
+
+$$\ln v = S + D + L - (p - p^*) + B$$
+
+| Part | What it says | Where the size comes from |
+| --- | --- | --- |
+| $S$ interest | Where money earns more than elsewhere, lenders pay more for it at once, until nobody gains by moving. $S$ is the gap between the rates times the time that people expect it to last. | `rate_gap_lasts_months`: how fast such gaps have faded since 2001. 20 months, 15 to 64 |
+| $D$ debts abroad | The more a country owes abroad, the more lenders ask for holding so much of one country, and they pay less for its money until it brings them that. | `debt_abroad_premium`: 1 point a year for 100% of GDP, 0.25 to 1.9 |
+| $L$ trade | In the end what a country sells abroad pays for what it buys and owes there. $L$ is the worth at which it does. | from the country's own trade, and how far buyers move in the end (`trade_price_years`) |
+| $p - p^*$ prices | Where prices rise faster than elsewhere, the money buys less. | from the run |
+| $B$ the bank sells its own money | A few central banks have kept their money down when their rate was at zero. They buy foreign money, and that lifts the moneys of others. It stands in for the cut that they can't make: as much as that cut would have done, and no more. | `money_held_down`, and at most what they bought a year (`money_held_down_bought`) |
+
+$D$ counts the premium over the years that trade needs to pay a debt back. That span is our assumption: the studies measured what lenders ask on state bonds, and nobody we found measured what it does to the worth of the money.
+
+**What it moves.** The price of what a country sells is what its own work costs and what the parts cost that it buys abroad. Its money moves only the first. Djibouti makes 45 cents of each dollar that it sells, so when the dollar rises by 10% its goods get 4.5% dearer abroad, and the parts in them pass their own makers' prices on ([trade.ts](../../src/engine/trade.ts)). The share is the same that says how much a lost export takes from imports: GDP over GDP and imports. Each seller's price abroad goes by the money of the bill: at first only bills in its own money get cheaper when it falls (`exports_billed_in`), and within about a year the rest is set anew (our assumption: contracts and price lists run for about a year). What is bought abroad costs more when the money falls. Companies pay that first, and a part reaches the shops as any other cost does, which holds the central bank back. Bills in dollars bring exporters more at once. **Brazil** bills 96% of its exports in dollars: when the real falls, its exporters earn more in reais from the first month, but their goods get no cheaper for buyers abroad until those bills are set anew. What the country and its state owe in foreign money weighs more when their own money falls, and what they own there is worth more.
+
+What is owned and owed abroad brings interest, and only what is left after the rise of prices counts. Abroad that is taken as 2% a year, what the banks of the dollar and the euro aim at (our assumption), at home it is the country's own.
+
+## Whose money moves
+
+- **Its own central bank:** all five parts.
+- **The euro:** one $v$ from all its members together.
+- **Tied to another money, or using it:** the $v$ of that money. A tie never breaks here, and the reserves that it takes have no end. That is a limit of the model.
+- **Held to a basket:** stays with the average of all.
+- **China and Argentina:** only trade and prices move their money, because the state steers its worth. This is our assumption. The same goes for the places where nobody publishes how the bank decides.
+- **34 places whose trade says nothing:** they buy so much more abroad than they sell that no price would close the gap, or, as Hong Kong, sell on what others made. Trade doesn't decide what their money is worth. For them $L = 0$: Afghanistan, Burundi, Bhutan, the Comoros, Cuba, the Gambia, Guatemala, Guam, Hong Kong, Honduras, Haiti, Kyrgyzstan, Lebanon, Liberia, Lesotho, Moldova, Montenegro, Malawi, Namibia, New Caledonia, Nepal, Palestine, the Solomon Islands, El Salvador, Somalia, São Tomé and Príncipe, Tajikistan, Timor-Leste, Tonga, Ukraine, Saint Vincent and the Grenadines, Vanuatu, Samoa and Yemen.
+
+## One country or the whole world
+
+In a run of the world each money stands against all others. In a run of one country the same losses come to the others too, so at first nothing moves between them. It changes when this country's bank reaches the floor of its rate and the others can go on cutting. From then on the country is held against a twin that has the mean rate of the others (`policy_rate_abroad`): in interest, trade, prices and debts. The twin doesn't feel what happens to this one country, since one is small among many.
+
+## At a rate of zero
+
+A bank that is at zero can't cut while others do. Its money then rises, its goods get dearer abroad, prices at home fall, and that lifts the money again. So **for years a country with its own money can lose more than the same country tied to the dollar.** It turns round by itself: what it sells less abroad becomes debt, lenders ask more for that, and its money falls.
+
+This is known in theory. Cook and Devereux (*Exchange Rate Flexibility under the Zero Lower Bound*, Dallas Fed working paper 198, 2014, pages 2 and 3) find that at the floor "the exchange rate moves in the 'wrong direction'", and that a shared money can then do better, unless the bank can promise credibly to keep its rate low for long after the slump. Corsetti, Kuester and Müller (*Fixed on Flexible*, 2017, pages 1 to 3) agree where the slump comes from home. Where it comes from abroad and all banks are at the floor, they find that a floating money helps, but that it rises where "foreign rates are not at the ZLB". That is the case here: banks that begin at 5% have more room than one at 1%. A promise to stay low for long isn't in our model.
+
+## Tied to the dollar
+
+When the dollar rises, whoever is tied to it gets dearer with it. Prices at home fall then: in the world run of "Slow, then a leap" what is made at home costs 13% less after 20 years in the middle one of the 27 places tied to the dollar, and 14% less in the world. But prices fall about as much elsewhere, so little is won back. Pay follows how many people look for work (the wage curve) and settles at a new level. It doesn't go on falling until the sales are back, which theory expects of a country that can't let its money fall. Where many were out of work before, as in Djibouti with 39 of 100, ten more in a hundred move pay by only 2%. So these countries may lose too much here in the long run.
+
+All goods and services follow prices alike. A port that nobody can go around, as Djibouti's for Ethiopia, keeps its customers more easily than the model says.
+
+## What stays open
+
+Every country was run for 60 years, alone and in the world, in the ready-made stories. Nothing runs away. These are the ones that we aren't content with:
+
+- **Thailand** ends 4% of its GDP below what it would be on a peg, also after 60 years. Its bank begins at 1%, those abroad at about 5%, so its money rises when all cut. What it then owes is too little to turn that round. Malaysia and Albania end a little over 1% below.
+- **Turkey, Uzbekistan and Romania** have prices that rise much faster than their banks aim at. Such a bank holds its rate, and in the model it waits for good, though the prices are expected to calm down. So their money stays dear and they sell less.
+- **Those tied to the dollar** lose sales when it rises and hardly win them back (above). It can cost them nearly as much as the country where the jobs go. If the United States alone loses 3% of its jobs a year for ten years, its bank reaches zero and the dollar ends 11% dearer. GDP falls by 13.7% there, 12.7% in Qatar, 11.9% in Cambodia and 11.1% in Panama. We think that is too much, above all for Qatar: it sells gas, and the model lets it lose buyers as if it sold shirts.
+- **Japan** goes on losing a little each decade in the world run, because its money stays dear at a rate of zero.
+- **Brazil, Mongolia, Colombia and some others with high interest rates** go up and down in waves of about 1% of GDP. In the opening future 15 places have two or more swings of at least half a point, 6 had them before. In Brazil and Colombia the bank swings: once goods are short it raises its rate, though more people are out of work than usual, and when nothing is short any more it cuts again. It changes from one to the other within a month. A real bank would weigh both.
+- **Costa Rica, Mexico, Israel, Brazil, Iceland and Hungary** still move after 60 years: Costa Rica by up to 9 points of GDP in the last decade, the others by up to 3. They did so before moneys moved, and also on a peg.
+
+## What it leaves out
+
+- **Flight into the dollar.** In a slump of the whole world investors buy dollars. Here the dollar gets no such rise, so the United States sells a little too much abroad and the others a little too little.
+- **Money that can't cross borders freely.** Several countries limit it. Here everyone can move.
+- **What is earned abroad.** A country that sells more than it buys ends up owning more abroad. What that earns moves its money, but it reaches nobody's income yet (finding F19 in [the equations](equations.md)).
+- **Wealth.** People who own shares or homes abroad feel richer when their own money falls. That doesn't change what they buy here.
+- **Companies and households with loans in foreign money** don't fail more often when their money falls. That hit many countries hard in past crises.
+- **Where a debt abroad doesn't press.** Where the economy outgrows what it pays abroad, a debt fades by itself and only the premium $D$ counts. By the income that is published this is so in 88 of 138 places, Brazil among them.
+- **If buyers hardly move.** At the low end of how far buyers follow a price, a cheaper money can earn a country less instead of more. Then no worth would balance its trade, and $L$ is 0 there too.

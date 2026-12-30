@@ -289,7 +289,10 @@ describe('incomes with a payer', () => {
           (averagePay.values[m]! * employed.values[m]!) / seen -
           labourIncome.values[m]! -
           asBeforeTax;
-        const paid = change(run, 'policyCost', m);
+        // The state pays in money of the start; people count what it buys, and lower prices make that a little more.
+        const prices = part(run, 'averagePay', 'prices', m);
+        const buys = averagePay.values[m]! / (averagePay.values[m]! - prices);
+        const paid = buys * change(run, 'policyCost', m);
         expect(paid, where).toBeGreaterThan(0);
         expect(got / paid, `${where}, month ${m}`).toBeCloseTo(1, 2);
       }

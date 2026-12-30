@@ -22,6 +22,12 @@ export interface Country {
   readonly facts: Readonly<Record<FactKey, Fact>>;
 }
 
+/** How well a country is known, by how many of its facts are estimated. */
+export function detailOf(estimated: number, all: number): Country['detail'] {
+  const share = all === 0 ? 1 : estimated / all;
+  return share < 0.35 ? 'rich' : share < 0.7 ? 'standard' : 'filled';
+}
+
 /** Loaded for every country at the start, to colour the map and fill the hover card. */
 export const SUMMARY_INDICATORS = [
   'population',

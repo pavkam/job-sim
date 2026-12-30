@@ -6,11 +6,16 @@ import type { MoneyTold } from './model/money';
 const told = (over: Partial<MoneyTold>): MoneyTold => ({
   inflation: 0,
   outputGap: 0,
+  unsold: 0,
   above: 0,
   felt: 1,
   change: 0,
   bonds: 0,
   lasts: 0,
+  interest: 0,
+  homePrices: 0,
+  heldBack: 0,
+  wished: 0,
   ...over,
 });
 const dollar = ownCurrency(0.04, 'USD');

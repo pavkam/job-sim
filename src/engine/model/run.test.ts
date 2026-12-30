@@ -456,7 +456,9 @@ describe('the model', () => {
     const none = { value: 0, year: 2025, quality: 'estimated' } as const;
     const facts = { ...country.facts, informal_share: none, informal_share_nonfarm: none };
     const steadyPay = EXAMPLE_EFFECTS.map(effect =>
-      ['wage_curve', 'lasting_pay_loss'].includes(effect.id) ? { ...effect, default: 0 } : effect,
+      ['wage_curve', 'lasting_pay_loss', 'cost_price_pass_through'].includes(effect.id)
+        ? { ...effect, default: 0 }
+        : effect,
     );
     const { taxOnPay, labourIncome, averagePay } = simulate(
       { ...country, facts },
@@ -748,7 +750,10 @@ describe('the host', () => {
     // Read only where all countries run together.
     linkOwners([{ ...country, facts }]);
     // A rate is read only where the kind of money is known, and this country says nothing of it.
-    expect([...read, 'policy_rate'].sort()).toEqual([...NAMED_FACTS].sort());
+    // What a bank bought to hold its money down is read only of a bank that did.
+    expect([...new Set([...read, 'policy_rate', 'money_held_down_bought'])].sort()).toEqual(
+      [...NAMED_FACTS].sort(),
+    );
   });
 
   it('says at the interest of the state what doesn’t move it yet', async () => {
@@ -1091,7 +1096,12 @@ describe('the books of the state and of the buyers', () => {
   it('say whose smaller imports lower the customs', () => {
     const result = run({ lost: 0.03 }, { outputKept: 1 });
     const { causes } = result.metrics.taxOnSpending;
-    expect(causes.map(({ from }) => from)).toEqual(['consumption', 'investment', undefined]);
+    expect(causes.map(({ from }) => from)).toEqual([
+      'consumption',
+      'investment',
+      undefined,
+      undefined,
+    ]);
     expect(causes[0]!.values[result.months]).toBeLessThan(0);
     expect(causes[1]!.values[result.months]).toBeLessThan(0);
   });
@@ -1162,7 +1172,8 @@ describe('who gets the jobs, what they pay and what they add', () => {
     // Without informal work, which keeps some of those laid off in their group.
     const formal = exampleCountry('USA', { informal_share: 0 });
     const result = exampleRun(formal, { ...quiet, groups: { ...quiet.groups, office } });
-    const { pay } = result.groups.office;
+    // As companies pay it. What it buys moves with prices.
+    const { marketPay: pay } = result.groups.office;
     const people = result.people[nodeIndex('office')]!;
     // Almost nobody is left there, so the new jobs set the pay.
     expect(people[36]! / people[37]!).toBeLessThan(0.02);

@@ -19,7 +19,7 @@ import {
 import { Ledger } from '../model/ledger';
 import { simulate } from '../model/run';
 import { TAXONOMY } from '../taxonomy';
-import { byGroup, openProofs, told, type Case } from './cases';
+import { byGroup, openProofs, told, withBankHeld, type Case } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { drawCases, runOf, library } = openProofs(path =>
@@ -130,7 +130,8 @@ describe('benefits', () => {
   it('W4 more generous benefits cost the state no less and lower no spending', async () => {
     for (const one of await drawCases(24, 1401)) {
       const base = only(one, 'lost');
-      const place = await library.country(base.where);
+      // With the rate held: a bank cuts less where benefits hold spending up, and that can cost a little of it later.
+      const place = withBankHeld(await library.country(base.where));
       const none = { value: 0, year: 2025, quality: 'estimated' } as const;
       const country = {
         ...place,

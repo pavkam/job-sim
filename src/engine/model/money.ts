@@ -22,6 +22,7 @@ export interface BankAbroad {
     readonly weight: number;
     readonly inflation: ArrayLike<number>;
     readonly outputGap: ArrayLike<number>;
+    readonly short: ArrayLike<number>;
     readonly above: ArrayLike<number>;
     readonly felt: ArrayLike<number>;
   };
@@ -39,7 +40,10 @@ export interface BankAbroad {
 /** What a country's money tells other countries after a month. */
 export interface MoneyTold {
   readonly inflation: number;
+  /** What its bank leans on: people out of work, or goods that are short. */
   readonly outputGap: number;
+  /** What companies made against what they could make. */
+  readonly unsold: number;
   /** Inflation above what people expect, 0 where that isn't known. */
   readonly above: number;
   /** The part of a change of the rate that is felt, less than 1 in a slump. */
@@ -47,15 +51,28 @@ export interface MoneyTold {
   readonly change: number;
   readonly bonds: number;
   readonly lasts: number;
+  /** What money earns more here than at the start until people expect that to end, after inflation, as a share of it. */
+  readonly interest: number;
+  /** What is made here against the start, as a log. */
+  readonly homePrices: number;
+  /** What the cut that the floor holds back would have made its money worth less, as a share, like `interest`. */
+  readonly heldBack: number;
+  /** By how much its bank would change its rate, if there were no floor. */
+  readonly wished: number;
 }
 const QUIET: MoneyTold = {
   inflation: 0,
   outputGap: 0,
+  unsold: 0,
   above: 0,
   felt: 1,
   change: 0,
   bonds: 0,
   lasts: 0,
+  interest: 0,
+  homePrices: 0,
+  heldBack: 0,
+  wished: 0,
 };
 
 export interface MoneySetup {
@@ -70,12 +87,35 @@ export interface MoneySetup {
   readonly inflationAbove0?: () => number | undefined;
   /** What this country's bank hears from abroad, asked for each month. */
   readonly abroad?: () => BankAbroad | undefined;
+  /** Whether what happens here happens in this country alone, and not to the other members of its union. True without it. */
+  readonly alone?: boolean;
+  /** How much pay usually rises a year, with prices. It can fall behind them by as much without a cut in money. */
+  readonly usualRise?: number;
+  /** The mean rate of the other banks at the start, where the same happens in their countries. Without it they stand still. */
+  readonly rateAbroad?: number;
+  /** By how much those banks would change their rates in a month. Asked for only once a floor makes them differ from this one. */
+  readonly wishedAbroad?: (month: number) => number;
+  /** What people are paid, as a share of GDP at the start. */
+  readonly payShare?: number;
+  /** Unemployment at the start, a share of all who could work. */
+  readonly unemployment0?: number;
   /** Months in the run, for the series that finish returns. Without it, finish returns nothing. */
   readonly months?: number;
   /** Pay that companies no longer pay for what they still make, dollars a year, as of last month. Without it nothing gets cheaper. */
   readonly savedPay?: () => number;
+  /** What companies made last month against what they could make in normal times, a share of GDP at the start (output.ts). */
+  readonly gap?: () => number;
+  /**
+   * By how much of its price a dollar of what households buy costs less to make than at the start, before companies keep a part:
+   * because fewer people make it, and because pay is lower by `paySaved` dollars a year in all. Without it, by the size of GDP.
+   */
+  readonly inPrices?: (paySaved: number) => { readonly machines: number; readonly pay: number };
   /** Of what households buy, the share made at home, 1 without it. Only that part gets cheaper when costs here fall. */
   readonly madeAtHome?: number;
+  /** What the country's money is worth this month against the start, from the news of the month before (worth.ts). */
+  readonly worth?: (month: number) => number;
+  /** How much more it buys abroad against what is made here, once `worth` was asked. Its worth where nobody tells. */
+  readonly buysAbroad?: () => number;
   /** For proofs only: every price this much of what it is, from the start, and nothing else. Nothing real may change by it. */
   readonly pricesTimes?: number;
 }
@@ -92,7 +132,6 @@ export interface Money {
 export function readMoneyRules(effects: Effects) {
   return {
     slope: effects.of('phillips_slope'),
-    kink: effects.of('phillips_kink'),
     anchoring: effects.of('inflation_anchoring'),
     onInflation: effects.of('rate_rule_inflation'),
     /** The rule's weight on last quarter's rate, per month. */
@@ -103,16 +142,18 @@ export function readMoneyRules(effects: Effects) {
     inSlump: effects.of('rate_on_gdp_slump'),
     fade: effects.of('rate_unemployment_fade'),
     passOn: effects.of('cost_price_pass_through'),
-    /** The share of its gap to unemployment that normal unemployment closes in a month. */
-    follow: 1 - (1 - effects.of('nairu_follow_speed')) ** (1 / 12),
+    /** Months of a gap between the rates of two banks that people reckon with, all added up while it fades. */
+    gapLasts: effects.of('rate_gap_lasts_months'),
+    /** The share of cuts of pay in money that never come. */
+    neverCut: effects.of('pay_never_cut'),
+    /** The part of what households owe that is repaid in a month and lent anew. */
+    loansRepaid: 1 / Math.max(1, 12 * effects.of('household_loan_years')),
   };
 }
 export type MoneyRules = ReturnType<typeof readMoneyRules>;
 
 /** Months in which a saving in costs comes to reach prices: the lag of cost_price_pass_through, "after some years". */
 export const PASSED_WITHIN = 24;
-/** Months after which normal unemployment begins to follow a rise that lasts: the lag of nairu_follow_speed. */
-export const NORMAL_AFTER = 12;
 /** A rise of unemployment over a year, as a share, from which money pushes as in a slump in full. Ours: a choice, below any recession. */
 export const SLUMP_FROM = 0.005;
 /**
@@ -146,19 +187,29 @@ const RATE_CAUSES = {
 } as const;
 const PRICE_CAUSES = {
   slack: {
-    up: 'Fewer people are out of work, so prices rise faster',
-    down: 'People out of work buy less, so prices rise more slowly',
-    effects: ['phillips_slope', 'phillips_kink'],
+    up: 'Companies are asked for more than they can make, so they ask higher prices',
+    down: 'Companies can’t sell all they could make, so they ask lower prices',
+    effects: ['phillips_slope'],
   },
   expectations: {
     up: 'People expect prices to rise faster',
     down: 'People expect prices to rise more slowly',
     effects: ['inflation_anchoring'],
   },
+  pay: {
+    up: 'Fewer people look for work, so pay rises and things cost more to make',
+    down: 'More people look for work, so pay is lower and things cost less to make',
+    effects: ['wage_curve', 'pay_adjust_months', 'cost_price_pass_through'],
+  },
   costs: {
     up: 'Companies pay more to make what they sell, so prices rise',
     down: 'Companies make the same with fewer people, so they can sell it for less',
     effects: ['cost_price_pass_through'],
+  },
+  imports: {
+    up: 'The country’s money is worth less, so what comes from abroad costs more',
+    down: 'The country’s money is worth more, so what comes from abroad costs less',
+    effects: ['cost_price_pass_through', 'trade_price_years'],
   },
 } as const;
 
@@ -173,9 +224,15 @@ function still(currency: Currency): Money {
     ratePush: 0,
     spendingPush: 0,
     investmentPush: 0,
-    cheaper: 0,
     costLevel: 1,
+    pricesAgainstLoans: 0,
+    value: 1,
+    homePrice: 1,
+    homeCost: 1,
+    importsDearer: 0,
     expectedRate: () => currency.rate,
+    rateMoved: 0,
+    expectedMoved: () => 0,
   });
   return { step: () => now, told: () => QUIET };
 }
@@ -186,22 +243,33 @@ function moving(
   setup: MoneySetup,
   e: MoneyRules,
 ): Money {
-  const above0 = setup.inflationAbove0?.();
-  const bank = rule({ rules: e, inflationAbove0: above0 });
+  const aboveStart = setup.inflationAbove0?.();
+  const bank = rule({
+    rules: e,
+    inflationAbove0: aboveStart,
+    ...(setup.alone !== undefined && { alone: setup.alone }),
+  });
   const gdp0 = setup.gdp0 ?? 0;
+  const payShare = Math.min(1, Math.max(0, setup.payShare ?? 0));
   const consumption0 = Math.max(0, setup.consumption0 ?? 0);
   const investment0 = Math.max(0, setup.investment0 ?? 0);
   const toHomes = consumption0 + investment0 > 0 ? consumption0 / (consumption0 + investment0) : 1;
   const at = {
     inflation: 0,
     expected: 0,
+    /** The inflation that people reckoned with when they took the loans they still owe, on average. */
+    inLoans: 0,
+    /** How far prices, as a logarithm, have moved away from what those loans reckoned with. */
+    unexpected: 0,
     felt: 0,
     priceLevel: 1,
     cheaper: 0,
-    /** How far normal unemployment has followed the rise since the start. */
-    normal: 0,
-    /** What buyers paid people in informal work last month instead of companies, dollars a year. */
-    informal: 0,
+    /** How much dearer what is bought abroad is by now in the shops, because the money is worth less. */
+    dearer: 0,
+    /** The same because pay is lower. */
+    cheaperByPay: 0,
+    /** Whether a floor has made this bank and the others differ. */
+    parted: false,
   };
   const months = setup.months ?? 0;
   const line = () => new Float64Array(months + 1);
@@ -210,18 +278,22 @@ function moving(
   const rates = line().fill(rate0);
   const prices = line().fill(setup.pricesTimes ?? 1);
   const costLevels = line().fill(1);
-  const gaps: number[] = [];
-  /** The output gap of each month, for what people expect of the rate. */
-  const gapsOut: number[] = [];
-  /** Months until the gap closes. How fast it has closed over the past year says it: where it hasn't, people expect the rate to stay where it is. */
-  function closesWithin(gapNow: number, gapBefore: number): number {
-    const closedAMonth = (Math.sign(-gapNow) * (gapNow - gapBefore)) / 12;
-    return Math.abs(gapNow) < 1e-9
-      ? 0
-      : closedAMonth > 0
-        ? Math.abs(gapNow) / closedAMonth
-        : Infinity;
+  const homePrices = line().fill(1);
+  const worth = line().fill(1);
+  /**
+   * How long something has been away from its start, as the mean age of the distance in months: what is new in it is young, and what
+   * closes takes its age along. Who knows only how long it has lasted can do no better than to expect that it lasts as long again.
+   */
+  function beginAge(): (distance: number) => number {
+    let [age, last] = [0, 0];
+    return distance => {
+      const stayed = distance * last > 0 ? Math.min(Math.abs(distance), Math.abs(last)) : 0;
+      age = stayed > 0 ? ((age + 1) * stayed) / Math.abs(distance) : 0;
+      last = distance;
+      return age;
+    };
   }
+  const ageOfRate = beginAge();
   function expectedMean(years: number, away: number, lasts: number): number {
     const months = Math.max(1, Math.round(years * 12));
     let sum = 0;
@@ -238,56 +310,82 @@ function moving(
     anchor: line(),
     slack: line(),
     expectations: line(),
+    pay: line(),
     costs: line(),
+    imports: line(),
   };
-  const sums = { slack: 0, expectations: 0, costs: 0 };
+  const sums = { slack: 0, expectations: 0, pay: 0, costs: 0, imports: 0 };
   let told = QUIET;
 
-  function step(month: number, { informalNet }: Work, book: Book): MoneyNow {
-    // Slack as the literature and the rules measure it: unemployment above its start, written by the labour market this month.
+  function step(month: number, { paySaved }: Work, book: Book): MoneyNow {
     const gap = book.change('unemploymentRate', month);
-    gaps[month] = gap;
-    // Where unemployment stays high, what counts as normal follows it a little each year (hysteresis, Ball 1999): people long out
-    // of work push pay and prices down less, and the push fades.
-    at.normal += e.follow * ((gaps[month - NORMAL_AFTER] ?? 0) - at.normal);
-    // What the rule leans on, as the Fed writes it: last month's GDP against what companies could make, the output gap. Jobs gone
-    // because companies need fewer people leave what can be made as it was and no rate brings them back; jobs gone because
-    // customers are missing leave goods unsold, and once sales are back at what companies can make the bank stops cutting.
-    // What people in informal work make for buyers is no sale of companies, and no part of what companies could make.
-    const sold = book.change('gdp', month - 1) - at.informal;
-    // People hired beyond the start because sales rose make more this month, but that is the boom itself and not what companies
-    // can make in normal times. Were they counted, GDP could never stand above it, and the bank would only ever cut.
-    // And those of them whose old place waits for customers are counted there again: in normal times they work in it.
-    const normally =
-      book.change('capacity', month - 1) -
-      book.part('capacity', 'grown', month - 1) -
-      book.part('capacity', 'moved', month - 1);
-    const outputGap = month > 1 && gdp0 > 0 ? (sold - normally) / gdp0 : 0;
-    at.informal = informalNet;
+    // Two gaps. A company asks less for goods that it could really make and can't sell. A bank looks at what the country could make with
+    // its people at work: who is out of work beyond the usual is idle however few machines are left, since machines can be bought and
+    // a low rate is what gets them bought. Where more is asked for than can be made, cheaper money brings nobody work, only dearer
+    // goods, so then it raises. Fewer people out of work than usual let it take back its help, and no more than that: machines may make
+    // all that is asked for.
+    const outputGap = month > 1 ? (setup.gap?.() ?? 0) : 0;
+    const short = Math.max(0, outputGap);
+    const forBank = short > 0 ? short : -gap / (1 - (setup.unemployment0 ?? 0));
     // Expectations hold most of a change in inflation at the target, and follow the rest within about a year.
     at.expected += ((1 - e.anchoring) * at.inflation - at.expected) / 12;
-    // A flat Phillips curve: people out of work push prices down a little, and beyond the kink no further, because pay is
-    // seldom cut in money terms.
-    const pushed = e.slope * Math.min(gap - at.normal, e.kink);
-    // Companies that make the same with fewer people pass a part of the pay they save on to their buyers, over some years. Prices
-    // fall by it against what is made, and the fall is inflation like any other for those who buy and for the bank.
+    // Companies that make the same with fewer people pass a part of the pay they save on to their buyers, over some years. Where more
+    // people look for work, pay is lower for all, and that gets to prices the same way. Prices fall by both against what is made, and
+    // the fall is inflation like any other for those who buy and for the bank.
     // Prices as households pay them: what they buy from abroad is made at costs that didn't fall.
     const home = setup.madeAtHome ?? 1;
-    const costsBefore = gdp0 > 0 ? 1 - (home * at.cheaper) / gdp0 : 1;
-    if (setup.savedPay !== undefined) {
-      at.cheaper += (e.passOn * Math.max(0, setup.savedPay()) - at.cheaper) / PASSED_WITHIN;
-    }
-    const costsNow = gdp0 > 0 ? Math.max(0.01, 1 - (home * at.cheaper) / gdp0) : 1;
-    const costs = (costsNow / Math.max(0.01, costsBefore)) ** 12 - 1;
-    at.inflation = at.expected + pushed + costs;
+    const levelAt = (cheaper: number, dearer = 0): number =>
+      Math.max(0.01, 1 - cheaper + (1 - home) * dearer);
+    const levelNow = (): number => levelAt(at.cheaper + at.cheaperByPay, at.dearer);
+    const share = (dollars: number): number => (gdp0 > 0 ? (home * dollars) / gdp0 : 0);
+    const less = setup.inPrices?.(paySaved) ?? {
+      machines: share(Math.max(0, setup.savedPay?.() ?? 0)),
+      pay: share(paySaved),
+    };
+    const before0 = levelNow();
+    at.cheaper += (e.passOn * less.machines - at.cheaper) / PASSED_WITHIN;
+    const withMachines = levelNow();
+    at.cheaperByPay += (e.passOn * less.pay - at.cheaperByPay) / PASSED_WITHIN;
+    const costsNow = levelNow();
+    const costs = (withMachines / before0) ** 12 - 1;
+    const byPay = (costsNow / withMachines) ** 12 - 1;
+    // Companies that can't sell what they could make ask less for it. The slope is measured per person out of work, so what is unsold
+    // counts as the people who would make it. Where machines do the work of those out of work, nothing is unsold.
+    const unsold = -outputGap * (1 - (setup.unemployment0 ?? 0));
+    // The slope was measured on all that happens to prices in a slump, lower pay among it. Pay is this part of what things cost and
+    // moves prices on its own above, also for people whose work machines do.
+    const asked = (1 - e.passOn * payShare) * e.slope * unsold;
+    // Pay follows these prices, or companies would sell for less than it costs them to make things. It can fall behind by as much as
+    // it usually rises and nobody gets less money. Beyond that it takes cuts, and a part of those never comes, nor does that part of
+    // the fall of prices. Prices that already fall for lower pay use up the same room.
+    const cuts = Math.max(0, -(at.expected + asked + byPay) - Math.max(0, setup.usualRise ?? 0));
+    const pushed = asked < 0 ? Math.min(0, asked + e.neverCut * cuts) : asked;
+    // What is bought abroad is paid in other moneys. Where this one is worth less, it costs more, and that reaches the shops as
+    // any cost does.
+    const value = setup.worth?.(month) ?? 1;
+    // What prices did here is in its worth too, and those are paid with money of the same worth, so only the rest counts.
+    const buysAbroad = setup.buysAbroad?.() ?? value;
+    at.dearer += (e.passOn * (1 / buysAbroad - 1) - at.dearer) / PASSED_WITHIN;
+    const costLevel = levelNow();
+    const imports = (costLevel / costsNow) ** 12 - 1;
+    /** What is made here alone costs this much of the start to make. */
+    const homeCost = levelAt(at.cheaper + at.cheaperByPay);
+    at.inflation = at.expected + pushed + byPay + costs + imports;
     const before = at.priceLevel;
     at.priceLevel *= (1 + at.inflation) ** (1 / 12);
+    // A loan is owed in money, and its rate already holds the inflation that people expected that day. So it only weighs more or less
+    // by what nobody expected. Each month a part of all loans is repaid, and new ones are made at the prices and hopes of the day.
+    at.unexpected += Math.log((1 + at.inflation) / (1 + at.inLoans)) / 12;
+    at.unexpected *= 1 - e.loansRepaid;
+    at.inLoans += e.loansRepaid * (at.expected - at.inLoans);
     // This month's rise of prices, shared between its two parts by their parts of inflation.
     if (at.inflation !== 0) {
       const rise = at.priceLevel - before;
       sums.slack += (rise * pushed) / at.inflation;
       sums.expectations += (rise * at.expected) / at.inflation;
+      sums.pay += (rise * byPay) / at.inflation;
       sums.costs += (rise * costs) / at.inflation;
+      sums.imports += (rise * imports) / at.inflation;
     }
     const { together, anchor } = setup.abroad?.() ?? {};
     rate0 = known ?? anchor?.rate ?? 0;
@@ -295,14 +393,14 @@ function moving(
     // set one rate.
     const seen =
       together === undefined
-        ? { inflation: at.inflation, outputGap }
+        ? { inflation: at.inflation, outputGap: forBank, short }
         : {
             weight: together.weight,
             inflation: together.inflation[month]!,
             outputGap: together.outputGap[month]!,
+            short: together.short[month]!,
             above: together.above[month]!,
           };
-    gapsOut[month] = seen.outputGap;
     const { forPrices, forGap } = bank.wish(seen);
     const ruled = forPrices + forGap;
     // Who holds on to other money, or uses it, has its bank's rate: the change arrives in full, or the money would leave.
@@ -318,8 +416,12 @@ function moving(
       parts.anchor[month] = anchor?.change[month] ?? 0;
       parts.slack[month] = sums.slack;
       parts.expectations[month] = sums.expectations;
+      parts.pay[month] = sums.pay;
       parts.costs[month] = sums.costs;
-      costLevels[month] = costsNow;
+      parts.imports[month] = sums.imports;
+      costLevels[month] = costLevel;
+      homePrices[month] = (at.priceLevel * homeCost) / costLevel;
+      worth[month] = value;
     }
     // Below the floor, buying bonds stands in for part of the cut, up to qe_points.
     const bonds = anchor?.bonds[month] ?? Math.min(Math.max(0, e.floor - wished), e.bonds);
@@ -332,15 +434,37 @@ function moving(
     const felt = 1 - (1 - e.inSlump) * sinking;
     at.felt += (realRate * 100 * felt - at.felt) / FELT_WITHIN;
     bank.gave?.(policyRate - bonds - rate0, together?.felt[month] ?? felt);
-    const lasts = anchor?.lasts[month] ?? closesWithin(seen.outputGap, gapsOut[month - 12] ?? 0);
+    const ownLasts = ageOfRate(policyRate - rate0);
+    const lasts = anchor?.lasts[month] ?? ownLasts;
+    // Where the same happens everywhere, others cut as this bank does, from their own rate down to the floor. Only what is left
+    // between them moves money.
+    const lowest = setup.rateAbroad === undefined ? undefined : e.floor - setup.rateAbroad;
+    if (lowest !== undefined && ruled < Math.max(lowest, e.floor - rate0)) {
+      at.parted = true;
+    }
+    // Until then all banks do the same. After it, what this country loses by its money is no news for the others.
+    const others = at.parted ? (setup.wishedAbroad?.(month) ?? ruled) : ruled;
+    const apart =
+      lowest === undefined
+        ? realRate
+        : policyRate -
+          bonds -
+          rate0 -
+          (Math.max(others, lowest) - Math.min(Math.max(0, lowest - others), e.bonds));
     told = {
       inflation: at.inflation,
-      outputGap,
-      above: above0 === undefined ? 0 : above0 + at.inflation,
+      outputGap: forBank,
+      unsold: outputGap,
+      above: aboveStart === undefined ? 0 : aboveStart + at.inflation,
       felt,
       change: policyRate - rate0,
       bonds,
       lasts,
+      // What holding this money brings more, over all the months that people expect the gap to last.
+      interest: (apart * e.gapLasts) / 12,
+      homePrices: Math.log(Math.max(0.01, (at.priceLevel * homeCost) / costLevel)),
+      heldBack: (Math.max(0, e.floor - wished - bonds) * e.gapLasts) / 12,
+      wished: ruled,
     };
     const push = PUSH_PER_EFFECT * e.onGdp * at.felt * gdp0;
     return {
@@ -352,12 +476,20 @@ function moving(
       ratePush: at.felt,
       spendingPush: push * toHomes,
       investmentPush: push * (1 - toHomes),
-      cheaper: at.cheaper,
-      costLevel: costsNow,
+      costLevel,
+      importsDearer: at.dearer,
+      pricesAgainstLoans: Math.exp(at.unexpected) - 1,
+      value,
+      homePrice: (at.priceLevel * homeCost) / costLevel,
+      homeCost,
       expectedRate: (years: number) =>
         (known ?? anchor?.rate) === undefined
           ? undefined
           : expectedMean(years, policyRate - rate0, lasts),
+      rateMoved: policyRate - rate0,
+      // The larger of the two, so that a rate below the floor at the start isn't expected to rise for that.
+      expectedMoved: (years: number) =>
+        expectedMean(years, policyRate - rate0, lasts) - Math.max(e.floor, rate0),
     };
   }
   function finish(): RunMoney {
@@ -396,13 +528,17 @@ function moving(
         },
       }),
       costLevel: costLevels,
+      homePrice: homePrices,
+      worth,
       priceLevel: {
         values: prices,
         baseline: 1,
         causes: [
-          cause('slack', PRICE_CAUSES.slack, parts.slack, 'unemploymentRate'),
+          cause('slack', PRICE_CAUSES.slack, parts.slack),
+          cause('pay', PRICE_CAUSES.pay, parts.pay, 'unemploymentRate'),
           cause('expectations', PRICE_CAUSES.expectations, parts.expectations),
           cause('costs', PRICE_CAUSES.costs, parts.costs),
+          cause('imports', PRICE_CAUSES.imports, parts.imports),
         ],
       },
     };
@@ -413,11 +549,16 @@ function moving(
 
 export function beginMoney(currency: Currency, setup: MoneySetup): Money {
   const { kind, bank } = currency;
-  if (kind === 'none' || bank === undefined) {
+  if (bank === undefined) {
     return still(currency);
   }
   if (setup.effects === undefined) {
     throw new Error(`Money "${kind}" needs the effects`);
   }
-  return moving({ ...currency, kind }, bank, setup, readMoneyRules(setup.effects));
+  const rules = readMoneyRules(setup.effects);
+  if (kind === 'none') {
+    // Prices move all the same. The rate has no value here, so the run has none to show.
+    return moving({ ...currency, kind: 'unknown' }, bank, setup, rules);
+  }
+  return moving({ ...currency, kind }, bank, setup, rules);
 }

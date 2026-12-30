@@ -201,10 +201,9 @@ export const CAUSES = {
     },
     {
       id: 'prices',
-      up: 'What companies make with fewer people costs less than it would, so the same pay buys more',
-      down: 'What companies make with fewer people costs less than it would, so the same pay buys more',
-      only: true,
-      effects: ['cost_price_pass_through'],
+      up: 'Things cost less to make than they would, so the same pay buys more',
+      down: 'Things cost more to make than they would, so the same pay buys less',
+      effects: ['cost_price_pass_through', 'wage_curve'],
     },
   ],
   labourIncome: [
@@ -230,10 +229,9 @@ export const CAUSES = {
     },
     {
       id: 'prices',
-      up: 'What companies make with fewer people costs less than it would, so the same pay buys more',
-      down: 'What companies make with fewer people costs less than it would, so the same pay buys more',
-      only: true,
-      effects: ['cost_price_pass_through'],
+      up: 'Things cost less to make than they would, so the same pay buys more',
+      down: 'Things cost more to make than they would, so the same pay buys less',
+      effects: ['cost_price_pass_through', 'wage_curve'],
     },
   ],
   informalIncome: [
@@ -364,7 +362,7 @@ export const CAUSES = {
         'rate_on_gdp',
         'rate_on_gdp_slump',
         'phillips_slope',
-        'phillips_kink',
+        'pay_never_cut',
         'inflation_anchoring',
         'rate_rule_inflation',
         'rate_unemployment_fade',
@@ -375,16 +373,15 @@ export const CAUSES = {
     },
     {
       id: 'prices',
-      up: 'What companies make with fewer people costs less than it would, so the same money buys more',
-      down: 'What companies make with fewer people costs less than it would, so the same money buys more',
-      only: true,
-      effects: ['cost_price_pass_through'],
+      up: 'Things cost less to make than they would, so the same money buys more',
+      down: 'Things cost more to make than they would, so the same money buys less',
+      effects: ['cost_price_pass_through', 'wage_curve'],
     },
     {
       id: 'debts',
       up: 'Prices are higher than people expected, so debts owed in money weigh less and those who owe spend more',
       down: 'Prices are lower than people expected, so debts owed in money weigh more and those who owe spend less',
-      effects: ['fisher_consumption_elasticity'],
+      effects: ['fisher_consumption_elasticity', 'household_loan_years'],
     },
     {
       id: 'policy',
@@ -447,7 +444,7 @@ export const CAUSES = {
         'rate_on_gdp',
         'rate_on_gdp_slump',
         'phillips_slope',
-        'phillips_kink',
+        'pay_never_cut',
         'inflation_anchoring',
         'rate_rule_inflation',
         'rate_unemployment_fade',
@@ -580,6 +577,12 @@ export const CAUSES = {
       from: 'crimeCost',
       effects: ['crime_property_unemployment'],
     },
+    {
+      id: 'moneys',
+      up: 'The country’s money moved, and companies gain on what they buy and sell abroad',
+      down: 'The country’s money moved, and companies lose on what they buy and sell abroad',
+      effects: ['rate_gap_lasts_months', 'debt_abroad_premium', 'trade_price_years'],
+    },
   ],
   taxOnPay: [
     {
@@ -610,6 +613,12 @@ export const CAUSES = {
       id: 'abroad',
       up: 'More parts are imported for exports',
       down: 'Fewer parts are imported for exports',
+    },
+    {
+      id: 'instead',
+      up: 'Goods from here got dearer, so more is bought abroad',
+      down: 'Goods from here got cheaper, so less is bought abroad',
+      effects: ['trade_price_years', 'trade_price_first_year'],
     },
   ],
   taxOnProfits: [
@@ -891,6 +900,12 @@ export const CAUSES = {
       effects: ['cost_price_pass_through'],
     },
     {
+      id: 'moneys',
+      up: 'The country’s money is worth less, so what the state owes in other money weighs more',
+      down: 'The country’s money is worth more, so what the state owes in other money weighs less',
+      effects: ['trade_price_years'],
+    },
+    {
       id: 'inflation',
       up: 'Prices rise every year, so what the state has paid back since the start weighed more',
       down: 'Prices rise every year, so what the state has borrowed since the start weighs less',
@@ -918,6 +933,12 @@ export const CAUSES = {
       up: 'Prices stay lower than without the shock, but the debt is owed in money, so it weighs more',
       down: 'Prices rise more than without the shock, but the debt is owed in money, so it weighs less',
       effects: ['cost_price_pass_through'],
+    },
+    {
+      id: 'moneys',
+      up: 'The country’s money is worth less, so what the state owes in other money weighs more',
+      down: 'The country’s money is worth more, so what the state owes in other money weighs less',
+      effects: ['trade_price_years'],
     },
     {
       id: 'inflation',
@@ -993,7 +1014,12 @@ export const CAUSES = {
       id: 'prices',
       up: 'Prices stay lower than without the shock, but loans are owed in money, so more homes are worth less than their loan',
       down: 'Prices rise more than without the shock, but loans are owed in money, so fewer homes are worth less than their loan',
-      effects: ['mortgage_default_unemployment', 'price_fall_alone', 'cost_price_pass_through'],
+      effects: [
+        'mortgage_default_unemployment',
+        'price_fall_alone',
+        'cost_price_pass_through',
+        'household_loan_years',
+      ],
     },
   ],
   badLoans: [

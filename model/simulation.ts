@@ -5,7 +5,12 @@
  *
  * One country runs alone. Several run together: what one no longer buys, the others no longer sell.
  */
-import { yearCount, type Country as EngineCountry, type Run, type Scenario } from '../src/contract';
+import {
+  monthCount,
+  type Country as EngineCountry,
+  type Run,
+  type Scenario,
+} from '../src/contract';
 import { parseCsv } from '../src/engine/csv';
 import { toEffect, type PackedEffect } from '../src/engine/files';
 import { withOwnRules } from '../src/engine/model/define';
@@ -61,7 +66,7 @@ export function simulation({
   return new Map(
     all.map(({ own, engine }) => {
       const run = begin(engine, scenarioIn(scenario, own.code), linked?.get(own.code));
-      for (let month = 1; month <= yearCount(scenario) * 12; month++) {
+      for (let month = 1; month <= monthCount(scenario); month++) {
         run.step(month);
       }
       return [own.code, run.finish()];

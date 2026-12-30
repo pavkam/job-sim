@@ -15,7 +15,7 @@ import type {
   Unit,
 } from './provenance';
 import type { DifferenceRanges, Ranges } from './range';
-import type { CauseShare, Run, WorldRun } from './run';
+import type { CauseShare, KindLine, Run, WorldRun } from './run';
 import type { Scenario } from './scenario';
 
 /** How far a slow answer has come. */
@@ -112,8 +112,11 @@ export type SimulatedFigure =
   | { readonly of: 'pay'; readonly id: GroupId }
   /** How many times as much the highest fifth of the people gets as the lowest: `fifthsRatio`. */
   | { readonly of: 'gap'; readonly id: 'fifths' }
-  /** Prices and the central bank's rate, in `run.money`. Only where the country has money of its own. */
-  | { readonly of: 'money'; readonly id: 'priceLevel' | 'policyRate' }
+  /**
+   * Prices and the central bank's rate, in `run.money`, and what one kind of thing costs, in `run.money.kinds`. Only where they are
+   * there.
+   */
+  | { readonly of: 'money'; readonly id: 'priceLevel' | 'policyRate' | KindLine }
   /** What people at work earn, and who is poor, in `run.earn`. Only for one country, and only where it is there. */
   | {
       readonly of: 'earn';

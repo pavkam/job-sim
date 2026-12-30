@@ -1,5 +1,6 @@
 /** Who sells to whom, so that what one country no longer buys is missing in the sales of the others. */
 import { factOf, type Country } from '../contract';
+import { billedIn, throughCosts, type Away } from './model/pull';
 
 export interface Trader {
   readonly country: Country;
@@ -18,7 +19,7 @@ export type PassOn = (importsLost: readonly number[]) => number[];
  * The 15 largest buyers of each country's goods are known. The rest (services and smaller partners) is spread over what the
  * others import beyond that, in proportion.
  */
-export function linkTrade(traders: readonly Trader[]): PassOn {
+function whoBuys(traders: readonly Trader[]): { sold: Float64Array[]; bought: number[] } {
   const place = new Map(traders.map(({ country }, k) => [country.iso3, k]));
   const sold = traders.map(({ country, exports }) => {
     const known = new Float64Array(traders.length);
@@ -49,6 +50,11 @@ export function linkTrade(traders: readonly Trader[]): PassOn {
   });
   // Sellers and buyers never report quite the same, so each buyer's loss is shared out by who sells to it.
   const bought = traders.map((_, buyer) => sold.reduce((sum, row) => sum + row[buyer]!, 0));
+  return { sold, bought };
+}
+
+export function linkTrade(traders: readonly Trader[]): PassOn {
+  const { sold, bought } = whoBuys(traders);
   return importsLost => {
     const perDollar = traders.map(({ imports }, buyer) =>
       bought[buyer]! > 0 ? (importsLost[buyer]! * Math.max(0, imports)) / bought[buyer]! : 0,
@@ -57,5 +63,131 @@ export function linkTrade(traders: readonly Trader[]): PassOn {
       const lost = sold[seller]!.reduce((sum, value, buyer) => sum + value * perDollar[buyer]!, 0);
       return exports > 0 ? lost / exports : 0;
     });
+  };
+}
+
+/** What prices do to the trade of each country, as shares of its exports and of its imports at the start. */
+export interface Moves {
+  /** How much more it sells abroad. */
+  readonly exports: number[];
+  /** How much of its imports goods from home replace. */
+  readonly replaced: number[];
+}
+
+/** A country that uses each of the two moneys the world bills in, to read what they are worth. */
+const HOME_OF: Readonly<Record<'USD' | 'EUR', string>> = { USD: 'USA', EUR: 'DEU' };
+
+/**
+ * How far each country's exports got dearer because moneys are worth more or less. A bill is written in a money and its amount is set
+ * anew only now and then, so at first the money of the bill counts, whoever sells. Once prices are set anew, only the seller's own
+ * money does.
+ */
+function billing(traders: readonly Trader[]): (away: readonly Away[]) => number[] {
+  const place = new Map(traders.map(({ country }, k) => [country.iso3, k]));
+  const [dollar, euro] = [place.get(HOME_OF.USD), place.get(HOME_OF.EUR)];
+  const shares = traders.map(({ country }) => billedIn(country));
+  return away => {
+    const unbilled = (at: number | undefined): number =>
+      at === undefined ? 0 : away[at]!.unbilled;
+    return away.map(({ price, money, unbilled: own }, seller) => {
+      const billed = shares[seller]!;
+      const moves =
+        billed.own * own + billed.dollar * unbilled(dollar) + billed.euro * unbilled(euro);
+      return price + money - own + moves;
+    });
+  };
+}
+
+/** Solves `matrix` times x = `right` for each column of `right`, both square, by elimination. Both are used up. */
+function solve(matrix: Float64Array[], right: Float64Array[]): Float64Array[] {
+  matrix.forEach((row, k) => {
+    // Every row says 1 on its diagonal and takes off less than that in all, so the pivot never gets near 0.
+    const pivot = row[k]!;
+    matrix.forEach((other, j) => {
+      const times = j === k ? 0 : other[k]! / pivot;
+      if (times !== 0) {
+        for (let c = 0; c < row.length; c++) {
+          other[c] = other[c]! - times * row[c]!;
+          right[j]![c] = right[j]![c]! - times * right[k]![c]!;
+        }
+      }
+    });
+  });
+  return right.map((row, k) => row.map(value => value / matrix[k]![k]!));
+}
+
+/**
+ * What each country's goods cost abroad, from what its own work costs: the rest of the price is parts from other countries, whose
+ * price holds parts of others again. Solved once, since who buys where stays as it was at the start.
+ */
+function withParts(
+  sold: readonly Float64Array[],
+  bought: readonly number[],
+  kept: readonly number[],
+): {
+  parts(prices: readonly number[], buyer: number): number;
+  all(own: readonly number[]): number[];
+} {
+  const from = kept.map((_, buyer) =>
+    Float64Array.from(sold, row => (bought[buyer]! > 0 ? row[buyer]! / bought[buyer]! : 0)),
+  );
+  const parts = (prices: readonly number[], buyer: number): number =>
+    from[buyer]!.reduce((sum, share, seller) => sum + share * prices[seller]!, 0);
+  const one = (at: number): Float64Array => Float64Array.from(kept, (_, k) => (k === at ? 1 : 0));
+  const costs = solve(
+    kept.map((share, k) => one(k).map((value, c) => value - (1 - share) * from[k]![c]!)),
+    kept.map((share, k) => one(k).map(value => value * share)),
+  );
+  return {
+    parts,
+    all: own => costs.map(row => row.reduce((sum, share, k) => sum + share * own[k]!, 0)),
+  };
+}
+
+/**
+ * Turns how far buyers move away from what each country makes (its costs against the start and what its money is worth, times how
+ * easily buyers move) into who sells more and who sells less. Only the part made there moves its price. Each buyer weighs a seller against all it buys from, itself among them, so its
+ * moves add up to nothing: every dollar that one seller gains is lost by another.
+ */
+export function linkPrices(traders: readonly Trader[]): (away: readonly Away[]) => Moves {
+  const { sold, bought } = whoBuys(traders);
+  const inBills = billing(traders);
+  const gdp = traders.map(({ country }) => Math.max(0, factOf(country, 'gdp')?.value ?? 0));
+  const scale = traders.map(({ imports }, buyer) =>
+    bought[buyer]! > 0 ? Math.max(0, imports) / bought[buyer]! : 0,
+  );
+  // As in each country's own run: of each dollar bought there, this much is made there.
+  const kept = traders.map(({ imports }, k) =>
+    bought[k]! > 0 && gdp[k]! > 0 ? gdp[k]! / (gdp[k]! + Math.max(0, imports)) : 1,
+  );
+  const costs = withParts(sold, bought, kept);
+  return away => {
+    const abroad = costs.all(inBills(away));
+    // What people buy at home is priced and paid in their own money. It holds parts from abroad too.
+    const atHome = away.map(({ price, money }, k) =>
+      throughCosts(price + money, costs.parts(abroad, k), kept[k]!),
+    );
+    const average = traders.map((_, buyer) => {
+      let all = gdp[buyer]!;
+      let sum = all * atHome[buyer]!;
+      sold.forEach((row, seller) => {
+        const value = row[buyer]! * scale[buyer]!;
+        all += value;
+        sum += value * abroad[seller]!;
+      });
+      return all > 0 ? sum / all : 0;
+    });
+    return {
+      exports: traders.map(({ exports }, seller) => {
+        let gained = 0;
+        sold[seller]!.forEach((value, buyer) => {
+          gained += value * scale[buyer]! * (average[buyer]! - abroad[seller]!);
+        });
+        return exports > 0 ? gained / exports : 0;
+      }),
+      replaced: traders.map(({ imports }, buyer) =>
+        imports > 0 ? (gdp[buyer]! * (average[buyer]! - atHome[buyer]!)) / imports : 0,
+      ),
+    };
   };
 }

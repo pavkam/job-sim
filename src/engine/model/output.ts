@@ -48,9 +48,14 @@ export interface OutputSetup {
 }
 
 export interface Output {
-  step(month: number, wanted: Wanted, now: PeopleNow, book: Book): void;
+  /** `byMoney`: what companies gain on what they buy and sell abroad because the country's money is worth more. */
+  step(month: number, wanted: Wanted, now: PeopleNow, book: Book, byMoney?: number): void;
   /** Pay that companies saved last month on what they still made, less what the machines cost them, dollars a year. */
   savedPay(): number;
+  /** The same by kind of business. */
+  savedBy(): Float64Array;
+  /** What companies made last month against what they could make in normal times, a share of GDP at the start (gapOf). */
+  gap(): number;
 }
 
 /**
@@ -74,12 +79,22 @@ export function movedOn(
   return Math.min(empty, Math.max(0, taken - free));
 }
 
+/**
+ * What a kind of business makes against what it could make in normal times, below 0 where goods stay unsold. Its people could make
+ * `people`, and its capital makes as much for each dollar as at the start, the same that investment goes by. What people could make
+ * beyond that isn't unsold: nobody built for it. Nor is it a boom where more is made than the capital was built for: while people
+ * are free, the same machines run longer. A boom is where more is made than people make in normal times.
+ */
+export const gapOf = (people: number, capital: number, made: number): number =>
+  made > people ? made - people : Math.min(0, made - Math.min(people, capital));
+
 export function beginOutput(setup: OutputSetup): Output {
   const { industries, outputKept } = setup;
   const output = new Float64Array(setup.sectors.count).fill(1);
   const at: SectorWork = { work: 0, missing: 0, extra: 0, grown: 0, lessDone: 0 };
   const made: Made = { output: 1, less: 0, more: 0, growth: 0, undone: 0 };
-  const state = { savedPay: 0, machines: 0 };
+  const state = { savedPay: 0, machines: 0, gap: 0 };
+  const savedBy = new Float64Array(setup.sectors.count);
   /** For each kind of business, its place in setup.tiers, where it has tiers. */
   const tierAt = new Map(setup.tiers.map(({ sector }, t) => [sector, t]));
 
@@ -89,12 +104,14 @@ export function beginOutput(setup: OutputSetup): Output {
     Array.from(setup.start.byBuyer[EVERYONE]!, (part, s) => part * setup.sectors.valueAdded[s]!),
   );
 
-  function step(month: number, wanted: Wanted, now: PeopleNow, book: Book): void {
+  function step(month: number, wanted: Wanted, now: PeopleNow, book: Book, byMoney = 0): void {
     const toInformal = madeHere > 0 ? wanted.informalNet / (setup.gdp0 * madeHere) : 0;
     const { byJobless, byPay, byHomes, byPolicy, byRate, wantedSpending } = wanted;
     const { bySales, byBanks, byTax, lostAbroad, byRateInvesting, byHomesNew, byHomesRepair } =
       wanted;
     const { byPrices, byDebts } = wanted;
+    // Goods made here instead of bought abroad are those that cross borders, so they are taken to be of the kinds sold abroad.
+    const instead0 = setup.start.exports > 0 ? wanted.replaced / setup.start.exports : 0;
     let saved = 0;
     let machines = 0;
     const { gdp, investment } = setup.start;
@@ -127,6 +144,7 @@ export function beginOutput(setup: OutputSetup): Output {
       emptyPlaces += Math.max(0, setup.lostToSales[g]!);
     }
     let shortage = 0;
+    let gap = 0;
     at.lessDone = now.lessDone;
     // How many per cent households want to spend less than at the start: buyers move to cheap places as they do.
     const below =
@@ -148,7 +166,7 @@ export function beginOutput(setup: OutputSetup): Output {
         (setup.sectors.building[1]! > 0
           ? (homesRepairMove / setup.sectors.building[1]!) * setup.sectors.byHomesRepair[s]!
           : 0) -
-        lostAbroad * setup.sectors.byExports[s]! +
+        (lostAbroad - instead0) * setup.sectors.byExports[s]! +
         stateMove * setup.sectors.byState[s]! +
         (training / setup.gdp0) * setup.sectors.byTraining[s]!;
       setup.sales[s] = Math.max(0, 1 + move);
@@ -181,6 +199,7 @@ export function beginOutput(setup: OutputSetup): Output {
       }
       let work = 0;
       let missing = 0;
+      const machinesBefore = machines;
       let extra = 0;
       let grown = 0;
       let empty = 0;
@@ -206,6 +225,7 @@ export function beginOutput(setup: OutputSetup): Output {
       at.grown = grown;
       // Pay of the jobs gone to the shock whose work is still done: what it costs less to make what is sold.
       saved += outputKept * missing;
+      savedBy[s] = outputKept * missing - (machines - machinesBefore);
       industries[s]!.make(setup.sales[s]!, at, outputKept, made);
       const { less, more, growth, undone } = made;
       output[s] = made.output;
@@ -215,6 +235,11 @@ export function beginOutput(setup: OutputSetup): Output {
       capacityAdded += setup.sectors.valueAdded[s]! * more;
       capacityGrown += setup.sectors.valueAdded[s]! * growth;
       capacityUndone += setup.sectors.valueAdded[s]! * undone;
+      // People hired beyond the start because sales rose make more this month, but that is the boom itself and not what companies can
+      // make in normal times. Were they counted, nothing could stand above it, and the bank would only ever cut.
+      gap +=
+        setup.sectors.valueAdded[s]! *
+        gapOf(1 - less + more - undone, wanted.capital[s]!, output[s]!);
       spare +=
         setup.sectors.valueAdded[s]! * Math.max(0, 1 - less + more + growth - undone - output[s]!);
       inEmptyPlaces += work > 0 ? (setup.sectors.valueAdded[s]! * empty) / work : 0;
@@ -245,6 +270,7 @@ export function beginOutput(setup: OutputSetup): Output {
       investment + homes + bySales + byBanks + byTax + byRateInvesting,
     );
     // What the machines cost is no saving: it is paid to those who make and run them, at home or abroad.
+    state.gap = gap;
     state.savedPay = saved - machines;
     state.machines = machines;
     const forState = setup.start.state - setup.stateCut * setup.gdp0 + training;
@@ -314,8 +340,15 @@ export function beginOutput(setup: OutputSetup): Output {
       pay: madeForState + wanted.informalNet - book.change('labourIncome', month),
       policy: setup.cheaperHiring ? now.paidOut : 0,
       theft: -now.stolen,
+      // Nobody here made it, so it isn't in GDP: it comes from those abroad.
+      moneys: byMoney,
     });
   }
 
-  return { step, savedPay: () => state.savedPay };
+  return {
+    step,
+    savedPay: () => state.savedPay,
+    savedBy: () => savedBy,
+    gap: () => state.gap,
+  };
 }

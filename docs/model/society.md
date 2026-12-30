@@ -58,12 +58,12 @@ $$
 $$
 
 - $\theta$: rise in theft. $c_p$: `crime_property_unemployment` (our judgement). $c_v$: `crime_violent_unemployment`, from a study of EU countries that is barely significant (Stuckler and others, 2009). $w$: `violence_in_policing`, the weight of violence in what police and prisons cost, our rule, because budgets don't say.
-- What shops lose to theft (`business_crime_cost`) and what insurers pay for burgled homes and stolen cars (`insured_theft_losses`) rise by $\theta$ too. It is a payment that nobody agreed to: profits fall by it, and those who steal have it. They live on it, so they use as much of it as people with the least income use of a dollar (`mpc_by_band`). Companies lose exactly as much as thieves get, so nobody is better off as a whole. What thieves take from homes without insurance goes from one household to another and isn't in our data, and who steals isn't counted apart in the measure of inequality.
+- What shops lose to theft (`business_crime_cost`) and what insurers pay for burgled homes and stolen cars (`insured_theft_losses`) rise by $\theta$ too. It is a payment that nobody agreed to: profits fall by it, and those who steal have it. They live on it, so they use as much of it as people with the least income use of a dollar (`mpc_by_band`). Most of it is goods. Who takes goods worth 100 and would use 70 of a further 100 buys 30 less in shops, so 70 more has to be made. Companies are left with 30 less, and that is the same sum. Insurers stand in for the home that was robbed. Companies lose exactly as much as thieves get, so nobody is better off as a whole. What thieves take from homes without insurance goes from one household to another and isn't in our data, and who steals isn't counted apart in the measure of inequality.
 
 ## Example
 
 <!-- example:society -->
-The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years: the Gini rises from 41.76 to 41.90, by 0.14 points: 0.04 because people lost their jobs, 0.04 because pay fell and 0.06 because owners get more. Resentment rises from 0.634 to 0.639. The chance of unrest within a year rises from 2.0% to 2.1%, from 0.5% to 5.5% with its three rules at their ends. Police and prisons cost $2.0bn a year more.
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years: the Gini rises from 41.76 to 41.85, by 0.09 points: 0.03 because people lost their jobs, 0.02 because pay fell and 0.04 because owners get more. Resentment rises from 0.634 to 0.638. The chance of unrest within a year rises from 2.0% to 2.1%, from 0.5% to 5.4% with its three rules at their ends. Police and prisons cost $1.6bn a year more.
 <!-- /example -->
 
 ## What it leaves out

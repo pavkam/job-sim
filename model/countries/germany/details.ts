@@ -887,6 +887,15 @@ export const state = {
     ),
     method.stateInvestment,
   ),
+  owesIn: measured(
+    share({ EUR: 0.99483, other: 0.00517 }),
+    from.eurostatDebtCurrency.at(
+      'gov_10dd_dcur, S13, GD, DE, 2025, currency of issue NAC, FOR, EUR, USD',
+      2025,
+      { EUR: '', other: 'Dollars are in here too: the country does not report them apart.' },
+    ),
+    method.stateDebtCurrency,
+  ),
 } satisfies Partial<Country['state']>;
 
 export const economy = {
@@ -895,6 +904,24 @@ export const economy = {
     from.worldBank.at('NY.GDP.MKTP.PP.CD', 2025),
   ),
   growth: measured(share(0.002289421517), from.worldBank.at('NY.GDP.MKTP.KD.ZG', 2025)),
+  usualGrowth: modelled(
+    share(0.00655),
+    from.imfWeoTrend.at(
+      'WEO, NGDP_RPCH, 2029, 2030, 2031',
+      2031,
+      'Middle of the last three years of the forecast: 0.9, 0.7, 0.6%',
+    ),
+    method.trendGrowth,
+  ),
+  usualRiseOfPrices: modelled(
+    share(0.0215),
+    from.imfWeoTrend.at(
+      'WEO, NGDP_D, 2029, 2030, 2031',
+      2031,
+      'Middle of the last three years of the forecast: 2.1, 2.1, 2.1%',
+    ),
+    method.trendGrowth,
+  ),
   inflation: measured(share(0.02171787709), from.worldBank.at('FP.CPI.TOTL.ZG', 2025)),
   inflationExpected: modelled(
     share(0.023287),
@@ -1231,6 +1258,15 @@ export const abroad = {
     ),
     method.foreignIncome,
   ),
+  rateOfOtherBanks: estimated(
+    share(0.04993),
+    method.policyRateAbroad,
+    from.ourFill.at(
+      'Mean of policy_rate of 78 other moneys, weighted by (exports + imports) x gdp of the countries on each',
+      2026,
+      note.policyRateAbroad2,
+    ),
+  ),
   sellsMachines: measured(
     share(0.067708),
     from.eurostatFigaroIi.at(
@@ -1255,6 +1291,30 @@ export const abroad = {
       },
     ),
     method.debtCurrency,
+  ),
+  ownsIn: estimated(
+    share({ USD: 0.1803, EUR: 0.6661, other: 0.1536 }),
+    method.currencySharesFilled,
+    from.imfIipSplit.at(
+      'IMF IIP, DEU, A_P, by kind, 2025; currencies of each kind from the sources in the note',
+      2025,
+      {
+        EUR: "Whole companies 18%: the money of the countries they are in, 2025; shares 21%: the IMF by currency, 2025; bonds 18%: the IMF by currency, 2025; loans and deposits 40%: the IMF by currency, 2026-Q2; reserves 4%: the world's mix, with 82% gold as other. This is its own money",
+        rest: "Whole companies 18%: the money of the countries they are in, 2025; shares 21%: the IMF by currency, 2025; bonds 18%: the IMF by currency, 2025; loans and deposits 40%: the IMF by currency, 2026-Q2; reserves 4%: the world's mix, with 82% gold as other",
+      },
+    ),
+  ),
+  owesIn: measured(
+    share({ USD: 0.0688, EUR: 0.8952, other: 0.03599 }),
+    from.imfIipSplit.at(
+      'IMF IIP, DEU, L_P, by kind, 2025; currencies of each kind from the sources in the note',
+      2025,
+      {
+        EUR: 'Shares and stakes 27%: its own money, in which they are priced; bonds and loans 73%: the IMF by currency, 2026-Q2. This is its own money',
+        rest: 'Shares and stakes 27%: its own money, in which they are priced; bonds and loans 73%: the IMF by currency, 2026-Q2',
+      },
+    ),
+    method.currencyShares,
   ),
 } satisfies Partial<Country['abroad']>;
 
