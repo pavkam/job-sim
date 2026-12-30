@@ -2,6 +2,10 @@
 # Lands the branch of this worktree on main, on the computer that holds the main worktree.
 # Usage, from your clean worktree after your quick checks: scripts/team/land-here.sh
 set -eu
+# One landing at a time on this computer, first come, first served. Two at once would test for minutes, and one would have to start again.
+if [ -z "${LANDING_ALONE:-}" ]; then
+  LANDING_ALONE=1 HEAVY_QUEUE=landing HEAVY_SLOTS=1 exec "$(git rev-parse --show-toplevel)/scripts/team/heavy.sh" "$0" "$@"
+fi
 # The first worktree of a repository is the one that others are added to.
 main_tree=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
 [ -z "$(git status --porcelain)" ] || { echo "Commit or drop your changes first." >&2; exit 2; }

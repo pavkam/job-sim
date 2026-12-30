@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { formatMoney, formatPercent } from '../app/format';
+import { WORLD } from '../contract';
 import type { Run } from '../contract';
 import type { StageClock } from '../stage/clock';
 import { dateWords } from '../stage/words';
@@ -60,14 +61,34 @@ const HARDLY = 0.0005;
  * When the state has paid a quarter of what it pays in this run. The first months cost next to nothing, so the month in which it
  * begins would say little. No run knows when a state really would, and the (i) says so.
  */
-function rescueWords(run: Run): string {
+function rescueWords(run: Run, paid: number): string {
   const { values } = run.metrics.bankRescue;
   const all = values[run.months] ?? 0;
   if (all < HARDLY) {
     return 'no bank needs the state';
   }
-  const { month, year } = dateWords(run, values.findIndex(paid => paid >= all / 4) - 1);
-  return `a quarter paid by ${month.slice(0, 3)} ${year}`;
+  // There is no bill yet.
+  if (paid < HARDLY) {
+    return '';
+  }
+  const { month, year } = dateWords(run, values.findIndex(one => one >= all / 4) - 1);
+  // Without a verb in the present: the month on the screen may lie before that date or after it.
+  const whose = run.scenario.where === WORLD ? 'states’' : 'state’s';
+  return `${whose} bill, a quarter due by ${month.slice(0, 3)} ${year}`;
+}
+
+/** "$2.6 trillion more than before", or what it was where the state had money over and now borrows, or the other way round. */
+function balanceChange(value: number, before: number): string {
+  const change = Math.abs(value - before);
+  if (change < Math.abs(before) * 0.0005 + 1) {
+    return 'no change yet';
+  }
+  if (value < 0 !== before < 0) {
+    return before < 0
+      ? `borrowed ${formatMoney(-before)} before`
+      : `had ${formatMoney(before)} over before`;
+  }
+  return `${formatMoney(change)} ${Math.abs(value) > Math.abs(before) ? 'more' : 'less'} a year than before`;
 }
 
 /** Two sides of coins, "Comes in" and "Goes out", always the same number. Debt and borrowing below. */
@@ -120,12 +141,7 @@ export function StateView({ run, clock, entry }: Props) {
           words={value =>
             value < 0 ? `borrows ${formatMoney(-value)}` : `${formatMoney(value)} over`
           }
-          change={value => {
-            const more = balance.baseline - value;
-            return Math.abs(more) < Math.abs(balance.baseline) * 0.0005 + 1
-              ? 'no change yet'
-              : `${formatMoney(Math.abs(more))} ${more > 0 ? 'worse' : 'better'} a year`;
-          }}
+          change={value => balanceChange(value, balance.baseline)}
         />
         <SmallChart
           run={run}
@@ -146,7 +162,7 @@ export function StateView({ run, clock, entry }: Props) {
           values={rescue.values}
           baseline={rescue.baseline}
           words={value => (value >= HARDLY ? `${formatPercent(value)} of GDP` : 'none')}
-          change={() => rescueWords(run)}
+          change={value => rescueWords(run, value)}
         />
       </div>
     </>

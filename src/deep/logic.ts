@@ -1,5 +1,4 @@
 /** What the closer look shows, worked out from a run. No screen, no React, so it can be tested on its own. */
-import { formatMoney } from '../app/format';
 import { causesAt, POLICIES, WORLD } from '../contract';
 import { sectorShortName } from '../design/sectorNames';
 import { mostOf } from '../design/values/most';
@@ -225,7 +224,7 @@ export const mostOfStart = (run: Run, of: Shown): number =>
       const values = of === 'jobs' ? people : sales;
       return [
         mostOf([values], startOf(values)),
-        ...(tiers ? [mostOf([tiers.basic.values, tiers.higher.values], 1)] : []),
+        ...(tiers && of === 'sales' ? [mostOf([tiers.basic.values, tiers.higher.values], 1)] : []),
       ];
     }),
   );
@@ -313,20 +312,19 @@ export function reasonFor(view: ViewId, run: Run, entry: number, hardest?: strin
     ? lower(main.name).replace(/^the state (\w+)s\b/, view === 'state' ? 'they $1' : 'states $1')
     : lower(main.name);
   if (view === 'state' && bad) {
-    // A rounded amount, so that the sentence doesn't change every month.
-    const amount = formatMoney(Number(Math.abs(change).toPrecision(1)));
     const now = at(series, entry);
     return now < 0
-      ? `${isWorld ? 'All states together borrow' : 'The state borrows'} about ${amount} more a year, mostly because ${reason}.`
-      : `${isWorld ? 'All states together have' : 'The state has'} about ${amount} less a year, mostly because ${reason}.`;
+      ? `${isWorld ? 'All states together borrow' : 'The state borrows'} more, mostly because ${reason}.`
+      : `${isWorld ? 'All states together have' : 'The state has'} less to spend, mostly because ${reason}.`;
   }
   const says = bad ? worse : better;
   const head = `${isWorld && view === 'state' ? 'All states together have more to spend' : says}, mostly because ${reason}.`;
   return view === 'business' && hardest && bad ? `Hit hardest: ${lower(hardest)}. ${head}` : head;
 }
 
-/** Rows a kind of business takes in the list: its own, and one each for its cheap and its dear places where they are told apart. */
-export const rowsOf = ({ tiers }: Pick<SectorAt, 'tiers'>) => (tiers ? 3 : 1);
+/** Rows a kind of business takes in the list: its own, and among the sales one each for its cheap and its dear places where they are told apart. */
+export const rowsOf = ({ tiers }: Pick<SectorAt, 'tiers'>, shown: 'jobs' | 'sales') =>
+  tiers && shown === 'sales' ? 3 : 1;
 
 /**
  * Where each kind of business stands in the list, in this order: down one column on a phone and a tablet, else down two of about the

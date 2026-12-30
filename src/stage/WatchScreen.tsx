@@ -101,8 +101,8 @@ interface Props {
   readonly onMonth?: ((month: number, playing: boolean) => void) | undefined;
 }
 
-/** From this width of the window four lines and their names fit into half of it. */
-const ROOM_FOR_TOGETHER = 1280;
+/** From this width of the window four lines and their names fit beside the three tiles. */
+const ROOM_FOR_TOGETHER = 1024;
 /** Beside another run each row says also how far it went there. */
 const ROOM_BESIDE = 1440;
 
@@ -225,20 +225,27 @@ const TABLET_TIME = 52;
 const TABLET_NUMBER = 62;
 const TABLET_LINES = 48;
 const TABLET_AIR = 44;
+/** Four names of 24 under the heading of their graph. */
+const TABLET_GRAPH = 128;
+/** What the same takes from the people on a phone. */
+const GRAPH_ON_PHONE = 16;
 
 function tabletBand({
   upright,
   lined,
   hasMood,
   beside,
+  isTogether,
 }: {
   readonly upright: boolean;
   readonly lined: boolean;
   readonly hasMood: boolean;
   readonly beside: number;
+  readonly isTogether: boolean;
 }) {
   const number = TABLET_NUMBER + beside + (lined ? TABLET_LINES : 0);
-  const numbers = upright ? 2 * number + 8 : number;
+  const first = isTogether ? Math.max(TABLET_GRAPH, number) : number;
+  const numbers = upright ? first + 8 + number : first;
   const mood = hasMood ? 48 + 8 : 0;
   return TABLET_HEAD + mood + TABLET_TIME + numbers + TABLET_AIR;
 }
@@ -276,17 +283,27 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
   const placeName = use(PlaceContext);
 
   const other = useOther();
+  const tour = useTour();
   /** Where the charts have no height to give away, the words of the other future get their own. On a phone also its name. */
   const beside = other ? (phone ? 2 : low || narrow ? 1 : 0) * OTHER_LINE : 0;
+  /** In the story, in low windows, and beside another run where that has no room, the four stand as tiles of their own. */
+  const isTogether =
+    !tour &&
+    (phone
+      ? !other && !lowPhone
+      : narrow
+        ? !other && lined
+        : !low && width >= (other ? ROOM_BESIDE : ROOM_FOR_TOGETHER));
   const sinceLine = run.money === undefined ? 0 : SINCE_LINE;
   const band = phone
     ? beside +
       (bandPill || bandMenu ? PILL_IN_BAND : 0) +
       (lowPhone ? 170 : 208) +
+      (isTogether ? GRAPH_ON_PHONE : 0) +
       (showsPrices(run) ? PRICES_ON_PHONE[lowPhone ? 'low' : 'usual'] : 0) +
       sinceLine
     : narrow
-      ? tabletBand({ upright, lined, hasMood, beside }) + (hasMood ? sinceLine : 0)
+      ? tabletBand({ upright, lined, hasMood, beside, isTogether }) + (hasMood ? sinceLine : 0)
       : beside + (low ? LOW_BAND : full < 944 ? 236 : 264);
   const [closer, setCloser] = useState<false | 'asked' | 'byItself'>(false);
   const closeCloser = useCallback(() => setCloser(false), []);
@@ -301,7 +318,6 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
     closeGroup();
     setCloser(open => (open ? false : 'asked'));
   };
-  const tour = useTour();
   useEffect(() => {
     if (!other) {
       return;
@@ -327,8 +343,6 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
   const wantsRanges =
     !narrow && !low && !tour && !other && shock === null && !asked.inWorld && isWhole(run);
   const ranges = useRanges(run, wantsRanges);
-  /** On small screens and in the story the four stand as tiles of their own. */
-  const isTogether = !narrow && !low && !tour && width >= (other ? ROOM_BESIDE : ROOM_FOR_TOGETHER);
   const charts = CHARTS.filter(
     id => !isTogether || !(TOGETHER as readonly MetricId[]).includes(id),
   ).map(id => <MoneyChart key={id} id={id} run={run} clock={clock} ranges={ranges} />);
@@ -371,6 +385,7 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
             closer={closer !== false}
             onCloser={toggleCloser}
           >
+            {isTogether && <Together run={run} clock={clock} size="phone" />}
             {charts}
           </PhoneBand>
         ) : (
@@ -424,7 +439,14 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
               className={styles.charts}
               data-together={isTogether && (other ? 'compared' : 'alone')}
             >
-              {isTogether && <Together run={run} clock={clock} ranges={ranges} />}
+              {isTogether && (
+                <Together
+                  run={run}
+                  clock={clock}
+                  ranges={ranges}
+                  size={narrow ? 'tablet' : 'wide'}
+                />
+              )}
               {charts}
             </div>
           </section>
@@ -788,7 +810,11 @@ function PeopleStage({
         >
           <div className={styles.ways}>
             <DifferentButton isPair={other?.iso3 !== undefined} />
-            <AbroadButton iso3={run.scenario.where} clock={clock} />
+            <AbroadButton
+              iso3={run.scenario.where}
+              clock={clock}
+              short={width - places.x - PAGE_MARGIN < ROOM_FOR_WAYS}
+            />
           </div>
         </div>
       )}

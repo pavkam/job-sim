@@ -144,12 +144,112 @@ describe('incomes with a payer', () => {
       const people = run.people[NODE_IDS.indexOf('benefits')]!;
       const more = (m: number): number => (people[m]! - people[0]!) * each;
       expect(more(30), where).toBeGreaterThan(0);
-      // Whole people in the nodes, parts of people in the books: one person a group and month.
+      // Whole people in the nodes, parts of people in the books: at most one person a group.
       for (let m = 1; m <= run.months; m++) {
         expect(
           Math.abs(change(run, 'welfareCost', m) - more(m)),
           `${where}, month ${m}`,
-        ).toBeLessThan(each * GROUP_IDS.length * (m + 1));
+        ).toBeLessThan(each * GROUP_IDS.length);
+      }
+    }
+  });
+
+  // One pay for all and one way out of work, so that everybody who gets anything gets the same and stands in one node.
+  const none = (): number => 0;
+  const all = (): number => 1;
+  const oneWay = {
+    ...Object.fromEntries(GROUP_IDS.map(id => [`pay_by_group:${id}`, all])),
+    'employment_by_sector:agri': none,
+    benefit_coverage: none,
+    benefit_right_after_job_loss: none,
+    assistance_coverage: none,
+    pension_coverage: none,
+    disability_coverage: none,
+    early_exit_retire_share: none,
+    early_exit_disabled_share: none,
+    // Nobody reaches the usual pension age within the run.
+    early_exit_retire_years: () => 1e9,
+    early_exit_disabled_years: () => 1e9,
+  };
+  const ways = [
+    {
+      id: 'H10',
+      what: 'basic support',
+      node: 'benefits',
+      share: 'assistance_replacement',
+      facts: { assistance_coverage: all },
+      // Nobody comes back from illness or prison: those are F15.
+      effects: { illness_after_job_loss: 1, crime_entry: 1 },
+      places: ['DEU', 'GBR', 'FRA'],
+    },
+    {
+      id: 'H11',
+      what: 'pensions',
+      node: 'leftWorkforce',
+      share: 'pension_replacement',
+      facts: { pension_coverage: all, early_exit_retire_share: all },
+      effects: {},
+      places: ['DEU', 'BRA', 'USA'],
+    },
+    {
+      id: 'H12',
+      what: 'disability benefits',
+      node: 'ill',
+      share: 'benefit_replacement',
+      facts: { disability_coverage: all, early_exit_disabled_share: all },
+      effects: { illness_after_job_loss: 1, disability_pay_share: 1 },
+      places: ['DEU', 'BRA', 'USA'],
+    },
+  ] as const;
+
+  // Theory: as H3. The people are counted from the run, the amount for each from the facts (H10 to H12).
+  it.each(ways)('$id the state pays for $what what the people get', async way => {
+    for (const where of way.places) {
+      const run = await runWith(steady(where), {
+        facts: { ...oneWay, ...way.facts },
+        effects: way.effects,
+      });
+      const { labourIncome, employed, taxOnPay } = run.metrics;
+      const each =
+        ((labourIncome.baseline - taxOnPay.baseline) / employed.baseline) *
+        factOf(await library.country(where), way.share)!.value;
+      const people = run.people[NODE_IDS.indexOf(way.node)]!;
+      const more = (m: number): number => (people[m]! - people[0]!) * each;
+      expect(more(30), where).toBeGreaterThan(0);
+      for (let m = 1; m <= run.months; m++) {
+        expect(
+          Math.abs(change(run, 'welfareCost', m) - more(m)),
+          `${where}, month ${m}: the state pays ${change(run, 'welfareCost', m)}, people get ${more(m)}`,
+        ).toBeLessThan(each * GROUP_IDS.length);
+      }
+    }
+  });
+
+  // Theory: as H10, with people who come back from illness and prison. Finding F15: they stand among those on support a month
+  // before the state pays them.
+  it.fails('H10 also for those who come back from illness or prison', async () => {
+    const run = await runWith(steady('DEU'), { facts: { ...oneWay, assistance_coverage: all } });
+    const { labourIncome, employed, taxOnPay } = run.metrics;
+    const each =
+      ((labourIncome.baseline - taxOnPay.baseline) / employed.baseline) *
+      factOf(await library.country('DEU'), 'assistance_replacement')!.value;
+    const people = run.people[NODE_IDS.indexOf('benefits')]!;
+    const unpaid = people[72]! - people[0]! - change(run, 'welfareCost', 72) / each;
+    expect(Math.abs(unpaid)).toBeLessThan(GROUP_IDS.length);
+  });
+
+  // Theory: average pay times the people at work is all that they get. Less what employers pay, it is what the state pays for
+  // shorter hours (H13).
+  it('H13 the state pays for shorter hours what the people on them get', async () => {
+    for (const where of PLACES) {
+      const run = await runWith(steady(where, 'shortTime'));
+      const { averagePay, employed, labourIncome } = run.metrics;
+      const seen = (averagePay.baseline * employed.baseline) / labourIncome.baseline;
+      for (const m of [1, 6, 12, 24]) {
+        const got = (averagePay.values[m]! * employed.values[m]!) / seen - labourIncome.values[m]!;
+        const paid = change(run, 'policyCost', m);
+        expect(paid, where).toBeGreaterThan(0);
+        expect(got / paid, `${where}, month ${m}`).toBeCloseTo(1, 2);
       }
     }
   });

@@ -8,11 +8,27 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario } from '../../contract';
+import type { CrisisComparison } from '../../contract';
+import { realBySeconds } from '../../how/compared';
 import { compareCrisis, CRISES } from '../compare';
 import { beginRun, simulate, type Probe } from '../model/run';
+import type { PackedEffect } from '../files';
 import { comparePrices, PRICE_SLUMPS } from '../priceCrises';
+import { DRAWS, worldDrawsOf } from '../range';
 import { TAXONOMY } from '../taxonomy';
+import { tiesFrom } from '../ties';
 import { openProofs } from './cases';
+import {
+  against,
+  AS_JOBS,
+  directionsOf,
+  heldOf,
+  missOf,
+  NOTHING,
+  scoredOf,
+  sentenceOf,
+  type Scored,
+} from './score';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const OUT = join(ROOT, 'docs/model/bench');
@@ -69,6 +85,81 @@ async function crises(): Promise<Row[]> {
     }
   }
   return rows;
+}
+
+/** The crises again by the rules of docs/model/bench/score.md, as lines of the page. */
+async function score(): Promise<string[]> {
+  const [effects, episodes, file, ties] = await Promise.all([
+    library.effects(),
+    library.episodes(),
+    library.sources(),
+    library.ties(),
+  ]);
+  const countries = await Promise.all(CRISES.map(({ iso3 }) => library.country(iso3)));
+  const compared = (of: (k: number) => readonly PackedEffect[]): CrisisComparison[] =>
+    CRISES.map((crisis, k) => compareCrisis(countries[k]!, crisis, episodes, of(k), file));
+  const rowsOf = (all: readonly CrisisComparison[]): Scored[] =>
+    scoredOf(all, (figure, crisis) => realBySeconds(figure, crisis).map(({ value }) => value));
+  const all = rowsOf(compared(() => effects));
+  const draw = worldDrawsOf(countries, effects, DRAWS, tiesFrom(ties));
+  // Ten minutes and more, so only when asked: BENCH_DRAWS=1, while nobody waits for the computer.
+  const draws = Array.from({ length: process.env.BENCH_DRAWS === '1' ? DRAWS : 0 }, (_, d) =>
+    rowsOf(compared(k => draw(d, countries[k]!))),
+  );
+  const drawn = (row: Scored): number[] => draws.map(rows => rows[all.indexOf(row)]!.model);
+  const heldBy = (rows: readonly Scored[]) =>
+    draws.length > 0 && rows.length > 0 ? heldOf(rows, drawn) : undefined;
+  const model = (row: Scored): number => row.model;
+  const percent = (share: number): string => `${(100 * share).toFixed(0)}%`;
+  const free = all.filter(({ fitted }) => !fitted);
+  const line = (name: string, rows: readonly Scored[]): string => {
+    const { right, of } = directionsOf(rows, model);
+    const held = heldBy(rows);
+    const range = held
+      ? `${held.held} of ${held.of} | ${held.width.toFixed(2)} | ${held.score.toFixed(1)}`
+      : 'not run | | ';
+    return `| ${name} | ${rows.length} | ${right} of ${of} | ${percent(missOf(rows, model))} | ${percent(missOf(rows, AS_JOBS))} | ${percent(missOf(rows, ({ kept }) => kept))} | ${range} |`;
+  };
+  const versus = (name: string, guess: (row: Scored) => number): string => {
+    const { difference, low, high, poorestWithoutOne, better } = against(free, guess);
+    return `| ${name} | ${percent(difference)} | ${percent(low)} to ${percent(high)} | ${percent(poorestWithoutOne)} | ${better ? 'yes' : 'no'} |`;
+  };
+  const kinds = [...new Set(free.map(({ id }) => id))];
+  return [
+    '## The score of the crises',
+    '',
+    'By the rules in [score.md](score.md), fixed before the first result. A miss of 100% is as poor as saying that nothing changes.',
+    '',
+    `> ${sentenceOf(free, heldBy(free))}`,
+    '',
+    '| Figures | Numbers | Right direction | Typical miss | Falls as jobs fall | Miss with output kept | Real one in our 95% range | Width of the range | Interval score |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+    line('not fitted', free),
+    line(
+      'fitted',
+      all.filter(({ fitted }) => fitted),
+    ),
+    ...kinds.map(id =>
+      line(
+        id,
+        free.filter(row => row.id === id),
+      ),
+    ),
+    ...CRISES.map(({ iso3 }) =>
+      line(
+        iso3,
+        free.filter(row => row.crisis === iso3),
+      ),
+    ),
+    '',
+    'In the lines of one crisis or one kind of figure the usual size is that of these numbers alone.',
+    '',
+    '| Against | Model less guess | 95% range | Poorest without one crisis | Better |',
+    '| --- | --- | --- | --- | --- |',
+    versus('nothing changes', NOTHING),
+    versus('everything falls as jobs fall', AS_JOBS),
+    '',
+  ];
 }
 
 async function prices(): Promise<Row[]> {
@@ -168,6 +259,24 @@ const distance = (row: Row): string => {
   return 'inside';
 };
 
+describe.runIf(process.env.BENCH === 'score')('the score of the crises', () => {
+  it('writes docs/model/bench/crises.md', async () => {
+    const lines = await score();
+    const commit = execSync('git rev-parse --short HEAD', { cwd: ROOT }).toString().trim();
+    const day = new Date().toISOString().slice(0, 10);
+    const page = [
+      '# The score of the crises',
+      '',
+      `Made by npm run bench:score on ${day}, engine of commit ${commit}. The column of our 95% range needs 200 draws and more than ten minutes: BENCH_DRAWS=1 npm run bench:score, while nobody waits for the computer.`,
+      '',
+      ...lines.slice(2),
+    ].join('\n');
+    writeFileSync(join(OUT, 'crises.md'), page);
+    process.stdout.write(`${page}\n`);
+    expect(lines.length).toBeGreaterThan(0);
+  }, 3_600_000);
+});
+
 describe.runIf(process.env.BENCH === '1')('the test bench', () => {
   it('runs the engine against reality and studies, and keeps a history', async () => {
     const rows = [
@@ -221,6 +330,8 @@ describe.runIf(process.env.BENCH === '1')('the test bench', () => {
       ),
       '',
       ...WAITING.map(([what, why]) => `- ${what}: ${why}.`),
+      '',
+      'The crises are scored in [crises.md](crises.md).',
       '',
     ];
     writeFileSync(join(OUT, 'latest.md'), lines.join('\n'));

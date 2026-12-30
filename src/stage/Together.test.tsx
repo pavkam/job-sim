@@ -34,14 +34,19 @@ afterEach(cleanup);
 
 const MONTH = 200;
 const open = vi.fn();
-function show(one: Run, ranges?: Ranges, other: OtherFuture | null = null) {
+function show(
+  one: Run,
+  ranges?: Ranges,
+  other: OtherFuture | null = null,
+  size: 'wide' | 'phone' = 'wide',
+) {
   const clock = new StageClock(one.months, { calm: true });
   clock.seek(MONTH);
   render(
     <SimulatorContext value={host}>
       <SheetContext value={open}>
         <OtherContext value={other}>
-          <Together run={one} clock={clock} ranges={ranges} />
+          <Together run={one} clock={clock} ranges={ranges} size={size} />
         </OtherContext>
       </SheetContext>
     </SimulatorContext>,
@@ -136,4 +141,22 @@ test('beside another country only changes are compared, so there are no dollars 
   show(run, undefined, { name: 'Germany', iso3: 'DEU', run });
   expect(row('GDP').textContent).toContain('in Germany: ');
   expect(screen.queryByRole('button', { name: 'All in dollars' })).toBeNull();
+});
+
+test('on a phone each row says one thing: the change, or with $ the amount, and always how large the debt is', () => {
+  show(run, undefined, null, 'phone');
+  const { values, baseline } = run.metrics.gdp;
+  const words = (value: number) => metricWords('gdp', value);
+  const [amount, change] = [
+    words(values[MONTH]!),
+    metricChange('gdp', values[MONTH]!, baseline, words),
+  ];
+  expect(row('GDP').textContent).toContain(change);
+  expect(row('GDP').textContent).not.toContain(amount);
+  expect(row('State debt').textContent).toMatch(/\d+% of GDP/);
+  expect(row('State debt').textContent).not.toContain('was');
+  fireEvent.click(screen.getByRole('button', { name: 'All in dollars' }));
+  expect(row('GDP').textContent).toContain(amount);
+  expect(row('GDP').textContent).not.toContain(change);
+  fireEvent.click(screen.getByRole('button', { name: 'Each against its start, in percent' }));
 });

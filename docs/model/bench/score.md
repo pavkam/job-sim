@@ -43,4 +43,7 @@ If Q3 or Q4 fails, the next sentence is: "So far that is no better than a simple
 
 ## Changes after the first result
 
-None.
+No rule changed. Two things about how it is run:
+
+- The 95% range of our own numbers (Q5) isn't there yet. Its 200 draws take more than ten minutes and held up others, so they run only when asked. Until then its columns say "not run".
+- The result has a page of its own, [crises.md](crises.md), not a part of latest.md.

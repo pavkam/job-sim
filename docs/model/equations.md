@@ -258,8 +258,9 @@ Every payment has a payer and a receiver ([theory first](../decisions/theory-fir
 | pay in a job from the state | the state | yes, the same month (H1) |
 | a share of the tax on profits | companies, through the state | yes, the same month (H2) |
 | unemployment benefits | the state | yes, the same month (H3) |
-| basic support, pensions, disability benefits | the state | yes, read in the code: both sides use the same rate and the same people |
-| pay on shorter hours | the state | yes at the default; where one saved job costs more than its pay (low end of `stw_jobs_saved`) the rest reaches nobody |
+| basic support | the state | yes (H10), but for people back from illness or prison a month late (F15) |
+| pensions, disability benefits | the state | yes, the same month (H11, H12) |
+| pay on shorter hours | the state | yes at the default (H13); where one saved job costs more than its pay (low end of `stw_jobs_saved`) the rest reaches nobody |
 | informal work | its buyers | **no** (H4, F9): companies' profits stand in, and no kind of business sells less |
 | dividends | companies, out of profits after tax, over `profit_payout_months` | in part: two sizes of one payment (H5, F10) |
 | dividends from abroad | companies abroad | in a run of the world; in a run of one country nobody |
@@ -273,7 +274,7 @@ Every payment has a payer and a receiver ([theory first](../decisions/theory-fir
 
 **H2. A tax on profits paid out to everyone** takes from companies what households get: $\Delta T^{\text{profit}}_m\big|_{\text{policy}} = X^{\text{policy}}_m$.
 
-**H3. Benefits**: with one pay $w$ for all groups and no other payment from the state, $\Delta X^{\text{welfare}}_m = (P_{\text{benefits},m} - P_{\text{benefits},0})\,\rho\,w\,(1 - \tau)$, with $\rho$ = `benefit_replacement` and $\tau$ the tax on pay, up to one person a group and month.
+**H3. Benefits**: with one pay $w$ for all groups and no other payment from the state, $\Delta X^{\text{welfare}}_m = (P_{\text{benefits},m} - P_{\text{benefits},0})\,\rho\,w\,(1 - \tau)$, with $\rho$ = `benefit_replacement` and $\tau$ the tax on pay, up to one person a group, because places hold whole people.
 
 **H4. Informal work.** Newcomers earn $E_m$, those already there earn $V_m$ less, and buyers spend the difference less at companies, $B_m$:
 
@@ -292,6 +293,10 @@ GDP by income (C7) then needs both sides of it: informal work adds $E_m - V_m$ t
 **H8. A benefit that nobody gets changes nobody's spending.**
 
 **H9. Training that the state buys is made by someone**: at cost, as H1.
+
+**H10 to H12. Basic support, pensions and disability benefits**: as H3, with everybody sent the one way in question, with $\rho$ the rate of that payment and the people counted in its place: on benefits, out of the workforce, too ill to work.
+
+**H13. Shorter hours**: with $\bar w_m$ the average pay of all at work and $E_m$ the people at work, in the terms of labour income $W_m$, what they get and no employer pays is what the state pays: $\bar w_m E_m - W_m = X^{\text{policy}}_m$.
 
 ## The central bank
 
@@ -419,6 +424,7 @@ a one-factor Gaussian copula. Proofs in [ties.test.ts](../../src/engine/proofs/t
 | F12 | H7 | the United States: twice the cost of crime to companies, and profits, GDP and taxes stay the same to the last digit. Insured losses likewise | shown by [state.ts](../../src/engine/model/state.ts), read by nothing | open |
 | F13 | H8 | India with nobody covered by unemployment or disability benefits: benefits 20 points higher raise household spending by 5 million dollars a year in month 1; without the ill by nothing | `away.ill` is spent for at the benefit rate in [labour.ts](../../src/engine/model/labour.ts), while [state.ts](../../src/engine/model/state.ts) pays only those with a disability benefit | open |
 | F14 | H9 | the United States, answer training: the state pays 215 billion dollars a year in month 30, nothing is made and nobody earns it | `policyCost` without the part in GDP that state jobs have | open |
+| F15 | H10 | Germany, everybody without benefits on basic support, 3% of every group a year for three years: after six years the state pays for 746 people fewer than stand on support, 0.02% of them; without illness and crime for none | who comes back from illness or prison is moved to support at once in [labour.ts](../../src/engine/model/labour.ts) and counted for the state from the month after | open, small |
 
 ## The scenario builder
 

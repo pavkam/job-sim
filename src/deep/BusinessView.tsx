@@ -30,7 +30,7 @@ const SHOWN = [
   { of: 'sales', name: 'Sales', figure: 'sectorSales' },
 ] as const;
 
-/** Below restaurants and shops, in either view: what their cheap and their dear places sell. */
+/** Below restaurants and shops: what their cheap and their dear places sell. The model has no jobs for each, so only among the sales. */
 const TIERS = [
   { of: 'cheapPlaces', name: 'Cheap ones sell', tier: 'cheap' },
   { of: 'dearPlaces', name: 'Expensive ones sell', tier: 'dear' },
@@ -54,7 +54,7 @@ export function BusinessView({ run, entry }: Props) {
   const most = useMemo(() => mostOfStart(run, shown), [run, shown]);
   const { name: what, figure } = SHOWN.find(({ of }) => of === shown)!;
   const sectors = sectorsAt(run, entry);
-  const rowsBy = new Map(sectors.map(sector => [sector.id, rowsOf(sector)]));
+  const rowsBy = new Map(sectors.map(sector => [sector.id, rowsOf(sector, shown)]));
   const { rows, at } = businessPlaces(
     order.map(id => ({ id, rows: rowsBy.get(id) ?? 1 })),
     inOne,
@@ -123,7 +123,8 @@ export function BusinessView({ run, entry }: Props) {
                   title={`${sayPercent(now)} of its ${shown} at the start`}
                 />
                 <span className={styles.change}>{signed(now - 1)}</span>
-                {tiers &&
+                {shown === 'sales' &&
+                  tiers &&
                   TIERS.map(({ of, name: which, tier }) => (
                     <Fragment key={of}>
                       <span className={styles.tier}>

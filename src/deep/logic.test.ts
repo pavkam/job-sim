@@ -92,13 +92,15 @@ test('the sentence names no cause before the losses start, and the main cause la
   expect(reasonFor('business', run, 120, 'Shops')).toMatch(/mostly because [a-z][^,]*\.$/);
   // One reason, never a second "because".
   expect(reasonFor('business', run, 120).match(/because/g)).toHaveLength(1);
-  expect(reasonFor('state', run, 120)).toMatch(/^The state (borrows|has) about \$\d/);
+  expect(reasonFor('state', run, 120)).toMatch(
+    /^The state (borrows more|has less to spend), mostly because /,
+  );
 });
 
 test('the whole world has many states', () => {
   const world = { ...run, scenario: { ...run.scenario, where: WORLD } };
   const said = reasonFor('state', world, 120);
-  expect(said).toMatch(/^All states together (borrow|have) about \$\d/);
+  expect(said).toMatch(/^All states together (borrow more|have less to spend), mostly because /);
   expect(said).not.toMatch(/the state /i);
 });
 
@@ -111,7 +113,7 @@ test('business gives the same reason as the (i) of the GDP', () => {
 });
 
 test('on a phone every kind of business stands in one column, one under the other', () => {
-  const kinds = sectorsAt(run, 0).map(sector => ({ id: sector.id, rows: rowsOf(sector) }));
+  const kinds = sectorsAt(run, 0).map(sector => ({ id: sector.id, rows: rowsOf(sector, 'sales') }));
   const { rows, at } = businessPlaces(kinds, true);
   expect(new Set([...at.values()].map(({ column }) => column))).toEqual(new Set([0]));
   expect(rows).toBe(kinds.reduce((sum, kind) => sum + kind.rows, 0));
@@ -138,10 +140,12 @@ test('beside each other a kind of business and its cheap and dear places stay to
 test('only restaurants and shops tell their cheap and dear places apart, and the bars leave room for them', () => {
   const apart = sectorsAt(run, run.months).filter(({ tiers }) => tiers);
   expect(apart.map(({ id }) => id).sort()).toEqual(['food_service', 'retail']);
-  for (const shown of ['jobs', 'sales'] as const) {
-    for (const { tiers } of apart) {
-      expect(mostOfStart(run, shown)).toBeGreaterThanOrEqual(Math.max(tiers!.cheap, tiers!.dear));
-    }
+  for (const sector of apart) {
+    const { cheap, dear } = sector.tiers!;
+    expect(mostOfStart(run, 'sales')).toBeGreaterThanOrEqual(Math.max(cheap, dear));
+    // They count sales, so among the jobs they have no lines.
+    expect(rowsOf(sector, 'sales')).toBe(3);
+    expect(rowsOf(sector, 'jobs')).toBe(1);
   }
 });
 

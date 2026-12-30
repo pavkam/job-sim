@@ -1071,6 +1071,20 @@
   gap: 8px var(--space-3);
 }
 
+.band[data-narrow='true'] .charts[data-together='alone'] {
+  grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+}
+
+/* Held upright the graph has the first row for itself. */
+.band[data-upright='true'] .charts[data-together='alone'] {
+  grid-template-rows: 128px minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.band[data-upright='true'] .charts[data-together='alone'] > :first-child {
+  grid-column: 1 / -1;
+}
+
 .band[data-lined='false'] :is(.lines, .behind),
 .band[data-narrow='true'] .behind {
   display: none;

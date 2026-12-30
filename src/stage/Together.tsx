@@ -40,6 +40,8 @@ interface Props {
   readonly run: Run;
   readonly clock: StageClock;
   readonly ranges?: Ranges | undefined;
+  /** On a tablet the rows stand closer. On a phone each says one thing, the change or the amount, so that the lines keep room. */
+  readonly size?: 'wide' | 'tablet' | 'phone';
 }
 
 const SIGNS = [
@@ -49,12 +51,13 @@ const SIGNS = [
 
 /** Room above and below the lines, for their width and the dot. */
 const PAD = 7;
-const ROW = 26;
+const ROWS = { wide: 26, tablet: 24, phone: 24 };
 /** From the end of a line to its name. */
-const REACH = 20;
+const REACHES = { wide: 20, tablet: 14, phone: 10 };
 
 /** GDP, tax income, welfare costs and state debt in one graph, because each moves the others. */
-export function Together({ run, clock, ranges }: Props) {
+export function Together({ run, clock, ranges, size: room = 'wide' }: Props) {
+  const [row, far] = [ROWS[room], REACHES[room]];
   const other = useOther();
   /** Only the change of another country can be compared, never its dollars. */
   const isPair = other?.iso3 !== undefined;
@@ -97,10 +100,10 @@ export function Together({ run, clock, ranges }: Props) {
     () =>
       standApart(
         TOGETHER.map(id => Math.min(height, Math.max(0, y(lines[id][last]!)))),
-        ROW,
+        row,
         height,
       ),
-    [lines, last, y, height],
+    [lines, last, y, height, row],
   );
   /** Where the debt leaves the graph. */
   const gone = useMemo(() => {
@@ -156,12 +159,13 @@ export function Together({ run, clock, ranges }: Props) {
     <section
       className={styles.together}
       data-compared={other !== null}
+      data-size={room}
       aria-labelledby={`${clipId}name`}
     >
       <header>
         <h3 id={`${clipId}name`}>
           {isWorld ? 'The economy and the states of the world' : 'The economy and the state'}
-          <span>
+          <span className={styles.which}>
             {front && ranges ? (
               <Far run={run} clock={clock} ranges={ranges} id={front} />
             ) : inWhat === 'change' ? (
@@ -194,7 +198,7 @@ export function Together({ run, clock, ranges }: Props) {
           onPointerMove={seek}
         >
           {size && (
-            <svg width={width + REACH} height={height} aria-hidden="true">
+            <svg width={width + far} height={height} aria-hidden="true">
               <clipPath id={boxId}>
                 <rect width={width} height={height} />
               </clipPath>
@@ -226,7 +230,7 @@ export function Together({ run, clock, ranges }: Props) {
                   <g key={id} data-line={id} data-behind={front !== null && front !== id}>
                     <path
                       className={styles.leader}
-                      d={`M${x(last)} ${end}L${width + REACH} ${names[at]}`}
+                      d={`M${x(last)} ${end}L${width + far} ${names[at]}`}
                     />
                   </g>
                 );
@@ -252,7 +256,9 @@ export function Together({ run, clock, ranges }: Props) {
               id={id}
               run={run}
               clock={clock}
-              top={(names[at] ?? 0) - ROW / 2}
+              top={(names[at] ?? 0) - row / 2}
+              row={row}
+              says={room !== 'phone' ? 'both' : inWhat === 'money' ? 'amount' : 'change'}
               isBehind={front !== null && front !== id}
               onFront={setFront}
             />
@@ -294,7 +300,7 @@ function Far({
   clock,
   ranges,
   id,
-}: Omit<Props, 'ranges'> & { readonly ranges: Ranges; readonly id: TogetherId }) {
+}: Omit<Props, 'ranges' | 'size'> & { readonly ranges: Ranges; readonly id: TogetherId }) {
   const entry = useEntry(clock);
   const { short, values, baseline } = shownSeries(run, id, undefined);
   const range = rangeOf(ranges, id);
@@ -304,15 +310,17 @@ function Far({
   return `, ${[short, change, far].filter(Boolean).join(' ')}`;
 }
 
-interface NameProps extends Omit<Props, 'ranges'> {
+interface NameProps extends Omit<Props, 'ranges' | 'size'> {
   readonly id: TogetherId;
   readonly top: number;
+  readonly row: number;
+  readonly says: 'both' | 'change' | 'amount';
   readonly isBehind: boolean;
   readonly onFront: (id: TogetherId | null) => void;
 }
 
 /** At the end of its line: the name, how much it is now, and how far that is from the start. */
-function Name({ id, run, clock, top, isBehind, onFront }: NameProps) {
+function Name({ id, run, clock, top, row, says, isBehind, onFront }: NameProps) {
   const entry = useEntry(clock);
   const asked = useAsked(run);
   const open = useSheet();
@@ -332,7 +340,7 @@ function Name({ id, run, clock, top, isBehind, onFront }: NameProps) {
   );
   return (
     <li
-      style={{ top, height: ROW }}
+      style={{ top, height: row }}
       data-line={id}
       data-spoken={spoken}
       data-behind={isBehind}
@@ -358,16 +366,20 @@ function Name({ id, run, clock, top, isBehind, onFront }: NameProps) {
           })
         }
       >
-        <strong>
-          {!isRough && <AboutSign run={run} id={id} />}
-          {isRough ? roughMoney(value) : togetherWords(id, value)}
-        </strong>{' '}
-        <span>
-          {isRough && <RoughSign />}
-          {isRough
-            ? roughChange(value, baseline)
-            : togetherChange(id, value, baseline, entry < lastChange || !isWhole(run))}
-        </span>
+        {(says !== 'change' || id === 'publicDebt') && (
+          <strong>
+            {!isRough && <AboutSign run={run} id={id} />}
+            {isRough ? roughMoney(value) : togetherWords(id, value)}
+          </strong>
+        )}{' '}
+        {(says === 'both' || (says === 'change' && id !== 'publicDebt')) && (
+          <span>
+            {isRough && <RoughSign />}
+            {isRough
+              ? roughChange(value, baseline)
+              : togetherChange(id, value, baseline, entry < lastChange || !isWhole(run))}
+          </span>
+        )}
       </button>
       {other && (
         <span className={styles.there}>
