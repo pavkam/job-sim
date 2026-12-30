@@ -118,7 +118,9 @@ describe('captions', () => {
         (_, k) => start * Math.max(0.5, 1 - k / 100),
       );
       people[nodeIndex('noIncome')] = run!.people[0]!.map((_, k) => others(k));
-      return findMoments({ ...run!, people }).find(({ text }) =>
+      // Whoever took informal work lost their job too, and here nobody did.
+      const informal = run!.informal.map(() => 0);
+      return findMoments({ ...run!, people, informal }).find(({ text }) =>
         text.startsWith('Benefits run out'),
       );
     };

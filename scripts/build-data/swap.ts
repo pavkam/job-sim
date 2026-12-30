@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 const TRIES = 5;
 const NAME = /^swap-(\d+)-/;
 
-function isRunning(pid: number): boolean {
+export function isRunning(pid: number): boolean {
   try {
     process.kill(pid, 0);
     return true;

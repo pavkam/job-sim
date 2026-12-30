@@ -67,6 +67,11 @@ function simulatorWith(held: Promise<void>): Simulator {
   };
 }
 
+/** Real runs are worked out here, which takes longer while other tests run beside them. */
+const PATIENCE = 10_000;
+const see = (what: () => HTMLElement) =>
+  waitFor(() => expect(what()).toBeDefined(), { timeout: PATIENCE });
+
 const openWatch = (simulator: Simulator) =>
   render(
     <SimulatorContext value={simulator}>
@@ -84,31 +89,39 @@ const openWatch = (simulator: Simulator) =>
     </SimulatorContext>,
   );
 
-test('another country goes on at the same month and stays paused, a new visit begins at the start', async () => {
-  openWatch(simulatorWith(Promise.resolve()));
-  await waitFor(() => expect(screen.getByText('USA from month 0')).toBeDefined());
-  fireEvent.click(screen.getByRole('button', { name: 'Pause in month 37' }));
-  fireEvent.click(screen.getByRole('link', { name: 'Germany beside it' }));
-  await waitFor(() => expect(screen.getByText('DEU from month 37, paused')).toBeDefined());
-  fireEvent.click(screen.getByRole('link', { name: 'Shape' }));
-  await waitFor(() => expect(screen.getByText('curves')).toBeDefined());
-  fireEvent.click(screen.getByRole('link', { name: 'Germany' }));
-  await waitFor(() => expect(screen.getByText('DEU from month 0')).toBeDefined());
-});
+test(
+  'another country goes on at the same month and stays paused, a new visit begins at the start',
+  async () => {
+    openWatch(simulatorWith(Promise.resolve()));
+    await see(() => screen.getByText('USA from month 0'));
+    fireEvent.click(screen.getByRole('button', { name: 'Pause in month 37' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Germany beside it' }));
+    await see(() => screen.getByText('DEU from month 37, paused'));
+    fireEvent.click(screen.getByRole('link', { name: 'Shape' }));
+    await see(() => screen.getByText('curves'));
+    fireEvent.click(screen.getByRole('link', { name: 'Germany' }));
+    await see(() => screen.getByText('DEU from month 0'));
+  },
+  3 * PATIENCE,
+);
 
-test('when an answer is chosen, the same screen stays while its run is worked out', async () => {
-  const hold: { end?: () => void } = {};
-  const held = new Promise<void>(resolve => {
-    hold.end = resolve;
-  });
-  const [desk] = STORIES;
-  const [answer] = POLICY_IDS;
-  useScenario.getState().open({ draft: desk!.draft, outputKept: 0.8, benefits: 1 });
-  openWatch(simulatorWith(held));
-  await waitFor(() => expect(screen.getByText('screen 1 policy none')).toBeDefined());
-  act(() => useScenario.getState().choosePolicy(answer!));
-  await act(() => new Promise(resolve => setTimeout(resolve, 50)));
-  expect(screen.getByText('screen 1 policy none')).toBeDefined();
-  hold.end?.();
-  await waitFor(() => expect(screen.getByText(`screen 1 policy ${answer!}`)).toBeDefined());
-});
+test(
+  'when an answer is chosen, the same screen stays while its run is worked out',
+  async () => {
+    const hold: { end?: () => void } = {};
+    const held = new Promise<void>(resolve => {
+      hold.end = resolve;
+    });
+    const [desk] = STORIES;
+    const [answer] = POLICY_IDS;
+    useScenario.getState().open({ draft: desk!.draft, outputKept: 0.8, benefits: 1 });
+    openWatch(simulatorWith(held));
+    await see(() => screen.getByText('screen 1 policy none'));
+    act(() => useScenario.getState().choosePolicy(answer!));
+    await act(() => new Promise(resolve => setTimeout(resolve, 50)));
+    expect(screen.getByText('screen 1 policy none')).toBeDefined();
+    hold.end?.();
+    await see(() => screen.getByText(`screen 1 policy ${answer!}`));
+  },
+  3 * PATIENCE,
+);

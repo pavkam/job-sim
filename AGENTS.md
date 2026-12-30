@@ -55,7 +55,7 @@ Every shown number, chart and table has a small (i). One click opens the same pa
 
 ## Checks
 - Before landing, about five minutes: types, lint, the tests that reach your change, one look at the running thing.
-- Heavy commands (whole lint or check, builds, browsers, videos) go through `scripts/team/heavy.sh <command>`, which runs two at a time from four cores on, else one. A landing has a place of its own and waits only for other landings. Others work on the same computers. Lint only the files you changed while you work, and close browsers and dev servers that you don't need.
+- Heavy commands (whole lint or check, builds, browsers, videos) go through `scripts/team/heavy.sh <command>`, which runs two at a time from four cores on, else one. A landing has a place of its own and waits only for other landings. Whole test projects count as heavy too. Others work on the same computers. Lint only the files you changed while you work, and close browsers and dev servers that you don't need.
 - Looks are checked in headless Playwright screenshots and `recordVideo` only. **Never capture the user's screen.**
 - Stop only processes you started, by the PID you saved when you started them, one at a time. Never `pkill`, `killall`, `pgrep`, `kill $(…)` or anything else that finds processes by name or pattern. Such a command also ends programs of others. Your own background tasks end with TaskStop.
 
