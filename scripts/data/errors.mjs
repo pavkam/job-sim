@@ -2,16 +2,16 @@
 // (1) Homes lived in by their owner, United States: the margin of error in Table 4 of the Census Bureau's release.
 // Looked at and without any error for each number: ILOSTAT, the World Bank's Poverty and Inequality Platform.
 // Usage: node scripts/data/errors.mjs
-import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/errors/';
 mkdirSync(RAW, { recursive: true });
 mkdirSync('data/errors', { recursive: true });
 const fetchTo = (url, file) => {
-  execFileSync('curl', ['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', '-o', RAW + file, url]);
+  curl(['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', '-o', RAW + file, url]);
   return RAW + file;
 };
 const facts = readdirSync('data/facts').filter(f => f.endsWith('.csv')).flatMap(f => readFileSync('data/facts/' + f, 'utf8').split('\n'));

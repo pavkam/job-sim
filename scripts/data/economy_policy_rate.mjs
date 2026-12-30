@@ -6,6 +6,7 @@
 import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createInterface } from 'node:readline';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -13,18 +14,18 @@ const LAST = '2026-12';
 const RAW = 'data/raw/money/bis/WS_CBPOL_csv_flat.csv';
 const COUNTRIES = 'data/raw/money/wb_countries.json';
 const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s));
-const fetch = (url, file) => execFileSync('curl', ['-s', '-f', '-m', '600', '-A', UA, '-o', file, url]);
+const get = (url, file) => curl(['-s', '-f', '-m', '600', '-A', UA, '-o', file, url]);
 mkdirSync('data/raw/money/bis', { recursive: true });
 if (!existsSync(RAW)) {
-  fetch('https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip', 'data/raw/money/WS_CBPOL_csv_flat.zip');
+  get('https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip', 'data/raw/money/WS_CBPOL_csv_flat.zip');
   execFileSync('unzip', ['-o', '-q', 'data/raw/money/WS_CBPOL_csv_flat.zip', '-d', 'data/raw/money/bis']);
 }
 if (!existsSync(COUNTRIES)) {
-  fetch('https://api.worldbank.org/v2/country?format=json&per_page=400', COUNTRIES);
+  get('https://api.worldbank.org/v2/country?format=json&per_page=400', COUNTRIES);
 }
 const iso2to3 = new Map(JSON.parse(readFileSync(COUNTRIES, 'utf8'))[1].map((c) => [c.iso2Code, c.id]));
 // The euro area's members, from the World Bank's own grouping (EMU).
-const members = JSON.parse(execFileSync('curl', ['-s', '-f', '-m', '120', '-A', UA, 'https://api.worldbank.org/v2/region/EMU/country?format=json&per_page=100']).toString())[1].map((c) => c.id);
+const members = JSON.parse(curl(['-s', '-f', '-m', '120', '-A', UA, 'https://api.worldbank.org/v2/region/EMU/country?format=json&per_page=100']).toString())[1].map((c) => c.id);
 
 /** One CSV line into fields, quotes allowed. */
 function fields(line) {

@@ -6,9 +6,9 @@
 // Luxembourg: Eurostat's employment in the country by industry (nama_10_a64_e, EMP_DC, persons), the newest year.
 // Reads data/raw/tiva/ilo_employment_by_sector.csv, which labour_facts2.mjs writes. labour_facts2.mjs then leaves these
 // two countries to this file. Writes data/facts, checks, sources and methods/labour_sectors_workplace.csv.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readTable, toCsv } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) research-data-reader';
@@ -16,13 +16,13 @@ const MOM = 'data/raw/singapore/mom_employment.html';
 const EUROSTAT = 'data/raw/tiva/eurostat_lu_emp.json';
 const SINGSTAT = 'data/raw/singapore/singstat_M182841.json';
 const SG_YEAR = '2025';
-const fetch = (url, to) => {
+const get = (url, to) => {
   mkdirSync(to.replace(/\/[^/]*$/, ''), { recursive: true });
-  if (process.env.RESUME !== '1' || !existsSync(to)) { execFileSync('curl', ['-s', '-f', '-L', '-m', '100', '-A', UA, '-o', to, url]); }
+  if (process.env.RESUME !== '1' || !existsSync(to)) { curl(['-s', '-f', '-L', '-m', '100', '-A', UA, '-o', to, url]); }
 };
-fetch('https://stats.mom.gov.sg/statistics/employment/', MOM);
-fetch('https://tablebuilder.singstat.gov.sg/api/table/tabledata/M182841?timeFilter=' + SG_YEAR, SINGSTAT);
-fetch('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a64_e?geo=LU&unit=THS_PER&na_item=EMP_DC&sinceTimePeriod=2022', EUROSTAT);
+get('https://stats.mom.gov.sg/statistics/employment/', MOM);
+get('https://tablebuilder.singstat.gov.sg/api/table/tabledata/M182841?timeFilter=' + SG_YEAR, SINGSTAT);
+get('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a64_e?geo=LU&unit=THS_PER&na_item=EMP_DC&sinceTimePeriod=2022', EUROSTAT);
 
 const SECTORS = readTable('data/taxonomy/sectors.csv').map((s) => s.id);
 const survey = new Map();

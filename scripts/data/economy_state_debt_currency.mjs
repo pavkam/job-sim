@@ -3,9 +3,9 @@
 // Where the own money is the dollar or the euro it stands under USD or EUR and there is no row for own, as in the facts on
 // debt owed abroad. Places that use the dollar or the euro without a say in it are left out: the source counts it as foreign or own.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readTable, toCsv } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/debt_holders';
 const READ = '2026-12-30';
@@ -16,7 +16,7 @@ mkdirSync(RAW, { recursive: true });
 const load = (name, url) => {
   const path = RAW + '/' + name;
   if (process.env.RESUME !== '1' || !existsSync(path)) {
-    execFileSync('curl', ['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, '-o', path, url]);
+    curl(['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, '-o', path, url]);
   }
   return JSON.parse(readFileSync(path, 'utf8'));
 };

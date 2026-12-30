@@ -4,6 +4,7 @@
 // data/sources/household_debt.csv. Downloads are data: they are parsed, never executed. Needs pdftotext.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/debt';
 const READ = '2026-12-29';
@@ -20,7 +21,7 @@ const text = {};
 for (const [id, , , url, file] of SOURCES) {
   const path = RAW + '/' + file;
   if (!(process.env.RESUME === '1' && existsSync(path))) {
-    execFileSync('curl', ['-sS', '-L', '--max-time', '180', '-A', UA, '-o', path, url]);
+    curl(['-sS', '-L', '--max-time', '180', '-A', UA, '-o', path, url]);
   }
   const raw = file.endsWith('.pdf') ? execFileSync('pdftotext', ['-q', path, '-']).toString() : execFileSync('cat', [path]).toString().replace(/<[^>]+>/g, ' ');
   text[id] = raw.replace(/\s+/g, ' ');

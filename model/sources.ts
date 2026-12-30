@@ -2745,12 +2745,6 @@ export const eurostatRentsPaid = source({
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table',
   read: '2026-12-30',
 });
-export const beaNipaRents = source({
-  title: 'National income and product accounts: personal consumption by type of product',
-  publisher: 'U.S. Bureau of Economic Analysis',
-  url: 'https://apps.bea.gov/national/Release/TXT/NipaDataA.txt',
-  read: '2026-12-30',
-});
 export const oecdHm13 = source({
   title: 'Affordable Housing Database, housing tenures',
   publisher: 'OECD',
@@ -6160,12 +6154,12 @@ export const eurostatCo3P3 = source({
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table',
   read: '2026-12-29',
 });
-export const beaNipa243 = source({
+export const oecdHouseholdVolumes = source({
   title:
-    'NIPA Table 2.4.3, Real Personal Consumption Expenditures by Type of Product, Quantity Indexes (annual flat file)',
-  publisher: 'U.S. Bureau of Economic Analysis',
-  url: 'https://apps.bea.gov/national/Release/TXT/NipaDataA.txt',
-  read: '2026-12-29',
+    'Annual national accounts, final consumption of households by purpose (COICOP), constant prices, United States',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/vis?df[id]=DSD_NAMAIN10%40DF_TABLE5_T501&df[ag]=OECD.SDD.NAD',
+  read: '2026-12-30',
 });
 export const andersenCebi2020 = source({
   title:
@@ -6509,11 +6503,5 @@ export const iloWorkplaceSize = source({
   title: 'Employment by sex, economic activity and establishment size',
   publisher: 'ILO',
   url: 'https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_EST_NB_A',
-  read: '2026-12-30',
-});
-export const whoGhoImr = source({
-  title: 'Global Health Observatory: infant mortality rate by sex',
-  publisher: 'World Health Organization',
-  url: 'https://www.who.int/data/gho',
   read: '2026-12-30',
 });

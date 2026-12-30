@@ -4,10 +4,10 @@
  * Writes data/{facts,checks,sources,methods}/labour_slumps.csv and data/episodes/{,checks/}labour_slumps.csv.
  * Run: node scripts/data/labour_slumps.mjs  (RESUME=1 reuses the download)
  */
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { quote, readTable } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
+import { curl } from './lib/download.mjs';
 
 const ME = 'researcher-1';
 const today = new Date().toISOString().slice(0, 10);
@@ -23,7 +23,7 @@ const WHAT = 'Months until a country makes as much again as before a slump, on a
 const LEAST_YEARS = 20;
 mkdirSync('data/raw/slumps', { recursive: true });
 if (!process.env.RESUME || !existsSync(PATH)) {
-  execFileSync('curl', ['-sSL', '--fail', '--retry', '3', '--max-time', '300', '-A', UA, '-o', PATH, URL]);
+  curl(['-sSL', '--fail', '--retry', '3', '--max-time', '300', '-A', UA, '-o', PATH, URL]);
 }
 const [page, rows] = JSON.parse(readFileSync(PATH, 'utf8'));
 if (page.pages !== 1) {

@@ -7,8 +7,8 @@
  * Writes data/effects/labour_longrun.csv.
  * Run: node scripts/data/labour_longrun.mjs  (RESUME=1 reuses data/raw/longrun/)
  */
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/longrun';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -23,7 +23,7 @@ const FILES = {
 mkdirSync(RAW, { recursive: true });
 for (const [name, url] of Object.entries(FILES)) {
   if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '600', '-A', UA, '-o', RAW + '/' + name, url]);
+    curl(['-s', '-f', '-L', '-m', '600', '-A', UA, '-o', RAW + '/' + name, url]);
   }
 }
 const q = (s) => '"' + String(s).replace(/"/g, '""') + '"';

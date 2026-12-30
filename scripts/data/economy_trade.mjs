@@ -2,7 +2,7 @@
 // Run: node scripts/data/economy_trade.mjs. Newest year in which the exporter reports and the GDP of the same year is known, so that both sides of the division are of one year. Writes data/facts/economy_trade.csv and data/checks/economy_trade.csv.
 // Exporters that do not report are filled from what their partners say they imported (mirror data, import values include insurance and freight, so they run a few percent high).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -10,7 +10,7 @@ const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""')
 mkdirSync('data/raw/economy', { recursive: true });
 const file = 'data/raw/economy/imts_all.csv';
 if (!existsSync(file)) {
-  const t = execFileSync('curl', ['-s', '-f', '-m', '600', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/*.XG_FOB_USD+MG_CIF_USD.*.A?startPeriod=2021&endPeriod=2025'], { maxBuffer: 1 << 30 });
+  const t = curl(['-s', '-f', '-m', '600', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/*.XG_FOB_USD+MG_CIF_USD.*.A?startPeriod=2021&endPeriod=2025'], { maxBuffer: 1 << 30 });
   writeFileSync(file, t);
 }
 const lines = readFileSync(file, 'utf8').split('\n');

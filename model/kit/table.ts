@@ -16,5 +16,17 @@ export const table =
       ]),
     ) as By<R, By<C[number]>>,
   });
+/** The same for a list that knows its unit, see series.ts. */
+export const grid =
+  <const C extends readonly string[]>(columns: C) =>
+  <R extends string>(
+    rows: Readonly<Record<R, { readonly [K in keyof C]: number }>>,
+  ): By<R, By<C[number]>> =>
+    table('ratio', columns)(rows).value;
+/** One number for each name, in their order. */
+export const row =
+  <const C extends readonly string[]>(names: C) =>
+  (numbers: { readonly [K in keyof C]: number }): By<C[number]> =>
+    Object.fromEntries(names.map((name, k) => [name, numbers[k]!])) as By<C[number]>;
 /** A list of a table: one number for each name. */
 export const list = <U extends Unit, V>(unit: U, value: V): Quantity<U, V> => ({ unit, value });

@@ -3,7 +3,7 @@
 // data/raw/economy/imf_weo_inflation.csv if it is not there, and writes data/facts/economy_inflation_expected.csv,
 // data/methods/money.csv and data/checks/economy_inflation_expected.csv. Gaps stay gaps: where a place has no projection, the run keeps the nominal rate.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -56,7 +56,7 @@ if (!existsSync(RAW)) {
   let text = '';
   for (let a = 0; a < 5 && !text; a++) {
     try {
-      text = execFileSync('curl', ['-s', '-f', '-m', '180', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', url], { maxBuffer: 1 << 28 }).toString();
+      text = curl(['-s', '-f', '-m', '180', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', url], { maxBuffer: 1 << 28 }).toString();
     } catch {
       // retry
     }

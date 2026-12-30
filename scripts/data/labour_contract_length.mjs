@@ -4,10 +4,10 @@
  * Writes data/{facts,checks,sources,methods}/labour_contract_length.csv and data/episodes/{,checks/}labour_contract_length.csv.
  * Run: node scripts/data/labour_contract_length.mjs  (RESUME=1 reuses the download)
  */
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { quote, readTable } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
+import { curl } from './lib/download.mjs';
 
 const ME = 'researcher-1';
 const today = new Date().toISOString().slice(0, 10);
@@ -19,7 +19,7 @@ const OWN = 'labour_contract_length.csv';
 const WHAT = 'Months that a job with an end date lasts, from its first day to its last';
 mkdirSync('data/raw/contract_length', { recursive: true });
 if (!process.env.RESUME || !existsSync(PATH)) {
-  execFileSync('curl', ['-sSL', '--fail', '--retry', '3', '--max-time', '300', '-A', UA, '-o', PATH, URL]);
+  curl(['-sSL', '--fail', '--retry', '3', '--max-time', '300', '-A', UA, '-o', PATH, URL]);
 }
 const cube = JSON.parse(readFileSync(PATH, 'utf8'));
 if (cube.id.join() !== 'freq,unit,sex,age,duration,geo,time' || cube.size.slice(0, 4).some((n) => n !== 1)) {

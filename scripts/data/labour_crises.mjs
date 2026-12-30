@@ -4,8 +4,8 @@
 // Run: node scripts/data/labour_crises.mjs (RESUME=1 reuses data/raw/crises/). Writes data/episodes/labour_crises.csv,
 // data/episodes/checks/crises.csv and prints what could not be found.
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import { toCsv, parseLine } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/crises';
@@ -20,7 +20,7 @@ function fetchTo(file, url, accept) {
   if (!(process.env.RESUME && existsSync(path))) {
     const args = ['-s', '-f', '-L', '-m', '300', '-A', UA, '-o', path];
     if (accept) {args.push('-H', 'Accept: ' + accept);}
-    execFileSync('curl', [...args, url]);
+    curl([...args, url]);
   }
   return readFileSync(path, 'utf8');
 }

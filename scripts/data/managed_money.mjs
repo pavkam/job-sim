@@ -4,10 +4,10 @@
 // takes the row and column from its locators and adds the notes behind each name (5: follows the dollar in fact, 6: the euro, 4: a basket).
 // Needs data/raw/money/imf_ar/appendices-2026.pdf, saved by hand: see economy_monetary_regime.mjs.
 // Run: node scripts/data/managed_money.mjs (RESUME=1 reuses the downloads in data/raw/managed_money)
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { quote, readTable } from './lib/csv.mjs';
 import { pdfText } from './lib/pdf.mjs';
+import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -15,7 +15,7 @@ const RAW = 'data/raw/managed_money/';
 mkdirSync(RAW, { recursive: true });
 const fetchTo = (url, file) => {
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
-    execFileSync('curl', ['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', '-o', RAW + file, url]);
+    curl(['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', '-o', RAW + file, url]);
   }
   return RAW + file;
 };

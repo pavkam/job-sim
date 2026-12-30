@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import process from 'node:process';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -93,7 +94,7 @@ const eu = new Set(readFileSync('data/facts/economy_sector_households.csv', 'utf
 // output, all inputs and value added of each industry at current prices, from the use table with value added
 const USEVA = 'data/raw/economy/useva_output.csv';
 if (!existsSync(USEVA)) {
-  writeFileSync(USEVA, execFileSync('curl', ['-s', '-f', '-m', '200', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASU@DF_USEVA_T1600,/A..P1+P2+B1G........?startPeriod=2019'], { maxBuffer: 1 << 28 }));
+  writeFileSync(USEVA, curl(['-s', '-f', '-m', '200', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASU@DF_USEVA_T1600,/A..P1+P2+B1G........?startPeriod=2019'], { maxBuffer: 1 << 28 }));
 }
 const va = new Map(); // iso|year|transaction|industry
 {
@@ -129,7 +130,7 @@ for (const iso of isos) {
   if (!existsSync(file)) {
     for (let attempt = 0; attempt < 6 && !existsSync(file); attempt++) {
       try {
-        writeFileSync(file, execFileSync('curl', ['-s', '-f', '-m', '200', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASU@DF_USEBP_T1611/A.' + iso + '.......?startPeriod=2019&dimensionAtObservation=AllDimensions'], { maxBuffer: 1 << 29 }));
+        writeFileSync(file, curl(['-s', '-f', '-m', '200', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASU@DF_USEBP_T1611/A.' + iso + '.......?startPeriod=2019&dimensionAtObservation=AllDimensions'], { maxBuffer: 1 << 29 }));
       } catch {
         execFileSync('sleep', ['8']); // the OECD answers 429 when asked too fast
       }

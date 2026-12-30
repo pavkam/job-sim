@@ -8,6 +8,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/buys';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -26,7 +27,7 @@ const FILES = {
 mkdirSync(RAW + '/cx', { recursive: true });
 for (const [name, url] of Object.entries(FILES)) {
   if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '3600', '-A', UA, '-o', RAW + '/' + name, url]);
+    curl(['-s', '-f', '-L', '-m', '3600', '-A', UA, '-o', RAW + '/' + name, url]);
   }
 }
 /** One CSV line into cells, with quoted cells. */
@@ -215,7 +216,7 @@ const MORE = {
 };
 for (const [name, url] of Object.entries(MORE)) {
   if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '600', '-A', UA, '-o', RAW + '/' + name, url]);
+    curl(['-s', '-f', '-L', '-m', '600', '-A', UA, '-o', RAW + '/' + name, url]);
   }
 }
 /** A reader of one Eurostat JSON-stat table: the value at given codes, or undefined. */
@@ -424,7 +425,7 @@ const ceSeriesIds = Object.keys(CE_NAMES).flatMap((it) => FIFTH_CODES.map((f) =>
 const blsPost = (name, ids, y0, y1) => {
   if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
     const body = JSON.stringify({ seriesid: ids, startyear: String(y0), endyear: String(y1) });
-    execFileSync('curl', ['-s', '-f', '-m', '120', '-A', UA, '-X', 'POST', '-H', 'Content-Type: application/json', '--data-binary', body, '-o', RAW + '/' + name, BLS_API]);
+    curl(['-s', '-f', '-m', '120', '-A', UA, '-X', 'POST', '-H', 'Content-Type: application/json', '--data-binary', body, '-o', RAW + '/' + name, BLS_API]);
   }
   const j = JSON.parse(readFileSync(RAW + '/' + name, 'utf8'));
   if (j.status !== 'REQUEST_SUCCEEDED') {
@@ -642,7 +643,7 @@ mkdirSync(RAW + '/jp', { recursive: true });
 mkdirSync(RAW + '/ibge', { recursive: true });
 for (const [name, url] of [['jp/y742202000.xlsx', JP_URL], ...Object.entries(POF).map(([n, u]) => ['ibge/' + n, u])]) {
   if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
-    execFileSync('curl', ['-s', '-f', '-g', '-L', '-m', '300', '-A', UA, '-o', RAW + '/' + name, url]);
+    curl(['-s', '-f', '-g', '-L', '-m', '300', '-A', UA, '-o', RAW + '/' + name, url]);
   }
 }
 // Japan: yen a month per household, 2023, fifths I to V (columns F to J)

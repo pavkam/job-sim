@@ -1,0 +1,807 @@
+/** Machines, buildings other than homes, roads and software of a kind of business, as years of what it adds. */
+import { INDUSTRIES } from '../../kit/names';
+import { noneKnown, words } from '../../kit/number';
+import { measures } from '../../kit/series';
+import { row } from '../../kit/table';
+import * as method from '../../methods';
+import * as from from '../../sources';
+import type { ByCountry } from '../../kit/estimate';
+
+const columns = [
+  'agri',
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+] as const;
+const columns2 = [
+  'agri',
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+] as const;
+const columns3 = [
+  'agri',
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'public_admin',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+] as const;
+const columns4 = [
+  'agri',
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'construction',
+  'transport',
+  'logistics',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'public_admin',
+  'education',
+  'health',
+  'social_care',
+] as const;
+const columns5 = [
+  'agri',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const listOecdFixedAssets = measures(
+  'ratio',
+  from.oecdFixedAssets,
+  words(
+    'OECD DSD_NAMAIN10@DF_TABLE9A, {code}, S1, ISIC ',
+    {
+      agri: 'A,',
+      mining: 'B,',
+      construction: 'F,',
+      'wholesale retail': 'G,',
+      'transport logistics': 'H,',
+      'hotels food_service': 'I,',
+      info_comms: 'J,',
+      'banking insurance': 'K,',
+      real_estate: 'L,',
+      'legal_account prof_other': 'M,',
+      admin_support: 'N,',
+      public_admin: 'O,',
+      education: 'P,',
+      'health social_care': 'Q,',
+      arts_sport: 'R,',
+      rest: 'C,',
+    },
+    ' N11N less N111N, current prices, {year}, over DF_TABLE6 B1G of the same',
+  ),
+  {
+    error: noneKnown,
+    note: words(
+      'Machines, buildings other than homes, roads and software, as years of what this kind of business ',
+      {
+        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+          'adds; the ratio of ISIC section C, shared by the kinds of business in it',
+        'wholesale retail':
+          'adds; the ratio of ISIC section G, shared by the kinds of business in it',
+        'transport logistics':
+          'adds; the ratio of ISIC section H, shared by the kinds of business in it',
+        'hotels food_service':
+          'adds; the ratio of ISIC section I, shared by the kinds of business in it',
+        'banking insurance':
+          'adds; the ratio of ISIC section K, shared by the kinds of business in it',
+        'legal_account prof_other':
+          'adds; the ratio of ISIC section M, shared by the kinds of business in it',
+        'health social_care':
+          'adds; the ratio of ISIC section Q, shared by the kinds of business in it',
+        rest: 'adds',
+      },
+    ),
+    method: method.capitalPerValueAdded,
+  },
+);
+const listEurostatNfaIndustry = measures(
+  'ratio',
+  from.eurostatNfaIndustry,
+  words(
+    'Eurostat nama_10_nfa_st, NACE ',
+    {
+      agri: 'A,',
+      mining: 'B,',
+      utilities: 'D+E,',
+      construction: 'F,',
+      'wholesale retail': 'G,',
+      'transport logistics': 'H,',
+      'hotels food_service': 'I,',
+      info_comms: 'J,',
+      'banking insurance': 'K,',
+      real_estate: 'L,',
+      'legal_account prof_other': 'M,',
+      admin_support: 'N,',
+      public_admin: 'O,',
+      education: 'P,',
+      'health social_care': 'Q,',
+      arts_sport: 'R,',
+      personal_household: 'S+T,',
+      rest: 'C,',
+    },
+    ' N11N less N111N (fixed assets without dwellings, net, current replacement cost, CRC_MNAC), {year}, over nama_10_a64 B1G CP_MNAC of the same',
+  ),
+  {
+    error: noneKnown,
+    note: words(
+      'Machines, buildings other than homes, roads and software, as years of what this kind of business ',
+      {
+        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+          'adds; the ratio of NACE section C, shared by the kinds of business in it',
+        'wholesale retail':
+          'adds; the ratio of NACE section G, shared by the kinds of business in it',
+        'transport logistics':
+          'adds; the ratio of NACE section H, shared by the kinds of business in it',
+        'hotels food_service':
+          'adds; the ratio of NACE section I, shared by the kinds of business in it',
+        'banking insurance':
+          'adds; the ratio of NACE section K, shared by the kinds of business in it',
+        'legal_account prof_other':
+          'adds; the ratio of NACE section M, shared by the kinds of business in it',
+        'health social_care':
+          'adds; the ratio of NACE section Q, shared by the kinds of business in it',
+        rest: 'adds',
+      },
+    ),
+    method: method.capitalPerValueAdded,
+  },
+);
+
+export const capital = {
+  USA: listOecdFixedAssets.of(
+    row(columns)([
+      3.2309, 5.0988, 2.0201, 2.0201, 2.0201, 2.0201, 2.0201, 7.5878, 0.4019, 1.1162, 1.1162,
+      2.0551, 2.0551, 1.2952, 1.2952, 1.9749, 0.9604, 0.9604, 0.661, 0.7169, 0.7169, 0.8613, 9.7839,
+      0.6866, 1.2026, 1.2026, 2.5799,
+    ]),
+    2023,
+    {
+      at: words(
+        'OECD DSD_NAMAIN10@DF_TABLE9A, USA, S1, ISIC ',
+        {
+          agri: 'A,',
+          mining: 'B,',
+          utilities: 'D+E,',
+          construction: 'F,',
+          'wholesale retail': 'G,',
+          'transport logistics': 'H,',
+          'hotels food_service': 'I,',
+          info_comms: 'J,',
+          'banking insurance': 'K,',
+          real_estate: 'L,',
+          'legal_account prof_other': 'M,',
+          admin_support: 'N,',
+          public_admin: 'O,',
+          education: 'P,',
+          'health social_care': 'Q,',
+          arts_sport: 'R,',
+          rest: 'C,',
+        },
+        ' N11N less N111N, current prices, 2023, over DF_TABLE6 B1G of the same',
+      ),
+    },
+  ),
+  AUS: listOecdFixedAssets.of(
+    row(columns2)([
+      3.5712, 3.9682, 1.5739, 1.5739, 1.5739, 1.5739, 1.5739, 0.492, 0.9081, 0.9081, 6.1032, 6.1032,
+      1.5734, 1.5734, 4.7413, 0.7444, 0.7444, 1.2434, 0.6024, 0.6024, 0.2374, 3.4023, 2.0216,
+      1.2115, 1.2115, 5.4841,
+    ]),
+    2023,
+  ),
+  AUT: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      7.1999, 3.6583, 2.0664, 2.0664, 2.0664, 2.0664, 2.0664, 4.412, 1.3252, 1.3142, 1.3142, 6.2383,
+      6.2383, 1.5193, 1.5193, 1.4882, 1.2408, 1.2408, 4.5772, 1.1253, 1.1253, 2.0414, 3.1549,
+      1.5792, 1.252, 1.252, 2.5639, 1.6976,
+    ]),
+    2023,
+  ),
+  BEL: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      4.0369, 3.0909, 2.0313, 2.0313, 2.0313, 2.0313, 2.0313, 4.6341, 1.7408, 1.4302, 1.4302,
+      6.2043, 6.2043, 1.7212, 1.7212, 1.5089, 1.3542, 1.3542, 0.9561, 1.2505, 1.2505, 1.8366,
+      2.2168, 1.2503, 1.6301, 1.6301, 2.8339, 1.2508,
+    ]),
+    2023,
+  ),
+  BGR: listEurostatNfaIndustry.of(
+    row(columns)([
+      2.0864, 4.9366, 2.3724, 2.3724, 2.3724, 2.3724, 2.3724, 2.7786, 2.2998, 1.2391, 1.2391,
+      2.4994, 2.4994, 2.8412, 2.8412, 0.9008, 0.5377, 0.5377, 1.5796, 1.343, 1.343, 2.2001, 6.4789,
+      0.9334, 0.6671, 0.6671, 2.518,
+    ]),
+    2022,
+    {
+      at: words(
+        'Eurostat nama_10_nfa_st, NACE ',
+        {
+          agri: 'A,',
+          mining: 'B,',
+          utilities: 'D+E,',
+          construction: 'F,',
+          'wholesale retail': 'G,',
+          'transport logistics': 'H,',
+          'hotels food_service': 'I,',
+          info_comms: 'J,',
+          'banking insurance': 'K,',
+          real_estate: 'L,',
+          'legal_account prof_other': 'M,',
+          admin_support: 'N,',
+          public_admin: 'O,',
+          education: 'P,',
+          'health social_care': 'Q,',
+          arts_sport: 'R,',
+          rest: 'C,',
+        },
+        ' N11N less N111N (fixed assets without dwellings, net, current replacement cost, CRC_MNAC), 2022, over nama_10_a64 B1G CP_MNAC of the same',
+      ),
+    },
+  ),
+  CAN: listOecdFixedAssets.of(
+    row(columns2)([
+      1.6111, 3.8654, 0.7543, 0.7543, 0.7543, 0.7543, 0.7543, 0.2559, 0.4328, 0.4328, 2.9586,
+      2.9586, 0.6632, 0.6632, 0.7364, 0.3207, 0.3207, 0.3882, 0.3607, 0.3607, 0.2146, 2.863, 1.5408,
+      0.686, 0.686, 1.2409,
+    ]),
+    2023,
+  ),
+  CYP: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      3.1993, 40.2582, 1.3155, 1.3155, 1.3155, 1.3155, 1.3155, 6.4165, 1.0218, 0.9605, 0.9605,
+      3.1428, 3.1428, 1.88, 1.88, 1.1695, 0.2972, 0.2972, 0.1235, 0.2654, 0.2654, 0.4162, 3.4762,
+      0.9935, 0.5963, 0.5963, 4.16, 0.6678,
+    ]),
+    2023,
+  ),
+  CZE: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      3.383, 4.8503, 1.6765, 1.6765, 1.6765, 1.6765, 1.6765, 3.9471, 1.098, 1.2615, 1.2615, 5.7208,
+      5.7208, 1.6504, 1.6504, 1.2811, 0.9791, 0.9791, 1.4413, 1.2871, 1.2871, 1.3833, 5.8042,
+      2.3141, 1.1921, 1.1921, 3.1878, 1.2278,
+    ]),
+    2023,
+  ),
+  DEU: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      5.2888, 2.2599, 1.3107, 1.3107, 1.3107, 1.3107, 1.3107, 5.2054, 0.4831, 0.8263, 0.8263,
+      4.2425, 4.2425, 1.1363, 1.1363, 1.1611, 1.6001, 1.6001, 1.3942, 0.9411, 0.9411, 1.6458, 4.122,
+      2.4214, 2.281, 2.281, 5.3294, 0.9325,
+    ]),
+    2023,
+  ),
+  DNK: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      7.1012, 7.7494, 1.7953, 1.7953, 1.7953, 1.7953, 1.7953, 11.933, 0.7, 0.7136, 0.7136, 4.1023,
+      4.1023, 1.0316, 1.0316, 2.2613, 0.9803, 0.9803, 1.2931, 0.8338, 0.8338, 1.6886, 4.614, 2.9148,
+      1.2852, 1.2852, 2.7382, 1.4341,
+    ]),
+    2023,
+  ),
+  ESP: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      2.0582, 3.9767, 2.4474, 2.4474, 2.4474, 2.4474, 2.4474, 5.3937, 3.042, 1.5988, 1.5988, 4.7957,
+      4.7957, 0.9522, 0.9522, 2.4611, 0.3543, 0.3543, 1.0029, 1.3393, 1.3393, 1.7076, 7.0956,
+      1.5862, 1.0253, 1.0253, 5.6154, 0.716,
+    ]),
+    2023,
+  ),
+  EST: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      6.2221, 3.8182, 2.1347, 2.1347, 2.1347, 2.1347, 2.1347, 7.5967, 0.9526, 1.3078, 1.3078,
+      4.4216, 4.4216, 1.4547, 1.4547, 0.9224, 0.36, 0.36, 3.354, 1.4612, 1.4612, 1.2988, 5.1575,
+      2.3333, 1.4123, 1.4123, 4.5084, 1.8134,
+    ]),
+    2023,
+  ),
+  FIN: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      3.8955, 4.8151, 1.7461, 1.7461, 1.7461, 1.7461, 1.7461, 6.8822, 0.6036, 0.9446, 0.9446,
+      2.2554, 2.2554, 0.8565, 0.8565, 1.039, 0.2045, 0.2045, 3.8843, 0.7031, 0.7031, 0.7358, 7.0655,
+      2.5474, 1.1596, 1.1596, 5.028, 1.344,
+    ]),
+    2023,
+  ),
+  FRA: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      3.329, 6.1233, 1.2424, 1.2424, 1.2424, 1.2424, 1.2424, 3.0684, 0.5167, 0.6083, 0.6083, 2.4636,
+      2.4636, 0.9585, 0.9585, 1.1313, 2.0149, 2.0149, 1.5974, 1.0866, 1.0866, 0.9625, 5.0797,
+      1.2619, 0.6215, 0.6215, 3.7059, 0.8559,
+    ]),
+    2023,
+  ),
+  GBR: listOecdFixedAssets.of(
+    row(INDUSTRIES)([
+      1.7008, 1.1933, 1.1405, 1.1405, 1.1405, 1.1405, 1.1405, 4.6022, 0.2614, 0.9604, 0.9604, 3.953,
+      3.953, 0.9183, 0.9183, 1.0889, 0.5314, 0.5314, 0.2309, 0.6578, 0.6578, 0.7245, 4.9975, 1.4616,
+      0.6081, 0.6081, 2.0009, 0.4819,
+    ]),
+    2023,
+    {
+      at: words(
+        'OECD DSD_NAMAIN10@DF_TABLE9A, GBR, S1, ISIC ',
+        {
+          agri: 'A,',
+          mining: 'B,',
+          utilities: 'D+E,',
+          construction: 'F,',
+          'wholesale retail': 'G,',
+          'transport logistics': 'H,',
+          'hotels food_service': 'I,',
+          info_comms: 'J,',
+          'banking insurance': 'K,',
+          real_estate: 'L,',
+          'legal_account prof_other': 'M,',
+          admin_support: 'N,',
+          public_admin: 'O,',
+          education: 'P,',
+          'health social_care': 'Q,',
+          arts_sport: 'R,',
+          personal_household: 'S+T,',
+          rest: 'C,',
+        },
+        ' N11N less N111N, current prices, 2023, over DF_TABLE6 B1G of the same',
+      ),
+    },
+  ),
+  GRC: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      1.803, 4.232, 0.8904, 0.8904, 0.8904, 0.8904, 0.8904, 3.4361, 1.1764, 0.82, 0.82, 2.3077,
+      2.3077, 0.7693, 0.7693, 2.2102, 0.3723, 0.3723, 0.1699, 0.5057, 0.5057, 0.7186, 5.6099, 1.062,
+      0.503, 0.503, 1.2115, 0.5507,
+    ]),
+    2023,
+  ),
+  HRV: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      3.8853, 5.3767, 3.423, 3.423, 3.423, 3.423, 3.423, 14.7664, 3.4887, 2.5366, 2.5366, 6.2559,
+      6.2559, 4.6702, 4.6702, 1.96, 1.5821, 1.5821, 2.6806, 2.8013, 2.8013, 1.3733, 9.006, 1.8328,
+      1.3813, 1.3813, 2.4331, 1.0107,
+    ]),
+    2023,
+  ),
+  HUN: listEurostatNfaIndustry.of(
+    row(columns)([
+      6.3628, 3.0802, 3.8544, 3.8544, 3.8544, 3.8544, 3.8544, 8.2824, 1.3573, 1.9484, 1.9484,
+      6.7585, 6.7585, 2.0695, 2.0695, 2.8336, 1.1092, 1.1092, 1.3934, 1.3475, 1.3475, 1.4495,
+      13.1077, 3.284, 2.0409, 2.0409, 6.1576,
+    ]),
+    2023,
+    {
+      at: words(
+        'Eurostat nama_10_nfa_st, NACE ',
+        {
+          agri: 'A,',
+          mining: 'B,',
+          utilities: 'D+E,',
+          construction: 'F,',
+          'wholesale retail': 'G,',
+          'transport logistics': 'H,',
+          'hotels food_service': 'I,',
+          info_comms: 'J,',
+          'banking insurance': 'K,',
+          real_estate: 'L,',
+          'legal_account prof_other': 'M,',
+          admin_support: 'N,',
+          public_admin: 'O,',
+          education: 'P,',
+          'health social_care': 'Q,',
+          arts_sport: 'R,',
+          rest: 'C,',
+        },
+        ' N11N less N111N (fixed assets without dwellings, net, current replacement cost, CRC_MNAC), 2023, over nama_10_a64 B1G CP_MNAC of the same',
+      ),
+    },
+  ),
+  IRL: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      3.3797, 3.3685, 1.7537, 1.7537, 1.7537, 1.7537, 1.7537, 5.2445, 0.3412, 0.4868, 0.4868, 2.81,
+      2.81, 0.7966, 0.7966, 1.3614, 1.073, 1.073, 1.1308, 0.9059, 0.9059, 5.5261, 6.542, 1.5478,
+      0.7526, 0.7526, 1.0701, 0.2698,
+    ]),
+    2023,
+  ),
+  ISL: listEurostatNfaIndustry.of(
+    row(columns)([
+      2.4739, 3.0619, 2.0127, 2.0127, 2.0127, 2.0127, 2.0127, 7.3359, 1.1882, 0.6981, 0.6981,
+      2.0375, 2.0375, 0.9893, 0.9893, 1.8371, 0.9074, 0.9074, 1.4811, 1.2696, 1.2696, 1.1996,
+      9.5817, 0.0942, 0.1055, 0.1055, 0.5641,
+    ]),
+    2023,
+    {
+      at: words(
+        'Eurostat nama_10_nfa_st, NACE ',
+        {
+          agri: 'A,',
+          mining: 'B,',
+          utilities: 'D+E,',
+          construction: 'F,',
+          'wholesale retail': 'G,',
+          'transport logistics': 'H,',
+          'hotels food_service': 'I,',
+          info_comms: 'J,',
+          'banking insurance': 'K,',
+          real_estate: 'L,',
+          'legal_account prof_other': 'M,',
+          admin_support: 'N,',
+          public_admin: 'O,',
+          education: 'P,',
+          'health social_care': 'Q,',
+          arts_sport: 'R,',
+          rest: 'C,',
+        },
+        ' N11N less N111N (fixed assets without dwellings, net, current replacement cost, CRC_MNAC), 2023, over nama_10_a64 B1G CP_MNAC of the same',
+      ),
+    },
+  ),
+  ITA: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      3.7177, 15.678, 1.5369, 1.5369, 1.5369, 1.5369, 1.5369, 6.7093, 0.6234, 0.8356, 0.8356,
+      5.1591, 5.1591, 1.3321, 1.3321, 2.1849, 0.9797, 0.9797, 1.2887, 0.7156, 0.7156, 0.9914,
+      5.9259, 0.9793, 1.0498, 1.0498, 2.1858, 0.4458,
+    ]),
+    2023,
+  ),
+  JPN: listOecdFixedAssets.of(
+    row(columns3)([
+      3.5698, 6.1398, 2.7117, 2.7117, 2.7117, 2.7117, 2.7117, 0.8759, 1.3238, 1.3238, 5.6349,
+      5.6349, 1.6279, 1.6279, 2.0112, 0.6685, 0.6685, 0.9443, 0.9393, 0.9393, 17.8527, 2.0339,
+      1.1738, 1.1738, 1.3199,
+    ]),
+    2023,
+    {
+      at: words(
+        'OECD DSD_NAMAIN10@DF_TABLE9A, JPN, S1, ISIC ',
+        {
+          agri: 'A,',
+          mining: 'B,',
+          construction: 'F,',
+          'wholesale retail': 'G,',
+          'transport logistics': 'H,',
+          'hotels food_service': 'I,',
+          info_comms: 'J,',
+          'banking insurance': 'K,',
+          real_estate: 'L,',
+          'legal_account prof_other': 'M,',
+          public_admin: 'O,',
+          education: 'P,',
+          'health social_care': 'Q,',
+          arts_sport: 'R,',
+          rest: 'C,',
+        },
+        ' N11N less N111N, current prices, 2023, over DF_TABLE6 B1G of the same',
+      ),
+    },
+  ),
+  KOR: listOecdFixedAssets.of(
+    row(columns4)([
+      2.3738, 1.798, 3.2325, 3.2325, 3.2325, 3.2325, 3.2325, 0.5975, 6.3047, 6.3047, 2.828, 1.0682,
+      1.0682, 2.9326, 10.1623, 2.4984, 1.305, 1.305,
+    ]),
+    2023,
+    {
+      at: words(
+        'OECD DSD_NAMAIN10@DF_TABLE9A, KOR, S1, ISIC ',
+        {
+          agri: 'A, N11N less N111N,',
+          mining: 'B, N11N less N111N,',
+          construction: 'F, N11N less N111N,',
+          'transport logistics': 'H, N11N less N111N,',
+          info_comms: 'J, N11N less N111N,',
+          'banking insurance': 'K, N11N less N111N,',
+          real_estate:
+            'L, N11N less N111N (homes are published for the whole economy only, all taken out here),',
+          public_admin: 'O, N11N less N111N,',
+          education: 'P, N11N less N111N,',
+          'health social_care': 'Q, N11N less N111N,',
+          rest: 'C, N11N less N111N,',
+        },
+        ' current prices, 2023, over DF_TABLE6 B1G of the same',
+      ),
+      note: words(
+        'Machines, buildings other than homes, roads and software, as years of what this kind of business ',
+        {
+          'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+            'adds; the ratio of ISIC section C, shared by the kinds of business in it',
+          'transport logistics':
+            'adds; the ratio of ISIC section H, shared by the kinds of business in it',
+          'banking insurance':
+            'adds; the ratio of ISIC section K, shared by the kinds of business in it',
+          'health social_care':
+            'adds; the ratio of ISIC section Q, shared by the kinds of business in it',
+          rest: 'adds',
+        },
+      ),
+    },
+  ),
+  LTU: listEurostatNfaIndustry.of(
+    row(columns)([
+      5.3253, 3.3426, 1.6302, 1.6302, 1.6302, 1.6302, 1.6302, 6.9574, 1.2451, 1.0061, 1.0061,
+      2.4016, 2.4016, 1.1129, 1.1129, 1.9987, 0.4099, 0.4099, 2.6653, 1.2933, 1.2933, 1.9094,
+      8.9963, 1.0385, 0.6081, 0.6081, 1.1592,
+    ]),
+    2023,
+    {
+      at: words(
+        'Eurostat nama_10_nfa_st, NACE ',
+        {
+          agri: 'A,',
+          mining: 'B,',
+          utilities: 'D+E,',
+          construction: 'F,',
+          'wholesale retail': 'G,',
+          'transport logistics': 'H,',
+          'hotels food_service': 'I,',
+          info_comms: 'J,',
+          'banking insurance': 'K,',
+          real_estate: 'L,',
+          'legal_account prof_other': 'M,',
+          admin_support: 'N,',
+          public_admin: 'O,',
+          education: 'P,',
+          'health social_care': 'Q,',
+          arts_sport: 'R,',
+          rest: 'C,',
+        },
+        ' N11N less N111N (fixed assets without dwellings, net, current replacement cost, CRC_MNAC), 2023, over nama_10_a64 B1G CP_MNAC of the same',
+      ),
+    },
+  ),
+  LUX: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      24.2003, 2.6676, 2.5911, 2.5911, 2.5911, 2.5911, 2.5911, 12.813, 1.0334, 1.0246, 1.0246,
+      2.8616, 2.8616, 1.2849, 1.2849, 2.1403, 0.3403, 0.3403, 3.3945, 0.3988, 0.3988, 1.5398,
+      6.7407, 2.4997, 1.145, 1.145, 9.025, 0.8782,
+    ]),
+    2023,
+  ),
+  LVA: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      3.9494, 2.2301, 1.9083, 1.9083, 1.9083, 1.9083, 1.9083, 6.5342, 1.0131, 0.8769, 0.8769,
+      3.2429, 3.2429, 1.9456, 1.9456, 1.1196, 0.5555, 0.5555, 3.7011, 1.0001, 1.0001, 1.3294,
+      5.6184, 1.1262, 1.0741, 1.0741, 2.0463, 1.0621,
+    ]),
+    2023,
+  ),
+  MLT: listEurostatNfaIndustry.of(
+    row(columns5)([
+      15.092, 1.8268, 1.8268, 1.8268, 1.8268, 1.8268, 1.4019, 0.986, 0.986, 2.3644, 2.3644, 1.7926,
+      1.7926, 0.7706, 0.8157, 0.8157, 0.456, 0.5605, 0.5605, 2.7315, 4.4564, 0.9606, 1.0873, 1.0873,
+      0.6946, 1.0388,
+    ]),
+    2023,
+    {
+      at: words(
+        'Eurostat nama_10_nfa_st, NACE ',
+        {
+          agri: 'A,',
+          construction: 'F,',
+          'wholesale retail': 'G,',
+          'transport logistics': 'H,',
+          'hotels food_service': 'I,',
+          info_comms: 'J,',
+          'banking insurance': 'K,',
+          real_estate: 'L,',
+          'legal_account prof_other': 'M,',
+          admin_support: 'N,',
+          public_admin: 'O,',
+          education: 'P,',
+          'health social_care': 'Q,',
+          arts_sport: 'R,',
+          personal_household: 'S+T,',
+          rest: 'C,',
+        },
+        ' N11N less N111N (fixed assets without dwellings, net, current replacement cost, CRC_MNAC), 2023, over nama_10_a64 B1G CP_MNAC of the same',
+      ),
+    },
+  ),
+  NLD: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      3.6387, 7.4583, 1.7551, 1.7551, 1.7551, 1.7551, 1.7551, 4.793, 0.6339, 0.6374, 0.6374, 2.6787,
+      2.6787, 0.6177, 0.6177, 1.3721, 0.616, 0.616, 2.0516, 0.5848, 0.5848, 0.8943, 6.3765, 1.5038,
+      0.9391, 0.9391, 0.9122, 0.6803,
+    ]),
+    2023,
+  ),
+  NOR: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      2.969, 0.946, 1.582, 1.582, 1.582, 1.582, 1.582, 3.586, 0.9686, 0.6596, 0.6596, 3.1426,
+      3.1426, 0.9272, 0.9272, 1.178, 0.86, 0.86, 1.9051, 0.6105, 0.6105, 0.7723, 6.9679, 2.7203,
+      1.23, 1.23, 4.5084, 1.0156,
+    ]),
+    2022,
+  ),
+  POL: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      1.0255, 1.2151, 1.0115, 1.0115, 1.0115, 1.0115, 1.0115, 2.8089, 0.4389, 0.6459, 0.6459,
+      3.1548, 3.1548, 1.0678, 1.0678, 0.6823, 0.4461, 0.4461, 0.9846, 0.4309, 0.4309, 0.9316, 1.217,
+      1.2084, 0.6425, 0.6425, 3.9816, 1.257,
+    ]),
+    2023,
+  ),
+  PRT: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      2.2489, 4.0331, 2.0912, 2.0912, 2.0912, 2.0912, 2.0912, 8.571, 0.9266, 1.1779, 1.1779, 3.215,
+      3.215, 1.5811, 1.5811, 1.667, 0.5579, 0.5579, 0.996, 1.0999, 1.0999, 0.8268, 5.0835, 0.945,
+      1.4583, 1.4583, 2.6303, 0.697,
+    ]),
+    2023,
+  ),
+  ROU: listEurostatNfaIndustry.of(
+    row(columns)([
+      4.3364, 7.8405, 3.945, 3.945, 3.945, 3.945, 3.945, 4.7218, 1.6678, 2.0086, 2.0086, 5.2391,
+      5.2391, 3.6678, 3.6678, 1.308, 1.6186, 1.6186, 0.9752, 0.8199, 0.8199, 1.6349, 11.7308,
+      1.6503, 1.4672, 1.4672, 7.3256,
+    ]),
+    2023,
+    {
+      at: words(
+        'Eurostat nama_10_nfa_st, NACE ',
+        {
+          agri: 'A,',
+          mining: 'B,',
+          utilities: 'D+E,',
+          construction: 'F,',
+          'wholesale retail': 'G,',
+          'transport logistics': 'H,',
+          'hotels food_service': 'I,',
+          info_comms: 'J,',
+          'banking insurance': 'K,',
+          real_estate: 'L,',
+          'legal_account prof_other': 'M,',
+          admin_support: 'N,',
+          public_admin: 'O,',
+          education: 'P,',
+          'health social_care': 'Q,',
+          arts_sport: 'R,',
+          rest: 'C,',
+        },
+        ' N11N less N111N (fixed assets without dwellings, net, current replacement cost, CRC_MNAC), 2023, over nama_10_a64 B1G CP_MNAC of the same',
+      ),
+    },
+  ),
+  SVK: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      4.4616, 3.9761, 2.6987, 2.6987, 2.6987, 2.6987, 2.6987, 7.5058, 1.1334, 1.6486, 1.6486,
+      3.8993, 3.8993, 1.6065, 1.6065, 1.6839, 1.2973, 1.2973, 0.9436, 1.1838, 1.1838, 1.3016,
+      5.5514, 1.6257, 0.9383, 0.9383, 2.1539, 1.0256,
+    ]),
+    2023,
+  ),
+  SVN: listEurostatNfaIndustry.of(
+    row(INDUSTRIES)([
+      4.6151, 4.1105, 1.9777, 1.9777, 1.9777, 1.9777, 1.9777, 4.7516, 0.932, 1.7977, 1.7977, 4.3972,
+      4.3972, 2.8375, 2.8375, 1.8606, 1.0287, 1.0287, 1.2069, 1.5597, 1.5597, 0.5332, 8.0697, 1.726,
+      1.0565, 1.0565, 3.5345, 1.3588,
+    ]),
+    2023,
+  ),
+  SWE: listEurostatNfaIndustry.of(
+    row(columns)([
+      8.1042, 2.5592, 1.9985, 1.9985, 1.9985, 1.9985, 1.9985, 9.5246, 0.841, 1.2379, 1.2379, 6.9277,
+      6.9277, 1.2893, 1.2893, 2.1459, 0.8191, 0.8191, 3.2348, 1.1531, 1.1531, 0.9419, 7.2092, 1.396,
+      0.9419, 0.9419, 3.2689,
+    ]),
+    2023,
+    {
+      at: words(
+        'Eurostat nama_10_nfa_st, NACE ',
+        {
+          agri: 'A,',
+          mining: 'B,',
+          utilities: 'D+E,',
+          construction: 'F,',
+          'wholesale retail': 'G,',
+          'transport logistics': 'H,',
+          'hotels food_service': 'I,',
+          info_comms: 'J,',
+          'banking insurance': 'K,',
+          real_estate: 'L,',
+          'legal_account prof_other': 'M,',
+          admin_support: 'N,',
+          public_admin: 'O,',
+          education: 'P,',
+          'health social_care': 'Q,',
+          arts_sport: 'R,',
+          rest: 'C,',
+        },
+        ' N11N less N111N (fixed assets without dwellings, net, current replacement cost, CRC_MNAC), 2023, over nama_10_a64 B1G CP_MNAC of the same',
+      ),
+    },
+  ),
+} satisfies ByCountry;

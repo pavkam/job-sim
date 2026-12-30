@@ -8,6 +8,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseLine, readTable, toCsv } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/home_lending';
 const READ = '2026-12-30';
@@ -28,15 +29,21 @@ const FILES = {
   irl_loans: ['national/irl_loans.csv', 'https://opendata.centralbank.ie/dataset/19a3f8f6-d20d-421f-8818-591780225567/resource/0c86bb22-83c4-47ee-973e-07736b36a021/download/newmortgagelendingoverview.csv'],
   mlit: ['jpn/rep3.pdf', 'https://www.mlit.go.jp/report/press/content/002012180.pdf'],
   revenue: ['tax/rev.csv', 'https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_GLOBAL@DF_RSGLOBAL,/..S13.T_4100+T_4110+T_4120._T.XDC+PT_B1GQ.A?dimensionAtObservation=AllDimensions&startPeriod=2020&endPeriod=2025'],
-  bea: ['usa/NipaDataA.txt', 'https://apps.bea.gov/national/Release/TXT/NipaDataA.txt'],
+  // Not fetched: the robots file of apps.bea.gov bars the path. A person saves it from
+  // https://apps.bea.gov/national/Release/TXT/NipaDataA.txt to data/raw/home_lending/usa/NipaDataA.txt.
+  bea: ['usa/NipaDataA.txt', undefined],
 };
 const path = (id) => {
   const [name, url] = FILES[id];
   const at = RAW + '/' + name;
-  if (process.env.RESUME !== '1' || !existsSync(at)) {
+  if (url === undefined) {
+    if (!existsSync(at)) {
+      throw new Error('Save ' + at + ' by hand first: see the note at its name.');
+    }
+  } else if (process.env.RESUME !== '1' || !existsSync(at)) {
     mkdirSync(at.slice(0, at.lastIndexOf('/')), { recursive: true });
     const accept = id === 'revenue' ? ['-H', 'Accept: application/vnd.sdmx.data+csv; charset=utf-8; version=2.0; labels=both'] : [];
-    execFileSync('curl', ['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, ...accept, '-o', at, url]);
+    curl(['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, ...accept, '-o', at, url]);
   }
   return at;
 };

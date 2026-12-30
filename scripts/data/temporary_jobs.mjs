@@ -1,10 +1,10 @@
 // Jobs with an end date: the share of employees who have one, and by kind of work the share of all workers.
 // Europe by occupation (Eurostat); elsewhere the country's own branches (ILO) and the gap between occupations within a branch.
 // Run: node scripts/data/temporary_jobs.mjs (RESUME=1 reuses the downloads in data/raw/temporary_jobs)
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { parseLine, quote, readTable } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -12,7 +12,7 @@ const RAW = 'data/raw/temporary_jobs/';
 mkdirSync(RAW, { recursive: true });
 const fetchTo = (url, file, extra = []) => {
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
-    execFileSync('curl', ['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', ...extra, '-o', RAW + file, url]);
+    curl(['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', ...extra, '-o', RAW + file, url]);
   }
   return RAW + file;
 };

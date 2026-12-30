@@ -2,6 +2,7 @@
 // Data, Table 2.4). One download a year. Downloads are parsed, never executed.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
+import { curl } from './download.mjs';
 
 const RAW = 'data/raw/undata';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0';
@@ -30,7 +31,7 @@ export function readAccounts(listOfCountries) {
   for (let year = FROM; year <= TO; year += 1) {
     const path = RAW + '/table24_' + year + '.zip';
     if (process.env.RESUME !== '1' || !existsSync(path)) {
-      execFileSync('curl', ['-g', '-s', '-f', '-L', '-m', '200', '--retry', '3', '-A', UA, '-e', PAGE, '-o', path, FILE + year]);
+      curl(['-g', '-s', '-f', '-L', '-m', '200', '--retry', '3', '-A', UA, '-e', PAGE, '-o', path, FILE + year]);
     }
     const text = execFileSync('unzip', ['-p', path], { encoding: 'utf8', maxBuffer: 1e9 });
     for (const line of text.split('\n').slice(1)) {

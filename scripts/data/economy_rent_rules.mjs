@@ -2,11 +2,11 @@
 //   Germany: shares of leases, IW short report 51/2025 (survey of 5,149 tenants in 2024), and the Civil Code (rent_level_months, rent_rise_cap_3y).
 //   Others: our reading of the remarks in OECD Affordable Housing Database PH6.1 and of a box of the ECB. 1 = the rule for most leases.
 // Countries on which the sources are silent are left out. Needs the downloads of economy_rents.mjs. RESUME=1 uses the saved ones.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readTable, toCsv } from './lib/csv.mjs';
 import { readXlsx } from './lib/office.mjs';
 import { pdfText } from './lib/pdf.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/rents';
 const READ = '2026-12-30';
@@ -22,7 +22,7 @@ const get = (id) => {
   const [name, url] = URLS[id];
   const path = RAW + '/' + name;
   if (process.env.RESUME !== '1' || !existsSync(path)) {
-    execFileSync('curl', ['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, '-o', path, url]);
+    curl(['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, '-o', path, url]);
   }
   return path;
 };

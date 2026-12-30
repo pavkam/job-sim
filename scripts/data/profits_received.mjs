@@ -6,9 +6,9 @@
 // Writes data/facts/countries_profits_received.csv, data/checks/countries_profits_received.csv,
 // data/methods/countries_profits_received.csv and data/effects/profits_received.csv.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { readTable, toCsv } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/banks';
 const READ = '2026-12-30';
@@ -18,7 +18,7 @@ const BOP = 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,BOP/*.CD_T.D_F5_
 const NAME = 'imf_bop_income_credit.csv';
 mkdirSync(RAW, { recursive: true });
 if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + NAME)) {
-  execFileSync('curl', ['-s', '-f', '-L', '-m', '300', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', '-o', RAW + '/' + NAME, BOP]);
+  curl(['-s', '-f', '-L', '-m', '300', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', '-o', RAW + '/' + NAME, BOP]);
 }
 if (!existsSync(RAW + '/wb_gdp_usd.json')) {
   throw new Error('Run scripts/data/profits_abroad.mjs first: it saves the GDP download this script shares.');

@@ -2,12 +2,12 @@
 // What is spent, exported and paid in taxes comes from Taiwan's own statistics office (DGBAS) and Ministry of Finance, state debt and balance from the IMF.
 // Run: node scripts/data/economy_taiwan.mjs. Writes data/facts/economy_taiwan.csv and data/checks/economy_taiwan.csv.
 import { writeFileSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
 const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s));
-const text = execFileSync('curl', ['-s', '-f', '-m', '100', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', 'https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/TWN.NGDPD+LP+NGDP+GGX_NGDP+GGXWDG_NGDP+GGXCNL_NGDP.A?startPeriod=2024&endPeriod=2024']).toString();
+const text = curl(['-s', '-f', '-m', '100', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', 'https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/TWN.NGDPD+LP+NGDP+GGX_NGDP+GGXWDG_NGDP+GGXCNL_NGDP.A?startPeriod=2024&endPeriod=2024']).toString();
 const lines = text.split('\n');
 const h = (lines[0] ?? '').split(',');
 const ix = (n) => h.indexOf(n);
@@ -33,7 +33,7 @@ for (const l of lines.slice(1)) {
 // --- Taiwan's own figures. Both offices answer in SDMX-JSON; the ministry's descriptions break the format, so they are cut out. ---
 const YEAR = 2024;
 const get = (base, query) => {
-  const raw = execFileSync('curl', ['-s', '-f', '-L', '-m', '60', '-A', UA, base + '?sdmx/' + query]).toString();
+  const raw = curl(['-s', '-f', '-L', '-m', '60', '-A', UA, base + '?sdmx/' + query]).toString();
   const { data } = JSON.parse(raw.replace(/"description":"[\s\S]*?","dimensions"/, '"dimensions"'));
   return { series: data.dataSets[0].series, dims: data.structure.dimensions };
 };

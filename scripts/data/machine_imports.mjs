@@ -6,9 +6,9 @@
 // each country's share of all exports of these products, from the same tables; what FIGARO only has as the rest of the world is split
 // by the exports in OECD's TiVA, which is also the second source. Usage: node scripts/data/machine_imports.mjs (RESUME=1 reuses
 // data/raw/machine_imports).
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'job-shock-research-2';
@@ -20,12 +20,12 @@ const YEARS = ['2023', '2022'];
 mkdirSync(RAW, { recursive: true });
 const get = (url, file) => {
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
-    execFileSync('curl', ['-sS', '-f', '-m', '300', '-A', UA, '-o', RAW + file, url]);
+    curl(['-sS', '-f', '-m', '300', '-A', UA, '-o', RAW + file, url]);
   }
   return JSON.parse(readFileSync(RAW + file, 'utf8'));
 };
 const FIGARO = 'BE BG CZ DK DE EE IE EL ES FR HR IT CY LV LT LU HU MT NL AT PL PT RO SI SK FI SE NO CH UK ME MK AL RS TR RU ZA CA US MX AR BR CN JP KR IN ID SA AU'.split(' ');
-const wbc = JSON.parse(execFileSync('curl', ['-sS', '-f', '-m', '120', '-A', UA, 'https://api.worldbank.org/v2/country?format=json&per_page=400']).toString())[1].filter((c) => c.region.id !== 'NA');
+const wbc = JSON.parse(curl(['-sS', '-f', '-m', '120', '-A', UA, 'https://api.worldbank.org/v2/country?format=json&per_page=400']).toString())[1].filter((c) => c.region.id !== 'NA');
 const iso3 = Object.fromEntries(wbc.map((c) => [c.iso2Code, c.id]));
 iso3.EL = 'GRC';
 iso3.UK = 'GBR';
@@ -98,7 +98,7 @@ for (const two of FIGARO) {
 }
 const world = Object.values(sold).reduce((a, b) => a + b, 0);
 if (!(process.env.RESUME === '1' && existsSync(RAW + 'tiva_exports.csv'))) {
-  execFileSync('curl', ['-sS', '-f', '-L', '-m', '300', '-A', UA, '-o', RAW + 'tiva_exports.csv', 'https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/EXGR..C26+C28+J62_63.W.USD.A?startPeriod=' + soldYear + '&endPeriod=' + soldYear + '&format=csvfile']);
+  curl(['-sS', '-f', '-L', '-m', '300', '-A', UA, '-o', RAW + 'tiva_exports.csv', 'https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/EXGR..C26+C28+J62_63.W.USD.A?startPeriod=' + soldYear + '&endPeriod=' + soldYear + '&format=csvfile']);
 }
 const tiva = {};
 {

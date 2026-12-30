@@ -6,8 +6,15 @@ import { detailOf, type Country as EngineCountry, type Fact } from '../src/contr
 import { SECTIONS, type Section } from './bridge';
 import type { Country } from './kit/country';
 import type { Outward } from './kit/link';
-import type { Method, Part, PublishedError, Sealed, Source, Text } from './kit/number';
-import { OUTWARD } from './links';
+import {
+  withWords,
+  wordsAt,
+  type Method,
+  type Part,
+  type PublishedError,
+  type Sealed,
+  type Source,
+} from './kit/number';
 import { detailPublishedLowered } from './methods';
 import { exposure } from './work/exposure';
 import { worldSupply } from './work/supply';
@@ -29,6 +36,8 @@ const LINKS = {
   holdsBondsOf: 'holds_bonds_in',
   holdsSharesOf: 'holds_shares_in',
   ownsCompaniesIn: 'owns_companies_in',
+  banksLendTo: 'bank_loans_to',
+  paysCustomsTo: 'customs_rate_paid',
 } as const satisfies Record<keyof Outward, string>;
 
 /** Every number of a value, by the names of its cell. */
@@ -41,8 +50,6 @@ function* cellsOf(value: unknown, names: readonly string[] = []): Generator<[str
     yield* cellsOf(own, [...names, name]);
   }
 }
-const textOf = (text: Text | undefined, cell: string): string =>
-  typeof text === 'object' ? (text[cell] ?? text.rest ?? '') : (text ?? '');
 
 export function factsOf(country: Country): ReadonlyMap<string, Packed> {
   const facts = new Map<string, Packed>();
@@ -69,8 +76,8 @@ export function factsOf(country: Country): ReadonlyMap<string, Packed> {
           year: from.year,
           quality,
           source: from.source,
-          at: textOf(from.at, cell),
-          note: textOf(from.note, cell),
+          at: wordsAt(from.at, cell),
+          note: wordsAt(from.note, cell),
           ...(method && { method }),
           ...(error && said !== undefined && { error: { ...error, said } }),
         });
@@ -90,9 +97,12 @@ export function factsOf(country: Country): ReadonlyMap<string, Packed> {
   }
   add('tax_by_type', country.taxation.brings);
   for (const [indicator, known] of Object.entries(country.currency.facts(country.code))) {
-    add(indicator, known);
+    add(
+      indicator,
+      withWords(known, words => words.replaceAll('{country}', country.name)),
+    );
   }
-  const outward = OUTWARD[country.code];
+  const outward = country.links;
   for (const name of Object.keys(LINKS) as (keyof Outward)[]) {
     const known = outward?.[name];
     if (known !== undefined) {

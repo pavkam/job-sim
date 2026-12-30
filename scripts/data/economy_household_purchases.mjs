@@ -4,9 +4,9 @@
 // household_import_share: the part of it from other countries. Trade and transport margins stand with shops and transport,
 // as FIGARO books them. What visitors from abroad buy is inside, what residents buy on trips abroad is not, and taxes on
 // products are left out. Only the 50 economies of FIGARO, never filled from others. RESUME=1 uses the saved downloads.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readTable, toCsv } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/figaro';
 const READ = '2026-12-30';
@@ -17,7 +17,7 @@ const OTHER_CODE = { EL: 'GRC', UK: 'GBR' };
 mkdirSync(RAW, { recursive: true });
 
 // Names of the World Bank turn the two letters of FIGARO into three.
-const wb = JSON.parse(execFileSync('curl', ['-s', '-f', '-m', '120', '-A', UA, 'https://api.worldbank.org/v2/country?format=json&per_page=400']).toString())[1];
+const wb = JSON.parse(curl(['-s', '-f', '-m', '120', '-A', UA, 'https://api.worldbank.org/v2/country?format=json&per_page=400']).toString())[1];
 const iso3Of = (two) => OTHER_CODE[two] ?? wb.find((c) => c.iso2Code === two)?.id;
 const TWO = 'BE BG CZ DK DE EE IE EL ES FR HR IT CY LV LT LU HU MT NL AT PL PT RO SI SK FI SE NO CH UK ME MK AL RS TR RU ZA CA US MX AR BR CN JP KR IN ID SA AU'.split(' ');
 
@@ -47,7 +47,7 @@ for (const two of TWO) {
   const iso3 = iso3Of(two);
   const path = RAW + '/into_' + two + '_' + YEAR + '.json';
   if (process.env.RESUME !== '1' || !existsSync(path)) {
-    execFileSync('curl', ['-s', '-f', '--compressed', '-m', '400', '-A', UA, '-o', path, API + '&c_dest=' + two + '&time=' + YEAR]);
+    curl(['-s', '-f', '--compressed', '-m', '400', '-A', UA, '-o', path, API + '&c_dest=' + two + '&time=' + YEAR]);
   }
   const j = JSON.parse(readFileSync(path, 'utf8'));
   const keys = j.id.map((d) => Object.entries(j.dimension[d].category.index).sort((a, b) => a[1] - b[1]).map((e) => e[0]));

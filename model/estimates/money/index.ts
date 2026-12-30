@@ -1,0 +1,1 @@
+export { loansFollowTheRate } from './loansFollowTheRate';

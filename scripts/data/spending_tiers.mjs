@@ -1,12 +1,13 @@
 // Cheap and expensive kinds inside a kind of business, and trading down to the cheap kind in a slump.
 // Reads Jaimovich, Rebelo and Wong, "Trading Down and the Business Cycle" (April 2018 author copy), Tables 1 and 2
 // (US 2007 and 2012: sales, jobs per million dollars of sales and market share by price tier) and Tables 5-6 (NPD
-// restaurant data), and BEA NIPA Table 2.4.3 for how far US spending fell below its 2004-2007 trend by 2012.
+// restaurant data), and OECD annual national accounts Table 5 for how far US spending fell below its 2004-2007 trend by 2012.
 // Writes data/effects/spending_tiers.csv and data/sources/spending_tiers.csv. RESUME=1 uses the saved downloads.
 // Needs pdftotext. Downloads are data: they are parsed, never executed.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { quote } from './lib/csv.mjs';
+import { parseLine, quote } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/spending';
 const READ = '2026-12-29';
@@ -14,13 +15,12 @@ const UA = 'Mozilla/5.0 (X11; Linux x86_64) research-data-reader';
 const JRW = 'https://www.kellogg.northwestern.edu/faculty/rebelo/htm/Trading.pdf';
 const FILES = {
   'jrw_trading_down.pdf': JRW,
-  'NipaDataA.txt': 'https://apps.bea.gov/national/Release/TXT/NipaDataA.txt',
-  'SeriesRegister.txt': 'https://apps.bea.gov/national/Release/TXT/SeriesRegister.txt',
+  'oecd_usa_t5.csv': 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5_T501,/A.USA..........?startPeriod=2000&dimensionAtObservation=AllDimensions&format=csvfilewithlabels',
 };
 mkdirSync(RAW, { recursive: true });
 for (const [name, url] of Object.entries(FILES)) {
   if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '300', '-A', UA, '-o', RAW + '/' + name, url]);
+    curl(['-s', '-f', '-L', '-m', '300', '-A', UA, '-o', RAW + '/' + name, url]);
   }
 }
 const text = execFileSync('pdftotext', ['-layout', '-q', RAW + '/jrw_trading_down.pdf', '-'], { maxBuffer: 1 << 28 })
@@ -59,19 +59,15 @@ const cyclical = all / cyc;
 // NPD: quick-service share of restaurant spending, 2007 and 2012 (Table 6, in the text).
 const [, npd07, npd12] = has(/market share of quick-service restaurants rose from (\d+\.\d) percent to (\d+(?:\.\d)?) percent/).map(Number);
 
-// BEA: real spending by 2012 against the 2004-2007 trend.
-const register = readFileSync(RAW + '/SeriesRegister.txt', 'utf8').split('\n');
-const code = register.map(l => /^([^,]+),"[^"]*","[^"]*","[^"]*",[^,]*,[^,]*T20403:1(?:\||,)/.exec(l)).find(Boolean)?.[1];
-const pce = {};
-for (const l of readFileSync(RAW + '/NipaDataA.txt', 'utf8').split('\n')) {
-  const [c, year, value] = l.split(',');
-  if (c === code) {
-    pce[year] = Number(String(value).replace(/"/g, ''));
-  }
-}
+// OECD Table 5 in constant prices: real household spending of the United States by 2012 against its 2004-2007 trend.
+const [head, ...rows] = readFileSync(RAW + '/oecd_usa_t5.csv', 'utf8').split(/\r?\n/).filter(line => line !== '').map(parseLine);
+const col = name => head.indexOf(name);
+/** Constant prices, national money, by purpose and year. */
+const inVolume = rows.filter(row => row[col('UNIT_MEASURE')] === 'XDC' && ['L', 'LR'].includes(row[col('PRICE_BASE')]));
+const pce = Object.fromEntries(inVolume.filter(row => row[col('EXPENDITURE')] === '_T').map(row => [row[col('TIME_PERIOD')], Number(row[col('OBS_VALUE')])]));
 const belowTrend = -(Math.log(pce['2012'] / pce['2007']) - (5 / 3) * Math.log(pce['2007'] / pce['2004']));
 if (!(belowTrend > 0.05 && belowTrend < 0.2)) {
-  throw new Error('BEA: US spending below trend by 2012 = ' + belowTrend);
+  throw new Error('OECD: US spending below trend by 2012 = ' + belowTrend);
 }
 
 // The basic kind is the low tier; higher-priced is middle and high together.
@@ -87,7 +83,7 @@ function tiers(names) {
 }
 const r2 = x => Math.round(x * 100) / 100;
 const r3 = x => Math.round(x * 1000) / 1000;
-const SOURCES = 'jaimovich_rebelo_wong_2018|bea_nipa_243';
+const SOURCES = 'jaimovich_rebelo_wong_2018|oecd_household_volumes';
 const GROUPS = [
   ['food_service', 'restaurants, cafes and takeaways', ['Food services and drinking places'], 'Table 1 (PDF p. 10), Food services and drinking places'],
   ['retail', 'shops', ['Home furnishings and appliances', 'Grocery stores', 'Clothing stores', 'General merchandise stores'], 'Table 1 (PDF p. 10), home furnishings, grocery, clothing and general merchandise stores weighted by 2007 sales'],
@@ -108,7 +104,7 @@ for (const [sector, words, names, where] of GROUPS) {
       where + ': employees per million dollars of sales by tier, 2007; basic ' + r2(t.jobsBasic), 'medium',
       'A dollar spent at the higher-priced kind of ' + words + ' pays for about ' + r2(t.jobsRatio) + ' times as many jobs as a dollar at the basic kind. Low 1: no difference.'],
     ['trading_down_' + sector, 'household_spending_below_trend', 'basic_tier_share', 'points', r3(perPoint * cyclical), r3(Math.min(low, perPoint * cyclical)), r3(perPoint), 'points of the sales of the kind of business that move to the basic kind per 1% that buyers spend below trend', 0, 'WLD', SOURCES,
-      where + ' against Table 2 (2012, PDF p. 10): low-tier share ' + r3(t.basic) + ' to ' + r3(t.basic + t.shift) + '; PDF p. 11: of the jobs lost through trading down, ' + all + ' of ' + cyc + ' points were not trend; BEA Table 2.4.3 line 1: US spending ' + Math.round(belowTrend * 1000) / 10 + '% below its 2004-2007 trend by 2012' + (isFood ? '; NPD quick-service share ' + npd07 + '% to ' + npd12 + '% (PDF p. 15)' : ''), 'low',
+      where + ' against Table 2 (2012, PDF p. 10): low-tier share ' + r3(t.basic) + ' to ' + r3(t.basic + t.shift) + '; PDF p. 11: of the jobs lost through trading down, ' + all + ' of ' + cyc + ' points were not trend; OECD Table 5 in constant prices: US household spending ' + Math.round(belowTrend * 1000) / 10 + '% below its 2004-2007 trend by 2012' + (isFood ? '; NPD quick-service share ' + npd07 + '% to ' + npd12 + '% (PDF p. 15)' : ''), 'low',
       'When buyers spend 1% less than they would have, about ' + r2(perPoint * cyclical) + ' points of the sales of ' + words + ' move from the higher-priced to the basic kind: the basic kind can gain while the higher-priced loses. One US episode, 2007-2012. High: all of the shift, trend included. Low: ' + (isFood ? 'restaurant traffic data, which count chains by their kind of service, show a smaller shift.' : 'half the part that was not trend.')],
   );
 }

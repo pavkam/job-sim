@@ -2,8 +2,8 @@
 // Run: node scripts/data/economy_bands.mjs. The OECD publishes fifths of the population; each fifth is given to its two tenths (d1 and d2 from the poorest fifth, and so on).
 // saving rate of a fifth = 1 - consumption expenditure / disposable income. Writes data/facts/economy_bands.csv and data/checks/economy_bands.csv.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import { incomeShares, splitFifth } from './lib/split.mjs';
+import { curl } from './lib/download.mjs';
 
 const SHARES = incomeShares();
 
@@ -13,7 +13,7 @@ const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""')
 mkdirSync('data/raw/economy', { recursive: true });
 const get = (id, df, file) => {
   if (!existsSync(file)) {
-    const t = execFileSync('curl', ['-s', '-f', '-m', '300', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,' + id + '@' + df + '/all?startPeriod=2012&dimensionAtObservation=AllDimensions'], { maxBuffer: 1 << 30 });
+    const t = curl(['-s', '-f', '-m', '300', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,' + id + '@' + df + '/all?startPeriod=2012&dimensionAtObservation=AllDimensions'], { maxBuffer: 1 << 30 });
     writeFileSync(file, t);
   }
   const lines = readFileSync(file, 'utf8').split('\n');

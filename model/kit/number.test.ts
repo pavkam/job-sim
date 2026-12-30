@@ -178,7 +178,7 @@ describe('numbers that know where they come from', () => {
   });
 
   it('a published error stays with its number, through tables, joints and calculations', () => {
-    const there = from.whoGhoImr.at('Low and High', 2025);
+    const there = from.censusHvs2025q4.at('Low and High', 2025);
     const table = joined(
       measured(share({ d1: 0.4, d2: 0.5 }), here).within(
         { d1: { low: 0.3355, high: 0.4645, covers: 0.95 } },

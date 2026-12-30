@@ -63,21 +63,21 @@ Today both run by the standard rules with their own facts. In Ghana that already
 
 ## Countries as code
 
-The tables in `data/` are on their way to typed objects ([the decision](../decisions/world-as-code.md)). Three countries stand in `model/` so far, beside their tables: Brazil, the United States and Germany. Until the day of the switch the app and the engine read the tables, and `WORLD=check npx vitest run --project logic model/model.test.ts` holds both to the same numbers, years, origins and results. It runs when asked, since facts still land in the tables every day.
+All 180 countries that can be simulated stand in `model/` as typed objects ([the decision](../decisions/world-as-code.md)), beside the tables in `data/`. Until the day of the switch the app and the engine read the tables. `WORLD=check npx vitest run --project logic model/model.test.ts` holds both to the same numbers, years, origins, places, notes and results, for every country. New facts go into `model/`. The tables stay as they are until they go.
 
 | Where | What |
 | --- | --- |
-| `model/countries/brazil.ts` | the country, to read and to change |
-| `model/countries/brazil/` | its details in the same sections, and the large tables that a script writes |
-| `model/money/`, `model/taxation/` | currencies with their bank and taxes, each with its rule |
-| `model/regions/euro.ts` | what the countries with the euro share. A country built on it says only what is its own |
-| `model/links/` | what a country sells to others and owns there |
-| `model/sources.ts`, `model/methods.ts` | every source and method, once |
+| `model/countries/brazil.ts` | the whole country in one file, from top to bottom: who lives there, work and pay, the state, money, trade, companies, homes, crime |
+| `model/series/` | what a publisher's list says of all its numbers: whose it is, where it stands, in which unit, how far off it may be. A country then says `by.work.unemployed.of(0.05832, 2025)` |
+| `model/tables/` | large tables of one publisher, one file each, with a line for each country |
+| `model/estimates/` | what our methods gave for each country. A country names the method, `estimatedBy(method.gapMedianPeers)`, and an editor shows the number over the name of the fact |
+| `model/money/`, `model/taxation/` | currencies with their bank and taxes, each with its rule. A currency that several countries share or hold on to is an object of its own |
+| `model/sources.ts`, `model/methods.ts`, `model/notes.ts` | every source, method and shared note, once |
 | `model/kit/` | the types |
 | `model/simulation.ts` | the only door: `simulation({ countries: [brazil], scenario })` |
 
-**To change a number**, change it in the country with its source, its place there and its year. A number without a source, in the wrong unit, or an estimate without a method doesn't compile: `npx tsc -p tsconfig.model.json` says where. `model/mistakes.test.ts` lists what must never compile. **To change a rule**, give the country another object, such as `taxation: { ...normalTaxation.adjusted({ brings }), rule: yourRule }`.
+**To change a number**, change it in the country, with its year. If its place in the source or the note differs from the list, say so there: `.of(0.302406, 2025, { at: '…', note: '…' })`. A number that no list has names its source itself: `measured(months(5), from.brazilLaw7998.at('…', 2015))`. A number without a source, in the wrong unit, or an estimate that nobody has worked out doesn't compile: `npx tsc -p tsconfig.model.json` says where. `model/mistakes.test.ts` lists what must never compile. **To change a rule**, give the country another object, such as `taxation: { ...normalTaxation.adjusted({ brings }), rule: yourRule }`.
 
 Objects carry functions, and those can't travel to the worker of the app. So `model/pack.ts` makes the same flat facts of a country that the app loads today, and the engine makes the objects again from them.
 
-`node scripts/world/convert.mjs BRA USA DEU` writes the details, tables and links again from `data/`. It never writes over a country's own file, and stops at a fact that has no place in `model/bridge.ts`. Until the switch, facts go into `data/` as before: nobody has to write them twice.
+`node scripts/world/convert.mjs --anew all` wrote all of this from the tables. It overwrites what was changed by hand, so nobody runs it once a country has changed in `model/`. It goes with the tables.

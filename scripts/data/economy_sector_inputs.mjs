@@ -8,9 +8,9 @@
 // Run after economy_sut.mjs and economy_wiod.mjs: node scripts/data/economy_sector_inputs.mjs.
 // Writes data/facts/economy_sector_inputs.csv and data/checks/economy_sector_inputs.csv.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import { median } from './lib/fill.mjs';
 import { parseLine } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const TODAY = '2026-12-29';
@@ -44,7 +44,7 @@ function tableOf(geo) {
   const path = `data/raw/economy/naiodom_${geo}.json`;
   if (!existsSync(path)) {
     const url = `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_cp1700?format=JSON&lang=en&unit=MIO_EUR&stk_flow=DOM&geo=${geo}&sinceTimePeriod=2019`;
-    writeFileSync(path, execFileSync('curl', ['-s', '-m', '120', '-A', UA, url], { maxBuffer: 1 << 28 }));
+    writeFileSync(path, curl(['-s', '-m', '120', '-A', UA, url], { maxBuffer: 1 << 28 }));
   }
   const { dimension, value } = JSON.parse(readFileSync(path, 'utf8'));
   if (!dimension || !value) {

@@ -1,7 +1,7 @@
 import { estimated, measured, share } from '../kit/number';
 import { unionGdpWeight } from '../methods';
 import { inflationTarget, monetaryRegime as preliminary } from '../notes';
-import { ecbPage, imfAr2026, policyRates, worldBank } from '../sources';
+import { ecbBulgariaEuro, ecbPage, imfAr2026, policyRates, worldBank } from '../sources';
 import { sharedCurrency } from './currency';
 
 /** One bank sets one rate for all of them, so a slump in a small country hardly moves it. */
@@ -9,16 +9,40 @@ export const euro = sharedCurrency({
   name: 'euro',
   code: 'EUR',
   union: 'EMU',
-  seen: imfAr2026.at('Appendix II.9, EMU: free floating', 2026, preliminary),
-  bank: {
-    name: 'European Central Bank',
-    rate: measured(share(0.025), policyRates.at('WS_CBPOL, end of November, XM', 2026)),
-    target: measured(
-      share(0.02),
-      ecbPage.at('Its strategy: 2% over the medium term', 2026, inflationTarget),
+  seen: imfAr2026.at(
+    {
+      NLD: 'Appendix II.9, pp. 19-23: The Netherlands, row "Free floating", column "Other", EMU',
+      SVK: 'Appendix II.9, pp. 19-23: Slovak Rep., row "Free floating", column "Other", EMU',
+      rest: 'Appendix II.9, pp. 19-23: {country}, row "Free floating", column "Other", EMU',
+    },
+    2026,
+    preliminary,
+  ),
+  seenElsewhere: {
+    BGR: ecbBulgariaEuro.at(
+      'ECB, "Bulgaria and the euro": "Bulgaria joined the euro area on 1 January 2026"',
+      2026,
+      "The IMF's table of April 2026 still has peg|EUR|EMU",
     ),
   },
-  /** Each member's part of the GDP of all. */
+  bank: {
+    name: 'European Central Bank',
+    rate: measured(
+      share(0.025),
+      policyRates.at(
+        'BIS WS_CBPOL, monthly, end of period, 2026-11, euro area (XM), the rate of the euro area for a member',
+        2026,
+      ),
+    ),
+    target: measured(
+      share(0.02),
+      ecbPage.at(
+        'European Central Bank strategy: 2% over the medium term, for a member of the euro area',
+        2026,
+        inflationTarget,
+      ),
+    ),
+  },
   members: estimated(
     share({
       AUT: 0.0324094,
@@ -44,6 +68,9 @@ export const euro = sharedCurrency({
       SVN: 0.00445121,
     }),
     unionGdpWeight,
-    worldBank.at('NY.GDP.MKTP.CD of the 21 members', 2025),
+    worldBank.at(
+      'NY.GDP.MKTP.CD of the 21 members of EMU with a GDP: BGR AUT BEL HRV CYP EST FIN FRA DEU GRC IRL ITA LVA LTU LUX MLT NLD PRT SVK SVN ESP',
+      2025,
+    ),
   ),
 });

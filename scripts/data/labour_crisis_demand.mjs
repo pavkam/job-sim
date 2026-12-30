@@ -5,9 +5,9 @@
  * Writes data/episodes/{,checks/}labour_crisis_demand.csv and data/{sources,methods}/labour_crisis_demand.csv.
  * Run: node scripts/data/labour_crisis_demand.mjs  (RESUME=1 reuses data/raw/crisis_demand/)
  */
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { quote, readTable } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/crisis_demand';
 const ME = 'researcher-1';
@@ -21,7 +21,7 @@ mkdirSync(RAW, { recursive: true });
 const read = (name, query) => {
   const path = RAW + '/' + name + '.json';
   if (!process.env.RESUME || !existsSync(path)) {
-    execFileSync('curl', ['-sSL', '--fail', '--retry', '3', '-A', UA, '-o', path, API + query + '&format=JSON']);
+    curl(['-sSL', '--fail', '--retry', '3', '-A', UA, '-o', path, API + query + '&format=JSON']);
   }
   const { id, size, dimension, value } = JSON.parse(readFileSync(path, 'utf8'));
   return (codes) => {

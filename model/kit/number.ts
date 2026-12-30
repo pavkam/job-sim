@@ -82,6 +82,8 @@ export interface Part {
 
 /** The source gives no error. That isn't an error of 0: everything worked out from this number says so. */
 export const notStated = 'not stated';
+/** No error is known to us: the publisher states none, or nobody has read it yet. Where a country has one it says it with `within`. */
+export const noneKnown = 'none known to us';
 /**
  * How far off a number may be. A plain number is one standard error, in the unit of the value: about two times in three the truth
  * lies no further away. `covers` is the interval that a source gives. A low and a high alone are the ends of what we think possible,
@@ -345,6 +347,7 @@ class Known<U extends Unit, V = number> implements Sealed {
   }
 }
 export type { Known };
+export const isKnown = (one: unknown): one is Sealed => one instanceof Known;
 
 /** The one place where numbers are worked out, so that going through a calculation again gives the same to the last bit. */
 export function worked(how: Made['how'], of: readonly number[]): number {
@@ -365,9 +368,33 @@ export function worked(how: Made['how'], of: readonly number[]): number {
   }
 }
 
+/** Changes every text of it. */
+export const reworded = (text: Text, change: (words: string) => string): Text =>
+  typeof text === 'string'
+    ? change(text)
+    : Object.fromEntries(Object.entries(text).map(([cell, own]) => [cell, change(own)]));
+/**
+ * Words that differ from cell to cell only in the middle: `words('Page ', { d1: '4', 'd2 d3': '5' }, ' of the yearbook')`. Cells with
+ * the same words stand together. In a table with rows and columns the name of a row stands for all its cells.
+ */
+export const words = (
+  before: string,
+  cells: Readonly<Record<string, string>>,
+  after = '',
+): Readonly<Record<string, string>> =>
+  Object.fromEntries(
+    Object.entries(cells).flatMap(([names, own]) =>
+      names.split(' ').map(name => [name, before + own + after]),
+    ),
+  );
+/** The words for one cell. {cell} stands for its name. */
+export const wordsAt = (text: Text | undefined, cell: string): string =>
+  typeof text === 'object'
+    ? (text[cell] ?? text[cell.split('.')[0]!] ?? text.rest ?? '')
+    : (text ?? '').replaceAll('{cell}', cell);
 const textAt = (text: Text, name: string): Text => {
   if (typeof text === 'string') {
-    return text;
+    return text.replaceAll('{cell}', name);
   }
   const inside = Object.entries(text).flatMap(([cell, own]) =>
     cell === 'rest'
@@ -453,6 +480,22 @@ export const sum = <U extends Unit>(...all: readonly [Known<U>, ...Known<U>[]]):
     sameUnit<U>(all),
     all.map(() => 1),
   );
+/** The same with other words about its place and in its notes. */
+export function withWords(known: Sealed, change: (words: string) => string): Sealed {
+  const parts = known.parts.map(part => {
+    const { at, note } = part.from;
+    const words = {
+      at: reworded(at, change),
+      ...(note !== undefined && { note: reworded(note, change) }),
+    };
+    const same =
+      JSON.stringify(words) === JSON.stringify({ at, ...(note !== undefined && { note }) });
+    return same ? part : { ...part, from: { ...part.from, ...words } };
+  });
+  return parts.every((part, k) => part === known.parts[k])
+    ? known
+    : make({ unit: known.unit, value: known.value, parts, said: saidIn(parts) });
+}
 /** The same number in a country that uses it as its own, with what that means there. */
 export const lent = <U extends Unit>(known: Known<U>, note: string, method: Method): Known<U> =>
   make({
@@ -502,6 +545,7 @@ export const index = quantity('index');
 export const per100k = quantity('per 100,000');
 export const perMillion = quantity('per million');
 export const aYear = quantity('a year');
+export const calendarYear = quantity('calendar year');
 export const count = quantity('count');
 export const dollarsAYearEach = quantity('dollars a year each');
 export const monthsAYear = quantity('months a year');

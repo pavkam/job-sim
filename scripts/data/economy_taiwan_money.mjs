@@ -3,9 +3,9 @@
 // from its central bank (CBC), the IMF World Economic Outlook and its statistics office (DGBAS).
 // Run: node scripts/data/economy_taiwan_money.mjs (RESUME=1 uses the saved pages). Writes data/facts, checks, sources and
 // methods/economy_taiwan_money.csv. Pages are read as text, never run.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseLine, toCsv } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/taiwan';
 const READ = '2026-12-30';
@@ -19,7 +19,7 @@ const PAGES = {
 mkdirSync(RAW, { recursive: true });
 for (const [name, [url, extra]] of Object.entries(PAGES)) {
   if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '100', '-A', UA, ...extra, '-o', RAW + '/' + name, url]);
+    curl(['-s', '-f', '-L', '-m', '100', '-A', UA, ...extra, '-o', RAW + '/' + name, url]);
   }
 }
 const text = (name) => readFileSync(RAW + '/' + name, 'utf8').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');

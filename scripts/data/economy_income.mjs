@@ -6,8 +6,8 @@
 // Tax: D5, current taxes on income and wealth paid. Newest year in which a country has all of these.
 // Run: node scripts/data/economy_income.mjs. Writes data/facts/economy_income.csv and data/checks/economy_income.csv.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import { incomeShares, splitFifth } from './lib/split.mjs';
+import { curl } from './lib/download.mjs';
 
 const SHARES = incomeShares();
 
@@ -17,7 +17,7 @@ const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""')
 mkdirSync('data/raw/economy', { recursive: true });
 const FILE = 'data/raw/economy/dna_inc.csv';
 if (!existsSync(FILE)) {
-  writeFileSync(FILE, execFileSync('curl', ['-s', '-m', '300', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_EGDNA_INC_INC@DF_INC_INC/all?startPeriod=2012&dimensionAtObservation=AllDimensions'], { maxBuffer: 1 << 30 }));
+  writeFileSync(FILE, curl(['-s', '-m', '300', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_EGDNA_INC_INC@DF_INC_INC/all?startPeriod=2012&dimensionAtObservation=AllDimensions'], { maxBuffer: 1 << 30 }));
 }
 const keep = new Set(JSON.parse(readFileSync('data/raw/economy/countries_kept.json', 'utf8')));
 const lines = readFileSync(FILE, 'utf8').split('\n');

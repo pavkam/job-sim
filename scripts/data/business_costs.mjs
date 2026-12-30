@@ -3,8 +3,8 @@
 // OECD supply-use tables: DF_USEVA_T1600 (output P1, intermediate consumption P2, wages D11 by activity)
 // and DF_INDICATOR_P2_PRODUCT_SHARE_B (products in intermediate consumption, domestic supply only).
 // Writes data/build/business_costs_by_section.csv. RESUME=1 reuses data/raw/prices.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/prices';
 const OUT = 'data/build/business_costs_by_section.csv';
@@ -17,7 +17,7 @@ mkdirSync('data/build', { recursive: true });
 const fetchTo = (name, url) => {
   const path = RAW + '/' + name;
   if (!(process.env.RESUME && existsSync(path))) {
-    execFileSync('curl', ['-sS', '-L', '--max-time', '400', '-A', UA, '-H', 'Accept: ' + ACCEPT, '-o', path, url]);
+    curl(['-sS', '-L', '--max-time', '400', '-A', UA, '-H', 'Accept: ' + ACCEPT, '-o', path, url]);
   }
   return readFileSync(path, 'utf8');
 };

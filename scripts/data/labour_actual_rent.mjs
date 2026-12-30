@@ -3,9 +3,9 @@
 // Eurostat's budget survey (COICOP 04.1) by fifth, the US Consumer Expenditure Survey (rented dwellings), Japan's family survey
 // (rents for dwelling and land) and Brazil's POF (rent paid in money). Checked against Eurostat's national accounts.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readTable, toCsv } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/rents';
 const READ = '2026-12-30';
@@ -17,7 +17,7 @@ mkdirSync(RAW, { recursive: true });
 const get = (name, url, more = []) => {
   const path = RAW + '/' + name;
   if (process.env.RESUME !== '1' || !existsSync(path)) {
-    execFileSync('curl', ['-g', '-s', '-f', '-L', '--compressed', '-m', '200', '--retry', '3', '-A', UA, ...more, '-o', path, url]);
+    curl(['-g', '-s', '-f', '-L', '--compressed', '-m', '200', '--retry', '3', '-A', UA, ...more, '-o', path, url]);
   }
   return JSON.parse(readFileSync(path, 'utf8'));
 };

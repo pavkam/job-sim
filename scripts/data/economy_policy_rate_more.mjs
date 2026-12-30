@@ -4,8 +4,8 @@
 // central bank's own page, read with a pattern that must match or the script stops.
 // Run: node scripts/data/economy_policy_rate_more.mjs (RESUME=1 reuses the downloads in data/raw/money/).
 // Writes data/facts/economy_policy_rate_more.csv and data/checks/economy_policy_rate_more.csv. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0';
 const today = new Date().toISOString().slice(0, 10);
@@ -16,7 +16,7 @@ const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""')
 const get = (url, file) => {
   const path = RAW + '/' + file;
   if (!(process.env.RESUME === '1' && existsSync(path))) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '300', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', '-o', path, url]);
+    curl(['-s', '-f', '-L', '-m', '300', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', '-o', path, url]);
   }
   return readFileSync(path, 'utf8');
 };

@@ -10,6 +10,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { readTable, writeTable } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
 import { codesByName } from './lib/undata.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/kind_pay';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0';
@@ -23,7 +24,7 @@ mkdirSync(RAW, { recursive: true });
 function get(name, url, ...more) {
   const path = RAW + '/' + name;
   if (process.env.RESUME !== '1' || !existsSync(path)) {
-    execFileSync('curl', ['-g', '-sSL', '--fail', '--retry', '3', '-m', '280', '-A', UA, ...more, '-o', path, url]);
+    curl(['-g', '-sSL', '--fail', '--retry', '3', '-m', '280', '-A', UA, ...more, '-o', path, url]);
   }
   return path;
 }

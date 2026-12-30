@@ -6,11 +6,11 @@
 //   Effects rent_new_contract_income and rent_average_follows_new, from studies whose text is checked here.
 // Real rents after 2008 in Greece, Spain and Ireland are for testing only and are written to data/episodes/rents.csv.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readTable, toCsv } from './lib/csv.mjs';
 import { readXlsx } from './lib/office.mjs';
 import { pdfText } from './lib/pdf.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/rents';
 const READ = '2026-12-30';
@@ -36,7 +36,7 @@ const get = (id) => {
   const [name, url] = URLS[id];
   const path = RAW + '/' + name;
   if (process.env.RESUME !== '1' || !existsSync(path)) {
-    execFileSync('curl', ['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, '-o', path, url]);
+    curl(['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, '-o', path, url]);
   }
   return path;
 };

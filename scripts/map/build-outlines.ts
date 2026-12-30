@@ -11,6 +11,7 @@ import { presimplify, simplify } from 'topojson-simplify';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import { giveCrimeaBack, isInCrimea } from './crimea.ts';
 import { writeCountries } from './split.ts';
+import { fetchOpen } from '../data/lib/download.mjs';
 
 const RELEASE = 'v5.1.2';
 const BASE = `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/${RELEASE}/geojson`;
@@ -49,7 +50,7 @@ async function load<G extends Geometry, P>(name: string): Promise<FeatureCollect
   try {
     return JSON.parse(await readFile(path, 'utf8')) as FeatureCollection<G, P>;
   } catch {
-    const response = await fetch(`${BASE}/${name}.geojson`);
+    const response = await fetchOpen(`${BASE}/${name}.geojson`);
     if (!response.ok) {
       throw new Error(`${name}: HTTP ${response.status}`);
     }

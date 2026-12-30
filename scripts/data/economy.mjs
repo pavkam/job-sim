@@ -3,6 +3,7 @@
 // Reads the live source, writes data/raw/economy/*.json (not in Git), data/facts/economy.csv,
 // data/sources/economy.csv and a check of every indicator code against the publisher's own listing.
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { curl } from './lib/download.mjs';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const WB = 'https://api.worldbank.org/v2';
 const today = new Date().toISOString().slice(0, 10);
@@ -27,14 +28,11 @@ export const INDICATORS = [
     { code: 'SI.POV.GINI', ind: 'gini', unit: 'share', div: 100, raw: true }, // read as the second source of economy_pip.mjs, not written as a fact
     { code: 'FB.AST.NPER.ZS', ind: 'bad_loans', unit: 'share', div: 100 },
 ];
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
-const execP = promisify(execFile);
 // curl is used because Node's fetch stalls now and then against this API
 async function getJson(url) {
     for (let a = 0; a < 3; a++) {
         try {
-            return JSON.parse((await execP('curl', ['-s', '-f', '-m', '60', '-A', UA, url], { maxBuffer: 1 << 28 })).stdout);
+            return JSON.parse(curl(['-s', '-f', '-m', '60', '-A', UA, url], { maxBuffer: 1 << 28 }).toString());
         }
         catch {
             await new Promise(r => setTimeout(r, 1000 * (a + 1)));

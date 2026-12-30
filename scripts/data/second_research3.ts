@@ -2,6 +2,7 @@
 // suicide against Eurostat and the OECD, government health spending and household debt against Eurostat.
 // Writes data/checks/second_research3.csv and data/sources/second_research3.csv. Reads data/facts/*.csv.
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { fetchOpen } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/research3';
@@ -26,7 +27,7 @@ const q = (v: string | number): string => { const s = String(v); return /[",\n]/
 async function getBytes(url: string, name: string): Promise<Uint8Array> {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(240_000) });
+      const res = await fetchOpen(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(240_000) });
       if (res.ok) {
         const bytes = new Uint8Array(await res.arrayBuffer());
         if (bytes[0] === 0x3c && bytes[1] === 0x21) { throw new Error(url + ' answered with a web page instead of data'); }

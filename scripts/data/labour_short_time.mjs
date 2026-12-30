@@ -4,11 +4,11 @@
  * Writes data/{facts,checks,sources,methods}/labour_short_time.csv and data/episodes/{,checks/}labour_short_time.csv.
  * Run: node scripts/data/labour_short_time.mjs  (RESUME=1 reuses the downloads)
  */
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { quote, readTable } from './lib/csv.mjs';
 import { readXlsx } from './lib/office.mjs';
 import { pdfText } from './lib/pdf.mjs';
+import { curl } from './lib/download.mjs';
 
 const ME = 'researcher-1';
 const today = new Date().toISOString().slice(0, 10);
@@ -59,7 +59,7 @@ mkdirSync(RAW, { recursive: true });
 for (const [id, [, , url, kind]] of Object.entries(SOURCES)) {
   const path = RAW + '/' + id + (kind === 'pdf' ? '.pdf' : kind === 'xlsx' ? '.xlsx' : '.html');
   if (!process.env.RESUME || !existsSync(path)) {
-    execFileSync('curl', ['-sSL', '--fail', '--retry', '3', '--max-time', '300', '-A', UA, '-o', path, url]);
+    curl(['-sSL', '--fail', '--retry', '3', '--max-time', '300', '-A', UA, '-o', path, url]);
   }
   if (kind === 'pdf') {
     texts[id] = flat(await pdfText(path));

@@ -1,16 +1,16 @@
 // Inflation that the IMF expects, year by year, so that a country far above its target for years isn't taken to be at it.
 // Its average over the years is inflation_expected (economy_inflation_expected.mjs).
 // Run: node scripts/data/inflation_path.mjs (RESUME=1 reuses the download in data/raw/inflation_path)
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { parseLine, quote, readTable } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
 const RAW = 'data/raw/inflation_path/';
 const URL = 'https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/*.PCPIPCH.A?startPeriod=2026&endPeriod=2031';
 mkdirSync(RAW, { recursive: true });
 if (!(process.env.RESUME === '1' && existsSync(RAW + 'weo.csv'))) {
-  execFileSync('curl', ['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', '-o', RAW + 'weo.csv', URL]);
+  curl(['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', '-o', RAW + 'weo.csv', URL]);
 }
 const [head, ...rows] = readFileSync(RAW + 'weo.csv', 'utf8').trim().split(/\r?\n/);
 const names = parseLine(head);

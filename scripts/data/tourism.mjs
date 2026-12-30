@@ -5,8 +5,8 @@
 // GDP of the same year: World Bank WDI NY.GDP.MKTP.CD. Second source: WDI ST.INT.TVLR.CD and ST.INT.TVLX.CD
 // (UN Tourism, travel items), compared in the newest year both publish.
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import { toCsv, parseLine } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/tourism';
@@ -18,7 +18,7 @@ function fetchTo(file, url, accept) {
   if (!(process.env.RESUME && existsSync(path))) {
     const args = ['-s', '-f', '-L', '-m', '300', '-A', UA, '-o', path];
     if (accept) {args.push('-H', 'Accept: ' + accept);}
-    execFileSync('curl', [...args, url]);
+    curl([...args, url]);
   }
   return readFileSync(path, 'utf8');
 }

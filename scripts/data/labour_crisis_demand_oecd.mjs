@@ -4,9 +4,9 @@
  * OECD, annual national accounts. Writes data/episodes/{,checks/}labour_crisis_demand_oecd.csv and data/{sources,methods}/ of that name.
  * Run: node scripts/data/labour_crisis_demand_oecd.mjs  (RESUME=1 reuses data/raw/crisis_demand/)
  */
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { quote, readTable } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/crisis_demand';
 const ME = 'researcher-1';
@@ -22,7 +22,7 @@ const read = (name, flow, sector = '') => {
   const path = RAW + '/oecd_' + name + '.csv';
   if (!process.env.RESUME || !existsSync(path)) {
     const url = API + flow + ',/A.USA+BRA.' + sector + '..........?startPeriod=2007&endPeriod=2016&dimensionAtObservation=AllDimensions&format=csvfile';
-    execFileSync('curl', ['-sSL', '--fail', '--retry', '3', '--retry-delay', '10', '-A', UA, '-o', path, url]);
+    curl(['-sSL', '--fail', '--retry', '3', '--retry-delay', '10', '-A', UA, '-o', path, url]);
   }
   return readTable(path);
 };

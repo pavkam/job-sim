@@ -7,6 +7,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { fetchOpen } from './lib/download.mjs';
 
 const RAW = 'data/raw/worry';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -20,7 +21,7 @@ const ISO3 = { BE: 'BEL', BG: 'BGR', CZ: 'CZE', DK: 'DNK', DE: 'DEU', EE: 'EST',
 async function download(name, url) {
   const file = RAW + '/' + name;
   if (process.env.RESUME && existsSync(file)) {return file;}
-  const res = await fetch(url, { headers: { 'User-Agent': UA } });
+  const res = await fetchOpen(url, { headers: { 'User-Agent': UA } });
   if (!res.ok) {throw new Error(url + ': ' + res.status);}
   await writeFile(file, Buffer.from(await res.arrayBuffer()));
   return file;

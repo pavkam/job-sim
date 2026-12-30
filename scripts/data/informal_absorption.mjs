@@ -8,6 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-29';
 const UA = 'Mozilla/5.0 (data research)';
@@ -15,7 +16,7 @@ const RAW = 'data/raw/informal/';
 mkdirSync(RAW, { recursive: true });
 const fetchTo = (url, file) => {
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
-    execFileSync('curl', ['-sS', '-L', '--fail', '--max-time', '300', '-A', UA, '-o', RAW + file, url]);
+    curl(['-sS', '-L', '--fail', '--max-time', '300', '-A', UA, '-o', RAW + file, url]);
   }
   return RAW + file;
 };

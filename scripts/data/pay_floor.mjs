@@ -1,11 +1,11 @@
 // The floor under pay: the legal minimum wage over the pay of the middle employee, and how many employees have their pay set by an
 // agreement of unions and employers. OECD first, then ILO; no legal minimum is a fact of its own, 0.
 // Run: node scripts/data/pay_floor.mjs (RESUME=1 reuses the downloads in data/raw/pay_floor)
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { parseLine, quote, readTable } from './lib/csv.mjs';
 import { quoteFrom } from './lib/pdf.mjs';
+import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -13,7 +13,7 @@ const RAW = 'data/raw/pay_floor/';
 mkdirSync(RAW, { recursive: true });
 const fetchTo = (url, file, extra = []) => {
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
-    execFileSync('curl', ['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', ...extra, '-o', RAW + file, url]);
+    curl(['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', ...extra, '-o', RAW + file, url]);
   }
   return RAW + file;
 };

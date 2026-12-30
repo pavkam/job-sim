@@ -1,9 +1,9 @@
 // How long a company may set an old loss against later profit, and against what share of a year's profit. Read in the laws and at the tax offices.
 // Run: node scripts/data/company_losses.mjs (RESUME=1 reuses the downloads in data/raw/company_losses)
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
+import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -11,7 +11,7 @@ const RAW = 'data/raw/company_losses/';
 mkdirSync(RAW, { recursive: true });
 const fetchTo = (url, file) => {
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
-    execFileSync('curl', ['-sS', '-L', '--fail', '--max-time', '180', '-A', 'Mozilla/5.0 (data research)', '-o', RAW + file, url]);
+    curl(['-sS', '-L', '--fail', '--max-time', '180', '-A', 'Mozilla/5.0 (data research)', '-o', RAW + file, url]);
   }
   return RAW + file;
 };

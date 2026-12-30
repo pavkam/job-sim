@@ -5,6 +5,7 @@
  */
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { fetchOpen } from './lib/download.mjs';
 
 const RAW = 'data/raw/uptake';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -13,7 +14,7 @@ const URL = 'https://ourworldindata.org/grapher/technology-adoption-by-household
 await mkdir(RAW, { recursive: true });
 const file = RAW + '/owid_us_households.csv';
 if (!(process.env.RESUME && existsSync(file))) {
-  const res = await fetch(URL, { headers: { 'User-Agent': UA } });
+  const res = await fetchOpen(URL, { headers: { 'User-Agent': UA } });
   if (!res.ok) {
     throw new Error(URL + ': ' + res.status);
   }
@@ -70,7 +71,7 @@ console.log('All ' + spread.length + ': ' + list(spread));
 async function worldBank(name, url) {
   const path = RAW + '/' + name;
   if (!(process.env.RESUME && existsSync(path))) {
-    const res = await fetch(url, { headers: { 'User-Agent': UA } });
+    const res = await fetchOpen(url, { headers: { 'User-Agent': UA } });
     if (!res.ok) {
       throw new Error(url + ': ' + res.status);
     }

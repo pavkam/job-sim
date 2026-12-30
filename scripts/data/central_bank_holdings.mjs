@@ -7,6 +7,7 @@
 // Writes data/build/central_bank_holdings.csv. RESUME=1 reuses data/raw/cbholdings.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/cbholdings';
 const OUT = 'data/build/central_bank_holdings.csv';
@@ -17,7 +18,7 @@ mkdirSync('data/build', { recursive: true });
 const get = (name, url) => {
   const path = RAW + '/' + name;
   if (!(process.env.RESUME && existsSync(path))) {
-    execFileSync('curl', ['-sS', '-g', '-L', '--max-time', '180', '-A', UA, '-o', path, url]);
+    curl(['-sS', '-g', '-L', '--max-time', '180', '-A', UA, '-o', path, url]);
   }
   return path;
 };

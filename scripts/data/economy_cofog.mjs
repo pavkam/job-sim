@@ -2,8 +2,8 @@
 // Run: node scripts/data/economy_cofog.mjs. General government (S13), percent of GDP, newest year up to 2025.
 // Writes data/facts/economy_cofog.csv and data/checks/economy_cofog.csv.
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import { readTable } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -20,7 +20,7 @@ const url = 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/*.S13.
 let text = '';
 for (let a = 0; a < 4 && !text; a++) {
   try {
-    text = execFileSync('curl', ['-s', '-f', '-m', '180', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', url], { maxBuffer: 1 << 28 }).toString();
+    text = curl(['-s', '-f', '-m', '180', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', url], { maxBuffer: 1 << 28 }).toString();
   } catch {
     /* retry */
   }
@@ -56,7 +56,7 @@ for (const l of lines.slice(1)) {
 // Unemployment: where the IMF has nothing or only zeros (Korea, New Zealand, Costa Rica), the OECD's social spending data may have it.
 const socxFile = 'data/raw/economy/oecd_socx.csv';
 if (!existsSync(socxFile)) {
-  execFileSync('curl', ['-s', '-f', '-m', '300', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', '-o', socxFile, 'https://sdmx.oecd.org/public/rest/data/OECD.ELS.SPD,DSD_SOCX_AGG@DF_SOCX_AGG/all?startPeriod=2018&dimensionAtObservation=AllDimensions']);
+  curl(['-s', '-f', '-m', '300', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', '-o', socxFile, 'https://sdmx.oecd.org/public/rest/data/OECD.ELS.SPD,DSD_SOCX_AGG@DF_SOCX_AGG/all?startPeriod=2018&dimensionAtObservation=AllDimensions']);
 }
 const socx = new Map(); // iso -> newest { y, v }
 for (const l of readFileSync(socxFile, 'utf8').split('\n')) {

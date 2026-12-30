@@ -6,9 +6,9 @@
 //   our occupations, each spread around its own average, together give the published Gini index of employees.
 // pay_share_by_band: the ILO's modelled tenths of labour income, as published. They hold the self-employed too.
 // Writes data/facts, checks, methods, sources/labour_pay_spread.csv. RESUME=1 uses the saved downloads, which are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseLine, readTable, toCsv } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/pay';
 const READ = '2026-12-30';
@@ -17,7 +17,7 @@ mkdirSync(RAW, { recursive: true });
 const get = (name, url, extra = []) => {
   const path = RAW + '/' + name;
   if (process.env.RESUME !== '1' || !existsSync(path)) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '900', '-A', UA, ...extra, '-o', path, url]);
+    curl(['-s', '-f', '-L', '-m', '900', '-A', UA, ...extra, '-o', path, url]);
   }
   const lines = readFileSync(path, 'utf8').trim().split(/\r?\n/);
   const head = parseLine(lines[0]);

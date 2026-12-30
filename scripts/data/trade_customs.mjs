@@ -1,9 +1,9 @@
 // What customs the United States takes on goods, by the country they come from: customs_rate_paid. Duties counted over the
 // worth of imports, by the Census Bureau, as USAFacts prints them. RESUME=1 uses the saved download. It is parsed, never executed.
 // Customs of other countries are not here: the tables we had may not be passed on (see data/LICENCES.md).
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readTable, toCsv } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/trade_customs';
 const READ = '2026-12-30';
@@ -12,7 +12,7 @@ const FACTS_USA = 'https://usafacts.org/answers/what-is-the-average-us-tariff-ra
 mkdirSync(RAW, { recursive: true });
 const path = RAW + '/usafacts.html';
 if (process.env.RESUME !== '1' || !existsSync(path)) {
-  execFileSync('curl', ['-s', '-f', '-L', '--compressed', '-m', '120', '-A', UA, '-o', path, FACTS_USA]);
+  curl(['-s', '-f', '-L', '--compressed', '-m', '120', '-A', UA, '-o', path, FACTS_USA]);
 }
 
 const NAMES = { Eswatini: 'SWZ', Brunei: 'BRN', Micronesia: 'FSM', Czechia: 'CZE', 'Cabo Verde': 'CPV', Russia: 'RUS', 'The Bahamas': 'BHS', Burma: 'MMR', 'South Korea': 'KOR', Laos: 'LAO' };

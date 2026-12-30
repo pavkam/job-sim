@@ -4,9 +4,9 @@
 // (portfolio), loans (loans, deposits, trade credit: the IMF's "other investment"), reserves (of the central bank), and
 // derivatives, which earn no income in these statistics. The category all is the IMF's own total.
 // GDP in US dollars from the IMF's World Economic Outlook, else from the World Bank. RESUME=1 uses the saved downloads.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readTable, toCsv } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/positions';
 const READ = '2026-12-30';
@@ -16,7 +16,7 @@ mkdirSync(RAW, { recursive: true });
 const get = (name, path) => {
   const to = RAW + '/' + name;
   if (process.env.RESUME !== '1' || !existsSync(to)) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '900', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', '-o', to, API + path]);
+    curl(['-s', '-f', '-L', '-m', '900', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', '-o', to, API + path]);
   }
   return readFileSync(to, 'utf8').split('\n').slice(1).map((l) => l.split(',')).filter((c) => c[0]?.startsWith('IMF.'));
 };

@@ -1,0 +1,746 @@
+import { countryModel } from '../kit/country';
+import { estimatedBy, withRest } from '../kit/estimate';
+import { joined, words } from '../kit/number';
+import * as method from '../methods';
+import * as note from '../notes';
+import * as by from '../series';
+import * as table from '../tables';
+import { normalTaxation } from '../taxation/normal';
+import { euro } from '../money/euro';
+
+export const estonia = countryModel({
+  name: 'Estonia',
+  code: 'EST',
+  region: 'Europe and Central Asia',
+  incomeLevel: 'High income',
+
+  // Who lives there
+
+  population: {
+    size: by.population.size.of(1_365_370, 2025),
+    ages: by.population.ages.of(
+      { '0_14': 0.1525376572, '15_64': 0.6294460331, '65_plus': 0.2180163097 },
+      2025,
+    ),
+    yearsOfLife: by.population.yearsOfLife.of(79.295, 2024),
+    deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
+    suicides: by.population.suicides.of(14.94, 2021),
+    beliefs: by.population.beliefs.of(
+      { christian: 0.257, unaffiliated: 0.584, other: 0.159 },
+      2021,
+      {
+        at: 'The World Factbook, edition of January 2026, europe/en, People and Society: Religions',
+        note: "The Factbook lists: Orthodox 16.5%, Protestant 9.2% (Lutheran 7.7%, other Protestant 1.5%), other 3% (includes Roman Catholic, Muslim, Jehovah's Witness, Pentecostal, Buddhist, and Taara Believer), none 58.4%, unspecified 12.9% (2021 est.). We add up the groups it names into seven.",
+      },
+    ),
+    cameFrom: table.population.cameFrom.EST,
+    netMigration: by.population.netMigration.of(0.00536, 2024),
+  },
+
+  // Work and pay
+
+  work: {
+    force: by.work.force.of(744_844, 2025),
+    employed: by.work.employed.of(688_981, 2025),
+    unemployed: by.work.unemployed.of(0.075, 2025),
+    outForAYear: by.work.outForAYear.of(0.238121, 2025, {
+      at: 'UNE_TUNE_SEX_AGE_DUR_NB_A; sex=SEX_T; DUR_AGGREGATE_MGE12 / the sum of all durations given; survey BA:42',
+    }),
+    findWorkInAMonth: by.work.findWorkInAMonth.of(0.1034, 2026, {
+      at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 27.9%)',
+    }),
+    takePart: by.work.takePart.of(0.65384, 2025),
+    forTheState: estimatedBy(method.fillClusterMedian),
+    selfEmployed: by.work.selfEmployed.of(0.12025, 2025),
+    informal: by.work.informal.of(0.06104, 2025, {
+      at: 'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BB:44',
+    }),
+    informalOutsideFarms: by.work.informalOutsideFarms.of(0.05861, 2025, {
+      at: 'SDG_0831_SEX_ECO_RT_A; sex=SEX_T; classif1=ECO_SECTOR_NAG; survey BB:44',
+    }),
+    averagePay: by.work.averagePay.of(38610.612, 2025, {
+      at: 'EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_USD; survey BB:44 (monthly average of employees times 12)',
+    }),
+    readyForAi: by.work.readyForAi.of(0.764, 2023),
+    groups: estimatedBy(method.groupSplitOwn),
+    payOfGroups: estimatedBy(method.payByGroup),
+    worry: by.work.worry.of(0.411, 2026),
+    payMedian: by.work.payMedian.of(0.8539, 2025, {
+      at: 'EAR_EMTM_SEX_NB_A / EAR_EMTA_SEX_NB_A; SEX_T; survey BB:44',
+    }),
+    bestPaidTenthFrom: estimatedBy(method.payTopTenth),
+    paySpreadWithin: estimatedBy(method.paySpreadWithin),
+    payOfTenths: by.work.payOfTenths.of(
+      {
+        d1: 0.0177,
+        d2: 0.03684,
+        d3: 0.04875,
+        d4: 0.06086,
+        d5: 0.07351,
+        d6: 0.08609,
+        d7: 0.1018,
+        d8: 0.1214,
+        d9: 0.1549,
+        d10: 0.2981,
+      },
+      2025,
+    ),
+    bornAbroad: by.work.bornAbroad.of(0.1441, 2025, {
+      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CBR_NB_A, 2025, survey BA:42, OCU_ISCO08_TOTAL, CBR_BIR_FOREIGN / CBR_BIR_TOTAL',
+    }),
+    withoutCitizenship: by.work.withoutCitizenship.of(0.1752, 2025, {
+      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, 2025, survey BA:42, OCU_ISCO08_TOTAL, CCT_CIT_NONCIT / CCT_CIT_TOTAL',
+    }),
+    bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
+    withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
+    tiedToTheirJob: estimatedBy(method.jobTiedStay),
+    mustLeaveWithin: estimatedBy(method.mustLeaveEu),
+    ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.427, 2025),
+    agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.191, 2021),
+    workplaces: by.work.workplaces.eurostatCompanySize.of(
+      { small: 0.411, middle: 0.216, large: 0.3731 },
+      2024,
+      { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, EE, 2024' },
+    ),
+    payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    yearsInTheJob: by.work.yearsInTheJob.of(8.186, 2025),
+  },
+
+  jobs: {
+    workers: withRest(
+      by.jobs.workers.of({ doctors: 0.006791 }, 2022),
+      estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
+    ),
+    pay: withRest(
+      by.jobs.pay.of({ doctors: 2.17, nurses: 1.17 }, 2024),
+      estimatedBy(method.payByOccupationUsSpread),
+    ),
+    byIsco: by.jobs.byIsco.of(
+      {
+        '1': 51_171,
+        '2': 168_926,
+        '3': 93_933,
+        '4': 46_199,
+        '5': 93_160,
+        '7': 95_241,
+        '8': 68_331,
+        '96': 72_018,
+      },
+      2025,
+    ),
+    byIsic: table.jobs.byIsic.EST,
+    payShare: estimatedBy(method.payShareByGroup),
+    gdpShare: estimatedBy(method.gdpShareByGroup),
+    spendingShare: estimatedBy(method.consumptionShareByGroup),
+    investmentShare: estimatedBy(method.investmentShareByGroup),
+    incomeFrom: estimatedBy(method.incomeSourceByGroup),
+  },
+
+  // Who loses a job, and who leaves work
+
+  jobLoss: {
+    benefit: by.jobLoss.benefit.of(0.69, 2025),
+    benefitMonths: by.jobLoss.benefitMonths.of(3, 2025),
+    benefitReaches: by.jobLoss.benefitReaches.of(0.44, 2022, { note: '' }),
+    assistance: by.jobLoss.assistance.of(0.28, 2025),
+    assistanceReaches: estimatedBy(method.assistanceCoverage),
+    haveARight: estimatedBy(method.benefitRightAfterJobLoss),
+    benefitSteps: by.jobLoss.benefitSteps.of({ m1: 0.69, m4: 0.5, m11: 0 }, 2025, {
+      at: words(
+        'OECD DF_NRR, single person without children, previous earnings 100% of the average wage, no earnings while unemployed, without social assistance, month ',
+        { m1: '1', m4: '4', m11: '11' },
+      ),
+    }),
+    notice: by.jobLoss.notice.of({ y1: 0.989, y5: 1.978, y10: 2.967 }, 2019, {
+      at: words(
+        'Panel 2003-2019, EW2020, Estonia, Notice period for redundancy dismissal, ',
+        {
+          y1: '1 year of tenure: 4.29',
+          y5: '5 years of tenure: 8.57',
+          y10: '10 years of tenure: 12.86',
+        },
+        ' weeks',
+      ),
+    }),
+    severance: by.jobLoss.severance.of({ y1: 1, y5: 1, y10: 1 }, 2019, {
+      at: words(
+        'Panel 2003-2019, EW2020, Estonia, Severance pay for redundancy dismissal, ',
+        { y1: '1 year', y5: '5 years', y10: '10 years' },
+        ' of tenure: 4.33 weeks',
+      ),
+    }),
+    temporary: by.jobLoss.temporary.eurostatTemporary.of(0.0343, 2025, {
+      at: 'lfsa_etgais / lfsa_eegais, 2025, 15 to 74 years: 21.1 of 615.5 thousand',
+    }),
+    temporaryByGroup: estimatedBy(method.temporaryByGroup),
+    temporaryLasts: by.jobLoss.temporaryLasts.of(4.14, 2025, {
+      at: 'lfsa_etgadc, EE, 2025, 15 to 64 years, both sexes; 71% of them said how long',
+    }),
+    shortTimeMonths: by.jobLoss.shortTimeMonths.of(0, 2026),
+  },
+
+  leavingWork: {
+    pensionAge: by.leavingWork.pensionAge.of(64.8, 2024, {
+      note: 'The current age at which someone who began work at 22 gets a full pension: men 64.8, women 64.8',
+    }),
+    pension: by.leavingWork.pension.of(0.293, 2024),
+    pensionReaches: by.leavingWork.pensionReaches.of(1, 2022),
+    disabilityReaches: by.leavingWork.disabilityReaches.of(1, 2022),
+    retireEarly: estimatedBy(method.earlyExitAgeMix),
+    retireEarlyYears: estimatedBy(method.earlyExitYears),
+    leaveIll: estimatedBy(method.earlyExitAgeMix),
+    leaveIllYears: estimatedBy(method.earlyExitYears),
+  },
+
+  // The state
+
+  state: {
+    income: by.state.income.oecdTaxes.of(0.360491, 2025, {
+      at: 'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 35.20% of GDP; over IMF WoRLD revenue G1 2024 (42.16% of GDP): 83.5% of the state income; times the state income of the WEO, 43.18% of GDP (2025)',
+    }),
+    spends: by.state.spends.imfOutlook.of(0.45147604, 2025),
+    onWelfare: by.state.onWelfare.of(0.134772, 2023),
+    onUnemployment: by.state.onUnemployment.imfStateBooks.of(0.00862775, 2023),
+    onHealth: by.state.onHealth.of(0.0566041517, 2023),
+    onPolice: by.state.onPolice.of(0.0102443, 2023),
+    onPrisons: by.state.onPrisons.of(0.00144187, 2023),
+    balance: by.state.balance.imfOutlook.of(-0.01970246, 2025),
+    debt: by.state.debt.imfOutlook.of(0.23964783, 2025),
+    debtHeldAbroad: by.state.debtHeldAbroad.eurostatGov10ddGgd.of(0.782641, 2025),
+    interestPaid: by.state.interestPaid.worldBank.of(0.024142, 2024, {
+      note: "Interest paid by the central government, 0.6% of GDP over all gross debt. Taken because it is higher than the IMF's bill after interest received (0.77% in 2025), which hides what debt costs where the state earns interest itself. What regions and towns pay is not in it",
+    }),
+    yearsUntilRepaid: by.state.yearsUntilRepaid.of(5.4, 2026, {
+      at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), Estonia',
+      note: note.debtMaturity,
+    }),
+    rateOnNewDebt: by.state.rateOnNewDebt.of(0.0331917, 2025),
+    trusted: by.state.trusted.of(0.378, 2023),
+    assetsAbroad: by.state.assetsAbroad.of(0.1154, 2025, {
+      note: 'End of 2025. loans and deposits 3.3, bonds 2.0, shares 0.1 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
+    }),
+    stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
+      { abroad: 0.7826, central_bank: 0.02426, banks: 0.1436, funds: 0.008948, others: 0.04058 },
+      2025,
+      {
+        at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, EE, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
+      },
+    ),
+    invests: by.state.invests.oecdGovernmentAccounts.of(0.06577, 2025),
+    stateOwesIn: by.state.stateOwesIn.eurostatDebtCurrency.of({ EUR: 1 }, 2025, {
+      at: 'gov_10dd_dcur, S13, GD, EE, 2025, currency of issue NAC, FOR, EUR, USD',
+    }),
+    budgetRule: by.state.budgetRule.euProtocol12.of({ number: 1 }, 2026),
+    ruleLimits: joined(
+      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
+      by.state.ruleLimits.eu20241263.of(
+        { union: { debt_fall: 0.005, debt_fall_high: 0.01 } },
+        2026,
+      ),
+      by.state.ruleLimits.eu20241264.of({ union: { deficit_cut: 0.005 } }, 2026),
+    ),
+    ruleYears: by.state.ruleYears.of({ union: { plan: 4, plan_longest: 7 } }, 2026),
+  },
+
+  taxation: normalTaxation.adjusted({
+    brings: by.taxation.brings.oecdTaxes.of(
+      {
+        income: 0.0666484,
+        social: 0.125154,
+        profit: 0.0247235,
+        consumption: 0.141325,
+        property: 0.00148933,
+        trade: 0.00115115,
+        other: 0,
+      },
+      2025,
+      {
+        at: words(
+          'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 35.20% of GDP; this kind is ',
+          {
+            income: '18.5%',
+            social: '34.7%',
+            profit: '6.9%',
+            consumption: '39.2%',
+            property: '0.4%',
+            trade: '0.3%',
+            other: '0.0%',
+          },
+          ' of the taxes, applied to tax_revenue',
+        ),
+      },
+    ),
+  }),
+
+  taxLaw: {
+    fullTimePay: estimatedBy(method.taxAveragePay),
+    incomeTaxFrom: estimatedBy(method.taxStepsPaid),
+    incomeTaxTakes: estimatedBy(method.taxStepsPaid),
+    workerPaysFrom: by.taxLaw.workerPaysFrom.of({ s1: 0 }, 2025, {
+      at: 'DSD_TAX_SSC@DF_SSC_EMPLOYEE, EST, 2025, over the average wage 25603',
+    }),
+    workerPays: by.taxLaw.workerPays.of({ s1: 0.016 }, 2025, {
+      at: 'DSD_TAX_SSC@DF_SSC_EMPLOYEE, EST, 2025, over the average wage 25603',
+    }),
+    companyPaysFrom: estimatedBy(method.taxStepsPaid),
+    companyPays: estimatedBy(method.taxStepsPaid),
+  },
+
+  // Money and banks
+
+  currency: euro,
+
+  money: {
+    arrangement: by.money.arrangement.of({ free: 1 }, 2026, {
+      at: 'Appendix II.9, pp. 19-23: Estonia, row "Free floating", column "Other", EMU',
+    }),
+    inflationThisYear: by.money.inflationThisYear.of(0.02993, 2026, {
+      note: note.inflationThisYear6,
+    }),
+    targetSince: by.money.targetSince.of(2011, 2011),
+    heldDown: by.money.heldDown.ecbInterventions.of({ no: 1 }, 2022),
+  },
+
+  banks: {
+    capital: by.banks.capital.of(0.0852, 2025),
+    capitalForRisk: by.banks.capitalForRisk.of(0.2653, 2020),
+    badLoans: by.banks.badLoans.of(0.01332300763, 2025),
+    officeLoans: estimatedBy(method.officeLoansEba),
+    officesEmpty: estimatedBy(method.officeVacancyNatural),
+    countryOwesBanksAbroad: by.banks.countryOwesBanksAbroad.of(4_356_000_000, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), all reporting countries (5A), counterparty EE',
+    }),
+    loansInForeignMoney: by.banks.loansInForeignMoney.of(
+      { companies: 0.00107, households: 0.000312 },
+      2026,
+      {
+        at: {
+          companies:
+            'BSI.M.EE.N.A.A20.A.1.U6.2240.Z06.E / BSI.M.EE.N.A.A20.A.1.U6.2240.Z01.E, 2026-11',
+          households:
+            'BSI.M.EE.N.A.A20.A.1.U6.2250.Z06.E / BSI.M.EE.N.A.A20.A.1.U6.2250.Z01.E, 2026-11',
+        },
+      },
+    ),
+    countryOwesAbroadWithinAYear: by.banks.countryOwesAbroadWithinAYear.wbQeds.of(0.3018, 2025),
+  },
+
+  // Trade, and what is owned abroad
+
+  abroad: {
+    inWhatHouseholdsBuy: by.abroad.inWhatHouseholdsBuy.figaro.of(0.4601, 2024, {
+      at: 'FIGARO naio_10_fcp_ii4, 2024, c_dest EE, column P3_S14 (households), with the imports of every industry for the content of home-made products',
+      note: 'Of what households buy, 29.8% is imported as it is or bought abroad and 16.2% is the imported part of things made at home. At basic prices, without taxes on products.',
+    }),
+    fuel: by.abroad.fuel.of(-0.014, 2025, {
+      note: 'Exports of fuel 3.4% of GDP, imports 4.8%. Positive: the country loses when the price falls.',
+    }),
+    metals: by.abroad.metals.of(0.0009, 2025, {
+      note: 'Exports of ores and metals 0.8% of GDP, imports 0.7%. Positive: the country loses when the price falls.',
+    }),
+    food: by.abroad.food.of(-0.0161, 2025, {
+      note: 'Exports of food 5.5% of GDP, imports 7.1%. Positive: the country loses when the price falls.',
+    }),
+    visitorsSpend: by.abroad.visitorsSpend.of(0.0399286, 2025),
+    travellersSpend: by.abroad.travellersSpend.of(0.0360639, 2025),
+    sentHome: by.abroad.sentHome.of(0.0113343, 2025),
+    sentAway: by.abroad.sentAway.of(0.00615021, 2025),
+    exportsBilledIn: by.abroad.exportsBilledIn.of(
+      { USD: 0.0653, EUR: 0.9166, other: 0.0181 },
+      2023,
+      { note: note.exportsBilledIn2 },
+    ),
+    importsBilledIn: by.abroad.importsBilledIn.of({ USD: 0.065, EUR: 0.923, other: 0.012 }, 2023, {
+      note: note.importsBilledIn2,
+    }),
+    soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
+      { fuel: 0.0463, metals: 0.0114, food: 0.0733 },
+      2025,
+    ),
+    boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
+      { fuel: 0.0668, metals: 0.0103, food: 0.0934 },
+      2025,
+    ),
+    countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
+      {
+        all: 1.868,
+        direct: 0.5208,
+        shares: 0.4116,
+        bonds: 0.2826,
+        loans: 0.5936,
+        reserves: 0.05162,
+        derivatives: 0.008202,
+      },
+      2025,
+    ),
+    countryOwesAbroad: by.abroad.countryOwesAbroad.of(
+      {
+        all: 1.903,
+        direct: 1.034,
+        shares: 0.03783,
+        bonds: 0.234,
+        loans: 0.5932,
+        derivatives: 0.00382,
+      },
+      2025,
+    ),
+    earns: by.abroad.earns.of(
+      {
+        all: 0.04902,
+        direct: 0.03017,
+        shares: 0.00436,
+        bonds: 0.004481,
+        loans: 0.008474,
+        reserves: 0.001534,
+      },
+      2025,
+    ),
+    pays: by.abroad.pays.of(
+      { all: 0.0747, direct: 0.05677, shares: 0.001026, bonds: 0.006739, loans: 0.01017 },
+      2025,
+    ),
+    rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
+    sellsMachines: by.abroad.sellsMachines.of(0.001449, 2023, {
+      at: 'naio_10_fcp_ii4; c_orig=EE; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
+    }),
+    countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
+    countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
+    agreements: table.abroad.agreements.EST,
+  },
+
+  links: {
+    sellsTo: table.links.sellsTo.EST,
+    holdsStateBondsOf: joined(
+      by.links.holdsStateBondsOf.imfHoldings.of(
+        {
+          AUT: 149_400_000,
+          BEL: 234_500_000,
+          DEU: 200_200_000,
+          ESP: 48_050_000,
+          FIN: 211_200_000,
+          FRA: 547_400_000,
+          LTU: 488_700_000,
+          LVA: 130_400_000,
+          NLD: 96_370_000,
+        },
+        2025,
+      ),
+      by.links.holdsStateBondsOf.imfHoldingsPairsFloor.of({ other: 179_700_000 }, 2025, {
+        at: 'Sum of 211 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of EST, 211 of them, added up.',
+      }),
+    ),
+    holdsBondsOf: table.links.holdsBondsOf.EST,
+    holdsSharesOf: table.links.holdsSharesOf.EST,
+    ownsCompaniesIn: table.links.ownsCompaniesIn.EST,
+  },
+
+  // What the country makes
+
+  economy: {
+    gdp: by.economy.gdp.of(47_317_799_800, 2025),
+    gdpAtHomePrices: by.economy.gdpAtHomePrices.of(71_635_319_170, 2025),
+    growth: by.economy.growth.of(0.01282437402, 2025),
+    usualGrowth: by.economy.usualGrowth.of(0.0166, 2031, {
+      note: 'Middle of the last three years of the forecast: 1.7, 1.7, 1.7%',
+    }),
+    usualRiseOfPrices: by.economy.usualRiseOfPrices.of(0.02514, 2031, {
+      note: note.trendGrowthPrices2,
+    }),
+    inflation: by.economy.inflation.of(0.04828945824, 2025),
+    inflationExpected: by.economy.inflationExpected.of(0.0262582, 2031, {
+      note: 'Yearly projections: 2026 3.0%, 2027 3.3%, 2028 2.4%, 2029 2.3%, 2030 2.3%, 2031 2.3%',
+    }),
+    inflationByYear: joined(
+      by.economy.inflationByYear.of({ '2026': 0.029927 }, 2026, {
+        note: note.inflationExpectedByYear,
+      }),
+      by.economy.inflationByYear.of({ '2027': 0.033155 }, 2027),
+      by.economy.inflationByYear.of({ '2028': 0.024048 }, 2028),
+      by.economy.inflationByYear.of({ '2029': 0.023487 }, 2029),
+      by.economy.inflationByYear.of({ '2030': 0.023487 }, 2030),
+      by.economy.inflationByYear.of({ '2031': 0.023487 }, 2031),
+    ),
+    householdsBuy: by.economy.householdsBuy.worldBank.of(0.5234037267, 2025),
+    investment: by.economy.investment.worldBank.of(0.2364645033, 2025),
+    stateBuys: by.economy.stateBuys.worldBank.of(0.2134966953, 2025),
+    exports: by.economy.exports.worldBank.of(0.7820374906, 2025),
+    imports: by.economy.imports.worldBank.of(0.7712432379, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.58755, 2025, { note: note.labourShare3 }),
+    capitalPerGdp: by.economy.capitalPerGdp.of(5.6779, 2023),
+    wearOfCapital: by.economy.wearOfCapital.of(0.0441, 2023),
+    homes: by.economy.homes.of(0.9795, 2023),
+    wearOfHomes: by.economy.wearOfHomes.of(0.0248, 2024, {
+      at: 'Eurostat nama_10_nfa_st (N111N, all industries, CLV15_MNAC) and nama_10_a64_p5 (N111G, P51G, CLV15_MNAC), 13 years to 2024',
+    }),
+    resourceRents: by.economy.resourceRents.of(0.0172, 2021),
+    slumpsLast: estimatedBy(method.slumpMonths),
+    miningIsFuel: by.economy.miningIsFuel.of(0.778, 2024),
+    miningIsTheStates: estimatedBy(method.miningStateShareFill),
+  },
+
+  industries: {
+    valueAdded: withRest(table.industries.valueAdded.EST, estimatedBy(method.sectorSplit)),
+    paysEmployees: withRest(table.industries.paysEmployees.EST, estimatedBy(method.kindPayGroup)),
+    workForThemselves: withRest(
+      joined(
+        by.industries.workForThemselves.of(
+          {
+            agri: 0.2706,
+            utilities: 0,
+            construction: 0.2517,
+            info_comms: 0.1339,
+            real_estate: 0.2446,
+            admin_support: 0.102,
+            public_admin: 0,
+            education: 0,
+            arts_sport: 0.1836,
+            personal_household: 0.3448,
+          },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                agri: 'A,',
+                utilities: 'D E,',
+                construction: 'F,',
+                info_comms: 'J,',
+                real_estate: 'L,',
+                admin_support: 'N,',
+                public_admin: 'O,',
+                education: 'P,',
+                arts_sport: 'R,',
+                personal_household: 'S,',
+              },
+              ' 2025',
+            ),
+          },
+        ),
+        by.industries.workForThemselves.of({ mining: 0 }, 2024, {
+          at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 B, 2024',
+        }),
+      ),
+      estimatedBy(method.kindPayGroup),
+    ),
+    workers: estimatedBy(method.sectorSplitOwn),
+    buysFrom: table.industries.buysFrom.EST,
+    soldToHouseholds: table.industries.soldToHouseholds.EST,
+    soldToTheState: table.industries.soldToTheState.EST,
+    soldAsInvestment: table.industries.soldAsInvestment.EST,
+    soldAbroad: table.industries.soldAbroad.EST,
+    groups: estimatedBy(method.groupBySectorCluster),
+    buildsFor: withRest(
+      by.industries.buildsFor.of({ business: 0.471, state: 0.196 }, 2023),
+      estimatedBy(method.constructionShareSplit),
+    ),
+    capital: table.industries.capital.EST,
+    householdsBuy: table.industries.householdsBuy.EST,
+    householdsBuyAbroad: table.industries.householdsBuyAbroad.EST,
+  },
+
+  companies: {
+    debt: by.companies.debt.of(0.8435, 2024),
+    bankLoans: by.companies.bankLoans.of(0.2937, 2025, {
+      at: 'ECB BSI.M.EE.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0493, 2025, {
+      at: 'ECB MIR.M.EE.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
+    }),
+    cash: by.companies.cash.eurostatFinAccounts.of(0.3721, 2024),
+    profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1576, 2023, {
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.065 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.4125 of GDP)',
+      note: 'All income above pay, as the engine counts profits, includes the self-employed and owner-occupied homes. Over the operating surplus of corporations alone (Eurostat nasa_10_nf_tr B2A3G S11+S12, 0.2993 of GDP) it would be 0.2171.',
+    }),
+    profitsFromAbroad: by.companies.profitsFromAbroad.of(0.0214, 2023),
+    machinesFromAbroad: by.companies.machinesFromAbroad.of(0.7021, 2023, {
+      at: 'naio_10_fcp_ii4; c_dest=EE; ind_ava=J62_63+C26+C28; all ind_use; 2023',
+      note: 'Imported over all use of software and computer services, computers and electronics, and machinery (J62_63 0.41, C26 1.64, C28 0.90)',
+    }),
+    pricePerProfit: by.companies.pricePerProfit.of(14.83, 2026, {
+      note: 'Median of the trailing price-to-earnings ratios of 27 listed companies; a median of companies, not the price of the whole market over its profits',
+    }),
+    lostToCrime: estimatedBy(method.gapMedianPeers),
+    theftInsured: estimatedBy(method.gapMedianPeers),
+    capital: by.companies.capital.eurostatNfaIndustry.of(2.1478, 2023),
+  },
+
+  farms: {
+    capitalPerWorker: estimatedBy(method.farmCapital),
+    workers: by.farms.workers.of({ employees: 0.7413, alone: 0.2587 }, 2024, {
+      at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:42, ECO_AGGREGATE_AGR, 2024',
+      note: 'Employers are not told apart and stand among those on their own. 1% had no clear status and are spread like the rest. The newer survey of 2025 has too many people without a clear status, or is of another kind',
+    }),
+    familiesMake: by.farms.familiesMake.of(0.1622, 2023, {
+      at: 'ef_m_farmleg, standard output in euro, legal form, EE, 2023',
+    }),
+  },
+
+  // Households and homes
+
+  households: {
+    income: by.households.income.of(
+      {
+        d1: 0.0311,
+        d2: 0.0515,
+        d3: 0.0611,
+        d4: 0.0684,
+        d5: 0.0777,
+        d6: 0.0895,
+        d7: 0.104,
+        d8: 0.1241,
+        d9: 0.1561,
+        d10: 0.2365,
+      },
+      2023,
+      { note: note.incomeShareByBand3 },
+    ),
+    inequality: by.households.inequality.of(0.3071, 2023, { note: note.gini3 }),
+    wealth: withRest(
+      by.households.wealth.of({ d10: 0.59051 }, 2021),
+      estimatedBy(method.wealthDeciles),
+    ),
+    spend: estimatedBy(method.fillMedian),
+    save: estimatedBy(method.fillMedian),
+    payTaxes: estimatedBy(method.taxProgressivity),
+    savingsLast: estimatedBy(method.savingsMonthsOecd),
+    mortgages: by.households.mortgages.of(0.34882, 2024, {
+      note: 'Banks lent 91% of their household loans for house purchase in 2026-10 (ECB BSI, A22 over A21+A22+A23)',
+    }),
+    otherDebt: by.households.otherDebt.of(0.035169, 2024, {
+      note: 'Banks lent 91% of their household loans for house purchase in 2026-10 (ECB BSI, A22 over A21+A22+A23)',
+    }),
+    mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.007, 2026),
+    eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    holds: by.households.holds.of(
+      {
+        equity_listed: 0.078597,
+        business_unlisted: 0.30673,
+        housing: 0.46585,
+        deposits: 0.14274,
+        bonds: 0.0018603,
+        pensions: 0.0042332,
+      },
+      2023,
+    ),
+    rent: by.households.rent.oecdRentsPaid.of(0.0178, 2025),
+    rentByIncome: by.households.rentByIncome.of(
+      { q1: 0.027, q2: 0.025, q3: 0.028, q4: 0.02, q5: 0.013 },
+      2020,
+    ),
+    homes: table.households.homes.EST,
+    tenantsMove: estimatedBy(method.tenantsMoved),
+    runningRents: estimatedBy(method.rentRuleFilled),
+    povertyLine: by.households.povertyLine.of(7021, 2025, {
+      at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 19.586 international dollars of 2021 a day',
+      note: '19.59 a day in international dollars of 2021. The newest survey is of 2023, and the World Bank carries it on to 2025. What one person lives on, after taxes and help from the state; pay is before tax, and one pay often feeds a family.',
+    }),
+    belowPovertyLine: by.households.belowPovertyLine.of(0.1032, 2025),
+    livesAs: by.households.livesAs.of(
+      {
+        alone: 0.2646,
+        couple: 0.1283,
+        couple_children: 0.4085,
+        parent_alone: 0.1359,
+        wider: 0.06272,
+      },
+      2024,
+      {
+        at: words(
+          'GED_TWAP_HHT_NB, BA:42, ',
+          {
+            alone: 'HHT_AGGREGATE_O,',
+            couple: 'HHT_AGGREGATE_C,',
+            couple_children: 'HHT_AGGREGATE_K,',
+            parent_alone: 'HHT_AGGREGATE_L,',
+            wider: 'HHT_AGGREGATE_E,',
+          },
+          ' 2024',
+        ),
+      },
+    ),
+    atWorkByHousehold: by.households.atWorkByHousehold.of(
+      {
+        women: {
+          alone: 0.8893,
+          couple: 0.8609,
+          couple_children: 0.837,
+          parent_alone: 0.8108,
+          wider: 0.8243,
+        },
+        men: {
+          alone: 0.835,
+          couple: 0.912,
+          couple_children: 0.9346,
+          parent_alone: 0.9028,
+          wider: 0.7891,
+        },
+      },
+      2024,
+      {
+        at: words(
+          'GED_PEPR_SEX_HHT_CHL_RT, BA:42, ',
+          {
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
+            'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+          },
+          ' 2024',
+        ),
+      },
+    ),
+    otherEarner: estimatedBy(method.otherEarner),
+    online: by.households.online.of(0.9224, 2024),
+    electricity: by.households.electricity.of(1, 2024),
+  },
+
+  homes: {
+    tenure: by.homes.tenure.oecdHm13.of(
+      {
+        own_outright: 0.5602,
+        own_mortgage: 0.1896,
+        rent_market: 0.08855,
+        rent_reduced: 0.03785,
+        other: 0.1239,
+      },
+      2024,
+    ),
+    regularRises: by.homes.regularRises.of(0, 2023),
+    land: by.homes.land.of(0.2543, 2023),
+    rentYield: by.homes.rentYield.of(0.06328, 2023),
+    tax: estimatedBy(method.homeTaxSplit),
+    upkeep: by.homes.upkeep.of(0.006729, 2023, {
+      note: 'People living in the homes 0.09%, owners 0.59%. Land is all land of households, so a little farmland and garden is in it.',
+    }),
+    taxOfGdp: estimatedBy(method.homeTaxGdp),
+    sold: estimatedBy(method.homeLendingMedian),
+    loanYears: estimatedBy(method.homeLendingMedian),
+    loansWithMovingRate: by.homes.loansWithMovingRate.of(0.9794, 2026, {
+      at: 'RAI.M.EE.SVLHPHH.EUR.MIR.Z, mean of 2025-11 to 2026-10',
+      note: 'New loans of the last twelve months, from 97.5 to 98.6% by month. Older loans can differ',
+    }),
+  },
+
+  baskets: {
+    spending: table.baskets.spending.EST,
+    byIndustry: table.baskets.byIndustry.EST,
+    incomeFrom: estimatedBy(method.fillMedian),
+  },
+
+  // Crime
+
+  crime: {
+    murders: by.crime.murders.of(1.536, 2023),
+    thefts: estimatedBy(method.gapMedianPeers),
+    police: by.crime.police.of(271.2, 2024),
+  },
+});

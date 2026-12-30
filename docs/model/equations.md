@@ -464,6 +464,24 @@ The rule that sets the rate and prices ([Prices, the central bank and interest r
 
 **R5. The bank takes back no help while it is less than the gap needs.** With $c_m$ the part of the rate that answers the gap (its cause "sales"), $h_m \le 0$ the help that is felt, $y_m < 0$ people out of work beyond the usual and $b$ GDP per point of rate (`rate_on_gdp`), the bank moves by $c_m = c_{m-1} + \frac{\ell}{T}\big(\frac{y_m}{-100\,b} + h_{m-1} - c_{m-1}\big)$. So wherever $c_{m-1} > y_m/(-100\,b)$, the bracket is below 0 and $c_m \le c_{m-1}$, for any $\ell \ge 0$. It has to hold wherever more goods stay unmade than the bank can be unsure of, whether machines have worn out or not. Identity of the rule. Open fault F22: 2% of jobs lost in each of eight years with output kept, in the United States, Japan and Brazil. Proof in [rate.test.ts](../../src/engine/proofs/rate.test.ts), marked `it.fails`.
 
+### The path that everybody expects
+
+Lenders, buyers of homes, builders of machines and owners read one path of the rate ([the design](expected-path.md)). Proofs in [ratePath.test.ts](../../src/engine/proofs/ratePath.test.ts), for 200 drawn banks and slumps. With $w_m$ the wish that would close the gap and $c_m$ how far the bank has gone, both shares a year, $\tau$ (`slump_months`) and $T$ in months, $\hat p$ the part for prices and $\sigma_p$ what is left of it a month later:
+
+$$
+\hat w_s = w_m\,e^{-s/\tau}, \qquad \hat c_s = \hat c_{s-1} + \frac{\hat w_s - \hat c_{s-1}}{T}, \qquad \hat p_s = \sigma_p\,\hat p_{s-1}, \qquad \hat\imath_s = \max(\bar\imath,\ i_0 + \hat c_s + \hat p_s)
+$$
+
+That a gap closes as past slumps did is judgement. The rest follows from the bank's own rule.
+
+- **EP1. Without a gap nobody expects the rate to move.** Identity.
+- **EP2. The same gap gives the same path, however long it is there.** After $n$ months two paths differ by at most $|w|\,(1 - 1/T)^n$, what the bank still lacked. Identity of the rule.
+- **EP3. Away from the floor the way back adds up**: $\sum_{s \ge 0} \hat c_s = T\,c_m + \frac{w_m}{e^{1/\tau} - 1}$. Sum the rule over all months. Identity.
+- **EP4. A longer loan gets a smaller part of the same cut** where $c_m \le w_m \le 0$. Then $\hat c$ lags a wish that shrinks, so it shrinks each month too, and so does its mean. Before the bank has gone that far, it doesn't have to hold.
+- **EP5. A loan of many years costs what the same years cost one by one.** Else somebody wins by borrowing long and lending short. Identity.
+- **EP6. A deeper slump never brings the rate back sooner**, and no expected rate lies below the floor. $\hat c_s$ is a sum of $c_m$ and $w_m$ with weights above 0.
+- **EP7. Who takes today to last for good expects at least as much of a cut** as who expects a way back, where $c_m \le w_m \le 0$. From EP4.
+
 ## The builder and the run
 
 What the scenario builder draws is what the run counts ([builder.test.ts](../../src/engine/proofs/builder.test.ts)), checked for 40 random sets of answers over the whole range of each dial (growth up to 200% a year) in random countries. With $L^{\text{run}}_m$ the run's jobs lost to the shock, $J^{\text{new}}_m$ its new jobs filled, and $\ell_{g,k}$, $c_{g,k}$ the builder's running shares of group $g$ lost and created by the end of year $k$:

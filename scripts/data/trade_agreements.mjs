@@ -3,11 +3,11 @@
 // From the World Trade Organization's list of regional agreements. Blocs are written out as their members, so between two
 // countries the deepest agreement counts: a customs union before free trade before a partial agreement.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readTable, toCsv } from './lib/csv.mjs';
 import { readXlsx } from './lib/office.mjs';
 import { pdfText } from './lib/pdf.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/trade_agreements';
 const READ = '2026-12-30';
@@ -21,7 +21,7 @@ const PAGES = {
 mkdirSync(RAW, { recursive: true });
 const file = RAW + '/rta_all.xlsx';
 if (process.env.RESUME !== '1' || !existsSync(file)) {
-  execFileSync('curl', ['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, '-o', file, LIST]);
+  curl(['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, '-o', file, LIST]);
 }
 const [head, ...body] = readXlsx(file, 'xl/worksheets/sheet1.xml');
 const col = new Map(head.map((h, i) => [String(h), i]));
@@ -119,7 +119,7 @@ const ECOWAS = 'https://www.ecowas.int/wp-content/uploads/2025/01/FINAL_Press-St
 {
   const path = RAW + '/ecowas.pdf';
   if (process.env.RESUME !== '1' || !existsSync(path)) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '120', '-A', UA, '-o', path, ECOWAS]);
+    curl(['-s', '-f', '-L', '-m', '120', '-A', UA, '-o', path, ECOWAS]);
   }
   if (!pdfText(path).replace(/\s+/g, ' ').includes('continue to treat goods and services coming from the three countries in accordance with the ECOWAS Trade Liberalization Scheme')) {
     throw new Error('The statement of ECOWAS reads differently');
@@ -187,7 +187,7 @@ if (live.some((a) => a.name.startsWith('EU - MERCOSUR'))) {
 {
   const page = RAW + '/ec_mercosur.html';
   if (process.env.RESUME !== '1' || !existsSync(page)) {
-    execFileSync('curl', ['-s', '-f', '-L', '--compressed', '-m', '120', '-A', UA, '-o', page, EC]);
+    curl(['-s', '-f', '-L', '--compressed', '-m', '120', '-A', UA, '-o', page, EC]);
   }
   const words = 'From 1 May 2026, the EU-Mercosur interim trade agreement provisionally applies';
   if (!readFileSync(page, 'utf8').replace(/<[^>]+>/g, ' ').replaceAll('&nbsp;', ' ').replace(/\s+/g, ' ').replaceAll(' ,', ',').includes(words)) {
@@ -236,7 +236,7 @@ const quotes = [];
 for (const [name, url, ...words] of Object.values(PAGES)) {
   const path = RAW + '/' + name;
   if (process.env.RESUME !== '1' || !existsSync(path)) {
-    execFileSync('curl', ['-s', '-f', '-L', '--compressed', '-m', '120', '-A', UA, '-o', path, url]);
+    curl(['-s', '-f', '-L', '--compressed', '-m', '120', '-A', UA, '-o', path, url]);
   }
   const text = readFileSync(path, 'utf8').replace(/<[^>]+>/g, ' ').replaceAll('&nbsp;', ' ').replace(/\s+/g, ' ').replaceAll('( ', '(');
   for (const w of words) {

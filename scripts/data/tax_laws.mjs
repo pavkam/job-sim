@@ -2,10 +2,10 @@
 // Run: node scripts/data/tax_laws.mjs (RESUME=1 reuses the downloads in data/raw/tax_laws)
 // To add a country: an entry in LAWS. tax and the contributions are functions of a year's pay before contributions, written as the law writes
 // them; breaks are the pays where their slope changes. The steps are the slopes between the breaks.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
+import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -13,7 +13,7 @@ const RAW = 'data/raw/tax_laws/';
 mkdirSync(RAW, { recursive: true });
 const fetchTo = (url, file) => {
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
-    execFileSync('curl', ['-sS', '-L', '--fail', '--max-time', '600', '-A', 'Mozilla/5.0 (data research)', '-o', RAW + file, url]);
+    curl(['-sS', '-L', '--fail', '--max-time', '600', '-A', 'Mozilla/5.0 (data research)', '-o', RAW + file, url]);
   }
   return RAW + file;
 };

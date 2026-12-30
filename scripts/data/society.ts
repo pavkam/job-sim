@@ -2,6 +2,7 @@
 // from live public sources. Run: node scripts/data/society.ts
 // Raw downloads go to data/raw/society/ (not in Git). Downloads are parsed as JSON, never executed.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { fetchOpen } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; research-client/1.0)';
 const RAW = 'data/raw/society';
@@ -27,7 +28,7 @@ async function getJson(url: string, name: string): Promise<unknown> {
   let last: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(240_000) });
+      const res = await fetchOpen(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(240_000) });
       if (!res.ok) {throw new Error(url + ' -> HTTP ' + String(res.status));}
       const text = await res.text();
       await writeFile(RAW + '/' + name + '.json', text);
@@ -161,10 +162,10 @@ function parseCsvLine(line: string): string[] {
   return out;
 }
 async function getText(url: string, name: string): Promise<string> {
-  let res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(240_000) });
+  let res = await fetchOpen(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(240_000) });
   for (let attempt = 1; attempt < 3 && res.status >= 500; attempt++) {
     await new Promise((done) => setTimeout(done, 5000 * attempt));
-    res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(240_000) });
+    res = await fetchOpen(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(240_000) });
   }
   if ((res.status === 429 || res.status >= 500) && url.includes('sdmx.oecd.org')) {
     // The OECD limits requests per hour and is sometimes down; its data change a few times a year, so the last download is read again.

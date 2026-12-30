@@ -1,8 +1,8 @@
 // What sets the pace at which companies of a country can take up machines and AI: electricity, internet, and how many people work together.
 // Run: node scripts/data/workplaces.mjs (RESUME=1 reuses the downloads in data/raw/workplaces)
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseLine, quote, readTable } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -10,7 +10,7 @@ const RAW = 'data/raw/workplaces/';
 mkdirSync(RAW, { recursive: true });
 const fetchTo = (url, file, extra = []) => {
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
-    execFileSync('curl', ['-sS', '-L', '--fail', '--max-time', '500', '-A', 'Mozilla/5.0 (data research)', ...extra, '-o', RAW + file, url]);
+    curl(['-sS', '-L', '--fail', '--max-time', '500', '-A', 'Mozilla/5.0 (data research)', ...extra, '-o', RAW + file, url]);
   }
   return readFileSync(RAW + file, 'utf8');
 };

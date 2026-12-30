@@ -5,6 +5,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
 import { parseLine, readTable } from './csv.mjs';
+import { curl } from './download.mjs';
 
 const RAW = 'data/raw/economy_ama';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) research-data-reader';
@@ -14,7 +15,7 @@ export function download(url, name) {
   mkdirSync(RAW, { recursive: true });
   const path = RAW + '/' + name;
   if (!process.env.RESUME || !existsSync(path)) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '300', '-A', UA, '-o', path, url]);
+    curl(['-s', '-f', '-L', '-m', '300', '-A', UA, '-o', path, url]);
   }
   return path;
 }

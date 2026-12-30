@@ -5,9 +5,9 @@
 //      country's own money, so that sits in other.
 // Where the own money is the dollar or the euro there is one row for it, under USD or EUR, and none under own.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readTable, toCsv } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/debt_holders';
 const READ = '2026-12-30';
@@ -18,7 +18,7 @@ mkdirSync(RAW, { recursive: true });
 const get = (name, url, extra = []) => {
   const path = RAW + '/' + name;
   if (process.env.RESUME !== '1' || !existsSync(path)) {
-    execFileSync('curl', ['-s', '-f', '-L', '--compressed', '-m', '600', '-A', UA, ...extra, '-o', path, url]);
+    curl(['-s', '-f', '-L', '--compressed', '-m', '600', '-A', UA, ...extra, '-o', path, url]);
   }
   return readFileSync(path, 'utf8');
 };

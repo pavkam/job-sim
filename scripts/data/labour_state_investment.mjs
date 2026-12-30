@@ -2,10 +2,10 @@
 // machines out of what companies invest, since the state builds by its budget and not by what it sells.
 // Sources: the state's own accounts (OECD Table 12); elsewhere all investment less private investment (World Bank); elsewhere the
 // median of similar countries (m_fill_median), marked estimated. Run: node scripts/data/labour_state_investment.mjs (RESUME=1 reuses data/raw)
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { quote, readTable } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/state_investment';
 const today = '2026-12-30';
@@ -22,7 +22,7 @@ mkdirSync(RAW, { recursive: true });
 for (const [name, url] of Object.entries(FILES)) {
   if (!process.env.RESUME || !existsSync(RAW + '/' + name)) {
     const accept = name.endsWith('.csv') ? ['-H', 'Accept: application/vnd.sdmx.data+csv; charset=utf-8'] : [];
-    execFileSync('curl', ['-sSL', '--fail', '--retry', '3', '-A', 'Mozilla/5.0', ...accept, '-o', RAW + '/' + name, url]);
+    curl(['-sSL', '--fail', '--retry', '3', '-A', 'Mozilla/5.0', ...accept, '-o', RAW + '/' + name, url]);
   }
 }
 const write = (path, head, rows) =>

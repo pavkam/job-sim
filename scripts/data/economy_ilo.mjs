@@ -2,6 +2,7 @@
 // Run: node scripts/data/economy_ilo.mjs. Reads the live ILOSTAT bulk files, writes data/facts/economy_ilo.csv and data/checks/economy_ilo.csv.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -50,7 +51,7 @@ function load(id, type = 'both') {
   let text = '';
   for (let a = 0; a < 4 && !text; a++) {
     try {
-      execFileSync('curl', ['-s', '-f', '-m', '600', '-A', UA, '-o', file, 'https://rplumber.ilo.org/data/indicator/?id=' + id + '&lang=en&type=' + type + '&format=.csv&channel=ilostat']);
+      curl(['-s', '-f', '-m', '600', '-A', UA, '-o', file, 'https://rplumber.ilo.org/data/indicator/?id=' + id + '&lang=en&type=' + type + '&format=.csv&channel=ilostat']);
       text = readFileSync(file, 'utf8');
     } catch {
       /* retry */

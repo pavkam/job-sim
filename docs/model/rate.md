@@ -18,17 +18,24 @@ $$
 
 So when $f$ falls by a point, a new loan gets cheaper by a little more than a point, but $k$ and the losses stay. **With the bank at 0, a loan still costs what banks add.**
 
-**2. The state's debt.** The path of the state's interest is 879's. This rule says who gets less: banks, funds, owners abroad and the central bank, each by what they hold (`public_debt_held_by`). Today the engine leaves that out, because `rate_on_gdp` was measured with it.
+**2. The state's debt.** The path of the state's interest is [879's](expected-path.md). This rule says who gets less: banks, funds, owners abroad and the central bank, each by what they hold (`public_debt_held_by`). Today the engine leaves that out, because `rate_on_gdp` was measured with it.
 
-**3. New places and machines.** The rate moves the cost of capital $u$ in rule 1 of [new workplaces](workplaces.md), and nothing else moves investment. What counts is the real rate that is expected over the life of the machine, about 20 years, by the path of 973. A cut that is expected to last three years moves that mean by about a seventh of the cut. For the borrowed part it is the cost of new loans. The level at the start is what buyers of companies ask for, $1/P$ (`equity_price_per_profit`), and wear. It is not `lending_rate_companies`: that differs from country to country in what it measures, and for Turkey it would make capital cost less than nothing.
+**3. New places and machines.** The rate moves the cost of capital $u$ in rule 1 of [new workplaces](workplaces.md), and nothing else moves investment. What counts is the real rate that is expected over the life of the machine, about 20 years, by [the path that everybody expects](expected-path.md) (973). A cut that is expected to last three years moves that mean by about a seventh of the cut. For the borrowed part it is the cost of new loans. The level at the start is what buyers of companies ask for, $1/P$ (`equity_price_per_profit`), and wear. It is not `lending_rate_companies`: that differs from country to country in what it measures, and for Turkey it would make capital cost less than nothing.
 
-**4. What people own, and what they put off.** Who isn't short of money spends the same part of their wealth, as in rule 2 of [new workplaces](workplaces.md), where the two answers to a lower return cancel. But the wealth itself, all that is still to come, is worth more when the rate is lower. A real rate that is expected to be a point lower for a year makes it worth 1% more, so they spend 1% more now. Savings that are paid at the rate of the day aren't worth more, they only earn less. So who owns homes, companies and long bonds wins, and who has money at the bank doesn't. That is one number, 1, with a range on both sides, and research has to read it. Who is short of money goes by what is left each month: 1 and 2, and their pay.
+**4. What people own, and what they put off.** Who isn't short of money answers in two ways at once: which part of their wealth they spend, and what the wealth is worth. Both hang on one number, $\varepsilon$, how readily people move spending to a later year: 0.35, from 0.1 to 0.8 ([what was read](../research/owners_and_machines.md)). For each year in which the real rate is expected to be a point lower,
+
+- who owns something that pays for good (companies, homes, land) spends $\varepsilon$% more, since it is worth more,
+- who only has money at the bank spends $(1-\varepsilon)$% **less**, since it earns less and isn't worth more.
+
+A loan or a bond with some years to run lies between. The two go in together or not at all: one alone has the wrong sign for half of the people. Who is short of money goes by what is left each month: 1 and 2, and their pay.
 
 **5. Not here.** What the country's money is worth has its own rule already and isn't added again. Homes follow with 987, until then a cheaper loan doesn't make them dearer. Loans in foreign money are 995.
 
 ## What the bank believes
 
-The bank works out how far to go from what its rate does to GDP. With the line gone, it asks the engine: before the run, the same country with a point less, held as its own rule holds it. So each bank knows its own country, and no number is given. What it can't know is that the answer changes during the story. It sees that a gap stays open and goes on, as today. Where its rate does little, it would go very far. What stops it then is its floor, a money that loses worth, and prices, and all three are there already.
+The bank works out how far to go from what its rate does to GDP. With the line gone, it asks the engine: before the run, the same country at rest with a point less, along a path that is set beforehand, over the two or three years that a bank looks ahead. One run for each central bank, for a union with all its members together. So each bank knows its own country, and no number is given. That also says how long an answer takes. Until now two lengths of time were the lag of `rate_on_gdp`: how long the bank gives itself, and how fast people expect the rate to come back. The answer is that of a country at rest. In a slump it may be larger or smaller, and `rate_on_gdp_slump` goes with the line.
+
+What it can't know is that the answer changes during the story. It sees that a gap stays open and goes on, as today. Where its rate does little, it would go very far. What stops it then is its floor, a money that loses worth, and prices, and all three are there already.
 
 ## What a cut from 13.75% to almost 0 does in Brazil
 
@@ -42,15 +49,15 @@ The bank works out how far to go from what its rate does to GDP. With the line g
 | home loans | 9.4% | 8.4% | 9.6% |
 | of all, what banks add | 14.4 | 11.7 | 15.4 |
 
-Running loans got cheaper by half a point for each point of the bank's rate, home loans hardly at all. 44% of all loans are under rules that set their rate or their purpose. 2020 isn't a clean year, since emergency loans changed the mix. This table tests the rule and gives it no number. `loan_rate_follows` says 1.6 for Brazil: that is new loans, overdrafts among them, not all that is owed.
+Running loans got cheaper by half a point for each point of the bank's rate, home loans hardly at all. 44% of all loans are under rules that set their rate or their purpose. 2020 isn't a clean year, since emergency loans changed the mix. The bank's rate is series 4189 of the same bank, the mean of the month. We didn't find that series in the bank's open data list, and a second source is still to be read. This table tests the rule and gives it no number. `loan_rate_follows` says 1.6 for Brazil: that is new loans, overdrafts among them, not all that is owed.
 
 **How large, if it went the same way again** (a sum, no run, in % of GDP a year):
 
 - Households owe 35% and would pay 3.2 less. Companies owe banks 20% and would pay 1.3 less.
 - The state owes 93% and pays 9.6 in interest. It would save up to that much, over the years in which its loans come due (5.4 on average).
-- Savers, funds and banks lose what these three win. Of the state's interest at most 12% goes abroad.
+- Savers, funds, banks and the central bank lose what these three win. Of the state's debt 12% is held abroad and 24% by the central bank, which belongs to the state.
 
-So people and companies in Brazil would **get** less, not more, unless the state spends what it saves, and today no rule of the engine makes it (877). What still pushes up are cheaper machines, wealth that is worth more, and a weaker money. A plus of 8.7 points of GDP from the rate isn't believable.
+So people and companies in Brazil would **get** less, not more, unless the state spends what it saves. By Brazil's law [it may not](state-answers.md) (877). What still pushes up are cheaper machines, companies and land that are worth more, and a weaker money. Who only has money at the bank spends less. A plus of 8.7 points of GDP from the rate isn't believable.
 
 ## Proofs it must pass
 
@@ -65,13 +72,15 @@ So people and companies in Brazil would **get** less, not more, unless the state
 
 No run of this rule exists. Per point of rate that fades as the bank's own rule lets it, one to two years later:
 
-- **United States:** 0.3 to 0.9% of GDP. Most of it from wealth and machines, little from running loans if most home loans there keep their rate, which we have to look up.
+- **United States:** 0.3 to 0.9% of GDP. Most of it from wealth and machines, little from running loans if most home loans there keep their rate, which we have to look up. Written when $\varepsilon$ stood at 1. With 0.35 it is harder to reach. It stays, and the run decides.
 - **Brazil:** less than half of that.
 - **"AI stops improving" with the whole set:** Brazil's rate still falls far. GDP ends clearly below the +4.4% above. Whether it ends above or below the start I don't know.
 
 ## What goes
 
-`rate_on_gdp`, `rate_on_gdp_slump` and the factor that was measured to match them. All that was left out because the line held it becomes a payment of its own.
+- `rate_on_gdp`, `rate_on_gdp_slump` and the factor that was measured to match them (`PUSH_PER_EFFECT`).
+- What was left out because the line held it: what holders of the state's debt get from a move of the rate, also what banks get, which goes on to their owners and savers.
+- The second stock of capital "as if the rate had never moved" in `capital.ts`. It keeps the bank from answering its own rate, so it is looked at together with 1081.
 
 ## Facts we need
 

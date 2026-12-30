@@ -63,7 +63,7 @@ SVN,home_rent_yield,,second_source,ecb_dwa_homes,0.02094,4,agrees,researcher-3,2
 SWE,home_land_share,,second_source,,,,no_second_source,researcher-3,2026-12-30,No second source was found.,
 SWE,home_rent_yield,,second_source,,,,no_second_source,researcher-3,2026-12-30,No second source was found.,
 USA,home_land_share,,second_source,,,,no_second_source,researcher-3,2026-12-30,No second source was found.,
-USA,home_rent_yield,,second_source,fed_z1_homes,0.06736,31.7,differs_explained,researcher-3,2026-12-30,"The same with the market value of homes that people live in themselves, from the Federal Reserve, in place of ours.",2025
+USA,home_rent_yield,,second_source,fed_z1_homes,0.06743,31.7,differs_explained,researcher-3,2026-12-30,"The same with the market value of homes that people live in themselves, from the Federal Reserve, in place of ours.",2025
 AUS,home_tax_share,,second_source,,,,no_second_source,researcher-3,2026-12-30,No second source was found.,
 AUT,home_tax_share,,second_source,ecb_dwa_homes,0.0001146,14.9,differs_explained,researcher-3,2026-12-30,"The same with the value of the homes of households from the European Central Bank in place of ours. It counts land under homes only, and homes only.",2024
 BEL,home_tax_share,,second_source,ecb_dwa_homes,0.002811,13,differs_explained,researcher-3,2026-12-30,"The same with the value of the homes of households from the European Central Bank in place of ours. It counts land under homes only, and homes only.",2025

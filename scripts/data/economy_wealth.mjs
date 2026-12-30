@@ -2,7 +2,7 @@
 // Measured: share of the bottom 40% (SH_BOT40) and of the top 10% (SH_TOP10). The top tenth is measured as it is; the nine others grow by one steady factor
 // Run: node scripts/data/economy_wealth.mjs. Writes data/facts/economy_wealth.csv and data/checks/economy_wealth.csv.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -10,7 +10,7 @@ const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""')
 mkdirSync('data/raw/economy', { recursive: true });
 const FILE = 'data/raw/economy/oecd_wealth.csv';
 if (!existsSync(FILE)) {
-  writeFileSync(FILE, execFileSync('curl', ['-s', '-m', '200', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', 'https://sdmx.oecd.org/public/rest/data/OECD.WISE.INE,DSD_WEALTH@DF_WEALTH/?dimensionAtObservation=AllDimensions'], { maxBuffer: 1 << 28 }));
+  writeFileSync(FILE, curl(['-s', '-m', '200', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', 'https://sdmx.oecd.org/public/rest/data/OECD.WISE.INE,DSD_WEALTH@DF_WEALTH/?dimensionAtObservation=AllDimensions'], { maxBuffer: 1 << 28 }));
 }
 const keep = new Set(JSON.parse(readFileSync('data/raw/economy/countries_kept.json', 'utf8')));
 const lines = readFileSync(FILE, 'utf8').split('\n');

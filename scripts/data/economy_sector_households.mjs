@@ -5,8 +5,8 @@
 // Countries without a table get the median of similar ones (estimated, m_fill_median): input-output tables are published by few countries.
 // Run: node scripts/data/economy_sector_households.mjs. Writes data/facts/economy_sector_households.csv and data/checks/economy_sector_households.csv.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import { donors, median } from './lib/fill.mjs';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -64,7 +64,7 @@ for (const [g, iso] of Object.entries(GEO)) {
   }
   const file = 'data/raw/economy/naiohh_dom_' + g + '.json';
   if (!existsSync(file)) {
-    writeFileSync(file, execFileSync('curl', ['-s', '-m', '100', '-A', UA, 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_cp1700?format=JSON&lang=en&unit=MIO_EUR&stk_flow=DOM&prd_use=TU&prd_use=P3_S14&prd_use=P6&geo=' + g + '&sinceTimePeriod=2015'], { maxBuffer: 1 << 28 }));
+    writeFileSync(file, curl(['-s', '-m', '100', '-A', UA, 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_cp1700?format=JSON&lang=en&unit=MIO_EUR&stk_flow=DOM&prd_use=TU&prd_use=P3_S14&prd_use=P6&geo=' + g + '&sinceTimePeriod=2015'], { maxBuffer: 1 << 28 }));
   }
   const j = JSON.parse(readFileSync(file, 'utf8'));
   if (!j.dimension) {

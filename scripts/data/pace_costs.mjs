@@ -1,16 +1,16 @@
 // What it costs to take up AI by subscription and to build in a robot, and how fast these prices fell. For the rule in docs/research/pace.md.
 // Run: node scripts/data/pace_costs.mjs (RESUME=1 reuses the downloads in data/raw/pace_costs)
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { quote, readTable } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
+import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
 const RAW = 'data/raw/pace_costs/';
 mkdirSync(RAW, { recursive: true });
 const textOf = (file, url) => {
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
-    execFileSync('curl', ['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', '-o', RAW + file, url]);
+    curl(['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', '-o', RAW + file, url]);
   }
   const raw = readFileSync(RAW + file);
   return raw.subarray(0, 4).toString() === '%PDF' ? pdfText(RAW + file) : raw.toString('utf8').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]*>/g, ' ').replace(/&#?[a-z0-9]+;/g, ' ');

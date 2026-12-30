@@ -3,9 +3,9 @@
 // so the balance before interest. Only states with an advanced economy, as few others have the structural balance.
 // Left out: 2020 to 2022, when aid for the pandemic ended by itself, and rises that only undo a fall of the year before.
 // RESUME=1 uses the saved download. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/fiscal';
 const READ = '2026-12-30';
@@ -14,7 +14,7 @@ const URL_ = 'https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/';
 mkdirSync(RAW, { recursive: true });
 const path = RAW + '/weo_structural.csv';
 if (process.env.RESUME !== '1' || !existsSync(path)) {
-  execFileSync('curl', ['-s', '-f', '-L', '--compressed', '-m', '600', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', '-o', path, URL_ + '*.GGSB_NPGDP+GGXONLB_NGDP+GGXCNL_NGDP.A?startPeriod=1980&endPeriod=2025']);
+  curl(['-s', '-f', '-L', '--compressed', '-m', '600', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', '-o', path, URL_ + '*.GGSB_NPGDP+GGXONLB_NGDP+GGXCNL_NGDP.A?startPeriod=1980&endPeriod=2025']);
 }
 const RICH = ['AUS', 'AUT', 'BEL', 'CAN', 'CHE', 'CYP', 'CZE', 'DEU', 'DNK', 'ESP', 'EST', 'FIN', 'FRA', 'GBR', 'GRC', 'HRV', 'HUN', 'IRL', 'ISL', 'ITA', 'JPN', 'KOR', 'LTU', 'LUX', 'LVA', 'MLT', 'NLD', 'NZL', 'POL', 'PRT', 'ROU', 'SVK', 'SVN', 'SWE', 'USA'];
 const PANDEMIC = new Set([2020, 2021, 2022]);

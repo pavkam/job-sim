@@ -3,10 +3,10 @@
 //   swf_out_per_in: what the budget took out for each dollar of oil income that went in. swf_abroad_share: how much is held abroad.
 // Each record stands with the words of its source, and every run checks that the source still says them.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
 import { pdfText } from './lib/pdf.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/fund_rules/';
 const READ = '2026-12-30';
@@ -51,7 +51,7 @@ const textOf = (id) => {
     const url = SOURCES[id][2];
     const path = RAW + id + (url.endsWith('.pdf') ? '.pdf' : '.html');
     if (process.env.RESUME !== '1' || !existsSync(path)) {
-      execFileSync('curl', ['-s', '-f', '-L', '--compressed', '-m', '120', '-A', UA, '-o', path, url]);
+      curl(['-s', '-f', '-L', '--compressed', '-m', '120', '-A', UA, '-o', path, url]);
     }
     let raw;
     if (path.endsWith('.pdf')) {

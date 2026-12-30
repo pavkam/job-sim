@@ -13,6 +13,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseLine, readTable, toCsv } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/tiva';
 const READ = '2026-12-30';
@@ -29,7 +30,7 @@ const FILES = {
 mkdirSync(RAW, { recursive: true });
 for (const [name, [url, extra]] of Object.entries(FILES)) {
   if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '600', '-A', UA, ...extra, '-o', RAW + '/' + name, url]);
+    curl(['-s', '-f', '-L', '-m', '600', '-A', UA, ...extra, '-o', RAW + '/' + name, url]);
   }
 }
 

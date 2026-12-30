@@ -1,9 +1,9 @@
 // Taxes and social contributions of the whole state (general government) from the OECD Global Revenue Statistics, % of GDP.
 // Run: node scripts/data/economy_tax.mjs. Newest year per country in which its income taxes are split. Writes tax_revenue and tax_by_type to data/facts/economy_tax.csv, checks to data/checks/economy_tax.csv.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import { readTable } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -11,7 +11,7 @@ const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""')
 mkdirSync('data/raw/economy', { recursive: true });
 const file = 'data/raw/economy/oecd_rs.csv';
 if (!existsSync(file)) {
-  const t = execFileSync('curl', ['-s', '-f', '-m', '300', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', 'https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_GLOBAL@DF_RSGLOBAL/all?startPeriod=2020&dimensionAtObservation=AllDimensions'], { maxBuffer: 1 << 30 });
+  const t = curl(['-s', '-f', '-m', '300', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', 'https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_GLOBAL@DF_RSGLOBAL/all?startPeriod=2020&dimensionAtObservation=AllDimensions'], { maxBuffer: 1 << 30 });
   writeFileSync(file, t);
 }
 const lines = readFileSync(file, 'utf8').split('\n');

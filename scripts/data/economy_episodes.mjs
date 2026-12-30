@@ -1,7 +1,7 @@
 // Yearly economy series for the real episodes the model compares with: USA 2007-2013, ESP and GRC 2007-2015.
 // Run: node scripts/data/economy_episodes.mjs. Reads live sources, writes data/episodes/economy.csv, data/methods/economy_episodes.csv.
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const END = { USA: 2013, ESP: 2015, GRC: 2015 };
@@ -11,7 +11,7 @@ mkdirSync('data/raw/economy', { recursive: true });
 const get = (url, headers = []) => {
   for (let a = 0; a < 4; a++) {
     try {
-      return execFileSync('curl', ['-s', '-f', '-m', '120', '-A', UA, ...headers, url], { maxBuffer: 1 << 28 }).toString();
+      return curl(['-s', '-f', '-m', '120', '-A', UA, ...headers, url], { maxBuffer: 1 << 28 }).toString();
     } catch {
       /* retry */
     }

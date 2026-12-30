@@ -3,10 +3,10 @@
 //   home_upkeep_share: repairs that owners and people living in the homes pay for in a year.
 // OECD annual national accounts (balance sheets, household spending), OECD revenue statistics, Eurostat use tables, U.S. BEA housing sector.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseLine, readTable, toCsv } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/homes';
 const READ = '2026-12-30';
@@ -20,15 +20,21 @@ const URLS = {
   tax: ['rev.csv', OECD + 'OECD.CTP.TPS,DSD_REV_COMP_GLOBAL@DF_RSGLOBAL,/..S13.T_4100+T_4110+T_4120._T.XDC+PT_B1GQ.A' + TAIL],
   use: ['use_l68.json', 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_cp16?format=JSON&lang=EN&unit=MIO_NAC&ind_use=L68A&ind_use=L68B&prd_ava=CPA_F&stk_flow=TOTAL&sinceTimePeriod=2019'],
   ecb: ['dwa.csv', 'https://data-api.ecb.europa.eu/service/data/DWA?startPeriod=2024-Q3&format=csvdata&detail=dataonly'],
-  bea: ['bea/NipaDataA.txt', 'https://apps.bea.gov/national/Release/TXT/NipaDataA.txt'],
+  // Not fetched: the robots file of apps.bea.gov bars the path. A person saves it from
+  // https://apps.bea.gov/national/Release/TXT/NipaDataA.txt to data/raw/homes/bea/NipaDataA.txt.
+  bea: ['bea/NipaDataA.txt', undefined],
 };
 mkdirSync(RAW + '/bea', { recursive: true });
 const get = (id) => {
   const [name, url] = URLS[id];
   const path = RAW + '/' + name;
-  if (process.env.RESUME !== '1' || !existsSync(path)) {
+  if (url === undefined) {
+    if (!existsSync(path)) {
+      throw new Error('Save ' + path + ' by hand first: see the note at its name.');
+    }
+  } else if (process.env.RESUME !== '1' || !existsSync(path)) {
     const accept = url.startsWith(OECD) ? ['-H', 'Accept: application/vnd.sdmx.data+csv; charset=utf-8; version=2.0; labels=both'] : [];
-    execFileSync('curl', ['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, ...accept, '-o', path, url]);
+    curl(['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, ...accept, '-o', path, url]);
   }
   return readFileSync(path, 'utf8');
 };
@@ -55,7 +61,7 @@ for (const [k, v] of oecd('spend', ['EXPENDITURE'])) {
 const tax = oecd('tax', ['STANDARD_REVENUE', 'UNIT_MEASURE']);
 const u = JSON.parse(get('use'));
 const use = (sel) => u.value[u.id.reduce((i, d, k) => i * u.size[k] + (u.dimension[d].category.index[sel[d]] ?? (u.size[k] === 1 ? 0 : NaN)), 0)];
-const bea = new Map(get('bea').split('\n').map((l) => parseLine(l)).filter((r) => ['A2007C', 'B1031C', 'B1027C'].includes(r[0])).map((r) => [r[0] + '|' + r[1], Number(r[2].replaceAll(',', '')) * 1e6]));
+const bea = new Map(get('bea').split('\n').map((l) => parseLine(l)).filter((r) => ['B1031C', 'B1027C'].includes(r[0])).map((r) => [r[0] + '|' + r[1], Number(r[2].replaceAll(',', '')) * 1e6]));
 const ecb = new Map(get('ecb').trim().split('\n').slice(1).map((l) => l.split(',')).filter((r) => r[6] === 'NUN' && r[7] === '_Z' && r[8] === 'EUR').map((r) => [r[2] + '|' + r[11], Number(r[12]) * 1e6]));
 const fed = new Map(readFileSync('data/raw/debt_holders/z1/csv/S1M_b.csv', 'utf8').trim().split('\n').map((l) => parseLine(l)).map((r) => [r[0], Number(r[4]) * 1e6]));
 const two = new Map(JSON.parse(readFileSync('data/raw/debt_holders/wb_countries.json', 'utf8'))[1].map((c) => [c.id, c.iso2Code]));
@@ -116,7 +122,7 @@ for (const iso3 of [...new Set([...stock.keys()].map((k) => k.split('|')[0]))].f
   }
   const worth = at(stock, iso3, 'S1', 'N111N', y) * (1 + ratio);
   const paid = at(spend, iso3, 'CP041', y);
-  const rent = iso3 === 'USA' && at(bea, 'A2007C', y) ? at(bea, 'A2007C', y) : paid + at(spend, iso3, 'CP042', y);
+  const rent = paid + at(spend, iso3, 'CP042', y);
   put(iso3, 'home_rent_yield', rent / worth, y, 'oecd_household_spending', 'Table 5, CP041 + CP042, over table 9B, S1, N111N with land, ' + y, quality, 'm_home_worth', landNote, compare(rent / worth));
   rows.push({ iso3, y, ratio, worth, quality, landNote, compare, own: at(spend, iso3, 'CP043', y) });
 }

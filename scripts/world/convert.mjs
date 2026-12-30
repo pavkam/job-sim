@@ -1,22 +1,16 @@
 /**
- * Writes countries of model/ from the tables in data/. Usage: node scripts/world/convert.mjs BRA USA DEU
- * It writes the kit's names, all sources, methods and notes, and for each country its details, links and large tables. A country's own
- * file is for people: it is written only where there is none yet, and then lacks its currency, so that it doesn't compile until
- * someone has read it.
+ * Writes the countries of model/ from the tables in data/. Usage: node scripts/world/convert.mjs [--anew] BRA USA DEU, or: all
+ *
+ * A country's file has what was measured or decided for it. Three things stand once, for all countries: what a publisher's list says
+ * about each of its numbers (model/series/), tables of more than 12 numbers (model/tables/), and what our methods gave
+ * (model/estimates/). A country's own file belongs to people once it is there: only --anew writes over it.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import prettier from 'prettier';
 import { createServer } from 'vite';
 
-const FILES = {
-  BRA: 'brazil',
-  USA: 'usa',
-  DEU: 'germany',
-  SAU: 'saudiArabia',
-  ECU: 'ecuador',
-  IND: 'india',
-};
-const wanted = process.argv.slice(2);
+const asked = process.argv.slice(2);
+const anew = asked.includes('--anew');
 const server = await createServer({
   server: { middlewareMode: true, watch: null },
   logLevel: 'error',
@@ -24,7 +18,7 @@ const server = await createServer({
 });
 const { parseCsv } = await server.ssrLoadModule('/src/engine/csv.ts');
 const { INDICATORS } = await server.ssrLoadModule('/src/contract/indicators.ts');
-const { SECTIONS, FIRST } = await server.ssrLoadModule('/model/bridge.ts');
+const { SECTIONS } = await server.ssrLoadModule('/model/bridge.ts');
 await server.close();
 const ind = Object.fromEntries(INDICATORS.map(one => [one.id, one]));
 const read = folder =>
@@ -123,6 +117,24 @@ const AXIS = {
   rent_rule: 'RentRule',
   forecast: 'ForecastYear',
   step: 'TaxStep',
+  tenure: 'Tenure',
+  measure: 'Measure',
+  agreement: 'Agreement',
+  arrangement: 'Arrangement',
+  status: 'FarmWorker',
+  household_kind: 'HouseholdKind',
+  sex: 'Sex',
+  size: 'WorkplaceSize',
+  answer: 'Answer',
+  month: 'BenefitMonth',
+  borrower: 'Borrower',
+  anchor: 'Anchor',
+  level: 'RuleLevel',
+  rule: 'BudgetRule',
+  steers: 'Steer',
+  growth: 'GrowthRule',
+  part: 'FundPart',
+  edge: 'Edge',
 };
 const order = ['groups', 'occupations', 'sectors', 'spending_kinds'].flatMap(f =>
   parseCsv(readFileSync(`data/taxonomy/${f}.csv`, 'utf8')).map(one => Object.values(one)[0]),
@@ -145,7 +157,7 @@ const sorted = axis => {
   const at = name => (order.includes(name) ? order.indexOf(name) : 1e6);
   return axis === 'country' || axis === 'isic4' || axis === 'isco08' || axis === 'forecast'
     ? names.sort()
-    : axis === 'band' || axis === 'step'
+    : axis === 'band' || axis === 'step' || axis === 'month'
       ? names.sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))
       : names.sort((a, b) => at(a) - at(b));
 };
@@ -214,24 +226,87 @@ const UNIT = {
   per_million: ['perMillion', 'per million'],
   per_year: ['aYear', 'a year'],
   count: ['count', 'count'],
+  calendar_year: ['calendarYear', 'calendar year'],
 };
 const number = text => (/^\d{5,}$/.test(text) ? text.replace(/\B(?=(\d{3})+$)/g, '_') : text);
-const text = (cells, field) => {
+/**
+ * What the cells say of their place, or in their note: one text for all, or one for each cell that says something else. Where the texts
+ * differ by the name of the cell alone, {cell} stands for it.
+ */
+const toldOf = (cells, field) => {
   const own = cells.map(cell => cell[field] ?? '');
   if (own.every(one => one === own[0])) {
-    return own[0] === '' ? undefined : q(own[0]);
+    return own[0];
   }
-  // What most of them say stands once, as the rest.
+  if (cells.every(({ category }) => category.length > 1 && !category.includes('|'))) {
+    const [first, ...others] = cells.map((cell, k) => own[k].replaceAll(cell.category, '{cell}'));
+    if (others.every(one => one === first)) {
+      return first;
+    }
+  }
+  // A row that says the same in every cell says it once.
+  const byRow = {};
+  if (cells.every(({ category }) => category.includes('|'))) {
+    cells.forEach(({ category }, k) => (byRow[category.split('|')[0]] ??= new Set()).add(own[k]));
+    if (Object.values(byRow).every(({ size }) => size === 1)) {
+      return Object.fromEntries(Object.entries(byRow).map(([name, [one]]) => [name, one]));
+    }
+  }
   const count = {};
   for (const one of own) {
     count[one] = (count[one] ?? 0) + 1;
   }
   const [rest, times] = Object.entries(count).sort((a, b) => b[1] - a[1])[0];
   const told = cells.filter(cell => times === 1 || (cell[field] ?? '') !== rest);
-  const parts = told.map(
-    cell => `${key(cell.category.replaceAll('|', '.'))}: ${q(cell[field] ?? '')}`,
-  );
-  return `{ ${[...parts, ...(times > 1 ? [`rest: ${q(rest)}`] : [])].join(', ')} }`;
+  return {
+    ...Object.fromEntries(
+      told.map(cell => [cell.category.replaceAll('|', '.'), cell[field] ?? '']),
+    ),
+    ...(times > 1 && { rest }),
+  };
+};
+/** A text for each cell as code: what all of them begin and end with stands once, and cells with the same words stand together. */
+const textCode = told => {
+  if (typeof told === 'string') {
+    return q(told);
+  }
+  const all = Object.values(told);
+  const [first] = all;
+  let start = 0;
+  while (start < first.length && all.every(one => one[start] === first[start])) {
+    start++;
+  }
+  const shortest = Math.min(...all.map(one => one.length)) - start;
+  let end = 0;
+  while (end < shortest && all.every(one => one.at(-1 - end) === first.at(-1 - end))) {
+    end++;
+  }
+  // Whole words only, so that a line still reads.
+  start = first.lastIndexOf(' ', start - 1) + 1;
+  const tail = end === 0 ? '' : first.slice(first.length - end);
+  const after = tail.includes(' ') ? tail.slice(tail.indexOf(' ')) : '';
+  const cells = {};
+  for (const [cell, one] of Object.entries(told)) {
+    (cells[one.slice(start, one.length - after.length)] ??= []).push(cell);
+  }
+  const listed = pieces =>
+    `{ ${pieces.map(([names, one]) => `${key(names)}: ${q(one)}`).join(', ')} }`;
+  if (start + after.length < 12 && Object.values(cells).every(names => names.length === 1)) {
+    return listed(Object.entries(told));
+  }
+  const inside = listed(Object.entries(cells).map(([one, names]) => [names.join(' '), one]));
+  return `words(${q(first.slice(0, start))}, ${inside}${after === '' ? '' : `, ${q(after)}`})`;
+};
+/** The same words, whatever the country and the year. The kit puts both back in, see model/kit/series.ts. */
+const patternOf = (told, iso, year) => {
+  const one = words =>
+    words
+      .replaceAll(places[iso].name, '{country}')
+      .replaceAll(iso, '{code}')
+      .replaceAll(year || '{year}', '{year}');
+  return typeof told === 'string'
+    ? one(told)
+    : Object.fromEntries(Object.entries(told).map(([cell, words]) => [cell, one(words)]));
 };
 /** Notes that at least five countries repeat word for word stand once in model/notes.ts, and a written file names them. */
 const repeated = {};
@@ -249,59 +324,10 @@ for (const [indicator, notes] of Object.entries(repeated)) {
       common[`${indicator}~${note}`] = `${camel(indicator)}${k === 0 ? '' : k + 1}`;
     });
 }
-const noteOf = (cells, used) => {
-  const [{ indicator, note }] = cells;
-  const shared = common[`${indicator}~${note}`];
-  if (shared === undefined || cells.some(cell => cell.note !== note)) {
-    return text(cells, 'note');
-  }
-  used.notes = true;
-  return `note.${shared}`;
-};
-/** The place of a number for a file that people read: the publisher's own code, without what the code already says. */
-const SHORTER = [
-  [/^World Bank (WDI indicator|API,) /, ''],
-  [/^ILOSTAT /, ''],
-  [/^WEO ([A-Z_]+):.*$/, '$1'],
-  [/;? ?,? ?sex=SEX_T/g, ''],
-  [/,? ?;? ?classif1=/g, ', '],
-  [/^(LAP_2GDP_NOC_RT_A),.*$/, '$1'],
-  [/; ECO_SECTOR_TOTAL; CUR_TYPE_USD; (survey \S+) \(monthly.*$/, ', $1, times 12'],
-  [/^PIP pip endpoint, (survey .*?), welfare_type=(\w+); decile1$/, '$1, $2, decile1 to decile10'],
-  [/^(.*?), sector (\w+), \d{4}.*this kind is.*$/, '$1, $2, each kind as its share of all taxes'],
-  [/^(.*?), sector (\w+), \d{4}.*over IMF WoRLD revenue.*$/, '$1, $2, in the coverage of the IMF'],
-  [/^OECD Global Revenue Statistics \((\w+)\)/, '$1'],
-  [/^IMF Global Debt Database GDD, (\w+) \(.*?\); times one minus.*$/, '$1, the rest'],
-  [/^IMF Global Debt Database GDD, (\w+) \(.*?\)/, '$1'],
-  [/^World Bank Global Findex, fin24ba.*$/, 'fin24ba to fin24bd'],
-  [/^OECD Wealth Distribution Database, (\w+), MEASURE=(\w+),.*$/, '$1, $2, PL_25 and PL_50'],
-  [
-    /^World Bank Quarterly Public Sector Debt, .*general government, (\w+)$/,
-    'DP.DOD.DECX and DECD, .CR.GG.CD, $1',
-  ],
-  [
-    /^Calculated from World Bank (\S+) .*?IMF WEO (\w+) times (\w+).*$/,
-    '$1, over $2 times $3 of the IMF',
-  ],
-  [/^Calculated from WEO (\w+) .*?minus (\w+) .*?divided by (\w+).*$/, '$1 less $2, over $3'],
-  [/^OECD (DF_NRR), .*?month 2.*$/, '$1, single, average wage, second month'],
-  [
-    /^EMP_2EMP_SEX_OCU_NB_A and EMP_2EMP_SEX_ECO_NB_A; split by cluster medians of (\w+)$/,
-    'EMP_2EMP_SEX_OCU_NB_A, split by the medians of $1',
-  ],
-  [/^(\w+) \((survey \S+), \d+\) for the split;.*$/, '$1, $2'],
-];
-const shorter = place => SHORTER.reduce((all, [from, to]) => all.replace(from, to), place).trim();
-const placeOf = (cells, brief) => {
-  if (!brief) {
-    return text(cells, 'locator') ?? "''";
-  }
-  const all = [...new Set(cells.map(cell => shorter(cell.locator)))];
-  // Ten tenths or seven taxes from one table: the first says it for all where only its own name differs.
-  if (all.length === 1 || /decile1 to decile10$/.test(all[0])) {
-    return q(all[0]);
-  }
-  return all.join(', ').length <= 90 ? q(all.join(', ')) : (text(cells, 'locator') ?? "''");
+/** Words as code. A note that many countries repeat has a name in model/notes.ts. */
+const noteCode = (told, indicator) => {
+  const shared = common[`${indicator}~${told}`];
+  return shared === undefined ? textCode(told) : `note.${shared}`;
 };
 /** The published error of a part, one for each cell that has one. */
 const errorOf = own => {
@@ -330,252 +356,632 @@ const errorOf = own => {
       : `{ ${found.map(([cell, one]) => `${key(cell.category)}: ${said(one)}`).join(', ')} }`;
   return `.within(${all}, from.${sourceName[source]}.at(${q(locator)}, ${first.year}))`;
 };
-/** The text of one fact, in as few parts as its origins allow. In `brief`, for a file that people read. */
-function fact(cells, used, big, brief = false) {
-  const id = cells[0].indicator;
-  const { unit, by } = ind[id];
+
+/** Tables with more numbers than this stand in model/tables/, one file for each. */
+const WIDE = 12;
+/** So many countries make a publisher's list. Below it a country names the source itself. */
+const LIST = 3;
+/** Where each fact stands: its section, and its name in it. */
+const LINKS = {
+  sellsTo: 'exports_to',
+  holdsStateBondsOf: 'holds_state_bonds_in',
+  holdsBondsOf: 'holds_bonds_in',
+  holdsSharesOf: 'holds_shares_in',
+  ownsCompaniesIn: 'owns_companies_in',
+  banksLendTo: 'bank_loans_to',
+  paysCustomsTo: 'customs_rate_paid',
+};
+const ALL_SECTIONS = {
+  ...SECTIONS,
+  links: LINKS,
+  taxation: { brings: 'tax_by_type' },
+  currency: { rate: 'policy_rate', target: 'inflation_target' },
+};
+const placeOfFact = Object.fromEntries(
+  Object.entries(ALL_SECTIONS).flatMap(([section, facts]) =>
+    Object.entries(facts).map(([fact, id]) => [id, [section, fact]]),
+  ),
+);
+const cap = name => name.slice(0, 1).toUpperCase() + name.slice(1);
+const KIND = { measured: 'measures', modelled: 'models', estimated: 'guesses' };
+
+/** What a file uses of the kit, so that it imports that and no more. */
+const imports = (whole, up) => {
+  const text = whole.replace(/"(?:[^"\\]|\\.)*"/g, '""').replace(/\/\*\*.*?\*\//g, '');
+  const from = (names, path) => {
+    const used = names.filter(name => new RegExp(`(?<![\\w.'"])${name}(?=[(),.\\s])`).test(text));
+    return used.length > 0 ? `import { ${used.sort().join(', ')} } from '${up}${path}';` : '';
+  };
+  const all = (name, path) =>
+    new RegExp(`(?<![\\w.'"])${name}\\.`).test(text)
+      ? `import * as ${name} from '${up}${path}';`
+      : '';
+  return [
+    from(['countryModel'], 'kit/country'),
+    from(['estimatedBy', 'withRest'], 'kit/estimate'),
+    from(Object.values(AXIS).map(constOf), 'kit/names'),
+    from(
+      [
+        'words',
+        'measured',
+        'modelled',
+        'estimated',
+        'joined',
+        'noneKnown',
+        ...Object.values(UNIT).map(([name]) => name),
+      ],
+      'kit/number',
+    ),
+    from(Object.values(KIND), 'kit/series'),
+    from(['grid', 'row'], 'kit/table'),
+    all('method', 'methods'),
+    from(
+      ['floatingCurrency', 'peggedCurrency', 'basketCurrency', 'foreignMoney', 'stillCurrency'],
+      'money/currency',
+    ),
+    all('note', 'notes'),
+    all('by', 'series'),
+    all('from', 'sources'),
+    all('table', 'tables'),
+    from(['normalTaxation'], 'taxation/normal'),
+    from(['worldSupply'], 'work/supply'),
+  ]
+    .filter(Boolean)
+    .join('\n');
+};
+
+/** Rows of columns that a file names once: by the world's own name where they are all of an axis, else as written here. */
+const columnsIn = held => names => {
+  const axis = Object.keys(axes).find(
+    one =>
+      AXIS[one] &&
+      names.length === axes[one].size &&
+      names.every((name, k) => sorted(one)[k] === name),
+  );
+  if (axis !== undefined) {
+    return constOf(AXIS[axis]);
+  }
+  const all = `[${names.map(q).join(', ')}] as const`;
+  return (held[all] ??=
+    `columns${Object.keys(held).length === 0 ? '' : Object.keys(held).length + 1}`);
+};
+/** The numbers of a part: one, a list, or a table with a line for each row. With `columns` a list stands as a row under its names. */
+const valueOf = (cells, columns) => {
+  const names = ind[cells[0].indicator].by === '' ? [] : ind[cells[0].indicator].by.split('|');
+  if (names.length === 0) {
+    return number(cells[0].value);
+  }
+  const rowOf = line =>
+    `{ ${Object.entries(line)
+      .map(([name, one]) => `${key(name)}: ${one}`)
+      .join(', ')} }`;
+  if (names.length === 1) {
+    const line = Object.fromEntries(cells.map(one => [one.category, number(one.value)]));
+    if (!columns || cells.length < 6 || !AXIS[names[0]] || names[0] === 'country') {
+      return `{ ${cells.map(one => `${key(one.category)}: ${line[one.category]}`).join(', ')} }`;
+    }
+    const named = sorted(names[0]).filter(one => one in line);
+    return `row(${columns(named)})([${named.map(one => line[one]).join(', ')}])`;
+  }
+  const at = {};
+  for (const one of cells) {
+    const [row, column] = one.category.split('|');
+    (at[row] ??= {})[column] = number(one.value);
+  }
+  const lines = Object.entries(at);
+  const named = sorted(names[1]).filter(column => lines.some(([, line]) => column in line));
+  if (cells.length > WIDE && lines.every(([, line]) => named.every(column => column in line))) {
+    const head = columns ? columns(named) : `[${named.map(q).join(', ')}]`;
+    return `grid(${head})({ ${lines.map(([row, line]) => `${key(row)}: [${named.map(column => line[column]).join(', ')}]`).join(', ')} })`;
+  }
+  return `{ ${lines.map(([row, line]) => `${key(row)}: ${rowOf(line)}`).join(', ')} }`;
+};
+/** One origin of a fact in a country: its cells, and what is said about them. */
+const partsOf = (cells, iso) => {
   const origins = {};
   for (const cell of cells) {
     (origins[[cell.quality, cell.source_id, cell.year, cell.method_id].join('~')] ??= []).push(
       cell,
     );
   }
-  const parts = Object.values(origins).map(own => {
+  return Object.values(origins).map(own => {
     const [first] = own;
-    const [name, long] = UNIT[unit];
-    let value;
-    const names = by === '' ? [] : by.split('|');
-    if (names.length === 0) {
-      value = number(first.value);
-    } else if (names.length === 1) {
-      value = `{ ${own.map(one => `${key(one.category)}: ${number(one.value)}`).join(', ')} }`;
-    } else {
-      const at = {};
-      for (const one of own) {
-        const [row, column] = one.category.split('|');
-        (at[row] ??= {})[column] = number(one.value);
-      }
-      const columns = sorted(names[1]).filter(column =>
-        Object.values(at).some(line => column in line),
-      );
-      const whole = Object.values(at).every(line => columns.every(column => column in line));
-      if (whole && big) {
-        used.table.add('table');
-        used.names.add(constOf(AXIS[names[1]]));
-        const all = columns.length === axes[names[1]].size;
-        if (!all) {
-          used.names.delete(constOf(AXIS[names[1]]));
-        }
-        value = undefined;
-        first.text = `table(${q(long)}, ${all ? constOf(AXIS[names[1]]) : `[${columns.map(q).join(', ')}]`})({ ${Object.entries(
-          at,
-        )
-          .map(([row, line]) => `${key(row)}: [${columns.map(column => line[column]).join(', ')}]`)
-          .join(', ')} })`;
-      } else {
-        value = `{ ${Object.entries(at)
-          .map(
-            ([row, line]) =>
-              `${key(row)}: { ${Object.entries(line)
-                .map(([column, one]) => `${key(column)}: ${one}`)
-                .join(', ')} }`,
-          )
-          .join(', ')} }`;
-      }
-    }
-    if (value !== undefined) {
-      if (big) {
-        used.table.add('list');
-      } else {
-        used.number.add(name);
-      }
-      value = big ? `list(${q(long)}, ${value})` : `${name}(${value})`;
-    } else {
-      value = first.text;
-    }
-    used.number.add(first.quality);
-    if (first.method_id) {
-      used.method = true;
-    }
-    const note = noteOf(own, used);
-    const from = `from.${sourceName[first.source_id]}.at(${placeOf(own, brief)}, ${first.year || 0}${note ? `, ${note}` : ''})`;
-    const how = first.method_id ? `method.${methodName[first.method_id]}` : undefined;
-    if (first.quality === 'estimated') {
-      return `estimated(${value}, ${how}, ${from})`;
-    }
-    return `${first.quality}(${value}, ${from}${how ? `, ${how}` : ''})${errorOf(own)}`;
+    const [at, note] = [toldOf(own, 'locator'), toldOf(own, 'note')];
+    return {
+      cells: own,
+      indicator: first.indicator,
+      quality: first.quality,
+      source: sourceName[first.source_id],
+      method: first.method_id ? methodName[first.method_id] : '',
+      year: first.year || 0,
+      unit: UNIT[ind[first.indicator].unit],
+      at,
+      note,
+      // The same words for every country and year are the same words.
+      atPattern: iso === 'WLD' ? at : patternOf(at, iso, first.year),
+      notePattern: iso === 'WLD' ? note : patternOf(note, iso, first.year),
+      error: errorOf(own),
+    };
   });
-  if (parts.length > 1) {
-    used.number.add('joined');
-  }
-  return parts.length > 1 ? `joined(${parts.join(', ')})` : parts[0];
-}
-const begin = () => ({ number: new Set(), table: new Set(), names: new Set(), method: false });
-const heads = (used, up) =>
-  [
-    used.names.size && `import { ${[...used.names].sort().join(', ')} } from '${up}kit/names';`,
-    used.number.size && `import { ${[...used.number].sort().join(', ')} } from '${up}kit/number';`,
-    used.table.size && `import { ${[...used.table].sort().join(', ')} } from '${up}kit/table';`,
-    used.method && `import * as method from '${up}methods';`,
-    used.notes && `import * as note from '${up}notes';`,
-    used.number.size && `import * as from from '${up}sources';`,
-  ]
-    .filter(Boolean)
-    .join('\n');
-const exposure = begin();
-const world = {};
+};
+const own = {};
 for (const row of rows) {
-  if (row.iso3 === 'WLD') {
-    (world[row.indicator] ??= []).push(row);
+  if (row.iso3 !== 'WLD') {
+    ((own[row.iso3] ??= {})[row.indicator] ??= []).push(row);
   }
 }
-const machines = [
-  ['programs', 'automation_exposure'],
-  ['robots', 'robot_exposure'],
-]
-  .map(([name, id]) => `${name}: ${fact(world[id], exposure, true)},`)
-  .join('\n');
+const countries = [...axes.country].filter(
+  iso => own[iso]?.employment_by_occupation && own[iso]?.gdp && own[iso]?.employment_by_group,
+);
+/** What each country is called in the code: brazil, saudiArabia, coteDIvoire. */
+const fileOf = iso =>
+  iso === 'USA'
+    ? 'usa'
+    : camel(
+        places[iso].name
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/^[A-Z]+/, start => start.toLowerCase()),
+      );
+const parts = Object.fromEntries(
+  countries.map(iso => [
+    iso,
+    Object.fromEntries(Object.entries(own[iso]).map(([id, cells]) => [id, partsOf(cells, iso)])),
+  ]),
+);
+const homeless = [...new Set(countries.flatMap(iso => Object.keys(own[iso])))].filter(
+  id =>
+    !placeOfFact[id] && !['monetary_regime', 'union_gdp_weight', 'anchor_currency'].includes(id),
+);
+if (homeless.length > 0) {
+  throw new Error(`No place in model/bridge.ts: ${homeless.join(', ')}`);
+}
+
+/** Lists of a publisher or a method: who gives the numbers of a fact, and what is said of most of them. */
+const most = all => {
+  const count = {};
+  for (const one of all) {
+    count[one] = (count[one] ?? 0) + 1;
+  }
+  return Object.entries(count).sort((a, b) => b[1] - a[1])[0][0];
+};
+const originOf = part => [part.quality, part.source, part.method].join('~');
+/** The lists of a fact, each with whose it is where there are several. */
+function listsOf(found) {
+  const by = {};
+  for (const part of found) {
+    (by[originOf(part)] ??= []).push(part);
+  }
+  const large = Object.entries(by).filter(([, all]) => all.length >= LIST);
+  const taken = new Set();
+  return Object.fromEntries(
+    large.map(([origin, all]) => {
+      const [{ quality, source, method: how }] = all;
+      const whose = [
+        source,
+        `${source}${cap(how || quality)}`,
+        `${source}${cap(how)}${cap(quality)}`,
+      ];
+      const tries = large.length === 1 ? [''] : whose;
+      const name = tries.find(one => !taken.has(one));
+      taken.add(name);
+      const same = field => JSON.parse(most(all.map(one => JSON.stringify(one[field]))));
+      return [
+        origin,
+        {
+          name,
+          quality,
+          source,
+          how,
+          indicator: all[0].indicator,
+          unit: all[0].unit[1],
+          at: same('atPattern'),
+          note: same('notePattern'),
+        },
+      ];
+    }),
+  );
+}
+const listText = ({ quality, source, how, indicator, unit, at, note }) => {
+  const more = [
+    'error: noneKnown',
+    note !== '' && `note: ${noteCode(note, indicator)}`,
+    how && `method: method.${how}`,
+  ].filter(Boolean);
+  return `${KIND[quality]}(${q(unit)}, from.${source}, ${textCode(at)}, { ${more.join(', ')} })`;
+};
+const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+/** One part as code: by its list, or by its source where no list has it. */
+const inFile = name => `list${cap(name)}`;
+const say = (part, lists, prefix = inFile, columns = undefined) => {
+  const list = lists[originOf(part)];
+  const value = valueOf(part.cells, columns);
+  if (list === undefined) {
+    const said = part.note === '' ? '' : `, ${noteCode(part.note, part.indicator)}`;
+    const place = `from.${part.source}.at(${textCode(part.at)}, ${part.year}${said})`;
+    const how = part.method ? `method.${part.method}` : '';
+    const is = `${part.unit[0]}(${value})`;
+    return part.quality === 'estimated'
+      ? `estimated(${is}, ${how}, ${place})`
+      : `${part.quality}(${is}, ${place}${how ? `, ${how}` : ''})${part.error}`;
+  }
+  const here = [
+    !equal(part.atPattern, list.at) && `at: ${textCode(part.at)}`,
+    !equal(part.notePattern, list.note) && `note: ${noteCode(part.note, part.indicator)}`,
+  ].filter(Boolean);
+  return `${prefix(list.name)}.of(${value}, ${part.year}${here.length > 0 ? `, { ${here.join(', ')} }` : ''})${part.error}`;
+};
+const together = said => (said.length > 1 ? `joined(${said.join(', ')})` : said[0]);
+const isGuess = ({ quality }) => quality === 'estimated';
+/** What the tables of a fact hold in all, so that a large one stands whole in one place. */
+const isWide = found => found.reduce((sum, { cells }) => sum + cells.length, 0) > WIDE;
+
+/** A file with a line for each country. What several countries share stands once above them. */
+async function perCountry(folder, section, fact, lines) {
+  const found = Object.values(lines).flat();
+  const lists = listsOf(found);
+  const held = {};
+  const columns = columnsIn(held);
+  const said = Object.entries(lines).map(([iso, all]) => [
+    iso,
+    all.map(part => say(part, lists, inFile, columns)),
+    all,
+  ]);
+  const count = {};
+  for (const [, texts] of said) {
+    count[together(texts)] = (count[together(texts)] ?? 0) + 1;
+  }
+  const names = {};
+  const taken = new Set();
+  const shared = [];
+  const body = said.map(([iso, texts, all]) => {
+    const whole = together(texts);
+    if (count[whole] === 1 || whole.length < 90) {
+      return `${iso}: ${whole},`;
+    }
+    if (names[whole] === undefined) {
+      const { region, income_level: income } = places[iso];
+      const told = JSON.stringify(all[0].at);
+      const base = [region, income].filter(one => one && told.includes(one)).join(' ') || 'shared';
+      let name = camel(base.replace(/^./, start => start.toLowerCase()));
+      for (let k = 2; taken.has(name); k++) {
+        name = `${camel(base.replace(/^./, start => start.toLowerCase()))}${k}`;
+      }
+      taken.add(name);
+      names[whole] = name;
+      shared.push(`const ${name} = ${whole};`);
+    }
+    return `${iso}: ${names[whole]},`;
+  });
+  const text = `${Object.entries(held)
+    .map(([all, name]) => `const ${name} = ${all};`)
+    .join('\n')}
+${Object.values(lists)
+  .map(list => `const ${inFile(list.name)} = ${listText(list)};`)
+  .join('\n')}
+
+${shared.join('\n')}
+
+export const ${fact} = {
+${body.join('\n')}
+} satisfies ByCountry;`;
+  await save(
+    `model/${folder}/${section}/${fact}.ts`,
+    `/** ${ind[ALL_SECTIONS[section][fact]].what}. */\n${imports(text, '../../')}\nimport type { ByCountry } from '../../kit/estimate';\n\n${text}\n`,
+  );
+}
+
+const inCountry = {};
+const estimates = {};
+const tables = {};
+for (const iso of countries) {
+  for (const [id, found] of Object.entries(parts[iso])) {
+    if (!placeOfFact[id]) {
+      continue;
+    }
+    const [section, fact] = placeOfFact[id];
+    const guesses = section === 'currency' ? [] : found.filter(isGuess);
+    const known = section === 'currency' ? found : found.filter(part => !isGuess(part));
+    if (guesses.length > 0) {
+      ((estimates[section] ??= {})[fact] ??= {})[iso] = guesses;
+    }
+    if (known.length > 0) {
+      const store = isWide(known) ? tables : inCountry;
+      ((store[section] ??= {})[fact] ??= {})[iso] = known;
+    }
+  }
+}
+rmSync('model/estimates', { recursive: true, force: true });
+rmSync('model/tables', { recursive: true, force: true });
+rmSync('model/series', { recursive: true, force: true });
+for (const [folder, all] of [
+  ['estimates', estimates],
+  ['tables', tables],
+]) {
+  for (const [section, facts] of Object.entries(all)) {
+    for (const [fact, lines] of Object.entries(facts)) {
+      await perCountry(folder, section, fact, lines);
+    }
+    await save(
+      `model/${folder}/${section}/index.ts`,
+      Object.keys(facts)
+        .sort()
+        .map(fact => `export { ${fact} } from './${fact}';`)
+        .join('\n'),
+    );
+  }
+}
+await save(
+  'model/tables/index.ts',
+  `/** Large tables that one publisher gives for many countries, one file for each, with a line for each country. */\n${Object.keys(
+    tables,
+  )
+    .sort()
+    .map(section => `export * as ${section} from './${section}';`)
+    .join('\n')}\n`,
+);
+await save(
+  'model/estimates/index.ts',
+  `/** What our methods gave for each country, by section and fact. A method that becomes a function takes its files away. */\nimport type { Results } from '../kit/estimate';\n${Object.keys(
+    estimates,
+  )
+    .sort()
+    .map(section => `import * as ${section} from './${section}';`)
+    .join(
+      '\n',
+    )}\n\nexport const ESTIMATES = { ${Object.keys(estimates).sort().join(', ')} } satisfies Results;\n`,
+);
+const lists = {};
+for (const [section, facts] of Object.entries(inCountry)) {
+  const all = Object.entries(facts).flatMap(([fact, lines]) => {
+    const found = listsOf(Object.values(lines).flat());
+    (lists[section] ??= {})[fact] = found;
+    const all = Object.values(found);
+    if (all.length === 0) {
+      return [];
+    }
+    return all[0].name === ''
+      ? `export const ${fact} = ${listText(all[0])};`
+      : `export const ${fact} = { ${all.map(list => `${list.name}: ${listText(list)}`).join(', ')} };`;
+  });
+  const text = all.join('\n');
+  await save(
+    `model/series/${section}.ts`,
+    `/** Whose numbers the countries give here, where they stand, and what holds for all of them. */\n${imports(text, '../')}\n\n${text}\n`,
+  );
+}
+await save(
+  'model/series/index.ts',
+  Object.keys(inCountry)
+    .sort()
+    .map(section => `export * as ${section} from './${section}';`)
+    .join('\n'),
+);
+
+/** by.work.unemployed, or by.state.income.oecdTaxes where several publishers count the same. */
+const inSeries = (section, fact) => name => `by.${section}.${fact}${name && `.${name}`}`;
+
+/** The order in which a country is read, with a heading for each part. */
+const READ = [
+  ['Who lives there', ['population']],
+  ['Work and pay', ['work', 'jobs']],
+  ['Who loses a job, and who leaves work', ['jobLoss', 'leavingWork', 'cohorts']],
+  ['The state', ['state', 'taxation', 'taxLaw']],
+  ['Money and banks', ['currency', 'money', 'banks']],
+  ['Trade, and what is owned abroad', ['abroad', 'links']],
+  ['What the country makes', ['economy', 'industries', 'companies', 'farms']],
+  ['Households and homes', ['households', 'homes', 'baskets']],
+  ['Crime', ['crime']],
+];
+const forgotten = Object.keys(ALL_SECTIONS).filter(
+  one => !READ.some(([, all]) => all.includes(one)),
+);
+if (forgotten.length > 0) {
+  throw new Error(`No heading for ${forgotten.join(', ')}`);
+}
+/** The money of each country, by its ISO 4217 code. A union stands in model/money/. */
+const MONEY = Object.fromEntries(
+  (
+    'GUM USD PRI USD PSE ILS AFG AFN AGO AOA ALB ALL ARE AED ARG ARS ARM AMD ABW AWG AUS AUD AZE AZN BDI BIF BGD BDT BHR BHD BHS BSD BIH BAM BLR BYN BLZ BZD ' +
+    'BOL BOB BRA BRL BRB BBD BRN BND BTN BTN BWA BWP CAN CAD CHE CHF CHL CLP CHN CNY COD CDF COL COP COM KMF CPV CVE CRI CRC CUB CUP ' +
+    'CZE CZK DJI DJF DNK DKK DOM DOP DZA DZD EGY EGP ERI ERN ETH ETB FJI FJD GBR GBP GEO GEL GHA GHS GIN GNF GMB GMD GTM GTQ GUY GYD ' +
+    'HKG HKD HND HNL HTI HTG HUN HUF IDN IDR IND INR IRN IRR IRQ IQD ISL ISK ISR ILS JAM JMD JOR JOD JPN JPY KAZ KZT KEN KES KGZ KGS ' +
+    'KHM KHR KOR KRW KWT KWD LAO LAK LBN LBP LBR LRD LBY LYD LKA LKR LSO LSL MAC MOP MAR MAD MDA MDL MDG MGA MDV MVR MEX MXN MKD MKD ' +
+    'MMR MMK MNG MNT MOZ MZN MRT MRU MUS MUR MWI MWK MYS MYR NAM NAD NGA NGN NIC NIO NOR NOK NPL NPR NZL NZD NCL XPF OMN OMR PAK PKR ' +
+    'PER PEN PHL PHP PNG PGK POL PLN PRK KPW PRY PYG PYF XPF QAT QAR ROU RON RUS RUB RWA RWF SAU SAR SDN SDG SGP SGD SLB SBD SLE SLE ' +
+    'SOM SOS SRB RSD SSD SSP STP STN SUR SRD SWE SEK SWZ SZL SYR SYP THA THB TJK TJS TKM TMT TON TOP TTO TTD TUN TND TUR TRY TWN TWD ' +
+    'TZA TZS UGA UGX UKR UAH URY UYU USA USD UZB UZS VEN VES VNM VND VUT VUV WSM WST YEM YER ZAF ZAR ZMB ZMW ZWE ZWG'
+  )
+    .match(/\w{3} \w{3}/g)
+    .map(pair => pair.split(' ')),
+);
+const moneyNames = new Intl.DisplayNames('en', { type: 'currency' });
+/** Kenyan shilling, Hong Kong dollar. */
+const moneyName = iso =>
+  moneyNames
+    .of(MONEY[iso])
+    .replace(
+      / (?!(Kong|Taiwan|Zealand|Rican|Guinean|Lankan|Leonean|Verdean|Arabian|Korean|African|Sudanese|Tomean|Arab|Emirates)\b)([A-Z])/g,
+      (_, __, letter) => ` ${letter.toLowerCase()}`,
+    );
+/** Money that others hold on to or share: an object of its own in model/money/. */
+const ISSUED = {
+  USD: 'dollar',
+  EUR: 'euro',
+  INR: 'rupee',
+  ZAR: 'rand',
+  AUD: 'australianDollar',
+  CHF: 'swissFranc',
+  HKD: 'hongKongDollar',
+  SGD: 'singaporeDollar',
+};
+const OWNERS = {
+  USA: 'dollar',
+  IND: 'rupee',
+  ZAF: 'rand',
+  AUS: 'australianDollar',
+  CHE: 'swissFranc',
+  HKG: 'hongKongDollar',
+  SGP: 'singaporeDollar',
+};
+const UNIONS = {
+  EMU: 'euro',
+  WAEMU: 'westAfricanFranc',
+  CEMAC: 'centralAfricanFranc',
+  ECCU: 'easternCaribbeanDollar',
+};
+const moneyOf = (iso, used) => {
+  const [regime] = parts[iso].monetary_regime ?? [];
+  if (regime === undefined) {
+    console.warn(`${iso}: nobody lists its monetary regime`);
+    if (parts[iso].policy_rate || parts[iso].inflation_target) {
+      throw new Error(`${iso}: a rate or a target, but no monetary_regime`);
+    }
+    return `stillCurrency({ name: ${q(moneyName(iso))}, bank: {} })`;
+  }
+  const [kind, held, union] = regime.cells[0].category.split('|');
+  const anchor = own[iso].anchor_currency?.[0].category ?? held;
+  const shared = UNIONS[union] ?? OWNERS[iso];
+  if (shared) {
+    used.add(shared);
+    return shared;
+  }
+  const judged = regime.quality === 'estimated';
+  if (judged && kind !== 'target') {
+    throw new Error(
+      `${iso}: only a currency that floats may have a regime that we judge ourselves`,
+    );
+  }
+  const placeCode = ({ source, at, year, note, indicator }) =>
+    `from.${source}.at(${textCode(at)}, ${year}${note === '' ? '' : `, ${noteCode(note, indicator)}`})`;
+  const seen = placeCode(regime);
+  const [price] = parts[iso].anchor_currency ?? [];
+  const bank = ['policy_rate', 'inflation_target']
+    .filter(id => parts[iso][id] && !(kind === 'dollarised' && id === 'policy_rate'))
+    .map(
+      id =>
+        `${placeOfFact[id][1]}: ${together(parts[iso][id].map(part => say(part, lists.currency[placeOfFact[id][1]], inSeries('currency', placeOfFact[id][1]))))}`,
+    )
+    .join(', ');
+  const to = ISSUED[anchor];
+  if (to) {
+    used.add(to);
+  }
+  if (kind === 'dollarised') {
+    return `foreignMoney(${to}, ${seen}${price ? `, ${placeCode(price)}` : ''})`;
+  }
+  const name = `name: ${q(moneyName(iso))}`;
+  const maker = {
+    target: 'floatingCurrency',
+    peg: 'peggedCurrency',
+    basket: 'basketCurrency',
+    none: 'stillCurrency',
+  }[kind];
+  return `${maker}({ ${name}, ${kind === 'peg' ? `to: ${to ?? "'a basket'"}, ` : ''}bank: { ${bank} }, seen: ${seen}${judged ? `, judgedBy: method.${regime.method}` : ''}${price ? `, price: ${placeCode(price)}` : ''} })`;
+};
+
+for (const iso of asked.includes('all') ? countries : asked.filter(one => one !== '--anew')) {
+  const file = fileOf(iso);
+  const path = `model/countries/${file}.ts`;
+  if (existsSync(path) && !anew) {
+    continue;
+  }
+  const money = new Set();
+  const factText = id => {
+    const [section, fact] = placeOfFact[id];
+    const found = parts[iso][id];
+    const known = found.filter(part => !isGuess(part));
+    const guesses = found.filter(isGuess);
+    const by =
+      guesses.length > 0
+        ? `estimatedBy(${[...new Set(guesses.map(part => `method.${part.method}`))].join(', ')})`
+        : '';
+    if (known.length === 0) {
+      return by;
+    }
+    const told = isWide(known)
+      ? `table.${section}.${fact}.${iso}`
+      : together(known.map(part => say(part, lists[section][fact], inSeries(section, fact))));
+    return by ? `withRest(${told}, ${by})` : told;
+  };
+  const sectionText = section => {
+    if (section === 'currency') {
+      return `currency: ${moneyOf(iso, money)},`;
+    }
+    const lines = Object.entries(ALL_SECTIONS[section])
+      .filter(([, id]) => parts[iso][id])
+      .map(([fact, id]) => `${fact}: ${factText(id)},`);
+    if (section === 'taxation') {
+      return `taxation: normalTaxation.adjusted({ ${lines.join('\n')} }),`;
+    }
+    if (section === 'industries' && !parts[iso].sector_inputs) {
+      lines.push(
+        '/** Nobody publishes what its industries buy from each other, so it has the table of the world. */\nbuysFrom: worldSupply,',
+      );
+    }
+    if (
+      section === 'households' &&
+      (own[iso].income_share_by_band ?? []).some(row =>
+        row.locator.includes('welfare_type=consumption'),
+      )
+    ) {
+      lines.unshift("/** The survey asked what people spend. */\nsurveyCounts: 'spending',");
+    }
+    return lines.length > 0 ? `${section}: {\n${lines.join('\n')}\n},` : '';
+  };
+  const { name, region, income_level: incomeLevel } = places[iso];
+  const body = READ.map(([heading, sections]) => {
+    const said = sections.map(sectionText).filter(Boolean);
+    return said.length > 0 ? `// ${heading}\n\n${said.join('\n\n')}` : '';
+  })
+    .filter(Boolean)
+    .join('\n\n');
+  const text = `export const ${file} = countryModel({
+name: ${q(name)}, code: '${iso}', region: ${q(region)}, incomeLevel: ${q(incomeLevel)},
+
+${body}
+});`;
+  await save(
+    path,
+    `${imports(text, '../')}\n${[...money].map(one => `import { ${one} } from '../money/${one}';`).join('\n')}\n\n${text}\n`,
+  );
+}
+
+await save(
+  'model/countries/index.ts',
+  `/** Every country that can be simulated. */\n${countries
+    .map(fileOf)
+    .filter(name => existsSync(`model/countries/${name}.ts`))
+    .sort()
+    .map(name => `export { ${name} } from './${name}';`)
+    .join('\n')}\n`,
+);
+
+// What is the same in every country, and the notes that many of them share.
+const world = rows.filter(({ iso3 }) => iso3 === 'WLD');
+const ofWorld = id => {
+  const found = partsOf(
+    world.filter(({ indicator }) => indicator === id),
+    'WLD',
+  );
+  return together(found.map(part => say(part, {})));
+};
+const exposure = `export const exposure = {
+programs: ${ofWorld('automation_exposure')},
+robots: ${ofWorld('robot_exposure')},
+};`;
 await save(
   'model/work/exposure.ts',
-  `/** What machines can do of the work of each occupation, 0 to 1. The same in every country. Written by scripts/world/convert.mjs. */\n${heads(exposure, '../')}\n\nexport const exposure = {\n${machines}\n};\n`,
+  `/** What machines can do of the work of each occupation, 0 to 1. The same in every country. */\n${imports(exposure, '../')}\n\n${exposure}\n`,
 );
-const supply = begin();
-const worldSupply = fact(world.sector_inputs, supply, true);
+const supply = `export const worldSupply = ${ofWorld('sector_inputs')};`;
 await save(
   'model/work/supply.ts',
-  `/** What each kind of business buys from the others, for countries that have no table of their own. Written by scripts/world/convert.mjs. */\n${heads(supply, '../')}\n\nexport const worldSupply = ${worldSupply};\n`,
+  `/** What each kind of business buys from the others, for countries that have no table of their own. */\n${imports(supply, '../').replace(/import \{ worldSupply.*\n?/, '')}\n\n${supply}\n`,
 );
 await save(
   'model/notes.ts',
-  `/** What holds for a fact in many countries. Written by scripts/world/convert.mjs. */\n${Object.entries(
-    common,
-  )
+  `/** What holds for a fact in many countries. */\n${Object.entries(common)
     .map(([at, name]) => `export const ${name} = ${q(at.slice(at.indexOf('~') + 1))};`)
     .join('\n')}\n`,
 );
-const LARGE = ['industries', 'jobs', 'baskets'];
-/** What a country gets from its region, see model/regions/. */
-const LENT = { DEU: ['officesEmpty'] };
-const LINKS = [
-  ['sellsTo', 'exports_to'],
-  ['holdsStateBondsOf', 'holds_state_bonds_in'],
-  ['holdsBondsOf', 'holds_bonds_in'],
-  ['holdsSharesOf', 'holds_shares_in'],
-  ['ownsCompaniesIn', 'owns_companies_in'],
-];
-/** Facts that stand with the currency, the taxes or the links. */
-const ELSEWHERE = [
-  'policy_rate',
-  'inflation_target',
-  'monetary_regime',
-  'union_gdp_weight',
-  'tax_by_type',
-];
-const placed = new Set([
-  ...Object.values(SECTIONS).flatMap(section => Object.values(section)),
-  ...LINKS.map(([, id]) => id),
-  ...ELSEWHERE,
-]);
-for (const iso of wanted) {
-  const file = FILES[iso] ?? iso.toLowerCase();
-  const own = {};
-  for (const row of rows) {
-    if (row.iso3 === iso) {
-      (own[row.indicator] ??= []).push(row);
-    }
-  }
-  const homeless = Object.keys(own).filter(id => !placed.has(id));
-  if (homeless.length > 0) {
-    // The test in model/ fails where the engine reads one of them. The others wait for their place.
-    console.warn(`${iso}: left out, no place in model/bridge.ts yet: ${homeless.join(', ')}`);
-  }
-  const body = (section, want, used, big = false, brief = false) =>
-    Object.entries(SECTIONS[section])
-      .filter(([name, id]) => own[id] && want(name) && !LENT[iso]?.includes(name))
-      .map(([name, id]) => `${name}: ${fact(own[id], used, big, brief)},`)
-      .join('\n');
-  for (const section of LARGE) {
-    const used = begin();
-    // Only some countries publish what their industries buy from each other. The others name the world's table.
-    const borrows = section === 'industries' && !own.sector_inputs;
-    const inside = `${body(section, () => true, used, true)}${borrows ? '\nbuysFrom: worldSupply,' : ''}`;
-    const type = section[0].toUpperCase() + section.slice(1);
-    await save(
-      `model/countries/${file}/${section}.ts`,
-      `/** Written by scripts/world/convert.mjs. */\n${heads(used, '../../')}\nimport type { ${type} } from '../../kit/sections';\n${borrows ? "import { worldSupply } from '../../work/supply';\n" : ''}\nexport const ${section}: ${type} = {\n${inside}\n};\n`,
-    );
-  }
-  const known = section => Object.values(SECTIONS[section]).some(id => own[id]);
-  const small = Object.keys(SECTIONS).filter(section => !LARGE.includes(section) && known(section));
-  const isFirst = section => name => (FIRST[section] ?? []).includes(name);
-  const used = begin();
-  const rest = small
-    .map(
-      section =>
-        `export const ${section} = {\n${body(section, name => !isFirst(section)(name), used)}\n} satisfies Partial<Country['${section}']>;`,
-    )
-    .join('\n\n');
-  await save(
-    `model/countries/${file}/details.ts`,
-    `/** What stands beside the country: the facts that one looks for less often, in the same sections. */\n${heads(used, '../../')}\nimport type { Country } from '../../kit/country';\n\n${rest}\n`,
-  );
-  const uD = begin();
-  const spending = (own.income_share_by_band ?? []).some(row =>
-    row.locator.includes('welfare_type=consumption'),
-  );
-  const draft = small
-    .map(section =>
-      FIRST[section]
-        ? `${section}: {\n${section === 'households' && spending ? "surveyCounts: 'spending',\n" : ''}${body(section, isFirst(section), uD, false, true)}\n...details.${section},\n},`
-        : `${section}: details.${section},`,
-    )
-    .join('\n\n');
-  const taxes = fact(own.tax_by_type, uD, false, true);
-  // A country's own file belongs to people: written once, never over what stands there.
-  const path = `model/countries/${file}.ts`;
-  if (!existsSync(path)) {
-    const { name, region, income_level: incomeLevel } = places[iso];
-    await save(
-      path,
-      `import { countryModel } from '../kit/country';
-${heads(uD, '../')}
-import { normalTaxation } from '../taxation/normal';
-import { baskets } from './${file}/baskets';
-import * as details from './${file}/details';
-import { industries } from './${file}/industries';
-import { jobs } from './${file}/jobs';
-
-export const ${file} = countryModel({
-name: ${q(name)}, code: '${iso}', region: ${q(region)}, incomeLevel: ${q(incomeLevel)},
-currency: undefined,
-
-${draft}
-
-taxation: normalTaxation.adjusted({ brings: ${taxes} }),
-industries, jobs, baskets });
-`,
-    );
-  }
-  const uL = begin();
-  const links = LINKS.filter(([, id]) => own[id])
-    .map(([name, id]) => `${name}: ${fact(own[id], uL, true)},`)
-    .join('\n');
-  const Name = file[0].toUpperCase() + file.slice(1);
-  await save(
-    `model/links/${file}.ts`,
-    `/** Written by scripts/world/convert.mjs. */\n${heads(uL, '../')}\nimport type { Outward } from '../kit/link';\n\nexport const from${Name}: Outward = {\n${links}\n};\n`,
-  );
-  for (const id of ELSEWHERE.slice(0, 4)) {
-    for (const row of own[id] ?? []) {
-      console.log(
-        iso,
-        id,
-        row.category,
-        row.value,
-        row.year,
-        sourceName[row.source_id],
-        row.locator,
-      );
-    }
-  }
-}

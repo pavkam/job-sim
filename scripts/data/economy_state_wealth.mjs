@@ -6,11 +6,11 @@
 //   US State Department's Investment Climate Statements report them. Where a fund publishes no size, the estimate that the
 //   statement quotes is taken and marked estimated. 0 stands only where the statement says flatly that there is no fund.
 // Every figure and every "no fund" is found again in the saved page. RESUME=1 uses the saved pages, which are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readTable, toCsv } from './lib/csv.mjs';
 import { readXlsx } from './lib/office.mjs';
 import { pdfText } from './lib/pdf.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/funds';
 const READ = '2026-12-30';
@@ -20,7 +20,7 @@ mkdirSync(RAW + '/ics', { recursive: true });
 const get = (name, url, extra = []) => {
   const path = RAW + '/' + name;
   if (process.env.RESUME !== '1' || !existsSync(path)) {
-    execFileSync('curl', ['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, ...extra, '-o', path, url]);
+    curl(['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, ...extra, '-o', path, url]);
   }
   return path;
 };

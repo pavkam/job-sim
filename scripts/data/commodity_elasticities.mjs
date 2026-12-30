@@ -1,10 +1,10 @@
 // How far supply and demand of fuel, ores and food give way when their price moves, in the first year and over many years.
 // From studies whose text is checked here. With them a price follows from supply and demand instead of from old prices.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/commodity_elasticities';
 const READ = '2026-12-30';
@@ -22,7 +22,7 @@ const quote = (id, words) => {
   const [name, url] = PAPERS[id];
   const path = RAW + '/' + name;
   if (process.env.RESUME !== '1' || !existsSync(path)) {
-    execFileSync('curl', ['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, '-o', path, url]);
+    curl(['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, '-o', path, url]);
   }
   if (!texts.has(id)) {
     texts.set(id, pdfText(path).replace(/\s+/g, ' '));

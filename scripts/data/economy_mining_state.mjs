@@ -13,6 +13,7 @@ import { readXlsx } from './lib/office.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
 import { readRents, wdi } from './lib/rents.mjs';
 import { readAccounts } from './lib/undata.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/resource_revenue';
 const READ = '2026-12-30';
@@ -22,7 +23,7 @@ mkdirSync(RAW, { recursive: true });
 const get = (name, url) => {
   const path = RAW + '/' + name;
   if (process.env.RESUME !== '1' || !existsSync(path)) {
-    execFileSync('curl', ['-g', '-s', '-f', '-L', '--compressed', '-m', '300', '--retry', '3', '-A', UA, '-o', path, url]);
+    curl(['-g', '-s', '-f', '-L', '--compressed', '-m', '300', '--retry', '3', '-A', UA, '-o', path, url]);
   }
   return path;
 };
@@ -133,7 +134,7 @@ const REPORTS = RAW + '/eiti_reports.json';
 if (process.env.RESUME !== '1' || !existsSync(REPORTS)) {
   const list = [];
   for (let url = API; url; ) {
-    const page = JSON.parse(execFileSync('curl', ['-g', '-s', '-f', '-L', '--compressed', '-m', '120', '--retry', '3', '-A', UA, url], { maxBuffer: 1 << 28 }));
+    const page = JSON.parse(curl(['-g', '-s', '-f', '-L', '--compressed', '-m', '120', '--retry', '3', '-A', UA, url], { maxBuffer: 1 << 28 }));
     list.push(...page.data.map((d) => ({ id: d.id, iso3: d['country.iso3'], end: d.year_end, usd: d.revenue_government_sum })));
     url = page.next?.href;
     execFileSync('sleep', ['0.3']);

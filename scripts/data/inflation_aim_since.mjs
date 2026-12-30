@@ -1,9 +1,9 @@
 // Since which year each central bank in data/facts/economy_inflation_target.csv has stated an aim for inflation. For the tests with past crises.
 // Run: node scripts/data/inflation_aim_since.mjs (RESUME=1 reuses the downloads in data/raw/inflation_aim)
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { quote, readTable } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
+import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -11,7 +11,7 @@ const RAW = 'data/raw/inflation_aim/';
 mkdirSync(RAW, { recursive: true });
 const fetchTo = (url, file) => {
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
-    execFileSync('curl', ['-sS', '-L', '--fail', '--max-time', '120', '-A', 'Mozilla/5.0 (data research)', '-o', RAW + file, url]);
+    curl(['-sS', '-L', '--fail', '--max-time', '120', '-A', 'Mozilla/5.0 (data research)', '-o', RAW + file, url]);
   }
   return RAW + file;
 };

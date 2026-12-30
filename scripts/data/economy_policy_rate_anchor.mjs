@@ -3,10 +3,10 @@
 //   that money's bank; for pegs with no published rate, the rate of the anchor (estimated).
 //   anchor_currency: the currency that a peg or a place without money of its own follows, where the IMF's table says "other",
 //   shown by IMF exchange rates that stay in one proportion. RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { readTable, toCsv } from './lib/csv.mjs';
 import { pdfText } from './lib/pdf.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/rates';
 const READ = '2026-12-30';
@@ -17,7 +17,7 @@ const get = (name, url) => {
   const path = RAW + '/' + name;
   if (process.env.RESUME !== '1' || !existsSync(path)) {
     const accept = url.startsWith(IMF) ? ['-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0'] : ['--compressed'];
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '300', '-A', UA, ...accept, '-o', path, url]);
+    curl(['-s', '-f', '-L', '-m', '300', '-A', UA, ...accept, '-o', path, url]);
   }
   return path;
 };

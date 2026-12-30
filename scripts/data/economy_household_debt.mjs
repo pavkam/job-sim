@@ -3,14 +3,14 @@
 // Other countries get the median share of the euro-area countries (estimated).
 // Run: node scripts/data/economy_household_debt.mjs. Writes data/facts/economy_household_debt.csv and data/checks/economy_household_debt.csv.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import { median } from './lib/fill.mjs';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
 const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s));
 mkdirSync('data/raw/economy', { recursive: true });
-const get = (url, headers = []) => execFileSync('curl', ['-s', '-f', '-m', '180', '-A', UA, ...headers, url], { maxBuffer: 1 << 28 }).toString();
+const get = (url, headers = []) => curl(['-s', '-f', '-m', '180', '-A', UA, ...headers, url], { maxBuffer: 1 << 28 }).toString();
 const keep = new Set(JSON.parse(readFileSync('data/raw/economy/countries_kept.json', 'utf8')));
 const iso2to3 = new Map(JSON.parse(readFileSync('data/raw/economy/countries.json', 'utf8'))[1].map((c) => [c.iso2Code, c.id]));
 iso2to3.set('EL', 'GRC'); // Eurostat's own code for Greece

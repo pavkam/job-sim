@@ -7,6 +7,7 @@
 // and data/methods/society_religion.csv. Run: node scripts/data/religion_factbook.mjs
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readTable, toCsv } from './lib/csv.mjs';
+import { fetchOpen } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) research-data-reader';
 const COMMIT = '144d6977b2';
@@ -19,7 +20,7 @@ const METHOD = 'm_religion_factbook_groups';
 async function get(url, name) {
   const path = RAW + '/' + name;
   if (existsSync(path)) { return readFileSync(path, 'utf8'); }
-  const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(60_000) });
+  const res = await fetchOpen(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(60_000) });
   if (!res.ok) { throw new Error(url + ' -> HTTP ' + res.status); }
   const text = await res.text();
   writeFileSync(path, text);

@@ -1,0 +1,9 @@
+export { boughtWithCash } from './boughtWithCash';
+export { land } from './land';
+export { loanYears } from './loanYears';
+export { rentYield } from './rentYield';
+export { sold } from './sold';
+export { tax } from './tax';
+export { taxOfGdp } from './taxOfGdp';
+export { tenure } from './tenure';
+export { upkeep } from './upkeep';

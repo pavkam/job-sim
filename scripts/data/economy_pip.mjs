@@ -2,7 +2,7 @@
 // Run: node scripts/data/economy_pip.mjs. Writes data/facts/economy_pip.csv and data/checks/economy_pip.csv.
 // Second source for the Gini: the World Development Indicators series SI.POV.GINI (read by economy.mjs into data/raw/economy).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -12,7 +12,7 @@ mkdirSync('data/raw/economy', { recursive: true });
 let text = '';
 for (let a = 0; a < 5 && !text; a++) {
   try {
-    text = execFileSync('curl', ['-s', '-f', '-m', '120', '-A', UA, URL], { maxBuffer: 1 << 28 }).toString();
+    text = curl(['-s', '-f', '-m', '120', '-A', UA, URL], { maxBuffer: 1 << 28 }).toString();
   } catch {
     /* retry */
   }

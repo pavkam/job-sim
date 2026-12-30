@@ -9,6 +9,7 @@
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { toCsv, parseLine } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/wealth';
@@ -19,7 +20,7 @@ mkdirSync(RAW, { recursive: true });
 function fetchTo(file, url) {
   const path = RAW + '/' + file;
   if (!(process.env.RESUME && existsSync(path))) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '300', '-A', UA, '-o', path, url]);
+    curl(['-s', '-f', '-L', '-m', '300', '-A', UA, '-o', path, url]);
   }
   return path;
 }

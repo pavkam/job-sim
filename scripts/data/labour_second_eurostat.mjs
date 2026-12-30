@@ -2,7 +2,7 @@
 // unemployment_rate against une_rt_a (aged 15-74, percent of labour force), employment against lfsa_egan (aged 15 and over, thousands).
 // Only checks; writes data/checks/labour_eurostat_second.csv. Run: node scripts/data/labour_second_eurostat.mjs
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const E = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/';
@@ -12,7 +12,7 @@ mkdirSync('data/raw/economy', { recursive: true });
 const get = (name, qs) => {
   const f = 'data/raw/economy/eurostat_' + name + '.json';
   if (!existsSync(f)) {
-    writeFileSync(f, execFileSync('curl', ['-s', '--compressed', '-m', '120', '-A', UA, E + name + '?format=JSON&lang=EN&' + qs], { maxBuffer: 1 << 28 }));
+    writeFileSync(f, curl(['-s', '--compressed', '-m', '120', '-A', UA, E + name + '?format=JSON&lang=EN&' + qs], { maxBuffer: 1 << 28 }));
   }
   return JSON.parse(readFileSync(f, 'utf8'));
 };

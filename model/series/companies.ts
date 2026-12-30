@@ -1,0 +1,102 @@
+/** Whose numbers the countries give here, where they stand, and what holds for all of them. */
+import { noneKnown } from '../kit/number';
+import { measures } from '../kit/series';
+import * as method from '../methods';
+import * as note from '../notes';
+import * as from from '../sources';
+
+export const debt = measures(
+  'of GDP',
+  from.imfGddCompanies,
+  'IMF Global Debt Database, F3T4_S11_POGDP_PT (non-financial corporations, loans and debt securities, % of GDP)',
+  { error: noneKnown },
+);
+export const profitsOwnedAbroad = measures(
+  'share',
+  from.imfPayments,
+  'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, {year}, 0.0186 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.4419 of GDP)',
+  { error: noneKnown, note: note.profitOwnedAbroad, method: method.profitOwnedAbroad },
+);
+export const profitsFromAbroad = measures(
+  'of GDP',
+  from.imfPayments,
+  'IMF BOP, credit (CD_T): D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, {year}, over World Bank NY.GDP.MKTP.CD of the same years',
+  { error: noneKnown, method: method.profitReceivedAbroad },
+);
+export const debtService = measures('share', from.bisDsr, 'WS_DSR; borrowers N; {year}-Q2', {
+  error: noneKnown,
+  note: 'Companies outside finance: interest and principal paid as a share of income, quarter {year}-Q2',
+});
+export const machinesFromAbroad = measures(
+  'share',
+  from.eurostatFigaroIi,
+  'naio_10_fcp_ii4; c_dest=US; ind_ava=J62_63+C26+C28; all ind_use; {year}',
+  {
+    error: noneKnown,
+    note: 'Imported over all use of software and computer services, computers and electronics, and machinery (J62_63 0.10, C26 0.49, C28 0.35)',
+    method: method.machineImportShare,
+  },
+);
+export const loanRate = {
+  wbLendingRate: measures(
+    'share',
+    from.wbLendingRate,
+    'World Bank WDI FR.INR.LEND, lending interest rate (%), {year}',
+    { error: noneKnown, note: note.lendingRateCompanies3 },
+  ),
+  ecbMirCompanies: measures(
+    'share',
+    from.ecbMirCompanies,
+    'ECB MIR.M.AT.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of {year}',
+    { error: noneKnown, note: note.lendingRateCompanies4, method: method.lendingRateMean },
+  ),
+};
+export const cash = {
+  oecdFinBs: measures(
+    'of GDP',
+    from.oecdFinBs,
+    'OECD DSD_NASEC20@DF_T720R_A, {code}, S11, F2 (currency and deposits), assets, non-consolidated, {year}, over GDP in national currency (World Bank NY.GDP.MKTP.CN)',
+    { error: noneKnown, note: note.companyCash, method: method.companyCash },
+  ),
+  eurostatFinAccounts: measures(
+    'of GDP',
+    from.eurostatFinAccounts,
+    'Eurostat nasa_10_f_bs, S11, F2 (currency and deposits), assets, non-consolidated, {year}, over nama_10_gdp B1GQ CP_MNAC',
+    { error: noneKnown, note: note.companyCash, method: method.companyCash },
+  ),
+};
+export const capital = {
+  oecdFixedAssets: measures(
+    'ratio',
+    from.oecdFixedAssets,
+    'OECD DSD_NAMAIN10@DF_TABLE9A, {code}, S1, total activity, N11N less N111N, current prices, {year}, over GDP in national currency (World Bank NY.GDP.MKTP.CN)',
+    { error: noneKnown, note: note.businessCapitalToGdp, method: method.businessCapital },
+  ),
+  eurostatNfaIndustry: measures(
+    'ratio',
+    from.eurostatNfaIndustry,
+    'Eurostat nama_10_nfa_st, TOTAL, N11N less N111N, CRC_MNAC, {year}, over nama_10_gdp B1GQ CP_MNAC',
+    { error: noneKnown, note: note.businessCapitalToGdp, method: method.businessCapital },
+  ),
+};
+export const marketValue = measures(
+  'of GDP',
+  from.worldBank,
+  'WDI CM.MKT.LCAP.GD.ZS (World Federation of Exchanges), {year}, divided by 100',
+  { error: noneKnown },
+);
+export const pricePerProfit = measures(
+  'ratio',
+  from.damodaranCountryAverages,
+  'Damodaran, Country Averages (data as of January {year}), column median(Trailing PE), row {country}',
+  {
+    error: noneKnown,
+    note: 'Median of the trailing price-to-earnings ratios of 50 listed companies; a median of companies, not the price of the whole market over its profits',
+  },
+);
+export const bankLoans = measures(
+  'of GDP',
+  from.ecbBsiCompanies,
+  'ECB BSI.M.AT.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December {year}, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+  { error: noneKnown, note: note.bankLoansCompanies3, method: method.bankLoansCompaniesEcb },
+);

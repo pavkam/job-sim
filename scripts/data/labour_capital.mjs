@@ -7,8 +7,8 @@
  * Writes data/{facts,checks,sources,methods}/labour_capital.csv.
  * Run: node scripts/data/labour_capital.mjs  (RESUME=1 reuses data/raw/capital/)
  */
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/capital';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -65,7 +65,7 @@ for (const [name, url] of Object.entries(FILES)) {
     continue;
   }
   const accept = name.startsWith('oecd') ? ['-H', 'Accept: application/vnd.sdmx.data+csv; charset=utf-8'] : [];
-  execFileSync('curl', ['-sSL', '--fail', '--retry', '3', '-A', UA, ...accept, '-o', RAW + '/' + name, url]);
+  curl(['-sSL', '--fail', '--retry', '3', '-A', UA, ...accept, '-o', RAW + '/' + name, url]);
 }
 
 const q = (s) => '"' + String(s).replace(/"/g, '""') + '"';

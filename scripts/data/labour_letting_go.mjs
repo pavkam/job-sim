@@ -4,11 +4,11 @@
  * Writes data/{facts,checks,methods}/labour_letting_go.csv and data/episodes/{,checks/}labour_letting_go.csv.
  * Run: node scripts/data/labour_letting_go.mjs  (RESUME=1 reuses the downloads)
  */
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { quote, readTable } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
 import { readXlsx } from './lib/office.mjs';
+import { curl } from './lib/download.mjs';
 
 const ME = 'researcher-1';
 const today = new Date().toISOString().slice(0, 10);
@@ -18,7 +18,7 @@ const TEMPORARY = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.
 const get = (path, url) => {
   mkdirSync(path.slice(0, path.lastIndexOf('/')), { recursive: true });
   if (!process.env.RESUME || !existsSync(path)) {
-    execFileSync('curl', ['-sSL', '--fail', '--retry', '3', '--max-time', '300', '-A', UA, '-o', path, url]);
+    curl(['-sSL', '--fail', '--retry', '3', '--max-time', '300', '-A', UA, '-o', path, url]);
   }
   return path;
 };

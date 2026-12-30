@@ -7,6 +7,7 @@
 // Downloads are parsed, never executed. Needs pdftotext.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const READ = new Date().toISOString().slice(0, 10);
@@ -67,7 +68,7 @@ const pageText = (iso, url) => {
   const path = RAW + '/' + iso + (pdf ? '.pdf' : '.html');
   if (!(process.env.RESUME === '1' && existsSync(path))) {
     try {
-      execFileSync('curl', ['-s', '-f', '-L', '-m', '120', '-A', UA, '-o', path, url]);
+      curl(['-s', '-f', '-L', '-m', '120', '-A', UA, '-o', path, url]);
     } catch {
       return null;
     }

@@ -70,7 +70,10 @@ export function simulation({
       for (let month = 1; month <= monthCount(scenario); month++) {
         run.step(month);
       }
-      return [own.code, run.finish()];
+      const done = run.finish();
+      // What people earn takes time that a world of countries doesn't have, as in simulate().
+      const earn = all.length === 1 ? run.earn(done) : undefined;
+      return [own.code, earn === undefined ? done : { ...done, earn }];
     }),
   );
 }

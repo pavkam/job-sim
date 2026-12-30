@@ -7,6 +7,7 @@
  */
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { fetchOpen } from './lib/download.mjs';
 
 const RAW = 'data/raw/uptake';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -17,7 +18,7 @@ const IMF = 'https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/';
 async function download(name, url, accept) {
   const path = RAW + '/' + name;
   if (!(process.env.RESUME && existsSync(path))) {
-    const res = await fetch(url, { headers: { 'User-Agent': UA, ...(accept ? { Accept: accept } : {}) } });
+    const res = await fetchOpen(url, { headers: { 'User-Agent': UA, ...(accept ? { Accept: accept } : {}) } });
     if (!res.ok) {
       throw new Error(url + ': ' + res.status);
     }

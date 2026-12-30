@@ -1,7 +1,7 @@
 // Unemployment benefit generosity from the OECD tax-benefit model (net replacement rates): benefit_replacement and benefit_months.
 // Run: node scripts/data/economy_oecd.mjs. Newest year per country. Writes data/facts/economy_oecd.csv and data/checks/economy_oecd.csv.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -9,7 +9,7 @@ const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""')
 mkdirSync('data/raw/economy', { recursive: true });
 const file = 'data/raw/economy/oecd_nrr.csv';
 if (!existsSync(file)) {
-  const t = execFileSync('curl', ['-s', '-f', '-m', '300', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', 'https://sdmx.oecd.org/public/rest/data/OECD.ELS.JAI,DSD_TAXBEN_NRR@DF_NRR/all?startPeriod=2022&dimensionAtObservation=AllDimensions'], { maxBuffer: 1 << 30 });
+  const t = curl(['-s', '-f', '-m', '300', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', 'https://sdmx.oecd.org/public/rest/data/OECD.ELS.JAI,DSD_TAXBEN_NRR@DF_NRR/all?startPeriod=2022&dimensionAtObservation=AllDimensions'], { maxBuffer: 1 << 30 });
   writeFileSync(file, t);
 }
 const lines = readFileSync(file, 'utf8').split('\n');

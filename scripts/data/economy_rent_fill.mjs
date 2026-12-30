@@ -5,6 +5,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readTable, toCsv } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/undata';
 const READ = '2026-12-30';
@@ -30,7 +31,7 @@ Object.entries({ 'China, Hong Kong SAR': 'HKG', 'China, Macao SAR': 'MAC', Czech
 mkdirSync(RAW, { recursive: true });
 const path = RAW + '/pop304.zip';
 if (process.env.RESUME !== '1' || !existsSync(path)) {
-  execFileSync('curl', ['-g', '-s', '-f', '-L', '-m', '200', '--retry', '3', '-A', UA, '-e', PAGE, '-o', path, FILE]);
+  curl(['-g', '-s', '-f', '-L', '-m', '200', '--retry', '3', '-A', UA, '-e', PAGE, '-o', path, FILE]);
 }
 const OWN = 'Member of household owns the housing unit';
 const RENT = 'Member of household rents all or a part of the housing unit';
@@ -63,7 +64,7 @@ const SURVEY = {
 };
 const pnad = RAW + '/pnad_6821.json';
 if (process.env.RESUME !== '1' || !existsSync(pnad)) {
-  execFileSync('curl', ['-g', '-s', '-f', '-L', '--compressed', '-m', '100', '--retry', '3', '-A', UA, '-o', pnad, 'https://servicodados.ibge.gov.br/api/v3/agregados/6821/periodos/2025/variaveis/9784?localidades=N1[all]&classificacao=63[1055]']);
+  curl(['-g', '-s', '-f', '-L', '--compressed', '-m', '100', '--retry', '3', '-A', UA, '-o', pnad, 'https://servicodados.ibge.gov.br/api/v3/agregados/6821/periodos/2025/variaveis/9784?localidades=N1[all]&classificacao=63[1055]']);
 }
 const brazil = JSON.parse(readFileSync(pnad, 'utf8'))[0].resultados[0];
 if (brazil.classificacoes[0].categoria['1055'] !== 'Alugado') {

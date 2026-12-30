@@ -3,9 +3,10 @@
 // law with consulting and business support), so they share one figure. Other countries get the median of similar ones (estimated).
 // Run: node scripts/data/economy_sector_exports.mjs after fetching data/raw/economy/tiva_world.csv (see the curl in the header of docs/research/economy.md).
 // Writes data/facts/economy_sector_exports.csv and data/checks/economy_sector_exports.csv.
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { donors, median } from './lib/fill.mjs';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -15,8 +16,10 @@ const FILE = 'data/raw/economy/tiva_world.csv';
 if (!existsSync(FILE)) {
   // the whole table is about 900 MB because of the partner dimension: keep only the world partner (W)
   const url = 'https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+EXGR.....?startPeriod=2020';
-  const out = execFileSync('sh', ['-c', "curl -s -f -m 600 -A '" + UA + "' -H 'Accept: application/vnd.sdmx.data+csv' '" + url + "' | awk -F, 'NR==1||$5==\"W\"'"], { maxBuffer: 1 << 30 }).toString();
-  writeFileSync(FILE, out);
+  const all = FILE + '.all';
+  curl(['-s', '-f', '-m', '600', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', '-o', all, url]);
+  writeFileSync(FILE, execFileSync('awk', ['-F,', 'NR==1||$5=="W"', all], { maxBuffer: 1 << 30 }));
+  rmSync(all);
 }
 const CODES = {
   agri: ['A'],

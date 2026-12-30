@@ -3,8 +3,8 @@
 // the United States from the OECD consumer price indices (DF_PRICES_ALL), 2006-2013,
 // which carry the BLS CPI by COICOP division. Writes data/build/prices_by_purpose.csv.
 // Downloads are parsed as data only. RESUME=1 reuses the files in data/raw/prices.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/prices';
 const OUT = 'data/build/prices_by_purpose.csv';
@@ -18,7 +18,7 @@ const fetchTo = (name, url, accept) => {
   if (process.env.RESUME && existsSync(path)) {return readFileSync(path, 'utf8');}
   const args = ['-sS', '-L', '--max-time', '300', '-A', UA, '-o', path];
   if (accept) {args.push('-H', 'Accept: ' + accept);}
-  execFileSync('curl', [...args, url]);
+  curl([...args, url]);
   return readFileSync(path, 'utf8');
 };
 

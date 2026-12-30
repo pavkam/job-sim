@@ -2,7 +2,7 @@
 // Reads three downloads in data/raw/spending (fetched again unless RESUME=1):
 //   USDA ERS TB-1971 (2025), Table 1a budget shares and Table 3b income elasticities by income group (2017 ICP, 176 economies);
 //   Eurostat nama_10_co3_p3, household spending by purpose (COICOP) in chain-linked volumes, 2006-2014;
-//   BEA NIPA Table 2.4.3, real personal consumption by type of product (quantity indexes), annual.
+//   OECD annual national accounts, Table 5 (COICOP), household consumption of the United States in constant prices.
 // Measures each slump: from the year total spending peaked to its lowest year after, the change in each purpose
 // divided by the change in the total (log changes). Slumps with a fall of less than 5% are left out as too noisy.
 // The United States: 2007 to 2009 against the 2004-2007 trend, as its total barely fell.
@@ -11,7 +11,8 @@
 // Downloads are data: they are parsed, never executed.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { quote } from './lib/csv.mjs';
+import { parseLine, quote } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/spending';
 const READ = '2026-12-29';
@@ -26,8 +27,7 @@ const FILES = {
   'tb1971.pdf': 'https://ageconsearch.umn.edu/record/358604/files/TB-1971.pdf',
   'eurostat_co3.json': EUROSTAT + [...RICH_SLUMPS, 'DE'].map(g => '&geo=' + g).join(''),
   'eurostat_co3_b.json': EUROSTAT + [...EAST_SLUMPS, 'BG', 'SK'].map(g => '&geo=' + g).join(''),
-  'NipaDataA.txt': 'https://apps.bea.gov/national/Release/TXT/NipaDataA.txt',
-  'SeriesRegister.txt': 'https://apps.bea.gov/national/Release/TXT/SeriesRegister.txt',
+  'oecd_usa_t5.csv': 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5_T501,/A.USA..........?startPeriod=2000&dimensionAtObservation=AllDimensions&format=csvfilewithlabels',
 };
 
 mkdirSync(RAW, { recursive: true });
@@ -36,7 +36,7 @@ for (const [name, url] of Object.entries(FILES)) {
   if (process.env.RESUME === '1' && existsSync(path)) {
     continue;
   }
-  execFileSync('curl', ['-s', '-f', '-L', '-m', '300', '-A', UA, '-o', path, url]);
+  curl(['-s', '-f', '-L', '-m', '300', '-A', UA, '-o', path, url]);
 }
 
 const median = a => {
@@ -146,58 +146,51 @@ for (const geo of [...RICH_SLUMPS, ...EAST_SLUMPS]) {
   }
 }
 
-// 3. BEA: 2007-2009 against the 2004-2007 trend, Table 2.4.3 lines.
-const register = readFileSync(RAW + '/SeriesRegister.txt', 'utf8').split('\n');
-const lineCode = new Map();
-for (const l of register) {
-  const m = /^([^,]+),"[^"]*","[^"]*","[^"]*",[^,]*,([^,]*)/.exec(l);
-  const at = m && /T20403:(\d+)/.exec(m[2]);
-  if (at) {
-    lineCode.set(+at[1], m[1]);
-  }
+// 3. The United States: 2007-2009 against the 2004-2007 trend, OECD Table 5 in constant prices.
+const [head, ...rows] = readFileSync(RAW + '/oecd_usa_t5.csv', 'utf8').split(/\r?\n/).filter(line => line !== '').map(parseLine);
+const col = name => head.indexOf(name);
+/** Constant prices, national money, by purpose and year. */
+const inVolume = rows.filter(row => row[col('UNIT_MEASURE')] === 'XDC' && ['L', 'LR'].includes(row[col('PRICE_BASE')]));
+const volumes = new Map(inVolume.map(row => [row[col('EXPENDITURE')] + ' ' + row[col('TIME_PERIOD')], Number(row[col('OBS_VALUE')])]));
+/** How far spending of one purpose fell below its own trend; nothing where the OECD has no figure for it. */
+function offTrend(code) {
+  const [a, b, c] = [2004, 2007, 2009].map(year => volumes.get(code + ' ' + year));
+  return a > 0 && b > 0 && c > 0 ? Math.log(c / b) - (2 / 3) * Math.log(b / a) : null;
 }
-const nipa = {};
-for (const l of readFileSync(RAW + '/NipaDataA.txt', 'utf8').split('\n')) {
-  const [code, year, value] = l.split(',');
-  if (code && ['2004', '2007', '2009'].includes(year)) {
-    (nipa[code] ??= {})[year] = Number(String(value).replace(/"/g, ''));
-  }
+const usTotal = offTrend('_T');
+if (usTotal === null) {
+  throw new Error('OECD Table 5: no total for the United States');
 }
-function offTrend(line) {
-  const v = nipa[lineCode.get(line)];
-  if (!v || !(v['2004'] > 0 && v['2007'] > 0 && v['2009'] > 0)) {
-    throw new Error('BEA Table 2.4.3 line ' + line + ' missing');
-  }
-  return Math.log(v['2009'] / v['2007']) - (2 / 3) * Math.log(v['2007'] / v['2004']);
-}
-const usTotal = offTrend(1);
-const us = lines => mean(lines.map(l => offTrend(l) / usTotal));
+const us = codes => {
+  const found = codes.map(offTrend).filter(known);
+  return found.length === codes.length ? mean(found.map(value => value / usTotal)) : null;
+};
 
 // 4. Purposes: what households buy, with the Eurostat codes, the BEA lines and the TB-1971 row.
 // eu false: the Eurostat figure is left out (hotels: foreign visitors' spending held up while residents' fell).
 const PURPOSES = {
-  food_home: { name: 'food for home', coicop: ['CP011'], us: [27], tb: 'food' },
-  alcohol_tobacco: { name: 'alcohol and tobacco', coicop: ['CP02'], us: [28, 44], tb: 'alcohol' },
-  clothing: { name: 'clothes and shoes', coicop: ['CP03'], us: [30], tb: 'clothing' },
-  rent: { name: 'rent, paid or the value of living in your own home', coicop: ['CP041', 'CP042'], us: [50], tb: 'housing' },
-  home_repair: { name: 'repairs to the home', coicop: ['CP043'], us: [107], tb: 'housing' },
-  utilities: { name: 'energy and water at home', coicop: ['CP044', 'CP045'], us: [55], tb: 'housing' },
-  furnishings: { name: 'furniture, appliances and household goods', coicop: ['CP05'], us: [8], tb: 'furnishings' },
-  health: { name: 'medicines, doctors and hospitals', coicop: ['CP06'], us: [60], tb: 'health' },
-  vehicles: { name: 'buying cars', coicop: ['CP071'], us: [4], tb: 'transport' },
-  vehicle_use: { name: 'fuel and car repairs', coicop: ['CP072'], us: [37, 69], tb: 'transport' },
-  transport_services: { name: 'fares for buses, trains and flights', coicop: ['CP073'], us: [72], tb: 'transport' },
-  communication: { name: 'phone and internet', coicop: ['CP08'], us: [96], tb: 'communication' },
-  recreation_goods: { name: 'sports, hobby and electronic goods', coicop: ['CP091', 'CP093'], us: [13], tb: 'recreation' },
-  recreation_services: { name: 'sport, culture and entertainment', coicop: ['CP094'], us: [76], tb: 'recreation' },
-  holidays: { name: 'package holidays and travel abroad', coicop: ['CP096'], us: [109], tb: 'recreation' },
-  education: { name: 'school and course fees', coicop: ['CP10'], us: [100], tb: 'education' },
-  restaurants: { name: 'restaurants, cafes and takeaways', coicop: ['CP111'], us: [82], tb: 'restaurants_hotels' },
-  accommodation: { name: 'hotels', coicop: ['CP112'], us: [85], tb: 'restaurants_hotels', eu: false },
-  personal_care: { name: 'hairdressers and personal care', coicop: ['CP121'], us: [105], tb: 'misc' },
-  social_care: { name: 'child care and care homes', coicop: ['CP124'], us: [106], tb: 'misc' },
-  insurance: { name: 'insurance', coicop: ['CP125'], us: [90], tb: 'misc' },
-  finance: { name: 'bank fees and other financial services', coicop: ['CP126'], us: [87], tb: 'misc' },
+  food_home: { name: 'food for home', coicop: ['CP011'], tb: 'food' },
+  alcohol_tobacco: { name: 'alcohol and tobacco', coicop: ['CP02'], tb: 'alcohol' },
+  clothing: { name: 'clothes and shoes', coicop: ['CP03'], tb: 'clothing' },
+  rent: { name: 'rent, paid or the value of living in your own home', coicop: ['CP041', 'CP042'], tb: 'housing' },
+  home_repair: { name: 'repairs to the home', coicop: ['CP043'], tb: 'housing' },
+  utilities: { name: 'energy and water at home', coicop: ['CP044', 'CP045'], tb: 'housing' },
+  furnishings: { name: 'furniture, appliances and household goods', coicop: ['CP05'], tb: 'furnishings' },
+  health: { name: 'medicines, doctors and hospitals', coicop: ['CP06'], tb: 'health' },
+  vehicles: { name: 'buying cars', coicop: ['CP071'], tb: 'transport' },
+  vehicle_use: { name: 'fuel and car repairs', coicop: ['CP072'], tb: 'transport' },
+  transport_services: { name: 'fares for buses, trains and flights', coicop: ['CP073'], tb: 'transport' },
+  communication: { name: 'phone and internet', coicop: ['CP08'], tb: 'communication' },
+  recreation_goods: { name: 'sports, hobby and electronic goods', coicop: ['CP091', 'CP093'], tb: 'recreation' },
+  recreation_services: { name: 'sport, culture and entertainment', coicop: ['CP094'], tb: 'recreation' },
+  holidays: { name: 'package holidays and travel abroad', coicop: ['CP096'], tb: 'recreation' },
+  education: { name: 'school and course fees', coicop: ['CP10'], tb: 'education' },
+  restaurants: { name: 'restaurants, cafes and takeaways', coicop: ['CP111'], tb: 'restaurants_hotels' },
+  accommodation: { name: 'hotels', coicop: ['CP112'], tb: 'restaurants_hotels', eu: false },
+  personal_care: { name: 'hairdressers and personal care', coicop: ['CP121'], tb: 'misc' },
+  social_care: { name: 'child care and care homes', coicop: ['CP124'], tb: 'misc' },
+  insurance: { name: 'insurance', coicop: ['CP125'], tb: 'misc' },
+  finance: { name: 'bank fees and other financial services', coicop: ['CP126'], tb: 'misc' },
 };
 function slumpRatios(geos, codes) {
   return geos
@@ -211,12 +204,12 @@ const purpose = {};
 for (const [id, p] of Object.entries(PURPOSES)) {
   const richEu = p.eu === false ? [] : slumpRatios(RICH_SLUMPS, p.coicop);
   const eastEu = p.eu === false || !p.coicop.every(c => EAST_CODES.includes(c)) ? [] : slumpRatios(EAST_SLUMPS, p.coicop);
-  const usRatio = us(p.us);
+  const usRatio = us(p.coicop);
   const t = elast[p.tb];
   // Rich: the mean of the European slump median and the US; range from the quartiles, the US and the cross-country figure.
-  const richParts = [...(richEu.length ? [median(richEu)] : []), usRatio];
+  const richParts = [...(richEu.length ? [median(richEu)] : []), ...(known(usRatio) ? [usRatio] : [])];
   const richD = mean(richParts);
-  const richSpread = [...(richEu.length ? [quantile(richEu, 0.25), quantile(richEu, 0.75)] : []), usRatio, t.high, richD];
+  const richSpread = [...(richEu.length ? [quantile(richEu, 0.25), quantile(richEu, 0.75)] : []), ...(known(usRatio) ? [usRatio] : []), t.high, richD];
   // Poorer: the mean of the eastern European slump median (or else the rich figure) and the cross-country figure for low and middle income.
   const tbPoor = mean([t.low, t.middle]);
   // Without a measured eastern slump, the rich slumps stand in: they show what a slump does that slow growth doesn't.
@@ -286,7 +279,7 @@ if (taxonomy.join() !== Object.keys(SECTORS).join()) {
   throw new Error('sectors differ from data/taxonomy/sectors.csv');
 }
 
-const SOURCES = 'usda_ers_tb1971|eurostat_co3_p3|bea_nipa_243';
+const SOURCES = 'usda_ers_tb1971|eurostat_co3_p3|oecd_household_volumes';
 const effects = [];
 for (const [sector, mix] of Object.entries(SECTORS)) {
   for (const [group, where, tbGroup] of [['rich', 'HIC', 'high'], ['poorer', 'LMC|LIC|UMC', 'low and middle']]) {
@@ -306,12 +299,11 @@ for (const [sector, mix] of Object.entries(SECTORS)) {
     const detail = parts.map(([p]) => {
       const q = purpose[p];
       return q.name + ': ' + (group === 'rich'
-        ? 'European slumps ' + (!known(q.richEu) ? 'left out' : r2(q.richEu)) + ', US 2007-2009 ' + r2(q.usRatio) + ', cross-country ' + q.tb.high
+        ? 'European slumps ' + (!known(q.richEu) ? 'left out' : r2(q.richEu)) + ', US 2007-2009 ' + (known(q.usRatio) ? r2(q.usRatio) : 'not published') + ', cross-country ' + q.tb.high
         : 'eastern European slumps ' + (!known(q.eastEu) ? 'left out' : r2(q.eastEu)) + ', cross-country low ' + q.tb.low + ' and middle ' + q.tb.middle);
     }).join('; ');
     const locator = 'TB-1971 Table 3b (printed p. 10, PDF p. 14), ' + tbGroup + ' income; Eurostat nama_10_co3_p3 CLV10_MEUR ' +
-      parts.map(([p]) => purpose[p].coicop.join('+')).join(', ') + '; BEA Table 2.4.3 lines ' +
-      parts.map(([p]) => purpose[p].us.join('+')).join(', ') + '. ' + detail + '. Method m_spending_by_sector';
+      parts.map(([p]) => purpose[p].coicop.join('+')).join(', ') + '; the same for the US from OECD Table 5, constant prices. ' + detail + '. Method m_spending_by_sector';
     const confidence = group === 'rich' ? 'medium' : 'low';
     const more = d > 1.15 ? 'cut more than the average' : d < 0.85 ? 'cut less than the average' : 'cut about as much as the average';
     const note = 'Sells households ' + words + '. When households spend 1% less, they spend about ' + r2(d) + '% less here: ' + more + '. ' +
@@ -330,19 +322,19 @@ const methods = [
   ['m_spending_by_sector', 'What households cut first, by kind of business',
     'Households do not cut everything equally when they have less. We first find, for about twenty kinds of spending (food for home, restaurants, cars, rent, health and so on), how much each fell for each 1% fall of total household spending in real slumps: ten in Europe (' + slumpList + ') and the United States in 2007-2009, measured against its trend of 2004-2007. For rich countries we take the middle of the European slumps and the US; for poorer ones the middle of four eastern European slumps (for the large kinds of spending only: food, alcohol and tobacco, clothes, furniture and appliances, health, cars, phone, education; for the others the rich figure stands in) together with a USDA comparison across 176 countries (2017 prices). Hotels leave out Europe, and restaurants the eastern slumps, where spending by foreign visitors held the figures up. The range for poorer countries reaches the rich figure, because a comparison across countries cannot show how a slump differs from slow growth. Then each of our kinds of business gets the mix of spending it sells to households: restaurants get restaurant spending, shops a share of all goods in proportion to what households spend on them (USDA budget shares), and so on. Where households buy hardly anything directly (mining, wholesale aside, law firms, government) the number is 1. The engine rescales the numbers so that total spending stays what it is, so only the differences matter. The mixes are our judgement; the slump figures are measured.',
     'e(sector) = sum over purposes of w(sector, purpose) * e(purpose); e(purpose, rich) = mean(median of European slumps, US off-trend ratio); e(purpose, poorer) = mean(median of eastern European slumps or else e(purpose, rich), mean of TB-1971 low and middle income)',
-    'Eurostat nama_10_co3_p3; BEA NIPA Table 2.4.3; USDA ERS TB-1971 Tables 1a and 3b'],
+    'Eurostat nama_10_co3_p3; OECD annual national accounts Table 5 (United States); USDA ERS TB-1971 Tables 1a and 3b'],
 ];
 writeFileSync('data/methods/spending.csv', ['method_id,title,explanation,formula,inputs', ...methods.map(r => r.map(quote).join(','))].join('\n') + '\n');
 
 const sources = [
   ['usda_ers_tb1971', 'International Income and Price Elasticity Estimates: An Update (TB-1971), Zereyesus, Xia, Nava, Li and Cardell, May 2025', 'USDA Economic Research Service', FILES['tb1971.pdf'], READ, 'Public domain (U.S. federal government work)'],
   ['eurostat_co3_p3', 'Final consumption expenditure of households by consumption purpose (COICOP 3 digit), chain-linked volumes (nama_10_co3_p3)', 'Eurostat', 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table', READ, 'Eurostat reuse policy: free with attribution'],
-  ['bea_nipa_243', 'NIPA Table 2.4.3, Real Personal Consumption Expenditures by Type of Product, Quantity Indexes (annual flat file)', 'U.S. Bureau of Economic Analysis', FILES['NipaDataA.txt'], READ, 'Public domain (U.S. federal government work)'],
+  ['oecd_household_volumes', 'Annual national accounts, final consumption of households by purpose (COICOP), constant prices, United States', 'OECD', 'https://data-explorer.oecd.org/vis?df[id]=DSD_NAMAIN10%40DF_TABLE5_T501&df[ag]=OECD.SDD.NAD', '2026-12-30', 'CC BY 4.0'],
 ];
 writeFileSync('data/sources/spending.csv', ['source_id,title,publisher,url,accessed,licence', ...sources.map(r => r.map(quote).join(','))].join('\n') + '\n');
 
 // For the research page and the check: one line per purpose.
 for (const [id, q] of Object.entries(purpose)) {
-  console.log([id, !known(q.richEu) ? '-' : r2(q.richEu), r2(q.usRatio), q.tb.high, '->', r2(q.rich.d), '(' + r2(q.rich.lo) + ' to ' + r2(q.rich.hi) + ')', '|', !known(q.eastEu) ? '-' : r2(q.eastEu), q.tb.low, q.tb.middle, '->', r2(q.poorer.d), '(' + r2(q.poorer.lo) + ' to ' + r2(q.poorer.hi) + ')'].join(' '));
+  console.log([id, !known(q.richEu) ? '-' : r2(q.richEu), known(q.usRatio) ? r2(q.usRatio) : '-', q.tb.high, '->', r2(q.rich.d), '(' + r2(q.rich.lo) + ' to ' + r2(q.rich.hi) + ')', '|', !known(q.eastEu) ? '-' : r2(q.eastEu), q.tb.low, q.tb.middle, '->', r2(q.poorer.d), '(' + r2(q.poorer.lo) + ' to ' + r2(q.poorer.hi) + ')'].join(' '));
 }
 console.log(effects.length + ' effects; slumps: ' + slumpList + '; US total off trend ' + Math.round(usTotal * 1000) / 10 + '%');

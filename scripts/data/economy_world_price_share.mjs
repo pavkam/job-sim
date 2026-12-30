@@ -3,10 +3,10 @@
 // goods in dollars, and trade in goods and services in dollars. Mean of the last three years with all figures since 2008.
 // The rest of the places: the middle value of similar countries (estimated).
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { readTable, toCsv } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/world_price';
 const READ = '2026-12-30';
@@ -17,7 +17,7 @@ const get = (name, url) => {
   const path = RAW + '/' + name + '.json';
   for (let k = 0; k < 4; k += 1) {
     if (process.env.RESUME !== '1' || !existsSync(path) || k > 0) {
-      execFileSync('curl', ['-g', '-s', '-L', '--compressed', '-m', '120', '--retry', '3', '-A', UA, '-o', path, url]);
+      curl(['-g', '-s', '-L', '--compressed', '-m', '120', '--retry', '3', '-A', UA, '-o', path, url]);
     }
     try {
       const j = JSON.parse(readFileSync(path, 'utf8'));

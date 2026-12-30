@@ -9,10 +9,10 @@
 // fixed investment (P51G) of the country's own products, over the output of the industries, like sector_household_share in
 // figaro.mjs. Changes in inventories (P5M) are left out. Only for FIGARO countries: elsewhere no row.
 // Writes data/facts, checks, methods/economy_consumption_imports.csv. RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseLine, readTable, toCsv } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/figaro';
 const READ = '2026-12-30';
@@ -28,7 +28,7 @@ function table(iso2) {
   for (const year of YEARS) {
     const path = RAW + '/into_' + iso2 + '_' + year + '.json';
     if (process.env.RESUME !== '1' || !existsSync(path)) {
-      execFileSync('curl', ['-s', '-f', '-m', '400', '-A', UA, '-o', path, API + '&c_dest=' + iso2 + '&time=' + year]);
+      curl(['-s', '-f', '-m', '400', '-A', UA, '-o', path, API + '&c_dest=' + iso2 + '&time=' + year]);
     }
     const j = JSON.parse(readFileSync(path, 'utf8'));
     if (Object.keys(j.value ?? {}).length > 10000) {

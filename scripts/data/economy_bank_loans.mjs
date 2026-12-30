@@ -6,9 +6,10 @@
 // (estimated). Japan and Saudi Arabia keep even the total of loans secret: it is what the total of all lenders leaves (estimated).
 // The others publish a total alone, which stands in one row 'other'.
 // Pairs below 0.1% of the lender's GDP are in 'other' too. RESUME=1 uses the saved downloads, parsed and never executed.
-import { execFileSync, execSync } from 'node:child_process';
+import { execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseLine, readTable, toCsv } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/bank_claims';
 const READ = '2026-12-30';
@@ -24,7 +25,7 @@ const small = RAW + '/lbs_small.csv';
 if (process.env.RESUME !== '1' || !existsSync(small)) {
   const zip = RAW + '/lbs.zip';
   if (process.env.RESUME !== '1' || !existsSync(zip)) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '3000', '-A', UA, '-o', zip, BULK]);
+    curl(['-s', '-f', '-L', '-m', '3000', '-A', UA, '-o', zip, BULK]);
   }
   const keep = [
     "grep -F 'S: Amounts outstanding / Stocks,C: Total claims,'",

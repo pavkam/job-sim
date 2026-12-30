@@ -219,7 +219,7 @@ TZA,actual_rent_share,,0.027,share,2024,ours_fill,"Rent by fifth of income, all 
 UGA,actual_rent_share,,0.0199,share,2024,ours_fill,"Rent by fifth of income, all fifths together 2.4% of spending, times 0.82",estimated,m_actual_rent_total,
 UKR,actual_rent_share,,0.0195,share,2024,ours_fill,"Rent by fifth of income, all fifths together 2.4% of spending, times 0.82",estimated,m_actual_rent_total,
 URY,actual_rent_share,,0.0324,share,2024,ours_fill,"Rent by fifth of income, all fifths together 4.0% of spending, times 0.82",estimated,m_actual_rent_total,
-USA,actual_rent_share,,0.037,share,2025,bea_nipa_rents,"Table 2.4.5U: rental of tenant-occupied nonfarm housing (DTENRC) over personal consumption expenditures (DPCERC), 2025",measured,m_actual_rent_accounts,Rents at the market price and reduced ones. Rents that owners would pay to themselves are left out.
+USA,actual_rent_share,,0.0371,share,2025,oecd_rents_paid,"Actual rentals for housing (CP041, COICOP 1999), over final consumption of households and those that serve them (P3, S1M), current prices, 2025",measured,m_actual_rent_accounts,Rents at the market price and reduced ones. Rents that owners would pay to themselves are left out.
 UZB,actual_rent_share,,0.0234,share,2024,ours_fill,"Rent by fifth of income, all fifths together 2.9% of spending, times 0.82",estimated,m_actual_rent_total,
 VAT,actual_rent_share,,0.0277,share,2024,ours_fill,"Rent by fifth of income, all fifths together 3.4% of spending, times 0.82",estimated,m_actual_rent_total,
 VCT,actual_rent_share,,0.0177,share,2024,ours_fill,"Rent by fifth of income, all fifths together 2.2% of spending, times 0.82",estimated,m_actual_rent_total,

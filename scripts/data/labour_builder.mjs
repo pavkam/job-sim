@@ -6,6 +6,7 @@
  */
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { fetchOpen } from './lib/download.mjs';
 
 const RAW = 'data/raw/aei_exposure';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -14,7 +15,7 @@ const HF = 'https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main
 async function download(name) {
   const path = RAW + '/' + name;
   if (!(process.env.RESUME && existsSync(path))) {
-    const res = await fetch(HF + name, { headers: { 'User-Agent': UA } });
+    const res = await fetchOpen(HF + name, { headers: { 'User-Agent': UA } });
     if (!res.ok) {
       throw new Error(name + ': ' + res.status);
     }

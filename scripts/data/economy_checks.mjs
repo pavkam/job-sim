@@ -1,6 +1,7 @@
 // Second-source check of the core macro figures: IMF World Economic Outlook against the World Bank value of the same year.
 // Run after economy.mjs: node scripts/data/economy_checks.mjs. Writes data/checks/economy.csv.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { fetchOpen } from './lib/download.mjs';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
 // our indicator -> IMF WEO code, factor to our unit, tolerance (% difference) for "agrees"
@@ -68,7 +69,7 @@ async function main() {
     const url = 'https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/*.' + codes + '.A?startPeriod=2000&endPeriod=2025';
     let text = '';
     for (let a = 0; a < 4 && !text; a++) {
-        const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/vnd.sdmx.data+csv;version=1.0.0' } });
+        const r = await fetchOpen(url, { headers: { 'User-Agent': UA, Accept: 'application/vnd.sdmx.data+csv;version=1.0.0' } });
         if (r.ok)
             {text = await r.text();}
         else

@@ -219,7 +219,7 @@ TZA,actual_rent_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100
 UGA,actual_rent_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
 UKR,actual_rent_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
 URY,actual_rent_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
-USA,actual_rent_share,,second_source,oecd_rents_paid,0.0371,-0.4424,agrees,researcher-3,2026-12-30,Within 1 point of spending. Both get their numbers from the country’s statistical office.,2025,0.037
+USA,actual_rent_share,,second_source,,,,no_second_source,researcher-3,2026-12-30,Only one publisher of this was found.,,
 UZB,actual_rent_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
 VAT,actual_rent_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
 VCT,actual_rent_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,

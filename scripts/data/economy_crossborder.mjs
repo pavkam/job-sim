@@ -7,10 +7,10 @@
 // Places that hold for others (custody, funds and companies passing money through) are named in the note.
 // Only the holder's assets (accounting entry A) are read; the survey also has the liabilities seen from the partner.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { readTable, toCsv } from './lib/csv.mjs';
 import { slim } from './lib/imf.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/crossborder';
 const READ = '2026-12-30';
@@ -21,7 +21,7 @@ mkdirSync(RAW, { recursive: true });
 const get = (name, url, extra = []) => {
   const path = RAW + '/' + name;
   if (process.env.RESUME !== '1' || !existsSync(path)) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '1800', '-A', UA, ...extra, '-o', path, url]);
+    curl(['-s', '-f', '-L', '-m', '1800', '-A', UA, ...extra, '-o', path, url]);
   }
   return path;
 };

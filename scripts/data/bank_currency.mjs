@@ -2,9 +2,9 @@
 // loans in foreign money by who borrowed, new home loans whose rate moves, the central bank's reserves where they were missing,
 // and debt owed abroad that falls due within a year.
 // Run: node scripts/data/bank_currency.mjs (RESUME=1 reuses the downloads in data/raw/bank_currency)
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseLine, quote, readTable } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -12,7 +12,7 @@ const RAW = 'data/raw/bank_currency/';
 mkdirSync(RAW, { recursive: true });
 const fetchTo = (url, file, extra = []) => {
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
-    execFileSync('curl', ['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', ...extra, '-o', RAW + file, url]);
+    curl(['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', ...extra, '-o', RAW + file, url]);
   }
   return readFileSync(RAW + file, 'utf8');
 };

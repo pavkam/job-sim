@@ -7,10 +7,9 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { INDICATORS } from '../src/contract';
-import { brazil } from './countries/brazil';
-import { germany } from './countries/germany';
-import { usa } from './countries/usa';
-import type { Country } from './kit/country';
+import * as world from './countries';
+import { countryModel, type Country, type CountrySaid } from './kit/country';
+import { estimatedBy } from './kit/estimate';
 import * as names from './kit/names';
 import {
   assumption,
@@ -26,11 +25,12 @@ import {
   statistic,
   type Known,
 } from './kit/number';
+import { gapMedianPeers } from './methods';
 import { factsOf } from './pack';
-import { euroCountry } from './regions/euro';
 import * as sources from './sources';
 import { normalTaxation } from './taxation/normal';
 
+const { brazil } = world;
 const ROOT = join(import.meta.dirname, '..');
 const { worldBank } = sources;
 const here = worldBank.at('A.CODE', 2025);
@@ -82,8 +82,12 @@ export const mistakes = [
     crowd.divide(crowd),
   // @ts-expect-error A source that isn't in the register.
   () => measured(share(0.05), { source: worldBank, at: 'A.CODE', year: 2025 }),
-  // @ts-expect-error A country with the euro still has to say what is its own.
-  () => euroCountry({ name: 'France', code: 'FRA' }),
+  // This one is worked out, so it compiles.
+  (): Pick<CountrySaid<'BRA'>['state'], 'trusted'> => ({ trusted: estimatedBy(gapMedianPeers) }),
+  // @ts-expect-error Nobody has worked out how large a fund the state of Brazil owns.
+  (): Pick<CountrySaid<'BRA'>['state'], 'fund'> => ({ fund: estimatedBy(gapMedianPeers) }),
+  // @ts-expect-error A country has to say more than its name.
+  () => countryModel({ name: 'France', code: 'FRA' }),
 ];
 
 describe('what types don’t see', () => {
@@ -116,7 +120,7 @@ describe('what types don’t see', () => {
       country: [...names.CODES, 'other'],
     };
     const by = new Map(INDICATORS.map(one => [one.id as string, one.by.split('|')]));
-    for (const country of [brazil, germany, usa]) {
+    for (const country of Object.values(world)) {
       const wrong = [...factsOf(country).keys()].filter(key => {
         const [indicator = '', category = ''] = key.split(':');
         return category
@@ -127,15 +131,24 @@ describe('what types don’t see', () => {
     }
   });
 
-  it('checks within its budget: 15 seconds and 1.5 GB', () => {
+  // Seconds depend on what else the computer does, so the budget counts work. All 180 countries take about 13 seconds.
+  it('checks within its budget: 6 million types put together and 1.5 GB', () => {
     const said = execFileSync(
       'npx',
-      ['tsc', '-p', 'tsconfig.model.json', '--noEmit', '--incremental', 'false', '--diagnostics'],
+      [
+        'tsc',
+        '-p',
+        'tsconfig.model.json',
+        '--noEmit',
+        '--incremental',
+        'false',
+        '--extendedDiagnostics',
+      ],
       { cwd: ROOT, encoding: 'utf8' },
     );
     const of = (name: string): number =>
       Number(new RegExp(`${name}:\\s+([\\d.]+)`).exec(said)?.[1] ?? Number.NaN);
     expect(of('Memory used')).toBeLessThan(1_500_000);
-    expect(of('Total time')).toBeLessThan(15);
+    expect(of('Instantiations')).toBeLessThan(6_000_000);
   });
 });

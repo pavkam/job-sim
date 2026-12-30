@@ -5,10 +5,10 @@
 // Pairs below 0.1% of the owner's GDP, and what the owner keeps confidential, are in one row 'other', so that an owner's
 // pairs add up to its total. The kind direct of foreign_assets_share_gdp is the frame, and the note on 'other' says how far
 // the pairs are from it. RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { readTable, toCsv } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/positions';
 const READ = '2026-12-30';
@@ -24,7 +24,7 @@ const small = RAW + '/dip_small.csv';
 if (process.env.RESUME !== '1' || !existsSync(small)) {
   const big = RAW + '/dip_all.csv';
   if (process.env.RESUME !== '1' || !existsSync(big)) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '1800', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', '-o', big, URL_ + '*.O.' + OUT + '+' + IN + '.*.A?startPeriod=2023']);
+    curl(['-s', '-f', '-L', '-m', '1800', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', '-o', big, URL_ + '*.O.' + OUT + '+' + IN + '.*.A?startPeriod=2023']);
   }
   const rows = [];
   for await (const l of createInterface({ input: createReadStream(big) })) {

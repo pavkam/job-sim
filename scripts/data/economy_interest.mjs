@@ -4,7 +4,7 @@
 // what new debt costs. So the interest that the central government pays (World Bank GC.XPN.INTP.CN, national currency) over the same debt is read too, and the higher of the two counts.
 // Run: node scripts/data/economy_interest.mjs. Writes data/facts/economy_interest.csv and data/checks/economy_interest.csv.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -14,7 +14,7 @@ const url = 'https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/*.GGXONLB_NG
 let text = '';
 for (let a = 0; a < 5 && !text; a++) {
   try {
-    text = execFileSync('curl', ['-s', '-f', '-m', '120', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', url], { maxBuffer: 1 << 28 }).toString();
+    text = curl(['-s', '-f', '-m', '120', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', url], { maxBuffer: 1 << 28 }).toString();
   } catch {
     text = '';
   }
@@ -59,7 +59,7 @@ for (const [k, m] of by) {
   }
 }
 // what the central government pays, over the same gross debt, in the newest year that has both
-const paid = JSON.parse(execFileSync('curl', ['-s', '-f', '-m', '120', '-A', UA, 'https://api.worldbank.org/v2/country/all/indicator/GC.XPN.INTP.CN?format=json&per_page=20000&date=2019:2025'], { maxBuffer: 1 << 28 }).toString())[1];
+const paid = JSON.parse(curl(['-s', '-f', '-m', '120', '-A', UA, 'https://api.worldbank.org/v2/country/all/indicator/GC.XPN.INTP.CN?format=json&per_page=20000&date=2019:2025'], { maxBuffer: 1 << 28 }).toString())[1];
 const gross = new Map();
 for (const { countryiso3code: iso, date, value } of paid) {
   const m = by.get(iso + '|' + date);

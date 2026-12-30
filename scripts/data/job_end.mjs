@@ -1,10 +1,10 @@
 // What the law gives a worker whose job ends: months of notice and of severance pay after 1, 5 and 10 years, and how long people
 // have been in their job. World Bank, Employing Workers (rules of 2019, the last year of the series), and OECD.
 // Run: node scripts/data/job_end.mjs (RESUME=1 reuses the downloads in data/raw/job_end)
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { parseLine, quote, readTable } from './lib/csv.mjs';
 import { readXlsx } from './lib/office.mjs';
+import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -12,7 +12,7 @@ const RAW = 'data/raw/job_end/';
 mkdirSync(RAW, { recursive: true });
 const fetchTo = (url, file, extra = []) => {
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
-    execFileSync('curl', ['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', ...extra, '-o', RAW + file, url]);
+    curl(['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', ...extra, '-o', RAW + file, url]);
   }
   return RAW + file;
 };

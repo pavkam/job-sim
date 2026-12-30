@@ -17,7 +17,9 @@ export type Unit =
   | 'count'
   | 'per 100,000'
   | 'per million'
-  | 'a year';
+  | 'a year'
+  /** A year of the calendar, such as 1999. Nothing is worked out from it. */
+  | 'calendar year';
 
 export const PRODUCTS = {
   people: { 'dollars a year each': 'dollars a year' },

@@ -1,6 +1,7 @@
 // Basic income support after unemployment benefits end: how much a single jobless adult gets, and who gets it.
 // Writes data/facts/support.csv, data/sources/support.csv, data/methods/support.csv, data/checks/support.csv.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { fetchOpen } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/support';
@@ -36,7 +37,7 @@ const median = (xs: number[]): number | undefined => {
 async function get(url: string, name: string): Promise<string> {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(240_000) });
+      const res = await fetchOpen(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(240_000) });
       if (res.ok) {
         const text = await res.text();
         if (/^\uFEFF?\s*</.test(text)) { throw new Error(url + ' answered with a web page instead of data'); }

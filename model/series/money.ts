@@ -1,0 +1,77 @@
+/** Whose numbers the countries give here, where they stand, and what holds for all of them. */
+import { noneKnown } from '../kit/number';
+import { measures, models } from '../kit/series';
+import * as method from '../methods';
+import * as note from '../notes';
+import * as from from '../sources';
+
+export const targetSince = measures(
+  'calendar year',
+  from.aimEuro,
+  '"{country} ... Euro since {year}"',
+  { error: noneKnown, note: note.inflationTargetSince },
+);
+export const arrangement = measures(
+  'share',
+  from.imfAr2026,
+  'Appendix II.9, pp. 19-23: {country}, row "Floating", column "Inflation-targeting framework"',
+  { error: noneKnown, note: note.currencyArrangement, method: method.managedMoney },
+);
+export const inflationThisYear = models('share', from.imfWeo2026Prices, 'WEO PCPIPCH, {year}', {
+  error: noneKnown,
+  note: note.inflationThisYear3,
+});
+export const heldDown = {
+  imfInterventions: measures(
+    'share',
+    from.imfInterventions,
+    'WPFXI, FXI_SPOT_PUB_GDP, months with a rate of at most 0.5%',
+    {
+      error: noneKnown,
+      note: 'Its rate was near zero from 2008-12 to 2016-11 and from 2020-03 to {year}-04. It bought 0% and 0% of GDP a year',
+      method: method.moneyHeldDown,
+    },
+  ),
+  ecbInterventions: measures(
+    'share',
+    from.ecbInterventions,
+    'Foreign exchange interventions: "Thus far it has only intervened in the foreign exchange market in 2000 and 2011"',
+    {
+      error: noneKnown,
+      note: 'The euro. In 2011 the European Central Bank bought euros for yen, for 700 million euros. Its rate was near zero from 2013 to {year}',
+      method: method.moneyHeldDown,
+    },
+  ),
+  imfInterventionsMoneyHeldDown: models(
+    'share',
+    from.imfInterventions,
+    'WPFXI, FXI_BROAD_PROXY_GDP, months with a rate of at most 0.5%',
+    {
+      error: noneKnown,
+      note: 'Its rate was near zero from 2020-05 to {year}-07. It bought -0.2% of GDP a year',
+      method: method.moneyHeldDown,
+    },
+  ),
+};
+export const steeredAgainst = measures(
+  'share',
+  from.imfAr2026,
+  'Appendix II.9, pp. 19-23: {country}, row "Crawl-like arrangement", column "Inflation-targeting framework"',
+  { error: noneKnown, note: note.managedAgainst, method: method.managedMoney },
+);
+export const bankSteers = measures(
+  'share',
+  from.imfAr2026,
+  'Appendix II.9, pp. 19-23: {country}, row "Crawl-like arrangement", column "Monetary aggregate target"',
+  { error: noneKnown, note: note.policySteers2, method: method.managedMoney },
+);
+export const heldDownBought = measures(
+  'of GDP',
+  from.imfInterventions,
+  'WPFXI, FXI_SPOT_PUB_GDP, months from 2013-11 to {year}-04',
+  {
+    error: noneKnown,
+    note: 'Added up from what the country publishes',
+    method: method.moneyHeldDownBought,
+  },
+);

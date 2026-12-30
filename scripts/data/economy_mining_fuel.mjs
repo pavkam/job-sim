@@ -2,11 +2,11 @@
 // prices, and the accounts of most countries only say mining.
 // (1) The OECD's trade tables have both apart for 76 countries. (2) For the others the World Bank's rents say what oil, gas and coal earn
 // beside ores. RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseLine, readTable, toCsv } from './lib/csv.mjs';
 import { median } from './lib/fill.mjs';
 import { readRents } from './lib/rents.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/tiva';
 const READ = '2026-12-30';
@@ -18,7 +18,7 @@ const ORES = 'B07_08';
 const URL = 'https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/VALU......?startPeriod=2019&format=csvfilewithlabels';
 mkdirSync(RAW, { recursive: true });
 if (process.env.RESUME !== '1' || !existsSync(FILE)) {
-  execFileSync('curl', ['-g', '-s', '-f', '-L', '-m', '600', '-A', UA, '-o', FILE, URL]);
+  curl(['-g', '-s', '-f', '-L', '-m', '600', '-A', UA, '-o', FILE, URL]);
 }
 const r3 = (x) => Number(x.toFixed(3));
 

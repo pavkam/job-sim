@@ -1,17 +1,17 @@
 // What an AI system for one task costs a company in dollars: to set up, to keep up in a year, and how many years it lasts.
 // For the rule in docs/research/pace.md: a company buys the machine when a year with it costs less than the pay it saves.
 // Run: node scripts/data/ai_cost.mjs (RESUME=1 reuses the download in data/raw/ai_cost)
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/ai_cost/';
 mkdirSync(RAW, { recursive: true });
 // The source svanberg_2024 is described in data/sources/automation_cost.csv.
 const URL = 'https://digitaleconomy.stanford.edu/wp-content/uploads/2024/02/2024-01-18Beyond_AI_Exposure.pdf';
 if (!(process.env.RESUME === '1' && existsSync(RAW + 'svanberg.pdf'))) {
-  execFileSync('curl', ['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', '-o', RAW + 'svanberg.pdf', URL]);
+  curl(['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', '-o', RAW + 'svanberg.pdf', URL]);
 }
 const text = pdfText(RAW + 'svanberg.pdf');
 [

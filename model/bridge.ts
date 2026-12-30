@@ -16,12 +16,15 @@ export type Section =
   | 'jobLoss'
   | 'leavingWork'
   | 'households'
+  | 'homes'
   | 'state'
   | 'economy'
   | 'companies'
   | 'banks'
+  | 'money'
   | 'abroad'
   | 'crime'
+  | 'farms'
   | 'industries'
   | 'jobs'
   | 'baskets'
@@ -73,6 +76,12 @@ export const SECTIONS = {
     tiedToTheirJob: 'job_tied_stay_share',
     mustLeaveWithin: 'must_leave_months',
     ageWithoutCitizenship: 'noncitizen_mean_age',
+    lowestPay: 'minimum_wage_to_middle_pay',
+    agreementsCover: 'agreement_coverage',
+    workplaces: 'people_by_workplace_size',
+    payWhereTheyCameFrom: 'origin_pay',
+    workWhereTheyCameFrom: 'origin_job_chance',
+    yearsInTheJob: 'job_tenure_years',
   },
   jobLoss: {
     benefit: 'benefit_replacement',
@@ -86,6 +95,17 @@ export const SECTIONS = {
     severanceAfterYears: 'severance_min_service_years',
     supportCap: 'jobless_support_cap_usd',
     supportIncomeCap: 'jobless_support_income_cap_usd',
+    benefitSteps: 'benefit_steps',
+    notice: 'notice_months',
+    severance: 'severance_months',
+    temporary: 'temporary_share',
+    temporaryByGroup: 'temporary_share_by_group',
+    temporaryLasts: 'temporary_months',
+    shortTimeMonths: 'short_time_months',
+    shortTimePay: 'short_time_pay',
+    shortTimeCompanyPays: 'short_time_company_pay',
+    shortTimeContributions: 'short_time_company_contributions',
+    shortTimeReaches: 'short_time_reach',
   },
   leavingWork: {
     pensionAge: 'pension_age',
@@ -127,6 +147,11 @@ export const SECTIONS = {
     mostRentRise: 'rent_rise_cap_3y',
     povertyLine: 'poverty_line',
     belowPovertyLine: 'below_poverty_line',
+    livesAs: 'household_kind',
+    atWorkByHousehold: 'at_work_by_household_kind',
+    otherEarner: 'other_earner_share',
+    online: 'internet_use',
+    electricity: 'electricity_access',
   },
   state: {
     income: 'tax_revenue',
@@ -151,9 +176,18 @@ export const SECTIONS = {
     fromResources: 'resource_share_revenue',
     cashTransfers: 'cash_transfer_households',
     assetsAbroad: 'state_foreign_assets_share_gdp',
-    owesTo: 'public_debt_held_by',
+    stateOwesTo: 'public_debt_held_by',
     invests: 'state_investment_share_gdp',
-    owesIn: 'state_debt_in_currency',
+    stateOwesIn: 'state_debt_in_currency',
+    budgetRule: 'budget_rule_state',
+    ruleLimits: 'budget_rule_limit',
+    ruleYears: 'budget_rule_years',
+    spendingMayGrow: 'spending_growth_limit',
+    fundTakesIn: 'swf_in_rule',
+    fundGivesOut: 'swf_out_rule',
+    fundGivesPerIncome: 'swf_out_per_in',
+    fundLendsUpTo: 'swf_loan_limit',
+    fundMayGive: 'swf_return_share',
   },
   economy: {
     gdp: 'gdp',
@@ -175,6 +209,9 @@ export const SECTIONS = {
     homes: 'dwellings_stock',
     wearOfHomes: 'dwellings_wear',
     resourceRents: 'resource_rents_share_gdp',
+    slumpsLast: 'slump_months',
+    miningIsFuel: 'mining_fuel_share',
+    miningIsTheStates: 'mining_state_share',
   },
   companies: {
     debt: 'company_debt',
@@ -190,6 +227,9 @@ export const SECTIONS = {
     theftInsured: 'insured_theft_losses',
     capital: 'business_capital_to_gdp',
     debtService: 'company_debt_service_ratio',
+    lossesEnd: 'company_loss_ends',
+    lossesCount: 'company_loss_share',
+    lossesLast: 'company_loss_years',
   },
   banks: {
     capital: 'bank_capital_to_assets',
@@ -198,6 +238,9 @@ export const SECTIONS = {
     officeLoans: 'office_loans',
     officesEmpty: 'office_vacancy',
     credit: 'private_credit_share_gdp',
+    countryOwesBanksAbroad: 'owes_banks_abroad',
+    loansInForeignMoney: 'loans_in_foreign_currency_by_borrower',
+    countryOwesAbroadWithinAYear: 'short_debt_abroad_share_gdp',
   },
   abroad: {
     inWhatHouseholdsBuy: 'consumption_import_share',
@@ -214,16 +257,17 @@ export const SECTIONS = {
     importsBilledIn: 'imports_billed_in',
     soldAtWorldPrice: 'world_price_share_exports',
     boughtAtWorldPrice: 'world_price_share_imports',
-    owns: 'foreign_assets_share_gdp',
-    owes: 'foreign_liabilities_share_gdp',
+    countryOwnsAbroad: 'foreign_assets_share_gdp',
+    countryOwesAbroad: 'foreign_liabilities_share_gdp',
     earns: 'investment_income_received_share_gdp',
     pays: 'investment_income_paid_share_gdp',
     rateOfOtherBanks: 'policy_rate_abroad',
     sellsMachines: 'machine_export_share',
-    debtIn: 'foreign_debt_in_currency',
-    stateDebtIn: 'state_foreign_debt_in_currency',
-    ownsIn: 'foreign_owned_in_currency',
-    owesIn: 'foreign_owed_in_currency',
+    countryDebtAbroadIn: 'foreign_debt_in_currency',
+    stateDebtAbroadIn: 'state_foreign_debt_in_currency',
+    countryOwnsAbroadIn: 'foreign_owned_in_currency',
+    countryOwesAbroadIn: 'foreign_owed_in_currency',
+    agreements: 'in_trade_agreement',
   },
   crime: {
     murders: 'homicide_rate',
@@ -280,22 +324,36 @@ export const SECTIONS = {
     companyPaysFrom: 'company_contribution_from',
     companyPays: 'company_contribution_rate',
   },
+  homes: {
+    tenure: 'home_tenure_share',
+    regularRises: 'rent_regular_rises',
+    land: 'home_land_share',
+    rentYield: 'home_rent_yield',
+    tax: 'home_tax_share',
+    upkeep: 'home_upkeep_share',
+    taxOfGdp: 'home_tax_gdp',
+    sold: 'homes_sold_share',
+    loanYears: 'home_loan_years',
+    loanToPrice: 'home_loan_to_price',
+    boughtWithCash: 'home_cash_share',
+    saleTakes: 'home_sale_months',
+    loansWithMovingRate: 'home_loans_moving_rate',
+  },
+  farms: {
+    capitalPerWorker: 'farm_capital_per_worker',
+    workers: 'farm_workers_by_status',
+    familiesMake: 'farm_family_output_share',
+    eatenAtHome: 'farm_eaten_share',
+  },
+  money: {
+    arrangement: 'currency_arrangement',
+    steeredAgainst: 'managed_against',
+    bankSteers: 'policy_steers',
+    loansFollowTheRate: 'loan_rate_follows',
+    inflationThisYear: 'inflation_this_year',
+    targetSince: 'inflation_target_since',
+    heldDown: 'money_held_down',
+    heldDownIn: 'money_held_down_years',
+    heldDownBought: 'money_held_down_bought',
+  },
 } as const satisfies Bridge<Section>;
-
-/** Facts that stand in the country's own file. The others are in details.ts beside it. */
-export const FIRST: Partial<Record<Section, readonly string[]>> = {
-  population: ['size', 'births', 'ages', 'yearsOfLife'],
-  work: ['employed', 'unemployed', 'informal', 'forTheState', 'averagePay', 'groups'],
-  jobLoss: ['benefit', 'supportMonthsByLaw', 'benefitReaches', 'severanceMonthsPerYear'],
-  households: ['income', 'mortgages', 'otherDebt', 'savingsLast'],
-  state: ['income', 'spends', 'balance', 'debt', 'debtHeldAbroad', 'interestPaid'],
-  economy: [
-    'gdp',
-    'householdsBuy',
-    'investment',
-    'stateBuys',
-    'exports',
-    'imports',
-    'goesToWorkers',
-  ],
-};

@@ -41,10 +41,10 @@ Who decides what, who pays whom, how sure we are, and in which order the open wo
 | pay interest | each loan keeps its rate (C13, H17b) | the state to its lenders | proven | |
 | borrow at the bank's new rate | a cut never reaches the state | the state to its lenders | missing | 879 |
 | pay for care and police | rises with those out of work (H17 fails, F16, F17) | nobody gets it | wrong | 1038 |
-| answer a loss | never saves, whatever it owes | | missing | 877 |
+| answer a loss or a gain | never saves, whatever it owes ([the design](state-answers.md)) | | missing | 877 |
 | **Central bank**: set its rate | people out of work, goods that are short, prices (R1 to R4, V1); it forgets idle people where machines have worn out ([how](money.md#what-it-leaves-out-for-now)) | | wrong | 1081, 861 |
 | its rate moves spending | a line on GDP, swing 4.7 | should be borrowers to lenders; nobody pays it | wrong | 1033 |
-| how long others expect a rate to last | as long again as it already has; only tests read it so far | | wrong | 879 and 973 |
+| how long others expect a rate to last | as long again as it already has; only tests read it so far ([the design](expected-path.md)) | | wrong | 879 and 973 |
 | **Abroad**: buy less from us | every dollar not bought is not sold (G1 to G8) | buyer to seller | proven | 1023 is unexplained |
 | what a money is worth | all moneys add up (X1 to X12); how long a gap of rates lasts and what lenders ask for debt are ours | what is gained is paid (X8) | assumed | 998 |
 | prices at home in a run of one country | don't follow the anchor (X12) | | missing | |
@@ -55,7 +55,7 @@ Illness, crime, early deaths, resentment and unrest are assumed. They hardly mov
 
 ## Does work come back?
 
-Yes, where a slump took it. Let the state buy less, up to 6% of GDP after two years, and as much as before from the fifth year on. In the United States 1.7% fewer people then work after two years and 0.2% after six, in Germany 2% and 0.6%. No, where jobs are drawn as gone for good. With 5% of all jobs lost in each of two years, 11% fewer people work after two years and still about 6% after 21, in Germany about 8%, and the bank's rate stays at its floor. Theory knows a way back there too: somebody builds a workplace where people are idle and cheap. The engine lacks it, so those 6 to 8% are our simplification and no result. Whoever foresees that rate would expect it to stay low for decades, and homes would rise in a slump. So 879, 973 and 987 wait for 1044.
+Yes, where a slump took it. Let the state buy less, up to 6% of GDP after two years, and as much as before from the fifth year on. In the United States 1.7% fewer people then work after two years and 0.2% after six, in Germany 2% and 0.6%. No, where jobs are drawn as gone for good. With 5% of all jobs lost in each of two years, 11% fewer people work after two years and still about 6% after 21, in Germany about 8%, and the bank's rate stays at its floor. Theory knows a way back there too: somebody builds a workplace where people are idle and cheap. The engine lacks it, so those 6 to 8% are our simplification and no result. Whoever foresees that rate would expect it to stay low for decades, and homes would rise in a slump. So 987 waits for 1044, and 879 with 973 goes live with it.
 
 ## The order
 
@@ -73,7 +73,7 @@ Yes, where a slump took it. Let the state buy less, up to 6% of GDP after two ye
 | State | 1038, 877, 878 | `state.ts`, `stateDebt.ts` |
 | No rule of the engine | 909, 916, 921, 931, 949, 956, 996, 1026 | data, scripts, app |
 
-**What can really start side by side after step 2:** 873 with 874, 1044 with 863 and 864 ([the design](workplaces.md)), 1038, the rule of 1034, and the last lane. 926, 1023, 1039 and 1040 wait for nobody either, if somebody is free. The rest is one chain: 1044, then 879 with 973, then 987 and 877, then 1037. And 878 waits for 926. 967 is a part of 1044, since a place to work and its machine are one decision, with one expected amount of sales. Each on its own makes GDP swing. Which home loans fail is decided in 1034 and then in 987. 874, 995 and 1034 all change `finance.ts`, so they land one after the other. 1044 with 967, 863 with 864, 1081 and 1033 are one set: each is tested alone and all together, and shown once. The bank can't be mended alone, since `rate_on_gdp` would then carry far too much: in Brazil GDP in "AI stops improving" would go from −4.3 to +4.4%. 1033 takes that line out, homes among it, so from then until 987 a cheaper loan doesn't make homes dearer. That is named as missing and not kept as a line. After the lanes come 861, 862, 1036, 534 and 543.
+**What can really start side by side after step 2:** 873 with 874, 1044 with 863 and 864 ([the design](workplaces.md)), 1038, the rule of 1034, and the last lane. 926, 1023, 1039 and 1040 wait for nobody either, if somebody is free. The rest is one chain: 1044 and 879 with 973 (1033 needs the path of the rate), then 987 and 877, then 1037. And 878 waits for 926. 967 is a part of 1044, since a place to work and its machine are one decision, with one expected amount of sales. Each on its own makes GDP swing. Which home loans fail is decided in 1034 and then in 987. 874, 995 and 1034 all change `finance.ts`, so they land one after the other. 1044 with 967, 863 with 864, 1081 and 1033 are one set, with 879 and 973 for [the path of the rate](expected-path.md) and 877 for [the state](state-answers.md): each is tested alone and all together, and shown once. The bank can't be mended alone, since `rate_on_gdp` would then carry far too much: in Brazil GDP in "AI stops improving" would go from −4.3 to +4.4%. 1033 takes that line out, homes among it, so from then until 987 a cheaper loan doesn't make homes dearer. That is named as missing and not kept as a line. After the lanes come 861, 862, 1036, 534 and 543.
 
 **New from this map:** 1033 to 1040 and 1044. The rules of 1033 and 1034 are written first. How much 1038, 1039 and 1040 move isn't measured.
 

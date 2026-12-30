@@ -1,6 +1,6 @@
 // Shared helpers for the second reading: a CSV reader of our own and the check rows.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { curl } from '../lib/download.mjs';
 
 export const UA = 'Mozilla/5.0 (compatible; data-check/1.0)';
 export const TODAY = new Date().toISOString().slice(0, 10);
@@ -47,7 +47,7 @@ export function download(url, name, headers = []) {
   mkdirSync('data/raw/again', { recursive: true });
   const path = 'data/raw/again/' + name;
   if (!existsSync(path)) {
-    execFileSync('curl', ['-sSf', '-A', UA, '-m', '600', ...headers.flatMap((h) => ['-H', h]), '-o', path, url]);
+    curl(['-sSf', '-A', UA, '-m', '600', ...headers.flatMap((h) => ['-H', h]), '-o', path, url]);
   }
   return path;
 }

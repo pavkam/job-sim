@@ -5,9 +5,9 @@
 // the buying industry. Codes that join several of our kinds of business give each the group figure (modelled); input flows
 // are shared by the number of ISIC divisions. Writes data/facts/countries_figaro.csv and data/checks/countries_figaro.csv,
 // with each number compared to its WIOD 2014 value. RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { quote, readTable } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/figaro';
 const READ = '2026-12-29';
@@ -21,7 +21,7 @@ function table(iso2) {
   for (const year of YEARS) {
     const path = RAW + '/' + iso2 + '_' + year + '.json';
     if (process.env.RESUME !== '1' || !existsSync(path)) {
-      execFileSync('curl', ['-s', '-f', '-m', '300', '-A', UA, '-o', path, API + '&c_orig=' + iso2 + '&time=' + year]);
+      curl(['-s', '-f', '-m', '300', '-A', UA, '-o', path, API + '&c_orig=' + iso2 + '&time=' + year]);
     }
     const j = JSON.parse(readFileSync(path, 'utf8'));
     if (Object.keys(j.value ?? {}).length > 1000) {

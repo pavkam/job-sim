@@ -5,13 +5,14 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
 import { trade } from './lib/moneys.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/rates';
 const ZIP = RAW + '/cbpol_col.zip';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) research-data-reader';
 mkdirSync(RAW, { recursive: true });
 if (process.env.RESUME !== '1' || !existsSync(ZIP)) {
-  execFileSync('curl', ['-s', '-f', '-L', '-m', '200', '--retry', '3', '-A', UA, '-o', ZIP, 'https://data.bis.org/static/bulk/WS_CBPOL_csv_col.zip']);
+  curl(['-s', '-f', '-L', '-m', '200', '--retry', '3', '-A', UA, '-o', ZIP, 'https://data.bis.org/static/bulk/WS_CBPOL_csv_col.zip']);
 }
 const cells = (line) => [...line.matchAll(/("([^"]|"")*"|[^,]*)(,|$)/g)].map((m) => m[1].replace(/^"|"$/g, ''));
 const [head, ...lines] = execFileSync('unzip', ['-p', ZIP], { encoding: 'utf8', maxBuffer: 2e9 }).split('\n');

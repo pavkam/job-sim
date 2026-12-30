@@ -1,10 +1,10 @@
 // What new debt adds to the interest rate a state pays, apart for states that owe in their own money and those that don't:
 // state_rate_debt_own_money and state_rate_debt_other_money. From studies whose text is checked here.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
 import { pdfText } from './lib/pdf.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/debt_rate';
 const READ = '2026-12-30';
@@ -19,7 +19,7 @@ const text = (id) => {
   const [name, url] = URLS[id];
   const path = RAW + '/' + name;
   if (process.env.RESUME !== '1' || !existsSync(path)) {
-    execFileSync('curl', ['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, '-o', path, url]);
+    curl(['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, '-o', path, url]);
   }
   return pdfText(path).replace(/\s+/g, ' ');
 };

@@ -7,6 +7,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/spending';
 const READ = '2026-12-29';
@@ -29,7 +30,7 @@ const FILES = {
 mkdirSync(RAW, { recursive: true });
 for (const [name, url] of Object.entries(FILES)) {
   if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '300', '-A', UA, '-o', RAW + '/' + name, url]);
+    curl(['-s', '-f', '-L', '-m', '300', '-A', UA, '-o', RAW + '/' + name, url]);
   }
 }
 const pdf = name =>

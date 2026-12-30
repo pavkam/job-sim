@@ -1,9 +1,9 @@
 // Which money a country owes abroad in and which money it owns abroad in: its own, dollar, euro, other. One mix for each side.
 // The amounts by kind are the IMF's foreign positions; each kind gets the currencies of the best source there is (see the page docs/research/currency_shares.md).
 // Run: node scripts/data/currency_shares.mjs (RESUME=1 reuses the downloads in data/raw/currency_shares)
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseLine, quote, readTable } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -12,7 +12,7 @@ mkdirSync(RAW, { recursive: true });
 const IMF = 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,';
 const fetchTo = (url, file, extra = []) => {
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
-    execFileSync('curl', ['-sS', '-L', '--fail', '--max-time', '580', '-A', 'Mozilla/5.0 (data research)', ...extra, '-o', RAW + file, url]);
+    curl(['-sS', '-L', '--fail', '--max-time', '580', '-A', 'Mozilla/5.0 (data research)', ...extra, '-o', RAW + file, url]);
   }
   return RAW + file;
 };

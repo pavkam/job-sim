@@ -7,6 +7,7 @@
  */
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { fetchOpen } from './lib/download.mjs';
 
 const RAW = 'data/raw/spans';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -14,7 +15,7 @@ const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 async function download(name, url) {
   const file = RAW + '/' + name;
   if (!(process.env.RESUME && existsSync(file))) {
-    const res = await fetch(url, { headers: { 'User-Agent': UA } });
+    const res = await fetchOpen(url, { headers: { 'User-Agent': UA } });
     if (!res.ok) {
       throw new Error(url + ': ' + res.status);
     }

@@ -1,7 +1,7 @@
 // Government debt and balance from the IMF World Economic Outlook (general government, all levels).
 // Run: node scripts/data/economy_imf.mjs. Writes data/facts/economy_imf.csv and rows with no second source into data/checks/economy_imf.csv.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { curl } from './lib/download.mjs';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
 const MAP = [
@@ -53,7 +53,7 @@ const url = 'https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/*.' + MAP.ma
 let text = '';
 for (let a = 0; a < 5 && !text; a++) {
     try {
-        text = execFileSync('curl', ['-s', '-f', '-m', '120', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', url], { maxBuffer: 1 << 28 }).toString();
+        text = curl(['-s', '-f', '-m', '120', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv;version=1.0.0', url], { maxBuffer: 1 << 28 }).toString();
     }
     catch { /* retry */ }
 }

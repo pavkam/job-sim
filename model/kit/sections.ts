@@ -25,6 +25,24 @@ import type {
   RentRule,
   ForecastYear,
   TaxStep,
+  Tenure,
+  Measure,
+  Agreement,
+  Arrangement,
+  FarmWorker,
+  HouseholdKind,
+  Sex,
+  WorkplaceSize,
+  Answer,
+  BenefitMonth,
+  Borrower,
+  Anchor,
+  RuleLevel,
+  BudgetRule,
+  Steer,
+  GrowthRule,
+  FundPart,
+  Edge,
 } from './names';
 
 export interface Population {
@@ -113,6 +131,18 @@ export interface Work {
   readonly mustLeaveWithin?: Known<'months'>;
   /** Average age of the workers who are not citizens of the country. */
   readonly ageWithoutCitizenship?: Known<'years'>;
+  /** Legal minimum wage over the pay of the employee in the middle; 0 where no law sets one. */
+  readonly lowestPay?: Known<'ratio'>;
+  /** Share of employees whose pay an agreement of unions and employers sets. */
+  readonly agreementsCover?: Known<'share'>;
+  /** People at work outside farming and the state, by how many work in the same company or place. */
+  readonly workplaces?: Known<'share', Partial<By<WorkplaceSize>>>;
+  /** Average pay in the countries that the people from abroad come from, by how many come from each. Not read yet. */
+  readonly payWhereTheyCameFrom?: Known<'dollars a year', Partial<By<Measure>>>;
+  /** Share of those who want work and have it, in the countries that the people from abroad come from. Not read yet. */
+  readonly workWhereTheyCameFrom?: Known<'share'>;
+  /** Years that employees have been in their job so far, on average. */
+  readonly yearsInTheJob?: Known<'years'>;
 }
 
 export interface JobLoss {
@@ -138,6 +168,28 @@ export interface JobLoss {
   readonly supportCap?: Known<'dollars'>;
   /** Above this pay a worker who loses the job gets no support. */
   readonly supportIncomeCap?: Known<'dollars a year'>;
+  /** Unemployment benefits as a share of earlier pay, from each month in which that share changes. */
+  readonly benefitSteps?: Known<'share', Partial<By<BenefitMonth>>>;
+  /** Months between being told and the end of the job in a layoff, as the law asks. */
+  readonly notice?: Known<'months', Partial<By<Tenure>>>;
+  /** Months of pay that the law gives a worker in a layoff. */
+  readonly severance?: Known<'months', Partial<By<Tenure>>>;
+  /** Share of all employees whose job has an end date. */
+  readonly temporary?: Known<'share'>;
+  /** Share of all workers of this group whose job has an end date. */
+  readonly temporaryByGroup?: Known<'share', Partial<By<Group>>>;
+  /** Months that a job with an end date lasts, from its first day to its last. */
+  readonly temporaryLasts?: Known<'months'>;
+  /** Longest time that a company may cut hours in a slump while the state pays a part, by law. */
+  readonly shortTimeMonths?: Known<'months'>;
+  /** What a worker on shorter hours gets for an hour without work, as a share of its pay. */
+  readonly shortTimePay?: Known<'share'>;
+  /** Part of that which the company pays, as a share of the pay for an hour. */
+  readonly shortTimeCompanyPays?: Known<'share'>;
+  /** Contributions that the company owes for an hour without work, as a share of the pay for it. */
+  readonly shortTimeContributions?: Known<'share'>;
+  /** Share of workers where the law on shorter hours holds. Without a number it holds for all. */
+  readonly shortTimeReaches?: Known<'share'>;
 }
 
 export interface LeavingWork {
@@ -220,6 +272,16 @@ export interface Households {
   readonly povertyLine?: Known<'dollars a year'>;
   /** Share of people who live below that line. */
   readonly belowPovertyLine?: Known<'share'>;
+  /** In which kind of household people of 25 to 54 live: alone, as a couple, with children or in a wider household. */
+  readonly livesAs?: Known<'share', Partial<By<HouseholdKind>>>;
+  /** How many women and how many men of 25 to 54 work, by the kind of household they live in. */
+  readonly atWorkByHousehold?: Known<'share', Partial<By<Sex, Partial<By<HouseholdKind>>>>>;
+  /** Of all who work, how many live with somebody else who works. For the household budget, not read yet. */
+  readonly otherEarner?: Known<'share'>;
+  /** People who use the internet. */
+  readonly online?: Known<'share'>;
+  /** People with electricity at home. */
+  readonly electricity?: Known<'share'>;
 }
 
 export interface State {
@@ -268,11 +330,29 @@ export interface State {
   /** Bonds, shares, loans and deposits abroad that belong to the state, against GDP. */
   readonly assetsAbroad?: Known<'of GDP'>;
   /** To whom the state owes its debt: abroad, the central bank, banks, funds and others. They add up to 1. */
-  readonly owesTo?: Known<'share', Partial<By<Holder>>>;
+  readonly stateOwesTo?: Known<'share', Partial<By<Holder>>>;
   /** What the state spends on roads, schools, other buildings and machines. */
   readonly invests: Known<'of GDP'>;
   /** Share of all its debt, at home and abroad, that is in each currency. */
-  readonly owesIn?: Known<'share', Partial<By<CurrencyCode>>>;
+  readonly stateOwesIn?: Known<'share', Partial<By<CurrencyCode>>>;
+  /** What we know of a rule on the budget: 1 for the answer. No answer means that we could not tell. */
+  readonly budgetRule?: Known<'share', Partial<By<Answer>>>;
+  /** A number in the rule that limits debt or deficit, of the country itself or of its union. */
+  readonly ruleLimits?: Known<'of GDP', Partial<By<RuleLevel, Partial<By<BudgetRule>>>>>;
+  /** How many years a country has to bring its debt down. */
+  readonly ruleYears?: Known<'years', Partial<By<RuleLevel, Partial<By<BudgetRule>>>>>;
+  /** How much the spending of the state may grow in a year, without the rise of prices. */
+  readonly spendingMayGrow?: Known<'share', Partial<By<GrowthRule>>>;
+  /** Which income of the state goes into its fund, by the fund's rule: 1 at the rule that holds. */
+  readonly fundTakesIn?: Known<'share', Partial<By<FundPart>>>;
+  /** When the budget may take money out of the state's fund: 1 at the rule that holds. */
+  readonly fundGivesOut?: Known<'share', Partial<By<FundPart>>>;
+  /** What the budget takes out of the fund in a year for each dollar of oil income that goes in. */
+  readonly fundGivesPerIncome?: Known<'ratio'>;
+  /** Most that the state may owe its own fund, as a share of the fund. */
+  readonly fundLendsUpTo?: Known<'share'>;
+  /** Share of what the fund is expected to earn in the long run that the budget may take. */
+  readonly fundMayGive?: Known<'share'>;
 }
 
 export interface Economy {
@@ -314,6 +394,12 @@ export interface Economy {
   readonly wearOfHomes: Known<'share'>;
   /** What oil, gas, coal, minerals and forests earn above their cost. */
   readonly resourceRents?: Known<'of GDP'>;
+  /** Months until a country makes as much again as before a slump, on average over its own past. */
+  readonly slumpsLast?: Known<'months'>;
+  /** How much of what mines and wells make is oil, gas and coal. The rest is ores, stone and sand. */
+  readonly miningIsFuel?: Known<'share'>;
+  /** What the state gets of all that mines and wells make, through taxes, fees, its own share and its companies. */
+  readonly miningIsTheStates?: Known<'share'>;
 }
 
 export interface Companies {
@@ -343,6 +429,12 @@ export interface Companies {
   readonly capital?: Known<'ratio'>;
   /** Share of company income paid each year in interest and principal on debt. */
   readonly debtService?: Known<'share'>;
+  /** Whether a company loses the right to set an old loss against later profit after some years, 1 for the answer. For the tax on profits, not read yet. */
+  readonly lossesEnd?: Known<'share', Partial<By<Answer>>>;
+  /** Up to what share of the profit of a year a company may set old losses against it. Not read yet. */
+  readonly lossesCount?: Known<'share'>;
+  /** For how many years a company may set an old loss against later profit, where there is an end. Not read yet. */
+  readonly lossesLast?: Known<'years'>;
 }
 
 export interface Banks {
@@ -358,6 +450,12 @@ export interface Banks {
   readonly officesEmpty: Known<'share'>;
   /** Loans to people and companies. */
   readonly credit?: Known<'of GDP'>;
+  /** Loans and deposits that banks abroad have given to banks, companies, households and the state here, end of year. */
+  readonly countryOwesBanksAbroad?: Known<'dollars'>;
+  /** Loans of banks in foreign money, as a share of all loans to the same borrowers. */
+  readonly loansInForeignMoney?: Known<'share', Partial<By<Borrower>>>;
+  /** What the country owes abroad and must pay back within a year. */
+  readonly countryOwesAbroadWithinAYear?: Known<'of GDP'>;
 }
 
 export interface Abroad {
@@ -390,9 +488,9 @@ export interface Abroad {
   /** Share of all that is bought abroad, services too, that has one price in the whole world. */
   readonly boughtAtWorldPrice?: Known<'share', Partial<By<Good>>>;
   /** What the country owns abroad at the end of the year, by kind. */
-  readonly owns?: Known<'of GDP', Partial<By<Claim>>>;
+  readonly countryOwnsAbroad?: Known<'of GDP', Partial<By<Claim>>>;
   /** What the rest of the world owns in the country at the end of the year, by kind. */
-  readonly owes?: Known<'of GDP', Partial<By<Claim>>>;
+  readonly countryOwesAbroad?: Known<'of GDP', Partial<By<Claim>>>;
   /** Interest, dividends and profits that the country earned abroad in the year, by kind. */
   readonly earns?: Known<'of GDP', Partial<By<Claim>>>;
   /** Interest, dividends and profits that the country paid to the rest of the world in the year, by kind. */
@@ -402,13 +500,15 @@ export interface Abroad {
   /** Share of all software, computers and machinery sold abroad in the world that comes from this country. */
   readonly sellsMachines?: Known<'share'>;
   /** Share of all debt owed abroad, by the state, banks and companies, that is in this currency. */
-  readonly debtIn?: Known<'share', Partial<By<CurrencyCode>>>;
+  readonly countryDebtAbroadIn?: Known<'share', Partial<By<CurrencyCode>>>;
   /** Share of the state's long-term debt abroad that is in this currency. */
-  readonly stateDebtIn?: Known<'share', Partial<By<CurrencyCode>>>;
+  readonly stateDebtAbroadIn?: Known<'share', Partial<By<CurrencyCode>>>;
   /** What the country owns abroad, by the money it is worth in. */
-  readonly ownsIn?: Known<'share', Partial<By<CurrencyCode>>>;
+  readonly countryOwnsAbroadIn?: Known<'share', Partial<By<CurrencyCode>>>;
   /** What the country owes abroad, by the money it is owed in. For the euro and the dollar no part is called own. */
-  readonly owesIn?: Known<'share', Partial<By<CurrencyCode>>>;
+  readonly countryOwesAbroadIn?: Known<'share', Partial<By<CurrencyCode>>>;
+  /** Year in which this agreement on trade in goods began for the country. */
+  readonly agreements?: Known<'calendar year', Partial<By<Agreement>>>;
 }
 
 export interface Crime {
@@ -514,4 +614,68 @@ export interface TaxLaw {
   readonly companyPaysFrom: Known<'ratio', Partial<By<TaxStep>>>;
   /** What the company pays on top of each further unit of pay. */
   readonly companyPays: Known<'share', Partial<By<TaxStep>>>;
+}
+
+/** What homes cost, how they are paid for, and who lives in them how. */
+export interface Homes {
+  /** Share of households that own their home outright, own it with a mortgage, rent at the market price, rent at a reduced price, or other. */
+  readonly tenure?: Known<'share', Partial<By<HomeTenure>>>;
+  /** 1 where rents in running contracts rise regularly by law, contract or an index, else 0. */
+  readonly regularRises?: Known<'share'>;
+  /** Share of what homes are worth that is the land under them. */
+  readonly land?: Known<'share'>;
+  /** A year's rent, paid or saved by living in one's own home, as a share of what homes are worth with their land. */
+  readonly rentYield?: Known<'share'>;
+  /** The yearly tax on homes as a share of what they are worth with their land. */
+  readonly tax?: Known<'share'>;
+  /** A year's repairs of homes as a share of what they are worth with their land. */
+  readonly upkeep?: Known<'share'>;
+  /** The yearly tax on homes. */
+  readonly taxOfGdp?: Known<'of GDP'>;
+  /** Share of all homes that are sold in a year. */
+  readonly sold?: Known<'share'>;
+  /** How many years a usual new home loan runs. */
+  readonly loanYears?: Known<'years'>;
+  /** What a usual new home loan is, as a share of the price of the home. */
+  readonly loanToPrice?: Known<'share'>;
+  /** Share of the homes sold in a year that are bought without a loan. */
+  readonly boughtWithCash?: Known<'share'>;
+  /** Months from the start of the case until a home is sold or taken back because the loan was not paid. */
+  readonly saleTakes?: Known<'months'>;
+  /** New home loans whose rate can change within a year. */
+  readonly loansWithMovingRate?: Known<'share'>;
+}
+
+/** Who works on farms, with what and for whom. */
+export interface Farms {
+  /** Machines, buildings, herds and planted trees behind each person who works in farming, forestry and fishing. */
+  readonly capitalPerWorker?: Known<'dollars'>;
+  /** People at work on farms, in forests and in fishing, by whether they are hired, hire others, work on their own or help their family. */
+  readonly workers?: Known<'share', Partial<By<FarmWorker>>>;
+  /** How much of all farm output comes from farms of people and families. Every country draws the line in its own way. */
+  readonly familiesMake?: Known<'share'>;
+  /** How much of its crop a farm household uses itself: the average over households, not a part of the harvest. */
+  readonly eatenAtHome?: Known<'share'>;
+}
+
+/** How the country’s money is steered, beside its currency. */
+export interface Money {
+  /** How freely the exchange rate moves, by what it really did: 1 for its kind. */
+  readonly arrangement?: Known<'share', Partial<By<Arrangement>>>;
+  /** Which currency the central bank steers its own against, in fact: 1 for it, none where the IMF names none. */
+  readonly steeredAgainst?: Known<'share', Partial<By<Anchor>>>;
+  /** What a central bank without an inflation target or a fixed exchange rate steers: 1 for it. */
+  readonly bankSteers?: Known<'share', Partial<By<Steer>>>;
+  /** How many points the rate on loans moves within a year for each point that the central bank moves its own. */
+  readonly loansFollowTheRate?: Known<'ratio'>;
+  /** Rise of consumer prices that the IMF expects for the current year. */
+  readonly inflationThisYear?: Known<'share'>;
+  /** Since which year the central bank has stated an aim for inflation. For the tests with past crises. */
+  readonly targetSince?: Known<'calendar year'>;
+  /** Whether the central bank kept its money from rising by buying foreign money while its own rate was near zero: 1 for the answer. No answer means that we could not tell. */
+  readonly heldDown?: Known<'share', Partial<By<Answer>>>;
+  /** From which year to which year it did so. */
+  readonly heldDownIn?: Known<'calendar year', Partial<By<Edge>>>;
+  /** How much foreign money it bought in that time, for each year. */
+  readonly heldDownBought?: Known<'of GDP'>;
 }

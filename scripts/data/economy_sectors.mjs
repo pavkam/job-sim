@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { readAma } from './lib/ama.mjs';
 import { donors as fillDonors, median } from './lib/fill.mjs';
-import { execFileSync } from 'node:child_process';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -111,7 +111,7 @@ for (const [code, key] of [['NV.AGR.TOTL.ZS', 'agri'], ['NV.IND.TOTL.ZS', 'indus
   if (existsSync(file)) {
     j = JSON.parse(readFileSync(file, 'utf8')).data;
   } else {
-    j = JSON.parse(execFileSync('curl', ['-s', '-f', '-m', '120', '-A', UA, 'https://api.worldbank.org/v2/country/all/indicator/' + code + '?format=json&per_page=20000&mrnev=1'], { maxBuffer: 1 << 28 }).toString())[1];
+    j = JSON.parse(curl(['-s', '-f', '-m', '120', '-A', UA, 'https://api.worldbank.org/v2/country/all/indicator/' + code + '?format=json&per_page=20000&mrnev=1'], { maxBuffer: 1 << 28 }).toString())[1];
     writeFileSync(file, JSON.stringify({ data: j }));
   }
   for (const d of j) {
@@ -187,7 +187,7 @@ const NACE = {
 const eurostat = (name, params) => {
   const f = 'data/raw/economy/' + name + '.json';
   if (!existsSync(f)) {
-    writeFileSync(f, execFileSync('curl', ['-s', '-m', '100', '-A', UA, 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/' + params], { maxBuffer: 1 << 28 }));
+    writeFileSync(f, curl(['-s', '-m', '100', '-A', UA, 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/' + params], { maxBuffer: 1 << 28 }));
   }
   return JSON.parse(readFileSync(f, 'utf8'));
 };
@@ -271,7 +271,7 @@ for (const l of readFileSync('data/taxonomy/sectors.csv', 'utf8').split('\n').sl
 }
 const USEFILE = 'data/raw/economy/usev_b1g.csv';
 if (!existsSync(USEFILE)) {
-  writeFileSync(USEFILE, execFileSync('curl', ['-s', '-m', '280', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASU@DF_USEVA_T1600/A..B1G......?startPeriod=2019&dimensionAtObservation=AllDimensions'], { maxBuffer: 1 << 29 }));
+  writeFileSync(USEFILE, curl(['-s', '-m', '280', '-A', UA, '-H', 'Accept: application/vnd.sdmx.data+csv', 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASU@DF_USEVA_T1600/A..B1G......?startPeriod=2019&dimensionAtObservation=AllDimensions'], { maxBuffer: 1 << 29 }));
 }
 const ul = readFileSync(USEFILE, 'utf8').split('\n');
 const uh = (ul[0] ?? '').split(',');

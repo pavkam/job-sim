@@ -1,4 +1,4 @@
-/** What holds for a fact in many countries. Written by scripts/world/convert.mjs. */
+/** What holds for a fact in many countries. */
 export const companyDebt = 'No figure for this country in the IMF Global Debt Database';
 export const companyDebt2 =
   'No figure for this country in the IMF Global Debt Database, nor bank credit from the World Bank';

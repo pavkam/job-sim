@@ -1,9 +1,9 @@
 // What a single person without children pays on pay: income tax, and contributions of the worker and of the company, as steps.
 // The law's steps where they give back the rates that the OECD publishes, else steps from those rates. Trend growth from the IMF's outlook.
 // Run: node scripts/data/state_budget.mjs (RESUME=1 reuses the downloads in data/raw/state_budget)
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseLine, quote, readTable } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -12,7 +12,7 @@ const RAW = 'data/raw/state_budget/';
 mkdirSync(RAW, { recursive: true });
 const fetchTo = (url, file, extra = []) => {
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
-    execFileSync('curl', ['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', ...extra, '-o', RAW + file, url]);
+    curl(['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', ...extra, '-o', RAW + file, url]);
   }
   return readFileSync(RAW + file, 'utf8');
 };

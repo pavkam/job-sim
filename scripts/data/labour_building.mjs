@@ -9,6 +9,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/buys/build';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -36,7 +37,7 @@ const FILES = {
 mkdirSync(RAW, { recursive: true });
 for (const [name, url] of Object.entries(FILES)) {
   if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '600', '-A', UA, '-o', RAW + '/' + name, url]);
+    curl(['-s', '-f', '-L', '-m', '600', '-A', UA, '-o', RAW + '/' + name, url]);
   }
 }
 /** One CSV line into cells, with quoted cells. */

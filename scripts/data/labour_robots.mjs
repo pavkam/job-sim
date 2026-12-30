@@ -7,6 +7,7 @@
  */
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { fetchOpen } from './lib/download.mjs';
 
 const RAW = 'data/raw/robots';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -19,7 +20,7 @@ const today = new Date().toISOString().slice(0, 10);
 async function download(name, url) {
   const file = RAW + '/' + name;
   if (!(process.env.RESUME && existsSync(file))) {
-    const res = await fetch(url, { headers: { 'User-Agent': UA } });
+    const res = await fetchOpen(url, { headers: { 'User-Agent': UA } });
     if (!res.ok) {
       throw new Error(url + ': ' + res.status);
     }
@@ -126,7 +127,7 @@ async function iscoGroup(uri, depth = 0) {
   if (uri.includes('/isco/')) {
     return uri.split('/isco/C')[1];
   }
-  const res = await fetch(ESCO + encodeURIComponent(uri), { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30000) }).catch(() => null);
+  const res = await fetchOpen(ESCO + encodeURIComponent(uri), { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30000) }).catch(() => null);
   if (!res?.ok) {
     return undefined;
   }

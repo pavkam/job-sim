@@ -7,18 +7,16 @@ import { openLibrary } from '../src/engine/data/library';
 import { ownCurrency } from '../src/engine/model/currency';
 import { simulate } from '../src/engine/model/run';
 import { TAXONOMY } from '../src/engine/taxonomy';
-import { brazil } from './countries/brazil';
-import { ecuador } from './countries/ecuador';
-import { germany } from './countries/germany';
-import { india } from './countries/india';
-import { saudiArabia } from './countries/saudiArabia';
-import { usa } from './countries/usa';
+import * as world from './countries';
 import type { Country } from './kit/country';
 import type { Code } from './kit/names';
 import { factsOf, forEngine } from './pack';
 import { EFFECTS, simulation } from './simulation';
 
-const COUNTRIES: readonly Country[] = [brazil, ecuador, germany, india, saudiArabia, usa];
+const COUNTRIES: readonly Country[] = Object.values(world);
+const { brazil, ecuador, germany, india, saudiArabia, usa } = world;
+/** Milliseconds for what runs every country of the world. */
+const ALL_OF_THEM = 240_000;
 /** Facts still land in the tables every day, so the two are compared when asked, and on the day of the switch. */
 const COMPARE = process.env.WORLD === 'check';
 const ROOT = join(import.meta.dirname, '..');
@@ -41,7 +39,7 @@ const lost = (where: string, share: number): Scenario => {
 
 describe('the countries of model/', () => {
   it.runIf(COMPARE)(
-    'say the same as the tables: every number, year, origin, method and note',
+    'say the same as the tables: every number, year, origin, place, method and note',
     () => {
       const titles = (folder: string, id: string) =>
         new Map(read(folder).map(row => [row[id]!, row.title!]));
@@ -51,9 +49,9 @@ describe('the countries of model/', () => {
       for (const country of COUNTRIES) {
         const facts = factsOf(country);
         const told = Object.fromEntries(
-          [...facts].map(([key, { value, year, quality, source, method, note }]) => [
+          [...facts].map(([key, { value, year, quality, source, at, method, note }]) => [
             key,
-            [value, year, quality, source.title, method?.title ?? '', note],
+            [value, year, quality, source.title, at, method?.title ?? '', note],
           ]),
         );
         const tables = Object.fromEntries(
@@ -66,6 +64,7 @@ describe('the countries of model/', () => {
                 Number(row.year),
                 row.quality,
                 sources.get(row.source_id!),
+                row.locator,
                 methods.get(row.method_id!) ?? '',
                 row.note,
               ],
@@ -74,6 +73,7 @@ describe('the countries of model/', () => {
         expect(told, country.name).toEqual(tables);
       }
     },
+    ALL_OF_THEM,
   );
 
   it.runIf(COMPARE)(
@@ -83,20 +83,25 @@ describe('the countries of model/', () => {
         expect(forEngine(country), country.name).toEqual(await library.country(country.code));
       }
     },
+    ALL_OF_THEM,
   );
 
-  it.runIf(COMPARE)('run to the same result as the tables, to the last bit', async () => {
-    const effects = await library.effects();
-    for (const country of COUNTRIES) {
-      const scenario = lost(country.code, 0.02);
-      const own = simulation({ countries: [country], scenario }).get(country.code)!;
-      const place = await library.country(country.code);
-      const tables = simulate(place, scenario, effects, TAXONOMY);
-      expect(JSON.stringify(own), country.name).toBe(JSON.stringify(tables));
-    }
-  });
+  it.runIf(COMPARE)(
+    'run to the same result as the tables, to the last bit',
+    { timeout: ALL_OF_THEM },
+    async () => {
+      const effects = await library.effects();
+      for (const country of COUNTRIES) {
+        const scenario = lost(country.code, 0.02);
+        const own = simulation({ countries: [country], scenario }).get(country.code)!;
+        const place = await library.country(country.code);
+        const tables = simulate(place, scenario, effects, TAXONOMY);
+        expect(JSON.stringify(own), country.name).toBe(JSON.stringify(tables));
+      }
+    },
+  );
 
-  it('have every fact that the engine asks for', () => {
+  it('have every fact that the engine asks for', { timeout: ALL_OF_THEM }, () => {
     const rows = read('facts');
     const missing = new Set<string>();
     for (const country of COUNTRIES) {
@@ -125,7 +130,7 @@ describe('the countries of model/', () => {
     }
     expect(
       [...missing],
-      `model/ lacks facts that the engine reads. Give each a place in model/bridge.ts and model/kit/sections.ts, then run: node scripts/world/convert.mjs ${COUNTRIES.map(({ code }) => code).join(' ')}`,
+      `model/ lacks facts that the engine reads. Give each a place in model/bridge.ts and model/kit/sections.ts, then run: node scripts/world/convert.mjs --anew all`,
     ).toEqual([]);
   });
 
@@ -173,7 +178,10 @@ describe('the countries of model/', () => {
 
   it('are linked when they run together', () => {
     const scenario = lost('USA', 0.02);
-    const together = simulation({ countries: COUNTRIES, scenario });
+    const together = simulation({
+      countries: [brazil, ecuador, germany, india, saudiArabia, usa],
+      scenario,
+    });
     const quiet = simulation({ countries: [brazil], scenario: emptyScenario('BRA', 2026, 2035) });
     // At the bottom of the slump. Years later its money has moved and Brazil may stand a little above.
     const gdp = (runs: typeof together) => Math.min(...runs.get('BRA')!.metrics.gdp.values);

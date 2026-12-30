@@ -13,6 +13,7 @@ import { readAma } from './lib/ama.mjs';
 import { readTable, toCsv } from './lib/csv.mjs';
 import { median } from './lib/fill.mjs';
 import { readRents } from './lib/rents.mjs';
+import { curl } from './lib/download.mjs';
 
 const CHK = { checked_by: 'researcher-3', checked_on: '2026-12-30' };
 const OLD = 'data/facts/economy_sector_exports.csv';
@@ -47,7 +48,7 @@ const ZIP = RAW + '/BACI_HS22_V202601.zip';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) research-data-reader';
 mkdirSync(RAW, { recursive: true });
 if (process.env.RESUME !== '1' || !existsSync(ZIP)) {
-  execFileSync('curl', ['-s', '-f', '-L', '-m', '3000', '--retry', '3', '-A', UA, '-o', ZIP, 'https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS22_V202601.zip']);
+  curl(['-s', '-f', '-L', '-m', '3000', '--retry', '3', '-A', UA, '-o', ZIP, 'https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS22_V202601.zip']);
 }
 const files = execFileSync('unzip', ['-Z1', ZIP], { encoding: 'utf8' }).trim().split('\n');
 /** Harmonized System codes of what comes out of the ground: all but cement, lime and plaster in 25, all but slag and ash in 26. */

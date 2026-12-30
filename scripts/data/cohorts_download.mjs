@@ -7,6 +7,7 @@
 // Usage: node scripts/data/cohorts_download.mjs [name ...]
 import { mkdir, writeFile, stat } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
+import { fetchOpen } from './lib/download.mjs';
 
 const ua = 'Mozilla/5.0 (X11; Linux x86_64) research-data-reader';
 const cps = 'https://www2.census.gov/programs-surveys/cps';
@@ -45,7 +46,7 @@ for (const [name, url] of Object.entries(files)) {
   const path = join(dir, name);
   if (await stat(path).then((s) => s.size > 0, () => false)) {continue;}
   await mkdir(dirname(path), { recursive: true });
-  const res = await fetch(url, { headers: { 'User-Agent': ua } });
+  const res = await fetchOpen(url, { headers: { 'User-Agent': ua } });
   if (!res.ok) { console.error(name, res.status); continue; }
   await writeFile(path, Buffer.from(await res.arrayBuffer()));
   console.log(name, (await stat(path)).size);

@@ -9,9 +9,9 @@
 //    construction, in its year. The kinds keep their shares.
 // Writes data/facts/countries_state_taxes.csv and its checks, methods and sources. RESUME=1 uses the saved downloads.
 // Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { quote, readTable } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/state';
 const READ = '2026-12-29';
@@ -25,7 +25,7 @@ const URLS = {
 mkdirSync(RAW, { recursive: true });
 for (const [name, [url, accept]] of Object.entries(URLS)) {
   if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
-    execFileSync('curl', ['-s', '-f', '-m', '600', '-A', UA, '-H', accept, '-o', RAW + '/' + name, url]);
+    curl(['-s', '-f', '-m', '600', '-A', UA, '-H', accept, '-o', RAW + '/' + name, url]);
   }
 }
 

@@ -2,12 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseCsv } from '../src/engine/csv';
-import { brazil } from './countries/brazil';
-import { ecuador } from './countries/ecuador';
-import { germany } from './countries/germany';
-import { india } from './countries/india';
-import { saudiArabia } from './countries/saudiArabia';
-import { usa } from './countries/usa';
+import * as world from './countries';
 import { factsOf } from './pack';
 
 const read = (folder: string) => {
@@ -41,7 +36,7 @@ describe('errors that publishers state', () => {
   });
 
   it('are all in the countries of model/, and nowhere else', () => {
-    for (const country of [brazil, ecuador, germany, india, saudiArabia, usa]) {
+    for (const country of Object.values(world)) {
       const own = [...factsOf(country)].flatMap(([key, { error }]) =>
         error ? [[`${country.code} ${key}`, error.said] as const] : [],
       );

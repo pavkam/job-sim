@@ -5,8 +5,8 @@
 // Second source: IMF balance of payments D752_S1W personal transfers + D1 compensation of employees, credit and debit, US dollars. The World Bank builds its series
 // from the same IMF data plus its own staff estimates, so the comparison shows where the World Bank estimated, not an independent count.
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import { toCsv, parseLine } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/flows';
@@ -19,7 +19,7 @@ function fetchTo(file, url, accept) {
   if (!(process.env.RESUME && existsSync(path))) {
     const args = ['-s', '-f', '-L', '-m', '300', '-A', UA, '-o', path];
     if (accept) {args.push('-H', 'Accept: ' + accept);}
-    execFileSync('curl', [...args, url]);
+    curl([...args, url]);
   }
   return readFileSync(path, 'utf8');
 }

@@ -8,6 +8,7 @@
  */
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { fetchOpen } from './lib/download.mjs';
 
 const RAW = 'data/raw/spending';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -20,7 +21,7 @@ const MARKET = ['B-E', 'F', 'G-I', 'J', 'M_N', 'R-U'];
 async function eurostat(name, dataset, query) {
   const file = RAW + '/' + name + '.json';
   if (process.env.RESUME && existsSync(file)) {return JSON.parse(await readFile(file, 'utf8'));}
-  const res = await fetch(ES + dataset + '?format=JSON&lang=EN&' + query, { headers: { 'User-Agent': UA } });
+  const res = await fetchOpen(ES + dataset + '?format=JSON&lang=EN&' + query, { headers: { 'User-Agent': UA } });
   if (!res.ok) {throw new Error(dataset + ': ' + res.status);}
   const text = await res.text();
   await writeFile(file, text);

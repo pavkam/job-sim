@@ -3,10 +3,10 @@
 // which count less spending. So the total stands here, and the fifths only split it.
 // Measured for places that publish rents paid (COICOP 04.1), else filled. Run after economy_rent_fill.mjs.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { readTable, toCsv } from './lib/csv.mjs';
 import { median } from './lib/fill.mjs';
+import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/rent_accounts';
 const READ = '2026-12-30';
@@ -19,7 +19,7 @@ const get = (name, url) => {
   mkdirSync(RAW, { recursive: true });
   const path = RAW + '/' + name;
   if (process.env.RESUME !== '1' || !existsSync(path)) {
-    execFileSync('curl', ['-g', '-s', '-f', '-L', '--compressed', '-m', '300', '--retry', '3', '-A', UA, '-o', path, url]);
+    curl(['-g', '-s', '-f', '-L', '--compressed', '-m', '300', '--retry', '3', '-A', UA, '-o', path, url]);
   }
   return readFileSync(path, 'utf8');
 };
@@ -74,16 +74,6 @@ const byEurostat = (iso3) => {
   return year && { v: euRents.get(iso3).get(year) / euSpent.get(iso3).get(year), year, source_id: 'eurostat_rents_paid', locator: 'nama_10_co3_p3, CP041, over nama_10_gdp, P31_S14_S15, CP_MNAC, ' + year };
 };
 
-const bea = new Map();
-for (const line of get('bea_annual.txt', 'https://apps.bea.gov/national/Release/TXT/NipaDataA.txt').split('\n')) {
-  const m = /^(DTENRC|DFARRC|DPCERC),(\d{4}),"?([\d,]+)"?/.exec(line);
-  if (m) {
-    bea.set(m[1] + m[2], Number(m[3].replaceAll(',', '')));
-  }
-}
-const usYear = Math.max(...[...bea.keys()].map((k) => Number(k.slice(6))));
-const usa = { v: bea.get('DTENRC' + usYear) / bea.get('DPCERC' + usYear), year: usYear, source_id: 'bea_nipa_rents', locator: 'Table 2.4.5U: rental of tenant-occupied nonfarm housing (DTENRC) over personal consumption expenditures (DPCERC), ' + usYear };
-
 // The share in budget surveys, or as filled: the fifths together, each by its part of all spending
 const FIFTHS = ['q1', 'q2', 'q3', 'q4', 'q5'];
 const paid = new Map();
@@ -105,7 +95,7 @@ const bySurvey = (iso3) => {
   return FIFTHS.reduce((a, q, i) => a + paid.get(iso3).is[q] * weight[i], 0) / weight.reduce((a, x) => a + x, 0);
 };
 const places = [...paid.keys()].filter((c) => c !== 'WLD').sort();
-const known = new Map(places.map((c) => [c, c === 'USA' ? usa : [byOecd(c), byEurostat(c)].filter(Boolean).sort((a, b) => b.year - a.year)[0]]).filter(([, k]) => k));
+const known = new Map(places.map((c) => [c, [byOecd(c), byEurostat(c)].filter(Boolean).sort((a, b) => b.year - a.year)[0]]).filter(([, k]) => k));
 const both = [...known.keys()].filter((c) => paid.get(c).measured);
 const ratio = (c) => known.get(c).v / bySurvey(c);
 const TIMES = median(both.map(ratio));
@@ -144,7 +134,6 @@ writeFileSync('data/checks/economy_rent_total.csv', toCsv(['iso3', 'indicator', 
 writeFileSync('data/sources/economy_rent_total.csv', toCsv(['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'], [
   { source_id: 'oecd_rents_paid', title: 'National accounts: household consumption by purpose, and final consumption expenditure', publisher: 'OECD', url: 'https://data-explorer.oecd.org/?tm=household%20consumption%20by%20purpose', accessed: READ, licence: 'OECD terms: free to use with attribution' },
   { source_id: 'eurostat_rents_paid', title: 'Final consumption of households by purpose, and GDP and its main parts', publisher: 'Eurostat', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table', accessed: READ, licence: 'Eurostat reuse policy: free with attribution' },
-  { source_id: 'bea_nipa_rents', title: 'National income and product accounts: personal consumption by type of product', publisher: 'U.S. Bureau of Economic Analysis', url: 'https://apps.bea.gov/national/Release/TXT/NipaDataA.txt', accessed: READ, licence: 'Public domain: may be used without permission, with the source named' },
 ]));
 writeFileSync('data/methods/economy_rent_total.csv', toCsv(['method_id', 'title', 'explanation', 'formula', 'inputs'], [
   { method_id: 'm_actual_rent_accounts', title: 'What tenants pay, of all that households spend', explanation: 'The rents that tenants really paid in a year, divided by all that households spent. Both come from the national accounts. These accounts also count a rent for people who live in their own home, as if they paid it to themselves. That one is left out, since no money moves.', formula: 'share = rents that tenants paid / all spending of households', inputs: '' },

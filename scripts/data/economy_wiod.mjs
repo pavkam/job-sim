@@ -5,6 +5,7 @@
 // input flows are shared by the number of ISIC divisions. Run: node scripts/data/economy_wiod.mjs. Writes data/facts/economy_wiod.csv and data/checks/economy_wiod.csv.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -13,7 +14,7 @@ const DIR = 'data/raw/economy/wiod/niot';
 mkdirSync(DIR, { recursive: true });
 if (!existsSync(DIR + '/USA_NIOT_nov16.xlsx')) {
   // the national input-output tables (NIOTS.zip) of the WIOD release, Groningen Growth and Development Centre, CC BY 4.0
-  execFileSync('curl', ['-sL', '-m', '280', '-A', UA, '-o', 'data/raw/economy/wiod/NIOTS.zip', 'https://dataverse.nl/api/access/datafile/199099']);
+  curl(['-sL', '-m', '280', '-A', UA, '-o', 'data/raw/economy/wiod/NIOTS.zip', 'https://dataverse.nl/api/access/datafile/199099']);
   execFileSync('unzip', ['-q', '-o', 'data/raw/economy/wiod/NIOTS.zip', '-d', DIR]);
 }
 const SECTION_DIVS = { A: [1, 2, 3], B: [5, 6, 7, 8, 9], C: Array.from({ length: 24 }, (_, i) => 10 + i), D: [35], E: [36, 37, 38, 39], F: [41, 42, 43], G: [45, 46, 47], H: [49, 50, 51, 52, 53], I: [55, 56], J: [58, 59, 60, 61, 62, 63], K: [64, 65, 66], L: [68], M: [69, 70, 71, 72, 73, 74, 75], N: [77, 78, 79, 80, 81, 82], O: [84], P: [85], Q: [86, 87, 88], R: [90, 91, 92, 93], S: [94, 95, 96], T: [97, 98], U: [99] };

@@ -14,6 +14,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
 import { KUWAIT_BOARD, KUWAIT_FRONT, kuwaitWorkers, OMAN_BULLETIN, omanWorkers, SAUDI_REGISTERS, saudiRegisters } from './lib/gulf.mjs';
 import { readXlsx } from './lib/office.mjs';
+import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -21,7 +22,7 @@ const RAW = 'data/raw/migrants/';
 mkdirSync(RAW, { recursive: true });
 const fetchTo = (url, file, ua = 'Mozilla/5.0 (data research)') => {
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
-    execFileSync('curl', ['-sS', '-L', '--fail', '--max-time', '600', '-A', ua, '-o', RAW + file, url]);
+    curl(['-sS', '-L', '--fail', '--max-time', '600', '-A', ua, '-o', RAW + file, url]);
   }
   return RAW + file;
 };

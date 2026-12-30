@@ -20,6 +20,7 @@ const UNITS = new Set([
   'perMillion',
   'aYear',
   'count',
+  'calendarYear',
   'list',
   'table',
 ]);
@@ -45,6 +46,62 @@ const nameOf = ({ callee }) => {
 };
 const isMethod = ({ callee }, name) =>
   callee.type === 'MemberExpression' && !callee.computed && callee.property.name === name;
+/** They make a publisher's or a method's list, see model/kit/series.ts. A list knows its source, so its `of` gives a number one. */
+const LISTS = new Set(['measures', 'models', 'guesses']);
+/** They put numbers under the names of a table, inside `of`. */
+const SHAPES = new Set(['row', 'grid']);
+const madeAs = (name, scope) => {
+  for (let one = scope; one; one = one.upper) {
+    const [made] = one.set.get(name)?.defs ?? [];
+    if (made) {
+      return made;
+    }
+  }
+  return undefined;
+};
+/** Whether a name comes from a file of ours, such as kit/series, and not from something with the same name. */
+const isFrom = (name, scope, path) => {
+  const made = madeAs(name, scope);
+  return made?.type === 'ImportBinding' && path.test(made.parent.source.value);
+};
+/** Whether this is `by.work.averagePay.of(…)` with the lists of model/series, or the `of` of a list that the same file makes. */
+const isOfList = (call, scope) => {
+  if (!isMethod(call, 'of')) {
+    return false;
+  }
+  let owner = call.callee.object;
+  if (owner.type === 'Identifier') {
+    const init = madeAs(owner.name, scope)?.node.init;
+    return (
+      init?.type === 'CallExpression' &&
+      LISTS.has(nameOf(init)) &&
+      isFrom(nameOf(init), scope, /^(\.\.\/)+kit\/series$/)
+    );
+  }
+  while (owner.type === 'MemberExpression' && !owner.computed) {
+    owner = owner.object;
+  }
+  return (
+    owner.type === 'Identifier' && owner.name === 'by' && isFrom('by', scope, /^(\.\.\/)+series$/)
+  );
+};
+/** The value or the year in `of`, given as it is: a number, or a table of numbers. What is worked out there has no trace. */
+const isGivenToList = (node, scope) => {
+  for (let [inner, outer] = [node, node.parent]; outer; [inner, outer] = [outer, outer.parent]) {
+    if (outer.type === 'CallExpression' && isMethod(outer, 'of')) {
+      const position = outer.arguments.indexOf(inner);
+      return (position === 0 || (position === 1 && inner === node)) && isOfList(outer, scope);
+    }
+    const passes =
+      ['ObjectExpression', 'Property', 'ArrayExpression'].includes(outer.type) ||
+      (outer.type === 'UnaryExpression' && outer.operator === '-') ||
+      (outer.type === 'CallExpression' && SHAPES.has(nameOf(outer)));
+    if (!passes) {
+      return false;
+    }
+  }
+  return false;
+};
 /** The calls around a node, from the inside out, each with the argument that the node stands in. */
 function* callsAround(node) {
   for (let [inner, outer] = [node, node.parent]; outer; [inner, outer] = [outer, outer.parent]) {
@@ -68,6 +125,9 @@ const bareNumbers = {
     Literal(node) {
       // 0 and 1 count and point, they say nothing about the world.
       if (typeof node.value !== 'number' || node.value === 0 || node.value === 1) {
+        return;
+      }
+      if (isGivenToList(node, context.sourceCode.getScope(node))) {
         return;
       }
       for (const [call, position] of callsAround(node)) {

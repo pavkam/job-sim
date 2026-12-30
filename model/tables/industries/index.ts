@@ -1,0 +1,12 @@
+export { buysFrom } from './buysFrom';
+export { capital } from './capital';
+export { householdsBuy } from './householdsBuy';
+export { householdsBuyAbroad } from './householdsBuyAbroad';
+export { paysEmployees } from './paysEmployees';
+export { soldAbroad } from './soldAbroad';
+export { soldAsInvestment } from './soldAsInvestment';
+export { soldToHouseholds } from './soldToHouseholds';
+export { soldToTheState } from './soldToTheState';
+export { valueAdded } from './valueAdded';
+export { workForThemselves } from './workForThemselves';
+export { workers } from './workers';

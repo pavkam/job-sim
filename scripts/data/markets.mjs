@@ -3,8 +3,8 @@
 // Facts: data/facts/markets.csv; first checks: data/checks/markets.csv.
 // Source: World Bank WDI CM.MKT.LCAP.GD.ZS (World Federation of Exchanges), checked against the World Bank's own listing of the code.
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import { toCsv, parseLine } from './lib/csv.mjs';
+import { curl } from './lib/download.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/markets';
@@ -15,7 +15,7 @@ const CODE = 'CM.MKT.LCAP.GD.ZS';
 function fetchTo(file, url) {
   const path = RAW + '/' + file;
   if (!(process.env.RESUME && existsSync(path))) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '300', '-A', UA, '-o', path, url]);
+    curl(['-s', '-f', '-L', '-m', '300', '-A', UA, '-o', path, url]);
   }
   return JSON.parse(readFileSync(path, 'utf8'));
 }
@@ -60,7 +60,7 @@ const OECD = 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_F
 function fetchText(file, url, accept) {
   const path = RAW + '/' + file;
   if (!(process.env.RESUME && existsSync(path))) {
-    execFileSync('curl', ['-s', '-f', '-L', '-m', '300', '-A', UA, '-H', 'Accept: ' + accept, '-o', path, url]);
+    curl(['-s', '-f', '-L', '-m', '300', '-A', UA, '-H', 'Accept: ' + accept, '-o', path, url]);
   }
   return readFileSync(path, 'utf8');
 }
