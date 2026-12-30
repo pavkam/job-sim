@@ -164,10 +164,11 @@ describe('the countries of model/', () => {
     const [home, pegged, foreign] = ['USA', 'SAU', 'ECU'].map(
       code => runs.get(code as Code)!.money!.policyRate!.values,
     );
-    expect(home!.at(-1)).toBe(0);
-    expect(foreign!.at(-1)).toBe(0);
+    // It cuts as far as it can. That is a little above 0: its usual rate comes down only as far as prices calm down.
+    expect(home!.at(-1)).toBeLessThan(0.01);
+    expect(foreign!.at(-1)).toBe(home!.at(-1));
     // The riyal's rate stood above the dollar's, and that distance stays.
-    expect(pegged!.at(-1)).toBeCloseTo(pegged![0]! - home![0]!, 12);
+    expect(pegged!.at(-1)! - home!.at(-1)!).toBeCloseTo(pegged![0]! - home![0]!, 12);
   });
 
   it('are linked when they run together', () => {

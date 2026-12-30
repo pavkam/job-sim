@@ -5,6 +5,7 @@ import {
   dollarsAYear,
   estimated,
   index,
+  joined,
   measured,
   modelled,
   months,
@@ -725,6 +726,56 @@ export const economy = {
       'Yearly projections: 2026 1.9%, 2027 2.2%, 2028 2.0%, 2029 2.0%, 2030 2.0%, 2031 2.0%',
     ),
     method.inflationExpected,
+  ),
+  inflationByYear: joined(
+    modelled(
+      share({ '2026': 0.019132 }),
+      from.imfOutlook.at(
+        'WEO PCPIPCH (inflation, average consumer prices), 2026',
+        2026,
+        note.inflationExpectedByYear,
+      ),
+    ),
+    modelled(
+      share({ '2027': 0.022213 }),
+      from.imfOutlook.at(
+        'WEO PCPIPCH (inflation, average consumer prices), 2027',
+        2027,
+        note.inflationExpectedByYear,
+      ),
+    ),
+    modelled(
+      share({ '2028': 0.02 }),
+      from.imfOutlook.at(
+        'WEO PCPIPCH (inflation, average consumer prices), 2028',
+        2028,
+        note.inflationExpectedByYear,
+      ),
+    ),
+    modelled(
+      share({ '2029': 0.02 }),
+      from.imfOutlook.at(
+        'WEO PCPIPCH (inflation, average consumer prices), 2029',
+        2029,
+        note.inflationExpectedByYear,
+      ),
+    ),
+    modelled(
+      share({ '2030': 0.02 }),
+      from.imfOutlook.at(
+        'WEO PCPIPCH (inflation, average consumer prices), 2030',
+        2030,
+        note.inflationExpectedByYear,
+      ),
+    ),
+    modelled(
+      share({ '2031': 0.02 }),
+      from.imfOutlook.at(
+        'WEO PCPIPCH (inflation, average consumer prices), 2031',
+        2031,
+        note.inflationExpectedByYear,
+      ),
+    ),
   ),
   capitalPerGdp: modelled(
     ratio(4.3031),

@@ -1018,6 +1018,56 @@ export const economy = {
     ),
     method.inflationExpected,
   ),
+  inflationByYear: joined(
+    modelled(
+      share({ '2026': 0.036478 }),
+      from.imfOutlook.at(
+        'WEO PCPIPCH (inflation, average consumer prices), 2026',
+        2026,
+        note.inflationExpectedByYear,
+      ),
+    ),
+    modelled(
+      share({ '2027': 0.028346 }),
+      from.imfOutlook.at(
+        'WEO PCPIPCH (inflation, average consumer prices), 2027',
+        2027,
+        note.inflationExpectedByYear,
+      ),
+    ),
+    modelled(
+      share({ '2028': 0.021131 }),
+      from.imfOutlook.at(
+        'WEO PCPIPCH (inflation, average consumer prices), 2028',
+        2028,
+        note.inflationExpectedByYear,
+      ),
+    ),
+    modelled(
+      share({ '2029': 0.018651 }),
+      from.imfOutlook.at(
+        'WEO PCPIPCH (inflation, average consumer prices), 2029',
+        2029,
+        note.inflationExpectedByYear,
+      ),
+    ),
+    modelled(
+      share({ '2030': 0.019028 }),
+      from.imfOutlook.at(
+        'WEO PCPIPCH (inflation, average consumer prices), 2030',
+        2030,
+        note.inflationExpectedByYear,
+      ),
+    ),
+    modelled(
+      share({ '2031': 0.019164 }),
+      from.imfOutlook.at(
+        'WEO PCPIPCH (inflation, average consumer prices), 2031',
+        2031,
+        note.inflationExpectedByYear,
+      ),
+    ),
+  ),
   capitalPerGdp: modelled(
     ratio(3.2359),
     from.pwt110.at('Penn World Table 11.0, rnna / rgdpna, 2023', 2023, note.capitalOutputRatio),

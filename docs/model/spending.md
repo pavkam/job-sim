@@ -214,11 +214,11 @@ Household spending of the whole country, from the engine, in billions of dollars
 
 | Month | Out of work | Lower pay | Worry of those in work | Owners | Central bank | Rest | All, change |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 12 | −26.4 | −29.6 | −58.8 | +1.1 | +3.2 | +0.7 | −109.9 |
-| 24 | −32.0 | −66.5 | −7.6 | +4.5 | +27.1 | +10.6 | −63.9 |
-| 60 | −20.9 | −66.6 | −5.6 | +10.3 | +49.4 | +10.0 | −23.4 |
+| 12 | −26.4 | −29.6 | −58.8 | +1.1 | +3.6 | +1.0 | −109.2 |
+| 24 | −31.9 | −66.3 | −7.3 | +4.4 | +28.7 | +12.2 | −60.2 |
+| 60 | −20.7 | −65.7 | −5.7 | +9.5 | +48.7 | +11.9 | −21.9 |
 
-In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.1% less after five years, and companies have 86,990 fewer jobs because their sales fell.
+In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.1% less after five years, and companies have 70,529 fewer jobs because their sales fell.
 <!-- /example -->
 
 ## What it leaves out

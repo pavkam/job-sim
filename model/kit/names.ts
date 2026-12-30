@@ -544,6 +544,8 @@ export const RENT_RULES = [
   'contract_end',
 ] as const;
 export type RentRule = (typeof RENT_RULES)[number];
+export const FORECAST_YEARS = ['2026', '2027', '2028', '2029', '2030', '2031'] as const;
+export type ForecastYear = (typeof FORECAST_YEARS)[number];
 export type AnyName =
   | Group
   | Occupation
@@ -566,6 +568,7 @@ export type AnyName =
   | Good
   | Fifth
   | HomeTenure
-  | RentRule;
+  | RentRule
+  | ForecastYear;
 /** A table has a cell for every name of its axis. */
 export type By<K extends string, V = number> = Readonly<Record<K, V>>;

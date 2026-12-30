@@ -26,6 +26,7 @@ import { hash, random } from '../random';
 import { beyondLimits, beyondReal } from './beyond';
 import { beyondSpans } from './spans';
 import { Book } from './book';
+import { calmingOf } from './calming';
 import { readEffects, type Effects } from './effects';
 import { Distribution } from './distribution';
 import { beginEarnings, type Earnings } from './earnings';
@@ -573,14 +574,7 @@ export function beginRun(
     gdp0,
     consumption0: start.consumption,
     investment0: start.investment,
-    inflationAbove0: () => {
-      if (probe?.others) {
-        return undefined;
-      }
-      const now = factOf(country, 'inflation')?.value;
-      const expected = factOf(country, 'inflation_expected')?.value;
-      return now === undefined || expected === undefined ? undefined : now - expected;
-    },
+    calming: probe?.others ? undefined : calmingOf(country, scenario.from),
     ...(abroad === undefined &&
       !alone &&
       !probe?.others &&

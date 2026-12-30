@@ -23,6 +23,7 @@ import type {
   Fifth,
   HomeTenure,
   RentRule,
+  ForecastYear,
 } from './names';
 
 export interface Population {
@@ -288,6 +289,8 @@ export interface Economy {
   readonly inflation?: Known<'share'>;
   /** How fast prices are expected to rise each year, on average, over the next six years. */
   readonly inflationExpected?: Known<'share'>;
+  /** How fast prices are expected to rise in each of the next years. */
+  readonly inflationByYear?: Known<'share', Partial<By<ForecastYear>>>;
   /** What households spend. */
   readonly householdsBuy: Known<'of GDP'>;
   /** What is invested in buildings, machines and knowledge. */

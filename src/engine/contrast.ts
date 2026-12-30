@@ -127,6 +127,7 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     'union_gdp_weight',
     'inflation',
     'inflation_expected',
+    'inflation_expected_by_year',
     'inflation_target',
     // What its money is worth: the rate of the others, what is owned and owed abroad and in which money, and what a bank did at zero.
     'policy_rate_abroad',
@@ -216,17 +217,32 @@ const BY_MONEY: readonly IndicatorId[] = [
   'foreign_owned_in_currency',
   'foreign_owed_in_currency',
 ];
+/** The moneys that these facts have a name for. All others are together. */
+const NAMED: readonly string[] = ['USD', 'EUR'];
 /**
  * What a country bills, owns and owes in its own money, called so also where that is the dollar or the euro. Lent to another country,
- * it is in that one's own money: the United States owe in their own, so with their facts Germany does too.
+ * it is in that one's own money: the United States owe in their own, so with their facts Germany does too. And foreign money stays
+ * foreign: the euros that the United States owe are dollars where Germany has their facts.
  */
-function inOwnMoney(country: Country): readonly (readonly [string, Fact])[] {
-  const code = ownCode(definitionOf(country).money.currency);
-  return Object.entries(country.facts).map(([key, fact]) =>
-    code !== undefined && BY_MONEY.some(id => key === factKey(id, code))
-      ? [key.replace(`:${code}`, ':own'), fact]
-      : [key, fact],
-  );
+function inOwnMoney(country: Country, taker = country): readonly (readonly [string, Fact])[] {
+  const [code, takers] = [country, taker].map(one => ownCode(definitionOf(one).money.currency));
+  const elsewhere = code !== undefined && NAMED.includes(code) ? code : 'other';
+  const facts = new Map<string, Fact>();
+  for (const [key, fact] of Object.entries(country.facts)) {
+    const id = BY_MONEY.find(one => key.startsWith(`${one}:`));
+    const money = id && key.slice(id.length + 1);
+    const lent =
+      id === undefined || money === undefined
+        ? key
+        : money === code
+          ? factKey(id, 'own')
+          : money === takers
+            ? factKey(id, elsewhere)
+            : key;
+    const there = facts.get(lent);
+    facts.set(lent, there ? { ...there, value: there.value + fact.value } : fact);
+  }
+  return [...facts];
 }
 
 /**
@@ -238,7 +254,7 @@ export function withFactsOf(country: Country, giver: Country, cause: ContrastCau
     ...country,
     facts: Object.fromEntries([
       ...inOwnMoney(country).filter(([key]) => !isIn(cause, key)),
-      ...inOwnMoney(giver).filter(([key]) => isIn(cause, key)),
+      ...inOwnMoney(giver, country).filter(([key]) => isIn(cause, key)),
     ]),
   };
   const missing = Math.min(importsOf(country), importsOf(giver)) - importsOf(mixed);

@@ -77,9 +77,9 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
-| Too ill to work | 29,988 | 27,382 |
-| Away for crime | 798 | 1,377 |
-| Died earlier than they would have, in all | 1,660 | 5,474 |
+| Too ill to work | 29,973 | 27,261 |
+| Away for crime | 798 | 1,359 |
+| Died earlier than they would have, in all | 1,660 | 5,454 |
 <!-- /example -->
 
 ## What it leaves out

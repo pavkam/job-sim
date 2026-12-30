@@ -162,6 +162,7 @@ export const SECTIONS = {
     usualRiseOfPrices: 'trend_growth_prices',
     inflation: 'inflation',
     inflationExpected: 'inflation_expected',
+    inflationByYear: 'inflation_expected_by_year',
     householdsBuy: 'household_consumption',
     investment: 'investment',
     stateBuys: 'government_consumption',

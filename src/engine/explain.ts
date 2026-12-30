@@ -263,6 +263,7 @@ const ARRIVING: IndicatorId = 'profit_received_abroad';
 /** How fast prices rise without the shock. */
 const USUAL_PRICES: readonly IndicatorId[] = [
   'inflation_expected',
+  'inflation_expected_by_year',
   'inflation_target',
   'inflation',
 ];

@@ -16,6 +16,18 @@ $$
 
 - $H$: change in house prices, as a share. $u$: share without work (`without`). $h$: `house_price_unemployment` × 100, the fall for each point without work. $T_H$: `house_price_adjust_months`.
 
+Both numbers are **our own assumption**. No study that we found measures them. So we tested the rule on three real falls of home prices, and tried two others. Each run follows the jobs that were really lost, and keeps none of the output:
+
+| Change of home prices | Really | Today's rule | Worth of the rents | Worth of the rents, with interest |
+| --- | --- | --- | --- | --- |
+| Greece, 2008 to 2014 | −37% | −30% | −3% | −3% |
+| Spain, 2007 to 2013 | −35% | −20% | −0.5% | +2% |
+| United States, 2007 to 2012 | −18% | −3% | −0.4% | +6% |
+
+- The real prices are in money of the day (OECD). The model's are after inflation.
+- *Worth of the rents*: a home is worth the rent that it will bring or save, less its upkeep. That is what theory asks for, but it isn't in the model yet. Without interest it leaves out who can still pay for a home when work is lost: what banks lend on an income and a deposit, and homes that are sold because their loan wasn't paid. With interest, buyers expected low rates to last far too long.
+- That today's rule comes closer proves nothing: nobody has shown where its number comes from. It stays until those two parts are in, and no number was changed to fit the three countries.
+
 **Income lost.** A loan fails when income no longer covers it. So each of those who lost their place counts by what is missing of the pay they had:
 
 $$
@@ -60,8 +72,8 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 | | Start | Month 12 | Month 60 |
 | --- | --- | --- | --- |
 | House prices | 100 | 99.5 | 99.2 |
-| Home loans in default | 0.63% | 0.98% | 1.27% |
-| Bad loans | 0.96% | 1.29% | 1.45% |
+| Home loans in default | 0.63% | 0.99% | 1.29% |
+| Bad loans | 0.96% | 1.29% | 1.47% |
 | Empty office space | 22.5% | 22.8% | 23.1% |
 
 Most of the rise in defaults comes from borrowers with work whose homes lost value, because in the United States the model lets them all walk away (`price_fall_alone` = 1).

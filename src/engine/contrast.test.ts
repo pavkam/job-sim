@@ -173,6 +173,30 @@ test('every fact that a run reads is in exactly one group, or left out with a re
   ).toEqual([]);
 });
 
+test('what is owed in foreign money stays foreign in a country whose own money that is', async () => {
+  const library = openLibrary(load);
+  const names = ['own', 'USD', 'EUR', 'other'];
+  const owed = async (taker: Iso3, giver: Iso3) => {
+    const [own, other] = [await library.country(taker), await library.country(giver)];
+    const mixed = CONTRAST_CAUSES.reduce((all, cause) => withFactsOf(all, other, cause), own);
+    return names.map(money =>
+      [other, mixed].map(({ facts }) => facts[`foreign_owed_in_currency:${money}`]?.value ?? 0),
+    );
+  };
+  const [own, dollar, euro, rest] = await owed('DEU', 'USA');
+  expect(own![1]).toBe(dollar![0]);
+  expect(dollar![1]).toBe(euro![0]);
+  expect(euro![1]).toBe(0);
+  expect(rest![1]).toBe(rest![0]);
+  // Yen have no name of their own, so what Japan owes in euros is among the others in France.
+  const [ownYen, dollars, euros, others] = await owed('FRA', 'JPN');
+  expect(ownYen![1]).toBe(ownYen![0]);
+  expect(dollars![1]).toBe(dollars![0]);
+  expect(euros![0]).toBeGreaterThan(0);
+  expect(euros![1]).toBe(0);
+  expect(others![1]).toBeCloseTo(others![0]! + euros![0]!, 12);
+});
+
 test('with all groups of the other at once a country does as the other does', async () => {
   const library = openLibrary(load);
   const effects = await library.effects();
@@ -191,10 +215,22 @@ test('with all groups of the other at once a country does as the other does', as
     const all = CONTRAST_CAUSES.reduce((mixed, cause) => withFactsOf(mixed, other, cause), own);
     const swapped = endOf(simulate(all, shockIn(a), withLawOf(effects, other), TAXONOMY));
     const there = endOf(simulate(other, shockIn(b), effects, TAXONOMY));
-    // What is left is at most 0.03 points, less than the page shows. About half of it is OF_NO_GROUP: people's lives, which hardly
-    // act back.
     swapped.forEach((value, k) => {
-      expect(Math.abs(value - there[k]!), `${a} with all of ${b}`).toBeLessThan(0.0003);
+      expect(Math.abs(value - there[k]!), `${a} with all of ${b}`).toBeLessThan(0.0005);
+    });
+    // What is left is OF_NO_GROUP, mostly theft, and how large the country is. With those too nothing is left, but for Germany: what
+    // the United States own and owe in euros is then in Germany's own money.
+    const isLeft = (key: string): boolean =>
+      key === 'average_pay' || Object.keys(OF_NO_GROUP).includes(key.split(':')[0]!);
+    const whole: Country = {
+      ...all,
+      facts: Object.fromEntries([
+        ...Object.entries(all.facts).filter(([key]) => !isLeft(key)),
+        ...Object.entries(other.facts).filter(([key]) => isLeft(key)),
+      ]),
+    };
+    endOf(simulate(whole, shockIn(a), withLawOf(effects, other), TAXONOMY)).forEach((value, k) => {
+      expect(Math.abs(value - there[k]!), `${a} as ${b}`).toBeLessThan(a === 'DEU' ? 0.0005 : 1e-9);
     });
   }
 });

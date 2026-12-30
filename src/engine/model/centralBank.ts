@@ -14,8 +14,8 @@ export interface BankSees {
   readonly short: number;
   /** The part of its currency's GDP that this is about, where a bank hears of several countries together. */
   readonly weight?: number;
-  /** Inflation above what people expect, where it isn't that of the one country the bank began with. */
-  readonly above?: number;
+  /** Inflation above what people expect for the years ahead, 0 where nobody knows. */
+  readonly above: number;
 }
 
 /** What a bank adds to its starting rate, and why. */
@@ -35,12 +35,11 @@ export interface BankAtWork {
   gave?(change: number, felt: number): void;
 }
 
-/** What a bank needs to begin: the rules of money, and how far inflation stood above what people expect. */
+/** What a bank needs to begin. */
 export interface BankSetup {
   readonly rules: MoneyRules;
   /** Whether what happens here happens in this country alone. Otherwise all members of a union are hit alike. */
   readonly alone?: boolean;
-  readonly inflationAbove0: number | undefined;
 }
 
 /** How a bank decides. An object of the world carries one of these. */
@@ -57,7 +56,7 @@ export const FELT_WITHIN = 6;
  */
 export const leansAgainst =
   (share: number): BankRule =>
-  ({ rules: e, inflationAbove0: above0, alone = true }) => {
+  ({ rules: e, alone = true }) => {
     // Where all members go through the same, this country's gap stands for that of the union.
     const weight = alone ? share : 1;
     const at = {
@@ -69,13 +68,12 @@ export const leansAgainst =
     };
     return {
       moves: weight !== 0,
-      wish({ inflation, outputGap, short, weight: seen = weight, above: aboveAll }) {
+      wish({ inflation, outputGap, short, weight: seen = weight, above }) {
         // Smoothed. Below the floor it is kept as a wish, so the rate stays low for longer after.
         at.forPrices =
           e.smoothing * at.forPrices + (1 - e.smoothing) * seen * e.onInflation * inflation;
         // Where inflation stands well above what people expect, a bank that cut for a slump would lose its word: it leans on the
         // output gap in full up to fade above, and not at all from twice that (Brazil 2015-2017).
-        const above = aboveAll ?? (above0 === undefined ? 0 : above0 + inflation);
         // Smoothly, so that a country near either end doesn't jump when prices move a little.
         const far = Math.min(1, Math.max(0, (above - e.fade) / e.fade));
         const leans = 1 - far * far * (3 - 2 * far);

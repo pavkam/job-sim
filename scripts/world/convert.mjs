@@ -121,6 +121,7 @@ const AXIS = {
   fifth: 'Fifth',
   home_tenure: 'HomeTenure',
   rent_rule: 'RentRule',
+  forecast: 'ForecastYear',
 };
 const order = ['groups', 'occupations', 'sectors', 'spending_kinds'].flatMap(f =>
   parseCsv(readFileSync(`data/taxonomy/${f}.csv`, 'utf8')).map(one => Object.values(one)[0]),
@@ -141,7 +142,7 @@ axes.country.delete('other');
 const sorted = axis => {
   const names = [...axes[axis]];
   const at = name => (order.includes(name) ? order.indexOf(name) : 1e6);
-  return axis === 'country' || axis === 'isic4' || axis === 'isco08'
+  return axis === 'country' || axis === 'isic4' || axis === 'isco08' || axis === 'forecast'
     ? names.sort()
     : axis === 'band'
       ? names.sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))

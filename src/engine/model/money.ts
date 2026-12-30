@@ -6,6 +6,7 @@
  */
 import type { Cause, RunMoney } from '../../contract';
 import type { Book } from './book';
+import type { Calming } from './calming';
 import { CLOSE_WITHIN, FELT_WITHIN, type BankRule } from './centralBank';
 import type { Currency } from './currency';
 import type { Effects } from './effects';
@@ -81,10 +82,10 @@ export interface MoneySetup {
   readonly consumption0?: number;
   readonly investment0?: number;
   /**
-   * Inflation at the start above what people expect for the years ahead, a share a year: where it is far above, the bank leans
-   * less on unemployment. Read only when asked for; without it the bank leans in full.
+   * How prices calm down by themselves: while they rise far faster than people expect for the years ahead, the bank leans less on
+   * unemployment. Without it the bank leans in full.
    */
-  readonly inflationAbove0?: () => number | undefined;
+  readonly calming?: Calming | undefined;
   /** What this country's bank hears from abroad, asked for each month. */
   readonly abroad?: () => BankAbroad | undefined;
   /** Whether what happens here happens in this country alone, and not to the other members of its union. True without it. */
@@ -261,10 +262,8 @@ function moving(
   setup: MoneySetup,
   e: MoneyRules,
 ): Money {
-  const aboveStart = setup.inflationAbove0?.();
   const bank = rule({
     rules: e,
-    inflationAbove0: aboveStart,
     ...(setup.alone !== undefined && { alone: setup.alone }),
   });
   const gdp0 = setup.gdp0 ?? 0;
@@ -424,9 +423,10 @@ function moving(
     rate0 = known ?? anchor?.rate ?? 0;
     // A bank of several countries looks at all of them. Each country has a copy of that bank, and all copies see the same, so they
     // set one rate.
+    const above = setup.calming === undefined ? 0 : setup.calming.above(month) + at.inflation;
     const seen =
       together === undefined
-        ? { inflation: at.inflation, outputGap: forBank, short }
+        ? { inflation: at.inflation, outputGap: forBank, short, above }
         : {
             weight: together.weight,
             inflation: together.inflation[month]!,
@@ -438,7 +438,11 @@ function moving(
     const ruled = forPrices + forGap;
     // Who holds on to other money, or uses it, has its bank's rate: the change arrives in full, or the money would leave.
     const wished = rate0 + ruled + (anchor?.change[month] ?? 0);
-    const policyRate = Math.max(e.floor, wished);
+    // The rate is shown against its path without the shock, as prices are. Where that path comes down as prices calm down, there is
+    // less room above the floor. Only for a bank of its own: the path of one member says nothing of a union's bank.
+    const usual = kind === 'target' ? (setup.calming?.usualRate(month) ?? 0) : 0;
+    const floor = Math.max(e.floor, Math.min(rate0, e.floor - usual));
+    const policyRate = Math.max(floor, wished);
     if (month <= months) {
       rates[month] = policyRate;
       prices[month] = at.priceLevel * withRents * (setup.pricesTimes ?? 1);
@@ -458,7 +462,7 @@ function moving(
       worth[month] = value;
     }
     // Below the floor, buying bonds stands in for part of the cut, up to qe_points.
-    const bonds = anchor?.bonds[month] ?? Math.min(Math.max(0, e.floor - wished), e.bonds);
+    const bonds = anchor?.bonds[month] ?? Math.min(Math.max(0, floor - wished), e.bonds);
     const realRate = policyRate - bonds - rate0 - at.expected;
     // Money pushes less in a slump (Tenreyro and Thwaites): where unemployment has risen over the past year, a change of the real
     // rate comes to be felt only in part. Gradually, in full from half a point more out of work, so that a tiny rise doesn't flip
@@ -473,7 +477,7 @@ function moving(
     // Where the same happens everywhere, others cut as this bank does, from their own rate down to the floor. Only what is left
     // between them moves money.
     const lowest = setup.rateAbroad === undefined ? undefined : e.floor - setup.rateAbroad;
-    if (lowest !== undefined && ruled < Math.max(lowest, e.floor - rate0)) {
+    if (lowest !== undefined && ruled < Math.max(lowest, floor - rate0)) {
       at.parted = true;
     }
     // Until then all banks do the same. After it, what this country loses by its money is no news for the others.
@@ -489,7 +493,7 @@ function moving(
       inflation: at.inflation,
       outputGap: forBank,
       unsold: outputGap,
-      above: aboveStart === undefined ? 0 : aboveStart + at.inflation,
+      above,
       felt,
       change: policyRate - rate0,
       bonds,
@@ -497,7 +501,7 @@ function moving(
       // What holding this money brings more, over all the months that people expect the gap to last.
       interest: (apart * e.gapLasts) / 12,
       homePrices: Math.log(Math.max(0.01, (at.priceLevel * homeCost) / costLevel)),
-      heldBack: (Math.max(0, e.floor - wished - bonds) * e.gapLasts) / 12,
+      heldBack: (Math.max(0, floor - wished - bonds) * e.gapLasts) / 12,
       wished: ruled,
     };
     const push = PUSH_PER_EFFECT * e.onGdp * at.felt * gdp0;
