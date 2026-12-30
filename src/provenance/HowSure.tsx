@@ -16,27 +16,32 @@ interface Props {
   readonly ranges: Ranges | undefined;
   readonly sure: Sure | undefined;
   readonly failed: boolean;
+  /** This computer doesn't work it out for the whole world. */
+  readonly isMissing: boolean;
   /** The sheet was opened for this section. */
   readonly wanted: boolean;
   /** Everything above has its height. */
   readonly settled: boolean;
 }
 
-/** "2% to 9% lower in 90% of runs", under the big number. */
+/** "2% to 9% lower in 90% of runs", under the big number. For the world "about 2% to 9% lower in 16 runs". */
 export function SureLine({ ranges, sure }: Pick<Props, 'ranges' | 'sure'>) {
   return (
     ranges &&
     sure &&
     sure.verdict !== 'still' && (
       <p>
-        {sure.words} in {sayWhole(ranges.share)} of runs
+        {ranges.rough
+          ? `${roughly(sure.words)} in ${ranges.draws} runs`
+          : `${sure.words} in ${sayWhole(ranges.share)} of runs`}
       </p>
     )
   );
 }
 
 /** "How sure is this?": the same run many times with weaker and stronger effects, and what it depends on most. */
-export function HowSure({ question, ranges, sure, failed, wanted, settled }: Props) {
+export function HowSure({ question, ranges, sure, failed, isMissing, wanted, settled }: Props) {
+  const isWorld = question.scenario.where === WORLD;
   const headRef = useRef<HTMLHeadingElement>(null);
   const isThere = sure !== undefined;
 
@@ -58,10 +63,10 @@ export function HowSure({ question, ranges, sure, failed, wanted, settled }: Pro
       <h3 ref={headRef} tabIndex={-1}>
         How sure is this?
       </h3>
-      {question.scenario.where === WORLD ? (
+      {isMissing ? (
         <p>
-          For the whole world we don’t work this out, because it would take minutes. Open one
-          country to see it there.
+          For the whole world this takes many runs of all countries, too much for this device. Open
+          one country to see it there.
         </p>
       ) : failed ? (
         <p role="alert">This could not be worked out. Close this and try again.</p>
@@ -69,14 +74,20 @@ export function HowSure({ question, ranges, sure, failed, wanted, settled }: Pro
         <Answer ranges={ranges} sure={sure} />
       ) : (
         <p className={styles.soft}>
-          We are running this many times with weaker and stronger effects. It takes some seconds.
+          {isWorld
+            ? 'The range is still being worked out. The whole world has to run many times for it.'
+            : 'We are running this many times with weaker and stronger effects. It takes some seconds.'}
+        </p>
+      )}
+      {!isMissing && (
+        <p className={styles.soft}>
+          Causes that were measured together are varied together. How strongly is our judgement.
         </p>
       )}
       <p className={styles.soft}>
-        Causes that were measured together are varied together. How strongly is our judgement.
-      </p>
-      <p className={styles.soft}>
-        What the model leaves out isn’t in this range. In real crises it was sometimes far off:{' '}
+        {isMissing
+          ? 'In real crises the model was sometimes far off: '
+          : 'What the model leaves out isn’t in this range. In real crises it was sometimes far off: '}
         <Link to="/how-it-works" state={{ to: 'crises' }}>
           see three of them
         </Link>
@@ -84,6 +95,8 @@ export function HowSure({ question, ranges, sure, failed, wanted, settled }: Pro
     </section>
   );
 }
+
+const roughly = (words: string) => (/^(about|up to|almost)/.test(words) ? words : `about ${words}`);
 
 function leadOf({ verdict, falls }: Sure): string {
   switch (verdict) {
@@ -106,10 +119,24 @@ function Answer({ ranges, sure }: { readonly ranges: Ranges; readonly sure: Sure
   return (
     <>
       <p>
-        {leadOf(sure)}we ran this {ranges.draws} times with weaker and stronger effects, and in{' '}
-        {sayWhole(ranges.share)} of runs it is <strong>{sure.words}</strong>
+        {leadOf(sure)}
+        {ranges.rough ? (
+          <>we ran the whole world {ranges.draws} times, and in these runs it is </>
+        ) : (
+          <>
+            we ran this {ranges.draws} times with weaker and stronger effects, and in{' '}
+            {sayWhole(ranges.share)} of runs it is{' '}
+          </>
+        )}
+        <strong>{sure.words}</strong>
         {verdict === 'still' ? ' as without the shock.' : ' than without the shock.'}
       </p>
+      {ranges.rough && (
+        <p>
+          Every cause was drawn within its range, and the same way in all countries. The band runs
+          from the lowest to the highest of those runs. It is rough.
+        </p>
+      )}
       {verdict !== 'still' && verdict !== 'narrow' && (
         <>
           <div className={styles.bar} aria-hidden="true">

@@ -160,6 +160,16 @@ export const TERMS: readonly Terms[] = [
       'Directorate-General of Budget, Accounting and Statistics, Ministry of Finance, and Central Bank of the Republic of China, Taiwan',
   },
   {
+    id: 'singapore',
+    name: 'Offices of Singapore',
+    publisher: /^(?:Singapore Department of Statistics|Ministry of Manpower, Singapore)/,
+    licence: 'SingStat names no licence. The Ministry of Manpower: its terms of use',
+    url: 'https://www.mom.gov.sg/',
+    asks: 'SingStat says nothing on reuse. The Ministry of Manpower allows no reuse for commercial purposes without its written permission.',
+    credit: 'Singapore Department of Statistics, from the Ministry of Manpower',
+    note: 'We take shares of jobs by kind of business from SingStat and one count from the Ministry, the foreign domestic workers, and use them in a free app.',
+  },
+  {
     id: 'fed',
     name: 'Federal Reserve Board',
     publisher: /^Board of Governors of the Federal Reserve System$/,

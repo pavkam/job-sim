@@ -442,10 +442,6 @@ export function drawSlide(
   if (text.rangeless && !ranges) {
     font(ctx, 420, 22);
     ctx.fillStyle = color.inkSoft;
-    ctx.fillText(
-      'No range here: it belongs only to a country’s own run.',
-      chartsLeft,
-      legendY + 30,
-    );
+    ctx.fillText('This picture has no range.', chartsLeft, legendY + 30);
   }
 }

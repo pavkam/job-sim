@@ -335,12 +335,13 @@ export const LIMITS: readonly { readonly simple: string; readonly lost: string }
   },
   {
     simple:
-      'The state’s budget doesn’t react. It neither cuts nor rescues. Only the central bank moves, where the country has its own money.',
+      'The state rescues banks when many loans go bad. Otherwise its budget doesn’t react: it neither cuts nor raises taxes. The central bank moves where the country has its own money.',
     lost: 'The choice that decides many real crises.',
   },
   {
-    simple: 'What companies save in pay doesn’t make their goods cheaper.',
-    lost: 'Lower prices, which would help those who still earn.',
+    simple:
+      'Where we don’t know how a country’s money works, what companies save in pay doesn’t make their goods cheaper.',
+    lost: 'Lower prices there, which would help those who still earn.',
   },
   {
     simple:

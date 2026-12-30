@@ -106,7 +106,24 @@ describe('the rough range of the world', () => {
     });
   }, 60_000);
 
-  it('gives every core back at once when anything else is asked for, and goes on where it was', async () => {
+  it('goes on while small questions are asked, as by someone who opens one (i) after another', async () => {
+    const { simulator, calls, spares } = connect(8);
+    const scenario = losing(0.05);
+    await simulator.world(scenario);
+    const ranges = simulator.range(scenario);
+    while (!calls.some(call => call.startsWith('worldDraw'))) {
+      await new Promise(resolve => setTimeout(resolve, 1));
+    }
+    for (let k = 0; k < 5; k++) {
+      await simulator.countries();
+      await simulator.runInWorld(scenario, 'USA');
+    }
+    expect((await ranges)?.rough).toBe(true);
+    expect(spares.length, 'no worker had to begin again').toBeLessThanOrEqual(4);
+    expect(calls.filter(call => call.startsWith('worldDraw')).length).toBe(WORLD_DRAWS);
+  }, 60_000);
+
+  it('gives every core back at once when another run is asked for, and goes on where it was', async () => {
     const { simulator, calls, spares, live } = connect(8);
     const scenario = losing(0.05);
     const ranges = simulator.range(scenario);

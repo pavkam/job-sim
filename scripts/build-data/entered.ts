@@ -16,6 +16,7 @@ const WRITTEN_ANEW_BY: Readonly<Record<string, string>> = {
   economy_sector_households: 'developer-2',
   economy_sector_inputs: 'developer-2',
   economy_sectors_tiva: 'researcher-3',
+  labour_sectors_workplace: 'researcher-3',
   economy_sut: 'developer-2',
 };
 

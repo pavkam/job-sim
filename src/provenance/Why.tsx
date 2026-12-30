@@ -91,7 +91,13 @@ function Chain({ question, name, toSure, onPoint, onCurves }: Props) {
   const last = steps.at(-1);
   const isSpare = useSpare(question);
   const benefits = useBenefits(question);
-  const { applies, ranges, sure, failed: isUnsure } = useSure(question, steps[0]?.explanation);
+  const {
+    applies,
+    ranges,
+    sure,
+    failed: isUnsure,
+    isMissing,
+  } = useSure(question, steps[0]?.explanation);
 
   /** Takes another way at one step. What was chosen below it belongs to the old way. */
   function turn(index: number, cause: string) {
@@ -178,6 +184,7 @@ function Chain({ question, name, toSure, onPoint, onCurves }: Props) {
           ranges={ranges}
           sure={sure}
           failed={isUnsure}
+          isMissing={isMissing}
           wanted={toSure}
           settled={end !== undefined || failed}
         />

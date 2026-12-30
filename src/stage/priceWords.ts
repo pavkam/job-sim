@@ -33,16 +33,18 @@ export function sinceWords(run: Run, country: Country, entry: number): string | 
     return undefined;
   }
   const { now, without } = since;
+  // Where the line above already says a difference, two numbers that round to the same aren't "as without the shock".
+  const asWithout = Math.abs(now / without - 1) < 0.0005 ? ', as without the shock' : '';
   const year = run.scenario.from;
   if (without >= 2) {
     const [own, other] = [times(now), times(without)];
     const said =
       now >= 2 ? `${own === '2 times' ? 'twice' : own} as high as in ${year}` : against(now, year);
-    return own === other ? `${said}, as without the shock` : `${said} instead of ${other}`;
+    return own === other ? `${said}${asWithout}` : `${said} instead of ${other}`;
   }
   const said = against(now, year);
   if (against(without, year) === said) {
-    return `${said}, as without the shock`;
+    return `${said}${asWithout}`;
   }
   const isClose = Math.abs(now - 1) < HARDLY;
   const other = Math.abs(without - 1) < HARDLY ? 'the same' : percent(without);

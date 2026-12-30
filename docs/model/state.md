@@ -2,7 +2,7 @@
 
 ## In plain words
 
-When people lose their job, the state collects less tax and pays more: benefits, support, health care for those who fall ill, police and prisons. It keeps buying and employing as before and borrows the difference, and the new debt costs interest. The model doesn't let the state react by itself: it neither cuts spending nor raises taxes nor rescues banks. Only the [answers](../MODEL.md#what-could-be-done) change what it does.
+When people lose their job, the state collects less tax and pays more: benefits, support, health care for those who fall ill, police and prisons. It keeps buying and employing as before and borrows the difference, and the new debt costs interest. The model doesn't let the state react by itself: it neither cuts spending nor raises taxes. The one exception is that it rescues banks. Only the [answers](../MODEL.md#what-could-be-done) change what it does.
 
 ## Taxes
 

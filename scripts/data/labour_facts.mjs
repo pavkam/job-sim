@@ -1,6 +1,13 @@
 // Builds data/facts/labour.csv (+ labour_source.csv, methods, checks) from the ILOSTAT files in data/raw/.
 // Run: node scripts/data/labour_facts.mjs   (after labour_download.mjs). Deterministic.
 import { streamTable, readTable, quote } from './lib/csv.mjs';
+// Where many who work in a country live elsewhere or are left out of the survey, the count of people stays the ILO's, so that
+// all countries are counted alike, and the note says how many work there: SingStat table M182841 (the four groups of
+// December 2025 together) and Eurostat nama_10_a64_e (EMP_DC, TOTAL, LU, 2025), as read by labour_sectors_workplace.mjs.
+const COUNTED_ELSEWHERE = {
+  SGP: 'Aged 15 and over. ILO modelled estimate. It counts mostly residents: SingStat counts 4.12 million in work at the end of 2025, everyone on a work pass included, so numbers of people in Singapore are on the low side, while its shares by kind of business count everyone.',
+  LUX: 'Aged 15 and over. ILO modelled estimate. It counts the people who live in Luxembourg: Eurostat counts 522 thousand jobs in the country in 2025, also of those who live across the border, so numbers of people are on the low side, while its shares by kind of business count every job.',
+};
 const countries = new Map(readTable('data/taxonomy/countries.csv').map((r) => [r.iso3, r]));
 import { writeFileSync } from 'node:fs';
 
@@ -188,7 +195,7 @@ for (const iso of [...isoList, 'WLD']) {
   const m = iso === 'WLD' ? 'X01' : iso;
   const emp = modelled.emp.get(m)?.get('v'); const lf = modelled.lf.get(m)?.get('v'); const part = modelled.part.get(m)?.get('v');
   if (emp === undefined || lf === undefined) { continue; }
-  facts.push(row(iso, 'employment', '', emp, 'people', SRC_MOD, loc('EMP_2EMP_SEX_AGE_NB_A', 'classif1=' + AGE15), 'modelled', '', 'Aged 15 and over. ILO modelled estimate.'));
+  facts.push(row(iso, 'employment', '', emp, 'people', SRC_MOD, loc('EMP_2EMP_SEX_AGE_NB_A', 'classif1=' + AGE15), 'modelled', '', COUNTED_ELSEWHERE[iso] ?? 'Aged 15 and over. ILO modelled estimate.'));
   facts.push(row(iso, 'workforce', '', lf, 'people', SRC_MOD, loc('EAP_2EAP_SEX_AGE_NB_A', 'classif1=' + AGE15), 'modelled', '', 'Aged 15 and over: working or looking for work. ILO modelled estimate.'));
   if (part !== undefined) { facts.push(row(iso, 'participation_rate', '', part, 'share', SRC_MOD, loc('EAP_2WAP_SEX_AGE_RT_A', 'classif1=' + AGE15), 'modelled', '', 'Workforce as a share of people aged 15 and over. ILO modelled estimate.')); }
   const ur = 1 - emp / lf;

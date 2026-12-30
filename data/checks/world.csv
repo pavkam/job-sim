@@ -24,13 +24,13 @@ WLD,long_term_unemployed_share,,range,,,,no_second_source,researcher-3,2026-12-3
 WLD,informal_share,,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.00857) and highest (0.9847) country; no published world figure read
 WLD,public_sector_share,,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.017857) and highest (0.822574) country; no published world figure read
 WLD,employment_by_sector,mfg_food,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.000118) and highest (0.073567) country; no published world figure read
-WLD,employment_by_sector,mfg_light,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.001679) and highest (0.143503) country; no published world figure read
+WLD,employment_by_sector,mfg_light,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.002872) and highest (0.143503) country; no published world figure read
 WLD,employment_by_sector,mfg_process,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0) and highest (0.046132) country; no published world figure read
 WLD,employment_by_sector,mfg_metal,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.00055) and highest (0.071645) country; no published world figure read
 WLD,employment_by_sector,mfg_elec_veh,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0) and highest (0.10493) country; no published world figure read
 WLD,employment_by_sector,transport,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.012414) and highest (0.115779) country; no published world figure read
 WLD,employment_by_sector,logistics,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0) and highest (0.051143) country; no published world figure read
-WLD,employment_by_sector,agri,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.000468) and highest (0.851675) country; no published world figure read
+WLD,employment_by_sector,agri,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.000367) and highest (0.851675) country; no published world figure read
 WLD,employment_by_sector,mining,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.000163) and highest (0.080798) country; no published world figure read
 WLD,employment_by_sector,utilities,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.000345) and highest (0.058221) country; no published world figure read
 WLD,employment_by_sector,construction,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.011619) and highest (0.311806) country; no published world figure read
@@ -39,10 +39,10 @@ WLD,employment_by_sector,retail,range,,,,no_second_source,researcher-3,2026-12-3
 WLD,employment_by_sector,hotels,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0) and highest (0.102497) country; no published world figure read
 WLD,employment_by_sector,food_service,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0) and highest (0.152188) country; no published world figure read
 WLD,employment_by_sector,info_comms,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.000954) and highest (0.074134) country; no published world figure read
-WLD,employment_by_sector,banking,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.000648) and highest (0.129065) country; no published world figure read
-WLD,employment_by_sector,insurance,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0) and highest (0.015622) country; no published world figure read
+WLD,employment_by_sector,banking,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.000648) and highest (0.096126) country; no published world figure read
+WLD,employment_by_sector,insurance,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0) and highest (0.012696) country; no published world figure read
 WLD,employment_by_sector,real_estate,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.000109) and highest (0.050992) country; no published world figure read
-WLD,employment_by_sector,legal_account,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0) and highest (0.049667) country; no published world figure read
+WLD,employment_by_sector,legal_account,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0) and highest (0.077023) country; no published world figure read
 WLD,employment_by_sector,prof_other,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.000258) and highest (0.112127) country; no published world figure read
 WLD,employment_by_sector,admin_support,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.002717) and highest (0.112515) country; no published world figure read
 WLD,employment_by_sector,public_admin,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.000608) and highest (0.358004) country; no published world figure read
@@ -59,4 +59,4 @@ WLD,business_crime_cost,,range,,,,no_second_source,researcher-3,2026-12-30,betwe
 WLD,insured_theft_losses,,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.000029) and highest (0.000286) country; no published world figure read
 WLD,theft_rate,,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (109.2) and highest (3473) country; no published world figure read
 WLD,trust_in_government,,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.186) and highest (0.619) country; no published world figure read
-WLD,employment_by_sector,,total,,,0.000077,agrees,researcher-3,2026-12-30,sector shares add up to 1
+WLD,employment_by_sector,,total,,,0.000044,agrees,researcher-3,2026-12-30,sector shares add up to 1

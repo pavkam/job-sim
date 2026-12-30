@@ -14,7 +14,7 @@ import { PolicyList } from '../policies/PolicyList';
 import { PolicyPill } from '../policies/PolicyPill';
 import { PolicyTable } from '../policies/PolicyTable';
 import { usePolicyHere } from '../policies/useHere';
-import { useWorldRun } from '../world/context';
+import { useShockFrom, useWorldRun } from '../world/context';
 import { stillWorkingAt } from '../world/twoCountries';
 import { MapPeopleSwitch, WorldStage } from '../world/WorldStage';
 import type { Size } from '../curves/useSize';
@@ -308,18 +308,14 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
     });
   }, [clock, other, run]);
   const world = useWorldRun();
+  const shock = useShockFrom();
   const [mode, setMode] = useState<WorldMode>('map');
   const asked = useAsked(run);
-  // Not for the world, also when only one country is hit: the simulator has ranges for a country alone.
+  // Not when only one country is hit: the simulator has ranges for a country alone and for the whole world.
   // Not beside another future: the same guesses hold in both, so their difference is surer than two ranges would look.
+  // The world's first months have none, since its range is worked out after its last month.
   const wantsRanges =
-    !narrow &&
-    !low &&
-    !tour &&
-    !other &&
-    world === null &&
-    run.scenario.where !== WORLD &&
-    !asked.inWorld;
+    !narrow && !low && !tour && !other && shock === null && !asked.inWorld && isWhole(run);
   const ranges = useRanges(run, wantsRanges);
   const charts = CHARTS.map(id => (
     <MoneyChart key={id} id={id} run={run} clock={clock} ranges={ranges} />

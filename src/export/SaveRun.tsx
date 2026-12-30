@@ -92,7 +92,7 @@ function Menu({ run, beside, className, abroad }: MenuProps) {
   const id = useId();
   const { pathname, search } = useLocation();
   const simulator = useSimulator();
-  // A range belongs only to a country's own run, not to the world or a country inside it (DESIGN.md).
+  // A country inside the world has none, and that of the whole world is too rough for a picture without words (DESIGN.md).
   const ranged =
     !abroad && run.scenario.where !== WORLD && !new URLSearchParams(search).has('within');
   const { value: countries } = useCountries();

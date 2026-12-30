@@ -71,6 +71,8 @@ interface WorldPool {
   readonly run: (scenario: Scenario) => Promise<readonly (readonly Float32Array[])[] | undefined>;
   /** How many draws of the scenario are done. */
   readonly done: (scenario: Scenario) => number;
+  /** Whether the draws are those of this scenario, as `JSON.stringify` writes it. */
+  readonly isFor: (key: string) => boolean;
   /** Ends every spare worker at once. Draws already done are kept. */
   readonly stop: () => void;
 }
@@ -118,6 +120,7 @@ function worldPool({ start, cores }: Spares): WorldPool {
     });
   return {
     done: scenario => keptFor(scenario).draws.filter(Boolean).length,
+    isFor: key => kept.key === key,
     stop,
     run: async scenario => {
       stop();
@@ -210,10 +213,13 @@ export function createSimulator(port: Port, spares?: Spares): Simulator {
         reject(closed);
         return;
       }
-      // Anything asked for goes before the world's range: its workers give their cores back at once.
-      pool?.stop();
       const id = next++;
       const key = CANCELLED.includes(call) ? JSON.stringify(args[0]) : undefined;
+      // Another run goes before the world's range: its workers give their cores back at once. Questions about the world that is
+      // there are short and leave them alone, or whoever opens one (i) or country after another would make them begin again.
+      if (key !== undefined && !pool?.isFor(key)) {
+        pool?.stop();
+      }
       open.set(id, { resolve, reject, onProgress, onPart, key });
       port.postMessage({ id, call, args });
     });
@@ -280,6 +286,8 @@ export function createSimulator(port: Port, spares?: Spares): Simulator {
     first: boolean,
   ): Promise<T | undefined> =>
     new Promise((resolve, reject) => {
+      // One piece at a time, and the world's takes long. What it has done is kept.
+      pool?.stop();
       const job: Background = {
         ask: askForPart,
         stale,

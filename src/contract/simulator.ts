@@ -42,7 +42,8 @@ export interface Simulator {
   run(scenario: Scenario, onProgress?: (progress: Progress) => void): Promise<Run | undefined>;
   /**
    * How far the lines of `run(scenario)` may be off. Takes a few seconds in small pieces, which wait while anything else is asked
-   * for, so a drag stays fast. Undefined when a newer range was asked for, and for WORLD, which would take minutes.
+   * for, so a drag stays fast. Undefined when a newer range was asked for, and for WORLD on a phone or
+   * a computer with few cores. For WORLD it is a rough one, see `Ranges.rough`.
    */
   range(scenario: Scenario): Promise<Ranges | undefined>;
   /**

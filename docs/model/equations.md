@@ -296,6 +296,12 @@ What follows a loss of jobs ([Homes, loans and banks](homes.md), [Health and cri
 
 **D2. Nobody who died comes back**: the people in the place of early deaths never fall from one month to the next. Identity.
 
+
+**R1. What the state pays to rescue banks never falls** ([banks.test.ts](../../src/engine/proofs/banks.test.ts)): $R_m = K\big(\max_{k \le m} B_k\big) - K(B_0)$, with $B$ the share of bad loans and $K(B) = c\,B\,\min\big(1, \max(0, (B - \ell/2)/\ell)\big)$, is paid at once and not paid back when loans recover. Identity; $c$ and $\ell$ from Laeven and Valencia, the slope our judgement.
+
+**R2. It follows the highest share of bad loans so far**: it stays where it is while that highest share stays, and is 0 while bad loans never rose above the start, in 40 drawn cases. Identity.
+
+**R3. It moves only the books of the state**: without its cost only the rescue, the debt, its interest and the balance change; no other series and nobody's place. A rescue is a financial deal, beside the yearly balance, so C12 takes it out of the change in debt. Identity.
 ## Worry
 
 Worry about jobs and the saving it brings ([Spending](spending.md)), proved in [worry.test.ts](../../src/engine/proofs/worry.test.ts). With $w_m$ the worry index, $\omega$ = `worry_output`, $\bar s$ = `precautionary_saving_ceiling` and $\Delta C^{\text{worry}}_m$ the part of spending due to it:
