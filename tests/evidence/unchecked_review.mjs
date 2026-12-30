@@ -27,7 +27,6 @@ const limits = {
   saving_rate_by_band: [-1, 1, 'share of income'],
   employment_by_occupation: [0, 1, 'share of employment'],
   homicide_rate: [0, 150, 'per 100,000'],
-  prison_population: [0, 1500, 'per 100,000'],
   savings_months: [0, 60, 'months'],
   suicide_rate: [0, 100, 'per 100,000'],
   theft_rate: [0, 10000, 'per 100,000'],

@@ -748,14 +748,6 @@ export const INDICATORS = [
     what: 'Recorded thefts, burglaries and robberies in a year',
   },
   {
-    id: 'prison_population',
-    unit: 'per_100k',
-    by: '',
-    topic: 'society',
-    need: 'engine',
-    what: 'People in prison',
-  },
-  {
     id: 'suicide_rate',
     unit: 'per_100k',
     by: '',

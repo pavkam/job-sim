@@ -8,15 +8,6 @@ ESP,homicide_rate,,0.774,per_100k,2012,wb_wdi_homicide,World Bank WDI indicator 
 ESP,homicide_rate,,0.644,per_100k,2013,wb_wdi_homicide,World Bank WDI indicator VC.IHR.PSRC.P5,measured,,UNODC data as published by the World Bank
 ESP,homicide_rate,,0.691,per_100k,2014,wb_wdi_homicide,World Bank WDI indicator VC.IHR.PSRC.P5,measured,,UNODC data as published by the World Bank
 ESP,homicide_rate,,0.647,per_100k,2015,wb_wdi_homicide,World Bank WDI indicator VC.IHR.PSRC.P5,measured,,UNODC data as published by the World Bank
-ESP,prison_population,,147.42,per_100k,2007,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-ESP,prison_population,,159.1,per_100k,2008,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-ESP,prison_population,,163.14,per_100k,2009,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-ESP,prison_population,,157.83,per_100k,2010,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-ESP,prison_population,,149.95,per_100k,2011,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-ESP,prison_population,,145.89,per_100k,2012,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-ESP,prison_population,,142.48,per_100k,2013,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-ESP,prison_population,,139.16,per_100k,2014,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-ESP,prison_population,,131.98,per_100k,2015,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
 ESP,suicide_rate,,7.38,per_100k,2007,wb_wdi_suicide,World Bank WDI indicator SH.STA.SUIC.P5,modelled,,"WHO Global Health Estimate as published by the World Bank, crude rate"
 ESP,suicide_rate,,7.78,per_100k,2008,wb_wdi_suicide,World Bank WDI indicator SH.STA.SUIC.P5,modelled,,"WHO Global Health Estimate as published by the World Bank, crude rate"
 ESP,suicide_rate,,7.64,per_100k,2009,wb_wdi_suicide,World Bank WDI indicator SH.STA.SUIC.P5,modelled,,"WHO Global Health Estimate as published by the World Bank, crude rate"
@@ -43,15 +34,6 @@ GRC,homicide_rate,,1.502,per_100k,2012,wb_wdi_homicide,World Bank WDI indicator 
 GRC,homicide_rate,,1.395,per_100k,2013,wb_wdi_homicide,World Bank WDI indicator VC.IHR.PSRC.P5,measured,,UNODC data as published by the World Bank
 GRC,homicide_rate,,0.982,per_100k,2014,wb_wdi_homicide,World Bank WDI indicator VC.IHR.PSRC.P5,measured,,UNODC data as published by the World Bank
 GRC,homicide_rate,,0.859,per_100k,2015,wb_wdi_homicide,World Bank WDI indicator VC.IHR.PSRC.P5,measured,,UNODC data as published by the World Bank
-GRC,prison_population,,105.43,per_100k,2007,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-GRC,prison_population,,105.95,per_100k,2008,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-GRC,prison_population,,102.3,per_100k,2009,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-GRC,prison_population,,111.01,per_100k,2010,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-GRC,prison_population,,112.33,per_100k,2011,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-GRC,prison_population,,112.91,per_100k,2012,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-GRC,prison_population,,115.73,per_100k,2013,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-GRC,prison_population,,108.31,per_100k,2014,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-GRC,prison_population,,88.82,per_100k,2015,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
 GRC,suicide_rate,,2.91,per_100k,2007,wb_wdi_suicide,World Bank WDI indicator SH.STA.SUIC.P5,modelled,,"WHO Global Health Estimate as published by the World Bank, crude rate"
 GRC,suicide_rate,,3.31,per_100k,2008,wb_wdi_suicide,World Bank WDI indicator SH.STA.SUIC.P5,modelled,,"WHO Global Health Estimate as published by the World Bank, crude rate"
 GRC,suicide_rate,,3.49,per_100k,2009,wb_wdi_suicide,World Bank WDI indicator SH.STA.SUIC.P5,modelled,,"WHO Global Health Estimate as published by the World Bank, crude rate"
@@ -76,13 +58,6 @@ USA,homicide_rate,,4.733,per_100k,2010,wb_wdi_homicide,World Bank WDI indicator 
 USA,homicide_rate,,4.668,per_100k,2011,wb_wdi_homicide,World Bank WDI indicator VC.IHR.PSRC.P5,measured,,UNODC data as published by the World Bank
 USA,homicide_rate,,4.685,per_100k,2012,wb_wdi_homicide,World Bank WDI indicator VC.IHR.PSRC.P5,measured,,UNODC data as published by the World Bank
 USA,homicide_rate,,4.473,per_100k,2013,wb_wdi_homicide,World Bank WDI indicator VC.IHR.PSRC.P5,measured,,UNODC data as published by the World Bank
-USA,prison_population,,760.79,per_100k,2007,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-USA,prison_population,,757.55,per_100k,2008,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-USA,prison_population,,745.95,per_100k,2009,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-USA,prison_population,,732.68,per_100k,2010,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-USA,prison_population,,717.12,per_100k,2011,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-USA,prison_population,,703.66,per_100k,2012,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
-USA,prison_population,,694.29,per_100k,2013,unodc_prisons,"UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population",measured,,"People held in prisons, penal or correctional institutions"
 USA,suicide_rate,,12.31,per_100k,2007,wb_wdi_suicide,World Bank WDI indicator SH.STA.SUIC.P5,modelled,,"WHO Global Health Estimate as published by the World Bank, crude rate"
 USA,suicide_rate,,12.65,per_100k,2008,wb_wdi_suicide,World Bank WDI indicator SH.STA.SUIC.P5,modelled,,"WHO Global Health Estimate as published by the World Bank, crude rate"
 USA,suicide_rate,,12.82,per_100k,2009,wb_wdi_suicide,World Bank WDI indicator SH.STA.SUIC.P5,modelled,,"WHO Global Health Estimate as published by the World Bank, crude rate"

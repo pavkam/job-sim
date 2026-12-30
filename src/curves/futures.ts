@@ -84,6 +84,16 @@ export function watch(
   };
 }
 
+/** Someone went back before these settings had a picture. So the next run isn't compared with one that nobody has seen. */
+export function unwatch(state: Compared, setup: Omit<Future, 'name'>): Compared {
+  const last = state.watched.at(-1);
+  if (!last || !sameFuture(last, setup)) {
+    return state;
+  }
+  const watched = state.watched.slice(0, -1);
+  return { ...state, watched, other: state.picked ? state.other : (watched.at(-2) ?? null) };
+}
+
 const dayWords = (date: string) =>
   new Date(`${date}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
 

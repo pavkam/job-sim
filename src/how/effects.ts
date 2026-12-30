@@ -181,6 +181,15 @@ const SAID: Readonly<Record<string, Said>> = {
     value => points(Math.abs(value)),
     'Six years after a slump, the share of working-age people at work is still # lower for each point it raised unemployment.',
   ],
+  informal_output_per_worker: [
+    percent,
+    'Someone in informal work makes about # of what a worker in a registered job makes.',
+  ],
+  informal_output_in_gdp: [percent, 'Of what informal workers make, # is counted in GDP.'],
+  informal_entry_added_output: [
+    percent,
+    'Someone who turns to informal work in a slump adds # of what an informal worker makes; the rest they take from those already there.',
+  ],
   fiscal_tax_share: [
     percent,
     'When a state saves, # of the saving comes from higher taxes and the rest from lower spending.',

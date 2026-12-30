@@ -87,7 +87,6 @@ export function withExampleFacts(
     business_crime_cost: [0.002, 0.008],
     insured_theft_losses: [0.0005, 0.002],
     theft_rate: [500, 3000],
-    prison_population: [60, 400],
     working_age_death_rate: [200, 500],
     trust_in_government: [0.3, 0.6],
     job_finding_rate: [0.08, 0.25],
@@ -97,6 +96,10 @@ export function withExampleFacts(
   };
   for (const [id, [low, high]] of Object.entries(flat)) {
     set(id as IndicatorId, between(low, high));
+    // A fact that is gone left its place here, so that the examples stay the ones the tests were written for.
+    if (id === 'theft_rate') {
+      draw();
+    }
   }
 
   const shares = (

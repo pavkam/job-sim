@@ -362,21 +362,21 @@ test('the religions of a country, as shares and as people', () => {
 test('a small religion is never said more exactly than its rounded share, and never as nobody', () => {
   const place = country({
     population: fact(286e6),
-    'religion:jewish': { value: 0.00001, quality: 'modelled', year: 2020 },
+    'religion:jewish': { value: 0.001, quality: 'modelled', year: 2020 },
     'religion:hindu': { value: 0, quality: 'modelled', year: 2020 },
   });
   const rows = table('religion').rows(place, TAXONOMY);
   const jews = rows.find(({ id }) => id === 'jewish')!;
   const hindus = rows.find(({ id }) => id === 'hindu')!;
-  expect(jews.cells[1]?.value).toBe(3000);
+  expect(jews.cells[1]?.value).toBe(300_000);
   expect(jews.steps).toEqual([
-    '286 million people times 0.001% is about 3,000.',
+    '286 million people times 0.1% is about 300,000.',
     'The people are those of 2025, the share is of 2020.',
   ]);
-  expect(hindus.cells.map(cell => cell?.said?.table)).toEqual(['under 0.1%', 'under 2,000']);
+  expect(hindus.cells.map(cell => cell?.said?.table)).toEqual(['under 0.05%', 'under 200,000']);
   const csv = tableCsv(table('religion').columns, [hindus], () => 'Somewhere', new Map());
-  expect(csv).toContain(',under 0.000005,share,');
-  expect(csv).toContain(',under 2000,people,');
+  expect(csv).toContain(',under 0.000500,share,');
+  expect(csv).toContain(',under 200000,people,');
   expect([3, 7300, 10_000, 21_000].map(plainBound)).toEqual([10, 10_000, 10_000, 50_000]);
   // A share of 64.010% carries thousands.
   expect(roundTo(218_934_567, 1710)).toBe(218_935_000);

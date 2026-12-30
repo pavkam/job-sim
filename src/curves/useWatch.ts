@@ -25,11 +25,14 @@ export function useWatch(iso3: Iso3): { readonly busy: boolean; readonly watch: 
   );
   const [busy, setBusy] = useState(false);
   useEffect(() => {
-    // Watch says so if a run fails.
+    let isHere = true;
+    // Watch says so if a run fails. It asks for the range itself, once it has all the runs that it shows.
     const ahead = () =>
       iso3 === WORLD
         ? worldFor(simulator, scenario).promise
-        : runFor(simulator, scenario).then(run => run && rangeFor(simulator, scenario));
+        : runFor(simulator, scenario).then(run =>
+            run && isHere ? rangeFor(simulator, scenario) : undefined,
+          );
     const timer = setTimeout(
       () => {
         // Whoever came back because it took too long doesn't want it to begin again.
@@ -39,7 +42,10 @@ export function useWatch(iso3: Iso3): { readonly busy: boolean; readonly watch: 
       },
       iso3 === WORLD ? WORLD_CALM_MS : CALM_MS,
     );
-    return () => clearTimeout(timer);
+    return () => {
+      isHere = false;
+      clearTimeout(timer);
+    };
   }, [simulator, scenario, iso3]);
 
   const keep = useKept(state => state.keep);

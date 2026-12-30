@@ -181,22 +181,6 @@ async function euJobFinding(iso2to3: Map<string, string>): Promise<Map<string, {
 }
 
 
-// ---------- UNODC prisons ----------
-// The UNODC data portal CSV names countries in words; match them to World Bank names, with aliases where they differ.
-const NAME_ALIASES: Record<string, string> = {
-  'united states of america': 'USA', 'united kingdom (england and wales)': 'GBR', 'russian federation': 'RUS', 'iran (islamic republic of)': 'IRN',
-  'republic of korea': 'KOR', "democratic people's republic of korea": 'PRK', 'viet nam': 'VNM', 'türkiye': 'TUR', 'turkiye': 'TUR', 'bolivia (plurinational state of)': 'BOL',
-  'venezuela (bolivarian republic of)': 'VEN', 'united republic of tanzania': 'TZA', 'republic of moldova': 'MDA', 'czechia': 'CZE', 'slovakia': 'SVK',
-  'egypt': 'EGY', "lao people's democratic republic": 'LAO', 'syrian arab republic': 'SYR', 'china, hong kong special administrative region': 'HKG',
-  'china, macao special administrative region': 'MAC', 'state of palestine': 'PSE', 'kyrgyzstan': 'KGZ', 'yemen': 'YEM', 'gambia': 'GMB', 'bahamas': 'BHS',
-  "côte d'ivoire": 'CIV', 'cote d\'ivoire': 'CIV', 'congo': 'COG', 'democratic republic of the congo': 'COD', 'micronesia (federated states of)': 'FSM',
-  'saint kitts and nevis': 'KNA', 'saint lucia': 'LCA', 'saint vincent and the grenadines': 'VCT', 'curaçao': 'CUW', 'curacao': 'CUW', 'kosovo under unscr 1244': 'XKX',
-  'netherlands (kingdom of the)': 'NLD', 'north macedonia': 'MKD', 'brunei darussalam': 'BRN', 'cabo verde': 'CPV', 'eswatini': 'SWZ', 'somalia': 'SOM',
-  'sint maarten (dutch part)': 'SXM',
-  'côte d’ivoire': 'CIV',
-  'puerto rico': 'PRI',
-  nauru: 'NRU', 'saint martin (french part)': 'MAF', 'united states virgin islands': 'VIR', 'british virgin islands': 'VGB',
-};
 function parseCsvLine(line: string): string[] {
   const out: string[] = [];
   let f = '';
@@ -232,41 +216,6 @@ async function getText(url: string, name: string): Promise<string> {
   await writeFile(RAW + '/' + name, text);
   return text;
 }
-// The UN counts the three prison systems of the United Kingdom apart. The largest stands for the country, and its note says so.
-const PRISON_NOTE: Record<string, string> = { GBR: '. England and Wales only: the UN counts Scotland and Northern Ireland apart' };
-// Published rates that can't be right are gaps, with the reason in the note of the estimate.
-const PRISON_NOT_USED: Record<string, (rate: number, year: string) => string> = {
-  MAF: (rate, year) => 'The UN file gives ' + Math.round(rate).toLocaleString('en-US') + ' per 100,000 for ' + year + ', one person in ' + String(Math.round(100_000 / rate)) + ' and more than twice the next highest country. That is not believable, so it is not used.',
-};
-/** Older figures say too little about today. */
-const PRISON_FROM = 2015;
-async function unodcPrison(): Promise<{ data: Map<string, { value: number; year: string }>; unmatched: string[] }> {
-  const url = 'https://data.unodc.org/datareport/prison-held?submitted=1&unitofmeasurement%5B0%5D=Rate%20per%20100%2C000%20population&year_start=2000&year_end=2025&limit=100000&download=csv';
-  const text = (await getText(url, 'unodc_prison_rate_since_2000.csv')).replace(/^\uFEFF/, '');
-  const lines = text.split(/\r?\n/).filter((l) => l.length > 0);
-  const header = parseCsvLine(lines[0] ?? '');
-  const byName = new Map<string, string>();
-  for (const [iso, c] of countryInfo) { byName.set(c.name.toLowerCase(), iso); }
-  const data = new Map<string, { value: number; year: string }>();
-  const unmatched: string[] = [];
-  for (const line of lines.slice(1)) {
-    const r = parseCsvLine(line);
-    if (r[1] !== 'Persons held' || r[2] !== 'Total' || r[3] !== 'Total' || r[4] !== 'Total' || r[5] !== 'Total') { continue; }
-    const name = (r[0] ?? '').toLowerCase();
-    const iso = NAME_ALIASES[name] ?? byName.get(name);
-    if (!iso) { unmatched.push(r[0] ?? ''); continue; }
-    for (let k = header.length - 1; k >= 7; k--) {
-      const v = r[k];
-      if (v === undefined || v === '') { continue; }
-      const year = header[k] ?? '';
-      if (Number(year) >= PRISON_FROM) { data.set(iso, { value: Number(v), year }); }
-      else { whyGap.set('prison_population ' + iso, 'The UN has no figure for this country since ' + String(PRISON_FROM) + '; its newest is of ' + year + ' and too old to use.'); }
-      break;
-    }
-  }
-  return { data, unmatched };
-}
-
 // ---------- Eurostat recorded theft, burglary and robbery ----------
 async function euTheft(iso2to3: Map<string, string>): Promise<Map<string, { value: number; year: string }>> {
   const j = (await getJson('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/crim_off_cat?format=JSON&lang=EN&unit=P_HTHAB&iccs=ICCS0502&iccs=ICCS0501&iccs=ICCS0401&sinceTimePeriod=2018', 'eurostat_crim_off_cat')) as JsonStat;
@@ -311,44 +260,6 @@ async function oecdTrust(): Promise<Map<string, { value: number; year: string }>
     if (iso.length === 3 && Number.isFinite(v) && (!prev || year > prev.year)) { out.set(iso, { value: v / 100, year }); }
   }
   return out;
-}
-
-// ---------- World Prison Brief (second source for prisons) ----------
-async function worldPrisonBrief(): Promise<Map<string, number>> {
-  const html = await getText('https://www.prisonstudies.org/highest-to-lowest/prison_population_rate?field_region_taxonomy_tid=All', 'wpb_prison_rate.html');
-  const byName = new Map<string, string>();
-  for (const [iso, c] of countryInfo) { byName.set(c.name.toLowerCase(), iso); }
-  const extra: Record<string, string> = { 'united kingdom: england & wales': 'GBR', 'russian federation': 'RUS', 'korea (republic of)': 'KOR', 'iran': 'IRN', 'turkey': 'TUR', 'türkiye': 'TUR', 'egypt': 'EGY', 'vietnam': 'VNM', 'czech republic': 'CZE', 'slovakia': 'SVK', 'kyrgyzstan': 'KGZ', 'venezuela': 'VEN', 'bolivia': 'BOL', 'tanzania': 'TZA', 'moldova (republic of)': 'MDA', 'laos': 'LAO', 'syria': 'SYR', 'congo (republic of)': 'COG', 'democratic republic of congo': 'COD', "cote d'ivoire": 'CIV', 'gambia': 'GMB', 'bahamas': 'BHS', 'macedonia (north)': 'MKD', 'north macedonia': 'MKD', 'yemen': 'YEM', 'hong kong (china)': 'HKG', 'macau (china)': 'MAC', 'taiwan': 'TWN', 'brunei darussalam': 'BRN', 'cape verde (cabo verde)': 'CPV', 'eswatini': 'SWZ', 'puerto rico (usa)': 'PRI', 'micronesia, federated states of': 'FSM' };
-  const out = new Map<string, number>();
-  const parts = html.split('<span class="country-name">').slice(1);
-  for (const part of parts) {
-    const name = (/>([^<]+)<\/a>/.exec(part)?.[1] ?? '').replace(/&amp;/g, '&').replace(/&#039;/g, "'").trim().toLowerCase();
-    const rate = /Prison population rate[^<]*<\/dt>\s*<dd[^>]*>([^<]*)</.exec(part)?.[1]?.replace(/[^0-9.]/g, '');
-    const iso = extra[name] ?? byName.get(name) ?? NAME_ALIASES[name];
-    if (iso && rate) { out.set(iso, Number(rate)); }
-  }
-  return out;
-}
-
-// ---------- Pew religious composition ----------
-const PEW_COLS: [string, string][] = [['Christians', 'christian'], ['Muslims', 'muslim'], ['Unaffiliated', 'unaffiliated'], ['Buddhists', 'buddhist'], ['Hindus', 'hindu'], ['Jews', 'jewish'], ['Other religions', 'other']];
-async function pewReligion(): Promise<{ data: Map<string, Map<string, number>>; unmatched: string[] }> {
-  const html = await getText('https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/', 'pew_religious_composition.html');
-  const byName = new Map<string, string>();
-  for (const [iso, c] of countryInfo) { byName.set(c.name.toLowerCase(), iso); }
-  const extra: Record<string, string> = { 'united states': 'USA', 'united kingdom': 'GBR', russia: 'RUS', 'south korea': 'KOR', 'north korea': 'PRK', iran: 'IRN', egypt: 'EGY', vietnam: 'VNM', laos: 'LAO', syria: 'SYR', venezuela: 'VEN', yemen: 'YEM', 'republic of the congo': 'COG', 'democratic republic of the congo': 'COD', 'congo, republic': 'COG', 'congo, democratic republic': 'COD', somalia: 'SOM', 'east timor': 'TLS', macao: 'MAC', 'micronesia, federated states': 'FSM', 'ivory coast': 'CIV', gambia: 'GMB', bahamas: 'BHS', kyrgyzstan: 'KGZ', slovakia: 'SVK', czechia: 'CZE', 'czech republic': 'CZE', moldova: 'MDA', 'north macedonia': 'MKD', macedonia: 'MKD', turkey: 'TUR', 'hong kong': 'HKG', macau: 'MAC', taiwan: 'TWN', brunei: 'BRN', 'cape verde': 'CPV', eswatini: 'SWZ', swaziland: 'SWZ', micronesia: 'FSM', 'st. kitts and nevis': 'KNA', 'st. lucia': 'LCA', 'st. vincent and the grenadines': 'VCT', 'u.s. virgin islands': 'VIR', 'british virgin islands': 'VGB', 'palestinian territories': 'PSE', kosovo: 'XKX', 'puerto rico': 'PRI', curacao: 'CUW', 'sint maarten': 'SXM', 'st. martin': 'MAF' };
-  const data = new Map<string, Map<string, number>>();
-  const unmatched: string[] = [];
-  for (const m of html.matchAll(/\{"Region":"[^"]*","Country":"([^"]+)","Year":"2020","isRegion":"false","Total":"100"[^}]*\}/g)) {
-    const obj = JSON.parse(m[0]) as Record<string, string>;
-    const name = (m[1] ?? '').toLowerCase();
-    const iso = extra[name] ?? byName.get(name);
-    if (!iso) { unmatched.push(m[1] ?? ''); continue; }
-    const shares = new Map<string, number>();
-    for (const [col, id] of PEW_COLS) { shares.set(id, Number(obj[col] ?? 'NaN') / 100); }
-    data.set(iso, shares);
-  }
-  return { data, unmatched };
 }
 
 // ---------- police officers, Eurostat ----------
@@ -657,21 +568,6 @@ async function episodes(iso2to3: Map<string, string>): Promise<Fact[]> {
       out.push({ iso3: o.countryiso3code, indicator: 'suicide_rate', category: '', value: round(o.value, 3), unit: 'per_100k', year: o.date, source_id: 'wb_wdi_suicide', locator: 'World Bank WDI indicator SH.STA.SUIC.P5', quality: 'modelled', method_id: '', note: 'WHO Global Health Estimate as published by the World Bank, crude rate' });
     }
   }
-  // prison, UNODC from 2007
-  const ptext = (await getText('https://data.unodc.org/datareport/prison-held?submitted=1&unitofmeasurement%5B0%5D=Rate%20per%20100%2C000%20population&year_start=2007&year_end=2015&limit=100000&download=csv', 'unodc_prison_rate_episodes.csv')).replace(/^\uFEFF/, '');
-  const plines = ptext.split(/\r?\n/).filter((l) => l.length > 0);
-  const ph = parseCsvLine(plines[0] ?? '');
-  const pname: Record<string, string> = { 'united states of america': 'USA', spain: 'ESP', greece: 'GRC' };
-  for (const line of plines.slice(1)) {
-    const r = parseCsvLine(line);
-    const iso = pname[(r[0] ?? '').toLowerCase()];
-    if (!iso || r[1] !== 'Persons held' || r[2] !== 'Total' || r[3] !== 'Total' || r[4] !== 'Total' || r[5] !== 'Total') { continue; }
-    for (let k = 7; k < ph.length; k++) {
-      const v = r[k];
-      const y = Number(ph[k]);
-      if (v !== undefined && v !== '' && inRange(iso, y)) { out.push({ iso3: iso, indicator: 'prison_population', category: '', value: round(Number(v), 2), unit: 'per_100k', year: String(y), source_id: 'unodc_prisons', locator: 'UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population', quality: 'measured', method_id: '', note: 'People held in prisons, penal or correctional institutions' }); }
-    }
-  }
   // theft, Eurostat (Spain and Greece only)
   const j = (await getJson('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/crim_off_cat?format=JSON&lang=EN&unit=P_HTHAB&iccs=ICCS0502&iccs=ICCS0501&iccs=ICCS0401&geo=ES&geo=EL', 'eurostat_crim_off_cat_episodes')) as JsonStat;
   const geoIdx = j.dimension.geo?.category.index ?? {};
@@ -740,16 +636,6 @@ async function main(): Promise<void> {
     for (const [c, o] of data) {if (o.value < lo || o.value > hi) {checks.push({ iso3: c, indicator: ind, category: '', check: 'range', second_source_id: '', second_value: '', difference_pct: '', result: 'differs_open', checked_by: CHECKER, checked_on: today, note: 'outside plausible range ' + String(lo) + '-' + String(hi) });}}
   }
 
-  const prison = await unodcPrison();
-  for (const [c, o] of prison.data) {
-    const doubt = PRISON_NOT_USED[c];
-    if (doubt) { notUsed.set('prison_population ' + c, { value: o.value, source: 'unodc_prisons', why: doubt(o.value, o.year) }); prison.data.delete(c); continue; }
-    facts.push({ iso3: c, indicator: 'prison_population', category: '', value: round(o.value, 2), unit: 'per_100k', year: o.year, source_id: 'unodc_prisons', locator: 'UNODC data portal, prison-held: Persons held, Total, Rate per 100,000 population, latest year', quality: 'measured', method_id: '', note: 'People held in prisons, penal or correctional institutions' + (PRISON_NOTE[c] ?? '') });
-  }
-  const wpbRates = await worldPrisonBrief();
-  compare('prison_population', prison.data, new Map([...wpbRates].map(([c, v]) => [c, new Map([[Number(prison.data.get(c)?.year ?? 0), v]])])), 'world_prison_brief', 'second_source', 10, 'World Prison Brief gives its most recent figure, often of another year than UNODC, and some countries count pre-trial detainees or police cells differently.');
-  if (prison.unmatched.length > 0) { console.log('UNODC names without a match:', prison.unmatched.join('; ')); }
-
   const theft = await euTheft(iso2to3);
   for (const [c, o] of theft) {
     facts.push({ iso3: c, indicator: 'theft_rate', category: '', value: round(o.value, 1), unit: 'per_100k', year: o.year, source_id: 'eurostat_crim_off_cat', locator: 'Eurostat crim_off_cat, unit=P_HTHAB, sum of ICCS0502 theft, ICCS0501 burglary and ICCS0401 robbery, latest year with all three', quality: 'measured', method_id: 'theft_sum', note: 'Offences recorded by the police. Recording differs a lot between countries.' });
@@ -774,18 +660,6 @@ async function main(): Promise<void> {
     checks.push({ iso3: c, indicator: 'trust_in_government', category: '', check: 'range', second_source_id: '', second_value: '', difference_pct: '', result: o.value > 0.05 && o.value < 0.95 ? 'agrees' : 'differs_open', checked_by: CHECKER, checked_on: today, note: 'between 5% and 95%; no open second source (Gallup World Poll and World Values Survey need an account)' });
   }
 
-  const pew = await pewReligion();
-  for (const [c, shares] of pew.data) {
-    let total = 0;
-    for (const [cat, v] of shares) {
-      if (!Number.isFinite(v)) { continue; }
-      total += v;
-      facts.push({ iso3: c, indicator: 'religion', category: cat, value: round(v, 5), unit: 'share', year: '2020', source_id: 'pew_religion_2020', locator: 'Pew Research Center, religious composition by country 2010-2020, Year=2020, column ' + (PEW_COLS.find(([, id]) => id === cat)?.[0] ?? cat), quality: 'modelled', method_id: '', note: 'Pew estimate from censuses and surveys' });
-    }
-    checks.push({ iso3: c, indicator: 'religion', category: '', check: 'total', second_source_id: '', second_value: round(total, 4), difference_pct: round((total - 1) * 100, 2), result: Math.abs(total - 1) < 0.01 ? 'agrees' : 'differs_open', checked_by: CHECKER, checked_on: today, note: 'the seven shares add up to 1 within 1%; no second source read yet' });
-  }
-  if (pew.unmatched.length > 0) { console.log('Pew names without a match:', pew.unmatched.join('; ')); }
-
   const police = await euPolice(iso2to3);
   for (const [c, o] of police) {
     facts.push({ iso3: c, indicator: 'police_officers', category: '', value: round(o.value, 1), unit: 'per_100k', year: o.year, source_id: 'eurostat_crim_just_job', locator: 'Eurostat crim_just_job, isco08=OC5412 (police officers), sex=T, unit=P_HTHAB', quality: 'measured', method_id: '', note: 'Police officers per 100,000 people, as reported to Eurostat' });
@@ -807,7 +681,7 @@ async function main(): Promise<void> {
 
   await banksOfficesCrime();
   const filled: Record<string, number> = {};
-  for (const ind of ['homicide_rate', 'suicide_rate', 'prison_population', 'theft_rate', 'working_age_death_rate']) { filled[ind] = fillGaps(ind, 'per_100k'); }
+  for (const ind of ['homicide_rate', 'suicide_rate', 'theft_rate', 'working_age_death_rate']) { filled[ind] = fillGaps(ind, 'per_100k'); }
   // A published figure that we don't use stays visible as a difference beside the estimate that stands in for it.
   for (const [key, { value, source, why }] of notUsed) {
     const [indicator = '', iso = ''] = key.split(' ');
@@ -834,16 +708,13 @@ async function main(): Promise<void> {
     S('wb_wdi_homicide', 'Intentional homicides (per 100,000 people), VC.IHR.PSRC.P5', 'World Bank, World Development Indicators (from UNODC)', 'https://data.worldbank.org/indicator/VC.IHR.PSRC.P5', 'CC BY 4.0'),
     S('wb_wdi_suicide', 'Suicide mortality rate (per 100,000 population), SH.STA.SUIC.P5', 'World Bank, World Development Indicators (from WHO)', 'https://data.worldbank.org/indicator/SH.STA.SUIC.P5', 'CC BY 4.0'),
     S('wb_wdi_life_expectancy', 'Life expectancy at birth, total (years), SP.DYN.LE00.IN', 'World Bank, World Development Indicators (from UN WPP)', 'https://data.worldbank.org/indicator/SP.DYN.LE00.IN', 'CC BY 4.0'),
-    S('who_gho_homicide', 'Estimates of rates of homicides per 100 000 population, VIOLENCE_HOMICIDERATE', 'World Health Organization, Global Health Observatory', 'https://ghoapi.azureedge.net/api/VIOLENCE_HOMICIDERATE', 'CC BY-NC-SA 3.0 IGO'),
-    S('who_gho_suicide', 'Crude suicide rates (per 100 000 population), SDGSUICIDE', 'World Health Organization, Global Health Observatory', 'https://ghoapi.azureedge.net/api/SDGSUICIDE', 'CC BY-NC-SA 3.0 IGO'),
-    S('who_gho_life_expectancy', 'Life expectancy at birth (years), WHOSIS_000001', 'World Health Organization, Global Health Observatory', 'https://ghoapi.azureedge.net/api/WHOSIS_000001', 'CC BY-NC-SA 3.0 IGO'),
+    S('who_gho_homicide', 'Estimates of rates of homicides per 100 000 population, VIOLENCE_HOMICIDERATE', 'World Health Organization, Global Health Observatory', 'https://ghoapi.azureedge.net/api/VIOLENCE_HOMICIDERATE', 'WHO terms for datasets: use for public health purposes, shown unchanged, source named'),
+    S('who_gho_suicide', 'Crude suicide rates (per 100 000 population), SDGSUICIDE', 'World Health Organization, Global Health Observatory', 'https://ghoapi.azureedge.net/api/SDGSUICIDE', 'WHO terms for datasets: use for public health purposes, shown unchanged, source named'),
+    S('who_gho_life_expectancy', 'Life expectancy at birth (years), WHOSIS_000001', 'World Health Organization, Global Health Observatory', 'https://ghoapi.azureedge.net/api/WHOSIS_000001', 'WHO terms for datasets: use for public health purposes, shown unchanged, source named'),
     S('bls_cps_flows', 'Labor force flows unemployed to employed (LNS17100000) and unemployment level (LNS13000000)', 'U.S. Bureau of Labor Statistics, Current Population Survey', 'https://www.bls.gov/cps/cps_flows.htm', 'Public domain (US government)'),
-    S('unodc_prisons', 'Prisons and prisoners: persons held (data portal report prison-held)', 'United Nations Office on Drugs and Crime, data portal', 'https://data.unodc.org/datareport/prison-held', 'UNODC terms of use, free with attribution'),
     S('eurostat_crim_off_cat', 'Recorded offences by offence category - police data (crim_off_cat)', 'Eurostat', 'https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table', 'CC BY 4.0'),
     S('wb_wdi_adult_mortality', 'Mortality rate, adult, male and female (per 1,000 adults), SP.DYN.AMRT.MA and SP.DYN.AMRT.FE', 'World Bank, World Development Indicators (from UN WPP)', 'https://data.worldbank.org/indicator/SP.DYN.AMRT.MA', 'CC BY 4.0'),
     S('oecd_trust_survey', 'Trust, security and dignity - Government at a Glance indicators, 2025 edition (OECD Trust Survey)', 'OECD', 'https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_GOV_INT%40DF_GOV_TDG_2025&df[ag]=OECD.GOV.GIP', 'OECD terms and conditions, free with attribution'),
-    S('world_prison_brief', 'World Prison Brief: highest to lowest, prison population rate (most recent figure per country)', 'Institute for Crime & Justice Policy Research, Birkbeck, University of London', 'https://www.prisonstudies.org/highest-to-lowest/prison_population_rate', 'Citation required: "World Prison Brief, Institute for Crime & Justice Policy Research" (about page); used only as a second source in the checks'),
-    S('pew_religion_2020', 'Religious composition by country, 2010-2020', 'Pew Research Center', 'https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/', 'Pew Research Center terms of use: copying and derived use allowed with attribution to Pew Research Center, not republishing the work in principal part'),
     S('eurostat_crim_just_job', 'Personnel in the criminal justice system by sex (crim_just_job)', 'Eurostat', 'https://ec.europa.eu/eurostat/databrowser/view/crim_just_job/default/table', 'CC BY 4.0'),
     S('wb_findex', 'Global Findex Database 2025 (survey 2024)', 'World Bank', 'https://www.worldbank.org/en/publication/globalfindex', 'CC BY 4.0'),
     S('oecd_wealth', 'Wealth Distribution Database (DF_WEALTH)', 'OECD', 'https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_WEALTH%40DF_WEALTH&df[ag]=OECD.WISE.INE', 'OECD terms and conditions, free with attribution'),

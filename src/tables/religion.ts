@@ -3,8 +3,8 @@ import { RELIGION_NAMES, type Country } from '../contract';
 import { read, times, type Cell, type Row } from './cells';
 import { tableNumber } from './text';
 
-/** Pew prints five digits after the point, so a share can be off by half of the last one. */
-const OFF_BY = 0.000005;
+/** The Factbook gives shares to a tenth of a percent, so a share can be off by half of that. */
+const OFF_BY = 0.0005;
 
 /** The next 1, 2 or 5 with only zeros after it: 7,300 becomes 10,000. Nobody needs to know less than ten people. */
 export function plainBound(value: number): number {
@@ -37,7 +37,7 @@ function groupOf(country: Country, id: string, name: string): Row {
     const none: Cell = {
       ...share,
       said: {
-        table: tableNumber(share.value + OFF_BY, 'share'),
+        table: `under ${percent(OFF_BY)}`,
         file: `under ${OFF_BY.toFixed(6)}`,
       },
     };
@@ -49,7 +49,7 @@ function groupOf(country: Country, id: string, name: string): Row {
       ...row,
       cells: [none, few],
       steps: [
-        'The source says 0%, rounded to a thousandth of a percent.',
+        'The source says 0%, rounded to a tenth of a percent.',
         `Of ${lived} people, that means under ${tableNumber(bound, 'people')}, not that nobody is there.`,
         years,
       ],

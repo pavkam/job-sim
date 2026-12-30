@@ -187,7 +187,13 @@ export function WatchRoute() {
   }
   const back = within
     ? { to: `/country/${within}/abroad`, name: 'Back to the world' }
-    : { ...backToScenario(iso3, draft), onLeave: () => leave(simulator, watched) };
+    : {
+        ...backToScenario(iso3, draft),
+        onLeave: () => {
+          leave(simulator, watched);
+          useScenario.getState().unwatch();
+        },
+      };
 
   if (country?.cannotRun) {
     return <Navigate to={`/country/${iso3}`} replace />;

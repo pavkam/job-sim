@@ -1,0 +1,34 @@
+# Licences of the data we ship
+
+Read on 29 December 2026. The app is public, free, carries no advertising, and its code is open. What each publisher asks is shown on the Sources page, from `src/sources/terms.ts`. The licence column of `data/sources` names the same terms per source.
+
+## What each publisher allows
+
+| Publisher | Terms read | Allows | Non-commercial matters? | Asks to be named as | Changes |
+| --- | --- | --- | --- | --- | --- |
+| World Bank | https://datacatalog.worldbank.org/public-licenses | CC BY 4.0 for all data not marked otherwise | no | World Bank, data set, CC BY 4.0 | to be indicated |
+| ILO | https://www.ilo.org/rights-and-permissions | CC BY 4.0 for data sets since 3 May 2023; not the ILO name or emblem | no | ILO, ILOSTAT | the page gives a sentence for adaptations; we show it |
+| OECD | https://www.oecd.org/en/about/terms-conditions.html (refuses programs; Internet Archive copy of 24 Dec 2026) | extract, copy, adapt, distribute for any purpose; sub-licences must ask the same; third-party data in OECD sets may carry limits | no | "OECD (year), (dataset name), (data source) DOI or URL (accessed on (date))" | allowed |
+| Eurostat | https://ec.europa.eu/eurostat/help/copyright-notice | free re-use, commercial or not, source acknowledged | only for data of countries outside the EU, EFTA and candidates, and some trade data: no commercial re-use | Eurostat, table code | "must be stated clearly", with a disclaimer of Eurostat's responsibility |
+| IMF | https://www.imf.org/en/About/copyright-and-terms (refuses programs; read through a reader) | download, extract, copy, create derivative works, publish, distribute data | commercial re-use needs permission | "Source: International Monetary Fund, Database Name, link" | a material transformation "must be stated explicitly along with the required source citation" |
+| BIS | https://data.bis.org/help/legal | unrestricted use with the BIS cited, no implied endorsement | in a sold product no extra charge for it | BIS | not addressed |
+| ECB | https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html | free use, shown accurately, ECB cited | buyers of a sold work must be told it is free | ECB | "must be stated explicitly" |
+| WIOD, GGDC | https://www.rug.nl/ggdc/valuechain/wiod/ | CC BY 4.0 | no | WIOD | to be indicated |
+| UNdata | https://data.un.org/Host.aspx?Content=UNdataUse | "may be copied freely, duplicated and further distributed provided that UN data is cited as the reference" | no | UNdata | not addressed |
+| EBA | https://www.eba.europa.eu/find-out-about-us/legal-notice | reproduction authorised, source acknowledged; not the logo | no | EBA | not addressed |
+| Taiwan DGBAS | https://eng.dgbas.gov.tw/cp.aspx?n=2287 | Open Government Data License 1.0: reproduce, adapt, compile, derivative works | no | attribution required | allowed |
+| Federal Reserve Board | https://www.federalreserve.gov/disclaimer.htm | public domain unless marked; "Please cite to the Board" | no | the Board | allowed |
+| US offices, CIA World Factbook | US government work | public domain | no | none required; we name them | allowed |
+| Anthropic | the data set's README | CC BY 4.0; O*NET 29.3 (CC BY 4.0) to be named with a note on changes | no | as on the Sources page | said on the page |
+
+## Doubtful cases, and what was done (29 December 2026)
+
+- **UNODC.** Its data portal links only the UN site terms, https://www.unodc.org/unodc/legal.html: "personal, non-commercial use, without any right to resell or redistribute them or to compile or create derivative works therefrom". That forbids what we do. The prison figures (`prison_population`, 219 countries, their gap fills, Taiwan and the world) were taken out with their source, checks, episodes and indicator. Nothing in the engine read them. The World Prison Brief (ICPR, Birkbeck) was the second source. Its terms page answers 404, and its about page (https://www.prisonstudies.org/about-us) only asks to be cited as "World Prison Brief, Institute for Crime & Justice Policy Research" and says it offers free access. Whether it may be redistributed is open, so it does not replace them. Homicide reaches us through the World Bank (CC BY 4.0), which is fine.
+- **Pew Research Center.** Its terms (https://www.pewresearch.org/about/terms-and-conditions/) allow copying and derived use with attribution, but the content may not be "republished in its entirety or in principal part without the express written permission of the Center". We shipped the whole table (7 groups for 195 countries), so it was taken out, also as second values in checks. Religion now comes from the CIA World Factbook (`data/facts/society_religion.csv`, `scripts/data/religion_factbook.mjs`). What the earlier comparison with Pew found stays in the check notes in words only.
+- **CIA World Factbook.** The CIA ended it on 4 February 2026 (https://www.cia.gov/stories/story/spotlighting-the-world-factbook-as-we-bid-a-fond-farewell/). Its last edition is kept as JSON by https://github.com/factbook/factbook.json, copied every week from cia.gov until 22 January 2026; we read commit 144d6977b2. It is a US government work, in the public domain, and the copy says "no rights reserved". Each country has the year of its own figure (2005 to 2024). Where it gives none, the record says 2026, the edition. 16 places have no shares. Groups it does not name have no figure.
+- **WHO.** Its data set terms (https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions) allow use "for public health purposes" and only minimal changes without written permission. WHO numbers stay only as second values in checks, unchanged, with the terms named: homicide, suicide and life expectancy, about 1,100 rows. The facts themselves come from the World Bank copies (CC BY 4.0). The licence column used to name CC BY-NC-SA 3.0 IGO, which is the licence of WHO publications, not of its data. It now names the data terms.
+- **IMF.** The data stay, named in their words, and the Sources page says what we changed. Two points stay open. First, their page forbids "bulk download of information by automated technology without explicit permission", and our scripts read a few tables through their public data service. Second, commercial re-use needs their permission. The app is free.
+
+## What the terms can't settle
+
+Many single figures come from news, laws, central-bank releases and reports, which keep their rights. We quote a figure with its source and pass on nothing else.

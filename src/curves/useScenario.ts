@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { emptyScenario } from '../contract';
 import type { Iso3, PolicyId, Scenario } from '../contract';
 import { sameSetup, type Setup } from '../share/code';
-import { linkedFuture, NOTHING_WATCHED, watch } from './futures';
+import { linkedFuture, NOTHING_WATCHED, unwatch, watch } from './futures';
 import type { Compared, Future } from './futures';
 import { historyReducer, startHistory } from './history';
 import type { History, HistoryAction } from './history';
@@ -27,6 +27,8 @@ interface ScenarioState {
   readonly setBenefits: (value: number) => void;
   /** Remembers the present settings as watched. */
   readonly watch: () => void;
+  /** Someone went back before they saw the present settings. */
+  readonly unwatch: () => void;
   /** Settings from a link take the place of the present ones, unless they are the same. The other future comes along. */
   readonly open: (setup: Setup, other?: Setup, policy?: PolicyId) => void;
   /** Curves and dials that were kept. Undo brings back the curves before. */
@@ -90,6 +92,10 @@ export const useScenario = create<ScenarioState>()(set => ({
   setOutputKept: outputKept => set({ outputKept }),
   setBenefits: benefits => set({ benefits }),
   watch: () => set(watched),
+  unwatch: () =>
+    set(({ compared, curves, outputKept, benefits }) => ({
+      compared: unwatch(compared, { draft: curves.draft, outputKept, benefits }),
+    })),
   open: (setup, other, policy) =>
     set(state => ({ ...opened(state, setup, other, policy), fresh: false })),
   take: ({ draft, outputKept, benefits }) =>

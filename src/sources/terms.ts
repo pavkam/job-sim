@@ -1,4 +1,4 @@
-/** What each publisher asks of those who use its numbers. Read on 29 December 2026. */
+/** What each publisher asks of those who use its numbers, as their own pages said on 29 December 2026. docs/research/licences.md has the details. */
 import type { SourceUse } from './file';
 
 export interface Terms {
@@ -13,14 +13,17 @@ export interface Terms {
   readonly asks: string;
   /** How they want to be named. */
   readonly credit: string;
-  /** Why a person has to look at it before the app is published. */
-  readonly open?: string;
+  /** What we changed, where their terms want it said. */
+  readonly changed?: string;
+  /** How we use them, where their terms set limits. */
+  readonly note?: string;
 }
 
 const BY = 'Creative Commons Attribution 4.0 (CC BY 4.0)';
-const ANY_USE = 'Anyone may copy, change and pass on the numbers, as long as the source is named.';
-const REFUSED =
-  'Their page of terms refuses programs, so we know this only from a web search. Read it before you publish the app.';
+const ANY_USE =
+  'Anyone may copy, change and pass on the numbers, also for money, as long as the source is named.';
+const CHANGED =
+  'Changed by us: we put the numbers into our units, worked out shares and sums from them and filled gaps. Behind each (i) stands what was done to which number.';
 
 /** In the order of the page. The first that fits a source is its publisher. */
 export const TERMS: readonly Terms[] = [
@@ -31,8 +34,9 @@ export const TERMS: readonly Terms[] = [
     publisher: /^World Bank(?!, World Integrated)/,
     licence: BY,
     url: 'https://datacatalog.worldbank.org/public-licenses',
-    asks: `${ANY_USE} This is their rule for all data that isn’t marked otherwise.`,
-    credit: 'World Bank, with the name of the data set',
+    asks: `${ANY_USE} Changes have to be said. This is their rule for all data that isn’t marked otherwise.`,
+    credit: 'World Bank, the name of the data set, CC BY 4.0',
+    changed: CHANGED,
   },
   {
     id: 'ilo',
@@ -40,8 +44,9 @@ export const TERMS: readonly Terms[] = [
     publisher: /^(?:ILO\b|International Labour)/,
     licence: BY,
     url: 'https://www.ilo.org/rights-and-permissions',
-    asks: `${ANY_USE} This holds for data published since May 2023.`,
-    credit: 'ILO, ILOSTAT',
+    asks: `${ANY_USE} This holds for data published since 3 May 2023. The name and emblem of the ILO may not be used.`,
+    credit: 'International Labour Organization, ILOSTAT, CC BY 4.0',
+    changed: `${CHANGED} This is an adaptation of a copyrighted work of the International Labour Organization (ILO). This adaptation has not been prepared, reviewed or endorsed by the ILO and should not be considered an official ILO adaptation. The ILO disclaims all responsibility for its content and accuracy. Responsibility rests solely with the author or authors of the adaptation.`,
   },
   {
     id: 'oecd',
@@ -49,18 +54,20 @@ export const TERMS: readonly Terms[] = [
     publisher: /^OECD/,
     licence: 'OECD terms and conditions',
     url: 'https://www.oecd.org/en/about/terms-conditions.html',
-    asks: ANY_USE,
-    credit: 'OECD, with the name of the data set',
-    open: REFUSED,
+    asks: 'Their data may be taken out, copied, changed and passed on for any purpose, also for money, when the OECD is named. Whoever passes them on has to ask the same of others. Numbers that the OECD took from others can have limits of their own.',
+    credit: 'OECD (year), name of the data set, its address (accessed on the day)',
+    changed: CHANGED,
+    note: 'Their page refuses programs, so we read the copy that the Internet Archive kept on 24 December 2026.',
   },
   {
     id: 'eurostat',
     name: 'Eurostat',
     publisher: /^Eurostat/,
-    licence: BY,
+    licence: 'Eurostat copyright notice and free re-use of data',
     url: 'https://ec.europa.eu/eurostat/help/copyright-notice',
-    asks: `${ANY_USE} Changes have to be said.`,
-    credit: 'Eurostat, with the code of the table',
+    asks: `${ANY_USE} A change to the data has to be said clearly, with a note that Eurostat is not responsible for it. Their numbers for countries outside the EU, EFTA and the candidate countries may not be sold.`,
+    credit: 'Source: Eurostat, with the code of the table',
+    changed: `${CHANGED} Eurostat is not responsible for what we made of their data.`,
   },
   {
     id: 'anthropic',
@@ -71,15 +78,18 @@ export const TERMS: readonly Terms[] = [
     asks: `${ANY_USE} The ratings build on the O*NET 29.3 Database of the U.S. Department of Labor (CC BY 4.0), which has to be named too, with a note that it was changed and that the department has not approved the changes.`,
     credit:
       'Legate-Yang and Massenkoff, What work can robots do? (Anthropic, 2026), with information from O*NET 29.3 by USDOL/ETA. O*NET is a trademark of USDOL/ETA',
+    changed:
+      'Changed by us: we carried the ratings to our occupations through the ESCO-O*NET crosswalk. USDOL/ETA has not approved, endorsed or tested these changes.',
   },
   {
     id: 'imf',
     name: 'International Monetary Fund (IMF)',
     publisher: /^International Monetary Fund/,
-    licence: 'IMF terms for data',
+    licence: 'IMF copyright and usage, special terms for data',
     url: 'https://www.imf.org/en/About/copyright-and-terms',
-    asks: 'The numbers may be copied, changed and passed on when the IMF is named and changes are said. Whoever passes them on points others to these terms. Before any commercial use they want to be asked.',
-    credit: 'International Monetary Fund, with the name of the database',
+    asks: 'Their data may be downloaded, copied, changed, published and passed on when the IMF is named. A material change has to be said with the source. Whoever passes them on points others to these terms. For any commercial reuse they want to be asked; this app is free.',
+    credit: 'Source: International Monetary Fund, name of the database, address of the data set',
+    changed: CHANGED,
   },
   {
     id: 'bis',
@@ -98,6 +108,7 @@ export const TERMS: readonly Terms[] = [
     url: 'https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html',
     asks: 'Free use of what its site says, when it is shown accurately and the ECB is named. A change to it has to be said.',
     credit: 'European Central Bank, with the title of the page',
+    changed: CHANGED,
   },
   {
     id: 'ggdc',
@@ -105,46 +116,29 @@ export const TERMS: readonly Terms[] = [
     publisher: /^Groningen/,
     licence: BY,
     url: 'https://www.rug.nl/ggdc/valuechain/wiod/',
-    asks: ANY_USE,
-    credit: 'World Input-Output Database, and Penn World Table',
+    asks: `${ANY_USE} Changes have to be said.`,
+    credit: 'World Input-Output Database, and Penn World Table, CC BY 4.0',
+    changed: CHANGED,
   },
   {
     id: 'who',
     name: 'World Health Organization (WHO)',
     publisher: /^World Health/,
-    licence: 'WHO terms for data',
+    licence: 'WHO terms and conditions for data sets',
     url: 'https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions',
-    asks: 'Only for the purposes of public health. Changing the numbers needs their written permission.',
-    credit: 'WHO, with the title, the year and the day of access',
-    open: 'We have no such permission. Before the app is published, its numbers have to go.',
+    asks: 'Their data may be used, copied and passed on for public health purposes, free of charge, with WHO and the countries that gave the data named. Only small changes are allowed without their written permission, and nothing may suggest that WHO stands behind the work.',
+    credit:
+      'WHO, title of the data set, year, date of access, and the countries that provided the data',
+    note: 'We show WHO numbers unchanged and only beside the checks, as a second opinion on figures from the World Bank.',
   },
   {
     id: 'un',
     name: 'United Nations',
     publisher: /^United Nations (?:Statistics|Department)/,
-    licence: 'United Nations terms',
-    url: 'https://data.un.org/legacy/Host.aspx?Content=UNdataUse',
-    asks: 'Their data service lets anyone copy the numbers and pass them on when it is named. The page of this very table states no terms.',
-    credit: 'United Nations Statistics Division, and Population Division',
-  },
-  {
-    id: 'unodc',
-    name: 'United Nations Office on Drugs and Crime (UNODC)',
-    publisher: /^United Nations Office on Drugs/,
-    licence: 'UNODC terms',
-    url: 'https://data.unodc.org/',
-    asks: 'The numbers may be copied and passed on when UNODC is named.',
-    credit: 'UNODC',
-    open: 'We found their terms only through a web search. Read them before you publish the app.',
-  },
-  {
-    id: 'pew',
-    name: 'Pew Research Center',
-    publisher: /^Pew/,
-    licence: 'Pew terms',
-    url: 'https://www.pewresearch.org/about/terms-and-conditions/',
-    asks: 'The numbers may be copied, changed and passed on when Pew is named. They must not be used to suggest that Pew supports an opinion, and a translation has to say that Pew hasn’t checked it.',
-    credit: '“Religious composition by country, 2010-2020.” Pew Research Center, Washington, D.C',
+    licence: 'UNdata terms and conditions of use',
+    url: 'https://data.un.org/Host.aspx?Content=UNdataUse',
+    asks: 'All data and metadata of UNdata are free and may be copied, duplicated and passed on when UNdata is cited as the reference.',
+    credit: 'UNdata, United Nations Statistics Division, and Population Division',
   },
   {
     id: 'eba',
@@ -152,7 +146,7 @@ export const TERMS: readonly Terms[] = [
     publisher: /^European Banking/,
     licence: 'EBA legal notice',
     url: 'https://www.eba.europa.eu/find-out-about-us/legal-notice',
-    asks: 'What stands on their site may be copied when the source is named.',
+    asks: 'What stands on their site may be copied when the source is named. Their logo may not be used.',
     credit: 'European Banking Authority, Risk Dashboard',
   },
   {
@@ -161,7 +155,7 @@ export const TERMS: readonly Terms[] = [
     publisher: /, Taiwan$/,
     licence: 'Open Government Data License, version 1.0',
     url: 'https://eng.dgbas.gov.tw/cp.aspx?n=2287',
-    asks: ANY_USE,
+    asks: `${ANY_USE} The licence lets anyone copy, adapt and build on the data, forever and free of charge.`,
     credit:
       'Directorate-General of Budget, Accounting and Statistics, and Ministry of Finance, Taiwan',
   },
@@ -171,7 +165,7 @@ export const TERMS: readonly Terms[] = [
     publisher: /^Board of Governors of the Federal Reserve System$/,
     licence: 'Public domain',
     url: 'https://www.federalreserve.gov/disclaimer.htm',
-    asks: 'What stands on their site belongs to everyone and may be copied; they ask to be named as the source.',
+    asks: 'What stands on their site belongs to everyone and may be copied; they ask to be cited as the source.',
     credit: 'Board of Governors of the Federal Reserve System, Survey of Consumer Finances',
   },
   {
@@ -180,7 +174,9 @@ export const TERMS: readonly Terms[] = [
     publisher: /^U\.S\./,
     licence: 'Public domain',
     asks: 'Work of the government of the United States belongs to everyone.',
-    credit: 'U.S. Bureau of Labor Statistics, and The World Factbook',
+    credit:
+      'U.S. Bureau of Labor Statistics, and The World Factbook of the U.S. Central Intelligence Agency',
+    note: 'The CIA ended the World Factbook on 4 February 2026. We read its last edition, of January 2026, from a copy that was made of it every week.',
   },
 ];
 

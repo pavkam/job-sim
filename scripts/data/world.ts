@@ -39,9 +39,9 @@ const one = (iso: string, ind: string): number | undefined => facts.find((f) => 
 // What each mean is weighted by.
 const WEIGHT: Record<string, 'employment' | 'population' | 'gdp'> = {
   average_pay: 'employment', pay_by_group: 'employment', benefit_months: 'employment', job_finding_rate: 'employment', long_term_unemployed_share: 'employment', informal_share: 'employment', public_sector_share: 'employment', employment_by_sector: 'employment',
-  savings_months: 'population', mortgage_default_rate: 'population', office_vacancy: 'gdp', office_loans: 'gdp', business_crime_cost: 'gdp', insured_theft_losses: 'gdp', theft_rate: 'population', prison_population: 'population', working_age_death_rate: 'population', trust_in_government: 'population',
+  savings_months: 'population', mortgage_default_rate: 'population', office_vacancy: 'gdp', office_loans: 'gdp', business_crime_cost: 'gdp', insured_theft_losses: 'gdp', theft_rate: 'population', working_age_death_rate: 'population', trust_in_government: 'population',
 };
-const TAIWAN = ['average_pay', 'savings_months', 'mortgage_default_rate', 'office_vacancy', 'office_loans', 'business_crime_cost', 'insured_theft_losses', 'theft_rate', 'prison_population', 'working_age_death_rate', 'trust_in_government'];
+const TAIWAN = ['average_pay', 'savings_months', 'mortgage_default_rate', 'office_vacancy', 'office_loans', 'business_crime_cost', 'insured_theft_losses', 'theft_rate', 'working_age_death_rate', 'trust_in_government'];
 const PEERS = ['KOR', 'JPN', 'SGP', 'HKG'];
 
 const out: Fact[] = [];

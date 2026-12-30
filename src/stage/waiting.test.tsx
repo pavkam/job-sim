@@ -139,6 +139,10 @@ test('after the way back a changed scenario is worked out ahead again', async ()
   act(() => useScenario.setState({ benefits: 0.5 }));
   await pass(CALM);
   expect(asked).toHaveLength(2);
+  // Nobody has seen the one that was stopped, so nothing stands beside the new one.
+  fireEvent.click(screen.getByRole('button', { name: 'Watch what happens' }));
+  await pass(10);
+  expect(useScenario.getState().compared.other).toBeNull();
   act(() => useScenario.setState({ benefits: 1 }));
 });
 

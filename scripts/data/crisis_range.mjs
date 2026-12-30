@@ -36,7 +36,6 @@ const LIMITS = {
   employment_by_isco: ['people', 1e4, 1e8],
   average_pay: ['lcu_per_year_nominal', 5e3, 1e5],
   homicide_rate: ['per_100k', 0, 20],
-  prison_population: ['per_100k', 20, 1000],
   suicide_rate: ['per_100k', 0, 40],
   theft_rate: ['per_100k', 50, 6000],
   assistance_replacement: ['share', 0, 1],

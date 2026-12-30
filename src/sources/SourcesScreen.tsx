@@ -45,11 +45,6 @@ export function SourcesScreen() {
   const onlyChecks = others.filter(
     ({ numbers, effects, checks }) => numbers === 0 && effects === 0 && checks > 0,
   );
-  // Also a value that is only shown beside a check is passed on.
-  const open = TERMS.filter(
-    terms => terms.open && others.some(source => termsOf(source) === terms),
-  );
-
   return (
     <main className={styles.screen}>
       <h1>Sources and licences</h1>
@@ -59,21 +54,12 @@ export function SourcesScreen() {
         publishers has checked this app or stands behind it.
       </p>
       {failed && <p role="alert">The list of sources could not be loaded. Try again.</p>}
-      {open.length > 0 && (
-        <p className={styles.notice}>
-          <strong>Before this app goes on a public site,</strong> a person has to look at the terms
-          of{' '}
-          {open.map((terms, index) => (
-            <span key={terms.id}>
-              {index > 0 && (index === open.length - 1 ? ' and ' : ', ')}
-              <a href={terms.url} target="_blank" rel="noreferrer">
-                {terms.name}
-              </a>
-            </span>
-          ))}
-          . The reasons stand beside each.
-        </p>
-      )}
+      <p className={styles.notice}>
+        We read the terms of each publisher on 29 December 2026; what they allow and how they want
+        to be named stands beside them. Where the terms forbid what this app does, we took the
+        numbers out: the prison figures of the UN Office on Drugs and Crime, and the religion table
+        of Pew Research Center, whose place the CIA World Factbook took.
+      </p>
 
       {publishers.length > 0 && (
         <section>
@@ -110,7 +96,7 @@ export function SourcesScreen() {
                   {' '}
                   {amount(source.checks, 'check')}, read on {day(source.accessed)}.{' '}
                   {termsOf(source)?.licence ?? source.licence}.
-                  {termsOf(source)?.open && ` ${termsOf(source)!.open}`}
+                  {termsOf(source)?.note && ` ${termsOf(source)!.note}`}
                 </span>
               </li>
             ))}
@@ -211,7 +197,7 @@ function List({ children }: { readonly children: ReactNode }) {
 }
 
 function Publisher({
-  terms: { id, name, licence, url, asks, credit, open },
+  terms: { id, name, licence, url, asks, credit, changed, note },
   sources,
 }: {
   readonly terms: Terms;
@@ -229,9 +215,10 @@ function Publisher({
           licence
         )}
         . {asks}
-        {open && <strong> {open}</strong>}
+        {note && ` ${note}`}
       </p>
       <p className={styles.soft}>Name it as: {credit}.</p>
+      {changed && <p className={styles.soft}>{changed}</p>}
       <Table sources={sources} />
     </section>
   );

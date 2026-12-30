@@ -208,6 +208,16 @@ $$
 
 with $j$ labour income from the number of jobs alone and $w$ labour income per job, both against the start, so $j\,w = Y_L / Y_L^0$. The bounds follow from $j\,w^{\eta_T} \le j\,w$ and $j\,w^{\eta_T} \ge (j\,w)^{\eta_T}$ for $j, w \le 1$. Evidence for $\eta_T$ (Balladares and Garcia-Miralles); the bounds are identities.
 
+## Informal work
+
+The rule by which people without income fall back on informal work ([Losing and finding work](work.md)), proved from outside the code in [informal.test.ts](../../src/engine/proofs/informal.test.ts). W5 to W7 above are the architect's statements of the same rule, with proofs beside the engine. With $I_m$ the people who fell back on informal work, $L_m$ the jobs lost to the shock, $K_m$ those lost to lower sales, $s$ the country's informal share and $a = \min\big(0.99,\ a_{\text{BRA}}\,s / 0.407\big)$ the part that informal work may take in, $a_{\text{BRA}}$ = `informal_absorption_share`:
+
+**I1. Never more than its part of those who lost their place**: $I_m \le a\,\big(L_m + \max(0, K_m)\big)$, up to one person a group and month, in 24 drawn cases. Identity of the rule; $a_{\text{BRA}}$ is evidence (Dix-Carneiro and Kovak), its scaling with $s$ judgement.
+
+**I2. No cliff**: for Chile, Mexico and South Africa with their informal share set from 0 to 0.9 in steps of 0.05, the part of those who lost their place who end in informal work moves in even steps, the largest at most three times the median, and rises with $s$. The old rule, which began at half of all work informal, would fail it.
+
+**I3. Nobody is lost**: people in informal work stay in their group and count as working, so C1 to C3 hold for them as for everyone.
+
 ## The central bank
 
 The rule that sets the rate and prices ([Prices, the central bank and interest rates](money.md)). Proofs in [rate.test.ts](../../src/engine/proofs/rate.test.ts). With $i_m$ the bank's rate, $i_0$ its start, $\bar\imath$ its floor (`rate_floor`), $P_m$ prices against the start and $\omega$ the weight of the country's own slump in the rule:

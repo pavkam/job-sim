@@ -164,7 +164,6 @@ const REASONS: Readonly<Record<string, string>> = {
     'It is a survey that can leave out informal work or count part-time and net pay. Which of these it is here, we haven’t found out',
   'average_pay team_labour_groups':
     'It is what a worker costs the company, which is more than the pay',
-  'religion cia_factbook': 'It is older or leaves a part of the people unassigned',
   'suicide_rate who_gho_suicide': 'It is a later edition of the same estimates',
   'suicide_rate eurostat_causes_of_death': 'It counts only the deaths registered as suicide',
   'participation_rate worldbank_wdi_via_data360': 'It is an earlier edition of the same estimates',
@@ -177,8 +176,6 @@ const REASONS: Readonly<Record<string, string>> = {
   'homicide_rate who_gho_homicide':
     'It estimates killings from death records, while ours are counted by the police and the courts',
   'life_expectancy who_gho_life_expectancy': 'It estimates deaths in another way',
-  'prison_population world_prison_brief':
-    'It is often of another year, and countries count people in custody differently',
   'tax_revenue imf_weo': 'It counts all income of the state, not only taxes',
   'pay_by_group bls_oews_2025': 'It puts the occupations together in another way',
 };

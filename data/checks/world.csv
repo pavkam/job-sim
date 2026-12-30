@@ -7,7 +7,6 @@ TWN,office_loans,,range,,,,no_second_source,job-shock-research-3,2026-12-29,"fro
 TWN,business_crime_cost,,range,,,,no_second_source,job-shock-research-3,2026-12-29,"from 4 peers, between 0.00091 and 0.00123"
 TWN,insured_theft_losses,,range,,,,no_second_source,job-shock-research-3,2026-12-29,"from 4 peers, between 0.000084 and 0.000084"
 TWN,theft_rate,,range,,,,no_second_source,job-shock-research-3,2026-12-29,"from 4 peers, between 1017.1 and 1017.1"
-TWN,prison_population,,range,,,,no_second_source,job-shock-research-3,2026-12-29,"from 4 peers, between 32.76 and 176.1"
 TWN,working_age_death_rate,,range,,,,no_second_source,job-shock-research-3,2026-12-29,"from 4 peers, between 83.7 and 115.3"
 TWN,trust_in_government,,range,,,,no_second_source,job-shock-research-3,2026-12-29,"from 4 peers, between 0.24 and 0.415"
 WLD,average_pay,,range,,,,no_second_source,job-shock-research-3,2026-12-29,between the lowest (172.348) and highest (109796) country; no published world figure read
@@ -59,6 +58,5 @@ WLD,office_loans,,range,,,,no_second_source,job-shock-research-3,2026-12-29,betw
 WLD,business_crime_cost,,range,,,,no_second_source,job-shock-research-3,2026-12-29,between the lowest (0.0002) and highest (0.00282) country; no published world figure read
 WLD,insured_theft_losses,,range,,,,no_second_source,job-shock-research-3,2026-12-29,between the lowest (0.000029) and highest (0.000286) country; no published world figure read
 WLD,theft_rate,,range,,,,no_second_source,job-shock-research-3,2026-12-29,between the lowest (109.2) and highest (3473) country; no published world figure read
-WLD,prison_population,,range,,,,no_second_source,job-shock-research-3,2026-12-29,between the lowest (2.98) and highest (1727.92) country; no published world figure read
 WLD,trust_in_government,,range,,,,no_second_source,job-shock-research-3,2026-12-29,between the lowest (0.186) and highest (0.619) country; no published world figure read
 WLD,employment_by_sector,,total,,,0.000077,agrees,job-shock-research-3,2026-12-29,sector shares add up to 1

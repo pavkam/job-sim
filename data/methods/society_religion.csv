@@ -1,0 +1,5 @@
+method_id,title,explanation,formula,inputs
+m_religion_factbook_groups,Religions from the Factbook in seven groups,"The CIA World Factbook lists the religions of each country in its own words, with a share of the people and the year of the count or estimate. We add its groups into the seven the app shows: Christian (all churches it names), Muslim, Buddhist, Hindu, Jewish, no religion, and other (all else, with unspecified and no answer).
+
+What we do not do
+Where the Factbook names only some groups, the others have no figure, not zero, and we do not share out the rest. A group it gives as under 1% counts as half of that, and a range such as 81-90% as its middle. Where it gives subgroups inside a group, only the group counts.",share(group) = sum of the Factbook shares of the religions in that group,religion

@@ -736,15 +736,6 @@ ESP,homicide_rate,,2012,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and s
 ESP,homicide_rate,,2013,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2012.
 ESP,homicide_rate,,2014,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2013.
 ESP,homicide_rate,,2015,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2014.
-ESP,prison_population,,2007,range,,,,agrees,job-shock-review-2,2026-12-29,"Unit and size are possible for a whole country. First year, so nothing to compare it with."
-ESP,prison_population,,2008,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2007.
-ESP,prison_population,,2009,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2008.
-ESP,prison_population,,2010,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2009.
-ESP,prison_population,,2011,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2010.
-ESP,prison_population,,2012,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2011.
-ESP,prison_population,,2013,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2012.
-ESP,prison_population,,2014,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2013.
-ESP,prison_population,,2015,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2014.
 ESP,suicide_rate,,2007,range,,,,agrees,job-shock-review-2,2026-12-29,"Unit and size are possible for a whole country. First year, so nothing to compare it with."
 ESP,suicide_rate,,2008,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2007.
 ESP,suicide_rate,,2009,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2008.
@@ -771,15 +762,6 @@ GRC,homicide_rate,,2012,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and s
 GRC,homicide_rate,,2013,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2012.
 GRC,homicide_rate,,2014,range,,,,differs_open,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. Falls by 30% since 2013: a large jump. We did not look up why.
 GRC,homicide_rate,,2015,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2014.
-GRC,prison_population,,2007,range,,,,agrees,job-shock-review-2,2026-12-29,"Unit and size are possible for a whole country. First year, so nothing to compare it with."
-GRC,prison_population,,2008,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2007.
-GRC,prison_population,,2009,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2008.
-GRC,prison_population,,2010,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2009.
-GRC,prison_population,,2011,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2010.
-GRC,prison_population,,2012,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2011.
-GRC,prison_population,,2013,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2012.
-GRC,prison_population,,2014,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2013.
-GRC,prison_population,,2015,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2014.
 GRC,suicide_rate,,2007,range,,,,agrees,job-shock-review-2,2026-12-29,"Unit and size are possible for a whole country. First year, so nothing to compare it with."
 GRC,suicide_rate,,2008,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2007.
 GRC,suicide_rate,,2009,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2008.
@@ -804,13 +786,6 @@ USA,homicide_rate,,2010,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and s
 USA,homicide_rate,,2011,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2010.
 USA,homicide_rate,,2012,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2011.
 USA,homicide_rate,,2013,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2012.
-USA,prison_population,,2007,range,,,,agrees,job-shock-review-2,2026-12-29,"Unit and size are possible for a whole country. First year, so nothing to compare it with."
-USA,prison_population,,2008,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2007.
-USA,prison_population,,2009,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2008.
-USA,prison_population,,2010,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2009.
-USA,prison_population,,2011,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2010.
-USA,prison_population,,2012,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2011.
-USA,prison_population,,2013,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2012.
 USA,suicide_rate,,2007,range,,,,agrees,job-shock-review-2,2026-12-29,"Unit and size are possible for a whole country. First year, so nothing to compare it with."
 USA,suicide_rate,,2008,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2007.
 USA,suicide_rate,,2009,range,,,,agrees,job-shock-review-2,2026-12-29,Unit and size are possible for a whole country. No jump since 2008.

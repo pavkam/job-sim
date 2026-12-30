@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { choices, NOTHING_WATCHED, watch } from './futures';
+import { choices, NOTHING_WATCHED, unwatch, watch } from './futures';
 import { historyReducer, startHistory } from './history';
 import { STORIES } from './stories';
 
@@ -15,6 +15,20 @@ describe('two futures', () => {
     expect(state.other?.name).toBe('Software takes the desk work');
     expect(watch(state, inTime!, DIALS)).toBe(state);
     expect(watch(state, desk!, DIALS).other?.name).toBe('New jobs come in time');
+  });
+
+  test('a run that nobody waited for is not compared with the next one', () => {
+    const left = (state: typeof NOTHING_WATCHED, { draft }: typeof own) =>
+      unwatch(state, { ...DIALS, draft });
+    const first = left(watch(NOTHING_WATCHED, desk!, DIALS), desk!);
+    expect(watch(first, inTime!, DIALS).other).toBeNull();
+    const seen = watch(NOTHING_WATCHED, desk!, DIALS);
+    const second = left(watch(seen, inTime!, DIALS), inTime!);
+    expect(second.other).toBeNull();
+    expect(watch(second, robots!, DIALS).other?.name).toBe('Software takes the desk work');
+    // The one before is on the screen again, alone.
+    expect(watch(second, desk!, DIALS).other).toBeNull();
+    expect(unwatch(seen, { ...DIALS, draft: own.draft })).toBe(seen);
   });
 
   test('one that was picked by hand stays, until it is watched itself', () => {
