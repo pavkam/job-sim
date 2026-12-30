@@ -19,7 +19,7 @@ git fetch -q "$work/newest.bundle" main
 git rebase -q FETCH_HEAD || { echo "Your branch conflicts with the newest main. Settle it, git rebase --continue, then run this again." >&2; exit 1; }
 scripts/team/packages.sh
 # What every build needs, and the quick tests that new data breaks most often. A landing that breaks them stops everyone.
-scripts/team/heavy.sh sh -c 'npm run --silent data && npm run --silent format:check && npx tsc -b && npx vitest run src/how src/provenance src/sources' || { echo "This does not build, so it was not landed. Mend it first." >&2; exit 1; }
+HEAVY_QUEUE=landing HEAVY_SLOTS=1 scripts/team/heavy.sh sh -c 'npm run --silent data && npm run --silent format:check && npx tsc -b && npx vitest run src/how src/provenance src/sources src/design/values' || { echo "This does not build, so it was not landed. Mend it first." >&2; exit 1; }
 [ -z "$(git status --porcelain)" ] || { echo "The build changed files that are in Git. Commit them first." >&2; exit 2; }
 git bundle create -q "$work/$name.bundle" "$branch"
 rex cp "$work/$name.bundle" "$hub:$hub_repo/.git/incoming/"

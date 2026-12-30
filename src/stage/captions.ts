@@ -309,16 +309,23 @@ export function findMoments(run: Run): Moment[] {
     }
   }
   if (run.scenario.where !== WORLD) {
-    const fallsBack = (entry: number) =>
-      harder(entry) && run.informal[entry]! >= start('employed') * 0.005;
-    addWhile(first(fallsBack), fallsBack, {
-      text: 'Few people here can live without work. They take informal work, for less pay.',
-      figure: people('noIncome'),
-      name: 'Out of work, no income',
-      mark: people('noIncome'),
-      // Without it the small number out of work looks like a mistake.
-      weight: 10.5,
-    });
+    /** How many of those who lost their job live from informal work, while it is enough of them to show. */
+    const fallsBack = (entry: number) => {
+      const informal = run.informal[entry]!;
+      const lost = start('employed') - value('employed', entry) + informal;
+      return harder(entry) && informal >= start('employed') * 0.005 ? informal / lost : 0;
+    };
+    const say = (who: string, holds: (entry: number) => boolean) =>
+      addWhile(first(holds), holds, {
+        text: `${who} who lost their job here take informal work, for less pay.`,
+        figure: people('noIncome'),
+        name: 'Out of work, no income',
+        mark: people('noIncome'),
+        // Without it the small number out of work looks like a mistake.
+        weight: 10.5,
+      });
+    say('Some people', entry => fallsBack(entry) >= 0.1 && fallsBack(entry) < 0.5);
+    say('Most people', entry => fallsBack(entry) >= 0.5);
   }
 
   const isWorld = run.scenario.where === WORLD;

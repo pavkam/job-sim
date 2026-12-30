@@ -768,8 +768,10 @@ describe('the way to the worker', () => {
     answer({ id: 0, ok: true, value: 'too late' });
     answer({ id: 1, ok: true, value: 'the world' });
     expect(await other).toBe('the world');
+    // The cancel itself went to the worker as call 2, so that it stops the work there.
+    answer({ id: 2, ok: true, value: undefined });
     const again = simulator.run(scenario);
-    answer({ id: 2, ok: true, value: 'the run' });
+    answer({ id: 3, ok: true, value: 'the run' });
     expect(await again).toBe('the run');
   });
 
@@ -829,6 +831,27 @@ describe('the way to the worker', () => {
     await host.world(shocked({ where: WORLD }), ({ part }) => heard.push(part));
     expect(heard.length).toBeGreaterThan(10);
     expect((await total).scenario.where).toBe(WORLD);
+  });
+
+  it('stops a world that is cancelled at its next pause, and runs it again when asked', async () => {
+    const host = exampleHost();
+    const scenario = shocked({ where: WORLD, lost: 0.04 });
+    const first = host.world(scenario);
+    host.cancel(scenario);
+    await expect(first).rejects.toThrow('Cancelled');
+    const again = await host.world(scenario);
+    expect(again.total.scenario).toEqual(scenario);
+  });
+
+  it('answers a run asked while the world runs before the world is done', async () => {
+    const host = exampleHost();
+    const order: string[] = [];
+    const world = host.world(shocked({ where: WORLD })).then(() => order.push('world'));
+    // The data are loaded before the months begin; then the run comes in between them.
+    await host.country('USA');
+    const run = host.run(shocked({ lost: 0.02 })).then(() => order.push('run'));
+    await Promise.all([world, run]);
+    expect(order).toEqual(['run', 'world']);
   });
 
   it('names the times of unrest of each country, as its own run does', async () => {

@@ -169,6 +169,18 @@ const SAID: Readonly<Record<string, Said>> = {
     percent,
     'Of people who lose a job when 65 or older, # are too ill or disabled to work one to three years later (US survey).',
   ],
+  output_scar_share: [
+    percent,
+    'Of the output a slump costs, # is still missing six or more years later. Studies disagree widely on this.',
+  ],
+  productivity_scar: [
+    percent,
+    'Of the output a slump costs, # is lost for good because each worker makes less.',
+  ],
+  employment_scar: [
+    value => points(Math.abs(value)),
+    'Six years after a slump, the share of working-age people at work is still # lower for each point it raised unemployment.',
+  ],
   fiscal_tax_share: [
     percent,
     'When a state saves, # of the saving comes from higher taxes and the rest from lower spending.',

@@ -71,7 +71,8 @@ export interface Simulator {
   ): Promise<Run | undefined>;
   /**
    * Nobody waits any more for `run`, `world` or `runInWorld` of this scenario: each call that waits for it resolves to undefined
-   * at once, and the next call of the same scenario starts it again. Work already begun may finish unseen.
+   * at once, and the next call of the same scenario starts it again. The worker stops the work it began at its next pause, a few
+   * hundredths of a second later.
    */
   cancel(scenario: Scenario): void;
   /** Everything behind a number, for the (i). Loaded only when asked. */

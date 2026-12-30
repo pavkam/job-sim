@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { windowSize } from '../app/bigScreen';
 import { withArticle } from '../app/names';
-import { useCountries } from '../app/simulator';
+import { useCountries, useSimulator } from '../app/simulator';
 import { WORLD, type Run, type WorldRun } from '../contract';
 import { color, mapRamp } from '../design/tokens';
 import type { Target } from '../map/scene';
@@ -21,6 +21,7 @@ import { INSET, LOOK, PHONE_INSET } from './look';
 import { useLowWindow, usePhone, useTablet } from './usePhone';
 import styles from './world.module.css';
 import { stepLabels } from './legend';
+import { abroadWords, askAbroad, behindGone, useWhyGone, type WhyGone } from './whyGone';
 import { behindList, behindScale, leftOutWords } from './listSheet';
 
 interface Props {
@@ -39,6 +40,7 @@ const capital = (words: string) => words.charAt(0).toUpperCase() + words.slice(1
 /** The world run as a map whose colours change with the months. A click on a country opens its card. */
 export function WorldStage({ world, run, clock, children }: Props) {
   const navigate = useNavigate();
+  const simulator = useSimulator();
   useClockDriver(clock);
   const entry = useEntry(clock);
   const { value: countries } = useCountries();
@@ -82,6 +84,13 @@ export function WorldStage({ world, run, clock, children }: Props) {
     return value === undefined ? 'no number' : shown.format(value);
   };
   const noteOn = (iso3: string) => fact.note?.(world, indexOf(iso3), entry);
+  // With a shock in one country the sentence beside the map says it for all others: it comes from there.
+  const asksWhy = topic.id === 'shareLost' && !shock;
+  const pointedAt = hovered && indexOf(hovered.iso3) >= 0 ? hovered.iso3 : undefined;
+  const whyPointed = useWhyGone(world, asksWhy ? pointedAt : undefined);
+  const whyPicked = useWhyGone(world, asksWhy ? (picked ?? undefined) : undefined);
+  const abroadOn = (why: WhyGone | undefined) => why && abroadWords(why, entry, form);
+  const linePointed = whyPointed ? abroadOn(whyPointed) : asksWhy && '\u00a0';
   const inList = (iso3: string, shown: WorldFact) =>
     valueWords(iso3, shown.inList ? { ...shown, format: shown.inList } : shown);
 
@@ -200,9 +209,32 @@ export function WorldStage({ world, run, clock, children }: Props) {
             </header>
             <p className={styles.cardFact}>
               {fact.name}: <strong>{valueWords(picked)}</strong>
-              {topic.number && `, ${valueWords(picked, fact === topic ? topic.number : topic)}`}
+              {topic.number && ', '}
+              {/* The last number and its (i) stay on one line. */}
+              <span className={styles.together}>
+                {topic.number && valueWords(picked, fact === topic ? topic.number : topic)}
+                {asksWhy && (
+                  <>
+                    {' '}
+                    <InfoButton
+                      beside
+                      name={`Jobs lost in ${nameOf(picked)}, ${month} ${year}`}
+                      question={askAbroad(picked)}
+                      derive={() =>
+                        behindGone(simulator, world, {
+                          iso3: picked,
+                          month: entry,
+                          when: `${month} ${year}`,
+                          name: withArticle(nameOf(picked)),
+                        })
+                      }
+                    />
+                  </>
+                )}
+              </span>
             </p>
             {noteOn(picked) && <p className={styles.cardNote}>{noteOn(picked)}.</p>}
+            {abroadOn(whyPicked) && <p className={styles.cardNote}>{abroadOn(whyPicked)}.</p>}
             <dl>
               {facts
                 .filter(other => other.id !== topic.id)
@@ -317,6 +349,8 @@ export function WorldStage({ world, run, clock, children }: Props) {
           <strong>{nameOf(hovered.iso3)}</strong>
           <span>{valueWords(hovered.iso3)}</span>
           {noteOn(hovered.iso3) && <span>{noteOn(hovered.iso3)}</span>}
+          {/* Its line is kept free until it is known, so that the hint doesn't grow under the mouse. */}
+          {linePointed && <span>{linePointed}</span>}
         </div>
       )}
       {children}

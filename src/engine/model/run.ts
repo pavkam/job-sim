@@ -41,6 +41,7 @@ import { beginSociety, societyStart } from './society';
 import { beginState } from './state';
 import { splitOccupations } from './occupations';
 import { prepare, type Start } from './start';
+import type { Pace } from '../pace';
 
 const GROUPS = GROUP_IDS.length;
 const OFFICE_GROUPS = (['office', 'knowledge', 'executive'] as const).map(nodeIndex);
@@ -80,6 +81,27 @@ export function simulate(
     simulation.step(month);
     if (month % 3 === 0) {
       report?.({ part: month / months, doing: 'months', done: month, of: months });
+    }
+  }
+  return simulation.finish();
+}
+
+/** The same, pausing now and then for the worker's messages, so that a cancel stops it there. */
+export async function simulatePaced(
+  country: Country,
+  scenario: Scenario,
+  records: readonly PackedEffect[],
+  taxonomy: Taxonomy,
+  report: (progress: Progress) => void,
+  pace: Pace,
+): Promise<Run> {
+  const simulation = beginRun(country, scenario, records, taxonomy);
+  const months = yearCount(scenario) * 12;
+  for (let month = 1; month <= months; month++) {
+    simulation.step(month);
+    await pace(1);
+    if (month % 3 === 0) {
+      report({ part: month / months, doing: 'months', done: month, of: months });
     }
   }
   return simulation.finish();

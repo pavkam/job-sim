@@ -22,6 +22,7 @@ import {
 import { beyondLimits, beyondReal } from './model/beyond';
 import { beyondSpans } from './model/spans';
 import type { Abroad, Simulation } from './model/run';
+import type { Pace } from './pace';
 import { linkTrade } from './trade';
 
 /** What one country goes through in a world run. */
@@ -52,6 +53,44 @@ export function runWorld(
   begin: (country: Country, scenario: Scenario, abroad: Abroad) => Simulation,
   report: Report = () => undefined,
 ): LinkedWorld {
+  const work = beginWorld(scenario, countries, begin, report);
+  for (let month = 1; month <= work.months; month++) {
+    work.step(month);
+  }
+  return work.finish();
+}
+
+/** The same, letting the worker hear its messages now and then, so that a cancel stops it there. */
+export async function runWorldPaced(
+  scenario: Scenario,
+  countries: readonly Country[],
+  begin: (country: Country, scenario: Scenario, abroad: Abroad) => Simulation,
+  report: Report,
+  pace: Pace,
+): Promise<LinkedWorld> {
+  const work = beginWorld(scenario, countries, begin, report);
+  for (let month = 1; month <= work.months; month++) {
+    work.step(month);
+    await pace(countries.length);
+  }
+  return work.finish();
+}
+
+/** A world that goes one month at a time. */
+export interface WorldWork {
+  readonly months: number;
+  /** Months in order, from 1. */
+  step(month: number): void;
+  /** After the last month: each country's run, added up. */
+  finish(): LinkedWorld;
+}
+
+export function beginWorld(
+  scenario: Scenario,
+  countries: readonly Country[],
+  begin: (country: Country, scenario: Scenario, abroad: Abroad) => Simulation,
+  report: Report = () => undefined,
+): WorldWork {
   const entries = yearCount(scenario) * 12 + 1;
   const empty = (): Float64Array => new Float64Array(entries);
   const people = NODE_IDS.map(empty);
@@ -85,7 +124,7 @@ export function runWorld(
       imports: running[c]!.imports,
     })),
   );
-  for (let month = 1; month < entries; month++) {
+  const step = (month: number): void => {
     running.forEach(one => one.step(month));
     if (month % 6 === 0) {
       report({
@@ -99,109 +138,112 @@ export function runWorld(
       const lost = passOn(running.map(one => one.importsLost()));
       lost.forEach((share, c) => (exportsLost[c]![month + 1] = share));
     }
-  }
+  };
 
-  countries.forEach((country, c) => {
-    const run = running[c]!.finish();
-    if (c % 20 === 0) {
-      report({
-        part: MONTHS_PART + ((1 - MONTHS_PART) * c) / countries.length,
-        doing: 'countries',
-        done: c,
-        of: countries.length,
+  const finish = (): LinkedWorld => {
+    countries.forEach((country, c) => {
+      const run = running[c]!.finish();
+      if (c % 20 === 0) {
+        report({
+          part: MONTHS_PART + ((1 - MONTHS_PART) * c) / countries.length,
+          doing: 'countries',
+          done: c,
+          of: countries.length,
+        });
+      }
+      const byPeople = weightOf(country, 'workforce') / allPeople;
+      const byGdp = weightOf(country, 'gdp') / allGdp;
+      total += run.total;
+      run.people.forEach((values, node) => add(people[node]!, values, 1));
+      for (const { from, to, people: moved } of run.flows) {
+        const key = `${from}>${to}`;
+        const flow = flows.get(key) ?? { from, to, people: empty() };
+        flows.set(key, flow);
+        add(flow.people, moved, 1);
+      }
+      run.fifths.forEach((values, k) => add(fifths[k]!, values, byPeople));
+      add(longOut, run.longOut, 1);
+      add(informal, run.informal, 1);
+      unrest.push(run.unrest);
+      beyond.push(run.beyond);
+      add(unrestRange.low, run.unrestRange.low, byPeople);
+      add(unrestRange.high, run.unrestRange.high, byPeople);
+      // Pay is averaged over the people in the group, and sales over GDP, see below.
+      GROUP_IDS.forEach((id, g) => {
+        const own = run.groups[id].pay;
+        const working = run.people[g]!;
+        pay[g]!.forEach((value, m) => (pay[g]![m] = value + own[m]! * working[m]!));
       });
-    }
-    const byPeople = weightOf(country, 'workforce') / allPeople;
-    const byGdp = weightOf(country, 'gdp') / allGdp;
-    total += run.total;
-    run.people.forEach((values, node) => add(people[node]!, values, 1));
-    for (const { from, to, people: moved } of run.flows) {
-      const key = `${from}>${to}`;
-      const flow = flows.get(key) ?? { from, to, people: empty() };
-      flows.set(key, flow);
-      add(flow.people, moved, 1);
-    }
-    run.fifths.forEach((values, k) => add(fifths[k]!, values, byPeople));
-    add(longOut, run.longOut, 1);
-    add(informal, run.informal, 1);
-    unrest.push(run.unrest);
-    beyond.push(run.beyond);
-    add(unrestRange.low, run.unrestRange.low, byPeople);
-    add(unrestRange.high, run.unrestRange.high, byPeople);
-    // Pay is averaged over the people in the group, and sales over GDP, see below.
-    GROUP_IDS.forEach((id, g) => {
-      const own = run.groups[id].pay;
-      const working = run.people[g]!;
-      pay[g]!.forEach((value, m) => (pay[g]![m] = value + own[m]! * working[m]!));
-    });
-    if (c === 0) {
-      occupations = run.occupations.map(({ id }) => ({ id, people: empty() }));
-      sectors = run.sectors.map(({ id }) => ({ id, people: empty(), sales: empty() }));
-    }
-    run.occupations.forEach((one, k) => add(occupations[k]!.people, one.people, 1));
-    run.sectors.forEach((one, k) => {
-      add(sectors[k]!.people, one.people, 1);
-      add(sectors[k]!.sales, one.sales, byGdp);
-    });
-    WORLD_METRIC_IDS.forEach(id => series[id].set(run.metrics[id].values, c * entries));
-    informalBy.set(run.informal, c * entries);
+      if (c === 0) {
+        occupations = run.occupations.map(({ id }) => ({ id, people: empty() }));
+        sectors = run.sectors.map(({ id }) => ({ id, people: empty(), sales: empty() }));
+      }
+      run.occupations.forEach((one, k) => add(occupations[k]!.people, one.people, 1));
+      run.sectors.forEach((one, k) => {
+        add(sectors[k]!.people, one.people, 1);
+        add(sectors[k]!.sales, one.sales, byGdp);
+      });
+      WORLD_METRIC_IDS.forEach(id => series[id].set(run.metrics[id].values, c * entries));
+      informalBy.set(run.informal, c * entries);
 
-    metrics ??= emptyLike(run, entries);
-    for (const { id, combine } of METRICS) {
-      const weight = combine === 'sum' ? 1 : combine === 'people' ? byPeople : byGdp;
-      const into = metrics[id];
-      const own = run.metrics[id];
-      add(into.values, own.values, weight);
-      into.causes.forEach((cause, k) => add(cause.values, own.causes[k]!.values, weight));
-      metrics[id] = { ...into, baseline: into.baseline + own.baseline * weight };
-    }
-  });
-  if (metrics === undefined) {
-    throw new Error('A world needs countries');
-  }
-  pay.forEach((values, g) => {
-    values.forEach((value, m) => {
-      const working = people[g]![m]!;
-      values[m] = working === 0 ? 0 : value / working;
+      metrics ??= emptyLike(run, entries);
+      for (const { id, combine } of METRICS) {
+        const weight = combine === 'sum' ? 1 : combine === 'people' ? byPeople : byGdp;
+        const into = metrics[id];
+        const own = run.metrics[id];
+        add(into.values, own.values, weight);
+        into.causes.forEach((cause, k) => add(cause.values, own.causes[k]!.values, weight));
+        metrics[id] = { ...into, baseline: into.baseline + own.baseline * weight };
+      }
     });
-  });
-  metrics.unemploymentRate = ofAllPeople(metrics.unemploymentRate, people);
-  const all = beyondReal({ metrics, informal, total });
-  const allLimits = beyondLimits({ metrics, informal, total });
-  const studies = beyondSpans({ metrics });
-  const world: WorldRun = {
-    countries: countries.map(({ iso3 }) => iso3),
-    unrest,
-    beyond,
-    series,
-    informal: informalBy,
-    total: {
-      scenario,
-      months: entries - 1,
-      total,
-      people,
-      flows: [...flows.values()],
-      metrics,
-      groups: Object.fromEntries(
-        GROUP_IDS.map((id, g) => [id, { pay: pay[g]! } satisfies GroupSeries]),
-      ) as Record<GroupId, GroupSeries>,
-      fifths,
-      // Each country has its own times of unrest. The world has none of its own.
-      unrest: [],
-      unrestRange,
-      longOut,
-      informal,
-      occupations,
-      sectors,
-      ...(all && { beyond: all }),
-      ...(allLimits.length > 0 && { beyondAll: allLimits }),
-      ...(studies.length > 0 && { beyondStudies: studies }),
-    },
+    if (metrics === undefined) {
+      throw new Error('A world needs countries');
+    }
+    pay.forEach((values, g) => {
+      values.forEach((value, m) => {
+        const working = people[g]![m]!;
+        values[m] = working === 0 ? 0 : value / working;
+      });
+    });
+    metrics.unemploymentRate = ofAllPeople(metrics.unemploymentRate, people);
+    const all = beyondReal({ metrics, informal, total });
+    const allLimits = beyondLimits({ metrics, informal, total });
+    const studies = beyondSpans({ metrics });
+    const world: WorldRun = {
+      countries: countries.map(({ iso3 }) => iso3),
+      unrest,
+      beyond,
+      series,
+      informal: informalBy,
+      total: {
+        scenario,
+        months: entries - 1,
+        total,
+        people,
+        flows: [...flows.values()],
+        metrics,
+        groups: Object.fromEntries(
+          GROUP_IDS.map((id, g) => [id, { pay: pay[g]! } satisfies GroupSeries]),
+        ) as Record<GroupId, GroupSeries>,
+        fifths,
+        // Each country has its own times of unrest. The world has none of its own.
+        unrest: [],
+        unrestRange,
+        longOut,
+        informal,
+        occupations,
+        sectors,
+        ...(all && { beyond: all }),
+        ...(allLimits.length > 0 && { beyondAll: allLimits }),
+        ...(studies.length > 0 && { beyondStudies: studies }),
+      },
+    };
+    return {
+      world,
+      abroad: new Map(countries.map(({ iso3 }, c) => [iso3, { exportsLost: exportsLost[c]! }])),
+    };
   };
-  return {
-    world,
-    abroad: new Map(countries.map(({ iso3 }, c) => [iso3, { exportsLost: exportsLost[c]! }])),
-  };
+  return { months: entries - 1, step, finish };
 }
 
 const LOOKING = [NODE_IDS.indexOf('benefits'), NODE_IDS.indexOf('noIncome')];

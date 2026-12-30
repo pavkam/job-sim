@@ -1,12 +1,14 @@
 #!/bin/sh
 # Runs heavy commands in turn on this computer, two at a time: lint of everything, builds, browsers, videos.
 # Whoever asked first goes first. HEAVY_SLOTS changes how many run at once.
+# A landing has a queue of its own (HEAVY_QUEUE=landing), so that it never waits for a long suite. All else gives way to it.
 # Usage: scripts/team/heavy.sh npm run check
 set -u
 # From four cores on there is room for two: one alone often keeps a single core busy while everybody waits.
 cores=$(getconf _NPROCESSORS_ONLN)
 slots=${HEAVY_SLOTS:-$([ "$cores" -ge 4 ] && echo 2 || echo 1)}
-queue=${TMPDIR:-/tmp}/job-shock-heavy.queue
+line=${HEAVY_QUEUE:-heavy}
+queue=${TMPDIR:-/tmp}/job-shock-$line.queue
 mkdir -p "$queue"
 ticket=$(date +%s)-$$
 : >"$queue/$ticket"
@@ -26,4 +28,4 @@ place() {
 }
 
 while [ "$(place)" -gt "$slots" ]; do sleep 1; done
-"$@"
+if [ "$line" = landing ]; then "$@"; else nice -n 10 "$@"; fi

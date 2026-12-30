@@ -14,6 +14,8 @@ if ! git diff --quiet main HEAD -- data scripts/build-data; then
   npm run --silent data
   npx vitest run --project logic scripts/build-data
 fi
+# Words that break the rules of the interface turn main red as well. It takes a second.
+npx vitest run --project logic src/design/values
 git -C "$main_tree" merge -q --ff-only "$(git rev-parse HEAD)"
 (cd "$main_tree" && scripts/team/packages.sh)
 git log --oneline -1

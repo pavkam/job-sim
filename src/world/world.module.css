@@ -238,6 +238,10 @@
   margin: var(--space-1) 0;
 }
 
+.together {
+  white-space: nowrap;
+}
+
 .cardNote {
   margin: calc(var(--space-1) * -1) 0 var(--space-1);
   color: var(--on-deep-soft);

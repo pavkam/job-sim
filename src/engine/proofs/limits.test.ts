@@ -212,8 +212,8 @@ describe('a small shock', () => {
   it('L6 twice a tiny shock moves everything twice as much, in the limit', async () => {
     const failed: string[] = [];
     for (const where of ['USA', 'DEU', 'IND', 'BRA', 'JPN', 'NGA']) {
-      const [e1, e2, e4] = await Promise.all(
-        [0.0005, 0.001, 0.002].map(e => runOf(evenShock(where, 2027, 2031, e))),
+      const [e0, e1, e2] = await Promise.all(
+        [0.00025, 0.0005, 0.001].map(e => runOf(evenShock(where, 2027, 2031, e))),
       );
       const change = (run: Run, id: MetricId, m: number): number =>
         run.metrics[id].values[m]! - run.metrics[id].baseline;
@@ -226,12 +226,12 @@ describe('a small shock', () => {
         'publicDebt',
       ] as const) {
         for (const m of [12, 36, 60]) {
-          const small = change(e4!, id, m) / change(e2!, id, m);
-          const smaller = change(e2!, id, m) / change(e1!, id, m);
-          // Halving e at least nearly halves the distance from 2, and the distance is small already.
+          const small = change(e2!, id, m) / change(e1!, id, m);
+          const smaller = change(e1!, id, m) / change(e0!, id, m);
+          // Halving e at least nearly halves the distance from 2, and at the finest step the distance is small.
           const [far, nearer] = [Math.abs(small - 2), Math.abs(smaller - 2)];
           if (!(nearer < 0.05 && nearer <= 0.6 * far + 0.002)) {
-            failed.push(`${where} ${id} month ${m}: R(0.001) = ${small}, R(0.0005) = ${smaller}`);
+            failed.push(`${where} ${id} month ${m}: R(0.0005) = ${small}, R(0.00025) = ${smaller}`);
           }
         }
       }

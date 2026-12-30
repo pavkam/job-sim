@@ -18,10 +18,11 @@ import { openLibrary, summaryFrom, type Load } from './data/library';
 import { compareCrisis, CRISES } from './compare';
 import { beginContrast, type ContrastWork } from './contrast';
 import { explainFacts, explainRun, withSources, type Sources } from './explain';
-import { beginRun, simulate } from './model/run';
+import { beginRun, simulate, simulatePaced } from './model/run';
 import { beginRange, differencesFrom, type DifferenceWork, type RangeWork } from './range';
 import { TAXONOMY } from './taxonomy';
-import { runWorld, scenarioIn, type LinkedWorld, type Report } from './world';
+import { paceFor, type Pace } from './pace';
+import { runWorldPaced, scenarioIn, type LinkedWorld, type Report } from './world';
 
 export interface Host {
   readonly taxonomy: () => Taxonomy;
@@ -45,6 +46,8 @@ export interface Host {
   readonly explain: (question: Question) => Promise<Explanation>;
   readonly effects: () => Promise<EffectRecord[]>;
   readonly comparison: () => Promise<CrisisComparison[]>;
+  /** Stops the run or world of this scenario at its next pause. Whoever waits for it hears an error, the client has already let go. */
+  readonly cancel: (scenario: Scenario) => void;
 }
 
 /**
@@ -52,26 +55,32 @@ export interface Host {
  * an answer to the job losses. All who wait hear progress.
  */
 function keepLast<T>(
-  work: (scenario: Scenario, report?: Report) => Promise<T>,
+  work: (scenario: Scenario, report: Report, pace: Pace) => Promise<T>,
   most = 1,
-): (scenario: Scenario, report?: Report) => Promise<T> {
+): ((scenario: Scenario, report?: Report) => Promise<T>) & { forget(key: string): void } {
   interface Kept {
     readonly answer: Promise<T>;
     readonly reports: Set<Report>;
+    readonly stop: { cancelled: boolean };
   }
   const kept = new Map<string, Kept>();
   const begin = (scenario: Scenario, key: string): Kept => {
     const reports = new Set<Report>();
-    const answer = work(scenario, part => reports.forEach(tell => tell(part)));
+    const stop = { cancelled: false };
+    const answer = work(
+      scenario,
+      part => reports.forEach(tell => tell(part)),
+      paceFor(() => stop.cancelled),
+    );
     answer.catch(() => {
       // A failed download may work the next time.
       if (kept.get(key)?.answer === answer) {
         kept.delete(key);
       }
     });
-    return { answer, reports };
+    return { answer, reports, stop };
   };
-  return (scenario, report) => {
+  const ask = (scenario: Scenario, report?: Report): Promise<T> => {
     const key = JSON.stringify(scenario);
     const one = kept.get(key) ?? begin(scenario, key);
     // The last one asked for is the last one to go.
@@ -86,22 +95,32 @@ function keepLast<T>(
     }
     return one.answer;
   };
+  /** The work stops at its next pause, and the next call begins again. */
+  const forget = (key: string): void => {
+    const one = kept.get(key);
+    if (one !== undefined) {
+      one.stop.cancelled = true;
+      kept.delete(key);
+    }
+  };
+  return Object.assign(ask, { forget });
 }
 
 export function createHost(load: Load): Host {
   const library = openLibrary(load);
-  const linked = keepLast(async (scenario: Scenario, report?: Report): Promise<LinkedWorld> => {
+  const linked = keepLast(async (scenario, report, pace): Promise<LinkedWorld> => {
     const [effects, countries] = await Promise.all([library.effects(), library.all()]);
-    return runWorld(
+    return runWorldPaced(
       scenario,
       countries,
       (country, own, abroad) => beginRun(country, own, effects, TAXONOMY, abroad),
       report,
+      pace,
     );
   });
   const world = (scenario: Scenario, report?: Report): Promise<WorldRun> =>
     linked(scenario, report).then(({ world: all }) => all);
-  const run = keepLast(async (scenario: Scenario, report?: Report): Promise<Run> => {
+  const run = keepLast(async (scenario, report, pace): Promise<Run> => {
     if (scenario.where === WORLD) {
       return (await world(scenario, report)).total;
     }
@@ -109,7 +128,7 @@ export function createHost(load: Load): Host {
       library.country(scenario.where),
       library.effects(),
     ]);
-    return simulate(country, scenario, effects, TAXONOMY, undefined, report);
+    return simulatePaced(country, scenario, effects, TAXONOMY, report, pace);
   }, 2);
   const ranged = keepLast(async (scenario: Scenario): Promise<RangeWork> => {
     const [country, effects] = await Promise.all([
@@ -182,6 +201,11 @@ export function createHost(load: Load): Host {
         : (await contrastOf(scenario, other)).next(),
     world,
     runInWorld,
+    cancel: scenario => {
+      const key = JSON.stringify(scenario);
+      run.forget(key);
+      linked.forget(key);
+    },
     effects: async () => {
       const [effects, file] = await Promise.all([library.effects(), library.sources()]);
       return effects.map(effect => withSources(effect, file));

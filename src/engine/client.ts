@@ -229,6 +229,8 @@ export function createSimulator(port: Port): Simulator {
       askAndFollow(onProgress, 'runInWorld', scenario, iso3),
     cancel: scenario => {
       const key = JSON.stringify(scenario);
+      // The worker stops the work at its next pause.
+      ask('cancel', scenario).catch(() => undefined);
       run.drop(key);
       world.drop(key);
       if (newestWorld?.key === key) {

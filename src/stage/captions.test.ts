@@ -143,17 +143,31 @@ describe('captions', () => {
     expect(texts.filter(text => text.includes('informal'))).toEqual([]);
   });
 
-  test('informal work is spoken of once it holds half a percent of the workers', () => {
+  test('informal work is spoken of once a tenth of those who lost their job live from it', () => {
     const [run] = runs;
-    const speaks = (share: number) =>
+    const start = run!.metrics.employed.baseline;
+    /** So many lost their job from month 24 on, and this part of them took informal work. */
+    const speaks = (lost: number, part: number) =>
       findMoments({
         ...run!,
-        informal: run!.informal.map((_, k) =>
-          k < 24 ? 0 : run!.metrics.employed.baseline * share,
-        ),
-      }).find(({ text }) => text.includes('informal'));
-    expect(speaks(0.004)).toBeUndefined();
-    expect(speaks(0.006)?.entry).toBe(24);
+        informal: run!.informal.map((_, k) => (k < 24 ? 0 : start * lost * part)),
+        metrics: {
+          ...run!.metrics,
+          employed: {
+            ...run!.metrics.employed,
+            values: run!.informal.map((_, k) => (k < 24 ? start : start * (1 - lost * (1 - part)))),
+          },
+        },
+      }).filter(({ text }) => text.includes('informal'));
+    // As in the United States: more than half a percent of the workers, but few of those who lost their job.
+    expect(speaks(0.18, 0.035)).toEqual([]);
+    expect(speaks(0.01, 0.4)).toEqual([]);
+    expect(speaks(0.18, 0.35)).toMatchObject([
+      { entry: 24, text: 'Some people who lost their job here take informal work, for less pay.' },
+    ]);
+    expect(speaks(0.1, 0.85).map(({ text }) => text)).toEqual([
+      'Most people who lost their job here take informal work, for less pay.',
+    ]);
   });
 
   test('no sentence stands beside a number that says something else', () => {

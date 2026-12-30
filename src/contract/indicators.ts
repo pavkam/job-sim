@@ -1118,6 +1118,22 @@ export const INDICATORS = [
     what: 'The pension of someone on the average wage after a full career, as a share of their pay',
   },
   {
+    id: 'capital_output_ratio',
+    unit: 'ratio',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Machines, buildings and roads, net of wear, as years of GDP',
+  },
+  {
+    id: 'depreciation_rate',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of the capital stock that wears out in a year',
+  },
+  {
     id: 'fund_returns_share_revenue',
     unit: 'share',
     by: '',

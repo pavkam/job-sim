@@ -137,7 +137,7 @@ $$
 \lim_{\varepsilon \to 0} R(\varepsilon) = 2.
 $$
 
-A kink at the start would leave $R$ at a distance from 2. Curvature (the wage curve is a power, taxes on pay follow pay to the power `tax_elasticity`) makes $R(\varepsilon) - 2$ shrink in proportion to $\varepsilon$, so the proof asks that halving $\varepsilon$ nearly halves the distance. In Japan the curvature is the largest of the six countries tried: $R(0.001) = 1.95$ for GDP after three years.
+A kink at the start would leave $R$ at a distance from 2. Curvature (the wage curve is a power, taxes on pay follow pay to the power `tax_elasticity`) makes $R(\varepsilon) - 2$ shrink in proportion to $\varepsilon$, so the proof asks that halving $\varepsilon$ nearly halves the distance, and that at the finest step, $\varepsilon = 0.00025$, it is below 0.05. A wider bar would let a kink through; a finer step only shows the limit closer. In Japan the curvature is the largest of the six countries tried: $R(0.001) = 1.95$ for GDP after three years.
 
 ## Where the model ends
 
