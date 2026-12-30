@@ -36,7 +36,7 @@ beforeAll(async () => {
       await answerTo(question, { run: host.run, runBeside: host.runInWorld }),
     );
   }
-}, 120_000);
+});
 
 /** The causes, at the end or in another month, the largest first. */
 const causesOf = (id: QuestionId, metric: 'gdp' | 'profits' | 'investment', month = MONTHS) => {
@@ -125,7 +125,7 @@ describe('the claims', () => {
     expect(amounts.get('pay')).toBeGreaterThan(0);
     expect(amounts.get('sales')).toBeLessThan(0);
     expect((await rangeAtEnd('profits', 'profits')).low).toBeGreaterThan(0);
-  }, 120_000);
+  });
 
   test('benefits: spending falls by less in every month, and the help shrinks when they run out', () => {
     const { line, given } = answerOf('benefits');
@@ -164,7 +164,7 @@ describe('the claims', () => {
     const { metrics } = await host.runInWorld(scenario, 'USA');
     const abroad = causesAt(metrics.gdp, 24).find(({ cause }) => cause.id === 'abroad');
     expect(abroad!.amount).toBeLessThan(0);
-  }, 120_000);
+  });
 
   test('mexico: it falls, by less than the United States', () => {
     const { line, given } = answerOf('mexico');
@@ -180,7 +180,7 @@ test('pay in shops falls in the whole range, and the question says how far', asy
   expect(high).toBeLessThan(0);
   expect(low).toBeLessThanOrEqual(best);
   expect(high).toBeGreaterThanOrEqual(best);
-}, 120_000);
+});
 
 test('what a question rests on is known, and the strength in tenfold is our own judgement', async () => {
   const effects = await host.effects();

@@ -41,6 +41,8 @@ export interface OutputSetup {
   readonly machinesImported: number;
   readonly statePay: number;
   readonly cheaperHiring: boolean;
+  /** The state's answer is training: what it pays out, it buys from schools. */
+  readonly buysTraining: boolean;
   /** For experiments only: the state buys this share of GDP at the start a year less, from month 1. */
   readonly stateCut: number;
 }
@@ -112,6 +114,7 @@ export function beginOutput(setup: OutputSetup): Output {
     let demandGdp = 0;
     // Per dollar a year of what the state buys at the start, in the mix of what it buys.
     const stateMove = setup.sectors.stateBuys > 0 ? -setup.stateCut / setup.sectors.stateBuys : 0;
+    const training = setup.buysTraining ? now.paidOut : 0;
     let capacityLost = 0;
     let capacityAdded = 0;
     let capacityGrown = 0;
@@ -146,7 +149,8 @@ export function beginOutput(setup: OutputSetup): Output {
           ? (homesRepairMove / setup.sectors.building[1]!) * setup.sectors.byHomesRepair[s]!
           : 0) -
         lostAbroad * setup.sectors.byExports[s]! +
-        stateMove * setup.sectors.byState[s]!;
+        stateMove * setup.sectors.byState[s]! +
+        (training / setup.gdp0) * setup.sectors.byTraining[s]!;
       setup.sales[s] = Math.max(0, 1 + move);
       const t = tierAt.get(s) ?? -1;
       const tier = setup.tiers[t];
@@ -243,13 +247,10 @@ export function beginOutput(setup: OutputSetup): Output {
     // What the machines cost is no saving: it is paid to those who make and run them, at home or abroad.
     state.savedPay = saved - machines;
     state.machines = machines;
+    const forState = setup.start.state - setup.stateCut * setup.gdp0 + training;
     const buyers = Math.max(
       1,
-      forHomes +
-        forInvestment +
-        setup.start.state -
-        setup.stateCut * setup.gdp0 +
-        setup.start.exports * (1 - lostAbroad),
+      forHomes + forInvestment + forState + setup.start.exports * (1 - lostAbroad),
     );
     const missingGoods = shortage * setup.gdp0;
     // Unrest can't destroy more than is made.
@@ -263,6 +264,7 @@ export function beginOutput(setup: OutputSetup): Output {
       owners: wanted.byOwners,
       ownersAbroad: wanted.byOwnersAbroad,
       profitsAbroad: wanted.byProfitsAbroad,
+      interest: wanted.byInterest,
       homes: byHomes,
       policy: byPolicy,
       rate: byRate,
@@ -288,9 +290,7 @@ export function beginOutput(setup: OutputSetup): Output {
       investment: book.change('investment', month),
       abroad: -setup.start.exports * lostAbroad,
       state: -setup.stateCut * setup.gdp0,
-      missing:
-        -notDelivered *
-        (setup.start.state - setup.stateCut * setup.gdp0 + setup.start.exports * (1 - lostAbroad)),
+      missing: -notDelivered * (forState + setup.start.exports * (1 - lostAbroad)),
     };
     // What the state makes with the people it hired.
     const madeForState = sumOf(now.hiredByState) * setup.statePay;
@@ -301,8 +301,10 @@ export function beginOutput(setup: OutputSetup): Output {
         wanted.informalNet -
         missingGoods -
         damage -
+        training -
         sumOf(Object.values(byBuyer)),
       policy: madeForState,
+      training,
       machines: -setup.machinesImported * machines,
     });
     book.add('profits', month, {

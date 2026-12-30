@@ -87,7 +87,7 @@ test('where both ends of the debt stand in words there is no bar beside them, an
   for (const cell of debts()) {
     expect(cell.querySelector('[aria-hidden="true"]') === null).toBe(both.includes(cell));
   }
-}, 30_000);
+});
 
 test('two moments to choose from only where they differ, and a word for as long as the ranges are missing', async () => {
   const host = exampleHost();
@@ -116,4 +116,4 @@ test('two moments to choose from only where they differ, and a word for as long 
     cleanup();
   }
   expect(seen).toEqual(new Set([true, false]));
-}, 60_000);
+});

@@ -8143,62 +8143,6 @@ FLK,sector_value_added,food_service,range,,,,agrees,reviewer-1,2026-12-29,Betwee
 FLK,sector_value_added,food_service,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
 FLK,sector_value_added,legal_account,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
 FLK,sector_value_added,legal_account,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,agri,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,agri,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,mining,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,mining,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,mfg_food,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,mfg_food,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,mfg_light,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,mfg_light,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,mfg_process,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,mfg_process,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,mfg_metal,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,mfg_metal,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,mfg_elec_veh,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,mfg_elec_veh,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,utilities,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,utilities,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,construction,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,construction,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,wholesale,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,wholesale,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,retail,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,retail,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,transport,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,transport,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,logistics,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,logistics,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,info_comms,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,info_comms,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,banking,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,banking,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,insurance,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,insurance,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,real_estate,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,real_estate,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,prof_other,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,prof_other,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,admin_support,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,admin_support,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,public_admin,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,public_admin,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,education,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,education,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,health,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,health,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,social_care,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,social_care,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,arts_sport,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,arts_sport,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,personal_household,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,personal_household,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,hotels,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,hotels,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,food_service,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,food_service,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
-FRO,sector_value_added,legal_account,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
-FRO,sector_value_added,legal_account,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
 GGY,sector_value_added,agri,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).
 GGY,sector_value_added,agri,second_source,,,,no_second_source,reviewer-1,2026-12-29,"Estimated by method m_fill_median; it fills a gap, so no published series exists to compare with. Checked only for range."
 GGY,sector_value_added,mining,range,,,,agrees,reviewer-1,2026-12-29,Between 0 and 1 (share of GDP).

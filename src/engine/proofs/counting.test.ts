@@ -46,7 +46,7 @@ beforeAll(async () => {
       country: await library.country(one.scenario.where),
     })),
   );
-}, 60_000);
+});
 
 /** Runs a check on every case. The first case that fails is printed with its seed and scenario. */
 function inEveryCase(check: (proved: Proved) => string | undefined): void {
@@ -278,11 +278,16 @@ describe('money', () => {
           at(run, 'otherStateSpending', m) +
           at(run, 'policyCost', m);
         const change = (id: MetricId): number => at(run, id, m) - run.metrics[id].baseline;
+        // What the central bank hands to the state is income of the state, and no tax.
+        const fromCentralBank = run.metrics.otherStateIncome.causes.find(
+          ({ id }) => id === 'centralBank',
+        )!.values[m]!;
         const kinds =
           change('taxOnPay') +
           change('taxOnSpending') +
           change('taxOnProfits') +
-          change('otherStateIncome');
+          change('otherStateIncome') -
+          fromCentralBank;
         if (apart(change('taxRevenue'), kinds, run.metrics.taxRevenue.baseline) >= EXACT) {
           return `tax income moved by ${change('taxRevenue')}, its kinds by ${kinds}`;
         }
@@ -311,7 +316,10 @@ describe('money', () => {
           bankRescue.values[m]! -
           bankRescue.values[m - 1]! -
           (budgetBalance.values[m]! - budgetBalance.baseline) / 12 / gdp.baseline;
-        const prices = debtOwed.causes.find(({ id }) => id === 'prices')!.values;
+        const byPrices = debtOwed.causes.filter(({ id }) => id === 'prices' || id === 'inflation');
+        const prices = debtOwed.values.map((_, k) =>
+          byPrices.reduce((sum, { values }) => sum + values[k]!, 0),
+        );
         const got =
           owed(debtOwed.values, m) -
           owed(debtOwed.values, m - 1) -
@@ -341,22 +349,23 @@ describe('money', () => {
     });
   });
 
-  // Theory: new debt costs the real rate, (1 + r) / (1 + expected inflation) - 1, on what was owed more last month (C13).
-  it('C13 interest is the real rate on the new debt', () => {
+  // Theory: what is owed more than at the start costs the rate of the start, in money, on what was owed last month (C13). What
+  // inflation takes from it is in the debt, not in the interest.
+  it('C13 interest is the rate of the start on the added debt', () => {
     inEveryCase(({ run, country }) => {
       const r = factOf(country, 'interest_rate_debt')?.value ?? 0;
-      const inflation = factOf(country, 'inflation_expected')?.value;
-      const rate = inflation === undefined ? r : (1 + r) / (1 + inflation) - 1;
       const { interestCost, debtOwed } = run.metrics;
+      const debt = interestCost.causes.find(({ id }) => id === 'debt')!.values;
       return firstMonth(run, m => {
         if (m === 0) {
           return undefined;
         }
-        const want = rate * (debtOwed.values[m - 1]! - debtOwed.baseline);
-        const got = interestCost.values[m]! - interestCost.baseline;
+        const want = r * (debtOwed.values[m - 1]! - debtOwed.baseline);
+        // What moved rates add on the loans taken since is apart: `bank` (stateDebt.test.ts).
+        const got = debt[m]!;
         return Math.abs(got - want) <= EXACT * Math.max(1, interestCost.baseline)
           ? undefined
-          : `interest rose by ${got}, the rate ${rate} on the new debt says ${want}`;
+          : `interest rose by ${got}, the rate ${r} on the new debt says ${want}`;
       });
     });
   });
@@ -402,7 +411,7 @@ describe('bounds', () => {
       }
     }
     expect(over).toEqual([]);
-  }, 30_000);
+  });
 
   // Jobs lost as a result are net: where customers spend more they bring jobs back, and the count falls below zero (F3).
   const counts = METRICS.filter(

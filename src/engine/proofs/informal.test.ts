@@ -72,7 +72,7 @@ describe('informal work', () => {
       const run = await runOf(one.scenario);
       cases.push({ one, run, a: offered(await library.country(one.scenario.where)) });
     }
-  }, 60_000);
+  });
 
   // Theory: people find informal work as fast as they find work there in normal times, times the part of all work that is
   // informal, and only those take it whom it leaves more. So in a month no more fall back on it than are offered it:
@@ -120,7 +120,7 @@ describe('informal work', () => {
         }
       });
     }
-  }, 60_000);
+  });
 });
 
 /** The run with other strengths for some effects. */
@@ -166,7 +166,7 @@ describe('pay in informal work', () => {
       ).toBeLessThanOrEqual(0.01 * expected);
     }
     expect(tried, 'countries with informal work').toBeGreaterThanOrEqual(3);
-  }, 60_000);
+  });
 
   // Theory: the gap g counts only for those who fell back. With nobody fallen back, pay is the same for every g, because the
   // usual pay W = s w_i + (1 - s) w_f already holds informal pay: no shock gives the same run for every g (W10).
@@ -185,7 +185,7 @@ describe('pay in informal work', () => {
         d!.metrics.labourIncome.values.slice(0, m),
       );
     }
-  }, 60_000);
+  });
 
   // Theory: a lost job costs p once. For given g, the income taken by p is the same share (1 - p) of everything those who fell
   // back would earn, so between two p the pay of those who fell back is in the ratio (1 - p1)/(1 - p2) (W11).
@@ -211,7 +211,7 @@ describe('pay in informal work', () => {
       Math.abs(gapAt2 / gapAt0 - 0.8),
       `month ${m}: ${gapAt0} and ${gapAt2}`,
     ).toBeLessThanOrEqual(0.01);
-  }, 60_000);
+  });
 
   // Theory: what newcomers earn, E, is what labour income gains by them, B, and what those who were there before lose, V. V is what
   // those of them who still have that work earned at the start, times the part of informal pay that crowding took. So V over that
@@ -249,5 +249,5 @@ describe('pay in informal work', () => {
       }
     }
     expect(months).toBeGreaterThan(500);
-  }, 60_000);
+  });
 });

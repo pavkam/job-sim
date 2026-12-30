@@ -37,6 +37,8 @@ export interface Wanted {
   readonly byOwners: number;
   readonly byOwnersAbroad: number;
   readonly byProfitsAbroad: number;
+  /** What those who hold the state's debt here spend of the interest they get. */
+  readonly byInterest: number;
   readonly byHomes: number;
   readonly wantedSpending: number;
   readonly bySales: number;
@@ -155,6 +157,8 @@ export interface PeopleNow {
   readonly taxPush: number;
   /** What owners have got so far of a change in profits after tax. Written by society. */
   readonly payoutMoved: number;
+  /** What those who hold the state's debt here have more to spend from its interest, after tax, dollars a year. Written by that debt. */
+  readonly interestHere: number;
   /** What those in work save more because they fear for their jobs, by group, dollars a year. Written by worry. */
   readonly savedOutOfWorry: Float64Array;
   /** Share less that each person in work gets done, for the same reason. Written by worry. */

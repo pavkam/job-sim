@@ -103,7 +103,7 @@ describe('worry about jobs', () => {
       }
     }
     expect(worried, 'some cases worry').toBeGreaterThan(5);
-  }, 60_000);
+  });
 
   // Theory: worry follows the speed of the rise of unemployment more than its level, so the same loss in one year worries
   // more at its worst than spread over three (K4).
@@ -118,5 +118,5 @@ describe('worry about jobs', () => {
         peak(slow),
       );
     }
-  }, 60_000);
+  });
 });

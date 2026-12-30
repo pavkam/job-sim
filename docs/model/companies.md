@@ -18,7 +18,7 @@ $$
 
 - $S_s$: sales compared with the start (`sales`). $\Delta C_b$: what buyer $b$ spends less: each of the 8 groups, owners, and what everyone shares alike. Each buyer cuts extras first, so $r_{b,s}$ says how much the sales of $s$ move per dollar that buyer spends less, suppliers included (see [What is cut first](spending.md#what-is-cut-first)). $\Delta I$: change in what investors want, also by the central bank's rate (see below). $x$: share of exports that other countries no longer buy (`lostAbroad`, only in the world run).
 
-Imports are taken out once, from the total: the table decides which businesses feel a loss, not how large it is. The state keeps buying as before.
+Imports are taken out once, from the total: the table decides which businesses feel a loss, not how large it is. The state keeps buying as before, and buys training from schools where that is its answer ([What could be done](answers.md)).
 
 No kind of business loses more than all its sales when nothing goes abroad: $b^X_s \le 1$. Where the weights say more, the mix of business in the data is too small for what the country exports, often because it is the median of similar countries (Taiwan's electronics are 2% of GDP with us and 23% in OECD TiVA). That kind loses all, and the rest falls on shops, the sales that are surely there, then on the others by their room. The sum $\sum_s \text{VA}_s\,b^X_s$ stays as it was, so GDP and the jobs lost abroad are the same in all; they sit partly in the wrong place. The run says so (`exportsOversold`: the share of exports moved and the kinds that lost all), and the app shows that the sources disagree, as for Turkmenistan and Guyana. In 35 of 180 countries more than 1% of exports is moved: Hong Kong 22%, Luxembourg 13%, Singapore 12%, Turkmenistan 6%, Taiwan 4%.
 
@@ -137,11 +137,11 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 | --- | --- | --- |
 | What can be made | −54.5 | −36.6 |
 | GDP | −149.8 (−0.49%) | −57.5 (−0.19%) |
-| of that: households buy less | −113.1 | −24.6 |
+| of that: households buy less | −113.1 | −24.4 |
 | investment | −44.2 | −18.2 |
 | less imported | +18.6 | +2.1 |
-| Profits | +45.0 | +186.0 |
-| of that: pay saved | +195.1 | +245.3 |
+| Profits | +45.0 | +185.9 |
+| of that: pay saved | +195.1 | +245.2 |
 | sales lost | −150.1 | −59.4 |
 
 With 80% kept, companies can still make more than customers want, so GDP falls only by what they don't buy. Profits rise, because companies save more in pay than they lose in sales. Bad loans rise by 0.5 points, below the threshold of 1 point, so banks don't lend less.

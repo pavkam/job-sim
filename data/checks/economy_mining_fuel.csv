@@ -1,0 +1,238 @@
+iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note,second_year,compared_value
+ABW,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+AFG,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+AGO,mining_fuel_share,,second_source,wb_wdi_rents,1,-20.066,differs_open,researcher-3,2026-12-30,"The OECD’s model and the World Bank’s rents disagree, and we found no reason that explains all of it.",2021,0.799
+AIA,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+ALA,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+ALB,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+AND,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+ARE,mining_fuel_share,,second_source,wb_wdi_rents,1,-15.896,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.841
+ARG,mining_fuel_share,,second_source,wb_wdi_rents,0.822,-11.465,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.728
+ARM,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+ASM,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+ATF,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+ATG,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+AUS,mining_fuel_share,,second_source,wb_wdi_rents,0.278,100.263,differs_open,researcher-3,2026-12-30,"The OECD’s model and the World Bank’s rents disagree, and we found no reason that explains all of it.",2021,0.557
+AUT,mining_fuel_share,,second_source,wb_wdi_rents,1,-45.593,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0.544
+AZE,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+BDI,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+BEL,mining_fuel_share,,second_source,wb_wdi_rents,1,-100,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0
+BEN,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+BFA,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+BGD,mining_fuel_share,,second_source,wb_wdi_rents,1,-5.772,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.942
+BGR,mining_fuel_share,,second_source,wb_wdi_rents,0.219,106.337,differs_open,researcher-3,2026-12-30,"The OECD’s model and the World Bank’s rents disagree, and we found no reason that explains all of it.",2021,0.451
+BHR,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+BHS,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+BIH,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+BLM,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+BLR,mining_fuel_share,,second_source,wb_wdi_rents,1,-33.605,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0.664
+BLZ,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+BMU,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+BOL,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+BRA,mining_fuel_share,,second_source,wb_wdi_rents,0.464,19.544,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.555
+BRB,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+BRN,mining_fuel_share,,second_source,wb_wdi_rents,1,-29.068,differs_open,researcher-3,2026-12-30,"The OECD’s model and the World Bank’s rents disagree, and we found no reason that explains all of it.",2021,0.709
+BTN,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+BWA,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+CAF,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+CAN,mining_fuel_share,,second_source,wb_wdi_rents,0.797,-5.348,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.754
+CHE,mining_fuel_share,,second_source,wb_wdi_rents,1,-100,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0
+CHL,mining_fuel_share,,second_source,wb_wdi_rents,0.005,-6.425,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.004
+CHN,mining_fuel_share,,second_source,wb_wdi_rents,0.735,-4.242,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.704
+CIV,mining_fuel_share,,second_source,wb_wdi_rents,0.409,-44.989,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.225
+CMR,mining_fuel_share,,second_source,wb_wdi_rents,1,-4.85,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.951
+COD,mining_fuel_share,,second_source,wb_wdi_rents,0.041,-47.768,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.022
+COG,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+COK,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+COL,mining_fuel_share,,second_source,wb_wdi_rents,0.878,-6.108,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.825
+COM,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+CPV,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+CRI,mining_fuel_share,,second_source,wb_wdi_rents,1,-100,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0
+CUB,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+CUW,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+CYM,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+CYP,mining_fuel_share,,second_source,wb_wdi_rents,0,,differs_open,researcher-3,2026-12-30,"The OECD’s model and the World Bank’s rents disagree, and we found no reason that explains all of it.",2021,0.258
+CZE,mining_fuel_share,,second_source,wb_wdi_rents,1,-46.935,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0.531
+DEU,mining_fuel_share,,second_source,wb_wdi_rents,0.602,-65.589,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0.207
+DJI,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+DMA,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+DNK,mining_fuel_share,,second_source,wb_wdi_rents,1,-7.688,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.923
+DOM,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+DZA,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+ECU,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+EGY,mining_fuel_share,,second_source,wb_wdi_rents,1,-8.409,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.916
+ERI,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+ESH,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+ESP,mining_fuel_share,,second_source,wb_wdi_rents,0.018,2006.808,differs_open,researcher-3,2026-12-30,"The OECD’s model and the World Bank’s rents disagree, and we found no reason that explains all of it.",2021,0.389
+EST,mining_fuel_share,,second_source,wb_wdi_rents,1,-22.195,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0.778
+ETH,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+FIN,mining_fuel_share,,second_source,wb_wdi_rents,0.43,-100,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0
+FJI,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+FLK,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+FRA,mining_fuel_share,,second_source,wb_wdi_rents,1,-96.863,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0.031
+FRO,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+FSM,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+GAB,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+GBR,mining_fuel_share,,second_source,wb_wdi_rents,1,-13.537,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.865
+GEO,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+GGY,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+GHA,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+GIN,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+GMB,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+GNB,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+GNQ,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+GRC,mining_fuel_share,,second_source,wb_wdi_rents,0.493,2.648,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.506
+GRD,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+GRL,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+GTM,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+GUM,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+GUY,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+HKG,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+HMD,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+HND,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+HRV,mining_fuel_share,,second_source,wb_wdi_rents,1,-58.042,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0.42
+HTI,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+HUN,mining_fuel_share,,second_source,wb_wdi_rents,1,-30.727,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0.693
+IDN,mining_fuel_share,,second_source,wb_wdi_rents,0.695,0.499,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.698
+IMN,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+IND,mining_fuel_share,,second_source,wb_wdi_rents,0.589,14.128,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.672
+IOT,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+IRL,mining_fuel_share,,second_source,wb_wdi_rents,0.652,-76.635,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0.152
+IRN,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+IRQ,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+ISL,mining_fuel_share,,second_source,,,,no_second_source,researcher-3,2026-12-30,The World Bank has no rents for this place.,,
+ISR,mining_fuel_share,,second_source,wb_wdi_rents,1,-79.769,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0.202
+ITA,mining_fuel_share,,second_source,wb_wdi_rents,1,-46.516,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0.535
+JAM,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+JEY,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+JOR,mining_fuel_share,,second_source,wb_wdi_rents,1,-54.284,differs_open,researcher-3,2026-12-30,"The OECD’s model and the World Bank’s rents disagree, and we found no reason that explains all of it.",2021,0.457
+JPN,mining_fuel_share,,second_source,wb_wdi_rents,0.16,82.643,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.292
+KAZ,mining_fuel_share,,second_source,wb_wdi_rents,0.708,1.432,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.718
+KEN,mining_fuel_share,,second_source,wb_wdi_rents,0.202,-44.756,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.112
+KGZ,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+KHM,mining_fuel_share,,second_source,wb_wdi_rents,1,-100,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0
+KIR,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+KNA,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+KOR,mining_fuel_share,,second_source,wb_wdi_rents,0.307,-53.626,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.143
+KWT,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+LAO,mining_fuel_share,,second_source,wb_wdi_rents,0,,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.121
+LBN,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+LBR,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+LBY,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+LCA,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+LIE,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+LKA,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+LSO,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+LTU,mining_fuel_share,,second_source,wb_wdi_rents,1,-47.737,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0.523
+LUX,mining_fuel_share,,second_source,wb_wdi_rents,0,,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2014,0
+LVA,mining_fuel_share,,second_source,wb_wdi_rents,1,-100,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0
+MAC,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+MAF,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+MAR,mining_fuel_share,,second_source,wb_wdi_rents,0.041,-83.8,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.007
+MCO,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+MDA,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+MDG,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+MDV,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+MEX,mining_fuel_share,,second_source,wb_wdi_rents,0.697,-17.967,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.572
+MHL,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+MKD,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+MLI,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+MLT,mining_fuel_share,,second_source,wb_wdi_rents,1,-100,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2009,0
+MMR,mining_fuel_share,,second_source,wb_wdi_rents,0.759,-3.993,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.729
+MNE,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+MNG,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+MNP,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+MOZ,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+MRT,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+MSR,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+MUS,mining_fuel_share,,second_source,wb_wdi_rents,1,-100,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2016,0
+MWI,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+MYS,mining_fuel_share,,second_source,wb_wdi_rents,1,-5.761,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.942
+NAM,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+NCL,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+NER,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+NFK,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+NGA,mining_fuel_share,,second_source,wb_wdi_rents,0.999,-2.717,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.972
+NIC,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+NIU,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+NLD,mining_fuel_share,,second_source,wb_wdi_rents,1,-10.31,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.897
+NOR,mining_fuel_share,,second_source,wb_wdi_rents,1,-0.655,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.993
+NPL,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+NRU,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+NZL,mining_fuel_share,,second_source,wb_wdi_rents,0.869,-39.768,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0.523
+OMN,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+PAK,mining_fuel_share,,second_source,wb_wdi_rents,0.959,-5.998,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.901
+PAN,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+PCN,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+PER,mining_fuel_share,,second_source,wb_wdi_rents,0.073,156.795,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.189
+PHL,mining_fuel_share,,second_source,wb_wdi_rents,0.233,14.954,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.268
+PLW,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+PNG,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+POL,mining_fuel_share,,second_source,wb_wdi_rents,0.502,-15.533,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.424
+PRI,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+PRK,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+PRT,mining_fuel_share,,second_source,wb_wdi_rents,0.269,-100,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0
+PRY,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+PSE,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+PYF,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+QAT,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+ROU,mining_fuel_share,,second_source,wb_wdi_rents,0.969,-12.772,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.845
+RUS,mining_fuel_share,,second_source,wb_wdi_rents,0.898,0.599,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.903
+RWA,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+SAU,mining_fuel_share,,second_source,wb_wdi_rents,0.996,-1.027,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.986
+SDN,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+SEN,mining_fuel_share,,second_source,wb_wdi_rents,0.002,1999.049,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.045
+SGP,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+SGS,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+SHN,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+SLB,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+SLE,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+SLV,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+SMR,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+SOM,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+SPM,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+SRB,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+SSD,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+STP,mining_fuel_share,,second_source,,,,no_second_source,researcher-3,2026-12-30,The World Bank has no rents for this place.,,
+SUR,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+SVK,mining_fuel_share,,second_source,wb_wdi_rents,0.547,-50.175,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0.273
+SVN,mining_fuel_share,,second_source,wb_wdi_rents,1,-48.614,differs_explained,researcher-3,2026-12-30,"The rents count what oil, gas, coal and ores earn above their cost, and leave out stone, sand and salt. The OECD counts all that is made, wages too.",2021,0.514
+SWE,mining_fuel_share,,second_source,wb_wdi_rents,0.046,-100,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0
+SWZ,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+SXM,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+SYC,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+SYR,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+TCA,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+TCD,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+TGO,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+THA,mining_fuel_share,,second_source,wb_wdi_rents,1,-19.552,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.804
+TJK,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+TKM,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+TLS,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+TON,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+TTO,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+TUN,mining_fuel_share,,second_source,wb_wdi_rents,1,-12.179,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.878
+TUR,mining_fuel_share,,second_source,wb_wdi_rents,0.299,32.462,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.396
+TUV,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+TWN,mining_fuel_share,,second_source,,,,no_second_source,researcher-3,2026-12-30,The World Bank has no rents for this place.,,
+TZA,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+UGA,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+UKR,mining_fuel_share,,second_source,wb_wdi_rents,0.423,15.867,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.49
+URY,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+USA,mining_fuel_share,,second_source,wb_wdi_rents,0.931,-8.105,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.855
+UZB,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+VAT,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+VCT,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+VEN,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+VGB,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+VIR,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+VNM,mining_fuel_share,,second_source,wb_wdi_rents,0.958,-90.344,differs_open,researcher-3,2026-12-30,"The OECD’s model and the World Bank’s rents disagree, and we found no reason that explains all of it.",2021,0.093
+VUT,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+WLD,mining_fuel_share,,second_source,wb_wdi_rents,0.798,-5.81,agrees,researcher-3,2026-12-30,"What each earns above its cost, within 20 points.",2021,0.752
+WLF,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+WSM,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+XKX,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+YEM,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,
+ZAF,mining_fuel_share,,second_source,wb_wdi_rents,0.508,-67.758,differs_open,researcher-3,2026-12-30,"The OECD’s model and the World Bank’s rents disagree, and we found no reason that explains all of it.",2021,0.164
+ZMB,mining_fuel_share,,second_source,wb_wdi_rents,0.012,1890.888,differs_open,researcher-3,2026-12-30,"The OECD’s model and the World Bank’s rents disagree, and we found no reason that explains all of it.",2021,0.247
+ZWE,mining_fuel_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 100%. An estimate has no second source.,,

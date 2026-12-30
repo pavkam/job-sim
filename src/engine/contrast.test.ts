@@ -81,7 +81,7 @@ test('the reasons are what the runs with facts of the other country say, and nea
     // One thing at a time leaves out what they do together: within a quarter of the gap (20.3% at most since the tiers).
     expect(Math.abs(sum - gap)).toBeLessThan(Math.abs(gap) / 4);
   }
-}, 60_000);
+});
 
 test('benefits decide how many need informal work, by what the law of each country pays', async () => {
   const library = openLibrary(load);
@@ -93,7 +93,7 @@ test('benefits decide how many need informal work, by what the law of each count
   };
   expect(informalIn(withFactsOf(usa, deu, 'benefits'))).toBeLessThan(informalIn(usa));
   expect(informalIn(withFactsOf(deu, usa, 'benefits'))).toBeGreaterThan(informalIn(deu));
-}, 60_000);
+});
 
 test('asked the other way round it gives the same reasons for the same country', async () => {
   const [one, back] = [await contrastOf('USA', 'DEU'), await contrastOf('DEU', 'USA')];
@@ -101,13 +101,13 @@ test('asked the other way round it gives the same reasons for the same country',
   expect([a.harder, b.harder]).toEqual(['own', 'other']);
   expect(b.gap).toBeCloseTo(-a.gap);
   expect(b.reasons.map(({ because }) => because)).toEqual(a.reasons.map(({ because }) => because));
-}, 60_000);
+});
 
 test('a country has nothing to explain against itself, nor has a month before the shock', async () => {
   const same = await contrastOf('FRA', 'FRA');
   expect(contrastAt(same, 'gdp', lastMonth(same))).toMatchObject({ gap: 0, reasons: [] });
   expect(contrastAt(await contrastOf('USA', 'DEU'), 'gdp', 0).reasons).toEqual([]);
-}, 60_000);
+});
 
 test('says nothing where the parts miss the gap by more than half', () => {
   const months = (value: number): Float32Array => Float32Array.of(value);
@@ -242,7 +242,7 @@ test('each sentence about a fact says what the model does with it', async () => 
       expect(Math.sign(withMore), `${id}: ${more ?? less}`).toBe(more === undefined ? -1 : 1);
     }
   }
-}, 60_000);
+});
 
 test('no country is left with less than the imports of either', async () => {
   const library = openLibrary(load);

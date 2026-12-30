@@ -73,7 +73,7 @@ describe('the builder and the run', () => {
       );
       cases.push({ seed, iso3, answers, drawn, run });
     }
-  }, 60_000);
+  });
 
   // Theory: the builder draws the jobs lost; the run applies them, so at the end of every year the run's jobs lost to the
   // shock are the builder's share of the jobs at the start (S1).

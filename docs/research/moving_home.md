@@ -32,6 +32,12 @@ What we need to know to let people go back when they lose their work: who may st
 
 An older Qatari law speaks of 90 days. Whoever reads only that is wrong by a factor of six.
 
+## What waits at home
+
+`origin_pay` and `origin_job_chance`: average pay and the share who have work among those who want it, in the countries of birth, weighted by how many come from each. For 227 places, all estimated. Script: `scripts/data/migrants_home.mjs`.
+
+Counted by what it buys, a worker in Qatar would have about a third of the average pay there, in Singapore and the USA a little more than a quarter, in Germany half. In Turkey, Lebanon, Jordan and Uganda most people from abroad fled a war. For them pay does not decide.
+
 ## What a move costs
 
 - Bayer and Juessen (2012): two thirds of a year of household income, for a move between US states. Their working paper of 2007 had 0.4 of a year. The older method gives two years, and they show why that is too much.

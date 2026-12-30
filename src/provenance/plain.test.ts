@@ -71,7 +71,7 @@ test('the notes and checks of every record are said in words', () => {
   });
   expect(said.length).toBeGreaterThan(10_000);
   expect(wrong([...new Set(said)].map(plainText))).toEqual([]);
-}, 30_000);
+});
 
 test('what is said stays a sentence', () => {
   expect(plainText('Our judgement, awaiting a study.')).toBe('Our judgement.');

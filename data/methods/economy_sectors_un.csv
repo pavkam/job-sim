@@ -1,5 +1,11 @@
 method_id,title,explanation,formula,inputs
-m_sector_un,Kinds of business from the seven branches of the UN,"The UN publishes for every country how much farming, mining with electricity and water, manufacturing, building, trade with hotels and restaurants, transport with communication, and all other services add to GDP. Each branch keeps that size.
+m_sector_accounts,Kinds of business inside a section of the country’s own accounts,"The country reports its value added by section, such as trade, finance or manufacturing. A section can hold more than one of our kinds of business: trade holds wholesale and shops, finance holds banks and insurers. The section keeps the size that the country reports.
+
+Inside a section
+The kinds of business share it by how many people work in each, times what a worker in that kind adds in the countries that tell them apart (the middle country). Where we have no count of the workers, the usual size of each kind counts instead.
+
+Where a country gives only one sum for mining, electricity and water, mining is told by what oil, gas, coal and ores earn there, as the World Bank estimates it.",value added of a kind = section / GDP * (workers of the kind * what one of them adds elsewhere) / the same summed over the section,employment_by_sector|sector_value_added
+m_sector_un,Kinds of business from the seven branches of the UN,"This country does not report its sections. The UN publishes for every country how much farming, mining with electricity and water, manufacturing, building, trade with hotels and restaurants, transport with communication, and all other services add to GDP. Each branch keeps that size.
 
 Inside a branch
 The kinds of business share the branch by how many people work in each, times what a worker in that kind adds in the countries that tell them apart (the middle country). Where we have no count of the workers, the usual size of each kind counts instead.
@@ -8,4 +14,4 @@ Mining, electricity and water
 An oil well adds a lot with few workers, so workers say little here. The World Bank estimates what oil, gas, coal and ores earn above their cost. Utilities take what this many workers usually add there. What is left of the branch is mining where the ground earns 1% of GDP or more, and power from rivers and the like where it earns less.
 
 What it can’t say
-Splits inside a branch are a reasoned guess. Compared with countries that have accounts of their own, the branches of the UN put 2% of the economy in another place (the middle country).","value added of a kind = branch / GDP * (workers of the kind * what one of them adds elsewhere) / the same summed over the branch; in mining, what the ground earns takes the place of the workers",employment_by_sector|sector_value_added|resource_rents_share_gdp
+Splits inside a branch are a reasoned guess. We tried it on the 78 countries that report each section themselves. The middle one is 0.5 points of GDP off in mining, 1.6 in banks and insurers and 2.4 in real estate. A place that lives from banks is further off.","value added of a kind = branch / GDP * (workers of the kind * what one of them adds elsewhere) / the same summed over the branch; in mining, what the ground earns takes the place of the workers",employment_by_sector|sector_value_added|resource_rents_share_gdp

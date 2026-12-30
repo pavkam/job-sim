@@ -28,7 +28,7 @@ beforeAll(async () => {
     GROUP_IDS.map(id => [id, { ...empty.groups[id], lost: empty.groups[id].lost.map(() => 0.02) }]),
   ) as unknown as typeof empty.groups;
   world = (await simulator.world({ ...empty, groups }))!;
-}, 60_000);
+});
 
 test('the sum ends on the jobs that the map counts as lost, and home and abroad are all that was lost to sales', async () => {
   for (const [c, iso3] of world.countries.entries()) {

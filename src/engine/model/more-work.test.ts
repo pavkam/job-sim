@@ -94,7 +94,7 @@ test('companies hire where pay fell only by our rule for it, and informal work i
       ).toBeLessThanOrEqual(12);
     }
   }
-}, 60_000);
+});
 
 test('reasons for pay, crime and welfare hold in every country after two hard years', async () => {
   const effects = await library.effects();
@@ -130,7 +130,7 @@ test('reasons for pay, crime and welfare hold in every country after two hard ye
     }
   }
   expect([...wrong]).toEqual([]);
-}, 60_000);
+});
 
 test('the (i) says why welfare costs stay as they were while many are out of work, where benefits have ended', async () => {
   const host = createHost(load);
@@ -175,7 +175,7 @@ test('shorter hours put crime off with the layoffs, they don’t add to it, in a
     }
   }
   expect(wrong).toEqual([]);
-}, 120_000);
+});
 
 test('longer benefits don’t raise crime over the whole run where people would otherwise take informal work', async () => {
   const effects = await library.effects();
@@ -211,4 +211,4 @@ test('people out of work don’t pile up in low-paid work and lift average pay, 
     }
   }
   expect(wrong).toEqual([]);
-}, 120_000);
+});

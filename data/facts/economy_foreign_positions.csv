@@ -1823,10 +1823,10 @@ KOR,investment_income_paid_share_gdp,direct,0.009208,share_of_gdp,2025,imf_bop_i
 KOR,investment_income_paid_share_gdp,shares,0.005021,share_of_gdp,2025,imf_bop_income,"IMF BOP, KOR, DB_T, P_F5_D4S, US dollars, 2025",measured,m_foreign_income,
 KOR,investment_income_paid_share_gdp,bonds,0.004746,share_of_gdp,2025,imf_bop_income,"IMF BOP, KOR, DB_T, P_F3_D41, US dollars, 2025",measured,m_foreign_income,
 KOR,investment_income_paid_share_gdp,loans,0.00338,share_of_gdp,2025,imf_bop_income,"IMF BOP, KOR, DB_T, O_F_D4P, US dollars, 2025",measured,m_foreign_income,
-KWT,foreign_assets_share_gdp,all,1.577,share_of_gdp,2025,imf_iip_kinds,"IMF IIP, KWT, A_P, IIP, US dollars, 2025",measured,m_foreign_position,
+KWT,foreign_assets_share_gdp,all,9.773,share_of_gdp,2025,imf_iip_kinds,"IMF IIP, KWT, A_P, IIP, US dollars, 2025",estimated,m_foreign_reckoned,"Published are 157.7% of GDP, without the Kuwait Investment Authority. Shares and bonds are reckoned back from what they earned. The fund also stands in swf_assets_share_gdp: never add the two."
 KWT,foreign_assets_share_gdp,direct,0.3875,share_of_gdp,2025,imf_iip_kinds,"IMF IIP, KWT, A_P, D, US dollars, 2025",measured,m_foreign_position,
-KWT,foreign_assets_share_gdp,shares,0.07073,share_of_gdp,2025,imf_iip_kinds,"IMF IIP, KWT, A_P, P_F5_MV, US dollars, 2025",measured,m_foreign_position,
-KWT,foreign_assets_share_gdp,bonds,0.1394,share_of_gdp,2025,imf_iip_kinds,"IMF IIP, KWT, A_P, P_F3_MV, US dollars, 2025",measured,m_foreign_position,
+KWT,foreign_assets_share_gdp,shares,6.915,share_of_gdp,2025,imf_bop_income,"IMF BOP, KWT, CD_T, P_F5_D4S, US dollars, 2025, over the middle return",estimated,m_foreign_reckoned,"Earned 10.5% of GDP, at the middle return of 102 places, 1.5%. The published 7.1% leave out the Kuwait Investment Authority. The fund also stands in swf_assets_share_gdp: never add the two."
+KWT,foreign_assets_share_gdp,bonds,1.491,share_of_gdp,2025,imf_bop_income,"IMF BOP, KWT, CD_T, P_F3_D41, US dollars, 2025, over the middle return",estimated,m_foreign_reckoned,"Earned 4.3% of GDP, at the middle return of 115 places, 2.9%. The published 13.9% leave out the Kuwait Investment Authority. The fund also stands in swf_assets_share_gdp: never add the two."
 KWT,foreign_assets_share_gdp,loans,0.5901,share_of_gdp,2025,imf_iip_kinds,"IMF IIP, KWT, A_P, O, US dollars, 2025",measured,m_foreign_position,
 KWT,foreign_assets_share_gdp,reserves,0.2597,share_of_gdp,2025,imf_iip_kinds,"IMF IIP, KWT, A_P, R, US dollars, 2025",measured,m_foreign_position,
 KWT,foreign_assets_share_gdp,derivatives,0.1293,share_of_gdp,2025,imf_iip_kinds,"IMF IIP, KWT, A_P, F_F7_T, US dollars, 2025",measured,m_foreign_position,

@@ -100,6 +100,44 @@ for (const iso3 of countries) {
   }
 }
 
+// Nobody earns more than a quarter of what a holding is worth, year after year. Where the books say so, one side is not whole.
+const PAIRS = [['foreign_assets_share_gdp', 'investment_income_received_share_gdp'], ['foreign_liabilities_share_gdp', 'investment_income_paid_share_gdp']];
+const strange = new Set();
+for (const [held, income] of PAIRS) {
+  for (const iso3 of countries) {
+    for (const kind of Object.keys(KINDS)) {
+      const [h, i] = [seen.get([iso3, held, kind].join('|')), seen.get([iso3, income, kind].join('|'))];
+      if (h !== undefined && i !== undefined && i > 0.005 && i > 0.25 * h) {
+        strange.add(iso3);
+        checks.push({ iso3, indicator: held, category: kind, ...CHK, checked_by: 'researcher-2', check: 'range', result: iso3 === 'KWT' ? 'differs_explained' : 'differs_open', note: 'The income of the year is ' + pct(i / h) + ' of what is held. Above a quarter, so the holding is counted too low, for example at what was once paid for it, or a part of it is missing.' + (iso3 === 'KWT' ? ' Here it is the state fund, and we reckon it back.' : '') });
+      }
+    }
+  }
+}
+// Kuwait counts what its state fund earns abroad, but not what the fund owns. So we reckon back from the income, with the middle return of the other places.
+const MISSING_FUND = 'KWT';
+const [HELD, EARNED] = PAIRS[0];
+const factOf = (kind) => facts.find((f) => f.iso3 === MISSING_FUND && f.indicator === HELD && f.category === kind);
+const published = seen.get([MISSING_FUND, HELD, 'all'].join('|'));
+let whole = published;
+for (const kind of ['shares', 'bonds']) {
+  const returns = countries
+    .filter((c) => !strange.has(c) && seen.get([c, HELD, kind].join('|')) > 0.001 && seen.has([c, EARNED, kind].join('|')))
+    .map((c) => seen.get([c, EARNED, kind].join('|')) / seen.get([c, HELD, kind].join('|')))
+    .sort((a, b) => a - b);
+  const middle = returns[Math.floor((returns.length - 1) / 2)];
+  const before = seen.get([MISSING_FUND, HELD, kind].join('|'));
+  const earned = seen.get([MISSING_FUND, EARNED, kind].join('|'));
+  const value = earned / middle;
+  whole += value - before;
+  Object.assign(factOf(kind), { value: sig(value), quality: 'estimated', method_id: 'm_foreign_reckoned', source_id: 'imf_bop_income', locator: 'IMF BOP, KWT, CD_T, ' + KINDS[kind][1] + ', US dollars, ' + factOf(kind).year + ', over the middle return', note: 'Earned ' + pct(earned) + ' of GDP, at the middle return of ' + returns.length + ' places, ' + pct(middle) + '. The published ' + pct(before) + ' leave out the Kuwait Investment Authority. The fund also stands in swf_assets_share_gdp: never add the two.' });
+}
+const fund = Number(readTable('data/facts/economy_state_wealth.csv').find((r) => r.iso3 === MISSING_FUND && r.indicator === 'swf_assets_share_gdp').value);
+Object.assign(factOf('all'), { value: sig(whole), quality: 'estimated', method_id: 'm_foreign_reckoned', note: 'Published are ' + pct(published) + ' of GDP, without the Kuwait Investment Authority. Shares and bonds are reckoned back from what they earned. The fund also stands in swf_assets_share_gdp: never add the two.' });
+const other = published + fund;
+checks.push({ iso3: MISSING_FUND, indicator: HELD, category: 'all', ...CHK, checked_by: 'researcher-2', check: 'second_source', second_source_id: 'us_ics_2025', second_value: sig(other), difference_pct: Number((100 * (other / whole - 1)).toFixed(1)), result: Math.abs(other / whole - 1) < 0.1 ? 'agrees' : 'differs_explained', note: 'The published position and the size of the fund as the U.S. State Department gives it, more than 1 trillion dollars, over GDP. That is a floor, of February 2025, and ours is of the end of the year. The middle return may also be lower than what the fund earns, which would make ours too high.' });
+console.log('Kuwait', published, '->', sig(whole), 'against', sig(other), '| strange', [...strange].join(' '));
+
 const out = (kind, head, rows) => writeFileSync('data/' + kind + '/economy_foreign_positions.csv', toCsv(head, rows));
 out('facts', ['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source_id', 'locator', 'quality', 'method_id', 'note'], facts);
 out('checks', ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'], checks);
@@ -111,6 +149,7 @@ out('sources', ['source_id', 'title', 'publisher', 'url', 'accessed', 'licence']
 out('methods', ['method_id', 'title', 'explanation', 'formula', 'inputs'], [
   { method_id: 'm_foreign_position', title: 'What a country owns and owes abroad', explanation: 'Each country tells the IMF what its people, companies, banks and state own in other countries at the end of the year, and what the rest of the world owns in it, at market value where there is one. We divide it by what the country makes in a year.\n\nDirect investment is a company or a lasting stake in one. Shares and bonds are holdings without a say in the company. Loans include deposits in banks abroad and unpaid bills. Reserves are what the central bank keeps.', formula: 'position at the end of the year / GDP', inputs: Object.keys(SIDES).slice(0, 2).join(';') },
   { method_id: 'm_foreign_income', title: 'What a country earns and pays on it', explanation: "Interest, dividends and profits that came in from abroad in the year, or went out, by the kind of holding that earned them, divided by GDP. Profits that a company keeps count as paid to its owner and invested again. Set against what is owned, it gives the return.", formula: 'investment income of the year / GDP', inputs: Object.keys(SIDES).slice(2).join(';') },
+  { method_id: 'm_foreign_reckoned', title: 'What Kuwait owns abroad, with its state fund', explanation: 'Kuwait tells the IMF what it earns abroad, with the income of its state fund, the Kuwait Investment Authority. What the fund owns is not in what the country reports, since the law forbids to say how much it has. So in the books the country would earn more on its shares in a year than they are worth.\n\nWe turn it round. We take what Kuwait earned on shares and on bonds and divide it by the return that the middle one of all other places earned on the same kind. Loans, reserves and stakes in companies stay as published.\n\nThe result is about a fifth above the published property and the size of the fund taken together. The U.S. State Department gives that size only as "more than 1 trillion dollars", early in the year. If the fund earns more than the middle place on what it owns, our number is too high.', formula: 'income of the year / middle return of the other places', inputs: 'investment_income_received_share_gdp;foreign_assets_share_gdp' },
 ]);
 const show = (iso3) => iso3 + ' ' + Object.keys(SIDES).map((s) => (seen.get(iso3 + '|' + s + '|all') ?? NaN).toFixed(3)).join('/');
 console.log(facts.length, 'facts,', new Set(facts.map((f) => f.iso3)).size, 'countries;', checks.filter((c) => c.category === 'all' && c.result !== 'agrees').length, 'totals of', checks.filter((c) => c.category === 'all').length, 'leave a rest');

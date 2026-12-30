@@ -301,6 +301,14 @@ export const CAUSES = {
       effects: ['profit_abroad_payout_share', 'profit_payout_households', 'mpc_dividends'],
     },
     {
+      id: 'interest',
+      up: 'Who holds the state’s debt gets more interest and spends part of it',
+      down: 'Who holds the state’s debt gets less interest and spends less',
+      moves: 'same',
+      from: 'interestHere',
+      effects: ['mpc_dividends'],
+    },
+    {
       id: 'homes',
       up: 'Homes are worth more, so their owners spend more',
       down: 'Homes are worth less, so their owners spend less',
@@ -514,6 +522,13 @@ export const CAUSES = {
       from: 'policyCost',
     },
     {
+      id: 'training',
+      up: 'Schools train people without work, and the state pays',
+      down: 'Schools train people without work, and the state pays',
+      only: true,
+      from: 'policyCost',
+    },
+    {
       id: 'machines',
       up: 'Companies pay for AI and robots. Part of that money goes to makers abroad',
       down: 'Companies pay for AI and robots. Part of that money goes to makers abroad',
@@ -599,6 +614,18 @@ export const CAUSES = {
       moves: 'same',
       from: 'housePrices',
     },
+    {
+      id: 'interest',
+      up: 'Tax on the interest that people here get',
+      down: 'Less tax on the interest that people here get',
+      moves: 'same',
+      from: 'interestHere',
+    },
+    {
+      id: 'centralBank',
+      up: 'The central bank earns more and hands it to the state',
+      down: 'The central bank earns less for the state',
+    },
   ],
   taxRevenue: [
     {
@@ -627,7 +654,14 @@ export const CAUSES = {
       up: 'More tax comes from property',
       down: 'Less tax comes from property',
       moves: 'same',
-      from: 'otherStateIncome',
+      from: 'housePrices',
+    },
+    {
+      id: 'interest',
+      up: 'More tax comes from interest on the state’s debt',
+      down: 'Less tax comes from interest on the state’s debt',
+      moves: 'same',
+      from: 'interestHere',
     },
   ],
   welfareCost: [
@@ -698,10 +732,50 @@ export const CAUSES = {
   interestCost: [
     {
       id: 'debt',
-      // Where prices are expected to rise faster than the interest, more debt costs less: so the direction isn't fixed.
       up: 'Interest on what the state has borrowed since the start',
-      down: 'Less interest: the state owes less, or prices rise faster than the interest',
+      down: 'Less interest: the state owes less than at the start',
+      moves: 'same',
       from: 'debtOwed',
+    },
+    {
+      id: 'bank',
+      up: 'Lenders expect the central bank to keep its rate higher, so new loans cost more',
+      down: 'Lenders expect the central bank to keep its rate lower, so new loans cost less',
+      effects: ['rate_on_gdp', 'rate_rule_inflation', 'rate_floor'],
+    },
+  ],
+  // The central bank lends no more when the state borrows more. So these can get more while all the interest together falls.
+  interestHere: [
+    {
+      id: 'banks',
+      up: 'Banks here get more on what the state owes them',
+      down: 'Banks here get less on what the state owes them',
+      from: 'interestCost',
+    },
+    {
+      id: 'funds',
+      up: 'Pension funds and insurers here get more',
+      down: 'Pension funds and insurers here get less',
+      from: 'interestCost',
+    },
+    {
+      id: 'others',
+      up: 'Households and companies here get more',
+      down: 'Households and companies here get less',
+      from: 'interestCost',
+    },
+    {
+      id: 'reserves',
+      up: 'The central bank pays banks more on the money they hold with it',
+      down: 'The central bank pays banks less on the money they hold with it',
+    },
+  ],
+  interestAbroad: [
+    {
+      id: 'lenders',
+      up: 'Lenders abroad get more on what the state owes them',
+      down: 'Lenders abroad get less on what the state owes them',
+      from: 'interestCost',
     },
   ],
   otherStateSpending: [],
@@ -725,6 +799,11 @@ export const CAUSES = {
       down: 'The state takes in less tax',
       moves: 'same',
       from: 'taxRevenue',
+    },
+    {
+      id: 'centralBank',
+      up: 'The central bank earns more and hands it to the state',
+      down: 'The central bank earns less for the state',
     },
     {
       id: 'welfare',
@@ -778,6 +857,12 @@ export const CAUSES = {
       effects: ['cost_price_pass_through'],
     },
     {
+      id: 'inflation',
+      up: 'Prices rise every year, so what the state has paid back since the start weighed more',
+      down: 'Prices rise every year, so what the state has borrowed since the start weighs less',
+      effects: [],
+    },
+    {
       id: 'rescue',
       up: 'The state rescues banks',
       down: 'The state rescues banks',
@@ -799,6 +884,12 @@ export const CAUSES = {
       up: 'Prices stay lower than without the shock, but the debt is owed in money, so it weighs more',
       down: 'Prices rise more than without the shock, but the debt is owed in money, so it weighs less',
       effects: ['cost_price_pass_through'],
+    },
+    {
+      id: 'inflation',
+      up: 'Prices rise every year, so what the state has paid back since the start weighed more',
+      down: 'Prices rise every year, so what the state has borrowed since the start weighs less',
+      effects: [],
     },
     {
       id: 'rescue',

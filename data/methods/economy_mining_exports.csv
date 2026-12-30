@@ -1,8 +1,9 @@
 method_id,title,explanation,formula,inputs
-m_mining_export_share,"What part of oil, gas and ores goes abroad","The OECD follows this trade for 80 places, and this country is not among them. So this is a guess from countries that are like it below the ground: the eight in which oil, gas, coal and ores earn the nearest to the same share of GDP. We take the middle value of what mining sells abroad there.
+m_mining_export_share,"What part of oil, gas and ores goes abroad","Trade records list every product that a country sells abroad. We add up what comes straight out of the ground: coal, crude oil, gas, ores, stone, salt, gold and rough gems. Then we divide by all that mining sells, at home and abroad. It is never more than 95%, as some is always used at home.
 
-Where it is mostly fuel
-Customs records show how much fuel the country sells abroad, refined fuel too. Mining can’t sell more than that, so the figure is cut to it where it is lower.
+What is not in it
+Refined fuel and smelted metal. Refineries and smelters make them, which are other kinds of business.
 
 How far off it can be
-We tried it on the 34 countries that the OECD does follow: the middle one is 13 points off.","share = min(median of the eight likes, exports of fuel / (value added of mining / (1 - what mining buys from others)))",sector_export_share|world_price_share_exports|exports|sector_value_added|sector_inputs
+We tried it on the 18 countries with much mining that the OECD follows: the middle one is 14 points off.","share = min(0.95, mined goods sold abroad / GDP / (value added of mining / (1 - what mining buys from others)))",sector_value_added|sector_inputs
+m_mining_export_share_fill,"What part of oil, gas and ores goes abroad, where trade records hide it","Some countries sell oil that shows in no trade record, for example under sanctions. Where the records show less than half of the exports that the national accounts have, we don’t use them. This is then a guess from the eight countries in which oil, gas, coal and ores earn the nearest to the same share of GDP: the middle value of what mining sells abroad there. In countries that we know, the middle one is 19 points off.",share = median of the eight likes,sector_export_share|exports

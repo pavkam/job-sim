@@ -191,6 +191,22 @@ export const METRICS = [
     what: 'What the state pays in a year on its debt',
   },
   {
+    id: 'interestHere',
+    unit: 'usd_per_year',
+    better: 'more',
+    combine: 'sum',
+    name: 'Interest paid to people here',
+    what: 'What banks, funds, companies and households of the country get in a year in interest on the state’s debt, before tax',
+  },
+  {
+    id: 'interestAbroad',
+    unit: 'usd_per_year',
+    better: 'less',
+    combine: 'sum',
+    name: 'Interest paid abroad',
+    what: 'What lenders in other countries get in a year in interest on the state’s debt',
+  },
+  {
     id: 'otherStateSpending',
     unit: 'usd_per_year',
     better: 'more',

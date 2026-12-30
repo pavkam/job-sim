@@ -562,6 +562,62 @@ export const INDICATORS = [
     what: 'How much of all farm output comes from farms of people and families. Every country draws the line in its own way',
   },
   {
+    id: 'household_kind',
+    unit: 'share',
+    by: 'household_kind',
+    topic: 'society',
+    need: 'app',
+    what: 'In which kind of household people of 25 to 54 live: alone, as a couple, with children or in a wider household',
+  },
+  {
+    id: 'at_work_by_household_kind',
+    unit: 'share',
+    by: 'sex|household_kind',
+    topic: 'labour',
+    need: 'app',
+    what: 'How many women and how many men of 25 to 54 work, by the kind of household they live in',
+  },
+  {
+    id: 'other_earner_share',
+    unit: 'share',
+    by: '',
+    topic: 'labour',
+    need: 'app',
+    what: 'Of all who work, how many live with somebody else who works. For the household budget, not read yet',
+  },
+  {
+    id: 'inflation_target_since',
+    unit: 'calendar_year',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Since which year the central bank has stated an aim for inflation. For the tests with past crises',
+  },
+  {
+    id: 'company_loss_ends',
+    unit: 'share',
+    by: 'answer',
+    topic: 'economy',
+    need: 'app',
+    what: 'Whether a company loses the right to set an old loss against later profit after some years, 1 for the answer. For the tax on profits, not read yet',
+  },
+  {
+    id: 'company_loss_years',
+    unit: 'years',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'For how many years a company may set an old loss against later profit, where there is an end. Not read yet',
+  },
+  {
+    id: 'company_loss_share',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Up to what share of the profit of a year a company may set old losses against it. Not read yet',
+  },
+  {
     id: 'electricity_access',
     unit: 'share',
     by: '',
@@ -672,6 +728,15 @@ export const INDICATORS = [
     topic: 'economy',
     need: 'app',
     what: 'The interest rate the central bank sets, a year',
+  },
+  {
+    id: 'policy_rate_abroad',
+    unit: 'share',
+    // The country's own money is left out with everybody who uses it or holds theirs to it.
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'The mean interest rate that the central banks of all other moneys set, a year, weighted by trade',
   },
   {
     id: 'anchor_currency',
@@ -940,6 +1005,14 @@ export const INDICATORS = [
     topic: 'economy',
     need: 'app',
     what: 'Share of the spending of this fifth of incomes that is rent paid to a landlord, all households counted, owners too',
+  },
+  {
+    id: 'actual_rent_share',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'engine',
+    what: 'Rent that tenants really pay, as a share of all that households spend in the national accounts',
   },
   {
     id: 'construction_share_by_buyer',
@@ -1544,6 +1617,22 @@ export const INDICATORS = [
     topic: 'labour',
     need: 'app',
     what: 'Share of the people born abroad who live here that were born in this country',
+  },
+  {
+    id: 'origin_pay',
+    unit: 'usd_per_year',
+    by: 'measure',
+    topic: 'labour',
+    need: 'app',
+    what: 'Average pay in the countries that the people from abroad come from, by how many come from each. Not read yet',
+  },
+  {
+    id: 'origin_job_chance',
+    unit: 'share',
+    by: '',
+    topic: 'labour',
+    need: 'app',
+    what: 'Share of those who want work and have it, in the countries that the people from abroad come from. Not read yet',
   },
   {
     id: 'net_migration_rate',
@@ -2188,6 +2277,22 @@ export const INDICATORS = [
     what: "Share of the state's income that comes from returns on its reserves",
   },
   {
+    id: 'mining_fuel_share',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'How much of what mines and wells make is oil, gas and coal. The rest is ores, stone and sand',
+  },
+  {
+    id: 'mining_state_share',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'What the state gets of all that mines and wells make, through taxes, fees, its own share and its companies',
+  },
+  {
     id: 'resource_share_revenue',
     unit: 'share',
     by: '',
@@ -2455,6 +2560,20 @@ const FARM_WORKER_NAMES: Readonly<Record<string, string>> = {
   alone: 'On their own',
   helping: 'Helping their family',
 };
+const HOUSEHOLD_NAMES: Readonly<Record<string, string>> = {
+  alone: 'Alone',
+  couple: 'As a couple',
+  couple_children: 'As a couple with children',
+  parent_alone: 'Alone with children',
+  wider: 'In a wider household',
+  women: 'Women',
+  men: 'Men',
+};
+const MEASURE_NAMES: Readonly<Record<string, string>> = {
+  money: 'In dollars',
+  buys: 'By what it buys there',
+};
+const LOSS_NAMES: Readonly<Record<string, string>> = { yes: 'After some years', no: 'Never' };
 const HELD_NAMES: Readonly<Record<string, string>> = { yes: 'It did', no: 'It did not' };
 const EDGE_NAMES: Readonly<Record<string, string>> = { from: 'From', to: 'To' };
 const MONEY_NAMES: Readonly<Record<string, string>> = {
@@ -2513,7 +2632,11 @@ export const PART_NAMES: Readonly<Partial<Record<string, Readonly<Record<string,
   loans_in_foreign_currency_by_borrower: BORROWER_NAMES,
   foreign_owed_in_currency: MONEY_NAMES,
   money_held_down: HELD_NAMES,
+  company_loss_ends: LOSS_NAMES,
   farm_workers_by_status: FARM_WORKER_NAMES,
+  origin_pay: MEASURE_NAMES,
+  household_kind: HOUSEHOLD_NAMES,
+  at_work_by_household_kind: HOUSEHOLD_NAMES,
   money_held_down_years: EDGE_NAMES,
   foreign_owned_in_currency: MONEY_NAMES,
   people_by_workplace_size: SIZE_NAMES,

@@ -104,7 +104,7 @@ describe('the rough range of the world', () => {
       expect(gdp.low[m]).toBeLessThanOrEqual(Math.fround(value));
       expect(gdp.high[m]).toBeGreaterThanOrEqual(Math.fround(value));
     });
-  }, 60_000);
+  });
 
   it('goes on while small questions are asked, as by someone who opens one (i) after another', async () => {
     const { simulator, calls, spares } = connect(8);
@@ -121,7 +121,7 @@ describe('the rough range of the world', () => {
     expect((await ranges)?.rough).toBe(true);
     expect(spares.length, 'no worker had to begin again').toBeLessThanOrEqual(4);
     expect(calls.filter(call => call.startsWith('worldDraw')).length).toBe(WORLD_DRAWS);
-  }, 60_000);
+  });
 
   it('gives every core back at once when another run is asked for, and goes on where it was', async () => {
     const { simulator, calls, spares, live } = connect(8);
@@ -136,7 +136,7 @@ describe('the rough range of the world', () => {
     await asked;
     expect((await ranges)?.rough).toBe(true);
     expect(spares.length, 'workers were started again').toBeGreaterThan(1);
-  }, 60_000);
+  });
 
   it('puts an effect at the same place within its range in every country of a draw', () => {
     const countries = ['USA', 'DEU', 'BRA'].map(iso3 => exampleCountry(iso3));

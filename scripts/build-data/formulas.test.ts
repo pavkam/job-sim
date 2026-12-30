@@ -61,7 +61,7 @@ describe('formulas as maths', () => {
       }
     }
     expect(wrong).toEqual([]);
-  }, 60_000);
+  });
 
   it('keep their file in the agreed columns', () => {
     const header = readFileSync(join(root, 'formulas/methods.csv'), 'utf8').split('\n')[0];

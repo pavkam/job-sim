@@ -67,7 +67,7 @@ beforeAll(async () => {
       runs: await Promise.all([0.5, 1, 1.5].map(lambda => runOf(scaled(one, lambda)))),
     });
   }
-}, 60_000);
+});
 
 describe('debts and society', () => {
   // Theory: arrears, bad loans, empty offices, crime, illness, early deaths, resentment and unrest all rise with the share

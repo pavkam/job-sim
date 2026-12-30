@@ -25,7 +25,7 @@ beforeAll(async () => {
   const [desk] = STORIES;
   const scenario = scenarioFor(WORLD, { draft: desk!.draft, outputKept: 0.8, benefits: 1 });
   whole = await exampleHost().world(scenario, undefined, part => parts.push(part));
-}, 60_000);
+});
 beforeEach(() => {
   vi.stubGlobal(
     'ResizeObserver',

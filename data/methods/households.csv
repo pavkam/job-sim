@@ -1,0 +1,15 @@
+method_id,title,explanation,formula,inputs
+m_household_kind,In which kind of household people live,"Of all people aged 25 to 54, the shares who live alone, with a partner, with a partner and children, alone with children, or in a wider household, for example with parents or grown-up brothers and sisters.
+
+We leave out surveys that show almost nobody alone or in a couple, since they did not ask who belongs to whom.",people in this kind of household / people in all five kinds,
+m_other_earner,Does somebody else at home earn?,"Of all who work, how many live with another person who works. When one of them loses the job, the household still has a wage.
+
+We know how many women and how many men in each kind of household work, but not who lives with whom. So we take it that the one has nothing to do with the other. In a wider household we count one more grown-up. Who lives alone, or alone with children, has nobody else.
+
+The number is rather too low, for two reasons: those who work often live with others who work, and a wider household can have more than two grown-ups.
+
+The test
+For couples with children Eurostat counts in how many one or both work. In 27 countries our guess is 1.6 points too low in the middle case, and at most 12 points.","couples: 2 x women x men / (women + men), with the shares who work. All: the average over those who work",household_kind; at_work_by_household_kind
+m_other_earner_filled,Does somebody else at home earn? Filled,"For this country we found no survey. We take the middle one of the places of the same income level in the same part of the world, or of the same income level anywhere where there are fewer than five.
+
+Places where more than half of the workers come from abroad, or of all people where nobody counts the workers, stay empty, such as Qatar and the Emirates: most of these workers live without their family.",median of the places like it,other_earner_share

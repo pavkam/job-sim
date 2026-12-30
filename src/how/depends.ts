@@ -33,6 +33,25 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   energy_price_world_demand: 'How much cheaper oil gets when the world buys less',
   metal_price_world_demand: 'How much cheaper ores and metals get when the world buys less',
   food_price_world_demand: 'How much cheaper food gets when the world buys less',
+  fuel_supply_by_price:
+    'How much less oil, gas and coal the world offers at a lower price, at first',
+  fuel_demand_by_price: 'How much more oil, gas and coal the world buys at a lower price, at first',
+  fuel_supply_by_price_years:
+    'How much less oil, gas and coal the world offers at a lower price, in the end',
+  fuel_demand_by_price_years:
+    'How much more oil, gas and coal the world buys at a lower price, in the end',
+  metals_supply_by_price:
+    'How much less ores and metals the world offers at a lower price, at first',
+  metals_demand_by_price: 'How much more ores and metals the world buys at a lower price, at first',
+  metals_supply_by_price_years:
+    'How much less ores and metals the world offers at a lower price, in the end',
+  metals_demand_by_price_years:
+    'How much more ores and metals the world buys at a lower price, in the end',
+  food_supply_by_price: 'How much less food the world offers at a lower price, at first',
+  food_demand_by_price: 'How much more food the world buys at a lower price, at first',
+  food_supply_by_price_years: 'How much less food the world offers at a lower price, in the end',
+  food_demand_by_price_years: 'How much more food the world buys at a lower price, in the end',
+  commodity_price_years: 'How long sellers and buyers of raw materials take to change what they do',
   resource_revenue_price_pass:
     'How much the state loses from oil and mining when their price falls',
   early_retirement_y15_44: 'How many who lose a job when under 45 retire',
@@ -68,6 +87,15 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   fiscal_tax_share: 'How much of the saving comes from taxes',
   automation_cost_share_robots: 'What a robot costs against the pay it replaces',
   automation_cost_share_ai: 'What AI costs against the pay it replaces',
+  ai_setup_cost: 'What an AI system costs to build',
+  ai_upkeep_cost: 'What an AI system costs a year',
+  ai_system_life: 'How long an AI system lasts',
+  ai_seat_price: 'What AI by subscription costs',
+  software_rollout_multiple: 'What learning new software costs',
+  robot_system_cost: 'What a robot costs, built in',
+  robot_life: 'How long a robot works',
+  robot_price_fall: 'How fast robots get cheaper',
+  ai_use_price_fall: 'How fast the use of AI gets cheaper',
   nairu_follow_speed: 'How fast normal unemployment follows a long rise',
   fisher_consumption_elasticity: 'How much falling prices weigh on spending through debts',
   household_debt_payment_rate: 'How much household debt is paid off each year',
@@ -281,6 +309,7 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   wealth_effect_housing: 'How much less people spend when their homes lose value',
   wealth_effect_stocks: 'How much less people spend when their shares lose value',
   owners_patience: 'How much people value today over next year',
+  rate_gap_lasts_months: 'How long a central bank stays away from the others',
   trade_price_years: 'How far buyers move to the cheaper country in the end',
   trade_price_first_year: 'How far buyers move to the cheaper country within a year',
   equity_flow_multiplier: 'How far share prices move when shares are bought or sold',

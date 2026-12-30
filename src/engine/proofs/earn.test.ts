@@ -107,7 +107,7 @@ describe('what people earn in a run', () => {
     }
     expect(informal, 'some cases have people in informal work').toBeGreaterThan(5);
     expect(out, 'some months have people out of work').toBeGreaterThan(100);
-  }, 60_000);
+  });
 
   // Theory: at the start the published figures stand, and without a shock nothing moves (Q3). Half the people earn less than the
   // middle one, so the best paid tenth begins above it, and the line, which keeps what it buys, never moves (Q4).
@@ -156,7 +156,7 @@ describe('what people earn in a run', () => {
     expect(wrong).toEqual([]);
     expect(shown).toBeGreaterThan(150);
     expect(poor, 'countries whose start the model comes near by itself').toBeGreaterThan(70);
-  }, 60_000);
+  });
 
   // Theory: who loses a job gets less than before, and more people looking for work hold down the pay of the others. So twice the
   // losses never leave fewer people below a line that stands still (Q6).
@@ -181,7 +181,7 @@ describe('what people earn in a run', () => {
         `${where}, month ${fewer}: ${twice[fewer]} after twice the losses, ${once[fewer]} after once`,
       ).toBe(-1);
     }
-  }, 60_000);
+  });
 });
 
 describe('the (i) of what people earn', () => {

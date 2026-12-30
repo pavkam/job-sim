@@ -57,7 +57,7 @@ test('an answer is explained by the causes that differ, not by the losses that a
   for (const { own, other } of behind) {
     expect(own).not.toBe(other);
   }
-}, 60_000);
+});
 
 test('the cost of an answer says what the money changes', async () => {
   const { cost, numbers } = await whatChanges(
@@ -67,7 +67,7 @@ test('the cost of an answer says what the money changes', async () => {
   expect(cost).toBeGreaterThan(1e9);
   const without = numbers.find(({ figure }) => figure.id === 'noIncome')!;
   expect(without.own).toBeLessThan(without.other);
-}, 60_000);
+});
 
 test('a row says in words which way it goes', () => {
   const words = (own: number, other: number) => rowWords({ name: '', own, other }, String);
@@ -87,7 +87,7 @@ test('a gap that nobody can see is no difference, and has no empty line', async 
   expect(gap!.rows).toEqual([]);
   expect(differs(gap!)).toBe(false);
   expect(behind).toEqual([]);
-}, 60_000);
+});
 
 /** A number that stood at 100, with one cause. */
 const told = (value: number, amount: number, cause: Pick<Cause, 'from' | 'moves'>) =>

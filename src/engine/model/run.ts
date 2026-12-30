@@ -42,6 +42,7 @@ import type { Currency } from './currency';
 import { beginMoney, type BankAbroad, type MoneyTold } from './money';
 import { beginSociety, infantsAt, societyStart } from './society';
 import { beginState } from './state';
+import { beginStateDebt, HOLDERS_HERE, holdersOf } from './stateDebt';
 import { splitOccupations } from './occupations';
 import { prepare, type Start } from './start';
 import { beginRescue } from './rescue';
@@ -253,13 +254,7 @@ export function beginRun(
   const stateIncome = stateSpending + share('government_balance');
   const { taxes } = start;
   const debtInterest = share('public_debt') * fact('interest_rate_debt');
-  // New debt costs the real rate where the inflation expected is known: the rest of the interest only makes up for rising prices,
-  // which the model doesn't have. What the state pays on its old debt at the start is measured, so it stays as it is.
-  const expected = factOf(country, 'inflation_expected')?.value;
-  const rateOnNewDebt =
-    expected === undefined
-      ? fact('interest_rate_debt')
-      : (1 + fact('interest_rate_debt')) / (1 + expected) - 1;
+  const heldAtStart = holdersOf(country);
   const taxOnPay = taxes.income + taxes.social;
   const taxOnSpending = taxes.consumption + taxes.trade;
   const policing = share('police_spending') + share('prison_spending');
@@ -290,6 +285,10 @@ export function beginRun(
     healthCost: share('health_spending'),
     policingCost: policing,
     interestCost: debtInterest,
+    interestHere:
+      debtInterest * HOLDERS_HERE.reduce((sum, id) => sum + heldAtStart[id], 0) +
+      share('public_debt') * heldAtStart.central_bank * (definition.money.currency.rate ?? 0),
+    interestAbroad: debtInterest * heldAtStart.abroad,
     otherStateSpending:
       stateSpending -
       share('welfare_spending') -
@@ -534,6 +533,7 @@ export function beginRun(
     machinesImported: clamp(factOf(country, 'machine_import_share')?.value ?? 1 - kept, 0, 1),
     statePay,
     cheaperHiring: scenario.policy === 'cheaperHiring',
+    buysTraining: scenario.policy === 'training',
     stateCut: probe?.stateCut ?? 0,
   });
   const demand = beginDemand(e, {
@@ -548,9 +548,22 @@ export function beginRun(
     stateInvests: fact('state_investment_share_gdp'),
     stateItself: taxonomy.sectors.findIndex(({ id }) => id === 'public_admin'),
   });
+  const taxesAtWork = definition.taxation.rule({ brings: taxes, onIncome: e.incomeTax });
+  const debtYears = factOf(country, 'debt_maturity')?.value ?? 1;
+  const stateDebt = beginStateDebt({
+    owed0: base.debtOwed,
+    rate0: fact('interest_rate_debt'),
+    inflation: factOf(country, 'inflation_expected')?.value ?? 0,
+    years: debtYears,
+    heldBy: heldAtStart,
+  });
+  // What the central bank does to its rate doesn't reach what the state pays yet. First comes a rule for what lenders expect of it in
+  // the years ahead: with today's, they'd take each cut to last for ever (docs/model/state-budget-plan.md).
+  const bankMoved = (): number => 0;
+  const expectedMoved = (): number => 0;
   const state = beginState(e, {
     start,
-    taxes: definition.taxation.rule({ brings: taxes, onIncome: e.incomeTax }),
+    taxes: taxesAtWork,
     kept,
     priceLevel: () => moneyLast?.priceLevel ?? 1,
     gdp0,
@@ -563,7 +576,10 @@ export function beginRun(
     policing,
     crimeCost0: base.crimeCost,
     insuranceLosses0: base.insuranceLosses,
-    rateOnNewDebt,
+    debt: stateDebt,
+    bankMoved,
+    expectedMoved,
+    rateOnDebt: fact('interest_rate_debt'),
     stateCut: probe?.stateCut ?? 0,
     statePay,
     savedCost,
@@ -598,6 +614,10 @@ export function beginRun(
     },
     get payoutMoved() {
       return society.payoutMoved();
+    },
+    get interestHere() {
+      const { toSpend, taxed } = stateDebt.interest(bankMoved());
+      return toSpend - taxesAtWork.onInterest(taxed, start.labourIncome);
     },
     savedOutOfWorry: worry.saved,
     get lessDone() {

@@ -77,5 +77,5 @@ describe('what types don’t see', () => {
       Number(new RegExp(`${name}:\\s+([\\d.]+)`).exec(said)?.[1] ?? Number.NaN);
     expect(of('Memory used')).toBeLessThan(1_500_000);
     expect(of('Total time')).toBeLessThan(15);
-  }, 60_000);
+  });
 });

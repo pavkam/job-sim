@@ -90,9 +90,9 @@ The state's own purchases stay as at the start, so $G$ adds nothing.
 
 **C9. Causes add up.** Every series $Z$ is its start plus the parts that pushed it: $Z_m - Z^0 = \sum_c \Delta Z_{c,m}$.
 
-**C10. Taxes move with their kinds**: $T_m - T^0 = \sum_k (T^k_m - T^{k,0})$ + the change of other income.
+**C10. Taxes move with their kinds**: $T_m - T^0 = \sum_k (T^k_m - T^{k,0})$ + the change of other income, but for what the central bank hands to the state, which is no tax.
 
-**C11. The balance is income less spending**: $B_m = R_m - X_m$, with $X$ the sum of welfare, health, police and prisons, interest, the rest and the cost of a policy.
+**C11. The balance is income less spending**: $B_m = R_m - X_m$, with $R$ the taxes and what the central bank hands over, and $X$ the sum of welfare, health, police and prisons, interest, the rest and the cost of a policy.
 
 **C12. The deficit is the change in debt.** The balance is a yearly rate, so a month adds a twelfth of its change:
 
@@ -100,18 +100,17 @@ $$
 D_m - D_{m-1} = -\frac{B_m - B^0}{12\,Y^0}, \qquad D_0 = D^0.
 $$
 
-Only the change in the balance moves the debt: the baseline is held still, so a deficit at the start is part of the start.
+Only the change in the balance moves the debt: the baseline is held still, so a deficit at the start is part of the start. What prices take from it is apart: those that move by the shock (D2p), and those that rise as people expect, which take $\frac{\pi^e}{1 + \pi^e}\,(D_{m-1} - D^0)$ a year from what was borrowed since the start.
 
 **C12b. Shown is the debt against the GDP of the same month**, as statistics do: $d_m = D_m\,Y^0 / Y_m$. Its causes are those of $D_m$, and what GDP does by itself, $D_m\,(Y^0/Y_m - 1)$. Both are in prices of the start, so prices are in it only once, through what is owed (D2p). The world's is what all states owe over the GDP of all. Identity.
 
-**C13. Interest is the real rate on the new debt.** Debt at the start costs what it costs; new debt costs the real rate, because the model has no rising prices to make up for the rest of the interest:
+**C13. Interest is the rate of the start on the added debt**, and apart from it what loans cost more or less because the central bank moved its rate:
 
 $$
-X^{\text{interest}}_m - X^{\text{interest},0} = r_{\text{new}}\,(D_{m-1} - D^0)\,Y^0, \qquad
-r_{\text{new}} = \frac{1 + r}{1 + \pi^e} - 1  \text{ where } \pi^e \text{ is known, else } r.
+X^{\text{interest}}_m - X^{\text{interest},0} = r\,(D_{m-1} - D^0)\,Y^0 + \sum_{\text{loans}} L\,\Delta r_L.
 $$
 
-The rule for $r_{\text{new}}$ is a judgement (see [The state](state.md)); that interest follows from it is an identity.
+$r$ is the rate in money, and inflation takes its part from the debt (C12), not from the interest. Each loan keeps the rate of its day until it falls due ([The state](state.md#what-the-debt-costs-and-who-gets-it)). In a run the sum is 0 for now, because the rule for what lenders expect of the bank isn't there yet. The loans are proved to carry it: a cut reaches two thirds of the debt once the loans have run their mean time, and no new loan costs less than nothing ([stateDebt.test.ts](../../src/engine/model/stateDebt.test.ts)). Identity; that lenders don't ask for more when the debt grows is a gap until states save.
 
 **C14. Fifths share all income**: $f_{q,m} \ge 0$ and $\sum_q f_{q,m} = 1$.
 
@@ -193,7 +192,7 @@ $\Delta\bar O^{\text{grown}}$ is what people hired beyond the start add because 
 
 Not an identity: a lost job takes what it made (for $k < 1$) and the pay its people spent; the pay saved becomes profit, of which owners spend $\omega\,\mu_{10}$ = 0.25 a dollar (`profit_payout` × `mpc_by_band`). If the jobless cut their spending by less than that share of their pay, spending could rise. With the effects as they are (`consumption_drop_no_income` and the rest), it holds in every case tried. If an effect changes and it fails, that is the reason to look at first.
 
-**M4. The loop settles.** Each round of the loop passes on a share below 1 of the round before, because people spend only part of a lost dollar, part of it is imported and part taxed. So after a shock that ends, every flow converges: in the last of 15 years a series moves by at most 2% of its largest change, or by less than it did five years before. Stocks are not asked to settle: debt keeps the sum of what flowed, and the balance includes interest on it, so the primary balance $B_m + (X^{\text{interest}}_m - X^{\text{interest},0})$ is checked instead. Where people find work slowly, pay and spending still creep a decade on: in South Africa, with twice the output kept, GDP moves by 0.0004% of the start a year after 14 years, down from 0.0015% after 9.
+**M4. The loop settles.** Each round of the loop passes on a share below 1 of the round before, because people spend only part of a lost dollar, part of it is imported and part taxed. So after a shock that ends, every flow converges: in the last of 15 years a series moves by at most 2% of its largest change. Where one still moves more, it moves by less than five years before, and after 30 years it is below the 2% too. Less each time alone wouldn't do, since a creep that hardly slows never ends. Stocks are not asked to settle: debt keeps the sum of what flowed, and the balance includes interest on it, so the primary balance $B_m + (X^{\text{interest}}_m - X^{\text{interest},0})$ is checked instead, without the tax on that interest and without what the central bank earns on the debt. Where people find work slowly, pay and spending still creep a decade on: in South Africa, with twice the output kept, GDP moves by 0.0004% of the start a year after 14 years, down from 0.0015% after 9.
 
 **M5. A fall of demand alone counts nobody twice in what companies can make**: with $\Delta G < 0$ and no shock, in every month (1) the people hired beyond the start in some groups are never more than the places that stand empty in the others, and (2) what companies can make rises by no more than those moves explain,
 
@@ -312,11 +311,11 @@ Every payment has a payer and a receiver ([theory first](../decisions/theory-fir
 | informal work | its buyers | yes (H4, H4b, C21) |
 | dividends | companies, out of profits after tax, over `profit_payout_months` | in part: two sizes of one payment (H5, F10) |
 | dividends from abroad | companies abroad | in a run of the world; in a run of one country nobody |
-| interest on the state's new debt | the state | the state pays, **no household gets it** (H6, F11) |
+| interest on the state's debt | the state | yes, the same month (H6, H17b): banks, funds and others here, lenders abroad, and the state's own central bank |
 | interest between households and banks | those who owe | not in the engine: the bank's rate moves spending directly (`rate_on_gdp`), with no payer |
 | crime | those stolen from | **no** (H7, F12): the loss is shown and is in no book, and who lives from crime has no income |
 | what the ill live on | nobody | **no** (H8, F13): they spend as if on benefits |
-| pay of those who train the jobless | the state | the state pays, **nobody earns it** (H9, F14) |
+| training for the jobless | the state | yes, the same month (H9): schools make and sell it, and pay their teachers from it |
 
 **H1. A job from the state** costs the state what it adds to pay and, made at cost, to GDP: $X^{\text{policy}}_m = \Delta Y_m\big|_{\text{policy}}$.
 
@@ -334,13 +333,13 @@ Earnings are value added, not a price: the newcomer's work replaces the company'
 
 **H5. Dividends are one amount**: who gets half as much again spends half as much again of it. The share in who has how much (`profit_payout`) and the share in what is spent (`profit_payout_households`) are two numbers for the same payment.
 
-**H6. Interest has a receiver**: what the state pays more goes to those who hold its debt, at home and abroad.
+**H6. Interest has a receiver**: what the state pays more goes to those who hold its debt, at home and abroad. Those at home spend a part.
 
 **H7. Theft is a loss of its victims**: $\Delta\Pi_m\big|_{\text{crime}} = -\Delta(\text{cost of crime to companies})_m$.
 
 **H8. A benefit that nobody gets changes nobody's spending.**
 
-**H9. Training that the state buys is made by someone**: at cost, as H1.
+**H9. Training that the state buys is made by schools**: at cost, as H1, $X^{\text{policy}}_m = \Delta Y_m\big|_{\text{training}}$. The state buys it from the kind of business "education", so schools and their suppliers sell more. What is bought abroad for it, or can't be made, stands in the other parts of GDP, as with everything else that is bought.
 
 **H10 to H12. Basic support, pensions and disability benefits**: as H3, with everybody sent the one way in question, with $\rho$ the rate of that payment and the people counted in its place: on benefits, out of the workforce, too ill to work.
 
@@ -362,9 +361,11 @@ $$
 \big(\Delta W + \Delta\Pi - \Delta T + \Delta X^{\text{welfare}} + L - \Delta C - \Delta I\big) + \Delta B + N = \Delta(X - M)
 $$
 
-$L$: what a tax on profits pays to everyone. $N$: what the state pays that nobody in the run gets: care for the ill, police, interest, training, and goods that it paid for and that could not be made or were destroyed. Identity: it joins C7, C8 and C11, so a payment with one side only shows here. In a run of the world, what owners get from abroad comes in on both sides; that part isn't built yet.
+$L$: what a tax on profits pays to everyone. $N$: what the state pays that nobody in the run gets: care for the ill, police, and goods that it paid for and that could not be made or were destroyed. Identity: it joins C7, C8 and C11, so a payment with one side only shows here. In a run of the world, what owners get from abroad comes in on both sides; that part isn't built yet.
 
-**H17. Every payment of the state has a receiver**: $N = 0$, part by part. The goal, open (F11, F14, F16, F17).
+**H17. Every payment of the state has a receiver**: $N = 0$, part by part. The goal, open (F16, F17).
+
+**H17b. The interest that the state pays, its lenders get**, to the dollar, in every month: $\Delta X^{\text{interest}} = \Delta(\text{here}) + \Delta(\text{abroad}) + \Delta(\text{central bank})$. Those here hold also what the central bank pays banks for the money it made to buy its part. Identity.
 
 ## The central bank
 
@@ -431,7 +432,7 @@ What follows a loss of jobs ([Homes, loans and banks](homes.md), [Health and cri
 
 **R2. It follows the highest share of bad loans so far**: it stays where it is while that highest share stays, and is 0 while bad loans never rose above the start, in 40 drawn cases. Identity.
 
-**R3. It moves only the books of the state**: without its cost only the rescue, the debt, its interest and the balance change; no other series and nobody's place. A rescue is a financial deal, beside the yearly balance, so C12 takes it out of the change in debt. Identity.
+**R3. It moves only the books of the state**: without its cost only the rescue, the debt, its interest and the balance change; no other series and nobody's place, where all lenders live abroad. Lenders here get that interest and spend a part of it (H17b). So in the real countries it holds up to the first month of a rescue: interest is paid on the debt of the month before. A rescue is a financial deal, beside the yearly balance, so C12 takes it out of the change in debt. Identity.
 ## Worry
 
 Worry about jobs and the saving it brings ([Spending](spending.md)), proved in [worry.test.ts](../../src/engine/proofs/worry.test.ts). With $w_m$ the worry index, $\omega$ = `worry_output`, $\bar s$ = `precautionary_saving_ceiling` and $\Delta C^{\text{worry}}_m$ the part of spending due to it:
@@ -494,13 +495,14 @@ a one-factor Gaussian copula. Proofs in [ties.test.ts](../../src/engine/proofs/t
 | F8 | V1, V2 | the state buys 1% of GDP less for good, the United States: unemployment +0.34 points after 1 year and +0.26 after 18; Greece +0.28 and +0.36 | the bank leans on the gap in proportion only, in [money.ts](../../src/engine/model/money.ts); in a union or a peg nothing brings demand back | own bank closed by 1d2018d9 (V1 holds); union and peg open (V2), [report](../research/lasting_demand.md) |
 | F9 | H4 | India, 3% of every group a year for three years, month 1: informal newcomers earned 11.4 million dollars a year and companies added only 0.01 million less in value | no buyer bought less | closed: buyers pay for it, C21 |
 | F10 | H5 | the United States, the same shock: half as much again of profits paid out moves the owners' part of inequality by 5% and their spending by 0.006% | 0.5 in [society.ts](../../src/engine/model/society.ts), 0.2 in [demand.ts](../../src/engine/model/demand.ts) | open |
-| F11 | H6 | the United States: twice the rate on the state's debt costs it 176 billion dollars a year more in month 48, and no income or spending moves | [state.ts](../../src/engine/model/state.ts) books the cost only | open |
+| F11 | H6 | the United States: twice the rate on the state's debt costs it 176 billion dollars a year more in month 48, and no income or spending moves | [state.ts](../../src/engine/model/state.ts) books the cost only | closed: those who hold the debt get it, to the dollar (H17b) |
 | F12 | H7 | the United States: twice the cost of crime to companies, and profits, GDP and taxes stay the same to the last digit. Insured losses likewise | shown by [state.ts](../../src/engine/model/state.ts), read by nothing | open |
 | F13 | H8 | India with nobody covered by unemployment or disability benefits: benefits 20 points higher raise household spending by 5 million dollars a year in month 1; without the ill by nothing | `away.ill` is spent for at the benefit rate in [labour.ts](../../src/engine/model/labour.ts), while [state.ts](../../src/engine/model/state.ts) pays only those with a disability benefit | open |
-| F14 | H9 | the United States, answer training: the state pays 215 billion dollars a year in month 30, nothing is made and nobody earns it | `policyCost` without the part in GDP that state jobs have | open |
+| F14 | H9 | the United States, answer training: the state pays 215 billion dollars a year in month 30, nothing is made and nobody earns it | `policyCost` without the part in GDP that state jobs have | closed: schools make it and sell it to the state |
 | F15 | H10 | Germany, everybody without benefits on basic support, 3% of every group a year for three years: after six years the state pays for 746 people fewer than stand on support, 0.02% of them; without illness and crime for none | who comes back from illness or prison is moved to support at once in [labour.ts](../../src/engine/model/labour.ts) and counted for the state from the month after | open, small |
 | F16 | H17 | any run: the state pays more for care and for police when people are out of work (0.1% of GDP in the United States by 2045), and nobody earns it | [state.ts](../../src/engine/model/state.ts) books the cost only | open |
 | F17 | H17 | Brazil, office work done by AI, year 17: the state pays 0.13% of GDP a year for goods that could not be made or were destroyed, and nobody gets it; at most 0.06% in the other runs looked at | [output.ts](../../src/engine/model/output.ts) takes what is missing out of GDP for every buyer, [state.ts](../../src/engine/model/state.ts) goes on paying for all it ordered | open, small |
+| F18 | H9 | the United States, 3% of every group a year for three years, answer training: in month 36 the state buys 0.71% of GDP from schools, and 0.35% goes missing for all buyers together, while millions look for work | a kind of business that sells more than at the start hires 0.36% more people for 1% more sales ([rules.ts](../../src/engine/model/rules.ts), measured where sales fell), but makes only as much more as it has people ([output.ts](../../src/engine/model/output.ts)). And people are counted by group: schools that hire whom hospitals let go gain nobody | open |
 
 ## The scenario builder
 

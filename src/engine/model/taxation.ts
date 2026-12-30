@@ -22,6 +22,8 @@ export interface TaxesAtWork {
   onImports(change: number): number;
   onProfits(change: number): number;
   onHomes(change: number): number;
+  /** `change` of the interest that people here get, dollars a year, and all pay at the start. */
+  onInterest(change: number, pay: number): number;
 }
 
 export type Taxation = (setup: TaxSetup) => TaxesAtWork;
@@ -36,4 +38,6 @@ export const normalTaxation: Taxation = ({ brings, onIncome }) => ({
   onImports: change => brings.trade * Math.max(-1, change),
   onProfits: change => Math.max(-brings.profit, brings.profit * change),
   onHomes: change => brings.property * change,
+  // As pay is taxed on average, without social contributions.
+  onInterest: (change, pay) => (pay > 0 ? (brings.income * change) / pay : 0),
 });

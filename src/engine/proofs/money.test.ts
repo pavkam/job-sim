@@ -72,7 +72,7 @@ describe('what is made', () => {
         ),
       ).toBe(-1);
     }
-  }, 30_000);
+  });
 });
 
 describe('direction', () => {
@@ -119,17 +119,26 @@ describe('direction', () => {
         ).toBe(-1);
       }
     }
-  }, 30_000);
+  });
 });
+
+/** A series that hasn't settled: how far it moved in the last year and in the year five years before. */
+interface Moving {
+  readonly id: string;
+  readonly moved: number;
+  readonly before: number;
+  readonly told: string;
+}
 
 describe('the loop of spending and jobs', () => {
   // Theory: each round of the loop passes on a share below 1 of the round before (people spend part of a lost dollar, part
   // of it is imported, part is taxed), so after a shock that ends the flows settle (M4). Stocks such as debt keep the sum of
   // what flowed, so they are not asked to settle. Nor is the balance of the state: it pays interest on that stock, which
-  // grows as long as there is a deficit. Its primary balance, without the interest on the new debt, settles. Where people
-  // find work slowly (South Africa), pay and spending still creep a decade on, so a series that still moves must at least
-  // move less than five years before: the loop contracts.
-  it('M4 settles after a shock that ends: in the last year a series moves little, and less than five years before', async () => {
+  // grows as long as there is a deficit. Its primary balance, without the interest on the new debt, settles. The tax on that
+  // interest and what the central bank earns on the debt follow the same stock, so they are left out too. Where people
+  // find work slowly (South Africa, the Comoros), pay and spending still creep a decade on. Such a series must move less than
+  // five years before, and after 30 years it must have settled like the others: less each time alone would allow a creep for good.
+  it('M4 settles after a shock that ends: after 15 years, or slowly and by year 30', async () => {
     const ids: readonly MetricId[] = [
       'gdp',
       'consumption',
@@ -141,9 +150,8 @@ describe('the loop of spending and jobs', () => {
       'taxRevenue',
       'housePrices',
     ];
-    for (const one of await drawCases(16, 701)) {
-      const years = 15;
-      const ended = {
+    const stillMoving = async (one: Case, years: number): Promise<Moving[]> => {
+      const scenario = {
         ...one.scenario,
         to: one.scenario.from + years - 1,
         groups: byGroup(id => ({
@@ -154,28 +162,50 @@ describe('the loop of spending and jobs', () => {
           pay: Array<number>(years).fill(1),
         })),
       };
-      const run = await runOf(ended);
+      const run = await runOf(scenario);
       const last = run.months;
-      const { budgetBalance, interestCost } = run.metrics;
-      const primary = {
-        values: budgetBalance.values.map(
-          (v, k) => v + interestCost.values[k]! - interestCost.baseline,
-        ),
-        baseline: budgetBalance.baseline,
+      const { budgetBalance, interestCost, taxRevenue } = run.metrics;
+      const part = (id: MetricId, cause: string) =>
+        run.metrics[id].causes.find(one => one.id === cause)!.values;
+      const onInterest = part('taxRevenue', 'interest');
+      const centralBank = part('budgetBalance', 'centralBank');
+      const withoutDebt = {
+        taxRevenue: {
+          values: taxRevenue.values.map((v, k) => v - onInterest[k]!),
+          baseline: taxRevenue.baseline,
+        },
+        primaryBalance: {
+          values: budgetBalance.values.map(
+            (v, k) =>
+              v +
+              (interestCost.values[k]! - interestCost.baseline) -
+              centralBank[k]! -
+              onInterest[k]!,
+          ),
+          baseline: budgetBalance.baseline,
+        },
       };
-      for (const id of [...ids, 'primaryBalance'] as const) {
-        const { values, baseline } = id === 'primaryBalance' ? primary : run.metrics[id];
+      return [...ids, 'primaryBalance' as const].flatMap(id => {
+        const { values, baseline } =
+          id === 'primaryBalance' || id === 'taxRevenue' ? withoutDebt[id] : run.metrics[id];
         const largest = Math.max(...Array.from(values, v => Math.abs(v - baseline)));
         const moved = Math.abs(values[last]! - values[last - 12]!);
         const before = Math.abs(values[last - 60]! - values[last - 72]!);
-        expect(
-          largest === 0 || moved <= 0.02 * largest || moved <= 0.8 * before,
-          told(
-            { ...one, scenario: ended },
-            `${id} moved by ${moved} in the last year, ${before} five years before, its largest change was ${largest}`,
-          ),
-        ).toBe(true);
+        const words = `${id} moved by ${moved} in year ${years}, ${before} five years before, its largest change was ${largest}`;
+        return moved <= 0.02 * largest
+          ? []
+          : [{ id, moved, before, told: told({ ...one, scenario }, words) }];
+      });
+    };
+    for (const one of await drawCases(16, 701)) {
+      const slow = await stillMoving(one, 15);
+      for (const { moved, before, told: words } of slow) {
+        expect(moved, words).toBeLessThan(before);
+      }
+      if (slow.length > 0) {
+        const never = await stillMoving(one, 30);
+        expect(never.map(({ told: words }) => words)).toEqual([]);
       }
     }
-  }, 30_000);
+  });
 });

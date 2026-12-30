@@ -67,7 +67,7 @@ describe('the way back from a lasting fall of demand', () => {
         `${where}: unemployment +${at10.toFixed(2)} points at year 10, +${jobless(run, 2).toFixed(2)} at year 2`,
       ).toBeLessThanOrEqual(0.1);
     }
-  }, 60_000);
+  });
 
   // Theory: in a union or a peg the rate doesn't answer one country. The way back is slower, through pay and prices that fall
   // against partners, so exports gain. It must still come back: unemployment lower at year 10 than at its worst, and lower again
@@ -112,7 +112,7 @@ describe('the way back from a lasting fall of demand', () => {
       }
     }
     expect(misses).toEqual(KNOWN_MISSES.map(([at]) => at));
-  }, 60_000);
+  });
 
   // Theory: nobody works in two places. With less demand alone nobody new comes, so whoever is hired beyond the start left a place
   // that stands empty. What someone makes goes by the place, as their pay does, so people who move to better paid work can make more
@@ -156,7 +156,7 @@ describe('the way back from a lasting fall of demand', () => {
         }
       }
     }
-  }, 60_000);
+  });
 
   // Theory: the way back closes only the gap of demand. Jobs that machines took stay taken: with the way back off and on the jobs
   // lost to the shock are the same within 10%, and the way back never adds unemployment.
@@ -180,7 +180,7 @@ describe('the way back from a lasting fall of demand', () => {
         );
       }
     }
-  }, 60_000);
+  });
 
   // Theory: without a shock the way back has no gap to close, so it moves nothing.
   it('V5 without a shock nothing moves, with the way back on or off', async () => {
@@ -199,7 +199,7 @@ describe('the way back from a lasting fall of demand', () => {
       );
       expect(moved, where).toEqual([]);
     }
-  }, 60_000);
+  });
 
   // Theory: a fall of demand that ends leaves nothing behind it but what capacity lost; unemployment returns to its start and GDP
   // doesn't swing above the run without the fall by more than a small part of the loss. Exports fall by 1% of GDP for 3 years.
@@ -225,5 +225,5 @@ describe('the way back from a lasting fall of demand', () => {
         `${where}: GDP ${above.toFixed(2)}% above after the end, worst ${worst.toFixed(2)}%`,
       ).toBeLessThanOrEqual(0.2 * -worst);
     }
-  }, 60_000);
+  });
 });

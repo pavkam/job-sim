@@ -93,6 +93,8 @@ export interface SectorStart {
   readonly byState: Float64Array;
   /** What the state buys to run and to build, a share of GDP. */
   readonly stateBuys: number;
+  /** By how much sales rise per 1 of GDP more that is bought from schools, all suppliers included. */
+  readonly byTraining: Float64Array;
   /** Where the data give a kind of business less to sell than goes abroad, see placeExports. Absent where all fits. */
   readonly oversold?: Oversold;
 }
@@ -367,6 +369,7 @@ export const BUILDERS_BUYERS = ['homes_new', 'homes_renovation', 'business', 'st
 const BUILT_BY_BUSINESS = 2;
 const BUILT_BY_STATE = 3;
 const BUILDING = 'construction';
+const SCHOOLS = 'education';
 /**
  * Kinds of business whose work is no investment by the definition of national accounts: nobody buys an office of the state, a lesson, a
  * treatment, a night in a hotel, a meal or a haircut to produce with it for years. What households, buyers abroad and other
@@ -502,6 +505,10 @@ function prepareSectors(
       demand.state + building[BUILT_BY_STATE]!,
     ),
     stateBuys: demand.state + building[BUILT_BY_STATE]!,
+    byTraining: passOn(
+      ids.map(id => (id === SCHOOLS ? 1 : 0)),
+      1,
+    ),
     ...placeExports(
       ids,
       valueAdded,

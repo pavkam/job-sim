@@ -251,10 +251,15 @@ describe('training and help with the search', () => {
     expect(looking(withJobs(0.6, 'training'), 46)).toBeLessThan(looking(withJobs(0.6), 46));
   });
 
-  it('helps nobody on the whole if everyone trained takes the job of someone else', () => {
+  it('helps only those who teach if everyone trained takes the job of someone else', () => {
     const without = looking(run(0.03), 120);
-    expect(looking(withDisplacement(1), 120) / without).toBeCloseTo(1, 2);
-    expect(looking(withDisplacement(0), 120)).toBeLessThan(0.97 * without);
+    const [none, all] = [withDisplacement(1), withDisplacement(0)];
+    const placed = none.metrics.employed.causes.find(({ id }) => id === 'trained')!.values;
+    expect(Math.max(...placed)).toBe(0);
+    // Schools take on people for what the state buys from them. Their pay is far less than what helps when jobs stand open.
+    expect(looking(none, 120)).toBeLessThan(without);
+    expect(looking(all, 120)).toBeLessThan(0.97 * without);
+    expect(without - looking(none, 120)).toBeLessThan(0.5 * (without - looking(all, 120)));
   });
 
   it('gives work to no more of those who would be without it than the studies say', () => {
@@ -375,7 +380,10 @@ it('the (i) of early deaths says why most answers hardly move them, only while o
 describe('the (i) while an answer is chosen', () => {
   const OWN_STEPS: Readonly<Record<PolicyId, readonly string[]>> = {
     benefits: [],
-    training: ['People find work thanks to training'],
+    training: [
+      'People find work thanks to training',
+      'Schools train people without work, and the state pays',
+    ],
     shortTime: [],
     publicJobs: [
       'The state hires people',

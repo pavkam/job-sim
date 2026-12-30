@@ -46,10 +46,8 @@ const POOR =
   'Most people work on farms that add little, so the few with another trade or a profession make many times their share.';
 const HELD =
   'Far more people call themselves farmers than work in farming. They get no more than farming adds, and the few others share the rest: a rough number.';
-const RENTS =
-  'Oil, gas and ores add a large part of GDP with few workers: natural resource rents were 30% of GDP in Angola in 2021, 8.6% in Nigeria and 5.4% in Laos (World Bank).';
 const MINES =
-  'Mines and wells add a large part of GDP with few workers: 26% in DR Congo, 14% in Mozambique and 29% in Papua New Guinea (branches of the UN).';
+  'Mines and wells add a large part of GDP with few workers: 26% in DR Congo (branches of the UN), 13% in Mozambique and 28% in Papua New Guinea (their own accounts).';
 /** Shares of GDP that are far from the share of workers, and true as far as we can tell. */
 const FAR_APART: Readonly<
   Record<string, { readonly groups: readonly string[]; readonly why: string }>
@@ -58,7 +56,15 @@ const FAR_APART: Readonly<
   BEN: { groups: ['knowledge', 'executive'], why: POOR },
   GIN: { groups: ['knowledge'], why: POOR },
   GNB: { groups: ['knowledge'], why: POOR },
-  LSO: { groups: ['knowledge'], why: POOR },
+  LSO: {
+    groups: ['office', 'knowledge', 'executive'],
+    why: `${POOR} Banks add 14% of GDP in its own accounts with one worker in 200.`,
+  },
+  AFG: { groups: ['knowledge'], why: POOR },
+  MLI: { groups: ['executive'], why: POOR },
+  MWI: { groups: ['office'], why: POOR },
+  TGO: { groups: ['knowledge'], why: POOR },
+  TZA: { groups: ['executive'], why: POOR },
   MDG: { groups: ['office', 'knowledge', 'executive'], why: POOR },
   MOZ: { groups: ['factory', 'office', 'knowledge', 'executive'], why: `${POOR} ${MINES}` },
   NER: { groups: ['knowledge', 'executive'], why: POOR },
@@ -72,9 +78,10 @@ const FAR_APART: Readonly<
     why: 'Homes earn rent with hardly any workers, and nearly half of the few who work with them are managers. So they get much of that rent.',
   },
   MAC: { groups: ['farming'], why: 'Macao has no farms that the UN counts.' },
-  LAO: { groups: ['factory', 'knowledge'], why: `${HELD} ${RENTS}` },
-  AGO: { groups: ['factory', 'knowledge'], why: RENTS },
-  NGA: { groups: ['knowledge'], why: RENTS },
+  NGA: {
+    groups: ['knowledge'],
+    why: 'Homes, telephones and the internet add a fifth of GDP in its own accounts, with hardly any workers. Most of those have a profession.',
+  },
   BGD: { groups: ['executive'], why: POOR },
   CIV: { groups: ['executive'], why: POOR },
   STP: { groups: ['executive'], why: POOR },

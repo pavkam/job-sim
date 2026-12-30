@@ -196,7 +196,7 @@ test('why it matters is what a run does with it, in every country where we say s
     });
   });
   expect(wrong).toEqual([]);
-}, 120_000);
+});
 
 test('Norway and Romania', async () => {
   const said = async (iso3: string) =>

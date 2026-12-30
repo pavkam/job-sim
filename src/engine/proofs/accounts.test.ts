@@ -51,7 +51,7 @@ describe('where lost pay goes', () => {
       });
       expect(m, told(one, `month ${m}`)).toBe(-1);
     }
-  }, 240_000);
+  });
 
   it('H15 without a shock nobody has more or less', async () => {
     for (const where of ['USA', 'DEU', 'IND', 'LUX']) {
@@ -78,10 +78,22 @@ describe('what a country lends', () => {
       });
       expect(m, told(one, `month ${m}`)).toBe(-1);
     }
-  }, 240_000);
+  });
 
-  // The goal. Open until those who hold the state's debt get its interest (F11), and those who treat the ill, police and teach
-  // earn what the state pays them (F14, F16).
+  // Identity: what the state pays in interest, lenders here and abroad get, or it comes back from the state's own central bank.
+  it('H17b the interest that the state pays, its lenders get to the dollar', async () => {
+    for (const { one, run } of await runs()) {
+      const bought = await boughtIn(one.scenario.where);
+      const { baseline } = run.metrics.interestCost;
+      const m = firstMonth(
+        run,
+        k => apart(lendingOf(run, k, bought).nobodyGets.interest, 0, Math.max(1, baseline)) < EXACT,
+      );
+      expect(m, told(one, `month ${m}`)).toBe(-1);
+    }
+  });
+
+  // The goal. Open until those who treat the ill and police earn what the state pays them (F16).
   it.fails('H17 every payment of the state has a receiver', async () => {
     const { one, run } = (await runs())[0]!;
     const { nobodyGets } = lendingOf(run, run.months, await boughtIn(one.scenario.where));

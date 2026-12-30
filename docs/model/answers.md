@@ -35,7 +35,7 @@ $$
 | Answer | What the model does | Evidence |
 | --- | --- | --- |
 | Longer, higher benefits | A floor of 60% of former pay after tax for all who lost a job and look for another. First for those without unemployment benefits, then as a higher rate for the others. It comes on top of the dial. Who gets basic support goes on getting it from there, and the answer pays only what is missing to the floor. With it people look less hard, so that they are out of work for longer by `benefit_duration_search` and `benefit_level_search`. That only matters where jobs are open | good for rich countries |
-| Help into other work | A place for all in their first year out of work. Of those trained, 2, 6 and 9 percentage points more have work in the first, second and third year. `almp_displacement` is the part who only take a job that someone else without work would have got. It is half at 9.6% unemployment (`almp_displacement_rate`), none at 8.2% and all at 11%, a straight line that we drew between the two kinds of market in the French study | good for those trained, poor for everyone together |
+| Help into other work | A place for all in their first year out of work. The state buys it from schools, which take on people for it. Of those trained, 2, 6 and 9 percentage points more have work in the first, second and third year. `almp_displacement` is the part who only take a job that someone else without work would have got. It is half at 9.6% unemployment (`almp_displacement_rate`), none at 8.2% and all at 11%, a straight line that we drew between the two kinds of market in the French study | good for those trained, poor for everyone together |
 | Share the work | Of those who would be laid off, `stw_jobs_saved` stay for up to a year on shorter hours. If customers return they work as before, otherwise the job ends then. Most of the money goes to people whose job wasn't in danger, and that is in the price | two studies that disagree |
 | The state hires people | A job at half of average pay for about a year, for those who look for work without unemployment benefits or took informal work. Companies refill fewer places because of it (`public_jobs_crowding_out`), but lay nobody off. The jobs are counted in care, health and teaching, and left out of the pay shown there | poor, from none to 3 private jobs for every 2 |
 | Tax profits, pay everyone | Half of what profits have risen after tax. A tenth is never collected (`profit_tax_collected`, 0.9 collected; 0.64 if all profits could move to tax havens like those of multinationals), the rest goes to everyone in equal parts. Companies invest less (`profit_tax_investment`), but in this model only for some years, which is too short ([Investment](companies.md#investment)). Where profits don't rise it does nothing | poor for the size |
@@ -49,14 +49,14 @@ What comes out in the opening story, at the end of 2045, as the difference from 
 
 | | Out of work, points of the workforce | State debt, points of GDP | GDP, % |
 | --- | --- | --- | --- |
-| United States: benefits | +0.2 [−0.3, 0.3] | +7.8 [2.7, 10.2] | +1.1 [0.9, 1.7] |
-| training | −0.3 [−0.6, −0.1] | +5.9 [2.0, 9.6] | +0.2 [0.1, 0.4] |
-| shorter hours | +0.1 [0.0, 0.3] | −0.1 [−12.3, 1.4] | 0.0 [−0.2, 0.3] |
-| state jobs | −1.1 [−2.4, 1.2] | +1.9 [−24.0, 37.9] | +1.5 [−0.3, 2.7] |
-| tax on profits | −0.2 [−0.4, 0.0] | −4.5 [−8.2, −1.1] | +0.7 [0.0, 0.8] |
-| cheaper hiring | −0.1 [−0.3, −0.1] | −0.3 [−4.3, 0.1] | +0.1 [0.1, 0.2] |
+| United States: benefits | +0.2 [−0.3, 0.3] | +7.6 [2.5, 10.0] | +1.1 [0.9, 1.7] |
+| training | −0.6 [−0.9, −0.4] | +1.9 [−3.4, 3.8] | +0.7 [0.5, 1.0] |
+| shorter hours | +0.1 [0.0, 0.3] | −0.1 [−11.8, 1.4] | 0.0 [−0.2, 0.3] |
+| state jobs | −1.1 [−2.4, 1.2] | +1.9 [−23.5, 36.9] | +1.5 [−0.3, 2.7] |
+| tax on profits | −0.2 [−0.4, 0.0] | −4.4 [−8.0, −1.1] | +0.7 [0.0, 0.8] |
+| cheaper hiring | −0.1 [−0.3, −0.1] | −0.3 [−4.1, 0.1] | +0.1 [0.1, 0.2] |
 | Germany: benefits | −0.1 [−0.5, 0.0] | +4.0 [−0.8, 4.7] | +0.8 [0.6, 1.4] |
-| training | −0.3 [−0.5, −0.2] | +2.9 [0.0, 4.6] | +0.1 [0.1, 0.2] |
+| training | −0.4 [−0.6, −0.3] | +1.3 [−2.4, 2.6] | +0.3 [0.2, 0.5] |
 | shorter hours | 0.0 [0.0, 0.1] | −0.2 [−6.8, 2.1] | 0.0 [−0.1, 0.1] |
 | state jobs | −1.2 [−2.0, 0.7] | +3.2 [−11.8, 23.3] | +0.9 [0.3, 1.4] |
 | tax on profits | −0.2 [−0.3, −0.1] | −4.2 [−6.8, −2.4] | +0.4 [0.1, 0.5] |
@@ -72,8 +72,9 @@ How to read it, and what is weak:
 - **Cheaper hiring brings few jobs here, and costs the state about nothing in rich countries.** At first it looked far better: the state owed 2.8 points less in the United States. The cause was that we took what a surprise credit for one year had brought in France and let it go on for ever. The authors work out that one more job then costs 97% of its pay a year instead of 25%, because the money also goes to all the hires that would come every year anyway. That now divides its effect by four. Their "net cost of about zero" isn't our sum: it sets the credit against saved benefits only and leaves taxes out, and it is for one year. Still too hopeful: the study covered hires at low pay in firms with fewer than 10 people, in a slump and with a high minimum wage, and we use it for all firms and all work that pays less than average. The model's loop of sales adds to it. The high end is what the authors expect if only additional jobs were paid for, so the range covers more than one way to do it. In India the state owes 0.5 points more. In Sweden jobs were still there three years after a cut in charges ended (`hiring_credit_after`). Here the money never ends, so that isn't used.
 - **Early deaths and illness** follow layoffs, because the studies do. Only an answer that prevents layoffs moves them much. That is a gap in the evidence, not a finding that the others save nobody.
 - **Where most work is informal**, people on longer benefits don't have to take informal work, so more of them are counted as out of work (India +0.9 points).
-- **The answers don't cost the same.** We wanted that, but fewer people need some of them. In the opening story shorter hours cost at most 0.3% of GDP a year in the United States, training 0.9% and cheaper hiring 0.06%, the others up to 1%. So compare what each gives together with what it adds to the debt.
+- **The answers don't cost the same.** We wanted that, but fewer people need some of them. In the opening story shorter hours cost at most 0.3% of GDP a year in the United States, training 0.8% and cheaper hiring 0.06%, the others up to 1%. So compare what each gives together with what it adds to the debt.
 - **The tax on profits costs little growth here.** Until 2026-12-29 the model took a study of the whole tax reform of 2017 in the United States, where companies could also write off what they invest at once. The rate alone moved investment half as much (`profit_tax_investment`). What people spend in addition now weighs more than what companies invest less in almost all countries, but the range goes both ways.
+- **Schools can't give all the training they are asked for.** In the model a kind of business that sells more than at the start finds too few people, also while many look for work. So up to half of what the state spends on training goes missing for other buyers, and the answer looks weaker than it should (F18 in [the proofs](equations.md)).
 - Trained people don't move to better paid kinds of work more often than others, since we found no number for it.
 
 ## In the code

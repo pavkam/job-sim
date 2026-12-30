@@ -27,21 +27,37 @@ $$
 - **Benefits and support**: everyone on unemployment benefits gets their rate of their old pay after tax; everyone on support the same amount (see [Losing and finding work](work.md#benefits-support-or-nothing)). People who were out of work before the shock and take one of the new jobs save the state what they got.
 - **Health care**: each person too ill to work costs `illness_cost` times the average public health spending per person.
 - **Police and prisons** follow crime (see [Society](society.md)).
-- **Interest**: new debt costs the interest the state pays today. Where the inflation people expect is known, it costs the real rate instead, fixed at the start. The state's debt is counted in today's money, so the rest of the interest would only make up for rising prices:
-
-$$
-r_{\text{new}} = \frac{1 + r}{1 + \pi^e} - 1
-$$
-
-  - $r$: `interest_rate_debt`. $\pi^e$: `inflation_expected`. Where prices are expected to rise faster than the interest, more debt costs less.
+- **Interest**: see [What the debt costs, and who gets it](#what-the-debt-costs-and-who-gets-it).
 
 - **Everything else** the state buys and pays stays as at the start.
+
+## What the debt costs, and who gets it
+
+Every loan keeps the rate of the day it was taken. A part falls due each month, and the state borrows it again at the rate of that day. **For now that rate stays where it was at the start**: a cut of the central bank doesn't reach the state yet, see below.
+
+$$
+\Delta\text{interest} = r\,(D - D^0) + \sum_{\text{loans}} L\,\Delta r_L, \qquad \Delta r_{\text{new}} = \max\big(\Delta i^e,\ -r\big), \qquad \text{due} = \frac{1}{12\,\tau}
+$$
+
+- $r$: `interest_rate_debt`, what the state pays on its debt at the start, in money. $D$: what it owes. $L$: what a loan is still worth, $\Delta r_L$ how far its rate stood from the start on the day it was taken.
+- $\Delta i^e$: how far the rate that lenders expect of the central bank, on average over the years of a loan, has moved since the start. See [Prices, the central bank and interest rates](money.md). Nobody pays a state to borrow from it, so the rate of a new loan never falls below zero.
+- $\tau$: `debt_maturity`, the mean years until a loan falls due. Where it isn't known, one year.
+- **Inflation takes a part of the debt.** Interest is paid in money, and the app counts in prices of the start. So what was borrowed since the start loses $\pi^e / (1 + \pi^e)$ of its worth a year, with $\pi^e$ = `inflation_expected`. That is a cause of its own in the debt. The debt of the start is left as it is: without a shock every country stands still.
+
+**Who gets it.** `public_debt_held_by` says who holds the debt: lenders abroad, the central bank, banks, pension funds and insurers, and others here. Each gets the interest on its part. New debt is lent by all of them in the same shares, but for the central bank, which buys bonds by its own rule only. Where nobody publishes the holders, all of it counts as held abroad, so nobody here is said to get it.
+
+- **The central bank belongs to the state.** What it earns on the debt comes back as income of the state. It made the money for those bonds, and banks hold that money with it, so it pays them its own rate on it. This income is no tax.
+- **Who holds the debt here pays tax on the interest** at the rate of income tax on average, and funds and other holders spend a part of what is left after inflation, as of dividends (`mpc_dividends`). What banks get stays with the banks. What the central bank's rate brings or costs them isn't counted as spending here: `rate_on_gdp` was measured with it.
+
+**Not built yet: a rate that moves.** New loans don't get cheaper here when the central bank cuts its rate, so $\Delta r_L$ is 0 in every run. The loans can carry it, but the rule for what lenders expect can't yet: they would take each cut to last for ever. A ten-year rate is the average of what is expected over ten years, so it needs a rule for how soon the rate comes back. In studies 0.44 (0.33 to 0.52) of a move of the short rate reached new ten-year loans ([debt_costs.md](../research/debt_costs.md)). That number is only a test: the rule should come near it by itself.
+
+**Not built yet: lenders who ask for more.** In real life they ask for a higher rate when a state owes more. That belongs together with a state that answers by saving. With the first and without the second the debt would feed itself without end. Until then the page says so at the interest.
 
 ## Balance and debt
 
 $$
-\text{balance} = \Delta T - \Delta\text{benefits} - \Delta\text{health} - \Delta\text{police} - \Delta\text{interest} - \text{policy}, \qquad
-D_m = D_{m-1} - \frac{\Delta\text{balance}_m}{12\,\text{GDP}^0} + R_m - R_{m-1}
+\text{balance} = \Delta T - \Delta\text{benefits} - \Delta\text{health} - \Delta\text{police} - \Delta\text{interest} + \Delta\text{central bank} - \text{policy}, \qquad
+D_m = D_{m-1} - \frac{\Delta\text{balance}_m}{12\,\text{GDP}^0} - \frac{\pi^e}{1 + \pi^e}\,\frac{D_{m-1} - D_0}{12} + R_m - R_{m-1}
 $$
 
 - $D$: what the state owes, in points of the first year's GDP. The balance is a yearly rate, so a twelfth of it is added each month. The app shows it in dollars, and as a share against the GDP of the same month, as statistics do ($D_m\,\text{GDP}^0 / \text{GDP}_m$). So the share also rises when GDP falls.
@@ -59,7 +75,7 @@ $$
 - $\kappa$: `bank_rescue_cost_per_bad_loans`, a share of a year of GDP for each 1 of bad loans, 0.56 in high-income countries and 0.49 in others.
 - **Our rule: a slope, not a line.** The state pays nothing up to half of $\beta$, half of the cost at $\beta$ and all of it from one and a half times $\beta$ on. So no single loan decides whether there is a rescue. In a rich country that is nothing up to 5.5% bad loans, 3.1% of GDP at 11% and 9.3% at 16.5%.
 - $K(B_0)$: with the bad loans that banks had before the shock they have lived without a rescue, so only what comes on top counts.
-- **Its interest can be below zero.** The state pays interest on what it borrowed for the rescue, after inflation. In Germany or Japan people expect prices to rise faster than that interest, so the debt from a rescue shrinks a little over the years.
+- **Prices can rise faster than its interest.** The state pays interest on what it borrowed for the rescue, and inflation takes a part of that debt each year. In Germany or Japan people expect prices to rise faster than that interest, so the debt from a rescue shrinks a little over the years.
 - **One way it could go.** No state follows such a rule. Rescues begin when banks run out of capital or cash, which these numbers don't know, and the link between bad loans and cost was loose in past crises.
 - **It doesn't undo the cut in lending.** Investment falls by `credit_tightening` as before.
 - **Nothing comes back.** In rich countries states got about half of it back later. The model leaves that out, so the debt is too high in the years after.
@@ -75,12 +91,15 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 | Tax on profits | +2.4 | +9.8 |
 | Tax on property | −4.5 | −7.5 |
 | Tax on spending | −7.0 | −1.5 |
+| Tax on the interest it pays | +0.3 | +3.1 |
 | Benefits and support | +10.1 | +5.4 |
 | Health care | +0.7 | +0.7 |
 | Police and prisons | +3.2 | +2.0 |
-| Interest | +0.5 | +5.3 |
-| Balance, change | −95 | −114 |
-| Debt, points of GDP | +0.88 | +2.82 |
+| Interest | +2.2 | +23.8 |
+| of that: to lenders here | +1.5 | +16.4 |
+| of that: to lenders abroad | +0.7 | +7.4 |
+| Balance, change | −96 | −129 |
+| Debt, points of GDP | +0.88 | +2.80 |
 
 Lower pay costs the state more than the benefits it pays. Profits change by +186 billion, and the tax on them by +9.8 billion.
 <!-- /example -->
@@ -90,11 +109,14 @@ Lower pay costs the state more than the benefits it pays. Profits change by +186
 - Except for rescuing banks the state doesn't react by itself: no cuts, no stimulus.
 - What states get back from the banks they rescued.
 - People too ill to work get no income in the model: the state pays only their health care.
-- What the state pays on new debt doesn't follow the central bank's rate or the markets: it stays at its rate at the start. See [Prices, the central bank and interest rates](money.md).
+- Lenders don't ask for more when the state owes more, see above.
+- Holders are banks, funds and others as groups: which households stand behind them isn't known, so the interest moves nobody's place in the spread of incomes.
+- What a state pays to lenders abroad arrives in no other country, also in a run of the world.
 
 ## In the code
 
 - Taxes by type at the start: [`prepare`](../../src/engine/model/start.ts).
 - How each tax moves with the economy: [`normalTaxation`](../../src/engine/model/taxation.ts), an object in the country's definition, so a country can bring its own.
 - Taxes, benefits, health, police, interest, balance and debt: [`beginState`](../../src/engine/model/state.ts).
+- What the debt costs and who gets it: [`beginStateDebt`](../../src/engine/model/stateDebt.ts). The plan for what comes next: [The state's budget](state-budget-plan.md).
 - Bank rescues: [`beginRescue`](../../src/engine/model/rescue.ts).

@@ -10,7 +10,7 @@ Today the shock differs between countries only in its start: a curve is moved by
 
 | Fact | For | What the rule below would do with it |
 | --- | --- | --- |
-| `people_by_workplace_size` | 114 countries | The price of setting up is shared by those who work together. Without that price, which nobody has measured yet, this fact has no reader |
+| `people_by_workplace_size` | 114 countries | The price of setting up is shared by those who work together |
 | `internet_use` | 207 countries | The most that software can reach |
 | `electricity_access` | 213 countries | The most that any machine can reach |
 
@@ -69,19 +69,139 @@ One robot doing one person's work in one shift: $90,000 over five years and $6,0
 
 **China is the hard case.** The rule says no at one shift, yet China buys many robots. Two or three shifts, a robot that does the work of more than one person and cheaper local robots each move the line. This must be tested before the rule is used.
 
+## What building an AI system costs
+
+Svanberg and others (2024) price one system that sees, for one task in one company in the USA. Script: `scripts/data/ai_cost.mjs`. Effects: `ai_setup_cost`, `ai_upkeep_cost`, `ai_system_life`.
+
+| | To set up | A year | All in all a year, over 5 years at 5% |
+| --- | --- | --- | --- |
+| Ready for daily work | $1,765,000 | $242,840 | $650,500 |
+| Only a small team, data and computing free | $165,000 | $122,840 | $161,000 |
+
+These costs hardly grow with the people it works for. So they give the smallest size from which it pays, in full years of work that the system takes over:
+
+| | Average pay, $ | Ready for daily work | Small team |
+| --- | --- | --- | --- |
+| United States | 75,300 | 9 | 2 |
+| Germany | 55,800 | 12 | 3 |
+| Romania | 20,700 | 31 | 8 |
+| China | 9,700 | 67 | 17 |
+| Brazil | 7,300 | 89 | 22 |
+| India | 3,100 | 213 | 53 |
+
+Counted with average pay, without contributions. If the system does a tenth of a person's work, a company needs ten times as many people doing that work.
+
+**What this leaves out.** The team is paid as in the USA, and an engineer in India costs less.
+
+## The second road: subscribe
+
+Script for this and the next two sections: `scripts/data/pace_costs.mjs`, effects in `data/effects/pace_costs.csv`.
+
+Most companies build nothing. They pay for each person, and the person stays. So a seat pays when the time it saves is worth more than the seat:
+
+$$ x\,w_g(1+\tau) \;\ge\; s\left(1 + m\,\frac{r}{1-(1+r)^{-L}}\right) $$
+
+$s$: price of a seat for a year. $m$: dollars for learning and changing the work, once, for each dollar of seats in the first year. A company takes the cheaper road, or none.
+
+- **A seat:** $246 a year, from four makers' price pages ($228 to $300). For heavy use $1,200 (`ai_seat_price`).
+- **Learning and changing the work:** 3.9 times the software, 2.65 to 6.5 (`software_rollout_multiple`). From large company systems of the 1990s. **We found no such split for AI.** That a subscription follows it is our assumption.
+
+With both, a seat costs $470 a year, for heavy use $2,293 (5% loan, 5 years). It pays from this share of a person's work:
+
+| | Standard seat | Heavy use |
+| --- | --- | --- |
+| United States | 0.6% | 3% |
+| Germany | 0.8% | 4% |
+| Romania | 2.3% | 11% |
+| China | 5% | 24% |
+| Brazil | 6.5% | 32% |
+| Philippines | 11% | 55% |
+| India | 15% | 75% |
+| Nigeria | 28% | never |
+
+The table uses average pay. Office work is mostly paid better, so here with each country's own office pay, for 180 countries (pay is our estimate in 84 of them):
+
+| A seat pays for office work if it saves | Standard seat | Heavy use |
+| --- | --- | --- |
+| up to a tenth of the work | 125 countries | 40 |
+| up to a fifth | 150 | 58 |
+| up to half, about what AI could do for clerks (`automation_exposure` 0.51) | 173 | 127 |
+
+India needs 11% with a standard seat and 53% with heavy use. Ethiopia needs 48% and more than all.
+
+## The result: what holds AI back, and what holds robots back
+
+- **AI by subscription pays for office work nearly everywhere, India included.** Pay hardly limits it. Its limits are electricity, internet and which tasks it can do.
+- **Pay matters for robots, and for systems built for one company.** They cost most at the start.
+- **One case stays open.** If taking over a large part of a job needs heavy use, pay limits AI in poor countries too: in 53 of the 180 even half of the work would not be enough. Nobody has measured which seat a task needs.
+
+## What a robot costs, ready for work
+
+A welding robot in a US car plant cost $133,000 in 2014: the robot $33,000, safety and sensors $45,000, programming and installing $46,000, managing it $9,000 (`robot_system_cost`, $104,000 to $182,000). It works for 12 years, 5 to 15 (`robot_life`). At 5% and with $6,000 a year to run, that is **$21,000 a year**. The $90,000 behind the table further up is another robot from another source. Don't multiply it by four.
+
+## How fast the prices fell
+
+| | A year | Low to high |
+| --- | --- | --- |
+| Robot system (`robot_price_fall`) | 3.4% | 2.2% to 10% |
+| Use of AI, equal quality (`ai_use_price_fall`) | 5 times cheaper | 1.7 to 31 times. Epoch AI: 9 to 900 |
+| A seat | hardly | $25 a month in January 2024, $19 to $25 now |
+
+Makers put the fall into better models, not into cheaper seats. A price for use must not be carried on for many years.
+
+## The tests
+
+Nothing was chosen or changed after we saw the results.
+
+**AI and pay: passes.** In 32 European countries more companies use AI where pay is higher. The order agrees at 0.86 for small, 0.91 for middle and 0.92 for large companies (1 is the same order). But richer countries differ in more than pay.
+
+**AI and size: the subscription road fails.** A seat has no size in it, so the rule expects the same use everywhere. In the EU 17% of small companies use AI, 30% of middle ones and 55% of large ones, and large ones lead in all 32 countries. Two reasons are likely. A company has costs that don't grow with its people: finding out what works, rules, data. And the question is whether *anyone* there uses AI, which is likelier among many people. **The rule needs a fixed cost for the first seat. We have no source for its size.**
+
+**All robots together against pay: fails.** Pay in factories against the cost of a robot that does one person's work:
+
+| | Robots per 10,000, 2025 | 1 shift | 2 shifts | 3 shifts |
+| --- | --- | --- | --- | --- |
+| South Korea | 1,066 | 0.7 | 1.4 | 2.1 |
+| Singapore | 873 | 1.2 | 2.5 | 3.7 |
+| Germany | 469 | 2.3 | 4.6 | 6.9 |
+| Japan | 452 | 1.0 | 2.0 | 3.0 |
+| United States | 323 | 2.9 | 5.8 | 8.8 |
+| Canada | 242 | 1.7 | 3.5 | 5.2 |
+| China | 193 | 0.5 | 0.9 | 1.4 |
+| Mexico | 64 | 0.3 | 0.6 | 1.0 |
+
+Above 1 the robot is cheaper. The order agrees at only 0.33, over eight countries. South Korea makes electronics and cars, where robots fit. So we looked by industry.
+
+**Robots by industry: passes in most of manufacturing.** We added this test after the one above had failed. What the rule expects was written down before we saw the numbers. Share of companies with industrial robots, Eurostat 2022, against factory pay:
+
+| | EU, % of companies | Order agrees with pay | Countries |
+| --- | --- | --- | --- |
+| All manufacturing | 16 | 0.81 | 32 |
+| Food | 8 | 0.76 | 26 |
+| Wood, paper, printing | 11 | 0.72 | 27 |
+| Chemicals, plastics, glass | 19 | 0.67 | 29 |
+| Textiles, clothes | 6 | 0.61 | 26 |
+| Metal | 25 | 0.56 | 28 |
+| Electrical goods, machinery | 21 | 0.53 | 25 |
+| Furniture and other | 12 | 0.45 | 25 |
+| Electronics | 18 | 0.20 | 25 |
+| Cars and other vehicles | 36 | 0.07 | 23 |
+
+- **By size it passes too.** 3% of small, 10% of middle and 22% of large companies have robots, and large ones lead in all 32 countries. The rule expects that, because setting up is paid once.
+- **Cars and electronics don't follow pay.** A likely reason is that they are made by a few firms that build the same plant everywhere. We haven't tested that.
+- **In transport, hotels and offices** there is no link with pay, and hardly any robots. There the limit is what robots can do.
+- It is about whether a company has a robot, not how many. And only for Europe.
+
+**China:** no at one shift, almost at two, yes at three. That is with American prices for the robot and for the engineers. We found no source for how many shifts Chinese factories work, and none is assumed.
+
 ## What we still need
 
-1. **The price to set up,** for robots (building in, programming) and for AI. Without it the size of companies does nothing.
-2. **The running price of AI** for a year of one person's work. Our 0.5 is a guess, said so in its record.
-3. **How fast both prices fall.** Theory leaves it open.
+1. **The fixed cost of starting with AI** in a company, and what learning costs for AI itself.
+2. **Shifts by country,** and what a robot system costs in China.
+3. **Robots by industry outside Europe.** The IFR sells that table.
 4. **How the numbers are spread inside a size band.** Proposed: even steps in the logarithm.
 5. **The countries without a size,** with China, India, Indonesia, Mexico and the Philippines among them. Proposed: the middle of similar countries, marked.
 
-**Where these may come from.** We have found these studies but not read them, so no number from them stands here: a report for NIST of 2016 on the full cost of a robot system, Svanberg and others 2024 on the cost of building computer vision and its smallest size that pays, Epoch AI on the falling price of language models, Graetz and Michaels 2015 on the price of robots from 1990 to 2005.
+**Advice for the engine:** take the rule for *whether* it pays, by group and industry. Leave the speed among those for whom it pays to the curve of today, until the fixed cost has a source.
 
-## How to test it
-
-Nothing here may be chosen so that a test fits better.
-- Share of companies using AI by size, 33 countries, Eurostat: does use rise with size as $n^*$ says?
-- The same between countries, against pay.
-- Robots per worker by country.
+Sources of the tests: [Eurostat, use of AI by size](https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table), [IFR, robot density 2025](https://ifr.org/ifr-press-releases/news/robot-density-highest-in-south-korea-singapore-and-germany). Pay: our own records.

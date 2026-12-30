@@ -76,7 +76,7 @@ beforeAll(async () => {
     return { country, exports, imports };
   });
   linked = worldOf(countries, own);
-}, 60_000);
+});
 
 describe('trade', () => {
   // Theory: every dollar one country no longer buys is a dollar another no longer sells:
@@ -186,7 +186,7 @@ describe('the world', () => {
       ),
     ).map(({ id }) => id);
     expect(wrong).toEqual([]);
-  }, 60_000);
+  });
 
   // Theory: a country shown on its own in a world run is the same country that the world added up (G7).
   it('G7 a country seen on its own is the one the world added up', () => {

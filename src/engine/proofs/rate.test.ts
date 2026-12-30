@@ -43,7 +43,7 @@ describe('the central bank', () => {
         told(one, `rate ${values[m]} in month ${m}, floor ${floor}, start ${baseline}`),
       ).toBe(-1);
     }
-  }, 60_000);
+  });
 
   // Theory: a peg, a basket or another country's money leaves the rate to others: the country's own slump has weight 0 in
   // the rule, so its own rate never moves, however large the shock (R3). Prices may still move.
@@ -65,7 +65,7 @@ describe('the central bank', () => {
         told(one, `${iso3}, ${money!.regime}: rate ${baseline} -> ${values[m]} in month ${m}`),
       ).toBe(-1);
     }
-  }, 60_000);
+  });
 
   // Theory: as every series, the rate and prices are their start plus the parts that pushed them (R4).
   it('R4 the causes of the rate and of prices add up to their change', async () => {
@@ -85,5 +85,5 @@ describe('the central bank', () => {
         expect(m, told(one, `${name}: causes don't add up in month ${m}`)).toBe(-1);
       }
     }
-  }, 60_000);
+  });
 });

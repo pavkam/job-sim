@@ -4,6 +4,8 @@ import type { MetricId, Series } from '../../contract';
 interface Parts {
   readonly balance: number;
   readonly prices: number;
+  /** What prices take from added debt as they rise as expected. */
+  readonly inflation: number;
   readonly rescue: number;
 }
 
@@ -12,13 +14,14 @@ interface Parts {
  * against a smaller one. They add up to owed / gdp - owed at the start / gdp0.
  */
 export const againstGdp = (
-  { balance, prices, rescue }: Parts,
+  { balance, prices, inflation, rescue }: Parts,
   owed: number,
   gdp0: number,
   gdp: number,
 ): Parts & { readonly gdp: number } => ({
   balance: balance / gdp0,
   prices: prices / gdp0,
+  inflation: inflation / gdp0,
   rescue: rescue / gdp0,
   gdp: owed / gdp - owed / gdp0,
 });

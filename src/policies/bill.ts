@@ -38,9 +38,11 @@ export const debtAtEnd = ({ metrics }: Run) => lastOf(metrics.debtOwed.values);
 /** What banks cost until the end, in dollars: the share is of a year's GDP before the shock. */
 const banksAtEnd = ({ metrics }: Run) => lastOf(metrics.bankRescue.values) * metrics.gdp.baseline;
 
-/** The part of the debt at the end that comes from prices, in dollars. */
+/** The part of the debt at the end that comes from prices, in dollars: from those that moved, and from those that rise as expected. */
 const byPrices = ({ metrics }: Run) =>
-  metrics.debtOwed.causes.find(({ id }) => id === 'prices')?.values.at(-1) ?? 0;
+  metrics.debtOwed.causes
+    .filter(({ id }) => id === 'prices' || id === 'inflation')
+    .reduce((sum, { values }) => sum + (values.at(-1) ?? 0), 0);
 
 export function billOf(run: Run, without: Run): Bill {
   const paid = overRun(run, 'policyCost');

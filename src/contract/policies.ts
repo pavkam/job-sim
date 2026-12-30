@@ -76,12 +76,12 @@ export const POLICIES = [
       'It helps after a year or two. How many only take a job that others would have got is disputed.',
     why: {
       employed: {
-        more: 'Some find jobs that companies couldn’t fill without them. Others take a job that someone else would have got.',
+        more: 'Some find jobs nobody else could fill, and schools take on teachers. Others take a job that someone else would have got.',
       },
       unemploymentRate: {
-        less: 'Some find jobs that companies couldn’t fill without them. Others take a job that someone else would have got.',
+        less: 'Some find jobs nobody else could fill, and schools take on teachers. Others take a job that someone else would have got.',
       },
-      gdp: { more: 'More people work, and they spend what they earn.' },
+      gdp: { more: 'Schools teach more, more people work, and they spend what they earn.' },
       publicDebt: {
         more: 'The state borrows the money, and only a part of it comes back in taxes.',
       },

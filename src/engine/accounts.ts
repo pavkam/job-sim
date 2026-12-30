@@ -110,15 +110,18 @@ export interface BoughtAtStart {
 export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lending {
   const of = (id: MetricId): number => change(run, id, month);
   const levy = part(run, 'taxOnProfits', 'policy', month);
-  const made = part(run, 'gdp', 'policy', month);
+  const training = part(run, 'gdp', 'training', month);
+  const made = part(run, 'gdp', 'policy', month) + training;
   const subsidies = part(run, 'profits', 'policy', month);
   // Goods that are missing are missing for the state and for buyers abroad alike. Those abroad don't pay for them, the state does.
   const soldAbroad = bought.exports * run.metrics.gdp.baseline + part(run, 'gdp', 'abroad', month);
-  const forState = bought.state * run.metrics.gdp.baseline;
+  // Training is bought like all else, from schools. What the state makes with people it hired itself is always delivered.
+  const forState = bought.state * run.metrics.gdp.baseline + training;
   const both = forState + soldAbroad;
   const undelivered = both > 0 ? (-part(run, 'gdp', 'missing', month) * forState) / both : 0;
   return {
     households:
+      of('interestHere') +
       of('labourIncome') +
       of('profits') -
       of('taxRevenue') +
@@ -129,12 +132,18 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
     state: of('budgetBalance'),
     abroad: ['abroad', 'imports', 'machines', 'missing'].reduce(
       (sum, cause) => sum + part(run, 'gdp', cause, month),
-      undelivered,
+      // What lenders abroad get in interest leaves the country, as what is bought there does.
+      undelivered - of('interestAbroad'),
     ),
     nobodyGets: {
       health: of('healthCost'),
       policing: of('policingCost'),
-      interest: of('interestCost'),
+      // What the state pays, less what lenders here and abroad get and what comes back to it from its central bank.
+      interest:
+        of('interestCost') -
+        of('interestHere') -
+        of('interestAbroad') -
+        part(run, 'budgetBalance', 'centralBank', month),
       policy: of('policyCost') - levy - made - subsidies,
       undelivered,
     },

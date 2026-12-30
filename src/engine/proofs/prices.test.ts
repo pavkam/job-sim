@@ -101,7 +101,7 @@ describe('pay and prices', () => {
     }
     expect(cheaper, 'some cases make goods cheaper').toBeGreaterThan(5);
     expect(priced, 'some cases pay for machines').toBeGreaterThan(5);
-  }, 60_000);
+  });
 });
 
 describe('a price level that is only scaled', () => {
@@ -133,7 +133,7 @@ describe('a price level that is only scaled', () => {
         9,
       );
     }
-  }, 60_000);
+  });
 });
 
 describe('debts owed in money', () => {
@@ -179,7 +179,7 @@ describe('debts owed in money', () => {
       }
     }
     expect(moved, 'some cases move prices').toBeGreaterThan(5);
-  }, 60_000);
+  });
 
   // Theory: a home is under water when its loan is more than it is worth; the loan is in money, so equity counts at
   // (1 + housePrices) P - 1, and prices below those of the start leave more homes under water: the part of mortgage defaults
@@ -199,5 +199,5 @@ describe('debts owed in money', () => {
       });
       expect(d4, told(one, `month ${d4}: prices part ${part[d4]}, price level ${P[d4]}`)).toBe(-1);
     }
-  }, 60_000);
+  });
 });

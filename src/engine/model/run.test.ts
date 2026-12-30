@@ -22,7 +22,7 @@ import {
 } from '../../contract';
 import { createSimulator, newestOnly } from '../client';
 import { EXAMPLE_EFFECTS, exampleCountry, exampleHost, examplePort, exampleRun } from '../example';
-import { explainRun, NAMED_FACTS } from '../explain';
+import { explainRun, NAMED_FACTS, RULE_LABELS } from '../explain';
 import type { PackedEffect } from '../files';
 import { linkOwners } from '../owners';
 import { TAXONOMY } from '../taxonomy';
@@ -681,6 +681,10 @@ describe('the evidence', () => {
     expect(ends('equivalence', 0.25, 0.45)).toEqual([0.25, 0.45]);
   });
 
+  it('stands in docs/model/equations.md, else the sheet leaves a rule out without a word', () => {
+    expect(RULE_LABELS.filter(label => !modelDoc.includes(`**${label}. `))).toEqual([]);
+  });
+
   it('is in docs/MODEL.md or docs/model, which name nothing that does not exist', () => {
     const inDocs = [...modelDoc.matchAll(/`([a-z]+(?:_[a-z]+)+)`/g)].map(([, id]) => id!);
     const indicators: readonly string[] = INDICATORS.map(({ id }) => id);
@@ -738,7 +742,20 @@ describe('the host', () => {
     exampleRun({ ...country, facts }, { ...shocked({ created: 0.01 }), lossesWithin: 'exposure' });
     // Read only where all countries run together.
     linkOwners([{ ...country, facts }]);
-    expect([...read].sort()).toEqual([...NAMED_FACTS].sort());
+    // A rate is read only where the kind of money is known, and this country says nothing of it.
+    expect([...read, 'policy_rate'].sort()).toEqual([...NAMED_FACTS].sort());
+  });
+
+  it('says at the interest of the state what doesn’t move it yet', async () => {
+    for (const id of ['interestCost', 'publicDebt'] as const) {
+      const { limits } = await host.explain({
+        kind: 'simulated',
+        scenario: shocked({ lost: 0.05 }),
+        month: 60,
+        figure: { of: 'metric', id },
+      });
+      expect(limits, id).toContain('lenders don’t ask for more when the state owes more');
+    }
   });
 
   it('borrows no evidence for the world as a whole', async () => {

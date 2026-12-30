@@ -61,8 +61,16 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     'office_loans',
     'office_vacancy',
   ],
-  // With what the state owes.
-  taxes: ['tax_revenue', 'tax_by_type', 'government_balance', 'public_debt', 'interest_rate_debt'],
+  // With what the state owes, for how long and to whom.
+  taxes: [
+    'tax_revenue',
+    'tax_by_type',
+    'government_balance',
+    'public_debt',
+    'interest_rate_debt',
+    'debt_maturity',
+    'public_debt_held_by',
+  ],
   exports: ['exports'],
   investment: [
     'investment',

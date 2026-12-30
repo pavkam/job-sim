@@ -1,0 +1,10 @@
+method_id,title,explanation,formula,inputs
+m_mining_state_share,What the state gets of what mines and wells make,"We take what the state got from oil, gas and mining in a year: taxes, fees, its own share of the oil and dividends of its companies. We divide that by all that mining made in the same year, which is wages and profits together. Where there are several years we take the middle of the newest five, as taxes are often paid a year late.
+
+What it can’t say
+When the price falls, the state may lose more than this share, since taxes on profits fall faster than sales.","share = income of the state from mining / value added of mining, in the same year",sector_value_added
+m_mining_state_share_imf,What the state gets of what oil and gas make,"The IMF gives two balances of the state for countries that live from oil: one with the oil money and one without it. What lies between them is the oil money. The balance without oil is given as a share of the economy without oil, so we first turn it into a share of the whole. Then we divide by what mining made in the same year, and take the middle of the newest five years.","share = (balance of the state - balance without oil × (1 - mining)) / mining, all as shares of GDP",sector_value_added
+m_mining_state_share_fill,"What the state gets of what mines and wells make, where nobody says it","A guess: the middle of the countries that we know, where mining is at least 1% of GDP. Where oil, gas and coal earn at least 5% of GDP, the state gets 64% of what is made (27 countries), elsewhere 22% (35 countries). States that live from oil often own the wells.
+
+How far off it can be
+In the countries that we know, the middle error of this guess is 12 points.",share = median of the known countries of the same kind,mining_state_share

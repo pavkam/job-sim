@@ -95,7 +95,7 @@ Every amount of a run is in prices of the start, as GDP is: what it buys, not ho
 | Average pay, pay by group, labour income | prices of the start | the wage curve compares regions in the same year, so it moves real pay. The slack part of inflation moves money pay and prices alike and leaves it as it is. Where companies sell for less what they make with fewer people, pay holds in money and buys more: its part "prices" | `limits.ts` takes the rise of prices out of the pay that crises recorded in money, to compare like with like. Nothing divides the model's pay by prices |
 | Profits | prices of the start | GDP less pay, so less by what pay gains from cheaper goods | none |
 | Taxes, benefits, health, policing, other spending of the state | prices of the start | rates and shares of real bases; benefits replace a share of real pay. Benefits and pensions fixed in money would buy more when prices fall: not yet | none |
-| Interest the state pays | prices of the start | new debt at the real rate: the measured rate less the inflation expected; old debt as measured | `run.ts`, `rateOnNewDebt` |
+| Interest the state pays | money | each loan at the rate of its day; what inflation takes from added debt is a part of the debt, not of the interest | `stateDebt.ts` |
 | The state's debt | share of GDP, from real balances | fixed in money: it weighs $1/P$ more when prices fall to $P$ | `state.ts`, its cause "prices" |
 | Prices | against the same country without the shock | the Phillips curve and cheaper goods, above | `money.ts` |
 | The central bank's rate | a share a year, in money | the bank sets it so | `money.ts`: the real rate is the rate less what people expect prices to do |

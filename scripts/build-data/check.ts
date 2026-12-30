@@ -50,8 +50,12 @@ const WHOLES = [
 /** Tables that the world lends to every place without one of its own. */
 const LENT: readonly string[] = ['sector_inputs', 'automation_exposure'];
 const NEEDED = INDICATORS.filter(({ id, need }) => need === 'engine' && !LENT.includes(id));
-/** Support differs so much between countries that nobody gives one for the world, and its runs, the sum of theirs, never read it. */
-const NOT_OF_THE_WORLD: readonly string[] = ['assistance_replacement', 'assistance_coverage'];
+/** Support and rents differ so much between countries that nobody gives one for the world, and its runs, the sum of theirs, never read it. */
+const NOT_OF_THE_WORLD: readonly string[] = [
+  'assistance_replacement',
+  'assistance_coverage',
+  'actual_rent_share',
+];
 
 export const factId = ({ cells }: Row): string =>
   `${cells.iso3 ?? ''}/${cells.indicator ?? ''}/${cells.category ?? ''}`;

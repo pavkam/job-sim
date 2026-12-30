@@ -65,7 +65,7 @@ describe('pay', () => {
         expect(m, told(one, `pay of ${id} ${pay[m]} in month ${m}, start ${pay[0]}`)).toBe(-1);
       }
     }
-  }, 60_000);
+  });
 });
 
 describe('jobs', () => {
@@ -89,7 +89,7 @@ describe('jobs', () => {
         -1,
       );
     }
-  }, 60_000);
+  });
 
   // Theory: new jobs without any loss only take people who look for work, so fewer look and more work than at the start (W3).
   it('W3 new jobs alone never raise unemployment or lower employment', async () => {
@@ -110,7 +110,7 @@ describe('jobs', () => {
         ),
       ).toBe(-1);
     }
-  }, 60_000);
+  });
 });
 
 /** What the state pays to people out of work: welfare without the pensions and disability benefits of those who left for good. */
@@ -154,7 +154,7 @@ describe('benefits', () => {
         ),
       ).toBe(-1);
     }
-  }, 60_000);
+  });
 });
 
 describe('informal work', () => {
@@ -191,7 +191,7 @@ describe('informal work', () => {
         `from ${shares[k - 1]} to ${shares[k]}: ${found[k - 1]} to ${found[k]}`,
       ).toBeLessThan(1);
     }
-  }, 60_000);
+  });
 
   // Identity: people fall back on informal work only while more are out of work than in normal times, and those lost a place (W6).
   it('W6 no more people fall back on informal work than lost their place', async () => {
@@ -202,7 +202,7 @@ describe('informal work', () => {
       const m = firstMonth(run, k => run.informal[k]! <= lost(k) + 1);
       expect(m, told(one, `informal ${run.informal[m]} in month ${m}, lost ${lost(m)}`)).toBe(-1);
     }
-  }, 60_000);
+  });
 
   // Theory: who falls back shares what the customers of informal work spend, so pay there falls as more come, and fewer come
   // where it pays less, because fewer find that it leaves them more (W7, C20). Evidence for the fall: Dix-Carneiro and Kovak.
@@ -227,7 +227,7 @@ describe('informal work', () => {
       `month ${m}: ${none!.informal[m]}, ${some!.informal[m]}, ${strong!.informal[m]}`,
     ).toBe(-1);
     expect(some!.informal[some!.months]!).toBeLessThan(none!.informal[none!.months]!);
-  }, 60_000);
+  });
 });
 
 describe('where people are counted', () => {
@@ -256,7 +256,7 @@ describe('where people are counted', () => {
       }
     }
     close.mockRestore();
-  }, 120_000);
+  });
 
   /** Private jobs that the state's jobs have pushed out by month m. Who had one may get benefits. */
   const pushedOut = (run: Run, m: number): number =>
@@ -287,7 +287,7 @@ describe('where people are counted', () => {
         -1,
       );
     }
-  }, 60_000);
+  });
 });
 
 describe('taxes on pay', () => {
@@ -315,5 +315,5 @@ describe('taxes on pay', () => {
         ),
       ).toBe(-1);
     }
-  }, 60_000);
+  });
 });

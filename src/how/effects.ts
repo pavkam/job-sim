@@ -16,6 +16,8 @@ const plain = (value: number) => digits(value, 2);
 const signed = (value: number) => `${value < 0 ? '−' : ''}${plain(value)}`;
 const years = (value: number) => `${digits(value, 1)} years`;
 const signedDollars = (value: number) => `${value < 0 ? '-' : ''}$${Math.abs(value).toFixed(2)}`;
+/** Large sums, to three figures. */
+const dollars = (value: number) => `$${Number(value.toPrecision(3)).toLocaleString('en-US')}`;
 const points = (value: number) => `${digits(value, 1)} point${Math.abs(value) === 1 ? '' : 's'}`;
 /** From log odds. */
 const odds = (value: number) => percent(Math.exp(value) - 1);
@@ -130,6 +132,58 @@ const SAID: Readonly<Record<string, Said>> = {
   food_price_world_demand: [
     points,
     'When the world makes 1% less than it would have, food gets about # percent cheaper.',
+  ],
+  fuel_supply_by_price: [
+    asPercent,
+    'When oil, gas and coal get 1% cheaper, the world offers # less of them in the first year.',
+  ],
+  fuel_demand_by_price: [
+    asPercent,
+    'When oil, gas and coal get 1% cheaper, the world buys # more of them in the first year.',
+  ],
+  fuel_supply_by_price_years: [
+    asPercent,
+    'After many years with oil, gas and coal 1% cheaper, the world offers # less of them.',
+  ],
+  fuel_demand_by_price_years: [
+    asPercent,
+    'After many years with oil, gas and coal 1% cheaper, the world buys # more of them.',
+  ],
+  metals_supply_by_price: [
+    asPercent,
+    'When ores and metals get 1% cheaper, the world offers # less of them in the first year.',
+  ],
+  metals_demand_by_price: [
+    asPercent,
+    'When ores and metals get 1% cheaper, the world buys # more of them in the first year.',
+  ],
+  metals_supply_by_price_years: [
+    asPercent,
+    'After many years with ores and metals 1% cheaper, the world offers # less of them.',
+  ],
+  metals_demand_by_price_years: [
+    asPercent,
+    'After many years with ores and metals 1% cheaper, the world buys # more of them.',
+  ],
+  food_supply_by_price: [
+    asPercent,
+    'When food gets 1% cheaper, the world offers # less of it in the first year.',
+  ],
+  food_demand_by_price: [
+    asPercent,
+    'When food gets 1% cheaper, the world buys # more of it in the first year.',
+  ],
+  food_supply_by_price_years: [
+    asPercent,
+    'After many years with food 1% cheaper, the world offers # less of it.',
+  ],
+  food_demand_by_price_years: [
+    asPercent,
+    'After many years with food 1% cheaper, the world buys # more of it.',
+  ],
+  commodity_price_years: [
+    years,
+    'It takes about # until sellers and buyers of raw materials are half way to what they do in the end.',
   ],
   resource_revenue_price_pass: [
     points,
@@ -291,6 +345,24 @@ const SAID: Readonly<Record<string, Said>> = {
   automation_cost_share_ai: [
     percent,
     'AI costs a company about # of the yearly pay of the work it takes over. This one is our estimate.',
+  ],
+  ai_setup_cost: [
+    dollars,
+    'To build one AI system for one task, a company in the US pays about #. Subscribing to a ready one costs far less.',
+  ],
+  ai_upkeep_cost: [dollars, 'To keep one such AI system going, a company pays about # a year.'],
+  ai_system_life: [years, 'Such an AI system lasts about # before it has to be built again.'],
+  ai_seat_price: [dollars, 'AI by subscription costs a company about # a year for each person.'],
+  software_rollout_multiple: [
+    times,
+    'Learning to use new software and changing the work for it costs about # the software itself.',
+  ],
+  robot_system_cost: [dollars, 'A robot costs about # until it is built in and works.'],
+  robot_life: [years, 'An industrial robot works for about #.'],
+  robot_price_fall: [percent, 'A complete robot system gets about # cheaper each year.'],
+  ai_use_price_fall: [
+    times,
+    'Using AI that does equally well in a test got about # cheaper each year. The price of a seat did not.',
   ],
   nairu_follow_speed: [
     percent,
@@ -839,6 +911,10 @@ const SAID: Readonly<Record<string, Said>> = {
     'When shares lose $1 of value, their owners spend # less each year.',
   ],
   owners_patience: [percent, 'People value next year # less than this one.'],
+  rate_gap_lasts_months: [
+    months,
+    'When a central bank moves away from the others, the new distance lasts about # in all.',
+  ],
   trade_price_years: [
     asPercent,
     'When the goods of one country get 1% cheaper than those of another, buyers take # more of them in the end.',

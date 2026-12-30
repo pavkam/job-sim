@@ -107,7 +107,7 @@ it('leaves out no effect that moves a run of a real country, whose money may rea
     }
   }
   expect(moving, 'these move runs, so their ranges count').toEqual([]);
-}, 120_000);
+});
 
 describe('drawing a strength', () => {
   const effect = { low: -0.07, default: -0.1, high: -0.2 };
@@ -183,14 +183,14 @@ describe('the range around a run', () => {
   it('is the same every time', () => {
     expect(rangesOf(scenario)).toEqual(ranges);
     // As below.
-  }, 30_000);
+  });
 
   it('has no width where nothing happens', () => {
     const { low, high, drivers } = rangesOf(losing(0)).metrics.gdp;
     expect(low).toEqual(high);
     expect(drivers).toEqual([]);
     // Hundreds of runs, on a computer that others use too.
-  }, 30_000);
+  });
 });
 
 /** The real engine behind the messages of a worker, which answers one call after the other. */
@@ -224,7 +224,7 @@ describe('asking for a range', () => {
     expect(await old).toBeUndefined();
     expect((await newer)?.scenario).toEqual(losing(0.01));
     // Hundreds of runs, on a computer that others use too.
-  }, 30_000);
+  });
 
   it('gives none for the whole world', async () => {
     expect(await connect().simulator.range(losing(0.05, WORLD))).toBeUndefined();

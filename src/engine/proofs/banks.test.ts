@@ -53,10 +53,11 @@ describe('bank rescues', () => {
       }
     }
     expect(rescued, 'some cases rescue banks').toBeGreaterThan(0);
-  }, 60_000);
+  });
 
   // Theory: a rescue is a financial deal: the state takes over loans and borrows for it. It moves its debt, the interest on it
-  // and so the balance, and nothing that people or companies do. So without its cost, only those series change (R3).
+  // and so the balance, and nothing that people or companies do. So without its cost, only those series change (R3). Who holds the
+  // debt here gets that interest and spends a part of it (H17b), so all lenders live abroad in these cases.
   it('R3 moves only the books of the state', async () => {
     const effects = await library.effects();
     const free = effects.map(effect =>
@@ -67,16 +68,35 @@ describe('bank rescues', () => {
       'debtOwed',
       'publicDebt',
       'interestCost',
+      'interestAbroad',
       'budgetBalance',
     ]);
     let tried = 0;
     for (const one of await drawCases(40, 2201)) {
-      const country = await library.country(one.scenario.where);
+      const known = await library.country(one.scenario.where);
+      const country = {
+        ...known,
+        facts: Object.fromEntries(
+          Object.entries(known.facts).filter(([key]) => !key.startsWith('public_debt_held_by')),
+        ),
+      };
       const run = simulate(country, one.scenario, effects, TAXONOMY);
       if (!(run.metrics.bankRescue.values[run.months]! > 0)) {
         continue;
       }
       tried++;
+      // In the real country too, up to the first month of a rescue: interest is paid on the debt of the month before.
+      const real = simulate(known, one.scenario, effects, TAXONOMY);
+      const realFree = simulate(known, one.scenario, free, TAXONOMY);
+      const first = real.metrics.bankRescue.values.findIndex(value => value > 0);
+      const early = METRICS.filter(
+        ({ id }) =>
+          !books.has(id) &&
+          real.metrics[id].values
+            .slice(0, first + 1)
+            .some((value, m) => value !== realFree.metrics[id].values[m]),
+      ).map(({ id }) => id);
+      expect(early, told(one, `moved in the first month of the rescue`)).toEqual([]);
       const without = simulate(country, one.scenario, free, TAXONOMY);
       const moved = METRICS.filter(({ id }) =>
         run.metrics[id].values.some((value, m) => value !== without.metrics[id].values[m]),
@@ -88,5 +108,5 @@ describe('bank rescues', () => {
       expect(without.people, told(one, 'people')).toEqual(run.people);
     }
     expect(tried, 'cases with a rescue').toBeGreaterThan(0);
-  }, 60_000);
+  });
 });

@@ -190,6 +190,16 @@ export const TERMS: readonly Terms[] = [
     credit: 'Board of Governors of the Federal Reserve System, Survey of Consumer Finances',
   },
   {
+    id: 'cepii',
+    name: 'CEPII',
+    publisher: /^CEPII$/,
+    licence: 'Open Licence 2.0 (Licence Ouverte, Etalab)',
+    url: 'https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37',
+    asks: `${ANY_USE} The date of its last update has to be named too, and nothing may suggest that they endorse the use.`,
+    credit: 'CEPII, BACI, version 202601, updated on 30 January 2026',
+    changed: CHANGED,
+  },
+  {
     id: 'global-currencies',
     name: 'Global Currencies Database',
     publisher: /^Global Currencies Database/,
@@ -208,7 +218,7 @@ export const TERMS: readonly Terms[] = [
     licence: 'Public domain',
     asks: 'Work of the government of the United States belongs to everyone.',
     credit:
-      'U.S. Bureau of Labor Statistics, U.S. Census Bureau, U.S. Department of Agriculture, and The World Factbook of the U.S. Central Intelligence Agency',
+      'U.S. Bureau of Labor Statistics, U.S. Bureau of Economic Analysis, U.S. Census Bureau, U.S. Department of Agriculture, U.S. Department of the Interior, and The World Factbook of the U.S. Central Intelligence Agency',
     note: 'The CIA ended the World Factbook on 4 February 2026. We read its last edition, of January 2026, from a copy that was made of it every week.',
   },
 ];

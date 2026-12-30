@@ -5,6 +5,7 @@ import type { PeopleNow, Wanted, Work } from './month';
 import { sumOf } from './numbers';
 import type { Rules } from './rules';
 import type { Start } from './start';
+import type { StateDebt } from './stateDebt';
 import type { TaxesAtWork } from './taxation';
 
 const GROUPS = 8;
@@ -29,7 +30,12 @@ export interface StateSetup {
   readonly policing: number;
   readonly crimeCost0: number;
   readonly insuranceLosses0: number;
-  readonly rateOnNewDebt: number;
+  /** What the state owes, to whom and at what rate, and the rate on it at the start. */
+  readonly debt: StateDebt;
+  readonly rateOnDebt: number;
+  /** How far the central bank's rate, and what lenders expect of it over the years of a loan, stand from the start. */
+  readonly bankMoved: () => number;
+  readonly expectedMoved: () => number;
   readonly statePay: number;
   /** What a place on short hours costs the state, by group. */
   readonly savedCost: (g: number) => number;
@@ -42,7 +48,7 @@ export interface State {
 }
 
 export function beginState(e: Rules, setup: StateSetup): State {
-  const state = { importsMoved: 0, pricesBefore: 1, debtByPrices: 0 };
+  const state = { importsMoved: 0, pricesBefore: 1, debtByPrices: 0, wornAway: 0 };
 
   function step(
     month: number,
@@ -84,14 +90,33 @@ export function beginState(e: Rules, setup: StateSetup): State {
       ),
       policy: now.levy,
     });
+    const interest = setup.debt.interest(setup.bankMoved());
+    const { byHolder, onReserves } = interest;
+    book.add('interestHere', month, {
+      banks: byHolder.banks,
+      funds: byHolder.funds,
+      others: byHolder.others,
+      reserves: onReserves,
+    });
+    book.add('interestAbroad', month, { lenders: byHolder.abroad });
+    const taxOnInterest = setup.taxes.onInterest(
+      book.change('interestHere', month),
+      setup.start.labourIncome,
+    );
+    const homesTax = setup.taxes.onHomes(book.change('housePrices', month));
+    // The central bank belongs to the state: what it earns on the state's debt, less what it pays banks, comes back.
+    const fromCentralBank = byHolder.central_bank - onReserves;
     book.add('otherStateIncome', month, {
-      homes: setup.taxes.onHomes(book.change('housePrices', month)),
+      homes: homesTax,
+      interest: taxOnInterest,
+      centralBank: fromCentralBank,
     });
     book.add('taxRevenue', month, {
       pay: book.change('taxOnPay', month),
       spending: book.change('taxOnSpending', month),
       profits: book.change('taxOnProfits', month),
-      property: book.change('otherStateIncome', month),
+      property: homesTax,
+      interest: taxOnInterest,
     });
     let benefits = 0;
     for (let g = 0; g < GROUPS; g++) {
@@ -122,7 +147,8 @@ export function beginState(e: Rules, setup: StateSetup): State {
     book.add('crimeCost', month, { crime: setup.crimeCost0 * theft });
     book.add('insuranceLosses', month, { crime: setup.insuranceLosses0 * theft });
     book.add('interestCost', month, {
-      debt: book.change('debtOwed', month - 1) * setup.rateOnNewDebt,
+      debt: book.change('debtOwed', month - 1) * setup.rateOnDebt,
+      bank: interest.byBank,
     });
     book.add('policyCost', month, {
       policy:
@@ -133,6 +159,7 @@ export function beginState(e: Rules, setup: StateSetup): State {
     });
     book.add('budgetBalance', month, {
       tax: book.change('taxRevenue', month),
+      centralBank: fromCentralBank,
       welfare: -book.change('welfareCost', month),
       health: -book.change('healthCost', month),
       policing: -book.change('policingCost', month),
@@ -142,17 +169,24 @@ export function beginState(e: Rules, setup: StateSetup): State {
     });
     // The debt is owed in money: when prices fall, what was owed last month weighs more in prices of the start.
     const prices = setup.priceLevel?.() ?? 1;
-    const owed = book.series.debtOwed.values[month - 1]! * (state.pricesBefore / prices - 1);
+    const weighsMore = state.pricesBefore / prices;
+    const owed = book.series.debtOwed.values[month - 1]! * (weighsMore - 1);
     state.pricesBefore = prices;
+    // What was borrowed since the start weighs less each year as prices rise as people expect. Its interest is counted in money.
+    const worn = setup.debt.wornAway();
+    const wornBefore = state.wornAway;
+    state.wornAway += worn;
     const byPricesBefore = state.debtByPrices;
     state.debtByPrices += owed;
     const parts = {
       balance:
         book.change('debtOwed', month - 1) -
-        byPricesBefore -
+        byPricesBefore +
+        wornBefore -
         book.change('bankRescue', month - 1) * setup.gdp0 -
         book.change('budgetBalance', month) / 12,
       prices: state.debtByPrices,
+      inflation: -state.wornAway,
       // Paid at once, so it isn't part of the yearly balance. Its interest is, and what falling prices add to it is in `prices`.
       rescue: book.change('bankRescue', month) * setup.gdp0,
     };
@@ -168,6 +202,11 @@ export function beginState(e: Rules, setup: StateSetup): State {
         book.series.gdp.values[month]!,
       ),
     );
+    setup.debt.borrow({
+      borrows: book.change('debtOwed', month) - book.change('debtOwed', month - 1) - owed + worn,
+      weighsMore,
+      expectedMoved: setup.expectedMoved(),
+    });
   }
 
   return { step, importsMoved: () => state.importsMoved };

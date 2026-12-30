@@ -108,6 +108,19 @@ describe('incomes with a payer', () => {
     }
   });
 
+  // Theory: training that the state buys is made by schools and paid at cost, as H1 (H9). It was finding F14: nobody earned it.
+  it('H9 what the state pays for training, schools make and sell', async () => {
+    for (const where of PLACES) {
+      const run = await runWith(steady(where, 'training'));
+      const cost = (m: number): number => change(run, 'policyCost', m);
+      expect(cost(30), where).toBeGreaterThan(0);
+      expect(
+        gapOver(run, cost, m => part(run, 'gdp', 'training', m)),
+        where,
+      ).toBeLessThan(1e-9);
+    }
+  });
+
   // Theory: a tax on profits that is paid out alike to everyone is a transfer: companies pay exactly what households get (H2).
   it('H2 what everyone gets from a tax on profits, companies pay', async () => {
     let paid = 0;
@@ -267,7 +280,6 @@ describe('incomes and payments with one side only', () => {
     crime: { lost: 0, profits: 0 },
     owners: { seen: 0, spent: 0 },
     ill: { spent: 0, spentWithNobodyIll: 0, paid: 0 },
-    training: { paid: 0, made: 0 },
     informal: [] as {
       where: string;
       earned: number;
@@ -319,10 +331,6 @@ describe('incomes and payments with one side only', () => {
       1,
     );
 
-    const trained = await runWith(steady('USA', 'training'));
-    at.training.paid = change(trained, 'policyCost', 30);
-    at.training.made = part(trained, 'gdp', 'policy', 30);
-
     // Two gaps of informal pay differ in the first month by what newcomers earn, and by nothing else: nobody spends more out of
     // it (mpc 0), nobody there earns less by it (crowding 0), and with time worth nothing as many take the work at either pay.
     const still = { mpc_by_band: 0, informal_pay_crowding: 0, nonwork_time_value: 0 };
@@ -352,13 +360,12 @@ describe('incomes and payments with one side only', () => {
         grown: moved(little, much, 'gdp', m),
       });
     }
-  }, 60_000);
+  });
 
   // A test marked as failing also fails when the amounts were never measured. This one makes sure that they were.
   it('H0 the payments looked at below are there', () => {
     expect(at.interest.paid).toBeGreaterThan(0);
     expect(at.crime.lost).toBeGreaterThan(0);
-    expect(at.training.paid).toBeGreaterThan(0);
     expect(at.owners.seen).toBeGreaterThan(0.01);
     expect(Number.isFinite(at.owners.spent)).toBe(true);
     // Where nobody is ill, a benefit that nobody gets moves nothing: so what moves in H8 is the spending of the ill.
@@ -391,8 +398,7 @@ describe('incomes and payments with one side only', () => {
   });
 
   // Theory: interest is paid to those who hold the debt. In the United States most of them live there and spend a part.
-  // Finding F11: nobody gets it.
-  it.fails('H6 the interest that the state pays, someone gets', () => {
+  it('H6 the interest that the state pays, someone gets', () => {
     expect(at.interest.spent).toBeGreaterThan(0);
   });
 
@@ -404,10 +410,5 @@ describe('incomes and payments with one side only', () => {
   // Theory: a benefit that nobody gets changes nobody's spending. Finding F13: people too ill to work spend as if on benefits.
   it.fails('H8 those too ill to work spend no benefit that nobody pays', () => {
     expect(at.ill.spent).toBe(0);
-  });
-
-  // Theory: training that the state buys is made by someone and paid at cost, as H1. Finding F14: nobody earns it.
-  it.fails('H9 what the state pays for training, those who teach earn', () => {
-    expect(at.training.made / at.training.paid).toBeCloseTo(1, 6);
   });
 });

@@ -1,0 +1,14 @@
+method_id,title,explanation,formula,inputs
+m_migrants_home,What people from abroad would have at home,"When people who came from abroad lose their job, they can stay and look for another or go home. For that we need to know what waits for them there.
+
+We take the average pay and the share without a job in each country they were born in, and weigh them by how many come from there. Pay is counted twice: in dollars, and by what it buys at the prices there, in dollars as they buy in the USA. For the choice to go home the second one counts.
+
+What we fill
+For about 45 countries, among them Syria, Eritrea and South Sudan, we have no pay or no share without a job. Their pay is what the country makes a head, times the middle ratio of pay to that in the countries of the same income level. The share without a job is the middle one of the same level.
+
+What it can not say
+Many did not come for the pay. In Turkey, Lebanon, Jordan and Uganda most people from abroad fled a war, and do not go back because a job is lost.
+
+Born abroad is not the same as foreign. In Romania many of them are children of Romanians who came back from Italy or Spain, so the number there is high.
+
+In poor countries few are counted as without a job, since nobody can afford it. The chance of a job looks better there than it is.",sum over the countries of birth of (share of those born there x number of that country) / sum of the shares,migrant_origin; average_pay; unemployment_rate; gdp; gdp_ppp; population

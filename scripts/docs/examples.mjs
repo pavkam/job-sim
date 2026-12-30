@@ -250,7 +250,7 @@ const examples = {
     const lasting = Math.max(spend * d0, Math.min(spend, net * start.mpc[g]));
     const part = (key, m) => cause('consumption', key, m);
     const NAMED = ['jobless', 'pay', 'worry', 'owners', 'rate'];
-    const rest = m => ['ownersAbroad', 'profitsAbroad', 'homes', 'shortage', 'unrest', 'prices', 'debts', 'policy'].reduce((sum, key) => sum + part(key, m), 0);
+    const rest = m => ['ownersAbroad', 'profitsAbroad', 'homes', 'shortage', 'unrest', 'prices', 'debts', 'interest', 'policy'].reduce((sum, key) => sum + part(key, m), 0);
     for (const m of [12, 24, END]) {
       const parts = NAMED.reduce((sum, key) => sum + part(key, m), rest(m));
       if (Math.abs(parts - change('consumption', m)) > 1e8) {
@@ -361,10 +361,13 @@ const examples = {
         r('Tax on profits', tax('profits')),
         r('Tax on property', tax('property')),
         r('Tax on spending', tax('spending')),
+        r('Tax on the interest it pays', tax('interest')),
         r('Benefits and support', m => bn(change('welfareCost', m))),
         r('Health care', m => bn(change('healthCost', m))),
         r('Police and prisons', m => bn(change('policingCost', m))),
         r('Interest', m => bn(change('interestCost', m))),
+        r('of that: to lenders here', m => bn(change('interestHere', m))),
+        r('of that: to lenders abroad', m => bn(change('interestAbroad', m))),
         r('Balance, change', m => bn(change('budgetBalance', m), 0)),
         r('Debt, points of GDP', m => plus(change('publicDebt', m), points(change('publicDebt', m), 2))),
       ]),

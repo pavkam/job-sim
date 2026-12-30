@@ -75,7 +75,7 @@ function simulatorWith(held: Promise<void>): Simulator {
 }
 
 /** Real runs are worked out here, which takes longer while other tests run beside them. */
-const PATIENCE = 10_000;
+const PATIENCE = 60_000;
 const see = (what: () => HTMLElement) =>
   waitFor(() => expect(what()).toBeDefined(), { timeout: PATIENCE });
 

@@ -95,6 +95,8 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const byOwners = now.payoutMoved * perDollar;
     const byOwnersAbroad = -setup.ownedAbroad * byOwners;
     const byProfitsAbroad = (setup.abroad?.profitsReceived?.[month] ?? 0) * perDollar;
+    // Interest is income from what someone owns, as dividends are, and is spent alike.
+    const byInterest = now.interestHere * e.dividendsSpent;
     const byHomes = e.wealth * book.change('housePrices', month) * setup.start.consumption;
     const byPolicy = now.levy * setup.spentOfMore;
     // The same by who cuts it, for what each kind of business loses. Owners and everyone shared alike are buyers of their own.
@@ -102,7 +104,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     for (let g = 0; g < GROUPS; g++) {
       byBuyer[g] = -now.spendingLost[g]! - keptOfPay * payGapBy[g]! - now.savedOutOfWorry[g]!;
     }
-    byBuyer[OWNERS] = byOwners + byOwnersAbroad + byProfitsAbroad;
+    byBuyer[OWNERS] = byOwners + byOwnersAbroad + byProfitsAbroad + byInterest;
     // The rate comes last, so that the sum of today's terms keeps its order.
     const byRate = money.spendingPush;
     const byWorry = -sumOf(now.savedOutOfWorry);
@@ -117,6 +119,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byOwners +
       byOwnersAbroad +
       byProfitsAbroad +
+      byInterest +
       byHomes +
       byPolicy +
       byRate +
@@ -176,6 +179,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byOwners,
       byOwnersAbroad,
       byProfitsAbroad,
+      byInterest,
       byHomes,
       byPolicy,
       byRate,

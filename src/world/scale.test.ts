@@ -59,4 +59,4 @@ test('at the end of every scenario on offer the map tells the countries apart', 
       }
     }
   }
-}, 120_000);
+});

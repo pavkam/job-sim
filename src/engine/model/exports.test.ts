@@ -36,4 +36,4 @@ it('lets no kind of business lose more than all its sales abroad, keeps all expo
   expect(told).not.toContain('BRN');
   expect(told).not.toContain('TWN');
   expect(told).not.toContain('USA');
-}, 120_000);
+});

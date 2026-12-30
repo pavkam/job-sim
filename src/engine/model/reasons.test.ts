@@ -66,7 +66,7 @@ beforeAll(async () => {
   for (const { name, scenario } of ALL) {
     runs.set(name, await host.run(scenario));
   }
-}, 120_000);
+});
 
 /** Every push of a run that counts, twice a year. */
 function* pushesOf(run: Run): Generator<CauseShare & { metric: MetricId; month: number }> {

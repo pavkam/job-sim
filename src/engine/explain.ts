@@ -85,6 +85,16 @@ const TRADE: readonly IndicatorId[] = [
   'sector_inputs',
 ];
 /** The facts each series starts from. */
+/** What the state owes, for how long and to whom. */
+const STATE_DEBT = [
+  'gdp',
+  'public_debt',
+  'interest_rate_debt',
+  'inflation_expected',
+  'debt_maturity',
+  'public_debt_held_by',
+] as const satisfies readonly IndicatorId[];
+
 const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
   employed: [...JOBS, ...WHO_TAKES_INFORMAL],
   unemploymentRate: ['workforce', 'unemployment_rate', ...WHO_TAKES_INFORMAL],
@@ -169,7 +179,9 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
   ],
   healthCost: ['gdp', 'health_spending', 'population'],
   policingCost: ['gdp', 'police_spending', 'prison_spending'],
-  interestCost: ['public_debt', 'interest_rate_debt', 'inflation_expected'],
+  interestCost: STATE_DEBT,
+  interestHere: [...STATE_DEBT, 'policy_rate', 'tax_revenue', 'tax_by_type'],
+  interestAbroad: STATE_DEBT,
   otherStateSpending: ['gdp', 'government_spending'],
   policyCost: ['gdp'],
   budgetBalance: ['gdp', 'government_balance'],
@@ -469,8 +481,42 @@ const EQUATIONS_OF: Partial<Record<MetricId, readonly { label: string; says: str
     },
     { label: 'C12b', says: 'It is held against the GDP of the same month, not of the start' },
   ],
-  interestCost: [{ label: 'C13', says: 'New debt costs the interest after inflation' }],
+  interestCost: [
+    {
+      label: 'C13',
+      says: 'What the state has borrowed since the start costs what its debt cost on average at the start. A part of its loans falls due each month and is borrowed again',
+    },
+  ],
+  interestHere: [
+    {
+      label: 'H17b',
+      says: 'What the state pays more in interest goes to those who hold its debt, in the shares they held at the start. The central bank lends no more than it did',
+    },
+  ],
+  interestAbroad: [
+    {
+      label: 'H17b',
+      says: 'What the state pays more in interest goes to those who hold its debt, in the shares they held at the start. Where nobody publishes who holds it, all of it counts as held abroad',
+    },
+  ],
 };
+
+/** For a test: each has to stand in docs/model/equations.md, or the sheet would leave the rule out without a word. */
+export const RULE_LABELS: readonly string[] = Object.values(EQUATIONS_OF).flatMap(rules =>
+  rules.map(({ label }) => label),
+);
+
+/** What a state pays on its debt, wherever that is in the number. */
+const OF_THE_DEBT =
+  'Not in the model yet: what the state pays on new loans doesn’t move with the central bank’s rate, and lenders don’t ask for more when the state owes more. In real life they do both.';
+const WITH_DEBT: readonly string[] = [
+  'interestCost',
+  'interestHere',
+  'interestAbroad',
+  'budgetBalance',
+  'debtOwed',
+  'publicDebt',
+];
 
 /** Symbols of the rules that stand for an effect of data/effects. */
 const EFFECT_OF_SYMBOL: Readonly<Record<string, string>> = {
@@ -603,6 +649,7 @@ export function explainRun(
       figure.id === 'welfareCost' && nobodyPaid(run, month) ? NOBODY_PAID : undefined,
       country.iso3 === WORLD ? OF_THE_WORLD : undefined,
       behind.includes('rate_on_gdp') ? ofMoney(run) : undefined,
+      figure.of === 'metric' && WITH_DEBT.includes(figure.id) ? OF_THE_DEBT : undefined,
       figure.of === 'money' && figure.id === 'priceLevel' ? fallingFor(country, run) : undefined,
       (figure.of === 'money' && figure.id === 'priceLevel') ||
       (figure.of === 'metric' && figure.id === 'averagePay')

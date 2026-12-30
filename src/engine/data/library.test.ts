@@ -53,4 +53,4 @@ it('opens all countries of a world run from one file, each as it is on its own',
   const own = await Promise.all(all.map(({ iso3 }) => single.country(iso3)));
   const differ = all.filter((country, c) => !isDeepStrictEqual(country, own[c]));
   expect(differ.map(({ iso3 }) => iso3)).toEqual([]);
-}, 30_000);
+});

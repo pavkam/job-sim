@@ -1,29 +1,31 @@
-# What each country makes: the industry shares from the UN's branches
+# What each country makes: where the industry shares come from
 
-**The fault.** For about 140 places without accounts of their own we spread the total of all industry by the number of workers. An oil well has hardly any workers, so the oil went to builders: mining made 6% of Kuwait's GDP and building 25%.
+**The fault.** For about 140 places without full accounts we spread the total of all industry by the number of workers. An oil well has hardly any workers, so the oil went to builders: mining made 6% of Kuwait's GDP and building 25%. A bank adds more per worker in the Cayman Islands than anywhere else, so its banks were too small.
 
-**What stands there now** (`scripts/data/economy_sectors_un.mjs`)
-- The UN gives seven branches for every country. Each keeps the size that the UN gives it.
-- Inside a branch the kinds of business share by their workers times what one worker adds in countries with accounts of their own.
-- Mining is told from electricity and water by what oil, gas, coal and ores earn (World Bank). Utilities take what so many workers usually add there.
-- Twelve countries have accounts that join mining and utilities. Only that pair was split anew there.
-- Jobs by industry didn't change. They come from the surveys.
+**What stands there now** (`scripts/data/economy_sectors_un.mjs`), in this order
+1. *Full accounts* of the OECD or Eurostat.
+2. *The country's own accounts by section*, as it reports them to the UN (101 places): mining, power, building, banks, homes, the state, schools and others each on their own. Only what shares a section is split by workers, such as wholesale and shops. A section that is empty although people work there is joined with its neighbours. Venezuela's accounts aren't used: they put farms at 0.3% and the state at 0.1% of GDP, where a sixth of all people work.
+3. *The seven branches that the UN gives for every country* (49 places). Inside a branch the kinds of business share by their workers times what one worker adds elsewhere. Mining is told from power by what the ground earns (World Bank). Tried on 78 countries with accounts by section, the middle one is 0.5 points of GDP off in mining, 1.6 in banks and insurers and 2.4 in real estate.
 
-| | Mining, % of GDP before | now | Building before | now |
-| --- | --- | --- | --- | --- |
-| Kuwait | 6.3 | 39.4 | 25.3 | 3.0 |
-| Iraq | 1.9 | 35.2 | 20.4 | 7.0 |
-| Qatar | 4.2 | 35.2 | 35.1 | 10.8 |
-| Libya | 6.7 | 37.5 | 17.8 | 3.1 |
-| Azerbaijan | 3.6 | 28.3 | 15.6 | 6.7 |
-| Algeria | 3.1 | 11.4 | 15.7 | 13.3 |
-| Saudi Arabia | 11.0 | 20.1 | from its own accounts | the same |
+Jobs by industry didn't change. They come from the surveys.
 
-**Who buys it** (`scripts/data/economy_mining_exports.mjs`). Kuwait's mining was said to sell a quarter abroad, the median of rich countries, which are mostly quarries. For 50 places the share now follows the eight countries where the ground earns the nearest to as much. Tried on 34 countries that the OECD follows, this is 13 points off in the middle, against 27 by income. Customs records set an upper limit where fuel is most of what is mined.
+| % of GDP | Mining at first | now | | Banks and insurers at first | now |
+| --- | --- | --- | --- | --- | --- |
+| Kuwait | 6.3 | 39.4 | Cayman Islands | 8.2 | 28.4 |
+| Iraq | 1.9 | 35.2 | Bahrain | 4.0 | 16.5 |
+| Qatar | 4.2 | 37.2 | Bermuda | 9.0 | 15.2 |
+| Azerbaijan | 3.6 | 28.3 | Mauritius | 6.7 | 10.7 |
+| Algeria | 3.1 | 11.4 | Luxembourg | 24.1 | 24.9 |
 
-**How far off the other fills are**, against the UN's branches, as the share of GDP that stands in the wrong branch (middle country): own accounts 2%, OECD trade tables 6%, our old estimate 14%, pure medians 22%. Among the OECD trade tables Angola (29%), Nigeria (16%), Laos (15%) and the Emirates (14%) differ most. We kept those tables, and which side is right is open.
+**Where the OECD's trade tables disagree with the UN.** They stay where both agree roughly, and give way to the country's own accounts where over a tenth of GDP stands in another branch in the same year, or where mining and power have moved by over 5 points since.
+- *Emirates*: both are right. The OECD's last year is 2022, with the highest oil price (mining and power 36%, the UN 33%). The country's accounts have 22% for 2025.
+- *Angola*: the OECD's kinds of business add up to 109% of GDP, with 48% for mining and power. The country's accounts have 30% for the same year.
+- *Nigeria*: the UN repeats the country's new accounts, 4% for mining in 2024. Customs of the world show oil and gas worth 21% of GDP sold abroad that year. So these accounts are too low, and the check stays open.
+- *Hong Kong* keeps the OECD's figures. Its own accounts have more for banks and insurers (26% against 18%), but only 3% for real estate, too little to hold the homes that people own. Open.
+
+**Who buys what is mined** (`scripts/data/economy_mining_exports.mjs`). For 55 places it is what trade records show for coal, crude oil, gas, ores, stone, gold and rough gems (BACI), over what mining sells. Tried on 18 countries that the OECD follows, this is 14 points off in the middle, against 19 by countries where the ground earns as much and 28 by income. Where the records show less than half of all exports (Iran, Venezuela and others), the likes stand in.
 
 **What it can't say**
-- Splits inside a branch (banks, homes, public offices in "all other services") are still a reasoned guess. A place that lives from banks shows too few of them, as no worker of a bank adds as much elsewhere.
-- Where the UN's branch is smaller than what the ground earns and utilities usually add, both are cut and the check stays open: Iran, Turkmenistan, Uzbekistan, East Timor, Kyrgyzstan and others.
-- Manufacturing at the UN and the World Bank differ by over 3 points in Brunei, Gabon, Equatorial Guinea, Haiti, Lebanon, New Caledonia, Sudan, Suriname and Venezuela.
+- Kuwait, Iraq, Libya, Algeria and Azerbaijan report no complete set of sections, so their banks and homes are still a guess.
+- In Nigeria, Laos, Kyrgyzstan, Suriname, Armenia and others, more is sold abroad than mining can make by its value added. The share stands at 95% there, so the model shows too little of what these countries lose when the world buys less.
+- Where the UN's branch is smaller than what the ground earns and utilities usually add, both are cut and the check stays open, as for Iraq and Saudi Arabia.

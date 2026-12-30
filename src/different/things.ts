@@ -235,7 +235,7 @@ export const THINGS: readonly Thing[] = [
   {
     ...oneFact('public_debt_held_by:abroad'),
     theme: 'lenders',
-    isRead: false,
+    isRead: true,
     isKnownFor: false,
     fits: value => notAll(value) && value >= 0.005,
     more: { say: percent('', ' of what its state owes is owed to lenders abroad.') },
