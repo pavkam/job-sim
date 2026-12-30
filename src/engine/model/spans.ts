@@ -49,6 +49,10 @@ export const INPUTS: Readonly<Record<string, (run: Pieces) => (m: number) => num
     ({ metrics }) =>
     m =>
       metrics.unemploymentRate.values[m]! - metrics.unemploymentRate.baseline,
+  unemployment_worry:
+    ({ metrics }) =>
+    m =>
+      metrics.worry.values[m]!,
   profit_change: ({ metrics }) => yearly(metrics.profits),
   gdp_change: ({ metrics }) => yearly(metrics.gdp),
 };
@@ -57,7 +61,6 @@ export const INPUTS: Readonly<Record<string, (run: Pieces) => (m: number) => num
 export const NOT_READ: Readonly<Record<string, string>> = {
   output_change:
     'The rows do not say over how long: one year for jobs_per_output_first_year, five for the others. Named output_change_12m and output_change_60m, they can be read by kind of business.',
-  unemployment_worry: 'The run has no series of worry yet.',
   inflation:
     "A run's prices are against the same country without the shock, not the yearly inflation that the study saw.",
   benefit_replacement: 'No span is stated.',

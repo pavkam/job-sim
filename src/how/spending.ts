@@ -57,6 +57,19 @@ export const CUT_EFFECTS: readonly (readonly [id: string, words: string, half: s
     ),
   );
 
+/** construction_cut_<buyer>: how building for each kind of buyer moves in a slump, and against what. */
+export const BUILD_EFFECTS: readonly (readonly [id: string, words: string, against: string])[] = [
+  ['construction_cut_homes_new', 'new homes', 'real household income'],
+  [
+    'construction_cut_homes_renovation',
+    'repairs and improvements of homes',
+    'real household income',
+  ],
+  ['construction_cut_business', 'buildings and works for businesses', 'GDP'],
+  ['construction_cut_state', 'public buildings and works in the first two years of a slump', 'GDP'],
+  ['construction_cut_state_late', 'public buildings and works over five years of a slump', 'GDP'],
+];
+
 /** spending_elasticity_<sector>_<rich|poorer>, with the words for its kind of business and for the countries. */
 export const SPENDING_EFFECTS: readonly (readonly [
   id: string,

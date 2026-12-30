@@ -85,7 +85,11 @@ describe('direction', () => {
       );
       for (const id of ['gdp', 'capacity'] as const satisfies readonly MetricId[]) {
         const { baseline } = full!.metrics[id];
-        const at = (run: Run, k: number): number => run.metrics[id].values[k]!;
+        // Not what worry takes from capacity: it follows how fast unemployment rises, so after an earlier and larger loss people may
+        // already be calmer than after a smaller one.
+        const worry = (run: Run, k: number): number =>
+          run.metrics[id].causes.find(cause => cause.id === 'worry')?.values[k] ?? 0;
+        const at = (run: Run, k: number): number => run.metrics[id].values[k]! - worry(run, k);
         const m = firstMonth(
           full!,
           k =>

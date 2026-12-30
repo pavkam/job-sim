@@ -37,6 +37,8 @@ export interface Wanted {
   /** What the central bank's rate changes in what households and companies spend. The first is part of wantedSpending. */
   readonly byRate: number;
   readonly byRateInvesting: number;
+  /** What those in work put aside because they fear for their jobs. Part of wantedSpending. */
+  readonly byWorry: number;
   /**
    * What households spend less than at the start, by who: the 8 groups, owners and everyone (see BUYERS). Adds up to
    * wantedSpending. Sales of each kind of business follow it, because each buyer cuts other things first.
@@ -106,6 +108,10 @@ export interface PeopleNow {
   readonly taxPush: number;
   /** What owners have got so far of a change in profits after tax. Written by society. */
   readonly payoutMoved: number;
+  /** What those in work save more because they fear for their jobs, by group, dollars a year. Written by worry. */
+  readonly savedOutOfWorry: Float64Array;
+  /** Share less that each person in work gets done, for the same reason. Written by worry. */
+  readonly lessDone: number;
   /** What the state made last month with the people it hired. Written by output. */
   readonly madeForState: number;
 }
@@ -125,6 +131,8 @@ export interface Stages {
   closePeople(month: number): void;
   movePay(): void;
   countWork(month: number): Work;
+  /** How much people fear for their jobs, and what follows from it for those who have one. */
+  moveWorry(month: number): void;
   /** Prices and the central bank's rate. */
   moveMoney(month: number, work: Work): MoneyNow;
   /** What homes are worth and how many mortgages go unpaid. */
@@ -150,6 +158,7 @@ export function runMonth(month: number, stages: Stages): void {
   stages.closePeople(month);
   stages.movePay();
   const work = stages.countWork(month);
+  stages.moveWorry(month);
   const money = stages.moveMoney(month, work);
   stages.moveHomes(month, work);
   const badLoans = stages.moveDebts(month, work);

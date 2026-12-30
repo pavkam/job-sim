@@ -1,4 +1,4 @@
-import { CUT_EFFECTS, SPENDING_EFFECTS } from './spending';
+import { BUILD_EFFECTS, CUT_EFFECTS, SPENDING_EFFECTS } from './spending';
 
 /** What a result depends on, in words without a number: the short name of each effect. */
 export const DEPENDS_ON: Readonly<Record<string, string>> = {
@@ -77,6 +77,12 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
     CUT_EFFECTS.map(([id, words, who]) => [
       id,
       `How much less the ${who} half of households spend on ${words} when they spend less`,
+    ]),
+  ),
+  ...Object.fromEntries(
+    BUILD_EFFECTS.map(([id, words, against]) => [
+      id,
+      `How much less is built of ${words} when ${against} falls`,
     ]),
   ),
   alcohol_deaths_after_job_loss: 'How many more die from alcohol after losing a job',

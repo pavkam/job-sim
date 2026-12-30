@@ -609,8 +609,8 @@
   max-height: 34rem;
   margin-top: var(--space-2);
   flex: 1 0 auto;
-  grid-auto-rows: auto auto auto minmax(2rem, 1fr);
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: auto auto auto minmax(1.5rem, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0 var(--space-2);
 }
 
@@ -623,14 +623,9 @@
   grid-template-rows: subgrid;
 }
 
-/* Two with a picture, and below them the three that count people. */
-.chartCompact {
-  grid-column: span 3;
-}
-
-.chartCompact:nth-child(n + 3) {
+/* Three with a picture, and below them the three that count people. */
+.chartCompact:nth-child(n + 4) {
   padding-top: var(--space-2);
-  grid-column: span 2;
 }
 
 .closer .chartCompact :is(h3, p) {

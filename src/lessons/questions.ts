@@ -172,7 +172,7 @@ export const QUESTIONS: readonly LessonQuestion[] = [
     caption: '100 working people. 10% lose their job.',
     title: 'Household spending',
     figure: { of: 'metric', id: 'consumption' },
-    scale: 0.06,
+    scale: 0.08,
     given: { name: 'without them', setup: losing(GROUP_IDS, 0.1, 0) },
     why: ({ line, given }) => {
       const gap = (line[MONTHS]! - given![MONTHS]!) * 100;

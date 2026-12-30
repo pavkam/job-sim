@@ -82,6 +82,7 @@ interface Block<V extends string, Config = unknown> {
 | `finance` | standard (loans, offices, banks) | bad loans, lending |
 | `markets`, `wealth` | new | prices of shares and bonds, owners' wealth |
 | `society` | standard | inequality, resentment, unrest |
+| `worry` | standard | worry about jobs, what people in work save because of it, and what they leave undone |
 | `industries` | each sector: `standard`; mining also `largeScale`, `byHand` | sales, output, GDP |
 | `state` | income: `tax` (standard), `fund_returns`, `commodity`; spending: `steady` (standard), `procyclical` | the books |
 | `foreign_workers` | `leave_on_job_loss` | people who leave, money sent home |

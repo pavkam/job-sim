@@ -16,6 +16,8 @@ export interface Moment {
   readonly weight: number;
   /** The last month in which it is still true. Without one it tells of an event, which is over soon. */
   readonly until?: number;
+  /** Where another sentence has its place, it may come a little later instead of not at all. */
+  readonly canWait?: true;
   /** At the end of the run it offers to draw new jobs. */
   readonly wantsJobs?: true;
 }
@@ -24,6 +26,10 @@ export interface Moment {
 const SECONDS = 4;
 /** And at most this long, so that it never speaks of what was years ago. */
 const LONGEST_SECONDS = 8;
+/** Worry is news once it is this high: unemployment has then risen by almost 2 points within a year. */
+const MUCH_WORRY = 0.15;
+/** And it is still true while people worry clearly more than before. */
+const SOME_WORRY = 0.05;
 const MOST = 10;
 
 const WORK: Readonly<Record<GroupId, string>> = {
@@ -232,6 +238,16 @@ export function findMoments(run: Run): Moment[] {
     });
   }
 
+  const worries = (entry: number) => value('worry', entry) >= MUCH_WORRY;
+  addWhile(first(worries), entry => value('worry', entry) >= SOME_WORRY, {
+    text: 'More people fear for their jobs. Those who still work save more and buy less.',
+    figure: metric('worry'),
+    name: 'Worry about losing the job',
+    mark: metric('consumption'),
+    weight: 9.5,
+    canWait: true,
+  });
+
   const saves = first(entry => value('consumption', entry) <= start('consumption') * 0.97);
   const follows =
     saves !== null &&
@@ -430,14 +446,18 @@ function firstTaking(run: Run): { entry: number; from: GroupId; to: GroupId } | 
 export function pickMoments(found: readonly Moment[], monthsPerSecond: number): readonly Moment[] {
   const gap = SECONDS * monthsPerSecond;
   const picked: Moment[] = [];
-  // What stops being true sooner would only flash.
-  const lasting = found.filter(({ entry, until = Infinity }) => until - entry >= gap);
-  for (const moment of lasting.toSorted((a, b) => b.weight - a.weight || a.entry - b.entry)) {
-    if (
-      picked.length < MOST &&
-      picked.every(({ entry }) => Math.abs(entry - moment.entry) >= gap)
-    ) {
-      picked.push(moment);
+  for (const moment of found.toSorted((a, b) => b.weight - a.weight || a.entry - b.entry)) {
+    const { entry: from, until = Infinity, canWait } = moment;
+    const later = canWait ? picked.map(({ entry }) => entry + gap) : [];
+    const entry = [from, ...later.filter(month => month > from && month <= from + gap)]
+      .toSorted((a, b) => a - b)
+      // What stops being true sooner would only flash.
+      .find(
+        month =>
+          until - month >= gap && picked.every(other => Math.abs(other.entry - month) >= gap),
+      );
+    if (entry !== undefined && picked.length < MOST) {
+      picked.push({ ...moment, entry });
     }
   }
   return picked.toSorted((a, b) => a.entry - b.entry);

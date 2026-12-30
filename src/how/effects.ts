@@ -1,7 +1,7 @@
 /** Every effect as a sentence around its number, so that nobody has to read an elasticity. */
 import type { EffectRecord, Explanation } from '../contract';
 import { effectWords } from '../provenance/words';
-import { CUT_EFFECTS, SPENDING_EFFECTS } from './spending';
+import { BUILD_EFFECTS, CUT_EFFECTS, SPENDING_EFFECTS } from './spending';
 import type { Where } from './topics';
 
 const digits = (value: number, most: number) =>
@@ -12,6 +12,8 @@ const asPercent = (value: number) => `${digits(value, 2)}%`;
 const times = (value: number) => `${digits(value, 2)} times`;
 const months = (value: number) => `${digits(value, 0)} months`;
 const plain = (value: number) => digits(value, 2);
+/** For an effect whose range reaches to the other side of nothing. */
+const signed = (value: number) => `${value < 0 ? '−' : ''}${plain(value)}`;
 const years = (value: number) => `${digits(value, 1)} years`;
 const signedDollars = (value: number) => `${value < 0 ? '-' : ''}$${Math.abs(value).toFixed(2)}`;
 const points = (value: number) => `${digits(value, 1)} point${Math.abs(value) === 1 ? '' : 's'}`;
@@ -280,6 +282,15 @@ const SAID: Readonly<Record<string, Said>> = {
       ],
     ]),
   ),
+  ...Object.fromEntries(
+    BUILD_EFFECTS.map(([id, words, against]): [string, Said] => [
+      id,
+      [
+        value => percent(value / 100),
+        `When ${against} is 1% lower, builders get # less work on ${words}.`,
+      ],
+    ]),
+  ),
   early_retirement: [percent, '# of those who lose a job retire at once.'],
   exit_workforce: [percent, 'Each month, # of those out of work stop looking.'],
   cohort_job_finding_rate: [
@@ -364,7 +375,7 @@ const SAID: Readonly<Record<string, Said>> = {
   mpc_dividends: [percent, 'Households spend # of a change in their dividends.'],
   precautionary_saving: [
     asPercent,
-    `${ONE_MORE} people still in work save another # of their pay.`,
+    'In a year in which unemployment rises by 1 point, people still in work save another # of their pay.',
   ],
   jobs_per_output_first_year: [
     asPercent,
@@ -383,7 +394,7 @@ const SAID: Readonly<Record<string, Said>> = {
     'If unemployment rose by 1 point over the year, worry about jobs rises by # points.',
   ],
   worry_per_unemployment_level: [
-    plain,
+    signed,
     'At the same speed, each point of unemployment adds # points to worry about jobs.',
   ],
   expected_unemployment_per_worry: [

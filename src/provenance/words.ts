@@ -165,15 +165,20 @@ export function shortTitle({
   return `${names.join(' and ')} ${year}`;
 }
 
-/** Three numbers aren't said in their unit: resentment is "85%" of its scale, the chance of unrest "5.6%" and the Gini "23.1", as on the stage. */
+/** Two numbers stand on a scale of our own from 0 to 100. They are parts of nothing, so "15% more" of them says nothing. */
+export const onOwnScale = (id: SimulatedFigure['id'] | undefined): boolean =>
+  id === 'resentment' || id === 'worry';
+
+/** These numbers aren't said in their unit: resentment and worry are "85%" of their scale, the chance of unrest "5.6%" and the Gini "23.1", as on the stage. */
 const OF_100: Readonly<Partial<Record<MetricId, (value: number) => string>>> = {
   resentment: sayLevel,
+  worry: sayLevel,
   unrestChance: share => sayPercent(share),
   gini: value => of100(value, 'gini'),
 };
 
 const of100 = (value: number, id: MetricId) =>
-  (value * 100).toLocaleString('en-US', { maximumFractionDigits: id === 'resentment' ? 0 : 1 });
+  (value * 100).toLocaleString('en-US', { maximumFractionDigits: onOwnScale(id) ? 0 : 1 });
 
 /** Which of the two a question is about. */
 export const said100 = (question: Question): MetricId | undefined =>
@@ -197,7 +202,7 @@ export function sayValue(value: number, unit: Unit, id: MetricId | undefined): s
 
 /** The start of a sum, as finely as its parts, so that a reader can add them up. */
 export const sayStart = (value: number, unit: Unit, id: MetricId | undefined): string =>
-  id === 'resentment' ? `${from100(value)}%` : sayValue(value, unit, id);
+  onOwnScale(id) ? `${from100(value)}%` : sayValue(value, unit, id);
 
 export function sayChange(value: number, unit: Unit, id: MetricId | undefined): string {
   return formatChange(value, part =>

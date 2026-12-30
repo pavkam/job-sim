@@ -279,6 +279,14 @@ export const METRICS = [
     what: 'Gini coefficient: 0 if everyone had the same income, 100 if one person had it all',
   },
   {
+    id: 'worry',
+    unit: 'index',
+    better: 'less',
+    combine: 'people',
+    name: 'Worry about losing the job',
+    what: 'How much more people fear unemployment than before the shock, 0 to 100. Worked out from how fast and how far unemployment rises, as surveys in 27 European countries saw it',
+  },
+  {
     id: 'resentment',
     unit: 'index',
     better: 'less',

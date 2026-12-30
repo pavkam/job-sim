@@ -122,6 +122,7 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
   bankLosses: ['gdp', 'bad_loans', 'mortgage_debt', 'consumer_debt', 'office_loans'],
   housePrices: ['workforce'],
   gini: ['gini', 'income_share_by_band', 'benefit_replacement', ...SUPPORT, 'profit_owned_abroad'],
+  worry: ['unemployment_rate'],
   resentment: ['trust_in_government', 'gini'],
   unrestChance: ['gini'],
   unrestCost: ['gdp'],

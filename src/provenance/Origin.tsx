@@ -43,6 +43,8 @@ const rangeSentence = ({ low, high }: NonNullable<Explanation['between']>) => {
 const WHOLE: Readonly<Partial<Record<string, string>>> = {
   employed:
     'The percentage beside it compares with those who had work at the start, so it begins at 100%. New jobs can bring it above that.',
+  worry:
+    'It is a level on a scale of our own, not a share of the people. 0% is as much worry as before the shock, 100% is only the end of that scale.',
   resentment:
     'It is a level on a scale of our own, not a share of the people. 100% is only the end of that scale.',
 };

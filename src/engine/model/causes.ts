@@ -262,6 +262,19 @@ export const CAUSES = {
       effects: ['housing_wealth_effect'],
     },
     {
+      id: 'worry',
+      up: 'People who have work save more, because they fear for their jobs',
+      down: 'People who have work save more, because they fear for their jobs',
+      only: true,
+      from: 'worry',
+      effects: [
+        'precautionary_saving',
+        'precautionary_saving_ceiling',
+        'worry_per_unemployment_rise',
+        'worry_per_unemployment_level',
+      ],
+    },
+    {
       id: 'shortage',
       up: 'Shops can’t get all that people want to buy',
       down: 'Shops can’t get all that people want to buy',
@@ -379,6 +392,14 @@ export const CAUSES = {
       down: 'Companies hire fewer because they sell less',
       moves: 'same',
       from: 'gdp',
+    },
+    {
+      id: 'worry',
+      up: 'People who fear for their jobs get a little less done',
+      down: 'People who fear for their jobs get a little less done',
+      only: true,
+      from: 'worry',
+      effects: ['worry_output'],
     },
   ],
   gdp: [
@@ -774,6 +795,22 @@ export const CAUSES = {
       down: 'Everyone gets the same payment',
       only: true,
       from: 'policyCost',
+    },
+  ],
+  worry: [
+    {
+      id: 'speed',
+      up: 'Unemployment has risen within a year',
+      down: 'Unemployment has fallen within a year',
+      effects: ['worry_per_unemployment_rise'],
+    },
+    {
+      id: 'level',
+      up: 'More people are out of work',
+      down: 'Fewer people are out of work',
+      moves: 'same',
+      from: 'unemploymentRate',
+      effects: ['worry_per_unemployment_level'],
     },
   ],
   resentment: [

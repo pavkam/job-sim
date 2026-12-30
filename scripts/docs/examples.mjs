@@ -252,11 +252,13 @@ const examples = {
       m,
       bn(part('jobless', m)),
       bn(part('pay', m)),
+      bn(part('worry', m)),
       bn(part('owners', m)),
       bn(rest(m)),
       bn(change('consumption', m)),
     ]);
-    const bigger = m => (Math.abs(part('jobless', m)) > Math.abs(part('pay', m)) ? 'those out of work' : 'lower pay');
+    const NAMES = { jobless: 'spending of those out of work', pay: 'lower pay', worry: 'worry' };
+    const bigger = m => NAMES[Object.keys(NAMES).toSorted((a, b) => part(a, m) - part(b, m))[0]];
     return [
       `${STORY}. An office worker spends ${dollars(spend)} a year at the start and earns ${dollars(net)} after tax.`,
       '',
@@ -266,9 +268,9 @@ const examples = {
       '',
       'Household spending of the whole country, from the engine, in billions of dollars a year:',
       '',
-      table(['Month', 'Out of work', 'Lower pay', 'Owners', 'Rest', 'All, change'], rows),
+      table(['Month', 'Out of work', 'Lower pay', 'Worry of those in work', 'Owners', 'Rest', 'All, change'], rows),
       '',
-      `In month 12 ${bigger(12)} weigh${bigger(12) === 'lower pay' ? 's' : ''} more, in month ${END} ${bigger(END)}. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend ${pct(-change('consumption', END) / baseline('consumption'))} less after five years, and companies have ${whole(value('jobsLostKnockOn', END))} fewer jobs because their sales fell.`,
+      `In month 12 ${bigger(12)} weighs most, in month ${END} ${bigger(END)}. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend ${pct(-change('consumption', END) / baseline('consumption'))} less after five years, and companies have ${whole(value('jobsLostKnockOn', END))} fewer jobs because their sales fell.`,
     ].join('\n');
   },
 

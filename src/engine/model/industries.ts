@@ -10,6 +10,8 @@ export interface SectorWork {
   missing: number;
   extra: number;
   grown: number;
+  /** Share less that each person gets done, out of worry about their job. */
+  lessDone: number;
 }
 
 /** What a sector makes against the start, and what it lost, gained and grew, as shares of its output at the start. */
@@ -18,6 +20,8 @@ export interface Made {
   less: number;
   more: number;
   growth: number;
+  /** What those in work leave undone. */
+  undone: number;
 }
 
 export interface Industry {
@@ -27,12 +31,15 @@ export interface Industry {
 
 /** A job stands for all that is made there, not only for its pay: machines and buildings make nothing without people. */
 const standard: Industry = {
-  make(sales, { work, missing, extra, grown }, outputKept, made) {
+  make(sales, { work, missing, extra, grown, lessDone }, outputKept, made) {
     const perPay = work > 0 ? 1 / work : 0;
     made.less = (1 - outputKept) * perPay * missing;
     made.more = perPay * extra;
     made.growth = perPay * grown;
-    made.output = Math.min(sales, Math.max(0, 1 - made.less + made.more + made.growth));
+    const possible = Math.max(0, 1 - made.less + made.more + made.growth);
+    // Only what people make: machines that took over a job don't worry.
+    made.undone = lessDone * Math.max(0, 1 - perPay * missing + made.more + made.growth);
+    made.output = Math.min(sales, possible - made.undone);
   },
 };
 

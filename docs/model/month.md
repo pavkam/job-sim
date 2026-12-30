@@ -17,7 +17,7 @@ Without a shock, nothing moves. The model compares a country with itself without
 | 5. Leaving or waiting | Some stop looking, retire, fall back on informal work, fall ill, turn to crime or die early. Benefits run out for some. The rest wait one more month. | this month |
 | 6. Whole people | The fractions of people worked out so far become whole people. | this month |
 | 7. Pay | Pay in each group moves toward where crowding pushes it. | this month |
-| 8. Work in figures | Jobs, unemployment and labour income are counted. | this month |
+| 8. Work in figures | Jobs, unemployment and labour income are counted, and from unemployment how much people worry about their jobs. | this month and a year ago |
 | 9. Debts and homes | House prices, office vacancy, bad loans and bank losses. | this month |
 | 10. Society | Inequality, resentment and the chance of unrest. | last month's profits |
 | 11. What is asked for | Spending of households by reason, and investment. | last month's GDP |
@@ -65,7 +65,7 @@ Every series, such as GDP or household spending, is kept as its starting value p
 ## Example
 
 <!-- example:month -->
-The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept. In the first month 117,081 office jobs end: 10% of 14,049,721, divided by 12. Nobody yet loses a job because of lower sales, because sales only fall at the end of the first month. By month 6 companies have cut 14,196 more jobs because customers spend less, by month 12 66,897, and by month 24 183,875. That slow build-up is the lag at work.
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept. In the first month 117,081 office jobs end: 10% of 14,049,721, divided by 12. Nobody yet loses a job because of lower sales, because sales only fall at the end of the first month. By month 6 companies have cut 29,006 more jobs because customers spend less, by month 12 120,657, and by month 24 236,164. That slow build-up is the lag at work.
 <!-- /example -->
 
 ## What it leaves out

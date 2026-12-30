@@ -516,6 +516,14 @@ export const INDICATORS = [
     what: 'Share of this band’s spending that goes to one kind of spending: food for home, eating out, travel, leisure, paid care, housing, energy at home, home repairs, everyday goods, goods that can wait or everything else',
   },
   {
+    id: 'construction_share_by_buyer',
+    unit: 'share',
+    by: 'buyer',
+    topic: 'economy',
+    need: 'engine',
+    what: 'Share of all building that each kind of buyer pays for: new homes, repairs and improvements of homes, businesses, or the state',
+  },
+  {
     id: 'eating_out_cheap_share_by_band',
     unit: 'share',
     by: 'band',

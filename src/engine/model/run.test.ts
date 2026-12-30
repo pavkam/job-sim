@@ -206,8 +206,11 @@ describe('the model', () => {
 
   it('keeps what companies can produce when output is kept, while demand still falls', () => {
     const result = run({ lost: 0.05 }, { outputKept: 1 });
-    result.metrics.capacity.values.forEach(value =>
-      expect(value).toBeCloseTo(country.facts.gdp!.value, 0),
+    // Only people who fear for their jobs get a little less done.
+    const { values, causes } = result.metrics.capacity;
+    const worry = causes.find(({ id }) => id === 'worry')!.values;
+    values.forEach((value, m) =>
+      expect(value - worry[m]!).toBeCloseTo(country.facts.gdp!.value, 0),
     );
     expect(lastOf(result, 'consumption')).toBeLessThan(0);
     expect(lastOf(result, 'gdp')).toBeLessThan(0);

@@ -28,12 +28,13 @@ Each kind of business employs people of every group, $J_{s,g}$, each worth their
 
 $$
 \text{less}_s = (1 - k)\,\frac{\sum_g J_{s,g}\,y_g\,L_g / J^0_g}{\sum_g J_{s,g}\,y_g}, \qquad
-O_s = \min\big(S_s,\ \max(0,\ 1 - \text{less}_s + \text{more}_s + \text{grown}_s)\big)
+O_s = \min\big(S_s,\ \max(0,\ 1 - \text{less}_s + \text{more}_s + \text{grown}_s) - \text{undone}_s\big)
 $$
 
 - $k$: output kept, the dial (`scenario.outputKept`), 0 to 2. $L_g$: jobs of group $g$ lost to the shock so far (`shock`).
 - $\text{more}_s$: new jobs drawn, by the same rule, weighted by what they pay: a job at the usual pay makes up for a lost one, a job at half the pay for half of one.
 - $\text{grown}_s$: where companies sell more than at the start and hire for it, those people add too. People hired because pay fell don't: they stand in for machines.
+- $\text{undone}_s$: what people leave undone because they fear for their jobs, at most 1% (`worry_output` times worry, see [Spending](spending.md)) of what people there make. Machines that took over a job don't worry.
 - $O_s$: output compared with the start (`output`).
 
 Above 100% kept, companies could make more than before, but without prices nobody buys more, so what nobody buys is simply not made.
@@ -77,14 +78,14 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
-| What can be made | −35.9 | −35.9 |
-| GDP | −63.6 (−0.21%) | −65.7 (−0.21%) |
-| of that: households buy less | −52.9 | −59.0 |
-| investment | −18.3 | −14.4 |
-| less imported | +8.3 | +8.6 |
-| Profits | +123.8 | +210.7 |
-| of that: pay saved | +187.4 | +276.4 |
-| sales lost | −63.6 | −65.7 |
+| What can be made | −54.6 | −36.9 |
+| GDP | −106.7 (−0.35%) | −67.1 (−0.22%) |
+| of that: households buy less | −90.0 | −60.3 |
+| investment | −30.5 | −14.7 |
+| less imported | +14.4 | +8.7 |
+| Profits | +88.6 | +208.8 |
+| of that: pay saved | +195.3 | +275.9 |
+| sales lost | −106.7 | −67.1 |
 
 With 80% kept, companies can still make more than customers want, so GDP falls only by what they don't buy. Profits rise, because companies save more in pay than they lose in sales. Bad loans rise by 0.4 points, below the threshold of 1 point, so banks don't lend less.
 <!-- /example -->

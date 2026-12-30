@@ -4,7 +4,7 @@ import { WORLD, type Explanation, type Ranges } from '../contract';
 import { rangeFor } from '../stage/runs';
 import type { Simulated } from './chain';
 import { hasRange, rangeIn, sureOf, type Sure } from './sure';
-import { baselineOf } from './words';
+import { baselineOf, onOwnScale } from './words';
 
 const NONE = Promise.resolve(undefined);
 
@@ -38,7 +38,7 @@ export function useSure(question: Simulated, explanation: Explanation | undefine
           baseline,
           unit,
           month,
-          inPoints: figure.id === 'resentment',
+          inPoints: onOwnScale(figure.id),
         })
       : undefined;
   }, [figure, ranges, explanation, month]);

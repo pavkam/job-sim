@@ -68,6 +68,21 @@ describe('captions', () => {
     }
   });
 
+  test('worry about jobs is spoken of only while it is high', () => {
+    const told = runs.flatMap(run =>
+      findMoments(run)
+        .filter(({ text }) => text.includes('fear for their jobs'))
+        .map(({ entry, until }) => ({ worry: run.metrics.worry.values, entry, until: until! })),
+    );
+    expect(told.length).toBeGreaterThan(0);
+    for (const { worry, entry, until } of told) {
+      expect(worry[entry]).toBeGreaterThanOrEqual(0.15);
+      expect(worry[entry - 1]).toBeLessThan(0.15);
+      // Still clearly more than before.
+      expect(worry[Math.min(until, worry.length - 1)]).toBeGreaterThanOrEqual(0.05);
+    }
+  });
+
   test('a run in which nothing happens says nothing', () => {
     const [run] = runs;
     const still = (values: Float64Array) => values.map(() => values[0]!);
@@ -196,6 +211,16 @@ describe('captions', () => {
       }
     }
     expect(checked).toBeGreaterThan(20);
+  });
+
+  test('a sentence that can wait comes once there is room, if it is still true', () => {
+    const [one] = findMoments(runs[0]!);
+    const early = { ...one!, entry: 2, until: 200, weight: 10 };
+    const next = { ...one!, entry: 5, until: 40, weight: 9 };
+    expect(pickMoments([early, next], 3)).toEqual([early]);
+    const waits = { ...next, canWait: true } as const;
+    expect(pickMoments([early, waits], 3)).toEqual([early, { ...waits, entry: 14 }]);
+    expect(pickMoments([early, { ...waits, until: 25 }], 3)).toEqual([early]);
   });
 
   test('the caption is the last moment before the month', () => {

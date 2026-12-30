@@ -41,6 +41,7 @@ import { beginSociety, societyStart } from './society';
 import { beginState } from './state';
 import { splitOccupations } from './occupations';
 import { prepare, type Start } from './start';
+import { beginWorry } from './worry';
 import type { Pace } from '../pace';
 
 const GROUPS = GROUP_IDS.length;
@@ -236,6 +237,7 @@ export function beginRun(
     bankLosses: e.bankLoss * fact('bad_loans') * allDebts,
     housePrices: 1,
     gini: gini0,
+    worry: 0,
     resentment: distrust,
     unrestChance: unrest0,
     unrestCost: unrest0 * e.unrestDamage * gdp0,
@@ -351,6 +353,14 @@ export function beginRun(
     fromAbroad: abroad?.profitsReceived,
     draw,
   });
+  const worry = beginWorry(effects, {
+    groupPay,
+    payPart: start.payPart,
+    taxOnPay: start.taxOnPay,
+    statePay,
+    unemployment0: base.unemploymentRate,
+    months,
+  });
   const currency = beginMoney(definition.money.use, {
     // Where no rate is known it does not matter: under 'none' nothing reads it.
     policyRate0: () => factOf(country, 'policy_rate')?.value ?? 0,
@@ -446,6 +456,10 @@ export function beginRun(
     get payoutMoved() {
       return society.payoutMoved();
     },
+    savedOutOfWorry: worry.saved,
+    get lessDone() {
+      return worry.lessDone();
+    },
     get madeForState() {
       return production.madeForState();
     },
@@ -459,6 +473,7 @@ export function beginRun(
     closePeople: month => ledger.close(month),
     movePay,
     countWork,
+    moveWorry: month => worry.step(month, now, book),
     moveHomes: (month, work) => housing.step(month, work, book),
     moveDebts: (month, work) => finance.step(month, work, book),
     moveSociety: (month, work) => society.step(month, work, now, book),

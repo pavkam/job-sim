@@ -66,13 +66,22 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     // The same by who cuts it, for what each kind of business loses. Owners and everyone shared alike are buyers of their own.
     const keptOfPay = 1 - setup.start.taxOnPay;
     for (let g = 0; g < GROUPS; g++) {
-      byBuyer[g] = -now.spendingLost[g]! - keptOfPay * payGapBy[g]!;
+      byBuyer[g] = -now.spendingLost[g]! - keptOfPay * payGapBy[g]! - now.savedOutOfWorry[g]!;
     }
     byBuyer[OWNERS] = byOwners + byOwnersAbroad + byProfitsAbroad;
     // The rate comes last, so that the sum of today's terms keeps its order.
     const byRate = money.spendingPush;
+    const byWorry = -sumOf(now.savedOutOfWorry);
     const wantedSpending =
-      byJobless + byPay + byOwners + byOwnersAbroad + byProfitsAbroad + byHomes + byPolicy + byRate;
+      byJobless +
+      byPay +
+      byOwners +
+      byOwnersAbroad +
+      byProfitsAbroad +
+      byHomes +
+      byPolicy +
+      byRate +
+      byWorry;
     byBuyer[EVERYONE] =
       -keptOfPay * (moved - extraWork) * (sumOf(setup.start.mpc) / GROUPS) +
       byHomes +
@@ -99,6 +108,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byHomes,
       byPolicy,
       byRate,
+      byWorry,
       wantedSpending,
       bySales,
       byBanks,

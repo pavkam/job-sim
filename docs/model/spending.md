@@ -2,7 +2,7 @@
 
 ## In plain words
 
-People who lose their job spend less: a lot less if they get nothing, less if benefits replace part of their pay, and much less once their savings run out. People who keep their job but earn less spend a little less too. If companies make as much as before with fewer people, what they save in pay becomes profit, and part of it reaches the owners, who spend some of it. Owners spend less of an extra dollar than workers do, so at first household spending falls. Later, as more of the profits reach the owners, it depends on how large that part is: where companies keep up their output, spending can end a little lower or a little higher than before.
+People who lose their job spend less: a lot less if they get nothing, less if benefits replace part of their pay, and much less once their savings run out. People who keep their job but earn less spend a little less too. And those who keep it with the same pay fear for it when unemployment rises, so they put more aside and buy less. If companies make as much as before with fewer people, what they save in pay becomes profit, and part of it reaches the owners, who spend some of it. Owners spend less of an extra dollar than workers do, so at first household spending falls. Later, as more of the profits reach the owners, it depends on how large that part is: where companies keep up their output, spending can end a little lower or a little higher than before.
 
 Less spending means less sales for the businesses that sell to households, and for the businesses that supply them. They let people go, who spend less in turn. This loop is how a loss of jobs in one kind of work reaches all the others.
 
@@ -58,12 +58,49 @@ $$
 - $\mu_D$: `mpc_dividends` (0.35), the share of a change in dividends that households spend.
 - So about 7 cents of a dollar more profit are spent, 2 to 3 in Ireland and none in Luxembourg. When profits fall, owners abroad bear their part of the loss. The (i) of household spending shows three lines: what owners would spend if all lived here, what those abroad take from it, and what comes from companies abroad. Who gets profits in the measure of inequality still follows `profit_payout`.
 
+**People in work who fear for their jobs.** Worry $w$ goes from 0 to 1 and starts at 0. It follows how fast unemployment rises and how far:
+
+$$
+w_m = \min\big(1, \max(0,\ \alpha\,(u_m - u_{m-12}) + \beta\,(u_m - u_0))\big)
+$$
+
+$$
+s_m = \min\Big(\bar s,\ \frac{\sigma}{\alpha + \beta}\,w_m\Big), \qquad \Delta C^{\text{worry}}_m = -s_m \sum_g E_{g,m}\,(1 - t)
+$$
+
+- $u$: unemployment, a share. Before the first month it stood at $u_0$. $E_g$: what everyone at work in group $g$ earns now, also in informal work, on shorter hours or in jobs from the state.
+- $\alpha$: `worry_per_unemployment_rise` (7.67), points of worry per point that unemployment rose within 12 months. $\beta$: `worry_per_unemployment_level` (0.70), per point of its level. Both were measured over 8,468 country months in 27 countries of the European Union ([worry.md](../research/worry.md)). The speed counts most, so worry rises first and fades about a year after unemployment stops rising.
+- $\sigma$: `precautionary_saving` (0.4), points of their pay after tax that people in work save more in a year in which unemployment rises by one point. That year brings $\alpha + \beta$ = 8.37 points of worry, hence the division. $\bar s$: `precautionary_saving_ceiling` (5 points), the middle of how far saving rose in Greece, Spain, Ireland and Portugal after 2007.
+- **What it falls on.** It is part of what each group buys less, so it takes the same road as all of a group's cuts: first cars, furniture, clothes and restaurants, last food and energy.
+- **Example.** Unemployment rises by 10 points in a year: worry is 84%, and those in work save 4.0% of their pay. A year later, with unemployment as high as before, worry is at 7% and they save 0.3%.
+- **By worry, not by unemployment itself: our choice.** The study ([Carroll, Slacalek and Sommer](https://www.nber.org/papers/w26131)) ties saving to how high people expect unemployment to be, and in Spain and Ireland people still saved more than before in 2016. But by the level, people here would save as much in the eighteenth year of high unemployment as in the first. On 2026-12-30 we ran the seven real crises of [Real crises](crises.md) three ways. The average miss, in points of old GDP, over spending and GDP and with output lost and kept:
+
+| | Spending | GDP | Both |
+| --- | --- | --- | --- |
+| Nobody saves out of worry | 2.63 | 5.70 | 4.16 |
+| By the level of unemployment people expect | 2.58 | 5.37 | 3.98 |
+| By worry, as the model does | 2.55 | 5.55 | 4.05 |
+
+  The last two are too close to tell apart, and nothing was fitted. By worry the model may let saving fade too fast.
+- **What they have put aside** lowers what they save later, by about 0.9 points for each year of income after tax ([the authors' copy of 1 May 2019](https://www.econ2.jhu.edu/people/ccarroll/papers/cssUSSaving.pdf), PDF p. 32, Table 3, baseline; this reading still has to be checked by a second person). We tried it on 2026-12-30: after 20 years it changes spending by at most 0.4 points if people save by the level, and by about 0.1 if they save by worry, so the model leaves it out.
+- **They also get a little less done:** `worry_output`, 1% less at the highest worry. Nobody has measured a size, so this is our own guess, from 0 to 2%. It lowers what companies can make ([Companies](companies.md)), and is felt only where they can't make all that is asked for.
+
+**Nothing is counted twice.** What moves the spending of people in work besides worry, and why it is another thing:
+
+| Already there | What it holds |
+| --- | --- |
+| Lower pay | what they can no longer earn. The extra saving is taken from the pay that is left |
+| Homes | what they feel poorer by when homes lose value. The study of saving holds wealth fixed |
+| The central bank's rate | cheaper or dearer loans. The study holds credit fixed |
+| The chosen answer | the payment to everyone |
+| People out of work | their cuts are counted for them alone, and only people in work save out of worry |
+
 **Homes.** Homes worth less make their owners spend less only if research finds a `housing_wealth_effect`. Until then this link is off.
 
 All of it together is the change in what households want to buy:
 
 $$
-\Delta C = \Delta C^{\text{jobless}} + \Delta C^{\text{pay}} + \Delta C^{\text{owners}} + \Delta C^{\text{homes}} + \Delta C^{\text{policy}}
+\Delta C = \Delta C^{\text{jobless}} + \Delta C^{\text{pay}} + \Delta C^{\text{worry}} + \Delta C^{\text{owners}} + \Delta C^{\text{homes}} + \Delta C^{\text{policy}} + \Delta C^{\text{rate}}
 $$
 
 What they really get can be less, if companies can't make it or unrest destroys some of it. Those two parts are added after output is known.
@@ -146,18 +183,20 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 Household spending of the whole country, from the engine, in billions of dollars a year:
 
-| Month | Out of work | Lower pay | Owners | Rest | All, change |
-| --- | --- | --- | --- | --- | --- |
-| 12 | −26.9 | −28.6 | +2.9 | −2.0 | −52.9 |
-| 24 | −31.8 | −60.2 | +8.8 | −0.6 | −73.1 |
-| 60 | −27.4 | −67.5 | +15.5 | −2.3 | −59.0 |
+| Month | Out of work | Lower pay | Worry of those in work | Owners | Rest | All, change |
+| --- | --- | --- | --- | --- | --- | --- |
+| 12 | −28.0 | −29.8 | −34.7 | +2.0 | −1.7 | −90.0 |
+| 24 | −33.0 | −63.2 | 0.0 | +7.8 | −0.5 | −75.7 |
+| 60 | −27.4 | −67.3 | −1.8 | +15.4 | −2.4 | −60.3 |
 
-In month 12 lower pay weighs more, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.3% less after five years, and companies have 200,180 fewer jobs because their sales fell.
+In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.3% less after five years, and companies have 200,305 fewer jobs because their sales fell.
 <!-- /example -->
 
 ## What it leaves out
 
 - The drops in spending come from studies of food. Other spending may fall more.
+- **Less worry than before the shock.** When unemployment falls below its start, people might save less than they did. The model leaves that out, because the crises that we have measured say nothing about it.
+- **Who saves out of worry.** One study finds such savings only at middle and higher incomes, but the European surveys see people put off large purchases just as often at every income. So everyone in work saves the same part of their pay.
 - Couples aren't modelled, only the measured drop in spending, which includes a partner's pay. Who is hit twice is missing.
 - Rent that owners are counted as paying themselves is cut like other spending, so real estate takes a part of the loss that shops should feel. The total doesn't depend on this, but jobs lost as a result of others are shown 5 to 9% too low.
 - Cheaper goods. The model has no prices: what nobody buys is simply not made.
@@ -167,6 +206,7 @@ In month 12 lower pay weighs more, in month 60 lower pay. Crowding lowers the pa
 
 - Spending at the start and the tenth of each group: [`prepare`](../../src/engine/model/start.ts).
 - Drops of people out of work: the end of [`leaveOrWait`](../../src/engine/model/labour.ts), with `dropWith`.
+- Worry, and what people in work save because of it: [`beginWorry`](../../src/engine/model/worry.ts).
 - Lower pay, owners, homes: [`beginDemand`](../../src/engine/model/demand.ts), with the owners' payout in [`beginSociety`](../../src/engine/model/society.ts).
 - Sales by kind of business: [`prepareSectors`](../../src/engine/model/start.ts) and [`beginOutput`](../../src/engine/model/output.ts).
 - What each buyer cuts first: [`buyersOf`](../../src/engine/model/start.ts), with the spending by buyer from [`beginDemand`](../../src/engine/model/demand.ts).

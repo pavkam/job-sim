@@ -36,8 +36,8 @@ export interface Output {
 export function beginOutput(setup: OutputSetup): Output {
   const { industries, outputKept } = setup;
   const output = new Float64Array(setup.sectors.count).fill(1);
-  const at: SectorWork = { work: 0, missing: 0, extra: 0, grown: 0 };
-  const made: Made = { output: 1, less: 0, more: 0, growth: 0 };
+  const at: SectorWork = { work: 0, missing: 0, extra: 0, grown: 0, lessDone: 0 };
+  const made: Made = { output: 1, less: 0, more: 0, growth: 0, undone: 0 };
   const state = { madeForState: 0 };
 
   function step(month: number, wanted: Wanted, now: PeopleNow, book: Book): void {
@@ -51,7 +51,9 @@ export function beginOutput(setup: OutputSetup): Output {
     let capacityLost = 0;
     let capacityAdded = 0;
     let capacityGrown = 0;
+    let capacityUndone = 0;
     let shortage = 0;
+    at.lessDone = now.lessDone;
     for (let s = 0; s < setup.sectors.count; s++) {
       // Each buyer cuts its own way: extras first.
       let bought = 0;
@@ -83,19 +85,21 @@ export function beginOutput(setup: OutputSetup): Output {
       at.extra = extra;
       at.grown = grown;
       industries[s]!.make(setup.sales[s]!, at, outputKept, made);
-      const { less, more, growth } = made;
+      const { less, more, growth, undone } = made;
       output[s] = made.output;
       demandGdp += setup.sectors.valueAdded[s]! * (setup.sales[s]! - 1);
       shortage += setup.sectors.valueAdded[s]! * (setup.sales[s]! - output[s]!);
       capacityLost += setup.sectors.valueAdded[s]! * less;
       capacityAdded += setup.sectors.valueAdded[s]! * more;
       capacityGrown += setup.sectors.valueAdded[s]! * growth;
+      capacityUndone += setup.sectors.valueAdded[s]! * undone;
       setup.sectorSales[s]![month] = output[s]!;
     }
     book.add('capacity', month, {
       lost: -capacityLost * setup.gdp0,
       created: capacityAdded * setup.gdp0,
       grown: capacityGrown * setup.gdp0,
+      worry: -capacityUndone * setup.gdp0,
     });
     // What can't be made or is destroyed is missing for all buyers, in proportion to what they still want.
     const forHomes = Math.max(0, setup.start.consumption + wantedSpending);
@@ -122,6 +126,7 @@ export function beginOutput(setup: OutputSetup): Output {
       homes: byHomes,
       policy: byPolicy,
       rate: byRate,
+      worry: wanted.byWorry,
       shortage: (-missingGoods * forHomes) / buyers,
       unrest: (-damage * forHomes) / buyers,
     });

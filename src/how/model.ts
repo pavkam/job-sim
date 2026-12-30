@@ -84,8 +84,13 @@ export const LINKS: readonly ModelLink[] = [
     from: 'jobless',
     to: 'spending',
     path: 'M554 68V172',
-    effects: ['consumption_drop_no_income', 'consumption_drop_per_replacement'],
-    says: 'People without pay spend less.',
+    effects: [
+      'consumption_drop_no_income',
+      'consumption_drop_per_replacement',
+      'precautionary_saving',
+      'worry_per_unemployment_rise',
+    ],
+    says: 'People without pay spend less. Those who still have work fear for their jobs and save more.',
   },
   {
     id: 'spending-sales',

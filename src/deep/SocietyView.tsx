@@ -92,6 +92,7 @@ export function SocietyView({ run, clock, entry }: Props) {
   const gini = run.metrics.gini.values[entry] ?? 0;
   const resentment = run.metrics.resentment;
   const chance = run.metrics.unrestChance;
+  const worry = run.metrics.worry;
   const crime = run.people[nodeIndex('crime')]!;
   const ill = run.people[nodeIndex('ill')]!;
   const died = run.people[nodeIndex('diedEarly')]!;
@@ -170,6 +171,18 @@ export function SocietyView({ run, clock, entry }: Props) {
             </span>
           </p>
           <div className={styles.chartGrid}>
+            <SmallChart
+              compact
+              run={run}
+              clock={clock}
+              entry={entry}
+              name="Worry about losing the job"
+              figure={{ of: 'metric', id: 'worry' }}
+              values={worry.values}
+              baseline={worry.baseline}
+              picture={value => <Scale level={value} />}
+              words={sayLevel}
+            />
             <SmallChart
               compact
               run={run}

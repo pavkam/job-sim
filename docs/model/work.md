@@ -160,14 +160,14 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 | --- | --- | --- | --- | --- | --- |
 | 0 | 14,049,721 | 2,051,365 | 5,546,283 | 0 | 4.28% |
 | 1 | 13,932,689 | 2,090,239 | 5,612,417 | 11,917 | 4.34% |
-| 12 | 12,673,205 | 2,401,469 | 6,432,976 | 157,263 | 4.98% |
-| 24 | 12,728,815 | 2,302,800 | 6,434,286 | 153,318 | 4.93% |
-| 60 | 12,726,268 | 2,256,320 | 6,266,687 | 134,091 | 4.81% |
+| 12 | 12,669,200 | 2,415,458 | 6,465,084 | 163,056 | 5.01% |
+| 24 | 12,725,633 | 2,306,975 | 6,465,630 | 158,278 | 4.95% |
+| 60 | 12,726,292 | 2,256,297 | 6,264,778 | 134,816 | 4.81% |
 
 - In month 1, 117,081 office jobs end. 3% retire at once. Of the rest, 37% have a right to benefits. Basic support replaces only 6% of pay there, less than the 10% from which it counts, so the others have no income.
-- By month 12 all 1,404,972 drawn jobs are gone, but office work has only 1,376,516 fewer jobs: some of those laid off found office work again.
+- By month 12 all 1,404,972 drawn jobs are gone, but office work has only 1,380,521 fewer jobs: some of those laid off found office work again.
 - Unemployment rises by 0.7 points in the first year, less than the 0.8 points of the workforce that the drawn losses alone would make, because people find work, trade places and stop looking. After five years it is 4.81%. In this story no new jobs are drawn, so the only jobs that open are those that lower pay opens and those that customers bring back.
-- After two years 187,000 people have been out of work for a year or longer because of the shock.
+- After two years 197,000 people have been out of work for a year or longer because of the shock.
 <!-- /example -->
 
 ## What it leaves out

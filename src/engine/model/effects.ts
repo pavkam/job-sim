@@ -22,9 +22,10 @@ export const EVIDENCE_ONLY: readonly string[] = [
   'overdose_unemployment',
   'suicide_unemployment',
   'suicide_unemployment_population',
-  // People in work who save more out of worry: read with the next step of the spending rules.
-  'precautionary_saving',
-  'precautionary_saving_ceiling',
+  // How many put off large purchases when they worry. The run counts it in money, by precautionary_saving.
+  'large_purchases_per_worry',
+  // What worry foretells. People in work save by their worry itself, so the run doesn't need it.
+  'expected_unemployment_per_worry',
   // Our old rule for jobs that follow sales, replaced by jobs_per_output_*. It leaves data/effects/model.csv.
   'jobs_per_sales',
   // Not read by any implementation yet (docs/MONEY.md, 2.2).

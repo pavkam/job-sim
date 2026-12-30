@@ -22,6 +22,8 @@ const WORDS: Readonly<Record<string, (study: BeyondStudy) => string>> = {
   unemployment_change_12m: ({ value, limit }) =>
     `unemployment ${value > limit ? 'rises' : 'falls'} by more than ${sayPoints(limit)} in a year`,
   unemployment_rise: ({ limit }) => `unemployment has risen by more than ${sayPoints(limit)}`,
+  unemployment_worry: ({ value, limit }) =>
+    `worry about jobs is ${value > limit ? 'above' : 'below'} ${sayLimit(limit)}`,
   gdp_change: ({ value, limit }) =>
     `GDP ${value > limit ? 'grows' : 'falls'} by more than ${sayLimit(limit)} in a year`,
   profit_change: ({ value, limit }) =>
