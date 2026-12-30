@@ -372,6 +372,14 @@ function nameOf(part: string): string {
   return BAND_NAMES[part] ?? all.find(({ id }) => id === part)?.name ?? part;
 }
 
+function errorOf(
+  { source: from, ...range }: NonNullable<PackedRecord['error']>,
+  library: LibraryFile,
+): NonNullable<FactRecord['error']> {
+  const source = from === undefined ? undefined : library.sources[from];
+  return { ...range, ...(source && { source }) };
+}
+
 function recordOf(
   country: Country,
   key: FactKey,
@@ -392,6 +400,7 @@ function recordOf(
   const method = packed?.method === undefined ? undefined : library.methods[packed.method];
   return {
     ...fact,
+    ...(packed?.error && { error: errorOf(packed.error, library) }),
     iso3: country.iso3,
     key,
     indicator: id,

@@ -1,0 +1,393 @@
+iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note
+ABW,temporary_share,,0.1184,share,2025,ilostat_contracts,"Median of 9 countries: Americas, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+AFG,temporary_share,,0.356,share,2025,ilostat_contracts,Median of 18 countries: Low income,estimated,m_fill_median,Share of all employees whose job has an end date
+AIA,temporary_share,,0.2417,share,2025,ilostat_contracts,"Median of 12 countries: Americas, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+ALA,temporary_share,,0.1901,share,2025,ilostat_contracts,Median of 145 countries: all countries,estimated,m_fill_median,Share of all employees whose job has an end date
+AND,temporary_share,,0.0957,share,2025,ilostat_contracts,"Median of 33 countries: Europe and Central Asia, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+ASM,temporary_share,,0.1172,share,2025,ilostat_contracts,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+ATF,temporary_share,,0.1901,share,2025,ilostat_contracts,Median of 145 countries: all countries,estimated,m_fill_median,Share of all employees whose job has an end date
+AZE,temporary_share,,0.1127,share,2025,ilostat_contracts,"Median of 10 countries: Europe and Central Asia, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+BEN,temporary_share,,0.3218,share,2025,ilostat_contracts,"Median of 19 countries: Africa, Lower-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+BHR,temporary_share,,0.09715,share,2025,ilostat_contracts,Median of 52 countries: High income,estimated,m_fill_median,Share of all employees whose job has an end date
+BLM,temporary_share,,0.1901,share,2025,ilostat_contracts,Median of 145 countries: all countries,estimated,m_fill_median,Share of all employees whose job has an end date
+BLZ,temporary_share,,0.2417,share,2025,ilostat_contracts,"Median of 12 countries: Americas, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+BMU,temporary_share,,0.1184,share,2025,ilostat_contracts,"Median of 9 countries: Americas, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+BRA,temporary_share,,0.2417,share,2025,ilostat_contracts,"Median of 12 countries: Americas, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+BRB,temporary_share,,0.1184,share,2025,ilostat_contracts,"Median of 9 countries: Americas, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+BTN,temporary_share,,0.3383,share,2025,ilostat_contracts,"Median of 10 countries: Asia and the Pacific, Lower-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+CAF,temporary_share,,0.3596,share,2025,ilostat_contracts,"Median of 17 countries: Africa, Low income",estimated,m_fill_median,Share of all employees whose job has an end date
+CHN,temporary_share,,0.2299,share,2025,ilostat_contracts,"Median of 10 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+COG,temporary_share,,0.3218,share,2025,ilostat_contracts,"Median of 19 countries: Africa, Lower-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+CUB,temporary_share,,0.2417,share,2025,ilostat_contracts,"Median of 12 countries: Americas, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+CUW,temporary_share,,0.1184,share,2025,ilostat_contracts,"Median of 9 countries: Americas, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+CYM,temporary_share,,0.1184,share,2025,ilostat_contracts,"Median of 9 countries: Americas, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+DMA,temporary_share,,0.2417,share,2025,ilostat_contracts,"Median of 12 countries: Americas, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+ERI,temporary_share,,0.3596,share,2025,ilostat_contracts,"Median of 17 countries: Africa, Low income",estimated,m_fill_median,Share of all employees whose job has an end date
+ESH,temporary_share,,0.3218,share,2025,ilostat_contracts,"Median of 19 countries: Africa, Lower-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+FLK,temporary_share,,0.1184,share,2025,ilostat_contracts,"Median of 9 countries: Americas, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+FRO,temporary_share,,0.0957,share,2025,ilostat_contracts,"Median of 33 countries: Europe and Central Asia, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+FSM,temporary_share,,0.2299,share,2025,ilostat_contracts,"Median of 10 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+GGY,temporary_share,,0.0957,share,2025,ilostat_contracts,"Median of 33 countries: Europe and Central Asia, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+GIN,temporary_share,,0.3218,share,2025,ilostat_contracts,"Median of 19 countries: Africa, Lower-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+GRL,temporary_share,,0.1184,share,2025,ilostat_contracts,"Median of 9 countries: Americas, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+GUM,temporary_share,,0.1172,share,2025,ilostat_contracts,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+HKG,temporary_share,,0.1172,share,2025,ilostat_contracts,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+HMD,temporary_share,,0.1901,share,2025,ilostat_contracts,Median of 145 countries: all countries,estimated,m_fill_median,Share of all employees whose job has an end date
+HND,temporary_share,,0.3362,share,2025,ilostat_contracts,Median of 34 countries: Lower-middle income,estimated,m_fill_median,Share of all employees whose job has an end date
+IMN,temporary_share,,0.0957,share,2025,ilostat_contracts,"Median of 33 countries: Europe and Central Asia, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+IOT,temporary_share,,0.1901,share,2025,ilostat_contracts,Median of 145 countries: all countries,estimated,m_fill_median,Share of all employees whose job has an end date
+IRN,temporary_share,,0.2299,share,2025,ilostat_contracts,"Median of 10 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+JEY,temporary_share,,0.0957,share,2025,ilostat_contracts,"Median of 33 countries: Europe and Central Asia, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+KAZ,temporary_share,,0.1127,share,2025,ilostat_contracts,"Median of 10 countries: Europe and Central Asia, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+KNA,temporary_share,,0.1184,share,2025,ilostat_contracts,"Median of 9 countries: Americas, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+KWT,temporary_share,,0.09715,share,2025,ilostat_contracts,Median of 52 countries: High income,estimated,m_fill_median,Share of all employees whose job has an end date
+LBN,temporary_share,,0.3362,share,2025,ilostat_contracts,Median of 34 countries: Lower-middle income,estimated,m_fill_median,Share of all employees whose job has an end date
+LBY,temporary_share,,0.1876,share,2025,ilostat_contracts,"Median of 7 countries: Africa, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+LCA,temporary_share,,0.2417,share,2025,ilostat_contracts,"Median of 12 countries: Americas, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+LIE,temporary_share,,0.0957,share,2025,ilostat_contracts,"Median of 33 countries: Europe and Central Asia, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+MAC,temporary_share,,0.1172,share,2025,ilostat_contracts,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+MAF,temporary_share,,0.1901,share,2025,ilostat_contracts,Median of 145 countries: all countries,estimated,m_fill_median,Share of all employees whose job has an end date
+MAR,temporary_share,,0.3218,share,2025,ilostat_contracts,"Median of 19 countries: Africa, Lower-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+MCO,temporary_share,,0.0957,share,2025,ilostat_contracts,"Median of 33 countries: Europe and Central Asia, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+MHL,temporary_share,,0.2299,share,2025,ilostat_contracts,"Median of 10 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+MNP,temporary_share,,0.1172,share,2025,ilostat_contracts,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+MSR,temporary_share,,0.2417,share,2025,ilostat_contracts,"Median of 12 countries: Americas, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+MYS,temporary_share,,0.2299,share,2025,ilostat_contracts,"Median of 10 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+NFK,temporary_share,,0.1172,share,2025,ilostat_contracts,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+NIU,temporary_share,,0.1172,share,2025,ilostat_contracts,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+OMN,temporary_share,,0.09715,share,2025,ilostat_contracts,Median of 52 countries: High income,estimated,m_fill_median,Share of all employees whose job has an end date
+PCN,temporary_share,,0.1901,share,2025,ilostat_contracts,Median of 145 countries: all countries,estimated,m_fill_median,Share of all employees whose job has an end date
+PLW,temporary_share,,0.1172,share,2025,ilostat_contracts,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+PNG,temporary_share,,0.3383,share,2025,ilostat_contracts,"Median of 10 countries: Asia and the Pacific, Lower-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+PRI,temporary_share,,0.1184,share,2025,ilostat_contracts,"Median of 9 countries: Americas, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+PRK,temporary_share,,0.356,share,2025,ilostat_contracts,Median of 18 countries: Low income,estimated,m_fill_median,Share of all employees whose job has an end date
+PYF,temporary_share,,0.1172,share,2025,ilostat_contracts,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+QAT,temporary_share,,0.09715,share,2025,ilostat_contracts,Median of 52 countries: High income,estimated,m_fill_median,Share of all employees whose job has an end date
+SAU,temporary_share,,0.09715,share,2025,ilostat_contracts,Median of 52 countries: High income,estimated,m_fill_median,Share of all employees whose job has an end date
+SGS,temporary_share,,0.1901,share,2025,ilostat_contracts,Median of 145 countries: all countries,estimated,m_fill_median,Share of all employees whose job has an end date
+SHN,temporary_share,,0.3218,share,2025,ilostat_contracts,"Median of 19 countries: Africa, Lower-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+SLB,temporary_share,,0.3383,share,2025,ilostat_contracts,"Median of 10 countries: Asia and the Pacific, Lower-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+SMR,temporary_share,,0.0957,share,2025,ilostat_contracts,"Median of 33 countries: Europe and Central Asia, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+SPM,temporary_share,,0.1184,share,2025,ilostat_contracts,"Median of 9 countries: Americas, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+SSD,temporary_share,,0.3596,share,2025,ilostat_contracts,"Median of 17 countries: Africa, Low income",estimated,m_fill_median,Share of all employees whose job has an end date
+STP,temporary_share,,0.3218,share,2025,ilostat_contracts,"Median of 19 countries: Africa, Lower-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+SXM,temporary_share,,0.1901,share,2025,ilostat_contracts,Median of 145 countries: all countries,estimated,m_fill_median,Share of all employees whose job has an end date
+SYR,temporary_share,,0.356,share,2025,ilostat_contracts,Median of 18 countries: Low income,estimated,m_fill_median,Share of all employees whose job has an end date
+TCA,temporary_share,,0.1184,share,2025,ilostat_contracts,"Median of 9 countries: Americas, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+TCD,temporary_share,,0.3596,share,2025,ilostat_contracts,"Median of 17 countries: Africa, Low income",estimated,m_fill_median,Share of all employees whose job has an end date
+THA,temporary_share,,0.2299,share,2025,ilostat_contracts,"Median of 10 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+TJK,temporary_share,,0.3362,share,2025,ilostat_contracts,Median of 34 countries: Lower-middle income,estimated,m_fill_median,Share of all employees whose job has an end date
+TKM,temporary_share,,0.1127,share,2025,ilostat_contracts,"Median of 10 countries: Europe and Central Asia, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+TTO,temporary_share,,0.1184,share,2025,ilostat_contracts,"Median of 9 countries: Americas, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+TUV,temporary_share,,0.2299,share,2025,ilostat_contracts,"Median of 10 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+TWN,temporary_share,,0.1172,share,2025,ilostat_contracts,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+UKR,temporary_share,,0.1127,share,2025,ilostat_contracts,"Median of 10 countries: Europe and Central Asia, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+UZB,temporary_share,,0.3362,share,2025,ilostat_contracts,Median of 34 countries: Lower-middle income,estimated,m_fill_median,Share of all employees whose job has an end date
+VAT,temporary_share,,0.1901,share,2025,ilostat_contracts,Median of 145 countries: all countries,estimated,m_fill_median,Share of all employees whose job has an end date
+VCT,temporary_share,,0.2417,share,2025,ilostat_contracts,"Median of 12 countries: Americas, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+VEN,temporary_share,,0.3362,share,2025,ilostat_contracts,Median of 34 countries: Lower-middle income,estimated,m_fill_median,Share of all employees whose job has an end date
+VGB,temporary_share,,0.1184,share,2025,ilostat_contracts,"Median of 9 countries: Americas, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+VIR,temporary_share,,0.1184,share,2025,ilostat_contracts,"Median of 9 countries: Americas, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+WLF,temporary_share,,0.1172,share,2025,ilostat_contracts,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,Share of all employees whose job has an end date
+XKX,temporary_share,,0.1127,share,2025,ilostat_contracts,"Median of 10 countries: Europe and Central Asia, Upper-middle income",estimated,m_fill_median,Share of all employees whose job has an end date
+WLD,temporary_share,,0.1901,share,2025,ilostat_contracts,Median of 145 countries: all with a figure,estimated,m_fill_median,Share of all employees whose job has an end date
+ABW,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+AIA,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 17 countries: Americas, Upper-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+ALA,notice_months,y1,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+AND,notice_months,y1,1,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+ASM,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+ATF,notice_months,y1,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+BLM,notice_months,y1,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+BMU,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+BOL,notice_months,y1,3,months,2019,wb_employing_workers,Highest of 45 countries: Lower-middle income,estimated,m_highest_of_similar,"Months between being told and the end of the job, as the law asks. The law there allowed no layoff for lack of work, so there is no figure"
+COK,notice_months,y1,0.956,months,2019,wb_employing_workers,"Median of 14 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+CUB,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 17 countries: Americas, Upper-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+CUW,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+CYM,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+ESH,notice_months,y1,1,months,2019,wb_employing_workers,"Median of 24 countries: Africa, Lower-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+FLK,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+FRO,notice_months,y1,1,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+GGY,notice_months,y1,1,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+GRL,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+GUM,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+HMD,notice_months,y1,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+IMN,notice_months,y1,1,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+IOT,notice_months,y1,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+JEY,notice_months,y1,1,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+MAC,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+MAF,notice_months,y1,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+MCO,notice_months,y1,1,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+MNP,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+MSR,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 17 countries: Americas, Upper-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+NCL,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+NFK,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+NIU,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+NRU,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+OMN,notice_months,y1,3,months,2019,wb_employing_workers,"Highest of 5 countries: Arab States, High income",estimated,m_highest_of_similar,"Months between being told and the end of the job, as the law asks. The law there allowed no layoff for lack of work, so there is no figure"
+PCN,notice_months,y1,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+PRK,notice_months,y1,1,months,2019,wb_employing_workers,Median of 24 countries: Low income,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+PYF,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+SGS,notice_months,y1,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+SHN,notice_months,y1,1,months,2019,wb_employing_workers,"Median of 24 countries: Africa, Lower-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+SPM,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+SXM,notice_months,y1,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+TCA,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+TKM,notice_months,y1,1,months,2019,wb_employing_workers,"Median of 14 countries: Europe and Central Asia, Upper-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+TON,notice_months,y1,1,months,2019,wb_employing_workers,"Highest of 14 countries: Asia and the Pacific, Upper-middle income",estimated,m_highest_of_similar,"Months between being told and the end of the job, as the law asks. The law there allowed no layoff for lack of work, so there is no figure"
+TUV,notice_months,y1,0.956,months,2019,wb_employing_workers,"Median of 14 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+VAT,notice_months,y1,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+VEN,notice_months,y1,3,months,2019,wb_employing_workers,Highest of 45 countries: Lower-middle income,estimated,m_highest_of_similar,"Months between being told and the end of the job, as the law asks. The law there allowed no layoff for lack of work, so there is no figure"
+VGB,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+VIR,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+WLF,notice_months,y1,0.462,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+WLD,notice_months,y1,1,months,2019,wb_employing_workers,Median of 187 countries: all with a figure,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+ABW,notice_months,y5,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+AIA,notice_months,y5,0.923,months,2019,wb_employing_workers,"Median of 17 countries: Americas, Upper-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+ALA,notice_months,y5,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+AND,notice_months,y5,1.978,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+ASM,notice_months,y5,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+ATF,notice_months,y5,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+BLM,notice_months,y5,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+BMU,notice_months,y5,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+BOL,notice_months,y5,3,months,2019,wb_employing_workers,Highest of 45 countries: Lower-middle income,estimated,m_highest_of_similar,"Months between being told and the end of the job, as the law asks. The law there allowed no layoff for lack of work, so there is no figure"
+COK,notice_months,y5,0.9945,months,2019,wb_employing_workers,"Median of 14 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+CUB,notice_months,y5,0.923,months,2019,wb_employing_workers,"Median of 17 countries: Americas, Upper-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+CUW,notice_months,y5,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+CYM,notice_months,y5,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+ESH,notice_months,y5,1,months,2019,wb_employing_workers,"Median of 24 countries: Africa, Lower-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+FLK,notice_months,y5,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+FRO,notice_months,y5,1.978,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+GGY,notice_months,y5,1.978,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+GRL,notice_months,y5,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+GUM,notice_months,y5,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+HMD,notice_months,y5,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+IMN,notice_months,y5,1.978,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+IOT,notice_months,y5,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+JEY,notice_months,y5,1.978,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+MAC,notice_months,y5,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+MAF,notice_months,y5,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+MCO,notice_months,y5,1.978,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+MNP,notice_months,y5,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+MSR,notice_months,y5,0.923,months,2019,wb_employing_workers,"Median of 17 countries: Americas, Upper-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+NCL,notice_months,y5,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+NFK,notice_months,y5,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+NIU,notice_months,y5,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+NRU,notice_months,y5,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+OMN,notice_months,y5,3,months,2019,wb_employing_workers,"Highest of 5 countries: Arab States, High income",estimated,m_highest_of_similar,"Months between being told and the end of the job, as the law asks. The law there allowed no layoff for lack of work, so there is no figure"
+PCN,notice_months,y5,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+PRK,notice_months,y5,1,months,2019,wb_employing_workers,Median of 24 countries: Low income,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+PYF,notice_months,y5,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+SGS,notice_months,y5,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+SHN,notice_months,y5,1,months,2019,wb_employing_workers,"Median of 24 countries: Africa, Lower-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+SPM,notice_months,y5,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+SXM,notice_months,y5,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+TCA,notice_months,y5,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+TKM,notice_months,y5,1.192,months,2019,wb_employing_workers,"Median of 14 countries: Europe and Central Asia, Upper-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+TON,notice_months,y5,2,months,2019,wb_employing_workers,"Highest of 14 countries: Asia and the Pacific, Upper-middle income",estimated,m_highest_of_similar,"Months between being told and the end of the job, as the law asks. The law there allowed no layoff for lack of work, so there is no figure"
+TUV,notice_months,y5,0.9945,months,2019,wb_employing_workers,"Median of 14 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+VAT,notice_months,y5,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+VEN,notice_months,y5,3,months,2019,wb_employing_workers,Highest of 45 countries: Lower-middle income,estimated,m_highest_of_similar,"Months between being told and the end of the job, as the law asks. The law there allowed no layoff for lack of work, so there is no figure"
+VGB,notice_months,y5,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+VIR,notice_months,y5,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+WLF,notice_months,y5,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+WLD,notice_months,y5,1,months,2019,wb_employing_workers,Median of 187 countries: all with a figure,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+ABW,notice_months,y10,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+AIA,notice_months,y10,0.923,months,2019,wb_employing_workers,"Median of 17 countries: Americas, Upper-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+ALA,notice_months,y10,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+AND,notice_months,y10,2.308,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+ASM,notice_months,y10,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+ATF,notice_months,y10,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+BLM,notice_months,y10,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+BMU,notice_months,y10,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+BOL,notice_months,y10,4,months,2019,wb_employing_workers,Highest of 45 countries: Lower-middle income,estimated,m_highest_of_similar,"Months between being told and the end of the job, as the law asks. The law there allowed no layoff for lack of work, so there is no figure"
+COK,notice_months,y10,1,months,2019,wb_employing_workers,"Median of 14 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+CUB,notice_months,y10,0.923,months,2019,wb_employing_workers,"Median of 17 countries: Americas, Upper-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+CUW,notice_months,y10,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+CYM,notice_months,y10,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+ESH,notice_months,y10,1,months,2019,wb_employing_workers,"Median of 24 countries: Africa, Lower-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+FLK,notice_months,y10,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+FRO,notice_months,y10,2.308,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+GGY,notice_months,y10,2.308,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+GRL,notice_months,y10,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+GUM,notice_months,y10,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+HMD,notice_months,y10,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+IMN,notice_months,y10,2.308,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+IOT,notice_months,y10,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+JEY,notice_months,y10,2.308,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+MAC,notice_months,y10,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+MAF,notice_months,y10,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+MCO,notice_months,y10,2.308,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+MNP,notice_months,y10,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+MSR,notice_months,y10,0.923,months,2019,wb_employing_workers,"Median of 17 countries: Americas, Upper-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+NCL,notice_months,y10,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+NFK,notice_months,y10,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+NIU,notice_months,y10,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+NRU,notice_months,y10,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+OMN,notice_months,y10,3,months,2019,wb_employing_workers,"Highest of 5 countries: Arab States, High income",estimated,m_highest_of_similar,"Months between being told and the end of the job, as the law asks. The law there allowed no layoff for lack of work, so there is no figure"
+PCN,notice_months,y10,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+PRK,notice_months,y10,1,months,2019,wb_employing_workers,Median of 24 countries: Low income,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+PYF,notice_months,y10,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+SGS,notice_months,y10,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+SHN,notice_months,y10,1,months,2019,wb_employing_workers,"Median of 24 countries: Africa, Lower-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+SPM,notice_months,y10,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+SXM,notice_months,y10,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+TCA,notice_months,y10,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+TKM,notice_months,y10,1.423,months,2019,wb_employing_workers,"Median of 14 countries: Europe and Central Asia, Upper-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+TON,notice_months,y10,2,months,2019,wb_employing_workers,"Highest of 14 countries: Asia and the Pacific, Upper-middle income",estimated,m_highest_of_similar,"Months between being told and the end of the job, as the law asks. The law there allowed no layoff for lack of work, so there is no figure"
+TUV,notice_months,y10,1,months,2019,wb_employing_workers,"Median of 14 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+VAT,notice_months,y10,1,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+VEN,notice_months,y10,4,months,2019,wb_employing_workers,Highest of 45 countries: Lower-middle income,estimated,m_highest_of_similar,"Months between being told and the end of the job, as the law asks. The law there allowed no layoff for lack of work, so there is no figure"
+VGB,notice_months,y10,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+VIR,notice_months,y10,0.989,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+WLF,notice_months,y10,0.923,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+WLD,notice_months,y10,1,months,2019,wb_employing_workers,Median of 187 countries: all with a figure,estimated,m_fill_median,"Months between being told and the end of the job, as the law asks"
+ABW,severance_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+AIA,severance_months,y1,0.659,months,2019,wb_employing_workers,"Median of 17 countries: Americas, Upper-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+ALA,severance_months,y1,0.495,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+AND,severance_months,y1,0,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+ASM,severance_months,y1,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+ATF,severance_months,y1,0.495,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+BLM,severance_months,y1,0.495,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+BMU,severance_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+BOL,severance_months,y1,3,months,2019,wb_employing_workers,Highest of 45 countries: Lower-middle income,estimated,m_highest_of_similar,"Months of pay that the law gives a worker in a layoff. The law there allowed no layoff for lack of work, so there is no figure"
+COK,severance_months,y1,1,months,2019,wb_employing_workers,"Median of 14 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+CUB,severance_months,y1,0.659,months,2019,wb_employing_workers,"Median of 17 countries: Americas, Upper-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+CUW,severance_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+CYM,severance_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+ESH,severance_months,y1,0.325,months,2019,wb_employing_workers,"Median of 24 countries: Africa, Lower-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+FLK,severance_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+FRO,severance_months,y1,0,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+GGY,severance_months,y1,0,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+GRL,severance_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+GUM,severance_months,y1,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+HMD,severance_months,y1,0.495,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+IMN,severance_months,y1,0,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+IOT,severance_months,y1,0.495,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+JEY,severance_months,y1,0,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+MAC,severance_months,y1,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+MAF,severance_months,y1,0.495,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+MCO,severance_months,y1,0,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+MNP,severance_months,y1,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+MSR,severance_months,y1,0.659,months,2019,wb_employing_workers,"Median of 17 countries: Americas, Upper-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+NCL,severance_months,y1,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+NFK,severance_months,y1,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+NIU,severance_months,y1,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+NRU,severance_months,y1,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+OMN,severance_months,y1,0.692,months,2019,wb_employing_workers,"Highest of 5 countries: Arab States, High income",estimated,m_highest_of_similar,"Months of pay that the law gives a worker in a layoff. The law there allowed no layoff for lack of work, so there is no figure"
+PCN,severance_months,y1,0.495,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+PRK,severance_months,y1,0.7115,months,2019,wb_employing_workers,Median of 24 countries: Low income,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+PYF,severance_months,y1,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+SGS,severance_months,y1,0.495,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+SHN,severance_months,y1,0.325,months,2019,wb_employing_workers,"Median of 24 countries: Africa, Lower-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+SPM,severance_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+SXM,severance_months,y1,0.495,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+TCA,severance_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+TKM,severance_months,y1,1,months,2019,wb_employing_workers,"Median of 14 countries: Europe and Central Asia, Upper-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+TON,severance_months,y1,4,months,2019,wb_employing_workers,"Highest of 14 countries: Asia and the Pacific, Upper-middle income",estimated,m_highest_of_similar,"Months of pay that the law gives a worker in a layoff. The law there allowed no layoff for lack of work, so there is no figure"
+TUV,severance_months,y1,1,months,2019,wb_employing_workers,"Median of 14 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+VAT,severance_months,y1,0.495,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+VEN,severance_months,y1,3,months,2019,wb_employing_workers,Highest of 45 countries: Lower-middle income,estimated,m_highest_of_similar,"Months of pay that the law gives a worker in a layoff. The law there allowed no layoff for lack of work, so there is no figure"
+VGB,severance_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+VIR,severance_months,y1,0.462,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+WLF,severance_months,y1,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+WLD,severance_months,y1,0.495,months,2019,wb_employing_workers,Median of 187 countries: all with a figure,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+ABW,severance_months,y5,2.75,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+AIA,severance_months,y5,2.473,months,2019,wb_employing_workers,"Median of 17 countries: Americas, Upper-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+ALA,severance_months,y5,2,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+AND,severance_months,y5,1,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+ASM,severance_months,y5,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+ATF,severance_months,y5,2,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+BLM,severance_months,y5,2,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+BMU,severance_months,y5,2.75,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+BOL,severance_months,y5,10,months,2019,wb_employing_workers,Highest of 45 countries: Lower-middle income,estimated,m_highest_of_similar,"Months of pay that the law gives a worker in a layoff. The law there allowed no layoff for lack of work, so there is no figure"
+COK,severance_months,y5,4.423,months,2019,wb_employing_workers,"Median of 14 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+CUB,severance_months,y5,2.473,months,2019,wb_employing_workers,"Median of 17 countries: Americas, Upper-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+CUW,severance_months,y5,2.75,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+CYM,severance_months,y5,2.75,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+ESH,severance_months,y5,1.798,months,2019,wb_employing_workers,"Median of 24 countries: Africa, Lower-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+FLK,severance_months,y5,2.75,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+FRO,severance_months,y5,1,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+GGY,severance_months,y5,1,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+GRL,severance_months,y5,2.75,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+GUM,severance_months,y5,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+HMD,severance_months,y5,2,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+IMN,severance_months,y5,1,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+IOT,severance_months,y5,2,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+JEY,severance_months,y5,1,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+MAC,severance_months,y5,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+MAF,severance_months,y5,2,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+MCO,severance_months,y5,1,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+MNP,severance_months,y5,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+MSR,severance_months,y5,2.473,months,2019,wb_employing_workers,"Median of 17 countries: Americas, Upper-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+NCL,severance_months,y5,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+NFK,severance_months,y5,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+NIU,severance_months,y5,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+NRU,severance_months,y5,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+OMN,severance_months,y5,3.462,months,2019,wb_employing_workers,"Highest of 5 countries: Arab States, High income",estimated,m_highest_of_similar,"Months of pay that the law gives a worker in a layoff. The law there allowed no layoff for lack of work, so there is no figure"
+PCN,severance_months,y5,2,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+PRK,severance_months,y5,2.654,months,2019,wb_employing_workers,Median of 24 countries: Low income,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+PYF,severance_months,y5,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+SGS,severance_months,y5,2,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+SHN,severance_months,y5,1.798,months,2019,wb_employing_workers,"Median of 24 countries: Africa, Lower-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+SPM,severance_months,y5,2.75,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+SXM,severance_months,y5,2,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+TCA,severance_months,y5,2.75,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+TKM,severance_months,y5,1.683,months,2019,wb_employing_workers,"Median of 14 countries: Europe and Central Asia, Upper-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+TON,severance_months,y5,14,months,2019,wb_employing_workers,"Highest of 14 countries: Asia and the Pacific, Upper-middle income",estimated,m_highest_of_similar,"Months of pay that the law gives a worker in a layoff. The law there allowed no layoff for lack of work, so there is no figure"
+TUV,severance_months,y5,4.423,months,2019,wb_employing_workers,"Median of 14 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+VAT,severance_months,y5,2,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+VEN,severance_months,y5,10,months,2019,wb_employing_workers,Highest of 45 countries: Lower-middle income,estimated,m_highest_of_similar,"Months of pay that the law gives a worker in a layoff. The law there allowed no layoff for lack of work, so there is no figure"
+VGB,severance_months,y5,2.75,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+VIR,severance_months,y5,2.75,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+WLF,severance_months,y5,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+WLD,severance_months,y5,2,months,2019,wb_employing_workers,Median of 187 countries: all with a figure,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+ABW,severance_months,y10,5.538,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+AIA,severance_months,y10,6.923,months,2019,wb_employing_workers,"Median of 17 countries: Americas, Upper-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+ALA,severance_months,y10,3.846,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+AND,severance_months,y10,2,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+ASM,severance_months,y10,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+ATF,severance_months,y10,3.846,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+BLM,severance_months,y10,3.846,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+BMU,severance_months,y10,5.538,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+BOL,severance_months,y10,20,months,2019,wb_employing_workers,Highest of 45 countries: Lower-middle income,estimated,m_highest_of_similar,"Months of pay that the law gives a worker in a layoff. The law there allowed no layoff for lack of work, so there is no figure"
+COK,severance_months,y10,8.846,months,2019,wb_employing_workers,"Median of 14 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+CUB,severance_months,y10,6.923,months,2019,wb_employing_workers,"Median of 17 countries: Americas, Upper-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+CUW,severance_months,y10,5.538,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+CYM,severance_months,y10,5.538,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+ESH,severance_months,y10,4.077,months,2019,wb_employing_workers,"Median of 24 countries: Africa, Lower-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+FLK,severance_months,y10,5.538,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+FRO,severance_months,y10,2,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+GGY,severance_months,y10,2,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+GRL,severance_months,y10,5.538,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+GUM,severance_months,y10,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+HMD,severance_months,y10,3.846,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+IMN,severance_months,y10,2,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+IOT,severance_months,y10,3.846,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+JEY,severance_months,y10,2,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+MAC,severance_months,y10,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+MAF,severance_months,y10,3.846,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+MCO,severance_months,y10,2,months,2019,wb_employing_workers,"Median of 35 countries: Europe and Central Asia, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+MNP,severance_months,y10,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+MSR,severance_months,y10,6.923,months,2019,wb_employing_workers,"Median of 17 countries: Americas, Upper-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+NCL,severance_months,y10,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+NFK,severance_months,y10,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+NIU,severance_months,y10,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+NRU,severance_months,y10,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+OMN,severance_months,y10,7.5,months,2019,wb_employing_workers,"Highest of 5 countries: Arab States, High income",estimated,m_highest_of_similar,"Months of pay that the law gives a worker in a layoff. The law there allowed no layoff for lack of work, so there is no figure"
+PCN,severance_months,y10,3.846,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+PRK,severance_months,y10,4.885,months,2019,wb_employing_workers,Median of 24 countries: Low income,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+PYF,severance_months,y10,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+SGS,severance_months,y10,3.846,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+SHN,severance_months,y10,4.077,months,2019,wb_employing_workers,"Median of 24 countries: Africa, Lower-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+SPM,severance_months,y10,5.538,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+SXM,severance_months,y10,3.846,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+TCA,severance_months,y10,5.538,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+TKM,severance_months,y10,3,months,2019,wb_employing_workers,"Median of 14 countries: Europe and Central Asia, Upper-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+TON,severance_months,y10,22.5,months,2019,wb_employing_workers,"Highest of 14 countries: Asia and the Pacific, Upper-middle income",estimated,m_highest_of_similar,"Months of pay that the law gives a worker in a layoff. The law there allowed no layoff for lack of work, so there is no figure"
+TUV,severance_months,y10,8.846,months,2019,wb_employing_workers,"Median of 14 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+VAT,severance_months,y10,3.846,months,2019,wb_employing_workers,Median of 187 countries: all countries,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+VEN,severance_months,y10,20,months,2019,wb_employing_workers,Highest of 45 countries: Lower-middle income,estimated,m_highest_of_similar,"Months of pay that the law gives a worker in a layoff. The law there allowed no layoff for lack of work, so there is no figure"
+VGB,severance_months,y10,5.538,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+VIR,severance_months,y10,5.538,months,2019,wb_employing_workers,"Median of 13 countries: Americas, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+WLF,severance_months,y10,0,months,2019,wb_employing_workers,"Median of 9 countries: Asia and the Pacific, High income",estimated,m_fill_median,Months of pay that the law gives a worker in a layoff
+WLD,severance_months,y10,3.846,months,2019,wb_employing_workers,Median of 187 countries: all with a figure,estimated,m_fill_median,Months of pay that the law gives a worker in a layoff

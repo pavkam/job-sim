@@ -3,6 +3,7 @@ import { expect, test } from 'vitest';
 import { emptyScenario, WORLD, type FactRecord, type Traced } from '../contract';
 import { isGuessed } from '../stage/guessed';
 import { createHost } from './host';
+import { tracePovertyLine } from './traced';
 
 const host = createHost(
   async path => JSON.parse(await readFile(`public/data/${path}`, 'utf8')) as unknown,
@@ -76,4 +77,20 @@ test('every number in it stands below with its record, and none states an error'
       expect(traced.amounts[one], `${one} in ${name}`).toBeDefined();
     }
   }
+});
+
+test('an error that a publisher states goes through the formula, and the other numbers stay without one', async () => {
+  const line = await lineOf('USA');
+  const facts = new Map(line!.facts.map(one => [one.key, one]));
+  const pay = facts.get('average_pay')!;
+  expect(pay.quality).not.toBe('estimated');
+  // Nine times in ten within 1.6449%, so one standard error is 1% of it. The line rises in step with pay.
+  const covers = 0.9;
+  const [low, high] = [-1, 1].map(side => pay.value * (1 + side * 0.016449));
+  const error = { low: low!, high: high!, covers, locator: 'Table 2' } as const;
+  const shown = tracePovertyLine(line!.value!, key =>
+    key === 'average_pay' ? { ...pay, error } : facts.get(key),
+  );
+  expect(shown!.traced.error / line!.value!).toBeCloseTo(0.01, 4);
+  expect(shown!.traced.withoutError).toBe(shown!.traced.inputs - 1);
 });

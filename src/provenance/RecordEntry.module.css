@@ -37,6 +37,14 @@
   top: 0.125rem;
 }
 
+/* In line with the words above it, past their signs. */
+.range {
+  padding-left: calc(1rem + var(--space-1));
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}
+
 .entry a {
   color: var(--focus);
   text-underline-offset: 0.2em;

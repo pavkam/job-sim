@@ -1050,6 +1050,11 @@ export const kindPayWorld: Method = {
   explanation:
     'For pay we add up what this kind of business pays in every country and divide by all that it adds. For people who work for themselves we add up the people and divide by all who work in this kind of business. Countries with a guess count with their guess.',
 };
+export const highestOfSimilar: Method = {
+  title: 'Where the law allowed no layoff for lack of work',
+  explanation:
+    'In a few countries a company was not allowed to let people go because it needs fewer of them, so the survey has no months of notice or severance pay. Letting go must then be dearer than where the law allows it and names a price. We take the highest figure among similar countries. What companies there really pay to part with people we do not know.',
+};
 export const payMedian: Method = {
   title: 'The middle pay against the average',
   explanation:

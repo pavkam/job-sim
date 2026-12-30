@@ -14,7 +14,12 @@ import type {
   PackedFact,
   PackedRecord,
 } from '../../src/engine/files.ts';
-import type { FormulaPart, MethodRecord, NumberSource } from '../../src/contract/provenance.ts';
+import type {
+  FormulaPart,
+  MethodRecord,
+  NumberSource,
+  PublishedRange,
+} from '../../src/contract/provenance.ts';
 import { WORLD } from '../../src/contract/ids.ts';
 import { ALL_COUNTRIES, listOf, toEffect } from '../../src/engine/files.ts';
 import { chooseDifferences } from '../../src/different/choose.ts';
@@ -92,6 +97,22 @@ function packCheck(check: Row, record: Row): PackedCheck {
   };
 }
 
+function packError(error: Row | undefined, record: Row): Pick<PackedRecord, 'error'> {
+  if (error === undefined) {
+    return {};
+  }
+  const source = text(error.cells, 'source_id');
+  return {
+    error: {
+      low: Number(text(error.cells, 'low')),
+      high: Number(text(error.cells, 'high')),
+      covers: Number(text(error.cells, 'covers')) as PublishedRange['covers'],
+      locator: text(error.cells, 'locator'),
+      ...(source !== text(record.cells, 'source_id') && { source }),
+    },
+  };
+}
+
 /** Library licences and the font's are read from `root`. */
 export function writeApp(data: Data, coverage: Coverage, folder: string, root: string): void {
   rmSync(folder, { recursive: true, force: true });
@@ -102,6 +123,7 @@ export function writeApp(data: Data, coverage: Coverage, folder: string, root: s
   };
   const episodeChecks = rowsBy(data.tables.episode_checks, episodeId);
   const checksOf = rowsBy(data.tables.checks, placeOf);
+  const errors = new Map(data.tables.errors.map(row => [factId(row), row]));
   const packed = new Map<string, Record<string, PackedFact>>();
   for (const [iso3, rows] of rowsBy(data.tables.facts, placeOf)) {
     const ids = new Set(rows.map(factId));
@@ -127,6 +149,7 @@ export function writeApp(data: Data, coverage: Coverage, folder: string, root: s
         locator: text(cells, 'locator'),
         ...(text(cells, 'method_id') === '' ? {} : { method: text(cells, 'method_id') }),
         note: text(cells, 'note'),
+        ...packError(errors.get(factId(row)), row),
         checks: checkIds(row).flatMap(id =>
           (checks.get(id) ?? []).map(check => packCheck(check, row)),
         ),
@@ -293,6 +316,7 @@ const NUMBERS = [
   'low',
   'high',
   'lag_months',
+  'covers',
 ];
 
 export function writeDatabase(data: Data, path: string): void {

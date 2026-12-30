@@ -5387,6 +5387,26 @@ export const wbUem = source({
   url: 'https://api.worldbank.org/v2/country/BRA/indicator/SL.UEM.TOTL.ZS',
   read: '2026-12-29',
 });
+export const darvasGapRevisions2015 = source({
+  title: 'Mind the gap (and its revision)!',
+  publisher: 'Zsolt Darvas (Bruegel)',
+  url: 'https://www.bruegel.org/blog-post/mind-gap-and-its-revision',
+  read: '2026-12-30',
+});
+export const fedG17Evaluation2020 = source({
+  title:
+    'Performance Evaluation of the Federal Reserve G.17 (419) Statistical Release, June 2020: III. Analysis of Revisions',
+  publisher: 'Board of Governors of the Federal Reserve System',
+  url: 'https://www.federalreserve.gov/RELEASES/G17/OMB/2020/OMB_2020_3.htm',
+  read: '2026-12-30',
+});
+export const edgeRudd2012 = source({
+  title:
+    "Real-Time Properties of the Federal Reserve's Output Gap (Finance and Economics Discussion Series 2012-86)",
+  publisher: 'Rochelle M. Edge; Jeremy B. Rudd (Federal Reserve Board)',
+  url: 'https://www.federalreserve.gov/pubs/feds/2012/201286/index.html',
+  read: '2026-12-30',
+});
 export const imfInterventions = source({
   title: 'Foreign exchange intervention, published and estimated (Adler, Chang, Mano and Shao)',
   publisher: 'International Monetary Fund',

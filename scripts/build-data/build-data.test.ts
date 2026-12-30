@@ -47,6 +47,7 @@ function dataWith(tables: Partial<Data['tables']>): Data {
       formulas: [],
       checks: [],
       episode_checks: [],
+      errors: [],
       effects: [],
       ties: [],
       ...tables,
@@ -139,6 +140,32 @@ describe('the data rules', () => {
       findProblems(dataWith({ sources: rows(source, { ...source, ...changes }) }));
     expect(cited({ accessed: '2026-12-29' })).toEqual([]);
     expect(cited({ title: 'Another' })).toHaveLength(1);
+  });
+
+  it('hold a published error to its number, its interval and its source', () => {
+    const error = {
+      iso3: 'ABC',
+      indicator: 'gdp',
+      category: '',
+      low: '4',
+      high: '7',
+      covers: '0.9',
+      source_id: 's',
+      locator: 'table 2',
+    };
+    const problemsWith = (changes: Record<string, string>, own: Record<string, string> = {}) =>
+      findProblems(
+        dataWith({ facts: rows({ ...fact, ...own }), errors: rows({ ...error, ...changes }) }),
+      ).join();
+    expect(problemsWith({})).toBe('');
+    expect(problemsWith({ low: '6' })).toContain('low and high must stand around the number');
+    expect(problemsWith({ high: '' })).toContain('low and high must stand around the number');
+    expect(problemsWith({ covers: '0.8' })).toContain('covers must be one of 0.9, 0.95, 0.99');
+    expect(problemsWith({ locator: '' })).toContain('needs its source and its place');
+    expect(problemsWith({ source_id: 'x' })).toContain('needs its source and its place');
+    expect(problemsWith({ iso3: 'DEF' })).toContain("isn't a published number");
+    const twice = findProblems(dataWith({ facts: rows(fact), errors: rows(error, error) }));
+    expect(twice.join()).toContain('the error of ABC/gdp/ is there twice');
   });
 
   it('refuse two formulas for one method', () => {

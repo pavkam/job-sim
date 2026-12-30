@@ -8,6 +8,7 @@ import type {
   Iso3,
   MethodRecord,
   EquationRecord,
+  PublishedRange,
   Quality,
   SourceRecord,
 } from '../contract';
@@ -50,6 +51,8 @@ export interface PackedRecord {
   readonly method?: string;
   readonly note: string;
   readonly checks: readonly PackedCheck[];
+  /** `source` is an ID, only where it isn't that of the number. */
+  readonly error?: PublishedRange & { readonly source?: string };
 }
 
 /** One entry of episodes.json: a record of a real crisis. */

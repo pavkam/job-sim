@@ -11,6 +11,7 @@ import {
   type Indicator,
 } from '../../src/contract/indicators.ts';
 import { GROUP_IDS, WORLD } from '../../src/contract/ids.ts';
+import type { PublishedRange } from '../../src/contract/provenance.ts';
 import { listOf } from '../../src/engine/files.ts';
 import type { Data, Row } from './data.ts';
 
@@ -60,6 +61,9 @@ const NOT_OF_THE_WORLD: readonly string[] = [
   'tenants_moved_share',
   'rent_running_rule',
 ];
+
+/** How much of all cases an interval holds, as publishers give it. */
+const COVERS: readonly number[] = [0.9, 0.95, 0.99] satisfies PublishedRange['covers'][];
 
 export const factId = ({ cells }: Row): string =>
   `${cells.iso3 ?? ''}/${cells.indicator ?? ''}/${cells.category ?? ''}`;
@@ -264,6 +268,35 @@ export function findProblems(data: Data): string[] {
       say(row, `checks ${factId(row)}, which isn't in data/facts`);
     }
     checkCheck(row);
+  }
+
+  const values = new Map(
+    facts.flatMap(row =>
+      row.cells.quality === 'estimated' ? [] : [[factId(row), Number(row.cells.value)] as const],
+    ),
+  );
+  const withError = new Set<string>();
+  for (const row of data.tables.errors) {
+    if (withError.has(factId(row))) {
+      say(row, `the error of ${factId(row)} is there twice`);
+    }
+    withError.add(factId(row));
+    const { low, high, covers = '', source_id: from = '', locator = '' } = row.cells;
+    const value = values.get(factId(row));
+    if (value === undefined) {
+      say(row, `an error of ${factId(row)}, which isn't a published number in data/facts`);
+    } else if (
+      !(isNumber(low) && isNumber(high)) ||
+      !(Number(low) < Number(high) && Number(low) <= value && value <= Number(high))
+    ) {
+      say(row, `low and high must stand around the number, which is ${value}`);
+    }
+    if (!COVERS.includes(Number(covers))) {
+      say(row, `covers must be one of ${COVERS.join(', ')}`);
+    }
+    if (!sourceIds.has(from) || locator === '') {
+      say(row, 'an error needs its source and its place there');
+    }
   }
 
   const effectIds = new Set<string>();

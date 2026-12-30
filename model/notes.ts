@@ -1154,17 +1154,19 @@ export const incomeSourceByGroup100 =
   "Sources of income of the income band whose level equals the group's pay (2.36 times the average). Band figures: estimated for this country.";
 export const informalShareNonfarm =
   'Informal work outside farming, as a share of all work outside farming, from national labour-force surveys';
-export const noticeMonths =
-  'Notice before a layoff after five years in the job, as the law had it in 2019';
+export const noticeMonths = 'Months between being told and the end of the job, as the law asks';
 export const noticeMonths2 =
-  'Notice before a layoff after one year in the job, as the law had it in 2019';
+  'Notice before a layoff after five years in the job, as the law had it in 2019';
 export const noticeMonths3 =
+  'Notice before a layoff after one year in the job, as the law had it in 2019';
+export const noticeMonths4 =
   'Notice before a layoff after ten years in the job, as the law had it in 2019';
-export const severanceMonths =
-  'Severance pay in a layoff after five years in the job, as the law had it in 2019';
+export const severanceMonths = 'Months of pay that the law gives a worker in a layoff';
 export const severanceMonths2 =
-  'Severance pay in a layoff after one year in the job, as the law had it in 2019';
+  'Severance pay in a layoff after five years in the job, as the law had it in 2019';
 export const severanceMonths3 =
+  'Severance pay in a layoff after one year in the job, as the law had it in 2019';
+export const severanceMonths4 =
   'Severance pay in a layoff after ten years in the job, as the law had it in 2019';
 export const jobTenureYears = 'Years that employees have been with their employer, on average';
 export const jobFindingRate =
@@ -1195,6 +1197,7 @@ export const sectorPayShare10 = 'Published only for a wider group: M69_M70';
 export const sectorPayShare11 = 'Published only for a wider group: M69_M70 M71 M72 M73 M74_M75';
 export const sectorPayShare12 = 'Published only for a wider group: Q';
 export const sectorPayShare13 = 'Published only for a wider group: R+S+T';
+export const temporaryShare = 'Share of all employees whose job has an end date';
 export const foreignBornWorkerShare = 'Estimated, not measured';
 export const foreignBornWorkerShare2 = 'Share of all people at work who are born abroad';
 export const foreignBornShareByGroup = 'Estimated, not measured';
@@ -1658,7 +1661,6 @@ export const stateInvestmentShareGdp =
 export const stateInvestmentShareGdp2 =
   'All that general government invests: buildings, roads, machines, software and arms';
 export const stateInvestmentShareGdp3 = 'No figure of its own';
-export const temporaryShare = 'Share of all employees whose job has an end date';
 export const temporaryShareByGroup =
   'Share of all workers of this group, the self-employed among them, whose job has an end date';
 export const electricityAccess =

@@ -1,0 +1,40 @@
+iso3,indicator,category,year,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
+GRC,notice_months,y1,2008,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+GRC,notice_months,y5,2008,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+GRC,notice_months,y10,2008,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+GRC,severance_months,y1,2008,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+GRC,severance_months,y5,2008,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+GRC,severance_months,y10,2008,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+ESP,notice_months,y1,2007,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+ESP,notice_months,y5,2007,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+ESP,notice_months,y10,2007,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+ESP,severance_months,y1,2007,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+ESP,severance_months,y5,2007,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+ESP,severance_months,y10,2007,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+DEU,notice_months,y1,2008,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+DEU,notice_months,y5,2008,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+DEU,notice_months,y10,2008,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+DEU,severance_months,y1,2008,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+DEU,severance_months,y5,2008,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+DEU,severance_months,y10,2008,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+USA,notice_months,y1,2007,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+USA,notice_months,y5,2007,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+USA,notice_months,y10,2007,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+USA,severance_months,y1,2007,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+USA,severance_months,y5,2007,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+USA,severance_months,y10,2007,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+BRA,notice_months,y1,2014,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+BRA,notice_months,y5,2014,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+BRA,notice_months,y10,2014,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+BRA,severance_months,y1,2014,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+BRA,severance_months,y5,2014,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+BRA,severance_months,y10,2014,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+SAU,notice_months,y1,2016,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+SAU,notice_months,y5,2016,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+SAU,notice_months,y10,2016,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+SAU,severance_months,y1,2016,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+SAU,severance_months,y5,2016,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+SAU,severance_months,y10,2016,range,,,,agrees,researcher-1,2026-12-30,From 0 to 60 months; no second source for this year
+GRC,temporary_share,,2008,range,,,,agrees,researcher-1,2026-12-30,Between none and all; no second source for this year
+ESP,temporary_share,,2007,range,,,,agrees,researcher-1,2026-12-30,Between none and all; no second source for this year
+DEU,temporary_share,,2008,range,,,,agrees,researcher-1,2026-12-30,Between none and all; no second source for this year

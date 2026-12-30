@@ -85,6 +85,8 @@ export const TABLES = {
     'checked_on',
     'note',
   ],
+  /** What publishers say themselves about how far off a fact may be: the ends, and how much of all cases lies between them. */
+  errors: ['iso3', 'indicator', 'category', 'low', 'high', 'covers', 'source_id', 'locator'],
   effects: [
     'effect_id',
     'cause',
@@ -201,6 +203,7 @@ export function readData(root: string): Data {
       formulas: read('formulas'),
       checks: read('checks'),
       episode_checks: read('episode_checks', 'episodes/checks'),
+      errors: read('errors'),
       effects: kept,
       ties: read('ties'),
     },

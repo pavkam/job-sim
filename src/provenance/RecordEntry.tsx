@@ -7,6 +7,7 @@ import { MethodText } from './MethodText';
 import { isOwn, isSplit, kindWords, originName, plainText } from './plain';
 import { CheckSign, Properties, Property } from './Properties';
 import { QualityMark } from './QualityMark';
+import { rangeWords } from './rangeWords';
 import { SourceLink } from './SourceLink';
 import { day, QUALITY_WORDS } from './words';
 import styles from './RecordEntry.module.css';
@@ -26,11 +27,12 @@ const LONG = 60;
 
 /** One record: what it says, how good it is, where it stands and whether a second look agreed. */
 export function RecordEntry({ record, name }: Props) {
-  const { label, value, quality, source, method, year, locator, note } = record;
+  const { label, value, quality, source, method, year, locator, note, error } = record;
   const lines = checkLines(record);
   const check = mainCheck(lines);
   const said = sentence(note);
   const kind = kindWords(record);
+  const range = rangeWords(record);
   return (
     <li className={styles.entry}>
       <p className={styles.top}>
@@ -59,6 +61,7 @@ export function RecordEntry({ record, name }: Props) {
         <CheckSign sign={check.sign} />
         <span>{check.brief}</span>
       </p>
+      {range && <p className={styles.range}>{range}</p>}
       <details className={styles.more}>
         <summary>Exact place and checks</summary>
         <div className={styles.inside}>
@@ -71,6 +74,16 @@ export function RecordEntry({ record, name }: Props) {
             {locator && (
               <Property icon="place" name="Place in it">
                 {locator}
+              </Property>
+            )}
+            {error && (
+              <Property icon="place" name="Place of the range">
+                {error.source && (
+                  <>
+                    <SourceLink source={error.source} />,{' '}
+                  </>
+                )}
+                {error.locator}
               </Property>
             )}
             <Property icon="year" name="Year">

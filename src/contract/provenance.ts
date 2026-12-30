@@ -102,6 +102,16 @@ export interface CheckRecord {
   readonly note: string;
 }
 
+/** What a publisher says about how far off its number may be, in the unit of the number. */
+export interface PublishedRange {
+  readonly low: number;
+  readonly high: number;
+  /** In how many of all cases the truth lies between them. */
+  readonly covers: 0.9 | 0.95 | 0.99;
+  /** Exact place in the source. */
+  readonly locator: string;
+}
+
 /** The full record behind a Fact. */
 export interface FactRecord extends Fact {
   readonly iso3: Iso3;
@@ -116,6 +126,8 @@ export interface FactRecord extends Fact {
   readonly method?: MethodRecord;
   readonly checks: readonly CheckRecord[];
   readonly note: string;
+  /** Only where the publisher states it. Where the range has a source of its own, that is given too. */
+  readonly error?: PublishedRange & { readonly source?: SourceRecord };
 }
 
 export type Confidence = 'high' | 'medium' | 'low';

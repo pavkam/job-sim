@@ -79,3 +79,41 @@ test('a record of a kind says the kind in words, and not the 1 that stands for i
   expect(screen.getByText('How its money works: none of the kinds that we can model')).toBeTruthy();
   expect(screen.queryByText('100%')).toBeNull();
 });
+
+test('a range of the publisher stands with the number, as finely as it takes to tell them apart', () => {
+  const said = (value: number, low: number, high: number) => {
+    render(
+      <RecordEntry
+        record={{ ...record([]), value, error: { low, high, covers: 0.9, locator: 'Table 4' } }}
+      />,
+    );
+    const words = screen.getByText(/The publisher is/).textContent;
+    cleanup();
+    return words;
+  };
+  expect(said(0.657, 0.652, 0.662)).toBe(
+    '65.7%. The publisher is 90% sure that it lies between 65.2% and 66.2%.',
+  );
+  expect(said(0.00753, 0.006083, 0.009847)).toBe(
+    '0.75%. The publisher is 90% sure that it lies between 0.61% and 0.98%.',
+  );
+  expect(said(0.4, 0.2, 0.6)).toBe('The publisher is 90% sure that it lies between 20% and 60%.');
+  render(<RecordEntry record={record([])} />);
+  expect(screen.queryByText(/The publisher is/)).toBeNull();
+});
+
+test('a range of somebody else than the publisher of the number says whose it is', () => {
+  const who = { ...bank, id: 'who', title: 'Observatory', publisher: 'World Health Organization' };
+  const error = {
+    low: 0.1,
+    high: 0.4,
+    covers: 0.95,
+    locator: 'Low and High',
+    source: who,
+  } as const;
+  render(<RecordEntry record={{ ...record([]), error }} />);
+  expect(
+    screen.getByText('World Health Organization: 95% sure that it lies between 10% and 40%.'),
+  ).toBeDefined();
+  expect(screen.getByRole('link', { name: /Observatory/, hidden: true })).toBeDefined();
+});

@@ -2,7 +2,7 @@
  * Numbers that are worked out before a run, made again from the records of a country with their sources, so that the (i) can show the
  * formula, every step and the error as the number itself knows them.
  */
-import type { FactKey, FactRecord, Traced, Unit } from '../contract';
+import type { FactKey, FactRecord, SourceRecord, Traced, Unit } from '../contract';
 import { povertyLineAsPay } from '../../model/figures/povertyLine';
 import {
   estimated,
@@ -28,14 +28,21 @@ function reading(recordOf: (key: FactKey) => FactRecord | undefined, used: FactR
       throw new Missing(key);
     }
     used.push(record);
-    const { title, publisher, url, accessed: read } = record.source;
-    const from = source({ title, publisher, url, read }).at(record.locator, record.year);
+    const at = ({ title, publisher, url, accessed: read }: SourceRecord, place: string) =>
+      source({ title, publisher, url, read }).at(place, record.year);
+    const from = at(record.source, record.locator);
     const is = { unit, value: record.value };
     if (record.quality === 'estimated') {
       const method = record.method ?? { title: 'Our estimate', explanation: record.note };
       return estimated(is, method, from);
     }
-    return (record.quality === 'measured' ? measured : modelled)(is, from);
+    const known = (record.quality === 'measured' ? measured : modelled)(is, from);
+    const { error } = record;
+    if (error === undefined) {
+      return known;
+    }
+    const { low, high, covers } = error;
+    return known.within({ low, high, covers }, at(error.source ?? record.source, error.locator));
   };
 }
 
