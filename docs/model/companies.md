@@ -8,9 +8,9 @@ Whether a lost job also loses what was made there depends on the dial "output ke
 
 ## Sales of each kind of business
 
-At the start, each kind of business $s$ has its share of GDP, $\text{VA}_s$, and sells a known share to households (`sector_household_share`) and abroad (`sector_export_share`). It buys inputs from other kinds at home (`sector_inputs`); its sales are estimated as value added / (1 − inputs). What isn't sold to households, abroad or to other businesses goes to investment and the state, in proportion to their size.
+At the start, each kind of business $s$ has its share of GDP, $\text{VA}_s$, and sells a known share to households (`sector_household_share`) and abroad (`sector_export_share`). It buys inputs from other kinds at home (`sector_inputs`); its sales are estimated as value added / (1 − inputs). What isn't sold to households, abroad or to other businesses goes to investment and the state. How much of it to which is our own estimate until the tables give it by kind of business: public offices, schools, health, care, hotels, restaurants and personal services sell nothing to investors, because by definition their work is no investment, so all that is left there is the state's. The other kinds share theirs in one proportion, so that investment gets its part of the whole. Where these kinds leave too little for that, investment gets all that is left of the others: in 90 of 181 countries, most of all in the Maldives, where investment is 43 points short of its part, and by 17 points in the United States (measured on 2026-12-30). That is most likely because machines are often imported and the work of the state hardly ever. What moves GDP is scaled to the full amount in any case.
 
-A change in what households, investors or other countries want is passed on through what businesses buy from each other, round after round (60 rounds), and scaled so that GDP moves by exactly the part of that demand that is made at home. That gives a row for each buyer among households, $r_{b,s}$ (`byBuyer`), and two sets of weights, $b^I_s$ and $b^X_s$ (`byInvestment`, `byExports`). Each month:
+A change in what households, investors or other countries want is passed on through what businesses buy from each other, round after round (60 rounds), and scaled so that GDP moves by exactly the part of that demand that is made at home. That gives a row for each buyer among households, $r_{b,s}$ (`byBuyer`), and sets of weights for the others, $b^I_s$ and $b^X_s$ (`byInvestment`, `byExports`), and `byState` for the state, which buys the same in every run so far. Each month:
 
 $$
 S_s = \max\Big(0,\ 1 + \sum_b \Delta C_b\,r_{b,s} + \frac{\Delta I}{I^0}\,b^I_s - x\,b^X_s\Big)
@@ -101,13 +101,13 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
 | What can be made | −55.1 | −37.0 |
-| GDP | −155.4 (−0.51%) | −108.3 (−0.35%) |
-| of that: households buy less | −115.8 | −63.6 |
-| investment | −49.8 | −48.2 |
-| less imported | +20.1 | +13.5 |
-| Profits | +44.0 | +175.3 |
-| of that: pay saved | +199.4 | +283.6 |
-| sales lost | −155.4 | −108.3 |
+| GDP | −162.1 (−0.53%) | −111.4 (−0.36%) |
+| of that: households buy less | −118.9 | −64.8 |
+| investment | −52.3 | −49.3 |
+| less imported | +20.3 | +13.5 |
+| Profits | +37.0 | +171.3 |
+| of that: pay saved | +199.1 | +282.7 |
+| sales lost | −162.1 | −111.4 |
 
 With 80% kept, companies can still make more than customers want, so GDP falls only by what they don't buy. Profits rise, because companies save more in pay than they lose in sales. Bad loans rise by 0.7 points, below the threshold of 1 point, so banks don't lend less.
 <!-- /example -->

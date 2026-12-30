@@ -100,3 +100,31 @@ it('splits what builders sell to final buyers by the four buyers, which add up t
     9,
   );
 });
+
+it('sells all of every kind of business to someone, and what the state does is never an investment', () => {
+  const country = exampleCountry('PER', people);
+  const { sectors, investment, state } = prepare(
+    country,
+    readEffects(EXAMPLE_EFFECTS, country),
+    TAXONOMY,
+  );
+  const { sold, sales } = sectors;
+  const buyers = Object.values(sold);
+  TAXONOMY.sectors.forEach(({ id }, s) => {
+    expect(
+      buyers.reduce((sum, one) => sum + one[s]!, 0),
+      id,
+    ).toBeCloseTo(1, 9);
+    buyers.forEach(one => expect(one[s]!, id).toBeGreaterThanOrEqual(0));
+  });
+  for (const id of ['public_admin', 'education', 'health', 'social_care']) {
+    expect(sold.investment[TAXONOMY.sectors.findIndex(one => one.id === id)], id).toBe(0);
+  }
+  // Of what is left for the two, investment and the state get what the national accounts say, whatever kinds they buy from.
+  const total = (one: Float64Array) => one.reduce((sum, share, s) => sum + share * sales[s]!, 0);
+  const invested = total(sold.investment) + total(sold.homes);
+  expect(invested / (invested + total(sold.state))).toBeCloseTo(
+    investment / (investment + state),
+    9,
+  );
+});

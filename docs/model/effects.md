@@ -25,17 +25,17 @@ Which effects matter most, ours or not, found by moving each from its low to its
 
 | Effect | Ours | GDP lost at its low and high |
 | --- | --- | --- |
-| `credit_tightening` | yes | 4.9% to 10.1% |
-| `rate_on_gdp` | no | 8.5% to 3.4% |
-| `mortgage_arrears_without_work` | yes | 5.2% to 9.9% |
-| `jobs_per_output_years` | no | 6.7% to 9.9% |
+| `credit_tightening` | yes | 4.8% to 10.0% |
+| `rate_on_gdp` | no | 8.4% to 3.3% |
+| `mortgage_arrears_without_work` | yes | 5.2% to 9.8% |
+| `jobs_per_output_years` | no | 6.7% to 9.5% |
 | `house_price_unemployment` | yes | 6.1% to 8.6% |
-| `investment_response` | yes | 6.5% to 8.9% |
-| `labour_demand_elasticity` | no | 8.4% to 6.1% |
-| `phillips_slope` | no | 6.6% to 8.8% |
+| `investment_response` | yes | 6.5% to 8.8% |
+| `phillips_slope` | no | 6.5% to 8.8% |
+| `labour_demand_elasticity` | no | 8.3% to 6.1% |
 | `price_fall_alone` | no | 5.0% to 7.2% |
 
-The chance of unrest is the least certain result. Each rule alone moves it, in the same run: `unrest_base` from 1.2% to 11.4%, `unrest_unemployment` from 2.6% to 9.2%, `jobs_per_output_years` from 4.4% to 6.3%. Never show it without its range.
+The chance of unrest is the least certain result. Each rule alone moves it, in the same run: `unrest_base` from 1.2% to 11.3%, `unrest_unemployment` from 2.6% to 9.1%, `jobs_per_output_years` from 4.4% to 5.9%. Never show it without its range.
 <!-- /example -->
 
 How the band of 200 runs varies all effects at once is on [Less sure: the range](ranges.md).

@@ -73,9 +73,20 @@ export interface SectorStart {
    * households' own purchases, exports nor other businesses, split by construction_share_by_buyer.
    */
   readonly building: Float64Array;
+  /**
+   * Who buys what each kind of business sells, as shares of its sales that add up to 1. `homes` is only at builders. The split of
+   * investment and the state is our estimate, see NEVER_INVESTED.
+   */
+  readonly sold: Readonly<
+    Record<'households' | 'abroad' | 'businesses' | 'investment' | 'homes' | 'state', Float64Array>
+  >;
   /** Investment of businesses, a share of GDP: all investment less new homes, repairs and the state's building. */
   readonly invested: number;
   readonly byExports: Float64Array;
+  /** The same per 1 that the state buys less: what it employs and buys to run, and what it builds. */
+  readonly byState: Float64Array;
+  /** What the state buys to run and to build, a share of GDP. */
+  readonly stateBuys: number;
   /** Where the data give a kind of business less to sell than goes abroad, see placeExports. Absent where all fits. */
   readonly oversold?: Oversold;
 }
@@ -343,6 +354,20 @@ export const BUILDERS_BUYERS = ['homes_new', 'homes_renovation', 'business', 'st
 const BUILT_BY_BUSINESS = 2;
 const BUILT_BY_STATE = 3;
 const BUILDING = 'construction';
+/**
+ * Kinds of business whose work is no investment by the definition of national accounts: nobody buys an office of the state, a lesson, a
+ * treatment, a night in a hotel, a meal or a haircut to produce with it for years. What households, buyers abroad and other
+ * businesses don't buy there is bought by the state.
+ */
+const NEVER_INVESTED: ReadonlySet<string> = new Set([
+  'public_admin',
+  'education',
+  'health',
+  'social_care',
+  'hotels',
+  'food_service',
+  'personal_household',
+]);
 
 function prepareSectors(
   { sectors }: Taxonomy,
@@ -378,32 +403,57 @@ function prepareSectors(
       sales[seller]! > 0 ? (buys[buyer]![seller]! * sales[buyer]!) / sales[seller]! : 0,
     ),
   );
-  const invests = demand.investment / (demand.investment + demand.state);
   const direct = ids.map((_, s) => {
     const business = toBusiness[s]!.reduce((a, b) => a + b, 0);
     const sum = Math.max(1, household[s]! + abroad[s]! + business);
     const rest = 1 - (household[s]! + abroad[s]! + business) / sum;
     toBusiness[s]!.forEach((part, t) => (toBusiness[s]![t] = part / sum));
-    return { c: household[s]! / sum, x: abroad[s]! / sum, i: rest * invests, rest };
+    return { c: household[s]! / sum, x: abroad[s]! / sum, i: 0, state: rest, rest };
   });
-  // Builders' rest goes to their four buyers. Where the shares are missing, it stays with investment and the state as before.
+  // Builders' rest goes to their four buyers. Where the shares are missing, builders are a business like the others.
   const builders = ids.indexOf(BUILDING);
   const shares = BUILDERS_BUYERS.map(buyer =>
     Math.max(0, maybe('construction_share_by_buyer', buyer) ?? 0),
   );
   const shared = shares.reduce((a, b) => a + b, 0);
   const building = new Float64Array(BUILDERS_BUYERS.length);
-  if (builders >= 0 && shared > 0) {
+  const splitsBuilders = builders >= 0 && shared > 0;
+  if (splitsBuilders) {
     const own = direct[builders]!;
     shares.forEach((share, k) => (building[k] = (own.rest * share * sales[builders]!) / shared));
     own.i = (own.rest * shares[BUILT_BY_BUSINESS]!) / shared;
+    own.state = (own.rest * shares[BUILT_BY_STATE]!) / shared;
   }
+  // The others' rest is split between investment and the state, so that all investment has its share of all that is left. No kind
+  // that is never invested in gets any, so the rest of the kinds get more. They can't get more than all.
+  const left = (s: number): number => direct[s]!.rest * sales[s]!;
+  const all0 = ids.reduce((sum, _, s) => sum + left(s), 0);
+  const invests = demand.investment / (demand.investment + demand.state);
+  const built = building[0]! + building[1]! + building[BUILT_BY_BUSINESS]!;
+  const canBe = ids.map((id, s) => !NEVER_INVESTED.has(id) && !(splitsBuilders && s === builders));
+  const mayBe = ids.reduce((sum, _, s) => sum + (canBe[s] ? left(s) : 0), 0);
+  const part = mayBe > 0 ? clamp((invests * all0 - built) / mayBe, 0, 1) : 0;
+  direct.forEach((own, s) => {
+    if (canBe[s]) {
+      own.i = own.rest * part;
+      own.state = own.rest - own.i;
+    }
+  });
   const atBuilders = Float64Array.from(ids, (_, s) => (s === builders ? 1 : 0));
   // Never below a tenth of all investment, where the sources disagree on how large building is.
   const invested = Math.max(
     0.1 * demand.investment,
     demand.investment - building[0]! - building[1]! - building[BUILT_BY_STATE]!,
   );
+
+  const sold = {
+    households: Float64Array.from(direct, ({ c }) => c),
+    abroad: Float64Array.from(direct, ({ x }) => x),
+    businesses: Float64Array.from(toBusiness, row => row.reduce((a, b) => a + b, 0)),
+    investment: Float64Array.from(direct, ({ i }) => i),
+    homes: Float64Array.from(direct, ({ rest, i, state }) => Math.max(0, rest - i - state)),
+    state: Float64Array.from(direct, ({ state }) => state),
+  };
 
   const passOn = (first: ArrayLike<number>, part: number): Float64Array => {
     let reaction = Float64Array.from(first);
@@ -432,7 +482,13 @@ function prepareSectors(
     byHomesNew: passOn(atBuilders, building[0]!),
     byHomesRepair: passOn(atBuilders, building[1]!),
     building,
+    sold,
     invested,
+    byState: passOn(
+      direct.map(({ state }) => state),
+      demand.state + building[BUILT_BY_STATE]!,
+    ),
+    stateBuys: demand.state + building[BUILT_BY_STATE]!,
     ...placeExports(
       ids,
       valueAdded,
