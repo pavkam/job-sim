@@ -38,10 +38,10 @@ beforeAll(async () => {
   }
 }, 120_000);
 
-/** The causes at the end, the largest first. */
-const causesOf = (id: QuestionId, metric: 'gdp' | 'profits' | 'investment') => {
+/** The causes, at the end or in another month, the largest first. */
+const causesOf = (id: QuestionId, metric: 'gdp' | 'profits' | 'investment', month = MONTHS) => {
   const { run } = answerOf(id);
-  return causesAt(run.metrics[metric], MONTHS).toSorted(
+  return causesAt(run.metrics[metric], month).toSorted(
     (a, b) => Math.abs(b.amount) - Math.abs(a.amount),
   );
 };
@@ -77,17 +77,31 @@ describe('every question', () => {
 });
 
 describe('the claims', () => {
-  test('spending: the economy shrinks by less than the jobs, because people and companies buy less', () => {
+  test('spending: the economy shrinks by less than the jobs, at first because people and companies buy less, in the end mostly because companies do', () => {
     const end = last(answerOf('spending').line);
     expect(end).toBeLessThan(0);
     expect(end).toBeGreaterThan(-0.05);
-    const [first, second] = causesOf('spending', 'gdp');
-    expect([first!.cause.id, second!.cause.id].toSorted()).toEqual(['consumption', 'investment']);
-    expect(Math.max(first!.amount, second!.amount)).toBeLessThan(0);
-    // "Companies that sell less build less, households build fewer homes, and banks lend less to both": the three largest reasons. With money they are about alike, since a cheaper rate holds up some of the sales.
-    const top = causesOf('spending', 'investment').slice(0, 3);
-    expect(top.map(({ cause }) => cause.id).toSorted()).toEqual(['credit', 'homes', 'sales']);
-    expect(Math.max(...top.map(({ amount }) => amount))).toBeLessThan(0);
+    // Early on both fall. The bank's cheaper rate then brings much of the spending back, "but companies go on building less".
+    const early = causesOf('spending', 'gdp', 24).slice(0, 2);
+    expect(early.map(({ cause }) => cause.id).toSorted()).toEqual(['consumption', 'investment']);
+    expect(Math.max(...early.map(({ amount }) => amount))).toBeLessThan(0);
+    const [largest] = causesOf('spending', 'gdp');
+    expect(largest!.cause.id).toBe('investment');
+    expect(largest!.amount).toBeLessThan(0);
+    const { values, baseline } = answerOf('spending').run.metrics.consumption;
+    const missing = (month: number) => baseline - values[month]!;
+    expect(missing(MONTHS)).toBeLessThan(missing(24) / 2);
+    const rate = answerOf('spending').run.money!.policyRate.values;
+    expect(rate[MONTHS]).toBeLessThan(rate[0]!);
+    // "Companies that sell less build less, households build fewer homes, and banks lend less to both": the three largest
+    // reasons for less investment. The cheaper rate is a help.
+    const lower = causesOf('spending', 'investment').filter(({ amount }) => amount < 0);
+    expect(
+      lower
+        .slice(0, 3)
+        .map(({ cause }) => cause.id)
+        .toSorted(),
+    ).toEqual(['credit', 'homes', 'sales']);
   });
 
   test('shops: pay falls there, and about as many people work there as before', () => {

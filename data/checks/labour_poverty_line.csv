@@ -1,0 +1,954 @@
+iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note,second_year
+ABW,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 33.16 a day by the published rule: 17.88.,
+ABW,poverty_line,,range,wb_pip_line,5596,-8.7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+ABW,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ABW,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+AGO,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.56 a day by the published rule: 3.08.,
+AGO,poverty_line,,range,wb_pip_line,398.6,-25.3,differs_explained,researcher-3,2026-12-30,"Turned into dollars by the prices of all that the country produces instead of what households buy. The two differ much here, as prices or the exchange rate moved fast since 2021, or the country sells much abroad.",
+AGO,below_poverty_line,,total,wb_pip,0.433,-0.8,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 43.3%.,2018
+AGO,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+AGO,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ALB,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 15.54 a day by the published rule: 9.07.,
+ALB,poverty_line,,range,wb_pip_line,1897,-16.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+ALB,below_poverty_line,,total,wb_pip,0.1616,8,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 16.2%.,2020
+ALB,poverty_line,,second_source,eurostat_ilc_li,3269,44.5,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 2893 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+ALB,below_poverty_line,,second_source,eurostat_ilc_li,0.111,-25.8,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2025
+AND,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 61.40 a day by the published rule: 32.00.,
+AND,poverty_line,,range,wb_pip_line,9473,-4.9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+AND,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+AND,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ARE,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 103.51 a day by the published rule: 53.06.,
+ARE,poverty_line,,range,wb_pip_line,14270,-9.5,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+ARE,below_poverty_line,,total,wb_pip,0.1366,13.8,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 13.7%.,2018
+ARE,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ARE,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ARG,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 19.79 a day by the published rule: 11.20.,
+ARG,poverty_line,,range,wb_pip_line,2191,-15.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+ARG,below_poverty_line,,total,wb_pip,0.2392,-0.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 23.9%.,2024
+ARG,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ARG,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ARM,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 8.85 a day by the published rule: 5.73.,
+ARM,poverty_line,,range,wb_pip_line,938.8,-7.7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+ARM,below_poverty_line,,total,wb_pip,0.1697,7.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 17.0%.,2024
+ARM,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ARM,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ATG,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 21.61 a day by the published rule: 12.11.,
+ATG,poverty_line,,range,wb_pip_line,3545,-16.9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+ATG,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ATG,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+AUS,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 63.84 a day by the published rule: 33.22.,
+AUS,poverty_line,,range,wb_pip_line,13110,-7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+AUS,below_poverty_line,,total,wb_pip,0.1429,14.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 14.3%.,2020
+AUS,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+AUS,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+AUT,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 70.62 a day by the published rule: 36.61.,
+AUT,poverty_line,,range,wb_pip_line,13200,-7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+AUT,below_poverty_line,,total,wb_pip,0.1407,15.6,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 14.1%.,2023
+AUT,poverty_line,,second_source,eurostat_ilc_li,20650,45.5,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 18273 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+AUT,below_poverty_line,,second_source,eurostat_ilc_li,0.095,-21.9,agrees,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Within 3 points.",2025
+AZE,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 16.67 a day by the published rule: 9.64.,
+AZE,poverty_line,,range,wb_pip_line,1168,-12.6,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+AZE,below_poverty_line,,total,wb_pip,0.0448,12.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 4.5%.,2005
+AZE,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+AZE,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BDI,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 2.05 a day by the published rule: 3.00.,
+BDI,poverty_line,,range,wb_pip_line,260.5,-56.3,differs_explained,researcher-3,2026-12-30,"Turned into dollars by the prices of all that the country produces instead of what households buy. The two differ much here, as prices or the exchange rate moved fast since 2021, or the country sells much abroad.",
+BDI,below_poverty_line,,total,wb_pip,0.7186,-1.6,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 71.9%.,2020
+BDI,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BDI,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BEL,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 63.54 a day by the published rule: 33.07.,
+BEL,poverty_line,,range,wb_pip_line,11550,-10.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+BEL,below_poverty_line,,total,wb_pip,0.1073,13.5,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 10.7%.,2023
+BEL,poverty_line,,second_source,eurostat_ilc_li,17680,37.3,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 15650 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+BEL,below_poverty_line,,second_source,eurostat_ilc_li,0.051,-46.1,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2025
+BEN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 4.61 a day by the published rule: 3.60.,
+BEN,poverty_line,,range,wb_pip_line,531.6,0.8,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+BEN,below_poverty_line,,total,wb_pip,0.3291,-0.9,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 32.9%.,2021
+BEN,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BEN,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BFA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.48 a day by the published rule: 3.04.,
+BFA,poverty_line,,range,wb_pip_line,485.3,11.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+BFA,below_poverty_line,,total,wb_pip,0.4058,-0.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 40.6%.,2021
+BFA,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BFA,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BGD,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 6.60 a day by the published rule: 4.60.,
+BGD,poverty_line,,range,wb_pip_line,502.6,-10.6,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+BGD,below_poverty_line,,total,wb_pip,0.2235,1.8,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 22.4%.,2022
+BGD,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BGD,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BGR,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 33.58 a day by the published rule: 18.09.,
+BGR,poverty_line,,range,wb_pip_line,3838,3.8,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+BGR,below_poverty_line,,total,wb_pip,0.1749,3.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 17.5%.,2023
+BGR,poverty_line,,second_source,eurostat_ilc_li,5007,35.5,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 4431 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+BGR,below_poverty_line,,second_source,eurostat_ilc_li,0.135,-20,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2025
+BHR,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 53.63 a day by the published rule: 28.11.,
+BHR,poverty_line,,range,wb_pip_line,5175,-13.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+BHR,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BHR,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BHS,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 27.84 a day by the published rule: 15.22.,
+BHS,poverty_line,,range,wb_pip_line,6023,-16.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+BHS,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BHS,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BIH,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 17.99 a day by the published rule: 10.30.,
+BIH,poverty_line,,range,wb_pip_line,1888,-9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+BIH,below_poverty_line,,total,wb_pip,0.1597,6.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 16.0%.,2021
+BIH,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BIH,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BLR,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 22.60 a day by the published rule: 12.60.,
+BLR,poverty_line,,range,wb_pip_line,1593,5.4,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+BLR,below_poverty_line,,total,wb_pip,0.08833,19.5,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 8.8%.,2020
+BLR,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BLR,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BLZ,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 16.09 a day by the published rule: 9.34.,
+BLZ,poverty_line,,range,wb_pip_line,2119,-3.9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+BLZ,below_poverty_line,,total,wb_pip,0.2176,1.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 21.8%.,2018
+BLZ,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BLZ,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BMU,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 64.65 a day by the published rule: 33.62.,
+BMU,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BMU,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BOL,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 16.70 a day by the published rule: 9.65.,
+BOL,poverty_line,,range,wb_pip_line,1648,0.8,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+BOL,below_poverty_line,,total,wb_pip,0.2278,0.9,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 22.8%.,2024
+BOL,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BOL,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BRA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 17.25 a day by the published rule: 9.93.,
+BRA,poverty_line,,range,wb_pip_line,1938,-2.6,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+BRA,below_poverty_line,,total,wb_pip,0.2614,0.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 26.1%.,2024
+BRA,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BRA,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BRB,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 16.32 a day by the published rule: 9.46.,
+BRB,poverty_line,,range,wb_pip_line,4424,-11.9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+BRB,below_poverty_line,,total,wb_pip,0.1946,4,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 19.5%.,2016
+BRB,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BRB,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BRN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 56.26 a day by the published rule: 29.43.,
+BRN,poverty_line,,range,wb_pip_line,4360,-15.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+BRN,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BRN,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BTN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 18.11 a day by the published rule: 10.35.,
+BTN,poverty_line,,range,wb_pip_line,1027,-6.4,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+BTN,below_poverty_line,,total,wb_pip,0.1487,9,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 14.9%.,2022
+BTN,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BTN,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BWA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 6.28 a day by the published rule: 4.44.,
+BWA,poverty_line,,range,wb_pip_line,712.6,-6.6,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+BWA,below_poverty_line,,total,wb_pip,0.3464,-1.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 34.6%.,2015
+BWA,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+BWA,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CAF,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 1.90 a day by the published rule: 3.00.,
+CAF,poverty_line,,range,wb_pip_line,547.6,-5.5,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+CAF,below_poverty_line,,total,wb_pip,0.7105,-1.6,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 71.0%.,2021
+CAF,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CAF,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CAN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 63.17 a day by the published rule: 32.89.,
+CAN,poverty_line,,range,wb_pip_line,11520,-7.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+CAN,below_poverty_line,,total,wb_pip,0.1382,13.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 13.8%.,2022
+CAN,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CAN,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CHE,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 71.94 a day by the published rule: 37.27.,
+CHE,poverty_line,,range,wb_pip_line,18210,-16,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+CHE,below_poverty_line,,total,wb_pip,0.1371,7.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 13.7%.,2023
+CHE,poverty_line,,second_source,eurostat_ilc_li,28100,29.7,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 25963 euro in 2024. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2024
+CHE,below_poverty_line,,second_source,eurostat_ilc_li,0.094,-26.2,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2024. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2024
+CHL,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 25.04 a day by the published rule: 13.82.,
+CHL,poverty_line,,range,wb_pip_line,2941,-10.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+CHL,below_poverty_line,,total,wb_pip,0.1825,4.4,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 18.3%.,2024
+CHL,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CHL,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CHN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 15.47 a day by the published rule: 9.04.,
+CHN,poverty_line,,range,wb_pip_line,1824,-3.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+CHN,below_poverty_line,,total,wb_pip,0.1881,0.5,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 18.8%.,2022
+CHN,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CHN,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CIV,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 5.16 a day by the published rule: 3.88.,
+CIV,poverty_line,,range,wb_pip_line,616.1,-6.8,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+CIV,below_poverty_line,,total,wb_pip,0.3073,-0.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 30.7%.,2021
+CIV,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CIV,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CMR,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 5.09 a day by the published rule: 3.85.,
+CMR,poverty_line,,range,wb_pip_line,561.3,-6.4,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+CMR,below_poverty_line,,total,wb_pip,0.3606,-1.4,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 36.1%.,2021
+CMR,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CMR,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+COD,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 1.50 a day by the published rule: 3.00.,
+COD,poverty_line,,range,wb_pip_line,549.4,-12.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+COD,below_poverty_line,,total,wb_pip,0.8018,-2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 80.2%.,2020
+COD,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+COD,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+COG,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 2.93 a day by the published rule: 3.00.,
+COG,poverty_line,,range,wb_pip_line,444.6,-14.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+COG,below_poverty_line,,total,wb_pip,0.5042,-1.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 50.4%.,2011
+COG,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+COG,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+COL,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 11.47 a day by the published rule: 7.04.,
+COL,poverty_line,,range,wb_pip_line,1171,-11.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+COL,below_poverty_line,,total,wb_pip,0.2968,-0.8,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 29.7%.,2024
+COL,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+COL,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+COM,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 6.55 a day by the published rule: 4.57.,
+COM,poverty_line,,range,wb_pip_line,938,-18.9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+COM,below_poverty_line,,total,wb_pip,0.2268,1.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 22.7%.,2024
+COM,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+COM,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CPV,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 7.85 a day by the published rule: 5.22.,
+CPV,poverty_line,,range,wb_pip_line,1063,-13.4,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+CPV,below_poverty_line,,total,wb_pip,0.2843,-0.8,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 28.4%.,2015
+CPV,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CPV,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CRI,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 23.39 a day by the published rule: 12.99.,
+CRI,poverty_line,,range,wb_pip_line,3330,-10.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+CRI,below_poverty_line,,total,wb_pip,0.2333,-0.9,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 23.3%.,2025
+CRI,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CRI,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CUW,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 37.28 a day by the published rule: 19.94.,
+CUW,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CUW,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CYM,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 68.21 a day by the published rule: 35.41.,
+CYM,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CYM,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+CYP,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 54.60 a day by the published rule: 28.60.,
+CYP,poverty_line,,range,wb_pip_line,7980,-6.2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+CYP,below_poverty_line,,total,wb_pip,0.1014,17,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 10.1%.,2023
+CYP,poverty_line,,second_source,eurostat_ilc_li,12470,46.5,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 11033 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+CYP,below_poverty_line,,second_source,eurostat_ilc_li,0.08,-7.7,agrees,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Within 3 points.",2025
+CZE,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 40.42 a day by the published rule: 21.51.,
+CZE,poverty_line,,range,wb_pip_line,5721,-12.2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+CZE,below_poverty_line,,total,wb_pip,0.1034,24.4,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 10.3%.,2023
+CZE,poverty_line,,second_source,eurostat_ilc_li,8588,31.9,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 7600 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+CZE,below_poverty_line,,second_source,eurostat_ilc_li,0.048,-42.2,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2025
+DEU,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 63.22 a day by the published rule: 32.91.,
+DEU,poverty_line,,range,wb_pip_line,11580,-4.6,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+DEU,below_poverty_line,,total,wb_pip,0.1536,15.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 15.4%.,2022
+DEU,poverty_line,,second_source,eurostat_ilc_li,16320,34.5,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 14445 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+DEU,below_poverty_line,,second_source,eurostat_ilc_li,0.098,-26.5,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2025
+DJI,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 5.74 a day by the published rule: 4.17.,
+DJI,poverty_line,,range,wb_pip_line,811.5,-10,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+DJI,below_poverty_line,,total,wb_pip,0.3221,-0.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 32.2%.,2017
+DJI,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+DJI,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+DMA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 11.19 a day by the published rule: 6.90.,
+DMA,poverty_line,,range,wb_pip_line,1444,-18.4,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+DMA,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+DMA,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+DNK,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 63.24 a day by the published rule: 32.92.,
+DNK,poverty_line,,range,wb_pip_line,12770,-16,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+DNK,below_poverty_line,,total,wb_pip,0.09038,22.6,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 9.0%.,2023
+DNK,poverty_line,,second_source,eurostat_ilc_li,20450,34.5,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 18096 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+DNK,below_poverty_line,,second_source,eurostat_ilc_li,0.068,-7.8,agrees,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Within 3 points.",2025
+DOM,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 17.85 a day by the published rule: 10.22.,
+DOM,poverty_line,,range,wb_pip_line,1682,-1.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+DOM,below_poverty_line,,total,wb_pip,0.2068,2.8,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 20.7%.,2024
+DOM,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+DOM,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+DZA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 10.31 a day by the published rule: 6.46.,
+DZA,poverty_line,,range,wb_pip_line,897.9,1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+DZA,below_poverty_line,,total,wb_pip,0.1673,3.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 16.7%.,2011
+DZA,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+DZA,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ECU,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 12.70 a day by the published rule: 7.65.,
+ECU,poverty_line,,range,wb_pip_line,1390,-5.2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+ECU,below_poverty_line,,total,wb_pip,0.2567,-2.5,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 25.7%.,2025
+ECU,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ECU,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+EGY,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 7.87 a day by the published rule: 5.23.,
+EGY,poverty_line,,range,wb_pip_line,341.4,-19.5,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+EGY,below_poverty_line,,total,wb_pip,0.1694,7.5,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 16.9%.,2021
+EGY,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+EGY,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ESP,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 49.21 a day by the published rule: 25.90.,
+ESP,poverty_line,,range,wb_pip_line,7426,-11.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+ESP,below_poverty_line,,total,wb_pip,0.1734,5.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 17.3%.,2023
+ESP,poverty_line,,second_source,eurostat_ilc_li,11510,37.8,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 10184 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+ESP,below_poverty_line,,second_source,eurostat_ilc_li,0.126,-23.6,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2025
+EST,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 36.57 a day by the published rule: 19.59.,
+EST,poverty_line,,range,wb_pip_line,5796,-17.4,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+EST,below_poverty_line,,total,wb_pip,0.1223,18.6,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 12.2%.,2023
+EST,poverty_line,,second_source,eurostat_ilc_li,9687,38,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 8573 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+EST,below_poverty_line,,second_source,eurostat_ilc_li,0.108,4.7,agrees,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Within 3 points.",2025
+ETH,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.96 a day by the published rule: 3.28.,
+ETH,poverty_line,,range,wb_pip_line,360.7,2.9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+ETH,below_poverty_line,,total,wb_pip,0.3572,-0.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 35.7%.,2021
+ETH,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ETH,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+FIN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 56.56 a day by the published rule: 29.58.,
+FIN,poverty_line,,range,wb_pip_line,10800,-11.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+FIN,below_poverty_line,,total,wb_pip,0.09937,14,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 9.9%.,2023
+FIN,poverty_line,,second_source,eurostat_ilc_li,16800,38.1,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 14870 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+FIN,below_poverty_line,,second_source,eurostat_ilc_li,0.068,-22,agrees,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Within 3 points.",2025
+FJI,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 7.70 a day by the published rule: 5.15.,
+FJI,poverty_line,,range,wb_pip_line,893.6,3.4,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+FJI,below_poverty_line,,total,wb_pip,0.2163,0.9,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 21.6%.,2019
+FJI,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+FJI,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+FRA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 57.97 a day by the published rule: 30.28.,
+FRA,poverty_line,,range,wb_pip_line,9816,-11.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+FRA,below_poverty_line,,total,wb_pip,0.1431,8.6,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 14.3%.,2023
+FRA,poverty_line,,second_source,eurostat_ilc_li,14950,35.1,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 13229 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+FRA,below_poverty_line,,second_source,eurostat_ilc_li,0.094,-28.7,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2025
+FRO,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 29.21 a day by the published rule: 15.90.,
+FRO,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+FRO,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+FSM,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 4.87 a day by the published rule: 3.74.,
+FSM,poverty_line,,range,wb_pip_line,1544,-1.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+FSM,below_poverty_line,,total,wb_pip,0.3447,0.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 34.5%.,2013
+FSM,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+FSM,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GAB,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 10.23 a day by the published rule: 6.42.,
+GAB,poverty_line,,range,wb_pip_line,1122,-16.5,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+GAB,below_poverty_line,,total,wb_pip,0.2536,-0.5,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 25.4%.,2017
+GAB,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GAB,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GBR,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 56.45 a day by the published rule: 29.53.,
+GBR,poverty_line,,range,wb_pip_line,11480,-9.5,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+GBR,below_poverty_line,,total,wb_pip,0.1466,10.8,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 14.7%.,2021
+GBR,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GBR,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GEO,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 9.22 a day by the published rule: 5.91.,
+GEO,poverty_line,,range,wb_pip_line,854,-16,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+GEO,below_poverty_line,,total,wb_pip,0.2216,0.4,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 22.2%.,2024
+GEO,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GEO,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GHA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 4.28 a day by the published rule: 3.44.,
+GHA,poverty_line,,range,wb_pip_line,555.8,-12.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+GHA,below_poverty_line,,total,wb_pip,0.3877,-0.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 38.8%.,2016
+GHA,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GHA,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GIN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 6.42 a day by the published rule: 4.51.,
+GIN,poverty_line,,range,wb_pip_line,695.4,-16.7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+GIN,below_poverty_line,,total,wb_pip,0.2548,-0.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 25.5%.,2018
+GIN,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GIN,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GMB,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 5.40 a day by the published rule: 4.00.,
+GMB,poverty_line,,range,wb_pip_line,456.5,-7.9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+GMB,below_poverty_line,,total,wb_pip,0.3116,-0.6,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 31.2%.,2020
+GMB,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GMB,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GNB,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.67 a day by the published rule: 3.14.,
+GNB,poverty_line,,range,wb_pip_line,458.3,-11.7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+GNB,below_poverty_line,,total,wb_pip,0.3871,-0.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 38.7%.,2021
+GNB,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GNB,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GNQ,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 6.74 a day by the published rule: 4.67.,
+GNQ,poverty_line,,range,wb_pip_line,817.7,-14.6,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+GNQ,below_poverty_line,,total,wb_pip,0.2919,0.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 29.2%.,2022
+GNQ,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GNQ,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GRC,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 30.16 a day by the published rule: 16.38.,
+GRC,poverty_line,,range,wb_pip_line,4216,-13.9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+GRC,below_poverty_line,,total,wb_pip,0.1656,5.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 16.6%.,2023
+GRC,poverty_line,,second_source,eurostat_ilc_li,6610,35,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 5850 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+GRC,below_poverty_line,,second_source,eurostat_ilc_li,0.117,-25.6,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2025
+GRD,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 14.68 a day by the published rule: 8.64.,
+GRD,poverty_line,,range,wb_pip_line,2108,-9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+GRD,below_poverty_line,,total,wb_pip,0.1993,4.5,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 19.9%.,2018
+GRD,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GRD,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GTM,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 9.30 a day by the published rule: 5.95.,
+GTM,poverty_line,,range,wb_pip_line,1103,-4.5,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+GTM,below_poverty_line,,total,wb_pip,0.2829,-0.6,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 28.3%.,2023
+GTM,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GTM,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GUY,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 75.47 a day by the published rule: 39.04.,
+GUY,poverty_line,,range,wb_pip_line,5454,-31.4,differs_explained,researcher-3,2026-12-30,"Turned into dollars by the prices of all that the country produces instead of what households buy. The two differ much here, as prices or the exchange rate moved fast since 2021, or the country sells much abroad.",
+GUY,below_poverty_line,,total,wb_pip,0.1998,4.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 20.0%.,1998
+GUY,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+GUY,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+HKG,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 76.56 a day by the published rule: 39.58.,
+HKG,poverty_line,,range,wb_pip_line,11960,-5.9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+HKG,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+HKG,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+HND,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 8.52 a day by the published rule: 5.56.,
+HND,poverty_line,,range,wb_pip_line,1085,-7.4,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+HND,below_poverty_line,,total,wb_pip,0.3178,-0.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 31.8%.,2024
+HND,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+HND,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+HRV,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 40.10 a day by the published rule: 21.35.,
+HRV,poverty_line,,range,wb_pip_line,4785,-13.2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+HRV,below_poverty_line,,total,wb_pip,0.1515,9.4,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 15.2%.,2023
+HRV,poverty_line,,second_source,eurostat_ilc_li,8508,54.4,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 7529 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+HRV,below_poverty_line,,second_source,eurostat_ilc_li,0.137,-1.1,agrees,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Within 3 points.",2025
+HTI,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.07 a day by the published rule: 3.00.,
+HTI,poverty_line,,range,wb_pip_line,1102,-16.5,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+HTI,below_poverty_line,,total,wb_pip,0.6296,30.3,differs_explained,researcher-3,2026-12-30,"Worked out again from the shares of the ten income tenths of the same survey: 63.0%. Tenths are too coarse here, or incomes at the bottom changed since the survey.",2012
+HTI,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+HTI,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+HUN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 27.33 a day by the published rule: 14.97.,
+HUN,poverty_line,,range,wb_pip_line,3438,-7.8,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+HUN,below_poverty_line,,total,wb_pip,0.1599,9.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 16.0%.,2017
+HUN,poverty_line,,second_source,eurostat_ilc_li,4967,33.2,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 4396 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+HUN,below_poverty_line,,second_source,eurostat_ilc_li,0.093,-36.5,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2025
+IDN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 6.77 a day by the published rule: 4.68.,
+IDN,poverty_line,,range,wb_pip_line,573.1,-8.4,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+IDN,below_poverty_line,,total,wb_pip,0.2232,1.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 22.3%.,2025
+IDN,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+IDN,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+IND,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 6.29 a day by the published rule: 4.44.,
+IND,poverty_line,,range,wb_pip_line,428.5,-1.4,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+IND,below_poverty_line,,total,wb_pip,0.1718,6.8,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 17.2%.,2023
+IND,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+IND,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+IRL,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 54.94 a day by the published rule: 28.77.,
+IRL,poverty_line,,range,wb_pip_line,10240,-25.1,differs_explained,researcher-3,2026-12-30,"Turned into dollars by the prices of all that the country produces instead of what households buy. The two differ much here, as prices or the exchange rate moved fast since 2021, or the country sells much abroad.",
+IRL,below_poverty_line,,total,wb_pip,0.09302,10.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 9.3%.,2023
+IRL,poverty_line,,second_source,eurostat_ilc_li,19850,45.1,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 17569 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+IRL,below_poverty_line,,second_source,eurostat_ilc_li,0.064,-24.2,agrees,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Within 3 points.",2025
+IRN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 10.27 a day by the published rule: 6.43.,
+IRN,poverty_line,,range,wb_pip_line,656.3,22,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+IRN,below_poverty_line,,total,wb_pip,0.2186,0.6,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 21.9%.,2023
+IRN,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+IRN,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+IRQ,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 10.47 a day by the published rule: 6.53.,
+IRQ,poverty_line,,range,wb_pip_line,1058,-11.2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+IRQ,below_poverty_line,,total,wb_pip,0.1663,7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 16.6%.,2023
+IRQ,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+IRQ,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ISL,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 62.84 a day by the published rule: 32.72.,
+ISL,poverty_line,,range,wb_pip_line,17140,-9.2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+ISL,below_poverty_line,,total,wb_pip,0.09699,31.4,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 9.7%.,2019
+ISL,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ISL,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ISR,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 36.23 a day by the published rule: 19.42.,
+ISR,poverty_line,,range,wb_pip_line,8909,-6.4,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+ISR,below_poverty_line,,total,wb_pip,0.2293,-2.9,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 22.9%.,2022
+ISR,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ISR,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ITA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 49.45 a day by the published rule: 26.03.,
+ITA,poverty_line,,range,wb_pip_line,7675,-12.8,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+ITA,below_poverty_line,,total,wb_pip,0.1716,5.8,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 17.2%.,2023
+ITA,poverty_line,,second_source,eurostat_ilc_li,12460,41.6,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 11031 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+ITA,below_poverty_line,,second_source,eurostat_ilc_li,0.122,-24.8,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2025
+JAM,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 15.37 a day by the published rule: 8.99.,
+JAM,poverty_line,,range,wb_pip_line,2309,-4.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+JAM,below_poverty_line,,total,wb_pip,0.2308,-0.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 23.1%.,2021
+JAM,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+JAM,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+JOR,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 12.63 a day by the published rule: 7.61.,
+JOR,poverty_line,,range,wb_pip_line,1377,-7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+JOR,below_poverty_line,,total,wb_pip,0.1615,6.9,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 16.2%.,2010
+JOR,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+JOR,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+JPN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 45.65 a day by the published rule: 24.12.,
+JPN,poverty_line,,range,wb_pip_line,6556,-9.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+JPN,below_poverty_line,,total,wb_pip,0.1676,9.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 16.8%.,2020
+JPN,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+JPN,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+KAZ,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 13.90 a day by the published rule: 8.25.,
+KAZ,poverty_line,,range,wb_pip_line,1169,-10.8,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+KAZ,below_poverty_line,,total,wb_pip,0.09372,27.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 9.4%.,2021
+KAZ,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+KAZ,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+KEN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.37 a day by the published rule: 3.00.,
+KEN,poverty_line,,range,wb_pip_line,431.6,-4.7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+KEN,below_poverty_line,,total,wb_pip,0.415,-0.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 41.5%.,2022
+KEN,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+KEN,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+KGZ,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 7.13 a day by the published rule: 4.87.,
+KGZ,poverty_line,,range,wb_pip_line,694.6,-2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+KGZ,below_poverty_line,,total,wb_pip,0.191,2.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 19.1%.,2024
+KGZ,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+KGZ,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+KHM,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 7.08 a day by the published rule: 4.84.,
+KHM,poverty_line,,range,wb_pip_line,695.4,-10,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+KHM,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+KHM,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+KIR,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 8.30 a day by the published rule: 5.45.,
+KIR,poverty_line,,range,wb_pip_line,1672,13.7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+KIR,below_poverty_line,,total,wb_pip,0.163,5.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 16.3%.,2023
+KIR,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+KIR,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+KNA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 20.57 a day by the published rule: 11.59.,
+KNA,poverty_line,,range,wb_pip_line,3384,-12.2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+KNA,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+KNA,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+KOR,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 58.96 a day by the published rule: 30.78.,
+KOR,poverty_line,,range,wb_pip_line,7309,-13.8,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+KOR,below_poverty_line,,total,wb_pip,0.1517,8,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 15.2%.,2021
+KOR,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+KOR,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+KWT,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 39.67 a day by the published rule: 21.13.,
+KWT,poverty_line,,range,wb_pip_line,5165,-5.8,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+KWT,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+KWT,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+LAO,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 6.26 a day by the published rule: 4.43.,
+LAO,poverty_line,,range,wb_pip_line,422.6,-23.5,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+LAO,below_poverty_line,,total,wb_pip,0.2499,-0.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 25.0%.,2024
+LAO,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+LAO,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+LBN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 7.93 a day by the published rule: 5.26.,
+LBN,poverty_line,,range,wb_pip_line,1183,-20.7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+LBN,below_poverty_line,,total,wb_pip,0.2831,-2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 28.3%.,2022
+LBN,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+LBN,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+LBR,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.93 a day by the published rule: 3.26.,
+LBR,poverty_line,,range,wb_pip_line,640.3,-15.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+LBR,below_poverty_line,,total,wb_pip,0.3777,-0.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 37.8%.,2016
+LBR,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+LBR,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+LBY,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 11.49 a day by the published rule: 7.05.,
+LBY,poverty_line,,range,wb_pip_line,1043,0.9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+LBY,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+LBY,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+LCA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 25.79 a day by the published rule: 14.19.,
+LCA,poverty_line,,range,wb_pip_line,3118,-13.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+LCA,below_poverty_line,,total,wb_pip,0.2792,51,differs_explained,researcher-3,2026-12-30,"Worked out again from the shares of the ten income tenths of the same survey: 27.9%. Tenths are too coarse here, or incomes at the bottom changed since the survey.",2015
+LCA,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+LCA,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+LKA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 7.81 a day by the published rule: 5.21.,
+LKA,poverty_line,,range,wb_pip_line,651.9,3.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+LKA,below_poverty_line,,total,wb_pip,0.2319,0.9,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 23.2%.,2019
+LKA,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+LKA,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+LSO,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.35 a day by the published rule: 3.00.,
+LSO,poverty_line,,range,wb_pip_line,421.2,-6.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+LSO,below_poverty_line,,total,wb_pip,0.4428,-1.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 44.3%.,2017
+LSO,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+LSO,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+LTU,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 39.46 a day by the published rule: 21.03.,
+LTU,poverty_line,,range,wb_pip_line,5179,-9.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+LTU,below_poverty_line,,total,wb_pip,0.1639,9.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 16.4%.,2023
+LTU,poverty_line,,second_source,eurostat_ilc_li,7900,38.6,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 6991 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+LTU,below_poverty_line,,second_source,eurostat_ilc_li,0.155,3.8,agrees,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Within 3 points.",2025
+LUX,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 87.69 a day by the published rule: 45.14.,
+LUX,poverty_line,,range,wb_pip_line,19040,-8.2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+LUX,below_poverty_line,,total,wb_pip,0.1591,6,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 15.9%.,2023
+LUX,poverty_line,,second_source,eurostat_ilc_li,28280,36.3,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 25023 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+LUX,below_poverty_line,,second_source,eurostat_ilc_li,0.086,-42.7,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2025
+LVA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 33.65 a day by the published rule: 18.13.,
+LVA,poverty_line,,range,wb_pip_line,4527,-17.9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+LVA,below_poverty_line,,total,wb_pip,0.1552,11.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 15.5%.,2023
+LVA,poverty_line,,second_source,eurostat_ilc_li,7900,43.3,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 6991 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+LVA,below_poverty_line,,second_source,eurostat_ilc_li,0.157,12.5,agrees,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Within 3 points.",2025
+MAC,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 112.11 a day by the published rule: 57.35.,
+MAC,poverty_line,,range,wb_pip_line,13580,-11.9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+MAC,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MAC,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MAR,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 9.60 a day by the published rule: 6.10.,
+MAR,poverty_line,,range,wb_pip_line,1095,-2.4,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+MAR,below_poverty_line,,total,wb_pip,0.2186,1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 21.9%.,2013
+MAR,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MAR,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MDA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 11.93 a day by the published rule: 7.26.,
+MDA,poverty_line,,range,wb_pip_line,1338,-16,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+MDA,below_poverty_line,,total,wb_pip,0.1334,10.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 13.3%.,2024
+MDA,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MDA,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MDG,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 2.32 a day by the published rule: 3.00.,
+MDG,poverty_line,,range,wb_pip_line,390.5,3.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+MDG,below_poverty_line,,total,wb_pip,0.6623,-1.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 66.2%.,2021
+MDG,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MDG,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MDV,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 18.69 a day by the published rule: 10.64.,
+MDV,poverty_line,,range,wb_pip_line,2321,-18.7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+MDV,below_poverty_line,,total,wb_pip,0.1328,5.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 13.3%.,2019
+MDV,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MDV,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MEX,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 14.31 a day by the published rule: 8.46.,
+MEX,poverty_line,,range,wb_pip_line,1958,-9.6,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+MEX,below_poverty_line,,total,wb_pip,0.2211,0.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 22.1%.,2024
+MEX,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MEX,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MHL,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 11.63 a day by the published rule: 7.12.,
+MHL,poverty_line,,range,wb_pip_line,2865,-6.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+MHL,below_poverty_line,,total,wb_pip,0.1983,4.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 19.8%.,2019
+MHL,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MHL,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MKD,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 19.03 a day by the published rule: 10.81.,
+MKD,poverty_line,,range,wb_pip_line,1652,-17.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+MKD,below_poverty_line,,total,wb_pip,0.2291,2.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 22.9%.,2019
+MKD,poverty_line,,second_source,eurostat_ilc_li,2612,30.8,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 2413 euro in 2024. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2024
+MKD,below_poverty_line,,second_source,eurostat_ilc_li,0.163,-27.4,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2024. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2024
+MLI,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.82 a day by the published rule: 3.21.,
+MLI,poverty_line,,range,wb_pip_line,468,2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+MLI,below_poverty_line,,total,wb_pip,0.379,-0.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 37.9%.,2021
+MLI,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MLI,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MLT,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 58.96 a day by the published rule: 30.78.,
+MLT,poverty_line,,range,wb_pip_line,8648,-5.2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+MLT,below_poverty_line,,total,wb_pip,0.1428,16.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 14.3%.,2023
+MLT,poverty_line,,second_source,eurostat_ilc_li,12450,36.5,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 11017 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+MLT,below_poverty_line,,second_source,eurostat_ilc_li,0.101,-17.8,agrees,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Within 3 points.",2025
+MMR,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 4.89 a day by the published rule: 3.74.,
+MMR,poverty_line,,range,wb_pip_line,409.7,-50.5,differs_explained,researcher-3,2026-12-30,"Turned into dollars by the prices of all that the country produces instead of what households buy. The two differ much here, as prices or the exchange rate moved fast since 2021, or the country sells much abroad.",
+MMR,below_poverty_line,,total,wb_pip,0.2883,1.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 28.8%.,2017
+MMR,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MMR,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MNE,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 24.65 a day by the published rule: 13.62.,
+MNE,poverty_line,,range,wb_pip_line,2566,-13.9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+MNE,below_poverty_line,,total,wb_pip,0.198,1.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 19.8%.,2021
+MNE,poverty_line,,second_source,eurostat_ilc_li,3572,19.9,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 3300 euro in 2024. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2024
+MNE,below_poverty_line,,second_source,eurostat_ilc_li,0.144,-26,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2024. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2024
+MNG,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 14.19 a day by the published rule: 8.39.,
+MNG,poverty_line,,range,wb_pip_line,1225,1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+MNG,below_poverty_line,,total,wb_pip,0.1713,4.6,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 17.1%.,2022
+MNG,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MNG,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MOZ,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 1.49 a day by the published rule: 3.00.,
+MOZ,poverty_line,,range,wb_pip_line,496.8,-3.5,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+MOZ,below_poverty_line,,total,wb_pip,0.7976,-1.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 79.8%.,2022
+MOZ,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MOZ,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MRT,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 6.44 a day by the published rule: 4.52.,
+MRT,poverty_line,,range,wb_pip_line,589.8,-3.7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+MRT,below_poverty_line,,total,wb_pip,0.2657,-0.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 26.6%.,2019
+MRT,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MRT,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MUS,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 14.30 a day by the published rule: 8.45.,
+MUS,poverty_line,,range,wb_pip_line,1411,-12,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+MUS,below_poverty_line,,total,wb_pip,0.1782,4,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 17.8%.,2017
+MUS,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MUS,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MWI,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 1.88 a day by the published rule: 3.00.,
+MWI,poverty_line,,range,wb_pip_line,427,-9.2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+MWI,below_poverty_line,,total,wb_pip,0.7464,-2.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 74.6%.,2019
+MWI,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MWI,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MYS,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 34.45 a day by the published rule: 18.53.,
+MYS,poverty_line,,range,wb_pip_line,2504,-6.7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+MYS,below_poverty_line,,total,wb_pip,0.1951,0.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 19.5%.,2021
+MYS,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+MYS,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+NAM,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 6.32 a day by the published rule: 4.46.,
+NAM,poverty_line,,range,wb_pip_line,775,-2.9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+NAM,below_poverty_line,,total,wb_pip,0.3601,-1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 36.0%.,2015
+NAM,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+NAM,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+NER,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 2.89 a day by the published rule: 3.00.,
+NER,poverty_line,,range,wb_pip_line,448,0.6,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+NER,below_poverty_line,,total,wb_pip,0.5291,-1.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 52.9%.,2021
+NER,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+NER,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+NGA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.48 a day by the published rule: 3.04.,
+NGA,poverty_line,,range,wb_pip_line,166.9,-39.6,differs_explained,researcher-3,2026-12-30,"Turned into dollars by the prices of all that the country produces instead of what households buy. The two differ much here, as prices or the exchange rate moved fast since 2021, or the country sells much abroad.",
+NGA,below_poverty_line,,total,wb_pip,0.4072,-0.6,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 40.7%.,2022
+NGA,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+NGA,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+NIC,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 10.34 a day by the published rule: 6.47.,
+NIC,poverty_line,,range,wb_pip_line,944.9,-9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+NIC,below_poverty_line,,total,wb_pip,0.2718,-0.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 27.2%.,2014
+NIC,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+NIC,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+NLD,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 73.42 a day by the published rule: 38.01.,
+NLD,poverty_line,,range,wb_pip_line,14240,-7.7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+NLD,below_poverty_line,,total,wb_pip,0.1033,18.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 10.3%.,2021
+NLD,poverty_line,,second_source,eurostat_ilc_li,19470,26.1,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 17233 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+NLD,below_poverty_line,,second_source,eurostat_ilc_li,0.065,-25.6,agrees,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Within 3 points.",2025
+NOR,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 78.96 a day by the published rule: 40.78.,
+NOR,poverty_line,,range,wb_pip_line,14790,-13.2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+NOR,below_poverty_line,,total,wb_pip,0.1035,22.8,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 10.4%.,2023
+NOR,poverty_line,,second_source,eurostat_ilc_li,23690,38.9,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 20961 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+NOR,below_poverty_line,,second_source,eurostat_ilc_li,0.058,-31.2,agrees,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Within 3 points.",2025
+NPL,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 8.58 a day by the published rule: 5.59.,
+NPL,poverty_line,,range,wb_pip_line,594,-4.8,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+NPL,below_poverty_line,,total,wb_pip,0.1979,1.9,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 19.8%.,2022
+NPL,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+NPL,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+NRU,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 7.27 a day by the published rule: 4.94.,
+NRU,poverty_line,,range,wb_pip_line,2173,14.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+NRU,below_poverty_line,,total,wb_pip,0.2305,4.5,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 23.0%.,2012
+NRU,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+NRU,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+NZL,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 45.35 a day by the published rule: 23.97.,
+NZL,poverty_line,,range,wb_pip_line,8997,-5.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+NZL,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+NZL,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+OMN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 29.91 a day by the published rule: 16.26.,
+OMN,poverty_line,,range,wb_pip_line,3282,-1.7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+OMN,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+OMN,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+PAK,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 4.33 a day by the published rule: 3.47.,
+PAK,poverty_line,,range,wb_pip_line,360.3,0.8,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+PAK,below_poverty_line,,total,wb_pip,0.3272,-0.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 32.7%.,2024
+PAK,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+PAK,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+PAN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 19.08 a day by the published rule: 10.84.,
+PAN,poverty_line,,range,wb_pip_line,2092,-10.5,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+PAN,below_poverty_line,,total,wb_pip,0.2701,0.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 27.0%.,2024
+PAN,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+PAN,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+PER,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 10.87 a day by the published rule: 6.74.,
+PER,poverty_line,,range,wb_pip_line,1481,-5.9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+PER,below_poverty_line,,total,wb_pip,0.2536,0.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 25.4%.,2024
+PER,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+PER,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+PHL,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 6.04 a day by the published rule: 4.32.,
+PHL,poverty_line,,range,wb_pip_line,611.6,-8.6,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+PHL,below_poverty_line,,total,wb_pip,0.3275,21.4,differs_explained,researcher-3,2026-12-30,"Worked out again from the shares of the ten income tenths of the same survey: 32.8%. Tenths are too coarse here, or incomes at the bottom changed since the survey.",2023
+PHL,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+PHL,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+PLW,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 13.30 a day by the published rule: 7.95.,
+PLW,poverty_line,,range,wb_pip_line,2942,-13.5,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+PLW,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+PLW,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+PNG,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.40 a day by the published rule: 3.00.,
+PNG,poverty_line,,range,wb_pip_line,752,-13.8,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+PNG,below_poverty_line,,total,wb_pip,0.4321,-0.5,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 43.2%.,2009
+PNG,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+PNG,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+POL,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 41.59 a day by the published rule: 22.09.,
+POL,poverty_line,,range,wb_pip_line,4888,-10.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+POL,below_poverty_line,,total,wb_pip,0.1247,17.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 12.5%.,2023
+POL,poverty_line,,second_source,eurostat_ilc_li,8132,49.2,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 7197 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+POL,below_poverty_line,,second_source,eurostat_ilc_li,0.074,-30.1,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2025
+PRI,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 42.08 a day by the published rule: 22.34.,
+PRI,poverty_line,,range,wb_pip_line,7425,-10.6,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+PRI,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+PRI,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+PRT,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 34.42 a day by the published rule: 18.51.,
+PRT,poverty_line,,range,wb_pip_line,5095,-8.4,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+PRT,below_poverty_line,,total,wb_pip,0.1471,12.9,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 14.7%.,2023
+PRT,poverty_line,,second_source,eurostat_ilc_li,8173,47,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 7233 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+PRT,below_poverty_line,,second_source,eurostat_ilc_li,0.097,-25.6,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2025
+PRY,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 15.39 a day by the published rule: 8.99.,
+PRY,poverty_line,,range,wb_pip_line,1338,-10,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+PRY,below_poverty_line,,total,wb_pip,0.2262,0.9,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 22.6%.,2024
+PRY,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+PRY,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+PSE,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 9.82 a day by the published rule: 6.21.,
+PSE,below_poverty_line,,total,wb_pip,0.2476,-0.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 24.8%.,2023
+PSE,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+PSE,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+QAT,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 72.42 a day by the published rule: 37.51.,
+QAT,poverty_line,,range,wb_pip_line,9012,-25.3,differs_explained,researcher-3,2026-12-30,"Turned into dollars by the prices of all that the country produces instead of what households buy. The two differ much here, as prices or the exchange rate moved fast since 2021, or the country sells much abroad.",
+QAT,below_poverty_line,,total,wb_pip,0.1786,1.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 17.9%.,2017
+QAT,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+QAT,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ROU,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 32.06 a day by the published rule: 17.33.,
+ROU,poverty_line,,range,wb_pip_line,3492,-7.5,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+ROU,below_poverty_line,,total,wb_pip,0.1748,0.6,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 17.5%.,2023
+ROU,poverty_line,,second_source,eurostat_ilc_li,4625,22.5,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 4093 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+ROU,below_poverty_line,,second_source,eurostat_ilc_li,0.124,-28.7,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2025
+RUS,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 35.85 a day by the published rule: 19.22.,
+RUS,poverty_line,,range,wb_pip_line,2907,-5.2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+RUS,below_poverty_line,,total,wb_pip,0.1457,7.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 14.6%.,2023
+RUS,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+RUS,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+RWA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.67 a day by the published rule: 3.13.,
+RWA,poverty_line,,range,wb_pip_line,361.1,6.2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+RWA,below_poverty_line,,total,wb_pip,0.3831,-0.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 38.3%.,2023
+RWA,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+RWA,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SAU,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 51.20 a day by the published rule: 26.90.,
+SAU,poverty_line,,range,wb_pip_line,5359,-8,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+SAU,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SAU,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SDN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.42 a day by the published rule: 3.01.,
+SDN,poverty_line,,range,wb_pip_line,682.7,-29.4,differs_explained,researcher-3,2026-12-30,"Turned into dollars by the prices of all that the country produces instead of what households buy. The two differ much here, as prices or the exchange rate moved fast since 2021, or the country sells much abroad.",
+SDN,below_poverty_line,,total,wb_pip,0.4088,-1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 40.9%.,2014
+SDN,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SDN,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SEN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 5.36 a day by the published rule: 3.98.,
+SEN,poverty_line,,range,wb_pip_line,616.6,-8.2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+SEN,below_poverty_line,,total,wb_pip,0.2982,-0.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 29.8%.,2021
+SEN,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SEN,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SGP,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 132.60 a day by the published rule: 67.60.,
+SGP,poverty_line,,range,wb_pip_line,17470,-24,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+SGP,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SGP,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SLB,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.08 a day by the published rule: 3.00.,
+SLB,poverty_line,,range,wb_pip_line,959,-18.5,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+SLB,below_poverty_line,,total,wb_pip,0.4779,-0.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 47.8%.,2012
+SLB,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SLB,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SLE,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.70 a day by the published rule: 3.15.,
+SLE,below_poverty_line,,total,wb_pip,0.3773,-1.4,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 37.7%.,2018
+SLE,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SLE,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SLV,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 12.45 a day by the published rule: 7.52.,
+SLV,poverty_line,,range,wb_pip_line,1314,-14.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+SLV,below_poverty_line,,total,wb_pip,0.2351,1.8,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 23.5%.,2023
+SLV,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SLV,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SOM,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 2.41 a day by the published rule: 3.00.,
+SOM,poverty_line,,range,wb_pip_line,519.9,-4.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+SOM,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SOM,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SRB,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 22.97 a day by the published rule: 12.78.,
+SRB,poverty_line,,range,wb_pip_line,2616,-11.7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+SRB,below_poverty_line,,total,wb_pip,0.1843,4.9,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 18.4%.,2023
+SRB,poverty_line,,second_source,eurostat_ilc_li,4408,48.8,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 3901 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+SRB,below_poverty_line,,second_source,eurostat_ilc_li,0.139,-20.9,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2025
+SSD,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 1.26 a day by the published rule: 3.00.,
+SSD,poverty_line,,range,wb_pip_line,412,96.9,differs_explained,researcher-3,2026-12-30,"Turned into dollars by the prices of all that the country produces instead of what households buy. The two differ much here, as prices or the exchange rate moved fast since 2021, or the country sells much abroad.",
+SSD,below_poverty_line,,total,wb_pip,0.8234,-4.5,differs_explained,researcher-3,2026-12-30,"Worked out again from the shares of the ten income tenths of the same survey: 82.3%. Tenths are too coarse here, or incomes at the bottom changed since the survey.",2016
+SSD,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SSD,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+STP,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 5.98 a day by the published rule: 4.29.,
+STP,poverty_line,,range,wb_pip_line,1160,-7.7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+STP,below_poverty_line,,total,wb_pip,0.3069,-1.6,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 30.7%.,2017
+STP,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+STP,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SUR,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 14.79 a day by the published rule: 8.70.,
+SUR,poverty_line,,range,wb_pip_line,1198,-24.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+SUR,below_poverty_line,,total,wb_pip,0.2132,-1.6,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 21.3%.,2022
+SUR,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SUR,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SVK,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 25.21 a day by the published rule: 13.90.,
+SVK,poverty_line,,range,wb_pip_line,3560,-18.6,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+SVK,below_poverty_line,,total,wb_pip,0.1403,15.5,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 14.0%.,2023
+SVK,poverty_line,,second_source,eurostat_ilc_li,7339,67.7,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 6495 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+SVK,below_poverty_line,,second_source,eurostat_ilc_li,0.068,-44,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2025
+SVN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 50.31 a day by the published rule: 26.46.,
+SVN,poverty_line,,range,wb_pip_line,7351,-8.4,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+SVN,below_poverty_line,,total,wb_pip,0.08408,20.6,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 8.4%.,2023
+SVN,poverty_line,,second_source,eurostat_ilc_li,11530,43.8,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 10208 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+SVN,below_poverty_line,,second_source,eurostat_ilc_li,0.073,4.7,agrees,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Within 3 points.",2025
+SWE,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 55.84 a day by the published rule: 29.22.,
+SWE,poverty_line,,range,wb_pip_line,10660,-8.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+SWE,below_poverty_line,,total,wb_pip,0.1384,12.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 13.8%.,2023
+SWE,poverty_line,,second_source,eurostat_ilc_li,16140,38.9,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 14287 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+SWE,below_poverty_line,,second_source,eurostat_ilc_li,0.095,-23.1,agrees,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Within 3 points.",2025
+SWZ,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.70 a day by the published rule: 3.15.,
+SWZ,poverty_line,,range,wb_pip_line,458.9,-2.2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+SWZ,below_poverty_line,,total,wb_pip,0.4204,-2.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 42.0%.,2016
+SWZ,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SWZ,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SXM,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 35.77 a day by the published rule: 19.19.,
+SXM,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SXM,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SYC,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 21.74 a day by the published rule: 12.17.,
+SYC,poverty_line,,range,wb_pip_line,2820,-7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+SYC,below_poverty_line,,total,wb_pip,0.1882,8,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 18.8%.,2018
+SYC,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+SYC,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TCA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 44.91 a day by the published rule: 23.75.,
+TCA,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TCA,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TCD,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.63 a day by the published rule: 3.12.,
+TCD,poverty_line,,range,wb_pip_line,470.8,-1.7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+TCD,below_poverty_line,,total,wb_pip,0.4132,1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 41.3%.,2022
+TCD,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TCD,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TGO,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 4.18 a day by the published rule: 3.39.,
+TGO,poverty_line,,range,wb_pip_line,491.5,-10.6,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+TGO,below_poverty_line,,total,wb_pip,0.3671,-1.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 36.7%.,2021
+TGO,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TGO,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+THA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 15.93 a day by the published rule: 9.26.,
+THA,poverty_line,,range,wb_pip_line,1214,-6.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+THA,below_poverty_line,,total,wb_pip,0.1655,3.9,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 16.6%.,2024
+THA,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+THA,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TJK,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 7.92 a day by the published rule: 5.26.,
+TJK,poverty_line,,range,wb_pip_line,620.9,-14.9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+TJK,below_poverty_line,,total,wb_pip,0.2576,1.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 25.8%.,2024
+TJK,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TJK,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TKM,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 10.87 a day by the published rule: 6.74.,
+TKM,poverty_line,,range,wb_pip_line,832.7,-35.8,differs_explained,researcher-3,2026-12-30,"Turned into dollars by the prices of all that the country produces instead of what households buy. The two differ much here, as prices or the exchange rate moved fast since 2021, or the country sells much abroad.",
+TKM,below_poverty_line,,total,wb_pip,0.2278,3.8,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 22.8%.,1998
+TKM,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TKM,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TLS,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.04 a day by the published rule: 3.00.,
+TLS,poverty_line,,range,wb_pip_line,367.1,-49.6,differs_explained,researcher-3,2026-12-30,"Turned into dollars by the prices of all that the country produces instead of what households buy. The two differ much here, as prices or the exchange rate moved fast since 2021, or the country sells much abroad.",
+TLS,below_poverty_line,,total,wb_pip,0.4862,0.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 48.6%.,2014
+TLS,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TLS,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TON,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 12.22 a day by the published rule: 7.41.,
+TON,poverty_line,,range,wb_pip_line,2363,-9.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+TON,below_poverty_line,,total,wb_pip,0.1507,9.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 15.1%.,2021
+TON,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TON,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TTO,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 29.48 a day by the published rule: 16.04.,
+TTO,poverty_line,,range,wb_pip_line,3478,-12.2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+TTO,below_poverty_line,,total,wb_pip,0.2158,0.2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 21.6%.,1992
+TTO,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TTO,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TUN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 13.39 a day by the published rule: 8.00.,
+TUN,poverty_line,,range,wb_pip_line,1040,-8.4,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+TUN,below_poverty_line,,total,wb_pip,0.1831,2.9,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 18.3%.,2021
+TUN,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TUN,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TUR,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 29.71 a day by the published rule: 16.16.,
+TUR,poverty_line,,range,wb_pip_line,2943,14.9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+TUR,below_poverty_line,,total,wb_pip,0.1963,1.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 19.6%.,2023
+TUR,poverty_line,,second_source,eurostat_ilc_li,3411,33.2,differs_explained,researcher-3,2026-12-30,"Eurostat, one adult living alone, half of the median, 3019 euro in 2025. Eurostat counts what a person alone needs, the World Bank divides the income of a household evenly by its members, which gives less for each.",2025
+TUR,below_poverty_line,,second_source,eurostat_ilc_li,0.155,-20.1,differs_explained,researcher-3,2026-12-30,"Eurostat, share below half of the median, 2025. Eurostat gives children and second adults a smaller weight than the World Bank, and its line is half of the median without the 1.30 dollars.",2025
+TUV,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 10.52 a day by the published rule: 6.56.,
+TUV,poverty_line,,range,wb_pip_line,2855,15.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+TUV,below_poverty_line,,total,wb_pip,0.2279,-6.5,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 22.8%.,2010
+TUV,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TUV,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TWN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 52.09 a day by the published rule: 27.35.,
+TWN,poverty_line,,range,wb_pip_line,5113,-7.1,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+TWN,below_poverty_line,,total,wb_pip,0.1144,18.8,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 11.4%.,2021
+TWN,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TWN,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TZA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.22 a day by the published rule: 3.00.,
+TZA,poverty_line,,range,wb_pip_line,386,13.7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+TZA,below_poverty_line,,total,wb_pip,0.4506,-1.4,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 45.1%.,2018
+TZA,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+TZA,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+UGA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 2.92 a day by the published rule: 3.00.,
+UGA,poverty_line,,range,wb_pip_line,443.2,-8.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+UGA,below_poverty_line,,total,wb_pip,0.5136,-0.9,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 51.4%.,2023
+UGA,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+UGA,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+UKR,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 13.96 a day by the published rule: 8.28.,
+UKR,poverty_line,,range,wb_pip_line,1097,7.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+UKR,below_poverty_line,,total,wb_pip,0.1169,14.7,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 11.7%.,2020
+UKR,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+UKR,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+URY,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 27.55 a day by the published rule: 15.07.,
+URY,poverty_line,,range,wb_pip_line,4238,-10.6,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+URY,below_poverty_line,,total,wb_pip,0.205,0.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 20.5%.,2024
+URY,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+URY,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+USA,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 73.23 a day by the published rule: 37.92.,
+USA,poverty_line,,range,wb_pip_line,16200,-1.6,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+USA,below_poverty_line,,total,wb_pip,0.2013,-0.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 20.1%.,2024
+USA,poverty_line,,second_source,us_hhs_poverty,15960,-3,agrees,researcher-3,2026-12-30,The US government guideline for a person living alone.,2026
+USA,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,"The US poverty rate uses another line for families and income before tax, so it cannot be compared directly.",
+UZB,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 16.53 a day by the published rule: 9.57.,
+UZB,poverty_line,,range,wb_pip_line,1195,1.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+UZB,below_poverty_line,,total,wb_pip,0.1836,6.9,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 18.4%.,2025
+UZB,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+UZB,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+VCT,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 11.92 a day by the published rule: 7.26.,
+VCT,poverty_line,,range,wb_pip_line,1639,-16.3,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+VCT,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+VCT,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+VEN,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 14.47 a day by the published rule: 8.54.,
+VEN,below_poverty_line,,total,wb_pip,0.2147,-16.5,differs_explained,researcher-3,2026-12-30,"Worked out again from the shares of the ten income tenths of the same survey: 21.5%. Tenths are too coarse here, or incomes at the bottom changed since the survey.",2006
+VEN,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+VEN,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+VNM,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 14.90 a day by the published rule: 8.75.,
+VNM,poverty_line,,range,wb_pip_line,1047,-0.5,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+VNM,below_poverty_line,,total,wb_pip,0.1935,2,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 19.4%.,2022
+VNM,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+VNM,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+VUT,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 4.81 a day by the published rule: 3.70.,
+VUT,poverty_line,,range,wb_pip_line,1393,-14.7,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+VUT,below_poverty_line,,total,wb_pip,0.3382,-0.4,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 33.8%.,2019
+VUT,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+VUT,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+WSM,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 9.83 a day by the published rule: 6.21.,
+WSM,poverty_line,,range,wb_pip_line,1672,-10.4,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+WSM,below_poverty_line,,total,wb_pip,0.2116,0.5,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 21.2%.,2013
+WSM,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+WSM,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+XKX,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 13.18 a day by the published rule: 7.89.,
+XKX,below_poverty_line,,total,wb_pip,0.2679,0,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 26.8%.,2022
+XKX,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+XKX,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+YEM,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 2.05 a day by the published rule: 3.00.,
+YEM,poverty_line,,range,wb_pip_line,336.9,-53.6,differs_explained,researcher-3,2026-12-30,"Turned into dollars by the prices of all that the country produces instead of what households buy. The two differ much here, as prices or the exchange rate moved fast since 2021, or the country sells much abroad.",
+YEM,below_poverty_line,,total,wb_pip,0.7209,-2.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 72.1%.,2014
+YEM,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+YEM,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ZAF,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 6.52 a day by the published rule: 4.56.,
+ZAF,poverty_line,,range,wb_pip_line,818,-4.2,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+ZAF,below_poverty_line,,total,wb_pip,0.3346,-1.3,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 33.5%.,2022
+ZAF,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ZAF,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ZMB,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 1.76 a day by the published rule: 3.00.,
+ZMB,poverty_line,,range,wb_pip_line,411.2,-4.9,agrees,researcher-3,2026-12-30,Turned into dollars by the prices of all that the country produces instead of what households buy.,
+ZMB,below_poverty_line,,total,wb_pip,0.6918,-1.4,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 69.2%.,2022
+ZMB,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ZMB,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ZWE,poverty_line,,source_reread,wb_pip_line,,,agrees,researcher-3,2026-12-30,Worked out again from the median of 3.23 a day by the published rule: 3.00.,
+ZWE,poverty_line,,range,wb_pip_line,568.4,39.4,differs_explained,researcher-3,2026-12-30,"Turned into dollars by the prices of all that the country produces instead of what households buy. The two differ much here, as prices or the exchange rate moved fast since 2021, or the country sells much abroad.",
+ZWE,below_poverty_line,,total,wb_pip,0.4554,-2.1,agrees,researcher-3,2026-12-30,Worked out again from the shares of the ten income tenths of the same survey: 45.5%.,2019
+ZWE,poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,
+ZWE,below_poverty_line,,second_source,,,,no_second_source,researcher-3,2026-12-30,No other publisher uses one rule for this country.,

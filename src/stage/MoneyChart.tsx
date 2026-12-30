@@ -5,10 +5,9 @@ import { pointIn } from '../app/bigScreen';
 import { useGlide } from '../curves/useGlide';
 import { useSize } from '../curves/useSize';
 import { countsSpending } from '../app/facts';
-import { gapNameIn } from '../app/worldGap';
 import { useCountry } from '../app/simulator';
-import { fifthsRatio, metricInfo, WORLD } from '../contract';
-import type { Country, MetricId, Ranges, Run, SeriesRange, SimulatedFigure } from '../contract';
+import { WORLD } from '../contract';
+import type { MetricId, Ranges, Run, SeriesRange, SimulatedFigure } from '../contract';
 import type { StageClock } from './clock';
 import styles from './stage.module.css';
 import { useEntry } from './useClock';
@@ -23,6 +22,7 @@ import { bandAround, extentOf, rangeInWords, rangeOf } from './ranges';
 import { roughChange, roughFrom, roughMoney } from './rough';
 import { ChangeBar, mostOf, sayLeft } from '../design/values';
 import { lettersIn } from './shares';
+import { shownSeries } from './shownSeries';
 import { useSpoken } from './spoken';
 import { useTour } from './tour';
 import { isWhole } from './whole';
@@ -47,7 +47,7 @@ const PAD = 6;
 const LEAST_RANGE = 0.04;
 
 /** The sign of the notice at the top, where a number is only a rough one. Its (i) says why. */
-const RoughSign = () => (
+export const RoughSign = () => (
   <svg className={styles.roughSign} viewBox="0 0 16 16" role="img" aria-label="Very unsure:">
     <path d="M8 1.6 15 14.2H1zM8 6.2v4M8 12v.2" />
   </svg>
@@ -201,23 +201,6 @@ function Counted({ iso3, gini }: { readonly iso3: string; readonly gini: string 
   ) : (
     <span className={styles.behind}> ({gini})</span>
   );
-}
-
-/** Inequality is shown as how many times the highest fifth earns what the lowest does. Nobody has to know what a Gini is. */
-function shownSeries(run: Run, id: MetricId, country: Country | undefined) {
-  if (id === 'gini') {
-    const values = fifthsRatio(run);
-    const short = 'Highest to lowest 20%';
-    const name = gapNameIn(run.scenario.where, country);
-    return { name, short, values, baseline: values[0]! };
-  }
-  const { name } = metricInfo(id);
-  if (id === 'welfareCost' && run.scenario.policy) {
-    // What an answer costs is a sum over the whole run, which its list says.
-    const without = `${name}, without what the answer costs`;
-    return { name: without, short: 'Other welfare costs', ...run.metrics[id] };
-  }
-  return { name, short: name, ...run.metrics[id] };
 }
 
 /** Whether months were added to a run that was there already. */

@@ -272,6 +272,10 @@ const SAID: Readonly<Record<string, Said>> = {
     percent,
     'Companies pay off about # of their debt each year, interest and principal together.',
   ],
+  nonwork_time_value: [
+    percent,
+    'Time for rest, care and work at home is worth about # of the pay before tax in a full-time job. Benefits come on top.',
+  ],
   informal_pay_gap: [
     percent,
     'The same person earns # less an hour in informal work than in a formal job.',

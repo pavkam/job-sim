@@ -51,7 +51,6 @@ export function readMoneyRules(effects: Effects) {
     kink: effects.of('phillips_kink'),
     anchoring: effects.of('inflation_anchoring'),
     onInflation: effects.of('rate_rule_inflation'),
-    onSlack: effects.of('rate_rule_output_gap'),
     /** The rule's weight on last quarter's rate, per month. */
     smoothing: effects.of('rate_smoothing') ** (1 / 3),
     floor: effects.of('rate_floor'),
@@ -80,6 +79,8 @@ export const SLUMP_FROM = 0.005;
  * spends less, the model makes into fewer jobs, less pay and less spending again. Measured with .tmp/money/calibrate.mjs.
  */
 export const PUSH_PER_EFFECT = 0.6;
+/** Months over which the bank means to close the gap: the lag after which rate_on_gdp is felt in full (its lag_months). */
+export const CLOSE_WITHIN = 18;
 
 const USD = { decidedBy: 'the US Federal Reserve' };
 const EUR = { decidedBy: 'the European Central Bank' };
@@ -126,8 +127,8 @@ const RATE_CAUSES = {
   },
   sales: {
     up: 'Companies sell more than they can make, so the central bank raises its rate',
-    down: 'Companies sell less than they could make, so the central bank lowers its rate',
-    effects: ['rate_rule_output_gap', 'rate_unemployment_fade', 'rate_smoothing'],
+    down: 'Companies sell less than they could make, so the central bank lowers its rate until they sell it',
+    effects: ['rate_on_gdp', 'rate_unemployment_fade', 'rate_on_gdp_slump', 'qe_points'],
   },
   floor: {
     up: 'The rate cannot go lower than its floor',
@@ -167,6 +168,7 @@ function none(setup: MoneySetup): Money {
     investmentPush: 0,
     cheaper: 0,
     costLevel: 1,
+    expectedRate: () => setup.policyRate0(),
   });
   return { step: () => now };
 }
@@ -195,8 +197,11 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
     inflation: 0,
     expected: 0,
     wishedPrices: 0,
-    wishedGap: 0,
+    /** How far the bank has moved its rate to close the gap between what companies could make and what they sell. */
+    closing: 0,
     felt: 0,
+    /** The part of that which is felt by now: today's GDP already holds it. */
+    feltClosing: 0,
     priceLevel: 1,
     cheaper: 0,
     /** How far normal unemployment has followed the rise since the start. */
@@ -209,6 +214,21 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
   const prices = line().fill(setup.pricesTimes ?? 1);
   const costLevels = line().fill(1);
   const gaps: number[] = [];
+  /** The output gap of each month, for what people expect of the rate. */
+  const gapsOut: number[] = [];
+  function expectedMean(years: number, away: number, gapNow: number, gapBefore: number): number {
+    const months = Math.max(1, Math.round(years * 12));
+    // How fast the gap has closed over the past year: where it hasn't, people expect the rate to stay where it is.
+    const closedAMonth = (Math.sign(-gapNow) * (gapNow - gapBefore)) / 12;
+    const lasts =
+      Math.abs(gapNow) < 1e-9 ? 0 : closedAMonth > 0 ? Math.abs(gapNow) / closedAMonth : Infinity;
+    let sum = 0;
+    for (let t = 0; t < months; t++) {
+      const back = t < lasts ? 1 : Math.max(0, 1 - (t - lasts) / CLOSE_WITHIN);
+      sum += away * back;
+    }
+    return Math.max(e.floor, rate0 + sum / months);
+  }
   const parts = {
     prices: line(),
     sales: line(),
@@ -229,10 +249,10 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
     // What the rule leans on, as the Fed writes it: last month's GDP against what companies could make, the output gap. Jobs gone
     // because companies need fewer people leave what can be made as it was and no rate brings them back; jobs gone because
     // customers are missing leave goods unsold, and once sales are back at what companies can make the bank stops cutting.
-    const outputGap =
-      month > 1 && gdp0 > 0
-        ? (book.change('gdp', month - 1) - book.change('capacity', month - 1)) / gdp0
-        : 0;
+    // People hired beyond the start because sales rose make more this month, but that is the boom itself and not what companies
+    // can make in normal times. Were they counted, GDP could never stand above it, and the bank would only ever cut.
+    const normally = book.change('capacity', month - 1) - book.part('capacity', 'grown', month - 1);
+    const outputGap = month > 1 && gdp0 > 0 ? (book.change('gdp', month - 1) - normally) / gdp0 : 0;
     // Expectations hold most of a change in inflation at the target, and follow the rest within about a year.
     at.expected += ((1 - e.anchoring) * at.inflation - at.expected) / 12;
     // A flat Phillips curve: people out of work push prices down a little, and beyond the kink no further, because pay is
@@ -267,16 +287,27 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
     // Smoothly, so that a country near either end doesn't jump when prices move a little.
     const far = Math.min(1, Math.max(0, (above - e.fade) / e.fade));
     const leans = 1 - far * far * (3 - 2 * far);
-    at.wishedGap =
-      e.smoothing * at.wishedGap + (1 - e.smoothing) * weight * leans * e.onSlack * outputGap;
-    const ruled = at.wishedPrices + at.wishedGap;
+    // The bank works out the rate that closes the gap from what its own rate does to GDP (rate_on_gdp, felt in full after its
+    // lag). Today's GDP already holds the part of its help that is felt, so the gap without help is today's and that part. It
+    // moves to the rate that closes this over the lag, and so counts what it has ordered and nobody feels yet. In a union the
+    // gap is that of all members, of which this country is a part. Below the floor it is a wish, never more than would close
+    // the gap, so it doesn't grow while the floor holds the rate.
+    gapsOut[month] = outputGap;
+    const perShare = -e.onGdp * 100;
+    if (setup.heldAt === undefined && perShare > 0) {
+      const needed = weight * (outputGap / perShare + at.feltClosing);
+      // Raising its rate in a boom costs a bank none of its word: only cuts wait for inflation.
+      const pace = needed < at.closing ? leans : 1;
+      at.closing += (pace * (needed - at.closing)) / CLOSE_WITHIN;
+    }
+    const ruled = at.wishedPrices + at.closing;
     const wished = rate0 + (setup.heldAt ?? ruled);
     const policyRate = Math.max(e.floor, wished);
     if (month <= months) {
       rates[month] = policyRate;
       prices[month] = at.priceLevel * (setup.pricesTimes ?? 1);
       parts.prices[month] = at.wishedPrices;
-      parts.sales[month] = at.wishedGap;
+      parts.sales[month] = at.closing;
       // What the floor (or a rate held for a test) adds: the rest, so that the parts add up to the rate's change.
       parts.floor[month] = policyRate - rate0 - ruled;
       parts.slack[month] = sums.slack;
@@ -294,6 +325,10 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
     const sinking = Math.min(1, Math.max(0, risen / SLUMP_FROM));
     const felt = 1 - (1 - e.inSlump) * sinking;
     at.felt += (realRate * 100 * felt - at.felt) / FELT_WITHIN;
+    // The part of it that the bank gave for the gap, bonds included, felt alike: what its rate on prices leaves of the cut.
+    const given = policyRate - bonds - rate0 - at.wishedPrices;
+    const forGap = Math.min(Math.max(given, Math.min(0, at.closing)), Math.max(0, at.closing));
+    at.feltClosing += (forGap * felt - at.feltClosing) / FELT_WITHIN;
     const push = PUSH_PER_EFFECT * e.onGdp * at.felt * gdp0;
     return {
       inflation: at.inflation,
@@ -306,6 +341,8 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
       investmentPush: push * (1 - toHomes),
       cheaper: at.cheaper,
       costLevel: costsNow,
+      expectedRate: (years: number) =>
+        expectedMean(years, policyRate - rate0, outputGap, gapsOut[month - 12] ?? 0),
     };
   }
   function finish(): RunMoney {

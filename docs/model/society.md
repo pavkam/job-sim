@@ -58,7 +58,7 @@ $$
 ## Example
 
 <!-- example:society -->
-The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years: the Gini rises from 41.76 to 41.91, by 0.15 points: 0.05 because people lost their jobs, 0.04 because pay fell and 0.06 because owners get more. Resentment rises from 0.634 to 0.649. The chance of unrest within a year rises from 2.0% to 2.1%, from 0.5% to 5.6% with its three rules at their ends. Police and prisons cost $2.5bn a year more.
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years: the Gini rises from 41.76 to 41.90, by 0.14 points: 0.04 because people lost their jobs, 0.04 because pay fell and 0.06 because owners get more. Resentment rises from 0.634 to 0.647. The chance of unrest within a year rises from 2.0% to 2.1%, from 0.5% to 5.5% with its three rules at their ends. Police and prisons cost $2.0bn a year more.
 <!-- /example -->
 
 ## What it leaves out

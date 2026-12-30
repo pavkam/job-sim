@@ -11,4 +11,4 @@
 
 **Also considered.** One measured effect for each link, as the engine began. It is quick to build and each number has a source, but the links don't know each other: money can vanish between them, and all countries react alike.
 
-**What follows.** The fitted links are replaced one by one, the largest influence first. Until then each stands in the list of effects as what it is. Misses against the real crises may grow for a while, and the page shows them.
+**What follows.** The fitted links are replaced one by one, the largest influence first, in the order of [Where each number comes from](../model/effects-by-kind.md). Until then each stands in the list of effects as what it is. Misses against the real crises may grow for a while, and the page shows them.

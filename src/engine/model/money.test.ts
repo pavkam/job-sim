@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Book } from './book';
 import type { Effects } from './effects';
-import { beginMoney, FELT_WITHIN } from './money';
+import { beginMoney, CLOSE_WITHIN, FELT_WITHIN, PUSH_PER_EFFECT } from './money';
 import type { Work } from './month';
 
 /** The money effects at the defaults of data/effects/money.csv. */
@@ -10,7 +10,6 @@ const RULES: Record<string, number> = {
   phillips_kink: 0.05,
   inflation_anchoring: 0.8,
   rate_rule_inflation: 1.5,
-  rate_rule_output_gap: 1,
   rate_smoothing: 0.85,
   rate_floor: 0,
   qe_points: 1.2,
@@ -29,6 +28,7 @@ const effects = { of: (id: string) => RULES[id]! } as unknown as Effects;
 const bookWith = (gap: number) =>
   ({
     change: (id: string) => (id === 'gdp' ? -2 * gap * 1000 : id === 'capacity' ? 0 : gap),
+    part: () => 0,
   }) as unknown as Book;
 const setup = {
   policyRate0: () => 0.04,
@@ -76,7 +76,9 @@ describe('money', () => {
   it("leaves prices and the rate where they started under 'none', and needs the effects for any other kind", () => {
     const money = beginMoney('none', { policyRate0: () => 0.04 });
     const first = money.step(1, {} as Work, {} as Book);
-    expect({ ...first }).toEqual({
+    const { expectedRate, ...rest } = first;
+    expect(expectedRate(5)).toBe(0.04);
+    expect(rest).toEqual({
       inflation: 0,
       priceLevel: 1,
       policyRate: 0.04,
@@ -132,9 +134,20 @@ describe('money', () => {
     // One point more unemployment: the curve lowers inflation by 0.2 points, a quarter more once expectations follow.
     const now = run('target', 0.01, 240);
     expect(now.inflation).toBeCloseTo(-0.002 / 0.8, 5);
-    // The rule: 1.5 times inflation and twice the gap, smoothed, in full after twenty years.
-    expect(now.policyRate).toBeCloseTo(0.04 + 1.5 * -0.0025 - 2 * 0.01, 4);
+    // A gap that lasts: the bank cuts on until the floor, since its cut never closes a gap that stays.
+    expect(now.policyRate).toBe(0);
     expect(run('target', 0.1, 120).policyRate).toBe(0);
+    // It moves to the rate that closes the gap over the 18 months until its rate is felt in full: with GDP 2% below what
+    // companies can make and 0.6% of GDP per point of rate, 2/0.6 points over 18 months. The first month in full, then by less,
+    // since a part of its help is on its way.
+    const money = beginMoney('target', { ...setup, months: 12 });
+    for (let m = 1; m <= 12; m++) {
+      money.step(m, {} as Work, bookWith(0.01));
+    }
+    const closing = money.finish!().policyRate.causes.find(({ id }) => id === 'sales')!.values;
+    expect(closing[2]).toBeCloseTo(-0.02 / 0.6 / CLOSE_WITHIN, 10);
+    expect(closing[12]! - closing[11]!).toBeLessThan(0);
+    expect(closing[12]! - closing[11]!).toBeGreaterThan(closing[2]!);
     // Cheaper money pushes spending and investment up, by their shares.
     expect(now.spendingPush).toBeGreaterThan(0);
     expect(now.spendingPush / now.investmentPush).toBeCloseTo(3, 6);
@@ -167,28 +180,60 @@ describe('money', () => {
   });
 
   it('cuts less for the jobless where inflation already stands far above what people expect', () => {
-    const anchored = run('target', 0.01, 60);
-    const high = run('target', 0.01, 60, { inflationAbove0: () => 0.05 });
-    const halfway = run('target', 0.01, 60, { inflationAbove0: () => 0.015 });
+    const anchored = run('target', 0.01, 12);
+    const high = run('target', 0.01, 12, { inflationAbove0: () => 0.05 });
+    const halfway = run('target', 0.01, 12, { inflationAbove0: () => 0.015 });
     expect(high.policyRate).toBeGreaterThan(halfway.policyRate);
     expect(halfway.policyRate).toBeGreaterThan(anchored.policyRate);
     // Two points above or more: only falling prices move the bank.
     expect(high.policyRate).toBeCloseTo(
-      run('target', 0.01, 60, { inflationAbove0: () => 0.2 }).policyRate,
+      run('target', 0.01, 12, { inflationAbove0: () => 0.2 }).policyRate,
       10,
     );
   });
 
   it("gives a basket and another country's currency the rate from abroad, as a peg", () => {
+    const plain = ({ expectedRate, ...rest }: ReturnType<typeof run>) => ({
+      ...rest,
+      in5: expectedRate(5),
+    });
     const peg = run('peg', 0.03, 120);
-    expect(run('basket', 0.03, 120)).toEqual(peg);
-    expect(run('dollarised', 0.03, 120)).toEqual(peg);
+    expect(plain(run('basket', 0.03, 120))).toEqual(plain(peg));
+    expect(plain(run('dollarised', 0.03, 120))).toEqual(plain(peg));
     expect(peg.policyRate).toBe(0.04);
   });
 
+  /** GDP that lacks 2% for good, but for what the bank's help makes of it: the gap a month later. */
+  const lastingGap = (use: 'target' | 'union', months: number, more = {}) => {
+    const money = beginMoney(use, { ...setup, ...more });
+    const gaps = [-0.02];
+    for (let m = 1; m <= months; m++) {
+      const gdp = gaps.at(-1)! * 1000;
+      const book = { change: (id: string) => (id === 'gdp' ? gdp : 0), part: () => 0 };
+      const now = money.step(m, {} as Work, book as unknown as Book);
+      gaps.push(-0.02 + (now.spendingPush + now.investmentPush) / PUSH_PER_EFFECT / 1000);
+    }
+    return gaps;
+  };
+
+  it('closes a gap that would last, and hardly passes it on the way', () => {
+    const gaps = lastingGap('target', 240);
+    expect(gaps.at(-1)).toBeCloseTo(0, 6);
+    expect(Math.max(...gaps)).toBeLessThan(0.02 / 10);
+    // Where inflation is high it waits, and gets there all the same.
+    const slow = lastingGap('target', 1200, { inflationAbove0: () => 0.015 });
+    expect(slow[36]).toBeLessThan(gaps[36]!);
+    expect(slow.at(-1)).toBeCloseTo(0, 6);
+  });
+
+  it("closes the union's gap, not that of one member: with a quarter of the union, three quarters of it stay", () => {
+    expect(lastingGap('union', 480).at(-1)).toBeCloseTo(-0.02 * 0.75, 6);
+  });
+
   it('lets a union member move its bank by its weight, and a peg not at all', () => {
-    const own = run('target', 0.01, 240).policyRate - 0.04;
-    expect(run('union', 0.01, 240).policyRate - 0.04).toBeCloseTo(0.25 * own, 6);
+    // The first move, before any help is felt.
+    const own = run('target', 0.01, 2).policyRate - 0.04;
+    expect(run('union', 0.01, 2).policyRate - 0.04).toBeCloseTo(0.25 * own, 10);
     const pegged = run('peg', 0.01, 240);
     expect(pegged.policyRate).toBe(0.04);
     // Prices fall all the same, so money gets dearer after inflation and spending falls.

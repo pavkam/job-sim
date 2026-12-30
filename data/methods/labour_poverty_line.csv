@@ -1,0 +1,11 @@
+method_id,title,explanation,formula,inputs
+m_poverty_line,The poverty line in dollars a year,"What counts as poor depends on where one lives. We use one rule for all countries, the World Bank's societal poverty line: 1.30 dollars a day plus half of what the person in the middle of the country lives on, and never less than 3 dollars a day. The dollars are international dollars of 2021, which buy the same everywhere.
+
+To put it beside pay, we turn it into the country's own money with the price level of 2021, add how much prices have risen up to 2025 (IMF), and change it into US dollars at the average market rate of 2025.
+
+The line is for one person, after taxes and with help from the state. Pay is before tax, and one pay often feeds several people: multiply the line by the number of people for each person at work (population over employment) to see what a worker must earn, on average, to keep a family out of poverty.",line = line per day * 365 * price level 2021 * (prices 2025 / prices 2021) / exchange rate 2025,poverty_line
+m_poverty_line_gdp,The poverty line where prices or the exchange rate cannot be used,"What counts as poor depends on where one lives. We use one rule for all countries, the World Bank's societal poverty line: 1.30 dollars a day plus half of what the person in the middle of the country lives on, and never less than 3 dollars a day. The dollars are international dollars of 2021, which buy the same everywhere.
+
+For this country the rise of prices or the market exchange rate is missing, or still counts in the money from before a currency reform. So we turn the line into US dollars with the ratio of its GDP in dollars of today to its GDP in international dollars of 2021, which holds both at once but for all goods, not only what households buy.
+
+The line is for one person, after taxes and with help from the state. Pay is before tax, and one pay often feeds several people: multiply the line by the number of people for each person at work (population over employment) to see what a worker must earn, on average, to keep a family out of poverty.",line = line per day * 365 * GDP in US dollars / GDP in international dollars of 2021,poverty_line

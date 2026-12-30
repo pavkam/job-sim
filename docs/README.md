@@ -2,7 +2,7 @@
 
 If AI Works is a teaching app. You draw how many jobs disappear in a country, or in the whole world, and watch what follows month by month: who finds other work, who lives on benefits, how pay, spending, companies, the state, debts and society react. It is a model for learning how these things hang together. It is not a forecast.
 
-These pages explain how the simulation works: what each step does, the formula behind it, why we chose that formula, and what it leaves out. They don't list data. Where the numbers come from is in [research](research/).
+These pages explain how the simulation works: what each step does, the formula behind it, why we chose that formula, and what it leaves out. The aim is that each rule comes from economic theory or accounting and its size from the country's own facts, with studies and real crises only as tests ([why](decisions/theory-first.md)). Many of the strongest links aren't there yet, and [this page](model/effects-by-kind.md) says which. They don't list data. Where the numbers come from is in [research](research/).
 
 ## Follow one job loss
 
@@ -45,6 +45,7 @@ Each step happens every month, in the order on [The month](model/month.md), and 
 | Your question | Read |
 | --- | --- |
 | Which effects matter most, and why does a big shock do more than a big small one? | [Effects, our own rules and big shocks](model/effects.md) |
+| Which numbers come from theory and the country, and which are still fitted to old studies? | [Where each number comes from](model/effects-by-kind.md) |
 | How sure are the results, and what is the band around a line? | [Less sure: the range](model/ranges.md) |
 | Does the model behave like real crises? | [Compared with real crises](model/crises.md) |
 | What we know is weak or missing | [LATER.md](LATER.md) |
@@ -83,7 +84,7 @@ For programmers: the engine is plain TypeScript in [src/engine](../src/engine), 
 - **Benefits and support**: unemployment benefits are paid for some months to those who paid in, as a share of their old pay. Basic support is the smaller help a country gives anyone who has too little.
 - **Informal work**: work without a contract or taxes, such as selling in the street. In many poorer countries most work is informal.
 - **GDP**: the value of everything a country makes in a year. It equals all pay plus all profits, and all that is bought: by households, companies that invest, the state and buyers abroad, less what comes from abroad.
-- **Effect**: a strength found by research, such as how much pay falls when more people look for work. Each has a default, a low and a high. Those without a study behind them are marked as our own.
+- **Effect**: how strongly one thing moves another, such as how much pay falls when more people look for work. Each has a default, a low and a high. Those without a study behind them are marked as our own. What kind each is, from accounting to a line fitted to old data, is on [Where each number comes from](model/effects-by-kind.md).
 - **Fact**: a number about a country, such as its workforce or how long its benefits last.
 
 ## How the pages are written

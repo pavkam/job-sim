@@ -1,6 +1,9 @@
 # How the model works
 
-This is a teaching model. It shows how job losses travel through an economy and how strongly, given what research has found. It isn't a forecast.
+This is a teaching model. It shows how job losses travel through an economy and how strongly. It isn't a forecast.
+
+**Theory and the country's own facts first, studies as a test.** The rules should come from economic theory and accounting, and their size from the facts of each country ([why](decisions/theory-first.md)). The model isn't there yet. It began with one measured effect for each link, and many of the strongest are still lines drawn through old data. [Where each number comes from](model/effects-by-kind.md) says what kind the strongest effects are, which lines go first and what replaces them.
+
 Every number in it is a fact from `data/facts` or an effect from `data/effects`. Rules without a source are listed under "Our own rules".
 
 ## The idea in ten lines
@@ -8,7 +11,7 @@ Every number in it is a fact from `data/facts` or an effect from `data/effects`.
 2. Those who lose a job get benefits for as long as their country pays them, then nothing.
 3. They spend less, so companies sell less, buy less from each other and let more people go. Those who keep their job worry when unemployment rises fast, save more and buy less.
 4. People look for other work, usually paid less. Where many crowd in, pay falls, and cheaper work makes companies hire a few more.
-5. If companies keep up their output without the people, what they save in pay becomes profit. Owners spend less of an extra dollar than workers do, so sales still fall.
+5. If companies keep up their output without the people, they save pay. Where the country's money is known, most of that reaches prices within some years, so pay buys more. The rest becomes profit, and owners spend less of an extra dollar than workers do.
 6. The state collects less tax and pays more support. It borrows the difference.
 7. Some people give up looking, fall ill, turn to crime or die earlier than they would have.
 8. Loans fail, homes lose value, offices stand empty. Banks lend less, companies invest less.
@@ -40,7 +43,7 @@ Inequality, resentment, unrest, the costs of crime and religion: [Inequality, re
 Every series is its start plus parts named after what pushed them, which always add up: [The month](model/month.md#causes).
 
 ## Our own rules
-They are rows in `data/effects/model.csv` with a low and a high like all others and confidence low, and the app marks them as ours. A sourced effect with the same ID replaces ours in the next build. There are two kinds: rules that no study can give, such as how fast firms react or the weights of our resentment index, and judgements that wait for a study.
+They are rows in `data/effects/model.csv` with a low and a high like all others and confidence low, and the app marks them as ours. There are two kinds: rules that no study can give, such as how fast firms react or the weights of our resentment index, and judgements that wait for something better: a rule from theory with the country's own facts, or else a study. Whether a number is ours says who set it, not what kind it is: a line that somebody else drew through old data is not ours, and is to be replaced all the same.
 
 Which effects matter most, the choices that are only in the code, and why a big shock is more than a big small shock: [Effects, our own rules and big shocks](model/effects.md).
 
@@ -51,6 +54,8 @@ The six answers, the rules they share, what each does and what came out: [What c
 How all countries run together and pass on what they buy less, and what that looks like, is in [The whole world at once](model/world.md).
 
 ## Compared with real crises
+Real crises and studies of whole economies are there to test the model, not to set its numbers. That has been the rule since 2026-12-30. Some numbers were chosen before that with a crisis in view and are still in use: [this list](model/bench/fitted.md) names them, and which crisis can't test each. [The test bench](model/bench/latest.md) holds the model against all of them.
+
 How the model is run through seven real crises (Greece 2008 to 2013, Spain 2007 to 2013, the United States 2007 to 2009, Germany 2008 to 2009, Brazil 2014 to 2016, Thailand 1997 to 1998 and Saudi Arabia 2016 to 2018), and how close it comes, is in [Compared with real crises](model/crises.md).
 
 ## What we simplified, and what is lost
@@ -75,7 +80,7 @@ How the model is run through seven real crises (Greece 2008 to 2013, Spain 2007 
 | Of those who lost their place, only a part finds informal work: 0.4 after five years at Brazil's share of informal work, elsewhere in proportion to how much of all work is informal, with no threshold. Who falls back earns 7% less an hour in informal work (`informal_pay_gap`), counted only where the usual pay isn't mostly informal already. The more people crowd into informal work outside farming, the less it pays: 0.5% less for each 1% more workers (`informal_pay_crowding`), fading as customers adjust, over about five years ([Losing and finding work](model/work.md)). They count as working, and the world map counts their job as lost | countries where informal work takes in more or fewer people than its size says |
 | We don't know how strongly people with informal work hold pay down (`informal_still_looking`) | a lot where most work is informal. <!-- n:informal-looking -->In the story "Software takes the desk work" the GDP of Nigeria ends 3.4% lower if they don't, 5.6% if half of them do, which is our default, and 6.8% if all do<!-- /n --> |
 | Early deaths, illness and crime use studies of mostly long-serving workers in mass layoffs | people with short or informal jobs may be hit less or more |
-| After a layoff people move down a little more often than up, and nobody at work changes the kind of work | The first is measured, the second isn't true: people at work move up the ladder. So those out of work still gather a little where pay is low. With as many new jobs as lost ones this lifts average pay by less than 1% in every country (`more-work.test.ts`). <!-- n:pay-in-time -->Average pay still ends 5.5% higher in the United States and 3.1% higher in Sweden in the story "New jobs come in time"<!-- /n -->, for another reason: with that many new jobs fewer people look for one than at the start, so pay rises. Until 2026-12-29 it was 3% in the United States and 3.7% in Sweden, because by a rule of ours hardly anyone moved up |
+| After a layoff people move down a little more often than up, and nobody at work changes the kind of work | The first is measured, the second isn't true: people at work move up the ladder. So those out of work still gather a little where pay is low. With as many new jobs as lost ones this lifts average pay by less than 1% in every country (`more-work.test.ts`). <!-- n:pay-in-time -->Average pay still ends 5.2% higher in the United States and 3.0% higher in Sweden in the story "New jobs come in time"<!-- /n -->, for another reason: with that many new jobs fewer people look for one than at the start, so pay rises. Until 2026-12-29 it was 3% in the United States and 3.7% in Sweden, because by a rule of ours hardly anyone moved up |
 | Places other than work are empty at the start | comparison with those already ill or in prison |
 | People in work save more when unemployment has risen (`precautionary_saving_rise`, `precautionary_saving_rise_later`, at most 5 points of their pay), and get up to 1% less done at the highest worry (`worry_output`, our guess) | saving was measured in 31 European countries and worry in 27; elsewhere both are borrowed |
 | A kind of business loses at most all its sales when nothing goes abroad. The rest of what is lost abroad falls on shops, and the run says so (`exportsOversold`) | where the sources disagree on what a country exports, some of the jobs lost abroad sit in the wrong kind of business |

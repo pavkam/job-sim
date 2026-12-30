@@ -799,7 +799,7 @@
   }
 
   .sector {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 3rem;
+    grid-template-columns: 10.75rem minmax(0, 1fr) 3rem;
   }
 
   /* Pay, the coins and the charts one under the other: side by side they would overlap. */

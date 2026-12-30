@@ -160,14 +160,14 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 | --- | --- | --- | --- | --- | --- |
 | 0 | 14,049,721 | 2,051,365 | 5,546,283 | 0 | 4.28% |
 | 1 | 13,932,687 | 2,088,605 | 5,609,809 | 13,934 | 4.34% |
-| 12 | 12,664,450 | 2,418,075 | 6,474,259 | 187,271 | 5.02% |
-| 24 | 12,716,520 | 2,326,129 | 6,546,014 | 176,001 | 5.01% |
-| 60 | 12,725,685 | 2,274,025 | 6,340,620 | 115,997 | 4.86% |
+| 12 | 12,664,590 | 2,417,512 | 6,473,187 | 187,035 | 5.02% |
+| 24 | 12,719,089 | 2,317,918 | 6,523,120 | 171,943 | 4.99% |
+| 60 | 12,740,118 | 2,231,902 | 6,180,480 | 96,292 | 4.74% |
 
 - In month 1, 117,081 office jobs end. 3% retire at once. Of the rest, 37% have a right to benefits. Basic support replaces only 6% of pay there, less than the 10% from which it counts, so the others have no income.
-- By month 12 all 1,404,972 drawn jobs are gone, but office work has only 1,385,271 fewer jobs: some of those laid off found office work again.
-- Unemployment rises by 0.7 points in the first year, less than the 0.8 points of the workforce that the drawn losses alone would make, because people find work, trade places and stop looking. After five years it is 4.86%. In this story no new jobs are drawn, so the only jobs that open are those that lower pay opens and those that customers bring back.
-- After two years 206,000 people have been out of work for a year or longer because of the shock.
+- By month 12 all 1,404,972 drawn jobs are gone, but office work has only 1,385,131 fewer jobs: some of those laid off found office work again.
+- Unemployment rises by 0.7 points in the first year, less than the 0.8 points of the workforce that the drawn losses alone would make, because people find work, trade places and stop looking. After five years it is 4.74%. In this story no new jobs are drawn, so the only jobs that open are those that lower pay opens and those that customers bring back.
+- After two years 204,000 people have been out of work for a year or longer because of the shock.
 <!-- /example -->
 
 ## What it leaves out

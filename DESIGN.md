@@ -122,6 +122,8 @@ At the bottom, below a line: four facts in four equal columns, each with its (i)
 - One way to say sizes: "11% of GDP", from one GDP on "1.2 years of GDP". Below the list: "GDP is all that a country makes in a year."
 - A small ○ marks what no run reads yet. What it means stands once below the list.
 - The (i) says which place the country has, of how many, and what the country in the middle has.
+- **On Watch** "What makes it different" stands under the map beside "What it does to other countries" (below 325 of width "What it does to others", so that both fit in one line), on a phone in the menu. It pauses the run and opens the list in a sheet.
+- **With two countries** the sheet is 928 wide and holds both lists side by side, below 800 one under the other. Under each line stands the same in the other country, with its own (i). A line is left out where both are alike, their numbers within a fifth of each other, however few lines remain. One that both have, but one far more of it, goes too as long as three others are left. Where nothing remains, one sentence says so: "What sets it apart from most countries is much the same in the Netherlands."
 
 The right part of the top bar is ink on the plate.
 
@@ -181,6 +183,13 @@ These are examples we made up, not forecasts, and the panel says so in its last 
 **Middle.** The date at 36 on top, under it the caption. The country. Three lines below: working people, resentment, unrest within a year.
 
 **Money band.** Play (40, round, yellow), speed (*Slow, Normal, Fast* = 1, 3 and 12 months a second), the timeline with a year under each January (every second one below 40 px a year), and at the end "Look closer" (40 high, outlined, filled while open). Below it six charts: GDP, household spending, tax income, welfare costs, average pay, and "Income, highest to lowest 20%": 17 times. Countries that count what people spend say "Spending, …". A tile without the room says only "Highest to lowest 20%".
+
+**The economy and the state, in one graph** (the user, 2026-12-30: "the gdp, tax income, welfare costs, national debt can all be in the same graph with different colors since they are correlated"). From 1280 wide on it takes the place of three tiles: four lines, GDP `--sun`, tax income `--line-blue`, welfare costs `--line-cyan`, state debt `--line-rose`. The worst pair is 15 apart in OKLab, for full colour vision and for each kind of colour blindness. Beside another run it needs 1440. On tablets and phones, in low windows and in the story the tiles stay for now.
+- **Names stand at the ends of their lines:** a short piece of the line, the name with its (i), the number, the change. 26 a row, each as near to its line as the others let it. Debt reads "135% of GDP was 54% of GDP", never "150% higher": of what would stay open. It counts in GDP before the shock, as its (i) says.
+- **% shows first,** each line against its start, because in dollars GDP and tax look flat in a large economy. **$** is one click away with the switch of the world map, all four at the prices of the start, and there one sees the debt pass the GDP. The choice stays from run to run.
+- **Debt leaves the graph.** It builds up over the years and the others come and go in one, so in the scenario that Watch opens with they would get 18% of the height or less beside it in half of all countries, in Turkmenistan 1%. So GDP, tax and welfare keep 45% of it, as a line beside its range does. An arrow marks where the debt goes on outside, and its number stands at its name.
+- **Pointing at a name** or tapping it brings its line forward with its rough range, the others step back, and the heading says how far: "GDP 12.4% lower (8.5% to 19%)". For the debt the scale eases until all of its line is there.
+- **A run beside it is dashed** in the same four colours, with the key "┄ Romania" or "┄ the other" in the heading, and each row ends with how far it went there; of the debt, how much it is. The scale holds both runs. Beside another country only changes can be compared, so there the switch for dollars is gone.
 
 The whole run is known before it starts. So **seat sizes, axes and plate sizes are set from its highest values and never change while it plays**.
 

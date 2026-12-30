@@ -530,6 +530,17 @@
   line-height: 18px;
 }
 
+/* Two ways on, in one line under the map. */
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  justify-content: center;
+  /* The middle lets the pointer through to what lies under it. */
+  pointer-events: auto;
+  white-space: nowrap;
+}
+
 /* The first line of the band on a tablet: the date, what happens now, and what could be done. */
 .now {
   display: flex;
@@ -996,6 +1007,14 @@
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--space-3);
   min-height: 0;
+}
+
+.charts[data-together='alone'] {
+  grid-template-columns: minmax(0, 3.3fr) repeat(3, minmax(0, 1fr));
+}
+
+.charts[data-together='compared'] {
+  grid-template-columns: minmax(0, 4.2fr) repeat(3, minmax(0, 1fr));
 }
 
 .chart {

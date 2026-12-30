@@ -88,6 +88,12 @@ export interface MoneyNow {
   readonly cheaper: number;
   /** What households pay against the start for the same goods, from costs alone: what they buy from abroad doesn't get cheaper. */
   readonly costLevel: number;
+  /**
+   * The mean of the rate people expect over the coming years, a share a year: the bank's rule as they see it. The rate stays as far
+   * from its start as now while the gap lasts, as long as its shrinking over the past year says, then comes back to the start
+   * within the lag of rate_on_gdp. A long rate is this mean; it needs no number of its own.
+   */
+  readonly expectedRate: (years: number) => number;
 }
 
 /** Who buys: the 8 groups first, then owners, then what everyone shares alike. */

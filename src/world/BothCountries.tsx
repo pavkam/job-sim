@@ -330,7 +330,7 @@ export function BothCountries({
   // The outline keeps the air below it that its own style gives it.
   const rooms = [ownBox, otherBox].map(box => Math.floor((box?.height ?? 0) - 8));
   // Both or none: one alone would look like a mistake.
-  const [ownRoom, otherRoom] = outlines && Math.min(...rooms) > 60 ? rooms : [];
+  const [ownRoom, otherRoom] = outlines && Math.min(...rooms) > 44 ? rooms : [];
   const { pairRef, count: cuts } = useCuts(
     [ownName, otherName, month, width, height, contrast !== undefined].join(),
   );

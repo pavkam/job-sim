@@ -4,7 +4,7 @@ import { useLoaded, useSimulator } from '../app/simulator';
 import type { MetricId, Ranges, Run, SeriesRange } from '../contract';
 import { rangeFor } from './runs';
 
-type Ends = Pick<SeriesRange, 'low' | 'high'>;
+export type Ends = Pick<SeriesRange, 'low' | 'high'>;
 
 const NONE = Promise.resolve(undefined);
 const LOOK_AGAIN_MS = 100;

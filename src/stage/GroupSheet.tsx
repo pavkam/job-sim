@@ -10,7 +10,7 @@ import type { StageClock } from './clock';
 import { Explain } from './Explain';
 import { FigureIcon } from './FigureIcon';
 import { Restaurants, SharedBy } from './Occupations';
-import { teamsOf } from './open';
+import { restaurantsIn, teamsOf } from './open';
 import type { Team } from './open';
 import styles from './phone.module.css';
 import { usePlaceIn } from './place';
@@ -152,7 +152,7 @@ export function GroupSheet({ run, clock, group }: Props) {
       {taxonomy && teams.length > 0 && (
         <>
           <Rows run={run} entry={entry} taxonomy={taxonomy} teams={teams} />
-          {group === 'services' && (
+          {restaurantsIn(run, group) && (
             <p className={styles.sharedBy}>
               <Restaurants run={run} group={group} entry={entry} />
             </p>

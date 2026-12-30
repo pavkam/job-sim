@@ -200,11 +200,11 @@ Household spending of the whole country, from the engine, in billions of dollars
 
 | Month | Out of work | Lower pay | Worry of those in work | Owners | Central bank | Rest | All, change |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 12 | −27.4 | −30.1 | −59.3 | +0.5 | +3.8 | −3.4 | −116.0 |
-| 24 | −34.7 | −67.5 | −8.1 | +3.9 | +23.0 | −2.6 | −86.0 |
-| 60 | −28.7 | −74.4 | −7.0 | +13.0 | +36.8 | −4.6 | −64.9 |
+| 12 | −27.3 | −30.1 | −59.3 | +0.5 | +5.6 | −3.4 | −114.0 |
+| 24 | −33.9 | −66.8 | −6.7 | +4.5 | +41.6 | −2.6 | −63.9 |
+| 60 | −22.9 | −63.6 | −4.3 | +14.0 | +94.7 | −34.1 | −16.2 |
 
-In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.3% less after five years, and companies have 324,978 fewer jobs because their sales fell.
+In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.1% less after five years, and companies have 39,954 fewer jobs because their sales fell.
 <!-- /example -->
 
 ## What it leaves out
@@ -214,7 +214,7 @@ In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of
 - **Who saves out of worry.** One study finds such savings only at middle and higher incomes, but the European surveys see people put off large purchases just as often at every income. So everyone in work saves the same part of their pay.
 - Couples aren't modelled, only the measured drop in spending, which includes a partner's pay. Who is hit twice is missing.
 - Rent that owners are counted as paying themselves is cut like other spending, so real estate takes a part of the loss that shops should feel. The total doesn't depend on this, but jobs lost as a result of others are shown 5 to 9% too low.
-- Cheaper goods. Prices move only as a whole, and only through the central bank's rate (see [Money](money.md)). That one kind of goods gets cheaper and people buy more of it is left out: what nobody buys is simply not made.
+- Goods that get cheaper than others. Prices move only as a whole ([Money](money.md)): when companies save pay, all prices fall a little and pay buys more. That one kind of goods gets cheaper and people buy more of it is left out: what nobody buys is simply not made.
 - People too ill to work spend like people on benefits, but the state doesn't pay them in the model. What they really get differs too much between countries.
 
 ## In the code

@@ -1,0 +1,7 @@
+source_id,title,publisher,url,accessed,licence
+ilostat_foreign_born,"Employment by sex, occupation and place of birth (EMP_TEMP_SEX_OCU_CBR_NB_A); employment by ISCO-08 two-digit codes (EMP_TEMP_SEX_OC2_NB_A)","International Labour Organization, ILOSTAT",https://ilostat.ilo.org/data/,2026-12-30,CC BY 4.0
+ilostat_noncitizen,"Employment by sex, occupation and citizenship (EMP_TEMP_SEX_OCU_CCT_NB_A)","International Labour Organization, ILOSTAT",https://ilostat.ilo.org/data/,2026-12-30,CC BY 4.0
+lmra_total_employment,"Bahrain labour market indicators, Table A: estimated total employment by citizenship and sector, 2012 to 2023","Labour Market Regulatory Authority, Bahrain",https://blmi.lmra.gov.bh/2023/06/data/lmr/Table_A.pdf,2026-12-30,quoted for figures; the publisher names no licence
+undesa_ims_2024,International Migrant Stock 2024: destination and origin (POP/DB/MIG/Stock/Rev.2024),"United Nations Department of Economic and Social Affairs, Population Division",https://www.un.org/development/desa/pd/content/international-migrant-stock,2026-12-30,CC BY 3.0 IGO
+wb_net_migration,"World Development Indicators: net migration and population, from UN World Population Prospects",World Bank,https://data.worldbank.org/indicator/SM.POP.NETM,2026-12-30,CC BY 4.0
+wb_migrant_stock,"World Development Indicators: international migrant stock, share of the population",World Bank,https://data.worldbank.org/indicator/SM.POP.TOTL.ZS,2026-12-30,CC BY 4.0

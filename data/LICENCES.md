@@ -18,6 +18,9 @@ Looked up on 2026-12-29 and 2026-12-30. This is a guide, not legal advice. If yo
 | UN Comtrade, through WITS (second values in `data/checks`) | Free apps and fewer than 100,000 records need no permission | We keep a few hundred |
 | Singapore Department of Statistics, SingStat (jobs by kind of business) | No licence is named on its site or in its Table Builder | We keep shares, not its table |
 | Ministry of Manpower, Singapore (one count: foreign domestic workers) | Its terms of use: no reuse for commercial purposes without its written permission | **Not for commercial use** |
+| Norges Bank Investment Management, Bank of Botswana (size of the state's funds) | Their sites allow copies for non-commercial use, with the source named | **Not for commercial use.** We quote single figures |
+| State Oil Fund of Azerbaijan, National Bank of Kazakhstan, budget office of Chile, Public Investment Fund of Saudi Arabia (size of the state's funds) | Copyright stays with them, or no terms were found | We quote single figures |
+| US Treasury, US Department of Health and Human Services | Public domain, as works of the US government | |
 | World Inequality Database (second values in `data/checks`) | Cite as: World Inequality Database, https://wid.world | No licence is stated |
 | UN Statistics Division, UN Population Division, UNODC, ECB, EBA, national offices and central banks | Free with the source named, as noted for each source | |
 | Studies, reports and news | We cite single figures and say where they stand | The texts belong to their publishers and aren't here |

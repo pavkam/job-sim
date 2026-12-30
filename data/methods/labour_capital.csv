@@ -1,0 +1,7 @@
+method_id,title,explanation,formula,inputs
+"m_capital_per_value_added","Capital per value added, by kind of business","All fixed assets of a NACE section, net of wear and at what it would cost to replace them, less the homes in it, divided by the value added of the section in the same year. Kinds of business that share a section get its ratio.
+
+Why homes are left out
+Homes belong to households and to letting. Here capital is what businesses make things with.","k_s = (K_section - H_section) / VA_section","capital_per_value_added"
+"m_business_capital","Capital of businesses and the state against GDP","All fixed assets net of wear, less homes, at replacement cost, divided by GDP of the same year.","k = (K - H) / GDP","business_capital_to_gdp"
+"m_capital_fill","Capital where it is not published","The median of the measured countries in Europe and the OECD, for each kind of business. It is not scaled by the Penn World Table: across the measured countries its capital per GDP, which holds homes and is in prices of 2021, does not follow the capital of businesses at replacement cost (the measured ratio of the two runs from 0.16 to 0.81).","k_s(c) = median over measured countries of k_s","capital_per_value_added|business_capital_to_gdp"

@@ -2,6 +2,7 @@
  * What can make a country different: a sentence about the fact, and where a run reads the fact, why it matters. A test swaps each
  * fact for that of the country in the middle and holds the second sentence against what then changes in the run.
  */
+import { formatPercent, formatValue } from '../app/format.ts';
 import type { Country, Fact, FactKey, Iso3, MetricId, PlaceId } from '../contract';
 
 /** A sentence with its number in the middle, which stands out. */
@@ -42,24 +43,28 @@ export interface Thing {
   /** Where it is higher than elsewhere, and where it is lower. Missing where that is nothing to tell. */
   readonly more?: Side;
   readonly less?: Side;
+  /** What it is in the country beside it, where the bare number would need a minus. */
+  readonly there?: (value: number) => string;
 }
 
 type Words = (value: number) => Said;
 
-const percentOf = (share: number): string => {
-  const size = Math.abs(share * 100);
-  return `${size.toFixed(size < 9.95 ? 1 : 0)}%`;
-};
+const percentOf = (share: number): string => formatPercent(Math.abs(share));
 const percent =
   (before: string, after: string): Words =>
   value => ({ before, number: percentOf(value), after });
 
-/** "11% of GDP", and from one GDP on "1.2 years of GDP". What GDP is stands once below the list. */
+/** "11%", and from one GDP on "1.2 years". What GDP is stands once below the list. */
+export const sizeInGdp = (value: number): string =>
+  Math.abs(value) < 0.995
+    ? percentOf(value)
+    : formatValue(Math.round(Math.abs(value) * 10) / 10, 'years');
+
 const ofGdp =
   (before: string, after = '.'): Words =>
   value => ({
     before,
-    number: Math.abs(value) < 0.995 ? percentOf(value) : `${Math.abs(value).toFixed(1)} years`,
+    number: sizeInGdp(value),
     after: ` of GDP${after}`,
   });
 
@@ -82,6 +87,8 @@ const trade = (id: FactKey, theme: string, goods: string): Thing => ({
   fits: onItsSide,
   more: { say: ofGdp(`It sells more ${goods} abroad than it buys, by `) },
   less: { say: ofGdp(`It buys more ${goods} abroad than it sells, by `) },
+  there: value =>
+    `${value < 0 ? 'buys' : 'sells'} ${percentOf(value)} of GDP more than it ${value < 0 ? 'sells' : 'buys'}`,
 });
 
 const FIFTHS: readonly FactKey[] = [
@@ -108,12 +115,12 @@ function betweenFifths({ facts }: Country): Fact | undefined {
 }
 const fifths: Words = value => ({
   before: 'The richest fifth of its people earns ',
-  number: `${value.toFixed(1)} times`,
+  number: formatValue(value, 'ratio'),
   after: ' what the poorest fifth earns.',
 });
 
 /** To set one's own rate is usual in the world, but not where most neighbours share the euro. Members as Eurostat lists them. */
-const IN_THE_EU: readonly Iso3[] =
+export const IN_THE_EU: readonly Iso3[] =
   'AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GRC HRV HUN IRL ITA LTU LUX LVA MLT NLD POL PRT ROU SVK SVN SWE'.split(
     ' ',
   );
@@ -149,8 +156,8 @@ const rate = (
 export const THINGS: readonly Thing[] = [
   rate('rate_euro', 'union|none|EMU', '*The euro countries together* set its interest rate.', {
     text: 'It falls less when only this country is in trouble.',
-    then: 'lower',
-    of: 'gdp',
+    then: 'higher',
+    of: 'policyRate',
   }),
   rate('rate_dollar', 'peg|USD|none', 'Its money is *tied to the US dollar*.'),
   rate('rate_euro_tied', 'peg|EUR|none', 'Its money is *tied to the euro*.'),
@@ -186,23 +193,9 @@ export const THINGS: readonly Thing[] = [
     isKnownFor: true,
     more: {
       say: ofGdp('It sells much abroad, worth '),
-      why: {
-        text: 'So less depends on what its own people can spend.',
-        then: 'higher',
-        of: 'gdp',
-        // Its sources disagree on what it can sell abroad.
-        except: ['TKM'],
-      },
     },
     less: {
       say: ofGdp('It sells little abroad, worth '),
-      why: {
-        text: 'So more depends on what its own people can spend.',
-        then: 'lower',
-        of: 'gdp',
-        // There it makes next to no difference.
-        except: ['KEN'],
-      },
     },
   },
   {
@@ -242,6 +235,8 @@ export const THINGS: readonly Thing[] = [
     fits: onItsSide,
     more: { say: ofGdp('Its state takes in more than it spends, by ') },
     less: { say: ofGdp('Its state spends more than it takes in, by ') },
+    there: value =>
+      `${value < 0 ? 'spends' : 'takes in'} ${percentOf(value)} of GDP more than it ${value < 0 ? 'takes in' : 'spends'}`,
   },
   {
     ...oneFact('tax_revenue'),

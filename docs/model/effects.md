@@ -2,13 +2,24 @@
 
 ## In plain words
 
-Every link in the model, such as "people out of work spend this much less" or "this many more fall ill", is an effect: one row with a default, a low and a high, taken from a study wherever one exists. Where no study gives a number, we set one ourselves and say so. This page says how effects are used, which of them matter most, and why ten times the job losses do more than ten times the harm.
+Every link in the model, such as "people out of work spend this much less" or "this many more fall ill", is an effect: one row with a default, a low and a high. Most were taken from a study. Where no study gave a number, we set one ourselves and say so.
+
+That is how the model began, and it is changing. A number drawn through old data holds for the countries and years it was measured in, so the rule should come from theory or accounting instead, and its size from the country's own facts ([the decision](../decisions/theory-first.md)). Studies and real crises then test the result. The effects are replaced one by one, the strongest first. This page says how effects are used, which of them matter most, and why ten times the job losses do more than ten times the harm.
+
+## Four kinds of effect
+
+- **Accounting or a written rule**, such as a law or the rule of a central bank.
+- **Theory, sized by the country's own facts.** This is where most effects should end.
+- **A behaviour number** with a meaning of its own, such as how much of a lost dollar people stop spending. It has one value and a range, and should stay rare.
+- **A line fitted to old data**, or our own guess at one. These go.
+
+[Where each number comes from](effects-by-kind.md) gives the kind of each of the strongest effects, and what replaces the fitted ones. The kind is another question than who set the number. The column "Ours" below says only that we set it: `rate_on_gdp` comes from studies and is still a fitted line.
 
 ## Each effect has one job
 
 An effect is used in one place, so that nothing is counted twice:
 
-- `fiscal_multiplier` and `job_multiplier` are results of the loop, so we never put them in. The app shows what studies found, and nobody has compared the model with them yet.
+- `fiscal_multiplier` and `job_multiplier` are results of the loop, so we never put them in. The app shows what studies found. [What could be done](answers.md) holds a dollar of state spending against `fiscal_multiplier`, and [the test bench](bench/latest.md) holds lasting cuts of demand against studies. Nobody has compared the model with `job_multiplier` yet.
 - `crime_entry` moves people into crime. `crime_property_unemployment` and `crime_violent_unemployment` only size the costs.
 - `mortality_after_job_loss` moves people into diedEarly, from all causes. The effects on suicide, alcohol and overdoses are evidence for the reader and are never added. We don't work out which part of the deaths they are.
 - `consumption_drop_no_income` and `consumption_drop_per_replacement` are for people without a job, `mpc_by_band` for those with a job and lower pay. Owners spend by `profit_payout_households` and `mpc_dividends`.
@@ -16,7 +27,7 @@ An effect is used in one place, so that nothing is counted twice:
 
 ## Our own rules
 
-They are rows in `data/effects/model.csv` with a low and a high like all others and confidence low, and the app marks them as ours. A sourced effect with the same ID replaces ours in the next build. There are two kinds: rules that no study can give, such as how fast firms react or the weights of our resentment index, and judgements that wait for a study.
+They are rows in `data/effects/model.csv` with a low and a high like all others and confidence low, and the app marks them as ours. There are two kinds: rules that no study can give, such as how fast firms react or the weights of our resentment index, and judgements that wait for something better: a rule from theory with the country's own facts, or else a study. A sourced effect with the same ID replaces ours in the next build.
 
 A few choices are only in the code and have no range, because they shape the calculation more than they claim something about the world: the chance of a job falls evenly over the first 8 months, at most 20% of a group's people out of work fall ill or die in one month, those who come back from illness or prison look for work like someone who has been out for 12 months, offices empty over about 12 months, a change in the central bank's rate is felt in full after 6 months, and jobs move from their first-year to their five-year response to lost sales in a straight line between months 12 and 60. See [the decision](../decisions/our-own-rules.md).
 
@@ -25,15 +36,15 @@ Which effects matter most, ours or not, found by moving each from its low to its
 
 | Effect | Ours | GDP lost at its low and high |
 | --- | --- | --- |
-| `rate_on_gdp` | no | 8.6% to 3.1% |
 | `credit_tightening` | yes | 4.8% to 10.1% |
+| `rate_on_gdp` | no | 8.6% to 3.5% |
 | `mortgage_arrears_without_work` | yes | 5.2% to 10.0% |
 | `jobs_per_output_years` | no | 6.7% to 10.0% |
-| `house_price_unemployment` | yes | 6.1% to 8.7% |
 | `labour_demand_elasticity` | no | 8.7% to 6.1% |
-| `phillips_slope` | no | 6.6% to 9.0% |
-| `price_fall_alone` | no | 4.9% to 7.3% |
-| `mpc_by_band` | no | 6.2% to 8.4% |
+| `house_price_unemployment` | yes | 6.1% to 8.7% |
+| `price_fall_alone` | no | 5.0% to 7.3% |
+| `phillips_slope` | no | 6.8% to 9.0% |
+| `mpc_by_band` | no | 6.3% to 8.4% |
 
 The chance of unrest is the least certain result. Each rule alone moves it, in the same run: `unrest_base` from 1.2% to 11.4%, `unrest_unemployment` from 2.6% to 9.2%, `jobs_per_output_years` from 4.4% to 6.2%. Never show it without its range.
 <!-- /example -->

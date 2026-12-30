@@ -41,3 +41,65 @@
   line-height: var(--lead-s);
   opacity: 0.8;
 }
+
+.there {
+  display: block;
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+  opacity: 0.8;
+}
+
+.way {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--text-s);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.way:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 2px;
+}
+
+/* In a sheet: the cross at the top, the lists below it. */
+.page {
+  height: 100%;
+  overflow-y: auto;
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.page > button {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  margin-left: auto;
+}
+
+.lists {
+  margin-top: calc(-1 * var(--space-3));
+}
+
+.lists li {
+  padding: var(--space-half) 0;
+}
+
+.wide {
+  width: min(58rem, 100%);
+}
+
+.lists[data-pair='true'] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3) var(--space-4);
+}
+
+@media (max-width: 800px) {
+  .lists[data-pair='true'] {
+    grid-template-columns: 1fr;
+  }
+}

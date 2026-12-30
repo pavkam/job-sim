@@ -69,6 +69,7 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   fisher_consumption_elasticity: 'How much falling prices weigh on spending through debts',
   household_debt_payment_rate: 'How much household debt is paid off each year',
   company_debt_payment_rate: 'How much company debt is paid off each year',
+  nonwork_time_value: 'What time without work is worth to people',
   informal_pay_gap: 'How much less informal work pays the same person',
   informal_pay_crowding: 'How much informal pay falls when more people need informal work',
   cost_price_pass_through: 'How much of a saving in costs reaches prices',

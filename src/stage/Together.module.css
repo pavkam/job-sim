@@ -1,0 +1,230 @@
+.together {
+  --gdp: var(--sun);
+  --tax: var(--line-blue);
+  --welfare: var(--line-cyan);
+  --debt: var(--line-rose);
+
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  gap: var(--space-half);
+  min-width: 0;
+  min-height: 0;
+}
+
+.together [data-line='gdp'] {
+  --own: var(--gdp);
+}
+
+.together [data-line='taxRevenue'] {
+  --own: var(--tax);
+}
+
+.together [data-line='welfareCost'] {
+  --own: var(--welfare);
+}
+
+.together [data-line='publicDebt'] {
+  --own: var(--debt);
+}
+
+.together header {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.together h3 {
+  overflow: hidden;
+  font-size: var(--text-m);
+  font-weight: var(--weight-strong);
+  line-height: var(--lead-m);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.together h3 span {
+  color: var(--on-deep-soft);
+  font-weight: var(--weight-text);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  min-height: 0;
+}
+
+.lines {
+  position: relative;
+  min-height: 0;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.lines svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.lines path,
+.start,
+.head {
+  fill: none;
+}
+
+.lines .band {
+  fill: var(--deep-raised);
+}
+
+.start {
+  stroke: var(--on-deep-soft);
+  stroke-width: 1;
+}
+
+.head {
+  stroke: color-mix(in srgb, var(--on-deep-soft) 45%, var(--deep));
+}
+
+.ahead {
+  stroke: color-mix(in srgb, var(--own) 50%, var(--deep));
+  stroke-width: 1.5;
+}
+
+/* It goes on outside. */
+.lines .gone {
+  stroke: var(--own);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+/* The run beside it, as in the tiles: there it is a pale line, here it has the colour of its pair. */
+.theirs {
+  stroke: var(--own);
+  stroke-dasharray: 5 4;
+  stroke-width: 1.5;
+}
+
+.leader {
+  stroke: color-mix(in srgb, var(--own) 50%, var(--deep));
+}
+
+.played {
+  stroke: var(--own);
+  stroke-width: 2;
+}
+
+.lines circle {
+  fill: var(--own);
+  stroke: var(--deep);
+  stroke-width: 2;
+}
+
+.lines [data-behind] {
+  transition: opacity var(--medium) var(--ease);
+}
+
+.lines [data-behind='true'] {
+  opacity: 0.3;
+}
+
+.names {
+  position: relative;
+  width: 21.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.names li {
+  position: absolute;
+  display: grid;
+  grid-template-columns: 14px 8rem minmax(0, 1fr);
+  gap: var(--space-1);
+  align-items: center;
+  width: 100%;
+  border-radius: var(--radius);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+  outline: 2px solid transparent;
+  transition: outline-color var(--medium) var(--ease);
+  white-space: nowrap;
+}
+
+.names li[data-spoken='true'] {
+  outline-color: var(--on-deep);
+}
+
+.names i {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--own);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.names li > button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--on-deep-soft);
+  cursor: pointer;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.names strong {
+  color: var(--on-deep);
+  font-weight: var(--weight-strong);
+}
+
+.names li > button:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Beside another run each row also says how far it went there. */
+.together[data-compared='true'] .names {
+  width: 30rem;
+}
+
+.together[data-compared='true'] .names li {
+  grid-template-columns: 14px 8rem minmax(0, 1fr) 7rem;
+}
+
+.there {
+  color: var(--on-deep-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.key {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  margin-left: auto;
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+  white-space: nowrap;
+}
+
+.key line {
+  stroke: var(--on-deep);
+  stroke-dasharray: 5 4;
+  stroke-width: 1.5;
+}
+
+.hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}

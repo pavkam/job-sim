@@ -180,8 +180,10 @@ Identity: output is the smaller of what is asked and what can be made ([Companie
 **M3. More jobs lost never raise GDP while output kept is at most 1.** For a loss $\lambda s$ with $\lambda \in \{\tfrac12, 1, \tfrac32\}$, no new jobs and no answer:
 
 $
-k \le 1 \implies Y_m(\lambda) \le Y^0, \qquad \bar O_m(\lambda) \le \bar O^0, \qquad \lambda_1 < \lambda_2 \implies Y_m(\lambda_2) \le Y_m(\lambda_1).
+k \le 1 \implies Y_m(\lambda) \le Y^0, \qquad \bar O_m(\lambda) - \Delta\bar O^{\text{grown}}_m(\lambda) \le \bar O^0, \qquad \lambda_1 < \lambda_2 \implies Y_m(\lambda_2) \le Y_m(\lambda_1).
 $
+
+$\Delta\bar O^{\text{grown}}$ is what people hired beyond the start add because sales rose. Where machines keep the output of the jobs they took ($k = 1$), the people they freed can make something more, so all that companies can make may end above the start. That comes from customers, not from the lost jobs. For GDP nothing is left out.
 
 Not an identity: a lost job takes what it made (for $k < 1$) and the pay its people spent; the pay saved becomes profit, of which owners spend $\omega\,\mu_{10}$ = 0.25 a dollar (`profit_payout` × `mpc_by_band`). If the jobless cut their spending by less than that share of their pay, spending could rise. With the effects as they are (`consumption_drop_no_income` and the rest), it holds in every case tried. If an effect changes and it fails, that is the reason to look at first.
 
@@ -245,6 +247,51 @@ The rule by which people without income fall back on informal work ([Losing and 
 **I2. No cliff**: for Chile, Mexico and South Africa with their informal share set from 0 to 0.9 in steps of 0.05, the part of those who lost their place who end in informal work moves in even steps, the largest at most three times the median, and rises with $s$. The old rule, which began at half of all work informal, would fail it.
 
 **I3. Nobody is lost**: people in informal work stay in their group and count as working, so C1 to C3 hold for them as for everyone.
+
+## Who pays what households get
+
+Every payment has a payer and a receiver ([theory first](../decisions/theory-first.md)), so an income of households is somebody's cost of the same amount in the same month. Proofs in [payers.test.ts](../../src/engine/proofs/payers.test.ts). They need nothing from inside the engine: one payment is made dearer at its source, all else stays, and the books that move are its payer and its receiver. Where one side stands still, the money comes from nowhere or goes nowhere. All are identities.
+
+| Income of households | Payer | Has the payer that much less? |
+| --- | --- | --- |
+| pay from companies | companies | yes, by C7: profits are what is left of GDP after pay |
+| pay in a job from the state | the state | yes, the same month (H1) |
+| a share of the tax on profits | companies, through the state | yes, the same month (H2) |
+| unemployment benefits | the state | yes, the same month (H3) |
+| basic support, pensions, disability benefits | the state | yes, read in the code: both sides use the same rate and the same people |
+| pay on shorter hours | the state | yes at the default; where one saved job costs more than its pay (low end of `stw_jobs_saved`) the rest reaches nobody |
+| informal work | its buyers | **no** (H4, F9): companies' profits stand in, and no kind of business sells less |
+| dividends | companies, out of profits after tax, over `profit_payout_months` | in part: two sizes of one payment (H5, F10) |
+| dividends from abroad | companies abroad | in a run of the world; in a run of one country nobody |
+| interest on the state's new debt | the state | the state pays, **no household gets it** (H6, F11) |
+| interest between households and banks | those who owe | not in the engine: the bank's rate moves spending directly (`rate_on_gdp`), with no payer |
+| crime | those stolen from | **no** (H7, F12): the loss is shown and is in no book, and who lives from crime has no income |
+| what the ill live on | nobody | **no** (H8, F13): they spend as if on benefits |
+| pay of those who train the jobless | the state | the state pays, **nobody earns it** (H9, F14) |
+
+**H1. A job from the state** costs the state what it adds to pay and, made at cost, to GDP: $X^{\text{policy}}_m = \Delta Y_m\big|_{\text{policy}}$.
+
+**H2. A tax on profits paid out to everyone** takes from companies what households get: $\Delta T^{\text{profit}}_m\big|_{\text{policy}} = X^{\text{policy}}_m$.
+
+**H3. Benefits**: with one pay $w$ for all groups and no other payment from the state, $\Delta X^{\text{welfare}}_m = (P_{\text{benefits},m} - P_{\text{benefits},0})\,\rho\,w\,(1 - \tau)$, with $\rho$ = `benefit_replacement` and $\tau$ the tax on pay, up to one person a group and month.
+
+**H4. Informal work.** Newcomers earn $E_m$, those already there earn $V_m$ less, and buyers spend the difference less at companies, $B_m$:
+
+$$
+E_m = V_m + B_m \quad \text{for all } m.
+$$
+
+GDP by income (C7) then needs both sides of it: informal work adds $E_m - V_m$ to GDP and to pay, and companies' value added falls by the part $h$ of $B_m$ that is made at home (as for every buyer, C17), so $\Delta Y = (E - V) - hB$, $\Delta W = E - V$ and $\Delta\Pi = -hB$. If only the lost sales were booked and informal output were not, profits would fall twice, by $hB + (E - V)$. Tested today in the first month with anyone in informal work, with $V = 0$ and nobody spending more. The test for every month needs $E$, $V$ and $B$ as series of the run.
+
+**H5. Dividends are one amount**: who gets half as much again spends half as much again of it. The share in who has how much (`profit_payout`) and the share in what is spent (`profit_payout_households`) are two numbers for the same payment.
+
+**H6. Interest has a receiver**: what the state pays more goes to those who hold its debt, at home and abroad.
+
+**H7. Theft is a loss of its victims**: $\Delta\Pi_m\big|_{\text{crime}} = -\Delta(\text{cost of crime to companies})_m$.
+
+**H8. A benefit that nobody gets changes nobody's spending.**
+
+**H9. Training that the state buys is made by someone**: at cost, as H1.
 
 ## The central bank
 
@@ -322,11 +369,11 @@ Worry about jobs and the saving it brings ([Spending](spending.md)), proved in [
 
 An experiment with no AI story: the state buys 1% of the GDP of the start a year less from month 1 and for good ($\Delta G = -0.01\,Y^0$, `Probe.stateCut`), or exports fall by as much. Theory gives two parts of what follows. A fall of demand takes nothing from what the economy can make, so a way back for jobs has to exist: the central bank keeps cutting while GDP stays below capacity, and in a union or a peg pay and prices fall against partners. What capacity loses while the gap lasts (capital not built, skills lost) may keep GDP lower for good. The model of 2026-12-30 has the second part and lacks the first. GDP settles at about the cut, and unemployment stays 0.26 to 0.42 points higher after 18 years everywhere but India ([report](../research/lasting_demand.md), finding F8).
 
-**V1. Own bank** ([wayback.test.ts](../../src/engine/proofs/wayback.test.ts)): for USA, IND and BRA, unemployment against the run without the cut is at most 0.1 points at year 10. A rule $i = i^* + \phi\,(Y/\bar Y - 1)$ that leans on the gap in proportion has a lasting error, since a gap that closed would leave no reason for the lower rate. An integral term $i^*_m = i^*_{m-1} + \kappa\,(Y_m/\bar Y_m - 1)$ closes it. Judgement for the 0.1; $\kappa$ is evidence once research gives it. Open: it fails today.
+**V1. Own bank** ([wayback.test.ts](../../src/engine/proofs/wayback.test.ts)): for USA, IND and BRA, unemployment against the run without the cut is at most 0.1 points at year 10. A rule $i = i^* + \phi\,(Y/\bar Y - 1)$ that leans on the gap in proportion has a lasting error, since a gap that closed would leave no reason for the lower rate. An integral term $i^*_m = i^*_{m-1} + \kappa\,(Y_m/\bar Y_m - 1)$ closes it. Judgement for the 0.1; $\kappa$ is evidence once research gives it. Holds since 1d2018d9: the bank closes the gap at the pace of the lag of `rate_on_gdp`, down to its floor.
 
 **V2. Union and peg**: for DEU, ESP, GRC and DNK, unemployment at year 10 is below three quarters of its worst, and lower again at year 18. Theory: relative prices are the only way back. Judgement for the three quarters. Open: it fails today.
 
-**V3. Against the evidence**: GDP after 2, 5 and 10 years lies between Jordà and Taylor and Fatás and Summers, per 1% of GDP: $[-1.8, -0.4]$, $[-2.1, -0.6]$ and $[-3.7, 0]$. These studies are a test held apart: no number of the model is set by them.
+**V3. Against the evidence**: GDP after 2, 5 and 10 years lies between Jordà and Taylor and Fatás and Summers, per 1% of GDP: $[-1.8, -0.4]$, $[-2.1, -0.6]$ and $[-3.7, 0]$. These studies are a test held apart: no number of the model is set by them. Known misses are listed in the test with their reason and the range stays: since 1d2018d9 the United States and India lose 0.50% after 5 years, less than the least of the studies, since the bank answers a cut in full; the test fails when a miss comes or goes.
 
 **V4. Machines keep their jobs**: with the way back off (`Probe.wayBack` false) and on, the jobs lost to an AI shock differ by at most 10%, and the way back never raises unemployment. Theory: the way back answers only the gap of demand.
 
@@ -365,7 +412,13 @@ a one-factor Gaussian copula. Proofs in [ties.test.ts](../../src/engine/proofs/t
 | F5 | M1 | any run with the answer "the state hires" (Pakistan, seed 10 of the proofs: GDP 0.16% above capacity in month 84) | capacity counts companies only, GDP also what the state's new jobs make | the code is right; the (i) of capacity should say so |
 | F6 | S3 | Italy, seed 28 of builder.test.ts (answers printed by the test): by 2045 the builder drew new jobs for 32.0% of the jobs at the start, the run filled 31.6%; the 0.33% waiting for people are in no line | the places waiting are kept inside [labour.ts](../../src/engine/model/labour.ts) (`open`) and not in the run | open |
 | F7 | G5 | the world, every group losing 3% a year for three years (office work 6%): the world's unemployment is 8.96% in month 37, its people give 8.95% | [world.ts](../../src/engine/world.ts) averages rates by the workforce at the start (`combine: 'people'`), while the workforce itself changes | closed: the world takes the people of all countries, and the causes share the small difference |
-| F8 | V1, V2 | the state buys 1% of GDP less for good, the United States: unemployment +0.34 points after 1 year and +0.26 after 18; Greece +0.28 and +0.36 | the bank leans on the gap in proportion only, in [money.ts](../../src/engine/model/money.ts); in a union or a peg nothing brings demand back | open: the way back, decided 2026-12-30, [report](../research/lasting_demand.md) |
+| F8 | V1, V2 | the state buys 1% of GDP less for good, the United States: unemployment +0.34 points after 1 year and +0.26 after 18; Greece +0.28 and +0.36 | the bank leans on the gap in proportion only, in [money.ts](../../src/engine/model/money.ts); in a union or a peg nothing brings demand back | own bank closed by 1d2018d9 (V1 holds); union and peg open (V2), [report](../research/lasting_demand.md) |
+| F9 | H4 | India, 3% of every group a year for three years, month 1: informal newcomers earn 11.4 million dollars a year, companies should add 9.4 million less in value, they add 0.01 million less | informal pay is in labour income ([labour.ts](../../src/engine/model/labour.ts)) and profits take the difference ([output.ts](../../src/engine/model/output.ts)); no buyer buys less | open |
+| F10 | H5 | the United States, the same shock: half as much again of profits paid out moves the owners' part of inequality by 5% and their spending by 0.006% | 0.5 in [society.ts](../../src/engine/model/society.ts), 0.2 in [demand.ts](../../src/engine/model/demand.ts) | open |
+| F11 | H6 | the United States: twice the rate on the state's debt costs it 176 billion dollars a year more in month 48, and no income or spending moves | [state.ts](../../src/engine/model/state.ts) books the cost only | open |
+| F12 | H7 | the United States: twice the cost of crime to companies, and profits, GDP and taxes stay the same to the last digit. Insured losses likewise | shown by [state.ts](../../src/engine/model/state.ts), read by nothing | open |
+| F13 | H8 | India with nobody covered by unemployment or disability benefits: benefits 20 points higher raise household spending by 5 million dollars a year in month 1; without the ill by nothing | `away.ill` is spent for at the benefit rate in [labour.ts](../../src/engine/model/labour.ts), while [state.ts](../../src/engine/model/state.ts) pays only those with a disability benefit | open |
+| F14 | H9 | the United States, answer training: the state pays 215 billion dollars a year in month 30, nothing is made and nobody earns it | `policyCost` without the part in GDP that state jobs have | open |
 
 ## The scenario builder
 

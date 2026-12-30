@@ -4,7 +4,7 @@ import { choreograph } from './choreography';
 import type { Choreography } from './choreography';
 import { layOut, LEAST_SEAT, openUp, rowsInCard } from './layout';
 import type { StageLayout } from './layout';
-import { openGroup, teamsOf } from './open';
+import { openGroup, teamsOf, restaurantsIn } from './open';
 import type { Team } from './open';
 import { isPhone, layOutPhone } from './phone';
 import { showsPrices } from './priceWords';
@@ -85,7 +85,7 @@ const LEAST_ROWS = 3;
 export function openIn(
   closed: Cast,
   group: GroupId,
-  run: Pick<Run, 'occupations'>,
+  run: Pick<Run, 'occupations' | 'sectors'>,
   occupations: readonly Occupation[],
 ): { readonly cast: Cast; readonly teams: readonly Team[] } {
   for (let rows = rowsInCard(closed.layout); ; rows -= 1) {
@@ -93,7 +93,7 @@ export function openIn(
     if (teams.length === 0) {
       return { cast: closed, teams };
     }
-    const cast = openCast(closed, group, teams);
+    const cast = openCast(closed, group, teams, restaurantsIn(run, group) !== undefined);
     const seat = cast.layout.seating[NODE_COUNT]!.seatWidth;
     if (seat >= closed.layout.seatWidth * LEAST_BESIDE || rows <= LEAST_ROWS) {
       return { cast, teams };
@@ -102,7 +102,13 @@ export function openIn(
 }
 
 /** The same people with one group opened into its occupations. */
-export function openCast(closed: Cast, group: GroupId, teams: readonly Team[]): Cast {
+export function openCast(
+  closed: Cast,
+  group: GroupId,
+  teams: readonly Team[],
+  /** Whether there is something to say about its restaurants. */
+  wantsNote = false,
+): Cast {
   const plan = openGroup(closed.plan, group, teams, closed.peoplePerFigure);
   return {
     ...closed,
@@ -112,7 +118,7 @@ export function openCast(closed: Cast, group: GroupId, teams: readonly Team[]): 
       plan,
       GROUP_IDS.indexOf(group),
       teams.map(({ name }) => name),
-      group === 'services',
+      wantsNote,
     ),
   };
 }

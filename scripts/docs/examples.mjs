@@ -4,6 +4,7 @@
  *
  *   node scripts/docs/examples.mjs          writes them into the pages
  *   node scripts/docs/examples.mjs --check  says which pages are old, and fails if any are
+ *   node scripts/docs/examples.mjs README.md docs/MODEL.md  only these pages, also with --check
  *   node scripts/docs/examples.mjs --json   prints the numbers they are made from
  *
  * Run after npm run data. Most examples are one story: the United States loses 10% of its office jobs in 2027, spread evenly
@@ -26,6 +27,7 @@ const { TAXONOMY } = await load('/src/engine/taxonomy.ts');
 const { emptyScenario, nodeIndex, GROUP_IDS } = await load('/src/contract/index.ts');
 const { compareCrisis, CRISES, History } = await load('/src/engine/compare.ts');
 const { createHost } = await load('/src/engine/host.ts');
+const { verdictsOf } = await load('/src/how/compared.ts');
 const { HARD_TO_RANK } = await load('/src/contract/ranking.ts');
 const { WORLD } = await load('/src/contract/index.ts');
 
@@ -587,6 +589,13 @@ const span = values => `${p2(Math.min(...values))} to ${p2(Math.max(...values))}
  * goes there, so the prose keeps in step with the engine as the examples do.
  */
 const numbers = {
+  /** Counted as How it works counts them. */
+  async 'crises-fit'() {
+    const verdicts = verdictsOf(await crises());
+    const fit = verdicts.filter(one => one.fits);
+    const set = fit.filter(one => one.fitted).length;
+    return `${fit.length} of ${verdicts.length} numbers fit, and ${set === 0 ? 'none' : set} of those ${set === 1 ? 'was' : 'were'} used to set the model`;
+  },
   async 'rescue-debt'() {
     const [one, two] = await rescued();
     const say = ({ name, own, other, real }) => `by ${own} points instead of ${other} in ${name} (${real} really)`;
@@ -698,10 +707,15 @@ if (args.includes('--json')) {
   await prepareGhana();
   const pages = ['month', 'work', 'pay', 'spending', 'ranges', 'companies', 'state', 'homes', 'society', 'health', 'crises', 'effects', 'world', 'answers']
     .map(page => `docs/model/${page}.md`)
-    .concat('docs/README.md', 'docs/MODEL.md');
+    .concat('docs/README.md', 'docs/MODEL.md', 'docs/LATER.md', 'README.md');
+  const asked = args.filter(arg => !arg.startsWith('--'));
+  const unknown = asked.filter(path => !pages.includes(path));
+  if (unknown.length > 0) {
+    throw new Error(`No page with examples: ${unknown.join(', ')}`);
+  }
   const inline = /(<!-- n:([\w-]+) -->)[\s\S]*?(<!-- \/n -->)/g;
   const old = [];
-  for (const path of pages) {
+  for (const path of asked.length > 0 ? asked : pages) {
     const text = await readFile(path, 'utf8');
     const marker = /(<!-- example:([\w-]+) -->\n)[\s\S]*?(\n<!-- \/example -->)/g;
     const parts = [];

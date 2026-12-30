@@ -1,12 +1,13 @@
 #!/bin/sh
 # Runs heavy commands in turn on this computer, two at a time: lint of everything, builds, browsers, videos.
-# Whoever asked first goes first. HEAVY_SLOTS changes how many run at once.
+# Whoever asked first goes first. HEAVY_SLOTS changes how many run at once, or for all worktrees: git config team.slots 1
 # A landing has a queue of its own (HEAVY_QUEUE=landing), so that it never waits for a long suite. All else gives way to it.
 # Usage: scripts/team/heavy.sh npm run check
 set -u
 # From four cores on there is room for two: one alone often keeps a single core busy while everybody waits.
 cores=$(getconf _NPROCESSORS_ONLN)
-slots=${HEAVY_SLOTS:-$([ "$cores" -ge 4 ] && echo 2 || echo 1)}
+slots=${HEAVY_SLOTS:-$(git config team.slots || true)}
+[ -n "$slots" ] || slots=$([ "$cores" -ge 4 ] && echo 2 || echo 1)
 line=${HEAVY_QUEUE:-heavy}
 queue=${TMPDIR:-/tmp}/job-shock-$line.queue
 mkdir -p "$queue"

@@ -12,7 +12,7 @@ Every country whose kind of money is known uses this block. A country without th
 
 Every number here is a change from the start. Without a shock nothing moves, and the model needs no guess of the neutral rate.
 
-$
+$$
 \pi_m = \pi^e_m + \kappa\,\min(\Delta u_m - n_m, k) + \Big(\frac{1 - C_m/Y_0}{1 - C_{m-1}/Y_0}\Big)^{12} - 1, \qquad \pi^e_m = \pi^e_{m-1} + \frac{(1 - a)\,\pi_{m-1} - \pi^e_{m-1}}{12}
 $$
 
@@ -25,7 +25,7 @@ $$
 
 ### What gets cheaper
 
-$
+$$
 C_m = C_{m-1} + \frac{p\,S_{m-1} - C_{m-1}}{24}, \qquad G_m = L_m\,\frac{C_m}{Y_0 - C_m}
 $
 
@@ -58,16 +58,23 @@ The unemployment that really happened goes into the price block, and its prices 
 ## The central bank's rule
 
 $$
-w_m = s\,w_{m-1} + (1 - s)\,\omega\,\big(\phi_\pi\,\pi_m + \phi_y\,y_{m-1}\big), \qquad i_m = \max\big(i_{\text{floor}},\ i_0 + w_m\big)
+p_m = s\,p_{m-1} + (1 - s)\,\omega\,\phi_\pi\,\pi_m, \qquad c_m = c_{m-1} + \frac{\ell}{T}\Big(\omega\,\Big(\frac{y_m}{-100\,b} + h_{m-1}\Big) - c_{m-1}\Big), \qquad i_m = \max\big(i_{\text{floor}},\ i_0 + p_m + c_m\big)
 $$
 
-- $i_0$: the bank's rate at the start (`policy_rate`). $w_m$: how far it wants to move it.
-- $\phi_\pi = 1.5$: `rate_rule_inflation`. $\phi_y = 1$: `rate_rule_output_gap`. These are the Fed's balanced-approach rule. Its gap is GDP against what companies can make: jobs lost because companies need fewer people leave that where it was, so only customers who are missing make the bank cut.
+- $i_0$: the bank's rate at the start (`policy_rate`). $p_m$: how far prices make it move the rate, $c_m$: how far the gap does.
+- $\phi_\pi = 1.5$: `rate_rule_inflation`, the Fed's rule on prices.
+- The answer to the gap is worked out, not taken from a rule of thumb. $y_m$ is last month's GDP against what companies can make in normal times, as a share of GDP at the start: $y_m = \big(\Delta Y_{m-1} - (\Delta\bar O_{m-1} - \Delta\bar O^{\text{grown}}_{m-1})\big)/Y^0$. Jobs lost because companies need fewer people leave that where it was, so only customers who are missing make the bank cut. People hired beyond the start because sales rose are left out of it: they are the boom itself. Counted in, GDP could never stand above what companies can make, so the bank would only ever cut and never raise its rate again.
+- $b$ is what a point of the bank's real rate does to GDP once it is felt in full, `rate_on_gdp` (−0.006 of GDP), and $T$ = 18 months is how long that takes, its lag. So a bank that sees a gap of 1% of GDP knows that it takes $1/0.6 \approx 1.7$ points of rate.
+- $h_m$ is the part of the bank's help for the gap that is felt by now, bonds included. Today's GDP already holds it, so the gap without help is today's gap and that part. The bank moves to the rate that closes this over $T$. So it counts what it has ordered and nobody feels yet, goes on while the gap lasts, and comes back as the gap closes.
+- In a union the gap is that of all members, of which this country is the part $\omega$, and the help reaches them all. So the bank doesn't cut until one member's gap is closed: that member keeps a part of it.
+- Where the rate sits at its floor, $c_m$ is what the bank would do if it could. It never goes beyond the rate that would close the gap, so it doesn't grow with the time spent at the floor.
+- The Fed's rule of thumb on the gap, `rate_rule_output_gap` ($\phi_y = 1$), is no longer in the rule. It is evidence the bank is held against: where a gap stays open, the rule of thumb holds the rate still, while the bank above goes on until the gap has closed or the floor is reached.
+- What people expect of the rate over the coming $n$ years is the mean of a path: the bank's rate stays where it is away from the start while the gap lasts, as long as it took to close at last year's pace, then comes back to the start over $T$. Never below the floor. The state's interest is to read it.
 - $s$: `rate_smoothing`, 0.85 a quarter, so $0.85^{1/3}$ a month: the Fed's inertial rule.
 - $\omega$: how much this country's own slump moves the rule: 1 with its own bank (`target`), its part of the union's GDP in a union (`union_gdp_weight`), 0 with a peg.
-- $i_{\text{floor}}$: `rate_floor`, 0. Below it the wish $w_m$ is kept, so the rate stays low for longer afterwards.
+- $i_{\text{floor}}$: `rate_floor`, 0. Below it both parts are kept as a wish, so the rate stays low for longer afterwards.
 - Below the floor, buying bonds stands in for up to `qe_points` (1.2 points) of the cut, through long rates only.
-- Where inflation already stands above what people expect, by $x$ in points of the start's inflation $\pi_0 - \pi^e_0$ plus the change $\pi_m$, the bank leans on the gap only by $\ell = 1 - h^2(3 - 2h)$ with $h = \min(1, \max(0, (x - f)/f))$, $f$ = `rate_unemployment_fade`, 1 point: in full up to one point above, not at all from two (Brazil 2015 to 2017), smoothly between, so that a country near either end doesn't jump when prices move a little. The width, one point of inflation, is `rate_unemployment_fade` as fitted to Brazil 2015 to 2017 (0.5 to 2 points). It is narrow on purpose: a bank whose inflation is well above what people expect holds its rate, and cuts once a slump has brought inflation down. So in a country in between, as Brazil, a larger shock lowers inflation more and makes the bank cut more than in proportion: twice the shock is not twice the effect.
+- Where inflation already stands above what people expect, by $x$ in points of the start's inflation $\pi_0 - \pi^e_0$ plus the change $\pi_m$, the bank cuts for the gap only at the pace $\ell = 1 - h^2(3 - 2h)$ with $h = \min(1, \max(0, (x - f)/f))$, $f$ = `rate_unemployment_fade`, 1 point: in full up to one point above, not at all from two (Brazil 2015 to 2017), smoothly between, so that a country near either end doesn't jump when prices move a little. The width, one point of inflation, is `rate_unemployment_fade` as fitted to Brazil 2015 to 2017 (0.5 to 2 points). It is narrow on purpose: a bank whose inflation is well above what people expect holds its rate, and cuts once a slump has brought inflation down. So in a country in between, as Brazil, a larger shock lowers inflation more and makes the bank cut more than in proportion: twice the shock is not twice the effect. This holds for cuts only. Raising its rate in a boom costs a bank none of its word, so there $\ell = 1$.
 
 ## Prices of the start, or money of the month
 
@@ -125,7 +132,7 @@ In Germany and Saudi Arabia GDP is held by what can still be made, so cheaper mo
 ## What it leaves out, for now
 
 - **Prices far out are less sure than the rest.** With jobs that never come back, prices fall below their path for many years. Against the year before, with the rise people expect, that is at worst about −0.3% a year in the United States in the robots story, and −0.8% in Germany. Japan had −0.28% a year from 1999 to 2012 and −1.35% in 2009 (World Bank `FP.CPI.TOTL.ZG`): no country has had it so long, and a bank or a government would probably act before. The (i) of prices says so.
-- Pay that hardly falls in money terms, what companies save on pay reaching prices (`cost_pass_through`), and shortages that raise prices (`shortage_inflation`) come in later landings, as do home loans, home prices, the currency and the US rate in a world run.
+- Pay that hardly falls in money terms, and shortages that raise prices (`shortage_inflation`) come in later landings, as do home loans, home prices, the currency and the US rate in a world run.
 - A basket (`basket`) or another country's currency (`dollarised`) works like a peg: the rate comes from abroad, and a slump here doesn't move it.
 - **The seven real crises don't test it.** With the jobs of each crisis given and two to six years, every figure was the same with money and without it, to three decimals, when this was measured before money was switched on. The rule is checked on Brazil's rate in 2015 to 2017 instead: run on the real inflation and unemployment it gives 13.6%, 13.8% and 6.2% at the end of each year, against the real 14.25%, 13.75% and 7%.
 - **No currency yet.** A slump that makes the currency fall raises the prices of what comes from abroad and holds the bank back. Brazil in 2015 raised its rate while unemployment rose for that reason. Here only inflation that already stands high at the start can hold it back. It is on the list for later.

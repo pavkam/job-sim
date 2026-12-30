@@ -4,7 +4,7 @@
 
 The model doesn't simulate single firms. It groups companies into kinds of business, such as shops, building or banks. Each kind sells to households, to the state, to investors, abroad and to other businesses. When people spend less, every kind that sells to them sells less, and so do their suppliers. What companies make is the smaller of what customers ask for and what they can still make with the people left. GDP is what all of them make together.
 
-Whether a lost job also loses what was made there depends on the dial "output kept". At 100%, companies make as much without the people they let go, and what they save in pay becomes profit. At 0%, a lost job takes with it everything that was made there, also what machines and buildings added, because they make nothing without people.
+Whether a lost job also loses what was made there depends on the dial "output kept". At 100%, companies make as much without the people they let go, and what they save in pay becomes profit, less the part that reaches prices ([What gets cheaper](money.md#what-gets-cheaper)). At 0%, a lost job takes with it everything that was made there, also what machines and buildings added, because they make nothing without people.
 
 ## Sales of each kind of business
 
@@ -37,7 +37,7 @@ $$
 - $\text{undone}_s$: what people leave undone because they fear for their jobs, at most 1% (`worry_output` times worry, see [Spending](spending.md)) of what people there make. Machines that took over a job don't worry.
 - $O_s$: output compared with the start (`output`).
 
-Above 100% kept, companies could make more than before, but no prices fall where more can be made, so nobody buys more, and what nobody buys is simply not made.
+Above 100% kept, companies could make more than before. It then also costs less to make, and where the country's money is known most of that reaches prices ([What gets cheaper](money.md#what-gets-cheaper)). But the goods of one kind of business don't get cheaper than those of another, and what nobody buys is simply not made.
 
 ## Who works where
 
@@ -101,14 +101,14 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
-| What can be made | −54.8 | −37.1 |
-| GDP | −179.5 (−0.58%) | −109.9 (−0.36%) |
-| of that: households buy less | −116.0 | −64.9 |
-| investment | −75.1 | −47.4 |
-| less imported | +22.7 | +13.2 |
-| Profits | +19.7 | +177.9 |
-| of that: pay saved | +199.2 | +287.8 |
-| sales lost | −179.5 | −109.9 |
+| What can be made | −54.7 | −35.4 |
+| GDP | −176.5 (−0.57%) | −56.4 (−0.18%) |
+| of that: households buy less | −114.0 | −16.2 |
+| investment | −73.7 | −17.4 |
+| less imported | +22.3 | −1.1 |
+| Profits | +22.5 | +182.2 |
+| of that: pay saved | +199.0 | +238.6 |
+| sales lost | −176.5 | −56.4 |
 
 With 80% kept, companies can still make more than customers want, so GDP falls only by what they don't buy. Profits rise, because companies save more in pay than they lose in sales. Bad loans rise by 0.6 points, below the threshold of 1 point, so banks don't lend less.
 <!-- /example -->
@@ -118,7 +118,7 @@ With 80% kept, companies can still make more than customers want, so GDP falls o
 - One firm for each kind of business: who goes bankrupt, and what happens in one town or region.
 - Rent that owners are counted as paying themselves is cut like other spending, so real estate takes a part of the loss that other businesses, with far more jobs, should feel. Leaving out 70% of it everywhere (our assumption), with 20% of all jobs lost over ten years, GDP falls by 0.11 points more in the United States and by 0.1 or less in Germany, Spain, India and Brazil, but the jobs lost as a result of others are 5 to 9% more.
 - Sales are estimated as value added / (1 − inputs), which is a little too low for factories that buy much abroad.
-- Prices of single goods: prices move only as a whole, through the central bank (see [Money](money.md)). Cheaper goods, which would let people buy more of what can now be made, are left out.
+- Prices of single goods: prices move only as a whole ([Money](money.md)). They fall when companies save pay, but not more where more is saved, so buyers don't turn to what got cheapest.
 - Loans to companies, except those on offices.
 
 ## In the code

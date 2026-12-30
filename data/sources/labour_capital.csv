@@ -1,0 +1,4 @@
+source_id,title,publisher,url,accessed,licence
+"eurostat_nfa_industry","Cross-classification of fixed assets by industry and by asset, stocks (nama_10_nfa_st), and GDP (nama_10_gdp)","Eurostat","https://ec.europa.eu/eurostat/databrowser/view/nama_10_nfa_st/default/table","2026-12-30","Eurostat reuse policy: free with attribution"
+"oecd_fixed_assets","Annual fixed assets by economic activity and by asset (Table 9A), and value added by economic activity (Table 6)","OECD","https://data-explorer.oecd.org/","2026-12-30","OECD terms: free reuse with the source named"
+"eurostat_va_industry","National accounts aggregates by industry, up to NACE A*64 (nama_10_a64): gross value added","Eurostat","https://ec.europa.eu/eurostat/databrowser/view/nama_10_a64/default/table","2026-12-30","Eurostat reuse policy: free with attribution"

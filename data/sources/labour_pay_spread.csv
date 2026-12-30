@@ -1,0 +1,4 @@
+source_id,title,publisher,url,accessed,licence
+ilo_pay_spread,"Monthly pay of employees: average, median and Gini index, and the Gini index of hourly pay by occupation","International Labour Organization, ILOSTAT",https://ilostat.ilo.org/data/,2026-12-30,CC BY 4.0
+ilo_labour_income_tenths,"Labour income distribution by decile, ILO modelled estimates","International Labour Organization, ILOSTAT",https://ilostat.ilo.org/data/,2026-12-30,CC BY 4.0
+oecd_pay_deciles,Decile ratios of gross earnings of full-time employees,OECD,https://data-explorer.oecd.org/,2026-12-30,CC BY 4.0

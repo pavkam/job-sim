@@ -1,0 +1,16 @@
+iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note,second_year
+NOR,swf_assets_share_gdp,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 20 times GDP.,
+NOR,swf_assets_share_gdp,,second_source,imf_iip,4.229,9.5,agrees,researcher-3,2026-12-30,"The IMF's investment position has the state holding 423% of GDP in shares, bonds, loans and deposits abroad, end of 2025. Close to the fund.",2025
+NOR,swf_abroad_share,,source_reread,,,,no_second_source,researcher-3,2026-12-30,Read again in the saved page.,
+NOR,swf_equity_share,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 1.,
+NOR,swf_withdrawal_rate,,source_reread,,,,no_second_source,researcher-3,2026-12-30,Read again in the saved page.,
+SAU,swf_assets_share_gdp,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 20 times GDP.,
+SAU,swf_assets_share_gdp,,second_source,,,,no_second_source,researcher-3,2026-12-30,The IMF's investment position does not give the state's holdings abroad for this country.,
+KAZ,swf_assets_share_gdp,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 20 times GDP.,
+KAZ,swf_assets_share_gdp,,second_source,imf_iip,0.2058,22.4,differs_explained,researcher-3,2026-12-30,"The IMF's investment position has the state holding 21% of GDP in shares, bonds, loans and deposits abroad, end of 2025. More than the fund: the state holds more abroad than this fund, or the fund is counted with the central bank.",2025
+AZE,swf_assets_share_gdp,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 20 times GDP.,
+AZE,swf_assets_share_gdp,,second_source,,,,no_second_source,researcher-3,2026-12-30,The IMF's investment position does not give the state's holdings abroad for this country.,
+CHL,swf_assets_share_gdp,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 20 times GDP.,
+CHL,swf_assets_share_gdp,,second_source,imf_iip,0.03911,9.5,agrees,researcher-3,2026-12-30,"The IMF's investment position has the state holding 4% of GDP in shares, bonds, loans and deposits abroad, end of 2025. Close to the fund.",2025
+BWA,swf_assets_share_gdp,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 20 times GDP.,
+BWA,swf_assets_share_gdp,,second_source,imf_iip,0,-100,differs_explained,researcher-3,2026-12-30,"The IMF's investment position has the state holding 0% of GDP in shares, bonds, loans and deposits abroad, end of 2025. Less than the fund: the IIP leaves out what the fund holds at home, and funds the country counts outside the state.",2025

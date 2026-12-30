@@ -2,6 +2,7 @@ import { useMemo, type CSSProperties } from 'react';
 import type { Iso3, Run } from '../contract';
 import { useCountry, useLoaded, useSimulator } from '../app/simulator';
 import { withArticle } from '../app/names';
+import { DifferentButton } from '../different/DifferentButton';
 import { windowSize } from '../app/bigScreen';
 import { BothCountries, TwoWhy } from '../world/BothCountries';
 import { harderMonth, sizeWords } from '../world/twoCountries';
@@ -99,6 +100,9 @@ export function Pair({
         }}
         contrast={contrast}
       />
+      <div className={styles.ways}>
+        <DifferentButton isPair />
+      </div>
     </div>
   );
 }

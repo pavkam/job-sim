@@ -19,6 +19,9 @@ export const EVIDENCE_ONLY: readonly string[] = [
   ]),
   // A check on cost_price_pass_through, not a force of its own (data/effects/costs_technology.csv).
   'cost_disease_relative_price',
+  // How banks answer a gap by rule of thumb (the Fed's balanced approach). The bank here works the rate out from rate_on_gdp; this
+  // is what its answer is held against.
+  'rate_rule_output_gap',
   // Debt payments that the Fisher effect already holds for households, and company debt, which no run weighs yet.
   'household_debt_payment_rate',
   'company_debt_payment_rate',

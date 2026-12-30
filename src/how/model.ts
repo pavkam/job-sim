@@ -98,7 +98,6 @@ export const LINKS: readonly ModelLink[] = [
       'phillips_kink',
       'inflation_anchoring',
       'rate_rule_inflation',
-      'rate_rule_output_gap',
       'rate_smoothing',
       'rate_floor',
       'qe_points',

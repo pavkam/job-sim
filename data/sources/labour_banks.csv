@@ -1,0 +1,10 @@
+source_id,title,publisher,url,accessed,licence
+"ecb_mir_companies","MFI interest rate statistics (MIR): cost of borrowing for corporations","European Central Bank","https://data.ecb.europa.eu/data/datasets/MIR","2026-12-30","ECB reuse: free with the source named"
+"ecb_bsi_companies","Balance sheet items of banks (BSI): loans to non-financial corporations","European Central Bank","https://data.ecb.europa.eu/data/datasets/BSI","2026-12-30","ECB reuse: free with the source named"
+"wb_lending_rate","World Development Indicators: lending interest rate (%), FR.INR.LEND","World Bank","https://data.worldbank.org/indicator/FR.INR.LEND","2026-12-30","CC BY 4.0"
+"wb_gfdd_capital","Global Financial Development Database: bank regulatory capital to risk-weighted assets (%), GFDD.SI.05","World Bank","https://api.worldbank.org/v2/indicator/GFDD.SI.05","2026-12-30","CC BY 4.0"
+"wb_bank_capital","World Development Indicators: bank capital to assets ratio (%), FB.BNK.CAPA.ZS","World Bank","https://data.worldbank.org/indicator/FB.BNK.CAPA.ZS","2026-12-30","CC BY 4.0"
+"oecd_fin_bs","Financial balance sheets by sector, non-consolidated (Table 720R), non-financial corporations","OECD","https://data-explorer.oecd.org/","2026-12-30","OECD terms: free reuse with the source named"
+"wb_gdp_lcu","World Development Indicators: GDP in current local currency, NY.GDP.MKTP.CN","World Bank","https://data.worldbank.org/indicator/NY.GDP.MKTP.CN","2026-12-30","CC BY 4.0"
+"eurostat_fin_accounts","Financial balance sheets of non-financial corporations (nasa_10_f_bs): currency and deposits (F2), loans (F4)","Eurostat","https://ec.europa.eu/eurostat/databrowser/view/nasa_10_f_bs/default/table","2026-12-30","Eurostat reuse policy: free with attribution"
+"eurostat_nfa_dwellings","Balance sheets for non-financial assets (nama_10_nfa_bs) and capital stocks by industry and asset (nama_10_nfa_st)","Eurostat","https://ec.europa.eu/eurostat/databrowser/view/nama_10_nfa_bs/default/table","2026-12-30","Eurostat reuse policy: free with attribution"

@@ -4,6 +4,7 @@ import { windowSize } from '../app/bigScreen';
 import { withArticle } from '../app/names';
 import { useCountries, useSimulator } from '../app/simulator';
 import { WORLD, type Run, type WorldRun } from '../contract';
+import { SignSwitch } from '../design/SignSwitch';
 import { color, mapRamp } from '../design/tokens';
 import type { Target } from '../map/scene';
 import { WorldMap } from '../map/WorldMap';
@@ -413,24 +414,16 @@ interface FormProps {
 /** % | Number, in the head of the list: what is ranked and what colours the map. */
 function FormSwitch({ topic, form, onForm, disabled }: FormProps) {
   return (
-    <div className={styles.forms} role="group" aria-label="Rank and colour by">
-      {(['share', 'number'] as const).map(id => {
+    <SignSwitch
+      label="Rank and colour by"
+      signs={(['share', 'number'] as const).map(id => {
         const { sign, inWords } = inForm(topic, id);
-        return (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={form === id}
-            aria-label={inWords}
-            title={disabled ? NOT_YET : inWords}
-            disabled={disabled && form !== id}
-            onClick={() => onForm(id)}
-          >
-            {sign}
-          </button>
-        );
+        return { id, sign: sign ?? '', inWords: inWords ?? '' };
       })}
-    </div>
+      chosen={form}
+      onChoose={onForm}
+      disabled={disabled ? NOT_YET : undefined}
+    />
   );
 }
 

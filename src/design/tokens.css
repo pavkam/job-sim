@@ -33,6 +33,11 @@
   --gone: #b86a34;
   --kept-on-deep: #e6f1ee;
   --gone-on-deep: #d97f4a;
+
+  /* Lines of one graph on --deep, with --sun as the fourth. They stay apart for every kind of colour blindness. */
+  --line-rose: #f46a82;
+  --line-blue: #6c9bff;
+  --line-cyan: #4fe0ee;
   --soft: var(--ink-soft);
 
   /* Where a person came from. Fixed for life. */

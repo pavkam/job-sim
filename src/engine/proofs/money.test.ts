@@ -86,10 +86,14 @@ describe('direction', () => {
       for (const id of ['gdp', 'capacity'] as const satisfies readonly MetricId[]) {
         const { baseline } = full!.metrics[id];
         // Not what worry takes from capacity: it follows how fast unemployment rises, so after an earlier and larger loss people may
-        // already be calmer than after a smaller one.
-        const worry = (run: Run, k: number): number =>
-          run.metrics[id].causes.find(cause => cause.id === 'worry')?.values[k] ?? 0;
-        const at = (run: Run, k: number): number => run.metrics[id].values[k]! - worry(run, k);
+        // already be calmer than after a smaller one. Nor people hired beyond the start because sales rose: where machines keep
+        // the output of the jobs they took, the people they freed make something more once customers want it. GDP has no such
+        // part, so for GDP nothing is left out.
+        const apartFrom = (run: Run, k: number): number =>
+          run.metrics[id].causes
+            .filter(cause => cause.id === 'worry' || (id === 'capacity' && cause.id === 'grown'))
+            .reduce((sum, { values }) => sum + values[k]!, 0);
+        const at = (run: Run, k: number): number => run.metrics[id].values[k]! - apartFrom(run, k);
         const m = firstMonth(
           full!,
           k =>

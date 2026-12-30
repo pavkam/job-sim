@@ -66,7 +66,7 @@ export function pricesAfter(
       const { inflation } = money.step(
         (year - from - 1) * 12 + m,
         {} as Work,
-        { change: () => above } as unknown as Book,
+        { change: () => above, part: () => 0 } as unknown as Book,
       );
       model *= (1 + usual + inflation) ** (1 / 12);
     }

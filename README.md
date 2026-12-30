@@ -11,7 +11,7 @@
 
 It is made for teaching: someone who never studied economics should understand it within a minute.
 
-> **A simulation, not a forecast.** It shows how things hang together, not what will happen. Compared with seven real crises, 8 of 43 numbers fit, and 3 of those were used to set the model. *How it works* in the app says what fits, what doesn't and what is our own judgement.
+> **A simulation, not a forecast.** It shows how things hang together, not what will happen. Compared with seven real crises, <!-- n:crises-fit -->2 of 46 numbers fit, and 1 of those was used to set the model<!-- /n -->. A number fits when the real one lies between two runs of the model, one in which a lost job takes its output with it and one in which it doesn't. *How it works* in the app says what fits, what doesn't and what is our own judgement.
 
 ## What you can do
 
@@ -73,7 +73,7 @@ flowchart LR
   I --> B
 ```
 
-The engine is plain TypeScript, runs in a Web Worker and gives the same result every time. Every effect has a default, a low and a high value and says where it comes from.
+The engine is plain TypeScript, runs in a Web Worker and gives the same result every time. Every effect has a default, a low and a high value and says where it comes from. The aim is that the rules come from economic theory and accounting and their size from each country's own facts, while studies and real crises only test the result ([why](docs/decisions/theory-first.md)). Many of the strongest links are still lines fitted to old data: [which ones, and what replaces them](docs/model/effects-by-kind.md).
 
 | What | Where |
 | --- | --- |

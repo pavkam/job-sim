@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { GROUP_IDS, causesAt, emptyScenario, yearCount, type Run } from '../../contract';
-import { exampleCountry, exampleRun } from '../example';
+import { EXAMPLE_EFFECTS, exampleCountry, exampleRun } from '../example';
 
 /** A tenth of all jobs over four years. */
 const runs: readonly Run[] = ['USA', 'DEU', 'IND', 'ETH'].map(iso3 => {
@@ -27,13 +27,20 @@ test('who cuts, who moves to cheap places and the other buyers add up to what ch
   }
 });
 
-test('buyers who leave the expensive places come to the cheap ones', () => {
+test('what leaves the expensive places arrives at the cheap ones, and other buyers cut both alike', () => {
   for (const run of runs) {
-    for (const { basic, higher } of tiersOf(run)) {
-      const [come, left] = [basic, higher].map(
-        ({ causes }) => causes.find(({ id }) => id === 'moved')!.values[run.months]!,
-      );
-      expect(come! * left!).toBeLessThanOrEqual(0);
+    for (const [k, { basic, higher }] of tiersOf(run).entries()) {
+      const id = run.sectors.filter(({ tiers }) => tiers)[k]!.id;
+      const cheap = EXAMPLE_EFFECTS.find(one => one.id === `tier_basic_share_${id}`)!.default;
+      const of = (series: typeof basic, cause: string) =>
+        series.causes.find(one => one.id === cause)!.values;
+      for (let month = 0; month <= run.months; month += 6) {
+        expect(of(basic, 'moved')[month]! * cheap).toBeCloseTo(
+          -of(higher, 'moved')[month]! * (1 - cheap),
+          9,
+        );
+        expect(of(basic, 'others')[month]!).toBeCloseTo(of(higher, 'others')[month]!, 9);
+      }
     }
   }
 });

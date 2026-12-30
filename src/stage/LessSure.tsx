@@ -12,7 +12,7 @@ interface Props {
   readonly there: boolean;
 }
 
-/** Explains the lighter part of the charts, once for all six. */
+/** Explains the lighter part of the charts, once for all of them. */
 export function LessSure({ run, clock, there }: Props) {
   const open = useSheet();
   const inPlace = usePlaceIn();

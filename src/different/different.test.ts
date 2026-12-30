@@ -19,7 +19,7 @@ import { simulate } from '../engine/model/run';
 import { TAXONOMY } from '../engine/taxonomy';
 import type { DifferencesFile } from './choose';
 import { THINGS } from './things';
-import { linesOf, plain, whyIn } from './words';
+import { apart, linesOf, plain, valueIn, whyIn } from './words';
 
 /** `npm test` writes the data first. */
 const load = async (path: string): Promise<unknown> =>
@@ -38,6 +38,57 @@ test('every country that can be simulated has three to five, each of another the
     const themes = ids.map(id => THINGS.find(thing => thing.id === id)!.theme);
     expect(new Set(themes).size, iso3).toBe(themes.length);
   }
+});
+
+test('beside another country every line has words for that one, or nobody publishes it', () => {
+  for (const country of countries) {
+    const hasRegime = Object.keys(country.facts).some(key => key.startsWith('monetary_regime:'));
+    for (const { id, theme, read } of THINGS) {
+      const found = valueIn(country, id);
+      const isKnown = theme === 'interest rate' ? hasRegime : read(country) !== undefined;
+      expect(found !== undefined, `${country.iso3} ${id}`).toBe(isKnown);
+      expect(found?.text ?? '', `${country.iso3} ${id}`).not.toMatch(/undefined|NaN|null|--|−−/);
+    }
+  }
+});
+
+test('the same number is written the same in both lists', () => {
+  for (const country of countries) {
+    for (const { id, isMore } of chosen[country.iso3]!) {
+      const { theme, there, more, less, read } = THINGS.find(thing => thing.id === id)!;
+      if (theme !== 'interest rate' && !there) {
+        const { number } = (isMore ? more : less)!.say(read(country)!.value);
+        expect(valueIn(country, id)!.text, `${country.iso3} ${id}`).toContain(number);
+      }
+    }
+  }
+});
+
+const sideOf = (iso3: string) => ({
+  country: countries.find(one => one.iso3 === iso3)!,
+  own: chosen[iso3]!,
+});
+
+test('beside another country a list leaves out what is alike there, and what both share where enough is left', () => {
+  for (const { iso3 } of countries) {
+    for (const other of ['ROU', 'USA', 'KEN', 'NOR'].filter(one => one !== iso3)) {
+      const left = apart(sideOf(iso3), sideOf(other));
+      for (const { id } of left) {
+        const [here, there] = [iso3, other].map(one => valueIn(sideOf(one).country, id)?.text);
+        expect(here, `${iso3} ${other} ${id}`).not.toBe(there);
+      }
+      const isShared = ({ id, isMore }: (typeof left)[number]) =>
+        chosen[other]!.some(one => one.id === id && one.isMore === isMore);
+      if (left.length > 3) {
+        expect(left.some(isShared), `${iso3} ${other}`).toBe(false);
+      }
+    }
+  }
+});
+
+test('informal work is as rare in Norway as in Romania, so it tells no difference between them', () => {
+  expect(chosen.ROU!.map(({ id }) => id)).toContain('informal_share');
+  expect(apart(sideOf('ROU'), sideOf('NOR')).map(({ id }) => id)).not.toContain('informal_share');
 });
 
 test('no sentence says what is so nearly everywhere', () => {
@@ -84,8 +135,9 @@ function changeIn(
   of: MetricId | PlaceId | 'policyRate',
 ): number {
   if (of === 'policyRate') {
+    // Over the whole run: at its lowest it is zero in a deep slump, whoever sets it.
     const { values } = money!.policyRate;
-    return Math.min(...values) - values[0]!;
+    return values.reduce((sum, value) => sum + value, 0) / values.length - values[0]!;
   }
   if (isPlace(of)) {
     const all = people[nodeIndex(of)]!;

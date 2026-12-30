@@ -4,7 +4,7 @@ import { formatPercent } from '../app/format';
 import { useCountry } from '../app/simulator';
 import { occupationPay } from '../contract';
 import type { GroupId, Run, Taxonomy } from '../contract';
-import type { Team } from './open';
+import { restaurantsIn, type Team } from './open';
 
 /** "12% fewer", against the start. */
 export function changeInPeople(now: number, start: number): string {
@@ -24,8 +24,7 @@ function sells(now: number): string {
 
 /** What cheap and expensive restaurants sell, for the group whose people work there. */
 export function restaurantWords(run: Pick<Run, 'sectors'>, group: GroupId, entry: number) {
-  const tiers =
-    group === 'services' ? run.sectors.find(({ id }) => id === 'food_service')?.tiers : undefined;
+  const tiers = restaurantsIn(run, group);
   return (
     tiers &&
     `Cheap restaurants sell ${sells(tiers.basic.values[entry]!)}, expensive ones ${sells(tiers.higher.values[entry]!)}`

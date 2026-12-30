@@ -45,6 +45,8 @@ import { showsPrices } from './priceWords';
 import { NotAForecast } from './NotAForecast';
 import type { Box } from './layout';
 import { MoneyChart } from './MoneyChart';
+import { Together } from './Together';
+import { TOGETHER } from './fourLines';
 import { Occupations } from './Occupations';
 import type { Team } from './open';
 import { isPhone } from './phone';
@@ -60,6 +62,8 @@ import { Plate } from './Plate';
 import { quietMonths } from './quiet';
 import { useRanges } from './ranges';
 import { Reading } from './Reading';
+import { DifferentButton } from '../different/DifferentButton';
+import { DifferentPanel } from '../different/DifferentPanel';
 import { AbroadButton } from '../world/AbroadButton';
 import { castFor, openIn } from './scene';
 import type { Cast } from './scene';
@@ -96,6 +100,11 @@ interface Props {
   /** Called with every new whole month, and when it begins or stops to play. */
   readonly onMonth?: ((month: number, playing: boolean) => void) | undefined;
 }
+
+/** From this width of the window four lines and their names fit into half of it. */
+const ROOM_FOR_TOGETHER = 1280;
+/** Beside another run each row says also how far it went there. */
+const ROOM_BESIDE = 1440;
 
 const CHARTS: readonly MetricId[] = [
   'gdp',
@@ -318,9 +327,11 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
   const wantsRanges =
     !narrow && !low && !tour && !other && shock === null && !asked.inWorld && isWhole(run);
   const ranges = useRanges(run, wantsRanges);
-  const charts = CHARTS.map(id => (
-    <MoneyChart key={id} id={id} run={run} clock={clock} ranges={ranges} />
-  ));
+  /** On small screens and in the story the four stand as tiles of their own. */
+  const isTogether = !narrow && !low && !tour && width >= (other ? ROOM_BESIDE : ROOM_FOR_TOGETHER);
+  const charts = CHARTS.filter(
+    id => !isTogether || !(TOGETHER as readonly MetricId[]).includes(id),
+  ).map(id => <MoneyChart key={id} id={id} run={run} clock={clock} ranges={ranges} />);
   return (
     <Speaking
       run={run}
@@ -409,7 +420,13 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
                 })}
               />
             </div>
-            <div className={styles.charts}>{charts}</div>
+            <div
+              className={styles.charts}
+              data-together={isTogether && (other ? 'compared' : 'alone')}
+            >
+              {isTogether && <Together run={run} clock={clock} ranges={ranges} />}
+              {charts}
+            </div>
           </section>
         )}
       </Reading>
@@ -740,7 +757,16 @@ function PeopleStage({
           }}
         >
           {pill && !policyList && <PolicyPill run={run} clock={clock} />}
-          {!isPair && <AbroadButton iso3={run.scenario.where} clock={clock} />}
+          {!isPair && (
+            <div className={styles.ways}>
+              <DifferentButton />
+              <AbroadButton
+                iso3={run.scenario.where}
+                clock={clock}
+                short={layout.map.width < ROOM_FOR_WAYS}
+              />
+            </div>
+          )}
         </div>
       )}
       {!layout.narrow && !tour && run.scenario.where === WORLD && (
@@ -760,7 +786,10 @@ function PeopleStage({
           className={styles.elsewhere}
           style={{ left: places.x, top: layout.unitY, right: PAGE_MARGIN }}
         >
-          <AbroadButton iso3={run.scenario.where} clock={clock} />
+          <div className={styles.ways}>
+            <DifferentButton isPair={other?.iso3 !== undefined} />
+            <AbroadButton iso3={run.scenario.where} clock={clock} />
+          </div>
         </div>
       )}
       {!inColumns && <StageCanvas cast={cast} run={run} clock={clock} onUnits={keepUnits} />}
@@ -829,6 +858,9 @@ function PeopleStage({
         />
       )}
       {tour && <TourText tour={tour} cast={cast} />}
+      {run.scenario.where !== WORLD && (
+        <DifferentPanel iso3={run.scenario.where} other={other?.iso3} clock={clock} />
+      )}
       {!layout.phone && (
         <div
           className={styles.unit}
@@ -875,6 +907,8 @@ function PeopleStage({
 /** The three lines of the mood, and the gap above them. */
 const MOOD_WITH_GAP = 104;
 const ROOM_FOR_UNIT = 372;
+/** Both ways on under the map, in full. */
+const ROOM_FOR_WAYS = 325;
 /** From this height of the window the mood stays beside the list of "What could be done?". */
 const ROOM_FOR_MOOD_AND_LIST = 880;
 const place = ({ x, y, width, height }: Box) => ({ left: x, top: y, width, height });

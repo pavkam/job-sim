@@ -38,6 +38,11 @@ export class Book {
     return this.series[id].values[month]! - this.base[id];
   }
 
+  /** What one cause makes of the change since the start. */
+  part<M extends MetricId>(id: M, cause: keyof Amounts<M> & string, month: number): number {
+    return this.series[id].causes.find(one => one.id === cause)?.values[month] ?? 0;
+  }
+
   /** Start plus the amounts. */
   add<M extends MetricId>(id: M, month: number, amounts: Amounts<M>): void {
     const { values, causes } = this.series[id];

@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type RefObject } from 'react';
 import { Link, NavLink, useLocation, useMatch, useNavigate } from 'react-router';
 import { WORLD } from '../contract';
+import { useDifferent } from '../different/panel';
 import { useScenario } from '../curves/useScenario';
 import { answersOf } from '../scenario/useBuilder';
 import { shockIn } from '../share/address';
@@ -145,6 +146,10 @@ function More({
   const [open, setOpen] = useOpen(moreRef);
   const menuRef = useRef<HTMLButtonElement>(null);
   const openList = useComparing(state => state.openFrom);
+  const openDifferent = useDifferent(state => state.open);
+  const beside = useScenario(state => state.beside);
+  const isWithin = new URLSearchParams(useLocation().search).has('within');
+  const isPair = beside !== null && beside !== iso3 && !isWithin;
   const id = useId();
   return (
     <nav ref={moreRef} className={styles.right} aria-label="More">
@@ -177,6 +182,19 @@ function More({
           </button>
         )}
         {hasWayAbroad && iso3 && <WayAbroad iso3={iso3} />}
+        {hasWayAbroad && (
+          <button
+            type="button"
+            className={styles.link}
+            onClick={() => {
+              setOpen(false);
+              openDifferent();
+            }}
+          >
+            <MenuIcon name="different" />
+            {isPair ? 'What makes each different' : 'What makes it different'}
+          </button>
+        )}
         {isWorld && hasRoom() && (
           <Link to={WELCOME} className={styles.link}>
             <MenuIcon name="play" />

@@ -330,3 +330,7 @@ export function openGroup(
     ],
   };
 }
+
+/** Cheap and expensive restaurants, for the group whose people work there. Undefined for the others, and where a run has none. */
+export const restaurantsIn = ({ sectors }: Pick<Run, 'sectors'>, group: GroupId) =>
+  group === 'services' ? sectors.find(({ id }) => id === 'food_service')?.tiers : undefined;

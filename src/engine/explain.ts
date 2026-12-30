@@ -61,6 +61,12 @@ const WHO_SAVES: readonly IndicatorId[] = [
   'savings_months',
   'saving_rate_by_band',
 ];
+/** Who buys at cheap and at expensive places: what people of each income spend, and where they eat out. */
+const WHO_BUYS: readonly IndicatorId[] = [
+  'spending_share_by_band',
+  'eating_out_cheap_share_by_band',
+  'income_share_by_band',
+];
 /** Who buys what from whom, the largest tables last. */
 const TRADE: readonly IndicatorId[] = [
   'sector_value_added',
@@ -492,6 +498,7 @@ export function explainRun(
       ...[
         ...new Set([
           ...own.facts,
+          ...(tier === undefined ? [] : WHO_BUYS),
           ...FACTS[metric],
           ...(hasArriving ? [ARRIVING] : []),
           ...(isPrices ? USUAL_PRICES : []),
