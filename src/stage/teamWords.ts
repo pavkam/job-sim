@@ -14,6 +14,24 @@ export function changeInPeople(now: number, start: number): string {
     : `${formatPercent(Math.abs(change), 0)} ${change < 0 ? 'fewer' : 'more'}`;
 }
 
+/** "2% less" */
+function sells(now: number): string {
+  const change = now - 1;
+  return Math.abs(change) < 0.005
+    ? 'as much as before'
+    : `${formatPercent(Math.abs(change), 0)} ${change < 0 ? 'less' : 'more'}`;
+}
+
+/** What cheap and expensive restaurants sell, for the group whose people work there. */
+export function restaurantWords(run: Pick<Run, 'sectors'>, group: GroupId, entry: number) {
+  const tiers =
+    group === 'services' ? run.sectors.find(({ id }) => id === 'food_service')?.tiers : undefined;
+  return (
+    tiers &&
+    `Cheap restaurants sell ${sells(tiers.basic.values[entry]!)}, expensive ones ${sells(tiers.higher.values[entry]!)}`
+  );
+}
+
 /** Smaller changes round to 0.0%. */
 const NO_CHANGE = 0.0005;
 /** From here on whole percents are enough, and the words stand out. */

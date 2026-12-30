@@ -4,7 +4,7 @@ import type { Industry, Made, SectorWork } from './industries';
 import { BUYERS, type PeopleNow, type Wanted } from './month';
 import { sumOf } from './numbers';
 import type { Start } from './start';
-import { basicPartOf, splitTiers, type Tier } from './tiers';
+import { basicPartOf, splitTiers, type Tier, type TierSales } from './tiers';
 
 const GROUPS = 8;
 
@@ -25,7 +25,7 @@ export interface OutputSetup {
   readonly sectorSales: readonly Float64Array[];
   /** Cheap and dear places where they are known. Written here: their sales by month, each against its own at the start. */
   readonly tiers: readonly Tier[];
-  readonly tierSales: readonly { readonly basic: Float64Array; readonly higher: Float64Array }[];
+  readonly tierSales: readonly { readonly basic: TierSales; readonly higher: TierSales }[];
   /** Written here: sales weighted by the people each dollar pays, what the jobs follow; sales where there are no tiers. */
   readonly jobSales: Float64Array;
   /** The same by month for what each sector makes. */
@@ -112,17 +112,24 @@ export function beginOutput(setup: OutputSetup): Output {
       const t = tierAt.get(s) ?? -1;
       const tier = setup.tiers[t];
       if (tier) {
+        const { basic, higher } = setup.tierSales[t]!;
+        const [basic0, higher0] = [tier.basic0, 1 - tier.basic0];
         let basicOfHomes = 0;
         for (let b = 0; b < BUYERS; b++) {
           const part = wanted.byBuyer[b]! * setup.start.byBuyer[b]![s]!;
-          basicOfHomes +=
+          const cheap =
             part *
             (tier.byBudget ? basicPartOf(tier.basic0, setup.start.eatingOutTilt[b]!) : tier.basic0);
+          basicOfHomes += cheap;
+          basic.by[b]![month] = cheap / basic0;
+          higher.by[b]![month] = (part - cheap) / higher0;
         }
         const split = splitTiers(tier, move, bought, basicOfHomes, below);
         setup.jobSales[s] = split.forJobs;
-        setup.tierSales[t]!.basic[month] = split.basic / tier.basic0;
-        setup.tierSales[t]!.higher[month] = split.higher / (1 - tier.basic0);
+        basic.values[month] = split.basic / basic0;
+        basic.moved[month] = split.moved / basic0;
+        higher.values[month] = split.higher / higher0;
+        higher.moved[month] = -split.moved / higher0;
       } else {
         setup.jobSales[s] = setup.sales[s]!;
       }

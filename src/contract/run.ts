@@ -67,9 +67,10 @@ export interface SectorSeries {
   readonly sales: Float64Array;
   /**
    * Where a kind of business has cheap and dear places (restaurants and shops): the sales of each, 1 at their own start. A dollar
-   * at the dear places pays more people, so when buyers move to cheap places fewer people work there for the same sales.
+   * at the dear places pays more people, so when buyers move to cheap places fewer people work there for the same sales. The
+   * causes say who cuts.
    */
-  readonly tiers?: { readonly basic: Float64Array; readonly higher: Float64Array };
+  readonly tiers?: { readonly basic: Series; readonly higher: Series };
   readonly people: Float64Array;
 }
 

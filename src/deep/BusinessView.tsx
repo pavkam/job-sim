@@ -1,4 +1,4 @@
-import { use, useMemo, useState } from 'react';
+import { Fragment, use, useMemo, useState, type CSSProperties } from 'react';
 import { formatMoney } from '../app/format';
 import { withArticle } from '../app/names';
 import type { Run } from '../contract';
@@ -10,9 +10,10 @@ import { usePhone, useTablet } from '../world/usePhone';
 import { oversoldWords } from '../world/whyGone';
 import styles from './deep.module.css';
 import {
-  businessRows,
+  businessPlaces,
   hardestFirst,
   mostOfStart,
+  rowsOf,
   sectorName,
   sectorsAt,
   type Shown,
@@ -29,6 +30,12 @@ const SHOWN = [
   { of: 'sales', name: 'Sales', figure: 'sectorSales' },
 ] as const;
 
+/** Below restaurants and shops, in either view: what their cheap and their dear places sell. */
+const TIERS = [
+  { of: 'cheapPlaces', name: 'Cheap ones sell', tier: 'cheap' },
+  { of: 'dearPlaces', name: 'Expensive ones sell', tier: 'dear' },
+] as const;
+
 /** Always one decimal, "−3.0%", so that the column of numbers lines up. */
 const signed = (change: number) =>
   Math.abs(change) < 0.0005
@@ -43,16 +50,35 @@ export function BusinessView({ run, entry }: Props) {
   // On a phone and a tablet one kind under the other in a single column, with full names (DESIGN.md, phone, tablet).
   const phone = usePhone();
   const tablet = useTablet();
+  const inOne = phone || tablet;
   const most = useMemo(() => mostOfStart(run, shown), [run, shown]);
   const { name: what, figure } = SHOWN.find(({ of }) => of === shown)!;
-  const rank = new Map(order.map((id, k) => [id, k]));
-  const rows = businessRows(phone || tablet, order.length);
+  const sectors = sectorsAt(run, entry);
+  const rowsBy = new Map(sectors.map(sector => [sector.id, rowsOf(sector)]));
+  const { rows, at } = businessPlaces(
+    order.map(id => ({ id, rows: rowsBy.get(id) ?? 1 })),
+    inOne,
+  );
   const { inWorld } = useAsked(run);
   const place = use(PlaceContext);
   // Only inside a world run do other countries buy less.
   const oversold = inWorld === undefined ? undefined : oversoldWords(run, withArticle(place));
   const theft = run.metrics.crimeCost;
   const theftNow = theft.values[entry] ?? 0;
+  const crime = (
+    <p className={styles.theft}>
+      Theft and other crime cost companies <strong>{formatMoney(theftNow)}</strong> a year
+      {theftNow > theft.baseline * 1.0005 &&
+        `, ${formatMoney(theftNow - theft.baseline)} more than without the job losses`}
+      .{' '}
+      <Explain
+        run={run}
+        entry={entry}
+        figure={{ of: 'metric', id: 'crimeCost' }}
+        name="Cost of crime to business"
+      />
+    </p>
+  );
   return (
     <>
       <div className={styles.shown}>
@@ -64,20 +90,21 @@ export function BusinessView({ run, entry }: Props) {
           ))}
         </div>
         <p>against the start</p>
+        {!inOne && crime}
       </div>
-      <div className={styles.business} style={{ height: `calc(${rows} * var(--row))` }}>
+      <div className={styles.business} style={{ '--rows': rows } as CSSProperties}>
         <ol aria-label={`Kinds of business, most ${shown} lost first`}>
-          {sectorsAt(run, entry).map(sector => {
-            const { id } = sector;
+          {sectors.map(sector => {
+            const { id, tiers } = sector;
             const now = sector[shown];
-            const k = rank.get(id) ?? 0;
+            const { column, row } = at.get(id) ?? { column: 0, row: 0 };
             const name = sectorName(id);
             return (
               <li
                 key={id}
                 className={styles.sector}
                 style={{
-                  transform: `translate(calc(${Math.floor(k / rows)} * (100% + var(--column-gap))), calc(${k % rows} * var(--row)))`,
+                  transform: `translate(calc(${column} * (100% + var(--column-gap))), calc(${row} * var(--row)))`,
                 }}
               >
                 <span className={styles.sectorName}>
@@ -96,24 +123,34 @@ export function BusinessView({ run, entry }: Props) {
                   title={`${sayPercent(now)} of its ${shown} at the start`}
                 />
                 <span className={styles.change}>{signed(now - 1)}</span>
+                {tiers &&
+                  TIERS.map(({ of, name: which, tier }) => (
+                    <Fragment key={of}>
+                      <span className={styles.tier}>
+                        {which}{' '}
+                        <Explain
+                          run={run}
+                          entry={entry}
+                          figure={{ of, id }}
+                          name={`${which}: ${name}`}
+                        />
+                      </span>
+                      <ChangeBar
+                        now={tiers[tier]}
+                        start={1}
+                        most={most}
+                        title={`${sayPercent(tiers[tier])} of their sales at the start`}
+                      />
+                      <span className={styles.change}>{signed(tiers[tier] - 1)}</span>
+                    </Fragment>
+                  ))}
               </li>
             );
           })}
         </ol>
       </div>
       {oversold && <p className={styles.theft}>{oversold}</p>}
-      <p className={styles.theft}>
-        Theft and other crime cost companies <strong>{formatMoney(theftNow)}</strong> a year
-        {theftNow > theft.baseline * 1.0005 &&
-          `, ${formatMoney(theftNow - theft.baseline)} more than without the job losses`}
-        .{' '}
-        <Explain
-          run={run}
-          entry={entry}
-          figure={{ of: 'metric', id: 'crimeCost' }}
-          name="Cost of crime to business"
-        />
-      </p>
+      {inOne && crime}
     </>
   );
 }

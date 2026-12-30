@@ -13,7 +13,7 @@ import type { Team } from './open';
 import { usePlaceIn } from './place';
 import compared from './compared.module.css';
 import styles from './stage.module.css';
-import { changeInPeople, usePays } from './teamWords';
+import { changeInPeople, restaurantWords, usePays } from './teamWords';
 import { useEntry } from './useClock';
 
 interface Props {
@@ -72,6 +72,28 @@ export function SharedBy({ run, teams }: Pick<Props, 'run' | 'teams'>) {
         }}
       />
     </>
+  );
+}
+
+/** Under the people of shops, food and hotels: cheap places sell on while the expensive ones lose their buyers. */
+export function Restaurants({
+  run,
+  group,
+  entry,
+}: Pick<Props, 'run' | 'group'> & { readonly entry: number }) {
+  const words = restaurantWords(run, group, entry);
+  return (
+    words !== undefined && (
+      <>
+        {words}
+        <Explain
+          run={run}
+          entry={entry}
+          figure={{ of: 'dearPlaces', id: 'food_service' }}
+          name="Sales of expensive restaurants"
+        />
+      </>
+    )
   );
 }
 
@@ -161,6 +183,14 @@ export function Occupations({ run, clock, group, taxonomy, teams, opened }: Prop
           );
         })}
       </ul>
+      {opened.note && (
+        <p
+          className={styles.openRule}
+          style={{ ...place(opened.note), paddingLeft: opened.columns.arrow, paddingTop: 4 }}
+        >
+          <Restaurants run={run} group={group} entry={entry} />
+        </p>
+      )}
       <p
         className={styles.openRule}
         style={{ ...place(opened.rule), paddingLeft: opened.columns.arrow, paddingTop: 4 }}

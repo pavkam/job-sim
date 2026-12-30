@@ -178,13 +178,18 @@ export interface SectorAt {
   /** Sales and jobs against the start, 1 = as before. */
   readonly sales: number;
   readonly jobs: number;
+  /** Sales of its cheap and its dear places, each against their own start. */
+  readonly tiers?: { readonly cheap: number; readonly dear: number };
 }
 
 export function sectorsAt(run: Run, entry: number): SectorAt[] {
-  return peopled(run).map(({ id, sales, people }) => ({
+  return peopled(run).map(({ id, sales, people, tiers }) => ({
     id,
     sales: (sales[entry] ?? 0) / startOf(sales),
     jobs: (people[entry] ?? 0) / startOf(people),
+    ...(tiers && {
+      tiers: { cheap: tiers.basic.values[entry] ?? 1, dear: tiers.higher.values[entry] ?? 1 },
+    }),
   }));
 }
 
@@ -216,9 +221,12 @@ export function hardestNamed(run: Run, entry: number): string | undefined {
 export const mostOfStart = (run: Run, of: Shown): number =>
   Math.max(
     1,
-    ...peopled(run).map(({ sales, people }) => {
+    ...peopled(run).flatMap(({ sales, people, tiers }) => {
       const values = of === 'jobs' ? people : sales;
-      return mostOf([values], startOf(values));
+      return [
+        mostOf([values], startOf(values)),
+        ...(tiers ? [mostOf([tiers.basic.values, tiers.higher.values], 1)] : []),
+      ];
     }),
   );
 
@@ -317,5 +325,34 @@ export function reasonFor(view: ViewId, run: Run, entry: number, hardest?: strin
   return view === 'business' && hardest && bad ? `Hit hardest: ${lower(hardest)}. ${head}` : head;
 }
 
-/** Rows of the list of businesses before it starts a second column: 14 beside each other, all under each other on a phone. */
-export const businessRows = (phone: boolean, kinds: number) => (phone ? Math.max(1, kinds) : 14);
+/** Rows a kind of business takes in the list: its own, and one each for its cheap and its dear places where they are told apart. */
+export const rowsOf = ({ tiers }: Pick<SectorAt, 'tiers'>) => (tiers ? 3 : 1);
+
+/**
+ * Where each kind of business stands in the list, in this order: down one column on a phone and a tablet, else down two of about the
+ * same length. A kind and its cheap and dear places never part.
+ */
+export function businessPlaces(
+  kinds: readonly { readonly id: string; readonly rows: number }[],
+  inOne: boolean,
+): { rows: number; at: ReadonlyMap<string, { column: number; row: number }> } {
+  const all = Math.max(
+    1,
+    kinds.reduce((sum, kind) => sum + kind.rows, 0),
+  );
+  for (let rows = inOne ? all : Math.ceil(all / 2); ; rows += 1) {
+    const at = new Map<string, { column: number; row: number }>();
+    let [column, row] = [0, 0];
+    for (const kind of kinds) {
+      if (row + kind.rows > rows) {
+        [column, row] = [column + 1, 0];
+      }
+      at.set(kind.id, { column, row });
+      row += kind.rows;
+    }
+    if (column < 2) {
+      // One row to spare beside each other, so that the list keeps its height when the order changes.
+      return { rows: inOne ? rows : Math.max(rows, Math.ceil(all / 2) + 1), at };
+    }
+  }
+}

@@ -112,6 +112,7 @@ export function openCast(closed: Cast, group: GroupId, teams: readonly Team[]): 
       plan,
       GROUP_IDS.indexOf(group),
       teams.map(({ name }) => name),
+      group === 'services',
     ),
   };
 }

@@ -114,7 +114,9 @@ export type SimulatedFigure =
   | { readonly of: 'gap'; readonly id: 'fifths' }
   /** Prices and the central bank's rate, in `run.money`. Only where the country has money of its own. */
   | { readonly of: 'money'; readonly id: 'priceLevel' | 'policyRate' }
-  | { readonly of: 'occupation' | 'sectorSales' | 'sectorPeople'; readonly id: string };
+  | { readonly of: 'occupation' | 'sectorSales' | 'sectorPeople'; readonly id: string }
+  /** Sales of the cheap or the dear places of one kind of business, SectorSeries.tiers. */
+  | { readonly of: 'cheapPlaces' | 'dearPlaces'; readonly id: string };
 
 export interface ExplanationStep {
   /** Plain words. */

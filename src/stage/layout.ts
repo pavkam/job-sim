@@ -69,6 +69,8 @@ export interface Opened {
   readonly head: Box;
   /** One row for each occupation, with the room for its people. */
   readonly words: readonly Box[];
+  /** A line on what the kinds of business of the group sell, where the people leave room for it. */
+  readonly note?: Box;
   /** The rule by which they lose their jobs. */
   readonly rule: Box;
   /** Widths of the grid that the head and all rows share: the arrow, the name, the number. The people follow. */
@@ -453,6 +455,8 @@ export function openUp(
   { mostSeats }: Pick<Choreography, 'mostSeats'>,
   group: number,
   teamNames: readonly (string | undefined)[],
+  /** Whether a line on its kinds of business stands below, if there is room. */
+  wantsNote = false,
 ): StageLayout {
   const crowd = closed.plates[group]!;
   const { line, gap, pad, plateX, height: block, air, right, room } = cardOf(closed);
@@ -493,7 +497,11 @@ export function openUp(
     }
   }
   const { seat } = grid;
-  const spare = Math.min(MOST_AIR, Math.max(0, room - total(grid.heights)) / teams.length);
+  const noteHeight = wantsNote && total(grid.heights) + OPEN_RULE <= room ? OPEN_RULE : 0;
+  const spare = Math.min(
+    MOST_AIR,
+    Math.max(0, room - noteHeight - total(grid.heights)) / teams.length,
+  );
 
   const plates = [...closed.plates];
   const names = [...closed.names];
@@ -527,7 +535,8 @@ export function openUp(
         group,
         head,
         words: boxes,
-        rule: { ...head, y: teamY, height: OPEN_RULE },
+        ...(noteHeight > 0 && { note: { ...head, y: teamY, height: noteHeight } }),
+        rule: { ...head, y: teamY + noteHeight, height: OPEN_RULE },
         columns: { arrow: CARD_ARROW, name: grid.name, number: NUMBER_WIDTH, gap: COLUMN_GAP },
         firstLine: air + Math.max(0, deep - WORDS_LINE) / 2,
       };

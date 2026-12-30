@@ -16,6 +16,7 @@ import {
   PLACE_NAMES,
   pricesSinceStart,
   usualInflation,
+  type Series,
   type Country,
   type EffectRecord,
   type Explanation,
@@ -422,6 +423,7 @@ export function explainRun(
       ? { facts: PLACE_FACTS[figure.id], effects: PLACE_EFFECTS[figure.id] }
       : { facts: [], effects: [] };
   const moneySeries = figure.of === 'money' ? run.money?.[figure.id] : undefined;
+  const tier = tierOf(run, figure);
   const causes =
     figure.of === 'metric'
       ? causesAt(run.metrics[figure.id], month)
@@ -429,7 +431,9 @@ export function explainRun(
         ? causesAt(moneySeries, month)
         : figure.of === 'people'
           ? movesAt(run, figure.id, month)
-          : [];
+          : tier !== undefined
+            ? causesAt(tier, month)
+            : [];
   // An answer to the job losses reaches every number, mostly through causes that are there without it too.
   const ofAnswer: readonly string[] =
     POLICIES.find(({ id }) => id === run.scenario.policy)?.effects ?? [];
@@ -451,7 +455,8 @@ export function explainRun(
         ...(figure.of === 'metric' ||
         figure.of === 'people' ||
         figure.of === 'gap' ||
-        figure.of === 'money'
+        figure.of === 'money' ||
+        tier !== undefined
           ? []
           : [{ text: 'Change since then', value: value - before, unit }]),
         ...(figure.of === 'gap' ? fifthsAt(run, month) : []),
@@ -673,6 +678,20 @@ interface Picked {
   readonly metric: MetricId;
 }
 
+/** What the cheap and the dear places of a kind of business are called in a sentence. */
+const PLACES_OF: Readonly<Record<string, string>> = {
+  food_service: 'restaurants and cafes',
+  retail: 'shops',
+};
+
+function tierOf(run: Run, figure: SimulatedFigure): Series | undefined {
+  if (figure.of !== 'cheapPlaces' && figure.of !== 'dearPlaces') {
+    return undefined;
+  }
+  const tiers = run.sectors.find(({ id }) => id === figure.id)?.tiers;
+  return figure.of === 'cheapPlaces' ? tiers?.basic : tiers?.higher;
+}
+
 function pick(run: Run, figure: SimulatedFigure, isWorld: boolean): Picked {
   const of = (
     title: string,
@@ -765,6 +784,20 @@ function pick(run: Run, figure: SimulatedFigure, isWorld: boolean): Picked {
         'gdp',
         run.sectors.find(({ id }) => id === figure.id)?.sales,
       );
+    case 'cheapPlaces':
+    case 'dearPlaces': {
+      const isCheap = figure.of === 'cheapPlaces';
+      return of(
+        `Sales: ${isCheap ? 'cheap' : 'expensive'} ${PLACES_OF[figure.id] ?? 'places'}`,
+        'Yearly sales compared with the start, which is 100. Cheap and expensive are price classes of a study of the United States, which we use for every country. The same money pays for more jobs at the expensive places. So when buyers go to the cheap ones, fewer people work there, even if as much is sold in all.' +
+          (figure.id === 'retail'
+            ? ' We have no record of who buys at which shops, so here every buyer cuts both alike.'
+            : ' Who buys at which restaurants comes from what people of each income spend there.'),
+        'index',
+        'gdp',
+        tierOf(run, figure)?.values,
+      );
+    }
     case 'sectorPeople':
       return of(
         nameOf(figure.id),

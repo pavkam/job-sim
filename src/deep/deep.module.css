@@ -318,12 +318,18 @@
   margin: 0;
 }
 
+.shown .theft {
+  flex: 1;
+  color: var(--on-deep);
+  line-height: 1.25;
+}
+
 .shown > div {
   display: flex;
   gap: var(--space-half);
 }
 
-.shown button {
+.shown [role='group'] button {
   min-height: 2rem;
   padding: 0 14px;
   border: 1px solid var(--deep-line);
@@ -334,7 +340,7 @@
   font-size: var(--text-s);
 }
 
-.shown button[aria-pressed='true'] {
+.shown [role='group'] button[aria-pressed='true'] {
   border-color: var(--on-deep);
   background: var(--on-deep);
   color: var(--deep);
@@ -343,7 +349,23 @@
 
 .business {
   position: relative;
+  height: calc(var(--rows) * var(--row));
   flex: none;
+}
+
+/* In two columns the rows share the height that the headline (2 lines), the switch and the gaps leave. */
+@media (min-width: 1025px) {
+  .body {
+    container: closer / size;
+  }
+
+  .business {
+    --row: clamp(
+      18px,
+      calc((100cqh - 3.5rem - 2rem - 2 * var(--space-2) - 4px) / var(--rows)),
+      36px
+    );
+  }
 }
 
 .business ol {
@@ -358,10 +380,10 @@
   left: 0;
   display: grid;
   width: calc((100% - var(--column-gap)) / 2);
-  height: var(--row);
   align-items: center;
+  grid-auto-rows: var(--row);
   grid-template-columns: 10.75rem minmax(0, 1fr) 3.5rem;
-  gap: var(--space-1);
+  gap: 0 var(--space-1);
   transition: transform 500ms var(--ease);
 }
 
@@ -372,7 +394,16 @@
   white-space: nowrap;
 }
 
-.sector > :nth-child(2) {
+.tier {
+  overflow: hidden;
+  padding-left: var(--space-2);
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sector > :nth-child(3n + 2) {
   --bar: 100%;
   --bar-high: 8px;
 

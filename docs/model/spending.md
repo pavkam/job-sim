@@ -180,6 +180,7 @@ S^{\text{jobs}} = \frac{B + r H}{b_0 + r(1 - b_0)}
 $$
 
 - $S = 1 + \Delta S$: all sales of the kind against the start; $h$ the part of $\Delta S$ that households' cuts make, $h^B$ the part of it at cheap places; $u$ per cent that households spend less than at the start; $d$ trading down per point; $r$ the ratio of people per dollar.
+- **On the screen**: "Look closer", Business, two lines under restaurants and shops. Their (i) splits the change of $B$ and $H$ into what each group of buyers cuts, what moves between the two, and the rest (companies, the state, buyers abroad). The parts add up to it (`src/engine/model/tiers.test.ts`).
 - Jobs there follow $S^{\text{jobs}}$ instead of $S$: the same sales keep fewer people when they move to cheap places. GDP still follows $S$.
 
 *Example*, the US, professionals lose 6% of their jobs a year for five years, 2031: restaurants sell 7.0% less, the cheap ones 1.4% and those with table service 13.0%, and 4.2% fewer people work there (3.5% if both kinds lost alike). Germany: 8.3% less, cheap 2.0%, table service 15.1%, people 4.9% fewer (4.1%). GDP doesn't change; all jobs fall 0.1 point more.

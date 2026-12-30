@@ -43,7 +43,7 @@ import { beginState } from './state';
 import { splitOccupations } from './occupations';
 import { prepare, type Start } from './start';
 import { beginRescue } from './rescue';
-import { tiersOf } from './tiers';
+import { tierSalesOf, tierSeries, tiersOf } from './tiers';
 import { beginWorry } from './worry';
 import type { Pace } from '../pace';
 
@@ -295,10 +295,7 @@ export function beginRun(
     taxonomy.sectors.map(({ id }) => id),
     effects,
   );
-  const tierSales = tiers.map(() => ({
-    basic: new Float64Array(months + 1).fill(1),
-    higher: new Float64Array(months + 1).fill(1),
-  }));
+  const tierSales = tiers.map(() => ({ basic: tierSalesOf(months), higher: tierSalesOf(months) }));
 
   const jobsPerSales = jobsPerSalesOf(
     e,
@@ -638,11 +635,17 @@ export function beginRun(
       occupations: splitOccupations(country, taxonomy, people, scenario),
       sectors: taxonomy.sectors.map(({ id }, s) => {
         const t = tiers.findIndex(({ sector }) => sector === s);
-        const tier = tierSales[t];
+        const [tier, its] = [tiers[t], tierSales[t]];
         return {
           id,
           sales: cut(sectorSales[s]!),
-          ...(tier && { tiers: { basic: cut(tier.basic), higher: cut(tier.higher) } }),
+          ...(tier &&
+            its && {
+              tiers: {
+                basic: tierSeries(tier, true, its.basic, cut),
+                higher: tierSeries(tier, false, its.higher, cut),
+              },
+            }),
           people: inSectors[s]!,
         };
       }),

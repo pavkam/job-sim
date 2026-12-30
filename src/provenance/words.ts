@@ -115,6 +115,8 @@ export function seriesBehind(figure: SimulatedFigure, hasLosses = false): Metric
     case 'money':
       return figure.id === 'priceLevel' ? 'unemploymentRate' : 'gdp';
     case 'sectorSales':
+    case 'cheapPlaces':
+    case 'dearPlaces':
       return 'gdp';
     case 'sectorPeople':
       return 'jobsLostKnockOn';

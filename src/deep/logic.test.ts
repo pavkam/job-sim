@@ -15,7 +15,8 @@ import {
   sectorsAt,
   shareOut,
   shuffled,
-  businessRows,
+  businessPlaces,
+  rowsOf,
 } from './logic';
 
 const draft = FIRST_STORY.draft;
@@ -110,12 +111,38 @@ test('business gives the same reason as the (i) of the GDP', () => {
 });
 
 test('on a phone every kind of business stands in one column, one under the other', () => {
-  const kinds = 22;
-  const columns = new Set(
-    Array.from({ length: kinds }, (_, k) => Math.floor(k / businessRows(true, kinds))),
-  );
-  expect([...columns]).toEqual([0]);
-  expect(businessRows(false, kinds)).toBe(14);
+  const kinds = sectorsAt(run, 0).map(sector => ({ id: sector.id, rows: rowsOf(sector) }));
+  const { rows, at } = businessPlaces(kinds, true);
+  expect(new Set([...at.values()].map(({ column }) => column))).toEqual(new Set([0]));
+  expect(rows).toBe(kinds.reduce((sum, kind) => sum + kind.rows, 0));
+});
+
+test('beside each other a kind of business and its cheap and dear places stay together, wherever it ranks', () => {
+  const kinds = Array.from({ length: 28 }, (_, k) => ({ id: `${k}`, rows: 1 }));
+  for (let a = 0; a < 28; a++) {
+    for (let b = a + 1; b < 28; b++) {
+      const mixed = kinds.map((kind, k) => (k === a || k === b ? { ...kind, rows: 3 } : kind));
+      const { rows, at } = businessPlaces(mixed, false);
+      const taken = mixed.flatMap(({ id, rows: own }) => {
+        const { column, row } = at.get(id)!;
+        expect(row + own).toBeLessThanOrEqual(rows);
+        return Array.from({ length: own }, (_, k) => `${column} ${row + k}`);
+      });
+      expect(new Set(taken).size).toBe(32);
+      expect(at.size).toBe(28);
+      expect(rows).toBeLessThanOrEqual(17);
+    }
+  }
+});
+
+test('only restaurants and shops tell their cheap and dear places apart, and the bars leave room for them', () => {
+  const apart = sectorsAt(run, run.months).filter(({ tiers }) => tiers);
+  expect(apart.map(({ id }) => id).sort()).toEqual(['food_service', 'retail']);
+  for (const shown of ['jobs', 'sales'] as const) {
+    for (const { tiers } of apart) {
+      expect(mostOfStart(run, shown)).toBeGreaterThanOrEqual(Math.max(tiers!.cheap, tiers!.dear));
+    }
+  }
 });
 
 test('a kind of business without any people is left out, it never lost all of them', () => {
@@ -144,7 +171,7 @@ test('the bars of all businesses start together: they leave room for the largest
   const tiny = {
     ...run,
     sectors: run.sectors.map(sector => ({
-      ...sector,
+      id: sector.id,
       sales: Float64Array.from(sector.sales, (_, m) => (m === 0 ? 1 : 0.999)),
       people: Float64Array.from(sector.people, (_, m) => sector.people[0]! * (m === 1 ? 1.05 : 1)),
     })),
