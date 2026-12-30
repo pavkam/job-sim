@@ -20,6 +20,8 @@ export interface WorldFact {
   /** The value of country `c` at entry `m`. Undefined when the run has no number. */
   readonly value: (world: WorldRun, c: number, m: number) => number | undefined;
   readonly format: (value: number) => string;
+  /** Under the colours, where the name says the unit already and the space is narrow. */
+  readonly onScale?: (value: number) => string;
   /** In the list, where the title says already which way it went. */
   readonly inList?: (value: number) => string;
   /** What the switch between share and number says for this form: a sign, and in full words for screen readers. */
@@ -35,7 +37,7 @@ export interface WorldFact {
   readonly counted?: string;
   /** One more sentence on a country, under its number: on the map, on its card and in the (i). */
   readonly note?: (world: WorldRun, c: number, m: number) => string | undefined;
-  /** Round, equal steps instead of a fifth of the countries in each colour. */
+  /** Round, equal steps instead of about a fifth of the countries in each colour. */
   readonly roundSteps?: boolean;
 }
 
@@ -158,6 +160,7 @@ export const WORLD_FACTS: readonly WorldFact[] = [
       metric: 'gdp',
       value: gdpGone,
       format: value => (value < 0 ? `+${formatMoney(-value)}` : formatMoney(-value)),
+      onScale: value => `${value < 0 ? '+' : ''}${formatPeople(-Number(value.toPrecision(2)))}`,
     },
   },
   {
@@ -263,6 +266,21 @@ export function roundBreaks(highestLarge: number): number[] {
   return [1, 2, 3, 4].map(k => Math.round(k * step * 1e9) / 1e9);
 }
 
+/**
+ * The same limits as round numbers, 100,000 for 149,000 (lead, task 701): as few digits as keep all of them apart, between
+ * the lowest and the highest value.
+ */
+export function rounded(breaks: readonly number[], lowest: number, highest: number): number[] {
+  for (const digits of [1, 2, 3]) {
+    const round = breaks.map(value => Number(value.toPrecision(digits)));
+    const all = [lowest, ...round, highest];
+    if (all.every((value, index) => index === 0 || value > all[index - 1]!)) {
+      return round;
+    }
+  }
+  return [...breaks];
+}
+
 export function stepsFor(world: WorldRun, fact: WorldFact, skip: string | null = null): Steps {
   const peaks: { readonly peak: number; readonly workers: number }[] = [];
   let lowest = Infinity;
@@ -300,13 +318,10 @@ export function stepsFor(world: WorldRun, fact: WorldFact, skip: string | null =
     const top = Math.max(0, ...large.map(({ peak }) => peak));
     return { breaks: roundBreaks(top), lowest: Math.min(lowest, 0), highest };
   }
-  return {
-    breaks: [1, 2, 3, 4].map(
-      k => moved[Math.floor((k * moved.length) / mapRamp.length)]?.peak ?? highest,
-    ),
-    lowest,
-    highest,
-  };
+  const fifths = [1, 2, 3, 4].map(
+    k => moved[Math.floor((k * moved.length) / mapRamp.length)]?.peak ?? highest,
+  );
+  return { breaks: rounded(fifths, lowest, highest), lowest, highest };
 }
 
 export const stepOf = (value: number, { breaks, lowest, highest }: Steps) =>

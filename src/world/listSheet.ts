@@ -97,7 +97,7 @@ export function behindScale({
       {
         text: fact.roundSteps
           ? `Equal round steps from zero, chosen so that the highest country with at least ${formatPeople(LIST_FROM_WORKERS)} working people falls in the last one`
-          : 'Each colour holds a fifth of the countries, counted over the whole run',
+          : 'Each colour holds about a fifth of the countries, counted over the whole run. The limits between them are rounded',
         formula: limits
           .slice(0, -1)
           .map((from, k) => `${fact.format(from)} to ${fact.format(limits[k + 1]!)}`)

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { formatMoney } from '../app/format';
+import { formatMoney, formatPeople } from '../app/format';
 import { stepLabels } from './legend';
 
 test('a world run’s legend names every border between two colours, short enough not to collide', () => {
@@ -21,6 +21,12 @@ test('labels in different units each name their own, so 730 million never looks 
   expect(
     stepLabels(lower, { lowest: 0, breaks: [55.4e6, 220e6, 730e6, 3.4e9], highest: 232e9 }),
   ).toEqual(['$0', '$55.4m', '$220m', '$730m', '$3.4bn', '$232bn']);
+});
+
+test('people in thousands and in millions each name their unit, so 1 million never looks like less than 500,000', () => {
+  expect(
+    stepLabels(formatPeople, { lowest: 0, breaks: [100_000, 500_000, 1e6, 3e6], highest: 133e6 }),
+  ).toEqual(['0', '100,000', '500,000', '1m', '3m', '133m']);
 });
 
 test('the last label keeps a unit written as a word, short, as "26.8m"', () => {

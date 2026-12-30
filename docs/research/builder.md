@@ -1,7 +1,7 @@
 # Evidence under the scenario builder
 
-Two laws of the builder (`src/scenario/draw.ts`) were only our judgement until now. The first is how fast AI gets better. The second is the part of the time saved that costs jobs.
-- **Effects:** `ai_ability_growth` and `jobs_per_time_saved` in `data/effects/labour_builder.csv`.
+Some laws of the builder (`src/scenario/draw.ts`) were only our judgement until now: how fast AI gets better, the part of the time saved that costs jobs, and the new work that follows.
+- **Effects:** `ai_ability_growth`, `jobs_per_time_saved`, `new_work_per_job_lost`, `new_work_years_later` and `new_work_pay` in `data/effects/labour_builder.csv`.
 - **Script:** `scripts/data/labour_builder.mjs`.
 
 ## How fast AI gets better
@@ -46,3 +46,25 @@ The builder loses U(d + (1 − d)U) of an occupation's jobs when machines do U o
   - The direction fits. Demand satiates as use grows, so d rises (Bessen).
   - Occupations that were nearly all automated vanished, like telephone operators (Feigenbaum and Gross).
   - No study measures the curve in between. The jobs found elsewhere, such as the new clerical work after the operators, are the builder's new work, not d.
+
+## New work: how much, how soon, at what pay
+
+The builder's last question gives new jobs for each one lost, the years until they come, and their pay against the old. Today it is 40%, 3 years and 70%.
+
+| | Default | Low | High | From |
+|---|---|---|---|---|
+| New jobs per job lost | 0.5 | 0 | 1 | New tasks against displaced ones, US: 0.35 of 0.7 a year in 1987-2017, 0.47 of 0.48 in 1947-1987 (Acemoglu and Restrepo 2019) |
+| Years until they come | 2 | 0 | 10 | Displaced workers mostly back at work after two years (Lachowska, Mas and Woodbury); new occupations about a decade after the innovations behind them (Autor and others 2024) |
+| Pay against the old | 0.8 | 0.65 | 0.93 | One less the lasting pay loss of displaced workers (0.2); hourly wages stay 7% lower (Lachowska and others) |
+
+- **How much.**
+  - German robots and telephone operators are the high end: losses in manufacturing were made up in services (Dauth and others), and later cohorts of young women were no less employed (Feigenbaum and Gross).
+  - US commuting zones and French industries exposed to robots are the low end: they lost jobs on net.
+  - Most of today's jobs are in specialties new since 1940. But new work answers technologies that complement work, not automating ones (Autor and others), so it need not grow with the jobs that machines take.
+- **How soon.** In national accounts and in Germany, new tasks came in the same years as the losses. No study measures the wait after one wave of automation as such.
+- **At what pay.** This is the pay of the people who lost their jobs.
+  - Earnings are about 16% lower in the long run and hourly wages about 7% lower (Lachowska and others).
+  - Long-serving men lost 18% to 35% (Frenette and others). The loss is about twice as large when unemployment is high (Davis and von Wachter).
+  - Workers at Dutch firms that automated lost 9% of one year's earnings over five years (Bessen and others 2025).
+  - The telephone operators were in lower-paid work a decade later.
+  - New occupations as such paid more than average after 1980 when professional, and less when in services. So their pay has no single number.

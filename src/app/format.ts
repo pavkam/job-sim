@@ -35,7 +35,8 @@ function scaled(value: number, style: Style, { steady = false }: Options): strin
 }
 
 function signed(value: number, text: (size: number) => string): string {
-  return value < 0 ? `−${text(-value)}` : text(value);
+  // Minus nought is nought.
+  return value < 0 ? `−${text(-value)}` : text(value === 0 ? 0 : value);
 }
 
 export type Style = 'word' | 'short';

@@ -144,8 +144,8 @@ describe('informal work', () => {
   }
 
   // Theory: the part absorbed grows in proportion to the informal share, with no threshold, so a hair more informal work moves
-  // the people in it by a hair (W5). The old rule took nobody below half of all work informal and nearly all above it.
-  it('W5 a little more informal work never makes a jump in who works there', async () => {
+  // the people in it by a hair (W8). The old rule took nobody below half of all work informal and nearly all above it.
+  it('W8 a little more informal work never makes a jump in who works there', async () => {
     const { scenario, country } = await brazil();
     const at = async (share: number) => {
       const facts = {
@@ -200,5 +200,31 @@ describe('informal work', () => {
       `month ${m}: ${none!.informal[m]}, ${some!.informal[m]}, ${strong!.informal[m]}`,
     ).toBe(-1);
     expect(some!.informal[some!.months]!).toBeLessThan(none!.informal[none!.months]!);
+  }, 60_000);
+});
+
+describe('taxes on pay', () => {
+  // Theory: income tax follows jobs one for one and pay per job with the elasticity eta_T >= 1 (tax_elasticity), and social
+  // contributions follow labour income one for one: T = T0 (s j w^eta + (1 - s) j w). With jobs and pay per job at most their
+  // start (a loss alone, W1), j w^eta lies between (j w)^eta and j w, so taxes on pay against their start lie between labour
+  // income against its start to the power eta and labour income against its start (W8).
+  it('W8 after a loss, taxes on pay fall at least as labour income and at most as its power eta', async () => {
+    const eta = (await library.effects()).find(effect => effect.id === 'tax_elasticity')!.default;
+    for (const one of await drawCases(24, 1601)) {
+      const run = await runOf(only(one, 'lost', Math.min(1, one.scenario.outputKept)));
+      const { taxOnPay, labourIncome } = run.metrics;
+      const m = firstMonth(run, k => {
+        const tax = taxOnPay.values[k]! / taxOnPay.baseline;
+        const income = labourIncome.values[k]! / labourIncome.baseline;
+        return tax <= income + 1e-12 && tax >= income ** eta - 1e-12;
+      });
+      expect(
+        m,
+        told(
+          one,
+          `month ${m}: taxes on pay ${taxOnPay.values[m]! / taxOnPay.baseline}, labour income ${labourIncome.values[m]! / labourIncome.baseline}, eta ${eta}`,
+        ),
+      ).toBe(-1);
+    }
   }, 60_000);
 });

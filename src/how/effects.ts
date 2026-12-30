@@ -342,6 +342,12 @@ const SAID: Readonly<Record<string, Said>> = {
     percent,
     'In 2025 and 2026 AI got better by # a year, by the tasks that people were seen using it for.',
   ],
+  new_work_per_job_lost: [
+    percent,
+    'For each job that machines take, new tasks make # of a job elsewhere (US, 1987-2017).',
+  ],
+  new_work_years_later: [years, 'The new work comes # after the jobs are lost.'],
+  new_work_pay: [percent, 'People who lost their jobs earn # of their old pay in the new work.'],
   jobs_per_time_saved: [
     percent,
     'While AI and robots do little of a job, # of the time they save costs jobs; companies use the rest to make more.',

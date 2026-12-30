@@ -1,6 +1,7 @@
 /** The questions of the builder, one a step, each with quick answers. */
 import type { StepId } from './dials';
 import { FIRST_ROBOTS } from './dials';
+import { MEASURED_NEW_WORK, NEW_WORK_BESIDE_ROBOTS } from './judgements';
 import { sameAnswers, READY } from './ready';
 import type { Answers } from './draw';
 
@@ -19,9 +20,9 @@ export interface Step {
   readonly choices: readonly Choice[];
 }
 
-const newWork = (share: number, later: number, pay: number) => (answers: Answers) => ({
+const withNewWork = (newWork: Answers['newWork']) => (answers: Answers) => ({
   ...answers,
-  newWork: { share, later, pay },
+  newWork,
 });
 
 export const STEPS: readonly Step[] = [
@@ -110,17 +111,22 @@ export const STEPS: readonly Step[] = [
       {
         name: 'Hardly any',
         text: 'One new job for ten lost, three years later, at lower pay.',
-        give: newWork(0.1, 3, 0.6),
+        give: withNewWork({ share: 0.1, later: 3, pay: 0.6 }),
       },
       {
-        name: 'Some, at lower pay',
-        text: 'Less than half come back, three years later, at 70% of the pay.',
-        give: newWork(0.4, 3, 0.7),
+        name: 'Less than half',
+        text: 'Four for ten lost, three years later, at 70% of the pay.',
+        give: withNewWork(NEW_WORK_BESIDE_ROBOTS),
+      },
+      {
+        name: 'Half',
+        text: 'Five for ten lost, two years later, at 80% of the pay.',
+        give: withNewWork(MEASURED_NEW_WORK),
       },
       {
         name: 'As much as is lost',
         text: 'Every lost job comes back a year later, at the same pay.',
-        give: newWork(1, 1, 1),
+        give: withNewWork({ share: 1, later: 1, pay: 1 }),
       },
     ],
   },

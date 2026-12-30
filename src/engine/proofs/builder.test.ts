@@ -32,7 +32,7 @@ function answersOf(seed: number): Answers {
   const year = () => 2027 + Math.floor(next() * 14);
   const years = () => 1 + 19 * next();
   return {
-    growth: 0.6 * next(),
+    growth: 2 * next(),
     stops: next() < 0.5 ? null : year(),
     leap: next() < 0.5 ? null : { year: year(), times: 1 + 4 * next() },
     useYears: years(),

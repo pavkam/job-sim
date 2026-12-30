@@ -17,6 +17,7 @@ test('percentages keep one decimal while they are small', () => {
   expect(formatPercent(0.418)).toBe('42%');
   expect(formatPercent(0.05)).toBe('5%');
   expect(formatPercent(-0.012)).toBe('−1.2%');
+  expect(formatMoney(-0)).toBe('$0');
 });
 
 test('exact counts keep every digit and changes carry a sign', () => {

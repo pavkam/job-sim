@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import type { WorldRun } from '../contract';
 import { mixColour } from '../map/scene';
+import { stepLabels } from './legend';
 import { behindList } from './listSheet';
 import {
   ABROAD_FACT,
@@ -9,6 +10,7 @@ import {
   mostAt,
   paintsAt,
   stepOf,
+  rounded,
   stepsFor,
   WORLD_FACTS,
   roundBreaks,
@@ -205,6 +207,9 @@ test('GDP lost in dollars says its sign, and abroad the same countries are liste
   );
   expect(dollars.format(dollars.value(world, 0, 2)!)).toBe('−$0.5');
   expect(dollars.format(-2e9)).toBe('+$2 billion');
+  expect(
+    stepLabels(dollars.onScale!, { lowest: 0, breaks: [1e9, 3e9, 1e10, 5e10], highest: 4.03e12 }),
+  ).toEqual(['0', '−1bn', '−3bn', '−10bn', '−50bn', '−4tn']);
   const abroad = inForm(ABROAD_FACT, 'number');
   expect(mostAt(world, abroad, 2).map(({ iso3 }) => iso3)).toEqual(['AAA']);
   // As for the share, a small effect looks small: 1% of the largest economy among the others.
@@ -243,4 +248,13 @@ test('who fell back on informal work lost their job too: on the map, in the list
       '600 million worked at the start. Now 552 million do, without the 24 million who turned to informal work',
   });
   expect(steps[1]!.formula).toBe('170 million worked at the start. Now 146 million do');
+});
+
+test('the limits between the colours are round, with as few digits as keep them apart', () => {
+  expect(rounded([149_000, 515_000, 1_010_000, 3_000_000], 0, 133e6)).toEqual([
+    100_000, 500_000, 1_000_000, 3_000_000,
+  ]);
+  expect(rounded([0.0212, 0.0471, 0.0711, 0.0774], 0, 0.099)).toEqual([0.02, 0.05, 0.07, 0.08]);
+  expect(rounded([0.0612, 0.1242, 0.1312, 0.1377], 0, 0.16)).toEqual([0.061, 0.12, 0.13, 0.14]);
+  expect(rounded([5, 5, 5, 5], 0, 5)).toEqual([5, 5, 5, 5]);
 });

@@ -82,10 +82,20 @@ export const ROBOTS_START = 0.1;
  */
 export const MEASURED_GROWTH = 0.75;
 export const SLOWEST_GROWTH = 0.35;
+/**
+ * New work after lost jobs, as measured: `new_work_per_job_lost` (0 to 1), `new_work_years_later` (0 to 10) and `new_work_pay`
+ * (0.65 to 0.93) of data/effects.
+ */
+export const MEASURED_NEW_WORK = { share: 0.5, later: 2, pay: 0.8 };
+/** With robots, less of it comes, later and at lower pay: they can do part of the new work as well. Our choice, inside the ranges. */
+export const NEW_WORK_BESIDE_ROBOTS = { share: 0.4, later: 3, pay: 0.7 };
 /** The records of data/effects behind the answers and the speed, for the (i). */
 export const MEASURED: readonly string[] = [
   'ai_ability_growth',
   'jobs_per_time_saved',
+  'new_work_per_job_lost',
+  'new_work_years_later',
+  'new_work_pay',
   'ai_use_firms_start',
   'ai_start_per_preparedness',
   'use_half_years',

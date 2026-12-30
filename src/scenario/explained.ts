@@ -43,6 +43,11 @@ export function explained(
 ): Explanation {
   const last = (values: readonly number[]) => values.at(-1)!;
   const half = Math.round(yearsFrom(from, answers.useYears));
+  const { newWork } = answers;
+  const wait =
+    newWork.later === 0
+      ? 'in the same year'
+      : `${newWork.later} year${newWork.later === 1 ? '' : 's'} later`;
   const later =
     from < AI_START
       ? ` So a later start makes the whole curve later: what takes ${answers.useYears} years in the US takes about ${half} here.`
@@ -84,9 +89,14 @@ export function explained(
         last(country.lost),
         'jobs lost = use x (part + (1 - part) x use), for each occupation; part = your answer',
       ),
+      step(
+        `New jobs by then. For the jobs lost, ${sayWhole(newWork.share)} as many new ones come, ${wait}, at ${sayWhole(newWork.pay)} of the old pay. All three are your answers. How many: in the US new kinds of tasks made up for half of the work that machines took from 1987 to 2017, and for nearly all of it in the forty years before. Where robots came, some places lost jobs for good, and elsewhere services hired as many. So anything from 0% to 100% fits what was seen. How soon: after past layoffs most people had work again about two years later. New kinds of jobs came about ten years after the inventions behind them. No study has measured the wait after one wave of automation, so it may be anything from 0 to 10 years. At what pay: in rich countries people who lost their job earned about 20% less for good, so 80% of the old pay, or anything from 65% to 93%. Our story with robots takes less of all three: 40%, 3 years later, at 70%. The past is a poor guide when machines can do part of the new work as well. That is our choice, not a finding.`,
+        last(country.created),
+        'new jobs = your answer x the jobs lost up to so many years before',
+      ),
     ],
     effects: [...found.effects, ...effects.filter(({ id }) => MEASURED.includes(id)), ...JUDGED],
     limits:
-      'This is a picture of your answers, not a forecast. The scores for AI are published, but they say how well a task suits AI, not that AI does it. Reading them as a share of the work is our own judgement. So is how much of a job needs hands. The shares for robots are published too, from the tasks of jobs in the United States: they say what a robot can do, not that it pays to buy one. That robots get better in step with AI, and that jobs go faster the less is left to do, is our own judgement. How fast things spread is known mostly from households in the United States, and for robots only as a guess. How much of the work in other countries is in firms with AI follows from an index of how ready they are, which fits rich countries best. Nobody knows how fast AI will get better or how fast companies will use it.',
+      'This is a picture of your answers, not a forecast. The scores for AI are published, but they say how well a task suits AI, not that AI does it. Reading them as a share of the work is our own judgement. So is how much of a job needs hands. The shares for robots are published too, from the tasks of jobs in the United States: they say what a robot can do, not that it pays to buy one. That robots get better in step with AI, and that jobs go faster the less is left to do, is our own judgement. How fast things spread is known mostly from households in the United States, and for robots only as a guess. How much of the work in other countries is in firms with AI follows from an index of how ready they are, which fits rich countries best. Nobody knows how fast AI will get better, how fast companies will use it or how much new work will come.',
   };
 }

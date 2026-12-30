@@ -21,6 +21,8 @@ import {
   AI_START,
   HANDS,
   MEASURED_GROWTH,
+  MEASURED_NEW_WORK,
+  NEW_WORK_BESIDE_ROBOTS,
   ROBOTS_START,
   SLOWEST_GROWTH,
   START_PER_READINESS,
@@ -195,6 +197,29 @@ describe('the curves', () => {
       SLOWEST_GROWTH,
     ]);
     expect(READY.every(({ answers }) => answers.costsJobs === Number(costs?.default))).toBe(true);
+  });
+
+  test('new work comes as measured, with robots less of it but inside the ranges, and each dial has a mark there', () => {
+    const rows = parseCsv(readFileSync('data/effects/labour_builder.csv', 'utf8'));
+    const measured = {
+      share: 'new_work_per_job_lost',
+      later: 'new_work_years_later',
+      pay: 'new_work_pay',
+    } as const;
+    for (const [id, effect] of Object.entries(measured) as [keyof typeof measured, string][]) {
+      const row = rows.find(({ effect_id }) => effect_id === effect)!;
+      const dial = DIALS.find(one => one.id === id)!;
+      expect(MEASURED_NEW_WORK[id]).toBe(Number(row.default));
+      expect(dial.tick).toBe(Number(row.default));
+      expect(dial.meaning(dial.tick!, AI_START)).toMatch(/^As /);
+      expect(NEW_WORK_BESIDE_ROBOTS[id]).toBeGreaterThanOrEqual(Number(row.low));
+      expect(NEW_WORK_BESIDE_ROBOTS[id]).toBeLessThanOrEqual(Number(row.high));
+      expect(dial.min).toBeLessThanOrEqual(Number(row.low));
+      expect(dial.max).toBeGreaterThanOrEqual(Number(row.high));
+    }
+    for (const { answers } of READY) {
+      expect(answers.newWork).toBe(answers.robots ? NEW_WORK_BESIDE_ROBOTS : MEASURED_NEW_WORK);
+    }
   });
 
   test('the dial says how long it takes until AI is twice as good', () => {

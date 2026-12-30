@@ -1,7 +1,7 @@
 /** What can be turned in each step, with the words beside it. */
 import { sayWhole } from '../design/values';
 import { SPAN, yearsFrom, type Answers } from './draw';
-import { MEASURED_GROWTH } from './judgements';
+import { MEASURED_GROWTH, MEASURED_NEW_WORK } from './judgements';
 
 export type StepId = 'ability' | 'use' | 'robots' | 'people' | 'newWork';
 
@@ -186,6 +186,7 @@ export const DIALS: readonly DialOf[] = [
     min: 0,
     max: 1,
     by: 0.05,
+    tick: MEASURED_NEW_WORK.share,
     read: ({ newWork }) => newWork.share,
     write: (answers, value) => ({
       ...answers,
@@ -193,7 +194,13 @@ export const DIALS: readonly DialOf[] = [
     }),
     words: sayWhole,
     meaning: value =>
-      value === 0 ? 'None come' : value === 1 ? 'As many as were lost' : 'The rest never come back',
+      value === MEASURED_NEW_WORK.share
+        ? 'As in the US from 1987 to 2017'
+        : value === 0
+          ? 'None come'
+          : value === 1
+            ? 'As many as were lost'
+            : 'The rest never come back',
   },
   {
     id: 'later',
@@ -202,10 +209,12 @@ export const DIALS: readonly DialOf[] = [
     min: 0,
     max: 10,
     by: 1,
+    tick: MEASURED_NEW_WORK.later,
     read: ({ newWork }) => newWork.later,
     write: (answers, later) => ({ ...answers, newWork: { ...answers.newWork, later } }),
     words: value => (value === 0 ? 'in the same year' : `${years(value)} later`),
-    meaning: () => 'After the old job is gone',
+    meaning: value =>
+      value === MEASURED_NEW_WORK.later ? 'As after past layoffs' : 'After the old job is gone',
   },
   {
     id: 'pay',
@@ -214,10 +223,17 @@ export const DIALS: readonly DialOf[] = [
     min: 0.3,
     max: 1.5,
     by: 0.05,
+    tick: MEASURED_NEW_WORK.pay,
     read: ({ newWork }) => newWork.pay,
     write: (answers, value) => ({ ...answers, newWork: { ...answers.newWork, pay: round(value) } }),
     words: value => `${sayWhole(value)} of the old pay`,
     meaning: value =>
-      value < 1 ? 'Less than before' : value > 1 ? 'More than before' : 'The same as before',
+      value === MEASURED_NEW_WORK.pay
+        ? 'As after past layoffs'
+        : value < 1
+          ? 'Less than before'
+          : value > 1
+            ? 'More than before'
+            : 'The same as before',
   },
 ];

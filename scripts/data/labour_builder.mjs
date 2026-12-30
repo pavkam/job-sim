@@ -121,6 +121,27 @@ const effects = [
     'low',
     'In Bessen\'s model the jobs of an industry change with its productivity by the elasticity of demand less 1, so the part of the time saved that costs jobs is 1 less the elasticity: below 0 while demand was elastic (jobs grew), 0.84 to 0.98 once it was satiated. High 0.85: mature industries. Low 0: firms that adopt AI or robots so far keep or add jobs, and chatbots saving 2.8% of hours moved neither hours nor pay by 1%, which allows at most about 0.35 in the short run. Competitors of adopting firms lose jobs, so an industry loses more than a firm. Default 0.5 lies between. The form fits in direction: demand satiates as use grows, so the part that costs jobs rises (Bessen), and occupations that were nearly all automated, like telephone operators, disappeared (Feigenbaum and Gross). No study measures the curve between. The jobs that others found elsewhere are the new work of the builder, not this part.',
   ],
+  [
+    'new_work_per_job_lost', 'job_loss', 'job_creation', 'share', 0.5, 0, 1, 'new jobs made by new tasks for each job that machines take', 0, 'WLD',
+    'acemoglu_restrepo_2019|dauth_2021|feigenbaum_gross_2024|acemoglu_restrepo_2020|acemoglu_lelarge_restrepo_2020|autor_new_frontiers_2024',
+    'Acemoglu and Restrepo 2019 (JEP 33(2); working paper PDF p. 15): 1947-1987 displacement 0.48% and reinstatement 0.47% of labour demand a year; 1987-2017 displacement 0.7% and reinstatement 0.35%. Dauth and others 2021 abstract: losses in manufacturing fully offset by new jobs in services. Feigenbaum and Gross 2024 abstract: later cohorts of young women no less employed. Autor and others 2024 (QJE 139(3), PDF p. 2): the majority of current employment is in job specialties new since 1940.',
+    'low',
+    'Default 0.5: the new tasks of 1987-2017 made up half of what automation took (0.35 of 0.7). High 1: 1947-1987 (0.47 of 0.48), German robots and the telephone operators, where new jobs replaced the lost ones. Low 0: US local labour markets and French industries exposed to robots lost jobs on net. Autor and others find that new work answers technologies that complement work, not automating ones, so it need not grow with the jobs that machines take.',
+  ],
+  [
+    'new_work_years_later', 'job_loss', 'job_creation', 'years', 2, 0, 10, 'years from the lost jobs to the new work', 0, 'WLD',
+    'lachowska_2020|dauth_2021|acemoglu_restrepo_2019|autor_new_frontiers_2024',
+    'Lachowska, Mas and Woodbury 2020 (AER 110(10); working paper PDF p. 21-23): earnings and hours of displaced workers drop, then partly recover after two years. Dauth and others 2021 abstract: new jobs in services in the same period. Acemoglu and Restrepo 2019: reinstatement measured in the same years as displacement. Autor and others 2024 (PDF p. 34): new work linked to augmenting innovations with a lag of one decade.',
+    'low',
+    'Default 2: when displaced workers have mostly found work again. Low 0: in the national accounts and in Germany new tasks came in the same years. High 10: new occupations follow the innovations that create them by about a decade. None measures the wait for new work after one wave of automation as such.',
+  ],
+  [
+    'new_work_pay', 'job_loss', 'pay_after_job_loss', 'share', 0.8, 0.65, 0.93, 'pay in the new work against the old', 0, 'HIC',
+    'lachowska_2020|davis_vonwachter_2011|frenette_2007|california_2003|bessen_auto_reaction_2025|feigenbaum_gross_2024',
+    'Lachowska, Mas and Woodbury 2020 (working paper PDF p. 21 and 23): earnings about 16% lower in the long run, hourly wages about 7% lower for good. California report 2002 abstract: 17-25% lower 3-5 years after. Frenette, Morissette and Zhang 2007 abstract: 18-35% for high-seniority men. Davis and von Wachter 2011 abstract: 1.4 years of earnings lost over 20 years, 2.8 in recessions. Bessen and others 2025 abstract: automation cost incumbents 9% of one year of earnings over five years. Feigenbaum and Gross 2024 abstract: displaced operators a decade later in lower-paying work.',
+    'medium',
+    'Default 0.8: one less the lasting pay loss of displaced workers in rich countries (lasting_pay_loss, 0.2). Low 0.65: the largest losses, of long-serving men. High 0.93: the hourly wage alone, when the hours come back. About twice the loss when unemployment is high (lasting_pay_loss_high_unemployment). This is the pay of people who lost their jobs. New occupations themselves paid more than average after 1980 when professional and less when in services (Autor and others), so the pay of the new work as such has no single number.',
+  ],
 ];
 const head = 'effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note';
 await writeFile('data/effects/labour_builder.csv', head + '\n' + effects.map((e) => e.map((v, i) => ([7, 11, 13].includes(i) ? q(v) : v)).join(',')).join('\n') + '\n');

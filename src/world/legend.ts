@@ -33,16 +33,17 @@ export function stepLabels(
   format: (value: number) => string,
   { lowest, breaks, highest }: Steps,
 ): string[] {
-  const all = [lowest, ...breaks, highest].map(format);
+  const all = [lowest, ...breaks, highest].map(value => format(value));
   const units = all.map(unitOf);
   const last = all.length - 1;
-  const isMixed = new Set(units.filter(Boolean)).size > 1;
+  // A plain "515,000" beside "1.01 million" is a unit of its own, only nought needs none.
+  const isMixed = new Set(units.filter((_, index) => /[1-9]/.test(all[index]!))).size > 1;
   return all.map((text, index) => {
     const number = NUMBER.exec(text)?.[0];
     if (number === undefined) {
       return index === 0 ? '0' : text;
     }
-    if (index !== last && !isMixed) {
+    if (index !== last && (!isMixed || !/[1-9]/.test(number))) {
       return number;
     }
     // Short, so it doesn't run into the label before it: "26.8m".

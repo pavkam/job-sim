@@ -1,6 +1,11 @@
 /** Ready-made answers. We made them up to show different ways it can go. None is a forecast. */
 import type { Answers } from './draw';
-import { MEASURED_GROWTH, SLOWEST_GROWTH } from './judgements';
+import {
+  MEASURED_GROWTH,
+  MEASURED_NEW_WORK,
+  NEW_WORK_BESIDE_ROBOTS,
+  SLOWEST_GROWTH,
+} from './judgements';
 
 export type ReadyId = 'stops' | 'leap' | 'robots';
 
@@ -11,8 +16,6 @@ export interface Ready {
   /** The same object every time, so that the curves it draws can be recognised. */
   readonly answers: Answers;
 }
-
-const SOME_COME_BACK = { share: 0.4, later: 3, pay: 0.7 };
 
 export const READY: readonly Ready[] = [
   {
@@ -26,7 +29,7 @@ export const READY: readonly Ready[] = [
       useYears: 5,
       robots: null,
       costsJobs: 0.5,
-      newWork: SOME_COME_BACK,
+      newWork: MEASURED_NEW_WORK,
     },
   },
   {
@@ -40,7 +43,7 @@ export const READY: readonly Ready[] = [
       useYears: 5,
       robots: null,
       costsJobs: 0.5,
-      newWork: SOME_COME_BACK,
+      newWork: MEASURED_NEW_WORK,
     },
   },
   {
@@ -54,7 +57,7 @@ export const READY: readonly Ready[] = [
       useYears: 5,
       robots: { year: 2029, useYears: 17 },
       costsJobs: 0.5,
-      newWork: SOME_COME_BACK,
+      newWork: NEW_WORK_BESIDE_ROBOTS,
     },
   },
 ];

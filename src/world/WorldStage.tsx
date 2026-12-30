@@ -274,7 +274,7 @@ export function WorldStage({ world, run, clock, children }: Props) {
           })}
         </ol>
         <ol className={styles.ticks} aria-hidden="true">
-          {stepLabels(fact.format, steps).map((label, index, all) => {
+          {stepLabels(fact.onScale ?? fact.format, steps).map((label, index, all) => {
             const at = `${(index / (all.length - 1)) * 100}%`;
             return (
               <li key={at} style={{ left: at }}>
