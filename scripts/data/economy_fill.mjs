@@ -61,7 +61,7 @@ WANT.delete('unemployment_spending');
 WANT.set('unemployment_spending', unemployment);
 const countries = parseCsv(readFileSync('data/taxonomy/countries.csv', 'utf8')).slice(1).filter((r) => r.length > 3 && r[0]);
 const meta = new Map(countries.map((r) => [r[0], { region: r[2], income: r[3] }]));
-const have = new Map(); // indicator|category -> iso -> value: never a figure filled with m_fill_median (donors, lead's rule, task 385)
+const have = new Map(); // indicator|category -> iso -> value: never a figure filled with m_fill_median, which can't be a donor
 const present = new Map(); // indicator|category -> iso -> value: every figure, filled ones too (what needs no fill, totals)
 for (const f of readdirSync('data/facts').filter((x) => (/^economy.*\.csv$/.test(x) && x !== 'economy_filled.csv') || x === 'countries_state_taxes.csv')) {
   for (const r of parseCsv(readFileSync('data/facts/' + f, 'utf8')).slice(1)) {
@@ -169,7 +169,7 @@ for (const [ind, spec] of WANT) {
     }
   }
 }
-// Two limits on guesses (lead, task 385, after job-shock-model's look at all results):
+// Two limits on guesses:
 // (1) a guessed tax_revenue is never more than all the state takes in (government_spending + government_balance), where
 //     the spending is published; (2) where some parts of GDP are published and others guessed, the guessed parts are scaled
 //     together so that household + government consumption + investment + exports - imports make 100%.
@@ -184,7 +184,7 @@ const setFact = (i, value, note) => {
 const capped = [];
 for (const iso of meta.keys()) {
   const i = factAt(iso, 'tax_revenue');
-  const spend = present.get('government_spending|')?.get(iso); // published or guessed (job-shock-model)
+  const spend = present.get('government_spending|')?.get(iso); // published or guessed
   if (i < 0 || spend === undefined) {
     continue;
   }
@@ -220,13 +220,13 @@ for (const iso of meta.keys()) {
   if (Math.abs(sum - 1) < 0.005) {
     continue;
   }
-  // guessed parts times k, guessed imports divided by k, so that the sum is 100% and nothing becomes 0 (job-shock-model):
+  // guessed parts times k, guessed imports divided by k, so that the sum is 100% and nothing becomes 0:
   // A k - B / k = c, with A the guessed parts, B the guessed imports, c what the published ones leave
   const A = rows.filter((r) => r.i >= 0 && r.sign > 0).reduce((s, r) => s + (r.v ?? 0), 0);
   const B = rows.filter((r) => r.i >= 0 && r.sign < 0).reduce((s, r) => s + (r.v ?? 0), 0);
   const c = 1 - rows.filter((r) => r.i < 0).reduce((s, r) => s + r.sign * (r.v ?? 0), 0);
   const k = A > 0 ? (c + Math.sqrt(c * c + 4 * A * B)) / (2 * A) : B > 0 && c < 0 ? -B / c : NaN;
-  // scaled only while the factor stays between 0.5 and 1.5 (lead, task 385); else the medians stay and the country is listed
+  // scaled only while the factor stays between 0.5 and 1.5; else the medians stay and the country is listed
   if (!(k >= 0.5 && k <= 1.5)) {
     partsListed.push(iso + ' ' + (Number.isFinite(k) ? k.toFixed(2) : 'none'));
     continue;
@@ -237,7 +237,7 @@ for (const iso of meta.keys()) {
 }
 // The world: GDP-weighted mean of the countries that have a value, when they make up at least 60% of world GDP and the publisher gives no world row.
 const gdp = new Map();
-// Taiwan's GDP stands in its own file (Dev 2, task 385): without it the world means left Taiwan out
+// Taiwan's GDP stands in its own file: without it the world means left Taiwan out
 for (const f of ['economy.csv', 'economy_taiwan.csv']) {
   for (const r of parseCsv(readFileSync('data/facts/' + f, 'utf8')).slice(1)) {
     if (r[1] === 'gdp' && r[0] !== 'WLD' && !gdp.has(r[0])) {

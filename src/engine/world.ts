@@ -102,6 +102,7 @@ export function beginWorld(
   const informal = empty();
   const unrest: Run['unrest'][] = [];
   const beyond: Run['beyond'][] = [];
+  const oversold: Run['exportsOversold'][] = [];
   const series = Object.fromEntries(
     WORLD_METRIC_IDS.map(id => [id, new Float32Array(entries * countries.length)]),
   ) as Record<WorldMetricId, Float32Array>;
@@ -166,6 +167,7 @@ export function beginWorld(
       add(informal, run.informal, 1);
       unrest.push(run.unrest);
       beyond.push(run.beyond);
+      oversold.push(run.exportsOversold);
       add(unrestRange.low, run.unrestRange.low, byPeople);
       add(unrestRange.high, run.unrestRange.high, byPeople);
       // Pay is averaged over the people in the group, and sales over GDP, see below.
@@ -213,6 +215,7 @@ export function beginWorld(
       countries: countries.map(({ iso3 }) => iso3),
       unrest,
       beyond,
+      exportsOversold: oversold,
       series,
       informal: informalBy,
       total: {

@@ -27,7 +27,7 @@ const ROW_AIR = 2;
 const HEAD = NOTICE_LINE + 4;
 /** Crime and early deaths as numbers, then the caption. */
 export const FOOT = 72;
-/** Crime and early deaths stay on a phone whatever the caption says (task 259, B7). */
+/** Crime and early deaths stay on a phone whatever the caption says. */
 const FOOT_WORDS = 24;
 
 export const isPhone = (width: number) => width <= 640;

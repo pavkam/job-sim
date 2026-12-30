@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import type { DifferenceRanges, Run } from '../contract';
+import type { DifferenceRanges, PolicyId, Run } from '../contract';
 import { windowSize } from '../app/bigScreen';
 import { useScenario } from '../curves/useScenario';
 import type { StageClock } from '../stage/clock';
@@ -67,7 +67,7 @@ export function PolicyTable({ run, clock, left }: Props) {
   const now = useEntry(clock);
   const { runs, ranges } = useAnswers(run);
   // Not the playhead: early in a run every cell would say "almost the same". The month in which most people are out of
-  // work without any answer, or the end of the run, the same for every row and named in the heading (lead, task 230).
+  // work without any answer, or the end of the run, the same for every row and named in the heading.
   const [moment, setMoment] = useState<'worst' | 'end'>('worst');
   const without = runs?.[0]?.run;
   const worst = without ? worstEntry(without) : now;
@@ -89,6 +89,9 @@ export function PolicyTable({ run, clock, left }: Props) {
   const shownColumn = (k: number) => !narrow || k === column;
   // The debt is always that of the last month, so there is no moment to choose for it.
   const onlyEnd = narrow && MEASURES[column]!.atEnd === true;
+  // Where nobody finds work again the worst month is the last: two buttons would show the same table.
+  const isWorstAtEnd = without !== undefined && worst === last;
+  const isWaiting = rows.slice(1).some(({ answered }) => !ranges[answered.id as PolicyId]);
 
   useEffect(() => {
     closeRef.current?.focus({ preventScroll: true });
@@ -148,6 +151,13 @@ export function PolicyTable({ run, clock, left }: Props) {
           <p className={styles.moment}>
             End of <b>{monthOf(run, last).year}</b>
           </p>
+        ) : isWorstAtEnd ? (
+          <p className={styles.moment}>
+            {narrow
+              ? 'Most out of work: end of'
+              : `Most out of work at the end, ${monthOf(run, last).month}`}{' '}
+            <b>{monthOf(run, last).year}</b>
+          </p>
         ) : (
           <div className={styles.moment} role="group" aria-label="When">
             {(
@@ -164,7 +174,7 @@ export function PolicyTable({ run, clock, left }: Props) {
                   aria-pressed={moment === id}
                   onClick={() => setMoment(id)}
                 >
-                  {/* In a narrow panel shorter, so both fit (UX): "Most out of work, 2041" and "End of 2045". */}
+                  {/* In a narrow panel shorter, so both fit: "Most out of work, 2041" and "End of 2045". */}
                   {!narrow ? (
                     <>
                       {words}, {month} <b>{year}</b>
@@ -263,7 +273,7 @@ export function PolicyTable({ run, clock, left }: Props) {
                             : 1;
                       const raw = answer && bandOf(ranges[answer.id], cell.measure, entry);
                       const band = raw && { low: raw.low * share, high: raw.high * share };
-                      // The debt is a number only when its whole range says more (UX, task 270); the others when it lies on one side.
+                      // The debt is a number only when its whole range says more; the others when it lies on one side.
                       const unsure =
                         band !== undefined &&
                         (cell.measure.id === 'debt' ? band.low <= 0 : directionUnsure(band));
@@ -317,6 +327,7 @@ export function PolicyTable({ run, clock, left }: Props) {
           <p className={styles.wait}>Working out every answer, one after the other</p>
         )}
         <p className={styles.note}>
+          {isWaiting ? 'Still working out the debt and how sure each number is. ' : ''}
           {anyRange
             ? 'Bars: 90% of runs. Bold: sure of the direction, thin: could go either way. '
             : ''}

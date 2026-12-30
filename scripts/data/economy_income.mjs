@@ -74,7 +74,7 @@ for (const k of [...g.keys()].sort().reverse()) {
     if (tot > 0) {
       seenTax.add(iso);
       QS.forEach((n) => {
-        // the fifth's tax goes to its two tenths in proportion to their income: the same rate inside a fifth (task 385)
+        // the fifth's tax goes to its two tenths in proportion to their income: the same rate inside a fifth
         const { parts } = splitFifth(SHARES, iso, n, (v('D5', 'D', n) ?? 0) / tot);
         ['d' + (2 * n - 1), 'd' + 2 * n].forEach((band, half) => {
           facts.push([iso, 'tax_share_by_band', band, +(parts[half] ?? 0).toPrecision(5), 'share', Number(y), 'oecd_dna', loc + 'QG' + n + ', D5 current taxes on income and wealth paid', 'modelled', 'm_quintile_to_decile', 'Divided over the two tenths of the fifth in proportion to their income. Income and wealth taxes only: taxes on goods and social contributions are not included'].map(q).join(','));

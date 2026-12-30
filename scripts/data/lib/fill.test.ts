@@ -19,7 +19,7 @@ const meta = new Map([
 
 test('median: odd takes the middle, even the mean of the two middle ones', () => {
   expect(median([3, 1, 2])).toBe(2);
-  // Dev 2's example: the four donors of Aruba's farms
+  // The four donors of Aruba's farms
   expect(median([0.0937, 0.2193, 0.3213, 0.4331])).toBeCloseTo(0.2703, 4);
   expect(median([])).toBeUndefined();
 });

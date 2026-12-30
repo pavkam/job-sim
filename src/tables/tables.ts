@@ -463,7 +463,7 @@ const workMoney: Table = {
       how: 'What the households of each kind of work spend, of all household spending.',
       away: 'Where a kind of work would spend more than twice what it makes, by over 10% of the whole, one of our two estimates is wrong, so spending is left out here.',
     },
-    // No column for investment: nobody has measured it by kind of work, and our share only repeated GDP (task 259, B10).
+    // No column for investment: nobody has measured it by kind of work, and our share only repeated GDP.
   ],
   rows(country) {
     const { iso3 } = country;

@@ -10,7 +10,7 @@ test('the story can be held, stepped through, and ends with two ways on', async 
   await expect(page.getByRole('button', { name: 'Pause the story' })).toBeVisible();
 
   await page.keyboard.press('ArrowRight');
-  await says(/^Software takes over/);
+  await says(/^AI takes over/);
   await page.keyboard.press('Space');
   await expect(page.getByRole('button', { name: 'Go on with the story' })).toBeVisible();
   const date = page.getByText(/^\w+ 20\d\d$/).first();
@@ -22,7 +22,7 @@ test('the story can be held, stepped through, and ends with two ways on', async 
   await page.getByRole('button', { name: 'One step on' }).click();
   await says(/buy less/);
   await page.getByRole('button', { name: 'One step back' }).click();
-  await says(/^Software takes over/);
+  await says(/^AI takes over/);
   // The space bar goes on with the story, also right after a click on an arrow.
   const begins = await date.innerText();
   await page.keyboard.press('Space');

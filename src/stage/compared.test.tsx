@@ -190,7 +190,7 @@ const tooFew: BeyondLimit = {
   years: [2008, 2013],
 };
 
-// The lead, task 674: an exact amount with "too extreme to say" under it contradicted itself. Now both are said roughly.
+// An exact amount with "too extreme to say" under it contradicted itself. Now both are said roughly.
 test('beyond all experience, welfare costs are said roughly, with a sign that is read out', () => {
   const extreme: Run = { ...run, beyondAll: [tooFew] };
   const said = (month: number) => {

@@ -1,4 +1,4 @@
-// A second reading of data/facts/countries_figaro.csv (research-3's FIGARO 2024 records), by another researcher, from the same downloads
+// A second reading of data/facts/countries_figaro.csv (FIGARO 2024), by someone who did not enter it, from the same downloads
 // read again in a different way: each buyer's purchases from each seller and the households' purchases are summed from the raw cells of
 // Eurostat's FIGARO industry-by-industry table (naio_10_fcp_ii4) with our own mapping, and compared with the records. Kinds of business that
 // share a FIGARO code (hotels and restaurants in I, law and consulting in M69_70) are left out, since their split is a method, not a reading.

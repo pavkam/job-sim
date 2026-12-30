@@ -146,7 +146,7 @@ export function twoWords(
   const workHere = stillWorkingAt(own, month);
   const workThere = stillWorkingAt(other, month);
   if (tenth(mine) === tenth(theirs)) {
-    // Economies alike, jobs not: the jobs get their own sentence (UX, task 313: the United Kingdom beside DR Congo).
+    // Economies alike, jobs not: the jobs get their own sentence (the United Kingdom beside DR Congo).
     if (Math.abs(workHere - workThere) >= 0.03) {
       const moreWorkIn = workHere > workThere ? ownName : otherName;
       return {
@@ -188,13 +188,13 @@ export function informalIn(own: Run, other: Run, month: number): Run | undefined
 
 export { cap as capitalFirst, tenth as oneDecimalShare };
 
-/** "The same curves hit the United States harder. The largest reason: …" (UX: a reason counts from 15% of the gap). */
+/** "The same curves hit the United States harder. The largest reason: …" (a reason counts from 15% of the gap). */
 export function sentence(words: TwoWords, at: ContrastAt | undefined): string {
   if (!at) {
     return words.harder ? `${words.head}.` : words.head;
   }
   if (!at.harder) {
-    // The model calls the economies alike; what the jobs do follows here (UX, task 313).
+    // The model calls the economies alike; what the jobs do follows here.
     return words.moreWorkIn
       ? `The economy shrinks about alike in both. But more people keep working in ${words.moreWorkIn}.`
       : 'The same curves hit both about alike.';

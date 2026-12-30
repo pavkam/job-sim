@@ -15,8 +15,8 @@ import type {
   PackedRecord,
 } from '../../src/engine/files.ts';
 import { ALL_COUNTRIES, listOf, toEffect } from '../../src/engine/files.ts';
-import { episodeId, factId, wholeId } from './check.ts';
-import { coverageOf } from './coverage.ts';
+import { checkIds, episodeId, factId, placeOf, rowsBy, wholeId } from './check.ts';
+import type { Coverage } from './coverage.ts';
 import { isOwnCheck } from './entered.ts';
 import { noticesOf, sourcesOf } from './sources.ts';
 import { OPTIONAL, TABLES, type Data, type Row, type TableId } from './data.ts';
@@ -60,54 +60,51 @@ function packCheck(check: Row, record: Row): PackedCheck {
 }
 
 /** Library licences and the font's are read from `root`. */
-export function writeApp(data: Data, folder: string, root: string): void {
+export function writeApp(data: Data, coverage: Coverage, folder: string, root: string): void {
   rmSync(folder, { recursive: true, force: true });
   const save = (path: string, content: unknown): void => {
     const full = join(folder, path);
     mkdirSync(dirname(full), { recursive: true });
     writeFileSync(full, JSON.stringify(content));
   };
-  const checks = new Map<string, Row[]>();
-  const facts = new Set(data.tables.facts.map(factId));
-  for (const row of data.tables.checks) {
-    const known = facts.has(factId(row)) ? factId(row) : wholeId(row);
-    const list = checks.get(known) ?? [];
-    checks.set(known, list);
-    list.push(row);
-  }
-  const episodeChecks = new Map<string, Row[]>();
-  for (const row of data.tables.episode_checks) {
-    episodeChecks.set(episodeId(row), [...(episodeChecks.get(episodeId(row)) ?? []), row]);
-  }
-
+  const episodeChecks = rowsBy(data.tables.episode_checks, episodeId);
+  const checksOf = rowsBy(data.tables.checks, placeOf);
   const packed = new Map<string, Record<string, PackedFact>>();
-  const records = new Map<string, Record<string, PackedRecord>>();
-  for (const row of data.tables.facts) {
-    const { cells } = row;
-    const iso3 = text(cells, 'iso3');
-    const own = packed.get(iso3) ?? {};
+  for (const [iso3, rows] of rowsBy(data.tables.facts, placeOf)) {
+    const ids = new Set(rows.map(factId));
+    const checks = rowsBy(checksOf.get(iso3) ?? [], check => {
+      const id = factId(check);
+      return ids.has(id) ? id : wholeId(check);
+    });
+    const own: Record<string, PackedFact> = {};
+    // The records are 200 MB in all, so those of one place are written before those of the next are made.
+    const records: Record<string, PackedRecord> = {};
+    for (const row of rows) {
+      const { cells } = row;
+      const key = keyOf(cells);
+      const fact: PackedFact = [
+        Number(text(cells, 'value')),
+        Number(text(cells, 'year')),
+        text(cells, 'quality') as PackedFact[2],
+      ];
+      const counts = countsSpending(cells) ? 'spending' : isLowered(cells) ? 'lowered' : undefined;
+      own[key] = counts ? [fact[0], fact[1], fact[2], counts] : fact;
+      records[key] = {
+        source: text(cells, 'source_id'),
+        locator: text(cells, 'locator'),
+        ...(text(cells, 'method_id') === '' ? {} : { method: text(cells, 'method_id') }),
+        note: text(cells, 'note'),
+        checks: checkIds(row).flatMap(id =>
+          (checks.get(id) ?? []).map(check => packCheck(check, row)),
+        ),
+      };
+    }
     packed.set(iso3, own);
-    const fact: PackedFact = [
-      Number(text(cells, 'value')),
-      Number(text(cells, 'year')),
-      text(cells, 'quality') as PackedFact[2],
-    ];
-    const counts = countsSpending(cells) ? 'spending' : isLowered(cells) ? 'lowered' : undefined;
-    own[keyOf(cells)] = counts ? [fact[0], fact[1], fact[2], counts] : fact;
-    const ownRecords = records.get(iso3) ?? {};
-    records.set(iso3, ownRecords);
-    ownRecords[keyOf(cells)] = {
-      source: text(cells, 'source_id'),
-      locator: text(cells, 'locator'),
-      ...(text(cells, 'method_id') === '' ? {} : { method: text(cells, 'method_id') }),
-      note: text(cells, 'note'),
-      checks: [...new Set([factId(row), wholeId(row)])].flatMap(id =>
-        (checks.get(id) ?? []).map(check => packCheck(check, row)),
-      ),
-    };
+    save(`country/${iso3}.json`, own satisfies CountryFile);
+    save(`records/${iso3}.json`, records);
   }
 
-  save('coverage.json', coverageOf(data));
+  save('coverage.json', coverage);
   save('sources.json', sourcesOf(data, root));
   writeFileSync(join(folder, 'notices.txt'), noticesOf(root));
 
@@ -127,10 +124,6 @@ export function writeApp(data: Data, folder: string, root: string): void {
     };
   });
   save('countries.json', list);
-  for (const [iso3, own] of packed) {
-    save(`country/${iso3}.json`, own satisfies CountryFile);
-    save(`records/${iso3}.json`, records.get(iso3));
-  }
   const able = [...packed].filter(([, own]) => 'workforce' in own);
   save(ALL_COUNTRIES, Object.fromEntries(able) satisfies AllCountriesFile);
   const byId = (rows: readonly Row[], column: string): Record<string, Cells> =>
@@ -238,10 +231,11 @@ export function writeDatabase(data: Data, path: string): void {
     const insert = database.prepare(
       `INSERT INTO "${table}" VALUES (${columns.map(() => '?').join(', ')})`,
     );
+    const isNumber = columns.map(column => NUMBERS.includes(column));
     for (const { cells } of rows) {
-      const values = columns.map(column => {
+      const values = columns.map((column, k) => {
         const value = text(cells, column);
-        return value === '' ? null : NUMBERS.includes(column) ? Number(value) : value;
+        return value === '' ? null : isNumber[k] ? Number(value) : value;
       });
       insert.run(...values);
     }

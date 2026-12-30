@@ -24,6 +24,9 @@ fi
 if ! git -C "$tree" diff --quiet main HEAD -- data scripts/build-data; then
   (cd "$tree" && npx vitest run --project logic scripts/build-data) || { echo "A test of the data fails, see above. A new method needs its formula in data/formulas/methods.csv."; exit 1; }
 fi
+# What every build needs, and the quick tests that new data and new words break most often. A fault here stops everyone.
+(cd "$tree" && npm run --silent format:check && npx tsc -b && npx vitest run src/how src/provenance src/sources src/design/values) || { echo "This does not build, so it was not landed. Mend it first."; exit 1; }
+[ -z "$(git -C "$tree" status --porcelain -- . ':!node_modules')" ] || { echo "The build changed files that are in Git. Commit them first."; exit 1; }
 # The hub's main worktree stays clean, so a fast-forward there is safe.
 git merge -q --ff-only "$(git -C "$tree" rev-parse HEAD)"
 scripts/team/packages.sh

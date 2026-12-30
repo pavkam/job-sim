@@ -25,7 +25,7 @@ const SHOWN = [
   { of: 'sales', name: 'Sales', figure: 'sectorSales' },
 ] as const;
 
-/** Always one decimal, "−3.0%", so that the column of numbers lines up (UX review, task 44). */
+/** Always one decimal, "−3.0%", so that the column of numbers lines up. */
 const signed = (change: number) =>
   Math.abs(change) < 0.0005
     ? 'as before'

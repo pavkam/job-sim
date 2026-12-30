@@ -127,7 +127,7 @@ for (const f of ['economy_sut.csv', 'economy_wiod.csv', 'countries_figaro.csv'])
     const c = [...l.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)].slice(0, 11).map((x) => (x[1] ?? '').replace(/^"|"$/g, '').replace(/""/g, '"'));
     if (c[1] === 'sector_household_share') {
       done.add(c[0] + '|' + c[2]);
-      // a measured share from these tables makes the country a donor too (lead, task 385)
+      // a measured share from these tables makes the country a donor too
       if (c[8] === 'measured' || c[8] === 'modelled') {
         (have.get(c[2]) ?? have.set(c[2], new Map()).get(c[2])).set(c[0], Number(c[3]));
       }

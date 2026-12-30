@@ -1,4 +1,4 @@
-// Second reading of what job-shock-dev-2 entered last and nobody had read (lead, task 385, 10:01):
+// Second reading of the records that were entered last and that nobody had read again:
 // (1) unemployment_spending filled by m_unemployment_spending, worked out again from the method's own words;
 // (2) tax_revenue of GRC, HRV, CUB, read again from OECD Global Revenue Statistics (S13, _T, % of GDP);
 // (3) gdp and population of TWN, read again from the IMF WEO (NGDPD, LP).

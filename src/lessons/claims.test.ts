@@ -1,6 +1,6 @@
 /**
  * The texts of the six questions make claims about their runs. This holds every one of them against the real data.
- * When one is no longer true, the question is rewritten, never the number: tell the designer.
+ * When one is no longer true, the question is rewritten, never the number.
  */
 import { readFile } from 'node:fs/promises';
 import { beforeAll, describe, expect, test } from 'vitest';

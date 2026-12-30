@@ -5,5 +5,5 @@ import type { Back } from './Waiting';
 
 export const backToScenario = (iso3: string, draft: CurveDraft): Back =>
   answersOf(draft)
-    ? { to: `/country/${iso3}/scenario`, name: 'Back to the questions' }
+    ? { to: `/country/${iso3}/scenario`, name: 'Back to the scenario' }
     : { to: `/country/${iso3}/shape`, name: 'Back to the curves' };

@@ -29,7 +29,7 @@ test('the legend names every border between two colours, not only both ends', ()
   expect(ticks).toEqual(['0.1%', '3', '4.5', '6', '8.9', '39%']);
 });
 
-test('money in thousands stands on one line, and long ends get more room (UX, task 208)', () => {
+test('money in thousands stands on one line, and long ends get more room', () => {
   const show = (name: string, colouring: Colouring) => {
     const topic = MAP_TOPICS.find(t => t.name === name)!;
     const { container } = render(

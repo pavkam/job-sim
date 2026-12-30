@@ -1,0 +1,9 @@
+method_id,title,explanation,formula,inputs
+m_eating_out_cheap,Cheap places as a share of eating out,"Household surveys say how much each fifth of households spends at each kind of place to eat. The cheap part is fast food, take-away, snacks and canteens. The rest is restaurants with service at the table. Drinks are left out.
+
+How it is made
+For each fifth, cheap spending is divided by cheap and full-service spending together. The value is the mean of the last two survey years, so that one year's sample does not decide it. Both tenths of a fifth take the fifth's value.
+
+What it can't say
+The US groups cafeterias and carry out with fast food, and the UK counts café meals as full service. So the two countries draw the line in slightly different places.",cheap share = (fast food + take-away + snacks + canteens) / (those + restaurant and café meals),eating_out_cheap_share_by_band
+m_eating_out_cheap_fill,"Cheap places as a share of eating out, for countries without a survey","Only the United States and the United Kingdom publish eating out split by kind of place for each income group. Every other country takes the mean of the two for the same fifth. This is a stated rule, not a measurement. In both countries the poorest fifth spends a larger part of its eating out at cheap places than the richest fifth does, and the rule keeps that pattern. How far it holds in poorer countries, where eating out is more often street food, was not measured.",cheap share = (United States + United Kingdom) / 2 for the same fifth,eating_out_cheap_share_by_band

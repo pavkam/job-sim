@@ -1,5 +1,5 @@
 /**
- * Our own estimates worked out again by someone who did not enter them (task 385).
+ * Our own estimates worked out again by someone who did not enter them.
  * Written from the words in data/methods, before the authors' scripts were opened. Changes no fact.
  *
  *   node scripts/data/again/estimates.mjs [topic ...]   says what agrees and writes data/checks/again_dev2_<topic>.csv
@@ -303,7 +303,7 @@ function peers() {
       ({ id, region, incomeLevel }) => [id, { region: region.id, level: incomeLevel.id }],
     ),
   );
-  // Dev 2 entered the empty offices of these two after the first check, so somebody else checks them.
+  // The empty offices of these two were entered after the first check, so somebody else checks them.
   const isMine = ({ iso3, indicator }) => indicator === 'office_vacancy' && ['BMU', 'CAN'].includes(iso3);
   return by('gap_median_peers').filter(fact => !isMine(fact)).map(fact => {
     const own = meta.get(fact.iso3) ?? {};
@@ -497,10 +497,10 @@ function sectors() {
   return [...guessed, ...split];
 }
 
-// Dev 2 changed these exporters (another year), so somebody else checks them.
+// These exporters were changed (another year), so somebody else checks them.
 const CHANGED = 'AFG ASM ERI GRL GUM SMR SSD SYR TWN YEM'.split(' ');
 
-// These were read again by job-shock-review-2.
+// These were read again by a second reviewer.
 const READ =
   'BGD BLR COD COM CUW DZA FRO GIN GNQ HTI KIR KNA LCA MLI MNE NCL PLW PNG PYF ROU RUS SLB SLE SOM SRB SXM TCD TKM TLS TON TUV VEN VUT'.split(
     ' ',
@@ -547,7 +547,7 @@ const TAXES = {
   other: ['3000', '6000', '1000', '-1100', '-1200'],
 };
 
-// Dev 2 changed the taxes of these, so somebody else checks them.
+// The taxes of these were changed, so somebody else checks them.
 const MENDED = 'BWA CUB ECU GRC HRV NRU PAK SLE'.split(' ');
 
 /** Taxes by kind over GDP, read again at the OECD: all levels of government together. */
@@ -644,7 +644,7 @@ const TOPICS = {
   band_fill: () => fills('economy_band_fill.csv'),
   filled: () => withinLimits(fills('economy_filled.csv')),
   sector_exports: () => fills('economy_sector_exports.csv'),
-  // Dev 2 built the household shares: somebody else checks what follows from them.
+  // Whoever built the household shares, somebody else checks what follows from them.
   sector_households: () => fills('economy_sector_households.csv'),
 };
 

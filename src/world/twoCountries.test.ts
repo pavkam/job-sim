@@ -42,7 +42,7 @@ test('the other country is scaled to this one: amounts change, shares stay', () 
 test('who still works and the jobs gone add up to those who had work at the start, and informal work counts in both', () => {
   const own = runOf('USA');
   const start = own.metrics.employed.values[0]!;
-  // 4% of them do informal work since they lost their job: they work, and their job is gone (lead, task 697).
+  // 4% of them do informal work since they lost their job: they work, and their job is gone.
   const turned = { ...own, informal: own.informal.map((_, m) => (m === 0 ? 0 : start * 0.04)) };
   const none = { ...own, informal: own.informal.map(() => 0) };
   expect(stillWorkingAt(own, 0)).toBe(1);
@@ -115,7 +115,7 @@ test('harder means the economy; when the jobs say the opposite, a second sentenc
   expect(
     twoWords(shaped(base, 0.074, 13), deu, 10, 'the United States', 'Germany').but,
   ).toBeUndefined();
-  // Economies alike, jobs 6 and 13 of 100 gone: the jobs get their own sentence (UX, task 313).
+  // Economies alike, jobs 6 and 13 of 100 gone: the jobs get their own sentence.
   expect(twoWords(shaped(base, 0.0111, 6), deu, 10, 'the United States', 'Germany')).toEqual({
     harder: undefined,
     head: 'The economy shrinks about alike in both.',

@@ -1,4 +1,4 @@
-// Second reading of oecd_tiva sector_export_share (task 385), written from the source and the locator,
+// Second reading of oecd_tiva sector_export_share, written from the source and the locator,
 // not from the author's script. Share = gross exports to the world (EXGR, partner W) over gross output (PROD),
 // both summed over the TiVA activities that the locator names ("C13T15+C16" = sum over both).
 import { download, readCsv, summarise, writeChecks } from './lib.mjs';

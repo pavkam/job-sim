@@ -107,7 +107,7 @@ export function TopBar() {
             className={styles.link}
             to={`/country/${iso3}/${step === 'shape' || answersOf(draft) ? 'scenario' : 'shape'}`}
           >
-            {step === 'shape' ? 'Back to the questions' : 'Change scenario'}
+            {step === 'shape' ? 'Back to the scenario' : 'Change scenario'}
           </Link>
         )}
         {isAbroad ? <ShockIn className={styles.wide} /> : <ComparedWith />}

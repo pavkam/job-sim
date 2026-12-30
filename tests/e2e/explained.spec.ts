@@ -1,5 +1,5 @@
 /**
- * Every (i) explains exactly the number it stands beside (task 311): it opens each one on every screen and compares the number on
+ * Every (i) explains exactly the number it stands beside: it opens each one on every screen and compares the number on
  * the screen with the number in the sheet. Every change ("1.4% lower") has to be in the sheet as well. And no number, chart or
  * scale of a run stands there without an (i).
  */
@@ -274,6 +274,8 @@ for (const { name, address } of STATES) {
   });
 
   test(`Look closer, ${name}: every (i) explains the number beside it`, async ({ page }) => {
+    // Four tabs with a sheet at every number, each with its formula: more than a loaded computer opens in 4 minutes.
+    test.setTimeout(900_000);
     await watch(page, address);
     const closer = page.getByRole('button', { name: /look closer/i });
     // The map of the other countries has no closer look.
@@ -330,6 +332,7 @@ test.describe('on a phone', () => {
     test(`Watch and Look closer, ${name}: every (i) explains the number beside it`, async ({
       page,
     }) => {
+      test.setTimeout(900_000);
       await watch(page, address);
       await expectNoneWithout(page, name);
       await check(page, name, 3);
@@ -382,7 +385,7 @@ test('How it works: every effect and every comparison with a real crisis has its
     .getByRole('button', { name: /really/ })
     .first()
     .waitFor({ timeout: 60_000 });
-  // Every effect lies folded under its topic (task 674).
+  // Every effect lies folded under its topic.
   const topics = page.locator('section', { hasText: 'Every effect' }).last().locator('details');
   for (const topic of await topics.all()) {
     await topic.locator('summary').click();

@@ -9,6 +9,23 @@ export interface Row {
   readonly cells: Readonly<Record<string, string>>;
 }
 
+/** There are hundreds of thousands, so where each stands is put into words only when someone asks. */
+class Read implements Row {
+  readonly #path: string;
+  readonly #record: number;
+  readonly cells: Row['cells'];
+
+  constructor(path: string, record: number, cells: Row['cells']) {
+    this.#path = path;
+    this.#record = record;
+    this.cells = cells;
+  }
+
+  get at(): string {
+    return `${this.#path}, record ${this.#record}`;
+  }
+}
+
 export const TABLES = {
   facts: [
     'iso3',
@@ -106,34 +123,50 @@ export interface Data {
   readonly problems: readonly string[];
 }
 
+function readFile(
+  root: string,
+  path: string,
+  columns: readonly string[],
+  problems: string[],
+): Row[] {
+  const text = readFileSync(join(root, path), 'utf8');
+  const rows = parseCsv(text).map((cells, k): Row => new Read(path, k + 1, cells));
+  const found = Object.keys(rows[0]?.cells ?? {});
+  const missing = rows.length === 0 ? [] : columns.filter(column => !found.includes(column));
+  if (missing.length > 0) {
+    problems.push(`${path}: missing columns ${missing.join(', ')}`);
+  }
+  return rows;
+}
+
+/** One table from all of its files. What is wrong with their columns is added to `problems`. */
+export function readTable(
+  root: string,
+  table: TableId,
+  problems: string[] = [],
+  folder: string = table,
+): Row[] {
+  if (!existsSync(join(root, folder))) {
+    return [];
+  }
+  return readdirSync(join(root, folder))
+    .filter(name => name.endsWith('.csv'))
+    .sort()
+    .flatMap(name => readFile(root, `${folder}/${name}`, TABLES[table], problems));
+}
+
 export function readData(root: string): Data {
   const problems: string[] = [];
-  const readFile = (path: string, columns: readonly string[]): Row[] => {
-    const text = readFileSync(join(root, path), 'utf8');
-    const rows = parseCsv(text).map((cells, k): Row => ({ at: `${path}, record ${k + 1}`, cells }));
-    const found = Object.keys(rows[0]?.cells ?? {});
-    const missing = rows.length === 0 ? [] : columns.filter(column => !found.includes(column));
-    if (missing.length > 0) {
-      problems.push(`${path}: missing columns ${missing.join(', ')}`);
-    }
-    return rows;
-  };
-  const readTable = (table: TableId, folder: string = table): Row[] => {
-    if (!existsSync(join(root, folder))) {
-      return [];
-    }
-    return readdirSync(join(root, folder))
-      .filter(name => name.endsWith('.csv'))
-      .sort()
-      .flatMap(name => readFile(`${folder}/${name}`, TABLES[table]));
-  };
+  const read = (table: TableId, folder?: string) => readTable(root, table, problems, folder);
   const readTaxonomy = (name: string): Row[] =>
-    existsSync(join(root, 'taxonomy', `${name}.csv`)) ? readFile(`taxonomy/${name}.csv`, []) : [];
+    existsSync(join(root, 'taxonomy', `${name}.csv`))
+      ? readFile(root, `taxonomy/${name}.csv`, [], problems)
+      : [];
   const first = (rows: readonly Row[]): Set<string> =>
     new Set(rows.map(({ cells }) => Object.values(cells)[0] ?? ''));
 
-  // A rule of ours gives way as soon as a researcher has a sourced effect with the same ID.
-  const effects = readTable('effects');
+  // A rule of ours gives way as soon as there is a sourced effect with the same ID.
+  const effects = read('effects');
   const sourced = new Set(
     effects
       .filter(({ at, cells }) => !at.startsWith(OWN_RULES) && cells.form !== 'note')
@@ -149,13 +182,13 @@ export function readData(root: string): Data {
   const countries = readTaxonomy('countries');
   return {
     tables: {
-      facts: readTable('facts'),
-      episodes: readTable('episodes'),
-      sources: readTable('sources'),
-      methods: readTable('methods'),
-      formulas: readTable('formulas'),
-      checks: readTable('checks'),
-      episode_checks: readTable('episode_checks', 'episodes/checks'),
+      facts: read('facts'),
+      episodes: read('episodes'),
+      sources: read('sources'),
+      methods: read('methods'),
+      formulas: read('formulas'),
+      checks: read('checks'),
+      episode_checks: read('episode_checks', 'episodes/checks'),
       effects: kept,
     },
     groups,

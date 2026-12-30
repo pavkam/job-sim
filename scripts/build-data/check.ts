@@ -48,13 +48,29 @@ const NEEDED = INDICATORS.filter(({ id, need }) => need === 'engine' && !LENT.in
 const NOT_OF_THE_WORLD: readonly string[] = ['assistance_replacement', 'assistance_coverage'];
 
 export const factId = ({ cells }: Row): string =>
-  [cells.iso3, cells.indicator, cells.category].join('/');
+  `${cells.iso3 ?? ''}/${cells.indicator ?? ''}/${cells.category ?? ''}`;
 /** The ID of a check that covers all categories of an indicator. */
 export const wholeId = ({ cells }: Row): string => `${cells.iso3 ?? ''}/${cells.indicator ?? ''}/`;
+/** The IDs under which the checks of a fact stand: its own, and that of its whole indicator. */
+export const checkIds = (row: Row): readonly string[] =>
+  (row.cells.category ?? '') === '' ? [factId(row)] : [factId(row), wholeId(row)];
+/** The rows under each ID, in their order. */
+export function rowsBy(rows: readonly Row[], idOf: (row: Row) => string): Map<string, Row[]> {
+  const lists = new Map<string, Row[]>();
+  for (const row of rows) {
+    const id = idOf(row);
+    const list = lists.get(id) ?? [];
+    lists.set(id, list);
+    list.push(row);
+  }
+  return lists;
+}
+/** To go through one place at a time: a table of the IDs of all records at once would take hundreds of megabytes. */
+export const placeOf = ({ cells }: Row): string => cells.iso3 ?? '';
 /** An episode has a record for every year, so its ID needs the year too. */
 export const episodeId = (row: Row): string => `${factId(row)}/${row.cells.year ?? ''}`;
-const indicatorOf = (id: string | undefined): Indicator | undefined =>
-  (INDICATORS as readonly Indicator[]).find(indicator => indicator.id === id);
+const BY_ID = new Map<string, Indicator>(INDICATORS.map(indicator => [indicator.id, indicator]));
+const indicatorOf = (id: string | undefined): Indicator | undefined => BY_ID.get(id ?? '');
 
 export function findProblems(data: Data): string[] {
   const problems = [...data.problems];

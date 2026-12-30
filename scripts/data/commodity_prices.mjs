@@ -1,4 +1,4 @@
-// Prices of oil, ores and food when the world buys less (task 580).
+// Prices of oil, ores and food when the world buys less.
 // (1) How much real prices move with world output: World Bank Pink Sheet, annual real indices (2010 US dollars), against world GDP growth
 //     (WDI NY.GDP.MKTP.KD.ZG, WLD), 1971-2025: the slope of the yearly log change of the price on growth. Checked against the World Bank's
 //     structural estimate (Commodity Markets, 2022, chapter 4), quoted from its text.

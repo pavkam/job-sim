@@ -39,7 +39,7 @@ export function FuturesView({ run, other, entry, ownName }: Props) {
   return (
     <>
       {ownName !== undefined && (
-        // The dots and the numbers would otherwise seem to disagree (tester, task 179).
+        // The dots and the numbers would otherwise seem to disagree.
         <p className={styles.note}>
           The dots show how far each country has moved from its own start, the numbers where it
           stands now.

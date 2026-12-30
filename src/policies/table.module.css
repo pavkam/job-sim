@@ -156,7 +156,7 @@
   top: 0;
 }
 
-/* The range of the difference: a bar of 10, never thinner than 3, so a narrow range still shows (UX, task 230). */
+/* The range of the difference: a bar of 10, never thinner than 3, so a narrow range still shows. */
 .band {
   top: 2px !important;
   min-width: 3px;
@@ -253,7 +253,7 @@
   padding-left: var(--space-2);
 }
 
-/* Both ends of the debt, "−$60.8bn to +$1.08tn", without a bar, which would say the same (UX, task 319): on two lines, so
+/* Both ends of the debt, "−$60.8bn to +$1.08tn", without a bar, which would say the same: on two lines, so
    that the other columns keep their room; on one line where the panel is wide. */
 .table thead th[data-debt='true'] {
   width: 108px;

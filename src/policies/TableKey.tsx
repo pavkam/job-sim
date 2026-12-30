@@ -1,6 +1,6 @@
 import styles from './bill.module.css';
 
-/** How to read "All side by side", first in its (i) (tester, task 313). */
+/** How to read "All side by side", first in its (i). */
 export function TableKey({
   why,
   answer,

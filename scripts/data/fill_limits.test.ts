@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, test } from 'vitest';
 
-// Lead, task 385: two limits on guesses, held for every country.
+// Two limits on guesses, held for every country.
 interface Row {
   value: number;
   method: string;

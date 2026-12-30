@@ -53,6 +53,8 @@ export default defineConfig({
   worker: { format: 'es' },
   test: {
     passWithNoTests: true,
+    // A test that hangs still fails, but one on a busy computer gets its time.
+    testTimeout: 30_000,
     projects: [
       // Logic runs in plain Node, so the engine can't lean on a browser by accident.
       {

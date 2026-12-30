@@ -32,6 +32,10 @@ const SAID: Readonly<Record<string, Said>> = {
     percent,
     'Of what a company owned abroad earns, # goes to its owners abroad within the year. The rest it puts back into the company here.',
   ],
+  profit_abroad_reference: [
+    percent,
+    'In the 12 EU countries whose dividends set how much profit reaches households, owners abroad held # of the profits.',
+  ],
   bank_rescue_threshold: [
     percent,
     'The state rescues its banks once about # of their loans have gone bad.',

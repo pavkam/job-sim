@@ -19,7 +19,7 @@ test('an effect stands under what it is about, and a new one that nobody sorted 
   expect(topicOf('something_new')).toBe('other');
 });
 
-// "The model never adds it" stood on about a hundred effects that it does add (task 674).
+// "The model never adds it" stood on about a hundred effects that it does add.
 test('what the engine reads is found in its code', () => {
   const read = effectsRead('.');
   // Fewer would mean that the engine reads them in another way than effectsRead looks for.

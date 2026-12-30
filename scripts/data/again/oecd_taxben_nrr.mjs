@@ -1,4 +1,4 @@
-// Second reading of oecd_taxben_nrr assistance_replacement (task 385), published rows only, from the locator: DF_NRR NHIDU,
+// Second reading of oecd_taxben_nrr assistance_replacement, published rows only, from the locator: DF_NRR NHIDU,
 // single person without children (S_C0), earlier pay 100% of the average wage, month 60, with social assistance and rent
 // supplements (housing benefit YES), the record's year.
 import { download, readCsv, summarise, writeChecks } from './lib.mjs';

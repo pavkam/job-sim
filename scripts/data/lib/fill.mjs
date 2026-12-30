@@ -1,4 +1,4 @@
-// The one way to fill a gap from similar countries (m_fill_median, lead's decision on task 385, 2026-12-29).
+// The one way to fill a gap from similar countries (m_fill_median).
 // Every economy script takes its median and its donors from here; none has a median of its own.
 
 /** World Bank income levels, poorest first. */

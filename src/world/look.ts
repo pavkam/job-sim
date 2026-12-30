@@ -15,7 +15,7 @@ export const LOOK: Look = {
 /** Height of the money band under the stage in Watch, measured at 1440 x 900 and 1280 x 800. The wait keeps it free. */
 export const BAND_HEIGHT = 236;
 
-// The bottom leaves room for the legend with its lines, so that New Zealand doesn't touch it (lead, task 313).
+// The bottom leaves room for the legend with its lines, so that New Zealand doesn't touch it.
 export const INSET: Inset = { left: 320, top: 16, right: 24, bottom: 190 };
 
 /** On a phone the map has a box of its own over the full width, with the date above and the list below it. */

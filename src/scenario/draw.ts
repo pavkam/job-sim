@@ -1,6 +1,6 @@
 /**
  * From a few answers about AI to the curves that the engine plays. Pure: the same answers and the same country always give the
- * same curves. The form was agreed with the mathematician on task 623, see docs/SCENARIOS.md.
+ * same curves. The form is explained in docs/SCENARIOS.md.
  */
 import type { GroupId } from '../contract';
 import { GROUP_IDS } from '../contract';

@@ -3,7 +3,7 @@ import { formatMoney } from '../app/format';
 import type { PolicyId } from '../contract';
 import type { Bill } from './bill';
 
-/** The run beside one with an answer. Never "doing nothing": benefits and basic income support are paid in both (UX, task 230). */
+/** The run beside one with an answer. Never "doing nothing": benefits and basic income support are paid in both. */
 export const WITHOUT_IT = 'the same without it';
 
 /** The four sentences under the list: what it is, at most 45 characters, and one disputed point, at most 60 (DESIGN.md). */
@@ -49,7 +49,7 @@ const money = (value: number) => formatMoney(Math.abs(value), 'short', { steady:
 /** Below this share of what was paid, nothing comes back worth a word. */
 const NOTHING_BACK = 0.005;
 
-/** A debt is a number only when its whole range says more; otherwise open, also when the whole range says less (UX). */
+/** A debt is a number only when its whole range says more; otherwise open, also when the whole range says less. */
 export const debtOpen = (range: DebtRange | undefined) => range !== undefined && range.low <= 0;
 
 /**
@@ -91,7 +91,7 @@ export function debtWords(bill: Bill, range: DebtRange | undefined): Piece[] {
     return ['Working out the debt'];
   }
   if (range.high < 0) {
-    // A saving would be the claim; the model is too hopeful there (UX, task 270).
+    // A saving would be the claim; the model is too hopeful there.
     return [
       'Debt then: ',
       { strong: 'open' },

@@ -26,6 +26,7 @@ function tiny(): WorldRun {
     countries: ['AAA', 'BBB'],
     unrest: [[{ from: 2, to: 2 }], []],
     beyond: [],
+    exportsOversold: [undefined, undefined],
     series: {
       employed: series([2_000_000, 1_999_950, 1_999_900], [500, 500, 500]),
       unemploymentRate: series([0.05, 0.08, 0.1], [0.04, 0.04, 0.04]),
@@ -240,6 +241,7 @@ test('who fell back on informal work lost their job too: on the map, in the list
     when: 'March 2027',
     nameOf: iso3 => iso3,
   });
+  expect(what).toContain('New jobs are taken off');
   expect(what).toContain('now do informal work count too');
   // What it says there leads to the number: 600 - 552 = 48.
   expect(steps[0]).toEqual({

@@ -1,6 +1,6 @@
 /** How well every number was checked, for "How it works". The same ranks as in tests/evidence/coverage.mjs. */
 import { INDICATORS } from '../../src/contract/indicators.ts';
-import { factId, wholeId } from './check.ts';
+import { checkIds, factId, placeOf, rowsBy } from './check.ts';
 import type { Data, Row } from './data.ts';
 import { isOwnCheck } from './entered.ts';
 
@@ -40,33 +40,31 @@ const COMPARING = new Set(['second_source', 'source_reread', 'recalculated']);
 const BROKEN_DOWN = new Set<string>(INDICATORS.filter(({ by }) => by !== '').map(({ id }) => id));
 
 export function coverageOf(data: Data): Coverage {
-  const checks = new Map<string, Row[]>();
-  for (const row of data.tables.checks) {
-    const list = checks.get(factId(row)) ?? [];
-    checks.set(factId(row), list);
-    list.push(row);
-  }
+  const checksOf = rowsBy(data.tables.checks, placeOf);
   const none = { published: 0, second: 0, open: 0, reread: 0, fits: 0 };
   const [figures, tables] = [{ ...none }, { ...none }];
   let ours = 0;
   let [compared, roughly] = [0, 0];
-  for (const row of data.tables.facts) {
-    const done = [...new Set([factId(row), wholeId(row)])]
-      .flatMap(id => checks.get(id) ?? [])
-      .filter(check => check.cells.result !== 'no_second_source' && !isOwnCheck(row, check));
-    if (done.some(({ cells }) => COMPARING.has(cells.check ?? ''))) {
-      compared += 1;
-    } else if (done.length > 0) {
-      roughly += 1;
+  for (const [iso3, facts] of rowsBy(data.tables.facts, placeOf)) {
+    const checks = rowsBy(checksOf.get(iso3) ?? [], factId);
+    for (const row of facts) {
+      const own = checkIds(row).flatMap(id => checks.get(id) ?? []);
+      const done = own.filter(
+        check => check.cells.result !== 'no_second_source' && !isOwnCheck(row, check),
+      );
+      if (done.some(({ cells }) => COMPARING.has(cells.check ?? ''))) {
+        compared += 1;
+      } else if (done.length > 0) {
+        roughly += 1;
+      }
+      if (row.cells.quality === 'estimated') {
+        ours += 1;
+        continue;
+      }
+      const counts = BROKEN_DOWN.has(row.cells.indicator ?? '') ? tables : figures;
+      counts.published += 1;
+      counts[rankOf(own)] += 1;
     }
-    if (row.cells.quality === 'estimated') {
-      ours += 1;
-      continue;
-    }
-    const own = [...new Set([factId(row), wholeId(row)])].flatMap(id => checks.get(id) ?? []);
-    const counts = BROKEN_DOWN.has(row.cells.indicator ?? '') ? tables : figures;
-    counts.published += 1;
-    counts[rankOf(own)] += 1;
   }
   return { figures, tables, ours, others: { all: data.tables.facts.length, compared, roughly } };
 }

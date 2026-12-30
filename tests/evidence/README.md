@@ -1,4 +1,4 @@
-# Evidence checks (reviewer)
+# Evidence checks
 
 Scripts that compare the facts in `data/facts/` with a second read of the sources. They write `data/checks/<topic>_review_*.csv`. Written independently of `scripts/data/`.
 

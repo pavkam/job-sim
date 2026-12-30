@@ -78,10 +78,10 @@ const outOfWork = (world: WorldRun, c: number, m: number) => {
 /** "2.0%" below "14.1%", so that a column lines up. */
 const inColumn = (value: number) => `${(value * 100).toFixed(1)}%`;
 
-/** Without those in informal work poorer countries would look spared, and nobody would believe the list (the user, 2026-12-29). */
+/** Without those in informal work poorer countries would look spared, and nobody would believe the list. */
 const JOBS_LOST = {
   metric: 'employed',
-  counted: 'People who lost their job and now do informal work count too.',
+  counted: 'New jobs are taken off. People who lost their job and now do informal work count too.',
   note: (world, c, m) => informalWords(jobsIn(world, c, m)),
 } satisfies Partial<WorldFact>;
 
@@ -246,7 +246,7 @@ export interface Steps {
  * country's own highest value in the run, so that countries can still be told apart when the shock is at its worst.
  */
 /**
- * Equal round steps from zero for the share of jobs lost (UX, task 313): the step is the largest of 1, 2, 3, 4 or 5 x 10^k
+ * Equal round steps from zero for the share of jobs lost: the step is the largest of 1, 2, 3, 4 or 5 x 10^k
  * with 4 x step below the highest value of a country with at least a million workers. The data has two humps, poorer
  * countries near 1%, richer ones at 12 to 15%, so a fifth of the countries in each colour paints the rich alike.
  */
@@ -267,7 +267,7 @@ export function roundBreaks(highestLarge: number): number[] {
 }
 
 /**
- * The same limits as round numbers, 100,000 for 149,000 (lead, task 701): as few digits as keep all of them apart, between
+ * The same limits as round numbers, 100,000 for 149,000: as few digits as keep all of them apart, between
  * the lowest and the highest value.
  */
 export function rounded(breaks: readonly number[], lowest: number, highest: number): number[] {

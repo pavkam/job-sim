@@ -20,6 +20,8 @@ $$
 
 Imports are taken out once, from the total: the table decides which businesses feel a loss, not how large it is. The state keeps buying as before.
 
+No kind of business loses more than all its sales when nothing goes abroad: $b^X_s \le 1$. Where the weights say more, the mix of business in the data is too small for what the country exports, often because it is the median of similar countries (Taiwan's electronics are 2% of GDP with us and 23% in OECD TiVA). That kind loses all, and the rest falls on shops, the sales that are surely there, then on the others by their room. The sum $\sum_s \text{VA}_s\,b^X_s$ stays as it was, so GDP and the jobs lost abroad are the same in all; they sit partly in the wrong place. The run says so (`exportsOversold`: the share of exports moved and the kinds that lost all), and the app shows that the sources disagree, as for Turkmenistan and Guyana. In 35 of 180 countries more than 1% of exports is moved: Hong Kong 22%, Luxembourg 13%, Singapore 12%, Turkmenistan 6%, Taiwan 4%.
+
 ## What companies can make
 
 Each kind of business employs people of every group, $J_{s,g}$, each worth their pay $y_g$. The shock takes a share of them:

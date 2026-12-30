@@ -1,4 +1,4 @@
-// Second reading of oecd_dna saving_rate_by_band and consumption_share_by_band (task 385), from the OECD's own listing and the
+// Second reading of oecd_dna saving_rate_by_band and consumption_share_by_band, from the OECD's own listing and the
 // locator: per fifth k of households (INCOME_GROUP QGk), disposable income B6G (DF_INC_INC) and consumption P31DC (DF_CONS_INC),
 // national currency (XDC), all other breakdowns total. The OECD gives P31DC by purpose only (COICOP CP01..CP12), so C_k is their sum. Tenths 2k-1 and 2k get the fifth's figure:
 // saving rate = 1 - C_k / Y_k; consumption share = C_k / sum of the five C, divided over the two tenths by their income.

@@ -142,6 +142,11 @@ function Chip({ iso3 }: { readonly iso3: Iso3 }) {
       )}
       {open && (
         <ul className={styles.list} aria-label="Other futures">
+          {offered.length > 0 && near.length > 0 && (
+            <li>
+              <h3>Another scenario, same country</h3>
+            </li>
+          )}
           {offered.map(one => (
             <li key={one.name}>
               <button
@@ -156,7 +161,7 @@ function Chip({ iso3 }: { readonly iso3: Iso3 }) {
           ))}
           {near.length > 0 && (
             <li className={styles.countries}>
-              <h3>Another country, same curves</h3>
+              <h3>Another country, same scenario</h3>
               <CountrySearch countries={neighbours} opens="down" onPick={chooseCountry} />
               <ul aria-label="Countries to compare with">
                 {near.map(({ iso3: id, name }) => (

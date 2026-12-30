@@ -64,7 +64,7 @@ for (const [iso, y] of [...newest].sort()) {
   let shareSum = 0;
   QS.forEach((g, i) => {
     const rate = 1 - (s.get(g) ?? 0) / (m.get(g) ?? NaN);
-    // the fifth's spending goes to its two tenths in proportion to their income (task 385); the saving rate stays the fifth's
+    // the fifth's spending goes to its two tenths in proportion to their income; the saving rate stays the fifth's
     const { parts } = splitFifth(SHARES, iso, i + 1, (s.get(g) ?? 0) / totalS);
     for (const [half, b] of ['d' + (2 * i + 1), 'd' + (2 * i + 2)].entries()) {
       const share = parts[half] ?? 0;

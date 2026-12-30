@@ -3,8 +3,12 @@
 import { readdirSync } from 'node:fs';
 import { readTable } from './lib/csv.mjs';
 
+const WANTED = 'employment_by_occupation';
+/** The rows of this one indicator, with their file. The others aren't taken apart, since there are hundreds of thousands. */
+const rows = readdirSync('data/facts').flatMap((f) => readTable('data/facts/' + f, (line) => line.includes(WANTED)).filter((r) => r.indicator === WANTED && r.category).map((r) => ({ f, r })));
+
 const by = new Map();
-for (const f of readdirSync('data/facts')) { for (const r of readTable('data/facts/' + f)) { if (r.indicator === 'employment_by_occupation' && r.category && +r.value > 0) { const k = r.iso3 + '|' + r.value; (by.get(k) ?? by.set(k, []).get(k)).push(r); } } }
+for (const { r } of rows) { if (+r.value > 0) { const k = r.iso3 + '|' + r.value; (by.get(k) ?? by.set(k, []).get(k)).push(r); } }
 // Pairs read against their raw source and found to be coincidences (checked 2026-12-29).
 const KNOWN = new Map([
   ['DOM|ict_pro|ict_tech', 'ILO survey table EMP_TEMP_SEX_OC2_NB_A, DOM 2025: ISCO 25 = 18.647 thousand, ISCO 35 = 18.649 thousand, so the two shares are equal to six decimals in the source itself.'],
@@ -21,8 +25,8 @@ for (const [k, rows] of by) {
 }
 // Children of one parent occupation never add up to more than the parent, per country.
 const parentOf = new Map(readTable('data/taxonomy/occupations.csv').filter((o) => o.parent).map((o) => [o.id, o.parent]));
-const val = new Map(); const dup = new Map();
-for (const f of readdirSync('data/facts')) { for (const r of readTable('data/facts/' + f)) { if (r.indicator === 'employment_by_occupation' && r.category) { const k = r.iso3 + '|' + r.category; if (val.has(k) && f !== 'labour_occupation_fill.csv') { dup.set(k, (dup.get(k) ?? 0) + 1); } if (!val.has(k) || f !== 'labour_occupation_fill.csv') { val.set(k, +r.value); } } } }
+const val = new Map();
+for (const { f, r } of rows) { const k = r.iso3 + '|' + r.category; if (!val.has(k) || f !== 'labour_occupation_fill.csv') { val.set(k, +r.value); } }
 const kids = new Map(); for (const [k, v] of val) { const [iso, id] = k.split('|'); const p = parentOf.get(id); if (p) { const kk = iso + '|' + p; kids.set(kk, (kids.get(kk) ?? 0) + v); } }
 let over = 0; for (const [kk, s] of kids) { const p = val.get(kk); if (p > 0 && s > p * 1.001) { over++; console.log('CHILDREN ABOVE PARENT', kk, 'children', s.toFixed(6), 'parent', p); } }
 open += over;

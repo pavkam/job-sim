@@ -1,4 +1,4 @@
-// A fifth of households given to its two tenths in proportion to their income (lead's decision, task 385, 2026-12-29):
+// A fifth of households given to its two tenths in proportion to their income:
 // inside a fifth the same rate, not the same amount. The fifth's own total stays exactly as published.
 import { readFileSync } from 'node:fs';
 

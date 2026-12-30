@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { watchProblems } from './helpers';
 
-// The user's own first example (docs/REQUEST.md): United States, one group. Jobs lost 2% in 2027 and 5% in 2028.
+// The first example: United States, one group. Jobs lost 2% in 2027 and 5% in 2028.
 // New jobs appear in 2030 with 1% at half the old pay and in 2031 with 3% at 60% of it. Everything else none.
 const GROUP = 'Professionals and knowledge workers';
 const FIRST = 2027;
@@ -53,7 +53,7 @@ async function everything(page: Page) {
   };
 }
 
-test("the user's first example: set by year, read back, and read back again after a reload", async ({
+test('the first example: set by year, read back, and read back again after a reload', async ({
   page,
 }) => {
   test.setTimeout(240_000);

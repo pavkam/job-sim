@@ -507,6 +507,7 @@ export function beginRun(
       ...(beyondAll.length > 0 && { beyondAll }),
       ...(beyondStudies.length > 0 && { beyondStudies }),
       ...(money && { money }),
+      ...(sectors.oversold && { exportsOversold: sectors.oversold }),
     };
   }
 

@@ -138,7 +138,7 @@ export function colourBy(topic: MapTopic, countries: readonly Country[]): Colour
   };
 }
 
-/** Dollars of a thousand and more in thousands, "$13.9k", so that six of them fit on one line (UX, task 208). */
+/** Dollars of a thousand and more in thousands, "$13.9k", so that six of them fit on one line. */
 const inThousands = (value: number, text: string) =>
   /^\$[\d,]+$/.test(text) && value >= 1000
     ? `$${(value / 1000).toFixed(value < 9950 ? 1 : 0).replace('.0', '')}k`

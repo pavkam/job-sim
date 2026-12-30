@@ -109,7 +109,7 @@ test('business gives the same reason as the (i) of the GDP', () => {
   expect(reasonFor('business', still, 12)).toBe('No jobs are lost or created in these curves.');
 });
 
-test('on a phone every kind of business stands in one column, one under the other (task 208)', () => {
+test('on a phone every kind of business stands in one column, one under the other', () => {
   const kinds = 22;
   const columns = new Set(
     Array.from({ length: kinds }, (_, k) => Math.floor(k / businessRows(true, kinds))),
@@ -126,7 +126,7 @@ test('a kind of business without any people is left out, it never lost all of th
   expect(hardestFirst(with0, run.months)).toHaveLength(rest.length);
 });
 
-test('what an answer costs is a row of "Goes out" only in a run that has one (task 230)', () => {
+test('what an answer costs is a row of "Goes out" only in a run that has one', () => {
   const coin = coinFor(run);
   expect(budgetAt(run, 60, coin).goesOut.map(row => row.id)).not.toContain('policyCost');
   const cost = new Float64Array(run.months + 1).fill(run.metrics.welfareCost.baseline / 4);

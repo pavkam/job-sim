@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { parseShown, watchProblems } from './helpers';
 
-const NUMBER = /^[+\u2212-]?\$?[\d,]+(?:\.\d+)?\s*(k|m|million|billion|trillion)?%?$/i;
+const NUMBER = /^(?=.*\d)[+\u2212-]?\$?[\d,]+(?:\.\d+)?\s*(k|m|million|billion|trillion)?%?$/i;
 const signed = (line: string) => (/^[\u2212-]/.test(line.trim()) ? -1 : 1);
 
 for (const iso of ['USA', 'DEU', 'IND', 'NGA', 'BRA']) {

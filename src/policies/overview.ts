@@ -33,7 +33,7 @@ export interface Measure {
   readonly difference: (change: number) => string;
   /** Below this a difference reads "hardly any"; "the same" only where there is none. */
   readonly small: number;
-  /** Read at the end of the run whatever the moment: the bill comes late, and no switch may hide it (task 270). */
+  /** Read at the end of the run whatever the moment: the bill comes late, and no switch may hide it. */
   readonly atEnd?: true;
 }
 
@@ -41,7 +41,7 @@ const at = (values: ArrayLike<number>, entry: number) =>
   values[Math.min(entry, values.length - 1)] ?? 0;
 const place = (run: Run, id: 'benefits' | 'noIncome', entry: number) =>
   at(run.people[nodeIndex(id)]!, entry);
-// Short, so a cell keeps one line at 1280 (UX, task 230): "6.13m", "−2.6%", "−0.1"; the head says what is counted.
+// Short, so a cell keeps one line at 1280: "6.13m", "−2.6%", "−0.1"; the head says what is counted.
 const people = (value: number) => formatPeople(Math.max(0, value), 'short', { steady: true });
 const signed = (change: number, text: string) => `${change < 0 ? '−' : '+'}${text}`;
 const peopleChange = (change: number) =>
@@ -151,7 +151,7 @@ export function table(runs: readonly Answered[], entry: number): Row[] {
   }));
 }
 
-/** The month in which most people are out of work in a run, the moment a class wants to compare (lead, task 230). */
+/** The month in which most people are out of work in a run, the moment a class wants to compare. */
 export function worstEntry(run: Run): number {
   const outOfWork = MEASURES[0]!;
   let entry = 0;
@@ -175,7 +175,7 @@ export function scaleOf(changes: readonly number[]): (value: number) => number {
   return value => 0.5 + (0.5 * value) / reach;
 }
 
-/** Under the table, while early deaths can't be compared (model architect and UX, task 230). */
+/** Under the table, while early deaths can't be compared. */
 export const LEFT_OUT =
   'Early deaths are left out: the studies only cover people who were laid off.';
 

@@ -53,7 +53,7 @@ export function BillPanel({ run, policy, place, question }: Props) {
   return (
     <section className={styles.bill} aria-label={`The bill of ${answer.name}`}>
       <h2>{answer.name}</h2>
-      {/* A number only when the whole range says more; otherwise the range is the big line (UX, task 270). */}
+      {/* A number only when the whole range says more; otherwise the range is the big line. */}
       <p className={styles.big}>
         {!range
           ? 'Working out the debt'
@@ -71,7 +71,7 @@ export function BillPanel({ run, policy, place, question }: Props) {
           </>
         )}
       </p>
-      {/* When the debt is open, the sum is only our best guess, and looks it (UX, task 270). */}
+      {/* When the debt is open, the sum is only our best guess, and looks it. */}
       <h3>{sure ? `The bill, ${withIt.scenario.from} to ${until}` : 'The bill, our best guess'}</h3>
       <table className={styles.sum} data-thin={!sure}>
         <tbody>

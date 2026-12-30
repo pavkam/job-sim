@@ -1,4 +1,4 @@
-// Shared helpers for the second reading (task 385): a CSV reader of our own and the check rows.
+// Shared helpers for the second reading: a CSV reader of our own and the check rows.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
@@ -80,7 +80,7 @@ export function agrees(oursText, second) {
 }
 
 /**
- * One row per country and indicator when all its categories agree, single rows for the others (task 385).
+ * One row per country and indicator when all its categories agree, single rows for the others.
  * items: { fact, second, explain? } where fact is the facts row and second the number read again (or null).
  */
 export function summarise(items, { source, by, what }) {

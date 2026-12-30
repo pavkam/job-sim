@@ -1,4 +1,4 @@
-// What a long slump leaves behind (task 584): fewer machines when investment falls, and what studies say about the rest.
+// What a long slump leaves behind: fewer machines when investment falls, and what studies say about the rest.
 // (1) Capital: for each country the net capital stock over GDP (rnna / rgdpna, both in 2021 national prices) and the share of the stock that
 //     wears out each year (delta), Penn World Table 11.0, newest year. Second source for EU countries: Eurostat net fixed assets (nama_10_nfa_st,
 //     N11N, all industries, current replacement cost) over GDP (nama_10_gdp, B1GQ, current prices).

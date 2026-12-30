@@ -1,7 +1,7 @@
 /**
  * The world's gap between high and low incomes is not that of all people of the world together: it is the share of each
- * fifth averaged over all countries, each counted by its working people, as a world run computes it (S7 on task 208).
- * In many countries the survey counts what people spend instead of what they earn (B4 on task 179).
+ * fifth averaged over all countries, each counted by its working people, as a world run computes it.
+ * In many countries the survey counts what people spend instead of what they earn.
  */
 import { WORLD, type Country, type Explanation } from '../contract';
 import { countsSpending } from './facts';

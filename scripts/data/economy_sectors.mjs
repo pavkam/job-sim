@@ -451,7 +451,7 @@ const ri = new Map(readFileSync('data/taxonomy/countries.csv', 'utf8').split('\n
 const rowsParsed = facts.map(parseLine);
 const bySector = new Map();
 for (const r of rowsParsed) {
-  // donors: only figures as they stand in the file and not estimated by us, so they don't move with the scaling below (task 385)
+  // donors: only figures as they stand in the file and not estimated by us, so they don't move with the scaling below
   if (Number(r[3]) > 0 && r[8] !== 'estimated') {
     (bySector.get(r[2]) ?? bySector.set(r[2], new Map()).get(r[2])).set(r[0], Number(r[3]));
   }

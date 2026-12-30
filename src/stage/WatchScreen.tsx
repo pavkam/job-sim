@@ -593,7 +593,7 @@ function PeopleStage({
   const other = useOther();
   const compared = other !== null;
   const doubts = useBorrowed(run, useAsked(run));
-  // The other country's doubts take a line of their own as well (lead, task 179): one line for each country with any.
+  // The other country's doubts take a line of their own as well: one line for each country with any.
   const otherRun = other?.run ?? run;
   const otherAsked = useMemo(() => ({ scenario: otherRun.scenario }), [otherRun.scenario]);
   const otherDoubts = useBorrowed(otherRun, otherAsked);
@@ -834,7 +834,7 @@ function PeopleStage({
 /** The three lines of the mood, and the gap above them. */
 const MOOD_WITH_GAP = 104;
 const ROOM_FOR_UNIT = 372;
-/** From this height of the window the mood stays beside the list of "What could be done?" (UX, task 230). */
+/** From this height of the window the mood stays beside the list of "What could be done?". */
 const ROOM_FOR_MOOD_AND_LIST = 880;
 const place = ({ x, y, width, height }: Box) => ({ left: x, top: y, width, height });
 
@@ -982,7 +982,7 @@ function Counters({ run, clock, cast: { layout, peoplePerFigure }, units, onOpen
   // The first minute has no room for the words that crime and early deaths need.
   const places = tour ? PLACE_IDS.slice(0, 4) : PLACE_IDS;
   const borrowed = useBorrowed(run, useAsked(run));
-  // The other country decides for itself: India beside Germany is likely fewer too (tester, task 179).
+  // The other country decides for itself: India beside Germany is likely fewer too.
   const otherRun = other?.run ?? run;
   const otherAsked = useMemo(() => ({ scenario: otherRun.scenario }), [otherRun.scenario]);
   const otherBorrowed = useBorrowed(otherRun, otherAsked);

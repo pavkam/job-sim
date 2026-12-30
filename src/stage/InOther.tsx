@@ -28,7 +28,7 @@ export function InOther({
             {doubted && ', likely fewer'}
           </span>
         </p>
-        {/* A line of its own, so that the stroke stands beside the number only (UX, task 313). */}
+        {/* A line of its own, so that the stroke stands beside the number only. */}
         {doubted && (
           <p className={styles.doubt} aria-hidden="true">
             likely fewer

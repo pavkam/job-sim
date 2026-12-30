@@ -1,0 +1,4 @@
+source_id,title,publisher,url,accessed,licence
+wb_wdi_crises,"World Development Indicators: unemployment, national estimate, and consumer price inflation",World Bank,https://data.worldbank.org/indicator/SL.UEM.TOTL.NE.ZS,2026-12-30,CC BY 4.0
+oecd_ialfs,"Infra-annual labour statistics: monthly unemployment rates, annual averages",OECD,https://data-explorer.oecd.org/,2026-12-30,CC BY 4.0
+oecd_prices,"Consumer price indices, all items, annual growth",OECD,https://data-explorer.oecd.org/,2026-12-30,CC BY 4.0

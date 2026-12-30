@@ -177,6 +177,17 @@ export interface Run {
    * app shows no rate, rather than one nobody measured.
    */
   readonly money?: RunMoney;
+  /**
+   * Absent while the kinds of business in the data can make what the country exports. Where they can't, the sources disagree, and
+   * the app says so as it does for Turkmenistan and Guyana: a kind of business loses at most all its sales when nothing goes abroad,
+   * and the rest of what is lost abroad falls on shops, so the jobs lost abroad are counted but sit partly in the wrong place.
+   */
+  readonly exportsOversold?: {
+    /** Share of exports that the data's kinds of business can't make, 0 to 1. */
+    readonly share: number;
+    /** The kinds of business that would lose more than all their sales, largest first. */
+    readonly sectors: readonly string[];
+  };
 }
 
 /**
@@ -224,6 +235,8 @@ export interface WorldRun {
   readonly unrest: readonly Run['unrest'][];
   /** For each country, in the same order: from when on it is outside the range of the model. */
   readonly beyond: readonly Run['beyond'][];
+  /** For each country, in the same order: where its sources disagree on what it can sell abroad, see Run.exportsOversold. */
+  readonly exportsOversold: readonly Run['exportsOversold'][];
   /** Value of country c at month m is at `c * (months + 1) + m`. */
   readonly series: Readonly<Record<WorldMetricId, Float32Array>>;
   /**

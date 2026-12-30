@@ -156,4 +156,17 @@ describe('CSV', () => {
       { a: '1', b: '2' },
     ]);
   });
+
+  it('reads the line ends of Windows, passes over empty lines and leaves missing cells empty', () => {
+    expect(parseCsv('a,b\r\n1,2\r\n\r\n3\r\n,\r\n')).toEqual([
+      { a: '1', b: '2' },
+      { a: '3', b: '' },
+      { a: '', b: '' },
+    ]);
+  });
+
+  it('keeps a quote inside a field, and reads to the end when one is never closed', () => {
+    expect(parseCsv('a,b\n"""",x"y, z"')).toEqual([{ a: '"', b: 'xy, z' }]);
+    expect(parseCsv('a\n"open, to the end\n')).toEqual([{ a: 'open, to the end\n' }]);
+  });
 });

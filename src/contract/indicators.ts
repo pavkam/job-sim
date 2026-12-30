@@ -508,6 +508,14 @@ export const INDICATORS = [
     what: 'Share of this band’s spending that goes to this kind of business, divided by the same share for all households',
   },
   {
+    id: 'eating_out_cheap_share_by_band',
+    unit: 'share',
+    by: 'band',
+    topic: 'economy',
+    need: 'engine',
+    what: 'Share of this band’s spending on eating out that goes to cheap places: fast food, take-away, snacks and canteens',
+  },
+  {
     id: 'saving_rate_by_band',
     unit: 'share',
     by: 'band',
@@ -1124,6 +1132,14 @@ export const INDICATORS = [
     topic: 'economy',
     need: 'app',
     what: 'Share of the capital stock that wears out in a year',
+  },
+  {
+    id: 'unemployment_rate_national',
+    unit: 'share',
+    by: '',
+    topic: 'labour',
+    need: 'app',
+    what: 'Unemployed as a share of the workforce, as the country itself counts them',
   },
   {
     id: 'fund_returns_share_revenue',

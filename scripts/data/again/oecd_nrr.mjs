@@ -1,4 +1,4 @@
-// Second reading of oecd_nrr benefit_replacement and benefit_months (task 385), from the locator and the OECD listing:
+// Second reading of oecd_nrr benefit_replacement and benefit_months, from the locator and the OECD listing:
 // DF_NRR, single person without children (S_C0), earlier pay 100% of the average wage (AW100), no partner income (_Z),
 // with social assistance (YES), without housing benefits (NO), net replacement rate in % (NHIDU).
 // benefit_replacement = rate in month 2 (else 1); benefit_months by m_benefit_months: last month with a rate of at least

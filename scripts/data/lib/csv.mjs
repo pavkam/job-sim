@@ -32,10 +32,11 @@ export function toCsv(header, rows) {
   return lines.join('\n') + '\n';
 }
 
-export function readTable(path) {
+/** `wanted` may pass over lines before they are taken apart, which is what takes the time. */
+export function readTable(path, wanted = () => true) {
   const lines = readFileSync(path, 'utf8').split(/\r?\n/).filter((l) => l.length > 0);
   const header = parseLine(lines[0]);
-  return lines.slice(1).map((l) => {
+  return lines.slice(1).filter((l) => wanted(l)).map((l) => {
     const cells = parseLine(l);
     return Object.fromEntries(header.map((h, i) => [h, cells[i] ?? '']));
   });

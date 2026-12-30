@@ -191,7 +191,7 @@ test('what fits follows from the numbers', () => {
     ]),
     crisis('GRC', 'Greece', [{ ...gdp, real: undefined }]),
   ]);
-  // The tester found both of these on the wrong side.
+  // Both of these once stood on the wrong side.
   expect(verdicts.map(({ text, fits }) => [fits, text])).toEqual([
     [
       false,

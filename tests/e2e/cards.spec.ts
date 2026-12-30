@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { watchProblems } from './helpers';
 
-// Six place cards: the words never run into the figures. Made from Dev 3's check (lead, task 179).
+// Six place cards: the words never run into the figures.
 const SIZES = [
   [1440, 900],
   [1280, 800],

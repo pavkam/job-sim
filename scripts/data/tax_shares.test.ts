@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 
-// Lead, task 385: the tax share never falls from one tenth to the next by more than 2%, unless the published fifths
+// The tax share never falls from one tenth to the next by more than 2%, unless the published fifths
 // themselves fall (then the country is listed here with the reason).
 const PUBLISHED_FALL: Record<string, string> = {
   NLD: 'OECD DNA: the poorest fifth pays 7.4% of the income tax, the second fifth 4.9%',

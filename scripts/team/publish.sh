@@ -1,6 +1,6 @@
 #!/bin/sh
 # Puts main, or an older state of it that was checked, on GitHub, as one commit on top of what was published before. The history of single steps stays here.
-# The lead runs it after each fix that has landed. Usage: scripts/team/publish.sh "What is new" [commit]
+# Run it after each fix that has landed. Usage: scripts/team/publish.sh "What is new" [commit]
 set -eu
 message=${1:?Say what is new}
 state=$(git rev-parse --verify "${2:-main}^{commit}")

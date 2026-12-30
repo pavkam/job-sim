@@ -1,4 +1,4 @@
-// Second reading of income_source_by_band (task 385) by someone who did not enter it: where the income of each fifth of households comes from,
+// Second reading of income_source_by_band by someone who did not enter it: where the income of each fifth of households comes from,
 // read again in the OECD's own listing for the year that the record names. Wages are D1 received, own business is mixed income B3G,
 // benefits are D62 received. Capital is the operating surplus B2G plus property income D4 received, or its balance where only that is given.
 // Where a country has no B3G, own business and surplus are given in one sum, B2A3G, which counts as capital. Sums below nothing count as nothing.

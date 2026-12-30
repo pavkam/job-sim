@@ -17,7 +17,7 @@ export const WITHOUT_ANY = 'Without any of them';
 
 /**
  * Worked out once per shock, whoever asks first: the list asks as soon as its run is there, so the table usually opens
- * with its numbers ready (lead, task 270). The numbers come first; all ranges are asked for at once and follow.
+ * with its numbers ready. The numbers come first; all ranges are asked for at once and follow.
  */
 const found = new Map<string, Answers>();
 const listeners = new Set<() => void>();

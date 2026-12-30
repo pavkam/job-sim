@@ -516,7 +516,7 @@
   color: var(--on-deep-soft);
 }
 
-/* A narrow panel (768 wide): the name gives room, so that the change stays inside the margin (dev-4). */
+/* A narrow panel (768 wide): the name gives room, so that the change stays inside the margin. */
 @container closer (max-width: 420px) {
   .pay li {
     grid-template-columns: 6.25rem minmax(1.5rem, 1fr) 4rem 3rem;
@@ -729,7 +729,7 @@
   }
 }
 
-/* Tablet (task 259): the panel is about 470 to 640 wide. Names share their half with the bar, and the tabs break into
+/* Tablet: the panel is about 470 to 640 wide. Names share their half with the bar, and the tabs break into
    two rows, so nothing runs past the right edge. */
 @media (min-width: 641px) and (max-width: 1199px) {
   .closer {
@@ -740,7 +740,7 @@
     gap: var(--space-2);
   }
 
-  /* Tabs that don't fit go into a second row: none is ever hidden under the × (task 319). */
+  /* Tabs that don't fit go into a second row: none is ever hidden under the ×. */
   .closer {
     grid-template-rows: auto minmax(0, 1fr);
   }

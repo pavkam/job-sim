@@ -270,7 +270,7 @@ export async function answerTo(
   };
 }
 
-/** Where a line of the model ends. Household spending near its start says no direction (UX). */
+/** Where a line of the model ends. Household spending near its start says no direction. */
 export const endWords = (change: number, { figure }: Pick<LessonQuestion, 'figure'>): string =>
   isAboutAsBefore(figure, 1 + change, 1) ? 'about as before' : changeWords(change);
 

@@ -260,6 +260,8 @@ The world run ([The world](world.md)) runs every country together, month by mont
 
 **G7. A country seen on its own in a world run is the one the world added up**: the same series, with the same lost sales abroad. Identity.
 
+**G8. No kind of business loses more than all it sells, and no export is lost on the way**: $b^X_s \le 1$ and $\sum_s \text{VA}_s\,b^X_s$ is the same before and after the rest is put on shops, for every country of the data. Shown in [exports.test.ts](../../src/engine/model/exports.test.ts). Identity of the method.
+
 *What it leaves out:* trade is passed on at its value at the start; no buyer turns to another seller and no prices of trade move.
 
 ## Debts and society

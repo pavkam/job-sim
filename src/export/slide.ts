@@ -31,7 +31,7 @@ const PLACE_WORDS: Readonly<Record<(typeof PLACE_IDS)[number], string>> = {
 };
 
 export interface SlideText {
-  /** The same run without the answer, or the one it is compared with, drawn as a thin ink line (UX, task 270). */
+  /** The same run without the answer, or the one it is compared with, drawn as a thin ink line. */
   readonly other?: Run | undefined;
   /** The name of the run it is compared with on the screen. Without a name, it is the same run without the answer. */
   readonly otherName?: string | undefined;
@@ -45,7 +45,7 @@ export interface SlideText {
   readonly shock: string;
   readonly saved: string;
   readonly dataVersion: string;
-  /** The answer chosen in "What could be done?": the picture says so, or a slide would make a wrong claim (task 270). */
+  /** The answer chosen in "What could be done?": the picture says so, or a slide would make a wrong claim. */
   readonly answer?: string;
   /** The survey behind the gap counts what people spend, not what they earn: said where it stands, as on the stage. */
   readonly bySpending?: boolean;
@@ -61,7 +61,7 @@ const ADDED: ReadonlySet<PlaceId> = new Set(['leftWorkforce', 'ill', 'crime', 'd
 /** Whether the series still moves after this month: "no change yet" only then, else "no change", as on the stage. */
 /**
  * The other run's series as changes from its own start, laid onto this run's start. Another country starts elsewhere
- * (its own gap between the highest and lowest 20, say), and only its change is comparable (UX, task 313).
+ * (its own gap between the highest and lowest 20, say), and only its change is comparable.
  */
 export function fromOwnStart(
   { values, baseline }: { readonly values: ArrayLike<number>; readonly baseline: number },
@@ -327,7 +327,7 @@ export function drawSlide(
     ctx.fillRect(barLeft, y, Math.max(row.people > 0 ? 2 : 0, (row.people / most) * barWidth), 24);
     ctx.fillStyle = color.ink;
     ctx.fillText(
-      `${formatPeople(row.people, 'short')}${'fewer' in row && row.fewer && row.people > 0 ? ', likely fewer' : 'more' in row && row.more ? ' more' : ''}`,
+      `${formatPeople(row.people, 'short', { steady: true })}${'fewer' in row && row.fewer && row.people > 0 ? ', likely fewer' : 'more' in row && row.more ? ' more' : ''}`,
       barLeft + barWidth + 16,
       y + 18,
     );

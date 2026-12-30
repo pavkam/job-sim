@@ -761,7 +761,7 @@ export class MapScene {
 
   private drawDots(scale: number, dx: number, dy: number): void {
     const { context, look } = this;
-    // An island's dot never sits on words over the map, as the headline of the start screen (lead, task 313). Those
+    // An island's dot never sits on words over the map, as the headline of the start screen. Those
     // words carry data-map-clear; the island itself stays, too small to see there.
     const clear = this.clearRects();
     const inWords = (x: number, y: number) => {

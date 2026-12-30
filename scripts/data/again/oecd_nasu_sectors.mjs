@@ -1,4 +1,4 @@
-// Second reading of Dev 2's corrected sector_value_added (task 385, 10:11): OECD DF_USEVA_T1600, B1G, PRICE_BASE V (current prices).
+// Second reading of the corrected sector_value_added: OECD DF_USEVA_T1600, B1G, PRICE_BASE V (current prices).
 // Each sector is read again as the sum of the most detailed published activities that make it up. GDP comes from another table
 // (DF_TABLE1_OUTPUT), so the check is that every sector implies the same GDP: value / share. A sector agrees when its implied GDP is
 // within 0.5% of the country's median implied GDP. Sectors that need a split of a published section (retail from G) are not read here; divisions not published count as 0.

@@ -1,4 +1,4 @@
-// Reviewer's own helpers: CSV reading and World Bank Data360 fetching. Written independently of scripts/data/lib.
+// Helpers for whoever checks the data: CSV reading and World Bank Data360 fetching. Written independently of scripts/data/lib.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 export function parseCsv(text) {
   const rows = [];

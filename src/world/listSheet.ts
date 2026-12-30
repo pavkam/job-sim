@@ -64,7 +64,7 @@ const jobsWords = ({ start, working, informal }: Jobs) =>
       : `Now ${formatPeople(working)} do`
   }`;
 
-/** Why some countries are never in the list nor on the scale (lead, task 313). */
+/** Why some countries are never in the list nor on the scale. */
 export function hardWords(nameOf: (iso3: string) => string): string {
   const names = HARD_TO_RANK.map(nameOf);
   const list =

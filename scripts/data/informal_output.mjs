@@ -1,4 +1,4 @@
-// What people who fall back on informal work add to output (the lead's question, 2026-12-29): output per informal worker against formal
+// What people who fall back on informal work add to output: output per informal worker against formal
 // workers, how much of it GDP counts, and what a newcomer in a slump adds rather than takes from those already there. Reads the studies
 // and checks the quotes in their text; the effect rows are written to data/effects/informal_output.csv.
 // Usage: node scripts/data/informal_output.mjs. RESUME=1 reuses the downloads in data/raw/informal.

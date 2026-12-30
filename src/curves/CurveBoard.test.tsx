@@ -102,7 +102,7 @@ test('the end of a line can be moved, and stays behind its start', () => {
   expect(end().getAttribute('aria-valuenow')).toBe('2027');
 });
 
-test("the user's first example fits exactly, year by year, and stays", () => {
+test('a loss of 2% and then 5% fits exactly, year by year, and stays', () => {
   let draft: CurveDraft | undefined;
   function Told() {
     const [curves, dispatch] = useReducer(historyReducer, FIRST_STORY.draft, startHistory);

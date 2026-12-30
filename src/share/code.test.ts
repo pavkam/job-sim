@@ -196,7 +196,7 @@ describe('the address', () => {
   });
 });
 
-describe('the answer from "What could be done?" in a link (task 230)', () => {
+describe('the answer from "What could be done?" in a link', () => {
   test('it comes back as it went, and an old link without it opens without one', () => {
     const answered = toSearch(setup(first), 40, undefined, undefined, 'shortTime');
     expect(answered).toMatch(/&p=shortTime$/);
@@ -216,7 +216,7 @@ describe('the answer from "What could be done?" in a link (task 230)', () => {
   });
 });
 
-describe('another country in a link (task 313)', () => {
+describe('another country in a link', () => {
   test('with=ISO3 comes back, only on Watch for one country, and a broken one is damaged', () => {
     const [first] = STORIES;
     const own = { draft: first!.draft, outputKept: 0.8, benefits: 1 };

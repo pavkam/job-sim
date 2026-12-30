@@ -627,7 +627,7 @@ function CurveGraphInner(props: Props) {
         <h3 title={name}>{groupShortName[group]}</h3>
         {workers !== undefined && (
           <span>
-            {formatPeople(workers, 'short')}
+            {formatPeople(workers, 'short', { steady: true })}
             {where && (
               <InfoButton
                 name={`People working: ${groupShortName[group]}, ${where.name}`}

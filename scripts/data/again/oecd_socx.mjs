@@ -1,4 +1,4 @@
-// Second reading of oecd_socx unemployment_spending for KOR, NZL, USA, CHL, CRI (lead, task 385), from the locator:
+// Second reading of oecd_socx unemployment_spending for KOR, NZL, USA, CHL, CRI, from the locator:
 // DF_SOCX_AGG, public (ES10), all types of spending, programme TP71 unemployment, % of GDP, the record's year.
 import { download, readCsv, writeChecks, agrees, diffPct, TODAY } from './lib.mjs';
 

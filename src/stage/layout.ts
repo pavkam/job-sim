@@ -213,7 +213,7 @@ export function layOut(
   } = {},
 ): StageLayout {
   const more = (compared ? OTHER_LINE : 0) + Number(note) * OTHER_LINE;
-  // Only too ill, crime and early deaths can say "likely fewer": the doubt lines go on their heads alone (UX, task 313).
+  // Only too ill, crime and early deaths can say "likely fewer": the doubt lines go on their heads alone.
   const compareLine = compared ? OTHER_LINE : 0;
   const doubtLines = more - compareLine;
   /** The head of one place, 0 to 5: with support, no income, stopped looking, too ill, crime, died early. */

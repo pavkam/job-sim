@@ -14,7 +14,7 @@ const slug = (words: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
-/** "if-ai-works-ind-the-state-hires-people-2045-12.png": the file names the answer too (task 270). */
+/** "if-ai-works-ind-the-state-hires-people-2045-12.png": the file names the answer too. */
 export function fileName(run: Run, month: number, ending: string): string {
   // The month the stage names: at the end the last month stays, as in the picture.
   const months = run.scenario.from * 12 + Math.min(Math.max(0, Math.floor(month)), run.months - 1);
@@ -35,6 +35,6 @@ export function billLine(
   if (!range) {
     return `${head}the debt still being worked out`;
   }
-  // A number only when the whole range says more; otherwise open (UX, task 270).
+  // A number only when the whole range says more; otherwise open.
   return range.low > 0 ? `${head}${money(debt)} more debt in the end` : `${head}the debt is open`;
 }

@@ -60,6 +60,16 @@ export interface SectorStart {
   /** By how much sales fall per 1 that investment or exports fall, all suppliers included. */
   readonly byInvestment: Float64Array;
   readonly byExports: Float64Array;
+  /** Where the data give a kind of business less to sell than goes abroad, see placeExports. Absent where all fits. */
+  readonly oversold?: Oversold;
+}
+
+/** Exports that the kinds of business of the data cannot make, which the run puts on shops instead. */
+export interface Oversold {
+  /** Share of exports, 0 to 1. */
+  readonly share: number;
+  /** The kinds of business that lose all their sales when exports end, largest first. */
+  readonly sectors: readonly string[];
 }
 
 const GROUPS = GROUP_IDS.length;
@@ -305,11 +315,74 @@ function prepareSectors(
       direct.map(({ i }) => i),
       demand.investment,
     ),
-    byExports: passOn(
-      direct.map(({ x }) => x),
-      demand.exports,
+    ...placeExports(
+      ids,
+      valueAdded,
+      passOn(
+        direct.map(({ x }) => x),
+        demand.exports,
+      ),
     ),
   };
+}
+
+/** Below this share of exports the sources are taken to agree. */
+const OVERSOLD_FROM = 0.01;
+
+/**
+ * A kind of business can lose no more than all its sales when nothing goes abroad. Where the mix of business in the data is too small
+ * for the exports, as where it is the median of similar countries, the rest falls on shops: the sales that are surely there. The run
+ * says so, because the sources disagree.
+ */
+function placeExports(
+  ids: readonly string[],
+  valueAdded: Float64Array,
+  byExports: Float64Array,
+): { byExports: Float64Array; oversold?: Oversold } {
+  const placed = byExports.slice();
+  const over: { id: string; gdp: number }[] = [];
+  let rest = 0;
+  placed.forEach((value, s) => {
+    if (value > 1) {
+      const gdp = (value - 1) * valueAdded[s]!;
+      rest += gdp;
+      over.push({ id: ids[s]!, gdp });
+      placed[s] = 1;
+    }
+  });
+  const all = byExports.reduce((sum, value, s) => sum + value * valueAdded[s]!, 0);
+  if (rest === 0 || all === 0) {
+    return { byExports };
+  }
+  // Shops first, and what they can't take by size among those that can.
+  const shops = ids.indexOf('retail');
+  const room = (s: number): number => Math.max(0, (1 - placed[s]!) * valueAdded[s]!);
+  const intoShops = shops >= 0 ? Math.min(rest, room(shops)) : 0;
+  if (intoShops > 0) {
+    placed[shops]! += intoShops / valueAdded[shops]!;
+  }
+  let left = rest - intoShops;
+  for (let round = 0; round < 20 && left > 1e-12; round++) {
+    const rooms = ids.map((_, s) => room(s));
+    const free = rooms.reduce((a, b) => a + b, 0);
+    if (free <= 0) {
+      break;
+    }
+    const share = Math.min(1, left / free);
+    rooms.forEach((one, s) => {
+      if (one > 0) {
+        placed[s]! += (share * one) / valueAdded[s]!;
+      }
+    });
+    left -= share * free;
+  }
+  const share = rest / all;
+  return share < OVERSOLD_FROM
+    ? { byExports: placed }
+    : {
+        byExports: placed,
+        oversold: { share, sectors: over.sort((a, b) => b.gdp - a.gdp).map(({ id }) => id) },
+      };
 }
 
 /** Fits the table of jobs to both the published sectors and the published groups by scaling rows and columns in turn. */

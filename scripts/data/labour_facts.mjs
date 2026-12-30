@@ -294,7 +294,7 @@ await streamTable(raw('EAR_EMTA_SEX_ECO_CUR_NB_A'), (r) => {
   if (r.sex !== 'SEX_T' || r.classif1 !== 'ECO_SECTOR_TOTAL' || r.classif2 !== 'CUR_TYPE_USD' || +r.time < 2015 || +r.time > +YEAR) { return; }
   const cur = earnUsd.get(r.ref_area); if (!cur || +r.time > cur.year) { earnUsd.set(r.ref_area, { year: +r.time, v: +r.obs_value * 12, src: r.source }); }
 });
-// Rule (model architect, 2026-12-28): the ILO figure for employees counts as pay when it is 0.5 to 1.0 times the labour cost per worker; elsewhere pay = labour cost x median accepted ratio of similar countries.
+// Rule: the ILO figure for employees counts as pay when it is 0.5 to 1.0 times the labour cost per worker; elsewhere pay = labour cost x median accepted ratio of similar countries.
 const cost = new Map(); const ratioOk = new Map();
 for (const iso of isoList) {
   const gd = gdp.get(iso); const ls = lshare.get(iso); const em = modelled.emp.get(iso)?.get('v');

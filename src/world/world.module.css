@@ -361,7 +361,7 @@
   list-style: none;
 }
 
-/* Every border between two colours named (task 259): the first and the last label stand inside the scale. */
+/* Every border between two colours named: the first and the last label stand inside the scale. */
 .ticks {
   position: relative;
   height: 1.5rem;

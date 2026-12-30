@@ -175,7 +175,7 @@ function Menu({ run, beside, className, abroad }: MenuProps) {
         ? (Object.keys(STARTS_FROM) as MetricId[]).filter(id => isGuessed(records, id))
         : [];
       const answer = answerName(run);
-      // With an answer: the same run without it, and the bill (UX, task 270).
+      // With an answer: the same run without it, and the bill.
       const other = answer
         ? await runFor(simulator, withoutPolicy(run.scenario)).catch(() => undefined)
         : undefined;

@@ -1,4 +1,4 @@
-// Older people who lose work and leave for good (task 576): who retires and who is too ill to work after a layoff, by age, and what that
+// Older people who lose work and leave for good: who retires and who is too ill to work after a layoff, by age, and what that
 // gives for each country with its own mix of workers by age.
 // (1) US Current Population Survey, Displaced Worker Supplements of January 2020, 2022, 2024 and 2026 (job losses of 2017-2025, displaced
 //     as in cohorts_dws.mjs): share retired (PEMLR 5) or unable to work for disability (PEMLR 6) at the survey, by age at the job loss,

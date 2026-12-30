@@ -8,6 +8,7 @@ import { scenarioFor } from '../curves/useScenario';
 import { exampleHost } from '../engine/example';
 import { SheetContext } from '../provenance/openSheet';
 import { StageClock } from '../stage/clock';
+import { worstEntry } from './overview';
 import { usePanel } from './panel';
 import { PolicyTable } from './PolicyTable';
 
@@ -87,3 +88,32 @@ test('where both ends of the debt stand in words there is no bar beside them, an
     expect(cell.querySelector('[aria-hidden="true"]') === null).toBe(both.includes(cell));
   }
 }, 30_000);
+
+test('two moments to choose from only where they differ, and a word for as long as the ranges are missing', async () => {
+  const host = exampleHost();
+  // Nobody gives an answer about the ranges. Answers are kept, so the scenarios are others than above.
+  const simulator = {
+    ...host,
+    rangeOfDifference: () => new Promise(() => undefined),
+  } as unknown as Simulator;
+  const seen = new Set<boolean>();
+  for (const { draft } of STORIES) {
+    const run = await host.run(scenarioFor('DEU', { draft, outputKept: 0.9, benefits: 1 }));
+    const isWorstAtEnd = worstEntry(run) === run.months;
+    seen.add(isWorstAtEnd);
+    render(
+      <SimulatorContext value={simulator}>
+        <SheetContext value={() => undefined}>
+          <PolicyTable run={run} clock={new StageClock(run.months, { calm: true })} left={0} />
+        </SheetContext>
+      </SimulatorContext>,
+    );
+    await screen.findByText(/^Still working out the debt/, undefined, { timeout: 20_000 });
+    expect(screen.queryAllByRole('group', { name: 'When' })).toHaveLength(isWorstAtEnd ? 0 : 1);
+    expect(screen.queryAllByText(/^Most out of work at the end/)).toHaveLength(
+      isWorstAtEnd ? 1 : 0,
+    );
+    cleanup();
+  }
+  expect(seen).toEqual(new Set([true, false]));
+}, 60_000);

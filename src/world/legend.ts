@@ -7,7 +7,7 @@ export interface Steps {
 }
 
 const NUMBER = /[−+-]?\$?[\d.,]+(?:k|m|bn|tn)?/;
-/** A unit written as a word after the number: "26.8 million". The last label keeps it (tester, task 313). */
+/** A unit written as a word after the number: "26.8 million". The last label keeps it. */
 const SHORT_UNIT: Readonly<Record<string, string>> = {
   thousand: 'k',
   million: 'm',
@@ -24,7 +24,7 @@ function unitOf(text: string): string | undefined {
 }
 
 /**
- * Every border between two colours is named, not only both ends (task 259, N11). The heading above says what is counted
+ * Every border between two colours is named, not only both ends. The heading above says what is counted
  * ("lower than without the shock"), so each label is only its number; the last keeps its unit, as "1.0%", and a low end
  * without a number, as "as before", reads "0". Where the units differ every label names its own, "$730m" before "$3.4bn". Short
  * labels don't run into each other on a tablet.

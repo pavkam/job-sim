@@ -45,14 +45,15 @@ function build(): void {
     }
     process.exit(1);
   }
+  const coverage = coverageOf(data);
   rmSync(last, { force: true });
-  replace(join(root, 'public/data'), workshop, path => writeApp(data, path, root));
+  replace(join(root, 'public/data'), workshop, path => writeApp(data, coverage, path, root));
   replace(join(workshop, 'job-shock.sqlite'), workshop, path => writeDatabase(data, path));
 
   const { facts, effects, episodes } = data.tables;
   const places = new Set(facts.map(({ cells }) => cells.iso3));
   const run = placesThatRun(facts);
-  const { all, compared, roughly } = coverageOf(data).others;
+  const { all, compared, roughly } = coverage.others;
   const words = [
     `${facts.length} facts. Somebody else compared or worked out ${compared} again, and looked at total or range of ${roughly} more. ${all - compared - roughly} to go`,
     `${aged.old.length} measured numbers that the engine reads are more than ${OLD_YEARS} years old`,

@@ -1,4 +1,4 @@
-// Second sources for figures that other researchers fetched (task 222): labour share against the Penn World Table,
+// Second sources for figures that someone else fetched: labour share against the Penn World Table,
 // suicide against Eurostat and the OECD, government health spending and household debt against Eurostat.
 // Writes data/checks/second_research3.csv and data/sources/second_research3.csv. Reads data/facts/*.csv.
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';

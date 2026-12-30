@@ -1,5 +1,5 @@
 // npm run derive: every data script that only calculates from files in the repository, in the order they depend on
-// each other, without internet (task 385). A second run must change nothing: git diff stays empty.
+// each other, without internet. A second run must change nothing: git diff stays empty.
 // Left out, because they download or read data/raw (not in Git): every economy_* reader of a source (among them
 // economy_sut, economy_wiod, economy_sector_inputs and economy_sector_households, which must run in that order before
 // this), economy_explain, economy_checks, economy_sources, economy_household_debt, society.ts (its gap fills sit among

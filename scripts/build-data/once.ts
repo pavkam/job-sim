@@ -52,7 +52,7 @@ function holderOf(lock: string): number | undefined {
   }
 }
 
-/** Runs `work` when no other build runs on this computer: each needs about 3 GB, and three at once stop a small one. */
+/** Runs `work` when no other build runs on this computer: each needs most of a GB, and several at once stop a small one. */
 export function alone(work: () => void, lock = LOCK): void {
   const pause = new Int32Array(new SharedArrayBuffer(4));
   for (let waited = 0; !take(lock); waited += 1) {

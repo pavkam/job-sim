@@ -1,13 +1,13 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { readData } from './data.ts';
+import { readTable } from './data.ts';
 import { mathOf, wordsOf } from './formulas.ts';
 
 const root = join(import.meta.dirname, '../../data');
-const data = readData(root);
+const allMethods = readTable(root, 'methods');
 const tex = new Map(
-  data.tables.formulas.map(({ cells }) => [cells.method_id ?? '', cells.formula_tex ?? '']),
+  readTable(root, 'formulas').map(({ cells }) => [cells.method_id ?? '', cells.formula_tex ?? '']),
 );
 
 /** Names in a plain formula such as benefit_coverage, but not subscripts such as value_i or sum_c. */
@@ -17,7 +17,7 @@ const namesOf = (formula: string) =>
   );
 
 describe('formulas as maths', () => {
-  const methods = data.tables.methods.filter(({ cells }) => (cells.formula ?? '') !== '');
+  const methods = allMethods.filter(({ cells }) => (cells.formula ?? '') !== '');
 
   it('are read from every file of data/methods', () => {
     expect(methods.length).toBeGreaterThan(100);
@@ -25,7 +25,7 @@ describe('formulas as maths', () => {
   });
 
   it('exist for every method with a formula, and for no other', () => {
-    const ids = new Set(data.tables.methods.map(({ cells }) => cells.method_id));
+    const ids = new Set(allMethods.map(({ cells }) => cells.method_id));
     expect(
       methods
         .filter(({ cells }) => !tex.get(cells.method_id ?? ''))

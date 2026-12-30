@@ -122,7 +122,7 @@
   flex: none;
 }
 
-/* What it is, who pays, disputed: these scroll when the window is low, "All side by side" stays under them (UX). */
+/* What it is, who pays, disputed: these scroll when the window is low, "All side by side" stays under them. */
 .words {
   min-height: 0;
   flex: 0 1 auto;

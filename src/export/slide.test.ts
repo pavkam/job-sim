@@ -5,7 +5,7 @@ import { metricChange } from '../stage/words';
 import { scaledTo } from '../world/twoCountries';
 import { fromOwnStart } from './slide';
 
-test("another country's gap is measured from its own start, not from ours (UX, task 313)", () => {
+test("another country's gap is measured from its own start, not from ours", () => {
   // Bosnia starts at 5 times, the Emirates at 8: 9.8% higher for the Emirates stays 9.8% higher.
   const other = fromOwnStart({ values: [8, 8.784], baseline: 8 }, 5);
   expect(other[0]).toBeCloseTo(5);
@@ -14,7 +14,7 @@ test("another country's gap is measured from its own start, not from ours (UX, t
   expect(fromOwnStart({ values: [3, 4], baseline: 3 }, 3)).toEqual([3, 4]);
 });
 
-test('the picture says for the other country what the screen says, row by row (lead, task 313)', () => {
+test('the picture says for the other country what the screen says, row by row', () => {
   const own = exampleRun(exampleCountry('USA'), emptyScenario('USA', 2027, 2045));
   const other = scaledTo(own, exampleRun(exampleCountry('DEU'), emptyScenario('DEU', 2027, 2045)));
   const entry = 120;

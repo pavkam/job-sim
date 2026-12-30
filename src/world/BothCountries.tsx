@@ -96,7 +96,7 @@ function Reasons({
   readonly at: ContrastAt;
   readonly harder: string;
   readonly from: string;
-  /** The country where many more keep working, because of informal work: it isn't spared (lead, task 179). */
+  /** The country where many more keep working, because of informal work: it isn't spared. */
   readonly informal?: string | undefined;
   /** This country, whose GDP the sheet shows below. */
   readonly own: string;
@@ -145,7 +145,7 @@ function Reasons({
 const informalReason = (where: string) =>
   `In ${where} many who lose their job turn to informal work, which pays less. They count as working, though their job is gone.`;
 
-/** Without reasons the sheet only explains the jobs, and says so (UX, task 313). */
+/** Without reasons the sheet only explains the jobs, and says so. */
 const reasonsTitle = (at: ContrastAt, harder: string, informal: string | undefined) =>
   at.reasons.length === 0 && informal
     ? `Why more people keep working in ${informal}`
@@ -191,7 +191,7 @@ function OneCountry({
 
 /**
  * Which of the two is hit harder and the largest reason, with the reasons behind an (i). The middle has it under the
- * outlines; tablets and phones under their one line (tester, task 179).
+ * outlines; tablets and phones under their one line.
  */
 export function TwoWhy({
   own,
@@ -224,7 +224,7 @@ export function TwoWhy({
   const at = contrast && contrastAt(contrast, 'gdp', month);
   const turned = informalIn(own, other, month);
   const informal = turned && (turned === own ? ownSaid : otherSaid);
-  // Where the model calls them alike there is no reason to name, but the jobs still need theirs (tester, task 376).
+  // Where the model calls them alike there is no reason to name, but the jobs still need theirs.
   const behind = at && { ...at, reasons: at.harder ? at.reasons : [] };
   const harderSaid = at?.harder === 'other' ? otherSaid : ownSaid;
   const easierSaid = at?.harder === 'other' ? ownSaid : otherSaid;
@@ -233,7 +233,7 @@ export function TwoWhy({
       ? ''
       : brief === 'head'
         ? `${words.head.replace(/\.$/, '')}.`
-        : // Where the model calls them alike, sentence() already says what the jobs do (UX, task 313).
+        : // Where the model calls them alike, sentence() already says what the jobs do.
           [sentence(words, at), at && !at.harder ? undefined : words.but].filter(Boolean).join(' ');
   /** The (i) never stands alone on a line. */
   const lastWord = why.lastIndexOf(' ') + 1;

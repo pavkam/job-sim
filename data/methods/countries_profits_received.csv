@@ -1,0 +1,11 @@
+method_id,title,explanation,formula,inputs
+m_profit_received_abroad,Profits that come in from abroad,"The balance of payments counts what the people and companies of a country earn from companies abroad that they own: dividends and the profits those companies keep, from direct investment and from shares. We add 2021 to 2023 and divide by the GDP of the same years.
+
+What it means in a run
+A run of one country alone has nothing coming back from abroad, because the rest of the world goes on as before. A run of the whole world has: what owners abroad lose, owners elsewhere lose too, and this share says where it lands.","(D_F5_D4S + P_F5_D4S, credit, 2021-2023) / GDP(2021-2023)",imf_bop|wb_gdp_usd
+m_profit_received_abroad_income,"Profits from abroad, from all income received","Where the IMF has only the total income a country receives from abroad, we take the part of it that comes from owning companies in countries of the same income level, the middle one of them.","IN1 credit / GDP x median(equity income / IN1, same income level)",imf_bop|wb_gdp_usd
+m_profit_received_abroad_fill,"Profits from abroad, from similar countries","Where the IMF has nothing, the middle value of measured countries of the same income level stands in, or of all measured countries where fewer than five share it.","median(profit_received_abroad, same income level)",profit_received_abroad
+m_profit_abroad_reference,Owners abroad in the countries that set the dividend share,"How much of the profits reaches households was measured by the dividends that households in 12 EU countries received. A part of the companies there already belonged to owners abroad, so their dividends were never in that number. Taking the share of owners abroad off again would count them twice. So we compare each country with those 12: one with fewer owners abroad gets a little more, one with more gets less.
+
+How the 12 were weighed
+Each counts with its profits, its GDP times the part of it that is not paid as wages, in 2021 to 2023. A run of one country alone has nothing coming back from abroad; the run of the whole world has.",sum(profit_owned_abroad x GDP x (1 - labour_share)) / sum(GDP x (1 - labour_share)) over the 12 countries,profit_owned_abroad|labour_share|wb_gdp_usd
