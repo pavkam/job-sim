@@ -1,0 +1,5 @@
+source_id,title,publisher,url,accessed,licence
+fhfa_nmdb,"National Mortgage Database, new residential mortgage statistics",U.S. Federal Housing Finance Agency,https://www.fhfa.gov/data/nmdb,2026-12-30,Public domain (work of the US government)
+eurostat_house_sales,"House sales, number and index, annual data (prc_hpi_hsna), and dwellings at the census of 2021 (cens_21dwop_r3)",Eurostat,https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_hsna/default/table,2026-12-30,"Eurostat copyright notice, free re-use with the source named"
+mlit_housing_survey,"Housing market trend survey, fiscal 2025 (in Japanese)","Ministry of Land, Infrastructure, Transport and Tourism, Japan",https://www.mlit.go.jp/report/press/content/002012180.pdf,2026-12-30,"quoted for figures; Public Data License 1.0 of Japan, changed by us"
+moj_possession_2026,"Mortgage and landlord possession statistics, April to June 2026","Ministry of Justice, United Kingdom",https://www.gov.uk/government/statistics/mortgage-and-landlord-possession-statistics-april-to-june-2026/mortgage-and-landlord-possession-statistics-april-to-june-2026,2026-12-30,quoted for figures; Open Government Licence v3.0

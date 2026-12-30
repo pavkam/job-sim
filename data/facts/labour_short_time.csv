@@ -1,74 +1,97 @@
 iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note
 DEU,short_time_months,,12,months,2026,missoc,"""Duration of payment: maximum 12 months.""",measured,,Until the end of 2026 a decree allows up to 24 months
 DEU,short_time_pay,,0.6,share,2026,law_deu_rate,"""60 Prozent der Nettoentgeltdifferenz""",measured,,Of the pay after tax that is lost. 67% with a child
-DEU,short_time_company_share,,0.3176,share,2026,law_deu_base,"""80 vom Hundert des Unterschiedsbetrages""",estimated,m_short_time,"Contributions for health (14.6% and 2.9%), care (3.6%) and pensions (18.6%), all paid by the company, on 80% of the pay that is lost"
+DEU,short_time_company_pay,,0,share,2026,missoc,"""Financing from first hour of work shortage by the unemployment insurance.""",measured,,
+DEU,short_time_company_contributions,,0.3176,share,2026,law_deu_base,"""80 vom Hundert des Unterschiedsbetrages""",estimated,m_short_time,"Contributions for health (14.6% and 2.9%), care (3.6%) and pensions (18.6%), all paid by the company, on 80% of the pay that is lost"
 AUT,short_time_months,,6,months,2026,missoc,"""The duration of a short-time work project may not exceed 6 months.""",measured,,"It can be done again, up to 24 months in all"
 AUT,short_time_pay,,0.55,share,2026,missoc,"""This is based on the unemployment benefit""",estimated,m_short_time,As the unemployment benefit
-AUT,short_time_company_share,,0.1025,share,2026,missoc,"""(from the 4th calendar month of short-time working)""",estimated,m_short_time,"In the first three of six months the company pays all contributions on the pay that nobody gets, then the state does"
+AUT,short_time_company_pay,,0,share,2026,missoc,"""This is based on the unemployment benefit""",measured,,The state gives back to the company what people get
+AUT,short_time_company_contributions,,0.1025,share,2026,missoc,"""(from the 4th calendar month of short-time working)""",estimated,m_short_time,"In the first three of six months the company pays all contributions on the pay that nobody gets, then the state does"
 BEL,short_time_months,,12,months,2026,ec_short_time,"""between 3 and 12 months if partial suspension""",measured,,Longer the more is still worked. We take the longest
 BEL,short_time_pay,,0.61,share,2026,missoc,"""60% of the reference salary""",estimated,m_short_time,"As the unemployment benefit, which has a highest sum"
-BEL,short_time_company_share,,0,share,2026,ec_short_time,"""No SSC are due, but insurance is maintained.""",measured,,A small sum a day that companies add is left out
+BEL,short_time_company_pay,,0,share,2026,missoc,"""60% of the reference salary""",measured,,A small sum a day that companies add is left out
+BEL,short_time_company_contributions,,0,share,2026,ec_short_time,"""No SSC are due, but insurance is maintained.""",measured,,
 CHE,short_time_months,,12,months,2026,law_che,"""is in principle 12 months within a two-year qualifying period""",measured,,Until January 2027 it is 24 months
 CHE,short_time_pay,,0.8,share,2026,missoc,"""80% of the relevant loss of salary taken into consideration""",measured,,
 LIE,short_time_months,,18,months,2026,missoc,"""Partial unemployment benefit may be paid for a maximum of 18 payroll periods (calendar months) within a 2-year period.""",measured,,
 LIE,short_time_pay,,0.8,share,2026,missoc,"""It generally consists of 80% of the accreditable loss of earnings.""",measured,,
-LIE,short_time_company_share,,0.264,share,2026,missoc,"""The employer is obliged to pay the full statutory and occupational social security contributions in accordance with the normal working hours.""",estimated,m_short_time,"A fifth of the pay, and contributions at the rate of Switzerland"
-CHE,short_time_company_share,,0.064,share,2026,missoc,"Liechtenstein: ""The employer is obliged to pay the full statutory and occupational social security contributions in accordance with the normal working hours.""",estimated,m_short_time,"Contributions on all of the pay, as in Liechtenstein, whose rules are close. One day a month that the company pays itself is left out"
+LIE,short_time_company_pay,,0.2,share,2026,missoc,"""The insurance covers 60% and the employer 20% of the accreditable loss of earnings.""",measured,,
+LIE,short_time_company_contributions,,0.064,share,2026,missoc,"""The employer is obliged to pay the full statutory and occupational social security contributions in accordance with the normal working hours.""",estimated,m_short_time,At the rate of Switzerland
+CHE,short_time_company_pay,,0,share,2026,missoc,"""80% of the relevant loss of salary taken into consideration""",measured,,One day a month that the company pays itself is left out
+CHE,short_time_company_contributions,,0.064,share,2026,missoc,"Liechtenstein: ""The employer is obliged to pay the full statutory and occupational social security contributions in accordance with the normal working hours.""",estimated,m_short_time,"Contributions on all of the pay, as in Liechtenstein, whose rules are close"
 DNK,short_time_months,,6.904,months,2026,missoc,"""The person can receive the payment for 30 weeks within 104 weeks.""",estimated,m_short_time,30 weeks in months
 DNK,short_time_pay,,0.59,share,2026,missoc,"""Normal rate, which is reduced by the number of hours worked.""",estimated,m_short_time,"As the unemployment benefit, which has a highest sum"
-DNK,short_time_company_share,,0,share,2026,ec_short_time,"""Supplementary unemployment benefits paid by unemployment funds""",measured,,
+DNK,short_time_company_pay,,0,share,2026,ec_short_time,"""Supplementary unemployment benefits paid by unemployment funds""",measured,,
+DNK,short_time_company_contributions,,0,share,2026,ec_short_time,"""Supplementary unemployment benefits paid by unemployment funds""",measured,,The source names no contributions for these hours
 FIN,short_time_months,,18.41,months,2026,missoc,"""are paid for a maximum of 400 working days""",estimated,m_short_time,400 working days in months. The unemployment benefit is paid while the company sends people home
 FIN,short_time_pay,,0.43,share,2026,ec_short_time,"""adjustment unemployment benefit set at a lower level than general unemployment benefits""",estimated,m_short_time,As the unemployment benefit
-FIN,short_time_company_share,,0,share,2026,law_fin,"""the employer may suspend work and payment of wages""",measured,,
+FIN,short_time_company_pay,,0,share,2026,law_fin,"""the employer may suspend work and payment of wages""",measured,,
+FIN,short_time_company_contributions,,0,share,2026,law_fin,"""the employer may suspend work and payment of wages""",measured,,"Contributions are due on pay, and there is none"
 FRA,short_time_months,,6,months,2026,missoc,"""maximum 3 months renewable within 6 months over a reference period of 12 consecutive months""",measured,,
 FRA,short_time_pay,,0.6,share,2026,missoc,"""60% of previous gross earnings""",measured,,
-FRA,short_time_company_share,,0.24,share,2026,missoc,"""36% of the gross hourly wage""",estimated,m_short_time,The company pays 60% and gets 36% back
+FRA,short_time_company_pay,,0.24,share,2026,missoc,"""36% of the gross hourly wage""",estimated,m_short_time,The company pays 60% and gets 36% back
+FRA,short_time_company_contributions,,0,share,2026,ec_short_time,"""while in France employers pay pension and unemployment insurance contributions only for hours worked""",measured,,
 GRC,short_time_months,,3,months,2026,missoc,"""can temporarily lay-off employees for a total period of three months per year""",measured,,
 GRC,short_time_pay,,0.6,share,2026,missoc,"""DYPA grants the employees an extra 10% of the average salary""",estimated,m_short_time,Half from the company and a tenth from the state
-GRC,short_time_company_share,,0.5,share,2026,missoc,"""receives from the employer half the amount of the average salary of the two last months""",measured,,Whether contributions are due on it isn’t said
+GRC,short_time_company_pay,,0.5,share,2026,missoc,"""receives from the employer half the amount of the average salary of the two last months""",measured,,
+GRC,short_time_company_contributions,,0,share,2026,missoc,"""receives from the employer half the amount of the average salary of the two last months""",measured,,The source names no contributions for these hours
 ISL,short_time_months,,30,months,2026,missoc,"""Frequency and duration the same as in full unemployment.""",measured,,
 ISL,short_time_pay,,0.62,share,2026,missoc,"""Proportional benefits.""",estimated,m_short_time,As the unemployment benefit
-ISL,short_time_company_share,,0,share,2026,missoc,"""Partial unemployment benefits are payable in case of partial job loss.""",measured,,
+ISL,short_time_company_pay,,0,share,2026,missoc,"""Partial unemployment benefits are payable in case of partial job loss.""",measured,,
+ISL,short_time_company_contributions,,0,share,2026,missoc,"""Partial unemployment benefits are payable in case of partial job loss.""",measured,,The source names no contributions for these hours
 IRL,short_time_months,,9,months,2026,missoc,"""234 calendar days if the claimant has paid 260 PRSI contributions""",estimated,m_short_time,"234 days at six a week, in months. Only where the week falls to three days or less"
 IRL,short_time_pay,,0.28,share,2026,missoc,"""One fifth of the weekly Jobseeker’s Benefit rate for each day of unemployment""",estimated,m_short_time,As the unemployment benefit
-IRL,short_time_company_share,,0,share,2026,missoc,"""the employee is entitled to claim Jobseeker's Benefit for the days not working""",measured,,
+IRL,short_time_company_pay,,0,share,2026,missoc,"""the employee is entitled to claim Jobseeker's Benefit for the days not working""",measured,,
+IRL,short_time_company_contributions,,0,share,2026,missoc,"""One fifth of the weekly Jobseeker’s Benefit rate for each day of unemployment""",measured,,The source names no contributions for these hours
 ITA,short_time_months,,12,months,2026,missoc,"""for a maximum period of 12 months""",measured,,In industry and building. Other rules hold elsewhere
 ITA,short_time_pay,,0.4335,share,2026,missoc,"""up to a maximum amount of €1,322.05""",estimated,m_short_time,"80% of the pay, but at most 1,322.05 euros a month, against average pay of 36,594 euros a year (OECD)"
-ITA,short_time_company_share,,0.03468,share,2026,ec_short_time,"""8% of wage compensation paid to employees""",estimated,m_short_time,8% of what people get. The rate is that of 2010
+ITA,short_time_company_pay,,0,share,2026,missoc,"""up to a maximum amount of €1,322.05""",measured,,Paid by the insurance
+ITA,short_time_company_contributions,,0.03468,share,2026,ec_short_time,"""8% of wage compensation paid to employees""",estimated,m_short_time,8% of what people get. The rate is that of 2010
 LUX,short_time_months,,5.88,months,2026,missoc,"""Conjunctural unemployment: maximum 1,022 hours per calendar year""",estimated,m_short_time,"1,022 hours at 40 a week, in months"
 LUX,short_time_pay,,0.8,share,2026,missoc,"""Salary compensatory allowance set at 80% of the gross hourly earnings""",measured,,
-LUX,short_time_company_share,,0,share,2026,missoc,"""The compensation is paid by the Employment Fund.""",measured,,
+LUX,short_time_company_pay,,0,share,2026,missoc,"""The compensation is paid by the Employment Fund.""",measured,,
+LUX,short_time_company_contributions,,0,share,2026,missoc,"""The compensation is paid by the Employment Fund.""",measured,,The source names no contributions for these hours
 NOR,short_time_months,,6.674,months,2026,law_nor,"""Du kan permittere i inntil 26 uker uten lønn""",estimated,m_short_time,"15 working days and 26 weeks, in months"
 NOR,short_time_pay,,0.6683,share,2026,law_nor,"""betale lønn til den permitterte i 15 arbeidsdager""",estimated,m_short_time,"Full pay for 15 working days, then the unemployment benefit"
-NOR,short_time_company_share,,0.1169,share,2026,law_nor,"""betale lønn til den permitterte i 15 arbeidsdager""",estimated,m_short_time,"The company pays the first 15 working days, contributions included, spread over the whole time"
+NOR,short_time_company_pay,,0.1034,share,2026,law_nor,"""betale lønn til den permitterte i 15 arbeidsdager""",estimated,m_short_time,"The company pays the first 15 working days, spread over the whole time"
+NOR,short_time_company_contributions,,0.01345,share,2026,law_nor,"""betale lønn til den permitterte i 15 arbeidsdager""",estimated,m_short_time,"Contributions on the pay of the first 15 working days, spread over the whole time"
 PRT,short_time_months,,6,months,2026,missoc,"""may not, as a rule, exceed six months""",measured,,
 PRT,short_time_pay,,0.6667,share,2026,missoc,"""equivalent to 2/3 of their normal gross remuneration""",measured,,
-PRT,short_time_company_share,,0.2,share,2026,missoc,"""30% is borne by the employer and 70% of social security""",estimated,m_short_time,30% of two thirds of the pay
+PRT,short_time_company_pay,,0.2,share,2026,missoc,"""30% is borne by the employer and 70% of social security""",estimated,m_short_time,30% of two thirds of the pay
+PRT,short_time_company_contributions,,0.2375,share,2026,ec_short_time,"""social security contributions are the same as if employees were on full time""",estimated,m_short_time,"Contributions on all of the pay, by the rules of 2010"
 ESP,short_time_months,,23.67,months,2026,missoc,"""to a maximum of 720 calendar days""",estimated,m_short_time,720 days in months. The unemployment benefit is paid while hours are cut
 ESP,short_time_pay,,0.52,share,2026,missoc,"""the benefit paid is calculated in the same way as for full unemployment insurance benefits""",estimated,m_short_time,"As the unemployment benefit, which has a highest sum"
-ESP,short_time_company_share,,0.3057,share,2026,ec_short_time,"""in Spain the employer and the state pay pensions and sickness insurance contributions also for inactive periods of work""",estimated,m_short_time,"All contributions of the company. The state pays a part that the source doesn’t name, so this is at most"
+ESP,short_time_company_pay,,0,share,2026,missoc,"""the benefit paid is calculated in the same way as for full unemployment insurance benefits""",measured,,
+ESP,short_time_company_contributions,,0.3057,share,2026,ec_short_time,"""in Spain the employer and the state pay pensions and sickness insurance contributions also for inactive periods of work""",estimated,m_short_time,"All contributions of the company. The state pays a part that the source doesn’t name, so this is at most"
 SWE,short_time_months,,9,months,2026,law_swe,"""för högst sex kalendermånader i följd""",estimated,m_short_time,"Six months, and three more if the trouble lasts. Only by an agreement with the staff, and only for trouble that nobody could foresee"
 SWE,short_time_pay,,0.6,share,2026,law_swe,"""16 procent av ordinarie lön, om arbetstidsminskningen är 40 procent""",estimated,m_short_time,With 40% fewer hours people lose 16% of their pay
-SWE,short_time_company_share,,0.3585,share,2026,law_swe,"""motsvarar 43 procent av underlaget""",estimated,m_short_time,"What people get, with contributions, less the 43% of the lost pay that the state gives"
+SWE,short_time_company_pay,,0.17,share,2026,law_swe,"""motsvarar 43 procent av underlaget""",estimated,m_short_time,"What people get, less the 43% of the lost pay that the state gives"
+SWE,short_time_company_contributions,,0.1885,share,2026,law_swe,"""16 procent av ordinarie lön, om arbetstidsminskningen är 40 procent""",estimated,m_short_time,Contributions on what people get for idle hours
 TUR,short_time_months,,3,months,2026,law_tur,"""işyerinde üç ayı aşmamak üzere kısa çalışma yapılabilir""",measured,,The president may make it six
 TUR,short_time_pay,,0.6,share,2026,law_tur,"""günlük ortalama brüt kazancının % 60’ıdır""",measured,,At most one and a half times the minimum wage
-TUR,short_time_company_share,,0,share,2026,law_tur,"""Kısa çalışma halinde İşsizlik Sigortası Fonundan kısa çalışma ödeneği ödenir.""",measured,,
+TUR,short_time_company_pay,,0,share,2026,law_tur,"""Kısa çalışma halinde İşsizlik Sigortası Fonundan kısa çalışma ödeneği ödenir.""",measured,,
+TUR,short_time_company_contributions,,0,share,2026,law_tur,"""Kısa çalışma halinde İşsizlik Sigortası Fonundan kısa çalışma ödeneği ödenir.""",measured,,The source names no contributions for these hours
 BRA,short_time_months,,5,months,2026,law_bra,"""por um período de dois a cinco meses, para participação do empregado em curso""",measured,,"With a training course, by an agreement with the staff, and once in 16 months"
 BRA,short_time_pay,,0.6965,share,2026,law_bra,"""valor da bolsa de qualificação profissional""",estimated,m_short_time,As the unemployment benefit
-BRA,short_time_company_share,,0,share,2026,law_bra,"""O empregador poderá conceder ao empregado ajuda compensatória mensal, sem natureza salarial""",measured,,"The company may add something, it need not"
+BRA,short_time_company_pay,,0,share,2026,law_bra,"""O empregador poderá conceder ao empregado ajuda compensatória mensal, sem natureza salarial""",measured,,"The company may add something, it need not"
+BRA,short_time_company_contributions,,0,share,2026,law_bra,"""O empregador poderá conceder ao empregado ajuda compensatória mensal, sem natureza salarial""",measured,,"What the company may add isn’t pay, so no contributions are due"
 JPN,short_time_months,,4.603,months,2026,law_jpn,"""支給日数の上限は1年100日、3年150日""",estimated,m_short_time,"100 working days a year, in months"
 JPN,short_time_pay,,0.6,share,2026,law_jpn_rules,"""平均賃金の６割以上であること""",measured,,The least that the law allows
-JPN,short_time_company_share,,0.344,share,2026,law_jpn,"""2/3 中小企業 1/2 大企業""",estimated,m_short_time,"The state gives back two thirds to small companies and half to large ones. We take the middle, and add contributions"
-USA,short_time_months,,5.984,months,2026,fed_short_time,"""The number of states with STC programs has remained unchanged at 27""",estimated,m_short_time,"26 weeks in months, the usual length of the unemployment benefit. Only in some states"
+JPN,short_time_company_pay,,0.25,share,2026,law_jpn,"""2/3 中小企業 1/2 大企業""",estimated,m_short_time,The state gives back two thirds to small companies and half to large ones. We take the middle
+JPN,short_time_company_contributions,,0.09396,share,2026,law_jpn_rules,"""平均賃金の６割以上であること""",estimated,m_short_time,Contributions on what people get for idle hours
+USA,short_time_months,,5.984,months,2026,law_usa_weeks,"""Most states provide up to a maximum of 26 weeks of UC benefits.""",estimated,m_short_time,"26 weeks in months, the longest that most states pay unemployment benefits. Only in some states"
 USA,short_time_pay,,0.38,share,2026,law_usa,"""the amount of unemployment compensation payable to any such employee is a pro rata portion of the unemployment compensation""",estimated,m_short_time,As the unemployment benefit
-USA,short_time_company_share,,0.38,share,2026,law_usa,"""(1) the participation of an employer is voluntary""",estimated,m_short_time,A company’s contributions rise with what its staff drew. We take it that it pays all of it back in time
+USA,short_time_company_pay,,0,share,2026,law_usa,"""(1) the participation of an employer is voluntary""",measured,,"A company’s contributions rise later with what its staff drew. They rise the same way after a layoff, so we count it in neither"
+USA,short_time_company_contributions,,0,share,2026,law_usa,"""(1) the participation of an employer is voluntary""",measured,,None for hours without work. See the note on what the company pays
 USA,short_time_reach,,0.5294,share,2026,fed_short_time,"""The number of states with STC programs has remained unchanged at 27""",estimated,m_short_time,"27 of 50 states and the capital, as if all had the same number of workers. Count of 2020"
 CAN,short_time_months,,8.745,months,2026,law_can,"""(creating a maximum of 38 weeks)""",estimated,m_short_time,38 weeks in months. Until March 2027 it is 76 weeks. Half as long is usual at first
 CAN,short_time_pay,,0.46,share,2026,law_can,"""The Work-Sharing benefit is 55% of normal earnings, capped at the EI maximum""",estimated,m_short_time,"As the unemployment benefit, which has a highest sum"
-CAN,short_time_company_share,,0,share,2026,law_can,"""Eligible workers receive EI Work-Sharing Benefits during their time off.""",measured,,
+CAN,short_time_company_pay,,0,share,2026,law_can,"""Eligible workers receive EI Work-Sharing Benefits during their time off.""",measured,,
+CAN,short_time_company_contributions,,0,share,2026,law_can,"""Eligible workers receive EI Work-Sharing Benefits during their time off.""",measured,,The source names no contributions for these hours
 IND,short_time_months,,1.479,months,2026,law_ind,"""if during any period of twelve months, a worker is so laid-off for more than forty-five days, no such compensation shall be payable""",estimated,m_short_time,45 days in months. In workplaces of 50 and more
 IND,short_time_pay,,0.5,share,2026,law_ind,"""compensation which shall be equal to fifty per cent. of the total of the basic wages and dearness allowance""",measured,,
-IND,short_time_company_share,,0.5,share,2026,law_ind,"""he shall be paid by the employer for all days during which he is so laid-off""",measured,,The state pays nothing
+IND,short_time_company_pay,,0.5,share,2026,law_ind,"""he shall be paid by the employer for all days during which he is so laid-off""",measured,,The state pays nothing
+IND,short_time_company_contributions,,0,share,2026,law_ind,"""he shall be paid by the employer for all days during which he is so laid-off""",measured,,The source names no contributions for these hours
 BGR,short_time_months,,0,months,2026,missoc,"""Benefits do not exist""",measured,,
 HRV,short_time_months,,0,months,2026,missoc,"""Benefits do not exist""",measured,,
 CYP,short_time_months,,0,months,2026,missoc,"""Benefits do not exist""",measured,,
@@ -86,7 +109,8 @@ ROU,short_time_months,,0,months,2026,missoc,"""following the declaration of a st
 GBR,short_time_months,,0,months,2026,law_gbr,"""£41 a day for 5 days in any 3-month period""",measured,,The state pays nothing. A company that sends people home without work owes them five days in three months
 KOR,short_time_months,,5.918,months,2026,law_kor,"""(연 180일)""",estimated,m_short_time,"180 days a year, in months"
 KOR,short_time_pay,,0.6,share,2026,law_kor,"""근로자에게 지급한 금품의 2/3 지원""",estimated,m_short_time,We didn’t find the least that a company must pay in a text of the law that we could open. We take Japan’s 60%
-KOR,short_time_company_share,,0.3164,share,2026,law_kor,"""- 대규모기업 1/2""",estimated,m_short_time,"The state gives back two thirds to small companies and half to large ones. We take the middle, and add contributions"
+KOR,short_time_company_pay,,0.25,share,2026,law_kor,"""- 대규모기업 1/2""",estimated,m_short_time,The state gives back two thirds to small companies and half to large ones. We take the middle
+KOR,short_time_company_contributions,,0.06636,share,2026,law_kor,"""근로자에게 지급한 금품의 2/3 지원""",estimated,m_short_time,Contributions on what people get for idle hours
 ABW,short_time_months,,0,months,2026,ours_fill,No text of the law read,estimated,m_law_not_read,We haven’t read the law there
 AFG,short_time_months,,0,months,2026,ours_fill,No text of the law read,estimated,m_law_not_read,We haven’t read the law there
 AGO,short_time_months,,0,months,2026,ours_fill,No text of the law read,estimated,m_law_not_read,We haven’t read the law there

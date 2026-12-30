@@ -4121,15 +4121,15 @@ VUT,sector_value_added,health,range,,,,agrees,researcher-3,2026-12-30,Between 0 
 VUT,sector_value_added,social_care,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 70% of GDP. No second source tells this kind of business apart.,,
 VUT,sector_value_added,arts_sport,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 70% of GDP. No second source tells this kind of business apart.,,
 VUT,sector_value_added,personal_household,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 70% of GDP. No second source tells this kind of business apart.,,
-WLD,sector_value_added,,total,,0.95429,-4.57,differs_explained,researcher-3,2026-12-30,"The 28 kinds of business add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no kind of business.",,
+WLD,sector_value_added,,total,,0.9542,-4.58,differs_explained,researcher-3,2026-12-30,"The 28 kinds of business add up to 0.95 of GDP: the rest is taxes less subsidies on products, which belong to no kind of business.",,
 WLD,sector_value_added,agri,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 70% of GDP. No second source tells this kind of business apart.,,
-WLD,sector_value_added,mining,range,wb_wdi_rents,0.020815,,agrees,researcher-3,2026-12-30,"What the ground earns above its cost is a part of what mining adds, so mining can hardly be smaller. Prices moved between the years, so four tenths less still passes.",2021,0.026146
+WLD,sector_value_added,mining,range,wb_wdi_rents,0.020815,,agrees,researcher-3,2026-12-30,"What the ground earns above its cost is a part of what mining adds, so mining can hardly be smaller. Prices moved between the years, so four tenths less still passes.",2021,0.02642
 WLD,sector_value_added,utilities,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 70% of GDP. No second source tells this kind of business apart.,,
-WLD,sector_value_added,mfg_food,second_source,wb_manf,0.15187,-1.4,agrees,researcher-3,2026-12-30,"All manufacturing: 15.0% of GDP at the UN, 15.2% at the World Bank, within 3 points.",2024,0.14969
-WLD,sector_value_added,mfg_light,second_source,wb_manf,0.15187,-1.4,agrees,researcher-3,2026-12-30,"All manufacturing: 15.0% of GDP at the UN, 15.2% at the World Bank, within 3 points.",2024,0.14969
-WLD,sector_value_added,mfg_process,second_source,wb_manf,0.15187,-1.4,agrees,researcher-3,2026-12-30,"All manufacturing: 15.0% of GDP at the UN, 15.2% at the World Bank, within 3 points.",2024,0.14969
-WLD,sector_value_added,mfg_metal,second_source,wb_manf,0.15187,-1.4,agrees,researcher-3,2026-12-30,"All manufacturing: 15.0% of GDP at the UN, 15.2% at the World Bank, within 3 points.",2024,0.14969
-WLD,sector_value_added,mfg_elec_veh,second_source,wb_manf,0.15187,-1.4,agrees,researcher-3,2026-12-30,"All manufacturing: 15.0% of GDP at the UN, 15.2% at the World Bank, within 3 points.",2024,0.14969
+WLD,sector_value_added,mfg_food,second_source,wb_manf,0.15187,-2.4,agrees,researcher-3,2026-12-30,"All manufacturing: 14.8% of GDP at the UN, 15.2% at the World Bank, within 3 points.",2024,0.14825
+WLD,sector_value_added,mfg_light,second_source,wb_manf,0.15187,-2.4,agrees,researcher-3,2026-12-30,"All manufacturing: 14.8% of GDP at the UN, 15.2% at the World Bank, within 3 points.",2024,0.14825
+WLD,sector_value_added,mfg_process,second_source,wb_manf,0.15187,-2.4,agrees,researcher-3,2026-12-30,"All manufacturing: 14.8% of GDP at the UN, 15.2% at the World Bank, within 3 points.",2024,0.14825
+WLD,sector_value_added,mfg_metal,second_source,wb_manf,0.15187,-2.4,agrees,researcher-3,2026-12-30,"All manufacturing: 14.8% of GDP at the UN, 15.2% at the World Bank, within 3 points.",2024,0.14825
+WLD,sector_value_added,mfg_elec_veh,second_source,wb_manf,0.15187,-2.4,agrees,researcher-3,2026-12-30,"All manufacturing: 14.8% of GDP at the UN, 15.2% at the World Bank, within 3 points.",2024,0.14825
 WLD,sector_value_added,construction,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 70% of GDP. No second source tells this kind of business apart.,,
 WLD,sector_value_added,wholesale,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 70% of GDP. No second source tells this kind of business apart.,,
 WLD,sector_value_added,retail,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 70% of GDP. No second source tells this kind of business apart.,,

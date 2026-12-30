@@ -277,9 +277,9 @@ const byBranches = (iso) => {
       const how = b === 'BE'
         ? 'Mining and utilities together are ' + pct(share) + ' of GDP. ' + (rent ? 'What the ground earns is ' + pct(rent.v) + ' of GDP (World Bank, mean of ' + rent.from + ' to ' + rent.to + '); utilities of this size would usually add ' + pct(weight('utilities')) + '.' + (short ? ' The branch is too small for both, so each was cut to ' + Math.round(100 * short.part) + '%.' : '') : 'No figure for what the ground earns, so split by workers.')
         : 'The branch, ' + un + ', is ' + pct(share) + ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
-      rows.set(s, { value: (share * w[i]) / all, year, source_id: 'un_ama_branches', method_id: alone ? '' : 'm_sector_un', quality: alone ? 'modelled' : 'estimated',
-        locator: 'Value added by economic activity at current prices, US dollars: ISIC rev. 3 ' + isic + ', over GDP, ' + year,
-        note: alone ? 'The UN takes over what the country reports and estimates what is missing.' : how });
+      rows.set(s, { value: (share * w[i]) / all, year, source_id: 'un_ama_branches', method_id: alone ? (iso === 'WLD' ? 'm_world_of_accounts' : '') : 'm_sector_un', quality: alone && iso !== 'WLD' ? 'modelled' : 'estimated',
+        locator: 'UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 ' + isic + ', over GDP, ' + year,
+        note: (iso === 'WLD' ? 'The world is the sum of the countries that the UN lists. ' + (alone ? '' : how) : alone ? 'The UN takes over what the country reports and estimates what is missing.' : how).trim() });
     });
   }
   return { rows, rent, short, size };
@@ -374,7 +374,7 @@ writeFileSync('data/facts/economy_sectors_un.csv', toCsv(FH, facts));
 writeFileSync('data/checks/economy_sectors_un.csv', toCsv(CH, checks));
 writeFileSync('data/sources/economy_sectors_un.csv', toCsv(['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'], [
   { source_id: 'undata_accounts', title: 'National Accounts Official Country Data, Table 2.4: value added by industries at current prices', publisher: 'United Nations Statistics Division, as reported by each country', url: 'https://data.un.org/Data.aspx?d=SNA&f=group_code%3a204', accessed: READ, licence: 'UNdata terms of use: may be copied and distributed with UNdata named as the source' },
-  { source_id: 'un_ama_branches', title: 'National Accounts Main Aggregates: value added by economic activity at current prices in US dollars, all countries', publisher: 'United Nations Statistics Division', url: 'https://unstats.un.org/unsd/snaama/Downloads', accessed: READ, licence: 'Free to download (UN Statistics Division)' },
+  { source_id: 'un_ama_branches', title: 'National Accounts Estimates of Main Aggregates: value added by economic activity at current prices in US dollars, all countries', publisher: 'United Nations Statistics Division, read at UNdata', url: 'https://data.un.org/Data.aspx?d=SNAAMA&f=grID%3a201', accessed: READ, licence: 'UNdata terms of use: may be copied and distributed with UNdata named as the source' },
 ]));
 writeFileSync('data/methods/economy_sectors_un.csv', toCsv(['method_id', 'title', 'explanation', 'formula', 'inputs'], [
   { method_id: 'm_sector_accounts', title: 'Kinds of business inside a section of the country\u2019s own accounts',

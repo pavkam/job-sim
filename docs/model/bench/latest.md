@@ -1,6 +1,6 @@
 # The test bench
 
-Made by npm run bench on 2026-12-30, commit 8f4ff81c ("Fuel, ores and food have one price in the world, and who is tied to a money buys abroad at its own prices"). The engine against what was measured, or against the range of studies. Nothing here passes or fails: a number moves with each change, and history.csv keeps every run. "fitted": one of our numbers was chosen with this in view, so that it fits proves little.
+Made by npm run bench on 2026-12-30, commit 59a0982b ("The examples and the bench, made with one world price for fuel, ores and food"). The engine against what was measured, or against the range of studies. Nothing here passes or fails: a number moves with each change, and history.csv keeps every run. "fitted": one of our numbers was chosen with this in view, so that it fits proves little.
 
 | Bench | Case | Figure | Engine | Real | Studies | Distance | |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -122,6 +122,30 @@ Made by npm run bench on 2026-12-30, commit 8f4ff81c ("Fuel, ores and food have 
 | crises | SAU 2016-2018 | gini (change, output kept) | 0.001 |  |  |  |  |
 | crises | SAU 2016-2018 | badLoans (change) | 0.002 | 0.006 |  | -0.004 |  |
 | crises | SAU 2016-2018 | badLoans (change, output kept) | 0.002 | 0.006 |  | -0.004 |  |
+| crises by missing demand | GRC 2008-2013 | gdp (change, average of the year) | -0.156 | -0.270 |  | 0.114 |  |
+| crises by missing demand | GRC 2008-2013 | jobs (change, average of the year) | -0.069 | -0.236 |  | 0.167 |  |
+| crises by missing demand | GRC 2008-2013 | pay (change, average of the year) | -0.112 | -0.248 |  | 0.136 |  |
+| crises by missing demand | GRC 2008-2013 | profits (change, average of the year) | -0.212 | -0.290 |  | 0.078 |  |
+| crises by lost jobs | GRC 2008-2013 | gdp (change, average of the year) | -0.203 | -0.270 |  | 0.067 |  |
+| crises by lost jobs | GRC 2008-2013 | jobs (change, average of the year) | -0.217 | -0.236 |  | 0.019 | fitted |
+| crises by lost jobs | GRC 2008-2013 | pay (change, average of the year) | -0.285 | -0.248 |  | -0.037 |  |
+| crises by lost jobs | GRC 2008-2013 | profits (change, average of the year) | -0.102 | -0.290 |  | 0.188 |  |
+| crises by missing demand | ESP 2007-2013 | gdp (change, average of the year) | -0.052 | -0.077 |  | 0.024 |  |
+| crises by missing demand | ESP 2007-2013 | jobs (change, average of the year) | -0.023 | -0.164 |  | 0.141 |  |
+| crises by missing demand | ESP 2007-2013 | pay (change, average of the year) | -0.040 | -0.104 |  | 0.064 |  |
+| crises by missing demand | ESP 2007-2013 | profits (change, average of the year) | -0.073 | -0.039 |  | -0.033 |  |
+| crises by lost jobs | ESP 2007-2013 | gdp (change, average of the year) | -0.146 | -0.077 |  | -0.069 |  |
+| crises by lost jobs | ESP 2007-2013 | jobs (change, average of the year) | -0.155 | -0.164 |  | 0.009 | fitted |
+| crises by lost jobs | ESP 2007-2013 | pay (change, average of the year) | -0.212 | -0.104 |  | -0.108 |  |
+| crises by lost jobs | ESP 2007-2013 | profits (change, average of the year) | -0.040 | -0.039 |  | -0.000 |  |
+| crises by missing demand | DEU 2008-2009 | gdp (change, average of the year) | -0.055 | -0.056 |  | 0.001 |  |
+| crises by missing demand | DEU 2008-2009 | jobs (change, average of the year) | -0.009 | -0.003 |  | -0.006 |  |
+| crises by missing demand | DEU 2008-2009 | pay (change, average of the year) | -0.012 | -0.014 |  | 0.002 |  |
+| crises by missing demand | DEU 2008-2009 | profits (change, average of the year) | -0.129 | -0.107 |  | -0.021 |  |
+| crises by lost jobs | DEU 2008-2009 | gdp (change, average of the year) | -0.002 | -0.056 |  | 0.054 |  |
+| crises by lost jobs | DEU 2008-2009 | jobs (change, average of the year) | -0.002 | -0.003 |  | 0.001 | fitted |
+| crises by lost jobs | DEU 2008-2009 | pay (change, average of the year) | -0.002 | -0.014 |  | 0.012 |  |
+| crises by lost jobs | DEU 2008-2009 | profits (change, average of the year) | -0.001 | -0.107 |  | 0.107 |  |
 | prices | GRC 2008-2016 | prices at the end against the start | 0.082 | 0.059 |  | 0.023 |  |
 | prices | ESP 2008-2016 | prices at the end against the start | 0.136 | 0.079 |  | 0.057 |  |
 | prices | USA 2007-2012 | prices at the end against the start | 0.099 | 0.107 |  | -0.008 |  |

@@ -2,8 +2,11 @@ method_id,title,explanation,formula,inputs
 m_short_time,"Shorter hours instead of layoffs, by law","In many countries a company with too little to do may cut hours and keep its staff. The state then pays a part of the hours that nobody works. We read in each law how long this may last, what people get for such an hour and what the company still pays, as shares of the pay for an hour of work.
 
 What the company pays
-Its part of what people get, and the contributions that it owes for idle hours. What the state gives back is taken off.
+Two things, kept apart because different people receive them: its part of what people get, and the contributions that it owes to the social insurances for idle hours. What the state gives back is taken off.
+
+Before or after tax
+Some laws count pay before tax and tax what people get. Others count what is left after tax and tax nothing. Either way people keep about that share of what they usually have in the hand, so the app takes it from pay after tax.
 
 What is left out
-Companies often add something by agreement with their staff. That isn’t law, so it isn’t in here. Where the law pays as much as when somebody is out of work, we take the unemployment benefit of that country.",cost = company’s part of the pay + contributions for idle hours - what the state gives back,benefit_replacement|company_contribution_rate|worker_contribution_rate
+Companies often add something by agreement with their staff. That isn’t law, so it isn’t in here. Where the law pays as much as when somebody is out of work, we take the unemployment benefit of that country.",cost = company’s part of what people get - what the state gives back; contributions = rate x pay that they are taken from,benefit_replacement|company_contribution_rate|worker_contribution_rate
 m_law_not_read,Where we haven’t read the law on shorter hours,"We read the law, or a description of it, for 32 countries of Europe and seven others. For the rest we take it that a company can’t count on the state when it cuts hours. That is a guess: some of these countries may have such a law. In the simulation their companies then keep people only as long as that pays for the company itself.",months = 0,short_time_months

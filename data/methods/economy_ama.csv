@@ -1,0 +1,2 @@
+method_id,title,explanation,formula,inputs
+m_world_of_accounts,The world as the sum of the countries,"The United Nations table lists countries and no total for the world. The world is the sum of all countries in it, for GDP and for each part, and each part is then taken over that GDP. It comes out within a third of a point of GDP of the total that the United Nations Statistics Division publishes itself.",part of the world / GDP of the world = sum of the part over all countries / sum of GDP over all countries,gdp

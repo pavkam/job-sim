@@ -9,7 +9,8 @@ const un = new Map();
 for (const l of readFileSync('data/checks/economy_review_sna.csv', 'utf8').split('\n').slice(1).filter(Boolean)) {
   const c = parse(l);
   if (c[7] === 'differs_open' && (c[10] ?? '').includes('should replace ours')) {
-    un.set(c[0] + '|' + c[1], Number(c[5]));
+    // The year of the UN's figure, which can be one before ours.
+    un.set(c[0] + '|' + c[1], { value: Number(c[5]), year: (c[10] ?? '').match(/one year earlier: (\d{4})|same year (\d{4})/)?.slice(1).find(Boolean) });
   }
 }
 let n = 0;
@@ -20,12 +21,13 @@ const out = readFileSync('data/facts/economy.csv', 'utf8')
       return l;
     }
     const c = parse(l);
-    const v = un.get(c[0] + '|' + c[1]);
+    const theirs = un.get(c[0] + '|' + c[1]);
+    const v = theirs?.value;
     if (v === undefined || c[2] !== '') {
       return l;
     }
     n++;
-    return [c[0], c[1], '', +v.toPrecision(10), c[4], c[5], 'un_sna_main_aggregates', 'UN Analysis of Main Aggregates (AMA), GDP and its breakdown at current prices in US dollars; share of GDP, year ' + c[5], 'measured', '', 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review, data/checks/economy_review_sna.csv)'].map(q).join(',');
+    return [c[0], c[1], '', +v.toPrecision(10), c[4], theirs.year ?? c[5], 'un_sna_main_aggregates', 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year ' + (theirs.year ?? c[5]), 'measured', '', 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review, data/checks/economy_review_sna.csv)'].map(q).join(',');
   })
   .join('\n');
 writeFileSync('data/facts/economy.csv', out);

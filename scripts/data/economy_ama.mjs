@@ -72,7 +72,7 @@ const add = (code, entry) => {
     const note = (age > 10 ? 'Newest year with all five parts is ' + year + ', ' + age + ' years old. ' : '')
       + 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to '
       + (100 * sum).toFixed(1) + '% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.';
-    facts.push([code, p, '', String(+share.toPrecision(6)), 'share_of_gdp', String(year), 'un_sna_main_aggregates', 'GDP and its breakdown at current prices in US Dollars, ' + Object.keys(ITEMS).find(k => ITEMS[k] === p) + ' / Gross Domestic Product (GDP), ' + year, 'measured', '', note].map(q).join(','));
+    facts.push([code, p, '', String(+share.toPrecision(6)), 'share_of_gdp', String(year), 'un_sna_main_aggregates', 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: ' + Object.keys(ITEMS).find(k => ITEMS[k] === p) + ' / Gross Domestic Product (GDP), ' + year, code === 'WLD' ? 'estimated' : 'measured', code === 'WLD' ? 'm_world_of_accounts' : '', (code === 'WLD' ? 'The world is the sum of the countries that the UN lists. ' : '') + note].map(q).join(','));
     const w = wdi.get(code)?.[p];
     if (w) {
       const diff = 100 * (w.value - share) / share;

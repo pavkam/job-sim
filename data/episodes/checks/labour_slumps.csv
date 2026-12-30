@@ -1,0 +1,7 @@
+iso3,indicator,category,year,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
+GRC,slump_months,,2008,range,,,,agrees,researcher-1,2026-12-30,"12 months or more; our own count, no second source"
+ESP,slump_months,,2007,range,,,,agrees,researcher-1,2026-12-30,"12 months or more; our own count, no second source"
+DEU,slump_months,,2008,range,,,,agrees,researcher-1,2026-12-30,"12 months or more; our own count, no second source"
+USA,slump_months,,2007,range,,,,agrees,researcher-1,2026-12-30,"12 months or more; our own count, no second source"
+BRA,slump_months,,2014,range,,,,agrees,researcher-1,2026-12-30,"12 months or more; our own count, no second source"
+SAU,slump_months,,2016,range,,,,agrees,researcher-1,2026-12-30,"12 months or more; our own count, no second source"

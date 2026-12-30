@@ -37,7 +37,9 @@ Looked up on 2026-12-29 and 2026-12-30. This is a guide, not legal advice. If yo
 | Ministry of Finance of Russia (size of the fund) | CC BY 4.0 | We quote one figure |
 | US Treasury, US Department of Health and Human Services | Public domain, as works of the US government | |
 | World Inequality Database (second values in `data/checks`) | Cite as: World Inequality Database, https://wid.world | No licence is stated |
-| UN Statistics Division, UN Population Division, UNODC, ECB, EBA, national offices and central banks | Free with the source named, as noted for each source | |
+| UNdata, the United Nations Statistics Division (national accounts) | "[may be copied freely, duplicated and further distributed](https://data.un.org/Host.aspx?Content=UNdataUse) provided that UN data is cited as the reference" | We read the UN's national accounts there, not at unstats.un.org, whose [site terms](https://www.un.org/en/about-us/terms-of-use) allow no resale, redistribution or derived works |
+| UN Population Division, ECB, EBA, national offices and central banks | Free with the source named, as noted for each source | |
+| UN Office on Drugs and Crime | Its site terms allow no resale, redistribution or derived works, so we took its figures out | Nothing of it is here |
 | Studies, reports and news | We cite single figures and say where they stand | The texts belong to their publishers and aren't here |
 
 Do you own data that is used here in a way you don't agree with? Please [open an issue](https://github.com/pavkam/job-sim/issues), and we will take it out.

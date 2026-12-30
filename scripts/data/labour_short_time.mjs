@@ -38,6 +38,7 @@ const SOURCES = {
   law_jpn_rules: ['Employment adjustment subsidy, rules of September 2026', 'Ministry of Health, Labour and Welfare, Japan', 'https://www.mhlw.go.jp/content/11600000/001748634.pdf', 'pdf'],
   law_kor: ['Employment retention subsidy, a guide of 2026', 'Shiftee', 'https://shiftee.io/ko/blog/article/employment-retention-subsidy-2026-guide', 'html'],
   law_usa: ['United States Code, title 26, section 3306: short-time compensation program', 'U.S. House of Representatives', 'https://uscode.house.gov/us/usc/t26/s3306/', 'html'],
+  law_usa_weeks: ['The Fundamentals of Unemployment Compensation, 12 January 2026', 'Congressional Research Service, United States', 'https://www.everycrsreport.com/files/2026-01-12_IF10336_cb0307cc7c1abaf80919f10ff363a3e511ab0a29.pdf', 'pdf'],
   fed_short_time: ['Short-Time Compensation: An Alternative to Layoffs during COVID-19', 'Federal Reserve Bank of Cleveland', 'https://www.clevelandfed.org/ec202026', 'html'],
   law_can: ['Employment Insurance Work-Sharing Program, fact sheet of March 2026', 'Unifor', 'https://www.unifor.org/sites/default/files/documents/EIFactSheet-WorkSharing2026-FINAL_EN.pdf', 'pdf'],
   law_gbr: ['Lay-offs and short-time working: guarantee pay', 'Government of the United Kingdom', 'https://www.gov.uk/lay-offs-short-timeworking/guarantee-pay', 'html'],
@@ -110,8 +111,8 @@ const ours = (iso3, id) => {
 const benefit = (iso3) => ours(iso3, 'benefit_replacement');
 const company = (iso3) => ours(iso3, 'company_contribution_rate');
 
-const ID = { months: 'short_time_months', pay: 'short_time_pay', cost: 'short_time_company_share', reach: 'short_time_reach' };
-const UNIT = { months: 'months', pay: 'share', cost: 'share', reach: 'share' };
+const ID = { months: 'short_time_months', pay: 'short_time_pay', cost: 'short_time_company_pay', dues: 'short_time_company_contributions', reach: 'short_time_reach' };
+const UNIT = { months: 'months', pay: 'share', cost: 'share', dues: 'share', reach: 'share' };
 const facts = [];
 const checks = [];
 const fact = (iso3, what, value, source, words, calculated, note = '', second) => {
@@ -141,85 +142,107 @@ for (const words of ['Single contribution rate of 14.6%', 'supplementary contrib
   said('missoc', 'DEU', words);
 }
 const GERMAN = 0.8 * (0.146 + 0.029 + 0.036 + 0.186);
-fact('DEU', 'cost', GERMAN, 'law_deu_base', '80 vom Hundert des Unterschiedsbetrages', 'Contributions for health (14.6% and 2.9%), care (3.6%) and pensions (18.6%), all paid by the company, on 80% of the pay that is lost');
+fact('DEU', 'cost', 0, 'missoc', 'Financing from first hour of work shortage by the unemployment insurance.', '');
+fact('DEU', 'dues', GERMAN, 'law_deu_base', '80 vom Hundert des Unterschiedsbetrages', 'Contributions for health (14.6% and 2.9%), care (3.6%) and pensions (18.6%), all paid by the company, on 80% of the pay that is lost');
 fact('AUT', 'months', 6, 'missoc', 'The duration of a short-time work project may not exceed 6 months.', '', 'It can be done again, up to 24 months in all', [3, 'Benefits are normally payable for maximum 3 months', 'Changed since']);
 fact('AUT', 'pay', benefit('AUT'), 'missoc', 'This is based on the unemployment benefit', 'As the unemployment benefit');
-fact('AUT', 'cost', 0.5 * (1 - benefit('AUT')) * (company('AUT') + ours('AUT', 'worker_contribution_rate')), 'missoc', '(from the 4th calendar month of short-time working)', 'In the first three of six months the company pays all contributions on the pay that nobody gets, then the state does');
+fact('AUT', 'cost', 0, 'missoc', 'This is based on the unemployment benefit', '', 'The state gives back to the company what people get');
+fact('AUT', 'dues', 0.5 * (1 - benefit('AUT')) * (company('AUT') + ours('AUT', 'worker_contribution_rate')), 'missoc', '(from the 4th calendar month of short-time working)', 'In the first three of six months the company pays all contributions on the pay that nobody gets, then the state does');
 fact('BEL', 'months', 12, 'ec_short_time', 'between 3 and 12 months if partial suspension', '', 'Longer the more is still worked. We take the longest');
 fact('BEL', 'pay', benefit('BEL'), 'missoc', '60% of the reference salary', 'As the unemployment benefit, which has a highest sum');
-fact('BEL', 'cost', 0, 'ec_short_time', 'No SSC are due, but insurance is maintained.', '', 'A small sum a day that companies add is left out');
+fact('BEL', 'cost', 0, 'missoc', '60% of the reference salary', '', 'A small sum a day that companies add is left out');
+fact('BEL', 'dues', 0, 'ec_short_time', 'No SSC are due, but insurance is maintained.', '');
 fact('CHE', 'months', 12, 'law_che', 'is in principle 12 months within a two-year qualifying period', '', 'Until January 2027 it is 24 months');
 fact('CHE', 'pay', 0.8, 'missoc', '80% of the relevant loss of salary taken into consideration', '');
 fact('LIE', 'months', 18, 'missoc', 'Partial unemployment benefit may be paid for a maximum of 18 payroll periods (calendar months) within a 2-year period.', '');
 fact('LIE', 'pay', 0.8, 'missoc', 'It generally consists of 80% of the accreditable loss of earnings.', '');
 const FULL = 'The employer is obliged to pay the full statutory and occupational social security contributions in accordance with the normal working hours.';
-fact('LIE', 'cost', 0.2 + company('CHE'), 'missoc', FULL, 'A fifth of the pay, and contributions at the rate of Switzerland');
-said('missoc', 'LIE', 'The insurance covers 60% and the employer 20% of the accreditable loss of earnings.');
-facts.push(['CHE', ID.cost, '', company('CHE'), 'share', YEAR, 'missoc', 'Liechtenstein: "' + FULL + '"', 'estimated', 'm_short_time', 'Contributions on all of the pay, as in Liechtenstein, whose rules are close. One day a month that the company pays itself is left out']);
-checks.push(['CHE', ID.cost, '', 'range', '', '', '', 'agrees', ME, today, 'From 0 to 1. Taken over from a neighbour, so no second source']);
+fact('LIE', 'cost', 0.2, 'missoc', 'The insurance covers 60% and the employer 20% of the accreditable loss of earnings.', '');
+fact('LIE', 'dues', company('CHE'), 'missoc', FULL, 'At the rate of Switzerland');
+fact('CHE', 'cost', 0, 'missoc', '80% of the relevant loss of salary taken into consideration', '', 'One day a month that the company pays itself is left out');
+facts.push(['CHE', ID.dues, '', company('CHE'), 'share', YEAR, 'missoc', 'Liechtenstein: "' + FULL + '"', 'estimated', 'm_short_time', 'Contributions on all of the pay, as in Liechtenstein, whose rules are close']);
+checks.push(['CHE', ID.dues, '', 'range', '', '', '', 'agrees', ME, today, 'From 0 to 1. Taken over from a neighbour, so no second source']);
 fact('DNK', 'months', 30 / WEEKS, 'missoc', 'The person can receive the payment for 30 weeks within 104 weeks.', '30 weeks in months', '', [13 / WEEKS, 'Maximum 13 weeks, as 1 week at work and 1 week receiving UB', 'Changed since']);
 fact('DNK', 'pay', benefit('DNK'), 'missoc', 'Normal rate, which is reduced by the number of hours worked.', 'As the unemployment benefit, which has a highest sum');
 fact('DNK', 'cost', 0, 'ec_short_time', 'Supplementary unemployment benefits paid by unemployment funds', '');
+fact('DNK', 'dues', 0, 'ec_short_time', 'Supplementary unemployment benefits paid by unemployment funds', '', 'The source names no contributions for these hours');
 fact('FIN', 'months', 400 / DAYS, 'missoc', 'are paid for a maximum of 400 working days', '400 working days in months. The unemployment benefit is paid while the company sends people home', '', [36, 'and paid for maximum 36 months', 'Changed since']);
 fact('FIN', 'pay', benefit('FIN'), 'ec_short_time', 'adjustment unemployment benefit set at a lower level than general unemployment benefits', 'As the unemployment benefit');
 fact('FIN', 'cost', 0, 'law_fin', 'the employer may suspend work and payment of wages', '');
+fact('FIN', 'dues', 0, 'law_fin', 'the employer may suspend work and payment of wages', '', 'Contributions are due on pay, and there is none');
 fact('FRA', 'months', 6, 'missoc', 'maximum 3 months renewable within 6 months over a reference period of 12 consecutive months', '');
 fact('FRA', 'pay', 0.6, 'missoc', '60% of previous gross earnings', '', '', [0.6, 'employer pays up to 60% of hourly gross wage']);
 fact('FRA', 'cost', 0.6 - 0.36, 'missoc', '36% of the gross hourly wage', 'The company pays 60% and gets 36% back');
+fact('FRA', 'dues', 0, 'ec_short_time', 'while in France employers pay pension and unemployment insurance contributions only for hours worked', '');
 fact('GRC', 'months', 3, 'missoc', 'can temporarily lay-off employees for a total period of three months per year', '');
 fact('GRC', 'pay', 0.6, 'missoc', 'DYPA grants the employees an extra 10% of the average salary', 'Half from the company and a tenth from the state');
-fact('GRC', 'cost', 0.5, 'missoc', 'receives from the employer half the amount of the average salary of the two last months', '', 'Whether contributions are due on it isn’t said');
+fact('GRC', 'cost', 0.5, 'missoc', 'receives from the employer half the amount of the average salary of the two last months', '');
+fact('GRC', 'dues', 0, 'missoc', 'receives from the employer half the amount of the average salary of the two last months', '', 'The source names no contributions for these hours');
 fact('ISL', 'months', 30, 'missoc', 'Frequency and duration the same as in full unemployment.', '');
 said('missoc', 'ISL', 'Maximum 30 months for each benefit period.');
 fact('ISL', 'pay', benefit('ISL'), 'missoc', 'Proportional benefits.', 'As the unemployment benefit');
 fact('ISL', 'cost', 0, 'missoc', 'Partial unemployment benefits are payable in case of partial job loss.', '');
+fact('ISL', 'dues', 0, 'missoc', 'Partial unemployment benefits are payable in case of partial job loss.', '', 'The source names no contributions for these hours');
 fact('IRL', 'months', 9, 'missoc', '234 calendar days if the claimant has paid 260 PRSI contributions', '234 days at six a week, in months', 'Only where the week falls to three days or less');
 fact('IRL', 'pay', benefit('IRL'), 'missoc', 'One fifth of the weekly Jobseeker’s Benefit rate for each day of unemployment', 'As the unemployment benefit');
 fact('IRL', 'cost', 0, 'missoc', 'the employee is entitled to claim Jobseeker\'s Benefit for the days not working', '');
+fact('IRL', 'dues', 0, 'missoc', 'One fifth of the weekly Jobseeker’s Benefit rate for each day of unemployment', '', 'The source names no contributions for these hours');
 const ITALIAN = (1322.05 * 12) / 36594;
 fact('ITA', 'months', 12, 'missoc', 'for a maximum period of 12 months', '', 'In industry and building. Other rules hold elsewhere', [12, 'CIGO: 3 consecutive months, renewable up to 12 months']);
 fact('ITA', 'pay', ITALIAN, 'missoc', 'up to a maximum amount of €1,322.05', '80% of the pay, but at most 1,322.05 euros a month, against average pay of 36,594 euros a year (OECD)');
-fact('ITA', 'cost', 0.08 * ITALIAN, 'ec_short_time', '8% of wage compensation paid to employees', '8% of what people get. The rate is that of 2010');
+fact('ITA', 'cost', 0, 'missoc', 'up to a maximum amount of €1,322.05', '', 'Paid by the insurance');
+fact('ITA', 'dues', 0.08 * ITALIAN, 'ec_short_time', '8% of wage compensation paid to employees', '8% of what people get. The rate is that of 2010');
 fact('LUX', 'months', 1022 / ((40 * 365) / 7 / 12), 'missoc', 'Conjunctural unemployment: maximum 1,022 hours per calendar year', '1,022 hours at 40 a week, in months', '', [6, 'allowance payable for up to 6 months within a 12 month reference period']);
 fact('LUX', 'pay', 0.8, 'missoc', 'Salary compensatory allowance set at 80% of the gross hourly earnings', '', '', [0.8, 'at 80% of regular gross hourly wage']);
 fact('LUX', 'cost', 0, 'missoc', 'The compensation is paid by the Employment Fund.', '');
+fact('LUX', 'dues', 0, 'missoc', 'The compensation is paid by the Employment Fund.', '', 'The source names no contributions for these hours');
 const PAID = 15 / DAYS;
 const ALL = PAID + 26 / WEEKS;
 said('law_nor', 'NOR', 'inntil 26 uker uten lønn i løpet av en 18-månedsperiode');
 fact('NOR', 'months', ALL, 'law_nor', 'Du kan permittere i inntil 26 uker uten lønn', '15 working days and 26 weeks, in months');
 fact('NOR', 'pay', (PAID + (ALL - PAID) * benefit('NOR')) / ALL, 'law_nor', 'betale lønn til den permitterte i 15 arbeidsdager', 'Full pay for 15 working days, then the unemployment benefit');
-fact('NOR', 'cost', (PAID * (1 + company('NOR'))) / ALL, 'law_nor', 'betale lønn til den permitterte i 15 arbeidsdager', 'The company pays the first 15 working days, contributions included, spread over the whole time');
+fact('NOR', 'cost', PAID / ALL, 'law_nor', 'betale lønn til den permitterte i 15 arbeidsdager', 'The company pays the first 15 working days, spread over the whole time');
+fact('NOR', 'dues', (PAID * company('NOR')) / ALL, 'law_nor', 'betale lønn til den permitterte i 15 arbeidsdager', 'Contributions on the pay of the first 15 working days, spread over the whole time');
 fact('PRT', 'months', 6, 'missoc', 'may not, as a rule, exceed six months', '', '', [6, 'STW: maximum 6 months in case of market']);
 fact('PRT', 'pay', 2 / 3, 'missoc', 'equivalent to 2/3 of their normal gross remuneration', '', '', [2 / 3, 'Wage compensation of 2/3 of normal wage']);
 fact('PRT', 'cost', 0.3 * (2 / 3), 'missoc', '30% is borne by the employer and 70% of social security', '30% of two thirds of the pay', '', [0.2, 'Wage compensation covered 30% by the employer and 70% by the Social Security Budget.']);
+fact('PRT', 'dues', company('PRT'), 'ec_short_time', 'social security contributions are the same as if employees were on full time', 'Contributions on all of the pay, by the rules of 2010');
 fact('ESP', 'months', 720 / (365 / 12), 'missoc', 'to a maximum of 720 calendar days', '720 days in months. The unemployment benefit is paid while hours are cut', '', [24, 'Maximum 2 years']);
 fact('ESP', 'pay', benefit('ESP'), 'missoc', 'the benefit paid is calculated in the same way as for full unemployment insurance benefits', 'As the unemployment benefit, which has a highest sum');
-fact('ESP', 'cost', company('ESP'), 'ec_short_time', 'in Spain the employer and the state pay pensions and sickness insurance contributions also for inactive periods of work', 'All contributions of the company. The state pays a part that the source doesn’t name, so this is at most');
+fact('ESP', 'cost', 0, 'missoc', 'the benefit paid is calculated in the same way as for full unemployment insurance benefits', '');
+fact('ESP', 'dues', company('ESP'), 'ec_short_time', 'in Spain the employer and the state pay pensions and sickness insurance contributions also for inactive periods of work', 'All contributions of the company. The state pays a part that the source doesn’t name, so this is at most');
 fact('SWE', 'months', 9, 'law_swe', 'för högst sex kalendermånader i följd', 'Six months, and three more if the trouble lasts', 'Only by an agreement with the staff, and only for trouble that nobody could foresee');
 said('law_swe', 'SWE', 'förlängas en gång med tre kalendermånader');
 fact('SWE', 'pay', 1 - 0.16 / 0.4, 'law_swe', '16 procent av ordinarie lön, om arbetstidsminskningen är 40 procent', 'With 40% fewer hours people lose 16% of their pay');
-fact('SWE', 'cost', (1 - 0.16 / 0.4) * (1 + company('SWE')) - 0.43, 'law_swe', 'motsvarar 43 procent av underlaget', 'What people get, with contributions, less the 43% of the lost pay that the state gives');
+fact('SWE', 'cost', 1 - 0.16 / 0.4 - 0.43, 'law_swe', 'motsvarar 43 procent av underlaget', 'What people get, less the 43% of the lost pay that the state gives');
+fact('SWE', 'dues', (1 - 0.16 / 0.4) * company('SWE'), 'law_swe', '16 procent av ordinarie lön, om arbetstidsminskningen är 40 procent', 'Contributions on what people get for idle hours');
 fact('TUR', 'months', 3, 'law_tur', 'işyerinde üç ayı aşmamak üzere kısa çalışma yapılabilir', '', 'The president may make it six');
 fact('TUR', 'pay', 0.6, 'law_tur', 'günlük ortalama brüt kazancının % 60’ıdır', '', 'At most one and a half times the minimum wage');
 fact('TUR', 'cost', 0, 'law_tur', 'Kısa çalışma halinde İşsizlik Sigortası Fonundan kısa çalışma ödeneği ödenir.', '');
+fact('TUR', 'dues', 0, 'law_tur', 'Kısa çalışma halinde İşsizlik Sigortası Fonundan kısa çalışma ödeneği ödenir.', '', 'The source names no contributions for these hours');
 fact('BRA', 'months', 5, 'law_bra', 'por um período de dois a cinco meses, para participação do empregado em curso', '', 'With a training course, by an agreement with the staff, and once in 16 months');
 fact('BRA', 'pay', benefit('BRA'), 'law_bra', 'valor da bolsa de qualificação profissional', 'As the unemployment benefit');
 fact('BRA', 'cost', 0, 'law_bra', 'O empregador poderá conceder ao empregado ajuda compensatória mensal, sem natureza salarial', '', 'The company may add something, it need not');
+fact('BRA', 'dues', 0, 'law_bra', 'O empregador poderá conceder ao empregado ajuda compensatória mensal, sem natureza salarial', '', 'What the company may add isn’t pay, so no contributions are due');
 const middleRate = (2 / 3 + 1 / 2) / 2;
 said('law_jpn', 'JPN', '2/3 中小企業 1/2 大企業');
 fact('JPN', 'months', 100 / DAYS, 'law_jpn', '支給日数の上限は1年100日、3年150日', '100 working days a year, in months');
 fact('JPN', 'pay', 0.6, 'law_jpn_rules', '平均賃金の６割以上であること', '', 'The least that the law allows');
-fact('JPN', 'cost', 0.6 * (1 - middleRate + company('JPN')), 'law_jpn', '2/3 中小企業 1/2 大企業', 'The state gives back two thirds to small companies and half to large ones. We take the middle, and add contributions');
-fact('USA', 'months', 26 / WEEKS, 'fed_short_time', 'The number of states with STC programs has remained unchanged at 27', '26 weeks in months, the usual length of the unemployment benefit', 'Only in some states');
+fact('JPN', 'cost', 0.6 * (1 - middleRate), 'law_jpn', '2/3 中小企業 1/2 大企業', 'The state gives back two thirds to small companies and half to large ones. We take the middle');
+fact('JPN', 'dues', 0.6 * company('JPN'), 'law_jpn_rules', '平均賃金の６割以上であること', 'Contributions on what people get for idle hours');
+fact('USA', 'months', 26 / WEEKS, 'law_usa_weeks', 'Most states provide up to a maximum of 26 weeks of UC benefits.', '26 weeks in months, the longest that most states pay unemployment benefits', 'Only in some states');
 fact('USA', 'pay', benefit('USA'), 'law_usa', 'the amount of unemployment compensation payable to any such employee is a pro rata portion of the unemployment compensation', 'As the unemployment benefit');
-fact('USA', 'cost', benefit('USA'), 'law_usa', '(1) the participation of an employer is voluntary', 'A company’s contributions rise with what its staff drew. We take it that it pays all of it back in time');
+fact('USA', 'cost', 0, 'law_usa', '(1) the participation of an employer is voluntary', '', 'A company’s contributions rise later with what its staff drew. They rise the same way after a layoff, so we count it in neither');
+fact('USA', 'dues', 0, 'law_usa', '(1) the participation of an employer is voluntary', '', 'None for hours without work. See the note on what the company pays');
 fact('USA', 'reach', 27 / 51, 'fed_short_time', 'The number of states with STC programs has remained unchanged at 27', '27 of 50 states and the capital, as if all had the same number of workers', 'Count of 2020');
 fact('CAN', 'months', 38 / WEEKS, 'law_can', '(creating a maximum of 38 weeks)', '38 weeks in months', 'Until March 2027 it is 76 weeks. Half as long is usual at first');
 fact('CAN', 'pay', benefit('CAN'), 'law_can', 'The Work-Sharing benefit is 55% of normal earnings, capped at the EI maximum', 'As the unemployment benefit, which has a highest sum');
 fact('CAN', 'cost', 0, 'law_can', 'Eligible workers receive EI Work-Sharing Benefits during their time off.', '');
+fact('CAN', 'dues', 0, 'law_can', 'Eligible workers receive EI Work-Sharing Benefits during their time off.', '', 'The source names no contributions for these hours');
 fact('IND', 'months', 45 / (365 / 12), 'law_ind', 'if during any period of twelve months, a worker is so laid-off for more than forty-five days, no such compensation shall be payable', '45 days in months', 'In workplaces of 50 and more');
 fact('IND', 'pay', 0.5, 'law_ind', 'compensation which shall be equal to fifty per cent. of the total of the basic wages and dearness allowance', '');
 fact('IND', 'cost', 0.5, 'law_ind', 'he shall be paid by the employer for all days during which he is so laid-off', '', 'The state pays nothing');
+fact('IND', 'dues', 0, 'law_ind', 'he shall be paid by the employer for all days during which he is so laid-off', '', 'The source names no contributions for these hours');
 
 // ---- the law was read and has nothing that a company can count on
 const NONE = 'Benefits do not exist';
@@ -238,7 +261,8 @@ fact('GBR', 'months', 0, 'law_gbr', '£41 a day for 5 days in any 3-month period
 said('law_kor', 'KOR', '근로자에게 지급한 금품의 2/3 지원 - 대규모기업 1/2');
 fact('KOR', 'months', 180 / (365 / 12), 'law_kor', '(연 180일)', '180 days a year, in months');
 fact('KOR', 'pay', 0.6, 'law_kor', '근로자에게 지급한 금품의 2/3 지원', 'We didn’t find the least that a company must pay in a text of the law that we could open. We take Japan’s 60%');
-fact('KOR', 'cost', 0.6 * (1 - middleRate + company('KOR')), 'law_kor', '- 대규모기업 1/2', 'The state gives back two thirds to small companies and half to large ones. We take the middle, and add contributions');
+fact('KOR', 'cost', 0.6 * (1 - middleRate), 'law_kor', '- 대규모기업 1/2', 'The state gives back two thirds to small companies and half to large ones. We take the middle');
+fact('KOR', 'dues', 0.6 * company('KOR'), 'law_kor', '근로자에게 지급한 금품의 2/3 지원', 'Contributions on what people get for idle hours');
 
 // ---- countries whose law we haven't read
 const read = new Set(facts.map((r) => r[0]));
@@ -257,13 +281,16 @@ const past = (iso3, what, value, year, words, calculated, note = '') => {
 };
 past('DEU', 'months', 6, 2008, '6 months at most in non-recession periods', '');
 past('DEU', 'pay', 0.6, 2008, '60% of foregone net wages for employees without children', '');
-past('DEU', 'cost', GERMAN, 2008, 'Employers pay SSC for pensions and health insurance on 80%of forgone earnings', 'The same share of the pay as today, with the rates of 2026');
+past('DEU', 'cost', 0, 2008, '60% of foregone net wages for employees without children', '', 'Paid by the state');
+past('DEU', 'dues', GERMAN, 2008, 'Employers pay SSC for pensions and health insurance on 80%of forgone earnings', 'The same share of the pay as today, with the rates of 2026');
 past('DEU', 'months', 18, 2009, '18 months (until December 210)', '', 'Made longer in the crisis');
 past('DEU', 'pay', 0.6, 2009, '60-67% of reference net wage', '');
-past('DEU', 'cost', GERMAN / 2, 2009, 'SSC reimbursed to employers by PES at 50% in the first 6 months of STW', 'Half of the contributions, with the rates of 2026. From the seventh month the state paid all of them, so this is at most');
+past('DEU', 'cost', 0, 2009, '60-67% of reference net wage', '', 'Paid by the state');
+past('DEU', 'dues', GERMAN / 2, 2009, 'SSC reimbursed to employers by PES at 50% in the first 6 months of STW', 'Half of the contributions, with the rates of 2026. From the seventh month the state paid all of them, so this is at most');
 past('ESP', 'months', 24, 2008, 'Maximum 2 years', '');
 past('ESP', 'pay', benefit('ESP'), 2008, 'Eligibility to UB in proportion to reduction in working time.', 'As the unemployment benefit of today');
-past('ESP', 'cost', company('ESP'), 2008, 'in Spain the employer and the state pay pensions and sickness insurance contributions also for inactive periods of work', 'All contributions of the company, so this is at most');
+past('ESP', 'cost', 0, 2008, 'Eligibility to UB in proportion to reduction in working time.', '', 'Paid by the state');
+past('ESP', 'dues', company('ESP'), 2008, 'in Spain the employer and the state pay pensions and sickness insurance contributions also for inactive periods of work', 'All contributions of the company, so this is at most');
 past('GRC', 'months', 0, 2009, 'schemes exist, nor have been temporarily introduced in response to the crisis, in Cyprus, Estonia, Greece, Malta and Sweden', '', 'The law of 2026 lets a company pay half for three months. Whether it did so then, this source doesn’t say');
 
 if (missing.length > 0) {
@@ -279,7 +306,7 @@ table('data/episodes/' + OWN, HEAD, then);
 table('data/episodes/checks/' + OWN, 'iso3,indicator,category,year,' + CHECKS, thenChecks);
 table('data/sources/' + OWN, 'source_id,title,publisher,url,accessed,licence', Object.entries(SOURCES).map(([id, [title, publisher, url]]) => [id, title, publisher, url, today, 'quoted for figures']));
 table('data/methods/' + OWN, 'method_id,title,explanation,formula,inputs', [
-  ['m_short_time', 'Shorter hours instead of layoffs, by law', 'In many countries a company with too little to do may cut hours and keep its staff. The state then pays a part of the hours that nobody works. We read in each law how long this may last, what people get for such an hour and what the company still pays, as shares of the pay for an hour of work.\n\nWhat the company pays\nIts part of what people get, and the contributions that it owes for idle hours. What the state gives back is taken off.\n\nWhat is left out\nCompanies often add something by agreement with their staff. That isn’t law, so it isn’t in here. Where the law pays as much as when somebody is out of work, we take the unemployment benefit of that country.', 'cost = company’s part of the pay + contributions for idle hours - what the state gives back', 'benefit_replacement|company_contribution_rate|worker_contribution_rate'],
+  ['m_short_time', 'Shorter hours instead of layoffs, by law', 'In many countries a company with too little to do may cut hours and keep its staff. The state then pays a part of the hours that nobody works. We read in each law how long this may last, what people get for such an hour and what the company still pays, as shares of the pay for an hour of work.\n\nWhat the company pays\nTwo things, kept apart because different people receive them: its part of what people get, and the contributions that it owes to the social insurances for idle hours. What the state gives back is taken off.\n\nBefore or after tax\nSome laws count pay before tax and tax what people get. Others count what is left after tax and tax nothing. Either way people keep about that share of what they usually have in the hand, so the app takes it from pay after tax.\n\nWhat is left out\nCompanies often add something by agreement with their staff. That isn’t law, so it isn’t in here. Where the law pays as much as when somebody is out of work, we take the unemployment benefit of that country.', 'cost = company’s part of what people get - what the state gives back; contributions = rate x pay that they are taken from', 'benefit_replacement|company_contribution_rate|worker_contribution_rate'],
   ['m_law_not_read', 'Where we haven’t read the law on shorter hours', 'We read the law, or a description of it, for 32 countries of Europe and seven others. For the rest we take it that a company can’t count on the state when it cuts hours. That is a guess: some of these countries may have such a law. In the simulation their companies then keep people only as long as that pays for the company itself.', 'months = 0', 'short_time_months'],
 ]);
 console.log(facts.length, 'facts,', then.length, 'of past years,', new Set(facts.map((r) => r[0])).size, 'countries');

@@ -1,16 +1,18 @@
 # Shorter hours instead of layoffs, and how long contracts last
 
-Facts for the rule on whom companies let go. Written on 30 December 2026. Scripts: `labour_short_time.mjs` and `labour_contract_length.mjs` in `scripts/data/`.
+Facts for the rule on whom companies let go. Written on 30 December 2026. Scripts: `labour_short_time.mjs`, `labour_contract_length.mjs` and `labour_slumps.mjs` in `scripts/data/`.
 
 | Fact | What it says | For |
 | --- | --- | --- |
 | `short_time_months` | How long a company may cut hours in a slump while the state pays a part, by law | all, 39 of them read |
 | `short_time_pay` | What a worker gets for an hour without work, as a share of its pay | 24 countries that have such a law |
-| `short_time_company_share` | What the company still pays for that hour, contributions included | the same 24 |
+| `short_time_company_pay` | The part of it that the company pays | the same 24 |
+| `short_time_company_contributions` | What the company owes to the social insurances for that hour | the same 24 |
 | `short_time_reach` | Share of workers where the law holds, if not everywhere | United States |
 | `temporary_months` | How long a job with an end date lasts | all, 33 measured |
+| `slump_months` | How long a slump lasts, from the country's own past | all, most from their own past |
 
-The state pays the rest: what people get, less the company's part, plus the contributions that the state gives back.
+The state pays the rest: what people get, less the company's part.
 
 ## Where it comes from
 
@@ -31,8 +33,8 @@ The script looks up every quote in the text again and stops when one is gone.
 - **Ordinary law only.** Longer times that a decree allows for now, as in Germany, Switzerland and Canada, are in the notes. The special rules of 2020 to 2022 are left out.
 - **What companies add by agreement is left out**, because it isn't law.
 - **As the unemployment benefit.** Many laws pay the same as when somebody is out of work. There we take the benefit that the app already has, which counts the highest sum too. In Italy that sum brings 80% down to 43% of average pay.
-- **Before or after tax.** Germany counts pay after tax, most others before. We keep what the law says.
-- **Weak spots.** In Spain the state pays a part of the contributions that our source doesn't name, so 31% is the most a company pays. Italy's extra contribution is that of 2010. Switzerland's contributions follow its neighbour Liechtenstein. Korea's 60% is Japan's. In the United States a company's contributions rise with what its staff drew; we take it that it pays all of it back, and that all states are of equal size.
+- **Before or after tax.** Germany counts pay after tax and doesn't tax the allowance. Most others count pay before tax and tax it. Either way people keep about that share of what they usually have in the hand.
+- **Weak spots.** In Spain the state pays a part of the contributions that our source doesn't name, so 31% is the most a company pays. Italy's extra contribution is that of 2010. Switzerland's contributions follow its neighbour Liechtenstein. Korea's 60% is Japan's. Portugal's contributions are those of 2010. In the United States a company's contributions rise later with what its staff drew, after a layoff as after shorter hours, so we count it in neither; and we take all states to be of equal size.
 
 ## In past crises
 
@@ -49,6 +51,10 @@ Eurostat counts jobs with an end date by length, from under a month to three yea
 | Spain | 4.0 (2007) | 4.0 |
 
 So the law on layoffs hardly tells Spain from Germany, but these contracts do: Spain had twice as many, and they ran out nearly three times as fast.
+
+## How long a slump lasts
+
+A company with too little to do has to guess how long that will last. We take it that it knows the past of its own country and nothing about the future. `slump_months` divides the years in which a country made less than in its best year before by the number of such slumps, since 1961: about 20 months in Germany, 14 in the United States, 60 in Greece. For past crises we count only the years before: 14 months for Germany in 2008, 24 for Greece, 12 for Spain. Wars and the end of a state count like any other slump, so a few numbers are very long, as in Ukraine.
 
 ## What the numbers can't say
 

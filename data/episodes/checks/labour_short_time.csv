@@ -1,11 +1,14 @@
 iso3,indicator,category,year,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
 DEU,short_time_months,,2008,range,,,,agrees,researcher-1,2026-12-30,Within what laws allow; no second source for this year
 DEU,short_time_pay,,2008,range,,,,agrees,researcher-1,2026-12-30,Within what laws allow; no second source for this year
-DEU,short_time_company_share,,2008,range,,,,agrees,researcher-1,2026-12-30,Within what laws allow; no second source for this year
+DEU,short_time_company_pay,,2008,range,,,,agrees,researcher-1,2026-12-30,Within what laws allow; no second source for this year
+DEU,short_time_company_contributions,,2008,range,,,,agrees,researcher-1,2026-12-30,Within what laws allow; no second source for this year
 DEU,short_time_months,,2009,range,,,,agrees,researcher-1,2026-12-30,Within what laws allow; no second source for this year
 DEU,short_time_pay,,2009,range,,,,agrees,researcher-1,2026-12-30,Within what laws allow; no second source for this year
-DEU,short_time_company_share,,2009,range,,,,agrees,researcher-1,2026-12-30,Within what laws allow; no second source for this year
+DEU,short_time_company_pay,,2009,range,,,,agrees,researcher-1,2026-12-30,Within what laws allow; no second source for this year
+DEU,short_time_company_contributions,,2009,range,,,,agrees,researcher-1,2026-12-30,Within what laws allow; no second source for this year
 ESP,short_time_months,,2008,range,,,,agrees,researcher-1,2026-12-30,Within what laws allow; no second source for this year
 ESP,short_time_pay,,2008,range,,,,agrees,researcher-1,2026-12-30,Within what laws allow; no second source for this year
-ESP,short_time_company_share,,2008,range,,,,agrees,researcher-1,2026-12-30,Within what laws allow; no second source for this year
+ESP,short_time_company_pay,,2008,range,,,,agrees,researcher-1,2026-12-30,Within what laws allow; no second source for this year
+ESP,short_time_company_contributions,,2008,range,,,,agrees,researcher-1,2026-12-30,Within what laws allow; no second source for this year
 GRC,short_time_months,,2009,range,,,,agrees,researcher-1,2026-12-30,Within what laws allow; no second source for this year
