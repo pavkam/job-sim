@@ -99,6 +99,8 @@ const WHO_RENTS: readonly IndicatorId[] = [
 /** Who buys what from whom, the largest tables last. */
 const TRADE: readonly IndicatorId[] = [
   'sector_value_added',
+  'sector_pay_share',
+  'sector_self_employed_share',
   'sector_household_share',
   'sector_export_share',
   'sector_inputs',

@@ -261,6 +261,8 @@ m_farm_family,f = 1 - \dfrac{Y_c}{Y},f: share of family farms in farm output [fa
 m_farm_capital,k = \dfrac{K}{L},"k: capital for each farm worker [farm_capital_per_worker] | K: machines, buildings, herds and planted trees, after wear | L: people who work on farms, in forests and in fishing",,
 m_mining_export_share_fill,"x = \tilde{x}","\tilde{x}: middle value of the eight countries where the ground earns the nearest to as much",,
 m_sector_accounts,"v_s = \dfrac{A}{Y} \cdot \dfrac{e_s\, p_s}{\sum_k e_k\, p_k}","A: value added of the section in the country's own accounts | Y: GDP | e_s: people at work in this kind of business | p_s: what one of them adds elsewhere, the middle country | k: all kinds in the section",,
+m_kind_pay_group,\text{share}(\text{kind}) = \text{share}(\text{group}),,,
+m_kind_pay_world,"\begin{aligned} \lambda &= \dfrac{\sum_c \lambda_c\, Y_c}{\sum_c Y_c} \\ o &= \dfrac{\sum_c o_c\, n_c}{\sum_c n_c} \end{aligned}","λ: pay of employees over what the business adds | Y: what the business adds in the country | o: share of its people who work for themselves | n: its people | c: country",,
 m_policy_rate_abroad,"\bar{i} = \dfrac{\sum_m i_m\, T_m}{\sum_m T_m}","i_m: rate that the central bank of money m sets | T_m: exports plus imports of all countries on that money | m: every money but the country's own",,
 m_tenants_filled,"t_q = t\, a_q","t: share of all households that rent | a_q: how many times the average this fifth has elsewhere, the middle country",,
 m_mining_fuel_share,"f = \dfrac{V_{\text{fuel}}}{V_{\text{fuel}} + V_{\text{ores}}}","V_{\text{fuel}}: what mines and wells for oil, gas and coal add to the economy | V_{\text{ores}}: what mines for ores, stone, sand and salt add",,

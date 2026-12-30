@@ -228,6 +228,8 @@ export const SECTIONS = {
   },
   industries: {
     valueAdded: 'sector_value_added',
+    paysEmployees: 'sector_pay_share',
+    workForThemselves: 'sector_self_employed_share',
     workers: 'employment_by_sector',
     buysFrom: 'sector_inputs',
     soldToHouseholds: 'sector_household_share',

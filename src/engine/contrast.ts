@@ -112,7 +112,14 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
   ],
   // Pay as surveys find it is a part of labour income, and says what people's time is worth to them against what they are offered.
   pay: ['labour_share', 'average_pay', 'profit_owned_abroad', 'profit_received_abroad'],
-  sectors: ['sector_value_added', 'sector_inputs', 'sector_household_share', 'sector_export_share'],
+  sectors: [
+    'sector_value_added',
+    'sector_inputs',
+    'sector_household_share',
+    'sector_export_share',
+    'sector_pay_share',
+    'sector_self_employed_share',
+  ],
   // Who sets the rate and how, the rate at the start, and how far inflation stands from what people expect.
   money: [
     'monetary_regime',

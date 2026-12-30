@@ -176,5 +176,9 @@ export function withExampleFacts(
   set('rent_running_rule', 0.5, 'prices');
   set('rent_running_rule', 0.5, 'contract_end');
   set('rent_contract_months', 12);
+  sectors.forEach(id => {
+    set('sector_pay_share', between(0.3, 0.7), id);
+    set('sector_self_employed_share', between(0, 0.5), id);
+  });
   return facts;
 }

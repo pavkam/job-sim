@@ -241,6 +241,14 @@ with $j$ labour income from the number of jobs alone and $w$ labour income per j
 
 **W13. Jobs from the state add nobody to benefits but those whom they push out, and leave some without income** where some were without the answer. Such a job takes someone who gets no unemployment benefits, and gives nobody benefits. Only who had one of the private jobs that it pushes out can come to them. Tested month by month in six countries that lose 3% of their jobs a year. Identity.
 
+**F0. Every kind of business pays at the start what its own accounts say** ([companies.test.ts](../../src/engine/proofs/companies.test.ts)). Employees of kind $s$ get $\lambda_s Y_s$, with $\lambda_s$ from the accounts (`sector_pay_share`). All income from work, $W$, is more than that, as it also holds what those who work for themselves earn. They get the rest: in every kind the same multiple $k$ of what others of their occupations earn on average, $A_s$, but never more than the kind adds:
+
+$$
+W_s = \lambda_s Y_s + \min(k A_s,\; Y_s - \lambda_s Y_s), \qquad \sum_s W_s = W.
+$$
+
+$k$ follows from the sum. Then the pay of one worker of a group in a kind is what the group earns on average, times one factor for the kind and one for the group, so that both the kinds and the groups add up. Checked in every country. Identity; that people who work for themselves earn alike in the same occupation is theory (they could do that work elsewhere), and the cap is accounting.
+
 ## Prices
 
 Cheaper goods and the price level ([Prices, the central bank and interest rates](money.md)). Proofs in [prices.test.ts](../../src/engine/proofs/prices.test.ts). Every amount in dollars is in prices of the start. With $W^{\text{mkt}}_{g,m}$ the pay the labour market sets, $W_{g,m}$ the pay shown, $c_m$ the price level from cheaper goods alone (`costLevel`, 1 at the start) and $Y^0$ GDP at the start:

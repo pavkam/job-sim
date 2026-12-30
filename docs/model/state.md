@@ -88,8 +88,8 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
-| Tax on pay | −68.0 | −54.9 |
-| Tax on profits | +2.7 | +6.2 |
+| Tax on pay | −68.3 | −57.1 |
+| Tax on profits | +2.7 | +6.5 |
 | Tax on property | −4.5 | −6.0 |
 | Tax on rents | −0.5 | −0.4 |
 | Tax on spending | −6.2 | +1.7 |
@@ -97,13 +97,13 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 | Benefits and support | +10.0 | +4.5 |
 | Health care | +0.7 | +0.6 |
 | Police and prisons | +3.1 | +1.6 |
-| Interest | +1.8 | +18.6 |
-| of that: to lenders here | +1.2 | +12.9 |
+| Interest | +1.7 | +18.5 |
+| of that: to lenders here | +1.2 | +12.8 |
 | of that: to lenders abroad | +0.5 | +5.7 |
-| Balance, change | −92 | −76 |
-| Debt, points of GDP | +0.77 | +2.05 |
+| Balance, change | −92 | −78 |
+| Debt, points of GDP | +0.77 | +2.03 |
 
-Lower pay costs the state more than the benefits it pays. Profits change by +119 billion, and the tax on them by +6.2 billion.
+Lower pay costs the state more than the benefits it pays. Profits change by +124 billion, and the tax on them by +6.5 billion.
 <!-- /example -->
 
 ## What it leaves out

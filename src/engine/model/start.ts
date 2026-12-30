@@ -10,6 +10,7 @@ import {
 } from '../../contract';
 import { RENT, SPENDING_KINDS } from '../spendingKinds';
 import type { Effects } from './effects';
+import { payOfKinds, payOfWorkers } from './kindPay';
 import { clamp } from './numbers';
 
 /** Everything about a country that stays the same during a run. Money is a yearly rate in dollars. */
@@ -60,6 +61,11 @@ export interface SectorStart {
   readonly sales: Float64Array;
   /** Jobs by kind of business s and group g at `s * 8 + g`. Adds up to the jobs of each group. */
   readonly jobs: Float64Array;
+  /**
+   * What one worker of group g earns a year in kind of business s, at `s * 8 + g`, US dollars. All workers of a group together earn what
+   * the group does, and each kind pays what its own accounts say, as near as both can hold (kindPay.ts).
+   */
+  readonly pay: Float64Array;
   /** What households buy directly from each kind of business, as a share of its sales. */
   readonly household: Float64Array;
   /**
@@ -179,13 +185,19 @@ export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy):
   const spending = wanted.map(one => one * fit);
 
   const sectors = sectorsOf(country, taxonomy, () =>
-    prepareSectors(taxonomy, jobs, maybe, {
-      consumption: consumption / gdp,
-      investment: investment / gdp,
-      state: state / gdp,
-      exports: exports / gdp,
-      kept: gdp / (gdp + Math.max(0, imports)),
-    }),
+    prepareSectors(
+      taxonomy,
+      jobs,
+      maybe,
+      {
+        consumption: consumption / gdp,
+        investment: investment / gdp,
+        state: state / gdp,
+        exports: exports / gdp,
+        kept: gdp / (gdp + Math.max(0, imports)),
+      },
+      { income, gdp },
+    ),
   );
   return {
     total,
@@ -397,6 +409,7 @@ function prepareSectors(
   groupJobs: readonly number[],
   maybe: (indicator: IndicatorId, ...category: string[]) => number | undefined,
   demand: Demand,
+  { income, gdp }: { readonly income: readonly number[]; readonly gdp: number },
 ): SectorStart {
   const count = sectors.length;
   const ids = sectors.map(({ id }) => id);
@@ -495,11 +508,35 @@ function prepareSectors(
     return reaction.map(value => (found > 0 ? (value * wanted) / found : wanted));
   };
 
+  const jobs = jobsBySector(ids, groupJobs, maybe);
+  const ofGroup = income.map((own, g) => (own * groupJobs[g]!) / gdp);
+  const hasPeople = (s: number) => jobs.subarray(s * GROUPS, (s + 1) * GROUPS).some(n => n > 0);
+  const accounts = ids.map(id => maybe('sector_pay_share', id));
+  // Without accounts every worker of a group earns the same everywhere.
+  const pay = accounts.every(share => share !== undefined)
+    ? payOfWorkers(
+        jobs,
+        payOfKinds({
+          added: valueAdded.map((value, s) => (hasPeople(s) ? value : 0)),
+          employees: accounts,
+          ownWork: ids.map(
+            (id, s) =>
+              ((maybe('sector_self_employed_share', id) ?? 0) *
+                income.reduce((sum, own, g) => sum + own * jobs[s * GROUPS + g]!, 0)) /
+              gdp,
+          ),
+          all: ofGroup.reduce((a, b) => a + b, 0),
+        }),
+        ofGroup,
+      ).map(one => one * gdp)
+    : jobs.map((_, k) => income[k % GROUPS]!);
+
   return {
     count,
     valueAdded,
     sales: Float64Array.from(sales),
-    jobs: jobsBySector(ids, groupJobs, maybe),
+    jobs,
+    pay,
     household: Float64Array.from(direct, ({ c }) => c),
     passOn,
     behind,

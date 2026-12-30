@@ -1191,6 +1191,22 @@ export const INDICATORS = [
     what: 'What this kind of business adds to GDP',
   },
   {
+    id: 'sector_pay_share',
+    unit: 'ratio',
+    by: 'sector',
+    topic: 'economy',
+    need: 'engine',
+    what: 'Of what this kind of business adds, the part that it pays its employees',
+  },
+  {
+    id: 'sector_self_employed_share',
+    unit: 'share',
+    by: 'sector',
+    topic: 'economy',
+    need: 'engine',
+    what: 'Of the people in this kind of business, those who work for themselves',
+  },
+  {
     id: 'sector_automatable_cost_share',
     unit: 'share',
     by: 'sector',

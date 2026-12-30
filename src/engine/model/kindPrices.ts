@@ -110,10 +110,9 @@ export function budgetsOf(
   const pay = ids.map((_, s) => {
     let sum = 0;
     for (let g = 0; g < GROUPS; g++) {
-      sum += sectors.jobs[s * GROUPS + g]! * start.income[g]!;
+      sum += sectors.jobs[s * GROUPS + g]! * sectors.pay[s * GROUPS + g]!;
     }
-    // A business can't pay more than it adds itself. Where the sources on jobs and on value added disagree, it pays all of that.
-    return Math.min(sum, sectors.valueAdded[s]! * gdp);
+    return sum;
   });
   type Part = ReturnType<typeof empty>;
   /** Splits all that is bought between these baskets. `other` says who gets what no budget names. */

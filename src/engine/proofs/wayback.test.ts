@@ -130,7 +130,9 @@ describe('the way back from a lasting fall of demand', () => {
       /** What all places of a group make at the start, as a share of GDP: in each kind of business by their part of its pay. */
       const made = new Float64Array(groups);
       for (let s = 0; s < sectors.count; s++) {
-        const pay = income.map((own, g) => own * sectors.jobs[s * groups + g]!);
+        const pay = income.map(
+          (_, g) => sectors.pay[s * groups + g]! * sectors.jobs[s * groups + g]!,
+        );
         const all = pay.reduce((sum, own) => sum + own, 0);
         pay.forEach((own, g) => (made[g]! += all > 0 ? (sectors.valueAdded[s]! * own) / all : 0));
       }

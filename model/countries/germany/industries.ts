@@ -108,6 +108,219 @@ export const industries: Industries = {
       ),
     ),
   ),
+  paysEmployees: joined(
+    measured(
+      list('ratio', {
+        agri: 0.2753,
+        mining: 0.5639,
+        utilities: 0.3862,
+        construction: 0.5499,
+        info_comms: 0.6931,
+        real_estate: 0.05887,
+        admin_support: 0.5807,
+        public_admin: 0.7932,
+        education: 0.7933,
+        arts_sport: 0.5584,
+        personal_household: 0.6676,
+      }),
+      from.eurostatNamaPay.at(
+        {
+          agri: 'Eurostat nama_10_a64, D1 over B1G at current prices, NACE A, 2025',
+          mining: 'Eurostat nama_10_a64, D1 over B1G at current prices, NACE B, 2025',
+          utilities: 'Eurostat nama_10_a64, D1 over B1G at current prices, NACE D E, 2025',
+          construction: 'Eurostat nama_10_a64, D1 over B1G at current prices, NACE F, 2025',
+          info_comms: 'Eurostat nama_10_a64, D1 over B1G at current prices, NACE J, 2025',
+          real_estate: 'Eurostat nama_10_a64, D1 over B1G at current prices, NACE L, 2025',
+          admin_support: 'Eurostat nama_10_a64, D1 over B1G at current prices, NACE N, 2025',
+          public_admin: 'Eurostat nama_10_a64, D1 over B1G at current prices, NACE O, 2025',
+          education: 'Eurostat nama_10_a64, D1 over B1G at current prices, NACE P, 2025',
+          arts_sport: 'Eurostat nama_10_a64, D1 over B1G at current prices, NACE R, 2025',
+          personal_household: 'Eurostat nama_10_a64, D1 over B1G at current prices, NACE S T, 2025',
+        },
+        2025,
+      ),
+    ),
+    measured(
+      list('ratio', {
+        mfg_food: 0.7317,
+        mfg_light: 0.6562,
+        mfg_process: 0.5661,
+        mfg_metal: 0.6992,
+        mfg_elec_veh: 0.5523,
+        wholesale: 0.5144,
+        retail: 0.6468,
+        transport: 0.5908,
+        logistics: 0.6729,
+        banking: 0.6436,
+        insurance: 0.4039,
+        health: 0.7678,
+        social_care: 0.821,
+      }),
+      from.oecdSupplyUse.at(
+        {
+          mfg_food:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities C10T12, 2023',
+          mfg_light:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities C13T15 C16 C17 C18 C31_32, 2023',
+          mfg_process:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities C19 C20 C21 C22 C23, 2023',
+          mfg_metal:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities C24 C25 C28 C33, 2023',
+          mfg_elec_veh:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities C26 C27 C29 C30, 2023',
+          wholesale:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities G46, 2023',
+          retail:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities G45 G47, 2023',
+          transport:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities H49 H50 H51, 2023',
+          logistics:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities H52 H53, 2023',
+          banking:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities K64 K66, 2023',
+          insurance:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities K65, 2023',
+          health:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities Q86, 2023',
+          social_care:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities Q87_88, 2023',
+        },
+        2023,
+      ),
+    ),
+    estimated(
+      list('ratio', {
+        hotels: 0.6828,
+        food_service: 0.6828,
+        legal_account: 0.7536,
+        prof_other: 0.7536,
+      }),
+      method.kindPayGroup,
+      from.eurostatNamaPay.at(
+        {
+          legal_account: 'Eurostat nama_10_a64, D1 over B1G at current prices, NACE M, 2025',
+          prof_other: 'Eurostat nama_10_a64, D1 over B1G at current prices, NACE M, 2025',
+          rest: 'Eurostat nama_10_a64, D1 over B1G at current prices, NACE I, 2025',
+        },
+        2025,
+        {
+          legal_account: 'Published only for a wider group: M',
+          prof_other: 'Published only for a wider group: M',
+          rest: 'Published only for a wider group: I',
+        },
+      ),
+    ),
+  ),
+  workForThemselves: joined(
+    measured(
+      list('share', {
+        agri: 0.4034,
+        mining: 0,
+        utilities: 0,
+        construction: 0.147,
+        info_comms: 0.09628,
+        real_estate: 0.1955,
+        admin_support: 0.1044,
+        public_admin: 0,
+        education: 0.05651,
+        arts_sport: 0.2464,
+        personal_household: 0.1867,
+      }),
+      from.ilostatStatusKind.at(
+        {
+          agri: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 A, 2025',
+          mining:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 B, 2025',
+          utilities:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 D E, 2025',
+          construction:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 F, 2025',
+          info_comms:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 J, 2025',
+          real_estate:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 L, 2025',
+          admin_support:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 N, 2025',
+          public_admin:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 O, 2025',
+          education:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 P, 2025',
+          arts_sport:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 R, 2025',
+          personal_household:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 S T, 2025',
+        },
+        2025,
+      ),
+    ),
+    estimated(
+      list('share', {
+        mfg_food: 0.03064,
+        mfg_light: 0.03064,
+        mfg_process: 0.03064,
+        mfg_metal: 0.03064,
+        mfg_elec_veh: 0.03064,
+        wholesale: 0.07752,
+        retail: 0.07752,
+        transport: 0.04126,
+        logistics: 0.04126,
+        hotels: 0.1202,
+        food_service: 0.1202,
+        banking: 0.09398,
+        insurance: 0.09398,
+        legal_account: 0.2004,
+        prof_other: 0.2004,
+        health: 0.07362,
+        social_care: 0.07362,
+      }),
+      method.kindPayGroup,
+      from.ilostatStatusKind.at(
+        {
+          wholesale:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 G, 2025',
+          retail:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 G, 2025',
+          transport:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 H, 2025',
+          logistics:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 H, 2025',
+          hotels:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 I, 2025',
+          food_service:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 I, 2025',
+          banking:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 K, 2025',
+          insurance:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 K, 2025',
+          legal_account:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 M, 2025',
+          prof_other:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 M, 2025',
+          health:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 Q, 2025',
+          social_care:
+            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 Q, 2025',
+          rest: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 C, 2025',
+        },
+        2025,
+        {
+          wholesale: 'Published only for a wider group: G',
+          retail: 'Published only for a wider group: G',
+          transport: 'Published only for a wider group: H',
+          logistics: 'Published only for a wider group: H',
+          hotels: 'Published only for a wider group: I',
+          food_service: 'Published only for a wider group: I',
+          banking: 'Published only for a wider group: K',
+          insurance: 'Published only for a wider group: K',
+          legal_account: 'Published only for a wider group: M',
+          prof_other: 'Published only for a wider group: M',
+          health: 'Published only for a wider group: Q',
+          social_care: 'Published only for a wider group: Q',
+          rest: 'Published only for a wider group: C',
+        },
+      ),
+    ),
+  ),
   workers: estimated(
     list('share', {
       agri: 0.010926,

@@ -415,6 +415,10 @@ export interface Crime {
 export interface Industries {
   /** What this kind of business adds to GDP. */
   readonly valueAdded: Known<'of GDP', By<Industry>>;
+  /** Of what it adds, the part that it pays its employees. */
+  readonly paysEmployees: Known<'ratio', By<Industry>>;
+  /** Of the people in it, those who work for themselves. */
+  readonly workForThemselves: Known<'share', By<Industry>>;
   /** Share of all workers in this kind of business. */
   readonly workers?: Known<'share', By<Industry>>;
   /** Bought from the second sector for each dollar the first one sells. */

@@ -204,7 +204,7 @@ export function beginOutput(setup: OutputSetup): Output {
       let grown = 0;
       let empty = 0;
       for (let g = 0; g < GROUPS; g++) {
-        const value = setup.sectors.jobs[s * GROUPS + g]! * setup.income[g]!;
+        const value = setup.sectors.jobs[s * GROUPS + g]! * setup.sectors.pay[s * GROUPS + g]!;
         work += value;
         if (setup.jobs0[g]! > 0) {
           missing += (value * setup.shock[g]!) / setup.jobs0[g]!;

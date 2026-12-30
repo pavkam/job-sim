@@ -1040,6 +1040,16 @@ export const capitalFill: Method = {
   explanation:
     'The median of the measured countries in Europe and the OECD, for each kind of business. It is not scaled by the Penn World Table: across the measured countries its capital per GDP, which holds homes and is in prices of 2021, does not follow the capital of businesses at replacement cost (the measured ratio of the two runs from 0.16 to 0.81).',
 };
+export const kindPayGroup: Method = {
+  title: 'Kinds of business that are published only together',
+  explanation:
+    'Some accounts and surveys publish several of our kinds of business as one, for example hotels together with restaurants, or all factories. Then each of them gets the figure of the group. How they differ inside the group is not known from this source.',
+};
+export const kindPayWorld: Method = {
+  title: 'The world: all countries together',
+  explanation:
+    'For pay we add up what this kind of business pays in every country and divide by all that it adds. For people who work for themselves we add up the people and divide by all who work in this kind of business. Countries with a guess count with their guess.',
+};
 export const payMedian: Method = {
   title: 'The middle pay against the average',
   explanation:

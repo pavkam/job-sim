@@ -43,12 +43,12 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Main run | Band |
 | --- | --- | --- |
-| GDP, change | −0.05% | −0.13% to 0.01% |
-| Household spending, change | 0.12% | 0.04% to 0.19% |
-| Unemployment rate | 4.61% | 4.51% to 4.69% |
+| GDP, change | −0.05% | −0.12% to 0.01% |
+| Household spending, change | 0.12% | 0.04% to 0.18% |
+| Unemployment rate | 4.62% | 4.51% to 4.69% |
 | Chance of unrest within a year | 2.1% | 0.5% to 5.4%, its three rules at their ends |
 
-- **Drivers of GDP**: `capital_gap_months` (0.03% at its low end, −0.04% at its high end), `wage_curve` (−0.05% at its low end, −0.06% at its high end), `jobs_per_output_first_year`. Of unemployment: `labour_demand_elasticity` (4.72% at its low end, 4.56% at its high end), `wage_curve`, `jobs_per_output_first_year`.
+- **Drivers of GDP**: `capital_gap_months` (0.04% at its low end, −0.04% at its high end), `wage_curve` (−0.05% at its low end, −0.06% at its high end), `jobs_per_output_first_year`. Of unemployment: `labour_demand_elasticity` (4.72% at its low end, 4.55% at its high end), `wage_curve`, `jobs_per_output_first_year`.
 - **Unrest is the least sure result.** Its chance spans a factor of 11. Never show it without its range.
 <!-- /example -->
 

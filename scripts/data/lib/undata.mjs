@@ -14,11 +14,17 @@ const TO = 2025;
 const ALSO = { 'Cabo Verde': 'CPV', Czechia: 'CZE', Eswatini: 'SWZ', 'Faroe Islands': 'FRO', 'Viet Nam': 'VNM', 'Tanzania - Mainland': 'TZA', 'China, Hong Kong Special Administrative Region': 'HKG', 'China, Macao Special Administrative Region': 'MAC', Curaçao: 'CUW', 'Sint Maarten': 'SXM', Türkiye: 'TUR', 'State of Palestine': 'PSE', Kosovo: 'XKX', 'United Kingdom': 'GBR', Netherlands: 'NLD', "Côte d'Ivoire": 'CIV', "Lao People's Democratic Republic": 'LAO', 'Republic of Moldova': 'MDA' };
 const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&#39;|\u2019/g, "'").replace(/\(.*?\)/g, '').replace(/^the /i, '').toLowerCase().trim();
 
+/** From a country's name, as the UN writes it, to its iso3. `listOfCountries` holds pairs of name and code. */
+export function codesByName(listOfCountries) {
+  const iso = new Map(listOfCountries.map(([name, code]) => [plain(name), code]));
+  Object.entries(ALSO).forEach(([name, code]) => iso.set(plain(name), code));
+  return (name) => iso.get(plain(name));
+}
+
 /** iso3 -> list of { year, series, is: code -> value in the country's money }, the newest first and, in a year, the newest series first. */
 export function readAccounts(listOfCountries) {
   mkdirSync(RAW, { recursive: true });
-  const iso = new Map(listOfCountries.map(([name, code]) => [plain(name), code]));
-  Object.entries(ALSO).forEach(([name, code]) => iso.set(plain(name), code));
+  const codeOf = codesByName(listOfCountries);
   const found = new Map();
   const unknown = new Set();
   for (let year = FROM; year <= TO; year += 1) {
@@ -32,7 +38,7 @@ export function readAccounts(listOfCountries) {
       if (c.length < 11) {
         continue;
       }
-      const code = iso.get(plain(c[0]));
+      const code = codeOf(c[0]);
       if (!code) {
         unknown.add(c[0]);
         continue;

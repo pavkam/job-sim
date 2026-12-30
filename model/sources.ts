@@ -4516,6 +4516,31 @@ export const eurostatVaIndustry = source({
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a64/default/table',
   read: '2026-12-30',
 });
+export const undataPay = source({
+  title:
+    'National Accounts Official Country Data, Table 2.6: output, value added and pay by industries at current prices',
+  publisher: 'United Nations Statistics Division, as reported by each country',
+  url: 'https://data.un.org/Data.aspx?d=SNA&f=group_code%3a206',
+  read: '2026-12-30',
+});
+export const eurostatNamaPay = source({
+  title: 'National accounts by 64 industries: pay of employees and value added',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a64/default/table',
+  read: '2026-12-30',
+});
+export const oursKindSum = source({
+  title: 'Our own sum of all countries: pay and people by kind of business',
+  publisher: 'If AI Works research team',
+  url: 'docs/research/pay_by_kind.md',
+  read: '2026-12-30',
+});
+export const ilostatStatusKind = source({
+  title: 'Employment by status in employment and economic activity',
+  publisher: 'International Labour Organization, ILOSTAT',
+  url: 'https://ilostat.ilo.org/data/',
+  read: '2026-12-30',
+});
 export const iloPaySpread = source({
   title:
     'Monthly pay of employees: average, median and Gini index, and the Gini index of hourly pay by occupation',

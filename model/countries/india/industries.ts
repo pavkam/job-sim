@@ -61,6 +61,210 @@ export const industries: Industries = {
       ),
     ),
   ),
+  paysEmployees: joined(
+    measured(
+      list('ratio', {
+        agri: 0.1486,
+        mining: 0.2422,
+        mfg_food: 0.2531,
+        mfg_light: 0.2532,
+        mfg_process: 0.2531,
+        mfg_metal: 0.2531,
+        utilities: 0.3232,
+        construction: 0.686,
+        transport: 0.3113,
+        info_comms: 0.3622,
+        insurance: 0.3438,
+        real_estate: 0.03583,
+        legal_account: 0.3656,
+        admin_support: 0.3656,
+        public_admin: 0.8705,
+        education: 0.6309,
+        arts_sport: 0.6309,
+        personal_household: 0.6309,
+      }),
+      from.oecdSupplyUse.at(
+        {
+          agri: 'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities A01 A02 A03, 2021',
+          mining:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities B, 2021',
+          mfg_food:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities C10 C11 C12, 2021',
+          mfg_light:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities C13 C14 C15 C16 C17 C18 C31 C32, 2021',
+          mfg_process:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities C19 C20 C21 C22 C23, 2021',
+          mfg_metal:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities C24 C25 C28 C33, 2021',
+          utilities:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities D E, 2021',
+          construction:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities F, 2021',
+          transport:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities H49 H50 H51, 2021',
+          info_comms:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities J, 2021',
+          insurance:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities K65, 2021',
+          real_estate:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities L, 2021',
+          legal_account:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities M69, 2021',
+          admin_support:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities N, 2021',
+          public_admin:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities O, 2021',
+          education:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities P, 2021',
+          arts_sport:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities R, 2021',
+          personal_household:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities S, 2021',
+        },
+        2021,
+      ),
+    ),
+    estimated(
+      list('ratio', {
+        mfg_elec_veh: 0.2531,
+        wholesale: 0.1496,
+        retail: 0.1496,
+        logistics: 0.3089,
+        hotels: 0.3463,
+        food_service: 0.3463,
+        banking: 0.3438,
+        prof_other: 0.3656,
+        health: 0.6309,
+        social_care: 0.6309,
+      }),
+      method.kindPayGroup,
+      from.oecdSupplyUse.at(
+        {
+          mfg_elec_veh:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities C, 2021',
+          logistics:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities H, 2021',
+          hotels:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities I, 2021',
+          food_service:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities I, 2021',
+          banking:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities K, 2021',
+          prof_other:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities M, 2021',
+          health:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities Q, 2021',
+          social_care:
+            'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities Q, 2021',
+          rest: 'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities G, 2021',
+        },
+        2021,
+        {
+          mfg_elec_veh: 'Published only for a wider group: C',
+          logistics: 'Published only for a wider group: H',
+          hotels: 'Published only for a wider group: I',
+          food_service: 'Published only for a wider group: I',
+          banking: 'Published only for a wider group: K',
+          prof_other: 'Published only for a wider group: M',
+          health: 'Published only for a wider group: Q',
+          social_care: 'Published only for a wider group: Q',
+          rest: 'Published only for a wider group: G',
+        },
+      ),
+    ),
+  ),
+  workForThemselves: measured(
+    list('share', {
+      agri: 0.9851,
+      mining: 0.399,
+      mfg_food: 0.6593,
+      mfg_light: 0.6488,
+      mfg_process: 0.4299,
+      mfg_metal: 0.3797,
+      mfg_elec_veh: 0.07617,
+      utilities: 0.2774,
+      construction: 0.8937,
+      wholesale: 0.6101,
+      retail: 0.7235,
+      transport: 0.6659,
+      logistics: 0.2822,
+      hotels: 0.1768,
+      food_service: 0.6836,
+      info_comms: 0.1201,
+      banking: 0.1211,
+      insurance: 0.326,
+      real_estate: 0.7547,
+      legal_account: 0.48,
+      prof_other: 0.4285,
+      admin_support: 0.2847,
+      public_admin: 0.007683,
+      education: 0.1254,
+      health: 0.1479,
+      social_care: 0.02933,
+      arts_sport: 0.688,
+      personal_household: 0.4191,
+    }),
+    from.ilostatStatusKind.at(
+      {
+        agri: 'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 A01 A02 A03, 2025',
+        mining:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 B05 B06 B07 B08 B09, 2025',
+        mfg_food:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 C10 C11 C12, 2025',
+        mfg_light:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 C13 C14 C15 C16 C17 C18 C31 C32, 2025',
+        mfg_process:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 C19 C20 C21 C22 C23, 2025',
+        mfg_metal:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 C24 C25 C28 C33, 2025',
+        mfg_elec_veh:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 C26 C27 C29 C30, 2025',
+        utilities:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 D35 E36 E37 E38 E39, 2025',
+        construction:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 F41 F42 F43, 2025',
+        wholesale:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 G46, 2025',
+        retail:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 G45 G47, 2025',
+        transport:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 H49 H50 H51, 2025',
+        logistics:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 H52 H53, 2025',
+        hotels:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 I55, 2025',
+        food_service:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 I56, 2025',
+        info_comms:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 J58 J59 J60 J61 J62 J63, 2025',
+        banking:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 K64 K66, 2025',
+        insurance:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 K65, 2025',
+        real_estate:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 L68, 2025',
+        legal_account:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 M69, 2025',
+        prof_other:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 M70 M71 M72 M73 M74 M75, 2025',
+        admin_support:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 N77 N78 N79 N80 N81 N82, 2025',
+        public_admin:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 O84, 2025',
+        education:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 P85, 2025',
+        health:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 Q86, 2025',
+        social_care:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 Q87 Q88, 2025',
+        arts_sport:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 R90 R91 R92 R93, 2025',
+        personal_household:
+          'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 S94 S95 S96 T97, 2025',
+      },
+      2025,
+    ),
+  ),
   workers: estimated(
     list('share', {
       agri: 0.415187,

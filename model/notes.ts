@@ -1175,6 +1175,26 @@ export const jobFindingRate3 =
   'Chance per month, derived from the quarterly share of unemployed who are employed three months later';
 export const jobFindingRate4 =
   'No unemployment data for this country, so the monthly chance of finding a job is the median of similar countries (their values are published or estimated from their published long-term unemployment).';
+export const sectorSelfEmployedShare = 'Published only for a wider group: C';
+export const sectorSelfEmployedShare2 = 'Published only for a wider group: G';
+export const sectorSelfEmployedShare3 = 'Published only for a wider group: H';
+export const sectorSelfEmployedShare4 = 'Published only for a wider group: I';
+export const sectorSelfEmployedShare5 = 'Published only for a wider group: K';
+export const sectorSelfEmployedShare6 = 'Published only for a wider group: M';
+export const sectorSelfEmployedShare7 = 'Published only for a wider group: Q';
+export const sectorPayShare = 'Published only for a wider group: B+C+D+E';
+export const sectorPayShare2 = 'Published only for a wider group: C';
+export const sectorPayShare3 = 'Published only for a wider group: G';
+export const sectorPayShare4 = 'Published only for a wider group: H';
+export const sectorPayShare5 = 'Published only for a wider group: I';
+export const sectorPayShare6 = 'Published only for a wider group: K';
+export const sectorPayShare7 = 'Published only for a wider group: M';
+export const sectorPayShare8 = 'Published only for a wider group: M+N';
+export const sectorPayShare9 = 'Published only for a wider group: M69_70';
+export const sectorPayShare10 = 'Published only for a wider group: M69_M70';
+export const sectorPayShare11 = 'Published only for a wider group: M69_M70 M71 M72 M73 M74_M75';
+export const sectorPayShare12 = 'Published only for a wider group: Q';
+export const sectorPayShare13 = 'Published only for a wider group: R+S+T';
 export const foreignBornWorkerShare = 'Estimated, not measured';
 export const foreignBornWorkerShare2 = 'Share of all people at work who are born abroad';
 export const foreignBornShareByGroup = 'Estimated, not measured';

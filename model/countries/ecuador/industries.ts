@@ -136,6 +136,221 @@ export const industries: Industries = {
       ),
     ),
   ),
+  paysEmployees: joined(
+    measured(
+      list('ratio', {
+        agri: 0.3507,
+        mining: 0.1165,
+        construction: 0.3137,
+        info_comms: 0.4657,
+        real_estate: 0.031,
+        public_admin: 0.7268,
+        education: 0.8573,
+        arts_sport: 0.5233,
+      }),
+      from.undataPay.at(
+        {
+          agri: 'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 A, 2024',
+          mining:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 B, 2024',
+          construction:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 F, 2024',
+          info_comms:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 J, 2024',
+          real_estate:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 L, 2024',
+          public_admin:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 O, 2024',
+          education:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 P, 2024',
+          arts_sport:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 R, 2024',
+        },
+        2024,
+      ),
+    ),
+    estimated(
+      list('ratio', {
+        mfg_food: 0.3632,
+        mfg_light: 0.3632,
+        mfg_process: 0.3632,
+        mfg_metal: 0.3632,
+        mfg_elec_veh: 0.3632,
+        utilities: 0.2887,
+        wholesale: 0.3917,
+        retail: 0.3917,
+        transport: 0.3121,
+        logistics: 0.3121,
+        hotels: 0.5156,
+        food_service: 0.5156,
+        banking: 0.354,
+        insurance: 0.354,
+        legal_account: 0.4306,
+        prof_other: 0.4306,
+        admin_support: 0.4306,
+        health: 0.7876,
+        social_care: 0.7876,
+        personal_household: 0.728,
+      }),
+      method.kindPayGroup,
+      from.undataPay.at(
+        {
+          utilities:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 B+C+D+E, 2024',
+          wholesale:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 G, 2024',
+          retail:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 G, 2024',
+          transport:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 H, 2024',
+          logistics:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 H, 2024',
+          hotels:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 I, 2024',
+          food_service:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 I, 2024',
+          banking:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 K, 2024',
+          insurance:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 K, 2024',
+          legal_account:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 M, 2024',
+          prof_other:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 M, 2024',
+          admin_support:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 M+N, 2024',
+          health:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 Q, 2024',
+          social_care:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 Q, 2024',
+          personal_household:
+            'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 R+S+T, 2024',
+          rest: 'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 C, 2024',
+        },
+        2024,
+        {
+          utilities: 'Published only for a wider group: B+C+D+E',
+          wholesale: 'Published only for a wider group: G',
+          retail: 'Published only for a wider group: G',
+          transport: 'Published only for a wider group: H',
+          logistics: 'Published only for a wider group: H',
+          hotels: 'Published only for a wider group: I',
+          food_service: 'Published only for a wider group: I',
+          banking: 'Published only for a wider group: K',
+          insurance: 'Published only for a wider group: K',
+          legal_account: 'Published only for a wider group: M',
+          prof_other: 'Published only for a wider group: M',
+          admin_support: 'Published only for a wider group: M+N',
+          health: 'Published only for a wider group: Q',
+          social_care: 'Published only for a wider group: Q',
+          personal_household: 'Published only for a wider group: R+S+T',
+          rest: 'Published only for a wider group: C',
+        },
+      ),
+    ),
+  ),
+  workForThemselves: joined(
+    measured(
+      list('share', {
+        agri: 0.655,
+        mfg_light: 0.5673,
+        mfg_process: 0.1673,
+        mfg_metal: 0.4225,
+        mfg_elec_veh: 0.1053,
+        utilities: 0.07129,
+        construction: 0.2055,
+        wholesale: 0.4856,
+        retail: 0.6274,
+        transport: 0.7234,
+        logistics: 0.6689,
+        hotels: 0.1159,
+        food_service: 0.5498,
+        info_comms: 0.2683,
+        banking: 0.08169,
+        insurance: 0.1337,
+        real_estate: 0.2199,
+        legal_account: 0.6492,
+        prof_other: 0.5654,
+        admin_support: 0.4298,
+        public_admin: 0.02401,
+        education: 0.1125,
+        health: 0.282,
+        social_care: 0.5218,
+        arts_sport: 0.5072,
+        personal_household: 0.3806,
+      }),
+      from.ilostatStatusKind.at(
+        {
+          agri: 'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 A01 A02 A03, 2025',
+          mfg_light:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 C13 C14 C15 C16 C17 C18 C31 C32, 2025',
+          mfg_process:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 C19 C20 C21 C22 C23, 2025',
+          mfg_metal:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 C24 C25 C28 C33, 2025',
+          mfg_elec_veh:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 C26 C27 C29 C30, 2025',
+          utilities:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 D35 E36 E37 E38 E39, 2025',
+          construction:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 F41 F42 F43, 2025',
+          wholesale:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 G46, 2025',
+          retail:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 G45 G47, 2025',
+          transport:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 H49 H50 H51, 2025',
+          logistics:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 H52 H53, 2025',
+          hotels:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 I55, 2025',
+          food_service:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 I56, 2025',
+          info_comms:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 J58 J59 J60 J61 J62 J63, 2025',
+          banking:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 K64 K66, 2025',
+          insurance:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 K65, 2025',
+          real_estate:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 L68, 2025',
+          legal_account:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 M69, 2025',
+          prof_other:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 M70 M71 M72 M73 M74 M75, 2025',
+          admin_support:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 N77 N78 N79 N80 N81 N82, 2025',
+          public_admin:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 O84 U99, 2025',
+          education:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 P85, 2025',
+          health:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 Q86, 2025',
+          social_care:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 Q87 Q88, 2025',
+          arts_sport:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 R90 R91 R92 R93, 2025',
+          personal_household:
+            'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 S94 S95 S96 T97, 2025',
+        },
+        2025,
+      ),
+    ),
+    measured(
+      list('share', { mining: 0.06106 }),
+      from.ilostatStatusKind.at(
+        'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 B05 B06 B07 B08 B09, 2019',
+        2019,
+      ),
+    ),
+    measured(
+      list('share', { mfg_food: 0.2961 }),
+      from.ilostatStatusKind.at(
+        'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 C10 C11 C12, 2024',
+        2024,
+      ),
+    ),
+  ),
   workers: estimated(
     list('share', {
       agri: 0.323339,
