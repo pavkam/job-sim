@@ -22,6 +22,12 @@
   pointer-events: auto;
 }
 
+.pill[data-next='true'] {
+  border-color: var(--sun);
+  background: var(--sun);
+  color: var(--ink);
+}
+
 /* In a run of the whole world: one line and the way to a country, on the dark map and on the light stage. */
 .oneCountry {
   display: flex;
@@ -55,6 +61,17 @@
   color: inherit;
   font: inherit;
   pointer-events: auto;
+}
+
+/* What to do next, once it is said what the run came to. */
+.oneCountry[data-next='true'] select {
+  border-color: var(--sun);
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.oneCountry[data-next='true'] svg {
+  color: var(--ink);
 }
 
 .oneCountry option {

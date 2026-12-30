@@ -33,6 +33,8 @@ export function PolicyPill({ run, clock }: Props) {
         className={styles.pill}
         aria-expanded={list}
         data-policy-pill
+        // What to do next, once it is said what the run came to.
+        data-next={!chosen && entry >= run.months}
         onClick={openList}
       >
         {chosen ? (

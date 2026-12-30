@@ -455,7 +455,9 @@
   cursor: pointer;
 }
 
+/* The ending has two sentences, one on each line. */
 .caption [aria-live] button {
+  white-space: pre-line;
   animation: speak var(--medium) var(--ease) both;
 }
 
@@ -468,6 +470,28 @@
   font-weight: var(--weight-strong);
   text-decoration: underline;
   text-underline-offset: 0.3em;
+}
+
+/* A phone and the band of a tablet have two lines and no third one: there it stands beside the ending. */
+@media (max-width: 1024px) {
+  .caption:has(.drawJobs) {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .now .caption:has(.drawJobs) {
+    justify-content: flex-start;
+  }
+
+  .caption:has(.drawJobs) [aria-live] button {
+    white-space: normal;
+  }
+
+  .caption .drawJobs {
+    flex: none;
+  }
 }
 
 @keyframes speak {

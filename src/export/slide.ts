@@ -6,6 +6,7 @@ import { namedDrafts } from '../curves/names';
 import { scenarioFor } from '../curves/useScenario';
 import { color, groupColor, groupShortName } from '../design/tokens';
 import { rangeOf } from '../stage/ranges';
+import { jobsInSum } from '../stage/ending';
 import { roughChange, roughFrom, roughMoney } from '../stage/rough';
 import { dateWords, metricChange, metricWords, timesWords } from '../stage/words';
 import { NAME } from '../app/name';
@@ -110,9 +111,6 @@ function storyName({ scenario }: Run): string | undefined {
 
 /** The shock in a few words: the name of its scenario, then what the run did. */
 export function shockWords(run: Run): string {
-  const end = run.months;
-  const lost = run.metrics.jobsLostShock.values[end] ?? 0;
-  const created = run.metrics.jobsCreated.values[end] ?? 0;
   const years = run.scenario.to - run.scenario.from + 1;
   const active = Array.from({ length: years }, (_, k) =>
     GROUP_IDS.some(id => (run.scenario.groups[id].lost[k] ?? 0) > 0),
@@ -125,9 +123,7 @@ export function shockWords(run: Run): string {
       : first === last
         ? ` in ${run.scenario.from + first}`
         : ` from ${run.scenario.from + first} to ${run.scenario.from + last}`;
-  const lostWords = `${formatPeople(lost)} jobs lost to the shock${when}`;
-  const what = created >= 1 ? `${lostWords}, ${formatPeople(created)} new jobs filled` : lostWords;
-  return `${storyName(run) ?? 'Curves drawn by hand'}: ${what}`;
+  return `${storyName(run) ?? 'Curves drawn by hand'}: ${jobsInSum(run, when)}`;
 }
 
 function shown(run: Run, id: MetricId) {

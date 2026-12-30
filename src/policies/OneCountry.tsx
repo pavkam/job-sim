@@ -28,7 +28,12 @@ export function OneCountry({
     return null;
   }
   return (
-    <section className={styles.oneCountry} data-short={short} aria-label="What could be done?">
+    <section
+      className={styles.oneCountry}
+      data-short={short}
+      data-next={entry >= clock.months}
+      aria-label="What could be done?"
+    >
       {!short && (
         <p>
           <b>What could be done?</b> The answers are for one country at a time.

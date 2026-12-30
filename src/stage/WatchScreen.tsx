@@ -307,9 +307,9 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
       clock={clock}
       // Beside another country the sentence about both is the only one.
       silent={
-        tour !== null ||
-        (world !== null && mode === 'map') ||
-        (other?.iso3 !== undefined && !narrow)
+        tour !== null || (other?.iso3 !== undefined && !narrow)
+          ? 'all'
+          : world !== null && mode === 'map' && 'untilTheEnd'
       }
     >
       <Reading clock={clock} style={{ gridTemplateRows: `minmax(0, 1fr) ${band}px` }}>

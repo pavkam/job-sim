@@ -9,6 +9,7 @@ import type { Target } from '../map/scene';
 import { WorldMap } from '../map/WorldMap';
 import { OneCountry } from '../policies/OneCountry';
 import { InfoButton } from '../provenance/InfoButton';
+import { Caption } from '../stage/Caption';
 import type { StageClock } from '../stage/clock';
 import { NotAForecast } from '../stage/NotAForecast';
 import { useEntry } from '../stage/useClock';
@@ -71,8 +72,11 @@ export function WorldStage({ world, run, clock, children }: Props) {
     }
     return all;
   }, [world, fact, steps, entry, shock]);
-  // In a low window the list gives up lines, so that the sentences below it aren't cut.
-  const shown = phone || !low ? 5 : shock ? 3 : 4;
+  // On a tablet it stands in the band below, and with a shock in one country the sentence under the list says it.
+  const saysEnding = !shock && entry >= run.months && (phone || !tablet);
+  // In a low window the list gives up lines, so that the sentences below it aren't cut. In a high one the menu of countries
+  // stands there too, and the ending takes the room of one line.
+  const shown = phone ? 5 : low ? (shock ? 3 : 4) : saysEnding ? 4 : 5;
   const most = mostAt(world, fact, entry, shown, shock);
   const { month, year } = dateWords(run, entry);
   const nameOf = (iso3: string) => countries?.find(country => country.iso3 === iso3)?.name ?? iso3;
@@ -126,6 +130,11 @@ export function WorldStage({ world, run, clock, children }: Props) {
             {month} <b>{year}</b>
           </h2>
           <NotAForecast run={run} clock={clock} />
+          {saysEnding && (
+            <div className={styles.ending}>
+              <Caption run={run} clock={clock} />
+            </div>
+          )}
         </div>
         {!picked && (
           <section aria-label={fact.listName}>
