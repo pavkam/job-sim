@@ -68,7 +68,7 @@ it('leaves out exactly the effects that no run reads', () => {
         scenario,
         EXAMPLE_EFFECTS.filter(one => one.id !== id),
       );
-      return id === 'housing_wealth_effect' || INFANT_EFFECTS.includes(id);
+      return INFANT_EFFECTS.includes(id);
     } catch {
       return true;
     }

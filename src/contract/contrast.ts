@@ -115,11 +115,13 @@ const WORDS: Readonly<Record<ContrastCause, Words>> = {
     facts: {
       mortgage_default_rate: { more: 'more home loans fail to begin with' },
       bad_loans: { more: 'more loans fail to begin with' },
+      mortgage_debt: { more: 'people owe more on their homes' },
+      consumer_debt: { more: 'people owe more besides their home loans' },
       savings_months: { less: 'people have less saved' },
     },
   },
   taxes: {
-    name: 'Taxes',
+    name: 'Taxes and public debt',
     facts: {
       tax_revenue: { less: 'taxes are lower, so people feel more of each dollar of lost pay' },
     },
@@ -134,6 +136,9 @@ const WORDS: Readonly<Record<ContrastCause, Words>> = {
     name: 'Investment',
     facts: {
       investment: { more: 'more of its economy is investment, which companies cut first' },
+      machine_import_share: {
+        more: 'more of the machines and software it buys are made abroad, so that money leaves',
+      },
     },
   },
   spending: {

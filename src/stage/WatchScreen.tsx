@@ -536,7 +536,6 @@ function Stage({
 }) {
   const world = useWorldRun();
   const isReady = isWhole(props.run);
-  const [beganEarly] = useState(!isReady);
   if (!world) {
     return <PeopleStage {...props} />;
   }
@@ -548,7 +547,7 @@ function Stage({
     />
   ) : (
     <section className={styles.stage} aria-label="The world">
-      <WorldStage world={world} run={run} clock={clock} beganEarly={beganEarly}>
+      <WorldStage world={world} run={run} clock={clock}>
         <MapPeopleSwitch mode={isReady ? mode : 'map'} onMode={onMode} disabled={!isReady} />
       </WorldStage>
       {closer && isReady && (

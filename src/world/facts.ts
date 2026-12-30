@@ -38,8 +38,8 @@ export interface WorldFact {
   readonly counted?: string;
   /** One more sentence on a country, under its number: on the map, on its card and in the (i). */
   readonly note?: (world: WorldRun, c: number, m: number) => string | undefined;
-  /** Round, equal steps instead of about a fifth of the countries in each colour. */
-  readonly roundSteps?: boolean;
+  /** The first colour goes far, and the other four share out the countries. See `quarterBreaks`. */
+  readonly quarters?: boolean;
 }
 
 const at = (world: WorldRun, metric: WorldMetricId, c: number, m: number): number | undefined => {
@@ -104,7 +104,7 @@ export const WORLD_FACTS: readonly WorldFact[] = [
     },
     format: value => formatPercent(value, 1),
     inList: inColumn,
-    roundSteps: true,
+    quarters: true,
     number: {
       id: 'jobsGone',
       name: 'Number of jobs gone',
@@ -240,24 +240,20 @@ export const ABROAD_FACT: WorldFact = {
  * country's own highest value in the run, so that countries can still be told apart when the shock is at its worst.
  */
 /**
- * Equal round steps from zero for the share of jobs gone: the step is the largest of 1, 2, 3, 4 or 5 x 10^k
- * with 4 x step below the highest value of a country with at least a million workers. The data has two humps, poorer
- * countries near 1%, richer ones at 12 to 15%, so a fifth of the countries in each colour paints the rich alike.
+ * The limits for the share of jobs gone, from the value that a quarter, half and three quarters of the countries reach at most.
+ * So about a quarter has each of the last four colours when the shock is at its worst, also where every country lost between
+ * 34 and 54%, which equal steps from zero paint alike. The first colour goes up to half of the lowest quarter, or the map would
+ * stand still for most of the run. Countries that are nearly alike stay so: the limits are at least a twentieth apart.
  */
-export function roundBreaks(highestLarge: number): number[] {
-  if (!(highestLarge > 0)) {
-    return [0, 0, 0, 0];
-  }
-  let step = 0;
-  for (let power = -5; power <= 0; power += 1) {
-    for (const first of [1, 2, 3, 4, 5]) {
-      const size = first * 10 ** power;
-      if (4 * size < highestLarge - 1e-12) {
-        step = Math.max(step, size);
-      }
-    }
-  }
-  return [1, 2, 3, 4].map(k => Math.round(k * step * 1e9) / 1e9);
+export function quarterBreaks([low, middle, high]: readonly [number, number, number]): number[] {
+  const whole = (value: number) => Number(value.toFixed(value < 0.0995 ? 3 : 2));
+  const centre = Math.max(0.004, whole(middle));
+  const apart = Math.max(centre < 0.0995 ? 0.001 : 0.01, whole(centre / 20));
+  const second = Math.min(whole(low), whole(centre - apart));
+  const last = Math.max(whole(high), whole(centre + apart));
+  // Below this two limits would show the same number.
+  const from = Math.max(0.002, second);
+  return [Number((from / 2).toPrecision(1)), from, centre, last];
 }
 
 /**
@@ -275,13 +271,16 @@ export function rounded(breaks: readonly number[], lowest: number, highest: numb
   return [...breaks];
 }
 
-/** Every lost job takes others with it, and no country has the average mix of jobs: this much more goes in the hardest hit. */
-const BEYOND_DRAWN = 1.3;
+/**
+ * How far a quarter, half and three quarters of the countries go, against what was drawn for the world: every lost job takes others
+ * with it, and no country has the average mix of jobs. In the scenarios on offer each comes within a fifth of the run.
+ */
+const OF_DRAWN = [1, 1.2, 1.4] as const;
 /** Where new jobs make up for all losses on paper, some countries still lose this part of them. */
 const LEAST_OF_LOST = 0.2;
 
-/** About the largest share of jobs that will be gone in any large country, by the job losses and new jobs that were drawn. */
-function drawnTop({ total }: WorldRun): number {
+/** The largest share of the world's jobs that will be gone, by the job losses and new jobs that were drawn. */
+function drawnMost({ total }: WorldRun): number {
   const people = GROUP_IDS.map((_, group) => total.people[group]?.[0] ?? 0);
   const everyone = people.reduce((sum, count) => sum + count, 0);
   if (everyone === 0) {
@@ -299,16 +298,17 @@ function drawnTop({ total }: WorldRun): number {
     gone += lostIn(year) - createdIn(year);
     most = Math.max(most, gone);
   }
-  return Math.max(BEYOND_DRAWN * most, LEAST_OF_LOST * lost);
+  return Math.max(most, LEAST_OF_LOST * lost);
 }
 
 /**
- * The scale of the share of jobs gone before the run is worked out to its end, so that a colour means the same from the first
- * month to the last. Nobody knows the highest country yet, so the last colour is open.
+ * The scale of the share of jobs gone before the run is worked out to its end. The highest value so far would make every colour
+ * mean something else with each part. Nobody knows the highest country yet, so the last colour is open.
  */
 export function stepsAhead(world: WorldRun): Steps {
-  const breaks = roundBreaks(drawnTop(world));
-  return { breaks, lowest: 0, highest: breaks[0]! * mapRamp.length, isOpen: true };
+  const most = drawnMost(world);
+  const breaks = quarterBreaks([OF_DRAWN[0] * most, OF_DRAWN[1] * most, OF_DRAWN[2] * most]);
+  return { breaks, lowest: 0, highest: breaks[3]!, isOpen: true };
 }
 
 export function stepsFor(world: WorldRun, fact: WorldFact, skip: string | null = null): Steps {
@@ -343,16 +343,21 @@ export function stepsFor(world: WorldRun, fact: WorldFact, skip: string | null =
     const step = (leastTop - from) / mapRamp.length;
     return { breaks: [1, 2, 3, 4].map(k => from + k * step), lowest: from, highest: leastTop };
   }
-  if (fact.roundSteps) {
-    const large = peaks.filter(({ workers }) => workers >= LIST_FROM_WORKERS);
-    const top = Math.max(0, ...large.map(({ peak }) => peak));
-    return { breaks: roundBreaks(top), lowest: Math.min(lowest, 0), highest };
+  if (fact.quarters) {
+    // Who lost nothing that shows is no quarter of anything.
+    const hit = moved.filter(({ peak }) => peak >= LEAST_SHOWN);
+    const reach = (part: number) => hit[Math.floor(part * hit.length)]?.peak ?? 0;
+    const breaks = quarterBreaks([reach(0.25), reach(0.5), reach(0.75)]);
+    return { breaks, lowest: Math.min(lowest, 0), highest: Math.max(highest, breaks[3]!) };
   }
   const fifths = [1, 2, 3, 4].map(
     k => moved[Math.floor((k * moved.length) / mapRamp.length)]?.peak ?? highest,
   );
   return { breaks: rounded(fifths, lowest, highest), lowest, highest };
 }
+
+/** "0.1%" */
+const LEAST_SHOWN = 0.0005;
 
 export const stepOf = (value: number, { breaks, lowest, highest }: Steps) =>
   highest > lowest ? breaks.filter(limit => value >= limit).length : 0;

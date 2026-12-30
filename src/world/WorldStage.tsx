@@ -39,8 +39,6 @@ interface Props {
   readonly world: WorldRun;
   readonly run: Run;
   readonly clock: StageClock;
-  /** It began to play before all its months were worked out, so its colours were set ahead. They stay. */
-  readonly beganEarly: boolean;
   /** Map | People. It stands in here, so that on a phone it scrolls away with the map. */
   readonly children: ReactNode;
 }
@@ -48,10 +46,12 @@ interface Props {
 /** The widest label: a long sentence under a long name. */
 const LABEL_ROOM = 320;
 
+const NEW_SCALE_MS = 600;
+
 const capital = (words: string) => words.charAt(0).toUpperCase() + words.slice(1);
 
 /** The world run as a map whose colours change with the months. A click on a country opens its card. */
-export function WorldStage({ world, run, clock, beganEarly, children }: Props) {
+export function WorldStage({ world, run, clock, children }: Props) {
   const navigate = useNavigate();
   const simulator = useSimulator();
   useClockDriver(clock);
@@ -72,6 +72,15 @@ export function WorldStage({ world, run, clock, beganEarly, children }: Props) {
   const [hovered, setHovered] = useState<Target | null>(null);
   // The first colours fade in over 400 ms after the wait, each later month over 200 ms (DESIGN.md).
   const [fade, setFade] = useState(400);
+  // Once all months are there, the colours change to their final scale, a little slower than from month to month.
+  const [wasReady, setWasReady] = useState(isReady);
+  useEffect(() => {
+    if (wasReady !== isReady) {
+      const timer = setTimeout(() => setWasReady(isReady), NEW_SCALE_MS + 100);
+      return () => clearTimeout(timer);
+    }
+    return undefined;
+  }, [wasReady, isReady]);
   useEffect(() => {
     const timer = setTimeout(() => setFade(200), 500);
     return () => clearTimeout(timer);
@@ -81,9 +90,8 @@ export function WorldStage({ world, run, clock, beganEarly, children }: Props) {
   const low = useLowWindow();
   const unrest = useMemo(() => unrestAt(world, entry), [world, entry]);
   const steps = useMemo(
-    () =>
-      beganEarly && fact.roundSteps && !shock ? stepsAhead(world) : stepsFor(world, fact, shock),
-    [world, fact, shock, beganEarly],
+    () => (!isReady && fact.quarters ? stepsAhead(world) : stepsFor(world, fact, shock)),
+    [world, fact, shock, isReady],
   );
   const paints = useMemo(() => {
     const all = paintsAt(world, fact, steps, entry);
@@ -124,7 +132,7 @@ export function WorldStage({ world, run, clock, beganEarly, children }: Props) {
         <WorldMap
           focus={null}
           colours={paints}
-          fade={fade}
+          fade={wasReady === isReady ? fade : NEW_SCALE_MS}
           outlined={unrest}
           inset={phone ? PHONE_INSET : INSET}
           look={LOOK}

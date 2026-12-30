@@ -193,7 +193,7 @@ export const QUESTIONS: readonly LessonQuestion[] = [
     caption: '100 working people. 10% lose their job, not 1%.',
     title: 'Economy (GDP)',
     figure: { of: 'metric', id: 'gdp' },
-    scale: 0.1,
+    scale: 0.12,
     given: {
       name: '1% of jobs',
       setup: losing(GROUP_IDS, 0.01),
@@ -218,7 +218,7 @@ export const QUESTIONS: readonly LessonQuestion[] = [
     caption: '100 working people in the United States. 10% lose their job.',
     title: 'Economy (GDP) of Mexico',
     figure: { of: 'metric', id: 'gdp' },
-    scale: 0.1,
+    scale: 0.12,
     given: { name: 'United States' },
     why: () =>
       'The United States buys less from Mexico, so companies there sell less, and let people go in turn. The other countries buy less too, so the United States itself falls a little further than in question 5.',

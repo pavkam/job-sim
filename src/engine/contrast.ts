@@ -17,8 +17,21 @@ import {
   WORLD,
 } from '../contract';
 
-const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
-  work: ['employment_by_group', 'pay_by_group', 'group_by_sector', 'employment_by_sector'],
+/**
+ * Every fact that a run reads is in exactly one group, or in OF_NO_GROUP with its reason. A test reads along with real runs, so a new
+ * rule can't leave its fact out: then a part of the gap between two countries would have no reason, and nobody would see it.
+ */
+export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
+  work: [
+    'employment_by_group',
+    'employment_by_occupation',
+    'pay_by_group',
+    'pay_by_occupation',
+    'automation_exposure',
+    'robot_exposure',
+    'group_by_sector',
+    'employment_by_sector',
+  ],
   benefits: [
     'benefit_coverage',
     'benefit_right_after_job_loss',
@@ -27,27 +40,38 @@ const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     'assistance_coverage',
     'assistance_replacement',
   ],
-  informal: ['informal_share'],
+  informal: ['informal_share', 'informal_share_nonfarm'],
   finding: ['job_finding_rate', 'unemployment_rate'],
-  homeLoans: ['mortgage_default_rate', 'bad_loans', 'savings_months'],
-  taxes: ['tax_revenue', 'tax_by_type'],
+  // All that people and companies owe, what they could fall back on, and what makes loans fail.
+  homeLoans: [
+    'mortgage_debt',
+    'consumer_debt',
+    'mortgage_default_rate',
+    'bad_loans',
+    'savings_months',
+    'office_loans',
+    'office_vacancy',
+  ],
+  // With what the state owes.
+  taxes: ['tax_revenue', 'tax_by_type', 'government_balance', 'public_debt', 'interest_rate_debt'],
   exports: ['exports'],
-  investment: ['investment', 'construction_share_by_buyer'],
+  investment: ['investment', 'machine_import_share', 'construction_share_by_buyer'],
   spending: [
     'household_consumption',
     'government_consumption',
+    'government_spending',
+    'welfare_spending',
+    'health_spending',
+    'police_spending',
+    'prison_spending',
     'saving_rate_by_band',
+    'spending_share_by_band',
+    'eating_out_cheap_share_by_band',
     'income_share_by_band',
     'gini',
   ],
-  pay: ['labour_share'],
-  sectors: [
-    'sector_value_added',
-    'sector_inputs',
-    'sector_household_share',
-    'sector_export_share',
-    'office_vacancy',
-  ],
+  pay: ['labour_share', 'profit_owned_abroad', 'profit_received_abroad'],
+  sectors: ['sector_value_added', 'sector_inputs', 'sector_household_share', 'sector_export_share'],
   // Who sets the rate and how, the rate at the start, and how far inflation stands from what people expect.
   money: [
     'monetary_regime',
@@ -57,6 +81,43 @@ const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     'inflation_expected',
     'inflation_target',
   ],
+};
+
+const SIZE =
+  'How large the country is and what it earns in dollars. Changes are shares, so this changes none.';
+const SOCIETY = 'What the shock does to people’s lives. It hardly acts back on GDP and jobs.';
+
+/** What a run reads and no group swaps. A test proves that all of it together moves GDP and jobs by next to nothing. */
+export const OF_NO_GROUP: Partial<Record<IndicatorId, string>> = {
+  gdp: SIZE,
+  workforce: SIZE,
+  population: SIZE,
+  average_pay: SIZE,
+  trust_in_government: SOCIETY,
+  birth_rate: SOCIETY,
+  sex_ratio_at_birth: SOCIETY,
+  infant_mortality_girls: SOCIETY,
+  infant_mortality_boys: SOCIETY,
+  working_age_death_rate: SOCIETY,
+  theft_rate: SOCIETY,
+  insured_theft_losses: SOCIETY,
+  business_crime_cost: SOCIETY,
+};
+
+/** The facts that can be said as the reason, where a group has more than its main ones: at most those that contrastAt has words for. */
+const SAID: Partial<Record<ContrastCause, readonly IndicatorId[]>> = {
+  informal: ['informal_share'],
+  homeLoans: [
+    'mortgage_debt',
+    'consumer_debt',
+    'savings_months',
+    'bad_loans',
+    'mortgage_default_rate',
+  ],
+  taxes: ['tax_revenue'],
+  investment: ['investment', 'machine_import_share'],
+  spending: ['household_consumption'],
+  pay: ['labour_share'],
 };
 
 const isIn = (cause: ContrastCause, key: string): boolean =>
@@ -99,7 +160,10 @@ export function withFactsOf(country: Country, giver: Country, cause: ContrastCau
 }
 
 /** Whether people can walk away from a home loan is no fact but a row of the evidence, chosen by place. */
-function withLawOf(effects: readonly PackedEffect[], giver: Country): readonly PackedEffect[] {
+export function withLawOf(
+  effects: readonly PackedEffect[],
+  giver: Country,
+): readonly PackedEffect[] {
   const id = 'price_fall_alone';
   const law = chooseEffect(effects, id, giver);
   return law === undefined
@@ -148,7 +212,7 @@ function mainFacts(cause: ContrastCause, own: Country, other: Country): Contrast
       ...(a && b ? [{ indicator: 'policy_rate' as const, own: a.value, other: b.value }] : []),
     ];
   }
-  return FACTS[cause].flatMap(indicator => {
+  return (SAID[cause] ?? FACTS[cause]).flatMap(indicator => {
     const [here, there] = [own.facts[indicator], other.facts[indicator]];
     return here && there ? [{ indicator, own: here.value, other: there.value }] : [];
   });

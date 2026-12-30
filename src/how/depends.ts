@@ -127,6 +127,10 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   fiscal_multiplier: 'How much public spending adds to the economy',
   house_price_adjust_months: 'How fast house prices follow',
   construction_homes_wait_months: 'How long households put off building homes',
+  investment_response_long:
+    'How much less companies invest for good when the economy stays smaller',
+  investment_response_wait:
+    'How much more companies put off investing while the economy is below what they expected',
   house_price_unemployment: 'How much homes lose when people are out of work',
   household_sharing: 'How much people share within a household',
   illness_after_job_loss: 'How many more fall ill after losing a job',

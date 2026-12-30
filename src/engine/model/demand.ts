@@ -47,6 +47,8 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
   const homesRepair0 = sectors.building[1]! * gdp;
   // Households follow what they earn after some months.
   const homes = { push: 0, average: 0 };
+  /** What companies sell against the start, as a log, slowly averaged: below it, they wait to invest. */
+  const sold = { average: 0 };
 
   function askFor(
     month: number,
@@ -106,8 +108,11 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byDebts;
     // Companies go by what they sell themselves.
     const slump = (book.change('gdp', month - 1) - now.madeForState) / setup.gdp0;
-    // Each further point takes a share of the investment that is left, so it never falls to nothing.
-    const pushBySales = e.investment * Math.log(Math.max(0.01, 1 + slump));
+    // Each further point takes a share of the investment that is left, so it never falls to nothing. In step with sales for good,
+    // and more for as long as they stand below their own slow average: who waits invests later.
+    const sales = Math.log(Math.max(0.01, 1 + slump));
+    sold.average += (sales - sold.average) / e.investmentWaitMonths;
+    const pushBySales = e.investment * sales + e.investmentWait * (sales - sold.average);
     const pushByBanks = -e.credit * 100 * Math.max(0, badLoans - e.creditFrom);
     const push = pushBySales + pushByBanks + now.taxPush;
     const perPush = push === 0 ? 0 : (invested * Math.expm1(push)) / push;

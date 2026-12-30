@@ -716,6 +716,22 @@ export const INDICATORS = [
     what: 'Share of its sales that go to households',
   },
   {
+    id: 'sector_state_share',
+    unit: 'share',
+    by: 'sector',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of its sales that the state buys',
+  },
+  {
+    id: 'sector_investment_share',
+    unit: 'share',
+    by: 'sector',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of its sales that are bought as investment',
+  },
+  {
     id: 'sector_export_share',
     unit: 'share',
     by: 'sector',

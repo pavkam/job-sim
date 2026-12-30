@@ -5,7 +5,7 @@ export interface Steps {
   /** The four values between the five colours. */
   readonly breaks: readonly number[];
   readonly highest: number;
-  /** The last colour also holds everything above `highest`. */
+  /** Nobody knows yet how far the last colour goes, so its end has no number: "0, 6, 12, 14, 16%+". */
   readonly isOpen?: boolean;
 }
 
@@ -36,6 +36,11 @@ export function stepLabels(
   format: (value: number) => string,
   { lowest, breaks, highest, isOpen = false }: Steps,
 ): string[] {
+  if (isOpen) {
+    return [...stepLabels(format, { lowest, breaks: breaks.slice(0, -1), highest: breaks.at(-1)! })]
+      .map((label, index) => (index === breaks.length ? `${label}+` : label))
+      .concat('');
+  }
   const all = [lowest, ...breaks, highest].map(value => format(value));
   const units = all.map(unitOf);
   const last = all.length - 1;
@@ -51,6 +56,6 @@ export function stepLabels(
     }
     // Short, so it doesn't run into the label before it: "26.8m".
     const unit = units[index] ?? (index === last && text.includes('%') ? '%' : '');
-    return `${number}${unit}${isOpen && index === last ? '+' : ''}`;
+    return `${number}${unit}`;
   });
 }

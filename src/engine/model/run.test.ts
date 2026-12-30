@@ -610,7 +610,7 @@ describe('output kept', () => {
 
 describe('the evidence', () => {
   /** What homes worth less do to spending. The study is there, but the link stays off until housing wealth by country is in the data. */
-  const AWAITED: readonly string[] = ['housing_wealth_effect', 'wealth_effect_housing'];
+  const AWAITED: readonly string[] = ['wealth_effect_housing'];
   /** Leans on everything: two groups hit differently, new jobs, output partly lost. */
   const scenario = {
     ...shocked({ lost: 0.05, created: 0.02 }),

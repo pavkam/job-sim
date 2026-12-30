@@ -97,9 +97,9 @@ export function behindScale({
     steps: [
       {
         text: steps.isOpen
-          ? 'Equal round steps from zero. They were set by the job losses and new jobs in the scenario before all months were worked out, and stay, so that a colour means the same the whole time'
-          : fact.roundSteps
-            ? `Equal round steps from zero, chosen so that the highest country with at least ${formatPeople(LIST_FROM_WORKERS)} working people falls in the last one`
+          ? 'An estimate from the job losses and new jobs in the scenario, until all months are worked out. Then the limits follow from the countries themselves'
+          : fact.quarters
+            ? 'Each of the last four colours holds about a quarter of the countries, by the largest share of jobs that each has lost in the whole run. The first goes up to half of the second limit. All limits are rounded, and at least a twentieth apart, so that countries that are alike look alike'
             : 'Each colour holds about a fifth of the countries, counted over the whole run. The limits between them are rounded',
         formula: limits
           .slice(0, -1)

@@ -47,9 +47,12 @@ export function readRules(effects: Effects) {
      */
     perOwnedHere: 1 / (1 - clamp(effects.of('profit_abroad_reference'), 0, 0.99)),
     payoutMonths: Math.max(1, effects.of('profit_payout_months')),
-    wealth: effects.maybe('housing_wealth_effect') ?? 0,
+    // Off until the data has housing wealth as a share of GDP: wealth_effect_housing is per dollar of it.
+    wealth: 0,
     fisher: effects.of('fisher_consumption_elasticity'),
-    investment: effects.of('investment_response'),
+    investment: effects.of('investment_response_long'),
+    investmentWait: effects.of('investment_response_wait'),
+    investmentWaitMonths: Math.max(1, effects.lag('investment_response_wait')),
     /** How much less builders build for households, per log point less that households earn, and how many months that takes. */
     homesNew: effects.of('construction_cut_homes_new'),
     homesRepair: effects.of('construction_cut_homes_renovation'),

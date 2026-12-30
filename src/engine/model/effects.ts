@@ -40,6 +40,8 @@ export const EVIDENCE_ONLY: readonly string[] = [
   'precautionary_saving',
   // Our old rule for jobs that follow sales, replaced by jobs_per_output_*. It leaves data/effects/model.csv.
   'jobs_per_sales',
+  // Our judgement of investment's cut, before it was measured as a cut for good and a waiting part.
+  'investment_response',
   // How builders lost businesses and the state in real slumps. Businesses build by the model's investment, and the state keeps its
   // budget, so its cuts wait for a rule that cuts it.
   'construction_cut_business',
@@ -141,7 +143,14 @@ export function effectRows(
 }
 
 export function readEffects(records: readonly PackedEffect[], country: Country): Effects {
-  const maybe = (id: string): number | undefined => chooseEffect(records, id, country)?.default;
+  const known = new Set(records.map(({ id }) => id));
+  /** Undefined only where data/effects has the effect but not for this country. An id that no row has is a mistake. */
+  const maybe = (id: string): number | undefined => {
+    if (!known.has(id)) {
+      throw new Error(`No row of data/effects has the effect ${id}: a wrong id?`);
+    }
+    return chooseEffect(records, id, country)?.default;
+  };
   const need = <T>(value: T | undefined, id: string): T => {
     if (value === undefined) {
       throw new Error(`The model needs the effect ${id}, and data/effects doesn't have it`);

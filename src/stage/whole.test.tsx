@@ -121,18 +121,18 @@ test('a part says neither what the run comes to nor what its worst month was', (
   expect(screen.getByTitle('Why it moved').textContent).toMatch(/jobs lost/);
 });
 
-test('the colours of the map mean the same from the first months to the last', () => {
+test('until all months are there the colours of the map keep one scale, set by what was drawn', () => {
   const steps = stepsAhead(whole);
   expect(parts.length).toBeGreaterThan(1);
   parts.forEach(part => expect(stepsAhead(part)).toEqual(steps));
   // From the highest value of what is there, each part would have a scale of its own.
   const [shareGone] = WORLD_FACTS;
   expect(stepsFor(parts[0]!, shareGone!).breaks).not.toEqual(stepsFor(whole, shareGone!).breaks);
-  // Four equal steps, and nobody knows yet how high the last one goes.
-  expect(steps.breaks.map(value => value / steps.breaks[0]!)).toEqual(
-    [1, 2, 3, 4].map(Math.fround),
-  );
-  expect(stepLabels(shareGone!.format, steps).at(-1)).toMatch(/%\+$/);
+  // Nobody knows yet how high the last one goes.
+  expect(stepLabels(shareGone!.format, steps).slice(-2)).toEqual([
+    expect.stringMatching(/\d%\+$/),
+    '',
+  ]);
   const { steps: said } = behindScale({
     fact: shareGone!,
     steps,

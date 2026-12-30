@@ -619,6 +619,14 @@ const SAID: Readonly<Record<string, Said>> = {
   loan_default_unemployment: [asPercent, `${ONE_MORE} # more of all other loans fail.`],
   house_price_unemployment: [percent, `${ONE_MORE} homes lose # of their value.`],
   house_price_adjust_months: [months, 'House prices need about # to follow.'],
+  investment_response_wait: [
+    value => percent(value / 100),
+    'While the economy stands 1% below what companies had come to expect, they put off # more of their investment; that part comes back as their expectation catches up.',
+  ],
+  investment_response_long: [
+    value => percent(value / 100),
+    'When the economy stays 1% smaller, companies invest # less for good, after the first years in which they cut more.',
+  ],
   construction_homes_wait_months: [
     months,
     'Households who put off building a home after their income fell build it later: the extra cut is mostly gone after about #.',

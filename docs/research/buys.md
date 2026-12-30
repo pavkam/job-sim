@@ -88,3 +88,22 @@ Measured in `worry.md`, by income quarter (EC consumer survey): planned large pu
 ## What it can't say
 - **Differences between richer and poorer households at one time are not a slump.** They show how spending differs with permanent income, and cuts in a short slump are usually smaller for holidays and eating out. Greece is the one measured slump, and it is confounded.
 - **Paid care is measured in few countries:** many surveys put it under other groups.
+
+## A second reading over time
+
+National accounts give household spending by purpose in volumes (Eurostat nama_10_co3_p3, 32 countries, 1995-2024 without 2020 and 2021). Each kind against total spending, within each country: a part that stays for good and a part that waits while spending stands below its own slow average, with the speed that fits best (our calculation, the same fit as for new homes in building.md; data/raw/longrun/co3.json).
+
+| Kind | Default, poorer / richer half | For good (s.e.) | Waits at first (s.e.) | Years to fade |
+|---|---|---|---|---|
+| goods_durable | 2.52 / 2.38 | 1.91 (0.15) | 0.57 (0.44) | 3 (2-8) |
+| travel | 1.8 / 2.65 | 0.74 (0.22) | 1.52 (0.50) | 2 (2-2) |
+| eat_out | – / – | 1.02 (0.14) | 1.22 (0.40) | 2 (2-2) |
+| food_home | 0.66 / 0.38 | 0.55 (0.06) | 0.31 (0.16) | 3 (2-7) |
+| leisure | 1 / 1.68 | 1.43 (0.12) | 0.53 (0.41) | 3 (2-12) |
+| goods_everyday | 1.21 / 1.09 | 1.37 (0.12) | -0.26 (0.16) | 10 (4-15) |
+| rent | 0.41 / 0.37 | 0.59 (0.13) | -0.38 (0.26) | 7 (4-15) |
+| energy | 0.23 / 0.13 | 0.31 (0.07) | -0.46 (0.32) | 2 (2-15) |
+| care | 1.98 / 2.42 | 1.76 (0.44) | -1.01 (0.57) | 6 (3-15) |
+| home_repair | 1.61 / 1.35 | 0.39 (0.57) | 1.06 (0.73) | 12 (4-15) |
+
+Durables agree with the defaults: about 2.5 in the first years, settling near 1.9. Travel and eating out are cut more at first and come back within two years. These readings mix in prices that moved over thirty years, such as cheaper flights and electronics, so the defaults stay with the budget survey, which compares households at the same prices. They compare different households at one time, not the same households later.

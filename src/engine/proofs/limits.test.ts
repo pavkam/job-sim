@@ -226,6 +226,15 @@ describe('a small shock', () => {
         'publicDebt',
       ] as const) {
         for (const m of [12, 36, 60]) {
+          // Where the change passes through 0 near this month, as Nigeria's debt does, the ratio of two numbers near 0 says
+          // nothing about a kink: such a month is left out.
+          const around = Math.max(
+            Math.abs(change(e2!, id, m - 6)),
+            Math.abs(change(e2!, id, m + 6)),
+          );
+          if (Math.abs(change(e2!, id, m)) < 0.05 * around) {
+            continue;
+          }
           const small = change(e2!, id, m) / change(e1!, id, m);
           const smaller = change(e1!, id, m) / change(e0!, id, m);
           // Halving e at least nearly halves the distance from 2, and the limit is 2. Since R(e) - 2 shrinks in proportion

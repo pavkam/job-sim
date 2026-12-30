@@ -8,13 +8,19 @@ import {
   HARD_TO_RANK,
   WORLD,
   type Contrast,
+  type Country,
   type Iso3,
+  type Run,
+  type Scenario,
 } from '../contract';
 import { toShocks } from '../curves/shape';
 import { STORIES } from '../curves/stories';
-import { withFactsOf } from './contrast';
+import { FACTS, OF_NO_GROUP, withFactsOf, withLawOf } from './contrast';
 import { openLibrary } from './data/library';
 import { createHost } from './host';
+import { simulate } from './model/run';
+import { linkOwners } from './owners';
+import { TAXONOMY } from './taxonomy';
 
 /** `npm test` writes the data first. */
 const load = async (path: string): Promise<unknown> =>
@@ -22,6 +28,10 @@ const load = async (path: string): Promise<unknown> =>
 const host = createHost(load);
 
 const { draft } = STORIES.find(({ id }) => id === 'desk')!;
+const shockIn = (iso3: Iso3): Scenario => ({
+  ...emptyScenario(iso3, draft.from, draft.to),
+  groups: toShocks(draft),
+});
 const asked = new Map<string, Promise<Contrast>>();
 /** Asked once for each pair, because it takes 24 runs. */
 function contrastOf(own: Iso3, other: Iso3): Promise<Contrast> {
@@ -31,7 +41,7 @@ function contrastOf(own: Iso3, other: Iso3): Promise<Contrast> {
   return answer;
 }
 async function ask(own: Iso3, other: Iso3): Promise<Contrast> {
-  const scenario = { ...emptyScenario(own, draft.from, draft.to), groups: toShocks(draft) };
+  const scenario = shockIn(own);
   let done = 0;
   for (;;) {
     const part = await host.contrastPart(scenario, other);
@@ -52,6 +62,9 @@ test('the reasons are what the runs with facts of the other country say, and nea
   // rate is set for the whole euro area, and how far either side goes varies with what else the model has.
   const jobs = contrastAt(contrast, 'employed', month);
   expect(Math.abs(jobs.gap)).toBeLessThan(0.01);
+  expect(jobs.harder === undefined ? jobs.reasons.length === 0 : jobs.reasons.length > 0).toBe(
+    true,
+  );
   for (const metric of CONTRAST_METRICS.filter(id => id !== 'employed')) {
     const { own, other, gap, harder, reasons } = contrastAt(contrast, metric, month);
     expect(harder).toBe('own');
@@ -106,6 +119,64 @@ test('says nothing where the parts miss the gap by more than half', () => {
   expect(contrastAt(contrast(-0.04), 'gdp', 0).reasons).toHaveLength(1);
   expect(contrastAt(contrast(-0.02), 'gdp', 0)).toMatchObject({ harder: 'own', reasons: [] });
   expect(contrastAt(contrast(0.04), 'gdp', 0).reasons).toEqual([]);
+});
+
+const GROUPED = Object.values(FACTS).flat();
+
+test('every fact that a run reads is in exactly one group, or left out with a reason', async () => {
+  expect(GROUPED.filter((id, k) => GROUPED.indexOf(id) !== k)).toEqual([]);
+  expect(GROUPED.filter(id => id in OF_NO_GROUP)).toEqual([]);
+  const library = openLibrary(load);
+  const effects = await library.effects();
+  const read = new Set<string>();
+  const watched = (country: Country): Country => ({
+    ...country,
+    facts: new Proxy(country.facts, {
+      get: (all, key) => {
+        read.add(String(key).split(':')[0]!);
+        return all[String(key)];
+      },
+    }),
+  });
+  // Its own rate, a union's, a peg and another country's money. With and without figures on informal work, and rich and poor.
+  for (const iso3 of ['USA', 'DEU', 'DNK', 'ECU', 'BRA', 'IND', 'NGA', 'SAU', 'JPN', 'TKM']) {
+    const country = watched(await library.country(iso3));
+    linkOwners([country]);
+    for (const lossesWithin of ['evenly', 'exposure'] as const) {
+      simulate(country, { ...shockIn(iso3), lossesWithin }, effects, TAXONOMY);
+    }
+  }
+  expect(read.size).toBeGreaterThan(50);
+  const known: ReadonlySet<string> = new Set([...GROUPED, ...Object.keys(OF_NO_GROUP)]);
+  expect(
+    [...read].filter(id => !known.has(id)),
+    'put it into a group of FACTS',
+  ).toEqual([]);
+});
+
+test('with all groups of the other at once a country does as the other does', async () => {
+  const library = openLibrary(load);
+  const effects = await library.effects();
+  const endOf = ({ metrics: { gdp, employed }, months, total }: Run): number[] => [
+    gdp.values[months]! / gdp.baseline - 1,
+    (employed.values[months]! - employed.baseline) / total,
+  ];
+  for (const [a, b] of [
+    ['USA', 'DEU'],
+    ['DEU', 'USA'],
+    ['BRA', 'IND'],
+    ['FRA', 'JPN'],
+    ['NGA', 'GBR'],
+  ] as const) {
+    const [own, other] = [await library.country(a), await library.country(b)];
+    const all = CONTRAST_CAUSES.reduce((mixed, cause) => withFactsOf(mixed, other, cause), own);
+    const swapped = endOf(simulate(all, shockIn(a), withLawOf(effects, other), TAXONOMY));
+    const there = endOf(simulate(other, shockIn(b), effects, TAXONOMY));
+    // What is left is OF_NO_GROUP: people's lives, which hardly act back.
+    swapped.forEach((value, k) => {
+      expect(Math.abs(value - there[k]!), `${a} with all of ${b}`).toBeLessThan(0.0005);
+    });
+  }
 });
 
 test('no country is left with less than the imports of either', async () => {

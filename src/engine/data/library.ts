@@ -99,16 +99,28 @@ export function withShared<T>(
   own: Readonly<Record<FactKey, T>>,
   world: Readonly<Record<FactKey, T>>,
 ): Readonly<Record<FactKey, T>> {
-  const keysOf = (file: Readonly<Record<FactKey, T>>, id: string): FactKey[] =>
-    Object.keys(file).filter(key => key.startsWith(`${id}:`));
-  const lent = SHARED.filter(id => keysOf(own, id).length === 0).flatMap(id => keysOf(world, id));
-  return lent.length === 0
-    ? own
-    : { ...own, ...Object.fromEntries(lent.map(key => [key, world[key]!])) };
+  const lacking = new Set(SHARED);
+  for (const key in own) {
+    lacking.delete(tableOf(key));
+    if (lacking.size === 0) {
+      return own;
+    }
+  }
+  let all: Record<FactKey, T> | undefined;
+  for (const key in world) {
+    if (lacking.has(tableOf(key))) {
+      all ??= { ...own };
+      all[key] = world[key]!;
+    }
+  }
+  return all ?? own;
 }
 
+/** The part of a key before its category. Empty for a number that belongs to no table. */
+const tableOf = (key: FactKey): string => key.slice(0, Math.max(0, key.indexOf(':')));
+
 /** No country has none of these. Where a publisher says 0 it has no figure, as the World Bank for Venezuela. */
-const NEVER_ZERO: readonly FactKey[] = [
+const NEVER_ZERO: ReadonlySet<FactKey> = new Set([
   'workforce',
   'employment',
   'gdp',
@@ -117,19 +129,19 @@ const NEVER_ZERO: readonly FactKey[] = [
   'household_consumption',
   'government_consumption',
   'investment',
-];
+]);
 
 const canRun = ({ facts }: PackedCountry): boolean => 'workforce' in facts;
 
+/** In one pass, since all countries together have some hundred thousand facts, and nothing can start before they are read. */
 function toCountry(packed: PackedCountry, file: CountryFile): Country {
-  const known = Object.fromEntries(
-    Object.entries(file)
-      .filter(([key, [value]]) => value !== 0 || !NEVER_ZERO.includes(key))
-      .map(([key, [value, year, quality, counts]]): [FactKey, Fact] => [
-        key,
-        { value, year, quality, ...(counts && { counts }) },
-      ]),
-  );
+  const known: Record<FactKey, Fact> = {};
+  for (const key in file) {
+    const [value, year, quality, counts] = file[key]!;
+    if (value !== 0 || !NEVER_ZERO.has(key)) {
+      known[key] = counts ? { value, year, quality, counts } : { value, year, quality };
+    }
+  }
   const { iso3, name, region, incomeLevel, detail } = packed;
   if (!canRun(packed)) {
     return { iso3, name, region, incomeLevel, detail, cannotRun: true, facts: known };

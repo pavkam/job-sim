@@ -119,6 +119,8 @@ The rule for $r_{\text{new}}$ is a judgement (see [The state](state.md)); that i
 
 **C17. Who cuts decides only which businesses lose, never how much**: for every buyer the shares $c_{b,k}$ of a lost dollar add up to 1, and its row of lost sales, passed on to suppliers, moves GDP by the part of a dollar made at home, the same for every buyer and every draw of the cuts. So household spending, investment and GDP of a run are the same whichever tenth a group buys as, up to what the different jobs per sale of each kind of business do afterwards. Identity of the method ([What is cut first](spending.md#what-is-cut-first)).
 
+**C18. Investment's waiting part ends**: with sales held at $x$ for good, $\bar x_t \to x$ and $p^{\text{sales}}_t \to \varepsilon_I\,x$, so only the cut for good stays; at the start $p^{\text{sales}}_t = (\varepsilon_I + \omega_I)\,x$ less the part of $x$ already averaged in. With no shock $x_t = \bar x_t = 0$ and nothing moves. Follows from the slow average with $T_I \ge 1$. Open: a proof in src/engine/proofs.
+
 ## Limits
 
 What the model must give at its edges, where the answer is known without any effect.

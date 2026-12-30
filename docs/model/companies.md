@@ -47,13 +47,14 @@ The survey's table of groups by kind of business is fitted to the published jobs
 
 Companies invest by what they sell, and banks lend less once enough loans have gone bad:
 
-$$
-p^{\text{sales}} = \varepsilon_I \ln\!\big(\max(0.01,\ 1 + g)\big), \qquad
+$
+x_t = \ln\!\big(\max(0.01,\ 1 + g)\big), \qquad \bar x_t = \bar x_{t-1} + \frac{x_t - \bar x_{t-1}}{T_I}, \qquad
+p^{\text{sales}} = \varepsilon_I\, x_t + \omega_I\,(x_t - \bar x_t), \qquad
 p^{\text{banks}} = -\,c \cdot 100 \cdot \max(0,\ B - \bar B), \qquad
 \Delta I = I^0\,(e^{\,p} - 1)
 $$
 
-- $g$: change in GDP last month, as a share of GDP, without what the state's own new jobs make. $\varepsilon_I$: `investment_response`.
+- $g$: change in GDP last month, as a share of GDP, without what the state's own new jobs make. $\varepsilon_I$: `investment_response_long`, the cut for good (1.20). $\omega_I$: `investment_response_wait`, what companies cut more while sales stand below their own slow average $\bar x$ (1.11), which follows them over $T_I$ = 48 months. Who waits invests later: after a fall the waiting part fades, and once sales recover it adds back.
 - $B$: rise in the share of bad loans (see [Homes, loans and banks](homes.md)). $\bar B$: `credit_threshold` in points, divided by 100. $c$: `credit_tightening`.
 - $p$: the sum of both pushes (and of a policy's tax on profits). $\Delta I$ is shared between them in proportion.
 - The central bank's rate moves investment too, where a country has a central bank or follows another's (see [Money](money.md)). That part is added to $\Delta I$ on its own and doesn't compound with the others.
@@ -91,7 +92,7 @@ The first part is what customers want less, the second what can't be made, the t
 
 **It adds up twice.** GDP = pay + profits − subsidies, and GDP = spending of households + investment + state + exports − imports. Profits are GDP minus labour income, so they include taxes on products and the wear of machines. The only subsidy is the answer that pays a part of new hires: what the state pays there is in the profits, so pay and profits then come to more than GDP by exactly its cost, and the (i) of profits shows it as a step of its own. The steps under GDP in the (i) follow the second sum, so spending and investment there are the numbers shown for themselves. Part of what people and companies buy comes from other countries. If they buy less, less is imported, and that part of the fall isn't GDP: it stands as a step of its own that pushes the other way.
 
-**Why.** `investment_response` (1.5), `credit_tightening` and `credit_threshold` are our judgement, waiting for a study; they are among the effects that move results most (see [the range](ranges.md)). The rule for output was changed on 2026-12-29: before, a lost job took only its pay out of what could be produced, so companies without a single worker still made 45% of GDP. See [the decision](../decisions/output-kept.md).
+**Why.** The cut for good and the waiting part were measured within 37 European countries, 1998-2024, business investment on GDP and on GDP against its slow average, bad loans held apart so that credit isn't counted twice (`investment_response_long` 1.06 to 1.34, `investment_response_wait` 0.49 to 1.72, two standard errors). In the first year the two together are 2.3, above the 1.5 that was our judgement before (`investment_response`, now evidence only). Over seven real crises, investment misses by about 3.3 points instead of 4.0; GDP doesn't move. `credit_tightening` and `credit_threshold` are still our judgement, waiting for a study; they are among the effects that move results most (see [the range](ranges.md)). The rule for output was changed on 2026-12-29: before, a lost job took only its pay out of what could be produced, so companies without a single worker still made 45% of GDP. See [the decision](../decisions/output-kept.md).
 
 ## Example
 

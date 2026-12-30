@@ -273,7 +273,7 @@ export const CAUSES = {
       down: 'Homes are worth less, so their owners spend less',
       moves: 'same',
       from: 'housePrices',
-      effects: ['housing_wealth_effect'],
+      effects: ['wealth_effect_housing'],
     },
     {
       id: 'worry',
@@ -348,7 +348,7 @@ export const CAUSES = {
       down: 'Companies expect fewer customers',
       moves: 'same',
       from: 'gdp',
-      effects: ['investment_response'],
+      effects: ['investment_response_long', 'investment_response_wait'],
     },
     {
       id: 'homes',

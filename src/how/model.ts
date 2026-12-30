@@ -225,7 +225,12 @@ export const LINKS: readonly ModelLink[] = [
     from: 'investment',
     to: 'sales',
     path: 'M468 384H404',
-    effects: ['investment_response', 'rate_on_gdp', 'rate_on_gdp_slump'],
+    effects: [
+      'investment_response_long',
+      'investment_response_wait',
+      'rate_on_gdp',
+      'rate_on_gdp_slump',
+    ],
     says: 'Machines and buildings that nobody orders are sales that nobody makes. A lower rate of the central bank holds back part of the fall.',
   },
   {

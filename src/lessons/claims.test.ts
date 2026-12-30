@@ -84,11 +84,11 @@ describe('the claims', () => {
     const [first, second] = causesOf('spending', 'gdp');
     expect([first!.cause.id, second!.cause.id].toSorted()).toEqual(['consumption', 'investment']);
     expect(Math.max(first!.amount, second!.amount)).toBeLessThan(0);
-    // "Companies that sell less build less, and banks lend them less": those are the two largest reasons, in either order. With
-    // money they are about alike, since a cheaper rate holds up some of the sales.
-    const [most, next] = causesOf('spending', 'investment');
-    expect([most!.cause.id, next!.cause.id].toSorted()).toEqual(['credit', 'sales']);
-    expect(Math.max(most!.amount, next!.amount)).toBeLessThan(0);
+    // "Companies that sell less build less, and banks lend them less": both are among the three largest reasons, beside the new
+    // homes that households build less. With money they are about alike, since a cheaper rate holds up some of the sales.
+    const top = causesOf('spending', 'investment').slice(0, 3);
+    expect(top.map(({ cause }) => cause.id)).toEqual(expect.arrayContaining(['credit', 'sales']));
+    expect(Math.max(...top.map(({ amount }) => amount))).toBeLessThan(0);
   });
 
   test('shops: pay falls there, and about as many people work there as before', () => {

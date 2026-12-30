@@ -13,7 +13,7 @@ import {
   rounded,
   stepsFor,
   WORLD_FACTS,
-  roundBreaks,
+  quarterBreaks,
   type Form,
 } from './facts';
 
@@ -142,19 +142,24 @@ function many(countries: readonly { iso3: string; workers: number; lost: number 
   };
 }
 
-test('the share of jobs gone gets equal round steps from zero, set by the large countries', () => {
-  // UX's check on the six stories: 14.2% at most gives 3/6/9/12; 16.5% gives 4/8/12/16; 2.1% gives 0.5/1/1.5/2.
-  expect(roundBreaks(0.142)).toEqual([0.03, 0.06, 0.09, 0.12]);
-  expect(roundBreaks(0.165)).toEqual([0.04, 0.08, 0.12, 0.16]);
-  expect(roundBreaks(0.021)).toEqual([0.005, 0.01, 0.015, 0.02]);
-  // A small country losing more doesn't set the steps.
+test('about a quarter of the countries has each of the last four colours of jobs gone', () => {
+  // As measured in a run in which every country loses between 34 and 54%.
+  expect(quarterBreaks([0.414, 0.446, 0.489])).toEqual([0.2, 0.41, 0.45, 0.49]);
+  expect(quarterBreaks([0.112, 0.143, 0.178])).toEqual([0.06, 0.11, 0.14, 0.18]);
+  // Countries that are nearly alike aren't torn apart, and no two limits show the same number.
+  expect(quarterBreaks([0.17, 0.176, 0.18])).toEqual([0.09, 0.17, 0.18, 0.19]);
+  expect(quarterBreaks([0.0531, 0.0542, 0.0549])).toEqual([0.03, 0.051, 0.054, 0.057]);
+  expect(quarterBreaks([0, 0, 0])).toEqual([0.001, 0.002, 0.004, 0.005]);
+  // Who lost nothing doesn't pull the limits down.
   const world = many([
-    { iso3: 'SML', workers: 5e5, lost: 0.4 },
-    { iso3: 'USA', workers: 1.6e8, lost: 0.142 },
-    { iso3: 'IND', workers: 4e8, lost: 0.01 },
+    ...['AAA', 'BBB', 'CCC'].map(iso3 => ({ iso3, workers: 5e6, lost: 0 })),
+    { iso3: 'IND', workers: 4e8, lost: 0.1 },
+    { iso3: 'BRA', workers: 9e7, lost: 0.12 },
+    { iso3: 'USA', workers: 1.6e8, lost: 0.14 },
+    { iso3: 'DEU', workers: 4e7, lost: 0.16 },
   ]);
   const steps = stepsFor(world, shareGone);
-  expect(steps.breaks).toEqual([0.03, 0.06, 0.09, 0.12]);
+  expect(steps.breaks).toEqual([0.06, 0.12, 0.14, 0.16]);
   expect(steps.lowest).toBe(0);
 });
 
