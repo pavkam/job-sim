@@ -14,6 +14,7 @@ import {
   type Run,
   type Scenario,
   type SeriesRange,
+  WORLD,
 } from '../contract';
 import type { PackedEffect } from './files';
 import { EVIDENCE_ONLY, markBorrowed } from './model/effects';
@@ -69,41 +70,65 @@ interface Draws {
   readonly records: (k: number) => PackedEffect[];
 }
 
+/** The effects that a range varies: all rows of an effect, one for each income band, move together. */
+const variedOf = (known: readonly PackedEffect[]): string[] => [
+  ...new Set(
+    known
+      .filter(
+        ({ id, form, low, high }) => form !== 'note' && low !== high && !EVIDENCE_ONLY.includes(id),
+      )
+      .map(({ id }) => id),
+  ),
+];
+
+/** The positions of the effects in all draws, from the seed of a place. */
+const positionsFor = (
+  seed: string,
+  varied: readonly string[],
+  count: number,
+  ties: readonly Tie[],
+): ReadonlyMap<string, Float64Array> =>
+  tiePositions(seed, new Map(varied.map(id => [id, positionsOf(seed, id, count)])), ties, count);
+
+const recordsAt = (
+  known: readonly PackedEffect[],
+  positions: ReadonlyMap<string, Float64Array>,
+  k: number,
+): PackedEffect[] =>
+  known.map(record => {
+    const position = positions.get(record.id)?.[k];
+    return position === undefined ? record : { ...record, default: strengthAt(record, position) };
+  });
+
 function drawsOf(
   country: Country,
   records: readonly PackedEffect[],
   count: number,
   ties: readonly Tie[] = [],
 ): Draws {
-  // The same ends as the (i) shows. All rows of an effect, one for each income band, move together.
+  // The same ends as the (i) shows.
   const known = records.map(record => markBorrowed(record, country));
-  const varied = [
-    ...new Set(
-      known
-        .filter(
-          ({ id, form, low, high }) =>
-            form !== 'note' && low !== high && !EVIDENCE_ONLY.includes(id),
-        )
-        .map(({ id }) => id),
-    ),
-  ];
-  const positions = tiePositions(
-    country.iso3,
-    new Map(varied.map(id => [id, positionsOf(country.iso3, id, count)])),
-    ties,
-    count,
+  const varied = variedOf(known);
+  const positions = positionsFor(country.iso3, varied, count, ties);
+  return { known, varied, records: k => recordsAt(known, positions, k) };
+}
+
+/**
+ * Draws of the whole world. An effect that is weak in one country of a draw is weak in all of them, at the same place
+ * between its own ends there: what is unsure is what the studies found, and they don't change at a border.
+ */
+export function worldDrawsOf(
+  countries: readonly Country[],
+  records: readonly PackedEffect[],
+  count: number,
+  ties: readonly Tie[] = [],
+): (k: number, country: Country) => PackedEffect[] {
+  const known = new Map(
+    countries.map(country => [country.iso3, records.map(record => markBorrowed(record, country))]),
   );
-  return {
-    known,
-    varied,
-    records: k =>
-      known.map(record => {
-        const position = positions.get(record.id)?.[k];
-        return position === undefined
-          ? record
-          : { ...record, default: strengthAt(record, position) };
-      }),
-  };
+  const varied = [...new Set([...known.values()].flatMap(variedOf))];
+  const positions = positionsFor(WORLD, varied, count, ties);
+  return (k, country) => recordsAt(known.get(country.iso3)!, positions, k);
 }
 
 export const DIFFERENCE_DRAWS = 100;

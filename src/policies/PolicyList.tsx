@@ -38,7 +38,7 @@ function Pieces({ pieces }: { readonly pieces: readonly Piece[] }) {
   });
 }
 
-/** "Here 5.7m are hired, and 3.7m more people work.", from both runs in this month. */
+/** "Here 5.7m are hired, 2.0m others go: 3.7m more work.", from both runs in this month, so that the three add up. */
 function hiredWords(run: Run, without: Run, entry: number): string {
   const { hired } = hiredAt(run, entry);
   if (hired < 500) {
@@ -48,13 +48,17 @@ function hiredWords(run: Run, without: Run, entry: number): string {
     of.metrics.employed.values[Math.min(entry, of.metrics.employed.values.length - 1)] ?? 0;
   const more = at(run) - at(without);
   const people = (value: number) => formatPeople(Math.abs(value), 'short', { steady: true });
-  return ` Here ${people(hired)} are hired, and ${people(more)} ${more >= 0 ? 'more' : 'fewer'} people work.`;
+  const result = `${people(more)} ${more >= 0 ? 'more' : 'fewer'} work.`;
+  const gone = hired - more;
+  return gone < 500
+    ? ` Here ${people(hired)} are hired, and ${result}`
+    : ` Here ${people(hired)} are hired, ${people(gone)} others go: ${result}`;
 }
 
 /** After the last step of the arrow keys, before the run follows. */
 const FOLLOW_MS = 250;
 
-/** In the place of the map: the answers, one click each, and four sentences on the one chosen. Nothing here ranks them. */
+/** In the place of the map: the answers, one click each, each with what it is, and three sentences on the one chosen. Nothing here ranks them. */
 export function PolicyList({ run, clock, place, caption, sheet = false }: Props) {
   const entry = useEntry(clock);
   const { playing } = usePlaying(clock);
@@ -153,12 +157,17 @@ export function PolicyList({ run, clock, place, caption, sheet = false }: Props)
               type="button"
               role="radio"
               aria-checked={answer.id === policy}
+              aria-label={answer.name}
+              aria-description={SHORT[answer.id].what}
               data-answer={answer.id}
               tabIndex={answer.id === policy || (policy === null && answer === OFFERED[0]) ? 0 : -1}
               onClick={() => choose(answer.id)}
             >
               <span className={styles.dot} aria-hidden="true" />
-              {answer.name}
+              <span>
+                {answer.name}
+                <small>{SHORT[answer.id].what}</small>
+              </span>
             </button>
             <InfoButton
               name={`${answer.name}, ${place}`}
@@ -192,7 +201,6 @@ export function PolicyList({ run, clock, place, caption, sheet = false }: Props)
           <div className={styles.caption}>{caption}</div>
         ) : chosen ? (
           <div className={styles.sentences}>
-            <p className={styles.soft}>{SHORT[chosen.id].what}</p>
             {bill ? (
               <>
                 <p>

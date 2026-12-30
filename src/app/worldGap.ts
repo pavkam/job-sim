@@ -10,10 +10,13 @@ import { gapOf, sharesOf } from './hundredPeople';
 
 const GAP = 'highest to lowest 20%';
 
-export const gapName = (country: Country) =>
-  country.iso3 === WORLD
+/** For a run, whose country may not be there yet. */
+export const gapNameIn = (where: string, country: Country | undefined) =>
+  where === WORLD
     ? `Income, ${GAP}, in a typical country`
     : `${countsSpending(country) ? 'Spending' : 'Income'}, ${GAP}`;
+
+export const gapName = (country: Country) => gapNameIn(country.iso3, country);
 
 const MEANS =
   'How many times as much the 20% of people with the most have as the 20% with the least.';

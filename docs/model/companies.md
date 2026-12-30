@@ -10,13 +10,13 @@ Whether a lost job also loses what was made there depends on the dial "output ke
 
 At the start, each kind of business $s$ has its share of GDP, $\text{VA}_s$, and sells a known share to households (`sector_household_share`) and abroad (`sector_export_share`). It buys inputs from other kinds at home (`sector_inputs`); its sales are estimated as value added / (1 − inputs). What isn't sold to households, abroad or to other businesses goes to investment and the state, in proportion to their size.
 
-A change in what households, investors or other countries want is passed on through what businesses buy from each other, round after round (60 rounds), and scaled so that GDP moves by exactly the part of that demand that is made at home. That gives three sets of weights, $b^C_s$, $b^I_s$ and $b^X_s$ (`byConsumption`, `byInvestment`, `byExports`). Each month:
+A change in what households, investors or other countries want is passed on through what businesses buy from each other, round after round (60 rounds), and scaled so that GDP moves by exactly the part of that demand that is made at home. That gives a row for each buyer among households, $r_{b,s}$ (`byBuyer`), and two sets of weights, $b^I_s$ and $b^X_s$ (`byInvestment`, `byExports`). Each month:
 
 $$
-S_s = \max\Big(0,\ 1 + \frac{\Delta C}{C^0}\,b^C_s + \frac{\Delta I}{I^0}\,b^I_s - x\,b^X_s\Big)
+S_s = \max\Big(0,\ 1 + \sum_b \Delta C_b\,r_{b,s} + \frac{\Delta I}{I^0}\,b^I_s - x\,b^X_s\Big)
 $$
 
-- $S_s$: sales compared with the start (`sales`). $\Delta C$, $\Delta I$: change in what households and investors want (see [Spending](spending.md) and below). $x$: share of exports that other countries no longer buy (`lostAbroad`, only in the world run).
+- $S_s$: sales compared with the start (`sales`). $\Delta C_b$: what buyer $b$ spends less: each of the 8 groups, owners, and what everyone shares alike. Each buyer cuts extras first, so $r_{b,s}$ says how much the sales of $s$ move per dollar that buyer spends less, suppliers included (see [What is cut first](spending.md#what-is-cut-first)). $\Delta I$: change in what investors want, also by the central bank's rate (see below). $x$: share of exports that other countries no longer buy (`lostAbroad`, only in the world run).
 
 Imports are taken out once, from the total: the table decides which businesses feel a loss, not how large it is. The state keeps buying as before.
 
@@ -37,7 +37,7 @@ $$
 - $\text{undone}_s$: what people leave undone because they fear for their jobs, at most 1% (`worry_output` times worry, see [Spending](spending.md)) of what people there make. Machines that took over a job don't worry.
 - $O_s$: output compared with the start (`output`).
 
-Above 100% kept, companies could make more than before, but without prices nobody buys more, so what nobody buys is simply not made.
+Above 100% kept, companies could make more than before, but no prices fall where more can be made, so nobody buys more, and what nobody buys is simply not made.
 
 ## Who works where
 
@@ -56,6 +56,7 @@ $$
 - $g$: change in GDP last month, as a share of GDP, without what the state's own new jobs make. $\varepsilon_I$: `investment_response`.
 - $B$: rise in the share of bad loans (see [Homes, loans and banks](homes.md)). $\bar B$: `credit_threshold` in points, divided by 100. $c$: `credit_tightening`.
 - $p$: the sum of both pushes (and of a policy's tax on profits). $\Delta I$ is shared between them in proportion.
+- The central bank's rate moves investment too, where a country has a central bank or follows another's (see [Money](money.md)). That part is added to $\Delta I$ on its own and doesn't compound with the others.
 
 Both compound: each further step takes a share of what is left, so investment never falls to nothing. It didn't in reality either: among 159 countries since 1970, the worst fall within ten years was 36% in the median, 66% in Greece, and 80% to 95% only in war or when a state fell apart (World Bank, our calculation).
 
@@ -78,14 +79,14 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
-| What can be made | −54.2 | −36.8 |
-| GDP | −87.8 (−0.29%) | −66.5 (−0.22%) |
-| of that: households buy less | −72.5 | −59.6 |
-| investment | −25.6 | −14.6 |
-| less imported | +11.5 | +8.7 |
-| Profits | +103.7 | +209.4 |
-| of that: pay saved | +191.5 | +275.8 |
-| sales lost | −87.8 | −66.5 |
+| What can be made | −54.8 | −37.1 |
+| GDP | −136.3 (−0.44%) | −72.2 (−0.23%) |
+| of that: households buy less | −115.5 | −64.4 |
+| investment | −38.8 | −16.1 |
+| less imported | +18.6 | +9.4 |
+| Profits | +62.6 | +202.9 |
+| of that: pay saved | +198.9 | +275.1 |
+| sales lost | −136.3 | −72.2 |
 
 With 80% kept, companies can still make more than customers want, so GDP falls only by what they don't buy. Profits rise, because companies save more in pay than they lose in sales. Bad loans rise by 0.4 points, below the threshold of 1 point, so banks don't lend less.
 <!-- /example -->
@@ -95,7 +96,7 @@ With 80% kept, companies can still make more than customers want, so GDP falls o
 - One firm for each kind of business: who goes bankrupt, and what happens in one town or region.
 - Rent that owners are counted as paying themselves is cut like other spending, so real estate takes a part of the loss that other businesses, with far more jobs, should feel. Leaving out 70% of it everywhere (our assumption), with 20% of all jobs lost over ten years, GDP falls by 0.11 points more in the United States and by 0.1 or less in Germany, Spain, India and Brazil, but the jobs lost as a result of others are 5 to 9% more.
 - Sales are estimated as value added / (1 − inputs), which is a little too low for factories that buy much abroad.
-- Prices: cheaper goods, which would let people buy more of what can now be made.
+- Prices of single goods: prices move only as a whole, through the central bank (see [Money](money.md)). Cheaper goods, which would let people buy more of what can now be made, are left out.
 - Loans to companies, except those on offices.
 
 ## In the code

@@ -114,7 +114,7 @@ Left half: sea, the name at 58, the country alone in yellow. Its far parts step 
 - **From tab to tab the figures walk to their new rows once, and between the money tabs only the coins move** (500 ms, spread over 300 ms). The highest 1% is named in a line under the rows when the data has it.
 - Without data a tab stays, with the sentence from *States*.
 
-At the bottom, below a line: four facts in four equal columns, each with its (i). The fourth is inequality in words: "Highest to lowest 20%", "8 times the pay". Then the yellow button "Shape a job shock".
+At the bottom, below a line: four facts in four equal columns, each with its (i). The fourth is inequality in words: "Income, highest to lowest 20%", "8 times the pay". Then the yellow button "Shape a job shock".
 
 The right part of the top bar is ink on the plate.
 
@@ -173,7 +173,7 @@ These are examples we made up, not forecasts, and the panel says so in its last 
 
 **Middle.** The date at 36 on top, under it the caption. The country. Three lines below: working people, resentment, unrest within a year.
 
-**Money band.** Play (40, round, yellow), speed (*Slow, Normal, Fast* = 1, 3 and 12 months a second), the timeline with a year under each January (every second one below 40 px a year), and at the end "Look closer" (40 high, outlined, filled while open). Below it six charts: GDP, household spending, tax income, welfare costs, average pay, and "Highest to lowest 20%: 17 times".
+**Money band.** Play (40, round, yellow), speed (*Slow, Normal, Fast* = 1, 3 and 12 months a second), the timeline with a year under each January (every second one below 40 px a year), and at the end "Look closer" (40 high, outlined, filled while open). Below it six charts: GDP, household spending, tax income, welfare costs, average pay, and "Income, highest to lowest 20%": 17 times. Countries that count what people spend say "Spending, …". A tile without the room says only "Highest to lowest 20%".
 
 The whole run is known before it starts. So **seat sizes, axes and plate sizes are set from its highest values and never change while it plays**.
 
@@ -259,31 +259,31 @@ Shape is the same. In Watch the world opens on the **map**: the whole stage turn
 
 **What could be done?** After a run every class asks it. Up to six answers, one click each, on the same stage, with the same job losses. No new input fields, no winner. How many there are is decided by the evidence (task 229), so no text counts them.
 - **The way in** is an outlined pill of 40 in the middle column, always at the same place, above "What it does to other countries". 20 of clear ground lie between the country and the pill. The map gives up 68 for it. Only for one country, not for the world and not on the map of other countries. It is there from the first month in which jobs are lost, and never for a run without job losses. A run "Too extreme for this model" keeps it, and that notice stays in sight.
-- **A click puts the list where the map was,** 28 below the date. Rows, places and charts stay in sight, because there the answer shows. Title at 18 with ×, then the choices in the order of `POLICIES`: *Longer, higher benefits, Help into other work, Share the work, The state hires people, Tax profits, pay everyone, Cheaper hiring*. Each is 36 high, in windows below 880 only 32, or six don't fit. Each has an (i), see "The bill" below. The chosen one is an ink pill, like *Watch* in the top bar.
-- **One click runs it.** The month stays, the figures walk to their new places in 500 ms, and everything of *Two futures* appears: white line, ink marks, "in the other". The chip reads "Compared with **the same without it**". Never "doing nothing": benefits and basic income support are paid in both runs. Yellow is the run with the answer. The answer begins in the first month of the job losses, not in the month on the screen.
-- **Four sentences below, 13 / 18, over the whole width.** Labels beside them cost a third of the width, and with six answers the text was cut off. The first and the last in soft ink, the bill between them in ink with its amounts at 600. Before a choice stands: "The same job losses, and one thing done about them."
-  1. What it is, at most 45 characters, without the limit of 1% of GDP, which is the same for all and stands in the (i).
-  2. "**$437bn** paid by 2045, **$176bn** comes back." All amounts in this section are examples from the model of 2026-12-29.
-  3. "**$281bn more debt** in the end." If interest is over a tenth of it: "**$653bn more debt** in the end, $223bn of it interest."
-  4. "Disputed: …", at most 60 characters, one point. Both sides stand in the (i).
+- **A click puts the list where the map was,** 28 below the date. Rows, places and charts stay in sight, because there the answer shows. Title at 18 with ×, then the choices in the order of `POLICIES`: *Longer, higher benefits, Help into other work, Share the work, The state hires people, Tax profits, pay everyone, Cheaper hiring*. Each is 36 high, in windows below 880 only 32, or six don't fit. Under each name stands in 12 / 14 what it is (the table below), so nobody has to choose one to learn that. Never a number there: it would rank them. Each has an (i), see "The bill" below. The chosen one is an ink pill, like *Watch* in the top bar.
+- **One click runs it.** The month stays, the figures walk to their new places in 500 ms, and everything of *Two futures* appears: white line, ink marks, "in the other". The chip reads "Compared with **the same run without this answer**": it is read alone, so it says without what. Never "doing nothing": benefits and basic income support are paid in both runs. Yellow is the run with the answer. The answer begins in the first month of the job losses, not in the month on the screen.
+- **Three sentences below, 13 / 18, over the whole width.** Labels beside them cost a third of the width, and with six answers the text was cut off. The bill in ink with its amounts at 600, the last in soft ink. Before a choice stands: "The same job losses, and one thing done about them."
+  - Under the name: what it is, at most 45 characters, without the limit of 1% of GDP, which is the same for all and stands in the (i).
+  1. "**$437bn** paid by 2045, **$176bn** comes back." All amounts in this section are examples from the model of 2026-12-29.
+  2. "**$281bn more debt** in the end." If interest is over a tenth of it: "**$653bn more debt** in the end, $223bn of it interest."
+  3. "Disputed: …", at most 60 characters, one point. Both sides stand in the (i).
 
 | Answer | What it is | Disputed |
 | --- | --- | --- |
 | Longer, higher benefits | 60% of former pay for as long as people look. | how much longer people then look for work. |
 | Help into other work | Training, and help with the search. | how many take a job others would have got. |
 | Share the work | Fewer hours, part of the pay from the state. | if the work never returns, it only delays the move. |
-| The state hires people | Care or school work at half of average pay. | how many jobs companies then drop. Here 5.7m are hired, and 3.7m more people work. |
+| The state hires people | Care or school work at half of average pay. | how many other jobs then go. Here 5.7m are hired, 2.0m others go: 3.7m more work. |
 | Tax profits, pay everyone | Half of the rise in profits, for everyone. | how much less companies invest. |
 | Cheaper hiring | New hires at lower pay cost companies less. | how many would have been hired anyway. |
 
 - **The bill is one sum over the whole run, never an amount of one month.** Only over the whole run do the parts add up: paid, minus what comes back (more tax, less for welfare, health and police), plus interest, is the debt that is added in the end. India shows why: benefits cost $464bn there, but add $653bn of debt. "A year" stands nowhere on the screen. So an answer that has ended needs no words of its own: the sum says what it cost.
   - **If the range of the debt goes from less to more, no best guess is written as a result.** Then: "**$121bn** paid by 2045. What comes back is open." and "Debt then: **$205bn less to $103bn more**." In Germany and the United States that holds for *Share the work*, *The state hires people* and *Tax profits*. Never "pays for itself".
   - **If the whole range says less debt, it is open too.** It happened with *Cheaper hiring* before the model was corrected, and it can happen again with any country or curve. The range only holds what the studies leave open, not that our model lets state spending do too much (MODEL.md). So: "What comes back is open." and "Debt then: **open**. Our model says less, but it is too hopeful here." In the table "open", thin, with its bar. In the (i) the range, then that reason. So a debt is only ever written as a number when the whole range says more.
-  - Until the ranges are there, the third sentence reads "Working out the debt". An amount that is taken back after ten seconds is worse than a short wait.
+  - Until the ranges are there, the second sentence reads "Working out the debt". An amount that is taken back after ten seconds is worse than a short wait.
   - *Tax profits*: "**$698bn** paid by 2045, by companies.", always, also when the debt is open. The tax itself never counts as coming back.
   - If nothing comes back: "**$19bn** paid by 2045, nothing comes back."
-- **In a sheet from below (phone, tablet, low window) the four sentences always stand,** also while the run plays: the sheet covers the pause button, so nobody could ever read them.
-- **The caption moves below the list while it is open.** While the run plays, it stands where the four sentences are. Paused, the sentences stand there. So there is never both, and at 1280 x 800 everything fits.
+- **In a sheet from below (phone, tablet, low window) the three sentences always stand,** also while the run plays: the sheet covers the pause button, so nobody could ever read them.
+- **The caption moves below the list while it is open.** While the run plays, it stands where the three sentences are. Paused, the sentences stand there. So there is never both, and at 1280 x 800 everything fits.
 - "Change its curve", *Look closer* and the map of other countries close the list and keep the choice.
 - **Closed with a choice** the pill reads "With **Share the work** ×". A click on the name opens the list again, × takes the answer back. A comparison chosen before returns then.
 - **"All side by side"** opens the panel of *Look closer* with one table. First row: "Without any of them", in plain numbers. Then the answers: name at 600, below it at 13 "$437bn paid, $176bn back", "$121bn paid, back: open", "$698bn, companies pay". Four columns show one moment: *Out of work, No income, Highest to lowest 20%, Economy*. In each cell the difference to the first row at 14 / 600, below it a line of 12: a white mark for "no difference", the range of 90% of runs as a bar of 10 (`#7fb0b5`, at least 3 wide), and our best guess as a yellow stroke of 3 x 14 on it. A dot would hide the narrow ranges. One scale per column. A click on a row chooses it, and the figures on the left move.
@@ -319,7 +319,8 @@ Shape is the same. In Watch the world opens on the **map**: the whole stage turn
 - **"Copy link"** is a text button in the top bar on Shape and Watch, left of *Tables*. After a click it reads "Link copied" for 2 seconds, in a fixed width, so that nothing beside it moves. If the browser doesn't allow copying, the link appears below in a field, selected.
 - **GitHub's mark** is the last thing in the top bar on every page and opens the code in a new tab. In the menu of a narrow window it has its words beside it, "The code on GitHub".
 - The link holds the country, curves, dials, years, seed and, on Watch, the month. It opens paused at that month and never through the first visit. **The comparison is part of it,** always in full, so that an old link still shows the same story. In an opened link own curves are called "other curves", because "your curves from before" is only true for the sender.
-- **If data or model changed since,** a line under the top bar says: "The data is newer than this link. The curves are the same, some numbers may differ." Below 600 wide: "Newer data: some numbers may differ.", on one line. It can be closed. Its 40 come from the stage, never from the charts.
+- **Whoever begins a visit with a link reads what it shows,** in a line of 40 under the top bar: "This link shows **“AI stops improving in 2027”**. What exists by then is enough to replace many people. Companies need years to use it." Curves or answers of somebody's own are "someone's own scenario". Up to 840 wide only the name. It is the same for a copied link and one from the address bar, and it doesn't come back after a reload, because then it is one's own run.
+- **If data or model changed since,** the same line says: "The data is newer than this link. The curves are the same, some numbers may differ." Below 600 wide: "Newer data: some numbers may differ.", on one line. It can be closed. With both, the sentence of the scenario needs more than 1300, and on a phone they take two lines of 18. Its 40 come from the stage, never from the charts.
 - **A damaged link** says "This link is incomplete, so we can't show what was sent", with the button "Choose a country". Never curves that could pass for the sender's.
 - **"Yours, on this computer"** is the last part of the menu behind the title in Shape, below the stories: the last six, each with its small curve, the country and the date. One is kept when someone presses "Watch what happens", never while pulling, and the same curves only once. The × forgets one, and its row reads "Forgotten. **Undo**" until the menu closes.
 - The same six stand in the menu of "Compared with", if country and years fit.
@@ -373,7 +374,7 @@ A menu under "Save this run" in Watch with two lines: every month as a table (CS
 - Three lines, three looks: with the job losses solid, what comes later the same colour at 40%, without them `--ink-soft` and thin. Never the same grey for what comes later and for "without them".
 
 ### Tables
-Ground `--plate`. Left a list 200 wide: *People* (Occupations, Income bands, Where income comes from), *Economy* (Kinds of business, Who makes the GDP, Spending and saving, The state), *World* (Countries). Right of it, from x = 256: a title that is a sentence, "What people in the **United States** do", in which the country is a button, one line of explanation, and "Download as CSV", which contains source, year and quality for every number. A table of few columns narrows the whole page, so that this button and the line at the bottom stay beside it.
+Ground `--plate`. Left a list 200 wide: *People* (Occupations, Income bands, Where income comes from), *Economy* (Kinds of business, Who makes the GDP, Spending and saving, The state), *World* (Countries). Right of it, from x = 256: a title that is a sentence, "What people in the **United States** do", in which the country is a button, one line of explanation, and "Download as CSV", which contains source, year and quality for every number. A table of few columns narrows the whole page to what it needs, at least 832, so that this button and the line at the bottom stay beside it. No column is cut off while there is room.
 
 - **Groups first.** A group row is 44 high, 600, with its figure and a bar in the colour of the group. Its members follow, 32 high, indented by 32, grey bars. Every group row is the sum or the average of its members, and the explanation says which.
 - **At most six columns.** Numbers right-aligned with equal digits. One or two of them are shares with a bar in the cell, all bars of a column on one scale. Units stand in every cell ("44.9 million"), not in the header. One decimal, also for "1.4 billion".
@@ -420,7 +421,7 @@ One picture that holds the whole model, and nine sentences that walk through it.
   - *Look closer* shows kinds of business in one column with their full names, and scrolls. It has no date of its own there, because the date stands in the band, so its tabs have the whole row.
   - "What it does to other countries" stands under the places.
   - "Simulation, not a forecast" has a line of its own on top of the stage, 20 high, at the left margin. *Look closer* never covers it.
-  - The top bar puts its links behind the menu as soon as one doesn't fit, also when the chip appears. Below 900 the chip reads "With **the same without it**", and the country's name is never cut to a letter.
+  - The top bar puts its links behind the menu as soon as one doesn't fit, also when the chip appears. Below 900 the chip reads "With **the same run without this answer**", and the country's name is never cut to a letter.
 - **Shape and Country on a tablet:** Shape becomes 2 x 4 and scrolls, the deep band stays in view. Country puts the map on top, 240 high.
 - **Phone, 640 and below, built last** (lead, 2026-12-28). Until then a simple fallback under 1024: one column that scrolls, nothing overlaps or leaves the screen, and where Watch doesn't fit it says "Watch needs a wider window" with the way back to Shape. The full layout: margins 16, everything a finger touches is at least 44 high. Drawn at 390 x 760, the room that is left between the browser's bars.
   - **The way to other countries** is the first line of the menu on Watch: "What it does to other countries". The band has no room for another button there.

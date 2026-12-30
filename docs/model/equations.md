@@ -117,6 +117,8 @@ The rule for $r_{\text{new}}$ is a judgement (see [The state](state.md)); that i
 
 **C16. Taxes are part of the state's income**: $T^0 \le R^0$, so that the state's other income is not below zero.
 
+**C17. Who cuts decides only which businesses lose, never how much**: for every buyer the shares $c_{b,k}$ of a lost dollar add up to 1, and its row of lost sales, passed on to suppliers, moves GDP by the part of a dollar made at home, the same for every buyer and every draw of the cuts. So household spending, investment and GDP of a run are the same whichever tenth a group buys as, up to what the different jobs per sale of each kind of business do afterwards. Identity of the method ([What is cut first](spending.md#what-is-cut-first)).
+
 ## Limits
 
 What the model must give at its edges, where the answer is known without any effect.
@@ -199,8 +201,6 @@ Direction and bounds of jobs, pay and benefits ([Losing and finding work](work.m
 
 **W7. Where crowding cuts informal pay more, fewer fall back on it**: for $\kappa_1 < \kappa_2 \le 0$, $I_m(\kappa_1) \le I_m(\kappa_2)$. The fall of pay is evidence (Dix-Carneiro and Kovak 2019); that it slows entry is judgement.
 
-**W8. Falling back on informal work cuts pay by the gap between informal and formal pay once, and by the loss of a job once**: someone who falls back earns $(1 - p)\,\frac{1 - g}{1 - g s}\,k_m$ of the group's usual pay $W = s\,w_i + (1 - s)\,w_f$, which is $(1 - p)\,w_i\,k_m / W$. So with nobody fallen back the average pay is the same for every $s$; at $s = 0$ the cut is $1 - (1 - p)(1 - g)$; before crowding nobody who fell back earns more than $(1 - p)\,W$; and who is hired back from informal work takes $p$ once, on the new job. Identity; $g$ from Bargain and Kwenda (research-2), $p$ = `lasting_pay_loss`.
-
 **W8. After a loss, taxes on pay fall at least as much as labour income and at most as much as its power $\eta_T$.** Income tax follows jobs one for one and pay per job with the elasticity $\eta_T \ge 1$ (`tax_elasticity`), social contributions follow labour income one for one ([The state](state.md#taxes)):
 
 $$
@@ -209,6 +209,12 @@ T^{\text{pay}}_m = T^{\text{income},0}\, j_m\, w_m^{\,\eta_T} + T^{\text{social}
 $$
 
 with $j$ labour income from the number of jobs alone and $w$ labour income per job, both against the start, so $j\,w = Y_L / Y_L^0$. The bounds follow from $j\,w^{\eta_T} \le j\,w$ and $j\,w^{\eta_T} \ge (j\,w)^{\eta_T}$ for $j, w \le 1$. Evidence for $\eta_T$ (Balladares and Garcia-Miralles); the bounds are identities.
+
+**W9. Falling back on informal work cuts pay by the gap between informal and formal pay once, and by the loss of a job once**: someone who falls back earns $(1 - p)\,\frac{1 - g}{1 - g s}\,k_m$ of the group's usual pay $W = s\,w_i + (1 - s)\,w_f$, which is $(1 - p)\,w_i\,k_m / W$. So with nobody fallen back the average pay is the same for every $s$; at $s = 0$ the cut is $1 - (1 - p)(1 - g)$; before crowding nobody who fell back earns more than $(1 - p)\,W$; and who is hired back from informal work takes $p$ once, on the new job. Tested ([informal.test.ts](../../src/engine/proofs/informal.test.ts)) in the first month anyone falls back, before anything else has reacted to $g$: two gaps take labour income in the ratio $g_1 (1 - g_2 s) / \big(g_2 (1 - g_1 s)\big)$, whatever $p$, crowding and their usual pay are, within 1%, for India, Mexico, Brazil, South Africa and Chile. Identity; $g$ from Bargain and Kwenda (research-2), $p$ = `lasting_pay_loss`.
+
+**W10. With nobody fallen back the gap changes nothing**: no shock gives the same run for every $g$, and with a shock the months before anyone falls back are the same too. Identity.
+
+**W11. A lost job costs $p$ once**: the labour income the gap takes is in the ratio $(1 - p_1)/(1 - p_2)$ between two $p$ (Mexico, $p$ 0 and 0.2, within 1%). Identity. That who is hired back from informal work takes $p$ once, on the new job, is in the code and not tested on its own.
 
 ## Informal work
 
@@ -291,6 +297,8 @@ a one-factor Gaussian copula. Proofs in [ties.test.ts](../../src/engine/proofs/t
 **T3. Members move together as their loadings say**: the normal scores of two members correlate by $d_i d_j \ell_i \ell_j$, and with nothing outside the group. Identity; the loadings themselves are judgement, almost all of them.
 
 **T4. The same country and ties give the same draws.** Identity.
+
+**T5. A world draw puts an effect at the same place within its range in every country** ([rough.test.ts](../../src/engine/rough.test.ts)); the rough band of the world spans the lowest to the highest of its 16 runs and the main run. Identity; that 16 are enough is judgement, from one comparison with 64 ([Ranges](ranges.md)).
 
 ## Open findings
 

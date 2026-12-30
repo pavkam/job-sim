@@ -155,6 +155,8 @@ async function check(page: Page, where: string, least: number, part?: Locator): 
 const NEEDS_NONE = [
   /^1 (?:figure|mark) = /,
   /^[A-Z][a-z]+ \d{4}$/,
+  // What was assumed, in the fixed words of a ready-made scenario. It is no result, so no record stands behind it.
+  /^This link shows “[^”]+”\. /,
   // Only names of figures; the "0" and "100" belong to the name of one indicator, no number is shown.
   /^Taken from today, because there is no record of that time: /,
 ];
@@ -253,6 +255,8 @@ for (const iso3 of ['USA', 'PRT', 'KEN', 'WLD']) {
 
 const STATES = [
   { name: 'a country', address: link('PRT', 'watch') },
+  // One of the 59 poorer countries in which babies who die are counted, with a row of its own in Society.
+  { name: 'a poorer country', address: link('NGA', 'watch') },
   {
     name: 'a country inside the shock of another one',
     address: link('ESP', 'watch', '&within=PRT'),

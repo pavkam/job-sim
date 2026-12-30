@@ -3,10 +3,10 @@ import { formatMoney } from '../app/format';
 import type { PolicyId } from '../contract';
 import type { Bill } from './bill';
 
-/** The run beside one with an answer. Never "doing nothing": benefits and basic income support are paid in both. */
-export const WITHOUT_IT = 'the same without it';
+/** The run beside one with an answer. It is read alone in the top bar, so it says without what. Never "doing nothing": benefits and basic income support are paid in both. */
+export const WITHOUT_IT = 'the same run without this answer';
 
-/** The four sentences under the list: what it is, at most 45 characters, and one disputed point, at most 60 (DESIGN.md). */
+/** What it is, under its name, at most 45 characters, and one disputed point below the list, at most 60 (DESIGN.md). */
 export const SHORT: Readonly<
   Record<PolicyId, { readonly what: string; readonly disputed: string }>
 > = {
@@ -24,7 +24,7 @@ export const SHORT: Readonly<
   },
   publicJobs: {
     what: 'Care or school work at half of average pay.',
-    disputed: 'how many jobs companies then drop.',
+    disputed: 'how many other jobs then go.',
   },
   profitTax: {
     what: 'Half of the rise in profits, for everyone.',

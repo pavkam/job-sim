@@ -37,7 +37,7 @@ import { beginLabour } from './labour';
 import { industriesOf } from './industries';
 import { beginOutput } from './output';
 import { beginMoney } from './money';
-import { beginSociety, societyStart } from './society';
+import { beginSociety, infantsAt, societyStart } from './society';
 import { beginState } from './state';
 import { splitOccupations } from './occupations';
 import { prepare, type Start } from './start';
@@ -241,6 +241,7 @@ export function beginRun(
     resentment: distrust,
     unrestChance: unrest0,
     unrestCost: unrest0 * e.unrestDamage * gdp0,
+    infantDeaths: 0,
   };
   const book = new Book(base, months);
   const groupPay = GROUP_IDS.map((_, g) =>
@@ -352,6 +353,7 @@ export function beginRun(
     owners: { abroad: ownedAbroad, paidOut: e.paidAbroad },
     fromAbroad: abroad?.profitsReceived,
     draw,
+    infants: infantsAt(indicator => factOf(country, indicator)?.value, effects),
   });
   const worry = beginWorry(effects, {
     groupPay,

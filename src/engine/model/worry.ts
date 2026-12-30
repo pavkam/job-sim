@@ -1,6 +1,6 @@
 /**
- * Worry about jobs: how much more people fear unemployment than before the shock, what those who still have work save because of it,
- * and how much less they get done. No shock, no worry: all of it counts from the start.
+ * Worry about jobs: how much more people fear unemployment than before the shock, and how much less they get done because of it.
+ * And what those who still have work save more while unemployment rises. No shock, neither of them: all of it counts from the start.
  */
 import type { Book } from './book';
 import type { Effects } from './effects';
@@ -9,6 +9,8 @@ import { clamp, sumOf } from './numbers';
 
 const GROUPS = 8;
 const YEAR = 12;
+/** After so many months a rise of unemployment no longer moves what people save. */
+const FORGOTTEN = 60;
 
 export interface WorrySetup {
   /** Pay of each group by month, as the run shows it, and what part of labour income it is. */
@@ -35,8 +37,9 @@ export interface Worry {
 export function beginWorry(effects: Effects, setup: WorrySetup): Worry {
   const perRise = effects.of('worry_per_unemployment_rise');
   const perLevel = effects.of('worry_per_unemployment_level');
-  /** Part of their pay at the highest worry. One point more unemployment within a year brings the saving that the study measured. */
-  const savedAtWorst = effects.of('precautionary_saving') / (perRise + perLevel);
+  /** Part of their pay for each point that unemployment rose within the last year, and in the four years before it. */
+  const savedPerRise = effects.of('precautionary_saving_rise');
+  const savedLater = effects.of('precautionary_saving_rise_later');
   /** Points of their pay, as a share. */
   const mostSaved = effects.of('precautionary_saving_ceiling') / 100;
   const lessAtWorst = effects.of('worry_output');
@@ -49,16 +52,18 @@ export function beginWorry(effects: Effects, setup: WorrySetup): Worry {
     const { benefits, support, noIncome } = now.before;
     const looking = benefits + support + noIncome + sumOf(now.stillLooking);
     unemployment[month] = looking / (looking + sumOf(now.atWork) + sumOf(now.hiredByState));
-    const more = unemployment[month] - setup.unemployment0;
-    // Before the shock unemployment stood still, so in the first year the rise counts from the start.
+    // Before the shock unemployment stood still, so in the first years a rise counts from the start.
+    const yearAgo = unemployment[Math.max(0, month - YEAR)]!;
+    const rise = unemployment[month] - yearAgo;
+    const riseBefore = yearAgo - unemployment[Math.max(0, month - FORGOTTEN)]!;
     const pushes = {
-      speed: perRise * (unemployment[month] - unemployment[Math.max(0, month - YEAR)]!),
-      level: perLevel * more,
+      speed: perRise * rise,
+      level: perLevel * (unemployment[month] - setup.unemployment0),
     };
     const worry = clamp(pushes.speed + pushes.level, 0, 1);
     book.set('worry', month, worry, pushes);
-    // By worry, not by unemployment itself: people get used to a high level, and then they save little more than before.
-    const part = Math.min(savedAtWorst * worry, mostSaved);
+    // By the rise, not by the level: within a country, saving is no higher where unemployment has long been high.
+    const part = clamp(savedPerRise * rise + savedLater * riseBefore, 0, mostSaved);
     for (let g = 0; g < GROUPS; g++) {
       const pay =
         (setup.groupPay[g]![month]! / setup.payPart) * now.atWork[g]! +

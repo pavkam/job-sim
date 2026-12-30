@@ -54,7 +54,7 @@ export function BillPanel({ run, policy, place, question }: Props) {
     <section className={styles.bill} aria-label={`The bill of ${answer.name}`}>
       <h2>{answer.name}</h2>
       {/* A number only when the whole range says more; otherwise the range is the big line. */}
-      <p className={styles.big}>
+      <p className={range ? styles.big : styles.soft}>
         {!range
           ? 'Working out the debt'
           : range.low > 0

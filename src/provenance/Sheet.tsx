@@ -83,6 +83,19 @@ export function Sheet({ request, onPoint, onClosed }: Props) {
     }
   }
 
+  const close = (
+    <button
+      type="button"
+      className={styles.close}
+      aria-label="Close"
+      onClick={() => setLeaving(true)}
+    >
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="m3.5 3.5 9 9m0-9-9 9" />
+      </svg>
+    </button>
+  );
+
   return (
     <dialog
       ref={dialogRef}
@@ -107,6 +120,8 @@ export function Sheet({ request, onPoint, onClosed }: Props) {
       }}
     >
       <div className={styles.page} data-lead={lead !== undefined}>
+        {/* The bill of an answer comes first and is long, so the way out can't wait below it. */}
+        {lead && <div className={styles.leave}>{close}</div>}
         {lead}
         <div className={styles.head}>
           {question.kind === 'facts' && <h2>{name}</h2>}
@@ -128,16 +143,7 @@ export function Sheet({ request, onPoint, onClosed }: Props) {
               ))}
             </div>
           )}
-          <button
-            type="button"
-            className={styles.close}
-            aria-label="Close"
-            onClick={() => setLeaving(true)}
-          >
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="m3.5 3.5 9 9m0-9-9 9" />
-            </svg>
-          </button>
+          {!lead && close}
         </div>
         <div
           id="sheet-body"

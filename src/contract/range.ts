@@ -35,6 +35,11 @@ export interface Ranges {
   readonly scenario: Scenario;
   readonly draws: number;
   readonly share: number;
+  /**
+   * Only for the world: a few whole world runs, every effect at the same place within its range in all countries, from the
+   * lowest to the highest of them. No drivers and no list of effects.
+   */
+  readonly rough?: true;
   /** IDs of all effects that were varied and moved something. */
   readonly effects: readonly string[];
   readonly metrics: Readonly<Record<RangedMetricId, SeriesRange>>;

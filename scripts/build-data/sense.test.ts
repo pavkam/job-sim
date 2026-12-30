@@ -33,12 +33,19 @@ const [workers, places] = sharesOf('labour.csv', 'employment_by_group', 'group_b
   Shares,
 ];
 const [makes] = sharesOf('labour_contribution.csv', 'gdp_share_by_group') as [Shares];
+// Value added by kind of business: from the OECD trade tables where they replace our estimates, else ours.
 const [adds] = sharesOf('economy_sectors.csv', 'sector_value_added') as [Shares];
+const [fromTiva] = sharesOf('economy_sectors_tiva.csv', 'sector_value_added') as [Shares];
+for (const [iso3, own] of fromTiva) {
+  adds.set(iso3, own);
+}
 
 const POOR =
   'Most people work on farms that add little, so the few with another trade or a profession make many times their share.';
 const HELD =
   'Far more people call themselves farmers than work in farming. They get no more than farming adds, and the few others share the rest: a rough number.';
+const RENTS =
+  'Oil, gas and ores add a large part of GDP with few workers: natural resource rents were 30% of GDP in Angola in 2021, 8.6% in Nigeria and 5.4% in Laos (World Bank).';
 /** Shares of GDP that are far from the share of workers, and true as far as we can tell. */
 const FAR_APART: Readonly<
   Record<string, { readonly groups: readonly string[]; readonly why: string }>
@@ -55,7 +62,16 @@ const FAR_APART: Readonly<
   SLE: { groups: ['executive'], why: POOR },
   UGA: { groups: ['knowledge', 'executive'], why: POOR },
   COD: { groups: ['trades'], why: HELD },
-  LAO: { groups: ['factory'], why: HELD },
+  LAO: { groups: ['factory', 'knowledge'], why: `${HELD} ${RENTS}` },
+  AGO: { groups: ['factory', 'knowledge'], why: RENTS },
+  NGA: { groups: ['knowledge'], why: RENTS },
+  BGD: { groups: ['executive'], why: POOR },
+  CIV: { groups: ['executive'], why: POOR },
+  STP: { groups: ['executive'], why: POOR },
+  SGP: {
+    groups: ['farming'],
+    why: 'Singapore has almost no farmland: farming adds under 0.1% of GDP in the OECD tables.',
+  },
   BWA: {
     groups: ['farming'],
     why: 'One in four works on a farm, and farming adds 2% of GDP in the national accounts.',

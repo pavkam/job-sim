@@ -8,7 +8,7 @@ Crime as a whole also follows the share without work. The model doesn't count cr
 
 ## Inequality
 
-The model sorts 21 kinds of people by their income after tax: workers in each of the eight groups, people on benefits from each group, those on benefits from before the shock, on basic support, without income, owners, and people in jobs from the state. Owners are `owners_share` of the workforce and share what profits pay out. Where more of the companies belong to owners abroad (`profit_owned_abroad`) than in the countries where dividends were measured, fewer owners live here, each as rich, and they get as much less of the profits. It computes the Gini coefficient of these incomes three times, so that the change splits into parts:
+The model sorts 21 kinds of people by their income after tax: workers in each of the eight groups, people on benefits from each group, those on benefits from before the shock, on basic support, without income, owners, and people in jobs from the state. Owners are `owners_share` of the workforce and share what profits pay out. Where more of the companies belong to owners abroad (`profit_owned_abroad`) than in the countries where dividends were measured, fewer owners live here, each as rich, and they get as much less of the profits. In a run of the whole world, owners also get what companies abroad send them: a profit that leaves one country arrives in the others, by how much their owners receive from abroad today (`profit_received_abroad`). It computes the Gini coefficient of these incomes three times, so that the change splits into parts:
 
 $$
 \Delta G = s\,\big(G_{\text{people}} - G_0\big) + s\,\big(G_{\text{pay}} - G_{\text{people}}\big) + \omega_G\,\big(G_{\text{owners}} - G_{\text{pay}}\big) + \Delta G_{\text{policy}}
@@ -58,7 +58,7 @@ $$
 ## Example
 
 <!-- example:society -->
-The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years: the Gini rises from 41.76 to 41.92, by 0.16 points: 0.05 because people lost their jobs, 0.04 because pay fell and 0.07 because owners get more. Resentment rises from 0.634 to 0.648. The chance of unrest within a year rises from 2.0% to 2.1%, from 0.5% to 5.6% with its three rules at their ends. Police and prisons cost $2.3bn a year more.
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years: the Gini rises from 41.76 to 41.91, by 0.15 points: 0.05 because people lost their jobs, 0.04 because pay fell and 0.07 because owners get more. Resentment rises from 0.634 to 0.648. The chance of unrest within a year rises from 2.0% to 2.1%, from 0.5% to 5.6% with its three rules at their ends. Police and prisons cost $2.3bn a year more.
 <!-- /example -->
 
 ## What it leaves out

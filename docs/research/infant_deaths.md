@@ -24,3 +24,11 @@ Both apply to the 59 countries of the study only (`applies_to` lists them), and 
 - The surveys end in 2004, when infant mortality was higher. Whether the same number of extra deaths per 1,000 holds today, when fewer babies die anyway, is not known. A share of today's rate might be closer.
 - Rich countries are outside the study, and so are the poor countries that had no survey. The model shows nothing for them.
 - Sudan's surveys are from before South Sudan's independence.
+
+## In the model: in proportion, and no further than the study saw
+
+The surveys of the study were taken where 78.5 of every 1,000 girls and 88.4 of every 1,000 boys died in their first year (Table 4). In most of these countries far fewer die today: in India about 23 per 1,000. If the extra deaths of a fall in income come from the same causes as the others, they fall with them. So the model takes the study's numbers times the mortality of today over that of the study, never more than the study's numbers (`infant_deaths_sample_mortality_*`). How far the study's numbers hold unchanged is our judgement, `infant_deaths_plain_share`: 0 by default, 1 at the high end of the range, so the range covers both readings.
+
+The paper doesn't give the largest fall of income it saw. It gives the average of its large ones, 1.5 standard deviations or more below trend: "had a contraction of 5.9 percent", over 122 country-years. The model carries the link no further (`infant_deaths_largest_fall`), so a deeper fall adds no more deaths. Where income falls much further that probably counts too few.
+
+Births and the mortality of today are kept as they are for the whole run, although both are falling in most of these countries.

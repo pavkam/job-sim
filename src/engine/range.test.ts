@@ -15,6 +15,7 @@ import { openLibrary } from './data/library';
 import { EXAMPLE_EFFECTS, exampleCountry, exampleHost, examplePort } from './example';
 import { EVIDENCE_ONLY } from './model/effects';
 import { readMoneyRules } from './model/money';
+import { INFANT_EFFECTS } from './model/society';
 import { simulate } from './model/run';
 import { beginRange, differencesFrom, positionsOf, strengthAt } from './range';
 import { TAXONOMY } from './taxonomy';
@@ -59,14 +60,15 @@ readMoneyRules({
 
 it('leaves out exactly the effects that no run reads', () => {
   const scenario = losing(0.05);
-  // Without a row that it reads, the model says so. This one may be missing.
+  // Without a row that it reads, the model says so. These may be missing: the infant deaths are read only in the countries of
+  // their study, and this example isn't one.
   const reads = (id: string): boolean => {
     try {
       runWith(
         scenario,
         EXAMPLE_EFFECTS.filter(one => one.id !== id),
       );
-      return id === 'housing_wealth_effect';
+      return id === 'housing_wealth_effect' || INFANT_EFFECTS.includes(id);
     } catch {
       return true;
     }

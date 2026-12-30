@@ -8,7 +8,9 @@ import {
   type IndicatorId,
   type Taxonomy,
 } from '../../contract';
+import { SPENDING_KINDS } from '../spendingKinds';
 import type { Effects } from './effects';
+import { clamp } from './numbers';
 
 /** Everything about a country that stays the same during a run. Money is a yearly rate in dollars. */
 export interface Start {
@@ -48,6 +50,8 @@ export interface SectorStart {
   readonly count: number;
   /** Share of GDP. Adds up to 1. */
   readonly valueAdded: Float64Array;
+  /** Sales at the start, as a share of GDP. */
+  readonly sales: Float64Array;
   /** Jobs by kind of business s and group g at `s * 8 + g`. Adds up to the jobs of each group. */
   readonly jobs: Float64Array;
   /** What households buy directly from each kind of business, as a share of its sales. */
@@ -171,17 +175,19 @@ export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy):
     imports,
     taxes,
     sectors,
-    byBuyer: buyersOf(country, taxonomy, effects, sectors, gdp),
+    byBuyer: buyersOf(country, taxonomy, effects, sectors, gdp, groupBands),
   };
 }
 
-/** Rows of the 8 groups, owners and everyone. */
-const BUYER_ROWS = GROUPS + 2;
-
 /**
- * What a buyer's lost dollar takes from each kind of business. Households cut extras before essentials: the elasticity of each kind
- * to total household spending weighs what they buy there, scaled so that a buyer's purchases add up as before. Until spending by
- * income band is known every buyer buys alike, so all rows are one.
+ * What a buyer's lost dollar takes from each kind of business. The input-output table says how much households buy from each kind
+ * at home, imports already out (sectors.household); the budgets say how a buyer differs from the average household. Each group buys
+ * as the tenth of incomes its pay belongs to (spending_share_by_band) and cuts each kind of spending by how much it moves with a
+ * household's own spending, in the lower or the upper half (spending_cut_<kind>_<lower|upper>). Mapped onto the kinds of business
+ * (data/taxonomy/spending_kinds.csv), the cut at each kind is taken against what the average household buys there:
+ * h_s x D_b,s / B_s. A high earner who loses pay gives up restaurants and travel first, a low earner food much less. Owners buy as
+ * the top tenth, and what everyone shares as all tenths together, by their income. Each row moves GDP as much as before: only who
+ * loses the sales changes.
  */
 function buyersOf(
   country: Country,
@@ -189,22 +195,93 @@ function buyersOf(
   effects: Effects,
   sectors: SectorStart,
   gdp: number,
+  groupBands: readonly string[],
 ): readonly Float64Array[] {
-  const rich = country.incomeLevel.toLowerCase().startsWith('high');
-  // Both are read, so that a missing row is named in every country.
-  const cut = kinds.map(({ id }) => {
-    const [ofRich, ofPoorer] = ['rich', 'poorer'].map(group =>
-      effects.of(`spending_elasticity_${id}_${group}`),
+  const ids = kinds.map(({ id }) => id);
+  const bands: readonly string[] = BAND_IDS.filter(id => id !== 'top1');
+  /** The tenth's budget in the kinds of the cuts, adding up to 1. Undefined where none is known. */
+  const budgetOf = (band: string): Map<string, number> | undefined => {
+    const share = (kind: string) =>
+      factOf(country, 'spending_share_by_band', band, kind)?.value ?? 0;
+    const cheap = clamp(
+      factOf(country, 'eating_out_cheap_share_by_band', band)?.value ?? 0.5,
+      0,
+      1,
     );
-    return rich ? ofRich! : ofPoorer!;
-  });
-  const bought = sectors.household.reduce((a, b) => a + b, 0);
-  const weighed = cut.reduce((sum, value, s) => sum + value * sectors.household[s]!, 0);
-  const scale = weighed !== 0 ? bought / weighed : 1;
-  const first = Float64Array.from(sectors.household, (own, s) => own * cut[s]! * scale);
-  // Per dollar a year, not per share of GDP: a row times what a buyer spends less gives the change in sales.
-  const row = sectors.passOn(first, 1).map(value => value / gdp);
-  return Array.from({ length: BUYER_ROWS }, () => row);
+    const budget = new Map<string, number>();
+    for (const kind of SPENDING_KINDS.keys()) {
+      budget.set(
+        kind,
+        kind === 'eat_out_cheap'
+          ? share('eat_out') * cheap
+          : kind === 'eat_out_full'
+            ? share('eat_out') * (1 - cheap)
+            : share(kind),
+      );
+    }
+    const spent = [...budget.values()].reduce((a, b) => a + b, 0);
+    return spent > 0 ? new Map([...budget].map(([kind, part]) => [kind, part / spent])) : undefined;
+  };
+  /** Where a lost dollar of the tenth goes, by kind of spending, adding up to 1. */
+  const lostDollar = (band: string, budget: ReadonlyMap<string, number>): Map<string, number> => {
+    const half = bands.indexOf(band) < bands.length / 2 ? 'lower' : 'upper';
+    const cut = new Map(
+      [...budget].map(([kind, part]) => [kind, part * effects.of(`spending_cut_${kind}_${half}`)]),
+    );
+    const all = [...cut.values()].reduce((a, b) => a + b, 0);
+    // Should the cuts of a draw add up to nothing, the dollar is lost as it was spent.
+    return all > 0 ? new Map([...cut].map(([kind, part]) => [kind, part / all])) : new Map(budget);
+  };
+  /** Dollars by kind of business. */
+  const bySector = (parts: ReadonlyMap<string, number>): Float64Array => {
+    const out = new Float64Array(ids.length);
+    for (const [kind, part] of parts) {
+      for (const { sector, share } of SPENDING_KINDS.get(kind) ?? []) {
+        const s = ids.indexOf(sector);
+        if (s >= 0) {
+          out[s]! += part * share;
+        }
+      }
+    }
+    return out;
+  };
+  const weights = bands.map(band => factOf(country, 'income_share_by_band', band)?.value ?? 0.1);
+  const total = weights.reduce((a, b) => a + b, 0);
+  const budgets = new Map(bands.map(band => [band, budgetOf(band)]));
+  const lost = new Map(
+    bands.map(band => {
+      const budget = budgets.get(band);
+      return [band, budget && lostDollar(band, budget)];
+    }),
+  );
+  const mixOf = (of: ReadonlyMap<string, Map<string, number> | undefined>) => {
+    const mix = new Map<string, number>();
+    bands.forEach((band, k) =>
+      of
+        .get(band)
+        ?.forEach((part, kind) =>
+          mix.set(kind, (mix.get(kind) ?? 0) + (part * weights[k]!) / total),
+        ),
+    );
+    return mix.size > 0 ? mix : undefined;
+  };
+  const everyoneBudget = mixOf(budgets);
+  const average = everyoneBudget && bySector(everyoneBudget);
+  const rowOf = (dollar: ReadonlyMap<string, number> | undefined): Float64Array => {
+    const cut = dollar && bySector(dollar);
+    // What households buy from each kind, times how much more or less than the average this buyer's dollar falls there.
+    const first = Float64Array.from(sectors.household, (own, s) =>
+      cut && average && average[s]! > 0 ? (own * cut[s]!) / average[s]! : own,
+    );
+    // Per dollar a year, not per share of GDP: a row times what a buyer spends less gives the change in sales.
+    return sectors.passOn(first, 1).map(value => value / gdp);
+  };
+  const top = bands.at(-1)!;
+  return [
+    ...groupBands.map(band => rowOf(lost.get(band))),
+    rowOf(lost.get(top)),
+    rowOf(mixOf(lost)),
+  ];
 }
 
 /**
@@ -308,6 +385,7 @@ function prepareSectors(
   return {
     count,
     valueAdded,
+    sales: Float64Array.from(sales),
     jobs: jobsBySector(ids, groupJobs, maybe),
     household: Float64Array.from(direct, ({ c }) => c),
     passOn,

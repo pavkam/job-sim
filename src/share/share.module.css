@@ -3,11 +3,11 @@
 }
 
 /* The screens start below the bar. With the line there, they start below both. */
-.shared[data-older='true'] {
+.shared[data-line='true'] {
   --bar-height: 6rem;
 }
 
-.older {
+.line {
   position: absolute;
   z-index: 1;
   inset: 3.5rem 0 auto;
@@ -18,10 +18,27 @@
   margin: 0;
   padding: 0 var(--space-3);
   background: var(--plate);
+  line-height: 18px;
 }
 
-.brief {
+.line b {
+  font-weight: var(--weight-strong);
+}
+
+.brief,
+.lessWide {
   display: none;
+}
+
+/* Both sentences on one line, or on two of a narrow window. */
+@media (max-width: 1300px) {
+  .widest {
+    display: none;
+  }
+
+  .lessWide {
+    display: inline;
+  }
 }
 
 /* The long text needs two or three lines there and would run over the bar. */
@@ -35,7 +52,7 @@
   }
 }
 
-.older button {
+.line button {
   display: grid;
   width: var(--target);
   height: var(--target);
@@ -47,7 +64,7 @@
   place-items: center;
 }
 
-.older svg {
+.line svg {
   fill: none;
   stroke: currentcolor;
   stroke-linecap: round;

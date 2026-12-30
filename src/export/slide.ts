@@ -126,10 +126,14 @@ export function shockWords(run: Run): string {
   return `${storyName(run) ?? 'Curves drawn by hand'}: ${jobsInSum(run, when)}`;
 }
 
-function shown(run: Run, id: MetricId) {
+function shown(run: Run, id: MetricId, bySpending = false) {
   if (id === 'gini') {
     const values = fifthsRatio(run);
-    return { name: 'Highest to lowest 20%', values, baseline: values[0]! };
+    return {
+      name: `${bySpending ? 'Spending' : 'Income'}, highest to lowest 20%`,
+      values,
+      baseline: values[0]!,
+    };
   }
   return { name: metricInfo(id).name, ...run.metrics[id] };
 }
@@ -146,7 +150,7 @@ function chart(
   text: SlideText,
 ) {
   const { other, otherName, guessed } = text;
-  const { name, values, baseline } = shown(run, id);
+  const { name, values, baseline } = shown(run, id, text.bySpending);
   const otherValues = other && fromOwnStart(shown(other, id), baseline);
   const now = values[entry]!;
   font(ctx, 420, 24);
@@ -408,7 +412,7 @@ export function drawSlide(
     sourceY + 30,
   );
   if (text.answer) {
-    // "With The state hires people, compared with the same without it", the name strong.
+    // "With The state hires people, compared with the same run without this answer", the name strong.
     font(ctx, 420, 26);
     ctx.fillStyle = color.ink;
     const lead = 'With ';

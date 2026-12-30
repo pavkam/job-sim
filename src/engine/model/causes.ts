@@ -1,10 +1,10 @@
 import type { MetricId, PlaceId } from '../../contract';
-import { TAXONOMY } from '../taxonomy';
+import { SPENDING_KINDS } from '../spendingKinds';
 
-/** What households cut first, for each kind of business: only the one that fits the country is shown. */
-const SPENDING_CUTS = TAXONOMY.sectors.flatMap(({ id }) => [
-  `spending_elasticity_${id}_rich`,
-  `spending_elasticity_${id}_poorer`,
+/** What households cut first, for each kind of spending, in the lower and the upper half of incomes. */
+const SPENDING_CUTS = [...SPENDING_KINDS.keys()].flatMap(kind => [
+  `spending_cut_${kind}_lower`,
+  `spending_cut_${kind}_upper`,
 ]);
 
 export interface CauseInfo {
@@ -266,12 +266,11 @@ export const CAUSES = {
       up: 'People who have work save more, because they fear for their jobs',
       down: 'People who have work save more, because they fear for their jobs',
       only: true,
-      from: 'worry',
+      from: 'unemploymentRate',
       effects: [
-        'precautionary_saving',
+        'precautionary_saving_rise',
+        'precautionary_saving_rise_later',
         'precautionary_saving_ceiling',
-        'worry_per_unemployment_rise',
-        'worry_per_unemployment_level',
       ],
     },
     {
@@ -855,6 +854,34 @@ export const CAUSES = {
       moves: 'same',
       from: 'gini',
       effects: ['unrest_inequality'],
+    },
+  ],
+  infantDeaths: [
+    {
+      id: 'girls',
+      up: 'More baby girls die because incomes fall',
+      down: 'Fewer baby girls die because incomes recover',
+      moves: 'opposite',
+      from: 'gdp',
+      effects: [
+        'infant_deaths_income_girls',
+        'infant_deaths_sample_mortality_girls',
+        'infant_deaths_plain_share',
+        'infant_deaths_largest_fall',
+      ],
+    },
+    {
+      id: 'boys',
+      up: 'More baby boys die because incomes fall',
+      down: 'Fewer baby boys die because incomes recover',
+      moves: 'opposite',
+      from: 'gdp',
+      effects: [
+        'infant_deaths_income_boys',
+        'infant_deaths_sample_mortality_boys',
+        'infant_deaths_plain_share',
+        'infant_deaths_largest_fall',
+      ],
     },
   ],
   unrestCost: [

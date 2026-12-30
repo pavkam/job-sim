@@ -1,4 +1,7 @@
 import { useMemo } from 'react';
+import { countsSpending } from '../app/facts';
+import { useCountry } from '../app/simulator';
+import { gapNameIn } from '../app/worldGap';
 import { useAsked } from '../stage/asked';
 import { useBorrowed } from '../stage/useBorrowed';
 import type { Run } from '../contract';
@@ -36,6 +39,14 @@ export function FuturesView({ run, other, entry, ownName }: Props) {
       })),
     [run, other, ownName],
   );
+  const { value: here } = useCountry(run.scenario.where);
+  const { value: there } = useCountry(other.run.scenario.where);
+  // Two countries that count different things have no common word for it.
+  const gap =
+    countsSpending(here) === countsSpending(there)
+      ? gapNameIn(run.scenario.where, here)
+      : undefined;
+  const nameOf = (row: FutureRow) => (row.id === 'gini' ? (gap ?? row.name) : row.name);
   return (
     <>
       {ownName !== undefined && (
@@ -69,8 +80,8 @@ export function FuturesView({ run, other, entry, ownName }: Props) {
           {rows.map(({ row, places }) => (
             <tr key={row.id}>
               <th scope="row">
-                {row.name}
-                <Explain run={run} entry={entry} figure={row.figure} name={row.name} />
+                {nameOf(row)}
+                <Explain run={run} entry={entry} figure={row.figure} name={nameOf(row)} />
               </th>
               <td aria-hidden="true">
                 <div className={styles.track}>

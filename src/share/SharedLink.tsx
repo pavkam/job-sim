@@ -1,25 +1,47 @@
 import { useEffect, useLayoutEffect, useMemo } from 'react';
-import { Link, Outlet, useLocation } from 'react-router';
+import { Link, Outlet, useLocation, type Location } from 'react-router';
 import { taxonomyOf, useCountry, useLoaded, useSimulator } from '../app/simulator';
 import { useVisit } from '../app/visit';
 import { WORLD } from '../contract';
+import { storyOf } from '../curves/stories';
 import { useScenario } from '../curves/useScenario';
 import { needsDrawing, settingsIn, shockAt } from '../scenario/first';
+import { readyOf } from '../scenario/ready';
 import { answersOf, remember, useBuilder } from '../scenario/useBuilder';
-import { besideIn, comparedIn, fromSearch, policyIn, shockIn, toSearch } from './address';
-import { useArrival } from './arrival';
+import {
+  besideIn,
+  comparedIn,
+  fromSearch,
+  policyIn,
+  shockIn,
+  toSearch,
+  type Shared,
+} from './address';
+import { hasLine, useArrival, type Shows } from './arrival';
 import type { Setup } from './code';
 import styles from './share.module.css';
 
 /** After the last change, before the address follows. Browsers refuse too many changes. */
 const CALM_MS = 300;
 
+/** Whether the visit begins here. After a reload the same address is one's own run, and nobody has to be told what it is. */
+function beginsAt({ key }: Location): boolean {
+  const [begun] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+  return key === 'default' && (begun?.type ?? 'navigate') === 'navigate';
+}
+
+/** What a link shows, in the words of its scenario. */
+function shownBy({ answers, setup }: Shared): Shows {
+  const known = answers ? readyOf(answers) : storyOf(setup.draft);
+  return known ? { name: known.name, text: known.text } : {};
+}
+
 /** Around Shape and Watch: settings that came with a link are there before the screen is. */
 export function SharedLink() {
   const location = useVisit();
   const link = useMemo(() => fromSearch(location.search), [location.search]);
   const opened = useArrival(state => state.opened);
-  const older = useArrival(state => state.older);
+  const isLined = useArrival(hasLine);
   const arrive = useArrival(state => state.arrive);
   const open = useScenario(state => state.open);
   const standBeside = useScenario(state => state.standBeside);
@@ -56,7 +78,7 @@ export function SharedLink() {
         useScenario.setState({ beside: null });
       }
     }
-    arrive(location, link?.older ?? false);
+    arrive(location, link?.older ?? false, link && beginsAt(location) ? shownBy(link) : null);
   }, [arrived, link, location, where, open, standBeside, arrive]);
 
   if (link === 'damaged') {
@@ -69,23 +91,41 @@ export function SharedLink() {
     );
   }
   return arrived && ready ? (
-    <div className={styles.shared} data-older={older}>
-      {older && <Older />}
+    <div className={styles.shared} data-line={isLined}>
+      {isLined && <Line />}
       <Outlet />
       <AddressWriter />
     </div>
   ) : null;
 }
 
-function Older() {
-  const close = useArrival(state => state.closeOlder);
+/** Under the bar: what the link shows, and that its numbers may have moved since. */
+function Line() {
+  const { older, shows, closeLine } = useArrival();
   return (
-    <p className={styles.older} role="status">
-      <span className={styles.wide}>
-        The data is newer than this link. The curves are the same, some numbers may differ.
+    <p className={styles.line} role="status">
+      <span>
+        {shows && (
+          <>
+            This link shows <b>{shows.name ? `“${shows.name}”` : 'someone’s own scenario'}</b>.
+            {shows.text && (
+              <span className={older ? styles.widest : styles.wide}> {shows.text}</span>
+            )}
+          </>
+        )}
+        {shows && older && ' '}
+        {older && (
+          <>
+            <span className={shows ? styles.widest : styles.wide}>
+              The data is newer than this link. The curves are the same, some numbers may differ.
+            </span>
+            <span className={shows ? styles.lessWide : styles.brief}>
+              Newer data: some numbers may differ.
+            </span>
+          </>
+        )}
       </span>
-      <span className={styles.brief}>Newer data: some numbers may differ.</span>
-      <button type="button" aria-label="Close" onClick={close}>
+      <button type="button" aria-label="Close" onClick={closeLine}>
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
           <path d="m3.5 3.5 9 9m0-9-9 9" />
         </svg>

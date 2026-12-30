@@ -66,6 +66,7 @@ If pay rises again, the same rule closes jobs: first those that were opened this
 - Everyone at work in a group gets the group's pay $W_h$ × their own agreed pay.
 - Someone who finds a job again agreed at most their old pay less `lasting_pay_loss` (see [Losing and finding work](work.md#finding-work)). From then on their pay moves with $W_h$.
 - A new job drawn pays the group's starting pay × the factor you drew for it. From then on its pay moves with $W_h$ too.
+- Who fell back on informal work earns $(1 - p)\,\frac{1 - g}{1 - g\,s}\,k_m$ of the group's starting pay (see [Losing and finding work](work.md#leaving)). The wage curve doesn't move it, crowding does. In average pay, what they lost counts under new jobs at other pay.
 
 Average pay in the app is split into four causes: crowding everywhere, crowding in a particular kind of work, new jobs at other pay, and the mix of jobs that remain. *Crowding everywhere* is what pay would do if everyone looking competed for all jobs of the country: the same wage curve for the whole country, $W^{\text{all}}$ (`wageOverall`), applied to all pay, $\sum_h \text{pay}_h\,(W^{\text{all}} - 1)$. It changes nobody's pay and only splits the cause. *Crowding in a particular kind of work* is the change from the groups' own curves less that part. When low-paid jobs go, average pay rises, though nobody earns more.
 
@@ -79,16 +80,16 @@ From the engine: The United States, 10% of office jobs drawn as lost in 2027, sp
 | Month | Office pay a year | Average pay a year | Of that, crowding |
 | --- | --- | --- | --- |
 | 0 | $53,080 | $75,280 | 0 |
-| 12 | $51,400 | $75,070 | −$490 |
-| 24 | $50,790 | $74,640 | −$905 |
-| 60 | $51,670 | $74,540 | −$901 |
+| 12 | $51,400 | $75,060 | −$502 |
+| 24 | $50,770 | $74,610 | −$934 |
+| 60 | $51,680 | $74,540 | −$890 |
 
-Office pay falls by 3.2% in the first year and 4.3% by the second. Average pay falls by 1.0% in five years: crowding lowers it by $901, while the mix of jobs left raises it by $177, because the office jobs that went paid less than the average.
+Office pay falls by 3.2% in the first year and 4.3% by the second. Average pay falls by 1.0% in five years: crowding lowers it by $890, while the mix of jobs left raises it by $176, because the office jobs that went paid less than the average.
 <!-- /example -->
 
 ## What it leaves out
 
-- Prices. The model has no inflation, so pay falls in dollars, which is the same as in what it buys.
+- Prices that move pay. Where a country's money is modelled, prices move (see [Money](money.md)), but pay doesn't follow them: it stays in money of the start, which is what it buys at the start.
 - Minimum wages, unions and contracts that stop pay from falling. The twelve months of $T_P$ stand in for all of them.
 - Differences by age and training: the wage curve is stronger for young people and graduates (Brücker and Jahn, 2008), but there are no reliable numbers by group yet.
 - Nobody at work changes the kind of work to earn more. People at work move up the ladder in reality.

@@ -19,9 +19,16 @@ import { compareCrisis, CRISES } from './compare';
 import { beginContrast, type ContrastWork } from './contrast';
 import { explainFacts, explainRun, withSources, type Sources } from './explain';
 import { beginRun, simulate, simulatePaced } from './model/run';
-import { beginRange, differencesFrom, type DifferenceWork, type RangeWork } from './range';
+import {
+  beginRange,
+  differencesFrom,
+  worldDrawsOf,
+  type DifferenceWork,
+  type RangeWork,
+} from './range';
 import { TAXONOMY } from './taxonomy';
 import { tiesFrom } from './ties';
+import { roughSeriesOf, WORLD_DRAWS } from './rough';
 import { paceFor, type Pace } from './pace';
 import { runWorldPaced, scenarioIn, type LinkedWorld, type Report } from './world';
 
@@ -32,6 +39,11 @@ export interface Host {
   readonly run: (scenario: Scenario, report?: Report) => Promise<Run>;
   /** The next piece of the ranges: how much is done, or all of them. Undefined for WORLD, which has none. */
   readonly rangePart: (scenario: Scenario) => Promise<Ranges | number | undefined>;
+  /**
+   * One of the WORLD_DRAWS whole world runs of the rough range of the world: every series of the world's total, as
+   * `roughSeriesOf`. Minutes of work, so a pool of spare workers runs these, one draw at a time.
+   */
+  readonly worldDraw: (scenario: Scenario, k: number) => Promise<Float32Array[]>;
   /** The next piece of the ranges of a difference, in the same way. */
   readonly differencePart: (
     scenario: Scenario,
@@ -109,6 +121,8 @@ function keepLast<T>(
 
 export function createHost(load: Load): Host {
   const library = openLibrary(load);
+  /** The strengths of every draw of the world, the same for every scenario. */
+  let worldDraws: ReturnType<typeof worldDrawsOf> | undefined;
   const linked = keepLast(async (scenario, report, pace): Promise<LinkedWorld> => {
     const [effects, countries] = await Promise.all([library.effects(), library.all()]);
     return runWorldPaced(
@@ -201,6 +215,23 @@ export function createHost(load: Load): Host {
     countries: async () => (await library.list()).map(summaryFrom),
     country: iso3 => library.country(iso3),
     run,
+    worldDraw: async (scenario, k) => {
+      const [effects, countries, ties] = await Promise.all([
+        library.effects(),
+        library.all(),
+        library.ties(),
+      ]);
+      worldDraws ??= worldDrawsOf(countries, effects, WORLD_DRAWS, tiesFrom(ties));
+      const draw = worldDraws;
+      const { world: all } = await runWorldPaced(
+        scenario,
+        countries,
+        (country, own, abroad) => beginRun(country, own, draw(k, country), TAXONOMY, abroad),
+        () => undefined,
+        paceFor(() => false),
+      );
+      return roughSeriesOf(all.total);
+    },
     rangePart: async scenario =>
       scenario.where === WORLD ? undefined : (await ranged(scenario)).next(),
     differencePart: async (scenario, other) => {

@@ -247,13 +247,21 @@ const examples = {
     const withBenefits = d0 - k * r;
     const lasting = Math.max(spend * d0, Math.min(spend, net * start.mpc[g]));
     const part = (key, m) => cause('consumption', key, m);
-    const rest = m => ['homes', 'shortage', 'unrest', 'policy'].reduce((sum, key) => sum + part(key, m), 0);
+    const NAMED = ['jobless', 'pay', 'worry', 'owners', 'rate'];
+    const rest = m => ['ownersAbroad', 'profitsAbroad', 'homes', 'shortage', 'unrest', 'policy'].reduce((sum, key) => sum + part(key, m), 0);
+    for (const m of [12, 24, END]) {
+      const parts = NAMED.reduce((sum, key) => sum + part(key, m), rest(m));
+      if (Math.abs(parts - change('consumption', m)) > 1e8) {
+        throw new Error(`spending: the causes of month ${m} add to ${bn(parts)}, the change is ${bn(change('consumption', m))}`);
+      }
+    }
     const rows = [12, 24, END].map(m => [
       m,
       bn(part('jobless', m)),
       bn(part('pay', m)),
       bn(part('worry', m)),
       bn(part('owners', m)),
+      bn(part('rate', m)),
       bn(rest(m)),
       bn(change('consumption', m)),
     ]);
@@ -268,7 +276,7 @@ const examples = {
       '',
       'Household spending of the whole country, from the engine, in billions of dollars a year:',
       '',
-      table(['Month', 'Out of work', 'Lower pay', 'Worry of those in work', 'Owners', 'Rest', 'All, change'], rows),
+      table(['Month', 'Out of work', 'Lower pay', 'Worry of those in work', 'Owners', 'Central bank', 'Rest', 'All, change'], rows),
       '',
       `${bigger(12) === bigger(END) ? `In month 12 and in month ${END} ${bigger(END)} weighs most` : `In month 12 ${bigger(12)} weighs most, in month ${END} ${bigger(END)}`}. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend ${pct(-change('consumption', END) / baseline('consumption'))} less after five years, and companies have ${whole(value('jobsLostKnockOn', END))} fewer jobs because their sales fell.`,
     ].join('\n');

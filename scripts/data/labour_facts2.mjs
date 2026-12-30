@@ -1,7 +1,7 @@
 // Adds to data/facts/labour_more.csv: informal_share, public_sector_share, self_employed_share, long_term_unemployed_share, employment_by_sector.
 // Run after labour_facts.mjs and labour_countries.mjs. Deterministic.
 import { streamTable, readTable, quote } from './lib/csv.mjs';
-import { writeFileSync } from 'node:fs';
+import { existsSync, readFileSync as readCovered, writeFileSync } from 'node:fs';
 
 const YEAR = 2025;
 const FROM = 2012;
@@ -206,5 +206,10 @@ for (const iso of isoList) {
 }
 console.log('employment_by_sector own', nOwn, 'cluster', nCl);
 for (const r of facts) { if (r.indicator === 'employment_by_sector' && r.value === 0) { r.note += ' Zero here means too few people in the survey to count, not that nobody works in this kind of business.'; } }
-writeFileSync('data/facts/labour_more.csv', F_HEAD.join(',') + '\n' + facts.map((r) => F_HEAD.map((h) => quote(r[h])).join(',')).join('\n') + '\n');
+// Countries whose jobs by kind of business economy_sectors_tiva.mjs splits with the OECD trade tables are left to it; their
+// survey-based rows are kept in data/raw/tiva/ilo_employment_by_sector.csv, because that script starts from them.
+const covered = new Set(existsSync('data/facts/economy_sectors_tiva.csv') ? readCovered('data/facts/economy_sectors_tiva.csv', 'utf8').split('\n').filter((l) => l.split(',')[1] === 'employment_by_sector').map((l) => l.split(',')[0] + '|' + l.split(',')[2]) : []);
+const isCovered = (r) => r.indicator === 'employment_by_sector' && covered.has(r.iso3 + '|' + r.category);
+writeFileSync('data/raw/tiva/ilo_employment_by_sector.csv', F_HEAD.join(',') + '\n' + facts.filter((r) => r.indicator === 'employment_by_sector').map((r) => F_HEAD.map((h) => quote(r[h])).join(',')).join('\n') + '\n');
+writeFileSync('data/facts/labour_more.csv', F_HEAD.join(',') + '\n' + facts.filter((r) => !isCovered(r)).map((r) => F_HEAD.map((h) => quote(r[h])).join(',')).join('\n') + '\n');
 console.log('rows', facts.length);

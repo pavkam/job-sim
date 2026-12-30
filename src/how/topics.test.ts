@@ -24,7 +24,7 @@ test('what the engine reads is found in its code', () => {
   const read = effectsRead('.');
   // Fewer would mean that the engine reads them in another way than effectsRead looks for.
   expect(read.ids.filter(id => ids.has(id)).length).toBeGreaterThan(90);
-  expect(read.starts).toEqual(['spending_elasticity_']);
+  expect(read.starts).toEqual(['spending_cut_']);
 });
 
 test('the picture of the model shows only effects that every run uses', () => {
@@ -33,7 +33,7 @@ test('the picture of the model shows only effects that every run uses', () => {
 
 test('where an effect counts', () => {
   expect(countsIn('rate_smoothing')).toBe('run');
-  expect(countsIn('spending_elasticity_mfg_food_rich')).toBe('run');
+  expect(countsIn('spending_cut_food_home_lower')).toBe('run');
   expect(countsIn('stw_jobs_saved')).toBe('answers');
   expect(countsIn('ai_use_firms_start')).toBe('scenario');
   expect(countsIn('suicide_unemployment')).toBe('none');

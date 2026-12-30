@@ -6,7 +6,7 @@ When many people lose their work, they buy less, and prices rise more slowly tha
 
 Not every country can do this. In a currency union like the euro, one bank sets the rate for all members, so a slump in one country moves it only by that country's part of the union. A country whose currency is tied to another's, like Saudi Arabia to the US dollar, takes that country's rate. There, prices still fall, so borrowing gets dearer after inflation just when it hurts.
 
-**So far no country uses this.** Every country runs with money `none`: prices stand still and the rate stays where it started, as the model always did. The block is built and tested. The United States, Germany and Saudi Arabia come first, once the results have been checked (see [MONEY.md](../MONEY.md), step 2).
+Every country whose kind of money is known uses this block. A country without that record, or without a known central bank rate, keeps money `none`: prices stand still and the rate stays where it started, as the model always did. Unions whose bank holds its currency to another, like the two CFA francs and the Eastern Caribbean dollar, take that rate as a peg does.
 
 ## Prices
 
@@ -52,6 +52,7 @@ $$
 - $\omega$: how much this country's own slump moves the rule: 1 with its own bank (`target`), its part of the union's GDP in a union (`union_gdp_weight`), 0 with a peg.
 - $i_{\text{floor}}$: `rate_floor`, 0. Below it the wish $w_m$ is kept, so the rate stays low for longer afterwards.
 - Below the floor, buying bonds stands in for up to `qe_points` (1.2 points) of the cut, through long rates only.
+- Where prices already rise well above what people expect, a bank that cut for a slump would lose its word. So it leans on the gap in full up to `rate_unemployment_fade` (1 point) above, less beyond, and not at all from twice that. Above is the inflation of the country now less what people expect for the years ahead (`inflation_expected`). This is our own fit to Brazil in 2015 to 2017.
 
 ## What the rate does to demand
 
@@ -71,7 +72,7 @@ $$
 
 ## Example
 
-Tested by switching the three countries on in a copy of the code, on 29 December 2026, before the curve had its bend: a tenth of all jobs lost in 2026 and 2027, half the output kept. It will be measured again when the countries switch on.
+Tested by switching the three countries on in a copy of the code, on 29 December 2026, before the curve had its bend and before the rule that holds the bank back where prices already rise fast: a tenth of all jobs lost in 2026 and 2027, half the output kept. It is still to be measured again with the code as it is now.
 
 | | GDP after 5 years | Unemployment after 5 years | Rate |
 | --- | --- | --- | --- |
@@ -88,8 +89,8 @@ In Germany and Saudi Arabia GDP is held by what can still be made, so cheaper mo
 
 - **Prices far out are less sure than the rest.** With jobs that never come back, prices fall about 1.2% a year below their path for as long as the slump lasts. That is more than Japan had for long. Nothing reads the price level yet: debts and pay stay in today's money.
 - Pay that hardly falls in money terms, what companies save on pay reaching prices (`cost_pass_through`), and shortages that raise prices (`shortage_inflation`) come in later landings, as do home loans, home prices, the currency and the US rate in a world run.
-- Countries steered by a basket (`basket`) or using another's currency (`dollarised`) don't run yet.
-- **The seven real crises don't test it.** With the jobs of each crisis given and two to six years, every figure is the same with money and without it, to three decimals. The rule is checked on Brazil's rate in 2015 to 2017 instead: run on the real inflation and unemployment it gives 13.6%, 13.8% and 6.2% at the end of each year, against the real 14.25%, 13.75% and 7%.
+- A basket (`basket`) or another country's currency (`dollarised`) works like a peg: the rate comes from abroad, and a slump here doesn't move it.
+- **The seven real crises don't test it.** With the jobs of each crisis given and two to six years, every figure was the same with money and without it, to three decimals, when this was measured before money was switched on. The rule is checked on Brazil's rate in 2015 to 2017 instead: run on the real inflation and unemployment it gives 13.6%, 13.8% and 6.2% at the end of each year, against the real 14.25%, 13.75% and 7%.
 - **No currency yet.** A slump that makes the currency fall raises the prices of what comes from abroad and holds the bank back. Brazil in 2015 raised its rate while unemployment rose for that reason. Here only inflation that already stands high at the start can hold it back. It is on the list for later.
 - **A point of rate moves every country the same.** Where few people and companies borrow from banks, a cut should help less. Mishra and Montiel (IMF WP 12/143, p. 6) say that link "is likely to be weak" when the formal financial sector is small, but give no size. Brandão-Marques and others (IMF WP 20/35, abstract) find that a modern framework "matters more for monetary transmission than financial development". Without a number, no country is scaled by its credit. This is open.
 

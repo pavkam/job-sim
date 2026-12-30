@@ -192,6 +192,111 @@ for (const kind of MARKET) {
 const span = (kind) => [Math.min(...ownSlopes[kind]), Math.max(...ownSlopes[kind])];
 
 const q = (s) => '"' + String(s).replaceAll('"', '""') + '"';
+const r3 = (v) => Math.round(v * 1000) / 1000;
+// Saving against the level and the rise of unemployment, within each country: all countries of nasa_10_ki, 1996-2024
+// without 2020-2021, real income growth held apart; two-way means removed by turns, errors clustered by country
+const allYears = 'sinceTimePeriod=1986&untilTimePeriod=2024';
+const savingAll = series(rows(await eurostat('saving_panel', 'nasa_10_ki', 'na_item=SRG_S14_S15&sector=S14_S15&unit=PC&' + allYears)), (r) => r.geo);
+const incomeAll = series(rows(await eurostat('income_panel', 'nasa_10_ki', 'na_item=B7G_R_HAB_GR&sector=S14_S15&unit=PC&' + allYears)), (r) => r.geo);
+const joblessAll = series(rows(await eurostat('unemployment_panel', 'une_rt_a', 'age=Y15-74&sex=T&unit=PC_ACT&' + allYears)), (r) => r.geo);
+const panel = [];
+for (const g of Object.keys(savingAll).filter((x) => !/^(EU|EA)/.test(x))) {
+  for (let y = 1996; y <= 2024; y++) {
+    const u = Array.from({ length: 9 }, (_, k) => joblessAll[g]?.[y - k]);
+    const s = savingAll[g][y];
+    const gr = incomeAll[g]?.[y];
+    if (y !== 2020 && y !== 2021 && Number.isFinite(s) && Number.isFinite(gr) && Number.isFinite(u[0]) && Number.isFinite(u[1])) {
+      panel.push({ g, y, s, gr, u });
+    }
+  }
+}
+function invert(a) {
+  const n = a.length;
+  const m = a.map((r, i) => [...r, ...Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))]);
+  for (let i = 0; i < n; i++) {
+    let p = i;
+    for (let k = i + 1; k < n; k++) {
+      if (Math.abs(m[k][i]) > Math.abs(m[p][i])) {
+        p = k;
+      }
+    }
+    [m[i], m[p]] = [m[p], m[i]];
+    const d = m[i][i];
+    for (let j = 0; j < 2 * n; j++) {
+      m[i][j] /= d;
+    }
+    for (let k = 0; k < n; k++) {
+      if (k !== i) {
+        const f = m[k][i];
+        for (let j = 0; j < 2 * n; j++) {
+          m[k][j] -= f * m[i][j];
+        }
+      }
+    }
+  }
+  return m.map((r) => r.slice(n));
+}
+/** Saving rate on the given variables, with the mean of each country (and of each year) taken out. */
+function within(list, xs, yearToo) {
+  let d = list.map((r) => ({ g: r.g, y: r.y, yv: r.s, xv: xs(r) }));
+  for (let it = 0; it < (yearToo ? 30 : 1); it++) {
+    for (const key of yearToo ? ['g', 'y'] : ['g']) {
+      const mean = {};
+      for (const r of d) {
+        const m = (mean[r[key]] ??= { n: 0, y: 0, x: r.xv.map(() => 0) });
+        m.n++;
+        m.y += r.yv;
+        r.xv.forEach((v, i) => (m.x[i] += v));
+      }
+      d = d.map((r) => ({ ...r, yv: r.yv - mean[r[key]].y / mean[r[key]].n, xv: r.xv.map((v, i) => v - mean[r[key]].x[i] / mean[r[key]].n) }));
+    }
+  }
+  const p = d[0].xv.length;
+  const xx = Array.from({ length: p }, () => Array(p).fill(0));
+  const xy = Array(p).fill(0);
+  for (const r of d) {
+    for (let i = 0; i < p; i++) {
+      xy[i] += r.xv[i] * r.yv;
+      for (let j = 0; j < p; j++) {
+        xx[i][j] += r.xv[i] * r.xv[j];
+      }
+    }
+  }
+  const inv = invert(xx);
+  const b = inv.map((r) => r.reduce((s, v, j) => s + v * xy[j], 0));
+  const score = {};
+  for (const r of d) {
+    const e = r.yv - r.xv.reduce((s, v, i) => s + v * b[i], 0);
+    const sc = (score[r.g] ??= Array(p).fill(0));
+    r.xv.forEach((v, i) => (sc[i] += v * e));
+  }
+  const meat = Array.from({ length: p }, () => Array(p).fill(0));
+  for (const sc of Object.values(score)) {
+    for (let i = 0; i < p; i++) {
+      for (let j = 0; j < p; j++) {
+        meat[i][j] += sc[i] * sc[j];
+      }
+    }
+  }
+  const groups = Object.keys(score).length;
+  const c = (groups / (groups - 1)) * ((d.length - 1) / (d.length - p));
+  const se = b.map((_, i) => Math.sqrt(c * inv[i].reduce((s, v, k) => s + v * meat[k].reduce((t, w, l) => t + w * inv[l][i], 0), 0)));
+  return { b: b.map(r3), se: se.map(r3), n: d.length, groups };
+}
+const levelAndRise = (r) => [r.u[0], r.u[0] - r.u[1], r.gr];
+const windows = (r) => [r.u[0] - r.u[1], r.u[1] - r.u[3], r.u[3] - r.u[5], r.u[5] - r.u[8], r.gr];
+const longPanel = panel.filter((r) => r.u.every(Number.isFinite));
+const fit = {
+  both: within(panel, levelAndRise, false),
+  bothYears: within(panel, levelAndRise, true),
+  windows: within(longPanel, windows, false),
+  windowsYears: within(longPanel, windows, true),
+};
+console.log('saving on unemployment', JSON.stringify(fit));
+const riseNow = { d: fit.bothYears.b[1], lo: Math.min(fit.bothYears.b[1], fit.windowsYears.b[0]), hi: Math.max(fit.both.b[1], fit.windows.b[0]) };
+const riseLater = { d: r3((fit.windowsYears.b[1] + fit.windowsYears.b[2]) / 2), lo: 0, hi: Math.max(fit.windows.b[1], fit.windowsYears.b[1], fit.windows.b[2], fit.windowsYears.b[2]) };
+const saw = (o, i) => o.b[i] + ' (s.e. ' + o.se[i] + ')';
+
 const HEAD = 'effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note';
 const EFFECTS = [
   ['precautionary_saving', 'unemployment_rate', 'household_consumption', 'points', 0.2, 0.03, 0.35, 'points more of their income that people still in work save per 1 point higher unemployment', 0, 'USA', 'carroll_slacalek_sommer_2019|carroll_dynan_krane_2003|basten_fagereng_telle_2016', 'Carroll, Slacalek & Sommer (NBER w26131, authors\' copy of 1 May 2019), Table 3, PDF p. 32: coefficient of expected unemployment 0.202 (s.e. 0.064) in the baseline with wealth and credit; 0.551 alone, 0.347 with a time trend, 0.028 with government saving, 0.181 with inequality. PDF p. 18: "roughly 0.2–0.6 percentage points". Carroll, Dynan & Krane abstract: precautionary wealth for moderate and higher incomes, none for low permanent income', 'medium', 'US saving rate of all households against the unemployment people expect. The default is the baseline of Table 3, with wealth and credit held apart, because the model has falling home and share prices and tighter credit as causes of their own: the 0.55 of unemployment alone would count them twice. Low is the model with government saving beside it, high the one with a time trend. To count nothing twice, apply it only to those still in work: what job losers cut is in the consumption_drop effects, and lost home values in housing_wealth_effect. For everyone in work: in the EU consumer survey all four income quarters put off large purchases equally as worry rises (large_purchases_per_worry); Carroll, Dynan & Krane find precautionary wealth only for middle and higher incomes, so with low pay it shows as fewer large purchases rather than more savings. Tested over US swings of a few points; for larger rises see precautionary_saving_ceiling. It moves with unemployment, not with time: where income kept falling (Greece, Latvia) saving fell below its start, but that is the cut of those who lost income, which the model already makes.'],
@@ -200,6 +305,8 @@ const EFFECTS = [
   ['profit_payout_households', 'profits', 'household_income', 'share', toHomes2.b, toHomes1.b, toAll2.b, "share of a change in companies' gross operating surplus that reaches households as dividends within two years", 0, 'WLD', 'eurostat_nasa_10_nf_tr', 'Our calculation (scripts/data/labour_spending.mjs): ' + toHomes2.n + ' country years of 12 EU countries, 2005-2024: change in dividends received by households over the change in the gross operating surplus of non-financial companies', 'medium', 'Low is the same year. High is all dividends the companies pay, also to pension funds, the state and owners abroad, within two years: ' + toAll2.b + '. The rest is kept, covers wear of machines, or is paid as interest and tax. For Europe; in countries with more family firms more may reach households.'],
   ['mpc_dividends', 'dividends', 'consumption', 'share', 0.35, 0.16, 0.35, 'share of a change in dividends that households spend', 0, 'WLD', 'di_maggio_kermani_majlesi_2020|baker_nagel_wurgler_2007', 'Di Maggio, Kermani & Majlesi (IZA DP 11357), PDF p. 7: "the MPC out of dividends, for all of our wealth groups, is around 35%"; Baker, Nagel & Wurgler (BPEA 2007) PDF p. 15, note 19: about 16 cents of every dollar of dividends before tax, more of the after-tax dividend', 'medium', 'Sweden for the first, the US for the second. Spending from capital gains is much smaller: about 3% for the richest 30% (Di Maggio and others, abstract).'],
   ['precautionary_saving_ceiling', 'unemployment_rate', 'household_consumption', 'points', ceiling, ceilingLow, ceilingHigh, 'most points of their income that people in work save more, however high unemployment rises', 0, 'WLD', 'eurostat_nasa_10_ki|eurostat_lfsa_urgan', 'Our calculation (scripts/data/labour_spending.mjs): highest household saving rate 2008-2016 against 2007 in Greece, Spain, Ireland, Portugal, Latvia and Lithuania, where unemployment rose by 8 to 19 points', 'low', 'Ours. Saving rose by ' + rises.map((r) => Math.round(r * 10) / 10).join(', ') + ' points (same order), mostly in 2009, at 1 to 10 points more unemployment; it did not rise further as unemployment kept rising. The default is the middle of the four rises outside Latvia and Lithuania, whose 12-13 points are the end of a credit boom; low is Greece and high Ireland. With precautionary_saving at 0.2, it is reached at about ' + Math.round(ceiling / 0.2) + ' points more unemployment. These rises hold lost wealth and credit as well, so they are an upper end for fear of unemployment alone. Spain and Ireland stayed above 2007 until 2016.'],
+  ['precautionary_saving_rise', 'unemployment_rise', 'household_consumption', 'points', riseNow.d, riseNow.lo, riseNow.hi, 'points more of their income that households save per 1 point rise of unemployment over the last 12 months', 0, 'WLD', 'eurostat_nasa_10_ki|eurostat_une_rt', 'Our calculation (scripts/data/labour_spending.mjs): household saving rate (nasa_10_ki) on unemployment (une_rt_a), ' + fit.bothYears.n + ' country years of ' + fit.bothYears.groups + ' European countries, 1996-2024 without 2020-2021, real income growth held apart. With the means of each country and each year taken out: rise ' + saw(fit.bothYears, 1) + ', level ' + saw(fit.bothYears, 0) + '. With the means of each country only: rise ' + saw(fit.both, 1) + ', level ' + saw(fit.both, 0) + '. In windows (' + fit.windowsYears.n + ' country years with 8 years of unemployment before): rise in the last year ' + saw(fit.windowsYears, 0) + ' with year means out, ' + saw(fit.windows, 0) + ' without', 'medium', 'Saving follows the rise of unemployment, not its level: the level against the country\'s usual adds nothing once the rise is in. The default takes out what all countries had in common in each year, such as the credit crunch of 2009, because the model has credit and wealth as causes of their own; without that it is ' + fit.both.b[1] + '. All households, not only those in work. What is left of it after the first year is precautionary_saving_rise_later; by then the extra saving is mostly gone. Up to precautionary_saving_ceiling.'],
+  ['precautionary_saving_rise_later', 'unemployment_rise', 'household_consumption', 'points', riseLater.d, riseLater.lo, riseLater.hi, 'points more of their income that households save per 1 point rise of unemployment 1 to 5 years before', 12, 'WLD', 'eurostat_nasa_10_ki|eurostat_une_rt', 'Our calculation (scripts/data/labour_spending.mjs): the window model above, ' + fit.windowsYears.n + ' country years. With year means out: rise 1-3 years before ' + saw(fit.windowsYears, 1) + ', 3-5 years ' + saw(fit.windowsYears, 2) + ', 5-8 years ' + saw(fit.windowsYears, 3) + '. Without: ' + saw(fit.windows, 1) + ', ' + saw(fit.windows, 2) + ', ' + saw(fit.windows, 3), 'low', 'Low is none: no window after the first year is clearly above zero. How fast it fades: after the first year about a fifth of the extra saving or less is left, and after five years nothing (5-8 years: ' + fit.windowsYears.b[3] + '). A slow rise of unemployment therefore adds little saving, a sudden one much.'],
   ['jobs_per_output_years_industry', 'sales', 'jobs', 'elasticity', perOutput(5, ['B-E']).b, span('B-E')[0], span('B-E')[1], '% fewer jobs in industry per 1% less output, after five years', 60, 'WLD', 'eurostat_nama_10_a10|eurostat_nama_10_a10_e', 'Our calculation (scripts/data/labour_spending.mjs): 36 five-year changes, industry (B-E), six countries', 'low', 'Low and high are the slopes of single countries (Germany least, Spain most). Countries differ more than kinds of business.'],
   ['jobs_per_output_years_building', 'sales', 'jobs', 'elasticity', perOutput(5, ['F']).b, span('F')[0], span('F')[1], '% fewer jobs in building per 1% less output, after five years', 60, 'WLD', 'eurostat_nama_10_a10|eurostat_nama_10_a10_e', 'Our calculation (scripts/data/labour_spending.mjs): 36 five-year changes, building (F), six countries', 'low', 'Low and high are the slopes of single countries. Countries differ more than kinds of business.'],
 ];
@@ -208,7 +315,6 @@ await writeFile('data/effects/labour_spending.csv', HEAD + '\n' + lines.join('\n
 console.log(EFFECTS.length + ' effects written');
 
 // From which values to which values the data behind each effect went, so the app can say when a run goes beyond them
-const r3 = (v) => Math.round(v * 1000) / 1000;
 const plain = (s) => ({ lo: r3(Math.exp(s.lo) - 1), hi: r3(Math.exp(s.hi) - 1) });
 const industry5 = plain(perOutput(5, ['B-E']));
 const building5 = plain(perOutput(5, ['F']));

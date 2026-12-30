@@ -10,6 +10,8 @@ import { SheetContext } from '../provenance/openSheet';
 import { StageClock } from '../stage/clock';
 import { usePanel } from './panel';
 import { PolicyList } from './PolicyList';
+import { OFFERED } from './answers';
+import { SHORT } from './words';
 
 beforeEach(() => usePanel.getState().openList());
 afterEach(cleanup);
@@ -30,6 +32,10 @@ test('Escape closes the list also when the focus is somewhere else, but not unde
     </SimulatorContext>
   );
   const { rerender } = render(page(true));
+  // Before any choice each answer says what it is, and its name stays the name of the button.
+  for (const { id, name } of OFFERED) {
+    expect(screen.getByRole('radio', { name }).textContent).toBe(name + SHORT[id].what);
+  }
   screen.getByRole('button', { name: 'Pause' }).focus();
   await userEvent.keyboard('{Escape}');
   expect(usePanel.getState().list).toBe(true);

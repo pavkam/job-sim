@@ -34,20 +34,21 @@ The 200 positions of an effect are spread evenly: one in each two-hundredth of t
 
 **Why this way.** A triangular distribution needs nothing but the three numbers each effect has, and keeps most runs near the best guess. Spreading the positions evenly makes 200 runs enough for a steady band; drawn at random, the ends of the band would wander from one country to the next. Studies rarely say how their errors move together, so how strongly a group is tied is our judgement. With the ties as set, bands of GDP and jobs in 2045 change by less than a fifth (USA, Germany, India and Brazil, three stories each); tying every effect toward harm would make them about twice as wide, but nobody measured that.
 
+**The whole world** gets a rough band. One world run takes several seconds, so 200 would take far too long. The world is run 16 times, every effect drawn within its range, at the same place within its range in all countries: a study that is wrong is wrong everywhere. The band runs from the lowest to the highest of the 16 and the main run. For a spread like a normal one, that is about as wide as the band of 9 in 10 on average, but the width of one set of 16 may be a fifth off, so it is marked rough and has no drivers. Measured once against 64 runs, for three stories in 2045: the 2nd to the 15th of 16 runs gave about 70% of the width of GDP's band and 90% of that of jobs, and 8 runs only a third for GDP. The lowest to the highest is wider than the 2nd to the 15th; that it comes near the band of 64 is theory, not measured. It runs on spare workers, one for each two cores, only when nothing else is being worked out, and stops at once when anything is asked for. On a phone or with fewer than four cores there is no band for the world.
+
 ## Example
 
 <!-- example:ranges -->
-The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years. From the engine, with 93 effects that moved a line when varied:
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years. From the engine, with 97 effects that moved a line when varied:
 
 | | Main run | Band |
 | --- | --- | --- |
-| GDP, change | −0.22% | −0.37% to −0.12% |
-| Household spending, change | −0.29% | −0.48% to −0.14% |
+| GDP, change | −0.23% | −0.37% to −0.12% |
+| Household spending, change | −0.31% | −0.50% to −0.16% |
 | Unemployment rate | 4.81% | 4.65% to 4.92% |
 | Chance of unrest within a year | 2.1% | 0.5% to 5.6%, its three rules at their ends |
 
-- **The band is lopsided.** GDP can fall 1.7 times as much as in the main run, but hardly less. Strong effects feed each other: more pay lost means less spending, fewer sales, more jobs lost. Weak ones only take a little away.
-- **Drivers of GDP**: `wage_curve` (−0.18% at its low end, −0.31% at its high end), `rate_on_gdp` (−0.27% at its low end, −0.14% at its high end), `mpc_by_band`. Of unemployment: `labour_demand_elasticity` (5.00% at its low end, 4.68% at its high end), `wage_curve`, `pay_adjust_months`.
+- **Drivers of GDP**: `wage_curve` (−0.20% at its low end, −0.32% at its high end), `rate_on_gdp` (−0.29% at its low end, −0.15% at its high end), `investment_response`. Of unemployment: `labour_demand_elasticity` (4.99% at its low end, 4.68% at its high end), `wage_curve`, `pay_adjust_months`.
 - **Unrest is the least sure result.** Its chance spans a factor of 11. Never show it without its range.
 <!-- /example -->
 
@@ -55,7 +56,7 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 - How effects move together beyond the groups we set. If effects outside a group were really strong together, the band would be wider.
 - Doubt about the facts of a country. They are taken as exact, also those that are estimated.
-- The world as a whole has no band: 200 runs of all countries would take minutes.
+- The world as a whole has only a rough band (below).
 - What the model leaves out entirely.
 
 ## In the code

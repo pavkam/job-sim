@@ -27,7 +27,7 @@ $$
 - **Benefits and support**: everyone on unemployment benefits gets their rate of their old pay after tax; everyone on support the same amount (see [Losing and finding work](work.md#benefits-support-or-nothing)). People who were out of work before the shock and take one of the new jobs save the state what they got.
 - **Health care**: each person too ill to work costs `illness_cost` times the average public health spending per person.
 - **Police and prisons** follow crime (see [Society](society.md)).
-- **Interest**: new debt costs the interest the state pays today. Where the inflation people expect is known, it costs the real rate instead, because the model has no rising prices that the rest of the interest would make up for:
+- **Interest**: new debt costs the interest the state pays today. Where the inflation people expect is known, it costs the real rate instead, fixed at the start. The state's debt is counted in today's money, so the rest of the interest would only make up for rising prices:
 
 $$
 r_{\text{new}} = \frac{1 + r}{1 + \pi^e} - 1
@@ -53,25 +53,25 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
-| Tax on pay | −70.8 | −114.3 |
-| Tax on profits | +5.4 | +11.0 |
-| Tax on property | −4.4 | −8.4 |
-| Tax on spending | −4.5 | −3.6 |
-| Benefits and support | +8.0 | +5.4 |
+| Tax on pay | −73.5 | −114.0 |
+| Tax on profits | +3.3 | +10.6 |
+| Tax on property | −4.5 | −8.3 |
+| Tax on spending | −7.1 | −3.9 |
+| Benefits and support | +8.4 | +5.4 |
 | Health care | +0.1 | +0.5 |
-| Police and prisons | +3.1 | +2.3 |
-| Interest | +0.2 | +3.6 |
-| Balance, change | −86 | −127 |
-| Debt, points of GDP | +0.13 | +1.76 |
+| Police and prisons | +3.2 | +2.3 |
+| Interest | +0.3 | +3.7 |
+| Balance, change | −94 | −127 |
+| Debt, points of GDP | +0.15 | +1.80 |
 
-Lower pay costs the state more than the benefits it pays. Profits change by +209 billion, and the tax on them by +11.0 billion.
+Lower pay costs the state more than the benefits it pays. Profits change by +203 billion, and the tax on them by +10.6 billion.
 <!-- /example -->
 
 ## What it leaves out
 
 - The state doesn't react by itself: no cuts, no rescue, no stimulus.
 - People too ill to work get no income in the model: the state pays only their health care.
-- Interest rates set by central banks, and the price of debt in markets. See [MONEY.md](../MONEY.md).
+- What the state pays on new debt doesn't follow the central bank's rate or the markets: it stays at its rate at the start. See [Prices, the central bank and interest rates](money.md).
 
 ## In the code
 

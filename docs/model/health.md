@@ -6,7 +6,7 @@ Losing a job harms more than income. Studies that follow people for years after 
 
 ## Who is counted
 
-Only layoffs count: jobs drawn as lost and jobs lost because sales fell. Someone who only trades places in normal turnover adds nothing, because they would have left that job anyway. The model keeps, for each group, how many were laid off in each month, and from that:
+Only layoffs count: jobs drawn as lost, jobs lost because sales fell, and jobs on short hours whose support ends. Of each layoff, `early_retirement` (3%) leave work for good at once. They are counted among those laid off, but nobody is taken from them below. Someone who only trades places in normal turnover adds nothing, because they would have left that job anyway. The model keeps, for each group, how many were laid off in each month, and from that:
 
 - $A_g$: laid off in the last 12 months (`thisYear`),
 - $B_g$: laid off 12 to 48 months ago (`nextYears`),
@@ -47,7 +47,7 @@ $$
 $$
 
 - $t$: the country's thefts a year per person (`theft_rate`). $k$: `crime_involvement`, people charged per recorded theft. $r_C$: `crime_entry`, 1.2 times the chance of a charge after a layoff.
-- $E_g$: laid off within `crime_entry_duration` (48 months). $S_g$: still out of work because of the shock, plus those in informal work for the part of their pay they lost. $P_g$: everyone out of work in the group, plus that part of informal work. After 48 months only those still out of work count: no study followed anyone that long, so that is ours.
+- $E_g$: laid off within `crime_entry_duration` (48 months). $S_g$: still out of work because of the shock, plus those in informal work for the part of their pay they lost. That part is what a lost job costs (`lasting_pay_loss`) together with what informal work pays less (`informal_pay_gap`, counted only where usual pay isn't informal already), and more while many crowd in. $P_g$: everyone out of work in the group, plus that part of informal work. After 48 months only those still out of work count: no study followed anyone that long, so that is ours.
 - People on benefits or support turn to crime at `crime_benefit_offset` of that rate.
 - They are away for `prison_stay_months` on average, then look for work like someone out for 12 months.
 
@@ -60,9 +60,9 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
-| Too ill to work | 5,442 | 18,898 |
-| Away for crime | 808 | 1,563 |
-| Died earlier than they would have, in all | 1,614 | 5,115 |
+| Too ill to work | 5,572 | 19,446 |
+| Away for crime | 829 | 1,542 |
+| Died earlier than they would have, in all | 1,653 | 5,261 |
 <!-- /example -->
 
 ## What it leaves out

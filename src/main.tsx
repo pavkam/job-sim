@@ -7,7 +7,7 @@ import { SimulatorContext } from './app/simulator';
 import './design/fonts.css';
 import './design/tokens.css';
 import './app/app.css';
-import { createSimulator, startWorker } from './engine/client';
+import { createSimulator, startWorker, sparesFor } from './engine/client';
 import { keepForOffline } from './offline/start';
 
 const root = document.getElementById('root');
@@ -17,7 +17,16 @@ if (!root) {
 }
 
 followWindow();
-const simulator = createSimulator(startWorker(new URL('data/', document.baseURI).href));
+const data = new URL('data/', document.baseURI).href;
+// The world's rough range takes spare workers, one for each two cores; never on a phone.
+const agent = navigator as Navigator & { readonly userAgentData?: { readonly mobile?: boolean } };
+const simulator = createSimulator(
+  startWorker(data),
+  sparesFor(data, {
+    cores: navigator.hardwareConcurrency || 1,
+    phone: agent.userAgentData?.mobile ?? /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent),
+  }),
+);
 createRoot(root).render(
   <StrictMode>
     <SimulatorContext value={simulator}>

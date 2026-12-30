@@ -3,6 +3,7 @@ import { formatPeople } from '../app/format';
 import type { Run } from '../contract';
 import { informalPart, jobsOf } from '../world/jobsGone';
 import type { Moment } from './captions';
+import type { OtherFuture } from './other';
 
 /** Of those left without a job once the new ones are filled. From this part on, "1% fewer people have work" alone would look like a mistake. */
 const MOSTLY_INFORMAL = 0.5;
@@ -11,7 +12,8 @@ const HARDLY = 0.0005;
 
 /** "14.4 million jobs lost, 7.11 million new ones", over the whole run. `when` says in which years they were lost. */
 export function jobsInSum({ metrics, months }: Run, when = ''): string {
-  const lost = `${formatPeople(metrics.jobsLostShock.values[months] ?? 0)} jobs lost${when}`;
+  const count = formatPeople(metrics.jobsLostShock.values[months] ?? 0);
+  const lost = `${count} ${count === '1' ? 'job' : 'jobs'} lost${when}`;
   const created = metrics.jobsCreated.values[months] ?? 0;
   return created >= 1 ? `${lost}, ${formatPeople(created)} new ones` : lost;
 }
@@ -27,6 +29,15 @@ function whatIsLeft(run: Run): string {
     return `About as many people have work as in ${run.scenario.from}.`;
   }
   return `${Math.abs(percent)}% ${percent > 0 ? 'fewer' : 'more'} people have work than in ${run.scenario.from}.`;
+}
+
+/** The run beside this one, if it is the same in everything but the answer. Another country or another future says nothing about the answer. */
+export function withoutTheAnswer(run: Run, other: OtherFuture | null): Run | null {
+  if (!run.scenario.policy || !other || other.iso3 !== undefined || other.run.scenario.policy) {
+    return null;
+  }
+  const inWords = (scenario: Run['scenario']) => JSON.stringify({ ...scenario, policy: undefined });
+  return inWords(run.scenario) === inWords(other.run.scenario) ? other.run : null;
 }
 
 /** "With the answer, 661,000 more have work." */

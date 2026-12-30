@@ -9,8 +9,12 @@ const GROUPS = 8;
 const PAY = 50_000;
 const WORKERS = 100;
 const TAX = 0.2;
-/** Points of their pay that people in work save more in a year in which unemployment rises by a point. */
-const SAVING = EXAMPLE_EFFECTS.find(({ id }) => id === 'precautionary_saving')!.default;
+const effect = (id: string) => EXAMPLE_EFFECTS.find(one => one.id === id)!.default;
+/** Points of their pay that people in work save more for each point that unemployment rose: in the last year, and in the four before it. */
+const SAVING = effect('precautionary_saving_rise');
+const SAVING_LATER = effect('precautionary_saving_rise_later');
+/** The most they save more, as a share of their pay. */
+const MOST = effect('precautionary_saving_ceiling') / 100;
 const NOTHING = Object.fromEntries(METRIC_IDS.map(id => [id, 0])) as Record<MetricId, number>;
 
 /** Worry over a given path of unemployment, with the effects of data/effects. */
@@ -47,18 +51,21 @@ function worryOver(unemployment: readonly number[], effects = EXAMPLE_EFFECTS) {
   return { byMonth, causes: book.series.worry.causes };
 }
 
-/** From one rate to another in a year, then as long again as it stays there. */
-const rise = (from: number, to: number) =>
-  Array.from({ length: 25 }, (_, m) => from + ((to - from) * Math.min(12, m)) / 12);
+/** From one rate to another in a year, then it stays there. */
+const rise = (from: number, to: number, months = 24) =>
+  Array.from({ length: months + 1 }, (_, m) => from + ((to - from) * Math.min(12, m)) / 12);
 
 describe('worry about jobs', () => {
-  it('follows the example of docs/model/spending.md: 10 points more in a year', () => {
-    const { byMonth } = worryOver(rise(0.05, 0.15));
-    expect(byMonth[12]!.worry).toBeCloseTo(0.837, 3);
-    expect(byMonth[12]!.saved).toBeCloseTo(SAVING * 0.1, 6);
-    // A year after the rise stops people are used to it, and save hardly more than at the start.
-    expect(byMonth[24]!.worry).toBeCloseTo(0.07, 3);
-    expect(byMonth[24]!.saved).toBeCloseTo((SAVING * 0.07) / 8.37, 6);
+  it('follows the example of docs/model/spending.md: 5 points more in a year', () => {
+    const { byMonth } = worryOver(rise(0.05, 0.1, 72));
+    const all = effect('worry_per_unemployment_rise') + effect('worry_per_unemployment_level');
+    expect(byMonth[12]!.worry).toBeCloseTo(all * 0.05, 12);
+    expect(byMonth[12]!.saved).toBeCloseTo(SAVING * 0.05, 12);
+    // A year after the rise stops little of the extra saving is left, and after five years nothing, though as many are out of work.
+    expect(byMonth[24]!.worry).toBeCloseTo(effect('worry_per_unemployment_level') * 0.05, 12);
+    expect(byMonth[24]!.saved).toBeCloseTo(SAVING_LATER * 0.05, 12);
+    expect(byMonth[60]!.saved).toBeCloseTo(SAVING_LATER * 0.05, 12);
+    expect(byMonth[72]!.saved).toBeCloseTo(0, 12);
   });
 
   it('is nothing while unemployment stands still or falls', () => {
@@ -72,16 +79,13 @@ describe('worry about jobs', () => {
   it('never passes 100%, costs at most 1% of the work, and its causes still add up', () => {
     const { byMonth, causes } = worryOver(rise(0.05, 0.4));
     expect(byMonth[12]!.worry).toBe(1);
-    expect(byMonth[12]!.saved).toBeCloseTo(SAVING / 8.37, 12);
     expect(byMonth[12]!.lessDone).toBe(0.01);
     expect(causes.reduce((sum, { values }) => sum + values[12]!, 0)).toBeCloseTo(1, 12);
   });
 
   it('saves at most the ceiling', () => {
-    const strong = EXAMPLE_EFFECTS.map(one =>
-      one.id === 'precautionary_saving' ? { ...one, default: 1.2 } : one,
-    );
-    expect(worryOver(rise(0.05, 0.4), strong).byMonth[12]!.saved).toBeCloseTo(0.05, 12);
+    expect(SAVING * 0.35).toBeGreaterThan(MOST);
+    expect(worryOver(rise(0.05, 0.4)).byMonth[12]!.saved).toBeCloseTo(MOST, 12);
   });
 
   it('lowers what people with work spend, and changes nothing without a shock', () => {

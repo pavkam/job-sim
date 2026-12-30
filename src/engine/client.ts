@@ -1,4 +1,12 @@
-import type { Progress, Simulator } from '../contract';
+import {
+  WORLD,
+  type Progress,
+  type Ranges,
+  type Run,
+  type Scenario,
+  type Simulator,
+} from '../contract';
+import { roughRanges, WORLD_DRAWS } from './rough';
 import type { Call, Request, Response } from './messages';
 
 export interface PortEvents {
@@ -35,7 +43,107 @@ interface Background {
   readonly reject: (error: unknown) => void;
 }
 
-export function createSimulator(port: Port): Simulator {
+/**
+ * Workers of their own for the rough range of the world, beside the one that does everything else. Without them, or with fewer
+ * than four cores, or on a phone, the world has no range.
+ */
+export interface Spares {
+  readonly start: () => Port;
+  readonly cores: number;
+  readonly phone: boolean;
+}
+
+/** Where the page can start more workers: the page says how many cores it has and whether it is a phone. */
+export function sparesFor(data: string, page: Omit<Spares, 'start'>): Spares {
+  return { ...page, start: () => startWorker(data) };
+}
+
+/** The world runs of the rough range, on spare workers, each one draw at a time. */
+interface WorldPool {
+  /** Runs the draws not yet done for this scenario. Resolves when all are done, or when stopped. */
+  readonly run: (scenario: Scenario) => Promise<readonly (readonly Float32Array[])[] | undefined>;
+  /** How many draws of the scenario are done. */
+  readonly done: (scenario: Scenario) => number;
+  /** Ends every spare worker at once. Draws already done are kept. */
+  readonly stop: () => void;
+}
+
+function worldPool({ start, cores }: Spares): WorldPool {
+  const size = Math.max(1, Math.floor(cores / 2));
+  let kept: { readonly key: string; readonly draws: (readonly Float32Array[] | undefined)[] } = {
+    key: '',
+    draws: [],
+  };
+  let workers: Port[] = [];
+  let stopped: (() => void)[] = [];
+  const stop = (): void => {
+    workers.forEach(worker => worker.terminate());
+    workers = [];
+    stopped.forEach(end => end());
+    stopped = [];
+  };
+  const keptFor = (scenario: Scenario) => {
+    const key = JSON.stringify(scenario);
+    if (kept.key !== key) {
+      kept = { key, draws: Array.from({ length: WORLD_DRAWS }, () => undefined) };
+    }
+    return kept;
+  };
+  /** One draw on one worker. Undefined when the worker was ended. */
+  const drawOn = (worker: Port, scenario: Scenario, k: number) =>
+    new Promise<Float32Array[] | undefined>((resolve, reject) => {
+      stopped.push(() => resolve(undefined));
+      worker.addEventListener('message', ({ data }) => {
+        if (!('progress' in data)) {
+          if (data.ok) {
+            resolve(data.value as Float32Array[]);
+          } else {
+            reject(new Error(data.error));
+          }
+        }
+      });
+      worker.addEventListener('error', ({ message }) =>
+        reject(
+          new Error(`A worker of the world's range broke off${message ? `: ${message}` : ''}`),
+        ),
+      );
+      worker.postMessage({ id: k, call: 'worldDraw', args: [scenario, k] });
+    });
+  return {
+    done: scenario => keptFor(scenario).draws.filter(Boolean).length,
+    stop,
+    run: async scenario => {
+      stop();
+      const mine = keptFor(scenario);
+      const missing = mine.draws.flatMap((draw, k) => (draw ? [] : [k]));
+      let ended = false;
+      stopped.push(() => (ended = true));
+      const lane = async (): Promise<void> => {
+        const worker = start();
+        workers.push(worker);
+        try {
+          for (let k = missing.shift(); k !== undefined && !ended; k = missing.shift()) {
+            const draw = await drawOn(worker, scenario, k);
+            if (draw === undefined) {
+              return;
+            }
+            mine.draws[k] = draw;
+          }
+        } finally {
+          // A worker that is done gives its core back at once.
+          worker.terminate();
+          workers = workers.filter(other => other !== worker);
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(size, missing.length) }, lane));
+      return mine.draws.every(Boolean) ? (mine.draws as Float32Array[][]) : undefined;
+    },
+  };
+}
+
+export function createSimulator(port: Port, spares?: Spares): Simulator {
+  const pool =
+    spares !== undefined && spares.cores >= 4 && !spares.phone ? worldPool(spares) : undefined;
   const open = new Map<
     number,
     {
@@ -90,6 +198,8 @@ export function createSimulator(port: Port): Simulator {
         reject(closed);
         return;
       }
+      // Anything asked for goes before the world's range: its workers give their cores back at once.
+      pool?.stop();
       const id = next++;
       const key = CANCELLED.includes(call) ? JSON.stringify(args[0]) : undefined;
       open.set(id, { resolve, reject, onProgress, key });
@@ -170,6 +280,16 @@ export function createSimulator(port: Port): Simulator {
       }
       void work();
     });
+  /** The next piece of the world's range: all of it, or how much is done when something else came first. */
+  const worldPart = async (scenario: Scenario, stale: () => boolean): Promise<Ranges | number> => {
+    const draws = await pool!.run(scenario);
+    if (draws === undefined || stale()) {
+      return pool!.done(scenario) / WORLD_DRAWS;
+    }
+    // The main run is the one on screen, kept by the worker.
+    const main = await ask<Run | undefined>('run', scenario);
+    return main === undefined ? 0 : roughRanges(scenario, main, draws);
+  };
   return {
     taxonomy: () => ask('taxonomy'),
     countries: () => ask('countries'),
@@ -201,6 +321,15 @@ export function createSimulator(port: Port): Simulator {
     },
     range: scenario => {
       const mine = ++newestRange;
+      if (scenario.where === WORLD) {
+        return pool === undefined
+          ? Promise.resolve(undefined)
+          : later(
+              () => worldPart(scenario, () => mine !== newestRange),
+              () => mine !== newestRange,
+              true,
+            );
+      }
       // The lines on screen come before any comparison.
       return later(
         () => ask('rangePart', scenario),
@@ -250,6 +379,7 @@ export function createSimulator(port: Port): Simulator {
     effects: () => ask('effects'),
     comparison: () => ask('comparison'),
     dispose: () => {
+      pool?.stop();
       port.terminate();
       close('The simulator was closed');
     },

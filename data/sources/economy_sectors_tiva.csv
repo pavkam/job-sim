@@ -1,0 +1,5 @@
+source_id,title,publisher,url,accessed,licence
+oecd_tiva_2026,"Trade in Value Added (TiVA) 2026 edition: Principal Indicators, levels",OECD,https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TIVA_MAINLV%40DF_MAINLV&df[ag]=OECD.STI.PIE,2026-12-30,OECD terms: free to use with attribution
+oecd_tim_2025,Trade in employment (TiM) 2025 edition,OECD,https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TIM_2025%40DF_TIM_2025&df[ag]=OECD.STI.PIE,2026-12-30,OECD terms: free to use with attribution
+dgbas_gdp_activity,"Statistical Abstract of National Accounts, table 5-3: Gross Domestic Product by Kind of Activity, composition at current prices","Directorate-General of Budget, Accounting and Statistics, Taiwan",https://eng.stat.gov.tw/News_Content.aspx?n=2336&s=236980,2026-12-30,"Open Government Data License, version 1.0 (Taiwan): free to use with attribution"
+wb_manf,"Manufacturing, value added (% of GDP), NV.IND.MANF.ZS","World Bank, World Development Indicators",https://data.worldbank.org/indicator/NV.IND.MANF.ZS,2026-12-30,CC BY 4.0

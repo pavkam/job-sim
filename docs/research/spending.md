@@ -37,6 +37,33 @@ The third, extra saving by people who keep their job, was missing. This file giv
 
 **Rule for the engine (ours, built on these numbers):** extra saving of people in work = 0.20 × the rise in the unemployment they expect, at most `precautionary_saving_ceiling` 5 points of income (low 2, Greece; high 8, Ireland). The 0.20 is the study's baseline with wealth and credit held apart, because the model has falling home and share prices and tighter credit as causes of their own. The model drives it by the worry index (`worry.md`, `docs/model/spending.md`). The extra saving goes when worry falls. The fall of saving in Greece comes from people who lost income spending all they had left. The model already makes that through its spending rules, so the rule should not fade by itself.
 
+## The level or the rise of unemployment?
+
+**Our calculation:** household saving rate (nasa_10_ki) on unemployment (une_rt_a), within each country. It covers 31 European countries, 1996-2024 without 2020-21, with real income growth held apart. Errors are clustered by country.
+
+| Model | Rise over 12 months | Level against the country's usual |
+|---|---|---|
+| Country means out (406 country years) | 0.77 (s.e. 0.11) | -0.22 (0.07) |
+| Country and year means out | **0.68** (0.13) | 0.00 (0.08) |
+
+How long a rise lasts, with 8 years of unemployment before (189 country years, country and year means out; country means only in brackets):
+
+| Rise of unemployment | Points more saving per point |
+|---|---|
+| in the last year | 0.36 (0.97) |
+| 1-3 years before | 0.08 (0.13) |
+| 3-5 years before | 0.13 (0.25) |
+| 5-8 years before | -0.02 (-0.08) |
+
+- **Saving follows the rise, not the level.** Once the rise is in, a high level against the country's usual adds nothing, or even less saving: those who lost income spend what they have.
+- **It fades within a few years.** After the first year about a fifth or less is left, after five years nothing. A sudden rise brings much extra saving, a slow rise of the same size little.
+- **Effects:**
+  - `precautionary_saving_rise` 0.68 (low 0.36, high 0.97), per point of rise over the last 12 months.
+  - `precautionary_saving_rise_later` 0.10 (low 0, high 0.25), per point of rise 1-5 years before.
+- **The default takes out common years.** The 2009 credit crunch hit all countries at once, and the model has credit and wealth as causes of their own.
+- **All households:** this is the saving rate of everyone. It holds those who lost their job as well as the fear of those in work.
+- **Against Carroll, Slacalek and Sommer:** their 0.20 is per point of the unemployment people expect, in one country over 45 years. Within European countries, the expectation moves with the rise.
+
 ## Jobs per lost sale, after one year and after five
 
 **Our calculation:** log change of jobs on log change of real value added. The panel is six kinds of business that sell to customers, in Germany, Spain, Greece, Italy, Portugal and France, 2007-2016 (Eurostat national accounts, 360 yearly and 216 five-year changes).

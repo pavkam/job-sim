@@ -5,9 +5,10 @@ import { pointIn } from '../app/bigScreen';
 import { useGlide } from '../curves/useGlide';
 import { useSize } from '../curves/useSize';
 import { countsSpending } from '../app/facts';
+import { gapNameIn } from '../app/worldGap';
 import { useCountry } from '../app/simulator';
 import { fifthsRatio, metricInfo, WORLD } from '../contract';
-import type { MetricId, Ranges, Run, SeriesRange, SimulatedFigure } from '../contract';
+import type { Country, MetricId, Ranges, Run, SeriesRange, SimulatedFigure } from '../contract';
 import type { StageClock } from './clock';
 import styles from './stage.module.css';
 import { useEntry } from './useClock';
@@ -33,6 +34,9 @@ interface Props {
   readonly ranges?: Ranges | undefined;
 }
 
+/** Letters that the (i) takes beside a name. */
+const SIGN_LETTERS = 1;
+
 const CLOSED = [0];
 const OPEN = [1];
 
@@ -50,14 +54,18 @@ const RoughSign = () => (
 
 /** One series with the shock (yellow) and without it (pale). The gap between them is the message. */
 export function MoneyChart({ id, run, clock, ranges }: Props) {
-  const { name, short, values, baseline } = useMemo(() => shownSeries(run, id), [run, id]);
+  const { value: country } = useCountry(run.scenario.where);
+  const { name, short, values, baseline } = useMemo(
+    () => shownSeries(run, id, country),
+    [run, id, country],
+  );
   const other = useOther();
   const isPair = other?.iso3 !== undefined;
   const beside = useMemo(() => {
     if (!other) {
       return undefined;
     }
-    const theirs = shownSeries(other.run, id);
+    const theirs = shownSeries(other.run, id, undefined);
     // Only the change of another country can be compared, so its line starts where this one does.
     const factor = isPair && theirs.baseline > 0 ? baseline / theirs.baseline : 1;
     return factor === 1 ? theirs.values : theirs.values.map(value => value * factor);
@@ -96,7 +104,16 @@ export function MoneyChart({ id, run, clock, ranges }: Props) {
       data-spoken={spoken || (tour?.plan.words[tour.step - 1]?.charts.includes(id) ?? false)}
     >
       <h3>
-        <span title={name}>{asked.inWorld === WORLD ? worldName(id, short) : short}</span>
+        <span title={name}>
+          {asked.inWorld === WORLD && id !== 'gini'
+            ? worldName(id, short)
+            : // What is compared stands there where the tile is wide enough for it.
+              id === 'gini' &&
+                !isWorld(run) &&
+                lettersIn(box?.width ?? 0) >= name.length + SIGN_LETTERS
+              ? name
+              : short}
+        </span>
         <Explain run={run} entry={entry} figure={asks} name={name} />
       </h3>
       <button
@@ -170,9 +187,7 @@ export function MoneyChart({ id, run, clock, ranges }: Props) {
 
 /** Beside a country with a shock, the row says that its numbers are those of the world. The last one says so itself. */
 const worldName = (id: MetricId, name: string) =>
-  id === 'gini'
-    ? name
-    : `World ${id === 'gdp' ? name : name.charAt(0).toLowerCase() + name.slice(1)}`;
+  `World ${id === 'gdp' ? name : name.charAt(0).toLowerCase() + name.slice(1)}`;
 
 /** Its fifths are averaged over the countries. That isn't the gap between all the people of the world, which is far wider. */
 const isWorld = ({ scenario }: Run) => scenario.where === WORLD;
@@ -188,11 +203,11 @@ function Counted({ iso3, gini }: { readonly iso3: string; readonly gini: string 
 }
 
 /** Inequality is shown as how many times the highest fifth earns what the lowest does. Nobody has to know what a Gini is. */
-function shownSeries(run: Run, id: MetricId) {
+function shownSeries(run: Run, id: MetricId, country: Country | undefined) {
   if (id === 'gini') {
     const values = fifthsRatio(run);
     const short = 'Highest to lowest 20%';
-    const name = isWorld(run) ? `${short}, in a typical country` : short;
+    const name = gapNameIn(run.scenario.where, country);
     return { name, short, values, baseline: values[0]! };
   }
   const { name } = metricInfo(id);

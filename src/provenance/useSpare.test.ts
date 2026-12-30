@@ -1,63 +1,52 @@
-import { readFile } from 'node:fs/promises';
 import { expect, test } from 'vitest';
-import { emptyScenario, GROUP_IDS, type Scenario, type Simulator } from '../contract';
-import { createHost } from '../engine/host';
+import { emptyScenario, type Scenario, type Simulator } from '../contract';
 import { hasSpare } from './useSpare';
 
-/** `npm test` writes the data first. */
-const host = createHost(
-  async path => JSON.parse(await readFile(`public/data/${path}`, 'utf8')) as unknown,
-);
-
-/** The same share of every kind of work goes in the first year. */
-function lostAtOnce(where: string, share: number, outputKept: number): Scenario {
-  const empty = emptyScenario(where, 2027, 2036);
-  const groups = Object.fromEntries(
-    GROUP_IDS.map(id => [
-      id,
-      {
-        ...empty.groups[id],
-        lost: empty.groups[id].lost.map((_, year) => (year === 0 ? share : 0)),
-      },
-    ]),
-  ) as unknown as Scenario['groups'];
-  return { ...empty, groups, outputKept };
+/**
+ * A simulator whose GDP falls from 100. The rule is tested here on results made for it, since which real country has spare room
+ * in which month changes with every better number in the data.
+ */
+interface Made {
+  /** The GDP of the month, by how much of the output is kept. */
+  readonly gdp?: (kept: number) => number;
+  /** What companies could make. */
+  readonly capacity?: number;
+  /** How far two causes move with the output kept, one up and the other down. */
+  readonly moves?: number;
 }
+const made = ({ gdp = () => 90, capacity = 99, moves = 0 }: Made) =>
+  ({
+    explain: ({ scenario, figure }: { scenario: Scenario; figure: { id: string } }) => {
+      const value = gdp(scenario.outputKept);
+      const shift = (scenario.outputKept - 1) * moves;
+      return Promise.resolve({
+        value: figure.id === 'capacity' ? capacity : value,
+        steps: [{ text: '', value: 100 }],
+        causes: [
+          { cause: { id: 'made' }, amount: value - 95 + shift },
+          { cause: { id: 'homes' }, amount: -5 - shift },
+        ],
+      });
+    },
+  }) as unknown as Simulator;
+const spare = (simulator: Made) =>
+  hasSpare(made(simulator), { ...emptyScenario('USA', 2027, 2036), outputKept: 1 }, 60);
 
 test('the output kept hardly matters only where a little more or less changes nothing', async () => {
-  // Where prices and the rate stand still, as in Nigeria, only what companies can make decides: a little more or less changes
-  // nothing.
-  expect(await hasSpare(host, lostAtOnce('NGA', 0.1, 1), 60)).toBe(true);
-  // Where the central bank sets its own rate, less kept means less that could be made, and it cuts less: then it matters.
-  const usa = lostAtOnce('USA', 0.1, 1);
-  expect(await hasSpare(host, usa, 60)).toBe(false);
-  // In the first year every step counts.
-  expect(await hasSpare(host, usa, 6)).toBe(false);
-  // With less kept, health and care can't make what people still buy from them: then a little less is felt.
-  expect(await hasSpare(host, lostAtOnce('USA', 0.1, 0.8), 60)).toBe(false);
-  // Companies could still make more, but with a little less they couldn't.
-  expect(await hasSpare(host, lostAtOnce('DEU', 0.3, 0.8), 60)).toBe(false);
-  expect(await hasSpare(host, lostAtOnce('USA', 0.1, 0), 60)).toBe(false);
-  expect(await hasSpare(host, lostAtOnce('USA', 0, 0.8), 60)).toBe(false);
-}, 60_000);
+  expect(await spare({})).toBe(true);
+  // A tiny difference is still none that anyone would feel.
+  expect(await spare({ gdp: kept => 90 + (kept - 1) })).toBe(true);
+  // More or less kept is felt.
+  expect(await spare({ gdp: kept => 90 + (kept - 1) * 10 })).toBe(false);
+  // Companies could make more today, but with a little less they couldn't any more.
+  expect(await spare({ gdp: kept => (kept < 1 ? 85 : 90) })).toBe(false);
+});
+
+test('there is no spare room where companies make all they can, or where nothing has changed', async () => {
+  expect(await spare({ capacity: 90 })).toBe(false);
+  expect(await spare({ gdp: () => 100, capacity: 110 })).toBe(false);
+});
 
 test('two causes that make up for each other are no spare room', async () => {
-  /** The GDP falls from 100 to 90 whatever is kept. `moves` is how far each cause moves with it, one up and one down. */
-  const simulator = (moves: number) =>
-    ({
-      explain: ({ scenario, figure }: { scenario: Scenario; figure: { id: string } }) => {
-        const shift = (scenario.outputKept - 1) * moves;
-        return Promise.resolve({
-          value: figure.id === 'capacity' ? 99 : 90,
-          steps: [{ text: '', value: 100 }],
-          causes: [
-            { cause: { id: 'made' }, amount: -5 + shift },
-            { cause: { id: 'homes' }, amount: -5 - shift },
-          ],
-        });
-      },
-    }) as unknown as Simulator;
-  const scenario = { ...emptyScenario('USA', 2027, 2036), outputKept: 1 };
-  expect(await hasSpare(simulator(0), scenario, 60)).toBe(true);
-  expect(await hasSpare(simulator(10), scenario, 60)).toBe(false);
+  expect(await spare({ moves: 10 })).toBe(false);
 });

@@ -77,7 +77,14 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
     'sector_value_added',
     'employment_by_sector',
   ],
-  consumption: ['gdp', 'household_consumption', ...WHO_SAVES, 'profit_owned_abroad'],
+  consumption: [
+    'gdp',
+    'household_consumption',
+    ...WHO_SAVES,
+    'profit_owned_abroad',
+    'spending_share_by_band',
+    'eating_out_cheap_share_by_band',
+  ],
   investment: ['gdp', 'investment'],
   capacity: ['gdp', 'employment_by_group', 'pay_by_group', 'employment_by_sector'],
   gdp: [
@@ -126,6 +133,14 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
   resentment: ['trust_in_government', 'gini'],
   unrestChance: ['gini'],
   unrestCost: ['gdp'],
+  infantDeaths: [
+    'gdp',
+    'population',
+    'birth_rate',
+    'sex_ratio_at_birth',
+    'infant_mortality_girls',
+    'infant_mortality_boys',
+  ],
 };
 
 /** Read only where the other countries run too: who gets the profits that leave them. */

@@ -41,6 +41,68 @@ export interface SocietySetup {
   /** What owners here get from companies abroad, compared with the start, dollars a year. */
   readonly fromAbroad: ArrayLike<number> | undefined;
   readonly draw: () => number;
+  /** Babies born and the study's link to income, where the country was in it. */
+  readonly infants: Infants | undefined;
+}
+
+/**
+ * Babies born in a year, girls and boys, and how many more of each thousand die before their first birthday for each 1% that
+ * income per person is below its usual path (Baird, Friedman and Schady). Only for the countries of their study: those are the
+ * countries with infant mortality by sex in data/facts (scripts/data/infant_deaths.mjs). Elsewhere undefined, and nothing moves.
+ */
+export interface Infants {
+  readonly girlsBorn: number;
+  readonly boysBorn: number;
+  /** Extra deaths for each baby born, per percent below the path. */
+  readonly girls: number;
+  readonly boys: number;
+  /** Percent below the path beyond which no more die than at it: the study saw no deeper falls on average. */
+  readonly furthest: number;
+}
+
+const INFANT_FACTS = [
+  'infant_mortality_girls',
+  'infant_mortality_boys',
+  'birth_rate',
+  'population',
+  'sex_ratio_at_birth',
+] as const;
+
+/** The effects of the rule. Only read in the countries of the study, so a run elsewhere goes without them. */
+export const INFANT_EFFECTS: readonly string[] = [
+  'infant_deaths_income_girls',
+  'infant_deaths_income_boys',
+  'infant_deaths_sample_mortality_girls',
+  'infant_deaths_sample_mortality_boys',
+  'infant_deaths_plain_share',
+  'infant_deaths_largest_fall',
+];
+
+export function infantsAt(
+  fact: (indicator: (typeof INFANT_FACTS)[number]) => number | undefined,
+  effects: Effects,
+): Infants | undefined {
+  const [girlsDie, boysDie, rate, people, ratio] = INFANT_FACTS.map(fact);
+  if ([girlsDie, boysDie, rate, people, ratio].some(value => value === undefined)) {
+    return undefined;
+  }
+  // The study's mothers lived where about 8 of 100 babies died. Where fewer die today, fewer die of a fall in income too, in
+  // proportion, unless the study's number holds as it is (the high end of infant_deaths_plain_share).
+  const plain = clamp(effects.of('infant_deaths_plain_share'), 0, 1);
+  const part = (today: number, sample: string): number =>
+    plain + (1 - plain) * Math.min(1, today / effects.of(sample));
+  const girlsBorn = (rate! * people!) / (1 + ratio!);
+  return {
+    girlsBorn,
+    boysBorn: girlsBorn * ratio!,
+    girls:
+      (effects.of('infant_deaths_income_girls') / 1000) *
+      part(girlsDie!, 'infant_deaths_sample_mortality_girls'),
+    boys:
+      (effects.of('infant_deaths_income_boys') / 1000) *
+      part(boysDie!, 'infant_deaths_sample_mortality_boys'),
+    furthest: effects.of('infant_deaths_largest_fall'),
+  };
 }
 
 export interface Society {
@@ -150,6 +212,17 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
       ends.reduce((sum, [a, b]) => sum + Math.max(a, b), 0),
     );
     book.set('unrestChance', month, unrestChance, odds);
+    // More babies die while income per person is below its usual path, which is the run without the shock. Last month's output,
+    // since this month's is made later. The population stays as it was, so output and output per person fall alike.
+    const infants = setup.infants;
+    const below = Math.min(
+      infants?.furthest ?? 0,
+      Math.max(0, -book.change('gdp', month - 1) / setup.gdp0) * 100,
+    );
+    book.add('infantDeaths', month, {
+      girls: infants ? infants.girlsBorn * infants.girls * below : 0,
+      boys: infants ? infants.boysBorn * infants.boys * below : 0,
+    });
     book.add('unrestCost', month, {
       chance: (unrestChance - unrest0) * e.unrestDamage * setup.gdp0,
     });

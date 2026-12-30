@@ -310,6 +310,14 @@ export const METRICS = [
     name: 'Damage from unrest',
     what: 'Expected damage to output in a year',
   },
+  {
+    id: 'infantDeaths',
+    unit: 'people',
+    better: 'less',
+    combine: 'sum',
+    name: 'Babies who die',
+    what: 'Babies who die before their first birthday because incomes fell below their usual path, in a year. Only for the 59 poorer countries where this was studied',
+  },
 ] as const satisfies readonly MetricInfo[];
 
 export type MetricId = (typeof METRICS)[number]['id'];

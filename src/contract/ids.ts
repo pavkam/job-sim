@@ -55,8 +55,10 @@ export const NODE_IDS = [...GROUP_IDS, ...PLACE_IDS] as const;
 export type NodeId = GroupId | PlaceId;
 export const NODE_COUNT = NODE_IDS.length;
 
+const INDEX_OF = new Map<NodeId, number>(NODE_IDS.map((id, k) => [id, k]));
+
 export function nodeIndex(id: NodeId): number {
-  return NODE_IDS.indexOf(id);
+  return INDEX_OF.get(id) ?? -1;
 }
 
 export function isGroup(id: string): id is GroupId {

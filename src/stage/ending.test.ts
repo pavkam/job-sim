@@ -5,7 +5,7 @@ import { STORIES } from '../curves/stories';
 import { scenarioFor } from '../curves/useScenario';
 import { exampleHost } from '../engine/example';
 import { shockWords } from '../export/slide';
-import { endingOf, jobsInSum } from './ending';
+import { endingOf, jobsInSum, withoutTheAnswer } from './ending';
 
 let run: Run;
 let answered: Run;
@@ -62,6 +62,32 @@ test('with an answer the end says what it changed', () => {
   );
   expect(second(endingWith(0.8), endingWith(0.9))).toMatch(/ fewer have work\.$/);
   expect(second(run, run)).toBe('With the answer, about as many have work.');
+});
+
+test('only the same run without the answer says what the answer changed', () => {
+  const beside = (one: Run, change: Partial<Run['scenario']> = {}) => ({
+    name: 'Beside',
+    run: { ...one, scenario: { ...one.scenario, ...change } },
+  });
+  expect(withoutTheAnswer(answered, beside(run))?.metrics).toBe(run.metrics);
+  // Another country, another future, one with an answer of its own, or nothing beside it.
+  expect(withoutTheAnswer(answered, { ...beside(run), iso3: 'DEU' })).toBeNull();
+  expect(withoutTheAnswer(answered, beside(run, { where: 'DEU' }))).toBeNull();
+  expect(withoutTheAnswer(answered, beside(run, { outputKept: 0.5 }))).toBeNull();
+  expect(withoutTheAnswer(answered, beside(run, { policy: POLICY_IDS[1]! }))).toBeNull();
+  expect(withoutTheAnswer(answered, null)).toBeNull();
+  expect(withoutTheAnswer(run, beside(run))).toBeNull();
+});
+
+test('one job is one job', () => {
+  const { jobsLostShock, jobsCreated } = run.metrics;
+  const all = (value: number) => jobsLostShock.values.map(() => value);
+  const metrics = {
+    ...run.metrics,
+    jobsLostShock: { ...jobsLostShock, values: all(1) },
+    jobsCreated: { ...jobsCreated, values: all(0) },
+  };
+  expect(jobsInSum({ ...run, metrics })).toBe('1 job lost');
 });
 
 test('a run without job losses has no ending', () => {

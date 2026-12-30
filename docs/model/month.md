@@ -17,19 +17,22 @@ Without a shock, nothing moves. The model compares a country with itself without
 | 5. Leaving or waiting | Some stop looking, retire, fall back on informal work, fall ill, turn to crime or die early. Benefits run out for some. The rest wait one more month. | this month |
 | 6. Whole people | The fractions of people worked out so far become whole people. | this month |
 | 7. Pay | Pay in each group moves toward where crowding pushes it. | this month |
-| 8. Work in figures | Jobs, unemployment and labour income are counted, and from unemployment how much people worry about their jobs. | this month and a year ago |
-| 9. Debts and homes | House prices, office vacancy, bad loans and bank losses. | this month |
-| 10. Society | Inequality, resentment and the chance of unrest. | last month's profits |
-| 11. What is asked for | Spending of households by reason, and investment. | last month's GDP |
-| 12. Output | Sales and output of each kind of business, and GDP. | this month |
-| 13. The state | Taxes, benefits, health, police, interest, balance and debt. | this month |
+| 8. Work in figures | Jobs, unemployment and labour income are counted. | this month |
+| 9. Worry | How much people fear for their jobs, how much less they get done, and what those in work save because unemployment rises. | this month, a year ago and five years ago |
+| 10. Money | Prices and the central bank's rate, where the country's money is known. Elsewhere both stay as they were. | this month |
+| 11. Debts and homes | House prices, office vacancy, bad loans and bank losses. | this month |
+| 12. Society | Inequality, resentment and the chance of unrest. | last month's profits |
+| 13. What is asked for | Spending of households by reason, and investment. | last month's GDP, this month's rate and worry |
+| 14. Output | Sales and output of each kind of business, and GDP. | this month |
+| 15. The state | Taxes, benefits, health, police, interest, balance and debt. | this month |
 
 ```mermaid
 flowchart LR
   A[Jobs lost and opened] --> B[People find work or not]
   B --> C[Leaving or waiting]
   C --> D[Pay]
-  D --> E[Debts, homes, society]
+  D --> W[Worry and money]
+  W --> E[Debts, homes, society]
   E --> F[Spending and investment]
   F --> G[Sales and output]
   G --> H[The state]
@@ -60,12 +63,12 @@ Every amount of money is a rate in US dollars a year: GDP in month 30 is what th
 
 ## Causes
 
-Every series, such as GDP or household spending, is kept as its starting value plus a sum of parts, each named after what pushed it: "people out of work spend less", "pay fell", "owners got more". The parts always add up to the change. That is what the (i) in the app shows. Where a limit cuts the total, all parts are cut in proportion. Demand passes through the network of businesses in a straight line, so each source's share of GDP is exact.
+Every series, such as GDP or household spending, is kept as its starting value plus a sum of parts, each named after what pushed it: "people out of work spend less", "pay fell", "owners got more". The parts always add up to the change. That is what the (i) in the app shows. Where a limit cuts the total, all parts are cut in proportion. Demand passes through the network of businesses in a straight line, so each source's share of GDP is exact. The one exception is a country whose exports are larger than what a kind of business makes (`exportsOversold`): that kind loses at most all its sales.
 
 ## Example
 
 <!-- example:month -->
-The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept. In the first month 117,081 office jobs end: 10% of 14,049,721, divided by 12. Nobody yet loses a job because of lower sales, because sales only fall at the end of the first month. By month 6 companies have cut 21,864 more jobs because customers spend less, by month 12 94,568, and by month 24 211,446. That slow build-up is the lag at work.
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept. In the first month 117,081 office jobs end: 10% of 14,049,721, divided by 12. Nobody yet loses a job because of lower sales, because sales only fall at the end of the first month. By month 6 companies have cut 35,240 more jobs because customers spend less, by month 12 142,741, and by month 24 250,928. That slow build-up is the lag at work.
 <!-- /example -->
 
 ## What it leaves out
@@ -75,6 +78,6 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 ## In the code
 
-- The order of a month: [`runMonth`](../../src/engine/model/month.ts), with the stages it calls in [`Stages`](../../src/engine/model/month.ts). [`beginRun`](../../src/engine/model/run.ts) wires them together for a country from blocks of their own, such as [`beginLabour`](../../src/engine/model/labour.ts), [`beginOutput`](../../src/engine/model/output.ts), [`beginState`](../../src/engine/model/state.ts) and [`beginHousing`](../../src/engine/model/housing.ts).
+- The order of a month: [`runMonth`](../../src/engine/model/month.ts), with the stages it calls in [`Stages`](../../src/engine/model/month.ts). [`beginRun`](../../src/engine/model/run.ts) wires them together for a country from blocks of their own, such as [`beginLabour`](../../src/engine/model/labour.ts), [`beginOutput`](../../src/engine/model/output.ts), [`beginState`](../../src/engine/model/state.ts) and [`beginHousing`](../../src/engine/model/housing.ts), [`beginWorry`](../../src/engine/model/worry.ts) and [`beginMoney`](../../src/engine/model/money.ts).
 - Whole people: [`Ledger`](../../src/engine/model/ledger.ts).
 - Series and their causes: [`Book`](../../src/engine/model/book.ts).

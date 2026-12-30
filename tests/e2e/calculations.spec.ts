@@ -44,8 +44,33 @@ for (const iso of ['USA', 'DEU', 'IND', 'NGA', 'BRA']) {
           .map(line => line.trim())
           .filter(Boolean);
         const from = lines.indexOf('How it was worked out');
-        const end = lines.findIndex(line => line === 'start + all changes');
-        if (from >= 0 && end > from) {
+        // The steps end where the formula under them did, or where the records begin when a sheet has none.
+        const end = lines.findIndex(
+          (line, i) =>
+            i > from &&
+            [
+              'start + all changes',
+              'The rules behind it',
+              'Records used',
+              'Effects behind it',
+            ].includes(line),
+        );
+        if (from >= 0 && end > from && lines.slice(from, end).some(line => line.includes('÷'))) {
+          // A ratio, as the highest fifth over the lowest: the two shares divide into the result.
+          const shown = lines.slice(from, end);
+          const shares = shown.filter(line => /^[\d.]+%$/.test(line)).map(line => parseFloat(line));
+          const times = shown
+            .filter(line => /^[\d.]+ times$/.test(line))
+            .map(line => parseFloat(line));
+          expect(shares.length, name + ': the two shares of income').toBe(2);
+          expect(times.length, name + ': the ratio before and after').toBeGreaterThanOrEqual(2);
+          const ratio = shares[0]! / shares[1]!;
+          expect(
+            Math.abs(ratio - times.at(-1)!) / ratio,
+            name + ': ' + shares.join(' ÷ '),
+          ).toBeLessThan(0.08);
+          checked++;
+        } else if (from >= 0 && end > from) {
           const steps: { value: number; tolerance: number; label: string }[] = [];
           for (let i = from + 1; i < end - 1; i++) {
             // The formula under the last step is drawn in single characters, one to a line ("Z", "0", "="): no step has a label so short.

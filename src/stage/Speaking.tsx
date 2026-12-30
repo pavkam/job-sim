@@ -4,7 +4,7 @@ import type { Run } from '../contract';
 import { useSheetState } from '../provenance/openSheet';
 import { findMoments, momentAt, pickMoments } from './captions';
 import type { StageClock } from './clock';
-import { endingOf } from './ending';
+import { endingOf, withoutTheAnswer } from './ending';
 import { useOther } from './other';
 import { useShockFrom } from '../world/context';
 import { MomentContext, SpokenContext } from './spoken';
@@ -33,7 +33,7 @@ export function Speaking({ run, clock, silent, children }: Props) {
     if (silent === 'all' || shock !== null) {
       return null;
     }
-    const last = endingOf(run, run.scenario.policy && other ? other.run : null);
+    const last = endingOf(run, withoutTheAnswer(run, other));
     return last && found.some(({ wantsJobs }) => wantsJobs)
       ? { ...last, wantsJobs: true as const }
       : last;

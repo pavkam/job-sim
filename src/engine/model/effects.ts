@@ -1,5 +1,6 @@
 import { WORLD, type Country } from '../../contract';
 import type { PackedEffect } from '../files';
+import { TAXONOMY } from '../taxonomy';
 
 /** Income levels as data/effects writes them, by the first words of the World Bank's names. */
 const LEVELS: readonly (readonly [code: string, start: string])[] = [
@@ -11,6 +12,11 @@ const LEVELS: readonly (readonly [code: string, start: string])[] = [
 
 /** What studies found on questions that the model answers in another way. The reader sees them, no run changes with them. */
 export const EVIDENCE_ONLY: readonly string[] = [
+  // How much each kind of business lost in real slumps. The run cuts by income tenth instead; these are what it can be held against.
+  ...TAXONOMY.sectors.flatMap(({ id }) => [
+    `spending_elasticity_${id}_rich`,
+    `spending_elasticity_${id}_poorer`,
+  ]),
   'alcohol_deaths_after_job_loss',
   'consumption_drop_benefits',
   'fertility_after_job_loss',
@@ -22,10 +28,11 @@ export const EVIDENCE_ONLY: readonly string[] = [
   'overdose_unemployment',
   'suicide_unemployment',
   'suicide_unemployment_population',
-  // How many put off large purchases when they worry. The run counts it in money, by precautionary_saving.
+  // How many put off large purchases when they worry. The run counts it in money, by precautionary_saving_rise.
   'large_purchases_per_worry',
-  // What worry foretells. People in work save by their worry itself, so the run doesn't need it.
+  // What worry foretells, and what people save by the unemployment they expect. The run counts saving by how much unemployment rose.
   'expected_unemployment_per_worry',
+  'precautionary_saving',
   // Our old rule for jobs that follow sales, replaced by jobs_per_output_*. It leaves data/effects/model.csv.
   'jobs_per_sales',
   // Not read by any implementation yet (docs/MONEY.md, 2.2).

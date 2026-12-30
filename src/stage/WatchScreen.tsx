@@ -62,7 +62,7 @@ import { TourText } from './TourText';
 import { Transport } from './Transport';
 import { TrueSize } from './TrueSize';
 import { useBorrowed } from './useBorrowed';
-import { useArrival } from '../share/arrival';
+import { hasLine, useArrival } from '../share/arrival';
 import { useAsked } from './asked';
 import { useEntry } from './useClock';
 import { Pair, PairLine } from './Pair';
@@ -220,7 +220,7 @@ function tabletBand({
 }
 
 /** As in share.module.css. */
-const OLDER_LINE = 40;
+const ARRIVAL_LINE = 40;
 /** The pill of "What could be done?" in the band on a phone. */
 const PILL_IN_BAND = 48;
 
@@ -228,7 +228,7 @@ const PILL_IN_BAND = 48;
 function Everything({ run, clock, size: { width, height } }: StageProps) {
   const narrow = isNarrow(width);
   /** The line that the data is newer than the link takes its height from the stage. The charts keep theirs. */
-  const full = height + (useArrival(state => state.older) ? OLDER_LINE : 0);
+  const full = height + (useArrival(hasLine) ? ARRIVAL_LINE : 0);
   /** The charts have no room for their lines. */
   const low = full < 700;
   const phone = isPhone(width);

@@ -14,7 +14,7 @@ Each part of the economy, a **block**, has several ways of working, its **implem
 | support | state_insurance, savings_fund_and_transfer, family_informal | state_insurance |
 | stateIncome | tax, fund_returns, commodity | tax |
 | stateSpending | steady, procyclical | steady |
-| money | none, target, union, peg, basket, dollarised | none |
+| money | none, target, union, peg, basket, dollarised | all six, by the country's `monetary_regime` fact; `none` where that is missing ([`moneyOf`](../../src/engine/model/define.ts)) |
 | foreignWorkers | stay, leave_on_job_loss | stay |
 | industry, by kind of business | standard, largeScale, byHand | standard |
 

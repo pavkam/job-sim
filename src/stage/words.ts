@@ -104,14 +104,15 @@ export function unrestSince(run: Run, entry: number): string | null {
   return `${MONTHS[month - 1]!} ${year}`;
 }
 
-/** When serious unrest last broke out in this run: "one example: November 2042", or null before the first time. */
+/** When serious unrest last broke out in this run: "one example: Nov 2042", or null before the first time. */
 export function outbreakWords(run: Run, entry: number): string | null {
   const last = run.unrest.findLast(({ from }) => from <= entry);
   if (!last) {
     return null;
   }
   const { year, month } = dateOf(run.scenario, last.from);
-  return `one example: ${MONTHS[month - 1]!} ${year}`;
+  // The range stands on the same line, and a long month would run into it.
+  return `one example: ${MONTHS[month - 1]!.slice(0, 3)} ${year}`;
 }
 
 /** The chance of serious unrest within a year: "12%, between 0.5% and 33%". */

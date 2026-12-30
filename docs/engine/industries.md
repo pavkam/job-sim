@@ -11,16 +11,22 @@ An [`Industry`](../../src/engine/model/industries.ts) has one method, `make`. Ea
 - `sales`: what customers want, compared with the start,
 - [`SectorWork`](../../src/engine/model/industries.ts): the pay of its jobs, and of the jobs lost, filled and grown since the start,
 - `outputKept`: the dial,
+- `lessDone` in `SectorWork`: the share less that each person in work gets done, because they fear for their job,
 
 and writes into [`Made`](../../src/engine/model/industries.ts) what it makes compared with the start, and what it lost, gained and grew. It writes into an object it is given, so that a month allocates nothing.
 
 The standard industry is the rule on the companies page:
 
 $$
-O = \min\big(S,\ \max(0,\ 1 - (1 - k)\,\tfrac{\text{missing}}{\text{work}} + \tfrac{\text{extra}}{\text{work}} + \tfrac{\text{grown}}{\text{work}})\big)
+O = \min\big(S,\ \max(0,\ 1 - (1 - k)\,\tfrac{\text{missing}}{\text{work}} + \tfrac{\text{extra}}{\text{work}} + \tfrac{\text{grown}}{\text{work}}) - u\big)
+$$
+
+$$
+u = d\,\max(0,\ 1 - \tfrac{\text{missing}}{\text{work}} + \tfrac{\text{extra}}{\text{work}} + \tfrac{\text{grown}}{\text{work}})
 $$
 
 - $O$: output. $S$: sales. $k$: output kept. `missing`, `extra`, `grown`, `work`: the fields of `SectorWork`.
+- $u$: what people in work leave undone (`undone` in `Made`). $d$: `lessDone`, from `worry_output`. Only people worry: the work that machines took over from a lost job isn't counted in it.
 
 ## Steps
 
@@ -39,7 +45,7 @@ Sketched in [ARCHITECTURE.md](../ARCHITECTURE.md#3-countries-industries-and-coho
 ## What it leaves out
 
 - Only `standard` runs today, and a mix of two industries in one kind of business doesn't run yet.
-- Prices: an industry that sells at the world's price needs the money block (see [MONEY.md](../MONEY.md)).
+- Prices: the money block moves the prices of a whole country, but no industry sells at the world's price yet (see [MONEY.md](../MONEY.md)).
 
 ## In the code
 

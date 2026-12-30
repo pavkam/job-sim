@@ -9,6 +9,7 @@ import {
   type IndicatorId,
 } from '../contract';
 import { hash, random } from './random';
+import { SPENDING_KINDS } from './spendingKinds';
 import { TAXONOMY } from './taxonomy';
 
 const PAY: Readonly<Record<GroupId, number>> = {
@@ -135,5 +136,18 @@ export function withExampleFacts(
   set('assistance_coverage', between(0.3, 0.7));
   set('profit_owned_abroad', between(0, 0.3));
   set('profit_received_abroad', between(0.005, 0.05));
+  // Budgets by tenth without draws, so no example before them moves: the richer, the more of leisure, travel and eating out.
+  const kinds = [
+    ...new Set(
+      [...SPENDING_KINDS.keys()].map(kind => (kind.startsWith('eat_out') ? 'eat_out' : kind)),
+    ),
+  ];
+  const LUXURY = new Set(['eat_out', 'travel', 'leisure', 'care', 'goods_durable']);
+  tenths.forEach((band, k) => {
+    const weights = kinds.map(kind => (LUXURY.has(kind) ? 0.5 + 0.15 * k : 1.5 - 0.08 * k));
+    const sum = weights.reduce((a, b) => a + b, 0);
+    kinds.forEach((kind, j) => set('spending_share_by_band', weights[j]! / sum, band, kind));
+    set('eating_out_cheap_share_by_band', 0.8 - 0.05 * k, band);
+  });
   return facts;
 }

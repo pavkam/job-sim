@@ -204,13 +204,29 @@ const SAID: Readonly<Record<string, Said>> = {
     plain,
     'In the poorer countries studied, for each 1% that income per person falls below its usual path, # more of every 1,000 baby boys die before their first birthday.',
   ],
+  infant_deaths_sample_mortality_girls: [
+    percent,
+    'In the surveys of that study, # of baby girls died before their first birthday.',
+  ],
+  infant_deaths_sample_mortality_boys: [
+    percent,
+    'In the surveys of that study, # of baby boys died before their first birthday.',
+  ],
+  infant_deaths_plain_share: [
+    percent,
+    'Where fewer babies die today than in that study, we take its numbers in proportion to the deaths of today. # of the way towards its numbers unchanged.',
+  ],
+  infant_deaths_largest_fall: [
+    plain,
+    "The study's large falls of income averaged #%. Beyond that we add no more deaths.",
+  ],
   fiscal_tax_share: [
     percent,
     'When a state saves, # of the saving comes from higher taxes and the rest from lower spending.',
   ],
   informal_absorption_share: [
     percent,
-    'Some years after losing a formal job, # of people work informally; the others are out of work.',
+    'Some years after losing a formal job, # of people work informally where as much of all work is informal as in Brazil, about 41%; elsewhere in proportion. The others are out of work.',
   ],
   automation_cost_share_robots: [
     percent,
@@ -242,7 +258,7 @@ const SAID: Readonly<Record<string, Said>> = {
   ],
   informal_pay_crowding: [
     value => percent(Math.abs(value) * 0.1),
-    'When a tenth more people look for informal work, informal pay falls by # for some years.',
+    'When a tenth more people work informally outside farming, informal pay falls by #. That fades over some years.',
   ],
   cost_price_pass_through: [
     percent,
@@ -384,6 +400,14 @@ const SAID: Readonly<Record<string, Said>> = {
   jobs_per_output_years: [
     asPercent,
     'If companies make 1% less for years, they cut # of their jobs after five years.',
+  ],
+  precautionary_saving_rise: [
+    asPercent,
+    'In a year in which unemployment rises by 1 point, households save another # of their income. That counts everyone, also people who lost their job and save less, so for those still in work it is rather too low.',
+  ],
+  precautionary_saving_rise_later: [
+    asPercent,
+    'For each point that unemployment rose one to five years before, households still save another # of their income.',
   ],
   precautionary_saving_ceiling: [
     asPercent,

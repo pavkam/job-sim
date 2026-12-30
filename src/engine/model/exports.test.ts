@@ -30,7 +30,9 @@ it('lets no kind of business lose more than all its sales abroad, keeps all expo
       expect(sectors.oversold.sectors.length).toBeGreaterThan(0);
     }
   }
-  // Taiwan's mix of business is the median of rich countries, too little for its exports. The US's fits.
-  expect(told).toContain('TWN');
+  // Brunei's mix of business is still our estimate from its jobs, too little for its exports. Taiwan's, from the
+  // OECD trade tables, and the US's, from its own accounts, fit.
+  expect(told).toContain('BRN');
+  expect(told).not.toContain('TWN');
   expect(told).not.toContain('USA');
 }, 120_000);

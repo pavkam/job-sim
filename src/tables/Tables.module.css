@@ -52,8 +52,13 @@
   padding: var(--space-1) var(--space-3) 0;
 }
 
-.page:has(.table[data-few='true']) {
-  max-width: calc(52rem + 2 * var(--space-3));
+/* Few columns stay close to their names, and the page is only as wide as they need. */
+@media (min-width: 1025px) {
+  .page:has(.table[data-few='true']) {
+    width: max-content;
+    min-width: min(100%, 52rem + 2 * var(--space-3));
+    max-width: min(100%, 84rem);
+  }
 }
 
 .page > header {
@@ -162,11 +167,6 @@
   border-collapse: separate;
   border-spacing: 0;
   font-variant-numeric: tabular-nums;
-}
-
-/* Few columns stay close to their names. */
-.table[data-few='true'] {
-  max-width: 52rem;
 }
 
 .table th {
@@ -278,6 +278,12 @@
 
 .table[data-few='true'] tbody th {
   min-width: 21rem;
+}
+
+@media (max-width: 1360px) {
+  .table[data-few='true'] tbody th {
+    min-width: 17.5rem;
+  }
 }
 
 .table td[data-ranked='true'] {

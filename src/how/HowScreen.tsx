@@ -184,9 +184,9 @@ export function HowScreen() {
       <section className={styles.text}>
         <h2>What is held still</h2>
         <p>
-          Without a shock nothing moves: no growth, no inflation, no ageing, no new policy. So every
-          movement on screen comes from your scenario. The numbers are not what will happen. They
-          show how strongly one thing pulls on another.
+          Without a shock nothing moves: no growth, no change in inflation, no ageing, no new
+          policy. So every movement on screen comes from your scenario. The numbers are not what
+          will happen. They show how strongly one thing pulls on another.
         </p>
       </section>
 

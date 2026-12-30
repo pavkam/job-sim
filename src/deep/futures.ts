@@ -1,4 +1,5 @@
 /** What two futures differ in, worked out from their runs. No screen, no React. */
+import { WITHOUT_IT } from '../policies/words';
 import { formatMoney, formatPeople, formatPercent } from '../app/format';
 import { nodeIndex } from '../contract';
 import type { MetricId, NodeId, Run, SimulatedFigure } from '../contract';
@@ -117,10 +118,11 @@ export function differenceWords(
 ): string {
   const here = run.metrics.employed.values[entry]!;
   const there = other.run.metrics.employed.values[entry]!;
+  const place = other.name === WITHOUT_IT ? 'without this answer' : `in “${other.name}”`;
   if (Math.abs(there - here) < here * 0.001) {
-    return `About as many people have work as in “${other.name}”.`;
+    return `About as many people have work as ${place}.`;
   }
-  return `${formatPeople(Math.abs(there - here))} ${there > here ? 'fewer' : 'more'} people have work than in “${other.name}”.`;
+  return `${formatPeople(Math.abs(there - here))} ${there > here ? 'fewer' : 'more'} people have work than ${place}.`;
 }
 
 /** Whether the other run is another country under the same curves (DESIGN.md, "Two countries"). */

@@ -13,17 +13,29 @@ export interface Kept {
   readonly playing: boolean;
 }
 
+/** The scenario of a link: a ready-made one with its sentence, or one that somebody made. */
+export interface Shows {
+  readonly name?: string;
+  readonly text?: string;
+}
+
+/** Whether a line stands under the bar. */
+export const hasLine = ({ older, shows }: Pick<Arrival, 'older' | 'shows'>): boolean =>
+  older || shows !== null;
+
 interface Arrival {
   /** The place in the router whose link has been opened. */
   readonly opened: object | null;
   /** The opened link is from before the present data or model. */
   readonly older: boolean;
+  /** What the link shows with which this visit began. */
+  readonly shows: Shows | null;
   /** Whole months since the start, on Watch. */
   readonly month: number;
   /** Where Watch was in its run at last, for another country that opens from there. */
   readonly kept: Kept | null;
-  readonly arrive: (opened: object | null, older: boolean) => void;
-  readonly closeOlder: () => void;
+  readonly arrive: (opened: object | null, older: boolean, shows?: Shows | null) => void;
+  readonly closeLine: () => void;
   readonly setMonth: (month: number) => void;
   readonly keep: (kept: Kept) => void;
   /** Countries that were watched in this visit, the last one first. */
@@ -34,10 +46,11 @@ interface Arrival {
 export const useArrival = create<Arrival>()(set => ({
   opened: null,
   older: false,
+  shows: null,
   month: 0,
   kept: null,
-  arrive: (opened, older) => set({ opened, older }),
-  closeOlder: () => set({ older: false }),
+  arrive: (opened, older, shows = null) => set({ opened, older, shows }),
+  closeLine: () => set({ older: false, shows: null }),
   setMonth: month => set({ month }),
   keep: kept => set({ kept }),
   seen: [],

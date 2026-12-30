@@ -139,7 +139,7 @@
   }
 }
 
-/* With a lead (the bill of an answer) the whole page scrolls, and the tabs with × stay at the top once reached. */
+/* With a lead (the bill of an answer) the whole page scrolls, the × stays at the top, and the tabs too once reached. */
 .page[data-lead='true'] {
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -150,6 +150,15 @@
   z-index: 1;
   top: 0;
   background: var(--plate);
+}
+
+/* Takes no height: the title of the bill stands beside it. */
+.leave {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  height: 0;
+  padding-right: var(--space-3);
 }
 
 .page[data-lead='true'] .body {

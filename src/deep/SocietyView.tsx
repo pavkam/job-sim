@@ -10,6 +10,7 @@ import { Scale, sayChance, sayLevel, sayRange, ChanceBar } from '../design/value
 import { dateWords } from '../stage/words';
 import styles from './deep.module.css';
 import { countsSpending } from '../app/facts';
+import { gapNameIn } from '../app/worldGap';
 import { useCountry } from '../app/simulator';
 import { COIN_KEYS, fifthCoins, inequalityWords } from './logic';
 import { SmallChart } from './SmallChart';
@@ -96,6 +97,9 @@ export function SocietyView({ run, clock, entry }: Props) {
   const crime = run.people[nodeIndex('crime')]!;
   const ill = run.people[nodeIndex('ill')]!;
   const died = run.people[nodeIndex('diedEarly')]!;
+  // Babies are not among the adults who died early, and are counted a year, not in all: a row of their own, only where they are.
+  const infants = run.metrics.infantDeaths;
+  const anyInfants = infants.values.some(value => value > 0);
   // As beside the places of Watch.
   const more = (value: number) => `${formatPeople(value)} more`;
   return (
@@ -147,7 +151,7 @@ export function SocietyView({ run, clock, entry }: Props) {
               run={run}
               entry={entry}
               figure={{ of: 'gap', id: 'fifths' }}
-              name="Highest to lowest 20%"
+              name={gapNameIn(run.scenario.where, country)}
             />
           </h3>
           <ol className={styles.fifths}>
@@ -252,6 +256,20 @@ export function SocietyView({ run, clock, entry }: Props) {
               words={more}
               change={null}
             />
+            {anyInfants && (
+              <SmallChart
+                compact
+                run={run}
+                clock={clock}
+                entry={entry}
+                name="Babies who die, a year"
+                figure={{ of: 'metric', id: 'infantDeaths' }}
+                values={infants.values}
+                baseline={0}
+                words={value => `${formatPeople(value)} more a year`}
+                change={null}
+              />
+            )}
           </div>
         </section>
       </div>

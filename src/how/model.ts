@@ -1,4 +1,4 @@
-/** The model as one picture: twelve boxes, the links between them, and nine sentences that walk through it. */
+/** The model as one picture: twelve boxes, the links between them, and ten sentences that walk through it. */
 export interface Box {
   readonly id: string;
   /** One or two lines. */
@@ -68,8 +68,12 @@ export const LINKS: readonly ModelLink[] = [
       'upward_moves',
       'reemployment_long_ratio',
       'lasting_pay_loss',
+      'informal_absorption_share',
+      'informal_pay_gap',
+      'informal_pay_crowding',
+      'informal_still_looking',
     ],
-    says: 'People look for other work, and where many crowd in, pay falls.',
+    says: 'People look for other work, or fall back on informal work for less pay. Where many crowd in, pay falls.',
   },
   {
     id: 'pay-spending',
@@ -87,10 +91,22 @@ export const LINKS: readonly ModelLink[] = [
     effects: [
       'consumption_drop_no_income',
       'consumption_drop_per_replacement',
-      'precautionary_saving',
-      'worry_per_unemployment_rise',
+      'precautionary_saving_rise',
+      'precautionary_saving_rise_later',
+      'precautionary_saving_ceiling',
+      'phillips_slope',
+      'phillips_kink',
+      'inflation_anchoring',
+      'rate_rule_inflation',
+      'rate_rule_output_gap',
+      'rate_smoothing',
+      'rate_floor',
+      'qe_points',
+      'rate_unemployment_fade',
+      'rate_on_gdp',
+      'rate_on_gdp_slump',
     ],
-    says: 'People without pay spend less. Those who still have work fear for their jobs and save more.',
+    says: 'People without pay spend less. Those who still have work fear for their jobs and save more. Where the country has its own central bank, a lower rate softens the fall.',
   },
   {
     id: 'spending-sales',
@@ -105,16 +121,30 @@ export const LINKS: readonly ModelLink[] = [
     from: 'sales',
     to: 'jobs',
     path: 'M234 366C188 300 188 140 262 70',
-    effects: ['jobs_per_output_first_year', 'jobs_per_output_years', 'jobs_adjust_months'],
-    says: 'Companies that sell less need fewer people.',
+    effects: [
+      'jobs_per_output_first_year',
+      'jobs_per_output_years',
+      'jobs_per_output_years_industry',
+      'jobs_per_output_years_building',
+      'jobs_adjust_months',
+      'worry_output',
+    ],
+    says: 'Companies that sell less need fewer people. People who fear for their jobs get a little less done.',
   },
   {
     id: 'sales-profits',
     from: 'sales',
     to: 'profits',
     path: 'M232 384H168',
-    effects: ['profit_payout', 'profit_payout_months'],
-    says: 'What companies save in pay becomes profit.',
+    effects: [
+      'profit_payout',
+      'profit_payout_months',
+      'profit_payout_households',
+      'mpc_dividends',
+      'profit_abroad_reference',
+      'profit_abroad_payout_share',
+    ],
+    says: 'What companies save in pay becomes profit. A part reaches owners here as dividends. What belongs to owners abroad leaves the country.',
   },
   {
     id: 'spending-state',
@@ -195,8 +225,8 @@ export const LINKS: readonly ModelLink[] = [
     from: 'investment',
     to: 'sales',
     path: 'M468 384H404',
-    effects: ['investment_response'],
-    says: 'Machines and buildings that nobody orders are sales that nobody makes.',
+    effects: ['investment_response', 'rate_on_gdp', 'rate_on_gdp_slump'],
+    says: 'Machines and buildings that nobody orders are sales that nobody makes. A lower rate of the central bank holds back part of the fall.',
   },
   {
     id: 'jobless-unrest',
@@ -257,7 +287,12 @@ export const SENTENCES: readonly Sentence[] = [
     main: 'jobless-spending',
   },
   {
-    text: 'People look for other work, usually paid less. Where many crowd in, pay falls.',
+    text: 'Where the country has its own central bank, prices rise a little more slowly and the bank cuts its rate. That softens the fall in spending and investment. Where its money is tied to another, the rate comes from abroad and doesn’t move.',
+    links: ['jobless-spending', 'investment-sales'],
+    main: 'jobless-spending',
+  },
+  {
+    text: 'People look for other work, usually paid less, or fall back on informal work. Where many crowd in, pay falls.',
     links: ['jobs-pay', 'pay-spending'],
     main: 'jobs-pay',
   },
@@ -299,7 +334,8 @@ export const LIMITS: readonly { readonly simple: string; readonly lost: string }
     lost: 'Who goes bankrupt, and what happens in one town or region.',
   },
   {
-    simple: 'The state doesn’t react. It neither cuts nor rescues.',
+    simple:
+      'The state’s budget doesn’t react. It neither cuts nor rescues. Only the central bank moves, where the country has its own money.',
     lost: 'The choice that decides many real crises.',
   },
   {
@@ -342,8 +378,9 @@ export const LIMITS: readonly { readonly simple: string; readonly lost: string }
     lost: 'Companies that pay more, or people from abroad who come to work.',
   },
   {
-    simple: 'Half of any extra profit reaches the owners of companies, who spend half of that.',
-    lost: 'How much really reaches them. That is our own guess, and it could be 30% or 80%. Where people spend about as much as before, it decides whether that is a little more or a little less.',
+    simple:
+      'Of each extra dollar of profit, about a fifth reaches households here as dividends, and they spend about a third of that. What belongs to owners abroad is not spent here.',
+    lost: 'How much really reaches households outside Europe. It was measured in 12 EU countries, from 13% to 59%. Where there are more family firms, more may reach them. Where people spend about as much as before, it decides whether that is a little more or a little less.',
   },
   {
     simple:

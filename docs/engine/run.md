@@ -37,6 +37,9 @@ Every service runs the same month: a run, the band, the world, a crisis, a compa
 | `range`, `contrast` | In small pieces of one or two runs each, behind everything else. Before each piece the client waits until no other call is open, and then 150 ms more, so that the next run of a drag comes first. A newer call makes an older one answer `undefined`. |
 | `rangeOfDifference` | The same, after the range and the contrast. Calls against the same other scenario share its runs. |
 | `explain`, `effects`, `comparison` | Answered in order. |
+| `cancel` | Stops every wait for a scenario: `run`, `world` and `runInWorld` answer `undefined`. The next call of the same scenario starts it again. |
+
+**Stopping.** A long run or world stops now and then, after about a hundred months of one country's work, so that the worker hears its messages. Where nobody waits for its answer any more, it stops there. The pause goes by work done, not by the clock, which the engine never reads. While it works, `run` and `world` tell how far they are: months first, then countries.
 
 The host keeps the newest answers: two runs, one world, one band. The (i) asks several questions about the run on screen, and about the same run without an answer, and gets them without a new run.
 
@@ -57,4 +60,5 @@ A country takes about 8 ms in the built app in Chromium, and 25 ms in Node on a 
 - The worker: [`worker.ts`](../../src/engine/worker.ts).
 - The host and the answers it keeps: [`createHost`](../../src/engine/host.ts), [`keepLast`](../../src/engine/host.ts).
 - One run: [`simulate`](../../src/engine/model/run.ts) and [`beginRun`](../../src/engine/model/run.ts), what stays the same: [`prepare`](../../src/engine/model/start.ts).
-- The world: [`runWorld`](../../src/engine/world.ts). The band: [`beginRange`](../../src/engine/range.ts).
+- The world: [`runWorld`](../../src/engine/world.ts). The band: [`beginRange`](../../src/engine/range.ts). A difference between two scenarios has 100 runs ([`DIFFERENCE_DRAWS`](../../src/engine/range.ts)).
+- Pauses and stopping: [`paceFor`](../../src/engine/pace.ts), [`Cancelled`](../../src/engine/pace.ts).
