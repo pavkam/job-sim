@@ -51,6 +51,8 @@ export interface StageLayout {
   readonly phone?: true;
   /** The rows below the country stand closer, so that one more of them doesn't take its place. */
   readonly tight?: true;
+  /** Room for the line of those in informal work. */
+  readonly informal?: true;
   /** Under the list of "What could be done?", which has words where people would cross. */
   readonly passage?: Passage;
 }
@@ -214,6 +216,7 @@ export function layOut(
     pill = false,
     prices = false,
     since = false,
+    informal = false,
   }: {
     compared?: boolean;
     /** Lines of doubt, "likely fewer", one for each country that has them. */
@@ -225,6 +228,8 @@ export function layOut(
     prices?: boolean;
     /** A country without prices in the model has nothing to hold against the first year. */
     since?: boolean;
+    /** Those in informal work have a line under the working people. */
+    informal?: boolean;
   } = {},
 ): StageLayout {
   const more = (compared ? OTHER_LINE : 0) + Number(note) * OTHER_LINE;
@@ -332,14 +337,17 @@ export function layOut(
     : WORDS_ABOVE + (calm ? MOVED_LINES : 0);
   const pillRoom = pill ? PILL_ROOM : 0;
   const sinceLine = since ? SINCE_LINE : 0;
-  const tight =
-    prices &&
-    !narrow &&
-    !story &&
-    middle.height - above - MOOD_BELOW - MOOD_LINE - sinceLine - pillRoom < LOW_MAP;
+  const mapRoom = middle.height - above - MOOD_BELOW - MOOD_LINE - sinceLine - pillRoom;
+  const tight = prices && !narrow && !story && mapRoom < LOW_MAP;
+  // The country comes first. Without the line the (i) of the working people tells of them.
+  const hasInformal = informal && !narrow && !story && mapRoom - SINCE_LINE >= LOW_MAP;
   const below = story
     ? STORY_BELOW
-    : MOOD_BELOW + (prices && !tight ? MOOD_LINE : 0) + sinceLine + pillRoom;
+    : MOOD_BELOW +
+      (prices && !tight ? MOOD_LINE : 0) +
+      sinceLine +
+      (hasInformal ? SINCE_LINE : 0) +
+      pillRoom;
   const mapHeight = narrow
     ? middle.height * 0.5
     : Math.min(middle.height * 0.52, middle.width * 0.8, middle.height - above - below);
@@ -366,6 +374,7 @@ export function layOut(
     pad: columns.pad,
     unitY: height - AIR - 18,
     ...(tight && { tight }),
+    ...(hasInformal && { informal: true }),
   };
 }
 

@@ -655,6 +655,13 @@ const numbers = {
     return `In the story "Software takes the desk work" the GDP of Nigeria ends ${end[0]} lower if they don't, ${end[0.5]} if half of them do, which is our default, and ${end[1]} if all do`;
   },
 
+  async 'informal-brazil'() {
+    // Brazil's tariff cuts of 1990 to 1995, about as the study has them: a part of the jobs gone in the first year, then nothing more.
+    const r = await runOf('BRA', { lost: 0.05, kept: KEPT, years: 16 });
+    const part = m => r.informal[m] / (r.informal[m] + r.metrics.employed.baseline - r.metrics.employed.values[m]);
+    return `In the engine, of those in Brazil who lose their place in a cut of 5% of the jobs, ${pct(part(60), 0)} live from informal work after five years and ${pct(part(180), 0)} after fifteen`;
+  },
+
   async 'pay-in-time'() {
     const out = [];
     for (const iso3 of ['USA', 'SWE']) {

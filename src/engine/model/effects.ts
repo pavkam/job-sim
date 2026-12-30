@@ -55,6 +55,12 @@ export const EVIDENCE_ONLY: readonly string[] = [
   // Not read by any implementation yet (docs/MONEY.md, 2.2).
   'cost_pass_through',
   'shortage_inflation',
+  // How many who lost formal jobs work informally some years later, in Brazil. The run lets people choose what leaves them more
+  // (src/engine/model/choice.ts), and this is what it is held against.
+  'informal_absorption_share',
+  // How much newcomers to informal work add, for a slump in Brazil. The run has its customers pay for it: what those who were there
+  // before lose and what companies add less come to all that newcomers earn, so this would count it a second time.
+  'informal_entry_added_output',
   // The rule of the team for who retires after a layoff, replaced by early_exit_retire_share. It leaves data/effects/model.csv.
   'early_retirement',
   // Shares by age at the layoff. The model reads them through early_exit_*, weighted by the age of each country's workers.

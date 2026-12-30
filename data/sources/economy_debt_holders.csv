@@ -1,4 +1,7 @@
 source_id,title,publisher,url,accessed,licence
 imf_mfs,"Monetary and Financial Statistics, claims of central banks, banks and other finance on the state",International Monetary Fund,"https://api.imf.org/external/sdmx/2.1/data/IMF.STA,MFS_CBS/",2026-12-30,IMF data terms: free to use with attribution
 uk_dmo_holders,"Quarterly Review, July to September 2026, holders of government bonds",United Kingdom Debt Management Office,https://www.dmo.gov.uk/media/rtfb2i0z/jul-sep26.pdf,2026-12-30,quoted for single figures; no terms found on its site
+rbi_holders,"Bulletin of November 2026, ownership pattern of central and state government securities",Reserve Bank of India,https://rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24642,2026-12-30,quoted for single figures; free to reproduce accurately with the source named
+wb_qeds_state,"Quarterly External Debt Statistics, what states owe abroad",World Bank,https://databank.worldbank.org/source/quarterly-external-debt-statistics-sdds,2026-12-30,CC BY 4.0
+tw_cbc_external_debt,External debt by year,Central Bank of the Republic of China (Taiwan),https://www.cbc.gov.tw/public/data/economic/statistics/bop/english/hist_eDebt1.pdf,2026-12-30,quoted for a single figure; the publisher keeps all rights
 us_fed_z1,"Financial Accounts of the United States, holders of Treasury and municipal securities",Board of Governors of the Federal Reserve System,https://www.federalreserve.gov/releases/z1/,2026-12-30,Public domain (work of the US government)

@@ -8,6 +8,7 @@ import styles from './deep.module.css';
 import { Explain } from '../stage/Explain';
 import { COIN_KEYS, budgetAt, coinFor } from './logic';
 import type { CoinRow } from './logic';
+import { movesLater } from '../stage/words';
 import { SmallChart } from './SmallChart';
 
 interface Props {
@@ -78,10 +79,10 @@ function rescueWords(run: Run, paid: number): string {
 }
 
 /** "$2.6 trillion more than before", or what it was where the state had money over and now borrows, or the other way round. */
-function balanceChange(value: number, before: number): string {
+function balanceChange(value: number, before: number, later: boolean): string {
   const change = Math.abs(value - before);
   if (change < Math.abs(before) * 0.0005 + 1) {
-    return 'no change yet';
+    return later ? 'no change yet' : 'no change';
   }
   if (value < 0 !== before < 0) {
     return before < 0
@@ -141,7 +142,13 @@ export function StateView({ run, clock, entry }: Props) {
           words={value =>
             value < 0 ? `borrows ${formatMoney(-value)}` : `${formatMoney(value)} over`
           }
-          change={value => balanceChange(value, balance.baseline)}
+          change={value =>
+            balanceChange(
+              value,
+              balance.baseline,
+              movesLater(balance.values, balance.baseline, entry),
+            )
+          }
         />
         <SmallChart
           run={run}

@@ -5,7 +5,9 @@ import {
   INCOME_IDS,
   ASSET_IDS,
   INDICATORS,
+  STEP_IDS,
   TAX_IDS,
+  TENURE_IDS,
   type Indicator,
 } from '../../src/contract/indicators.ts';
 import { GROUP_IDS, WORLD } from '../../src/contract/ids.ts';
@@ -19,6 +21,8 @@ const CHECKS = ['second_source', 'total', 'range', 'source_reread', 'recalculate
 const FREE_SHARES = [
   'government_balance',
   'gdp_growth',
+  'trend_growth_real',
+  'trend_growth_prices',
   'inflation',
   'inflation_expected',
   'saving_rate_by_band',
@@ -111,6 +115,8 @@ export function findProblems(data: Data): string[] {
   const codes: Record<string, ReadonlySet<string>> = {
     ...data.codes,
     age: new Set(AGE_IDS),
+    step: new Set(STEP_IDS),
+    tenure: new Set(TENURE_IDS),
     tax: new Set(TAX_IDS),
     band: new Set(BAND_IDS),
     income: new Set(INCOME_IDS),

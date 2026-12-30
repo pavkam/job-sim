@@ -125,6 +125,10 @@ The rule for $r_{\text{new}}$ is a judgement (see [The state](state.md)); that i
 
 **C19. Tiers only move people, never sales**: for every kind with tiers $B + H = S$ in every month, $0 \le B \le S$, and with $r = 1$ the jobs follow $S$ as without tiers; with no shock $B = b_0 S$ and nothing moves. GDP is the same with or without tiers, up to what fewer jobs there do afterwards. Identity of the method ([Cheap and dear places](spending.md#cheap-and-dear-places)). Open: a proof in src/engine/proofs.
 
+**C20. People take what leaves them more**: with $\tau(O, H) = \min(1, \max(0, (O - H)/2Z))$, $0 \le \tau \le 1$ for every offer; $\tau = 0$ where $O \le H$; $\tau$ never falls when $O$ rises and never rises when $H$ does. Who moves leaves one place and enters another, so the people add up as in C1. Who has something to live on, $H > 0$, stops coming once informal pay, $O_m = w\,k_m$, has fallen to $H$: $k_m$ falls with each newcomer, so for $\kappa < 0$ informal work never pays newcomers less than what they had. Who has nothing, $H = 0$, takes any pay above zero, fewer the lower it is, so there only the number who look beyond normal times bounds the flow. With $\beta_m = 0$, no more people out of work than in normal times, nobody moves. Identity of the method ([People take what leaves them more](work.md#people-take-what-leaves-them-more)). In part proved in src/engine/model/choice.test.ts; open: the end of the flow, in src/engine/proofs.
+
+**C21. Informal pay is what buyers pay for it.** What newcomers earn, $E_m$, is what those who were there before lose and what companies sell less: $E_m = V_m + N_m$, with $V_m = E^{\text{there}}(1 - k_m)$. In the first month GDP is the same as if nobody took informal work: companies sell less by $N_m$, profits fall by it, labour income rises by it, taxes on pay and what companies pay out don't move. Identity ([Who pays informal work](work.md#who-pays-informal-work)). Proved in src/engine/model/choice.test.ts.
+
 ## Limits
 
 What the model must give at its edges, where the answer is known without any effect.
@@ -172,7 +176,7 @@ Direction and bounds of the money block: what companies make, GDP and the loop o
 **M1. What companies make is at most what they can make.** With $\bar O$ the capacity and $O^{\text{state}}$ what the state's own new jobs make (only with the answer "the state hires"), which no company makes:
 
 $
-Y_m - O^{\text{state}}_m \le \bar O_m.
+Y_m - O^{\text{state}}_m - N_m \le \bar O_m.
 $
 
 Identity: output is the smaller of what is asked and what can be made ([Companies](companies.md)). So under that answer GDP can stand above "what companies can produce", by the state's output; the (i) of that chart should say so.
@@ -203,28 +207,32 @@ Direction and bounds of jobs, pay and benefits ([Losing and finding work](work.m
 
 **W3. New jobs alone never raise unemployment**: with nothing lost, $E_m \ge E^0$ and $u_m \le u^0$. They only take people who look. Identity.
 
-**W4. More generous benefits cost the state no less and lower no spending.** Benefits pay a share of the old pay, and each point replaced softens the drop in spending by `consumption_drop_per_replacement`, so for benefits $b_1 < b_2$: $X^{\text{welfare}}_m(b_2) \ge X^{\text{welfare}}_m(b_1)$ and $C_m(b_2) \ge C_m(b_1)$. Evidence (Gruber) for the sign. *What it leaves out:* the model has no effect of benefits on how hard people look for work, so it can't show that longer benefits may also keep some out of work longer.
+**W4. More generous benefits cost the state no less and lower no spending, for the same people out of work.** Benefits pay a share of the old pay, and each point replaced softens the drop in spending by `consumption_drop_per_replacement`, so for benefits $b_1 < b_2$: $X^{\text{welfare}}_m(b_2) \ge X^{\text{welfare}}_m(b_1)$ and $C_m(b_2) \ge C_m(b_1)$. Evidence (Gruber) for the sign. Proved with no informal work on offer. Where there is some, a few live on the higher benefit rather than earn a little more (C20), and spend a little less later, once the benefit has ended. *What it leaves out:* the model has no effect of benefits on how hard people look for other work, so it can't show that longer benefits may also keep some out of work longer.
 
-**W5. A little more informal work never makes a jump in who works there.** The part absorbed, $a = \min(0.99, a_{\text{BRA}}\,s / s_{\text{BRA}})$, and the chance $\iota = 1 - (1 - a)^{1/T}$ are continuous in the informal share $s$, so $I_m$ is too. Judgement: that the part absorbed grows with the informal share. The old rule began at half of all work, so Chile got nothing and Mexico almost all.
+**W5. A little more informal work never makes a jump in who works there.** Offers come at the rate $f\,s_g$, continuous in the informal share, and who takes them, $\tau$, doesn't depend on it, so $I_m$ is continuous too. The first rule began at half of all work, so Chile got nothing and Mexico almost all.
 
-**W6. No more people fall back on informal work than lost their place**: $I_m \le a\,k_m\,(I_m + N_m) \le$ the jobs lost to the shock and to lower sales. Identity: only those without income enter, and at most $a < 1$ of them.
+**W6. No more people fall back on informal work than lost their place**: $I_m \le$ the jobs lost to the shock and to lower sales. Identity: only those out of work enter, only while more are out of work than in normal times ($\beta_m > 0$), and at most that many.
 
-**W7. Where crowding cuts informal pay more, fewer fall back on it**: for $\kappa_1 < \kappa_2 \le 0$, $I_m(\kappa_1) \le I_m(\kappa_2)$. The fall of pay is evidence (Dix-Carneiro and Kovak 2019); that it slows entry is judgement.
+**W7. Where crowding cuts informal pay more, fewer fall back on it**: for $\kappa_1 < \kappa_2 \le 0$, $I_m(\kappa_1) \le I_m(\kappa_2)$. The fall of pay is evidence (Dix-Carneiro and Kovak 2019); that it slows entry follows from C20.
 
 **W8. After a loss, taxes on pay fall at least as much as labour income and at most as much as its power $\eta_T$.** Income tax follows jobs one for one and pay per job with the elasticity $\eta_T \ge 1$ (`tax_elasticity`), social contributions follow labour income one for one ([The state](state.md#taxes)):
 
 $$
 T^{\text{pay}}_m = T^{\text{income},0}\, j_m\, w_m^{\,\eta_T} + T^{\text{social},0}\, j_m\, w_m, \qquad
 \Big(\frac{Y_{L,m}}{Y_L^0}\Big)^{\eta_T} \le \frac{T^{\text{pay}}_m}{T^{\text{pay},0}} \le \frac{Y_{L,m}}{Y_L^0} \quad \text{when } j_m, w_m \le 1,
-$$
+$
 
-with $j$ labour income from the number of jobs alone and $w$ labour income per job, both against the start, so $j\,w = Y_L / Y_L^0$. The bounds follow from $j\,w^{\eta_T} \le j\,w$ and $j\,w^{\eta_T} \ge (j\,w)^{\eta_T}$ for $j, w \le 1$. Evidence for $\eta_T$ (Balladares and Garcia-Miralles); the bounds are identities.
+with $j$ labour income from the number of jobs alone and $w$ labour income per job, both against the start, so $j\,w = Y_L / Y_L^0$. The bounds follow from $j\,w^{\eta_T} \le j\,w$ and $j\,w^{\eta_T} \ge (j\,w)^{\eta_T}$ for $j, w \le 1$. Where people moved to better paid groups $j$ could pass 1 although fewer have work; with informal pay left out no drawn case does. Informal pay is taxed by nobody, so $Y_L$ is taken here without the part that companies lost to it, $N_m$ of C21. Evidence for $\eta_T$ (Balladares and Garcia-Miralles); the bounds are identities.
 
-**W9. Falling back on informal work cuts pay by the gap between informal and formal pay once, and by the loss of a job once**: someone who falls back earns $(1 - p)\,\frac{1 - g}{1 - g s}\,k_m$ of the group's usual pay $W = s\,w_i + (1 - s)\,w_f$, which is $(1 - p)\,w_i\,k_m / W$. So with nobody fallen back the average pay is the same for every $s$; at $s = 0$ the cut is $1 - (1 - p)(1 - g)$; before crowding nobody who fell back earns more than $(1 - p)\,W$; and who is hired back from informal work takes $p$ once, on the new job. Tested ([informal.test.ts](../../src/engine/proofs/informal.test.ts)) in the first month anyone falls back, before anything else has reacted to $g$: two gaps take labour income in the ratio $g_1 (1 - g_2 s) / \big(g_2 (1 - g_1 s)\big)$, whatever $p$, crowding and their usual pay are, within 1%, for India, Mexico, Brazil, South Africa and Chile. Identity; $g$ from Bargain and Kwenda (research-2), $p$ = `lasting_pay_loss`.
+**W9. Falling back on informal work cuts pay by the gap between informal and formal pay once, and by the loss of a job once**: someone who falls back earns $(1 - p)\,\frac{1 - g}{1 - g s}\,k_m$ of the group's usual pay $W = s\,w_i + (1 - s)\,w_f$, which is $(1 - p)\,w_i\,k_m / W$. So with nobody fallen back the average pay is the same for every $s$; at $s = 0$ the cut is $1 - (1 - p)(1 - g)$; before crowding nobody who fell back earns more than $(1 - p)\,W$; and who is hired back from informal work takes $p$ once, on the new job. Tested ([informal.test.ts](../../src/engine/proofs/informal.test.ts)) in the first month anyone falls back, before anything else has reacted to $g$: two gaps take labour income in the ratio $g_1 (1 - g_2 s) / \big(g_2 (1 - g_1 s)\big)$, whatever $p$, crowding and their usual pay are, within 1%, for India, Mexico, Brazil, South Africa and Chile. A larger gap also makes fewer take it up, so the test has nobody on benefits and time worth nothing ($z = 0$): then everybody takes it. Identity; $g$ from Bargain and Kwenda (research-2), $p$ = `lasting_pay_loss`.
 
 **W10. With nobody fallen back the gap changes nothing**: no shock gives the same run for every $g$, and with a shock the months before anyone falls back are the same too. Identity.
 
 **W11. A lost job costs $p$ once**: the labour income the gap takes is in the ratio $(1 - p_1)/(1 - p_2)$ between two $p$ (Mexico, $p$ 0 and 0.2, within 1%). Identity. That who is hired back from informal work takes $p$ once, on the new job, is in the code and not tested on its own.
+
+**W12. Nobody leaves a place that they were not in**, whatever the state does: of all who should have moved from one place to another by month $m$, at most a person or two still wait, by rounding. Identity. It failed for jobs from the state: people without income took them more readily than people on support, but support reaches a fixed part of whoever is left. So more left the place *No income* than were in it, it read exactly 0, and the others were counted on benefits.
+
+**W13. Jobs from the state add nobody to benefits but those whom they push out, and leave some without income** where some were without the answer. Such a job takes someone who gets no unemployment benefits, and gives nobody benefits. Only who had one of the private jobs that it pushes out can come to them. Tested month by month in six countries that lose 3% of their jobs a year. Identity.
 
 ## Prices
 
@@ -232,7 +240,7 @@ Cheaper goods and the price level ([Prices, the central bank and interest rates]
 
 **W1b. Cheaper goods only raise what pay buys**: $W_{g,m} = W^{\text{mkt}}_{g,m} / c_{m-1}$, one month late, and $W = W^{\text{mkt}}$ where a country has no money of its own in the model. A series that divided by prices twice, or took start prices on one side and prices of the month on the other, would fail it. Identity.
 
-**W1c. Prices fall by at most what companies save, less what the machines cost them**: after a loss alone, $c_m \le 1$ and $Y^0 (1 - c_m) \le \max\big(0,\ Y_L^0 - (Y_{L,m} - \Delta Y_{L,m}|_{\text{prices}}) - C^M_m\big)$, with $C^M_m \ge 0$ what AI and robots cost the companies that use them a year, read back from GDP's cause $\Delta Y_m|_{\text{machines}} = -s_M\,C^M_m$, $s_M$ the share bought abroad (`machine_import_share`). What the machines cost is paid to those who make and run them: the part made at home stays in GDP as their income, the part bought abroad leaves GDP and profits alike, so C7 still holds. Identity; how much of the saving is passed on, and what the machines cost (`automation_cost_share_ai`, `automation_cost_share_robots`), are evidence (money.md).
+**W1c. Prices fall by at most what companies save, less what the machines cost them**: after a loss alone, $c_m \le 1$ and $Y^0 (1 - c_m) \le \max\big(0,\ Y_L^0 - (Y_{L,m} - \Delta Y_{L,m}|_{\text{prices}}) - C^M_m\big)$, with $Y_L$ taken without the part $N_m$ of C21, which buyers pay and no company does, and $C^M_m \ge 0$ what AI and robots cost the companies that use them a year, read back from GDP's cause $\Delta Y_m|_{\text{machines}} = -s_M\,C^M_m$, $s_M$ the share bought abroad (`machine_import_share`). What the machines cost is paid to those who make and run them: the part made at home stays in GDP as their income, the part bought abroad leaves GDP and profits alike, so C7 still holds. Identity; how much of the saving is passed on, and what the machines cost (`automation_cost_share_ai`, `automation_cost_share_robots`), are evidence (money.md).
 
 **N1. A price level that is only scaled changes nothing real.** With every price halved from the start and nothing else changed (a probe of the engine), every series and every count of people is the same, in the United States, Germany, Brazil and Japan. Money is a veil. The probe reaches only the price level the model shows, never what it reads, so N1 shows that no series mixes prices of the start with money of the month. That debts fixed in money weigh more when prices fall is D2p to D4p. Identity.
 
@@ -242,13 +250,43 @@ Cheaper goods and the price level ([Prices, the central bank and interest rates]
 
 **D4p. Lower prices never make fewer home loans fail**: equity counts at $(1 + h_m)\,P_m - 1$, so the part of mortgage defaults due to prices is 0 while prices haven't moved and never below 0 while $P_m < 1$. Identity.
 
+## What people earn
+
+What the graph "What people earn in a year" draws (`run.earn`). It only reads what the labour market came to and moves nothing. Code in [earnings.ts](../../src/engine/model/earnings.ts), proofs in [earn.test.ts](../../src/engine/proofs/earn.test.ts).
+
+The people at work are split into kinds $i$: the occupations of each group, informal work by group, and jobs from the state. $n_i$ is how many they are, $\mu_i$ their average pay a year, $s$ = `pay_spread_within`, $\Phi$ the normal curve.
+
+**Q1. Pay within a kind is spread like a lognormal curve around its average**: the part that earns less than $x$ is
+
+$$F(x) = \frac{\sum_i n_i\, \Phi\!\left(\frac{\ln (x / \mu_i)}{s} + \frac{s}{2}\right)}{\sum_i n_i}.$$
+
+The mean of each curve is $\mu_i$ whatever $s$ is. The middle person earns $x$ with $F(x) = 0.5$, the best paid tenth begins where $F(x) = 0.9$. For a single kind these are $\mu\,e^{-s^2/2}$ and $\mu\,e^{1.2816 s - s^2/2}$. The shape is evidence (surveys of pay), $s$ is each country's own fact, and that $s$ doesn't move with the shock is a judgement.
+
+**Q2. The spread adds nothing and loses nothing**: $\sum_i n_i$ is everyone at work and $\sum_i n_i \mu_i / \sum_i n_i$ is the average pay of the run, every month. Occupations of a group keep the distance between their pays, and together they get the pay of the group. Identity.
+
+**Q3. The start is what is published**: the middle pay and the start of the best paid tenth are `pay_median` and `pay_top_tenth_from` times the average pay, and move by the factor by which those of Q1 move. In the middle country Q1 alone comes to 0.97 and 1.01 times the published ones. Without a shock nothing moves.
+
+**Q4. The poverty line keeps what it buys**, so in prices of the start it stands still. With $z$ the line for one person after tax (`poverty_line`), $N$ the population, $o$ the share of people aged 65 and over who get a pension, $E_0$ everyone at work at the start and $\tau$ the tax on pay, one person at work must have
+
+$$Z = \frac{z\,N\,(1 - o)}{E_0}$$
+
+after tax so that they and all who live from their pay reach it. The graph shows it before tax, on the scale of average pay. Pensioners live on their pension and not on someone's pay. That is accounting, and it matters: without it the model's own share of poor people at the start is 11 points too high in the middle one of the 25 countries with an average pay above 40,000 dollars, with it 0.3 points too low. Nothing was fitted to get there. That all families are alike is a judgement.
+
+**Q5. Nobody is counted twice**: each person at work at the start stands for the $N(1-o)/E_0$ people who live from them, and takes them along when the job goes. So those at work and those out of work since the shock add up to at least $E_0$ less those who died, and never to more than all people of the model. Who was out of work before the shock is one of those who live from someone else. Identity.
+
+**Q6. The share of people below the line** starts as published and moves with the model:
+
+$$p_m = p_0 + (1 - o)\,\big(\hat p_m - \hat p_0\big),$$
+
+$\hat p$ the part of the people of Q5 who have less than $Z$ after tax: pay for those at work, benefits, a pension, a disability benefit, support or nothing for those out of work, spread as in Q1. Twice the losses never leave fewer people below it. Shown only where $|\hat p_0 - p_0| \le 0.1$, in 87 of 174 countries: elsewhere the way from pay to families fails already at the start, mostly in poor countries, where many live from farms and family work. The limit is a judgement. Known fault: two earners in a family aren't in it, so the rise is rather too large.
+
 ## Informal work
 
-The rule by which people without income fall back on informal work ([Losing and finding work](work.md)), proved from outside the code in [informal.test.ts](../../src/engine/proofs/informal.test.ts). W5 to W7 above are the architect's statements of the same rule, with proofs beside the engine. With $I_m$ the people who fell back on informal work, $L_m$ the jobs lost to the shock, $K_m$ those lost to lower sales, $s$ the country's informal share and $a = \min\big(0.99,\ a_{\text{BRA}}\,s / 0.407\big)$ the part that informal work may take in, $a_{\text{BRA}}$ = `informal_absorption_share`:
+The rule by which people out of work fall back on informal work ([People take what leaves them more](work.md#people-take-what-leaves-them-more)), proved from outside the code in [informal.test.ts](../../src/engine/proofs/informal.test.ts). W5 to W7 above are statements of the same rule, with proofs beside the engine. With $I_m$ the people who fell back on informal work, $U_m$ those who look for work, $f$ `job_finding_rate` and $s$ the informal share, outside farming or on farms, whichever is larger:
 
-**I1. Never more than its part of those who lost their place**: $I_m \le a\,\big(L_m + \max(0, K_m)\big)$, up to one person a group and month, in 24 drawn cases. Identity of the rule; $a_{\text{BRA}}$ is evidence (Dix-Carneiro and Kovak), its scaling with $s$ judgement.
+**I1. Nobody falls back faster than places are offered**: $I_m - I_{m-1} \le f\,s\,\big(\max(U_{m-1}, U_m) + I_m - I_{m-1}\big)$, up to one person a group and month, in 24 drawn cases. Identity of the rule: $\beta$, $c$ and $\tau$ are at most 1. How many end up there in the long run is no number of the model. That it is about what Dix-Carneiro and Kovak found in Brazil is a test held apart ([work.md](work.md#leaving)).
 
-**I2. No cliff**: for Chile, Mexico and South Africa with their informal share set from 0 to 0.9 in steps of 0.05, the part of those who lost their place who end in informal work moves in even steps, the largest at most three times the median, and rises with $s$. The old rule, which began at half of all work informal, would fail it.
+**I2. No cliff**: for Chile, Mexico and South Africa with their informal share, on farms and elsewhere, set from 0 to 0.9 in steps of 0.05, the part of those who lost their place who end in informal work is 0 at 0, rises with every step, and by less each time (within 5%): more offers reach fewer people who are left. The first rule, which began at half of all work informal, would fail it.
 
 **I3. Nobody is lost**: people in informal work stay in their group and count as working, so C1 to C3 hold for them as for everyone.
 
@@ -265,7 +303,7 @@ Every payment has a payer and a receiver ([theory first](../decisions/theory-fir
 | basic support | the state | yes (H10), but for people back from illness or prison a month late (F15) |
 | pensions, disability benefits | the state | yes, the same month (H11, H12) |
 | pay on shorter hours | the state | yes at the default (H13); where one saved job costs more than its pay (low end of `stw_jobs_saved`) the rest reaches nobody |
-| informal work | its buyers | **no** (H4, F9): companies' profits stand in, and no kind of business sells less |
+| informal work | its buyers | yes (H4, H4b, C21) |
 | dividends | companies, out of profits after tax, over `profit_payout_months` | in part: two sizes of one payment (H5, F10) |
 | dividends from abroad | companies abroad | in a run of the world; in a run of one country nobody |
 | interest on the state's new debt | the state | the state pays, **no household gets it** (H6, F11) |
@@ -280,13 +318,13 @@ Every payment has a payer and a receiver ([theory first](../decisions/theory-fir
 
 **H3. Benefits**: with one pay $w$ for all groups and no other payment from the state, $\Delta X^{\text{welfare}}_m = (P_{\text{benefits},m} - P_{\text{benefits},0})\,\rho\,w\,(1 - \tau)$, with $\rho$ = `benefit_replacement` and $\tau$ the tax on pay, up to one person a group, because places hold whole people.
 
-**H4. Informal work.** Newcomers earn $E_m$, those already there earn $V_m$ less, and buyers spend the difference less at companies, $B_m$:
+**H4. Informal work.** Newcomers earn $E_m$, those already there earn $V_m$ less, and companies add that much less in value, $B_m$, since buyers go to the newcomers instead:
 
 $$
 E_m = V_m + B_m \quad \text{for all } m.
 $$
 
-GDP by income (C7) then needs both sides of it: informal work adds $E_m - V_m$ to GDP and to pay, and companies' value added falls by the part $h$ of $B_m$ that is made at home (as for every buyer, C17), so $\Delta Y = (E - V) - hB$, $\Delta W = E - V$ and $\Delta\Pi = -hB$. If only the lost sales were booked and informal output were not, profits would fall twice, by $hB + (E - V)$. Tested today in the first month with anyone in informal work, with $V = 0$ and nobody spending more. The test for every month needs $E$, $V$ and $B$ as series of the run.
+Earnings are value added, not a price: the newcomer's work replaces the company's work, and the materials and the imports in them are bought as before. So on impact GDP by income (C7) has $\Delta Y = (E - V) - B = 0$, $\Delta W = E - V$ and $\Delta\Pi = -(E - V)$. Tested in the first month with anyone in informal work, with $V = 0$ and nobody spending more (H4), and in every month of drawn cases with crowding on: $E$ adds up from what labour income gains, $B$, and $V$, and $V$ is one amount times how far informal pay has fallen (H4b, [informal.test.ts](../../src/engine/proofs/informal.test.ts)).
 
 **H5. Dividends are one amount**: who gets half as much again spends half as much again of it. The share in who has how much (`profit_payout`) and the share in what is spent (`profit_payout_households`) are two numbers for the same payment.
 
@@ -300,7 +338,7 @@ GDP by income (C7) then needs both sides of it: informal work adds $E_m - V_m$ t
 
 **H10 to H12. Basic support, pensions and disability benefits**: as H3, with everybody sent the one way in question, with $\rho$ the rate of that payment and the people counted in its place: on benefits, out of the workforce, too ill to work.
 
-**H13. Shorter hours**: with $\bar w_m$ the average pay of all at work and $E_m$ the people at work, in the terms of labour income $W_m$, what they get and no employer pays is what the state pays: $\bar w_m E_m - W_m = X^{\text{policy}}_m$.
+**H13. Shorter hours**: with $\bar w_m$ the average pay of all at work and $E_m$ the people at work, in the terms of labour income $W_m$, what they get and no employer pays is what the state pays: $\bar w_m E_m - W_m = X^{\text{policy}}_m$. People in informal work pay no tax, and average pay counts what they earn as the pay before tax that leaves as much. No employer and no state pays that tax, so it is taken out before the two are compared.
 
 **H14. Every dollar of lost pay is somewhere**, in every month. With $\Delta W$ the change of pay, $W^{\text{prices}}$ what cheaper goods make of it, $\Delta T^{\text{profit}}$ and $\Delta T^{\text{goods}}$ the taxes on profits and on what is bought, $f$ = `profit_owned_abroad` and $S$ what the state pays companies on top:
 
@@ -330,7 +368,7 @@ The rule that sets the rate and prices ([Prices, the central bank and interest r
 
 **R2. The rate never goes below its floor**: $i_m = \max(\bar\imath, i_0 + w_m) \ge \min(\bar\imath, i_0)$. A cut wished below the floor is kept as a wish and partly done by buying bonds, never by the rate. Identity of the rule. $w_m$ is the move the rule wishes. Since 332653925 its weight on a rising unemployment grows gradually; R1 to R4 hold whatever that weight is.
 
-**R3. Without a rate of its own, the rate stays**: for a peg, a basket or another country's money $\omega = 0$, so $i_m = i_0$ however large the shock. Prices still move. Identity of the rule; that these countries can't set their own rate is evidence (IMF table of exchange rate arrangements, `monetary_regime`).
+**R3. Without a rate of its own, the rate stays**: for a peg, a basket or another country's money $\omega = 0$, so $i_m = i_0$ however large the shock, in a run of that country alone. Prices still move. Proved for every such country whose rate is known. In a run of the world the rate moves with the bank it follows (G10). Identity of the rule; that these countries can't set their own rate is evidence (IMF table of exchange rate arrangements, `monetary_regime`).
 
 **R4. The causes of the rate and of prices add up to their change**, as C9 for every series.
 
@@ -366,7 +404,11 @@ The world run ([The world](world.md)) runs every country together, month by mont
 
 **G8. No kind of business loses more than all it sells, and no export is lost on the way**: $b^X_s \le 1$ and $\sum_s \text{VA}_s\,b^X_s$ is the same before and after the rest is put on shops, for every country of the data. Shown in [exports.test.ts](../../src/engine/model/exports.test.ts). Identity of the method.
 
-*What it leaves out:* trade is passed on at its value at the start; no buyer turns to another seller and no prices of trade move.
+**G9. All who share a currency have one rate**: $i_{c,m} = i_{c',m}$ for all members $c, c'$ of the euro in the run. Their bank sees $x_m = \sum_c \omega_c x_{c,m-1} / \sum_c \omega_c$ for inflation, the gap and what is felt of its rate, with $\omega_c$ the part of $c$ in the GDP of all members. From accounting: one bank, one rate.
+
+**G10. Who holds on to a currency, or uses another's, follows its bank**: $i_m = \max(i_{\text{floor}}, i_0 + i^*_{m-1} - i^*_0)$, with $i^*$ the rate of the bank that issues it. From theory: where money may cross borders, a fixed price of the currency leaves no rate of one's own (Mundell 1963, Fleming 1962). The space between the two rates at the start stays. Where nobody publishes $i_0$, we take $i_0 := i^*_0$ (**our assumption**) and the run shows no rate; without the anchor in the run the level stays unknown. A bank that follows and is followed itself (Macao to Hong Kong to the dollar) passes the change on a month later each time. Shown in [banks.test.ts](../../src/engine/banks.test.ts).
+
+*What it leaves out:* how freely money may cross the border of each country, so a peg with controls follows in full too; baskets and pegs to currencies other than the dollar and the euro, whose rate stays; trade is passed on at its value at the start; no buyer turns to another seller and no prices of trade move.
 
 ## Debts and society
 
@@ -375,6 +417,8 @@ What follows a loss of jobs ([Homes, loans and banks](homes.md), [Health and cri
 **D1. A larger loss never lowers what follows it.** Arrears on home loans, bad loans and bank losses, the costs of crime, insurance, police and health, resentment, the chance of unrest and its damage, and the people in prison, too ill to work or dead all rise with the share without work and with the fall of house prices; a larger loss leaves more without work and prices lower. So for $\lambda_1 < \lambda_2$, every month: $Z_m(\lambda_2) \ge Z_m(\lambda_1)$ for each of them, and house prices $H_m(\lambda_2) \le H_m(\lambda_1)$. Evidence for the signs (the effects on the pages named above); the order follows from them. *Not in it:* empty offices. They follow the jobs at desks, and a loss elsewhere lowers the pay of desk work as more people look for it, so a few more are hired there: in France, seed 1507, the office jobs are 62 more with the larger loss in month 52, and empty offices 0.0002% less. That is the wage curve (W1) at work, not a fault.
 
 **D2. Nobody who died comes back**: the people in the place of early deaths never fall from one month to the next. Identity.
+
+**D3. Resentment stays a share of people.** With $d$ the share who distrust the state at the start and $A$ the sum of its reasons, $1 - R = (1 - d)\,e^{-A}$ for $A \ge 0$ and $R = d\,e^{A}$ below: $0 \le R \le 1$ for every $A$, more reason never lowers it, two reasons that come together count nobody twice, and the parts of the reasons add up to $R - d$. Identity of the rule; its three weights are ours.
 
 
 **R1. What the state pays to rescue banks never falls** ([banks.test.ts](../../src/engine/proofs/banks.test.ts)): $R_m = K\big(\max_{k \le m} B_k\big) - K(B_0)$, with $B$ the share of bad loans and $K(B) = c\,B\,\min\big(1, \max(0, (B - \ell/2)/\ell)\big)$, is paid at once and not paid back when loans recover. Identity; $c$ and $\ell$ from Laeven and Valencia, the slope our judgement.
@@ -442,7 +486,7 @@ a one-factor Gaussian copula. Proofs in [ties.test.ts](../../src/engine/proofs/t
 | F6 | S3 | Italy, seed 28 of builder.test.ts (answers printed by the test): by 2045 the builder drew new jobs for 32.0% of the jobs at the start, the run filled 31.6%; the 0.33% waiting for people are in no line | the places waiting are kept inside [labour.ts](../../src/engine/model/labour.ts) (`open`) and not in the run | open |
 | F7 | G5 | the world, every group losing 3% a year for three years (office work 6%): the world's unemployment is 8.96% in month 37, its people give 8.95% | [world.ts](../../src/engine/world.ts) averages rates by the workforce at the start (`combine: 'people'`), while the workforce itself changes | closed: the world takes the people of all countries, and the causes share the small difference |
 | F8 | V1, V2 | the state buys 1% of GDP less for good, the United States: unemployment +0.34 points after 1 year and +0.26 after 18; Greece +0.28 and +0.36 | the bank leans on the gap in proportion only, in [money.ts](../../src/engine/model/money.ts); in a union or a peg nothing brings demand back | own bank closed by 1d2018d9 (V1 holds); union and peg open (V2), [report](../research/lasting_demand.md) |
-| F9 | H4 | India, 3% of every group a year for three years, month 1: informal newcomers earn 11.4 million dollars a year, companies should add 9.4 million less in value, they add 0.01 million less | informal pay is in labour income ([labour.ts](../../src/engine/model/labour.ts)) and profits take the difference ([output.ts](../../src/engine/model/output.ts)); no buyer buys less | open |
+| F9 | H4 | India, 3% of every group a year for three years, month 1: informal newcomers earned 11.4 million dollars a year and companies added only 0.01 million less in value | no buyer bought less | closed: buyers pay for it, C21 |
 | F10 | H5 | the United States, the same shock: half as much again of profits paid out moves the owners' part of inequality by 5% and their spending by 0.006% | 0.5 in [society.ts](../../src/engine/model/society.ts), 0.2 in [demand.ts](../../src/engine/model/demand.ts) | open |
 | F11 | H6 | the United States: twice the rate on the state's debt costs it 176 billion dollars a year more in month 48, and no income or spending moves | [state.ts](../../src/engine/model/state.ts) books the cost only | open |
 | F12 | H7 | the United States: twice the cost of crime to companies, and profits, GDP and taxes stay the same to the last digit. Insured losses likewise | shown by [state.ts](../../src/engine/model/state.ts), read by nothing | open |

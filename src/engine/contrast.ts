@@ -80,7 +80,8 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     'income_share_by_band',
     'gini',
   ],
-  pay: ['labour_share', 'profit_owned_abroad', 'profit_received_abroad'],
+  // Pay as surveys find it is a part of labour income, and says what people's time is worth to them against what they are offered.
+  pay: ['labour_share', 'average_pay', 'profit_owned_abroad', 'profit_received_abroad'],
   sectors: ['sector_value_added', 'sector_inputs', 'sector_household_share', 'sector_export_share'],
   // Who sets the rate and how, the rate at the start, and how far inflation stands from what people expect.
   money: [
@@ -97,12 +98,21 @@ const SIZE =
   'How large the country is and what it earns in dollars. Changes are shares, so this changes none.';
 const SOCIETY = 'What the shock does to people’s lives. It hardly acts back on GDP and jobs.';
 
+/** These move nothing in a run, so for what makes a country different they don't count as read. */
+export const EARNINGS =
+  'Only read for what people earn and who is poor, after the run. It moves nothing in it.';
+
 /** What a run reads and no group swaps. A test proves that all of it together moves GDP and jobs by next to nothing. */
 export const OF_NO_GROUP: Partial<Record<IndicatorId, string>> = {
   gdp: SIZE,
   workforce: SIZE,
   population: SIZE,
-  average_pay: SIZE,
+  pay_median: EARNINGS,
+  pay_top_tenth_from: EARNINGS,
+  pay_spread_within: EARNINGS,
+  poverty_line: EARNINGS,
+  below_poverty_line: EARNINGS,
+  population_by_age: EARNINGS,
   trust_in_government: SOCIETY,
   birth_rate: SOCIETY,
   sex_ratio_at_birth: SOCIETY,
@@ -146,6 +156,9 @@ const importsOf = (country: Country): number =>
   shareOf(country, 'exports') -
   1;
 
+const perWorker = (country: Country): number =>
+  shareOf(country, 'gdp') / shareOf(country, 'workforce');
+
 /**
  * The country with one group of facts of the other. Imports take what is left, as always. Where that would be less than either of
  * the two imports, people at home buy the rest, because no country lives without buying abroad.
@@ -159,16 +172,21 @@ export function withFactsOf(country: Country, giver: Country, cause: ContrastCau
     ]),
   };
   const missing = Math.min(importsOf(country), importsOf(giver)) - importsOf(mixed);
-  const bought = mixed.facts.household_consumption;
-  return missing > 0 && bought
-    ? {
-        ...mixed,
-        facts: {
-          ...mixed.facts,
-          household_consumption: { ...bought, value: bought.value + missing },
-        },
-      }
-    : mixed;
+  const { household_consumption: bought, average_pay: pay } = mixed.facts;
+  const richer = perWorker(country) / perWorker(giver);
+  return {
+    ...mixed,
+    facts: {
+      ...mixed.facts,
+      ...(missing > 0 && bought
+        ? { household_consumption: { ...bought, value: bought.value + missing } }
+        : {}),
+      // An amount in dollars: it is borrowed as the same part of what a worker makes.
+      ...(isIn(cause, 'average_pay') && pay && Number.isFinite(richer)
+        ? { average_pay: { ...pay, value: pay.value * richer } }
+        : {}),
+    },
+  };
 }
 
 /** Whether people can walk away from a home loan is no fact but a row of the evidence, chosen by place. */

@@ -12,7 +12,6 @@ Kinds: **a** accounting or a rule written down (law, a central bank's rule); **b
 
 | Effect | GDP | jobs | Kind | What it is |
 |---|---|---|---|---|
-| `informal_absorption_share` | 7.8 | 11.9 | c, ought to be b | share of those who lost formal jobs who work informally later: 0.4 measured in Brazil, elsewhere in proportion to the country’s informal_share against Brazil’s. One study’s line for all, and it doesn’t ask whether informal work pays |
 | `jobs_per_output_years` | 3.2 | 4.4 | **d** | Okun-type elasticity of jobs to output, 5 years |
 | `credit_tightening` | 5.2 | 1.9 | **d** (ours) | investment falls per point of bad loans above a threshold |
 | `rate_on_gdp` | 4.7 | 2.2 | **d** | GDP per point of real rate, from VARs |
@@ -68,7 +67,9 @@ Below these, nothing moves GDP or jobs by more than 0.2 points, tiers, health, u
 | 9. construction_cut_homes_* | Stock of dwellings: new building = δ_H·H + (H* − H)/T_H, H* from households and incomes . | dwellings stock and its wear | **to read** (Eurostat N111N, BEA) |
 | 10. office_loan_default_vacancy, office_vacancy_jobs | Folded into 4 (company debt service against rents). | as 4 | as 4 |
 
-Kind c that ought to be b, by influence: **informal_absorption_share** (the largest effect of all: today one study of Brazil, scaled by each country’s informal share; it should follow from what informal work still earns there against what else people have), **mpc_by_band** (from liquid_savings_months and income_share_by_band: a household with no buffer spends what it loses), profit_payout_households (sector accounts per country), fisher (household debts), the workforce flows (participation_rate, pension_age).
+Done: how many take informal work was `informal_absorption_share`, 0.4 in every country, the largest effect of all (7.8 points of GDP, 11.9 of jobs). It is a test now. Who takes informal work follows from the country's own informal share, how fast people find work, its benefits and what informal work still pays ([People take what leaves them more](work.md#people-take-what-leaves-them-more)). One behaviour number is left, `nonwork_time_value` (c).
+
+Kind c that ought to be b, by influence: **mpc_by_band** (from liquid_savings_months and income_share_by_band: a household with no buffer spends what it loses), profit_payout_households (sector accounts per country), fisher (household debts), the workforce flows (participation_rate, pension_age).
 
 ## Country facts that ought to matter by theory and move nothing now
 
@@ -89,7 +90,7 @@ Kind c that ought to be b, by influence: **informal_absorption_share** (the larg
 | tax_share_by_band, consumption_share_by_band, income_source_by_band | Taxes and spending by tenth | Held, unread | the household rows (step 3) |
 
 ## Order of the work
-1. Informal work from the country's own informal share and what it still earns when many crowd in; who takes it follows from what else they have (benefit, informal work, a job from the state).
+1. Done: informal work from the country's own informal share and what it still earns when many crowd in; who takes it follows from what else they have (benefit, informal work, a job from the state).
 2. Household cash flow (rows 4 and 7, and spending from savings instead of one share spent by tenth).
 3. One capital stock: investment and capacity (rows 8, then 1), capacity bound by the workforce.
 4. Banks by capital (row 2) and company failures, with the rescues.

@@ -378,6 +378,78 @@ export const INDICATORS = [
     what: 'Taxes and social contributions, by type',
   },
   {
+    id: 'income_tax_from',
+    unit: 'ratio',
+    by: 'step',
+    topic: 'economy',
+    need: 'app',
+    what: 'From which pay on this step of income tax holds, over tax_average_pay',
+  },
+  {
+    id: 'income_tax_rate',
+    unit: 'share',
+    by: 'step',
+    topic: 'economy',
+    need: 'app',
+    what: 'Income tax on each further unit of pay within this step, one person without children',
+  },
+  {
+    id: 'worker_contribution_from',
+    unit: 'ratio',
+    by: 'step',
+    topic: 'economy',
+    need: 'app',
+    what: 'From which pay on this step of the contributions of the worker holds, over tax_average_pay',
+  },
+  {
+    id: 'worker_contribution_rate',
+    unit: 'share',
+    by: 'step',
+    topic: 'economy',
+    need: 'app',
+    what: 'What the worker pays into pensions, health and other insurance on each further unit of pay. A last step at 0 is a ceiling',
+  },
+  {
+    id: 'company_contribution_from',
+    unit: 'ratio',
+    by: 'step',
+    topic: 'economy',
+    need: 'app',
+    what: 'From which pay on this step of the contributions of the company holds, over tax_average_pay',
+  },
+  {
+    id: 'company_contribution_rate',
+    unit: 'share',
+    by: 'step',
+    topic: 'economy',
+    need: 'app',
+    what: 'What the company pays on top of each further unit of pay. A last step at 0 is a ceiling',
+  },
+  {
+    id: 'tax_average_pay',
+    unit: 'usd_per_year',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Average yearly pay of a full-time employee, in which the steps of taxes and contributions are measured',
+  },
+  {
+    id: 'trend_growth_real',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'How much the economy grows in a normal year, without the rise of prices',
+  },
+  {
+    id: 'trend_growth_prices',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'How much the prices of everything the country makes rise in a normal year',
+  },
+  {
     id: 'government_spending',
     unit: 'share_of_gdp',
     by: '',
@@ -472,6 +544,15 @@ export const INDICATORS = [
     topic: 'economy',
     need: 'app',
     what: 'The interest rate the central bank sets, a year',
+  },
+  {
+    id: 'anchor_currency',
+    unit: 'share',
+    // ISO 4217 code. Only where monetary_regime says 'other'.
+    by: 'currency',
+    topic: 'economy',
+    need: 'app',
+    what: 'Whose money the money of this country follows, 1 for that currency',
   },
   {
     id: 'inflation_target',
@@ -933,6 +1014,24 @@ export const INDICATORS = [
     what: 'Companies of this partner that are owned or part-owned from here, a tenth or more, end of year',
   },
   {
+    id: 'bank_loans_to',
+    unit: 'usd',
+    // Bonds that banks hold are not in it. The row other makes the total of the lender whole. China, Singapore and others publish only that.
+    by: 'country',
+    topic: 'economy',
+    need: 'app',
+    what: 'Loans and deposits that banks in this country have with anyone in this partner, end of year',
+  },
+  {
+    id: 'owes_banks_abroad',
+    unit: 'usd',
+    // The frame for bank_loans_to by borrower: what no named lender explains comes from lenders that publish no pairs.
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Loans and deposits that banks abroad have given to banks, companies, households and the state here, end of year',
+  },
+  {
     id: 'homicide_rate',
     unit: 'per_100k',
     by: '',
@@ -1166,6 +1265,62 @@ export const INDICATORS = [
     what: 'Average age of the workers who are not citizens of the country',
   },
   {
+    id: 'temporary_share',
+    unit: 'share',
+    by: '',
+    topic: 'labour',
+    need: 'app',
+    what: 'Share of all employees whose job has an end date',
+  },
+  {
+    id: 'temporary_share_by_group',
+    unit: 'share',
+    by: 'group',
+    topic: 'labour',
+    need: 'app',
+    what: 'Share of all workers of this group whose job has an end date',
+  },
+  {
+    id: 'notice_months',
+    unit: 'months',
+    by: 'tenure',
+    topic: 'labour',
+    need: 'app',
+    what: 'Months between being told and the end of the job in a layoff, as the law asks',
+  },
+  {
+    id: 'severance_months',
+    unit: 'months',
+    by: 'tenure',
+    topic: 'labour',
+    need: 'app',
+    what: 'Months of pay that the law gives a worker in a layoff',
+  },
+  {
+    id: 'job_tenure_years',
+    unit: 'years',
+    by: '',
+    topic: 'labour',
+    need: 'app',
+    what: 'Years that employees have been in their job so far, on average',
+  },
+  {
+    id: 'minimum_wage_to_middle_pay',
+    unit: 'ratio',
+    by: '',
+    topic: 'labour',
+    need: 'app',
+    what: 'Legal minimum wage over the pay of the employee in the middle; 0 where no law sets one',
+  },
+  {
+    id: 'agreement_coverage',
+    unit: 'share',
+    by: '',
+    topic: 'labour',
+    need: 'app',
+    what: 'Share of employees whose pay an agreement of unions and employers sets',
+  },
+  {
     id: 'migrant_origin',
     unit: 'share',
     by: 'country',
@@ -1380,6 +1535,115 @@ export const INDICATORS = [
     topic: 'economy',
     need: 'app',
     what: 'Share of households in this band that own shares, directly or through funds and pensions',
+  },
+  {
+    id: 'home_tenure_share',
+    unit: 'share',
+    by: 'home_tenure',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of households that own their home outright, own it with a mortgage, rent at the market price, rent at a reduced price, or other',
+  },
+  {
+    id: 'home_tenure_by_income',
+    unit: 'share',
+    by: 'fifth|home_tenure',
+    topic: 'economy',
+    need: 'app',
+    what: 'The same shares among the households of each fifth of income, q1 being the poorest',
+  },
+  {
+    id: 'tenants_moved_share',
+    unit: 'share',
+    // How often a rent is set anew where the law or custom keeps it steady for those who stay.
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of tenants who moved into their home within a year',
+  },
+  {
+    id: 'rent_regular_rises',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: '1 where rents in running contracts rise regularly by law, contract or an index, else 0',
+  },
+  {
+    id: 'rent_contract_months',
+    unit: 'months',
+    // No row where contracts have no end or the source gives no length.
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Usual shortest length of a contract for a rented home',
+  },
+  {
+    id: 'rent_running_rule',
+    unit: 'share',
+    // prices, steps, local_level, contract_end, landlord, costs and other. 1 where the source names one rule for most leases. No row where the source is silent.
+    by: 'rent_rule',
+    topic: 'economy',
+    need: 'app',
+    what: 'What happens to the rent of a tenant who stays: the share of leases under each rule',
+  },
+  {
+    id: 'rent_level_months',
+    unit: 'months',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'How many months of rents, new or changed, make up what the law calls the usual rent of an area',
+  },
+  {
+    id: 'rent_rise_cap_3y',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Most that the rent of a tenant who stays may rise within three years by law',
+  },
+  {
+    id: 'home_land_share',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of what homes are worth that is the land under them',
+  },
+  {
+    id: 'home_rent_yield',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: "A year's rent, paid or saved by living in one's own home, as a share of what homes are worth with their land",
+  },
+  {
+    id: 'home_tax_share',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'The yearly tax on homes as a share of what they are worth with their land',
+  },
+  {
+    id: 'home_upkeep_share',
+    unit: 'share',
+    // Without the big works that statistics count as building: those are in dwellings_wear.
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: "A year's repairs of homes as a share of what they are worth with their land",
+  },
+  {
+    id: 'real_rent',
+    unit: 'index',
+    // Only in data/episodes, to test the engine.
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Average rent of all tenants over all consumer prices, 2008 = 100',
   },
   {
     id: 'home_ownership_rate',
@@ -1755,6 +2019,10 @@ export const INDICATORS = [
 export type IndicatorId = (typeof INDICATORS)[number]['id'];
 
 export const AGE_IDS = ['0_14', '15_64', '65_plus'] as const;
+/** Steps of a tax or a contribution, from the lowest pay up. */
+export const STEP_IDS = Array.from({ length: 24 }, (_, i) => `s${i + 1}`);
+/** Years in the job. */
+export const TENURE_IDS = ['y1', 'y5', 'y10'] as const;
 export const TAX_IDS = [
   'income',
   'social',
@@ -1835,6 +2103,24 @@ export const HOLDER_NAMES = {
   funds: 'Insurers, pension funds and other funds',
   others: 'Households, companies and public bodies',
 } as const;
+/** Ways to live in a home. */
+export const HOME_TENURE_NAMES = {
+  own_outright: 'Own it without a mortgage',
+  own_mortgage: 'Own it with a mortgage',
+  rent_market: 'Rent at the market price',
+  rent_reduced: 'Rent at a reduced price',
+  other: 'Live there free or in another way',
+} as const;
+/** What happens to the rent of a tenant who stays. */
+export const RENT_RULE_NAMES = {
+  prices: 'Follows prices, or may rise no more than they do',
+  steps: 'Rises by steps written in the lease',
+  local_level: 'May rise up to what is usual in the area',
+  contract_end: 'Is set anew when the lease ends',
+  landlord: 'The landlord may raise it from time to time',
+  costs: 'Follows the costs of the landlord',
+  other: 'Another rule, or not known',
+} as const;
 /** Kinds of what one country owns in another. */
 export const CLAIM_NAMES = {
   all: 'Everything',
@@ -1854,6 +2140,13 @@ export const RELIGION_NAMES = {
   jewish: 'Jews',
   other: 'Other religions',
 } as const;
+
+const TENURE_NAMES: Readonly<Record<string, string>> = {
+  y1: 'After 1 year in the job',
+  y5: 'After 5 years in the job',
+  y10: 'After 10 years in the job',
+};
+
 /** Categories that are the same word in several indicators and mean something else in each. */
 export const PART_NAMES: Readonly<Partial<Record<string, Readonly<Record<string, string>>>>> = {
   income_source_by_band: INCOME_NAMES,
@@ -1861,11 +2154,16 @@ export const PART_NAMES: Readonly<Partial<Record<string, Readonly<Record<string,
   tax_by_type: TAX_NAMES,
   wealth_by_asset: ASSET_NAMES,
   public_debt_held_by: HOLDER_NAMES,
+  home_tenure_share: HOME_TENURE_NAMES,
+  home_tenure_by_income: HOME_TENURE_NAMES,
+  rent_running_rule: RENT_RULE_NAMES,
   foreign_assets_share_gdp: CLAIM_NAMES,
   foreign_liabilities_share_gdp: CLAIM_NAMES,
   investment_income_received_share_gdp: CLAIM_NAMES,
   investment_income_paid_share_gdp: CLAIM_NAMES,
   religion: RELIGION_NAMES,
+  notice_months: TENURE_NAMES,
+  severance_months: TENURE_NAMES,
   population_by_age: {
     '0_14': '0 to 14 years',
     '15_64': '15 to 64 years',

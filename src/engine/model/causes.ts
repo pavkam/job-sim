@@ -28,7 +28,7 @@ export const PLACE_EFFECTS = {
     'reemployment_long_ratio',
     'downgrade_share',
     'upward_moves',
-    'informal_absorption_share',
+    'nonwork_time_value',
     'support_counts_from',
   ],
   leftWorkforce: ['exit_workforce', 'return_to_workforce'],
@@ -136,7 +136,7 @@ export const CAUSES = {
       up: 'People without income take informal work',
       down: 'People without income take informal work',
       only: true,
-      effects: ['informal_absorption_share', 'informal_pay_crowding'],
+      effects: ['nonwork_time_value', 'informal_pay_crowding'],
     },
     {
       id: 'hiring',
@@ -184,7 +184,7 @@ export const CAUSES = {
         'lasting_pay_loss',
         'informal_pay_gap',
         'informal_pay_crowding',
-        'informal_absorption_share',
+        'nonwork_time_value',
       ],
     },
     {
@@ -223,11 +223,42 @@ export const CAUSES = {
       from: 'averagePay',
     },
     {
+      id: 'informal',
+      up: 'People earn in informal work what buyers no longer spend at companies',
+      down: 'Those in informal work earn less, as more people share the same customers',
+      effects: ['nonwork_time_value', 'informal_pay_gap', 'informal_pay_crowding'],
+    },
+    {
       id: 'prices',
       up: 'What companies make with fewer people costs less than it would, so the same pay buys more',
       down: 'What companies make with fewer people costs less than it would, so the same pay buys more',
       only: true,
       effects: ['cost_price_pass_through'],
+    },
+  ],
+  informalIncome: [
+    {
+      id: 'others',
+      up: 'Buyers spend it here instead of with those who were in informal work before',
+      down: 'Buyers spend it here instead of with those who were in informal work before',
+      only: true,
+      effects: [
+        'nonwork_time_value',
+        'informal_pay_gap',
+        'lasting_pay_loss',
+        'informal_pay_crowding',
+      ],
+    },
+    {
+      id: 'companies',
+      up: 'Buyers spend it here instead of at companies',
+      down: 'Cheaper informal work leaves buyers more to spend at companies',
+      effects: [
+        'nonwork_time_value',
+        'informal_pay_gap',
+        'lasting_pay_loss',
+        'informal_pay_crowding',
+      ],
     },
   ],
   consumption: [
@@ -937,16 +968,14 @@ export const CAUSES = {
   worry: [
     {
       id: 'speed',
-      up: 'Unemployment has risen within a year',
-      down: 'Unemployment has fallen within a year',
+      up: 'Within a year more people have lost their job, those in informal work since among them',
+      down: 'Within a year fewer people are without a job, those in informal work among them',
       effects: ['worry_per_unemployment_rise'],
     },
     {
       id: 'level',
-      up: 'More people are out of work',
-      down: 'Fewer people are out of work',
-      moves: 'same',
-      from: 'unemploymentRate',
+      up: 'More people are without a job, or in informal work since they lost it',
+      down: 'Fewer people are without a job',
       effects: ['worry_per_unemployment_level'],
     },
   ],

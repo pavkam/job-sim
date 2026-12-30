@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  type SimulatedFigure,
   causesAt,
   emptyScenario,
   factOf,
@@ -21,7 +22,7 @@ import {
 } from '../../contract';
 import { createSimulator, newestOnly } from '../client';
 import { EXAMPLE_EFFECTS, exampleCountry, exampleHost, examplePort, exampleRun } from '../example';
-import { NAMED_FACTS } from '../explain';
+import { explainRun, NAMED_FACTS } from '../explain';
 import type { PackedEffect } from '../files';
 import { linkOwners } from '../owners';
 import { TAXONOMY } from '../taxonomy';
@@ -437,11 +438,14 @@ describe('the model', () => {
   });
 
   it('lowers income tax only in proportion to the jobs when nobody earns less', () => {
+    // Informal work pays less, so nobody offers any here.
+    const none = { value: 0, year: 2025, quality: 'estimated' } as const;
+    const facts = { ...country.facts, informal_share: none, informal_share_nonfarm: none };
     const steadyPay = EXAMPLE_EFFECTS.map(effect =>
       ['wage_curve', 'lasting_pay_loss'].includes(effect.id) ? { ...effect, default: 0 } : effect,
     );
     const { taxOnPay, labourIncome, averagePay } = simulate(
-      country,
+      { ...country, facts },
       shocked({ lost: 0.05 }),
       steadyPay,
       TAXONOMY,
@@ -725,8 +729,7 @@ describe('the host', () => {
     exampleRun({ ...country, facts }, { ...shocked({ created: 0.01 }), lossesWithin: 'exposure' });
     // Read only where all countries run together.
     linkOwners([{ ...country, facts }]);
-    // The app works out the pay of an occupation itself, with occupationPay().
-    expect([...read, 'pay_by_occupation'].sort()).toEqual([...NAMED_FACTS].sort());
+    expect([...read].sort()).toEqual([...NAMED_FACTS].sort());
   });
 
   it('borrows no evidence for the world as a whole', async () => {
@@ -739,6 +742,34 @@ describe('the host', () => {
     expect(told.effects.length).toBeGreaterThan(5);
     expect(told.effects.filter(({ borrowed }) => borrowed)).toEqual([]);
     expect(told.limits).toContain('Some effects were studied only in richer countries');
+  });
+
+  it('says who sets the rate, and that nobody publishes it, rather than showing 0%', () => {
+    const nothing = { records: {}, library: { sources: {}, methods: {}, equations: {} } };
+    const peg = (more: Record<string, number>) => {
+      const held = exampleCountry('ARE', { 'monetary_regime:peg|USD|none': 1, ...more });
+      const scenario = shocked({ where: 'ARE', lost: 0.05 });
+      const run = exampleRun(held, scenario);
+      const why = (figure: SimulatedFigure) =>
+        explainRun(
+          held,
+          run,
+          { kind: 'simulated', scenario, month: 60, figure },
+          EXAMPLE_EFFECTS,
+          nothing,
+        );
+      return { run, why };
+    };
+    const known = peg({ policy_rate: 0.04 });
+    expect(known.run.money?.policyRate?.values[60]).toBe(0.04);
+    expect(known.why({ of: 'money', id: 'priceLevel' }).limits).not.toContain('Nobody publishes');
+    const { run, why } = peg({});
+    expect(run.money?.regime).toBe('peg');
+    expect(run.money?.policyRate).toBeUndefined();
+    expect(why({ of: 'metric', id: 'gdp' }).limits).toContain(
+      'follows that of the US Federal Reserve, which this country’s slump doesn’t move. Nobody publishes',
+    );
+    expect(() => why({ of: 'money', id: 'policyRate' })).toThrow();
   });
 
   it('explains facts and simulated numbers', async () => {
@@ -937,7 +968,7 @@ describe('one number for one thing', () => {
   });
 
   it.each(cases)(
-    'and GDP stays what all kinds of business make, less the damage and the machines bought abroad, with %s',
+    'and GDP stays what all kinds of business and people in informal work make, less the damage and the machines bought abroad, with %s',
     (_, shock, more) => {
       const { metrics, sectors, months } = run(shock, more);
       const { valueAdded } = prepare(
@@ -945,7 +976,8 @@ describe('one number for one thing', () => {
         readEffects(EXAMPLE_EFFECTS, country),
         TAXONOMY,
       ).sectors;
-      const { gdp, unrestCost } = metrics;
+      const { gdp, unrestCost, informalIncome } = metrics;
+      const informal = informalIncome.causes.find(({ id }) => id === 'companies')!.values;
       for (let m = 0; m <= months; m++) {
         const made = sectors.reduce((sum, { sales }, s) => sum + valueAdded[s]! * sales[m]!, 0);
         const damage = unrestCost.values[m]! - unrestCost.baseline;
@@ -954,7 +986,7 @@ describe('one number for one thing', () => {
           Math.abs(
             gdp.values[m]! / gdp.baseline -
               Math.max(0, made - damage / gdp.baseline) -
-              machines / gdp.baseline,
+              (machines + informal[m]!) / gdp.baseline,
           ),
         ).toBeLessThan(1e-9);
       }
@@ -1121,9 +1153,10 @@ describe('who gets the jobs, what they pay and what they add', () => {
     ['only new jobs', { lost: 0, created: 0.04 }, 1],
     ['losses that take their output with them', { lost: 0.05, created: 0.02 }, 0],
   ])('never sells more than companies can make, with %s', (_, shock, outputKept) => {
-    const { gdp, capacity } = run(shock, { outputKept }).metrics;
+    const { gdp, capacity, informalIncome } = run(shock, { outputKept }).metrics;
+    const informal = informalIncome.causes.find(({ id }) => id === 'companies')!.values;
     gdp.values.forEach((value, m) =>
-      expect(value / capacity.values[m]!).toBeLessThanOrEqual(1 + 1e-9),
+      expect((value - informal[m]!) / capacity.values[m]!).toBeLessThanOrEqual(1 + 1e-9),
     );
   });
 });

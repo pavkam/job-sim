@@ -24,6 +24,7 @@ export function scaledTo(own: Run, other: Run): Run {
   const ownWorkers = startOf(own.metrics.employed.values);
   const otherWorkers = startOf(other.metrics.employed.values);
   const people = otherWorkers > 0 ? ownWorkers / otherWorkers : 1;
+  const gdp = own.metrics.gdp.baseline / other.metrics.gdp.baseline;
   const metrics = Object.fromEntries(
     METRICS.map(({ id, unit }) => {
       const series: Series = other.metrics[id];
@@ -31,9 +32,12 @@ export function scaledTo(own: Run, other: Run): Run {
       const factor =
         unit === 'people'
           ? people
-          : unit === 'usd_per_year' && series.baseline !== 0
-            ? mine.baseline / series.baseline
-            : 1;
+          : unit !== 'usd_per_year'
+            ? 1
+            : // What is nothing at the start, such as the cost of an answer, follows the size of the economy.
+              series.baseline !== 0
+              ? mine.baseline / series.baseline
+              : gdp;
       return [
         id,
         factor === 1

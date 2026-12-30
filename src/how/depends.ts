@@ -60,6 +60,8 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   infant_deaths_largest_fall: 'How far a fall of income is carried',
   bond_rate_policy_pass: "How much of the central bank's rate reaches the state's long rate",
   bond_rate_per_debt: "How much more debt raises the state's long rate",
+  bond_extra_currency_union: 'How much more debt costs a state that shares its money',
+  bond_extra_foreign_money: 'How much more debt in foreign money costs a state',
   bond_rate_per_debt_high: 'How much more debt raises the rate when debt is high',
   bond_rate_debt_threshold: 'From how much debt on more debt raises the rate',
   fiscal_tax_share: 'How much of the saving comes from taxes',
@@ -275,6 +277,7 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   rate_on_gdp: 'How much a higher interest rate holds back spending',
   wealth_effect_housing: 'How much less people spend when their homes lose value',
   wealth_effect_stocks: 'How much less people spend when their shares lose value',
+  owners_patience: 'How much people value today over next year',
   equity_flow_multiplier: 'How far share prices move when shares are bought or sold',
   sovereign_bond_flow_price: 'How far bond prices move when funds must sell',
   forced_selling: 'When funds must sell at a bad moment',
@@ -288,4 +291,11 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   small_mining_entry_price: 'How digging follows the price of minerals',
   small_mining_entry_farm_shock: 'Whether people start digging when farming earns less',
   mine_opening_local_work: 'How a new mine changes local work',
+  rent_new_contract_income: 'How far the rent of a new lease follows what people earn',
+  rent_average_follows_new: 'How long until all tenants pay what new leases cost',
+  fiscal_saving_most_a_year: 'How much a state can save within a year',
+  fiscal_saving_most: 'How much a state can save in one long effort',
+  state_rate_debt_own_money: 'How much more lenders ask when a state owes more in its own money',
+  state_rate_debt_other_money:
+    'How much more lenders ask when a state owes more in money it can’t issue',
 };

@@ -20,6 +20,7 @@ import informalCsv from '../../data/effects/informal_absorption.csv?raw';
 import profitsAbroadCsv from '../../data/effects/profits_abroad.csv?raw';
 import profitsReceivedCsv from '../../data/effects/profits_received.csv?raw';
 import informalPayCsv from '../../data/effects/informal_pay.csv?raw';
+import nonworkCsv from '../../data/effects/nonwork.csv?raw';
 import labourBuysCsv from '../../data/effects/labour_buys.csv?raw';
 import labourLongrunCsv from '../../data/effects/labour_longrun.csv?raw';
 import spendingTiersCsv from '../../data/effects/spending_tiers.csv?raw';
@@ -64,6 +65,7 @@ const sourced = [
   ...parseCsv(profitsAbroadCsv),
   ...parseCsv(profitsReceivedCsv),
   ...parseCsv(informalPayCsv),
+  ...parseCsv(nonworkCsv),
   ...parseCsv(labourBuysCsv),
   ...parseCsv(infantDeathsCsv),
   ...parseCsv(labourBuildingCsv),

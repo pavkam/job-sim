@@ -48,11 +48,11 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
   // Households follow what they earn after some months.
   const homes = { push: 0, average: 0 };
   /** What companies sell against the start, as a log, slowly averaged: below it, they wait to invest. */
-  const sold = { average: 0 };
+  const sold = { average: 0, informally: 0 };
 
   function askFor(
     month: number,
-    { payGap, payGapBy, stillAtWork, atUsualPay, pricesGain }: Work,
+    { payGap, payGapBy, stillAtWork, atUsualPay, pricesGain, informalNet }: Work,
     badLoans: number,
     money: MoneyNow,
     now: PeopleNow,
@@ -107,7 +107,8 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byPrices +
       byDebts;
     // Companies go by what they sell themselves.
-    const slump = (book.change('gdp', month - 1) - now.madeForState) / setup.gdp0;
+    const slump = (book.change('gdp', month - 1) - now.madeForState - sold.informally) / setup.gdp0;
+    sold.informally = informalNet;
     // Each further point takes a share of the investment that is left, so it never falls to nothing. In step with sales for good,
     // and more for as long as they stand below their own slow average: who waits invests later.
     const sales = Math.log(Math.max(0.01, 1 + slump));
@@ -161,6 +162,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byBanksHomes,
       building,
       byTax,
+      informalNet,
       lostAbroad,
       byRateInvesting: money.investmentPush,
       byPrices,

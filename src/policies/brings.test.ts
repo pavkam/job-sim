@@ -69,6 +69,25 @@ test('the tax on profits is paid by companies and is there for the gap', () => {
   expect(line).toContain('about the same rich–poor gap');
 });
 
+test('a clear harm to something else stands in the same line, one that is open does not', () => {
+  const fewer = {
+    ...run,
+    metrics: {
+      ...run.metrics,
+      employed: {
+        ...run.metrics.employed,
+        values: atEnd(without.metrics.employed.values, -980_000),
+      },
+    },
+  };
+  expect(text('benefits', fewer, without, ranges(band(-1_250_000, -136_000)))).toBe(
+    '$48.0bn paid by 2028, 539,000 fewer without income, but 980,000 fewer at work',
+  );
+  expect(text('benefits', fewer, without, ranges(band(-1_250_000, 136_000)))).toBe(
+    '$48.0bn paid by 2028, 539,000 fewer without income',
+  );
+});
+
 test('a gap is given in times, against the same run without the answer', () => {
   const [lowest, ...rest] = without.fifths;
   const fairer = { ...run, fifths: [lowest!.map(share => share * 1.1), ...rest] };

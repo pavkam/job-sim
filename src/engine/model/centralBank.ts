@@ -10,6 +10,10 @@ export interface BankSees {
   readonly inflation: number;
   /** GDP above what companies can make in normal times, over GDP at the start: the output gap. */
   readonly outputGap: number;
+  /** The part of its currency's GDP that this is about, where a bank hears of several countries together. */
+  readonly weight?: number;
+  /** Inflation above what people expect, where it isn't that of the one country the bank began with. */
+  readonly above?: number;
 }
 
 /** What a bank adds to its starting rate, and why. */
@@ -59,13 +63,13 @@ export const leansAgainst =
     };
     return {
       moves: weight !== 0,
-      wish({ inflation, outputGap }) {
+      wish({ inflation, outputGap, weight: seen = weight, above: aboveAll }) {
         // Smoothed. Below the floor it is kept as a wish, so the rate stays low for longer after.
         at.forPrices =
-          e.smoothing * at.forPrices + (1 - e.smoothing) * weight * e.onInflation * inflation;
+          e.smoothing * at.forPrices + (1 - e.smoothing) * seen * e.onInflation * inflation;
         // Where inflation stands well above what people expect, a bank that cut for a slump would lose its word: it leans on the
         // output gap in full up to fade above, and not at all from twice that (Brazil 2015-2017).
-        const above = above0 === undefined ? 0 : above0 + inflation;
+        const above = aboveAll ?? (above0 === undefined ? 0 : above0 + inflation);
         // Smoothly, so that a country near either end doesn't jump when prices move a little.
         const far = Math.min(1, Math.max(0, (above - e.fade) / e.fade));
         const leans = 1 - far * far * (3 - 2 * far);
@@ -75,7 +79,7 @@ export const leansAgainst =
         // floor it is a wish, never more than would close the gap, so it doesn't grow while the floor holds the rate.
         const perShare = -e.onGdp * 100;
         if (perShare > 0) {
-          const needed = weight * (outputGap / perShare + at.felt);
+          const needed = seen * (outputGap / perShare + at.felt);
           // Raising its rate in a boom costs a bank none of its word: only cuts wait for inflation.
           const pace = needed < at.forGap ? leans : 1;
           at.forGap += (pace * (needed - at.forGap)) / CLOSE_WITHIN;

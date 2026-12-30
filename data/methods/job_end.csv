@@ -1,0 +1,8 @@
+method_id,title,explanation,formula,inputs
+m_weeks_to_months,From weeks to months,"The World Bank gives weeks of pay. A year has 52 weeks and 12 months, so a month is 52 / 12 weeks.
+
+What the table asks
+Every country gets the same question, so that the answers can be compared: a cashier of 19 years in a food shop with 60 workers, in the largest city, who loses the job because the company needs fewer people. The answers come from local lawyers and officials.
+
+What it leaves out
+The rules are those of 2019, the last year of this series. The numbers are the least that the law or a general agreement asks for. Many companies pay more, and people without a contract get nothing. In Bolivia, Oman, Tonga and Venezuela the law did not allow layoffs because a company needs fewer people, so they have no number here.",months = weeks / (52 / 12),notice_months|severance_months

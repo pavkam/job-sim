@@ -60,3 +60,24 @@ Today both run by the standard rules with their own facts. In Ghana that already
 
 - Definitions: [`definitionOf`](../../src/engine/model/define.ts), [`fromFacts`](../../src/engine/model/define.ts), [`IMPLEMENTATIONS`](../../src/engine/model/define.ts), [`RUNNABLE`](../../src/engine/model/define.ts), [`checkRunnable`](../../src/engine/model/define.ts).
 - Tests: [`define.test.ts`](../../src/engine/model/define.test.ts).
+
+## Countries as code
+
+The tables in `data/` are on their way to typed objects ([the decision](../decisions/world-as-code.md)). Three countries stand in `model/` so far, beside their tables: Brazil, the United States and Germany. Until the day of the switch the app and the engine read the tables, and `WORLD=check npx vitest run --project logic model/model.test.ts` holds both to the same numbers, years, origins and results. It runs when asked, since facts still land in the tables every day.
+
+| Where | What |
+| --- | --- |
+| `model/countries/brazil.ts` | the country, to read and to change |
+| `model/countries/brazil/` | its details in the same sections, and the large tables that a script writes |
+| `model/money/`, `model/taxation/` | currencies with their bank and taxes, each with its rule |
+| `model/regions/euro.ts` | what the countries with the euro share. A country built on it says only what is its own |
+| `model/links/` | what a country sells to others and owns there |
+| `model/sources.ts`, `model/methods.ts` | every source and method, once |
+| `model/kit/` | the types |
+| `model/simulation.ts` | the only door: `simulation({ countries: [brazil], scenario })` |
+
+**To change a number**, change it in the country with its source, its place there and its year. A number without a source, in the wrong unit, or an estimate without a method doesn't compile: `npx tsc -p tsconfig.model.json` says where. `model/mistakes.test.ts` lists what must never compile. **To change a rule**, give the country another object, such as `taxation: { ...normalTaxation.adjusted({ brings }), rule: yourRule }`.
+
+Objects carry functions, and those can't travel to the worker of the app. So `model/pack.ts` makes the same flat facts of a country that the app loads today, and the engine makes the objects again from them.
+
+`node scripts/world/convert.mjs BRA USA DEU` writes the details, tables and links again from `data/`. It never writes over a country's own file, and stops at a fact that has no place in `model/bridge.ts`. Until the switch, facts go into `data/` as before: nobody has to write them twice.

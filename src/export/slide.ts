@@ -8,7 +8,7 @@ import { color, groupColor, groupShortName } from '../design/tokens';
 import { rangeOf } from '../stage/ranges';
 import { jobsInSum } from '../stage/ending';
 import { roughChange, roughFrom, roughMoney } from '../stage/rough';
-import { dateWords, metricChange, metricWords, timesWords } from '../stage/words';
+import { dateWords, metricChange, metricWords, timesWords, movesLater } from '../stage/words';
 import { NAME } from '../app/name';
 
 export const SLIDE = { width: 1920, height: 1080 } as const;
@@ -59,7 +59,6 @@ export interface SlideText {
 /** Places that count only the people the job losses added, "24,900 more", as on the stage. */
 const ADDED: ReadonlySet<PlaceId> = new Set(['leftWorkforce', 'ill', 'crime', 'diedEarly']);
 
-/** Whether the series still moves after this month: "no change yet" only then, else "no change", as on the stage. */
 /**
  * The other run's series as changes from its own start, laid onto this run's start. Another country starts elsewhere
  * (its own gap between the highest and lowest 20, say), and only its change is comparable.
@@ -70,15 +69,6 @@ export function fromOwnStart(
 ): number[] {
   const scale = baseline !== 0 && Number.isFinite(baseline) ? ownStart / baseline : 1;
   return Array.from(values, value => value * scale);
-}
-
-export function movesLater(values: ArrayLike<number>, baseline: number, entry: number): boolean {
-  for (let month = entry + 1; month < values.length; month++) {
-    if (Math.abs((values[month] ?? baseline) / baseline - 1) >= 0.0005) {
-      return true;
-    }
-  }
-  return false;
 }
 
 /** The fonts of the app, so that the picture looks like it. */

@@ -41,7 +41,8 @@ const firstMonth = (run: Run, holds: (m: number) => boolean): number => {
 describe('pay and prices', () => {
   // Theory: the pay the labour market sets falls after a loss of jobs alone (W1, labour.test.ts); cheaper goods raise only
   // what that pay buys, pay_m = marketPay_m / costLevel_(m-1), one month late, and nothing else does (W1b); and prices fall at
-  // most by what companies save: Y0 (1 - costLevel_m) <= the labour income lost at the pay the market sets (W1c).
+  // most by what companies save: Y0 (1 - costLevel_m) <= the labour income lost at the pay the market sets, with what people
+  // earn in informal work, which no company pays (W1c).
   it('W1b, W1c cheaper goods only raise what pay buys, and prices fall by at most what companies save', async () => {
     let cheaper = 0;
     let priced = 0;
@@ -74,8 +75,11 @@ describe('pay and prices', () => {
           priced++;
         }
         const w1c = firstMonth(run, m => {
+          // Buyers pay those in informal work, not companies.
           const saved =
-            labourIncome.baseline - (labourIncome.values[m]! - (prices?.values[m] ?? 0));
+            labourIncome.baseline -
+            (labourIncome.values[m]! - (prices?.values[m] ?? 0)) +
+            labourIncome.causes.find(({ id }) => id === 'informal')!.values[m]!;
           const passed = gdp.baseline * (1 - cost[m]!);
           return (
             cost[m]! <= 1 + 1e-12 &&

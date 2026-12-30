@@ -40,11 +40,25 @@ export function withoutTheAnswer(run: Run, other: OtherFuture | null): Run | nul
   return inWords(run.scenario) === inWords(other.run.scenario) ? other.run : null;
 }
 
-/** "With the answer, 661,000 more have work." */
+/** Two digits are enough beside another number, and there is one line for both. */
+const few = (people: number) => formatPeople(Number(Math.abs(people).toPrecision(2)), 'short');
+
+/**
+ * "With the answer, 661,000 more have work." Who no longer has to take informal work has lost no job, so where that changes, jobs and
+ * informal work stand apart: "The answer: 4m more jobs, 10m fewer informal."
+ */
 function whatTheAnswerDid(run: Run, without: Run): string {
   const [now, then] = [run, without].map(({ metrics }) => metrics.employed.values[run.months] ?? 0);
   const more = now! - then!;
-  return Math.abs(more) < run.metrics.employed.baseline * HARDLY
+  const hardly = run.metrics.employed.baseline * HARDLY;
+  const informal = run.informal[run.months]! - without.informal[run.months]!;
+  if (Math.abs(informal) >= hardly) {
+    const jobs = more - informal;
+    const first =
+      Math.abs(jobs) < hardly ? 'as many jobs' : `${few(jobs)} ${jobs > 0 ? 'more' : 'fewer'} jobs`;
+    return `The answer: ${first}, ${few(informal)} ${informal > 0 ? 'more' : 'fewer'} informal.`;
+  }
+  return Math.abs(more) < hardly
     ? 'With the answer, about as many have work.'
     : `With the answer, ${formatPeople(Math.abs(more))} ${more > 0 ? 'more' : 'fewer'} have work.`;
 }

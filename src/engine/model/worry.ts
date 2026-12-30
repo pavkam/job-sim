@@ -24,7 +24,7 @@ export interface WorrySetup {
   readonly months: number;
 }
 
-type WhoWorks = Pick<PeopleNow, 'atWork' | 'hiredByState' | 'stillLooking' | 'before'>;
+type WhoWorks = Pick<PeopleNow, 'atWork' | 'hiredByState' | 'stillLooking' | 'informal' | 'before'>;
 
 export interface Worry {
   step(month: number, now: WhoWorks, book: Book): void;
@@ -44,21 +44,26 @@ export function beginWorry(effects: Effects, setup: WorrySetup): Worry {
   const mostSaved = effects.of('precautionary_saving_ceiling') / 100;
   const lessAtWorst = effects.of('worry_output');
   const saved = new Float64Array(GROUPS);
-  /** In fractions of people: in a small country the whole people of the book would make worry jump. */
-  const unemployment = new Float64Array(setup.months + 1).fill(setup.unemployment0);
+  /**
+   * Who fears for their job sees others lose theirs, also those who live from informal work since. In the countries where worry was
+   * measured hardly anyone does, so there it is the unemployment rate. In fractions of people: in a small country the whole people
+   * of the book would make worry jump.
+   */
+  const withoutTheirJob = new Float64Array(setup.months + 1).fill(setup.unemployment0);
   const state = { lessDone: 0 };
 
   function step(month: number, now: WhoWorks, book: Book): void {
     const { benefits, support, noIncome } = now.before;
     const looking = benefits + support + noIncome + sumOf(now.stillLooking);
-    unemployment[month] = looking / (looking + sumOf(now.atWork) + sumOf(now.hiredByState));
+    withoutTheirJob[month] =
+      (looking + sumOf(now.informal)) / (looking + sumOf(now.atWork) + sumOf(now.hiredByState));
     // Before the shock unemployment stood still, so in the first years a rise counts from the start.
-    const yearAgo = unemployment[Math.max(0, month - YEAR)]!;
-    const rise = unemployment[month] - yearAgo;
-    const riseBefore = yearAgo - unemployment[Math.max(0, month - FORGOTTEN)]!;
+    const yearAgo = withoutTheirJob[Math.max(0, month - YEAR)]!;
+    const rise = withoutTheirJob[month] - yearAgo;
+    const riseBefore = yearAgo - withoutTheirJob[Math.max(0, month - FORGOTTEN)]!;
     const pushes = {
       speed: perRise * rise,
-      level: perLevel * (unemployment[month] - setup.unemployment0),
+      level: perLevel * (withoutTheirJob[month] - setup.unemployment0),
     };
     const worry = clamp(pushes.speed + pushes.level, 0, 1);
     book.set('worry', month, worry, pushes);

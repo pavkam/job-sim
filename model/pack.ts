@@ -1,0 +1,131 @@
+/**
+ * A country of the graph as the engine and the app read it: one flat list of facts, each with its year, its origin and its method.
+ * Functions can't travel to the worker of the app, so the build ships these facts, and the engine makes the same objects from them.
+ */
+import type { Country as EngineCountry, Fact } from '../src/contract';
+import { SECTIONS, type Section } from './bridge';
+import type { Country } from './kit/country';
+import type { Outward } from './kit/link';
+import type { Known, Method, Part, Source, Text, Unit } from './kit/number';
+import { OUTWARD } from './links';
+import { detailPublishedLowered } from './methods';
+import { exposure } from './work/exposure';
+import { worldSupply } from './work/supply';
+
+export interface Packed {
+  readonly value: number;
+  readonly year: number;
+  readonly quality: Part['quality'];
+  readonly source: Source;
+  readonly at: string;
+  readonly note: string;
+  readonly method?: Method;
+}
+type Table = Known<Unit, unknown>;
+const LINKS = {
+  sellsTo: 'exports_to',
+  holdsStateBondsOf: 'holds_state_bonds_in',
+  holdsBondsOf: 'holds_bonds_in',
+  holdsSharesOf: 'holds_shares_in',
+  ownsCompaniesIn: 'owns_companies_in',
+} as const satisfies Record<keyof Outward, string>;
+
+/** Every number of a value, by the names of its cell. */
+function* cellsOf(value: unknown, names: readonly string[] = []): Generator<[string[], number]> {
+  if (typeof value === 'number') {
+    yield [[...names], value];
+    return;
+  }
+  for (const [name, own] of Object.entries(value as Readonly<Record<string, unknown>>)) {
+    yield* cellsOf(own, [...names, name]);
+  }
+}
+const textOf = (text: Text | undefined, cell: string): string =>
+  typeof text === 'object' ? (text[cell] ?? text.rest ?? '') : (text ?? '');
+
+export function factsOf(country: Country): ReadonlyMap<string, Packed> {
+  const facts = new Map<string, Packed>();
+  const add = (indicator: string, known: Table): void => {
+    for (const { quality, from, method, value } of known.parts) {
+      for (const [names, one] of cellsOf(value)) {
+        const key = names.length === 0 ? indicator : `${indicator}:${names.join('|')}`;
+        if (facts.has(key)) {
+          throw new Error(`${country.code} says ${key} twice`);
+        }
+        const cell = names.join('.');
+        facts.set(key, {
+          value: one,
+          year: from.year,
+          quality,
+          source: from.source,
+          at: textOf(from.at, cell),
+          note: textOf(from.note, cell),
+          ...(method && { method }),
+        });
+      }
+    }
+  };
+  for (const section of Object.keys(SECTIONS) as Section[]) {
+    const own = (country[section] ?? {}) as Readonly<Record<string, Table | undefined>>;
+    const names: Readonly<Record<string, string>> = SECTIONS[section];
+    for (const [name, known] of Object.entries(own)) {
+      const indicator = names[name];
+      // The app has the world's table once and lends it, so it isn't shipped with every country that uses it.
+      if (known !== undefined && indicator !== undefined && known !== worldSupply) {
+        add(indicator, known);
+      }
+    }
+  }
+  add('tax_by_type', country.taxation.brings);
+  for (const [indicator, known] of Object.entries(country.currency.facts(country.code))) {
+    add(indicator, known);
+  }
+  const outward = OUTWARD[country.code];
+  for (const name of Object.keys(LINKS) as (keyof Outward)[]) {
+    const known = outward?.[name];
+    if (known !== undefined) {
+      add(LINKS[name], known);
+    }
+  }
+  return facts;
+}
+
+/** What comes from the survey that asks for income or for spending. */
+const SURVEYED = ['income_share_by_band', 'gini'];
+
+/** The country as the engine takes it. */
+export function forEngine(country: Country): EngineCountry {
+  const facts: Record<string, Fact> = {};
+  let guessed = 0;
+  const own = factsOf(country);
+  for (const [key, { value, year, quality, method }] of own) {
+    guessed += Number(quality === 'estimated');
+    const lowered = method === detailPublishedLowered;
+    const spending =
+      country.households.surveyCounts === 'spending' && SURVEYED.includes(key.split(':')[0]!);
+    const counts = spending ? 'spending' : lowered ? 'lowered' : undefined;
+    facts[key] = { value, year, quality, ...(counts && { counts }) };
+  }
+  for (const [indicator, known] of [
+    ['automation_exposure', exposure.programs],
+    ['robot_exposure', exposure.robots],
+    ...(country.industries.buysFrom === worldSupply
+      ? ([['sector_inputs', worldSupply]] as const)
+      : []),
+  ] as const) {
+    for (const { quality, from, value } of known.parts) {
+      for (const [names, one] of cellsOf(value)) {
+        facts[`${indicator}:${names.join('|')}`] = { value: one, year: from.year, quality };
+      }
+    }
+  }
+  const share = guessed / own.size;
+  return {
+    iso3: country.code,
+    name: country.name,
+    region: country.region,
+    incomeLevel: country.incomeLevel,
+    detail: share < 0.35 ? 'rich' : share < 0.7 ? 'standard' : 'filled',
+    facts,
+  };
+}

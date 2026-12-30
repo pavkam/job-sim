@@ -100,7 +100,7 @@ $$
 
 The first part is what customers want less, the second what can't be made, the third what unrest destroys (see [Society](society.md)). What can't be made or is destroyed is missing for all buyers, in proportion to what they still want.
 
-**It adds up twice.** GDP = pay + profits − subsidies, and GDP = spending of households + investment + state + exports − imports. Profits are GDP minus labour income, so they include taxes on products and the wear of machines. The only subsidy is the answer that pays a part of new hires: what the state pays there is in the profits, so pay and profits then come to more than GDP by exactly its cost, and the (i) of profits shows it as a step of its own. The steps under GDP in the (i) follow the second sum, so spending and investment there are the numbers shown for themselves. Part of what people and companies buy comes from other countries. If they buy less, less is imported, and that part of the fall isn't GDP: it stands as a step of its own that pushes the other way.
+**It adds up twice.** GDP = pay + profits − subsidies, and GDP = spending of households + investment + state + exports − imports. Profits are GDP minus labour income, so they include taxes on products and the wear of machines. The only subsidy is the answer that pays a part of new hires: what the state pays there is in the profits, so pay and profits then come to more than GDP by exactly its cost, and the (i) of profits shows it as a step of its own. The steps under GDP in the (i) follow the second sum, so spending and investment there are the numbers shown for themselves. Part of what people and companies buy comes from other countries. If they buy less, less is imported, and that part of the fall isn't GDP: it stands as a step of its own that pushes the other way. What people in informal work make is part of GDP too. Their customers pay for it instead of buying at companies ([Who pays informal work](work.md#who-pays-informal-work)), so companies then sell less than all of GDP.
 
 **Why.** The cut for good and the waiting part were measured within 37 European countries, 1998-2024, business investment on GDP and on GDP against its slow average, bad loans held apart so that credit isn't counted twice (`investment_response_long` 1.06 to 1.34, `investment_response_wait` 0.49 to 1.72, two standard errors). In the first year the two together are 2.3, above the 1.5 that was our judgement before (`investment_response`, now evidence only). Over seven real crises, investment misses by about 3.3 points instead of 4.0; GDP doesn't move. `credit_tightening` and `credit_threshold` are still our judgement, waiting for a study; they are among the effects that move results most (see [the range](ranges.md)). The rule for output was changed on 2026-12-29: before, a lost job took only its pay out of what could be produced, so companies without a single worker still made 45% of GDP. See [the decision](../decisions/output-kept.md).
 
@@ -111,16 +111,16 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
-| What can be made | −54.7 | −35.4 |
-| GDP | −176.5 (−0.57%) | −56.4 (−0.18%) |
-| of that: households buy less | −114.0 | −16.2 |
-| investment | −73.7 | −17.4 |
-| less imported | +22.3 | −1.1 |
-| Profits | +22.5 | +182.2 |
-| of that: pay saved | +199.0 | +238.6 |
-| sales lost | −176.5 | −56.4 |
+| What can be made | −54.8 | −36.7 |
+| GDP | −177.6 (−0.58%) | −57.5 (−0.19%) |
+| of that: households buy less | −114.8 | −22.6 |
+| investment | −74.2 | −19.5 |
+| less imported | +22.4 | +1.9 |
+| Profits | +21.1 | +185.0 |
+| of that: pay saved | +198.9 | +244.4 |
+| sales lost | −177.9 | −59.4 |
 
-With 80% kept, companies can still make more than customers want, so GDP falls only by what they don't buy. Profits rise, because companies save more in pay than they lose in sales. Bad loans rise by 0.6 points, below the threshold of 1 point, so banks don't lend less.
+With 80% kept, companies can still make more than customers want, so GDP falls only by what they don't buy. Profits rise, because companies save more in pay than they lose in sales. Bad loans rise by 0.5 points, below the threshold of 1 point, so banks don't lend less.
 <!-- /example -->
 
 ## What it leaves out

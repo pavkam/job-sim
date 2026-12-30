@@ -46,7 +46,7 @@ const WHOLE: Readonly<Partial<Record<string, string>>> = {
   worry:
     'It is a level on a scale of our own, not a share of the people. 0% is as much worry as before the shock, 100% is only the end of that scale.',
   resentment:
-    'It is a level on a scale of our own, not a share of the people. 100% is only the end of that scale.',
+    'It starts at the share of people who do not trust their government. How it moves from there follows rules of our own, so its direction says more than its height.',
 };
 
 /** "Where it comes from": the number, the calculation, the records and the effects. */

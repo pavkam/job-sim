@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { Run, SimulatedFigure } from '../contract';
 import type { StageClock } from '../stage/clock';
 import { ChartLines } from '../stage/MoneyChart';
+import { movesLater } from '../stage/words';
 import { changeInWords } from './change';
 import styles from './deep.module.css';
 import { Explain } from '../stage/Explain';
@@ -60,7 +61,17 @@ export function SmallChart({
           <span data-caution="true">{caution}</span>
         ) : (
           change !== null && (
-            <span>{change ? change(value) : changeInWords(figure, value, baseline, words)}</span>
+            <span>
+              {change
+                ? change(value)
+                : changeInWords(
+                    figure,
+                    value,
+                    baseline,
+                    words,
+                    movesLater(values, baseline, entry),
+                  )}
+            </span>
           )
         )}
       </p>

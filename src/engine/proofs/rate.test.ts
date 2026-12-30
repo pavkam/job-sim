@@ -32,7 +32,7 @@ describe('the central bank', () => {
     const floor = await floorOf();
     for (const one of await drawCases(40, 901)) {
       const run: Run = await runOf(one.scenario);
-      if (run.money === undefined) {
+      if (run.money?.policyRate === undefined) {
         continue;
       }
       const { values, baseline } = run.money.policyRate;
@@ -48,28 +48,30 @@ describe('the central bank', () => {
   // Theory: a peg, a basket or another country's money leaves the rate to others: the country's own slump has weight 0 in
   // the rule, so its own rate never moves, however large the shock (R3). Prices may still move.
   it('R3 a country without a rate of its own keeps it, however large the shock', async () => {
-    let tried = 0;
-    for (const one of await drawCases(80, 1001)) {
-      const run = await runOf(one.scenario);
-      if (run.money === undefined || !['peg', 'basket', 'dollarised'].includes(run.money.regime)) {
-        continue;
-      }
-      tried++;
-      const { values, baseline } = run.money.policyRate;
+    const followers = (await library.all()).filter(
+      ({ facts }) =>
+        'policy_rate' in facts &&
+        Object.keys(facts).some(key => /^monetary_regime:(peg|basket|dollarised)/.test(key)),
+    );
+    expect(followers.length).toBeGreaterThan(5);
+    const drawn = await drawCases(followers.length, 1001);
+    for (const [k, { iso3 }] of followers.entries()) {
+      const one = { ...drawn[k]!, scenario: { ...drawn[k]!.scenario, where: iso3 } };
+      const { money } = await runOf(one.scenario);
+      const { values, baseline } = money!.policyRate!;
       const m = firstMove(values, baseline);
       expect(
         m,
-        told(one, `${run.money.regime}: rate ${baseline} -> ${values[m]} in month ${m}`),
+        told(one, `${iso3}, ${money!.regime}: rate ${baseline} -> ${values[m]} in month ${m}`),
       ).toBe(-1);
     }
-    expect(tried, 'some cases have a pegged or borrowed money').toBeGreaterThan(5);
   }, 60_000);
 
   // Theory: as every series, the rate and prices are their start plus the parts that pushed them (R4).
   it('R4 the causes of the rate and of prices add up to their change', async () => {
     for (const one of await drawCases(40, 901)) {
       const run = await runOf(one.scenario);
-      if (run.money === undefined) {
+      if (run.money?.policyRate === undefined) {
         continue;
       }
       for (const [name, { values, baseline, causes }] of Object.entries({

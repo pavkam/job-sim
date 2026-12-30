@@ -22,6 +22,8 @@ export interface Work {
   readonly payLost: number;
   /** What the same pay buys more because prices fell, dollars a year. Part of labourIncome. */
   readonly pricesGain: number;
+  /** What buyers pay people who fell back on informal work and no longer spend at companies, dollars a year (informal.ts). */
+  readonly informalNet: number;
 }
 
 /** Changes in what is asked for, US dollars a year: spending of households by reason, then investment. */
@@ -48,6 +50,8 @@ export interface Wanted {
   readonly byBanksHomes: number;
   /** What builders sell less to each of their buyers, US dollars a year: new homes, repairs, businesses and the state (BUILDERS_BUYERS). */
   readonly building: Float64Array;
+  /** What companies sell less because buyers go to people in informal work, dollars a year of what is made here (Work.informalNet). */
+  readonly informalNet: number;
   /** Share of the exports that other countries no longer buy. */
   readonly lostAbroad: number;
   /** What the central bank's rate changes in what households and companies spend. The first is part of wantedSpending. */
@@ -75,7 +79,7 @@ export interface MoneyNow {
   readonly inflation: number;
   /** Prices against the start, which is 1. */
   readonly priceLevel: number;
-  /** The central bank's rate, a share a year. */
+  /** The central bank's rate, a share a year. Where its level isn't known, only its change against the start means something. */
   readonly policyRate: number;
   /** That rate after inflation. */
   readonly realRate: number;
@@ -91,9 +95,10 @@ export interface MoneyNow {
   /**
    * The mean of the rate people expect over the coming years, a share a year: the bank's rule as they see it. The rate stays as far
    * from its start as now while the gap lasts, as long as its shrinking over the past year says, then comes back to the start
-   * within the lag of rate_on_gdp. A long rate is this mean; it needs no number of its own.
+   * within the lag of rate_on_gdp. A long rate is this mean; it needs no number of its own. Undefined where nobody publishes the
+   * rate and its anchor isn't in the run: a change of it is still known (`realRate`), its level isn't.
    */
-  readonly expectedRate: (years: number) => number;
+  readonly expectedRate: (years: number) => number | undefined;
 }
 
 /** Who buys: the 8 groups first, then owners, then what everyone shares alike. */
@@ -112,6 +117,8 @@ export interface PeopleNow {
   readonly onLonger: Float64Array;
   readonly onSupport: Float64Array;
   readonly stillLooking: Float64Array;
+  /** Who lost their job and lives from informal work. They are among `atWork`. */
+  readonly informal: Float64Array;
   readonly hiredByState: Float64Array;
   readonly onHours: Float64Array;
   readonly away: {

@@ -4,7 +4,8 @@ import { exampleCountry, exampleRun } from '../engine/example';
 import { fileName, billLine } from './names';
 import { STORIES } from '../curves/stories';
 import { scenarioFor } from '../curves/useScenario';
-import { movesLater, shockWords } from './slide';
+import { movesLater } from '../stage/words';
+import { shockWords } from './slide';
 
 const run = exampleRun(exampleCountry('IND'), emptyScenario('IND', 2027, 2045));
 

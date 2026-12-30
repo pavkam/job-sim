@@ -44,21 +44,23 @@ const firstMonth = (run: Run, check: (m: number) => boolean): number => {
 
 describe('what is made', () => {
   // Theory: companies make the smaller of what is asked and what they can make, so what they make never exceeds capacity
-  // (M1). GDP also holds what the state's own new jobs make (policy publicJobs), which no company makes, so that is taken
-  // out first. Investment
+  // (M1). GDP also holds what the state's own new jobs make (policy publicJobs), and what buyers pay people in
+  // informal work instead of companies (C21). No company makes either, so both are taken out first. Investment
   // compounds a share of what is left, so it never falls to nothing (M2). Sales are never below zero.
   it('M1 GDP is at most what companies can make, M2 investment stays above zero, sales at least zero', async () => {
     for (const one of await drawCases(40)) {
       const run = await runOf(one.scenario);
-      const { gdp, capacity, investment } = run.metrics;
+      const { gdp, capacity, investment, informalIncome } = run.metrics;
       const byState =
         one.scenario.policy === 'publicJobs'
           ? gdp.causes.find(cause => cause.id === 'policy')?.values
           : undefined;
+      const informal = informalIncome.causes.find(cause => cause.id === 'companies')!.values;
       const m = firstMonth(
         run,
         k =>
-          gdp.values[k]! - (byState?.[k] ?? 0) <= capacity.values[k]! * (1 + EXACT) &&
+          gdp.values[k]! - (byState?.[k] ?? 0) - informal[k]! <=
+            capacity.values[k]! * (1 + EXACT) &&
           investment.values[k]! > 0 &&
           run.sectors.every(({ sales }) => sales[k]! >= 0),
       );

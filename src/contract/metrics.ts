@@ -71,6 +71,14 @@ export const METRICS = [
     what: 'What all workers earn together in a year',
   },
   {
+    id: 'informalIncome',
+    unit: 'usd_per_year',
+    better: 'more',
+    combine: 'sum',
+    name: 'Earned in informal work',
+    what: 'What people who lost their job earn in informal work, in a year. Their customers pay all of it. Part of earned income',
+  },
+  {
     id: 'consumption',
     unit: 'usd_per_year',
     better: 'more',

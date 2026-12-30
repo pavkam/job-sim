@@ -1,6 +1,7 @@
 import { beforeAll, expect, test } from 'vitest';
 import {
   emptyScenario,
+  NODE_IDS,
   WORLD,
   type BeyondStudy,
   type Run,
@@ -81,6 +82,7 @@ test('Working people says that informal work counts, and how many jobs are gone 
   const turned = (part: number): Run => ({
     ...run,
     informal: run.informal.map(() => start * part),
+    informalPay: run.informal.map(() => 0.89),
   });
   const ask = (figure: SimulatedFigure, where = 'USA') =>
     ({ kind: 'simulated', scenario: { ...run.scenario, where }, month: 0, figure }) as const;
@@ -90,6 +92,21 @@ test('Working people says that informal work counts, and how many jobs are gone 
   expect(informalSentence(turned(0.06), employed)).toContain('The world map counts the same way');
   const world = { ...turned(0.06), scenario: { ...run.scenario, where: WORLD } };
   expect(informalSentence(world, employed)).not.toContain('world map');
+  // What they earn has its own words, with what each gets and what the others lose.
+  const earned = informalSentence(turned(0.06), ask({ of: 'metric', id: 'informalIncome' }));
+  expect(earned).toContain('a month each');
+  expect(earned).toContain('pays 11% less');
+  // Beside what one person needs, where the line is known, and with those who find no such work.
+  expect(earned).not.toContain('poverty line');
+  const asked = ask({ of: 'metric', id: 'informalIncome' });
+  expect(informalSentence(turned(0.06), asked, 432)).toContain('about $36 a month for one person');
+  const waiting = turned(0.06);
+  const people = waiting.people.map((all, k) =>
+    NODE_IDS[k] === 'noIncome' ? all.map((one, m) => one + (m > 0 ? 3e6 : 0)) : all,
+  );
+  expect(informalSentence({ ...waiting, people }, { ...asked, month: 5 })).toContain(
+    'have no income',
+  );
   // Hardly anyone, and another number.
   expect(informalSentence(turned(0.001), employed)).toBeUndefined();
   expect(informalSentence(turned(0.06), ask({ of: 'metric', id: 'gdp' }))).toBeUndefined();

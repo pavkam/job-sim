@@ -58,6 +58,11 @@ export class Ledger {
     this.now.forEach((count, node) => (this.people[node]![month] = count));
   }
 
+  /** The most people on one route who should have moved by now and couldn't, as the place they leave was empty. Rounding at most. */
+  waiting(): number {
+    return Math.max(0, ...[...this.routes.values()].map(({ due, moved }) => due - moved));
+  }
+
   count(node: NodeId): number {
     return this.now[nodeIndex(node)]!;
   }

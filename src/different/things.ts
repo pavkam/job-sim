@@ -74,6 +74,11 @@ const oneFact = (id: FactKey) => ({
   read: ({ facts }: Country) => facts[id],
 });
 
+/** "4.5 months", and "1 month". */
+const inMonths = (value: number): string => formatValue(Math.round(value * 10) / 10, 'months');
+/** A fund smaller than this is nothing that a country is known for. */
+const A_FUND = 0.1;
+
 /** Every one of them is more often a limit of the count than the truth. */
 const notAll = (value: number): boolean => value < 0.995;
 /** "Sells more than it buys" isn't true of a small deficit. */
@@ -228,6 +233,15 @@ export const THINGS: readonly Thing[] = [
     less: { say: ofGdp('Its state owes only ') },
   },
   {
+    ...oneFact('swf_assets_share_gdp'),
+    theme: 'state fund',
+    isRead: false,
+    isKnownFor: true,
+    fits: value => value >= A_FUND,
+    more: { say: ofGdp('Its state has savings in a fund, worth ') },
+    there: value => (value > 0 ? `${sizeInGdp(value)} of GDP` : 'no such fund'),
+  },
+  {
     ...oneFact('government_balance'),
     theme: 'budget',
     isRead: true,
@@ -325,6 +339,28 @@ export const THINGS: readonly Thing[] = [
         before: 'The richest fifth of its people earns only ',
       }),
     },
+  },
+  {
+    ...oneFact('temporary_share'),
+    theme: 'contracts',
+    isRead: false,
+    isKnownFor: false,
+    more: { say: percent('', ' of its employees have a job with an end date.') },
+    less: { say: percent('Only ', ' of its employees have a job with an end date.') },
+  },
+  {
+    ...oneFact('severance_months:y10'),
+    theme: 'layoffs',
+    isRead: false,
+    isKnownFor: false,
+    more: {
+      say: value => ({
+        before: 'After ten years in a job, whoever is laid off gets ',
+        number: inMonths(value),
+        after: ' of pay by law.',
+      }),
+    },
+    there: value => (value > 0 ? `${inMonths(value)} of pay` : 'nothing by law'),
   },
   {
     ...oneFact('unemployment_rate'),

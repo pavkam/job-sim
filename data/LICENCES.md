@@ -23,6 +23,12 @@ Looked up on 2026-12-29 and 2026-12-30. This is a guide, not legal advice. If yo
 | State Oil Fund of Azerbaijan, National Bank of Kazakhstan, budget office of Chile, Public Investment Fund of Saudi Arabia (size of the state's funds) | Copyright stays with them, or no terms were found | We quote single figures |
 | Government of Alberta (size of its fund) | Its site allows copies for non-commercial use, with the source named | **Not for commercial use.** We quote one figure |
 | Future Fund of Australia, China Investment Corporation, Korea Investment Corporation, Alaska Permanent Fund (size of the fund) | Copyright stays with them, or no terms were found. The first two ask for permission before their material is passed on | We quote one figure of each |
+| Studies of rents (Davis and Ortalo-Magne; Albouy, Ehrlich and Liu; Louie, Mondragon and Wieland; Adams and others) | The authors and publishers keep all rights | We quote single findings |
+| German Civil Code (rules on rents) | Law texts are free of copyright under [section 5 of the German Copyright Act](https://www.gesetze-im-internet.de/urhg/__5.html) | |
+| Reserve Bank of India | Free to reproduce accurately with the source named, by its [copyright policy](https://www.rbi.org.in/Scripts/Disclaimer.aspx) | Material of others inside its pages is excluded |
+| Central Bank of the Republic of China (Taiwan) | All rights reserved | One figure is quoted: the public debt owed abroad |
+| German Economic Institute (kinds of lease); Central Bank of West African States, Central Bank of the United Arab Emirates, Central Bank of Bahrain, Financial Afrik (rates of central banks) | Copyright stays with them | We quote single figures |
+| UK Ministry of Housing, Communities and Local Government (English Housing Survey) | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) | |
 | United Kingdom Debt Management Office (who holds its government bonds) | No terms were found on its site. The figures are those of the Office for National Statistics | We quote single figures |
 | Ministry of Finance of Russia (size of the fund) | CC BY 4.0 | We quote one figure |
 | US Treasury, US Department of Health and Human Services | Public domain, as works of the US government | |

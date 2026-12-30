@@ -31,10 +31,11 @@ function worryOver(unemployment: readonly number[], effects = EXAMPLE_EFFECTS) {
   });
   const nobody = new Float64Array(GROUPS);
   /** As many at work in every group, and as many looking as this share of unemployment asks for. */
-  const people = (share: number) => ({
+  const people = (share: number, informal = 0) => ({
     atWork: new Float64Array(GROUPS).fill(WORKERS),
     hiredByState: nobody,
     stillLooking: nobody,
+    informal: new Float64Array(GROUPS).fill(WORKERS * informal),
     before: { benefits: (WORKERS * GROUPS * share) / (1 - share), support: 0, noIncome: 0 },
   });
   const byMonth = unemployment.map((share, month) => {

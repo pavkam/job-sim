@@ -59,7 +59,7 @@ export default defineConfig({
       // Logic runs in plain Node, so the engine can't lean on a browser by accident.
       {
         extends: true,
-        test: { name: 'logic', environment: 'node', include: ['{src,scripts}/**/*.test.ts'] },
+        test: { name: 'logic', environment: 'node', include: ['{src,scripts,model}/**/*.test.ts'] },
       },
       {
         extends: true,

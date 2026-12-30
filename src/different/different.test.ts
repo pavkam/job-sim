@@ -13,7 +13,7 @@ import {
 } from '../contract';
 import { toShocks } from '../curves/shape';
 import { STORIES } from '../curves/stories';
-import { FACTS, OF_NO_GROUP } from '../engine/contrast';
+import { EARNINGS, FACTS, OF_NO_GROUP } from '../engine/contrast';
 import { openLibrary } from '../engine/data/library';
 import { simulate } from '../engine/model/run';
 import { TAXONOMY } from '../engine/taxonomy';
@@ -91,6 +91,21 @@ test('informal work is as rare in Norway as in Romania, so it tells no differenc
   expect(apart(sideOf('ROU'), sideOf('NOR')).map(({ id }) => id)).not.toContain('informal_share');
 });
 
+test('the fund of its state makes Norway different, and a small one doesn’t make Canada different', () => {
+  const ids = (iso3: string) => chosen[iso3]!.map(({ id }) => id);
+  expect(ids('NOR')).toContain('swf_assets_share_gdp');
+  const { country, own } = sideOf('NOR');
+  const [line] = linesOf(
+    country,
+    own.filter(({ id }) => id === 'swf_assets_share_gdp'),
+  );
+  expect(plain(line!.said)).toMatch(
+    /^Its state has savings in a fund, worth \d\.\d years of GDP\.$/,
+  );
+  // A fund of a few days of GDP is nothing that a country is known for.
+  expect(ids('CAN')).not.toContain('swf_assets_share_gdp');
+});
+
 test('no sentence says what is so nearly everywhere', () => {
   const counts = new Map<string, number>();
   for (const { id, isMore } of Object.values(chosen).flat()) {
@@ -110,7 +125,9 @@ test('none of our estimates makes a country different', () => {
 });
 
 test('says of each fact whether a run reads it', () => {
-  const read = new Set<string>([...Object.values(FACTS).flat(), ...Object.keys(OF_NO_GROUP)]);
+  // What people earn is worked out after the run and moves nothing in it.
+  const moving = Object.entries(OF_NO_GROUP).flatMap(([id, why]) => (why === EARNINGS ? [] : [id]));
+  const read = new Set<string>([...Object.values(FACTS).flat(), ...moving]);
   for (const { id, keys, isRead } of THINGS) {
     expect(
       keys.every(key => read.has(key.split(':')[0]!)),
@@ -136,7 +153,7 @@ function changeIn(
 ): number {
   if (of === 'policyRate') {
     // Over the whole run: at its lowest it is zero in a deep slump, whoever sets it.
-    const { values } = money!.policyRate;
+    const { values } = money!.policyRate!;
     return values.reduce((sum, value) => sum + value, 0) / values.length - values[0]!;
   }
   if (isPlace(of)) {

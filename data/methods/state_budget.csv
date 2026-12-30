@@ -1,0 +1,28 @@
+method_id,title,explanation,formula,inputs
+m_tax_steps_law,"The steps of income tax, as the law writes them","The law says from which income on which share is taxed. We divide those limits by average pay, so that countries can be compared, and add the usual local income tax where there is one.
+
+What stays free of tax depends on allowances and credits that every country writes in its own way. We put them into one amount, chosen so that a person with average pay pays exactly what the OECD publishes. As a test we compare the tax at 67, 133 and 167% of average pay: where one is more than 1.5% of pay off, we use another way.
+
+What to keep in mind
+The steps hold for a person without a partner or children, who earns only pay. They are the rules of 2025. Average pay is the one of the OECD: full-time employees in the private economy.","tax = rate of the step x pay within the step, summed; free amount: tax at average pay = OECD",income_tax_from|income_tax_rate
+m_tax_steps_paid,Steps from what people really pay,"In some countries credits shrink as pay rises, or some pay is taxed at a lower rate. Then the bare steps of the law give a wrong tax.
+
+The OECD publishes what is paid at 67, 100, 133 and 167% of average pay. Between two of these levels we take one rate: what is paid more, over what is earned more. Below the lowest level we take one rate, from the amount that the law leaves free. Nothing published tests that part. Above the highest level the steps of the law go on, moved by what was paid beside them, such as a regional tax.
+
+What to keep in mind
+The steps hold for a person without a partner or children, who earns only pay. They are the rules of 2025. Average pay is the one of the OECD: full-time employees in the private economy.",rate = (paid at the higher pay - paid at the lower pay) / (higher pay - lower pay),income_tax_from|income_tax_rate|worker_contribution_from|worker_contribution_rate|company_contribution_from|company_contribution_rate
+m_contribution_steps,Social contributions and their ceiling,"The law says which share of pay goes to pensions, health and unemployment insurance, and often up to which pay. We divide the limits by average pay. A last step with the rate 0 is the ceiling: no more is paid on pay above it.
+
+The table gives some limits for a week, a month or a year without saying so. We take the one that gives back the rates that the OECD publishes at four levels of pay, to within 0.3% of pay. Where the table leaves out a small part, we raise or lower all rates by the same factor, by a tenth at most, and the record says so.
+
+What to keep in mind
+The steps hold for a person without a partner or children, who earns only pay. They are the rules of 2025. Average pay is the one of the OECD: full-time employees in the private economy.","contribution = rate of the step x pay within the step, summed",worker_contribution_from|worker_contribution_rate|company_contribution_from|company_contribution_rate
+m_tax_average_pay,The average pay behind the tax steps,"The limits of the tax steps are multiples of this pay. It is what the OECD counts as the pay of an average worker: full-time, in the private economy. We turn it into dollars at the average market rate of the year.
+
+It is not the average pay of all employees, which counts part-time work and the state too. To use the steps for somebody, divide their pay by this one.",pay in local money / local money for a dollar,tax_average_pay
+m_trend_growth,How fast an economy grows in a normal year,"The IMF forecasts each economy five years ahead. By then a slump or a boom of today has passed, so the last years show what it holds for normal. We take the middle one of the last three years, since a new gas field or mine can lift a single year.
+
+Prices are those of everything the country makes. Growth with prices is both together.
+
+What to keep in mind
+This is a forecast of the IMF, made without a large shock from AI.",middle of the last three years; prices: index / index of the year before - 1,trend_growth_real|trend_growth_prices

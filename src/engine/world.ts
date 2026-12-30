@@ -22,7 +22,9 @@ import {
 import { beyondLimits, beyondReal } from './model/beyond';
 import { debtOfAll } from './model/debt';
 import { beyondSpans } from './model/spans';
+import type { BankAbroad } from './model/money';
 import type { Abroad, Simulation } from './model/run';
+import { linkBanks } from './banks';
 import { linkOwners } from './owners';
 import type { Pace } from './pace';
 import { linkTrade } from './trade';
@@ -112,7 +114,11 @@ export function beginWorld(
   const allPeople = countries.reduce((sum, country) => sum + weightOf(country, 'workforce'), 0);
   const allGdp = countries.reduce((sum, country) => sum + weightOf(country, 'gdp'), 0);
 
-  const abroad = countries.map(() => ({
+  const abroad: {
+    exportsLost: Float64Array;
+    profitsReceived: Float64Array;
+    bank?: BankAbroad;
+  }[] = countries.map(() => ({
     exportsLost: new Float64Array(all + 1),
     profitsReceived: new Float64Array(all + 1),
   }));
@@ -127,6 +133,15 @@ export function beginWorld(
     })),
   );
   const passProfits = linkOwners(countries);
+  const banks = linkBanks(
+    running.map(({ currency }) => currency),
+    all,
+  );
+  banks.heard.forEach((bank, c) => {
+    if (bank !== undefined) {
+      abroad[c]!.bank = bank;
+    }
+  });
   const step = (month: number): void => {
     running.forEach(one => one.step(month));
     if (month % 6 === 0) {
@@ -142,6 +157,10 @@ export function beginWorld(
       lost.forEach((share, c) => (abroad[c]!.exportsLost[month + 1] = share));
       const received = passProfits(running.map(one => one.profitsSent()));
       received.forEach((value, c) => (abroad[c]!.profitsReceived[month + 1] = value));
+      banks.pass(
+        running.map(one => one.moneyTold()),
+        month + 1,
+      );
     }
   };
 

@@ -68,7 +68,7 @@ export const LINKS: readonly ModelLink[] = [
       'upward_moves',
       'reemployment_long_ratio',
       'lasting_pay_loss',
-      'informal_absorption_share',
+      'nonwork_time_value',
       'informal_pay_gap',
       'informal_pay_crowding',
       'informal_still_looking',
@@ -375,8 +375,8 @@ export const LIMITS: readonly { readonly simple: string; readonly lost: string }
   },
   {
     simple:
-      'Some of those who lose a job take informal work for less pay, more of them where more of all work is informal.',
-    lost: 'How many really do in each country. It was measured in Brazil, and we carry that over to the others.',
+      'Those who lose a job take informal work if it leaves them more than their benefit or support. They find it sooner where more of all work is informal.',
+    lost: 'Labour inspection, which keeps informal work small in some countries. And that its customers have less to spend in a slump too.',
   },
   {
     simple: 'Who gets how much comes from household surveys, after taxes and benefits.',

@@ -7,6 +7,7 @@ import type { StageLayout } from './layout';
 import { openGroup, teamsOf, restaurantsIn } from './open';
 import type { Team } from './open';
 import { isPhone, layOutPhone } from './phone';
+import { showsInformal } from './informalWords';
 import { showsPrices } from './priceWords';
 
 export interface Cast {
@@ -66,6 +67,7 @@ export function castFor(
           pill,
           prices: showsPrices(run),
           since: run.money !== undefined,
+          informal: showsInformal(run),
         });
     // Seats come out up to 3% smaller than the height allows.
     const least = Math.min(LEAST_SEAT, layout.seatLimit * 0.96);

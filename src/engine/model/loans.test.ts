@@ -4,18 +4,28 @@ import { exampleCountry, exampleRun } from '../example';
 
 const ISOS = ['USA', 'DEU', 'IND', 'BRA'] as const;
 
+/** Nobody offers informal work, so that higher benefits leave the same people out of work: with it, some would rather live on them. */
+const NO_OFFERS = {
+  informal_share: { value: 0, year: 2025, quality: 'estimated' },
+  informal_share_nonfarm: { value: 0, year: 2025, quality: 'estimated' },
+} as const;
+
 /** A tenth of all jobs over four years, with benefits so many times as high as the law has them. */
 function runOf(iso3: (typeof ISOS)[number], over: Partial<Scenario> = {}): Run {
   const quiet = emptyScenario(iso3, 2027, 2036);
   const lost = Array.from({ length: yearCount(quiet) }, (_, k) => (k < 4 ? 0.025 : 0));
-  return exampleRun(exampleCountry(iso3), {
-    ...quiet,
-    groups: {
-      ...quiet.groups,
-      ...Object.fromEntries(GROUP_IDS.map(id => [id, { ...quiet.groups[id], lost }])),
+  const country = exampleCountry(iso3);
+  return exampleRun(
+    { ...country, facts: { ...country.facts, ...NO_OFFERS } },
+    {
+      ...quiet,
+      groups: {
+        ...quiet.groups,
+        ...Object.fromEntries(GROUP_IDS.map(id => [id, { ...quiet.groups[id], lost }])),
+      },
+      ...over,
     },
-    ...over,
-  });
+  );
 }
 
 it.each(ISOS)('%s: more money for the same people never makes more loans fail', iso3 => {

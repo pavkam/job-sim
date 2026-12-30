@@ -115,6 +115,9 @@ export function PolicyList({ run, clock, place, caption, sheet = false }: Props)
     >
       <header className={styles.head}>
         <h2>What could be done?</h2>
+        <button type="button" className={styles.all} onClick={openTable}>
+          All side by side
+        </button>
         <button type="button" className={styles.close} aria-label="Close" onClick={backToPill}>
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
             <path d="m3.5 3.5 9 9m0-9-9 9" />
@@ -196,9 +199,6 @@ export function PolicyList({ run, clock, place, caption, sheet = false }: Props)
           <p className={styles.before}>The same job losses, and one thing done about them.</p>
         )}
       </div>
-      <button type="button" className={styles.all} onClick={openTable}>
-        All side by side
-      </button>
     </section>
   );
 }

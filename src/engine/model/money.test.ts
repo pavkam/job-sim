@@ -12,6 +12,9 @@ import {
 import { beginMoney, PUSH_PER_EFFECT } from './money';
 import type { Work } from './month';
 
+/** All the bank reads of the labour market itself. */
+const NOBODY_INFORMAL = { informalNet: 0 } as Work;
+
 /** The money effects at the defaults of data/effects/money.csv. */
 const RULES: Record<string, number> = {
   phillips_slope: -0.2,
@@ -57,9 +60,9 @@ const setup = {
 };
 const run = (use: keyof typeof CURRENCIES | Currency, gap: number, months: number, more = {}) => {
   const money = beginMoney(typeof use === 'string' ? CURRENCIES[use] : use, { ...setup, ...more });
-  let now = money.step(1, {} as Work, bookWith(gap));
+  let now = money.step(1, NOBODY_INFORMAL, bookWith(gap));
   for (let m = 2; m <= months; m++) {
-    now = money.step(m, {} as Work, bookWith(gap));
+    now = money.step(m, NOBODY_INFORMAL, bookWith(gap));
   }
   return now;
 };
@@ -68,9 +71,9 @@ describe('money', () => {
   it('passes a part of the pay companies save on to prices over some years, and counts it as inflation', () => {
     // 10 a year saved on what is still made, with nobody out of work: prices fall by the part passed on, and nothing else moves them.
     const money = beginMoney(CURRENCIES.peg, { ...setup, savedPay: () => 10, months: 120 });
-    let now = money.step(1, {} as Work, bookWith(0));
+    let now = money.step(1, NOBODY_INFORMAL, bookWith(0));
     for (let m = 2; m <= 120; m++) {
-      now = money.step(m, {} as Work, bookWith(0));
+      now = money.step(m, NOBODY_INFORMAL, bookWith(0));
     }
     // Within some years nearly all of it: a twenty-fourth of what is left each month.
     expect(now.cheaper).toBeGreaterThan(0.99 * 0.85 * 10);
@@ -87,13 +90,13 @@ describe('money', () => {
 
   it('leaves prices and the rate where they started where nothing is known of the money, and needs the effects for any other', () => {
     const money = beginMoney(stillMoney, {});
-    const first = money.step(1, {} as Work, {} as Book);
+    const first = money.step(1, NOBODY_INFORMAL, {} as Book);
     const { expectedRate, ...rest } = first;
-    expect(expectedRate(5)).toBe(stillMoney.rate);
+    expect(expectedRate(5)).toBeUndefined();
     expect(rest).toEqual({
       inflation: 0,
       priceLevel: 1,
-      policyRate: stillMoney.rate,
+      policyRate: 0,
       realRate: 0,
       ratePush: 0,
       spendingPush: 0,
@@ -101,7 +104,7 @@ describe('money', () => {
       cheaper: 0,
       costLevel: 1,
     });
-    expect(money.step(2, {} as Work, {} as Book)).toBe(first);
+    expect(money.step(2, NOBODY_INFORMAL, {} as Book)).toBe(first);
     expect(() => beginMoney(CURRENCIES.basket, {})).toThrow(/needs the effects/);
   });
 
@@ -154,9 +157,9 @@ describe('money', () => {
     // since a part of its help is on its way.
     const money = beginMoney(CURRENCIES.target, { ...setup, months: 12 });
     for (let m = 1; m <= 12; m++) {
-      money.step(m, {} as Work, bookWith(0.01));
+      money.step(m, NOBODY_INFORMAL, bookWith(0.01));
     }
-    const closing = money.finish!().policyRate.causes.find(({ id }) => id === 'sales')!.values;
+    const closing = money.finish!().policyRate!.causes.find(({ id }) => id === 'sales')!.values;
     expect(closing[2]).toBeCloseTo(-0.02 / 0.6 / CLOSE_WITHIN, 10);
     expect(closing[12]! - closing[11]!).toBeLessThan(0);
     expect(closing[12]! - closing[11]!).toBeGreaterThan(closing[2]!);
@@ -168,7 +171,7 @@ describe('money', () => {
   it('hands the run its rate and prices, with causes that add up, and says who decides', () => {
     const money = beginMoney(CURRENCIES.union, { ...setup, months: 120 });
     for (let m = 1; m <= 120; m++) {
-      money.step(m, {} as Work, bookWith(m < 60 ? 0.08 : 0.02));
+      money.step(m, NOBODY_INFORMAL, bookWith(m < 60 ? 0.08 : 0.02));
     }
     const made = money.finish!();
     expect(made).toMatchObject({
@@ -176,7 +179,7 @@ describe('money', () => {
       decidedBy: 'the European Central Bank',
       members: 'the euro',
     });
-    for (const series of [made.policyRate, made.priceLevel]) {
+    for (const series of [made.policyRate!, made.priceLevel]) {
       for (const m of [1, 30, 61, 120]) {
         const sum = series.causes.reduce((all, { values }) => all + values[m]!, 0);
         expect(sum).toBeCloseTo(series.values[m]! - series.baseline, 12);
@@ -223,7 +226,7 @@ describe('money', () => {
     for (let m = 1; m <= months; m++) {
       const gdp = gaps.at(-1)! * 1000;
       const book = { change: (id: string) => (id === 'gdp' ? gdp : 0), part: () => 0 };
-      const now = money.step(m, {} as Work, book as unknown as Book);
+      const now = money.step(m, NOBODY_INFORMAL, book as unknown as Book);
       gaps.push(-0.02 + (now.spendingPush + now.investmentPush) / PUSH_PER_EFFECT / 1000);
     }
     return gaps;
@@ -262,5 +265,23 @@ describe('money', () => {
     // kink, takes back a little.
     expect(deep.policyRate).toBe(0);
     expect(deep.realRate).toBeCloseTo(0 - 0.012 - 0.04 + (0.2 * 0.2 * 0.05) / 0.8, 4);
+  });
+
+  it('shows no rate where nobody publishes it, and takes that of the bank it follows', () => {
+    const line = (value: number) => new Float64Array(13).fill(value);
+    const anchor = { rate: 0.04, change: line(-0.01), bonds: line(0), lasts: line(6) };
+    const unknown = beginMoney(followingCurrency('peg', undefined, {}, { follows: 'USD' }), {
+      ...setup,
+      months: 12,
+      abroad: () => ({ anchor }),
+    });
+    const now = unknown.step(1, NOBODY_INFORMAL, bookWith(0));
+    expect(now.policyRate).toBeCloseTo(0.03, 12);
+    expect(now.realRate).toBeCloseTo(-0.01, 12);
+    // A point lower for 6 months, then back within 18: over the year that is (6 + 6 - (0 + 1 + ... + 5) / 18) / 12 of the point.
+    expect(now.expectedRate(1)).toBeCloseTo(0.04 - (0.01 * (12 - 15 / 18)) / 12, 12);
+    expect(unknown.finish!().policyRate).toBeUndefined();
+    const alone = beginMoney(followingCurrency('peg', undefined, {}, { follows: 'USD' }), setup);
+    expect(alone.step(1, NOBODY_INFORMAL, bookWith(0)).expectedRate(1)).toBeUndefined();
   });
 });

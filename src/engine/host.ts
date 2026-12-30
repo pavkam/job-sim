@@ -21,7 +21,7 @@ import { compareCrisis, CRISES } from './compare';
 import { beginContrast, type ContrastWork } from './contrast';
 import { explainFacts, explainRun, withSources, type Sources } from './explain';
 import { comparePrices, PRICE_SLUMPS } from './priceCrises';
-import { beginRun, simulate, simulatePaced } from './model/run';
+import { beginRun, simulate, simulateForRange, simulatePaced } from './model/run';
 import {
   beginRange,
   differencesFrom,
@@ -164,7 +164,7 @@ export function createHost(load: Load): Host {
       country,
       scenario,
       effects,
-      records => simulate(country, scenario, records, TAXONOMY),
+      records => simulateForRange(country, scenario, records, TAXONOMY),
       tiesFrom(ties),
     );
   });
@@ -178,7 +178,7 @@ export function createHost(load: Load): Host {
       country,
       other,
       effects,
-      (scenario, records) => simulate(country, scenario, records, TAXONOMY),
+      (scenario, records) => simulateForRange(country, scenario, records, TAXONOMY),
       tiesFrom(ties),
     );
     const works = new Map<string, DifferenceWork>();
@@ -199,7 +199,7 @@ export function createHost(load: Load): Host {
         library.effects(),
       ]).then(([here, there, effects]) =>
         beginContrast(here, there, effects, (country, records) =>
-          simulate(country, { ...scenario, where: country.iso3 }, records, TAXONOMY),
+          simulateForRange(country, { ...scenario, where: country.iso3 }, records, TAXONOMY),
         ),
       );
       contrasted = { key, work };

@@ -84,12 +84,15 @@ export interface TierSales {
   /** By buyer as in Wanted.byBuyer. */
   readonly by: readonly Float64Array[];
   readonly moved: Float64Array;
+  /** What buyers take to people in informal work instead. */
+  readonly toInformal: Float64Array;
 }
 
 export const tierSalesOf = (months: number): TierSales => ({
   values: new Float64Array(months + 1).fill(1),
   by: Array.from({ length: BUYERS }, () => new Float64Array(months + 1)),
   moved: new Float64Array(months + 1),
+  toInformal: new Float64Array(months + 1),
 });
 
 const WHO: Readonly<Record<GroupId, string>> = {
@@ -113,11 +116,16 @@ const cutsAt = (id: string): string[] =>
 export function tierSeries(
   { id }: Tier,
   isCheap: boolean,
-  { values, by, moved }: TierSales,
+  { values, by, moved, toInformal }: TierSales,
   cut: (values: Float64Array) => Float64Array,
 ): Series {
   const rest = values.map(
-    (value, month) => value - 1 - moved[month]! - by.reduce((sum, one) => sum + one[month]!, 0),
+    (value, month) =>
+      value -
+      1 -
+      moved[month]! -
+      toInformal[month]! -
+      by.reduce((sum, one) => sum + one[month]!, 0),
   );
   const cause = (
     name: string,
@@ -162,6 +170,13 @@ export function tierSeries(
         moved,
         [`trading_down_${id}`, `tier_basic_share_${id}`, `tier_jobs_ratio_${id}`],
         isCheap ? 'opposite' : 'same',
+      ),
+      cause(
+        'informal',
+        'Cheaper informal work leaves buyers more to spend here',
+        'Buyers go to people in informal work instead',
+        toInformal,
+        ['informal_pay_crowding', 'nonwork_time_value'],
       ),
       cause(
         'others',

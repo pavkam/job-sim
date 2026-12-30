@@ -94,6 +94,20 @@ const MONEY_FACT = 'monetary_regime';
 const BANKS: Readonly<Record<string, string>> = {
   USD: 'the US Federal Reserve',
   EUR: 'the European Central Bank',
+  INR: 'the Reserve Bank of India',
+  ZAR: 'the South African Reserve Bank',
+  AUD: 'the Reserve Bank of Australia',
+  CHF: 'the Swiss National Bank',
+  HKD: 'the Hong Kong Monetary Authority',
+};
+/** Whose money is one that others hold on to or use. */
+const ISSUED: Readonly<Record<Iso3, string>> = {
+  USA: 'USD',
+  IND: 'INR',
+  ZAF: 'ZAR',
+  AUS: 'AUD',
+  CHE: 'CHF',
+  HKG: 'HKD',
 };
 /** What the members of a union use, and what a country uses that has no money of its own. */
 const USED: Readonly<Record<string, string>> = {
@@ -103,6 +117,8 @@ const USED: Readonly<Record<string, string>> = {
   ECCU: 'the Eastern Caribbean dollar',
   USD: 'the US dollar',
   EUR: 'the euro',
+  AUD: 'the Australian dollar',
+  CHF: 'the Swiss franc',
 };
 const decidedBy = (bank: string | undefined, used: string | undefined): Decides => ({
   ...(bank !== undefined && { decidedBy: bank }),
@@ -121,23 +137,33 @@ function moneyOf(country: Country): CountryDefinition['money'] {
     return still;
   }
   const category = key.slice(MONEY_FACT.length + 1);
-  const [regime, anchor = '', union = ''] = category.split('|');
+  const [regime, held = '', union = ''] = category.split('|');
+  const ANCHOR = 'anchor_currency:';
+  // Where the regime says no more than another currency, a fact of its own says which.
+  const other = Object.keys(country.facts).find(one => one.startsWith(ANCHOR));
+  const anchor = other?.slice(ANCHOR.length) ?? held;
   const why = whyOf(country, MONEY_FACT, category);
-  const known = factOf(country, 'policy_rate')?.value;
-  const rate = known ?? 0;
+  const rate = factOf(country, 'policy_rate')?.value;
   if (regime === 'target') {
-    return known === undefined ? still : { currency: ownCurrency(rate), why };
+    return rate === undefined ? still : { currency: ownCurrency(rate, ISSUED[country.iso3]), why };
   }
   if (regime === 'union' && anchor === 'none') {
     const weight = factOf(country, 'union_gdp_weight')?.value;
-    return known === undefined || weight === undefined
+    return rate === undefined || weight === undefined
       ? still
-      : { currency: sharedCurrency(rate, weight, decidedBy(BANKS.EUR, USED[union])), why };
+      : { currency: sharedCurrency(rate, weight, decidedBy(BANKS.EUR, USED[union]), 'EUR'), why };
   }
   if (regime === 'union' || regime === 'peg' || regime === 'basket' || regime === 'dollarised') {
     const used = (regime === 'dollarised' ? USED[anchor] : undefined) ?? USED[union];
     const kind = regime === 'union' ? 'peg' : regime;
-    return { currency: followingCurrency(kind, rate, decidedBy(BANKS[anchor], used)), why };
+    const code = ISSUED[country.iso3];
+    return {
+      currency: followingCurrency(kind, rate, decidedBy(BANKS[anchor], used), {
+        ...(BANKS[anchor] !== undefined && { follows: anchor }),
+        ...(code !== undefined && { code }),
+      }),
+      why,
+    };
   }
   return still;
 }
@@ -158,6 +184,16 @@ export function fromFacts(country: Country): CountryDefinition {
     industries: {},
   };
 }
+
+/** The same, with the money and the taxes that a country of model/ brings along. */
+export const withOwnRules = (
+  country: Country,
+  own: { readonly currency: Currency; readonly taxation: Taxation; readonly why: Why },
+): CountryDefinition => ({
+  ...fromFacts(country),
+  money: { currency: own.currency, why: own.why },
+  taxation: { rule: own.taxation, why: own.why },
+});
 
 /** Countries written by hand, by ISO code. */
 const WRITTEN: ReadonlyMap<Iso3, CountryDefinition> = new Map();

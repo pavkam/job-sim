@@ -48,6 +48,16 @@ export function movedWords(run: Run, entry: number): string {
   return `In ${month} ${year}, ${formatPeople(lost)} people lost their job, ${formatPeople(found)} found one.`;
 }
 
+/** Whether the series still moves after this month: "no change yet" only then, else "no change", as on the stage. */
+export function movesLater(values: ArrayLike<number>, baseline: number, entry: number): boolean {
+  for (let month = entry + 1; month < values.length; month++) {
+    if (Math.abs((values[month] ?? baseline) / baseline - 1) >= 0.0005) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /**
  * "10% lower": direction in words, never in red or green. From twice as much on nobody can picture the percentage, so it says
  * what it was at the start.

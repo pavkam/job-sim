@@ -224,6 +224,30 @@ const SAID: Readonly<Record<string, Said>> = {
     plain,
     "The study's large falls of income averaged #%. Beyond that we add no more deaths.",
   ],
+  state_rate_debt_own_money: [
+    plain,
+    'For each further percent of GDP that a state owes in money of its own, lenders ask # points more interest for ten years.',
+  ],
+  state_rate_debt_other_money: [
+    plain,
+    'For each further percent of GDP that a state owes in money it can’t issue, lenders ask # points more interest for ten years.',
+  ],
+  rent_average_follows_new: [
+    months,
+    'What new leases cost reaches the average rent of all tenants after about #.',
+  ],
+  fiscal_saving_most_a_year: [
+    points,
+    'In a year a state seldom saves more than about # of GDP by higher taxes or less spending.',
+  ],
+  fiscal_saving_most: [
+    points,
+    'In one long effort of several years a state seldom saves more than about # of GDP.',
+  ],
+  rent_new_contract_income: [
+    asPercent,
+    'For each 1% that people in a place earn less, the rent of a new lease there falls by #, as long as no homes are built or empty.',
+  ],
   bond_rate_policy_pass: [
     percent,
     'When the central bank keeps its rate higher, # of the rise reaches the rate on new long government debt, about half of it within a year.',
@@ -231,6 +255,14 @@ const SAID: Readonly<Record<string, Said>> = {
   bond_rate_per_debt: [
     plain,
     'Each point of public debt to GDP raises the rate on new long government debt by # of a point.',
+  ],
+  bond_extra_currency_union: [
+    plain,
+    'Where a state shares its money with others, each point of public debt to GDP raises the rate by # of a point more.',
+  ],
+  bond_extra_foreign_money: [
+    plain,
+    'If all of the debt were owed abroad in foreign money, each point of public debt to GDP would raise the rate by # of a point more.',
   ],
   bond_rate_per_debt_high: [
     plain,
@@ -246,7 +278,7 @@ const SAID: Readonly<Record<string, Said>> = {
   ],
   informal_absorption_share: [
     percent,
-    'Some years after losing a formal job, # of people work informally where as much of all work is informal as in Brazil, about 41%; elsewhere in proportion. The others are out of work.',
+    'In Brazil, # of the people who lost formal jobs worked informally some years later. The model doesn’t use this number, it is tested against it.',
   ],
   automation_cost_share_robots: [
     percent,
@@ -274,7 +306,7 @@ const SAID: Readonly<Record<string, Said>> = {
   ],
   nonwork_time_value: [
     percent,
-    'Time for rest, care and work at home is worth about # of the pay before tax in a full-time job. Benefits come on top.',
+    'Time for rest, care and work at home is worth about # of the pay before tax in a full-time job. Benefits come on top. So people take work only if it leaves them enough more.',
   ],
   informal_pay_gap: [
     percent,
@@ -282,7 +314,7 @@ const SAID: Readonly<Record<string, Said>> = {
   ],
   informal_pay_crowding: [
     value => percent(Math.abs(value) * 0.1),
-    'When a tenth more people work informally outside farming, informal pay falls by #. That fades over some years.',
+    'When a tenth more people work informally outside farming, informal pay falls by #, for as long as they are there. This was measured where their number grew by about half. A run can go far beyond that, and then the lowest and highest value say more than the middle one.',
   ],
   cost_price_pass_through: [
     percent,
@@ -671,11 +703,17 @@ const SAID: Readonly<Record<string, Said>> = {
   credit_threshold: [points, 'Banks hold back once bad loans have risen by #.'],
   credit_tightening: [percent, 'Each further point of bad loans cuts investment by #.'],
   investment_response: [asPercent, 'If companies sell 1% less, they invest # less.'],
-  resentment_without_work: [points, `${ONE_MORE} resentment rises by #.`],
-  resentment_pay: [points, 'With pay 1% lower, resentment rises by #.'],
+  resentment_without_work: [
+    asPercent,
+    `${ONE_MORE} # of those who still trust the state stop trusting it.`,
+  ],
+  resentment_pay: [
+    asPercent,
+    'With pay 1% lower, # of those who still trust the state stop trusting it.',
+  ],
   resentment_inequality: [
-    points,
-    'With inequality (Gini) one point higher, resentment rises by #.',
+    asPercent,
+    'With inequality (Gini) one point higher, # of those who still trust the state stop trusting it.',
   ],
   owners_share: [percent, 'We spread what owners get from profits among # of the workforce.'],
   violence_in_policing: [
@@ -788,6 +826,7 @@ const SAID: Readonly<Record<string, Said>> = {
     signedDollars,
     'When shares lose $1 of value, their owners spend # less each year.',
   ],
+  owners_patience: [percent, 'People value next year # less than this one.'],
   equity_flow_multiplier: [asPercent, 'When 1% of all shares are sold, share prices fall by #.'],
   sovereign_bond_flow_price: [
     asPercent,

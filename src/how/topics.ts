@@ -36,7 +36,7 @@ const RULES: readonly (readonly [RegExp, TopicId])[] = [
   ],
   [/^(ai_|use_|robots_)/, 'technology'],
   [/^(spending_(elasticity|cut)|construction_cut)_/, 'kinds'],
-  [/^informal_/, 'informal'],
+  [/^(informal_|nonwork_time)/, 'informal'],
   [
     /^(suicide|alcohol|overdose|mental|mortality|illness_(?!cost)|fertility)|disabled|recovery_from_illness/,
     'health',

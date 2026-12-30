@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { NODE_IDS, type MetricId, type PlaceId, type Run, type Scenario } from '../../contract';
+import { resentmentOf } from '../model/society';
 import { byGroup, openProofs, told, type Case } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
@@ -117,6 +118,37 @@ describe('debts and society', () => {
         const died = run.people[place('diedEarly')]!;
         const m = died.findIndex((value, m) => m > 0 && value < died[m - 1]!);
         expect(m, told(one, `month ${m}: ${died[m - 1]} -> ${died[m]}`)).toBe(-1);
+      }
+    }
+  });
+
+  // Theory: a reason turns only those who still trust the state, and who is hit by two counts once (D3).
+  it('D3 resentment stays a share of people, and its reasons add up', () => {
+    const steps = [-5, -1, -0.1, -1e-12, 0, 1e-12, 0.1, 1, 5, 50];
+    for (const distrust of [0, 0.2, 0.7, 1]) {
+      let before = 0;
+      for (const without of steps) {
+        const [value, parts] = resentmentOf(distrust, { without, pay: 0 });
+        expect(value).toBeGreaterThanOrEqual(before);
+        expect(value).toBeLessThanOrEqual(1);
+        expect(distrust + parts.without + parts.pay).toBeCloseTo(value, 12);
+        before = value;
+      }
+      // Both together turn as many as the second does among those whom the first left.
+      const [first] = resentmentOf(distrust, { without: 0.3, pay: 0 });
+      const [both] = resentmentOf(distrust, { without: 0.3, pay: 0.2 });
+      expect(both).toBeCloseTo(resentmentOf(first, { without: 0, pay: 0.2 })[0], 12);
+    }
+    for (const { one, runs } of triples) {
+      for (const run of runs) {
+        const { baseline, values, causes } = run.metrics.resentment;
+        for (let m = 1; m <= run.months; m++) {
+          const parts = causes.reduce((sum, cause) => sum + cause.values[m]!, 0);
+          expect(values[m], told(one, `month ${m}`)).toBeLessThanOrEqual(1);
+          expect(Math.abs(baseline + parts - values[m]!), told(one, `month ${m}`)).toBeLessThan(
+            WHOLE,
+          );
+        }
       }
     }
   });

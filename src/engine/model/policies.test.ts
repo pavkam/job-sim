@@ -262,10 +262,13 @@ describe('training and help with the search', () => {
     const placed = all.metrics.employed.causes.find(({ id }) => id === 'trained')!.values;
     const longest = EXAMPLE_EFFECTS.find(({ id }) => id === 'almp_employment_long')!.default;
     for (const month of [12, 60, 120]) {
-      // Everyone who was trained counts in the studies, also those who have stopped looking since.
+      // Everyone who was trained counts in the studies, also those who have stopped looking or took informal work since.
       const without = all.people
         .slice(GROUP_IDS.length)
-        .reduce((sum, values) => sum + values[month]! - values[0]!, placed[month]!);
+        .reduce(
+          (sum, values) => sum + values[month]! - values[0]!,
+          placed[month]! + all.informal[month]!,
+        );
       expect(placed[month]!).toBeGreaterThan(0);
       expect(placed[month]!).toBeLessThanOrEqual(1.01 * longest * without + 1);
     }

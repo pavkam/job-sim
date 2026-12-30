@@ -120,20 +120,17 @@ Someone out of work because of the shock who gets such a place pushes the person
 
 - **Retiring at once.** `early_retirement` of those laid off retire and stay away. Laid off means jobs drawn as lost and jobs lost because sales fell (`dismiss`). Those who lose a place in normal turnover, those hired only while pay was low and let go when it rises, and those whose place the state takes over don't retire at once, and the illness, crime and early deaths below don't follow them either.
 - **Stopping to look.** Each month `exit_workforce` of those out of work because of the shock stop looking. Of those, `return_to_workforce` start again each month, with the same rights and chances as others who lost their job when they did. While they don't look they get neither benefits nor support, but their savings last as long.
-- **Informal work.** People without income fall back on informal work, the more where more of all work is informal, and fewer where more have already crowded in:
+- **Informal work.** Each month some of those out of work find a place in informal work, and each takes it if it leaves them more than what they have ([People take what leaves them more](#people-take-what-leaves-them-more)):
 
 $$
-a = \min\Big(0.99,\ a_{\text{BRA}}\,\frac{s}{s_{\text{BRA}}}\Big), \qquad \iota = 1 - (1 - a)^{1/T}, \qquad k_m = \max\Big(0,\ 1 + \kappa\,\frac{C_m}{F}\Big)
+\iota_{g,m} = f\,s_g\,\beta_m\,c_d\,\tau(O_{g,m},\,H), \qquad k_m = \Big(1 + \frac{C_m}{F}\Big)^{\kappa}
 $$
 
-$$
-\iota_m = \min\Big(\iota\,k_m,\ \frac{\max(0,\ a\,k_m\,(I_m + N_m) - I_m)}{N_m}\Big)
-$$
-
-- $a$: part of those who lost their place who work informally some years later (`absorbed`). $a_{\text{BRA}}$: `informal_absorption_share`, 0.4, measured in Brazil, where $s_{\text{BRA}}$ = 40.7% of all work was informal in 2014 (data/episodes). $s$: the country's `informal_share`. There is no threshold: where little work is informal, few find it.
-- $T$: the months after which `informal_absorption_share` was measured, 60. With a chance $\iota$ each month, $a$ of a group without income would have taken informal work after $T$ months.
-- $k_m$: what crowding leaves of informal pay (`crowded`). $\kappa$: `informal_pay_crowding`, −0.5, the per cent that informal pay falls for each per cent more people who crowd in. $I_m$: people who fell back on informal work. $C_m$: those of them who still crowd it (below: how that fades). $F$: people in informal work outside farming at the start (`informal_share_nonfarm`), where laid-off city workers go. Where that share isn't published, it is all informal work less the farm jobs.
-- $\iota_m$: the chance in month $m$. Where crowding has cut informal pay, fewer take it up, and at most $a\,k_m$ of all who lost their place and are without income or in informal work ($I_m + N_m$) are in informal work. $N_m$: people without income.
+- $\iota_{g,m}$: the chance in month $m$ of someone from group $g$ who has $H$ to live on: unemployment benefits, the answer's longer benefits, support, or nothing. Who works loses that money. By law it is so nearly everywhere; where nobody checks, some keep it, and more would work.
+- $f\,s_g$: how fast. In normal times $f$ of those out of work find work in a month (`job_finding_rate`), and $s_g$ of the places are informal: outside farming `informal_share_nonfarm`, on farms what is left of `informal_share`. Where the first isn't published, farm work is taken as all informal. The chance of one person doesn't fall when more people look, as it does for places in companies: who starts something small needs customers, not a vacancy, and customers come with lower pay ($k_m$). That is the theory of search with free entry.
+- $\beta_m$: the part of those out of work who are more than in normal times. The others only take the places of people who leave, as they did before the shock. So people fall back on informal work only while more people look for a job than before.
+- $c_d$: after $d$ months without work offers come more rarely, of this kind as of any other.
+- $k_m$: what crowding leaves of informal pay (`crowded`). $\kappa$: `informal_pay_crowding`, −0.5, the per cent that informal pay falls for each per cent more people. $C_m$: those who fell back. It is one demand curve, so pay stays lower for as long as they are there. $F$: people in informal work outside farming at the start, where laid-off city workers go.
 
 They stay in their group, count as working and earn less, for two reasons. Losing a job costs $p$ = `lasting_pay_loss` whatever comes next, as for those hired again. And informal work pays the same person $g$ = `informal_pay_gap` less than formal work, $w_i = (1 - g)\,w_f$. The usual pay of a group already mixes both kinds of work, $W = s\,w_i + (1 - s)\,w_f$, so as a share of it they earn
 
@@ -141,11 +138,43 @@ $$
 (1 - p)\,\frac{1 - g}{1 - g\,s}\,k_m
 $$
 
-which is $(1 - p)(1 - g)\,k_m$ where all work is formal, and close to $(1 - p)\,k_m$ where nearly all is informal, as in India: the usual pay there is mostly informal pay already, and the gap isn't counted again on top of it. Whoever is hired back from informal work takes $p$ on the new job instead, once. Crowding falls on those who fell back, not on those in informal work at the start, and it fades: of those who crowd, $1/T$ a month stop doing so as customers adjust, $T$ = the months of `informal_pay_crowding`. They compete for the jobs that come back or open in their group and for the new jobs drawn, not for places in normal turnover, and `informal_still_looking` of them also hold pay down like others who look. No company hired them, so they add nothing to what is produced: they share what customers already spend. For debt, homes and crime they count as without work for the part of their pay they lost. In normal times that way is open too, and still some people are out of work. So people fall back on informal work only while more people look for a job than before the shock, and where new jobs leave fewer looking, that many in informal work look for a job again.
+which is $(1 - p)(1 - g)\,k_m$ where all work is formal, and close to $(1 - p)\,k_m$ where nearly all is informal, as in India: the usual pay there is mostly informal pay already, and the gap isn't counted again on top of it. Whoever is hired back from informal work takes $p$ on the new job instead, once. Crowding falls on everyone in informal work outside farming, also on those who were there at the start: they sell to the same customers. They compete for the jobs that come back or open in their group and for the new jobs drawn, not for places in normal turnover, and `informal_still_looking` of them also hold pay down like others who look. No company hired them, and their customers pay them ([Who pays informal work](#who-pays-informal-work)). For debt, homes and crime they count as without work for the part of their pay they lost. Where new jobs leave fewer people looking than in normal times, that many of those in informal work look for a job again.
 
-**Why.** `exit_workforce` is the median monthly flow from unemployment out of the workforce in 31 European countries (Eurostat). `return_to_workforce` was set so that the model matches unemployment and the workforce of Greece in 2013. `early_retirement` is our judgement. Of those who lost formal jobs to Brazil's tariff cuts, 0.41 worked informally by 2000 and nearly all by 2010 (Dix-Carneiro and Kovak 2019), 0.43 where labour inspection was strict and nearly all where it was weak (Ponczek and Ulyssea 2022). In a downturn fewer formal workers move to informal work at first (Bosch and Maloney 2008), and in Brazil 2015-17, South Africa 2009, Colombia and Mexico 2020 informal work shrank too. So the model reaches 0.4 after five years, not in the first. That it scales with the informal share of each country, and that lower pay slows entry, is our judgement. In Brazil informal pay fell 0.85% for 1% more informal workers by 2000, and the fall had gone by 2010 (Dix-Carneiro and Kovak). That is an upper bound, so we take half of it, 0.5, and let it fade over about five years. Measured before the latest changes to informal pay: without the rule, unemployment in India rose by 18 points and stayed there. Before people looked for a job again once fewer were looking than in normal times, India ended the story "Two hard years" with more people at work than without them. `informal_still_looking` is the middle of nothing and everything, because nobody has measured it.
+**Why.** `exit_workforce` is the median monthly flow from unemployment out of the workforce in 31 European countries (Eurostat). `return_to_workforce` was set so that the model matches unemployment and the workforce of Greece in 2013. `early_retirement` is our judgement. How many end up in informal work is no number of ours: it follows from the pay there, the country's benefits, how fast people find work and how much of all work is informal. Studies test it. Of those who lost formal jobs to Brazil's tariff cuts, 0.41 worked informally by 2000 and nearly all by 2010 (Dix-Carneiro and Kovak 2019, `informal_absorption_share`), 0.43 where labour inspection was strict and nearly all where it was weak (Ponczek and Ulyssea 2022). <!-- n:informal-brazil -->In the engine, of those in Brazil who lose their place in a cut of 5% of the jobs, 35% live from informal work after five years and 72% after fifteen<!-- /n -->. That is somewhat less than the studies found. A lower `nonwork_time_value` would come closer, but that number was measured on its own, and we don't change it to fit a study of informal work. What the engine doesn't have is inspection. In a downturn fewer formal workers move to informal work at first (Bosch and Maloney 2008), and in Brazil 2015-17, South Africa 2009, Colombia and Mexico 2020 informal work shrank too: its customers had less to spend, which the engine doesn't have. In Brazil informal pay fell 0.85% for 1% more informal workers by 2000, and the fall had gone by 2010 (Dix-Carneiro and Kovak). That is an upper bound, so we take half of it, 0.5. We don't let it fade by a clock: less crowding has to come from people leaving. The study saw informal work grow by about half. In a run it can double or more, and there the low and the high value say more than the default. `informal_still_looking` is the middle of nothing and everything, because nobody has measured it.
 
 Illness, crime and early deaths after a layoff are on [Illness, crime and early deaths](health.md). Worry about jobs makes those still at work save more and get up to 1% less done: see [Spending](spending.md).
+
+## People take what leaves them more
+
+Someone has $H$ and is offered $O$, both in money in the hand, a year. Taking the offer costs them something else: time for the family, the home and rest, or a move. What that is worth differs from person to person and from month to month, spread evenly from nothing to twice its mean $Z$. So the share who take the offer is
+
+$
+\tau(O, H) = \min\Big(1,\ \max\Big(0,\ \frac{O - H}{2Z}\Big)\Big), \qquad Z = z\,\hat w_g
+$
+
+- $z$: `nonwork_time_value`, what time without work is worth, as a share of pay. The one number about behaviour here, with a range: 0.6 of pay before tax, from 0.4 to 1. Two field experiments measured it and agree, 0.58 for people looking for work in the United States and 0.60 for farming households in Kenya ([research](../research/nonwork.md)). Benefits aren't in it, they are in $H$. $\hat w_g$: the usual pay of the group before tax.
+- Informal work for someone out of work: $O$ is what informal work pays them this month, crowding included. The gap $g$ to formal pay was measured before tax, where most people pay no income tax. We take it from pay after tax everywhere: where pay is taxed, people would move until both kinds of work leave them about as much; $H$ their benefit, support or nothing.
+- A job from the state for someone out of work: $O$ is the state's pay after tax ([the answers](answers.md)).
+- A job from the state for someone in informal work: both are work, so $Z = 0$ and only the pay counts. So many leave that informal pay, with fewer in it, rises to what the state pays.
+
+In code: [`takes`](../../src/engine/model/choice.ts), used in [`fallingBack`](../../src/engine/model/labour.ts) and [`hireForState`](../../src/engine/model/labour.ts).
+
+## Who pays informal work
+
+Their customers do. What a newcomer earns, buyers spend with them and so not elsewhere. With $E_m$ what all newcomers earn, $E^{\text{there}}$ what those who did informal work outside farming before earned at the start, and $k_m$ from above:
+
+$$
+V_m = E^{\text{there}}\,(1 - k_m), \qquad N_m = E_m - V_m
+$$
+
+- $V_m$: what those who were there before lose, since more people share their customers.
+- $N_m$: what companies sell less. It is spread over the kinds of business as households spend. Below 0, cheaper informal work leaves buyers more to spend at companies.
+
+So informal work moves money and makes none. On impact GDP stays: $N_m$ is made in informal work instead of in companies. What follows depends on who has the money now: people who spend nearly all of it, instead of companies that need fewer people and build less. Informal pay is in the hand, without income tax or social contributions, and it is no cost of companies. The central bank sees that companies sell less.
+
+In code: [`informalBooks`](../../src/engine/model/informal.ts). The run shows it as a series of its own, `informalIncome`, with these two parts as its causes.
+
+**What it leaves out.** Nobody asks whether what is left is enough to live on. The run says how far informal pay falls, and that is all.
 
 ## Occupations
 
@@ -159,15 +188,15 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 | Month | Office jobs | Benefits | No income | Stopped looking | Unemployment |
 | --- | --- | --- | --- | --- | --- |
 | 0 | 14,049,721 | 2,051,365 | 5,546,283 | 0 | 4.28% |
-| 1 | 13,932,687 | 2,088,605 | 5,609,809 | 13,934 | 4.34% |
-| 12 | 12,664,590 | 2,417,512 | 6,473,187 | 187,035 | 5.02% |
-| 24 | 12,719,089 | 2,317,918 | 6,523,120 | 171,943 | 4.99% |
-| 60 | 12,740,118 | 2,231,902 | 6,180,480 | 96,292 | 4.74% |
+| 1 | 13,933,013 | 2,088,511 | 5,609,531 | 13,934 | 4.34% |
+| 12 | 12,679,424 | 2,412,963 | 6,454,557 | 185,363 | 5.00% |
+| 24 | 12,742,463 | 2,310,232 | 6,483,686 | 168,324 | 4.96% |
+| 60 | 12,768,635 | 2,218,959 | 6,127,696 | 90,602 | 4.71% |
 
 - In month 1, 117,081 office jobs end. 3% retire at once. Of the rest, 37% have a right to benefits. Basic support replaces only 6% of pay there, less than the 10% from which it counts, so the others have no income.
-- By month 12 all 1,404,972 drawn jobs are gone, but office work has only 1,385,131 fewer jobs: some of those laid off found office work again.
-- Unemployment rises by 0.7 points in the first year, less than the 0.8 points of the workforce that the drawn losses alone would make, because people find work, trade places and stop looking. After five years it is 4.74%. In this story no new jobs are drawn, so the only jobs that open are those that lower pay opens and those that customers bring back.
-- After two years 204,000 people have been out of work for a year or longer because of the shock.
+- By month 12 all 1,404,972 drawn jobs are gone, but office work has only 1,370,297 fewer jobs: some of those laid off found office work again.
+- Unemployment rises by 0.7 points in the first year, less than the 0.8 points of the workforce that the drawn losses alone would make, because people find work, trade places and stop looking. After five years it is 4.71%. In this story no new jobs are drawn, so the only jobs that open are those that lower pay opens and those that customers bring back.
+- After two years 196,000 people have been out of work for a year or longer because of the shock.
 <!-- /example -->
 
 ## What it leaves out

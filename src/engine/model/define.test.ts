@@ -44,6 +44,20 @@ describe('definitions of countries', () => {
       members: 'the US dollar',
     });
     expect(moneyOf('basket|composite|none').currency.decides).toEqual({});
+    // Where the regime says only "other", a fact of its own says whose money it is. Without it nobody is followed.
+    expect(moneyOf('peg|other|none').currency.follows).toBeUndefined();
+    expect(moneyOf('peg|other|none', { 'anchor_currency:INR': 1 }).currency).toMatchObject({
+      follows: 'INR',
+      decides: { decidedBy: 'the Reserve Bank of India' },
+    });
+    expect(moneyOf('dollarised|other|none', { 'anchor_currency:AUD': 1 }).currency).toMatchObject({
+      follows: 'AUD',
+      decides: { decidedBy: 'the Reserve Bank of Australia', members: 'the Australian dollar' },
+    });
+    // A money that nobody follows a bank for, though a fact names it, stays on its own.
+    expect(
+      moneyOf('peg|other|none', { 'anchor_currency:XXX': 1 }).currency.follows,
+    ).toBeUndefined();
     expect(
       ['peg|USD|none', 'basket|composite|none', 'dollarised|USD|none'].map(one => kindOf(one)),
     ).toEqual(['peg', 'basket', 'dollarised']);

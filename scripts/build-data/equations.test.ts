@@ -29,5 +29,9 @@ describe('the model as equations', () => {
   it('reads TeX aloud in plain characters', () => {
     expect(spokenOf(String.raw`u_m = \frac{U_m}{E_m + U_m}`)).toBe('u_m = (U_m) / (E_m + U_m)');
     expect(spokenOf(String.raw`E_m = \sum_g P_{g,m}`)).toBe('E_m = sum over g of P_g,m');
+    expect(spokenOf(String.raw`i_m = \max(\bar\imath,\ i_0)`)).toBe(
+      'i_m = the largest of (i, i_0)',
+    );
+    expect(spokenOf(String.raw`\frac{\ln \frac{x}{\mu_i}}{\sigma}`)).toBe('(ln (x) / (μ_i)) / (σ)');
   });
 });

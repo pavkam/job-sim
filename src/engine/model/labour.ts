@@ -13,8 +13,9 @@ import {
   type Scenario,
 } from '../../contract';
 import type { Book } from './book';
+import { takes } from './choice';
+import { informalBooks } from './informal';
 import { Ledger } from './ledger';
-import { episodeRecord } from './limits';
 import type { Work } from './month';
 import { clamp, sumOf } from './numbers';
 import type { Rules } from './rules';
@@ -94,33 +95,12 @@ export function beginLabour(input: LabourInput) {
   const supportReach = clamp(fact('assistance_coverage'), 0, 1);
   const supported = supportRate >= e.supportFrom ? supportReach : 0;
   const deathRate = fact('working_age_death_rate') / 100_000 / 12;
-  /**
-   * Of those who lost a formal job, the part who work informally after `informalMonths` (informal_absorption_share): 0.4 in Brazil,
-   * where 40.7% of work was informal in 2014 (data/episodes). Elsewhere in proportion to how much of all work is informal, at most
-   * nearly all. So there is no threshold: where little work is informal, few find it.
-   */
-  const absorbed = clamp(
-    (e.informalAbsorbed * fact('informal_share')) / episodeRecord('BRA', 'informal_share', 2014),
-    0,
-    0.99,
-  );
-  /**
-   * Chance in a month that someone without income takes informal work: after a year about a quarter of `absorbed` have, after
-   * `informalMonths` all of it, and later a little more, as in Brazil, where by twenty years on nearly all had.
-   */
-  const intoInformal = 1 - (1 - absorbed) ** (1 / e.informalMonths);
   /** People in informal work at the start. Those who fall back share what its customers spend with them. */
   const informal0 = fact('informal_share') * working0;
   /**
    * The part of their old pay that those who fell back on informal work lose. More of them crowd the same customers, so the pay
    * of each falls by informal_pay_crowding per cent for each per cent more informal workers.
    */
-  /** What crowding leaves of the pay in informal work: 1 at the start, 0 where it would feed nobody more. */
-  let crowdPool = 0;
-  let informalBefore = 0;
-  /** Those who fell back and still crowd: newcomers do, and over `informalCrowdingMonths` the customers adjust to them. */
-  const crowding = (): number => Math.max(0, crowdPool + sumOf(informal) - informalBefore);
-  const fade = e.informalCrowdingMonths > 0 ? 1 - 1 / e.informalCrowdingMonths : 1;
   /**
    * Those who fall back crowd informal work outside farming, where laid-off people go: ILO's informal share outside agriculture
    * times the workers outside farming. Where it isn't published, farm work is taken as all informal and the rest is what is left.
@@ -132,8 +112,19 @@ export function beginLabour(input: LabourInput) {
       ? Math.max(0, informal0 - farmJobs)
       : clamp(nonFarmShare, 0, 1) * Math.max(0, working0 - farmJobs);
   const crowdedBase = nonFarm > 0 ? nonFarm : informal0;
+  /** What crowding leaves of informal pay: 1 at the start. One demand curve: it stays while the people do. */
   const crowded = (): number =>
-    crowdedBase > 0 ? Math.max(0, 1 + (e.informalCrowding * crowding()) / crowdedBase) : 0;
+    crowdedBase > 0 ? (1 + sumOf(informal) / crowdedBase) ** e.informalCrowding : 0;
+  /**
+   * How many of those out of work find a place in informal work in a month, in normal times: the country's `job_finding_rate`, times
+   * the part of the places that is informal, on farms and outside them. The chance of one person doesn't fall when more look: who
+   * starts something small needs customers, not a vacancy, and more customers come with lower pay (`crowded`).
+   */
+  const farmInformal = farmJobs > 0 ? clamp((informal0 - nonFarm) / farmJobs, 0, 1) : 0;
+  const cityInformal = working0 > farmJobs ? clamp(nonFarm / (working0 - farmJobs), 0, 1) : 0;
+  /** The part of the people of a group who are in the informal work that newcomers crowd: outside farming. */
+  const informalThere = GROUP_IDS.map(id => (id === 'farming' ? 0 : cityInformal));
+  const places = GROUP_IDS.map(id => finding * (id === 'farming' ? farmInformal : cityInformal));
   /**
    * What someone who fell back earns, as a share of the group's usual pay, before crowding. Two things: losing a job costs
    * `lasting_pay_loss` whatever comes next, as for those hired again; and informal work pays the same person `informal_pay_gap`
@@ -142,8 +133,8 @@ export function beginLabour(input: LabourInput) {
    * mostly informal pay already, and the gap is not counted again on top of it. Who is hired back from there takes
    * `lasting_pay_loss` on the new job instead, once.
    */
-  const informalPaid =
-    ((1 - e.payLoss) * (1 - e.informalGap)) / (1 - e.informalGap * fact('informal_share'));
+  const informalToUsual = (1 - e.informalGap) / (1 - e.informalGap * fact('informal_share'));
+  const informalPaid = (1 - e.payLoss) * informalToUsual;
   const informalLost = (): number => 1 - informalPaid * crowded();
   const crimeRate = (e.crime * fact('theft_rate')) / 100_000 / 12;
   const dropWith = (part: number): number =>
@@ -181,6 +172,17 @@ export function beginLabour(input: LabourInput) {
   const averageAfterTax = (start.labourIncome / working0) * (1 - start.taxOnPay);
   /** Everyone on support gets the same, whatever they earned. */
   const supportPay = averageAfterTax * supportRate;
+  /**
+   * What time without work is worth to someone, a year: for the family, the home, rest. It was measured as a share of pay before
+   * tax. Labour income also holds what companies pay on top of that, and in some countries more than surveys of pay find, so it is
+   * at least pay after tax and at most all of it.
+   */
+  const ownTime = income.map((own, g) => e.ownTime * clamp(own * start.payPart, afterTax[g]!, own));
+  /**
+   * What someone from each group has in the hand from informal work. The gap to formal pay was measured before tax, where most pay no
+   * income tax. Where they do, people would move until both leave them about as much, so it is taken from pay after tax everywhere.
+   */
+  const informalInHand = (g: number): number => afterTax[g]! * informalPaid * crowded();
 
   /** Part of the people with a right to benefits who still get them after so many months. */
   const paid = Float64Array.from({ length: BINS + 1 }, (_, d) => clamp(benefitMonths - d, 0, 1));
@@ -224,6 +226,7 @@ export function beginLabour(input: LabourInput) {
   /** People out of work because of the shock for a year or longer. */
   const longOut = new Float64Array(months + 1);
   const informalOut = new Float64Array(months + 1);
+  const informalPay = new Float64Array(months + 1).fill(1);
   /** People out of work before the shock: on benefits, on support, or without income. */
   const support0 = Math.round(start.noIncome * supported);
   const beforeAtStart = {
@@ -253,6 +256,8 @@ export function beginLabour(input: LabourInput) {
   const lostToSales = zeros();
   /** People who took informal work after losing their job. They are at work, but no company hired them. */
   const informal = zeros();
+  /** What all of them together earn a year, by group, at prices as they are. */
+  const informalEarned = zeros();
   const atWork = zeros();
   const gainedByPay = zeros();
   const filled = zeros();
@@ -436,6 +441,8 @@ export function beginLabour(input: LabourInput) {
   const onLonger = zeros();
   /** Basic support that goes on inside those longer benefits, in dollars a year. */
   let supportInLonger = 0;
+  /** Part of those without unemployment benefits who get longer ones from the answer. */
+  let longerPart = 0;
   let paidOut = 0;
   /** How hard people out of work look, compared with today. */
   let effort = 1;
@@ -673,24 +680,32 @@ export function beginLabour(input: LabourInput) {
   const lookingMore = (): number => allBefore() + sumOf(covered) + sumOf(others) - unemployed0;
 
   /**
-   * Chance in a month that someone without income falls back on informal work. In normal times that way is open too, and still some
-   * people are out of work. So a shock can bring their number back down to that, but not below.
+   * Chance in a month that someone out of work takes informal work, by group and by what they live on: benefits, longer benefits from
+   * the answer, support, or nothing. Who works loses the money for people out of work, so each compares the two. In normal times that
+   * way is open too, and still some people are out of work: those who come and go then are in `turnover`. So more places come only
+   * for those who look beyond that number.
    */
-  function fallingBack(): number {
-    if (intoInformal <= 0) {
-      return 0;
-    }
-    let without = 0;
-    for (let at = 0; at < covered.length; at++) {
-      without += covered[at]! * (1 - onMoney[at % BINS]!) + others[at]! * (1 - reached);
-    }
-    // Where crowding has taken part of what informal work pays, fewer take it up. And informal work feeds only so many: of all who
-    // lost their place, at most `absorbed` times what crowding leaves of its pay work there.
-    const already = sumOf(informal);
-    const room = Math.max(0, absorbed * crowded() * (already + without) - already);
-    const chance = without > 0 ? Math.min(intoInformal * crowded(), room / without) : 0;
-    const wanted = without * chance;
-    return wanted > 0 ? chance * clamp(lookingMore() / wanted, 0, 1) : 0;
+  function fallingBack() {
+    const all = sumOf(covered) + sumOf(others);
+    const beyond = all > 0 ? clamp(lookingMore() / all, 0, 1) : 0;
+    return GROUP_IDS.map((_, g) => {
+      const offer = informalInHand(g);
+      const own = afterTax[g]!;
+      const chanceWith = (has: number): number =>
+        places[g]! * beyond * takes(offer, has, ownTime[g]!);
+      const support = chanceWith(Math.min(supportPay, own));
+      return {
+        benefits: chanceWith(own * rate),
+        // Of those whom the state reaches without unemployment benefits, some have the answer's longer benefits, some support.
+        reached:
+          reached > 0
+            ? (longerPart * chanceWith(own * e.benefitFloor) +
+                (1 - longerPart) * supported * support) /
+              reached
+            : 0,
+        nothing: chanceWith(0),
+      };
+    });
   }
 
   /** Where new jobs leave fewer people looking than in normal times, that many of those in informal work look for a job again. */
@@ -723,7 +738,9 @@ export function beginLabour(input: LabourInput) {
       const ills: [number, number] = [0, 0];
       const deaths: [number, number] = [0, 0];
       const crimes: [number, number] = [0, 0];
-      let toInformal = 0;
+      /** Into informal work, from benefits or support and from nothing. */
+      const toInformal: [number, number] = [0, 0];
+      const falls = fallBack[g]!;
       let expired = 0;
       let carriedCovered = 0;
       let carriedOthers = 0;
@@ -804,10 +821,21 @@ export function beginLabour(input: LabourInput) {
           deaths[1] += without * death;
           crimes[0] += withPay * crimeWithMoney;
           crimes[1] += without * crime;
-          toInformal += without * fallBack;
+          // The longer without work, the fewer offers of any kind.
+          const offers = chance[d]!;
+          const fallCovered =
+            onMoney[d]! > 0
+              ? (offers * (paid[d]! * falls.benefits + (1 - paid[d]!) * reached * falls.reached)) /
+                onMoney[d]!
+              : 0;
+          const fallReached = offers * falls.reached;
+          const fallOut = offers * falls.nothing;
+          toInformal[0] += coveredPaid * fallCovered + othersPaid * fallReached;
+          toInformal[1] += without * fallOut;
           const stay = 1 - e.exit - ill - death;
-          const stayPaid = Math.max(0, stay - crimeWithMoney);
-          const stayOut = Math.max(0, stay - crime - fallBack);
+          const stayCovered = Math.max(0, stay - crimeWithMoney - fallCovered);
+          const stayReached = Math.max(0, stay - crimeWithMoney - fallReached);
+          const stayOut = Math.max(0, stay - crime - fallOut);
           const next = Math.min(d + 1, BINS - 1);
           // Those who look again have the rights and the chances of the others who lost their job when they did.
           const backCovered = pc * e.comeBack;
@@ -815,14 +843,18 @@ export function beginLabour(input: LabourInput) {
           const backPaid = backCovered * onMoney[next]! + backOthers * reached;
           backOnPay += backPaid;
           backOnNothing += backCovered + backOthers - backPaid;
-          const coveredStill = coveredPaid * stayPaid + (c - coveredPaid) * stayOut;
-          const othersStill = othersPaid * stayPaid + (o - othersPaid) * stayOut;
+          const coveredStill = coveredPaid * stayCovered + (c - coveredPaid) * stayOut;
+          const othersStill = othersPaid * stayReached + (o - othersPaid) * stayOut;
           const c2 = coveredStill + backCovered;
           const o2 = othersStill + backOthers;
           const pc2 = pc - backCovered + c * e.exit;
           const po2 = po - backOthers + o * e.exit;
           // Benefits end for some, and support starts for some of those without income.
-          expired += withPay * stayPaid - coveredStill * onMoney[next]! - othersStill * reached;
+          expired +=
+            coveredPaid * stayCovered +
+            othersPaid * stayReached -
+            coveredStill * onMoney[next]! -
+            othersStill * reached;
           if (next > d) {
             carriedCovered = c2;
             carriedOthers = o2;
@@ -862,8 +894,9 @@ export function beginLabour(input: LabourInput) {
       leave('ill', ills);
       leave('diedEarly', deaths);
       leave('crime', crimes);
-      informal[g]! += toInformal;
-      ledger.add('noIncome', GROUP_IDS[g]!, toInformal);
+      informal[g]! += toInformal[0] + toInformal[1];
+      ledger.add('benefits', GROUP_IDS[g]!, toInformal[0]);
+      ledger.add('noIncome', GROUP_IDS[g]!, toInformal[1]);
       const recovered = Math.max(0, away.ill[g]! - disabledEarly[g]!) * e.recovery;
       // Those who left early reach the usual pension age. Someone young looks for work in their place, without a right to benefits.
       const retiredOld = retiredEarly[g]! * retiredReach;
@@ -953,6 +986,7 @@ export function beginLabour(input: LabourInput) {
     paidOut = part * forLonger + higher * forHigher;
     supportInLonger = 0;
 
+    longerPart = part;
     const now = part + (1 - part) * supported;
     for (let g = 0; g < GROUPS; g++) {
       const own = money[g]!;
@@ -982,15 +1016,37 @@ export function beginLabour(input: LabourInput) {
   }
 
   /**
-   * The answer "jobs from the state": for those who look for work and get no unemployment benefits, as many as the budget pays.
-   * They are counted in the group that cares and teaches.
+   * The answer "jobs from the state": for those who look for work and get no unemployment benefits, and for those in informal work, as
+   * many as the budget pays and as want one. They compare what it pays with what they have. They are counted in the group that cares
+   * and teaches.
    */
   function hireForState(): void {
-    // Who fell back on informal work would rather have one of these jobs too.
-    let waiting = sumOf(informal);
-    for (let at = 0; at < covered.length; at++) {
-      waiting += covered[at]! * (1 - paid[at % BINS]!) + others[at]!;
-    }
+    const offer = statePay * (1 - start.taxOnPay);
+    const crowd = sumOf(informal);
+    let waiting = 0;
+    const willing = GROUP_IDS.map((_, g) => {
+      const own = afterTax[g]!;
+      const fromSupport = takes(offer, Math.min(supportPay, own), ownTime[g]!);
+      const fromNothing = takes(offer, 0, ownTime[g]!);
+      let unpaid = 0;
+      for (let d = 0; d < BINS; d++) {
+        unpaid += covered[g * BINS + d]! * (1 - paid[d]!) + others[g * BINS + d]!;
+      }
+      // Both are work. So many leave informal work that what it pays the others rises to what the state pays.
+      const usual = own * informalPaid;
+      const equal =
+        e.informalCrowding < 0 && usual > 0
+          ? crowdedBase * ((offer / usual) ** (1 / e.informalCrowding) - 1)
+          : offer > usual
+            ? 0
+            : Infinity;
+      const leaving = crowd > 0 ? informal[g]! * clamp(1 - Math.max(0, equal) / crowd, 0, 1) : 0;
+      // How many of both together take the job. In the books they leave alike: support reaches a fixed part of whoever is left, so
+      // counted apart more people without income would leave than there are.
+      const taking = supported * fromSupport + (1 - supported) * fromNothing;
+      waiting += unpaid * taking + leaving;
+      return { taking, leaving };
+    });
     const now = sumOf(hiredByState);
     const room = Math.max(0, budget / statePay - now);
     // Places of those whose time is over are filled at once, new ones take as long as companies need to adapt.
@@ -998,25 +1054,27 @@ export function beginLabour(input: LabourInput) {
     const part = waiting > 0 ? wanted / waiting : 0;
     for (let g = 0; g < GROUPS; g++) {
       const own = money[g]!;
-      let count = 0;
+      const { taking, leaving } = willing[g]!;
+      const taken = part * taking;
+      let unpaid = 0;
       for (let d = 0; d < BINS; d++) {
         const at = g * BINS + d;
-        const [c, o] = [covered[at]! * (1 - paid[d]!) * part, others[at]! * part];
-        covered[at]! -= c;
-        others[at]! -= o;
-        count += c + o;
+        const [c, o] = [covered[at]! * (1 - paid[d]!), others[at]!];
+        covered[at]! -= c * taken;
+        others[at]! -= o * taken;
+        unpaid += c + o;
       }
-      const wereInformal = informal[g]! * part;
+      const wereInformal = part * leaving;
       informal[g]! -= wereInformal;
       fromInformal[g]! += wereInformal;
       ledger.add(GROUP_IDS[g]!, 'care', wereInformal);
-      hiredByState[g]! += count + wereInformal;
-      ledger.add('benefits', 'care', count * reached);
-      ledger.add('noIncome', 'care', count * (1 - reached));
-      onSupport[g]! *= 1 - part;
-      own.onSavings -= part * (own.unpaid - own.broke) * (1 - supported);
-      own.savingsGone -= part * own.broke * (1 - supported);
-      own.savingsGoneOnSupport *= 1 - part;
+      hiredByState[g]! += unpaid * taken + wereInformal;
+      ledger.add('benefits', 'care', unpaid * taken * reached);
+      ledger.add('noIncome', 'care', unpaid * taken * (1 - reached));
+      onSupport[g]! *= 1 - taken;
+      own.onSavings -= taken * (own.unpaid - own.broke) * (1 - supported);
+      own.savingsGone -= taken * own.broke * (1 - supported);
+      own.savingsGoneOnSupport *= 1 - taken;
     }
   }
 
@@ -1202,6 +1260,13 @@ export function beginLabour(input: LabourInput) {
       jobs: byJobs,
       gone: rate - base.unemploymentRate - byJobs,
     });
+    const left = crowded();
+    let earnedInformally = 0;
+    let othersEarned = 0;
+    let informalShort = 0;
+    /** Of that, what those who fell back lose themselves. `without` counts it already. */
+    let ownShort = 0;
+    let informalAsPay = 0;
     let labourIncome = 0;
     let jobsPart = 0;
     let crowdPart = 0;
@@ -1217,19 +1282,39 @@ export function beginLabour(input: LabourInput) {
       const usual = jobs[h]! * income[h]!;
       const informalUsual = informal[h]! * income[h]!;
       const informalLostNow = informalUsual * informalLost();
-      const earned = now + informalUsual - informalLostNow;
-      labourIncome += earned;
-      jobsPart += (jobs[h]! - jobs0[h]!) * income[h]! + informalUsual;
+      const ownInformal = informal[h]! * informalInHand(h);
+      // Those there before: the usual pay of the group holds theirs already, so they only lose what crowding takes.
+      const thereBefore = jobs[h]! * informalThere[h]! * afterTax[h]! * informalToUsual;
+      const othersLose = thereBefore * (1 - left);
+      earnedInformally += ownInformal;
+      othersEarned += thereBefore;
+      labourIncome += now + ownInformal - othersLose;
+      // Pay is shown before tax. What someone has in the hand without paying any counts as the pay that leaves as much.
+      const asPay = (ownInformal - othersLose) / (1 - start.taxOnPay);
+      informalAsPay += asPay;
+      informalShort += informalUsual - asPay;
+      ownShort += informalUsual - ownInformal / (1 - start.taxOnPay);
+      // As pay before tax too, and without what those there before lose: that comes off the rest of the group.
+      informalEarned[h] = ownInformal / (1 - start.taxOnPay);
+      const earned = now + asPay;
+      jobsPart += (jobs[h]! - jobs0[h]!) * income[h]!;
       crowdPart += now - agreedPay[h]!;
       overallPart += payMass[h]! * (wageOverall - 1);
-      newPart += agreedPay[h]! - usual - informalLostNow;
+      newPart += agreedPay[h]! - usual;
       const savedUsual = onHours[h]! * income[h]!;
       const savedPay = onHours[h]! * Math.min(income[h]!, savedCost(h));
       paidByState += savedPay;
       const stateUsual = hiredByState[h]! * income[h]!;
       const stateLost = stateUsual - hiredByState[h]! * statePay;
       const gap =
-        (usual - now + informalLostNow + savedUsual - savedPay + stateLost) * start.mpc[h]!;
+        (usual -
+          now +
+          informalLostNow +
+          othersLose / (1 - start.taxOnPay) +
+          savedUsual -
+          savedPay +
+          stateLost) *
+        start.mpc[h]!;
       payGap += gap;
       payGapBy[h] = gap;
       atUsualPay += usual + informalUsual + savedUsual + stateUsual;
@@ -1255,20 +1340,28 @@ export function beginLabour(input: LabourInput) {
     // holds in money, it buys more by as much: a part of its own, which the wage curve doesn't set.
     const pricesFell = input.pricesFell?.() ?? 0;
     const pricesGain = labourIncome * pricesFell;
+    const paidByBuyers = informalBooks(earnedInformally, othersEarned, left);
+    book.add('informalIncome', month, {
+      others: paidByBuyers.fromOthers,
+      companies: paidByBuyers.fromCompanies,
+    });
     book.add('labourIncome', month, {
       jobs: jobsPart,
       pay: crowdPart + newPart,
+      informal: paidByBuyers.fromCompanies,
       prices: pricesGain,
     });
     informalOut[month] = sumOf(informal);
-    crowdPool = crowding() * fade;
-    informalBefore = sumOf(informal);
+    informalPay[month] = left;
     const paidNow = sumOf(atWork) + sumOf(hiredByState);
-    const average = paidNow > 0 ? (labourIncome + paidByState) / paidNow : 0;
+    const average =
+      paidNow > 0
+        ? (labourIncome - paidByBuyers.fromCompanies + informalAsPay + paidByState) / paidNow
+        : 0;
     const crowdEach = paidNow > 0 ? (crowdPart / paidNow) * start.payPart : 0;
     // The rest of it is where people compete: out of work, many end up looking for low-paid work, few for well-paid work.
     const overallEach = paidNow > 0 ? (overallPart / paidNow) * start.payPart : 0;
-    const newEach = paidNow > 0 ? (newPart / paidNow) * start.payPart : 0;
+    const newEach = paidNow > 0 ? ((newPart - informalShort) / paidNow) * start.payPart : 0;
     book.add('averagePay', month, {
       crowding: overallEach,
       where: crowdEach - overallEach,
@@ -1285,8 +1378,9 @@ export function beginLabour(input: LabourInput) {
         sumOf(informal) * (1 - informalLost())) /
       total;
     const incomeLost = without - replacedNow(without * total) / total;
-    /** Share by which pay fell, without the change that comes from which jobs remain. */
-    const payLost = base.averagePay > 0 ? -(crowdEach + newEach) / base.averagePay : 0;
+    /** Share by which pay fell, without the change that comes from which jobs remain and without what those who fell back lose. */
+    const ownEach = paidNow > 0 ? (ownShort / paidNow) * start.payPart : 0;
+    const payLost = base.averagePay > 0 ? -(crowdEach + newEach + ownEach) / base.averagePay : 0;
     return {
       without,
       incomeLost,
@@ -1298,6 +1392,7 @@ export function beginLabour(input: LabourInput) {
       atUsualPay,
       payLost,
       pricesGain,
+      informalNet: paidByBuyers.fromCompanies,
     };
   }
   /**
@@ -1364,6 +1459,8 @@ export function beginLabour(input: LabourInput) {
     leftForGood,
     longOut,
     informalOut,
+    informalPay,
+    informalEarned,
     support0,
     before,
     shock,
@@ -1376,6 +1473,7 @@ export function beginLabour(input: LabourInput) {
     ledger,
     savedCost,
     stillLooking,
+    informal,
     spendingLost,
     onBenefits,
     onSupport,

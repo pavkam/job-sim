@@ -61,10 +61,9 @@ test('the reasons are what the runs with facts of the other country say, and nea
   const contrast = await contrastOf('USA', 'DEU');
   const month = lastMonth(contrast);
   expect(contrast.parts.map(({ cause }) => cause)).toEqual([...CONTRAST_CAUSES]);
-  // GDP falls further in the United States. Jobs fall about alike: more of Germany's people do the work that is hit, but its
-  // rate is set for the whole euro area, and how far either side goes varies with what else the model has.
+  // GDP falls further in the United States. Which side loses more jobs isn't asked: more of Germany's people do the work that is
+  // hit, but its rate is set for the whole euro area, and with its low benefits more Americans take informal work.
   const jobs = contrastAt(contrast, 'employed', month);
-  expect(Math.abs(jobs.gap)).toBeLessThan(0.01);
   expect(jobs.harder === undefined ? jobs.reasons.length === 0 : jobs.reasons.length > 0).toBe(
     true,
   );
@@ -82,6 +81,18 @@ test('the reasons are what the runs with facts of the other country say, and nea
     // One thing at a time leaves out what they do together: within a quarter of the gap (20.3% at most since the tiers).
     expect(Math.abs(sum - gap)).toBeLessThan(Math.abs(gap) / 4);
   }
+}, 60_000);
+
+test('benefits decide how many need informal work, by what the law of each country pays', async () => {
+  const library = openLibrary(load);
+  const effects = await library.effects();
+  const [usa, deu] = [await library.country('USA'), await library.country('DEU')];
+  const informalIn = (country: Country): number => {
+    const run = simulate(country, shockIn(country.iso3), effects, TAXONOMY);
+    return run.informal[run.months]! / run.total;
+  };
+  expect(informalIn(withFactsOf(usa, deu, 'benefits'))).toBeLessThan(informalIn(usa));
+  expect(informalIn(withFactsOf(deu, usa, 'benefits'))).toBeGreaterThan(informalIn(deu));
 }, 60_000);
 
 test('asked the other way round it gives the same reasons for the same country', async () => {

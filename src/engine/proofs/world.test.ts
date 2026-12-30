@@ -190,7 +190,7 @@ describe('the world', () => {
 
   // Theory: a country shown on its own in a world run is the same country that the world added up (G7).
   it('G7 a country seen on its own is the one the world added up', () => {
-    for (const iso3 of ['TWN', 'USA', 'MNG']) {
+    for (const iso3 of ['TWN', 'USA', 'MNG', 'SAU', 'DEU']) {
       const country = countries.find(one => one.iso3 === iso3)!;
       const alone = simulate(
         country,
@@ -204,6 +204,37 @@ describe('the world', () => {
         alone.metrics[id].values.some((value, m) => value !== inWorld.metrics[id].values[m]),
       ).map(({ id }) => id);
       expect(wrong, iso3).toEqual([]);
+    }
+  });
+
+  // Theory: one currency has one bank and one rate, whichever member one looks at. The bank sees all members together, each by its
+  // part of their GDP (G9).
+  it('G9 all who share the euro have one rate', () => {
+    const members = countries.filter(one => 'monetary_regime:union|none|EMU' in one.facts);
+    expect(members.length).toBeGreaterThan(15);
+    const [first, ...others] = members.map(({ iso3 }) => own.get(iso3)!.money!.policyRate!.values);
+    expect(first!.at(-1)).toBeLessThan(first![0]!);
+    for (const other of others) {
+      expect(Math.max(...other.map((rate, m) => Math.abs(rate - first![m]!)))).toBeLessThan(1e-12);
+    }
+  });
+
+  // Theory: where money can move freely, who holds the price of its money to another's has to pay the same change of the rate, or
+  // the money would leave: i_m - i_0 = i*_(m-1) - i*_0, and no lower than the floor (G10).
+  it('G10 who holds on to the dollar follows its bank, a month later', () => {
+    const anchor = own.get('USA')!.money!.policyRate!.values;
+    const pegged = countries.filter(
+      ({ facts }) => 'monetary_regime:peg|USD|none' in facts && 'policy_rate' in facts,
+    );
+    expect(pegged.map(({ iso3 }) => iso3)).toContain('SAU');
+    for (const { iso3 } of pegged) {
+      const { values, causes } = own.get(iso3)!.money!.policyRate!;
+      values.forEach((rate, m) => {
+        const change = m === 0 ? 0 : anchor[m - 1]! - anchor[0]!;
+        expect(rate, `${iso3}, month ${m}`).toBeCloseTo(Math.max(0, values[0]! + change), 12);
+        const told = causes.reduce((sum, cause) => sum + cause.values[m]!, 0);
+        expect(told, `${iso3}, month ${m}`).toBeCloseTo(rate - values[0]!, 12);
+      });
     }
   });
 });

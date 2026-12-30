@@ -1,0 +1,454 @@
+/** What is known of a country, in sections. What the engine reads is required. What only some publish may be left out. */
+import type { Known } from './number';
+import type {
+  By,
+  Age,
+  Belief,
+  Group,
+  Tenth,
+  Industry,
+  Buyer,
+  Occupation,
+  IscoGroup,
+  IsicSection,
+  IncomeKind,
+  Spending,
+  Asset,
+  Code,
+  Holder,
+  Good,
+  CurrencyCode,
+  Claim,
+  Cohort,
+} from './names';
+
+export interface Population {
+  /** Everyone living there. */
+  readonly size: Known<'people'>;
+  /** Share of the people, by age. */
+  readonly ages?: Known<'share', By<Age>>;
+  /** Children born alive in a year, per person. */
+  readonly births?: Known<'share'>;
+  /** Boys born for each girl born. */
+  readonly boysPerGirl?: Known<'ratio'>;
+  /** Girls who die before their first birthday, of girls born alive. */
+  readonly girlsLostInFirstYear?: Known<'share'>;
+  /** Boys who die before their first birthday, of boys born alive. */
+  readonly boysLostInFirstYear?: Known<'share'>;
+  /** Years a newborn can expect to live. */
+  readonly yearsOfLife?: Known<'years'>;
+  /** Deaths in a year among people aged 15 to 64. */
+  readonly deathsOfWorkingAge: Known<'per 100,000'>;
+  /** Suicides in a year. */
+  readonly suicides?: Known<'per 100,000'>;
+  /** Share of people by religion. */
+  readonly beliefs?: Known<'share', Partial<By<Belief>>>;
+  /** Share of the people born abroad who live here that were born in this country. */
+  readonly cameFrom?: Known<'share', Partial<By<Code>>>;
+  /** People who arrive less people who leave in a normal year, as a share of the population. */
+  readonly netMigration?: Known<'a year'>;
+}
+
+export interface Work {
+  /** People working or looking for work. */
+  readonly force?: Known<'people'>;
+  /** People working. */
+  readonly employed?: Known<'people'>;
+  /** Unemployed as a share of the workforce. */
+  readonly unemployed?: Known<'share'>;
+  /** Share of the unemployed who have looked for a year or more. */
+  readonly outForAYear?: Known<'share'>;
+  /** Chance that someone out of work finds a job within a month. */
+  readonly findWorkInAMonth: Known<'share'>;
+  /** Workforce as a share of people aged 15 and over. */
+  readonly takePart?: Known<'share'>;
+  /** Share of workers employed by the state. */
+  readonly forTheState?: Known<'share'>;
+  /** Share of workers who work for themselves. */
+  readonly selfEmployed?: Known<'share'>;
+  /** Share of workers in informal work. */
+  readonly informal?: Known<'share'>;
+  /** Share of workers outside farming in informal work. */
+  readonly informalOutsideFarms?: Known<'share'>;
+  /** Average yearly pay before tax. */
+  readonly averagePay?: Known<'dollars a year'>;
+  /** How ready a country is for AI (IMF AI Preparedness Index), 0 to 1. */
+  readonly readyForAi?: Known<'index'>;
+  /** Share of all workers in this labour group. */
+  readonly groups?: Known<'share', By<Group>>;
+  /** Average pay in this group divided by average pay of all workers. */
+  readonly payOfGroups?: Known<'ratio', By<Group>>;
+  /** Worry about jobs: how many percentage points more people expect unemployment to rise over the next year than expect it to fall. */
+  readonly worry?: Known<'share'>;
+  /** Pay of the middle person at work, against average pay. */
+  readonly payMedian?: Known<'ratio'>;
+  /** Pay at which the best paid tenth begins, against average pay. */
+  readonly bestPaidTenthFrom?: Known<'ratio'>;
+  /** How far pay spreads within one occupation: the standard deviation of its logarithm. */
+  readonly paySpreadWithin?: Known<'ratio'>;
+  /** Share of all pay that goes to this tenth of people at work, from the lowest paid to the best paid. */
+  readonly payOfTenths?: Known<'share', Partial<By<Tenth>>>;
+  /** Share of the workforce from abroad, domestic workers included. */
+  readonly fromAbroad?: Known<'share'>;
+  /** Share of all people at work who were born abroad. */
+  readonly bornAbroad?: Known<'share'>;
+  /** Share of all people at work who are not citizens of the country. */
+  readonly withoutCitizenship?: Known<'share'>;
+  /** Share of the workers of this group who were born abroad. */
+  readonly bornAbroadByGroup?: Known<'share', Partial<By<Group>>>;
+  /** Share of the workers of this group who are not citizens of the country. */
+  readonly withoutCitizenshipByGroup?: Known<'share', Partial<By<Group>>>;
+  /** Share of workers from abroad whose permit is tied to one employer and ends with the job. */
+  readonly onWorkPermits?: Known<'share'>;
+  /** Share of mining workers who dig by hand or in small mines. */
+  readonly artisanalMining?: Known<'share'>;
+  /** Share of the workers without citizenship whose right to stay depends on their job. */
+  readonly tiedToTheirJob?: Known<'share'>;
+  /** Months that a worker from abroad whose stay depends on the job may stay after losing it. */
+  readonly mustLeaveWithin?: Known<'months'>;
+  /** Average age of the workers who are not citizens of the country. */
+  readonly ageWithoutCitizenship?: Known<'years'>;
+}
+
+export interface JobLoss {
+  /** Benefits as a share of earlier pay. */
+  readonly benefit: Known<'share'>;
+  /** How long unemployment benefits last. */
+  readonly benefitMonths: Known<'months'>;
+  /** Share of the unemployed who receive unemployment benefits. */
+  readonly benefitReaches: Known<'share'>;
+  /** How long support for those who lose their job lasts at most. */
+  readonly supportMonthsByLaw?: Known<'months'>;
+  /** Months of pay for each year of service when a job ends, as usual. */
+  readonly severanceMonthsPerYear?: Known<'months'>;
+  /** Basic income support after unemployment benefits end, as a share of average pay after tax. */
+  readonly assistance?: Known<'share'>;
+  /** Share of people without work and without unemployment benefits who get basic income support. */
+  readonly assistanceReaches?: Known<'share'>;
+  /** Share of people who have just lost a job who have a right to unemployment benefits. */
+  readonly haveARight?: Known<'share'>;
+  /** Years of service before a worker gets severance pay. */
+  readonly severanceAfterYears?: Known<'years'>;
+  /** The most that support for those who lose their job pays in all. */
+  readonly supportCap?: Known<'dollars'>;
+  /** Above this pay a worker who loses the job gets no support. */
+  readonly supportIncomeCap?: Known<'dollars a year'>;
+}
+
+export interface LeavingWork {
+  /** The age at which someone who began work at 22 gets a full pension today. */
+  readonly pensionAge?: Known<'years'>;
+  /** The pension of someone on the average wage after a full career, as a share of their pay. */
+  readonly pension: Known<'share'>;
+  /** Share of people above the pension age who get an old-age pension. */
+  readonly pensionReaches: Known<'share'>;
+  /** Share of people with severe disabilities who get a disability benefit. */
+  readonly disabilityReaches: Known<'share'>;
+  /** Of those who lose a job, the share who retire, from the age of the workers. */
+  readonly retireEarly: Known<'share'>;
+  /** Of those who retire after losing a job, the mean years until the usual pension age, from the age of the workers. */
+  readonly retireEarlyYears: Known<'years'>;
+  /** Of those who lose a job, the share who become too ill or disabled to work, from the age of the workers. */
+  readonly leaveIll: Known<'share'>;
+  /** Of those who leave work as disabled after losing a job, the mean years until the usual pension age. */
+  readonly leaveIllYears: Known<'years'>;
+  /** What workers and employers pay into pensions, as a share of pay. */
+  readonly payInRate?: Known<'share'>;
+  /** Share of the employed who pay into a pension. */
+  readonly payIn?: Known<'share'>;
+}
+
+export interface Households {
+  /** What the survey behind the tenths counts, where it isn't income: poorer countries ask what people spend. */
+  readonly surveyCounts?: 'spending';
+  /** Share of all income, by tenth of the people, and of the top 1%. */
+  readonly income: Known<'share', By<Tenth>>;
+  /** Inequality of income after tax and transfers: 0 if all are equal, 100 if one person has it all. */
+  readonly inequality: Known<'share'>;
+  /** Share of all wealth, by band. */
+  readonly wealth?: Known<'share', By<Tenth>>;
+  /** Share of all household spending, by band. */
+  readonly spend: Known<'share', By<Tenth>>;
+  /** Part of income that is not spent, by band. */
+  readonly save: Known<'share', By<Tenth>>;
+  /** Share of all taxes paid, by band. */
+  readonly payTaxes?: Known<'share', By<Tenth>>;
+  /** Months a typical household can live on its savings. */
+  readonly savingsLast: Known<'months'>;
+  /** Share of households that own their home. */
+  readonly ownTheirHome?: Known<'share'>;
+  /** What households owe on homes. */
+  readonly mortgages: Known<'of GDP'>;
+  /** What households owe otherwise. */
+  readonly otherDebt: Known<'of GDP'>;
+  /** Share of mortgages in serious arrears. */
+  readonly mortgagesUnpaid: Known<'share'>;
+  /** Share of this band’s spending on eating out that goes to cheap places: fast food, take-away, snacks and canteens. */
+  readonly eatOutCheaply: Known<'share', By<Tenth>>;
+  /** Share of household income paid each year in interest and principal on debt. */
+  readonly debtService?: Known<'share'>;
+  /** Share of what households own, before debts, held in this kind of asset. */
+  readonly holds?: Known<'share', Partial<By<Asset>>>;
+  /** Share of households in this band that own shares, directly or through funds and pensions. */
+  readonly ownShares?: Known<'share', Partial<By<Tenth>>>;
+  /** Most months of rent a landlord may ask for ahead, by law. */
+  readonly rentAdvance?: Known<'months'>;
+  /** Share of residents who live in public flats. */
+  readonly publicHousing?: Known<'share'>;
+  /** Societal poverty line of the World Bank for one person, in market dollars. */
+  readonly povertyLine?: Known<'dollars a year'>;
+  /** Share of people who live below that line. */
+  readonly belowPovertyLine?: Known<'share'>;
+}
+
+export interface State {
+  /** All taxes and social contributions. */
+  readonly income: Known<'of GDP'>;
+  /** All spending of the state. */
+  readonly spends: Known<'of GDP'>;
+  /** Social protection spending, health excluded. */
+  readonly onWelfare: Known<'of GDP'>;
+  /** Spending on unemployment benefits. */
+  readonly onUnemployment: Known<'of GDP'>;
+  /** Public spending on health. */
+  readonly onHealth: Known<'of GDP'>;
+  /** Spending on police. */
+  readonly onPolice: Known<'of GDP'>;
+  /** Spending on prisons. */
+  readonly onPrisons: Known<'of GDP'>;
+  /** What the state takes in minus what it spends. */
+  readonly balance: Known<'of GDP'>;
+  /** Debt of the state. */
+  readonly debt: Known<'of GDP'>;
+  /** Share of the state's debt owed to people, banks, funds and governments abroad. */
+  readonly debtHeldAbroad?: Known<'share'>;
+  /** Average yearly interest the state pays on its debt. */
+  readonly interestPaid: Known<'share'>;
+  /** Average time until the state's debt falls due, in years: government securities, weighted by amount. */
+  readonly yearsUntilRepaid: Known<'years'>;
+  /** Yearly interest the market asks on the state's 10-year bonds: what new long-term debt costs. */
+  readonly rateOnNewDebt?: Known<'share'>;
+  /** Share who trust their government. */
+  readonly trusted: Known<'share'>;
+  /** What the state's savings and stabilisation funds are worth, at market value, against GDP. */
+  readonly fund?: Known<'of GDP'>;
+  /** Share of the state's funds invested abroad. */
+  readonly fundAbroad?: Known<'share'>;
+  /** Share of the state's funds held in company shares. */
+  readonly fundInShares?: Known<'share'>;
+  /** Share of the fund a year that its rule lets the budget take. */
+  readonly fundSpends?: Known<'share'>;
+  /** Share of the state's income that comes from returns on its reserves. */
+  readonly fundPays?: Known<'share'>;
+  /** Share of the state's income that comes from oil, gas and mining. */
+  readonly fromResources?: Known<'share'>;
+  /** Households that get regular money from the state. */
+  readonly cashTransfers?: Known<'count'>;
+  /** Bonds, shares, loans and deposits abroad that belong to the state, against GDP. */
+  readonly assetsAbroad?: Known<'of GDP'>;
+  /** To whom the state owes its debt: abroad, the central bank, banks, funds and others. They add up to 1. */
+  readonly owesTo?: Known<'share', Partial<By<Holder>>>;
+}
+
+export interface Economy {
+  /** Everything produced in a year, at current prices and market exchange rates. */
+  readonly gdp?: Known<'dollars a year'>;
+  /** The same in international dollars, which corrects for price levels. */
+  readonly gdpAtHomePrices?: Known<'dollars a year'>;
+  /** Real growth of GDP in the latest year. */
+  readonly growth?: Known<'share'>;
+  /** Rise of consumer prices in the latest year. */
+  readonly inflation?: Known<'share'>;
+  /** How fast prices are expected to rise each year, on average, over the next six years. */
+  readonly inflationExpected?: Known<'share'>;
+  /** What households spend. */
+  readonly householdsBuy: Known<'of GDP'>;
+  /** What is invested in buildings, machines and knowledge. */
+  readonly investment: Known<'of GDP'>;
+  /** What the state spends on running its services. */
+  readonly stateBuys: Known<'of GDP'>;
+  /** Sold abroad. */
+  readonly exports: Known<'of GDP'>;
+  /** Bought abroad. */
+  readonly imports: Known<'of GDP'>;
+  /** Part of GDP that goes to workers, the self-employed included. */
+  readonly goesToWorkers: Known<'of GDP'>;
+  /** Machines, buildings and roads, net of wear, as years of GDP. */
+  readonly capitalPerGdp?: Known<'ratio'>;
+  /** Share of the capital stock that wears out in a year. */
+  readonly wearOfCapital?: Known<'share'>;
+  /** What all homes are worth after wear, without land, as a share of GDP. */
+  readonly homes: Known<'of GDP'>;
+  /** Share of the stock of homes that wears out in a year. */
+  readonly wearOfHomes: Known<'share'>;
+  /** What oil, gas, coal, minerals and forests earn above their cost. */
+  readonly resourceRents?: Known<'of GDP'>;
+}
+
+export interface Companies {
+  /** Loans and bonds of companies outside finance, as a share of GDP. */
+  readonly debt?: Known<'of GDP'>;
+  /** What companies outside finance owe to banks, as a share of GDP. */
+  readonly bankLoans: Known<'of GDP'>;
+  /** What companies pay a year on new bank loans. */
+  readonly loanRate: Known<'share'>;
+  /** Cash and deposits of companies outside finance, as a share of GDP. */
+  readonly cash: Known<'of GDP'>;
+  /** Share of the profits of companies here that belongs to owners abroad. */
+  readonly profitsOwnedAbroad: Known<'share'>;
+  /** Profits that owners here get from companies abroad, as a share of GDP. */
+  readonly profitsFromAbroad: Known<'of GDP'>;
+  /** Share of the software, computers and machinery a country uses that is made abroad. */
+  readonly machinesFromAbroad?: Known<'share'>;
+  /** Value of the shares of companies listed at home. */
+  readonly marketValue?: Known<'of GDP'>;
+  /** How many years of profits a listed company costs: share price over profit per share. */
+  readonly pricePerProfit?: Known<'ratio'>;
+  /** What theft and other crime costs companies. */
+  readonly lostToCrime: Known<'of GDP'>;
+  /** What insurers pay for theft. */
+  readonly theftInsured: Known<'of GDP'>;
+  /** All fixed capital but homes, as years of GDP. */
+  readonly capital?: Known<'ratio'>;
+  /** Share of company income paid each year in interest and principal on debt. */
+  readonly debtService?: Known<'share'>;
+}
+
+export interface Banks {
+  /** Banks' capital against all their assets. */
+  readonly capital: Known<'share'>;
+  /** Banks' capital against their assets weighted by risk. */
+  readonly capitalForRisk: Known<'share'>;
+  /** Share of bank loans that are not being repaid. */
+  readonly badLoans: Known<'share'>;
+  /** Bank loans on offices and shops. */
+  readonly officeLoans: Known<'of GDP'>;
+  /** Share of office space that stands empty. */
+  readonly officesEmpty: Known<'share'>;
+  /** Loans to people and companies. */
+  readonly credit?: Known<'of GDP'>;
+}
+
+export interface Abroad {
+  /** Share of what households buy that is made abroad, also inside goods made at home. */
+  readonly inWhatHouseholdsBuy?: Known<'share'>;
+  /** Oil, gas and coal sold abroad, less what is bought from abroad. */
+  readonly fuel?: Known<'of GDP'>;
+  /** Ores and metals sold abroad, less what is bought from abroad. */
+  readonly metals?: Known<'of GDP'>;
+  /** Food sold abroad, less what is bought from abroad. */
+  readonly food?: Known<'of GDP'>;
+  /** What visitors from abroad spend in the country. */
+  readonly visitorsSpend?: Known<'of GDP'>;
+  /** What the country's people spend on travel abroad. */
+  readonly travellersSpend?: Known<'of GDP'>;
+  /** Money that people working abroad send home. */
+  readonly sentHome?: Known<'of GDP'>;
+  /** Money that people working here send to other countries. */
+  readonly sentAway?: Known<'of GDP'>;
+  /** Share of the goods sold abroad that are this good. */
+  readonly goods?: Known<'share', Partial<By<Good>>>;
+  /** Share of the gold dug by hand or in small mines. */
+  readonly artisanalGold?: Known<'share'>;
+  /** Share of the goods sold abroad that is billed in this currency. */
+  readonly exportsBilledIn?: Known<'share', Partial<By<CurrencyCode>>>;
+  /** Share of the goods bought abroad that is billed in this currency. */
+  readonly importsBilledIn?: Known<'share', Partial<By<CurrencyCode>>>;
+  /** What the country owns abroad at the end of the year, by kind. */
+  readonly owns?: Known<'of GDP', Partial<By<Claim>>>;
+  /** What the rest of the world owns in the country at the end of the year, by kind. */
+  readonly owes?: Known<'of GDP', Partial<By<Claim>>>;
+  /** Interest, dividends and profits that the country earned abroad in the year, by kind. */
+  readonly earns?: Known<'of GDP', Partial<By<Claim>>>;
+  /** Interest, dividends and profits that the country paid to the rest of the world in the year, by kind. */
+  readonly pays?: Known<'of GDP', Partial<By<Claim>>>;
+  /** Share of all software, computers and machinery sold abroad in the world that comes from this country. */
+  readonly sellsMachines?: Known<'share'>;
+  /** Share of all debt owed abroad, by the state, banks and companies, that is in this currency. */
+  readonly debtIn?: Known<'share', Partial<By<CurrencyCode>>>;
+  /** Share of the state's long-term debt abroad that is in this currency. */
+  readonly stateDebtIn?: Known<'share', Partial<By<CurrencyCode>>>;
+}
+
+export interface Crime {
+  /** Homicides in a year. */
+  readonly murders?: Known<'per 100,000'>;
+  /** Recorded thefts, burglaries and robberies in a year. */
+  readonly thefts: Known<'per 100,000'>;
+  /** Police officers. */
+  readonly police?: Known<'per 100,000'>;
+}
+
+export interface Industries {
+  /** What this kind of business adds to GDP. */
+  readonly valueAdded: Known<'of GDP', By<Industry>>;
+  /** Share of all workers in this kind of business. */
+  readonly workers?: Known<'share', By<Industry>>;
+  /** Bought from the second sector for each dollar the first one sells. */
+  readonly buysFrom: Known<'share', By<Industry, By<Industry>>>;
+  /** Share of its sales that go to households. */
+  readonly soldToHouseholds: Known<'share', By<Industry>>;
+  /** Share of its sales that the state buys. */
+  readonly soldToTheState?: Known<'share', By<Industry>>;
+  /** Share of its sales that are bought as investment. */
+  readonly soldAsInvestment?: Known<'share', By<Industry>>;
+  /** Share of its sales that go abroad. */
+  readonly soldAbroad: Known<'share', By<Industry>>;
+  /** Share of the workers of this kind of business who belong to this group. */
+  readonly groups?: Known<'share', Partial<By<Industry, Partial<By<Group>>>>>;
+  /** Share of all building that each kind of buyer pays for: new homes, repairs and improvements of homes, businesses, or the state. */
+  readonly buildsFor: Known<'share', By<Buyer>>;
+  /** Machines, buildings other than homes, roads and software of a kind of business, as years of what it adds. */
+  readonly capital?: Known<'ratio', Partial<By<Industry>>>;
+  /** Share of what households buy that this kind of business makes, at home or abroad. */
+  readonly householdsBuy?: Known<'share', Partial<By<Industry>>>;
+  /** Share of what households buy from this kind of business that is made abroad. */
+  readonly householdsBuyAbroad?: Known<'share', Partial<By<Industry>>>;
+}
+
+export interface Jobs {
+  /** Share of all workers in this occupation. */
+  readonly workers?: Known<'share', Partial<By<Occupation>>>;
+  /** Average pay in this occupation divided by average pay of all workers. */
+  readonly pay?: Known<'ratio', Partial<By<Occupation>>>;
+  /** Workers by occupation code of the international classification ISCO-08. */
+  readonly byIsco?: Known<'people', By<IscoGroup>>;
+  /** Workers by industry code of the international classification ISIC rev. 4. */
+  readonly byIsic?: Known<'people', By<IsicSection>>;
+  /** Share of all pay earned by this group. */
+  readonly payShare?: Known<'share', By<Group>>;
+  /** Share of GDP that comes from this group. */
+  readonly gdpShare?: Known<'share', By<Group>>;
+  /** Share of household spending made by this group. */
+  readonly spendingShare?: Known<'share', By<Group>>;
+  /** Share of investment that belongs to this group. */
+  readonly investmentShare?: Known<'share', By<Group>>;
+  /** Where income comes from, by kind of work. */
+  readonly incomeFrom?: Known<'share', Partial<By<Group, Partial<By<IncomeKind>>>>>;
+}
+
+export interface Baskets {
+  /** Share of this band’s spending that goes to one kind of spending: food for home, eating out, travel, leisure, paid care, housing, energy at home, home repairs, everyday goods, goods that can wait or everything else. */
+  readonly spending: Known<'share', By<Tenth, By<Spending>>>;
+  /** Share of this band’s spending that goes to this kind of business, divided by the same share for all households. */
+  readonly byIndustry?: Known<'ratio', By<Tenth, By<Industry>>>;
+  /** Where income comes from, by tenth of the people. */
+  readonly incomeFrom?: Known<'share', Partial<By<Tenth, Partial<By<IncomeKind>>>>>;
+}
+
+export interface Cohorts {
+  /** How often people in this cohort lose their job in a mass layoff, compared with all workers. */
+  readonly displaced?: Known<'ratio', Partial<By<Cohort>>>;
+  /** Share of people in this cohort with a university degree. */
+  readonly degree?: Known<'share', Partial<By<Cohort>>>;
+  /** Age of the middle person in this cohort. */
+  readonly medianAge?: Known<'years', Partial<By<Cohort>>>;
+  /** Share of people in this cohort who own their home. */
+  readonly ownTheirHome?: Known<'share', Partial<By<Cohort>>>;
+  /** Months of income that people in this cohort have saved in money they can reach. */
+  readonly savingsLast?: Known<'months', Partial<By<Cohort>>>;
+  /** Share of people in this cohort who pay off a home loan. */
+  readonly mortgages?: Known<'share', Partial<By<Cohort>>>;
+  /** Share of people in this cohort who own shares, directly or through funds. */
+  readonly ownShares?: Known<'share', Partial<By<Cohort>>>;
+}

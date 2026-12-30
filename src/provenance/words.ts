@@ -109,7 +109,8 @@ export function seriesBehind(figure: SimulatedFigure, hasLosses = false): Metric
     case 'occupation':
       return 'employed';
     case 'pay':
-      return 'averagePay';
+    case 'earn':
+      return figure.id === 'belowPovertyLine' ? 'gini' : 'averagePay';
     case 'gap':
       return 'gini';
     case 'money':

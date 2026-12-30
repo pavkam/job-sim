@@ -46,12 +46,13 @@ export function beginState(e: Rules, setup: StateSetup): State {
 
   function step(
     month: number,
-    { without, labourIncome, jobsPart }: Work,
+    { without, labourIncome, jobsPart, informalNet }: Work,
     { wantedSpending, bySales, byBanks, byTax, lostAbroad, byRateInvesting, ...built }: Wanted,
     now: PeopleNow,
     book: Book,
   ): void {
-    const incomeMove = labourIncome / setup.start.labourIncome;
+    // Informal pay is paid in the hand, without income tax or social contributions.
+    const incomeMove = (labourIncome - informalNet) / setup.start.labourIncome;
     const jobsMove = Math.max(0, 1 + jobsPart / setup.start.labourIncome);
     const payMove = jobsMove > 0 ? Math.max(0, incomeMove / jobsMove) : 0;
     // What is sold abroad needs imported parts too, so losing those sales also lowers imports.

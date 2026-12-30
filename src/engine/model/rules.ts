@@ -18,11 +18,10 @@ export function readRules(effects: Effects) {
     longRatio: effects.of('reemployment_long_ratio'),
     disabilityPay: clamp(effects.of('disability_pay_share'), 0, 1),
     exit: effects.of('exit_workforce'),
-    informalAbsorbed: clamp(effects.of('informal_absorption_share'), 0, 1),
-    informalMonths: Math.max(1, effects.lag('informal_absorption_share')),
+    /** What time without work is worth to people, as a share of their pay. */
+    ownTime: Math.max(0, effects.of('nonwork_time_value')),
     informalCrowding: Math.min(0, effects.of('informal_pay_crowding')),
     /** Mean months over which crowding fades as customers adjust: after three times as long about a twentieth is left. 0: never. */
-    informalCrowdingMonths: Math.max(0, effects.lag('informal_pay_crowding')),
     informalGap: clamp(effects.of('informal_pay_gap'), 0, 0.99),
     informalLooking: effects.of('informal_still_looking'),
     comeBack: effects.of('return_to_workforce'),

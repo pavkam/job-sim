@@ -146,14 +146,80 @@ const GREEK: Readonly<Record<string, string>> = {
   pi: 'π',
   Pi: 'Π',
   Delta: 'Δ',
+  gamma: 'γ',
+  Gamma: 'Γ',
+  delta: 'δ',
+  epsilon: 'ε',
+  zeta: 'ζ',
+  theta: 'θ',
+  Theta: 'Θ',
+  vartheta: 'θ',
+  iota: 'ι',
+  imath: 'i',
+  ell: 'l',
+  kappa: 'κ',
+  Lambda: 'Λ',
+  mu: 'μ',
+  nu: 'ν',
+  xi: 'ξ',
+  rho: 'ρ',
+  sigma: 'σ',
+  Sigma: 'Σ',
+  tau: 'τ',
+  phi: 'φ',
+  Phi: 'Φ',
+  varphi: 'φ',
+  chi: 'χ',
+  psi: 'ψ',
+  Psi: 'Ψ',
+  omega: 'ω',
+  Omega: 'Ω',
 };
+
+/** Functions and signs that change what a formula says. What stands neither here nor among the marks fails a test. */
+const SAID: Readonly<Record<string, string>> = {
+  max: 'the largest of ',
+  min: 'the smallest of ',
+  exp: 'exp',
+  ln: 'ln',
+  log: 'log',
+  cdot: '·',
+  approx: '≈',
+  ne: '≠',
+  neq: '≠',
+  pm: '±',
+  infty: '∞',
+  partial: '∂',
+  prod: 'product of ',
+  sum: 'sum of ',
+  mid: '|',
+  notin: 'not in',
+  Rightarrow: '⇒',
+  iff: '⇔',
+  implies: '⇒',
+};
+
+/** Marks for the eye alone: the size of brackets, dashes above a letter and the kind of letter. */
+const MARKS = new Set(
+  'left right big Big bigl bigr Bigl Bigr bar overline hat tilde mathrm mathbf mathcal mathit displaystyle limits underbrace'.split(
+    ' ',
+  ),
+);
+
+/** A fraction whose parts may hold braces of their own, two deep. */
+const PART = String.raw`\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}`;
+const FRACTION = new RegExp(String.raw`\\[dt]?frac${PART}${PART}`, 'g');
 
 const SPOKEN: readonly (readonly [RegExp, string | ((...parts: string[]) => string)])[] = [
   [/\\(begin|end)\{(gathered|aligned)\}/g, ' '],
   [/\\[Bb]ig(?![a-zA-Z])/g, ''],
   [/\\\\/g, ';'],
   [/&/g, ''],
-  [/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1) / ($2)'],
+  [new RegExp(String.raw`\\sqrt${PART}`, 'g'), 'square root of ($1)'],
+  // From the outside in, three deep.
+  [FRACTION, '($1) / ($2)'],
+  [FRACTION, '($1) / ($2)'],
+  [FRACTION, '($1) / ($2)'],
   [/\\tfrac(\d)(\d)/g, '$1/$2'],
   [/\\text\{([^}]*)\}/g, '$1'],
   [/\\operatorname\{([^}]*)\}/g, '$1'],
@@ -170,8 +236,8 @@ const SPOKEN: readonly (readonly [RegExp, string | ((...parts: string[]) => stri
   [/\\times(?![a-zA-Z])/g, '×'],
   [/\\dots(?![a-zA-Z])/g, '…'],
   [/\\big\|_\{([^}]*)\}/g, ' from $1'],
-  [/\\([a-zA-Z]+)/g, (whole, name) => GREEK[name] ?? (/^[a-zA-Z]+$/.test(name) ? '' : whole)],
-  [/\\[,;!]/g, ' '],
+  [/\\([a-zA-Z]+)/g, (whole, name) => GREEK[name] ?? SAID[name] ?? (MARKS.has(name) ? '' : whole)],
+  [/\\[,;!: ]/g, ' '],
   [/[{}]/g, ''],
   [/\s*,?\s*;\s*/g, '; '],
 ];

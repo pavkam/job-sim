@@ -25,12 +25,17 @@ The published Gini of the country moves by $\Delta G$. The shares of the five fi
 
 ## Resentment
 
+Resentment $R$ is the share of people who don't trust the state. It starts at $d = 1 - \text{trust}$. Each reason turns a part of those who still trust it:
+
 $$
-R = \min\!\big(1, \max(0,\ (1 - \text{trust}) + \alpha_u\,u + \alpha_G\,\Delta G + \alpha_w\,\ell)\big)
+A = \alpha_u\,u + \alpha_G\,\Delta G + \alpha_w\,\ell, \qquad
+R = \begin{cases} 1 - (1 - d)\,e^{-A} & A \ge 0 \\ d\,e^{A} & A < 0 \end{cases}
 $$
 
-- $\text{trust}$: the share who trust their government (`trust_in_government`). $u$: share without work. $\ell$: share of pay lost, not counting the change that comes from which jobs remain.
-- $\alpha_u, \alpha_G, \alpha_w$: `resentment_without_work`, `resentment_inequality`, `resentment_pay`. All three are our rules for our own index. Its height has no unit, only its direction means something.
+Who distrusted the state before can't be turned again, and who is hit by two reasons counts once, since $e^{-x} e^{-y} = e^{-(x + y)}$. So $R$ stays below 1 for every loss, and countries near the top can still be told apart. In the (i) each reason has its part of the change, $\alpha x\,(R - d)/A$, and the parts add up.
+
+- $\text{trust}$: the share who trust their government (`trust_in_government`). $u$: share without work. $\ell$: share of pay lost, not counting the change that comes from which jobs remain. What people who fell back on informal work lose counts once, in $u$: each of them is without work for the part of their pay that is gone.
+- $\alpha_u, \alpha_G, \alpha_w$: `resentment_without_work`, `resentment_inequality`, `resentment_pay`. Of those who still trust, the part that one share more of each reason turns, while it is small. All three are our rules for our own index, so its direction means more than its height.
 
 ## Unrest
 
@@ -58,7 +63,7 @@ $$
 ## Example
 
 <!-- example:society -->
-The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years: the Gini rises from 41.76 to 41.90, by 0.14 points: 0.04 because people lost their jobs, 0.04 because pay fell and 0.06 because owners get more. Resentment rises from 0.634 to 0.647. The chance of unrest within a year rises from 2.0% to 2.1%, from 0.5% to 5.5% with its three rules at their ends. Police and prisons cost $2.0bn a year more.
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years: the Gini rises from 41.76 to 41.90, by 0.14 points: 0.04 because people lost their jobs, 0.04 because pay fell and 0.06 because owners get more. Resentment rises from 0.634 to 0.639. The chance of unrest within a year rises from 2.0% to 2.1%, from 0.5% to 5.5% with its three rules at their ends. Police and prisons cost $2.0bn a year more.
 <!-- /example -->
 
 ## What it leaves out

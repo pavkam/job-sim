@@ -9,6 +9,7 @@ export const STARTS_FROM: Partial<Readonly<Record<MetricId, readonly IndicatorId
   taxRevenue: ['gdp', 'tax_revenue'],
   welfareCost: ['gdp', 'welfare_spending'],
   averagePay: ['average_pay'],
+  informalIncome: ['pay_by_group', 'informal_share'],
   gini: ['income_share_by_band'],
 };
 

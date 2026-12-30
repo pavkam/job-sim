@@ -27,7 +27,8 @@ import { beyondSpans } from './spans';
 import { Book } from './book';
 import { readEffects, type Effects } from './effects';
 import { Distribution } from './distribution';
-import { definitionOf } from './define';
+import { beginEarnings, type Earnings } from './earnings';
+import { definitionOf, type CountryDefinition } from './define';
 import { clamp, sumOf } from './numbers';
 import { jobsPerSalesOf, readRules } from './rules';
 import { runMonth, type MoneyNow, type PeopleNow, type Stages } from './month';
@@ -37,7 +38,8 @@ import { beginHousing } from './housing';
 import { beginLabour } from './labour';
 import { industriesOf } from './industries';
 import { beginOutput } from './output';
-import { beginMoney } from './money';
+import type { Currency } from './currency';
+import { beginMoney, type BankAbroad, type MoneyTold } from './money';
 import { beginSociety, infantsAt, societyStart } from './society';
 import { beginState } from './state';
 import { splitOccupations } from './occupations';
@@ -58,6 +60,8 @@ export interface Abroad {
   readonly exportsLost: ArrayLike<number>;
   /** What owners here get from companies abroad, compared with the start, dollars a year. */
   readonly profitsReceived?: ArrayLike<number>;
+  /** What its central bank hears from others. */
+  readonly bank?: BankAbroad;
 }
 
 /** A run that goes one month at a time, so that countries can go together and feel each other's losses. */
@@ -71,8 +75,22 @@ export interface Simulation {
   importsLost(): number;
   /** What leaves for owners abroad, compared with the start, dollars a year, after the last step. */
   profitsSent(): number;
+  /** Its money, and what others hear of it after the last step. */
+  readonly currency: Currency;
+  moneyTold(): MoneyTold;
   /** The run up to a month that is done, or all of it. It changes nothing, so the months can go on after it. */
   finish(until?: number): Run;
+  /** What people earn, of the months that are done. Apart from the run, because it takes time that a world of countries doesn't have. */
+  earn(run: Run): Run['earn'];
+  /** For proofs: who is counted there in a month. */
+  earnKinds(run: Run, month: number): ReturnType<Earnings['kinds']>;
+}
+
+/** The run of a country on its own, with what people earn. */
+function finishAlone(simulation: Simulation): Run {
+  const run = simulation.finish();
+  const earn = simulation.earn(run);
+  return earn === undefined ? run : { ...run, earn };
 }
 
 /** For proofs only: moves something that the model must not see, so that a proof can show it doesn't. */
@@ -124,6 +142,21 @@ export function simulate(
       report?.({ part: month / months, doing: 'months', done: month, of: months });
     }
   }
+  return finishAlone(simulation);
+}
+
+/** The same without what people earn, for ranges: they run a country a hundred times and read none of it. */
+export function simulateForRange(
+  country: Country,
+  scenario: Scenario,
+  records: readonly PackedEffect[],
+  taxonomy: Taxonomy,
+): Run {
+  const simulation = beginRun(country, scenario, records, taxonomy);
+  const months = yearCount(scenario) * 12;
+  for (let month = 1; month <= months; month++) {
+    simulation.step(month);
+  }
   return simulation.finish();
 }
 
@@ -145,7 +178,7 @@ export async function simulatePaced(
       report({ part: month / months, doing: 'months', done: month, of: months });
     }
   }
-  return simulation.finish();
+  return finishAlone(simulation);
 }
 
 interface Prepared {
@@ -179,6 +212,8 @@ export function beginRun(
   taxonomy: Taxonomy,
   abroad?: Abroad,
   probe?: Probe,
+  // How this economy is put together: the standard rules, but where the country's facts or its own definition say otherwise.
+  definition: CountryDefinition = definitionOf(country),
 ): Simulation {
   if (country.cannotRun) {
     throw new Error(
@@ -186,8 +221,6 @@ export function beginRun(
     );
   }
   const { effects, start } = preparedFor(country, records, taxonomy);
-  // How this economy is put together: the standard rules, but where the country's facts or its own definition say otherwise.
-  const definition = definitionOf(country);
   const fact = (indicator: IndicatorId): number => {
     const found = factOf(country, indicator);
     if (found === undefined) {
@@ -242,6 +275,7 @@ export function beginRun(
     jobsCreated: 0,
     averagePay: (start.labourIncome / working0) * start.payPart,
     labourIncome: start.labourIncome,
+    informalIncome: 0,
     consumption: start.consumption,
     investment: start.investment,
     capacity: gdp0,
@@ -338,6 +372,9 @@ export function beginRun(
     away,
     longOut,
     informalOut,
+    informalPay,
+    informal,
+    informalEarned,
     support0,
     before,
     shock,
@@ -350,6 +387,7 @@ export function beginRun(
     ledger,
     savedCost,
     stillLooking,
+    informal: inInformalWork,
     spendingLost,
     onBenefits,
     onSupport,
@@ -410,6 +448,21 @@ export function beginRun(
     draw,
     infants: infantsAt(indicator => factOf(country, indicator)?.value, effects),
   });
+  const earnings = beginEarnings({
+    country,
+    taxonomy,
+    start,
+    working0,
+    groupPay,
+    groupMarketPay,
+    afterTax,
+    benefitFloor: e.benefitFloor,
+    supportPay,
+    statePay,
+    total,
+    informal,
+    informalEarned,
+  });
   const worry = beginWorry(effects, {
     groupPay,
     payPart: start.payPart,
@@ -419,6 +472,7 @@ export function beginRun(
     months,
   });
   const currency = beginMoney(definition.money.currency, {
+    abroad: () => abroad?.bank,
     effects,
     gdp0,
     consumption0: start.consumption,
@@ -509,6 +563,7 @@ export function beginRun(
     onLonger,
     onSupport,
     stillLooking,
+    informal: inInformalWork,
     hiredByState,
     onHours,
     away,
@@ -554,7 +609,10 @@ export function beginRun(
     moveHomes: (month, work) => housing.step(month, work, book),
     moveDebts: (month, work) => finance.step(month, work, book),
     rescueBanks: month => rescue.step(month, book),
-    moveSociety: (month, work) => society.step(month, work, now, book),
+    moveSociety: (month, work) => {
+      society.step(month, work, now, book);
+      earnings.record(month, now);
+    },
     moveMoney: (month, work) => (moneyLast = currency.step(month, work, book)),
     askFor: (month, work, badLoans, moneyNow) =>
       demand.askFor(month, work, badLoans, moneyNow, now, book),
@@ -603,7 +661,7 @@ export function beginRun(
     const all = currency.finish?.();
     const money = all && {
       ...all,
-      policyRate: cutSeries(all.policyRate),
+      ...(all.policyRate && { policyRate: cutSeries(all.policyRate) }),
       priceLevel: cutSeries(all.priceLevel),
       costLevel: cut(all.costLevel),
     };
@@ -631,6 +689,7 @@ export function beginRun(
       unrestRange: { low: cut(society.unrestRange.low), high: cut(society.unrestRange.high) },
       longOut: cut(longOut),
       informal,
+      informalPay: cut(informalPay),
       occupations: splitOccupations(country, taxonomy, people, scenario),
       sectors: taxonomy.sectors.map(({ id }, s) => {
         const t = tiers.findIndex(({ sector }) => sector === s);
@@ -660,8 +719,12 @@ export function beginRun(
     exports: start.exports,
     imports: Math.max(0, start.imports),
     step,
+    currency: definition.money.currency,
+    moneyTold: () => currency.told(),
     importsLost: () => -state.importsMoved(),
     profitsSent: () => society.profitsSent(),
     finish,
+    earn: run => earnings.finish(run.occupations),
+    earnKinds: (run, month) => earnings.kinds(run.occupations, month),
   };
 }

@@ -105,12 +105,11 @@
   padding: 0 14px;
 }
 
+/* A harm takes a second line. The pill then grows evenly above and below its room, so that nothing else moves. */
 .pill small {
-  overflow: hidden;
   font-size: 12px;
-  line-height: 15px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 14px;
+  text-wrap: balance;
 }
 
 .takeBack,
@@ -150,11 +149,11 @@
 .head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: var(--space-1);
 }
 
 .head h2 {
-  margin: 0;
+  margin: 0 auto 0 0;
   font-size: var(--text-l);
   font-weight: var(--weight-strong);
 }
@@ -165,7 +164,7 @@
   flex: none;
 }
 
-/* What it is, who pays, disputed: these scroll when the window is low, "All side by side" stays under them. */
+/* What it is, who pays, disputed: these scroll when the window is low. */
 .words {
   min-height: 0;
   flex: 0 1 auto;
@@ -248,8 +247,8 @@
 }
 
 .all {
-  align-self: flex-start;
-  padding: 0;
+  min-height: 32px;
+  padding: 0 var(--space-1);
   border: 0;
   background: none;
   color: inherit;
@@ -285,6 +284,20 @@
 /* Nobody stands behind the sheet. */
 .list[data-sheet='true'] .sentences {
   background: none;
+}
+
+/* Beside the stage every row counts: with a harm the bill takes two, and the sentence under it has to stay in sight. */
+.list:not([data-sheet='true']) .answer,
+.list:not([data-sheet='true']) .answer button[role='radio'] {
+  min-height: 33px;
+}
+
+.list:not([data-sheet='true']) .sentences {
+  margin-top: 4px;
+}
+
+.list:not([data-sheet='true']) .sentences p {
+  margin-bottom: 2px;
 }
 
 /* Wider than a phone it doesn't need the whole width. */

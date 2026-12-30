@@ -61,6 +61,16 @@ const WHO_SAVES: readonly IndicatorId[] = [
   'savings_months',
   'saving_rate_by_band',
 ];
+/** How fast people find informal work, and what they compare it with: what they have without it. */
+const WHO_TAKES_INFORMAL: readonly IndicatorId[] = [
+  'informal_share',
+  'informal_share_nonfarm',
+  'job_finding_rate',
+  'benefit_right_after_job_loss',
+  'benefit_replacement',
+  'benefit_months',
+  ...SUPPORT,
+];
 /** Who buys at cheap and at expensive places: what people of each income spend, and where they eat out. */
 const WHO_BUYS: readonly IndicatorId[] = [
   'spending_share_by_band',
@@ -76,8 +86,8 @@ const TRADE: readonly IndicatorId[] = [
 ];
 /** The facts each series starts from. */
 const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
-  employed: [...JOBS, 'informal_share'],
-  unemploymentRate: ['workforce', 'unemployment_rate', 'informal_share'],
+  employed: [...JOBS, ...WHO_TAKES_INFORMAL],
+  unemploymentRate: ['workforce', 'unemployment_rate', ...WHO_TAKES_INFORMAL],
   jobsLostShock: JOBS,
   jobsLostKnockOn: [
     ...JOBS,
@@ -93,8 +103,7 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
     'sector_value_added',
     'employment_by_sector',
     'unemployment_rate',
-    'informal_share',
-    'informal_share_nonfarm',
+    ...WHO_TAKES_INFORMAL,
     'consumption_import_share',
   ],
   labourIncome: [
@@ -103,6 +112,14 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
     'pay_by_group',
     'sector_value_added',
     'employment_by_sector',
+  ],
+  // The poverty line stands beside it in words, no rule reads it.
+  informalIncome: [
+    'workforce',
+    'pay_by_group',
+    'average_pay',
+    ...WHO_TAKES_INFORMAL,
+    'poverty_line',
   ],
   consumption: [
     'gdp',
@@ -160,7 +177,7 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
   bankRescue: ['gdp', 'bad_loans'],
   housePrices: ['workforce'],
   gini: ['gini', 'income_share_by_band', 'benefit_replacement', ...SUPPORT, 'profit_owned_abroad'],
-  worry: ['unemployment_rate'],
+  worry: ['unemployment_rate', ...WHO_TAKES_INFORMAL],
   resentment: ['trust_in_government', 'gini'],
   unrestChance: ['gini'],
   unrestCost: ['gdp'],
@@ -203,12 +220,33 @@ const OCCUPATION_FACTS: readonly IndicatorId[] = [
   'pay_by_occupation',
   'automation_exposure',
 ];
+type EarnId = Extract<SimulatedFigure, { of: 'earn' }>['id'];
+const PAY_SPREAD: readonly IndicatorId[] = [
+  'average_pay',
+  'pay_spread_within',
+  'pay_by_occupation',
+  'employment_by_occupation',
+];
+const LINE_FACTS: readonly IndicatorId[] = [
+  'poverty_line',
+  'population',
+  'employment_by_group',
+  'population_by_age',
+  'pension_coverage',
+];
+const EARN_FACTS: Readonly<Record<EarnId, readonly IndicatorId[]>> = {
+  medianPay: ['pay_median', ...PAY_SPREAD],
+  topTenthPay: ['pay_top_tenth_from', ...PAY_SPREAD],
+  povertyLine: LINE_FACTS,
+  belowPovertyLine: ['below_poverty_line', ...LINE_FACTS, ...PAY_SPREAD, ...SUPPORT],
+};
 /** Every fact that some (i) of a simulated number names. */
 export const NAMED_FACTS: ReadonlySet<IndicatorId> = new Set([
   ...OCCUPATION_FACTS,
   ARRIVING,
   ...Object.values(FACTS).flat(),
   ...Object.values(PLACE_FACTS).flat(),
+  ...Object.values(EARN_FACTS).flat(),
 ]);
 
 const OF_A_RUN =
@@ -223,6 +261,16 @@ const OF_A_PLACE: Partial<Record<SimulatedFigure['id'], string>> = {
 /** What to know about a number once the state does something about the job losses. */
 const FOLLOWS_LAYOFFS =
   'The studies followed people who were laid off, so here only an answer that prevents layoffs changes this number much. That doesn’t mean that the others save nobody.';
+const SPREAD_STAYS =
+  'Pay is spread within each occupation as it was at the start: we don’t know whether AI widens that spread.';
+const OF_EARNINGS: Readonly<Record<EarnId, string>> = {
+  medianPay: SPREAD_STAYS,
+  topTenthPay: `Where this tenth begins today is our estimate from the middle and the average pay. ${SPREAD_STAYS}`,
+  povertyLine:
+    'The published line is about what a person has after taxes. We turned it into pay before tax with the taxes on pay of the whole country, though low pay is often taxed less. Families differ in size, here all are alike.',
+  belowPovertyLine:
+    'The start is the published share. The model only says how it moves. It takes every person at work for the only earner of a family of the usual size. Where two earn, one lost job pushes fewer families below the line, so the rise shown here is rather too large. Help from relatives, savings and support that isn’t in our data are left out.',
+};
 const OF_AN_ANSWER: Partial<Record<SimulatedFigure['id'], string>> = {
   ill: FOLLOWS_LAYOFFS,
   diedEarly: FOLLOWS_LAYOFFS,
@@ -385,7 +433,11 @@ function ofMoney({ money }: Run): string | undefined {
   if (money.regime === 'union') {
     return `The interest rate is set by ${money.decidedBy ?? 'the bank of the currency union'}${money.members === undefined ? '' : ` for ${money.members}`} by the same rule for all members together, so this country moves it only by its part of their GDP. ${missing}`;
   }
-  return `The interest rate follows that of ${money.decidedBy ?? 'the currency it is tied to'}, which this country’s slump doesn’t move. ${missing}`;
+  const unknown =
+    money.policyRate === undefined
+      ? ' Nobody publishes this country’s own rate, so none is shown. In a run of the world we assume that it began where that one did.'
+      : '';
+  return `The interest rate follows that of ${money.decidedBy ?? 'the currency it is tied to'}, which this country’s slump doesn’t move.${unknown} ${missing}`;
 }
 
 /**
@@ -435,7 +487,7 @@ export function explainRun(
   const own =
     figure.of === 'people' && !isGroup(figure.id)
       ? { facts: PLACE_FACTS[figure.id], effects: PLACE_EFFECTS[figure.id] }
-      : { facts: [], effects: [] };
+      : { facts: figure.of === 'earn' ? EARN_FACTS[figure.id] : [], effects: [] };
   const moneySeries = figure.of === 'money' ? run.money?.[figure.id] : undefined;
   const tier = tierOf(run, figure);
   const causes =
@@ -455,7 +507,8 @@ export function explainRun(
   const behind = [
     ...new Set([
       ...causes.flatMap(({ cause }) => cause.effects),
-      ...effectsBehind(run, metric, month),
+      // The line is a fact and stands still.
+      ...(figure.id === 'povertyLine' ? [] : effectsBehind(run, metric, month)),
     ]),
   ];
   const hasArriving =
@@ -507,7 +560,7 @@ export function explainRun(
         ...new Set([
           ...own.facts,
           ...(tier === undefined ? [] : WHO_BUYS),
-          ...FACTS[metric],
+          ...(figure.of === 'earn' ? [] : FACTS[metric]),
           ...(hasArriving ? [ARRIVING] : []),
           ...(isPrices ? USUAL_PRICES : []),
         ]),
@@ -538,6 +591,7 @@ export function explainRun(
     }),
     limits: [
       OF_A_PLACE[figure.id],
+      figure.of === 'earn' ? OF_EARNINGS[figure.id] : undefined,
       run.scenario.policy === undefined ? undefined : OF_AN_ANSWER[figure.id],
       figure.id === 'welfareCost' && nobodyPaid(run, month) ? NOBODY_PAID : undefined,
       country.iso3 === WORLD ? OF_THE_WORLD : undefined,
@@ -707,14 +761,53 @@ function tierOf(run: Run, figure: SimulatedFigure): Series | undefined {
   return figure.of === 'cheapPlaces' ? tiers?.basic : tiers?.higher;
 }
 
+type PickedOf = (
+  title: string,
+  what: string,
+  unit: Unit,
+  metric: MetricId,
+  values: Float64Array | undefined,
+) => Picked;
+
+function earnedAs(id: EarnId, of: PickedOf, { earn }: Run): Picked {
+  switch (id) {
+    case 'medianPay':
+      return of(
+        'Pay of the person in the middle',
+        'Line up everyone at work by pay: half earn less than this, half earn more. A year’s pay before tax, in prices of the start.',
+        'usd_per_year',
+        'averagePay',
+        earn?.medianPay.values,
+      );
+    case 'topTenthPay':
+      return of(
+        'Where the best paid tenth begins',
+        '10% of the people at work earn more than this. A year’s pay before tax, in prices of the start.',
+        'usd_per_year',
+        'averagePay',
+        earn?.topTenthPay.values,
+      );
+    case 'povertyLine':
+      return of(
+        'Poverty line',
+        'What a person at work must earn in a year before tax so that they and those who live from their pay reach the poverty line of this country. It buys the same all the time, so in prices of the start it stands still, also when others earn less.',
+        'usd_per_year',
+        'averagePay',
+        earn?.povertyLine.values,
+      );
+    case 'belowPovertyLine':
+      return of(
+        'People below the poverty line',
+        'Share of all people who have less to live on than the poverty line of this country.',
+        'share',
+        'gini',
+        earn?.belowPovertyLine?.values,
+      );
+  }
+}
+
 function pick(run: Run, figure: SimulatedFigure, isWorld: boolean): Picked {
-  const of = (
-    title: string,
-    what: string,
-    unit: Unit,
-    metric: MetricId,
-    values: Float64Array | undefined,
-  ): Picked => {
+  const of: PickedOf = (title, what, unit, metric, values) => {
     if (values === undefined) {
       throw new Error(`Nothing in the run is called ${figure.id}`);
     }
@@ -766,7 +859,7 @@ function pick(run: Run, figure: SimulatedFigure, isWorld: boolean): Picked {
             'The rate the central bank sets, a share a year.',
             'share',
             'gdp',
-            run.money?.policyRate.values,
+            run.money?.policyRate?.values,
           );
     case 'gap':
       return of(
@@ -778,6 +871,8 @@ function pick(run: Run, figure: SimulatedFigure, isWorld: boolean): Picked {
         'gini',
         fifthsRatio(run),
       );
+    case 'earn':
+      return earnedAs(figure.id, of, run);
     case 'occupation':
       return of(
         nameOf(figure.id),

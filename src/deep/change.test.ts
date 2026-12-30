@@ -8,6 +8,7 @@ test('a share moves by points, as in its sheet, and money by a percentage', () =
   const ofGdp = (value: number) => `${formatPercent(value)} of GDP`;
   expect(changeInWords(debt, 1, 0.9, ofGdp)).toBe('10 percentage points higher');
   expect(changeInWords(debt, 0.9002, 0.9, ofGdp)).toBe('no change yet');
+  expect(changeInWords(debt, 0.9002, 0.9, ofGdp, false)).toBe('no change');
   expect(changeInWords(debt, 1.9, 0.9, ofGdp)).toBe('was 90% of GDP');
   const resentment = { of: 'metric', id: 'resentment' } as const;
   expect(changeInWords(resentment, 0.786, 0.685, sayLevel)).toBe('was 69%');

@@ -640,6 +640,29 @@
   color: inherit;
 }
 
+/* Those in informal work are part of the row, so they stand in its second line, smaller, and within its outline. */
+.mood [data-informal='true'] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: var(--row) var(--lead-s);
+}
+
+.mood [data-informal='true'] dd {
+  justify-self: end;
+}
+
+.mood .informal {
+  color: var(--ink-soft);
+  font-weight: var(--weight-text);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+  white-space: nowrap;
+}
+
+[data-ground='deep'] .mood .informal {
+  color: inherit;
+}
+
 /* What the change of prices is against. The rows around it name a share or a chance, which says so by itself. */
 .against {
   color: var(--ink-soft);

@@ -132,6 +132,25 @@ export function societyStart(
 }
 export type SocietyStart = ReturnType<typeof societyStart>;
 
+/**
+ * The share of people who don't trust the state, and what each reason adds to it. A reason can only turn someone who still trusts,
+ * and who is hit by two counts once: of those who still trust, each reason leaves exp(-reason). Where things get better, those who
+ * don't trust shrink in the same way.
+ */
+export function resentmentOf<Id extends string>(
+  distrust: number,
+  reasons: Readonly<Record<Id, number>>,
+): [value: number, parts: Record<Id, number>] {
+  const all = sumOf(Object.values<number>(reasons));
+  const moved = all >= 0 ? -(1 - distrust) * Math.expm1(-all) : distrust * Math.expm1(all);
+  // Each reason has its part of the change, so that the parts add up.
+  const each = Math.abs(all) < 1e-9 ? (all >= 0 ? 1 - distrust : distrust) : moved / all;
+  const parts = Object.fromEntries(
+    Object.entries<number>(reasons).map(([id, reason]) => [id, reason * each]),
+  ) as Record<Id, number>;
+  return [distrust + moved, parts];
+}
+
 export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): Society {
   const { gini0, unrestBase, unrestWork, unrestGap, unrest0, distrust } = at;
   const chanceOf = CHANCE_OF;
@@ -198,7 +217,7 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
       inequality: e.angerGap * gap,
       pay: e.angerPay * payLost,
     };
-    book.set('resentment', month, clamp(distrust + sumOf(Object.values(anger)), 0, 1), anger);
+    book.set('resentment', month, ...resentmentOf(distrust, anger));
     const [work, inequality] = [without * 100, gap * 100];
     const odds = {
       jobless: unrestWork.default * work,

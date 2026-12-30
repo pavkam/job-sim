@@ -1,0 +1,13 @@
+method_id,title,explanation,formula,inputs
+m_temporary_by_group,"Jobs with an end date, by kind of work, Europe","Eurostat counts employees with an end date in nine large occupation groups. We divide them by all workers there, the self-employed among them, and put the occupations together to our groups, weighted by how many people of each work in the country.
+
+Small numbers
+Where Eurostat hides a number because too few people were asked, we take what is left of the total and spread it over the hidden occupations.","s_g = sum over occupations of jobs x temporary / workers, over all jobs of the group",temporary_share_by_group
+m_temporary_by_branch,"Jobs with an end date, by kind of work, outside Europe","The ILO has them by branch, not by occupation. A group gets the shares of the branches in which its people work. Then we add what occupations change within a branch, as seen in 13 European countries that have both tables: a manager in a hotel has an end date less often than a waiter. One common factor makes all groups together give back the share of all employees. At last we multiply by the share of employees among the workers of the group.
+
+Which total
+Where the OECD has the country, its share of all employees is used: it asks for contracts with an end date. The ILO takes what each survey calls temporary, which in Australia and Japan is far more.
+
+How good it is
+We worked out each of those European countries from the others. The groups were 5.5 points off, against 6.1 when everybody is treated alike.",odds of g = odds of its branches x gap within branches x one common factor,temporary_share|group_by_sector|employment_by_sector
+m_temporary_fill,"Jobs with an end date, by kind of work, where only one number is known","For these countries only the share of all employees is published. We spread it over the groups as in the middle one of 82 countries outside Europe with branches, and one common factor makes the groups give back the share of all employees.",odds of g = median odds of g elsewhere x one common factor,temporary_share

@@ -54,6 +54,8 @@ import { PhoneBand } from './PhoneBand';
 import { PhonePair } from './PhonePair';
 import { PhoneWords } from './PhoneWords';
 import { InOther } from './InOther';
+import { Informal } from './Informal';
+import { showsInformal } from './informalWords';
 import { NOT_LIKELY, reasonsAt } from './beyond';
 import { inOther, useOther, type OtherFuture } from './other';
 import { AboutSign } from './AboutSign';
@@ -295,12 +297,14 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
         ? !other && lined
         : !low && width >= (other ? ROOM_BESIDE : ROOM_FOR_TOGETHER));
   const sinceLine = run.money === undefined ? 0 : SINCE_LINE;
+  const hasInformal = useMemo(() => showsInformal(run), [run]);
   const band = phone
     ? beside +
       (bandPill || bandMenu ? PILL_IN_BAND : 0) +
       (lowPhone ? 170 : 208) +
       (isTogether ? GRAPH_ON_PHONE : 0) +
       (showsPrices(run) ? PRICES_ON_PHONE[lowPhone ? 'low' : 'usual'] : 0) +
+      (hasInformal && !lowPhone ? SINCE_LINE : 0) +
       sinceLine
     : narrow
       ? tabletBand({ upright, lined, hasMood, beside, isTogether }) + (hasMood ? sinceLine : 0)
@@ -373,7 +377,7 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
             run={run}
             clock={clock}
             date={<Today run={run} clock={clock} short={width < ROOM_FOR_MONTH} />}
-            mood={<Mood run={run} clock={clock} stacked />}
+            mood={<Mood run={run} clock={clock} stacked informal={hasInformal && !lowPhone} />}
             low={lowPhone}
             pill={
               bandPill ? (
@@ -492,7 +496,13 @@ function Mood({
   clock,
   stacked = false,
   tight = false,
-}: Clocked & { readonly stacked?: boolean; readonly tight?: boolean | undefined }) {
+  informal = false,
+}: Clocked & {
+  readonly stacked?: boolean;
+  readonly tight?: boolean | undefined;
+  /** Whether those in informal work have a line of their own. Without room for it the (i) of the working people tells of them. */
+  readonly informal?: boolean | undefined;
+}) {
   const entry = useEntry(clock);
   const metric = (id: MetricId) => run.metrics[id].values[entry]!;
   const info = (id: MetricId, name: string) => (
@@ -505,7 +515,7 @@ function Mood({
   const unrest = useSpoken({ of: 'metric', id: 'unrestChance' });
   return (
     <dl className={styles.mood} data-stacked={stacked} data-tight={tight}>
-      <div data-spoken={employed}>
+      <div data-spoken={employed} data-informal={informal}>
         <dt>Working people{info('employed', 'Working people')}</dt>
         <dd>
           {other?.iso3 === undefined ? (
@@ -520,6 +530,7 @@ function Mood({
             </Share>
           )}
         </dd>
+        {informal && <Informal run={run} entry={entry} />}
       </div>
       <div data-spoken={resentment}>
         <dt>Resentment{info('resentment', 'Resentment')}</dt>
@@ -717,7 +728,7 @@ function PeopleStage({
               below: hasMood
                 ? MOOD_WITH_GAP +
                   (withPrices && !opened.layout.tight ? MOOD_LINE : 0) +
-                  (hasSince ? SINCE_LINE : 0)
+                  (Number(hasSince) + Number(opened.layout.informal ?? false)) * SINCE_LINE
                 : 0,
               open: policyList,
             }),
@@ -859,7 +870,9 @@ function PeopleStage({
             !isPair && <Caption run={run} clock={clock} />
           )}
           {clock.calm && !policyList && !isPair && <Moved run={run} clock={clock} />}
-          {hasMood && <Mood run={run} clock={clock} stacked tight={layout.tight} />}
+          {hasMood && (
+            <Mood run={run} clock={clock} stacked tight={layout.tight} informal={layout.informal} />
+          )}
         </div>
       )}
       {!layout.narrow && isPair && other?.iso3 !== undefined && (

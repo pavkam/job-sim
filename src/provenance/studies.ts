@@ -1,9 +1,10 @@
 /** Where a run takes an effect further than the study behind it looked, for the effect in the (i). */
 import { useMemo } from 'react';
-import { formatPeople, formatPercent } from '../app/format';
-import { useLoaded, useSimulator } from '../app/simulator';
-import { WORLD, type BeyondStudy, type Question, type Run } from '../contract';
+import { formatMoney, formatPeople, formatPercent } from '../app/format';
+import { useCountry, useLoaded, useSimulator } from '../app/simulator';
+import { NODE_IDS, WORLD, type BeyondStudy, type Question, type Run } from '../contract';
 import { jobsOf, shareGone } from '../world/jobsGone';
+import { informalPayAt, isManyInformal } from '../stage/informalWords';
 import { runFor, runInWorldFor, worldFor } from '../stage/runs';
 import { roughFrom } from '../stage/rough';
 import { dateWords } from '../stage/words';
@@ -88,32 +89,61 @@ export function roughWords(run: Run, question: Question): string | undefined {
   return `Only roughly: since ${month} ${year} more jobs are missing than in any real crisis that we compared the model with. Benefits end after a while, and nobody has measured what a state pays when so many are without work for so long.`;
 }
 
-/** From here on informal work shows in the shares: half a percent of those who had work at the start. */
-const SHOWS = 0.005;
+/** " So each of them earns 11% less than before." Nothing where that hardly shows, and for the world, which has no such number. */
+function paidLess({ informalPay }: Run, month: number): string {
+  const less = 1 - (informalPay?.[month] ?? 1);
+  return less < 0.005
+    ? ''
+    : ` With more people sharing the same customers, informal work outside farming pays ${formatPercent(less, 0)} less than it would without them.`;
+}
 
-/** Informal work is work, so more people work than jobs are left. Said wherever it makes a difference that shows. */
-export function informalSentence(run: Run, question: Question): string | undefined {
-  if (
-    question.kind !== 'simulated' ||
-    question.figure.of !== 'metric' ||
-    question.figure.id !== 'employed'
-  ) {
+/** Such work comes up no faster than people find any work, so many wait for it. Nothing where they are too few to show. */
+function noneFound({ people, metrics }: Run, month: number): string {
+  const without = people[NODE_IDS.indexOf('noIncome')]!;
+  const more = without[month]! - without[0]!;
+  return more < metrics.employed.values[0]! * 0.005
+    ? ''
+    : ` Not everyone who needs such work finds it: ${formatPeople(more)} more people than at the start are out of work and have no income.`;
+}
+
+/** Beside what one person needs, by the line of the World Bank. Not for the world, whose countries have lines of their own. */
+const besideNeed = (line: number | undefined): string =>
+  line === undefined
+    ? ''
+    : ` The poverty line there is about ${formatMoney(Number((line / 12).toPrecision(2)))} a month for one person, so a family needs more.`;
+
+/**
+ * Informal work is work, so more people work than jobs are left. Said wherever it makes a difference that shows. `line`: the poverty
+ * line for one person, dollars a year.
+ */
+export function informalSentence(run: Run, question: Question, line?: number): string | undefined {
+  if (question.kind !== 'simulated' || question.figure.of !== 'metric') {
+    return undefined;
+  }
+  const { id } = question.figure;
+  const isEarned = id === 'informalIncome';
+  if ((id !== 'employed' && !isEarned) || !isManyInformal(run, question.month)) {
     return undefined;
   }
   const jobs = jobsOf(run, question.month);
-  if (jobs.informal < jobs.start * SHOWS) {
-    return undefined;
+  const pay = informalPayAt(run, question.month);
+  if (isEarned) {
+    return `${formatPeople(jobs.informal)} people who lost their job earn this together, about ${pay} a month each. They pay no tax on it, so it is what they have in the hand.${besideNeed(line)} It is no new money: customers spend it with them instead of at companies or with those who did informal work before.${paidLess(run, question.month)}${noneFound(run, question.month)}`;
   }
   const alone =
     run.scenario.where === WORLD || question.inWorld !== undefined
       ? ''
       : ' The world map counts the same way, but there other countries lose jobs too and buy less from this one.';
-  return `Informal work counts as work here: ${formatPeople(jobs.informal)} of these people lost their job and now live from informal work, which pays less. Their jobs are gone all the same, so ${formatPercent(shareGone(jobs), 1)} of jobs are gone.${alone}`;
+  return `Informal work counts as work here: ${formatPeople(jobs.informal)} of these people lost their job and now live from informal work, which pays less, about ${pay} a month. Their jobs are gone all the same, so ${formatPercent(shareGone(jobs), 1)} of jobs are gone.${alone}`;
 }
 
 export function useInformal(question: Question): string | undefined {
   const run = useRunOf(question);
-  return run && informalSentence(run, question);
+  const place =
+    question.kind === 'simulated' ? (question.inWorld ?? question.scenario.where) : WORLD;
+  const { value: country } = useCountry(place);
+  const line = place === WORLD ? undefined : country?.facts.poverty_line?.value;
+  return run && informalSentence(run, question, line);
 }
 
 export function useRough(question: Question): string | undefined {

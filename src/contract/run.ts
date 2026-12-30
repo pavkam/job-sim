@@ -141,8 +141,8 @@ export interface RunMoney {
   readonly decidedBy?: string;
   /** In a union or a peg, what the members use: "the euro", "the West African CFA franc". */
   readonly members?: string;
-  /** The central bank's rate, a share a year. Its baseline is the rate at the start. */
-  readonly policyRate: Series;
+  /** The central bank's rate, a share a year. Its baseline is the rate at the start. Absent where nobody publishes it: it isn't 0. */
+  readonly policyRate?: Series;
   /** Prices against the start, which is 1. Without the shock they would stay at 1. */
   readonly priceLevel: Series;
   /**
@@ -150,6 +150,24 @@ export interface RunMoney {
    * GDP at the start. Pay and labour income buy 1 / (last month's) - 1 more by it; profits are less by as much.
    */
   readonly costLevel: Float64Array;
+}
+
+/**
+ * What people at work earn in a year. The first three stand on one scale: US dollars a year before tax, in prices of the start, as
+ * `metrics.averagePay`. They have no causes of their own yet.
+ */
+export interface RunEarn {
+  /** Pay of the middle person at work: half earn less. */
+  readonly medianPay: Series;
+  /** Pay at which the best paid tenth begins. */
+  readonly topTenthPay: Series;
+  /**
+   * What one person at work must earn before tax so that everyone who lives from it reaches the poverty line of the country (the World
+   * Bank's societal line). It keeps what it buys, so in prices of the start it doesn't move: it doesn't follow the middle person.
+   */
+  readonly povertyLine: Series;
+  /** Share of all people who live below that line. Absent where the model's own start is too far from what is published. */
+  readonly belowPovertyLine?: Series;
 }
 
 export interface Run {
@@ -176,8 +194,10 @@ export interface Run {
   readonly unrestRange: { readonly low: Float64Array; readonly high: Float64Array };
   /** People out of work because of the shock for a year or longer. They are among those in 'benefits' and 'noIncome'. */
   readonly longOut: Float64Array;
-  /** People who lost their job and took informal work for less pay. They count as working. Zero where most work is formal. */
+  /** People who lost their job and took informal work for less pay. They count as working. What they earn is `metrics.informalIncome`. */
   readonly informal: Float64Array;
+  /** What informal work outside farming pays against the start, since more people share the same customers: 0.9 is a tenth less. The world has none. */
+  readonly informalPay?: Float64Array;
   /** People of the occupations of a group add up to the people working in it. */
   readonly occupations: readonly OccupationSeries[];
   readonly sectors: readonly SectorSeries[];
@@ -195,6 +215,8 @@ export interface Run {
    * app shows no rate, rather than one nobody measured.
    */
   readonly money?: RunMoney;
+  /** Only in the run of one country, and absent where the facts for it are missing. The world as a whole has none. */
+  readonly earn?: RunEarn;
   /**
    * Absent while the kinds of business in the data can make what the country exports. Where they can't, the sources disagree, and
    * the app says so as it does for Turkmenistan and Guyana: a kind of business loses at most all its sales when nothing goes abroad,

@@ -1,7 +1,7 @@
 /** Output by kind of business: what is asked for, less what can't be made, and GDP and profits from it. */
 import type { Book } from './book';
 import type { Industry, Made, SectorWork } from './industries';
-import { BUYERS, type PeopleNow, type Wanted } from './month';
+import { BUYERS, EVERYONE, type PeopleNow, type Wanted } from './month';
 import { sumOf } from './numbers';
 import type { Start } from './start';
 import { basicPartOf, splitTiers, type Tier, type TierSales } from './tiers';
@@ -83,7 +83,14 @@ export function beginOutput(setup: OutputSetup): Output {
   /** For each kind of business, its place in setup.tiers, where it has tiers. */
   const tierAt = new Map(setup.tiers.map(({ sector }, t) => [sector, t]));
 
+  // What is made here less for a dollar less of what everyone buys: buyers who go to people in informal work take that from
+  // companies. What those sell or work with they still buy there, so it is what companies make themselves that is missing.
+  const madeHere = sumOf(
+    Array.from(setup.start.byBuyer[EVERYONE]!, (part, s) => part * setup.sectors.valueAdded[s]!),
+  );
+
   function step(month: number, wanted: Wanted, now: PeopleNow, book: Book): void {
+    const toInformal = madeHere > 0 ? wanted.informalNet / (setup.gdp0 * madeHere) : 0;
     const { byJobless, byPay, byHomes, byPolicy, byRate, wantedSpending } = wanted;
     const { bySales, byBanks, byTax, lostAbroad, byRateInvesting, byHomesNew, byHomesRepair } =
       wanted;
@@ -129,6 +136,8 @@ export function beginOutput(setup: OutputSetup): Output {
       for (let b = 0; b < BUYERS; b++) {
         bought += wanted.byBuyer[b]! * setup.start.byBuyer[b]![s]!;
       }
+      const instead = -toInformal * setup.start.byBuyer[EVERYONE]![s]!;
+      bought += instead;
       const move =
         bought +
         investmentMove * setup.sectors.byInvestment[s]! +
@@ -146,7 +155,10 @@ export function beginOutput(setup: OutputSetup): Output {
       if (tier) {
         const { basic, higher } = setup.tierSales[t]!;
         const [basic0, higher0] = [tier.basic0, 1 - tier.basic0];
-        let basicOfHomes = 0;
+        // At cheap and expensive places alike, as nobody has measured which of them lose more to informal sellers.
+        let basicOfHomes = instead * tier.basic0;
+        basic.toInformal[month] = instead;
+        higher.toInformal[month] = instead;
         for (let b = 0; b < BUYERS; b++) {
           const part = wanted.byBuyer[b]! * setup.start.byBuyer[b]![s]!;
           const cheap =
@@ -285,13 +297,18 @@ export function beginOutput(setup: OutputSetup): Output {
     state.madeForState = sumOf(now.hiredByState) * setup.statePay;
     book.add('gdp', month, {
       ...byBuyer,
-      imports: demandGdp * setup.gdp0 - missingGoods - damage - sumOf(Object.values(byBuyer)),
+      imports:
+        demandGdp * setup.gdp0 +
+        wanted.informalNet -
+        missingGoods -
+        damage -
+        sumOf(Object.values(byBuyer)),
       policy: state.madeForState,
       machines: -setup.machinesImported * machines,
     });
     book.add('profits', month, {
-      sales: book.change('gdp', month) - state.madeForState,
-      pay: state.madeForState - book.change('labourIncome', month),
+      sales: book.change('gdp', month) - state.madeForState - wanted.informalNet,
+      pay: state.madeForState + wanted.informalNet - book.change('labourIncome', month),
       policy: setup.cheaperHiring ? now.paidOut : 0,
     });
   }

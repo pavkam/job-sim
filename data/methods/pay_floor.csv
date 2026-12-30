@@ -1,0 +1,8 @@
+method_id,title,explanation,formula,inputs
+m_minimum_to_middle,The minimum wage against the pay in the middle,"The OECD publishes this for its members and some more, over the pay of full-time employees. Elsewhere we divide two tables of the ILO for the same year and the same money: the legal minimum for a month over the pay for a month of the employee in the middle.
+
+What to keep in mind
+The ILO counts part-time employees too, so its middle pay is lower and the ratio higher than the one of the OECD would be. Many of these countries have several minimum wages, by region or kind of work, and the ILO gives one.
+
+What we left out
+Countries whose two amounts are in different money, whose minimum holds for some branches only, or whose ratio changed by more than a half from one survey to the next: 17 countries.",ratio = minimum wage for a month / pay for a month of the middle employee,minimum_wage_to_middle_pay

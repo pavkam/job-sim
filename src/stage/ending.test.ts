@@ -56,7 +56,13 @@ test('where most of them do informal work the end says so instead of "1% fewer"'
 });
 
 test('with an answer the end says what it changed', () => {
-  expect(second(answered, run)).toMatch(/^With the answer, .* have work\.$/);
+  expect(second(answered, run)).toMatch(
+    /^(With the answer, .* have work|The answer: .* informal)\.$/,
+  );
+  // Nobody lost a job where fewer have to take informal work.
+  expect(second(endingWith(0.9, 0.02), endingWith(0.91, 0.05))).toMatch(
+    /^The answer: [\d.,]+m? more jobs, [\d.,]+m? fewer informal\.$/,
+  );
   expect(second(endingWith(0.9), endingWith(0.8))).toMatch(
     /^With the answer, [\d.,]+( million)? more have work\.$/,
   );

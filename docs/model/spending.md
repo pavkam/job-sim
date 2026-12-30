@@ -64,7 +64,7 @@ $$
 s_m = \min\big(\bar s,\ \max(0,\ \sigma_1\,(u_m - u_{m-12}) + \sigma_2\,(u_{m-12} - u_{m-60}))\big), \qquad \Delta C^{\text{worry}}_m = -s_m \sum_g E_{g,m}\,(1 - t)
 $$
 
-- $u$: unemployment, a share. Before the first month it stood at $u_0$. $E_g$: what everyone at work in group $g$ earns now, also in informal work, on shorter hours or in jobs from the state.
+- $u$: unemployment, with those who fell back on informal work (below, $v$), a share. Before the first month it stood at $u_0$. $E_g$: what everyone at work in group $g$ earns now, also in informal work, on shorter hours or in jobs from the state.
 - $\sigma_1$: `precautionary_saving_rise` (0.68), points of their pay after tax that they save more for each point that unemployment rose within the last 12 months. $\sigma_2$: `precautionary_saving_rise_later` (0.10), the same for each point that it rose one to five years ago. What rose earlier no longer counts.
 - $\bar s$: `precautionary_saving_ceiling` (5 points), the middle of how far saving rose in Greece, Spain, Ireland and Portugal after 2007.
 - **What it falls on.** It is part of what each group buys less, so it takes the same road as all of a group's cuts: first cars, furniture, clothes and restaurants, last food and energy.
@@ -82,12 +82,13 @@ $$
   It doesn't help everywhere: in Spain and the United States spending falls further below what really happened.
 - **What they have put aside** lowers what they save later, by about 0.9 points for each year of income after tax ([the authors' copy of 1 May 2019](https://www.econ2.jhu.edu/people/ccarroll/papers/cssUSSaving.pdf), PDF p. 32, Table 3, baseline). In the stories that the app offers, people in the United States and Germany save at most 1.8% of household spending more in any year. Even if they did so in all 19 years, it would be about a third of a year's spending, and lower later saving by about 0.3 points. So the model leaves it out.
 
-**Worry about jobs.** The app also shows how much more people fear unemployment. Worry $w$ goes from 0 to 1 and starts at 0. It follows how fast unemployment rises and how far:
+**Worry about jobs.** The app also shows how much more people fear unemployment. Worry $w$ goes from 0 to 1 and starts at 0. It follows how fast the number of people without the job they had rises, and how far:
 
 $$
-w_m = \min\big(1, \max(0,\ \alpha\,(u_m - u_{m-12}) + \beta\,(u_m - u_0))\big)
+w_m = \min\big(1, \max(0,\ \alpha\,(v_m - v_{m-12}) + \beta\,(v_m - v_0))\big)
 $$
 
+- $v$: unemployment, and with it those who lost their job and live from informal work since, as a share of the workforce. They count as working, but whoever still has a job sees that theirs is gone. In the countries where worry was measured hardly anyone falls back on informal work, so there $v$ is the unemployment rate. The saving above follows $v$ too.
 - $\alpha$: `worry_per_unemployment_rise` (7.67), points of worry per point that unemployment rose within 12 months. $\beta$: `worry_per_unemployment_level` (0.70), per point of its level. Both were measured over 8,468 country months in 27 countries of the European Union ([worry.md](../research/worry.md)). The speed counts most, so worry rises first and fades about a year after unemployment stops rising. In the example it is 42% after a year and 4% a year later.
 - **People who worry get a little less done:** `worry_output`, 1% less at the highest worry. Nobody has measured a size, so this is our own guess, from 0 to 2%. It lowers what companies can make ([Companies](companies.md)), and is felt only where they can't make all that is asked for.
 
@@ -200,11 +201,11 @@ Household spending of the whole country, from the engine, in billions of dollars
 
 | Month | Out of work | Lower pay | Worry of those in work | Owners | Central bank | Rest | All, change |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 12 | −27.3 | −30.1 | −59.3 | +0.5 | +5.6 | −3.4 | −114.0 |
-| 24 | −33.9 | −66.8 | −6.7 | +4.5 | +41.6 | −2.6 | −63.9 |
-| 60 | −22.9 | −63.6 | −4.3 | +14.0 | +94.7 | −34.1 | −16.2 |
+| 12 | −26.8 | −30.8 | −59.6 | +0.5 | +5.3 | −3.4 | −114.8 |
+| 24 | −32.6 | −68.3 | −7.8 | +4.3 | +35.9 | −2.6 | −71.0 |
+| 60 | −21.1 | −67.6 | −5.3 | +14.1 | +79.0 | −21.6 | −22.6 |
 
-In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.1% less after five years, and companies have 39,954 fewer jobs because their sales fell.
+In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.1% less after five years, and companies have 100,469 fewer jobs because their sales fell.
 <!-- /example -->
 
 ## What it leaves out

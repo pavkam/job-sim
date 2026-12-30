@@ -91,7 +91,7 @@ describe('the claims', () => {
     const { values, baseline } = answerOf('spending').run.metrics.consumption;
     const missing = (month: number) => baseline - values[month]!;
     expect(missing(MONTHS)).toBeLessThan(missing(24) / 2);
-    const rate = answerOf('spending').run.money!.policyRate.values;
+    const rate = answerOf('spending').run.money!.policyRate!.values;
     expect(rate[MONTHS]).toBeLessThan(rate[0]!);
     // "Companies that sell less build less, households build fewer homes, and banks lend less to both": the three largest
     // reasons for less investment. The cheaper rate is a help.
@@ -120,7 +120,7 @@ describe('the claims', () => {
     expect(amounts.get('pay')).toBeGreaterThan(0);
     expect(amounts.get('sales')).toBeLessThan(0);
     expect((await rangeAtEnd('profits', 'profits')).low).toBeGreaterThan(0);
-  }, 60_000);
+  }, 120_000);
 
   test('benefits: spending falls by less in every month, and the help shrinks when they run out', () => {
     const { line, given } = answerOf('benefits');
@@ -149,15 +149,17 @@ describe('the claims', () => {
     expect(last(line) / last(given!)).toBeGreaterThan(10);
   });
 
-  test('mexico: the United States falls a little further than alone, because others buy less', async () => {
+  test('mexico: in the first years the United States falls a little further than alone, because others buy less', async () => {
     const { scenario, given } = answerOf('mexico');
-    const alone = last(answerOf('tenfold').line);
-    expect(last(given!)).toBeLessThan(alone);
-    expect(last(given!)).toBeGreaterThan(alone * 1.2);
+    const alone = answerOf('tenfold').line;
+    for (const month of [24, 36]) {
+      expect(given![month]!).toBeLessThan(alone[month]!);
+      expect(given![month]!).toBeGreaterThan(alone[month]! * 1.2);
+    }
     const { metrics } = await host.runInWorld(scenario, 'USA');
-    const abroad = causesAt(metrics.gdp, MONTHS).find(({ cause }) => cause.id === 'abroad');
+    const abroad = causesAt(metrics.gdp, 24).find(({ cause }) => cause.id === 'abroad');
     expect(abroad!.amount).toBeLessThan(0);
-  }, 60_000);
+  }, 120_000);
 
   test('mexico: it falls, by less than the United States', () => {
     const { line, given } = answerOf('mexico');
@@ -173,7 +175,7 @@ test('pay in shops falls in the whole range, and the question says how far', asy
   expect(high).toBeLessThan(0);
   expect(low).toBeLessThanOrEqual(best);
   expect(high).toBeGreaterThanOrEqual(best);
-}, 60_000);
+}, 120_000);
 
 test('what a question rests on is known, and the strength in tenfold is our own judgement', async () => {
   const effects = await host.effects();

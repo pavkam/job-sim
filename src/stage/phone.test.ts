@@ -57,7 +57,7 @@ describe('the stage on a phone', () => {
         ...empty,
         groups: mapGroups(id => ({
           ...empty.groups[id],
-          lost: empty.groups[id].lost.map(() => 0.08),
+          lost: empty.groups[id].lost.map(() => 0.1),
         })),
       });
       const { layout, plan } = castFor(gone, width, height);

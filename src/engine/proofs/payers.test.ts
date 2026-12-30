@@ -239,14 +239,20 @@ describe('incomes with a payer', () => {
   });
 
   // Theory: average pay times the people at work is all that they get. Less what employers pay, it is what the state pays for
-  // shorter hours (H13).
+  // shorter hours (H13). Pay is shown before tax, and people in informal work pay none: average pay counts theirs as the pay that
+  // leaves as much, and what is added for that nobody gets.
   it('H13 the state pays for shorter hours what the people on them get', async () => {
     for (const where of PLACES) {
       const run = await runWith(steady(where, 'shortTime'));
       const { averagePay, employed, labourIncome } = run.metrics;
       const seen = (averagePay.baseline * employed.baseline) / labourIncome.baseline;
+      const tax = Math.min(0.6, run.metrics.taxOnPay.baseline / labourIncome.baseline);
       for (const m of [1, 6, 12, 24]) {
-        const got = (averagePay.values[m]! * employed.values[m]!) / seen - labourIncome.values[m]!;
+        const asBeforeTax = (part(run, 'labourIncome', 'informal', m) * tax) / (1 - tax);
+        const got =
+          (averagePay.values[m]! * employed.values[m]!) / seen -
+          labourIncome.values[m]! -
+          asBeforeTax;
         const paid = change(run, 'policyCost', m);
         expect(paid, where).toBeGreaterThan(0);
         expect(got / paid, `${where}, month ${m}`).toBeCloseTo(1, 2);
@@ -262,7 +268,13 @@ describe('incomes and payments with one side only', () => {
     owners: { seen: 0, spent: 0 },
     ill: { spent: 0, spentWithNobodyIll: 0, paid: 0 },
     training: { paid: 0, made: 0 },
-    informal: [] as { where: string; earned: number; sold: number; expected: number }[],
+    informal: [] as {
+      where: string;
+      earned: number;
+      sold: number;
+      expected: number;
+      grown: number;
+    }[],
   };
 
   beforeAll(async () => {
@@ -312,14 +324,14 @@ describe('incomes and payments with one side only', () => {
     at.training.made = part(trained, 'gdp', 'policy', 30);
 
     // Two gaps of informal pay differ in the first month by what newcomers earn, and by nothing else: nobody spends more out of
-    // it (mpc 0) and nobody there earns less by it (crowding 0).
-    const still = { mpc_by_band: 0, informal_pay_crowding: 0 };
+    // it (mpc 0), nobody there earns less by it (crowding 0), and with time worth nothing as many take the work at either pay.
+    const still = { mpc_by_band: 0, informal_pay_crowding: 0, nonwork_time_value: 0 };
     for (const where of ['IND', 'MEX', 'BRA']) {
       const country = await library.country(where);
       const fact = (id: Parameters<typeof factOf>[1], category?: string): number =>
         (category === undefined ? factOf(country, id) : factOf(country, id, category))?.value ?? 0;
       const [little, much] = [
-        await runWith(steady(where), { effects: { ...still, informal_pay_gap: 0.4 } }),
+        await runWith(steady(where), { effects: { ...still, informal_pay_gap: 0.05 } }),
         await runWith(steady(where), { effects: { ...still, informal_pay_gap: 0 } }),
       ];
       const m = much.informal.findIndex(people => people > 0);
@@ -330,19 +342,14 @@ describe('incomes and payments with one side only', () => {
           (sum, { id, sales }) => sum + (fact('sector_value_added', id) / all) * (sales[m]! - 1),
           0,
         ) * run.metrics.gdp.baseline;
-      // Of a dollar not spent at companies, the part made at home, as for every other buyer (C17).
-      const imports =
-        fact('household_consumption') +
-        fact('investment') +
-        fact('government_consumption') +
-        fact('exports') -
-        1;
+      // Earnings are value added: the newcomer's work replaces the company's, and the materials and imports are bought as before.
       const earned = moved(little, much, 'labourIncome', m);
       at.informal.push({
         where,
         earned,
         sold: made(much) - made(little),
-        expected: -earned / (1 + Math.max(0, imports)),
+        expected: -earned,
+        grown: moved(little, much, 'gdp', m),
       });
     }
   }, 60_000);
@@ -366,11 +373,12 @@ describe('incomes and payments with one side only', () => {
   });
 
   // Theory: what those who fall back on informal work earn, their buyers pay, and spend that much less at companies: X = L + S,
-  // here with L = 0. Finding F9: nobody buys less at companies.
-  it.fails('H4 what informal work earns, companies no longer sell', () => {
-    for (const { where, sold, expected } of at.informal) {
+  // here with L = 0. GDP stays: the work only moves.
+  it('H4 what informal work earns, companies no longer add', () => {
+    for (const { where, earned, sold, expected, grown } of at.informal) {
       expect(sold / expected, where).toBeGreaterThan(0.98);
       expect(sold / expected, where).toBeLessThan(1.02);
+      expect(Math.abs(grown / earned), where).toBeLessThan(0.02);
     }
   });
 
