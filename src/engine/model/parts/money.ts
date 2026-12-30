@@ -9,6 +9,7 @@ import type { MoneyNow, Work } from '../month';
 import { clamp } from '../numbers';
 import type { Output } from '../output';
 import { beginPull, billedAtHome } from '../pull';
+import { comesBack, staysForGood } from '../ratePath';
 import type { Simulation } from '../simulation';
 import type { State } from '../state';
 import type { Households } from './households';
@@ -16,7 +17,7 @@ import type { Setting } from './setting';
 
 /** What other parts did last month. Asked for late, since they run after money. */
 export interface AfterMoney {
-  readonly made: Pick<Output, 'savedPay' | 'savedBy' | 'gap'>;
+  readonly made: Pick<Output, 'savedPay' | 'savedBy' | 'gap' | 'unmade'>;
   readonly importsLost: State['importsLost'];
   /** A country like this one with money of its own, in which the same happens. */
   readonly alike: (currency: Currency) => Simulation;
@@ -108,6 +109,13 @@ export function beginPrices(
     madeAtHome: 1 - (budgets?.all.abroad ?? madeAbroad),
     ...(tenants && {
       savedOnRent: () => tenants.now().saved / (budgets?.spending ?? start.consumption),
+    }),
+    ...(probe?.newRules && {
+      expects: {
+        rate: probe.newRules.rate === 'stays' ? staysForGood : comesBack,
+        gapFades: fact('slump_months'),
+      },
+      unmade: () => made.unmade(),
     }),
     ...(probe?.pricesTimes !== undefined && { pricesTimes: probe.pricesTimes }),
   });

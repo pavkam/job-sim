@@ -383,7 +383,7 @@ export const republicOfTheCongo = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.0981, 2023),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: estimatedBy(method.banksFill),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: estimatedBy(method.profitOwnedAbroadFill),

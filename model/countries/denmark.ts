@@ -560,7 +560,9 @@ export const denmark = countryModel({
 
   companies: {
     debt: by.companies.debt.of(1.2614, 2024),
-    bankLoans: estimatedBy(method.bankLoansCompaniesPart),
+    bankLoans: by.companies.bankLoans.of(0.524, 2025, {
+      at: 'ECB BSI.M.DK.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
     loanRate: estimatedBy(method.banksFill),
     cash: by.companies.cash.eurostatFinAccounts.of(0.2333, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0976, 2023, {
@@ -618,8 +620,14 @@ export const denmark = countryModel({
     save: estimatedBy(method.fillMedian),
     payTaxes: estimatedBy(method.taxProgressivity),
     savingsLast: estimatedBy(method.savingsMonthsOecd),
-    mortgages: estimatedBy(method.householdSplit),
-    otherDebt: estimatedBy(method.householdSplit),
+    mortgages: by.households.mortgages.of(0.76032, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.85163 of GDP, times the share of home loans',
+      note: 'Loans for homes are 89.3% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
+    }),
+    otherDebt: by.households.otherDebt.of(0.091309, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.85163 of GDP, times one minus the share of home loans',
+      note: 'Loans for homes are 89.3% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
+    }),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.013, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.12, 2026),

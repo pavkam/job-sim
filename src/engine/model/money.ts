@@ -11,6 +11,7 @@ import { CLOSE_WITHIN, FELT_WITHIN, type BankRule } from './centralBank';
 import type { Currency } from './currency';
 import type { Effects } from './effects';
 import type { MoneyNow, Work } from './month';
+import type { ExpectRate, RatePath } from './ratePath';
 
 /**
  * What a bank hears from abroad, by month. Each entry is of the month before, as with all that comes from other countries. In a run
@@ -36,6 +37,8 @@ export interface BankAbroad {
     readonly bonds: ArrayLike<number>;
     /** Months until its gap closes, as people expect. */
     readonly lasts: ArrayLike<number>;
+    /** What people expect of its rate. Nothing where they go by `lasts`. */
+    readonly paths?: readonly (RatePath | undefined)[];
   };
 }
 /** What a country's money tells other countries after a month. */
@@ -45,6 +48,8 @@ export interface MoneyTold {
   readonly outputGap: number;
   /** What companies made against what they could make. */
   readonly unsold: number;
+  /** What is asked for beyond what can be made, as its bank sees it. */
+  readonly short: number;
   /** Inflation above what people expect, 0 where that isn't known. */
   readonly above: number;
   /** The part of a change of the rate that is felt, less than 1 in a slump. */
@@ -52,6 +57,8 @@ export interface MoneyTold {
   readonly change: number;
   readonly bonds: number;
   readonly lasts: number;
+  /** What people expect of its bank's rate, under the new rules. */
+  readonly path?: RatePath;
   /** What money earns more here than at the start until people expect that to end, after inflation, as a share of it. */
   readonly interest: number;
   /** What is made here against the start, as a log. */
@@ -65,6 +72,7 @@ const QUIET: MoneyTold = {
   inflation: 0,
   outputGap: 0,
   unsold: 0,
+  short: 0,
   above: 0,
   felt: 1,
   change: 0,
@@ -107,6 +115,12 @@ export interface MoneySetup {
   /** What companies made last month against what they could make in normal times, a share of GDP at the start (output.ts). */
   readonly gap?: () => number;
   /**
+   * The same against all that its people could make, whether machines stand ready for them or not (output.ts). Where it is given, the
+   * bank goes by it: machines can be bought, and a low rate is what gets them bought. Without it the bank goes by `gap`, and forgets
+   * who is idle once machines have worn out.
+   */
+  readonly unmade?: () => number;
+  /**
    * By how much of its price a dollar of what households buy costs less to make than at the start, before companies keep a part:
    * because fewer people make it, and because pay is lower by `paySaved` dollars a year in all. Without it, by the size of GDP.
    */
@@ -124,6 +138,11 @@ export interface MoneySetup {
    * they pay.
    */
   readonly savedOnRent?: () => number;
+  /**
+   * What people make of where the bank stands, and the months in which the country's slumps faded. Without it they expect a rate to
+   * stay as long again as it already has.
+   */
+  readonly expects?: { readonly rate: ExpectRate; readonly gapFades: number };
   /** For proofs only: every price this much of what it is, from the start, and nothing else. Nothing real may change by it. */
   readonly pricesTimes?: number;
 }
@@ -357,10 +376,11 @@ function moving(
     // they are, the less it cuts for people, so it goes over from the one to the other and never jumps. Fewer people out of work than
     // usual let it take back its help, and no more than that: machines may make all that is asked for.
     const outputGap = month > 1 ? (setup.gap?.() ?? 0) : 0;
-    const short = Math.max(0, outputGap);
+    const bankSees = month > 1 ? (setup.unmade?.() ?? outputGap) : 0;
+    const short = Math.max(0, bankSees);
     const people = -gap / (1 - (setup.unemployment0 ?? 0));
     // Never less than the unsold goods that it sees call for by themselves: a small slump is closed like a large one.
-    const notSold = Math.max(0, -outputGap);
+    const notSold = Math.max(0, -bankSees);
     const surelyUnsold = Math.min(1, notSold / Math.min(e.gapUnsure, Math.max(1e-9, -people)));
     const forBank = short > 0 ? short : people * (people < 0 ? surelyUnsold : 1);
     // Expectations hold most of a change in inflation at the target, and follow the rest within about a year.
@@ -452,7 +472,7 @@ function moving(
             short: together.short[month]!,
             above: together.above[month]!,
           };
-    const { forPrices, forGap } = bank.wish(seen);
+    const { forPrices, forGap, needed } = bank.wish(seen);
     const ruled = forPrices + forGap;
     // Who holds on to other money, or uses it, has its bank's rate: the change arrives in full, or the money would leave.
     const wished = rate0 + ruled + (anchor?.change[month] ?? 0);
@@ -493,6 +513,23 @@ function moving(
     bank.gave?.(policyRate - bonds - rate0, together?.felt[month] ?? felt);
     const ownLasts = ageOfRate(policyRate - rate0);
     const lasts = anchor?.lasts[month] ?? ownLasts;
+    // Who follows another bank reads that bank's path, a month later like all that comes from there. Outside a run of the world it
+    // stands still.
+    const lowestOwn = Math.min(rate0, floor);
+    const path =
+      anchor?.paths?.[month] ??
+      setup.expects?.rate({
+        rate0,
+        floor: lowestOwn,
+        gapFades: setup.expects.gapFades,
+        closesWithin: CLOSE_WITHIN,
+        smoothing: e.smoothing,
+      })({ needed, forGap, forPrices });
+    const expectedMoved = (years: number): number =>
+      path === undefined
+        ? // The larger of the two, so that a rate below the floor at the start isn't expected to rise for that.
+          expectedMean(years, policyRate - rate0, lasts) - Math.max(e.floor, rate0)
+        : Math.max(lowestOwn - rate0, path.moved(years));
     // Where the same happens everywhere, others cut as this bank does, from their own rate down to the floor. Only what is left
     // between them moves money.
     const lowest = setup.rateAbroad === undefined ? undefined : e.floor - setup.rateAbroad;
@@ -512,11 +549,13 @@ function moving(
       inflation: at.inflation,
       outputGap: forBank,
       unsold: outputGap,
+      short,
       above,
       felt,
       change: policyRate - rate0,
       bonds,
       lasts,
+      ...(path && { path }),
       // What holding this money brings more, over all the months that people expect the gap to last.
       interest: (apart * e.gapLasts) / 12,
       homePrices: Math.log(Math.max(0.01, (at.priceLevel * homeCost) / costLevel)),
@@ -542,11 +581,11 @@ function moving(
       expectedRate: (years: number) =>
         (known ?? anchor?.rate) === undefined
           ? undefined
-          : expectedMean(years, policyRate - rate0, lasts),
+          : path === undefined
+            ? expectedMean(years, policyRate - rate0, lasts)
+            : rate0 + expectedMoved(years),
       rateMoved: policyRate - rate0,
-      // The larger of the two, so that a rate below the floor at the start isn't expected to rise for that.
-      expectedMoved: (years: number) =>
-        expectedMean(years, policyRate - rate0, lasts) - Math.max(e.floor, rate0),
+      expectedMoved,
     };
   }
   function finish(): RunMoney {

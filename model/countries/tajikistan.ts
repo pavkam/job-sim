@@ -481,7 +481,7 @@ export const tajikistan = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.0355, 2023),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.2355, 2019),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.015, 2023, {

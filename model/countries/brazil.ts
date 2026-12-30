@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, measured, months, share, words } from '../kit/number';
+import { joined, measured, months, ofGdp, share, words } from '../kit/number';
 import * as method from '../methods';
 import { floatingCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -650,7 +650,14 @@ export const brazil = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.5711, 2024),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: measured(
+      ofGdp(0.2028),
+      from.bcbCreditQuoted.at(
+        'Banco Central do Brasil, series 20623, loans of the banking system to companies against the GDP of twelve months, November 2026: 20.28%',
+        2026,
+        'All loans of banks to legal persons, also under rules on what they are for, so a few that work in finance are among them',
+      ),
+    ),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.4533, 2025, {
       note: note.lendingRateCompanies2,
     }),
@@ -756,8 +763,14 @@ export const brazil = countryModel({
       ),
       method.homeOwnedSum,
     ),
-    mortgages: estimatedBy(method.householdSplit),
-    otherDebt: estimatedBy(method.householdSplit),
+    mortgages: by.households.mortgages.of(0.11279, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.3635 of GDP, times the share of home loans',
+      note: 'Loans for homes are 31.0% of what banks lent to people (1,475,985 of 4,756,827 million reais, Banco Central do Brasil), 2026-11',
+    }),
+    otherDebt: by.households.otherDebt.of(0.25071, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.3635 of GDP, times one minus the share of home loans',
+      note: 'Loans for homes are 31.0% of what banks lent to people (1,475,985 of 4,756,827 million reais, Banco Central do Brasil), 2026-11',
+    }),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

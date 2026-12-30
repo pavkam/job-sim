@@ -571,7 +571,9 @@ export const unitedKingdom = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.6115, 2024),
-    bankLoans: estimatedBy(method.bankLoansCompaniesPart),
+    bankLoans: by.companies.bankLoans.of(0.2049, 2021, {
+      at: 'ECB BSI.M.GB.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2021, the last month reported, at 0.84028 pounds a euro (ECB EXR.D.GBP.EUR.SP00.A, 31 December 2021), over GDP (World Bank NY.GDP.MKTP.CN)',
+    }),
     loanRate: estimatedBy(method.banksFill),
     cash: by.companies.cash.oecdFinBs.of(0.2624, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1336, 2023, {
@@ -697,8 +699,14 @@ export const unitedKingdom = countryModel({
       2017,
     ),
     savingsLast: estimatedBy(method.savingsMonthsOecd),
-    mortgages: estimatedBy(method.householdSplit),
-    otherDebt: estimatedBy(method.householdSplit),
+    mortgages: by.households.mortgages.of(0.69114, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.76176 of GDP, times the share of home loans',
+      note: 'Loans for homes are 90.7% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2021-12',
+    }),
+    otherDebt: by.households.otherDebt.of(0.070624, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.76176 of GDP, times one minus the share of home loans',
+      note: 'Loans for homes are 90.7% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2021-12',
+    }),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: measured(
       share({

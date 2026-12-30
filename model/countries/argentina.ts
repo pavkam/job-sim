@@ -558,7 +558,7 @@ export const argentina = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.1862, 2024),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.4602, 2025, {
       note: note.lendingRateCompanies2,
     }),

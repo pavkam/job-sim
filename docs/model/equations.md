@@ -462,7 +462,7 @@ The rule that sets the rate and prices ([Prices, the central bank and interest r
 
 **R4. The causes of the rate and of prices add up to their change**, as C9 for every series.
 
-**R5. The bank takes back no help while it is less than the gap needs.** With $c_m$ the part of the rate that answers the gap (its cause "sales"), $h_m \le 0$ the help that is felt, $y_m < 0$ people out of work beyond the usual and $b$ GDP per point of rate (`rate_on_gdp`), the bank moves by $c_m = c_{m-1} + \frac{\ell}{T}\big(\frac{y_m}{-100\,b} + h_{m-1} - c_{m-1}\big)$. So wherever $c_{m-1} > y_m/(-100\,b)$, the bracket is below 0 and $c_m \le c_{m-1}$, for any $\ell \ge 0$. It has to hold wherever more goods stay unmade than the bank can be unsure of, whether machines have worn out or not. Identity of the rule. Open fault F22: 2% of jobs lost in each of eight years with output kept, in the United States, Japan and Brazil. Proof in [rate.test.ts](../../src/engine/proofs/rate.test.ts), marked `it.fails`.
+**R5. The bank takes back no help while it is less than the gap needs.** With $c_m$ the part of the rate that answers the gap (its cause "sales"), $h_m \le 0$ the help that is felt, $y_m < 0$ people out of work beyond the usual and $b$ GDP per point of rate (`rate_on_gdp`), the bank moves by $c_m = c_{m-1} + \frac{\ell}{T}\big(\frac{y_m}{-100\,b} + h_{m-1} - c_{m-1}\big)$. So wherever $c_{m-1} > y_m/(-100\,b)$, the bracket is below 0 and $c_m \le c_{m-1}$, for any $\ell \ge 0$. It has to hold wherever more goods stay unmade than the bank can be unsure of, whether machines have worn out or not. Identity of the rule. Open fault F22: 2% of jobs lost in each of eight years with output kept, in the United States, Japan and Brazil. Proof in [rate.test.ts](../../src/engine/proofs/rate.test.ts), marked `it.fails` for today's rules. Under [the new ones](#the-switch-of-the-new-rules) it holds in all three.
 
 ### The path that everybody expects
 
@@ -481,6 +481,35 @@ That a gap closes as past slumps did is judgement. The rest follows from the ban
 - **EP5. A loan of many years costs what the same years cost one by one.** Else somebody wins by borrowing long and lending short. Identity.
 - **EP6. A deeper slump never brings the rate back sooner**, and no expected rate lies below the floor. $\hat c_s$ is a sum of $c_m$ and $w_m$ with weights above 0.
 - **EP7. Who takes today to last for good expects at least as much of a cut** as who expects a way back, where $c_m \le w_m \le 0$. From EP4.
+
+### Loans that are running
+
+What a move of the bank's rate does to loans that people and companies already have, and to money in banks ([the design](rate.md)). A pure part, not tied into a run yet ([runningLoans.ts](../../src/engine/model/runningLoans.ts)). Proofs in [runningLoans.test.ts](../../src/engine/proofs/runningLoans.test.ts), for 200 drawn countries and stories. For each kind of loan $k$: $D_k$ what is owed, $\phi_k$ the part whose contract follows the bank, $q_k$ the part of the others whose rate is set anew each month, for $n_k$ years, and $d_k\lambda_k$ what is lost in a year. $\Delta i_m$ is how far the bank's rate stands from its start, and $\Delta\bar\imath_m(n)$ how far its mean over the next $n$ years does, as everybody expects it. The mean rate of the loans that don't follow has moved by $z_k$, and borrowers pay more by $\Delta X_k$ dollars a year:
+
+$$
+\Delta X_{k,m} = D_{k,m}\,\big(\phi_k\,\Delta i_m + (1 - \phi_k)\,z_{k,m}\big), \qquad z_{k,m} = z_{k,m-1} + a_{k,m}\left(\frac{\Delta\bar\imath_m(n_k)}{1 - d_k\lambda_k} - z_{k,m-1}\right)
+$$
+
+$a_{k,m}$ is the part of this month's loans that is new: $q_k$ while the same is owed at the same prices, more where people borrow more, and never below 0. A contract that follows the bank moves one for one, since its margin is fixed. A rate that is set anew moves by $1/(1 - d_k\lambda_k)$, since those who pay carry those who don't. The losses $d_k\lambda_k$ and the costs of the bank stand still here: that banks ask for more when more loans fail is another rule.
+
+What borrowers pay more, funds here and lenders abroad get on their part of the loans, and the banks here on the rest. A saver $j$ with $H_j$ in the bank at the rate $i_j$ gets more by $H_j\max(\beta_j\,\Delta i_m,\ -i_j)$, with $\beta_j$ the part that banks pass on. The banks keep what is left. How large $\phi, q, n, d\lambda, \beta$ are has to come from facts of the country. The rule holds no number.
+
+- **RL1. All interest that moves adds up to 0** over payers and receivers, those abroad among them, in every month. Identity.
+- **RL2. While the bank stands still nothing moves**, whatever is borrowed, paid back or saved. Identity.
+- **RL3. Where all loans keep their rate for good, a cut reaches no borrower**: $\phi = q = 0$ gives $\Delta X = 0$. **Where all follow the bank, it reaches all in that month**: $\phi = 1$ gives $\Delta X = D\,\Delta i$. Identity.
+- **RL4. The mean rate is that of all loans counted by the month in which each was signed.** Loans of all months are paid back early alike, which is a simplification: who can borrow more cheaply pays back an old dear loan first. Identity but for that.
+- **RL5. A new loan brings back what the bank paid for it and its costs, after what fails**: $(1 - d\lambda)(1 + L) = 1 + f + k$. So with free money it still costs at least $k$. Identity.
+- **RL6. No saver loses more than the bank paid them**: nobody pays to have money at the bank. Judgement: some banks did charge companies.
+- **RL7. What savers don't lose at that floor, the owners of the banks lose**, in the same month, and RL1 still holds. Identity.
+
+### The switch of the new rules
+
+New places, owners who spend, the rate through what is owed and a state that answers go live together, after a table of all countries. Until then they stand behind one switch (`NewRules` in [simulation.ts](../../src/engine/model/simulation.ts)), read only where the parts are put together. Off, a run is today's to the last bit (`golden.test.ts`, before against after). On, [newRules.test.ts](../../src/engine/proofs/newRules.test.ts) asks at both ends of what theory leaves open:
+
+- **L1** in every country: without a shock nothing moves.
+- **H16 and H17b**: what the state pays less in interest, its lenders get less, to the dollar.
+- **A bank that never moves gives today's run**, to the last bit, in the United States, Brazil, India and Poland, each alone with its own money. What the bank sees and what people expect of it reach a country through its rate and nothing else. It holds as long as only the path (973) and the bank's measure (1081) are in.
+- **A cut of the bank reaches the state as its loans come due**, never all of it at once. With $D_0$ the debt of the start and $\Delta i$ the largest cut, after a year $\Delta\text{interest} > \tfrac12\,D_0\,\Delta i$ in the United States, Germany, Japan and Brazil. Consequence of loans that run for years.
 
 ## The builder and the run
 
@@ -679,7 +708,7 @@ a one-factor Gaussian copula. Proofs in [ties.test.ts](../../src/engine/proofs/t
 | F19 | RE9 | the United States, office work done by AI: property companies let people go, and by 2045 real estate makes 3.3% less, 0.43% of GDP. Most of real estate is homes, and a home is there without them. The part that is offices may really stand empty | in [industries.ts](../../src/engine/model/industries.ts) every kind of business makes less with fewer people, also what homes give | open, at most 5% of the fall of GDP |
 | F20 | X | Japan, losses of 2% of every group in two years, output kept: after 60 years the country owns 36% of its GDP more abroad, against the others, and what that earns moves its money (X, $s_m$) but nobody's income | [worth.ts](../../src/engine/model/worth.ts) counts it, [demand.ts](../../src/engine/model/demand.ts) knows nothing of it | open |
 | F21 | N1 | the United States, the future that the app opens with: in 2045 15% were out of work and the central bank's rate was back at 1.8%. Capital wears out because goods stay unsold, then those goods no longer count as unsold, and the bank took back its help | the bank and prices used the same gap ([output.ts](../../src/engine/model/output.ts)). For prices that is right. The bank now goes by people out of work beyond the usual, less the nearer goods are to sold out, and above its usual rate only where goods are short ([centralBank.ts](../../src/engine/model/centralBank.ts)). Its rate stays at 0 there. It can't tell people who lost their trade in a long slump from others yet, so it may hold its rate down for too long | came back as F22 |
-| F22 | R5 | the United States, 2% of jobs lost in each of eight years, output kept: with 12% out of work and 8% of GDP unmade the bank takes back its help, in 115 of 220 months. Japan 120 of 221, Brazil 8 of 74 | the last 1% before goods are sold out (`bank_gap_unsure`) is read from `gapOf` in [output.ts](../../src/engine/model/output.ts), which counts idle people only as far as there are machines for them. [money.ts](../../src/engine/model/money.ts) then looks away from the people. With a measure without machines for the bank alone, R5 holds in all three and in India | open, task 1081, lands with 1044 and 1033 |
+| F22 | R5 | the United States, 2% of jobs lost in each of eight years, output kept: with 12% out of work and 8% of GDP unmade the bank takes back its help, in 115 of 220 months. Japan 120 of 221, Brazil 8 of 74 | the last 1% before goods are sold out (`bank_gap_unsure`) is read from `gapOf` in [output.ts](../../src/engine/model/output.ts), which counts idle people only as far as there are machines for them. [money.ts](../../src/engine/model/money.ts) then looks away from the people. With a measure without machines for the bank alone (`unmade`), R5 holds in all three and in India | built behind the switch of the new rules (task 1081), goes live with 1044 and 1033 |
 
 ## The scenario builder
 

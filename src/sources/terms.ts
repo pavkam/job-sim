@@ -209,6 +209,16 @@ export const TERMS: readonly Terms[] = [
     note: 'We take shares of jobs by kind of business from SingStat and one count from the Ministry, the foreign domestic workers, and use them in a free app.',
   },
   {
+    id: 'ssb',
+    name: 'Statistics Norway (SSB)',
+    publisher: /^Statistics Norway \(SSB\)$/,
+    licence: BY,
+    url: 'https://www.ssb.no/en/diverse/lisens',
+    asks: `${ANY_USE} They would like a link to www.ssb.no with it.`,
+    credit: 'Statistics Norway, www.ssb.no, CC BY 4.0',
+    changed: CHANGED,
+  },
+  {
     id: 'fed',
     name: 'Federal Reserve Board',
     publisher: /^Board of Governors of the Federal Reserve System$/,

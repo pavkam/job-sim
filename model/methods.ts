@@ -254,7 +254,7 @@ export const sectorEstimate: Method = {
 export const householdSplit: Method = {
   title: 'Household debt split into mortgage and other debt',
   explanation:
-    'The IMF Global Debt Database gives total household debt (loans and debt securities) as a share of GDP for most countries. The ECB gives, for euro-area countries, how much of bank loans to households were for house purchase, for consumer credit and for other purposes. We multiply the total by that share to get mortgage debt, and by one minus the share to get other (consumer) debt. Countries outside the euro area use the median euro-area share, which is a guess: in some countries mortgages are a far larger or smaller part of household debt.',
+    'The IMF Global Debt Database gives total household debt (loans and debt securities) as a share of GDP for most countries. We multiply it by the share of loans for homes to get mortgage debt, and by one minus the share to get other (consumer) debt. The share comes from the OECD, which counts loans from every lender. Where it has none, it comes from the ECB, which counts loans from banks, or from an office of the country itself.\n\nThe other countries publish no split that we may read. A rich country gets the median share of rich countries like it, of the same region where three or more publish one. All others get the middle between the only two below high income that do: 13% in Turkey and 49% in Mexico. That is a weak guess.',
 };
 export const interestRate: Method = {
   title: 'Average interest rate on state debt',
@@ -993,12 +993,17 @@ export const lendingRateMean: Method = {
 export const bankLoansCompaniesEcb: Method = {
   title: 'Bank loans to companies against GDP',
   explanation:
-    'What companies outside finance owe to banks at the end of 2025, divided by the GDP of the year.',
+    'What companies outside finance owe to banks at the end of 2025 (the United Kingdom: 2021), as the central bank or the office of statistics publishes it, divided by the GDP of the year.',
 };
 export const bankLoansCompaniesPart: Method = {
   title: 'Bank loans to companies, elsewhere in Europe',
   explanation:
     'All loans that companies outside finance owe, from the financial accounts, times the part of them that banks hold in the middle euro country. The rest is owed to other companies, to lenders abroad and to finance other than banks.',
+};
+export const bankLoansCompaniesCredit: Method = {
+  title: 'Bank loans to companies, from all that banks lend',
+  explanation:
+    'The World Bank publishes how much banks lend to people and companies together. We take the part of it that companies owe in the middle one of the 29 countries that publish it: 43%. It runs from 18% to 76% there. All of them are European, so the guess is weaker elsewhere: in Brazil, whose own figure we quote, it would come out about one and a half times too high. Bonds and loans from abroad are not in it.',
 };
 export const companyCash: Method = {
   title: 'Cash of companies against GDP',

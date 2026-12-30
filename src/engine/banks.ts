@@ -1,6 +1,7 @@
 /** Whose central bank decides for whom, so that a rate that one bank changes changes where others hold on to its money or share it. */
 import type { Currency } from './model/currency';
 import type { BankAbroad, MoneyTold } from './model/money';
+import type { RatePath } from './model/ratePath';
 
 export interface LinkedBanks {
   /** What the bank of each country hears, in their order. The months fill as the run goes on. */
@@ -57,6 +58,7 @@ export function linkBanks(currencies: readonly Currency[], months: number): Link
         change: line(),
         bonds: line(),
         lasts: line(),
+        paths: [] as (RatePath | undefined)[],
       },
     ]),
   );
@@ -84,15 +86,16 @@ export function linkBanks(currencies: readonly Currency[], months: number): Link
           members.reduce((sum, k) => sum + currencies[k]!.weight! * of(told[k]!), 0) / weight;
         inflation[month] = mean(one => one.inflation);
         outputGap[month] = mean(one => one.outputGap);
-        short[month] = mean(one => Math.max(0, one.unsold));
+        short[month] = mean(one => one.short);
         above[month] = mean(one => one.above);
         felt[month] = mean(one => one.felt);
       }
-      for (const { issuer, change, bonds, lasts } of anchors.values()) {
+      for (const { issuer, change, bonds, lasts, paths } of anchors.values()) {
         const one = told[issuer]!;
         change[month] = one.change;
         bonds[month] = one.bonds;
         lasts[month] = one.lasts;
+        paths[month] = one.path;
       }
     },
   };

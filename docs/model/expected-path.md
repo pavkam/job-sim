@@ -1,6 +1,6 @@
 # The path that everybody expects
 
-**A design.** The path itself is code with its proofs ([ratePath.ts](../../src/engine/model/ratePath.ts)), but nothing in the engine reads it yet (tasks 973 and 879, part of one set with [new workplaces and owners](workplaces.md) and [the bank's rate](rate.md)). It says how long people, companies, lenders and buyers of homes expect a slump and a low rate to last.
+**A design.** The path itself is code with its proofs ([ratePath.ts](../../src/engine/model/ratePath.ts)), and the state's lenders read it, but only behind the switch of the new rules, which the app never turns on (tasks 973 and 879, part of one set with [new workplaces and owners](workplaces.md) and [the bank's rate](rate.md)). It says how long people, companies, lenders and buyers of homes expect a slump and a low rate to last.
 
 ## What is wrong today
 
@@ -58,6 +58,18 @@ At the floor, in the United States, where the bank can go 3.9 points down. A sum
 | 20 points | 4 years | 56% | 28% |
 
 Next year, with the same gap, the answer is the same. With the old rule it would grow.
+
+**What it does to the state's debt**, with nothing else of the set in. "AI stops improving", after 18 years, in % of GDP:
+
+| | United States | Germany | Japan | Brazil | India |
+| --- | --- | --- | --- | --- | --- |
+| today: no cut reaches the state | 252 | 190 | 353 | 167 | 119 |
+| the rate is expected to come back | 203 | 169 | 337 | 94 | 104 |
+| it is expected to stay | 190 | 168 | 337 | 80 | 88 |
+
+GDP moves by less than 0.2 points in all of them, since nobody spends less yet because the state pays less. That comes with [the rest of the rate](rate.md).
+
+**Together with the bank that counts all who are idle** (1081) the two ends nearly meet: 190 and 189 in the United States, 167 in Germany, 326 in Japan, 44 and 40 in Brazil, 104 and 88 in India. That bank wants to go so far down that its rate is expected to stay at the floor for years at either end. Brazil's fall is too good to be true: it still rests on `rate_on_gdp`, which goes with 1033.
 
 ## Where people are wrong
 

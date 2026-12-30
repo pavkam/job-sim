@@ -691,7 +691,9 @@ export const romania = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.1193, 2024),
-    bankLoans: estimatedBy(method.bankLoansCompaniesPart),
+    bankLoans: by.companies.bankLoans.of(0.1106, 2025, {
+      at: 'ECB BSI.M.RO.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0852, 2025),
     cash: by.companies.cash.eurostatFinAccounts.of(0.1695, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0668, 2023, {
@@ -761,8 +763,14 @@ export const romania = countryModel({
     save: estimatedBy(method.fillMedian),
     payTaxes: estimatedBy(method.taxProgressivity),
     savingsLast: estimatedBy(method.savingsMonthsFindex),
-    mortgages: estimatedBy(method.householdSplit),
-    otherDebt: estimatedBy(method.householdSplit),
+    mortgages: by.households.mortgages.of(0.06068, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.1075 of GDP, times the share of home loans',
+      note: 'Loans for homes are 56.4% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-10',
+    }),
+    otherDebt: by.households.otherDebt.of(0.04682, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.1075 of GDP, times one minus the share of home loans',
+      note: 'Loans for homes are 56.4% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-10',
+    }),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.017, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

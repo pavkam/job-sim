@@ -161,6 +161,7 @@ export function beginRun(
       savedPay: () => companies.production.savedPay(),
       savedBy: () => companies.production.savedBy(),
       gap: () => companies.production.gap(),
+      unmade: () => companies.production.unmade(),
     },
     importsLost: () => books.state.importsLost(),
     alike: currency =>

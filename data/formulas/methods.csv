@@ -213,6 +213,7 @@ m_debt_costs,"\Delta r_L = \pi\, \Delta r_S + \beta\, \Delta D",Δr_L: change of
 m_lending_rate_mean,"r = \tfrac{1}{12}\sum_{m=1}^{12} r_m","r: the rate of the year | r_m: the rate on new loans to companies in month m of 2025",,
 m_bank_loans_companies_ecb,"\ell = L / Y","ℓ: bank loans to companies as a share of GDP | L: what companies owe to banks at the end of 2025 | Y: GDP of the year",,
 m_bank_loans_companies_part,"\ell = \dfrac{L_{all}}{Y}\cdot \operatorname{median}_{euro}\dfrac{L_{bank}}{L_{all}}","ℓ: bank loans to companies as a share of GDP | L_all: all loans companies owe | L_bank: what they owe to banks | Y: GDP",,
+m_bank_loans_companies_credit,"\ell = \dfrac{K}{Y}\cdot \operatorname{median}\dfrac{L_{bank}}{K}","ℓ: bank loans to companies as a share of GDP | K: all that banks lend to people and companies | L_bank: what companies owe to banks, in the countries that publish it | Y: GDP",,
 m_company_cash,"c = C / Y","c: cash of companies as a share of GDP | C: currency and deposits companies hold | Y: GDP",,
 m_dwellings_stock,"h = H / Y","h: homes as a share of GDP | H: net value of dwellings, without land | Y: GDP",,
 m_dwellings_wear,"\delta_H = \operatorname{mean}_t \dfrac{I_t - (K_t - K_{t-1})}{K_{t-1}}","δ_H: share of homes that wears out in a year | I_t: building of homes in year t | K_t: stock of homes at the end of year t, in prices of 2015",,

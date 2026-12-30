@@ -7,6 +7,7 @@ const told = (over: Partial<MoneyTold>): MoneyTold => ({
   inflation: 0,
   outputGap: 0,
   unsold: 0,
+  short: 0,
   above: 0,
   felt: 1,
   change: 0,

@@ -638,7 +638,9 @@ export const poland = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.3553, 2024),
-    bankLoans: estimatedBy(method.bankLoansCompaniesPart),
+    bankLoans: by.companies.bankLoans.of(0.1136, 2025, {
+      at: 'ECB BSI.M.PL.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
     loanRate: estimatedBy(method.banksFill),
     cash: by.companies.cash.eurostatFinAccounts.of(0.1572, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0815, 2023, {
@@ -711,8 +713,14 @@ export const poland = countryModel({
     save: estimatedBy(method.fillMedian),
     payTaxes: estimatedBy(method.taxProgressivity),
     savingsLast: estimatedBy(method.savingsMonthsOecd),
-    mortgages: estimatedBy(method.householdSplit),
-    otherDebt: estimatedBy(method.householdSplit),
+    mortgages: by.households.mortgages.of(0.13932, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.2289 of GDP, times the share of home loans',
+      note: 'Loans for homes are 60.9% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
+    }),
+    otherDebt: by.households.otherDebt.of(0.08958, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.2289 of GDP, times one minus the share of home loans',
+      note: 'Loans for homes are 60.9% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
+    }),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.012, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

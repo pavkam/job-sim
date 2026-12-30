@@ -496,7 +496,7 @@ export const hongKong = countryModel({
 
   companies: {
     debt: by.companies.debt.of(2.4003, 2024),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0518, 2025),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(1, 2023, {

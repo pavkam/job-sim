@@ -1,7 +1,7 @@
 /**
  * How long everybody expects the central bank's rate to stay away from its start: one path, read by lenders, buyers of homes, builders
  * of machines and owners alike. A gap closes as the country's slumps did, and the bank follows its own rule on that way. How long the
- * gap has been open plays no part. Nothing in the engine reads this yet. See docs/model/expected-path.md.
+ * gap has been open plays no part. Read only under the new rules (NewRules in simulation.ts). See docs/model/expected-path.md.
  */
 
 /** What everybody knows of a bank and its country. Rates are shares a year. */
@@ -27,6 +27,8 @@ export interface RateNow {
 }
 
 export interface RatePath {
+  /** How far its mean over the coming years lies from the start. */
+  readonly moved: (years: number) => number;
   /** The rate so many months from now, 0 for today. */
   readonly rateIn: (months: number) => number;
   /** Its mean over the coming years. */
@@ -49,16 +51,18 @@ function pathOf(rate0: number, next: () => number): RatePath {
       sums.push(sums[sums.length - 1]! + distance);
     }
   };
+  const moved = (years: number): number => {
+    const months = Math.max(1, Math.round(years * MONTHS));
+    upTo(months);
+    return sums[months]! / months;
+  };
   return {
+    moved,
     rateIn: months => {
       upTo(months + 1);
       return rate0 + away[months]!;
     },
-    mean: years => {
-      const months = Math.max(1, Math.round(years * MONTHS));
-      upTo(months);
-      return rate0 + sums[months]! / months;
-    },
+    mean: years => rate0 + moved(years),
   };
 }
 

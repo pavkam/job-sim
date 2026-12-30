@@ -606,11 +606,13 @@ export const estonia = countryModel({
     save: estimatedBy(method.fillMedian),
     payTaxes: estimatedBy(method.taxProgressivity),
     savingsLast: estimatedBy(method.savingsMonthsOecd),
-    mortgages: by.households.mortgages.of(0.34882, 2024, {
-      note: 'Banks lent 91% of their household loans for house purchase in 2026-10 (ECB BSI, A22 over A21+A22+A23)',
+    mortgages: by.households.mortgages.of(0.30608, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.38399 of GDP, times the share of home loans',
+      note: 'Loans for homes are 79.7% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
-    otherDebt: by.households.otherDebt.of(0.035169, 2024, {
-      note: 'Banks lent 91% of their household loans for house purchase in 2026-10 (ECB BSI, A22 over A21+A22+A23)',
+    otherDebt: by.households.otherDebt.of(0.077906, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.38399 of GDP, times one minus the share of home loans',
+      note: 'Loans for homes are 79.7% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.007, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),

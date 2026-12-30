@@ -526,7 +526,7 @@ export const paraguay = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.5278, 2024),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.1251, 2021),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0432, 2023, {

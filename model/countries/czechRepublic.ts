@@ -570,7 +570,9 @@ export const czechRepublic = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.571, 2024),
-    bankLoans: estimatedBy(method.bankLoansCompaniesPart),
+    bankLoans: by.companies.bankLoans.of(0.1788, 2025, {
+      at: 'ECB BSI.M.CZ.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0467, 2025),
     cash: by.companies.cash.eurostatFinAccounts.of(0.2473, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1514, 2023, {
@@ -672,8 +674,14 @@ export const czechRepublic = countryModel({
       2022,
     ),
     savingsLast: estimatedBy(method.savingsMonthsOecd),
-    mortgages: estimatedBy(method.householdSplit),
-    otherDebt: estimatedBy(method.householdSplit),
+    mortgages: by.households.mortgages.of(0.23618, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.30838 of GDP, times the share of home loans',
+      note: 'Loans for homes are 76.6% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-10',
+    }),
+    otherDebt: by.households.otherDebt.of(0.072195, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.30838 of GDP, times one minus the share of home loans',
+      note: 'Loans for homes are 76.6% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-10',
+    }),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.006, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

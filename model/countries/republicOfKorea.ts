@@ -609,7 +609,7 @@ export const republicOfKorea = countryModel({
 
   companies: {
     debt: by.companies.debt.of(1.1052, 2024),
-    bankLoans: estimatedBy(method.bankLoansCompaniesPart),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0419, 2025),
     cash: by.companies.cash.oecdFinBs.of(0.3799, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0362, 2023, {
@@ -720,8 +720,14 @@ export const republicOfKorea = countryModel({
       2022,
     ),
     savingsLast: estimatedBy(method.savingsMonthsOecd),
-    mortgages: estimatedBy(method.householdSplit),
-    otherDebt: estimatedBy(method.householdSplit),
+    mortgages: by.households.mortgages.of(0.53374, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.90141 of GDP, times the share of home loans',
+      note: 'Loans for homes are 59.2% of all household credit with purchases on card (1,202.3 of 2,030.5 trillion won, Bank of Korea), 2026-09',
+    }),
+    otherDebt: by.households.otherDebt.of(0.36767, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.90141 of GDP, times one minus the share of home loans',
+      note: 'Loans for homes are 59.2% of all household credit with purchases on card (1,202.3 of 2,030.5 trillion won, Bank of Korea), 2026-09',
+    }),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.11, 2026),

@@ -470,7 +470,7 @@ export const zimbabwe = countryModel({
 
   companies: {
     debt: estimatedBy(method.companyDebtFill),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.4636, 2025, {
       note: note.lendingRateCompanies2,
     }),

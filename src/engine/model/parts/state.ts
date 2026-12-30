@@ -33,6 +33,7 @@ export function beginStateBooks(
     kept,
     stateCut,
     book,
+    probe,
   } = setting;
   const { supportPay, support0, savedCost, statePay } = labour;
 
@@ -45,10 +46,11 @@ export function beginStateBooks(
     years: debtYears,
     heldBy: heldAtStart,
   });
-  // What the central bank does to its rate doesn't reach what the state pays yet. First comes a rule for what lenders expect of it in
-  // the years ahead: with today's, they'd take each cut to last for ever (docs/model/state-budget-plan.md).
-  const bankMoved = (): number => 0;
-  const expectedMoved = (): number => 0;
+  // Under the new rules lenders go by the path of the rate that everybody expects. Without them what the central bank does to its rate
+  // doesn't reach what the state pays: with the old rule lenders would take each cut to last for ever (docs/model/expected-path.md).
+  const rate = probe?.newRules ? last : (): undefined => undefined;
+  const bankMoved = (): number => rate()?.rateMoved ?? 0;
+  const expectedMoved = (): number => rate()?.expectedMoved(debtYears) ?? 0;
   const state = beginState(e, {
     start,
     taxes: taxesAtWork,

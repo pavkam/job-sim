@@ -194,8 +194,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(rules.text.slice(0, 20000));
     console.log('---\nrobots.txt answers ' + rules.status + '. Verdict: ' + (verdict(b, rules) ?? 'open') + '\nTerms on record: ' + (termsOf(new URL(b).host).join(' | ') || 'none, read them first'));
   } else if (a && b) {
-    curl(['-sS', '-L', '--fail', '-m', '300', '-o', b, a]);
-    console.log(statSync(b).size + ' bytes in ' + b);
+    try {
+      curl(['-sS', '-L', '--fail', '-m', '300', '-o', b, a]);
+      console.log(statSync(b).size + ' bytes in ' + b);
+    } catch (error) {
+      console.error(error.message);
+      process.exitCode = 1;
+    }
   } else {
     console.log('node scripts/data/lib/download.mjs --rules URL\nnode scripts/data/lib/download.mjs URL FILE');
   }

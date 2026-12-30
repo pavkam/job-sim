@@ -605,11 +605,13 @@ export const malta = countryModel({
     save: estimatedBy(method.fillMedian),
     payTaxes: estimatedBy(method.taxProgressivity),
     savingsLast: estimatedBy(method.gapMedianPeers),
-    mortgages: by.households.mortgages.of(0.42011, 2024, {
-      note: 'Banks lent 86% of their household loans for house purchase in 2026-10 (ECB BSI, A22 over A21+A22+A23)',
+    mortgages: by.households.mortgages.of(0.43942, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.4874 of GDP, times the share of home loans',
+      note: 'Loans for homes are 90.2% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-11',
     }),
-    otherDebt: by.households.otherDebt.of(0.067288, 2024, {
-      note: 'Banks lent 86% of their household loans for house purchase in 2026-10 (ECB BSI, A22 over A21+A22+A23)',
+    otherDebt: by.households.otherDebt.of(0.047983, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.4874 of GDP, times one minus the share of home loans',
+      note: 'Loans for homes are 90.2% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-11',
     }),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.008, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),

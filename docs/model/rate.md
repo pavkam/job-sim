@@ -1,6 +1,6 @@
 # How the bank's rate reaches people
 
-**A design, not built yet** (task 1033, one set with [new workplaces and owners](workplaces.md) and the mended bank, 1081). Data on Brazil's loans: [Banco Central do Brasil](https://opendata.bcb.gov.br), read on 30 December 2026.
+**A design** (task 1033, one set with [new workplaces and owners](workplaces.md) and the mended bank, 1081). Part 1 is code with its [proofs](equations.md#loans-that-are-running), not tied into a run yet. The rest isn't built. Data on Brazil's loans: [Banco Central do Brasil](https://opendata.bcb.gov.br), read on 30 December 2026.
 
 ## What is wrong today
 
@@ -49,7 +49,7 @@ What it can't know is that the answer changes during the story. It sees that a g
 | home loans | 9.4% | 8.4% | 9.6% |
 | of all, what banks add | 14.4 | 11.7 | 15.4 |
 
-Running loans got cheaper by half a point for each point of the bank's rate, home loans hardly at all. 44% of all loans are under rules that set their rate or their purpose. 2020 isn't a clean year, since emergency loans changed the mix. The bank's rate is series 4189 of the same bank, the mean of the month. We didn't find that series in the bank's open data list, and a second source is still to be read. This table tests the rule and gives it no number. `loan_rate_follows` says 1.6 for Brazil: that is new loans, overdrafts among them, not all that is owed.
+Running loans got cheaper by half a point for each point of the bank's rate, home loans hardly at all. 44% of all loans are under rules that set their rate or their purpose. 2020 isn't a clean year, since emergency loans changed the mix. The bank's rate is series 4189 of the same bank, the rate really paid, as the mean of the month. The BIS has the bank's target at 14.00 and 2.00% in the same months, which fits. This table tests the rule and gives it no number. `loan_rate_follows` says 1.6 for Brazil: that is new loans, overdrafts among them, not all that is owed.
 
 **How large, if it went the same way again** (a sum, no run, in % of GDP a year):
 
@@ -84,7 +84,8 @@ No run of this rule exists. Per point of rate that fades as the bank's own rule 
 
 ## Facts we need
 
-- How long loans still run and which part moves with the rate, by country. Brazil publishes both.
+- Which part of what is owed follows the bank's rate by contract, and of the rest, which part gets a new rate in a year, by country. From years alone: one over the mean years from signing to the next reset. Years still to run are something else, for loans of equal length only half of that.
+- Who lent it: banks and funds here, or somebody abroad.
 - What banks pay savers when the rate moves, and who holds the savings.
 - Two of our estimates for Brazil are far off. Home loans are 31% of what households owe, we take 76% (the median of the euro area). Companies owe banks 20.3% of GDP, we take 11.6%. The first matters for 1034 too.
 - The licence of these data is the Open Database License. Research decides whether tables may be taken.

@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario, yearCount, type Run } from '../../contract';
-import { byGroup, openProofs, told } from './cases';
+import type { NewRules } from '../model/simulation';
+import { byGroup, NEW_RULES, openProofs, told } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { library, drawCases, runOf } = openProofs(path =>
@@ -92,52 +93,53 @@ describe('the central bank', () => {
   // more goods stay unmade than the bank can be unsure of. An idle machine or a worn out one makes no difference: machines can be
   // bought, and a low rate is what gets them bought.
   // F22, open: F21 came back with bank_gap_unsure. output.ts (gapOf) counts what isn't sold only as far as there are machines for
-  // it, so once they have worn out, money.ts sees nothing unsold and forgets the people. Task 1081. When the bank counts them, this
-  // proof passes and `.fails` goes.
+  // it, so once they have worn out, money.ts sees nothing unsold and forgets the people. Under the new rules the bank counts them all
+  // (`unmade`, task 1081). When those go live, `.fails` goes.
   it.fails(
     'R5 the bank takes back no help while many are out of work and goods could be made',
-    async () => {
-      const effects = await library.effects();
-      const of = (id: string): number => effects.find(effect => effect.id === id)!.default;
-      const needs = 1 / (-of('rate_on_gdp') * 100);
-      const lost = 0.02;
-      for (const where of ['USA', 'JPN', 'BRA']) {
-        const quiet = emptyScenario(where, 2027, 2046);
-        const shock = Array.from({ length: yearCount(quiet) }, (_, k) => (k < 8 ? lost : 0));
-        const scenario = {
-          ...quiet,
-          outputKept: 1,
-          groups: byGroup(id => ({ ...quiet.groups[id], lost: shock })),
-        };
-        const { money, metrics } = await runOf(scenario);
-        const help = money!.policyRate!.causes.find(({ id }) => id === 'sales')!.values;
-        const { gdp, capacity, unemploymentRate: out } = metrics;
-        const part = (id: string, m: number): number =>
-          capacity.causes.find(cause => cause.id === id)?.values[m] ?? 0;
-        /** What is made less what people could make in normal times, over GDP at the start. */
-        const unmade = (m: number): number =>
-          (gdp.values[m]! -
-            gdp.baseline -
-            part('lost', m) -
-            part('created', m) -
-            part('worry', m)) /
-          gdp.baseline;
-        const people = (m: number): number => -(out.values[m]! - out.baseline) / (1 - out.baseline);
-        const months = Array.from({ length: help.length - 13 }, (_, k) => k + 13);
-        // Well beyond what the bank is unsure of, so that it looks at people in full.
-        const idle = months.filter(m =>
-          [m, m - 1].every(k => unmade(k) < -2 * of('bank_gap_unsure') && people(k) < 0),
-        );
-        expect(idle.length, `${where}: the case has such months`).toBeGreaterThan(24);
-        const back = idle.filter(
-          m => help[m - 1]! > people(m) * needs + 1e-9 && help[m]! > help[m - 1]! + 1e-9,
-        );
-        const first = back[0] ?? 0;
-        expect(
-          back.length,
-          `${where}: takes back help in ${back.length} of ${idle.length} months, first in month ${first}: ${help[first - 1]} -> ${help[first]}, people ${people(first)}, unmade ${unmade(first)}`,
-        ).toBe(0);
-      }
-    },
+    () => takesNoneBack(),
+  );
+  it.each(NEW_RULES)('R5 holds under the new rules, the rate $rate', newRules =>
+    takesNoneBack(newRules),
   );
 });
+
+async function takesNoneBack(newRules?: NewRules): Promise<void> {
+  const effects = await library.effects();
+  const of = (id: string): number => effects.find(effect => effect.id === id)!.default;
+  const needs = 1 / (-of('rate_on_gdp') * 100);
+  const lost = 0.02;
+  for (const where of ['USA', 'JPN', 'BRA']) {
+    const quiet = emptyScenario(where, 2027, 2046);
+    const shock = Array.from({ length: yearCount(quiet) }, (_, k) => (k < 8 ? lost : 0));
+    const scenario = {
+      ...quiet,
+      outputKept: 1,
+      groups: byGroup(id => ({ ...quiet.groups[id], lost: shock })),
+    };
+    const { money, metrics } = await runOf(scenario, undefined, newRules);
+    const help = money!.policyRate!.causes.find(({ id }) => id === 'sales')!.values;
+    const { gdp, capacity, unemploymentRate: out } = metrics;
+    const part = (id: string, m: number): number =>
+      capacity.causes.find(cause => cause.id === id)?.values[m] ?? 0;
+    /** What is made less what people could make in normal times, over GDP at the start. */
+    const unmade = (m: number): number =>
+      (gdp.values[m]! - gdp.baseline - part('lost', m) - part('created', m) - part('worry', m)) /
+      gdp.baseline;
+    const people = (m: number): number => -(out.values[m]! - out.baseline) / (1 - out.baseline);
+    const months = Array.from({ length: help.length - 13 }, (_, k) => k + 13);
+    // Well beyond what the bank is unsure of, so that it looks at people in full.
+    const idle = months.filter(m =>
+      [m, m - 1].every(k => unmade(k) < -2 * of('bank_gap_unsure') && people(k) < 0),
+    );
+    expect(idle.length, `${where}: the case has such months`).toBeGreaterThan(24);
+    const back = idle.filter(
+      m => help[m - 1]! > people(m) * needs + 1e-9 && help[m]! > help[m - 1]! + 1e-9,
+    );
+    const first = back[0] ?? 0;
+    expect(
+      back.length,
+      `${where}: takes back help in ${back.length} of ${idle.length} months, first in month ${first}: ${help[first - 1]} -> ${help[first]}, people ${people(first)}, unmade ${unmade(first)}`,
+    ).toBe(0);
+  }
+}

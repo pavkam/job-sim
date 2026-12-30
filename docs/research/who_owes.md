@@ -1,0 +1,40 @@
+# What people and companies owe, by country
+
+2026-12-30. Made by `scripts/data/economy_household_debt.mjs` and `labour_banks.mjs`, then `economy_fill.mjs`. Every download goes through `scripts/data/lib/download.mjs`.
+
+## What was wrong
+Two guesses came from the euro area and were used for the whole world.
+- **Home loans were 76% of what households owe**, the median of 20 euro countries, for 65 other countries. Brazil publishes 31%, Turkey 13%, Mexico 49%, Hungary 43%, Japan 60%, Switzerland 93%.
+- **Bank loans to companies were the median of a few countries of the same income.** For 47 poor countries that was more than their banks lend to everybody together.
+
+## Home loans
+The share comes from the OECD where it has one, because it counts every lender, as the total of the IMF does. Else from the ECB (banks only; the United Kingdom's is of December 2021, the last month it reported), Statistics Norway, or the Bank of Korea by way of a newspaper. The United States moved from 72% (New York Fed, credit records) to 67% (OECD, all loans); both stand in the checks.
+
+46 countries still publish no split that we may read, among them China, India, South Africa, Malaysia and Thailand. A rich country gets the median of rich countries like it. All others get 31%, the middle between the only two below high income that publish a share: Turkey and Mexico. None of the five could be checked: the sites of the central banks of China and India refuse programs, South Africa's tables don't say how much of the home loans households owe, and for Malaysia and Thailand we found no page with the figure that we could open. In countries with many home owners in debt the guess is too low.
+
+## Loans to companies
+29 countries publish what companies owe to banks: 21 of the euro area, six others by way of the ECB, the United Kingdom until 2021, and Norway. Brazil's figure is quoted for Brazil alone (below). For 143 more we take all that banks lend to people and companies (World Bank, from statistics of the IMF) times the part that companies owe in the middle one of the 29, 43%.
+
+Three ways were tried on these countries and Brazil, each country guessed from the others:
+
+| Way | Middle miss | Worst miss |
+| --- | --- | --- |
+| Median of the other countries | 1.48 times | 2.9 times (Ireland) |
+| Part of all loans that companies owe (21 countries) | 1.20 times | 3.9 times |
+| Part of all that banks lend | 1.16 times | 2.4 times (United Kingdom) |
+
+The first two reasons for the third way don't depend on this test: companies can't owe banks at home more than banks at home lend, and it uses what the country itself reports. The part runs from 18% (United Kingdom) to 76% (Luxembourg). All 29 are European. Brazil has 27%, so elsewhere the guess may be too high. Loans from abroad and bonds are left out on purpose; they are another debt with another risk.
+
+A fourth way, bank credit less what households owe, fails: households also owe to others than banks, and the rest came out below zero in the United Kingdom, the United States, Ireland and the Netherlands.
+
+## Brazil
+The tables of Brazil's central bank are under the Open Database License, which passes on to every table made from them. So none is taken, and no median reads its numbers. Three figures of November 2026 are quoted, for Brazil alone: loans for homes and all loans to people (31%), and loans to companies (20.28% of GDP). BIS, World Bank and OECD don't have them.
+
+Also read there, not records of the app:
+- One point on the bank's rate for twelve months moves gross debt by 0.49 points of GDP, on a debt of 83.7% (Banco Central do Brasil, Estatísticas Fiscais, 30 November 2026, p. 3).
+- Loans still run 33 months on average for companies (series 20925) and 80 for people (20926), 159 for home loans (20993), November 2026, weighted by the size of each payment.
+
+## What the numbers can't say
+- The total for households is the IMF's edition of 2024 for most countries. For Brazil it is 36.3% of GDP; the BIS has 37.6% at the end of 2025.
+- Companies in Brazil are all legal persons, so a few that work in finance are among them.
+- The IMF's own site refuses programs, so its total isn't refreshed.

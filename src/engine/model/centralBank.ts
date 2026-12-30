@@ -22,6 +22,8 @@ export interface BankSees {
 export interface BankWish {
   readonly forPrices: number;
   readonly forGap: number;
+  /** What would close the gap: where `forGap` is on its way to. */
+  readonly needed: number;
 }
 
 export interface BankAtWork {
@@ -63,6 +65,7 @@ export const leansAgainst =
       forPrices: 0,
       /** How far the bank has moved its rate to close the gap. */
       forGap: 0,
+      needed: 0,
       /** The part of that which is felt by now: today's GDP already holds it. */
       felt: 0,
     };
@@ -88,9 +91,10 @@ export const leansAgainst =
           const needed = short > 0 ? closes : Math.min(0, closes);
           // Raising its rate in a boom costs a bank none of its word: only cuts wait for inflation.
           const pace = needed < at.forGap ? leans : 1;
+          at.needed = needed;
           at.forGap += (pace * (needed - at.forGap)) / CLOSE_WITHIN;
         }
-        return { forPrices: at.forPrices, forGap: at.forGap };
+        return { forPrices: at.forPrices, forGap: at.forGap, needed: at.needed };
       },
       gave(change, felt) {
         // What its rate on prices leaves of the cut, bonds included, is what it gave for the gap.
@@ -104,10 +108,10 @@ export const leansAgainst =
 /** Takes the rate of another country's bank, or keeps the one it has: a slump at home doesn't move it. */
 export const follows: BankRule = () => ({
   moves: false,
-  wish: () => ({ forPrices: 0, forGap: 0 }),
+  wish: () => ({ forPrices: 0, forGap: 0, needed: 0 }),
 });
 
 /** Holds its rate this far above its start, whatever happens: 0 for "what if the central bank did nothing", and to calibrate. */
 export const holds =
   (above: number): BankRule =>
-  () => ({ moves: true, wish: () => ({ forPrices: 0, forGap: above }) });
+  () => ({ moves: true, wish: () => ({ forPrices: 0, forGap: above, needed: above }) });

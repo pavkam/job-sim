@@ -2,8 +2,9 @@
  * What the forms of failing companies, banks that lend less and homes that wear out need from each country:
  * the rate companies pay on new bank loans, bank loans to companies, banks' capital, and the stock of dwellings with
  * how fast it wears out. See docs/research/theory_first.md.
- * Euro area: ECB MIR (cost of borrowing for corporations) and BSI (loans to companies by banks). Elsewhere: World
- * Bank WDI and GFDD. Dwellings: Eurostat balance sheets for non-financial assets and capital stocks.
+ * Euro area: ECB MIR (cost of borrowing for corporations) and BSI (loans to companies by banks, also for six countries
+ * with a currency of their own). Norway: Statistics Norway. Brazil: one quoted figure, which no median reads.
+ * Elsewhere: World Bank WDI and GFDD. Dwellings: Eurostat balance sheets for non-financial assets and capital stocks.
  * Gaps: the median of the measured countries of the same income level, marked estimated.
  * Writes data/{facts,checks,sources,methods}/labour_banks.csv.
  * Run: node scripts/data/labour_banks.mjs  (RESUME=1 reuses data/raw/banks/)
@@ -27,6 +28,13 @@ const FILES = {
   'cap_assets.json': WB('FB.BNK.CAPA.ZS', 2015),
   'mir.csv': ECB + 'MIR/M.' + EURO.join('+') + '.B.A2I.AM.R.A.2240.EUR.N?startPeriod=2025-01&endPeriod=2025-12',
   'bsi.csv': ECB + 'BSI/M.' + EURO.join('+') + '.N.A.A20.A.1.U2.2240.Z01.E?startPeriod=2025-12&endPeriod=2025-12',
+  // Outside the euro each country reports what its banks lend at home (U6)
+  'bsi_own.csv': ECB + 'BSI/M.CZ+DK+HU+PL+RO+SE.N.A.A20.A.1.U6.2240.Z01.E?startPeriod=2025-12&endPeriod=2025-12',
+  'ssb8101.json': 'https://data.ssb.no/api/pxwebapi/v2/tables/08101/data?lang=en&outputFormat=json-stat2&valueCodes%5BFinansForetak%5D=02,03,04,05&valueCodes%5BUtlanstype%5D=00b&valueCodes%5BLantaker2%5D=A_IKKE-FIN&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=2025M12',
+  // The last month before the United Kingdom stopped reporting, with the exchange rate of its last day
+  'bsi_uk.csv': ECB + 'BSI/M.GB.N.A.A20.A.1.U6.2240.Z01.E?startPeriod=2021-12&endPeriod=2021-12',
+  'pound.csv': ECB + 'EXR/D.GBP.EUR.SP00.A?startPeriod=2021-12-31&endPeriod=2021-12-31',
+  'credit.json': WB('FD.AST.PRVT.GD.ZS', 2020),
   'gdp.json': EU + 'nama_10_gdp?format=JSON&lang=EN&unit=CP_MNAC&unit=CP_MEUR&na_item=B1GQ' + years(2015, 2025),
   'oecd.csv': 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC20@DF_T720R_A,/A..USA+JPN+KOR+CAN+AUS+GBR+MEX+CHL+COL+ISR+NZL+TUR+CHE+NOR..S11.....F2+F4........?startPeriod=2021',
   'gdp_lcu.json': WB('NY.GDP.MKTP.CN', 2020),
@@ -200,7 +208,7 @@ const latestFbs = (geo, finpos, item) => {
 };
 const loansOf = new Map();
 const ratios = [];
-for (const r of parseCsv(readFileSync(RAW + '/bsi.csv', 'utf8'))) {
+for (const r of ['bsi.csv', 'bsi_own.csv'].flatMap((name) => parseCsv(readFileSync(RAW + '/' + name, 'utf8')))) {
   const iso3 = ISO2[r.REF_AREA];
   const geo = r.REF_AREA === 'GR' ? 'EL' : r.REF_AREA;
   const g = gdpOf(geo, 'CP_MEUR', 2025) ?? gdpOf(geo, 'CP_MEUR', 2024);
@@ -209,12 +217,40 @@ for (const r of parseCsv(readFileSync(RAW + '/bsi.csv', 'utf8'))) {
     continue;
   }
   loansOf.set(iso3, v / g);
-  fact(iso3, 'bank_loans_companies', v / g, 'share_of_gdp', 2025, 'ecb_bsi_companies', 'ECB BSI.M.' + r.REF_AREA + '.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)', 'measured', 'm_bank_loans_companies_ecb', 'What companies outside finance owe to banks, without bonds and loans within groups');
+  fact(iso3, 'bank_loans_companies', v / g, 'share_of_gdp', 2025, 'ecb_bsi_companies', 'ECB ' + r.KEY + ', loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)', 'measured', 'm_bank_loans_companies_ecb', 'What companies outside finance owe to banks, without bonds and loans within groups');
   const all = latestFbs(geo, 'LIAB', 'F4');
   if (all) {
     ratios.push((v / g) / all.v);
     check(iso3, 'bank_loans_companies', 'second_source', 'eurostat_fin_accounts', all.v, v / g, 'differs_explained', 'All loans that companies owe (Eurostat nasa_10_f_bs, S11, F4, liabilities): also loans from other companies, from abroad and from finance other than banks', all.y);
   }
+}
+const norway = JSON.parse(readFileSync(RAW + '/ssb8101.json', 'utf8')).value.reduce((sum, v) => sum + (v ?? 0), 0) / gdpOf('NO', 'CP_MNAC', 2025);
+loansOf.set('NOR', norway);
+fact('NOR', 'bank_loans_companies', norway, 'share_of_gdp', 2025, 'ssb_loans', 'Statistics Norway, table 08101, all loans to non-financial corporations from banks, mortgage and finance companies and state lenders, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MNAC)', 'measured', 'm_bank_loans_companies_ecb', 'What companies outside finance owe to banks and other lenders in Norway');
+const norwayAll = latestFbs('NO', 'LIAB', 'F4');
+check('NOR', 'bank_loans_companies', 'second_source', 'eurostat_fin_accounts', norwayAll.v, norway, 'differs_explained', 'All loans that companies owe (Eurostat nasa_10_f_bs, S11, F4, liabilities): also loans from other companies and from abroad', norwayAll.y);
+const [, gdpLcuRows] = JSON.parse(readFileSync(RAW + '/gdp_lcu.json', 'utf8'));
+const gdpLcu = (iso3, year) => gdpLcuRows?.find((r) => r.countryiso3code === iso3 && Number(r.date) === year && r.value !== null)?.value;
+const [ukLoans, pound] = ['bsi_uk.csv', 'pound.csv'].map((name) => Number(parseCsv(readFileSync(RAW + '/' + name, 'utf8'))[0].OBS_VALUE));
+const uk = (ukLoans * 1e6 * pound) / gdpLcu('GBR', 2021);
+loansOf.set('GBR', uk);
+fact('GBR', 'bank_loans_companies', uk, 'share_of_gdp', 2021, 'ecb_bsi_companies', 'ECB BSI.M.GB.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2021, the last month reported, at ' + pound + ' pounds a euro (ECB EXR.D.GBP.EUR.SP00.A, 31 December 2021), over GDP (World Bank NY.GDP.MKTP.CN)', 'measured', 'm_bank_loans_companies_ecb', 'What companies outside finance owe to banks, without bonds and loans within groups');
+// Brazil: a single figure, quoted for Brazil alone. The tables of its central bank are under the Open Database License,
+// which would pass on to what is made from them, so it stays out of every median.
+const QUOTED = new Map([['bank_loans_companies', new Map([['BRA', 0.2028]])]]);
+fact('BRA', 'bank_loans_companies', 0.2028, 'share_of_gdp', 2026, 'bcb_credit_quoted', 'Banco Central do Brasil, series 20623, loans of the banking system to companies against the GDP of twelve months, November 2026: 20.28%', 'measured', '', 'All loans of banks to legal persons, also under rules on what they are for, so a few that work in finance are among them');
+
+// Where nobody publishes who borrowed: what banks lend to people and companies together, times the part that companies
+// owe in the middle measured country. So companies never owe banks more than banks lend.
+const credit = latestWb('credit.json');
+const parts = [...loansOf].filter(([iso3]) => credit.has(iso3)).map(([iso3, v]) => v / credit.get(iso3).value);
+const companyPart = median(parts);
+for (const [iso3, { value, year }] of credit) {
+  if (loansOf.has(iso3) || iso3 === 'BRA') {
+    continue;
+  }
+  loansOf.set(iso3, value * companyPart);
+  fact(iso3, 'bank_loans_companies', value * companyPart, 'share_of_gdp', year, 'wb_bank_credit', 'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, ' + (value * 100).toFixed(1) + '% of GDP in ' + year + ', times ' + r4(companyPart) + ', the median part that companies owe in ' + parts.length + ' countries', 'estimated', 'm_bank_loans_companies_credit', 'What banks lend to people and companies, times the part that companies owe in the middle country');
 }
 const bankPart = median(ratios);
 for (const geo of fbs.geos) {
@@ -227,8 +263,6 @@ for (const geo of fbs.geos) {
   fact(iso3, 'bank_loans_companies', all.v * bankPart, 'share_of_gdp', all.y, 'eurostat_fin_accounts', 'Eurostat nasa_10_f_bs, S11, F4 (loans), liabilities, ' + all.y + ', over GDP, times ' + r4(bankPart) + ', the median share that banks hold of companies\' loans in ' + ratios.length + ' euro countries', 'estimated', 'm_bank_loans_companies_part', 'All loans of companies outside finance, times the part banks hold in the euro area');
 }
 // Outside the EU: OECD financial balance sheets of companies, in national currency, over GDP in national currency
-const [, gdpLcuRows] = JSON.parse(readFileSync(RAW + '/gdp_lcu.json', 'utf8'));
-const gdpLcu = (iso3, year) => gdpLcuRows?.find((r) => r.countryiso3code === iso3 && Number(r.date) === year && r.value !== null)?.value;
 const oecd = {};
 for (const r of parseCsv(readFileSync(RAW + '/oecd.csv', 'utf8'))) {
   if (r.UNIT_MEASURE !== 'XDC' || r.MATURITY !== 'T' || r.CONSOLIDATION !== 'N') {
@@ -317,12 +351,12 @@ for (const [indicator, map, unit, low] of [
     all.push(v);
   }
   for (const c of countries) {
-    if (map.has(c.iso3)) {
+    if (map.has(c.iso3) || QUOTED.get(indicator)?.has(c.iso3)) {
       continue;
     }
     const own = pool[c.income_level] ?? [];
     const use = own.length >= low ? own : all;
-    fact(c.iso3, indicator, median(use), unit, 2025, FILL_SOURCE[indicator], 'median of the ' + use.length + ' measured countries ' + (own.length >= low ? 'of ' + c.income_level.toLowerCase() + ' ' : '') + 'in this file', 'estimated', 'm_banks_fill', 'Not published for this country');
+    fact(c.iso3, indicator, median(use), unit, 2025, FILL_SOURCE[indicator], 'median of the ' + use.length + (indicator === 'bank_loans_companies' ? ' countries with a figure ' : ' measured countries ') + (own.length >= low ? 'of ' + c.income_level.toLowerCase() + ' ' : '') + 'in this file', 'estimated', 'm_banks_fill', 'Not published for this country');
   }
 }
 for (const [indicator, source] of [
@@ -359,7 +393,7 @@ for (const f of facts) {
   const [lo, hi, words] = RANGE[indicator];
   const v = Number(value);
   const estimated = f.includes(',estimated,');
-  checks.push([iso3, indicator, '', 'range', '', '', '', v >= lo && v <= hi ? 'agrees' : 'differs_open', ME, today, q(words + (estimated ? '; filled by the median of other countries, so no second source' : checked.has(iso3 + ',' + indicator) ? '' : '; no second source for this country')), ''].join(','));
+  checks.push([iso3, indicator, '', 'range', '', '', '', v >= lo && v <= hi ? 'agrees' : 'differs_open', ME, today, q(words + (f.includes('m_bank_loans_companies_credit') ? '; worked out with the part of other countries, so no second source' : estimated ? '; filled by the median of other countries, so no second source' : checked.has(iso3 + ',' + indicator) ? '' : '; no second source for this country')), ''].join(','));
 }
 
 const sources = [
@@ -369,14 +403,16 @@ const sources = [
   ['wb_gfdd_capital', 'Global Financial Development Database: bank regulatory capital to risk-weighted assets (%), GFDD.SI.05', 'World Bank', 'https://api.worldbank.org/v2/indicator/GFDD.SI.05', today, 'CC BY 4.0'],
   ['wb_bank_capital', 'World Development Indicators: bank capital to assets ratio (%), FB.BNK.CAPA.ZS', 'World Bank', 'https://data.worldbank.org/indicator/FB.BNK.CAPA.ZS', today, 'CC BY 4.0'],
   ['oecd_fin_bs', 'Financial balance sheets by sector, non-consolidated (Table 720R), non-financial corporations', 'OECD', 'https://data-explorer.oecd.org/', today, 'OECD terms: free reuse with the source named'],
+  ['wb_bank_credit', 'World Development Indicators: domestic credit to private sector by banks (% of GDP), FD.AST.PRVT.GD.ZS, from statistics of the IMF', 'World Bank', 'https://data.worldbank.org/indicator/FD.AST.PRVT.GD.ZS', today, 'CC BY 4.0'],
   ['wb_gdp_lcu', 'World Development Indicators: GDP in current local currency, NY.GDP.MKTP.CN', 'World Bank', 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CN', today, 'CC BY 4.0'],
   ['eurostat_fin_accounts', 'Financial balance sheets of non-financial corporations (nasa_10_f_bs): currency and deposits (F2), loans (F4)', 'Eurostat', 'https://ec.europa.eu/eurostat/databrowser/view/nasa_10_f_bs/default/table', today, 'Eurostat reuse policy: free with attribution'],
   ['eurostat_nfa_dwellings', 'Balance sheets for non-financial assets (nama_10_nfa_bs) and capital stocks by industry and asset (nama_10_nfa_st)', 'Eurostat', 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_nfa_bs/default/table', today, 'Eurostat reuse policy: free with attribution'],
 ];
 const methods = [
   ['m_lending_rate_mean', 'Rate on new loans to companies', 'The mean of the twelve months of 2025 of the rate euro-area banks charge companies on new loans, as the ECB publishes it for each country.', 'r = mean of the monthly rates', 'lending_rate_companies'],
-  ['m_bank_loans_companies_ecb', 'Bank loans to companies against GDP', 'What companies outside finance owe to banks at the end of 2025, divided by the GDP of the year.', 'L / GDP', 'bank_loans_companies'],
+  ['m_bank_loans_companies_ecb', 'Bank loans to companies against GDP', 'What companies outside finance owe to banks at the end of 2025 (the United Kingdom: 2021), as the central bank or the office of statistics publishes it, divided by the GDP of the year.', 'L / GDP', 'bank_loans_companies'],
   ['m_bank_loans_companies_part', 'Bank loans to companies, elsewhere in Europe', 'All loans that companies outside finance owe, from the financial accounts, times the part of them that banks hold in the middle euro country. The rest is owed to other companies, to lenders abroad and to finance other than banks.', 'L_bank / GDP = L_all / GDP x median over euro countries of (L_bank / L_all)', 'bank_loans_companies'],
+  ['m_bank_loans_companies_credit', 'Bank loans to companies, from all that banks lend', 'The World Bank publishes how much banks lend to people and companies together. We take the part of it that companies owe in the middle one of the ' + parts.length + ' countries that publish it: ' + Math.round(companyPart * 100) + '%. It runs from ' + Math.round(Math.min(...parts) * 100) + '% to ' + Math.round(Math.max(...parts) * 100) + '% there. All of them are European, so the guess is weaker elsewhere: in Brazil, whose own figure we quote, it would come out about one and a half times too high. Bonds and loans from abroad are not in it.', 'L_companies / GDP = credit of banks / GDP x median of (L_companies / credit of banks)', 'bank_loans_companies'],
   ['m_company_cash', 'Cash of companies against GDP', 'The currency and deposits that companies outside finance hold at the end of the year, divided by GDP of that year. It is the cash a company can spend before it must borrow or stop paying.', 'C / GDP', 'company_cash'],
   ['m_dwellings_stock', 'Homes as years of GDP', 'What all dwellings are worth after wear, without the land, divided by GDP of the same year, both in current prices.', 'H / GDP', 'dwellings_stock'],
   ['m_dwellings_wear', 'How fast homes wear out', 'Each year, what was built in new homes and repairs less how much the stock of homes grew, as a share of the stock at the start of the year, all in prices of 2015; the mean of the years since 2011.', 'delta = mean of (I_t - (K_t - K_{t-1})) / K_{t-1}', 'dwellings_wear'],

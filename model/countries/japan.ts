@@ -585,7 +585,7 @@ export const japan = countryModel({
 
   companies: {
     debt: by.companies.debt.of(1.1632, 2024),
-    bankLoans: estimatedBy(method.bankLoansCompaniesPart),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0099, 2017),
     cash: by.companies.cash.oecdFinBs.of(0.5791, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0369, 2023, {
@@ -684,8 +684,14 @@ export const japan = countryModel({
     save: estimatedBy(method.fillMedian),
     payTaxes: estimatedBy(method.taxProgressivity),
     savingsLast: estimatedBy(method.savingsMonthsOecd),
-    mortgages: estimatedBy(method.householdSplit),
-    otherDebt: estimatedBy(method.householdSplit),
+    mortgages: by.households.mortgages.of(0.38725, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.65071 of GDP, times the share of home loans',
+      note: 'Loans for homes are 59.5% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
+    }),
+    otherDebt: by.households.otherDebt.of(0.26346, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.65071 of GDP, times one minus the share of home loans',
+      note: 'Loans for homes are 59.5% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
+    }),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.076, 2026),

@@ -14,7 +14,7 @@
 Where several apply, the tightest counts.
 
 - **EU.** Its path counts ["government expenditure net of interest expenditure"](http://publications.europa.eu/resource/celex/32024R1263) and of new tax measures (Art. 2), and every member's plan must have one (Art. 11 and 13). So who lowers taxes has to spend less by as much. The path rests on where debt is heading (Art. 6), so what a state saves in interest gives room with its next plan. That last step is our reading.
-- **Brazil.** The limit is on [primary spending](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp200.htm) (Art. 3). The law also asks for a yearly target for the balance without interest, until debt over GDP stops rising. Interest isn't in that either, so while the target binds, taxes can't fall because interest does. We haven't read the targets themselves.
+- **Brazil.** The limit is on [primary spending](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp200.htm) (Art. 3). The law also asks for a yearly target for the balance without interest, until debt over GDP stops rising. Interest isn't in that either, so while the target binds, taxes can't fall because interest does. The targets in the draft budget laws: 0.25% of GDP in 2026, 0.5 in 2027, 1, 1.25 and 1.5 by 2030, each give or take 0.25. We haven't checked whether the laws passed unchanged.
 
 **Brazil's rule in numbers** (`spending_growth_limit`). After prices, spending of the federal state may grow by 70% of the growth of its income, at least 0.6% and at most 2.5% a year. With $g$ the trend (2.5%) and $\Delta g$ what the story takes from the growth of its income:
 
@@ -49,7 +49,7 @@ The first moves GDP only through the rate and what people own. The other two mov
 
 If the bank's rate stayed near 0 until every loan had come due, the state would pay 9.6% of GDP a year less. Banks and funds hold 64% of that debt and would lose 6.1. Lenders abroad hold 12% and lose 1.2. The central bank holds 24%: its 2.3 go from one pocket of the state to the other, less what it saves on the money that banks keep with it.
 
-**It will be less than that.** By the path above, lenders expect the rate to come back, so a new loan of 5.4 years gets only a part of the cut. How much of the debt follows the rate of the day we don't know (task 1097).
+**It will be less than that.** By the path above, lenders expect the rate to come back, so a new loan of 5.4 years gets only a part of the cut. But much of the debt doesn't wait for that. The central bank says that one point, held for a year, moves gross debt by 0.49% of GDP ([its report of 30 November 2026](https://www.bcb.gov.br/estatisticas/estatisticasfiscais), p. 3). So about 58% of what it counts as debt pays the rate of the day, and a cut of 13.7 points would save about 6.7% of GDP a year almost at once. The engine doesn't know that yet: it treats every loan as fixed until it comes due.
 
 By law none of it comes back as spending or as lower taxes while the target binds. It lowers the debt, which stands at 93% of GDP. A law can be changed, and the page of a run says that it takes this one as it stands.
 
@@ -74,5 +74,5 @@ No run exists. In "AI stops improving", with everything else as today, against a
 ## What is missing
 
 - Whether spending of today stands at its limit, country by country. We know the limits, not how far away each is.
-- How much of each state's debt follows the rate of the day, and Brazil's targets.
+- How much of each state's debt follows the rate of the day. We have it for Brazil only.
 - Tax cuts and more spending in proportion is our simplification. No law says it.

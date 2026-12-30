@@ -584,7 +584,7 @@ export const jordan = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.39, 2023),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.081, 2025),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0065, 2023, {

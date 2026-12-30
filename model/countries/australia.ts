@@ -473,7 +473,7 @@ export const australia = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.6084, 2024),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.051, 2019),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1183, 2023, {
@@ -590,8 +590,14 @@ export const australia = countryModel({
       2017,
     ),
     savingsLast: estimatedBy(method.savingsMonthsOecd),
-    mortgages: estimatedBy(method.householdSplit),
-    otherDebt: estimatedBy(method.householdSplit),
+    mortgages: by.households.mortgages.of(0.88978, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 1.1215 of GDP, times the share of home loans',
+      note: 'Loans for homes are 79.3% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2026-Q1',
+    }),
+    otherDebt: by.households.otherDebt.of(0.23172, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 1.1215 of GDP, times one minus the share of home loans',
+      note: 'Loans for homes are 79.3% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2026-Q1',
+    }),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.162, 2026),

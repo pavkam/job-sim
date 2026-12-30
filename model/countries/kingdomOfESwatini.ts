@@ -540,7 +540,7 @@ export const kingdomOfESwatini = countryModel({
 
   companies: {
     debt: estimatedBy(method.companyDebtFill),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.1088, 2024),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.147, 2023, {

@@ -556,7 +556,7 @@ export const ecuador = countryModel({
 
   companies: {
     debt: estimatedBy(method.companyDebtFill),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: estimatedBy(method.banksFill),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0054, 2023, {

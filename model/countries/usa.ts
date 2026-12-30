@@ -605,7 +605,7 @@ export const usa = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.7377, 2024),
-    bankLoans: estimatedBy(method.bankLoansCompaniesPart),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0325, 2021),
     cash: by.companies.cash.oecdFinBs.of(0.1775, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.042, 2023),
@@ -708,11 +708,11 @@ export const usa = countryModel({
         2025,
       ),
     ),
-    mortgages: by.households.mortgages.of(0.50182, 2024, {
-      note: 'Mortgages ($13.17 trillion) and home equity lines ($0.433 trillion) are 72.4% of household debt ($18.8 trillion) at end-2025 (New York Fed, Household Debt and Credit Report Q4 2025, p. 2)',
+    mortgages: by.households.mortgages.of(0.46203, 2024, {
+      note: 'Loans for homes are 66.6% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
-    otherDebt: by.households.otherDebt.of(0.19172, 2024, {
-      note: 'Mortgages ($13.17 trillion) and home equity lines ($0.433 trillion) are 72.4% of household debt ($18.8 trillion) at end-2025 (New York Fed, Household Debt and Credit Report Q4 2025, p. 2)',
+    otherDebt: by.households.otherDebt.of(0.23151, 2024, {
+      note: 'Loans for homes are 66.6% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: measured(

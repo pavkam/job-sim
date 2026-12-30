@@ -657,11 +657,11 @@ export const luxembourg = countryModel({
     save: estimatedBy(method.fillMedian),
     payTaxes: estimatedBy(method.taxProgressivity),
     savingsLast: estimatedBy(method.savingsMonthsOecd),
-    mortgages: by.households.mortgages.of(0.40766, 2024, {
-      note: 'Banks lent 66% of their household loans for house purchase in 2026-10 (ECB BSI, A22 over A21+A22+A23)',
+    mortgages: by.households.mortgages.of(0.48148, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.61867 of GDP, times the share of home loans',
     }),
-    otherDebt: by.households.otherDebt.of(0.21101, 2024, {
-      note: 'Banks lent 66% of their household loans for house purchase in 2026-10 (ECB BSI, A22 over A21+A22+A23)',
+    otherDebt: by.households.otherDebt.of(0.13719, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.61867 of GDP, times one minus the share of home loans',
     }),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.016, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),

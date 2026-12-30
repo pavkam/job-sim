@@ -550,7 +550,7 @@ export const lesotho = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.0627, 2024),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.1121, 2024),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0959, 2023, {

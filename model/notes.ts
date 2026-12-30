@@ -399,11 +399,11 @@ export const benefitCoverage3 =
 export const mortgageDebt =
   'Estimated, not measured; donors have values from different years, reference year 2025';
 export const mortgageDebt2 =
-  'Mortgage share of 76% is the median of 20 euro-area countries: this country publishes no split';
+  'This country publishes no split that we may read. Loans for homes are taken as 30.8% of the debt, the median of 2 countries: all below high income that publish it (TUR, MEX)';
 export const consumerDebt =
   'Estimated, not measured; donors have values from different years, reference year 2025';
 export const consumerDebt2 =
-  'Mortgage share of 76% is the median of 20 euro-area countries: this country publishes no split';
+  'This country publishes no split that we may read. Loans for homes are taken as 30.8% of the debt, the median of 2 countries: all below high income that publish it (TUR, MEX)';
 export const badLoans =
   'Estimated, not measured; donors have values from different years, reference year 2025';
 export const actualRentShare =
@@ -736,9 +736,9 @@ export const bankCapitalToRiskAssets2 = 'Not published for this country';
 export const bankCapitalToAssets =
   "Banks' capital and reserves against all their assets, not weighted by risk";
 export const bankCapitalToAssets2 = 'Not published for this country';
-export const bankLoansCompanies =
-  'All loans of companies outside finance, times the part banks hold in the euro area';
-export const bankLoansCompanies2 = 'Not published for this country';
+export const bankLoansCompanies = 'Not published for this country';
+export const bankLoansCompanies2 =
+  'What banks lend to people and companies, times the part that companies owe in the middle country';
 export const bankLoansCompanies3 =
   'What companies outside finance owe to banks, without bonds and loans within groups';
 export const companyCash =

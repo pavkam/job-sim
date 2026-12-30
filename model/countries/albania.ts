@@ -545,7 +545,7 @@ export const albania = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.2122, 2024),
-    bankLoans: estimatedBy(method.bankLoansCompaniesPart),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0644, 2024),
     cash: by.companies.cash.eurostatFinAccounts.of(0.1849, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0666, 2023, {

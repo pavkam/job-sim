@@ -489,7 +489,7 @@ export const newZealand = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.6979, 2024),
-    bankLoans: estimatedBy(method.bankLoansCompaniesPart),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0476, 2017),
     cash: by.companies.cash.oecdFinBs.of(0.1666, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0714, 2023, {

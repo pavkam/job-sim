@@ -514,7 +514,7 @@ export const unitedArabEmirates = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.7623, 2024),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: estimatedBy(method.banksFill),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: estimatedBy(method.profitOwnedAbroadFill),

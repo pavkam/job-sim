@@ -58,6 +58,11 @@ export interface Output {
   savedBy(): Float64Array;
   /** What companies made last month against what they could make in normal times, a share of GDP at the start (gapOf). */
   gap(): number;
+  /**
+   * What was made last month against what the country's people make in normal times, a share of GDP at the start: below 0 people are
+   * idle, whether machines stand ready for them or not. For the central bank under the new rules.
+   */
+  unmade(): number;
 }
 
 /**
@@ -95,7 +100,7 @@ export function beginOutput(setup: OutputSetup): Output {
   const output = new Float64Array(setup.sectors.count).fill(1);
   const at: SectorWork = { work: 0, missing: 0, extra: 0, grown: 0, lessDone: 0 };
   const made: Made = { output: 1, less: 0, more: 0, growth: 0, undone: 0 };
-  const state = { savedPay: 0, machines: 0, gap: 0 };
+  const state = { savedPay: 0, machines: 0, gap: 0, unmade: 0 };
   const savedBy = new Float64Array(setup.sectors.count);
   /** For each kind of business, its place in setup.tiers, where it has tiers. */
   const tierAt = new Map(setup.tiers.map(({ sector }, t) => [sector, t]));
@@ -163,6 +168,7 @@ export function beginOutput(setup: OutputSetup): Output {
     }
     let shortage = 0;
     let gap = 0;
+    let unmade = 0;
     at.lessDone = now.lessDone;
     // How many per cent households want to spend less than at the start: buyers move to cheap places as they do.
     const below =
@@ -255,9 +261,9 @@ export function beginOutput(setup: OutputSetup): Output {
       capacityUndone += setup.sectors.valueAdded[s]! * undone;
       // People hired beyond the start because sales rose make more this month, but that is the boom itself and not what companies can
       // make in normal times. Were they counted, nothing could stand above it, and the bank would only ever cut.
-      gap +=
-        setup.sectors.valueAdded[s]! *
-        gapOf(1 - less + more - undone, wanted.capital[s]!, output[s]!);
+      const people = 1 - less + more - undone;
+      gap += setup.sectors.valueAdded[s]! * gapOf(people, wanted.capital[s]!, output[s]!);
+      unmade += setup.sectors.valueAdded[s]! * (output[s]! - people);
       spare +=
         setup.sectors.valueAdded[s]! * Math.max(0, 1 - less + more + growth - undone - output[s]!);
       inEmptyPlaces += work > 0 ? (setup.sectors.valueAdded[s]! * empty) / work : 0;
@@ -289,6 +295,7 @@ export function beginOutput(setup: OutputSetup): Output {
     );
     // What the machines cost is no saving: it is paid to those who make and run them, at home or abroad.
     state.gap = gap;
+    state.unmade = unmade;
     state.savedPay = saved - machines;
     state.machines = machines;
     const forState = setup.start.state - stateCut * setup.gdp0 + training;
@@ -368,5 +375,6 @@ export function beginOutput(setup: OutputSetup): Output {
     savedPay: () => state.savedPay,
     savedBy: () => savedBy,
     gap: () => state.gap,
+    unmade: () => state.unmade,
   };
 }

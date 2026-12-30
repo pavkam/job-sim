@@ -590,7 +590,7 @@ export const kyrgyzstan = countryModel({
 
   companies: {
     debt: estimatedBy(method.companyDebtFill),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.1978, 2024),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0297, 2023, {

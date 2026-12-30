@@ -652,8 +652,14 @@ export const france = countryModel({
       2022,
     ),
     savingsLast: estimatedBy(method.savingsMonthsOecd),
-    mortgages: by.households.mortgages.of(0.49473, 2024),
-    otherDebt: by.households.otherDebt.of(0.11042, 2024),
+    mortgages: by.households.mortgages.of(0.43239, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.60515 of GDP, times the share of home loans',
+      note: 'Loans for homes are 71.5% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
+    }),
+    otherDebt: by.households.otherDebt.of(0.17276, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.60515 of GDP, times one minus the share of home loans',
+      note: 'Loans for homes are 71.5% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
+    }),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.018, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.06, 2026),

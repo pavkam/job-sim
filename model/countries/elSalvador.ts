@@ -533,7 +533,7 @@ export const elSalvador = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.2782, 2024),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: estimatedBy(method.banksFill),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0818, 2023, {

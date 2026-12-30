@@ -602,7 +602,7 @@ export const switzerland = countryModel({
 
   companies: {
     debt: by.companies.debt.of(1.3628, 2024),
-    bankLoans: estimatedBy(method.bankLoansCompaniesPart),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0282, 2025),
     cash: by.companies.cash.oecdFinBs.of(0.4243, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.5877, 2023, {
@@ -657,8 +657,14 @@ export const switzerland = countryModel({
     save: estimatedBy(method.fillMedian),
     payTaxes: estimatedBy(method.taxProgressivity),
     savingsLast: estimatedBy(method.gapMedianPeers),
-    mortgages: estimatedBy(method.householdSplit),
-    otherDebt: estimatedBy(method.householdSplit),
+    mortgages: by.households.mortgages.of(1.1703, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 1.2543 of GDP, times the share of home loans',
+      note: 'Loans for homes are 93.3% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
+    }),
+    otherDebt: by.households.otherDebt.of(0.083965, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 1.2543 of GDP, times one minus the share of home loans',
+      note: 'Loans for homes are 93.3% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
+    }),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

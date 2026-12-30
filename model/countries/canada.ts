@@ -645,8 +645,14 @@ export const canada = countryModel({
       2023,
     ),
     savingsLast: estimatedBy(method.savingsMonthsOecd),
-    mortgages: estimatedBy(method.householdSplit),
-    otherDebt: estimatedBy(method.householdSplit),
+    mortgages: by.households.mortgages.of(0.74618, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 1.0007 of GDP, times the share of home loans',
+      note: 'Loans for homes are 74.6% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2026-Q2',
+    }),
+    otherDebt: by.households.otherDebt.of(0.25452, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 1.0007 of GDP, times one minus the share of home loans',
+      note: 'Loans for homes are 74.6% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2026-Q2',
+    }),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.14, 2026),

@@ -2294,6 +2294,32 @@ export const mojPossession2026 = source({
   url: 'https://www.gov.uk/government/statistics/mortgage-and-landlord-possession-statistics-april-to-june-2026/mortgage-and-landlord-possession-statistics-april-to-june-2026',
   read: '2026-12-30',
 });
+export const oecdHouseholdLoans = source({
+  title: "Households' financial assets and liabilities (table 7HH): loans for homes and all loans",
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/',
+  read: '2026-12-30',
+});
+export const ssbLoans = source({
+  title: 'Loans by type and sector, from financial corporations (table 08101)',
+  publisher: 'Statistics Norway (SSB)',
+  url: 'https://www.ssb.no/en/statbank/table/08101',
+  read: '2026-12-30',
+});
+export const bcbCreditQuoted = source({
+  title:
+    'Loans of the banking system in Brazil: home loans, all loans to people, and loans to companies against GDP, November 2026',
+  publisher: 'Banco Central do Brasil',
+  url: 'https://dadosabertos.bcb.gov.br/dataset/20541-saldo-da-carteira-de-credito---pessoas-fisicas---total',
+  read: '2026-12-30',
+});
+export const koreaHouseholdCredit = source({
+  title:
+    'Household credit growth slows in Q3 amid high market rate, 18 November 2026, on figures of the Bank of Korea',
+  publisher: 'The Korea Times',
+  url: 'https://www.koreatimes.co.kr/economy/20261118/household-credit-growth-slows-in-q3-amid-high-market-rate',
+  read: '2026-12-30',
+});
 export const oecdEo120 = source({
   title:
     'Economic Outlook No 120: headline inflation, and harmonised headline inflation for the euro area, projections 2026 and 2027',
@@ -4220,6 +4246,13 @@ export const oecdFinBs = source({
     'Financial balance sheets by sector, non-consolidated (Table 720R), non-financial corporations',
   publisher: 'OECD',
   url: 'https://data-explorer.oecd.org/',
+  read: '2026-12-30',
+});
+export const wbBankCredit = source({
+  title:
+    'World Development Indicators: domestic credit to private sector by banks (% of GDP), FD.AST.PRVT.GD.ZS, from statistics of the IMF',
+  publisher: 'World Bank',
+  url: 'https://data.worldbank.org/indicator/FD.AST.PRVT.GD.ZS',
   read: '2026-12-30',
 });
 export const wbGdpLcu = source({

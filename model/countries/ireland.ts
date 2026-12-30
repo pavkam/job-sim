@@ -674,11 +674,13 @@ export const ireland = countryModel({
       2022,
     ),
     savingsLast: estimatedBy(method.savingsMonthsOecd),
-    mortgages: by.households.mortgages.of(0.246, 2024, {
-      note: 'Banks lent 83% of their household loans for house purchase in 2026-10 (ECB BSI, A22 over A21+A22+A23)',
+    mortgages: by.households.mortgages.of(0.24666, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.29626 of GDP, times the share of home loans',
+      note: 'Loans for homes are 83.3% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-11',
     }),
-    otherDebt: by.households.otherDebt.of(0.050259, 2024, {
-      note: 'Banks lent 83% of their household loans for house purchase in 2026-10 (ECB BSI, A22 over A21+A22+A23)',
+    otherDebt: by.households.otherDebt.of(0.049596, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.29626 of GDP, times one minus the share of home loans',
+      note: 'Loans for homes are 83.3% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-11',
     }),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.014, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),

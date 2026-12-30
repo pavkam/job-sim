@@ -575,7 +575,7 @@ export const colombia = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.2919, 2024),
-    bankLoans: estimatedBy(method.bankLoansCompaniesPart),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.1431, 2025),
     cash: by.companies.cash.oecdFinBs.of(0.0927, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0653, 2023, {

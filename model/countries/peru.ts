@@ -492,7 +492,7 @@ export const peru = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.3708, 2023),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.126, 2022),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1074, 2023, {

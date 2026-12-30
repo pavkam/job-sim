@@ -23,6 +23,7 @@ import { countryIn, CRISES, followDemand, History, withKindsOf, type Crisis } fr
 import { openLibrary, type Load } from '../data/library';
 import type { PackedEffect, PackedKind } from '../files';
 import { simulate } from '../model/run';
+import type { NewRules } from '../model/simulation';
 import { random } from '../random';
 import { TAXONOMY } from '../taxonomy';
 
@@ -62,18 +63,24 @@ export function openProofs(load: Load) {
       const among = await places();
       return Array.from({ length: count }, (_, k) => drawCase(first + k, among));
     },
-    /** Runs a scenario on the country's own facts, or on the facts given. */
-    runOf: async (scenario: Scenario, country?: Country): Promise<Run> => {
+    /** Runs a scenario on the country's own facts, or on the facts given, by today's rules or the new ones. */
+    runOf: async (scenario: Scenario, country?: Country, newRules?: NewRules): Promise<Run> => {
       effects ??= library.effects();
       return simulate(
         country ?? (await library.country(scenario.where)),
         scenario,
         await effects,
         TAXONOMY,
+        undefined,
+        undefined,
+        newRules && { newRules },
       );
     },
   };
 }
+
+/** Both ends of what theory leaves open in the new rules. */
+export const NEW_RULES: readonly NewRules[] = [{ rate: 'comes back' }, { rate: 'stays' }];
 
 export interface CrisisRun {
   readonly crisis: Crisis;

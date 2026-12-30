@@ -12,20 +12,20 @@ export const debtService = measures('share', from.bisDsr, 'WS_DSR; borrowers H; 
 export const mortgages = models(
   'of GDP',
   from.imfGdd,
-  'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP); times mortgage share',
+  'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.69354 of GDP, times the share of home loans',
   {
     error: noneKnown,
-    note: 'Banks lent 82% of their household loans for house purchase in 2026-10 (ECB BSI, A22 over A21+A22+A23)',
+    note: 'Loans for homes are 77.8% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     method: method.householdSplit,
   },
 );
 export const otherDebt = models(
   'of GDP',
   from.imfGdd,
-  'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP); times one minus mortgage share',
+  'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.69354 of GDP, times one minus the share of home loans',
   {
     error: noneKnown,
-    note: 'Banks lent 82% of their household loans for house purchase in 2026-10 (ECB BSI, A22 over A21+A22+A23)',
+    note: 'Loans for homes are 77.8% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     method: method.householdSplit,
   },
 );

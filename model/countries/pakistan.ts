@@ -568,7 +568,7 @@ export const pakistan = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.1648, 2024),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0867, 2021),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0136, 2023, {

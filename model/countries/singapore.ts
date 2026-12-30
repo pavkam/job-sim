@@ -578,7 +578,7 @@ export const singapore = countryModel({
 
   companies: {
     debt: by.companies.debt.of(1.2273, 2024),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0525, 2021),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: estimatedBy(method.profitOwnedAbroadIncome),

@@ -634,7 +634,7 @@ export const russianFederation = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.7652, 2024),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.1709, 2024),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: estimatedBy(method.profitOwnedAbroadIncome),

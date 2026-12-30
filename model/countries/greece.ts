@@ -641,11 +641,13 @@ export const greece = countryModel({
     save: estimatedBy(method.fillMedian),
     payTaxes: estimatedBy(method.taxProgressivity),
     savingsLast: estimatedBy(method.savingsMonthsOecd),
-    mortgages: by.households.mortgages.of(0.25848, 2024, {
-      note: 'Banks lent 67% of their household loans for house purchase in 2026-10 (ECB BSI, A22 over A21+A22+A23)',
+    mortgages: by.households.mortgages.of(0.21642, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.38833 of GDP, times the share of home loans',
+      note: 'Loans for homes are 55.7% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
-    otherDebt: by.households.otherDebt.of(0.12985, 2024, {
-      note: 'Banks lent 67% of their household loans for house purchase in 2026-10 (ECB BSI, A22 over A21+A22+A23)',
+    otherDebt: by.households.otherDebt.of(0.17191, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.38833 of GDP, times one minus the share of home loans',
+      note: 'Loans for homes are 55.7% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.074, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),

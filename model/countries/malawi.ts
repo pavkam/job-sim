@@ -482,7 +482,7 @@ export const malawi = countryModel({
 
   companies: {
     debt: estimatedBy(method.companyDebtFill),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.3706, 2024, {
       note: note.lendingRateCompanies2,
     }),

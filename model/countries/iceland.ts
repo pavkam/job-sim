@@ -625,7 +625,7 @@ export const iceland = countryModel({
 
   companies: {
     debt: by.companies.debt.of(1.2325, 2023),
-    bankLoans: estimatedBy(method.bankLoansCompaniesPart),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.1101, 2025),
     cash: by.companies.cash.eurostatFinAccounts.of(0.2004, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0391, 2023, {

@@ -601,7 +601,15 @@ export const norway = countryModel({
 
   companies: {
     debt: by.companies.debt.of(1.4434, 2024),
-    bankLoans: estimatedBy(method.bankLoansCompaniesPart),
+    bankLoans: measured(
+      ofGdp(0.3596),
+      from.ssbLoans.at(
+        'Statistics Norway, table 08101, all loans to non-financial corporations from banks, mortgage and finance companies and state lenders, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MNAC)',
+        2025,
+        'What companies outside finance owe to banks and other lenders in Norway',
+      ),
+      method.bankLoansCompaniesEcb,
+    ),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0588, 2025),
     cash: by.companies.cash.oecdFinBs.of(0.2255, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0894, 2023, {
@@ -661,8 +669,14 @@ export const norway = countryModel({
     save: estimatedBy(method.fillMedian),
     payTaxes: estimatedBy(method.taxProgressivity),
     savingsLast: estimatedBy(method.savingsMonthsOecd),
-    mortgages: estimatedBy(method.householdSplit),
-    otherDebt: estimatedBy(method.householdSplit),
+    mortgages: by.households.mortgages.of(0.74366, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.88616 of GDP, times the share of home loans',
+      note: 'Loans for homes are 83.9% of loans to households from banks and other lenders at home, secured on a home (Statistics Norway, table 08101), 2025-12',
+    }),
+    otherDebt: by.households.otherDebt.of(0.1425, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.88616 of GDP, times one minus the share of home loans',
+      note: 'Loans for homes are 83.9% of loans to households from banks and other lenders at home, secured on a home (Statistics Norway, table 08101), 2025-12',
+    }),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.003, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.208, 2026),

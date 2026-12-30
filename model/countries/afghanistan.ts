@@ -399,7 +399,7 @@ export const afghanistan = countryModel({
 
   companies: {
     debt: by.companies.debt.of(0.0202, 2020),
-    bankLoans: estimatedBy(method.banksFill),
+    bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.1484, 2017),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: estimatedBy(method.profitOwnedAbroadFill),
