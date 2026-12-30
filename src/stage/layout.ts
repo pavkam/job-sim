@@ -105,6 +105,8 @@ const MOVED_LINES = 48;
 const MOOD_BELOW = 128;
 /** One more row of the mood, for prices. In a low window all rows stand closer instead, and the country keeps its place. */
 export const MOOD_LINE = 26;
+/** Below it, what prices are against the first year. */
+export const SINCE_LINE = 18;
 const LOW_MAP = 120;
 /** Clear ground between the country and the pill of "What could be done?", so that no border touches it. */
 export const UNDER_MAP = 20;
@@ -209,6 +211,7 @@ export function layOut(
     story = false,
     pill = false,
     prices = false,
+    since = false,
   }: {
     compared?: boolean;
     /** Lines of doubt, "likely fewer", one for each country that has them. */
@@ -218,6 +221,8 @@ export function layOut(
     pill?: boolean;
     /** The world has no row for prices. */
     prices?: boolean;
+    /** A country without prices in the model has nothing to hold against the first year. */
+    since?: boolean;
   } = {},
 ): StageLayout {
   const more = (compared ? OTHER_LINE : 0) + Number(note) * OTHER_LINE;
@@ -324,12 +329,15 @@ export function layOut(
     ? STORY_ABOVE + (columns.country < STORY_WIDE ? STORY_LINE : 0)
     : WORDS_ABOVE + (calm ? MOVED_LINES : 0);
   const pillRoom = pill ? PILL_ROOM : 0;
+  const sinceLine = since ? SINCE_LINE : 0;
   const tight =
     prices &&
     !narrow &&
     !story &&
-    middle.height - above - MOOD_BELOW - MOOD_LINE - pillRoom < LOW_MAP;
-  const below = story ? STORY_BELOW : MOOD_BELOW + (prices && !tight ? MOOD_LINE : 0) + pillRoom;
+    middle.height - above - MOOD_BELOW - MOOD_LINE - sinceLine - pillRoom < LOW_MAP;
+  const below = story
+    ? STORY_BELOW
+    : MOOD_BELOW + (prices && !tight ? MOOD_LINE : 0) + sinceLine + pillRoom;
   const mapHeight = narrow
     ? middle.height * 0.5
     : Math.min(middle.height * 0.52, middle.width * 0.8, middle.height - above - below);

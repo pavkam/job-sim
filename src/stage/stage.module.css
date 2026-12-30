@@ -571,12 +571,12 @@
   gap: var(--space-1);
 }
 
-.band[data-upright='true'] .mood {
+.band[data-narrow='true'] .mood {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.5fr) minmax(0, 1fr);
 }
 
-.band[data-upright='true'] .mood div {
+.band[data-narrow='true'] .mood div {
   display: block;
   line-height: 1.5rem;
 }
@@ -616,8 +616,11 @@
   --bar-high: 8px;
 
   display: flex;
+  position: relative;
   gap: var(--space-1);
   align-items: center;
+  align-self: flex-start;
+  min-height: var(--row);
   white-space: nowrap;
 }
 
@@ -670,6 +673,21 @@
   color: var(--ink-soft);
   font-size: var(--text-s);
   line-height: var(--lead-s);
+}
+
+/* On a line of its own at the right, as the range of unrest. */
+.since {
+  position: absolute;
+  top: var(--row);
+  right: 0;
+  color: var(--ink-soft);
+  font-weight: var(--weight-text);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}
+
+[data-ground='deep'] .since {
+  color: inherit;
 }
 
 .mood dd {
@@ -767,12 +785,13 @@
   outline-color: var(--on-deep);
 }
 
-.band[data-narrow='true'] {
-  grid-template-rows: 48px 32px 52px minmax(0, 1fr);
+/* What prices are against the first year, below the row of prices. */
+.band[data-since='true'] {
+  --since: var(--lead-s);
 }
 
-.band[data-upright='true'] {
-  grid-template-rows: 48px 48px 52px minmax(0, 1fr);
+.band[data-narrow='true'] {
+  grid-template-rows: 48px calc(48px + var(--since, 0px)) 52px minmax(0, 1fr);
 }
 
 .band[data-mood='false'] {

@@ -16,7 +16,7 @@ let run: Run;
 const PAYS_LESS =
   'Desk work was hit hardest. Now every kind of work pays less, because more people look for the same jobs.';
 const CHEAPER_TOO =
-  'More people look for the same jobs, so all work pays less than it would have. But things cost less too, so most pay buys about the same.';
+  'More people look for the same jobs, so all work pays less than it would have. But things cost less than they would have, too, so most pay buys about the same.';
 
 beforeAll(async () => {
   const simulator = {

@@ -137,7 +137,7 @@ function everyoneWords(run: Run, begin: number, end: number): TourWords {
   if (more && paidLess && buysAsMuch.length > half) {
     return {
       head: 'It reaches everyone.',
-      text: 'More people look for the same jobs, so all work pays less than it would have. But things cost less too, so most pay buys about the same.',
+      text: 'More people look for the same jobs, so all work pays less than it would have. But things cost less than they would have, too, so most pay buys about the same.',
       charts: ['averagePay'],
     };
   }

@@ -36,6 +36,7 @@ import {
   LEAST_MAP,
   MOOD_LINE,
   OTHER_LINE,
+  SINCE_LINE,
   UNDER_MAP,
   withPassage,
 } from './layout';
@@ -228,7 +229,7 @@ function tabletBand({
 }) {
   const number = TABLET_NUMBER + beside + (lined ? TABLET_LINES : 0);
   const numbers = upright ? 2 * number + 8 : number;
-  const mood = hasMood ? (upright ? 48 : 32) + 8 : 0;
+  const mood = hasMood ? 48 + 8 : 0;
   return TABLET_HEAD + mood + TABLET_TIME + numbers + TABLET_AIR;
 }
 
@@ -267,13 +268,15 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
   const other = useOther();
   /** Where the charts have no height to give away, the words of the other future get their own. On a phone also its name. */
   const beside = other ? (phone ? 2 : low || narrow ? 1 : 0) * OTHER_LINE : 0;
+  const sinceLine = run.money === undefined ? 0 : SINCE_LINE;
   const band = phone
     ? beside +
       (bandPill || bandMenu ? PILL_IN_BAND : 0) +
       (lowPhone ? 170 : 208) +
-      (showsPrices(run) ? PRICES_ON_PHONE[lowPhone ? 'low' : 'usual'] : 0)
+      (showsPrices(run) ? PRICES_ON_PHONE[lowPhone ? 'low' : 'usual'] : 0) +
+      sinceLine
     : narrow
-      ? tabletBand({ upright, lined, hasMood, beside })
+      ? tabletBand({ upright, lined, hasMood, beside }) + (hasMood ? sinceLine : 0)
       : beside + (low ? LOW_BAND : full < 944 ? 236 : 264);
   const [closer, setCloser] = useState<false | 'asked' | 'byItself'>(false);
   const closeCloser = useCallback(() => setCloser(false), []);
@@ -370,6 +373,7 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
             data-upright={upright}
             data-lined={!narrow || lined}
             data-mood={hasMood}
+            data-since={sinceLine > 0}
             data-tour={tour !== null}
             data-away={tour !== null && tour.step < 2}
             inert={tour !== null && tour.step < 2}
@@ -638,6 +642,7 @@ function PeopleStage({
   const world = run.scenario.where === WORLD;
   const policyList = usePanel(state => state.list) && pill && !isSheet;
   const withPrices = showsPrices(run);
+  const hasSince = run.money !== undefined;
   const placeName = use(PlaceContext);
   /** The middle belongs to both countries, unless the list of answers stands there. */
   const isPair = other?.iso3 !== undefined && !policyList;
@@ -674,13 +679,15 @@ function PeopleStage({
             ...opened,
             layout: withPassage(opened.layout, {
               below: hasMood
-                ? MOOD_WITH_GAP + (withPrices && !opened.layout.tight ? MOOD_LINE : 0)
+                ? MOOD_WITH_GAP +
+                  (withPrices && !opened.layout.tight ? MOOD_LINE : 0) +
+                  (hasSince ? SINCE_LINE : 0)
                 : 0,
               open: policyList,
             }),
           }
         : opened,
-    [opened, pill, policyList, hasMood, withPrices],
+    [opened, pill, policyList, hasMood, withPrices, hasSince],
   );
   const [units, setUnits] = useState<MarkUnits | null>(null);
   const keepUnits = useCallback(

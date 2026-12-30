@@ -199,8 +199,8 @@ export const CAUSES = {
     },
     {
       id: 'prices',
-      up: 'Companies sell for less what they make with fewer people, so the same pay buys more',
-      down: 'Companies sell for less what they make with fewer people, so the same pay buys more',
+      up: 'What companies make with fewer people costs less than it would, so the same pay buys more',
+      down: 'What companies make with fewer people costs less than it would, so the same pay buys more',
       only: true,
       effects: ['cost_price_pass_through'],
     },
@@ -222,8 +222,8 @@ export const CAUSES = {
     },
     {
       id: 'prices',
-      up: 'Companies sell for less what they make with fewer people, so the same pay buys more',
-      down: 'Companies sell for less what they make with fewer people, so the same pay buys more',
+      up: 'What companies make with fewer people costs less than it would, so the same pay buys more',
+      down: 'What companies make with fewer people costs less than it would, so the same pay buys more',
       only: true,
       effects: ['cost_price_pass_through'],
     },
@@ -321,8 +321,8 @@ export const CAUSES = {
     },
     {
       id: 'prices',
-      up: 'Companies sell for less what they make with fewer people, so the same money buys more',
-      down: 'Companies sell for less what they make with fewer people, so the same money buys more',
+      up: 'What companies make with fewer people costs less than it would, so the same money buys more',
+      down: 'What companies make with fewer people costs less than it would, so the same money buys more',
       only: true,
       effects: ['cost_price_pass_through'],
     },
@@ -712,8 +712,8 @@ export const CAUSES = {
     },
     {
       id: 'prices',
-      up: 'Prices fall while the debt stays what it was in money, so it weighs more',
-      down: 'Prices rise while the debt stays what it was in money, so it weighs less',
+      up: 'Prices stay lower than without the shock, but the debt is owed in money, so it weighs more',
+      down: 'Prices rise more than without the shock, but the debt is owed in money, so it weighs less',
       effects: ['cost_price_pass_through'],
     },
     {
@@ -775,8 +775,8 @@ export const CAUSES = {
     },
     {
       id: 'prices',
-      up: 'Prices fall while a loan stays what it was in money, so more homes are worth less than their loan',
-      down: 'Prices rise while a loan stays what it was in money, so fewer homes are worth less than their loan',
+      up: 'Prices stay lower than without the shock, but loans are owed in money, so more homes are worth less than their loan',
+      down: 'Prices rise more than without the shock, but loans are owed in money, so fewer homes are worth less than their loan',
       effects: ['mortgage_default_unemployment', 'price_fall_alone', 'cost_price_pass_through'],
     },
   ],

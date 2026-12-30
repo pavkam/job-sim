@@ -13,6 +13,8 @@ import {
   nodeIndex,
   POLICIES,
   PLACE_NAMES,
+  pricesSinceStart,
+  usualInflation,
   type Country,
   type EffectRecord,
   type Explanation,
@@ -29,7 +31,6 @@ import {
   type Run,
   type SimulatedFigure,
   type Unit,
-  factOf,
 } from '../contract';
 import { checksOf } from './checks';
 import type { LibraryFile, PackedEffect, PackedRecord } from './files';
@@ -154,6 +155,8 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
 
 /** Read only where the other countries run too: who gets the profits that leave them. */
 const ARRIVING: IndicatorId = 'profit_received_abroad';
+/** How fast prices rise without the shock. */
+const USUAL_PRICES: readonly IndicatorId[] = ['inflation_expected'];
 
 /** What each place needs besides the facts about unemployment. */
 const PLACE_FACTS: Readonly<Record<PlaceId, readonly IndicatorId[]>> = {
@@ -438,11 +441,15 @@ export function explainRun(
       ];
   // The bill of the answer is a number of its own. Without a word, higher benefits would seem to cost nothing.
   const hasBill = figure.id === 'welfareCost' && run.scenario.policy !== undefined;
+  const isPrices = figure.of === 'money' && figure.id === 'priceLevel';
+  const since = isPrices ? sinceStart(country, run, month) : undefined;
   return {
     title,
     what: hasBill
       ? `${what.replace(/\.$/, '')}. What the chosen answer itself costs isn’t in it, that stands in its own bill`
-      : what,
+      : since === undefined
+        ? what
+        : `${what} ${since}`,
     value,
     unit,
     ...(figure.id === 'unrestChance' && {
@@ -454,9 +461,14 @@ export function explainRun(
       ...(figure.of === 'occupation' ? OCCUPATION_FACTS : []).flatMap(
         id => recordOf(country, factKey(id, figure.id), sources) ?? [],
       ),
-      ...[...new Set([...own.facts, ...FACTS[metric], ...(hasArriving ? [ARRIVING] : [])])].flatMap(
-        id => recordsOf(country, id, sources),
-      ),
+      ...[
+        ...new Set([
+          ...own.facts,
+          ...FACTS[metric],
+          ...(hasArriving ? [ARRIVING] : []),
+          ...(isPrices ? USUAL_PRICES : []),
+        ]),
+      ].flatMap(id => recordsOf(country, id, sources)),
     ],
     effects: [...new Set([...own.effects, ...behind, ...ofAnswer])]
       .flatMap(id => effectRows(effects, id, country))
@@ -561,6 +573,24 @@ function effectsBehind(run: Run, first: MetricId, month: number): string[] {
   return [...effects];
 }
 
+/** What the same prices are against the first year, since they rise without the shock too. */
+function sinceStart(country: Country, run: Run, month: number): string | undefined {
+  const since = pricesSinceStart(run, country, month);
+  const usual = usualInflation(country);
+  if (since === undefined || usual === undefined || month === 0) {
+    return undefined;
+  }
+  const pct = (share: number, digits = 0) =>
+    `${(Math.abs(share) * 100).toLocaleString('en-US', { maximumFractionDigits: digits })}%`;
+  const say = (ratio: number) =>
+    Math.abs(ratio - 1) < 0.005
+      ? 'as much as'
+      : ratio >= 2
+        ? `${ratio.toLocaleString('en-US', { maximumFractionDigits: 1 })} times as much as`
+        : `${pct(ratio - 1)} ${ratio < 1 ? 'less' : 'more'} than`;
+  return `Prices rise without the shock too, here by about ${pct(usual, 1)} a year. So in this month things would cost ${say(since.without)} at the start. With the shock they cost ${say(since.now)} at the start. We carry on the rise that is expected for the next years, up to the end.`;
+}
+
 /**
  * Where prices fall for years, how fast against the year before, with the rise that people expect, and that no country has seen
  * it so long. Japan's fall is that of the World Bank series FP.CPI.TOTL.ZG, 1999 to 2012 (data/episodes/price_crises.csv).
@@ -570,8 +600,7 @@ function fallingFor(country: Country, run: Run): string | undefined {
   if (prices === undefined) {
     return undefined;
   }
-  const expected =
-    factOf(country, 'inflation_expected')?.value ?? factOf(country, 'inflation_target')?.value ?? 0;
+  const expected = usualInflation(country) ?? 0;
   let worst = 0;
   let falling = 0;
   for (let m = 12; m < prices.length; m += 12) {
@@ -653,7 +682,7 @@ function pick(run: Run, figure: SimulatedFigure, isWorld: boolean): Picked {
       return figure.id === 'priceLevel'
         ? of(
             'Prices',
-            'What things cost, with 100 for what they would cost without the job losses: 89 means 11% lower than without the shock. Pay and all other amounts are in prices of the start, so they already count what cheaper goods add.',
+            'What things cost, with 100 for what they would cost in the same month without the job losses: 89 means 11% lower than without the shock, not than before it. What pay and all other amounts can buy is already counted in them.',
             'index',
             'unemploymentRate',
             run.money?.priceLevel.values,

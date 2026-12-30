@@ -65,6 +65,7 @@ export function castFor(
           story,
           pill,
           prices: showsPrices(run),
+          since: run.money !== undefined,
         });
     // Seats come out up to 3% smaller than the height allows.
     const least = Math.min(LEAST_SEAT, layout.seatLimit * 0.96);

@@ -4,7 +4,7 @@ import { ChangeBar } from '../design/values';
 import { InfoButton } from '../provenance/InfoButton';
 import { Explain } from './Explain';
 import { usePlaceIn } from './place';
-import { priceWords, regimeKey, whyNoPrices } from './priceWords';
+import { priceWords, regimeKey, sinceWords, whyNoPrices } from './priceWords';
 import styles from './stage.module.css';
 
 const NAME = 'Prices';
@@ -21,15 +21,16 @@ const withoutNumber = ({ title, what, quality, facts, effects, causes, limits }:
   limits,
 });
 
-/** Prices against the same country without the shock, or that the model leaves them out here, and why. */
+/** Prices against the same country without the shock and, below, against the first year. Or that the model leaves them out here, and why. */
 export function Prices({ run, entry }: { readonly run: Run; readonly entry: number }) {
   const inPlace = usePlaceIn();
   const { where } = run.scenario;
   const { value: country } = useCountry(where);
   const words = priceWords(run, entry);
+  const since = country && sinceWords(run, country, entry);
   const key = country && regimeKey(country);
   return (
-    <div>
+    <div data-ranged={words === undefined ? undefined : true}>
       <dt>
         {NAME}
         {words !== undefined && (
@@ -54,6 +55,7 @@ export function Prices({ run, entry }: { readonly run: Run; readonly entry: numb
             start={run.money!.priceLevel.baseline}
           />
           {words}
+          {since !== undefined && <span className={styles.since}>{since}</span>}
         </dd>
       )}
     </div>
