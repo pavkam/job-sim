@@ -6,7 +6,7 @@ import { join } from 'node:path';
 /** What a run is made of. The records, the sources and the count of checks only explain the numbers, so they don't count. */
 const PARTS = ['public/data', 'src/engine', 'src/contract'];
 
-const EXPLAINS = ['coverage.json', 'sources.json'];
+const EXPLAINS = ['coverage.json', 'sources.json', 'different.json'];
 
 export function stampOf(root: string): string {
   const hash = createHash('sha256');

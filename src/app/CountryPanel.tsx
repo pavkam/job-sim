@@ -1,4 +1,4 @@
-import { useMemo, useState, type KeyboardEvent } from 'react';
+import { useMemo, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import {
   WORLD,
@@ -9,6 +9,7 @@ import {
   type IndicatorId,
 } from '../contract';
 import { HundredPeople } from '../charts/HundredPeople';
+import { Different } from '../different/Different';
 import { FactValue } from '../provenance/FactValue';
 import { InfoButton } from '../provenance/InfoButton';
 import { formatMoney, formatPeople, formatPercent } from './format';
@@ -22,6 +23,7 @@ import {
   type QuestionId,
 } from './hundredPeople';
 import { withArticle } from './names';
+import { useMedia } from './useMedia';
 import { useCountry } from './simulator';
 import { gapName, gapWhat, gapWorkedOut } from './worldGap';
 import styles from './CountryPanel.module.css';
@@ -66,6 +68,10 @@ const FACTS: readonly ShownFact[] = [
 const isLong = (name: string) =>
   name.length > 20 || name.split(/[ -]/).some(word => word.length > 9);
 
+/** From this height on there is room under the map for what makes the country different. Otherwise it follows the figures. */
+export const HIGH = 780;
+const BESIDE = `(min-width: 1025px) and (min-height: ${HIGH}px)`;
+
 interface PanelProps {
   readonly iso3: string;
   /** The map flies here, so the name and the figures come when it arrives. Otherwise they are simply there. */
@@ -75,13 +81,20 @@ interface PanelProps {
 export function CountryPanel({ iso3, flies }: PanelProps) {
   const { value: country, failed } = useCountry(iso3);
   const name = iso3 === WORLD ? 'The whole world' : (country?.name ?? '');
+  const isBeside = useMedia(BESIDE);
+  const different = country && iso3 !== WORLD && <Different country={country} />;
   return (
     <div className={styles.country} data-flies={flies}>
       <h1 className={styles.name} data-part="name" data-long={isLong(name)}>
         {name}
       </h1>
+      {isBeside && different && <div className={styles.different}>{different}</div>}
       <section className={styles.panel} data-part="panel" aria-label="Summary">
-        {country && <Summary country={country} />}
+        {country && (
+          <Summary country={country}>
+            {!isBeside && different && <div className={styles.follows}>{different}</div>}
+          </Summary>
+        )}
         {failed && (
           <p role="alert">
             We have no figures for this place. <Link to="/">Back to the map</Link>
@@ -137,7 +150,12 @@ function Heads({ columns, iso3, place }: HeadsProps) {
   );
 }
 
-function Summary({ country }: { readonly country: Country }) {
+interface SummaryProps {
+  readonly country: Country;
+  readonly children: ReactNode;
+}
+
+function Summary({ country, children }: SummaryProps) {
   const [question, setQuestion] = useState<QuestionId>('work');
   const groups = useMemo(() => hundredByGroup(country), [country]);
   const found = useMemo(() => answer(country, groups, question), [country, groups, question]);
@@ -254,6 +272,7 @@ function Summary({ country }: { readonly country: Country }) {
           );
         })}
       </dl>
+      {children}
       {country.cannotRun ? (
         <p className={styles.note}>
           Nothing can be simulated here: that needs a count of the people who work in{' '}

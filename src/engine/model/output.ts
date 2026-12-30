@@ -37,6 +37,8 @@ export interface OutputSetup {
   readonly machinesImported: number;
   readonly statePay: number;
   readonly cheaperHiring: boolean;
+  /** For experiments only: the state buys this share of GDP at the start a year less, from month 1. */
+  readonly stateCut: number;
 }
 
 export interface Output {
@@ -78,6 +80,8 @@ export function beginOutput(setup: OutputSetup): Output {
       cost => cost[Math.min(year, cost.length - 1)] ?? 0,
     );
     let demandGdp = 0;
+    // Per dollar a year of what the state buys at the start, in the mix of what it buys.
+    const stateMove = setup.sectors.stateBuys > 0 ? -setup.stateCut / setup.sectors.stateBuys : 0;
     let capacityLost = 0;
     let capacityAdded = 0;
     let capacityGrown = 0;
@@ -102,7 +106,8 @@ export function beginOutput(setup: OutputSetup): Output {
         (setup.sectors.building[1]! > 0
           ? (homesRepairMove / setup.sectors.building[1]!) * setup.sectors.byHomesRepair[s]!
           : 0) -
-        lostAbroad * setup.sectors.byExports[s]!;
+        lostAbroad * setup.sectors.byExports[s]! +
+        stateMove * setup.sectors.byState[s]!;
       setup.sales[s] = Math.max(0, 1 + move);
       const t = tierAt.get(s) ?? -1;
       const tier = setup.tiers[t];
@@ -176,7 +181,11 @@ export function beginOutput(setup: OutputSetup): Output {
     state.machines = machines;
     const buyers = Math.max(
       1,
-      forHomes + forInvestment + setup.start.state + setup.start.exports * (1 - lostAbroad),
+      forHomes +
+        forInvestment +
+        setup.start.state -
+        setup.stateCut * setup.gdp0 +
+        setup.start.exports * (1 - lostAbroad),
     );
     const missingGoods = shortage * setup.gdp0;
     // Unrest can't destroy more than is made.
@@ -214,7 +223,10 @@ export function beginOutput(setup: OutputSetup): Output {
       consumption: book.change('consumption', month),
       investment: book.change('investment', month),
       abroad: -setup.start.exports * lostAbroad,
-      missing: -notDelivered * (setup.start.state + setup.start.exports * (1 - lostAbroad)),
+      state: -setup.stateCut * setup.gdp0,
+      missing:
+        -notDelivered *
+        (setup.start.state - setup.stateCut * setup.gdp0 + setup.start.exports * (1 - lostAbroad)),
     };
     state.madeForState = sumOf(now.hiredByState) * setup.statePay;
     book.add('gdp', month, {

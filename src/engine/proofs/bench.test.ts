@@ -1,0 +1,230 @@
+/**
+ * The test bench: the engine against what really happened and against studies, held apart from every number that sets the model
+ * (theory first, 2026-12-30). It prints, it never passes or fails by fit. Run it with npm run bench. Each run adds its rows to
+ * docs/model/bench/history.csv under the commit it ran on, and writes docs/model/bench/latest.md.
+ */
+import { execSync } from 'node:child_process';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { emptyScenario } from '../../contract';
+import { compareCrisis, CRISES } from '../compare';
+import { beginRun, simulate, type Probe } from '../model/run';
+import { comparePrices, PRICE_SLUMPS } from '../priceCrises';
+import { TAXONOMY } from '../taxonomy';
+import { openProofs } from './cases';
+
+const ROOT = join(import.meta.dirname, '../../..');
+const OUT = join(ROOT, 'docs/model/bench');
+const { library } = openProofs(path =>
+  Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown),
+);
+
+/** One number of the bench: what the engine says beside what was measured, or beside a range of studies. */
+interface Row {
+  readonly bench: string;
+  readonly case: string;
+  readonly figure: string;
+  readonly engine: number;
+  readonly real?: number;
+  readonly low?: number;
+  readonly high?: number;
+  /** One of our own numbers was chosen with this in view: then it proves little. */
+  readonly fitted?: boolean;
+}
+
+const LASTING = ['USA', 'DEU', 'ESP', 'IND', 'BRA', 'GRC', 'DNK'] as const;
+/** Per 1% of GDP cut for good, GDP in % after 2, 5 and 10 years: Jorda and Taylor (FRBSF WP 2013-25, Tables 9-10) the least,
+ * Fatas and Summers (2017, Tables 6-8) the most, theory 0 after 10 years. docs/research/lasting_demand.md. */
+const STUDIES: Record<number, readonly [number, number]> = {
+  2: [-1.8, -0.4],
+  5: [-2.1, -0.6],
+  10: [-3.7, 0],
+};
+
+async function crises(): Promise<Row[]> {
+  const [effects, episodes, file] = await Promise.all([
+    library.effects(),
+    library.episodes(),
+    library.sources(),
+  ]);
+  const rows: Row[] = [];
+  for (const crisis of CRISES) {
+    const result = compareCrisis(
+      await library.country(crisis.iso3),
+      crisis,
+      episodes,
+      effects,
+      file,
+    );
+    for (const figure of result.figures) {
+      const at = `${crisis.iso3} ${crisis.from}-${crisis.to}`;
+      const base = { bench: 'crises', case: at, real: figure.real, fitted: figure.fitted };
+      rows.push({ ...base, figure: `${figure.id} (${figure.kind})`, engine: figure.model });
+      rows.push({
+        ...base,
+        figure: `${figure.id} (${figure.kind}, output kept)`,
+        engine: figure.modelOutputKept,
+      });
+    }
+  }
+  return rows;
+}
+
+async function prices(): Promise<Row[]> {
+  const [effects, episodes, file] = await Promise.all([
+    library.effects(),
+    library.episodes(),
+    library.sources(),
+  ]);
+  const rows: Row[] = [];
+  for (const slump of PRICE_SLUMPS) {
+    const [country, records] = await Promise.all([
+      library.country(slump.iso3),
+      library.records(slump.iso3),
+    ]);
+    const result = comparePrices(country, slump, episodes, effects, { records, library: file });
+    rows.push({
+      bench: 'prices',
+      case: `${slump.iso3} ${slump.from}-${slump.to}`,
+      figure: 'prices at the end against the start',
+      engine: result.model,
+      real: result.real,
+      fitted: result.fitted,
+    });
+  }
+  return rows;
+}
+
+/** GDP against the same run without it, % of the GDP of the start, after 2, 5 and 10 years. */
+async function lasting(
+  bench: string,
+  make: (where: string, months: number, share: number) => { probe?: Probe; lost?: Float64Array },
+): Promise<Row[]> {
+  const effects = await library.effects();
+  const rows: Row[] = [];
+  for (const where of LASTING) {
+    const country = await library.country(where);
+    const scenario = emptyScenario(where, 2027, 2044);
+    const quiet = simulate(country, scenario, effects, TAXONOMY);
+    const gdp0 = quiet.metrics.gdp.baseline;
+    const share = (0.01 * gdp0) / beginRun(country, scenario, effects, TAXONOMY).exports;
+    const { probe, lost } = make(where, quiet.months, share);
+    const run = simulate(
+      country,
+      scenario,
+      effects,
+      TAXONOMY,
+      lost ? { exportsLost: lost } : undefined,
+      undefined,
+      probe,
+    );
+    for (const [year, [low, high]] of Object.entries(STUDIES)) {
+      const m = 12 * Number(year);
+      const engine = (100 * (run.metrics.gdp.values[m]! - quiet.metrics.gdp.values[m]!)) / gdp0;
+      rows.push({ bench, case: where, figure: `GDP % after ${year} years`, engine, low, high });
+    }
+    const u =
+      100 *
+      (run.metrics.unemploymentRate.values[120]! - quiet.metrics.unemploymentRate.values[120]!);
+    rows.push({
+      bench,
+      case: where,
+      figure: 'unemployment, points after 10 years',
+      engine: u,
+      low: 0,
+      high: 0.1,
+    });
+  }
+  return rows;
+}
+
+const WAITING = [
+  ['Ireland 2007-12', 'no records yet: research has the run, not yet an episode with provenance'],
+  [
+    'the central bank raises its rate by a point',
+    'no records yet: published estimates to be opened',
+  ],
+  [
+    "the state's rate per point of debt",
+    "no records yet: research-2's study, on main once the interest branch lands",
+  ],
+] as const;
+
+const show = (v: number | undefined, digits = 3) => (v === undefined ? '' : v.toFixed(digits));
+const distance = (row: Row): string => {
+  if (row.real !== undefined) {
+    return show(row.engine - row.real);
+  }
+  if (row.low === undefined || row.high === undefined) {
+    return '';
+  }
+  if (row.engine < row.low) {
+    return show(row.engine - row.low);
+  }
+  if (row.engine > row.high) {
+    return show(row.engine - row.high);
+  }
+  return 'inside';
+};
+
+describe.runIf(process.env.BENCH === '1')('the test bench', () => {
+  it('runs the engine against reality and studies, and keeps a history', async () => {
+    const rows = [
+      ...(await crises()),
+      ...(await prices()),
+      ...(await lasting('budget cut for good, 1% of GDP', () => ({ probe: { stateCut: 0.01 } }))),
+      ...(await lasting('exports lost for good, 1% of GDP', (_, months, share) => ({
+        lost: new Float64Array(months + 1).fill(share),
+      }))),
+    ];
+    const commit = execSync('git rev-parse --short HEAD', { cwd: ROOT }).toString().trim();
+    const subject = execSync('git log -1 --format=%s', { cwd: ROOT }).toString().trim();
+    const day = new Date().toISOString().slice(0, 10);
+    mkdirSync(OUT, { recursive: true });
+    const history = join(OUT, 'history.csv');
+    if (!existsSync(history)) {
+      appendFileSync(history, 'day,commit,bench,case,figure,engine,real,low,high,fitted\n');
+    }
+    const quote = (s: string) => (/[",]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
+    appendFileSync(
+      history,
+      rows
+        .map(r =>
+          [
+            day,
+            commit,
+            r.bench,
+            r.case,
+            r.figure,
+            show(r.engine, 6),
+            show(r.real, 6),
+            show(r.low, 6),
+            show(r.high, 6),
+            r.fitted ? 'yes' : '',
+          ]
+            .map(quote)
+            .join(','),
+        )
+        .join('\n') + '\n',
+    );
+    const lines = [
+      '# The test bench',
+      '',
+      `Made by npm run bench on ${day}, commit ${commit} ("${subject}"). The engine against what was measured, or against the range of studies. Nothing here passes or fails: a number moves with each change, and history.csv keeps every run. "fitted": one of our numbers was chosen with this in view, so that it fits proves little.`,
+      '',
+      '| Bench | Case | Figure | Engine | Real | Studies | Distance | |',
+      '| --- | --- | --- | --- | --- | --- | --- | --- |',
+      ...rows.map(
+        r =>
+          `| ${r.bench} | ${r.case} | ${r.figure} | ${show(r.engine)} | ${show(r.real)} | ${r.low === undefined ? '' : `${r.low} to ${r.high}`} | ${distance(r)} | ${r.fitted ? 'fitted' : ''} |`,
+      ),
+      '',
+      ...WAITING.map(([what, why]) => `- ${what}: ${why}.`),
+      '',
+    ];
+    writeFileSync(join(OUT, 'latest.md'), lines.join('\n'));
+    process.stdout.write(lines.join('\n'));
+    expect(rows.length).toBeGreaterThan(0);
+  }, 600_000);
+});

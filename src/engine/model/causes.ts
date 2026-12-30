@@ -469,6 +469,7 @@ export const CAUSES = {
       down: 'The state and buyers abroad can’t get all they want',
     },
     { id: 'abroad', up: 'Other countries buy more', down: 'Other countries buy less' },
+    { id: 'state', up: 'The state buys more', down: 'The state buys less' },
     {
       id: 'policy',
       up: 'Work in jobs from the state',
@@ -677,6 +678,11 @@ export const CAUSES = {
     },
   ],
   budgetBalance: [
+    {
+      id: 'spending',
+      up: 'The state buys less',
+      down: 'The state buys more',
+    },
     {
       id: 'tax',
       up: 'The state takes in more tax',

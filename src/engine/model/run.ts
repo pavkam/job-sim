@@ -79,6 +79,10 @@ export interface Simulation {
 export interface Probe {
   /** Every price this much of what it is, from the start. Nothing in prices of the start may change by it. */
   readonly pricesTimes?: number;
+  /** The state buys this share of GDP at the start a year less, from month 1, for experiments with a cut of demand alone. */
+  readonly stateCut?: number;
+  /** For proofs: false turns off the way back from a lasting fall of demand. Not built yet, so off and on are the same. */
+  readonly wayBack?: boolean;
 }
 
 /** The whole run of one country. */
@@ -480,6 +484,7 @@ export function beginRun(
     machinesImported: clamp(factOf(country, 'machine_import_share')?.value ?? 1 - kept, 0, 1),
     statePay,
     cheaperHiring: scenario.policy === 'cheaperHiring',
+    stateCut: probe?.stateCut ?? 0,
   });
   const demand = beginDemand(e, { start, gdp0, spentOfMore, ownedAbroad, abroad });
   const state = beginState(e, {
@@ -498,6 +503,7 @@ export function beginRun(
     crimeCost0: base.crimeCost,
     insuranceLosses0: base.insuranceLosses,
     rateOnNewDebt,
+    stateCut: probe?.stateCut ?? 0,
     statePay,
     savedCost,
   });

@@ -49,8 +49,8 @@ export function Prices({ run, entry }: { readonly run: Run; readonly entry: numb
         <dd className={styles.leftOut}>not simulated here</dd>
       ) : (
         <dd className={styles.prices}>
-          {words}
-          <span className={styles.against}> than without the shock</span>
+          {words.own}
+          <span className={styles.against}> {words.against}</span>
           {since !== undefined && <span className={styles.since}>{since}</span>}
         </dd>
       )}

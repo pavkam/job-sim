@@ -5,7 +5,7 @@ import { color, mapNone, mapRamp } from '../design/tokens';
 import type { Inset, Look, Target } from '../map/scene';
 import { WorldMap } from '../map/WorldMap';
 import { windowSize } from './bigScreen';
-import { CountryPanel } from './CountryPanel';
+import { CountryPanel, HIGH } from './CountryPanel';
 import { CountrySearch } from './CountrySearch';
 import { formatPeople } from './format';
 import { colourBy, MAP_TOPICS, readTopic, type MapTopic } from './mapTopics';
@@ -47,11 +47,18 @@ function useWindowSize() {
 const LOW = 800;
 /** The figures beside a country are never wider. As in CountryPanel.module.css. */
 const PANEL = 960;
+/** What makes the country different stands under it, as in CountryPanel.tsx. */
+const DIFFERENT = 280;
 
 /** Where a chosen country stands: left of its figures, or in a narrow window above them, beside its name. */
 function countryInset(width: number, height: number): Inset {
   if (width > STACKED) {
-    return { left: 24, top: 152, right: Math.round(Math.min(width / 2, PANEL)) + 24, bottom: 48 };
+    return {
+      left: 24,
+      top: 152,
+      right: Math.round(Math.min(width / 2, PANEL)) + 24,
+      bottom: height >= HIGH ? DIFFERENT : 48,
+    };
   }
   const ground = width <= PHONE ? 192 : height <= LOW ? 208 : 240;
   return { left: Math.round(width * 0.52), top: 60, right: 16, bottom: height - ground + 12 };

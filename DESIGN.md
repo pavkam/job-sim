@@ -116,6 +116,13 @@ Left half: sea, the name at 58, the country alone in yellow. Its far parts step 
 
 At the bottom, below a line: four facts in four equal columns, each with its (i). The fourth is inequality in words: "Income, highest to lowest 20%", "8 times the pay". Then the yellow button "Shape a job shock".
 
+**What makes a country different.** Under the map, on the sea: three to five sentences on where the country lies furthest from the others, each with its number at 600 and an (i). In windows lower than 780 and up to 1024 wide it follows the four facts, below a line.
+- The same rule for every country, worked out when the data is built (`src/different`): only published figures, never our own estimates, its place among all countries and among those with a similar income, one sentence for each theme. What people know a country for counts more, and so does what a run reads.
+- The first sentence is the fact. A second one in a softer tone says why it matters, only where a run bears it out: a test swaps the fact for that of the country in the middle and looks at what changes.
+- One way to say sizes: "11% of GDP", from one GDP on "1.2 years of GDP". Below the list: "GDP is all that a country makes in a year."
+- A small ○ marks what no run reads yet. What it means stands once below the list.
+- The (i) says which place the country has, of how many, and what the country in the middle has.
+
 The right part of the top bar is ink on the plate.
 
 ### Scenario

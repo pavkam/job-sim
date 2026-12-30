@@ -318,6 +318,22 @@ Worry about jobs and the saving it brings ([Spending](spending.md)), proved in [
 
 **K4. A faster loss worries more**: 6% of jobs in one year gives a higher peak of worry than 2% a year for three years, in the USA, Germany, Brazil and Japan. Worry follows the speed of the rise more than its level (`worry_per_unemployment_rise` against `worry_per_unemployment_level`, evidence), so this holds for these weights, not for all.
 
+## The way back from a lasting fall of demand
+
+An experiment with no AI story: the state buys 1% of the GDP of the start a year less from month 1 and for good ($\Delta G = -0.01\,Y^0$, `Probe.stateCut`), or exports fall by as much. Theory gives two parts of what follows. A fall of demand takes nothing from what the economy can make, so a way back for jobs has to exist: the central bank keeps cutting while GDP stays below capacity, and in a union or a peg pay and prices fall against partners. What capacity loses while the gap lasts (capital not built, skills lost) may keep GDP lower for good. The model of 2026-12-30 has the second part and lacks the first. GDP settles at about the cut, and unemployment stays 0.26 to 0.42 points higher after 18 years everywhere but India ([report](../research/lasting_demand.md), finding F8).
+
+**V1. Own bank** ([wayback.test.ts](../../src/engine/proofs/wayback.test.ts)): for USA, IND and BRA, unemployment against the run without the cut is at most 0.1 points at year 10. A rule $i = i^* + \phi\,(Y/\bar Y - 1)$ that leans on the gap in proportion has a lasting error, since a gap that closed would leave no reason for the lower rate. An integral term $i^*_m = i^*_{m-1} + \kappa\,(Y_m/\bar Y_m - 1)$ closes it. Judgement for the 0.1; $\kappa$ is evidence once research gives it. Open: it fails today.
+
+**V2. Union and peg**: for DEU, ESP, GRC and DNK, unemployment at year 10 is below three quarters of its worst, and lower again at year 18. Theory: relative prices are the only way back. Judgement for the three quarters. Open: it fails today.
+
+**V3. Against the evidence**: GDP after 2, 5 and 10 years lies between Jordà and Taylor and Fatás and Summers, per 1% of GDP: $[-1.8, -0.4]$, $[-2.1, -0.6]$ and $[-3.7, 0]$. These studies are a test held apart: no number of the model is set by them.
+
+**V4. Machines keep their jobs**: with the way back off (`Probe.wayBack` false) and on, the jobs lost to an AI shock differ by at most 10%, and the way back never raises unemployment. Theory: the way back answers only the gap of demand.
+
+**V5. Nothing moves without a shock**, with the way back off or on. Identity.
+
+**V6. A fall that ends**: exports fall by 1% of GDP for 3 years. At year 10 unemployment is at most 0.05 points above the run without it, and afterwards GDP never stands above that run by more than a fifth of the worst loss. Judgement for both sizes.
+
 ## Ranges
 
 The band around a line is the spread of 200 runs, each with every effect drawn between its low and its high ([Ranges](ranges.md)). Effects measured in the same crises or working through the same channel are likely wrong together, so they are drawn together (data/ties, by research). With $u_i$ an effect's own evenly spread position, $v_g$ its group's, $\ell_i$ its loading and $d_i = \pm 1$ its direction in the group, the position used is
@@ -349,6 +365,7 @@ a one-factor Gaussian copula. Proofs in [ties.test.ts](../../src/engine/proofs/t
 | F5 | M1 | any run with the answer "the state hires" (Pakistan, seed 10 of the proofs: GDP 0.16% above capacity in month 84) | capacity counts companies only, GDP also what the state's new jobs make | the code is right; the (i) of capacity should say so |
 | F6 | S3 | Italy, seed 28 of builder.test.ts (answers printed by the test): by 2045 the builder drew new jobs for 32.0% of the jobs at the start, the run filled 31.6%; the 0.33% waiting for people are in no line | the places waiting are kept inside [labour.ts](../../src/engine/model/labour.ts) (`open`) and not in the run | open |
 | F7 | G5 | the world, every group losing 3% a year for three years (office work 6%): the world's unemployment is 8.96% in month 37, its people give 8.95% | [world.ts](../../src/engine/world.ts) averages rates by the workforce at the start (`combine: 'people'`), while the workforce itself changes | closed: the world takes the people of all countries, and the causes share the small difference |
+| F8 | V1, V2 | the state buys 1% of GDP less for good, the United States: unemployment +0.34 points after 1 year and +0.26 after 18; Greece +0.28 and +0.36 | the bank leans on the gap in proportion only, in [money.ts](../../src/engine/model/money.ts); in a union or a peg nothing brings demand back | open: the way back, decided 2026-12-30, [report](../research/lasting_demand.md) |
 
 ## The scenario builder
 

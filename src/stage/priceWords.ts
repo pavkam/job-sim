@@ -3,16 +3,24 @@ import { formatPercent } from '../app/format';
 import { pricesSinceStart, WORLD, type Country, type Run } from '../contract';
 import { changeWords } from './words';
 
+/** As in changeWords: closer than this is no change. */
+const SAME = 0.0005;
+
 /** The world has no prices of its own: each country has its own money, and nobody adds them up. */
 export const showsPrices = ({ scenario }: Run): boolean => scenario.where !== WORLD;
 
-/** "7.9% lower", said "than without the shock" beside it, or nothing where the run has no prices. */
-export function priceWords({ money }: Run, entry: number): string | undefined {
+/** "7.9% lower" and "than without the shock", or "the same" and "as without the shock". Nothing where the run has no prices. */
+export function priceWords(
+  { money }: Run,
+  entry: number,
+): { readonly own: string; readonly against: string } | undefined {
   if (!money) {
     return undefined;
   }
   const { values, baseline } = money.priceLevel;
-  return changeWords(values[entry]!, baseline);
+  return Math.abs(values[entry]! / baseline - 1) < SAME
+    ? { own: 'the same', against: 'as without the shock' }
+    : { own: changeWords(values[entry]!, baseline), against: 'than without the shock' };
 }
 
 /** Closer than this to the first year is "about the same". */
@@ -33,20 +41,16 @@ export function sinceWords(run: Run, country: Country, entry: number): string | 
     return undefined;
   }
   const { now, without } = since;
-  // Where the line above already says a difference, two numbers that round to the same aren't "as without the shock".
-  const asWithout = Math.abs(now / without - 1) < 0.0005 ? ', as without the shock' : '';
   const year = run.scenario.from;
   if (without >= 2) {
     const [own, other] = [times(now), times(without)];
     const said =
       now >= 2 ? `${own === '2 times' ? 'twice' : own} as high as in ${year}` : against(now, year);
-    return own === other
-      ? `${said}${asWithout}`
-      : `${said}, not ${other}${now >= 2 ? '' : ' as high'}`;
+    return own === other ? said : `${said}, not ${other}${now >= 2 ? '' : ' as high'}`;
   }
   const said = against(now, year);
   if (against(without, year) === said) {
-    return `${said}${asWithout}`;
+    return said;
   }
   if (Math.abs(without - 1) < HARDLY) {
     return `${said}, not the same`;

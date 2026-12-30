@@ -15,7 +15,9 @@ import type {
   PackedRecord,
 } from '../../src/engine/files.ts';
 import type { FormulaPart, MethodRecord, NumberSource } from '../../src/contract/provenance.ts';
+import { WORLD } from '../../src/contract/ids.ts';
 import { ALL_COUNTRIES, listOf, toEffect } from '../../src/engine/files.ts';
+import { chooseDifferences } from '../../src/different/choose.ts';
 import type { PackedTie } from '../../src/engine/ties.ts';
 import { checkIds, episodeId, factId, placeOf, rowsBy, wholeId } from './check.ts';
 import type { Coverage } from './coverage.ts';
@@ -157,6 +159,18 @@ export function writeApp(data: Data, coverage: Coverage, folder: string, root: s
   save('countries.json', list);
   const able = [...packed].filter(([, own]) => 'workforce' in own);
   save(ALL_COUNTRIES, Object.fromEntries(able) satisfies AllCountriesFile);
+  const compared = list
+    .filter(({ iso3 }) => iso3 !== WORLD && able.some(([one]) => one === iso3))
+    .map(one => ({
+      ...one,
+      facts: Object.fromEntries(
+        Object.entries(packed.get(one.iso3)!).map(([key, [value, year, quality, counts]]) => [
+          key,
+          { value, year, quality, ...(counts && { counts }) },
+        ]),
+      ),
+    }));
+  save('different.json', chooseDifferences(compared));
   const byId = (rows: readonly Row[], column: string): Record<string, Cells> =>
     Object.fromEntries(rows.map(({ cells }) => [text(cells, column), cells]));
   const formulas = byId(data.tables.formulas, 'method_id');

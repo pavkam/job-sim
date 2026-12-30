@@ -8,6 +8,8 @@ import type { Start } from './start';
 const GROUPS = 8;
 
 export interface StateSetup {
+  /** For experiments only: what the state no longer buys, a share of GDP at the start a year. */
+  readonly stateCut?: number;
   readonly start: Start;
   readonly taxes: Start['taxes'];
   /** Part of what is bought that is made at home. */
@@ -139,6 +141,7 @@ export function beginState(e: Rules, setup: StateSetup): State {
       policing: -book.change('policingCost', month),
       interest: -book.change('interestCost', month),
       policy: -book.change('policyCost', month),
+      spending: (setup.stateCut ?? 0) * setup.gdp0,
     });
     // The debt is owed in money: when prices fall, what was owed last month weighs more in prices of the start.
     const prices = setup.priceLevel?.() ?? 1;

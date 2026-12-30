@@ -1,0 +1,43 @@
+/* Takes the colours of the ground around it: under a map it stands on the sea, on a phone on the plate. */
+.different .title {
+  font-size: var(--text-l);
+  letter-spacing: 0;
+  line-height: var(--lead-l);
+}
+
+.different ul {
+  margin: var(--space-half) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.different li {
+  padding: 2px 0;
+  text-wrap: pretty;
+}
+
+.different b {
+  font-weight: var(--weight-strong);
+}
+
+.why {
+  opacity: 0.8;
+}
+
+.end {
+  white-space: nowrap;
+}
+
+.mark {
+  margin-left: 0.3em;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  margin-top: var(--space-half);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+  opacity: 0.8;
+}

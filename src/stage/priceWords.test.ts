@@ -14,7 +14,14 @@ const run = (where: string, prices?: number[]) =>
   }) as unknown as Run;
 
 test('prices are told against the same country without the shock', () => {
-  expect(priceWords(run('USA', [1, 0.889]), 1)).toBe('11.1% lower');
+  expect(priceWords(run('USA', [1, 0.889]), 1)).toEqual({
+    own: '11.1% lower',
+    against: 'than without the shock',
+  });
+  expect(priceWords(run('USA', [1, 1]), 1)).toEqual({
+    own: 'the same',
+    against: 'as without the shock',
+  });
   expect(priceWords(run('ARG'), 1)).toBeUndefined();
 });
 
@@ -29,7 +36,7 @@ test('below it stands what prices are against the first year, and what they woul
   expect(after(0.024, 0.9)).toBe('up 14% since 2027, not 27%');
   expect(after(0.024, 0.7)).toBe('down 11% since 2027, not up 27%');
   expect(after(0.024, 0.789)).toBe('about the same as in 2027, not up 27%');
-  expect(after(0.024, 1)).toBe('up 27% since 2027, as without the shock');
+  expect(after(0.024, 1)).toBe('up 27% since 2027');
   expect(after(0.024, 0.998)).toBe('up 27% since 2027');
   expect(after(0.2, 0.8)).toBe('5 times as high as in 2027, not 6.2 times');
   expect(after(0.09, 0.85)).toBe('twice as high as in 2027, not 2.4 times');
