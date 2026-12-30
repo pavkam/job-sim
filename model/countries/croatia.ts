@@ -555,6 +555,7 @@ export const croatia = countryModel({
     employersLeftAfter1: table.companies.employersLeftAfter1.HRV,
     employersLeftAfter3: table.companies.employersLeftAfter3.HRV,
     employersLeftAfter5: table.companies.employersLeftAfter5.HRV,
+    peoplePerPlace: table.companies.peoplePerPlace.HRV,
   },
 
   farms: {

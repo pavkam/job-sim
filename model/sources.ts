@@ -2804,6 +2804,31 @@ export const wbIdsCurrency = source({
   read: '2026-12-30',
   licence: 'CC BY 4.0',
 });
+export const cbuFsr2025 = source({
+  id: 'cbu_fsr_2025',
+  title: 'Financial stability report for 2025',
+  publisher: 'Central Bank of Uzbekistan',
+  url: 'https://cbu.uz/upload/medialibrary/f5f/iqjyfmdh69h9yaojzm1dd16q7dyxeh0q/Financial-Stability-Report-for-2025.pdf',
+  read: '2026-12-30',
+  licence: 'quoted for single figures; the central bank keeps all rights',
+});
+export const nbkBankLoans = source({
+  id: 'nbk_bank_loans',
+  title: 'Loans to the economy from second-tier banks',
+  publisher: 'National Bank of Kazakhstan',
+  url: 'https://nationalbank.kz/en/news/loans-to-economy-from-second-tier-banks/rubrics/1839',
+  read: '2026-12-30',
+  licence: 'quoted for single figures; the central bank keeps all rights',
+});
+export const bankyCbe202605 = source({
+  id: 'banky_cbe_2026_05',
+  title:
+    'Loans and credit in Egypt at the end of May 2026, from the monthly bulletin of the central bank',
+  publisher: 'Banky, quoting the Central Bank of Egypt',
+  url: 'https://www.bankygate.com/en/77641',
+  read: '2026-12-30',
+  licence: 'quoted for single figures from a news report',
+});
 export const imfIipKinds = source({
   id: 'imf_iip_kinds',
   title:
@@ -3684,6 +3709,23 @@ export const ecbBulgariaEuro = source({
   licence:
     'ECB disclaimer and copyright (https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html): free use of the information when it appears accurately and the ECB is cited',
 });
+export const censusNonemployer = source({
+  id: 'census_nonemployer',
+  title: 'Nonemployer Statistics 2023 and 2024',
+  publisher: 'U.S. Census Bureau',
+  url: 'https://www2.census.gov/programs-surveys/nonemployer-statistics/data/',
+  read: '2026-12-30',
+  licence: 'Public domain (US government)',
+});
+export const censusSboStartMoney = source({
+  id: 'census_sbo_start_money',
+  title:
+    'Survey of Business Owners 2012, amount of start-up or acquisition capital by industry, SB1200CSCB16',
+  publisher: 'U.S. Census Bureau',
+  url: 'https://www2.census.gov/programs-surveys/sbo/data/2012/',
+  read: '2026-12-30',
+  licence: 'Public domain (US government)',
+});
 export const damodaranCountryRisk = source({
   id: 'damodaran_country_risk',
   title: 'Country Default Spreads and Risk Premiums, January 2026',
@@ -3709,6 +3751,22 @@ export const usRealBond = source({
   url: 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026',
   read: '2026-12-30',
   licence: 'Public domain (work of the US government)',
+});
+export const eurostatSbsPlaces = source({
+  id: 'eurostat_sbs_places',
+  title: 'Structural business statistics by region: places and the people who work in them',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_r_nuts2021/default/table',
+  read: '2026-12-30',
+  licence: 'Eurostat reuse policy: free with attribution',
+});
+export const censusCbp = source({
+  id: 'census_cbp',
+  title: 'County Business Patterns, United States by industry and size of place',
+  publisher: 'U.S. Census Bureau',
+  url: 'https://www.census.gov/programs-surveys/cbp.html',
+  read: '2026-12-30',
+  licence: 'Public domain (US government)',
 });
 export const policyRates = source({
   id: 'bis_cbpol',
@@ -4091,6 +4149,15 @@ export const tcmbFsr20262 = source({
   read: '2026-12-30',
   licence:
     'quoted for single figures with the source named, as its terms allow; not for business use',
+});
+export const turDecree32 = source({
+  id: 'tur_decree_32',
+  title:
+    'Decree No. 32 on the protection of the value of the Turkish currency, as in force in July 2025',
+  publisher: 'Ministry of Treasury and Finance of Türkiye',
+  url: 'https://ms.hmb.gov.tr/uploads/2025/07/Turk-Parasi-Kiymetini-Koruma-Hakkinda-32-Sayili-Karar-dd7747872eb324d4.pdf',
+  read: '2026-12-30',
+  licence: 'quoted for a figure; the publisher keeps its rights',
 });
 export const fhfaNmdbRunning = source({
   id: 'fhfa_nmdb_running',

@@ -294,6 +294,7 @@ export const egypt = countryModel({
     countryOwesBanksAbroad: by.banks.countryOwesBanksAbroad.of(56_270_000_000, 2025, {
       at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), all reporting countries (5A), counterparty EG',
     }),
+    loansInForeignMoney: estimatedBy(method.loansForeignMoneyParts),
     countryOwesAbroadWithinAYear: by.banks.countryOwesAbroadWithinAYear.wbQeds.of(0.09424, 2025),
   },
 

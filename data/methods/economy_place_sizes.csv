@@ -1,0 +1,5 @@
+method_id,title,explanation,formula,inputs
+m_people_per_place,How many people work in one place,"All people who work in a kind of business over the number of its places: shops, workshops, offices, schools. A company with ten shops has ten places.
+
+Europe counts owners who work there and also places where only the owner works. The United States count only places with employees, and only employees. So the American number is larger for the same shop. A European number below 1 means that many places have nobody who works there, as companies that only own a building.",people who work there / places,
+m_jobs_in_small_places,Who works in a small place,"Of all employees in a kind of business, the share who work in a place with fewer than 20 people. Where it is large, one place that closes takes few jobs, but many places are near the size at which nobody more can be let go.",employees in places with fewer than 20 / all employees,

@@ -624,6 +624,7 @@ export const greece = countryModel({
     employersOpen: table.companies.employersOpen.GRC,
     employersLeftAfter1: table.companies.employersLeftAfter1.GRC,
     employersLeftAfter3: table.companies.employersLeftAfter3.GRC,
+    peoplePerPlace: table.companies.peoplePerPlace.GRC,
   },
 
   farms: {

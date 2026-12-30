@@ -726,6 +726,7 @@ export const germany = countryModel({
     employersLeftAfter1: table.companies.employersLeftAfter1.DEU,
     employersLeftAfter3: table.companies.employersLeftAfter3.DEU,
     employersLeftAfter5: table.companies.employersLeftAfter5.DEU,
+    peoplePerPlace: table.companies.peoplePerPlace.DEU,
   },
 
   farms: {

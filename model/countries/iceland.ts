@@ -702,6 +702,7 @@ export const iceland = countryModel({
         ),
       },
     ),
+    peoplePerPlace: table.companies.peoplePerPlace.ISL,
   },
 
   farms: {

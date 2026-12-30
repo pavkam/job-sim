@@ -833,6 +833,7 @@ export const luxembourg = countryModel({
         ),
       },
     ),
+    peoplePerPlace: table.companies.peoplePerPlace.LUX,
   },
 
   farms: {

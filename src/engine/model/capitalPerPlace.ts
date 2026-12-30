@@ -13,7 +13,7 @@ export type CapitalPerPlace = (money: Pick<MoneyNow, 'expectedReal'>) => number;
 
 /**
  * `payShare`: part of all that is made that goes to people. `wear`: part of the capital that is replaced in a year. Where a country
- * lacks one of its four facts, nobody can say what its capital costs, and the bank's rate doesn't move what companies invest there.
+ * lacks one of these facts, nobody can say what its capital costs, and the bank's rate doesn't move what companies invest there.
  */
 export function capitalPerPlaceOf(
   country: Country,
@@ -21,16 +21,20 @@ export function capitalPerPlaceOf(
   payShare: number,
   wear: number,
 ): CapitalPerPlace {
-  const [pricePerProfit, borrowed, tax, taxOnReturn] = (
+  const [safeReturn, ownersForRisk, lendersForRisk, borrowed, tax, taxOnReturn] = (
     [
-      'equity_price_per_profit',
+      'safe_return',
+      'owners_ask_for_risk',
+      'lenders_ask_for_risk',
       'company_capital_borrowed',
       'profit_tax_rate',
       'new_capital_tax',
     ] as const
   ).map(indicator => factOf(country, indicator)?.value);
   if (
-    pricePerProfit === undefined ||
+    safeReturn === undefined ||
+    ownersForRisk === undefined ||
+    lendersForRisk === undefined ||
     borrowed === undefined ||
     tax === undefined ||
     taxOnReturn === undefined ||
@@ -41,7 +45,9 @@ export function capitalPerPlaceOf(
   // How many loans of companies fail in a year isn't known by country, so a point for the bank is taken for a point on a loan.
   const costNow = beginCapitalCost({
     wear,
-    pricePerProfit,
+    safeReturn,
+    ownersForRisk,
+    lendersForRisk,
     borrowed,
     tax,
     taxOnReturn,

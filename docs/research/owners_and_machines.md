@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | How easily machines replace people ($\sigma$) | 0.3 | 0.5 | 0.9 | Below 1: fairly. Where below 1: not |
 | Of a lasting dollar of income, what owners spend in the long run | 0.35 | none | 1 | Low. Two ends, no middle |
-| How readily people move spending to a later year when saving pays more ($\varepsilon$) | 0.06 | 0.35 | 1 | Below 1: medium. Size: low |
+| How readily people move spending to a later year when saving pays more ($\varepsilon$) | 0.06 | 0.35 | 0.8 | Below 1: medium. Size: low |
 
 ## 1. How easily machines replace people
 

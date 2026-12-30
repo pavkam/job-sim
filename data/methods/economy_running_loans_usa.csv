@@ -3,4 +3,4 @@ m_running_loans_usa,Which loans follow the bank’s rate in the United States,"H
 
 Cards: the Federal Reserve writes that 93 percent of card offers by mail in 2025 had a rate that moves. We take that for all that is owed on cards. Loans for cars and studies count as fixed.
 
-What gets a new rate in a year: the home loans signed in four quarters at a rate that stays, over all that is owed at such rates.",part that moves = (home loans x part that moves + cards x 0.93) / all; set anew = new fixed loans of a year / fixed loans owed,home_loans_owed_moving_rate|home_loans_set_anew|household_loans_moving_rate
+What gets a new rate in a year: the home loans signed in four quarters at a rate that stays, over all that is owed at such rates. Some of them only make what is owed larger. We take off by how much such loans grew in that year, so that what is left are old loans that got a new rate.",part that moves = (home loans x part that moves + cards x 0.93) / all; set anew = new fixed loans of a year / fixed loans owed - growth / (1 + growth),home_loans_owed_moving_rate|home_loans_set_anew|household_loans_moving_rate

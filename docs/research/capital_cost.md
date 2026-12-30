@@ -46,4 +46,4 @@ Made by `scripts/data/capital_cost_fill.mjs`, marked as estimated. For each way 
 - One in ten guesses misses by 14 points or more for the first, 15 for the second and 19 for the third.
 
 ## Two numbers that theory leaves open
-`machines_replace_people` (0.5, from 0.3 to 0.9) and `spending_put_off` (0.35, from 0.1 to 0.8). What was read: [Machines for people, and what owners do with lasting profits](owners_and_machines.md).
+`machines_replace_people` (0.5, from 0.3 to 0.9) and `spending_put_off` (0.35, from 0.06 to 0.8). What was read: [Machines for people, and what owners do with lasting profits](owners_and_machines.md).

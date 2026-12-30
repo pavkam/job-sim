@@ -639,6 +639,7 @@ export const finland = countryModel({
     employersLeftAfter1: table.companies.employersLeftAfter1.FIN,
     employersLeftAfter3: table.companies.employersLeftAfter3.FIN,
     employersLeftAfter5: table.companies.employersLeftAfter5.FIN,
+    peoplePerPlace: table.companies.peoplePerPlace.FIN,
   },
 
   farms: {

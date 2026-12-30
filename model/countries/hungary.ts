@@ -651,6 +651,7 @@ export const hungary = countryModel({
     employersLeftAfter1: table.companies.employersLeftAfter1.HUN,
     employersLeftAfter3: table.companies.employersLeftAfter3.HUN,
     employersLeftAfter5: table.companies.employersLeftAfter5.HUN,
+    peoplePerPlace: table.companies.peoplePerPlace.HUN,
   },
 
   farms: {

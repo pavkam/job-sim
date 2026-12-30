@@ -519,6 +519,7 @@ export const serbia = countryModel({
     newCapitalTax: by.companies.newCapitalTax.of(0.13227, 2025),
     businessesClose: table.companies.businessesClose.SRB,
     businessesOpen: table.companies.businessesOpen.SRB,
+    peoplePerPlace: table.companies.peoplePerPlace.SRB,
   },
 
   farms: {

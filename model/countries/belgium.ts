@@ -642,6 +642,7 @@ export const belgium = countryModel({
         ),
       },
     ),
+    peoplePerPlace: table.companies.peoplePerPlace.BEL,
   },
 
   farms: {

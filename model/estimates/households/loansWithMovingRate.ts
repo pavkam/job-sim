@@ -1,4 +1,4 @@
-/** Part of all that households owe to banks whose rate moves with the central bank’s, or that runs for up to a year. */
+/** Of what households owe to banks in the money of the country, the part whose rate moves with the central bank’s, or that runs for up to a year. */
 import { estimated, noneKnown, share } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import * as method from '../../methods';

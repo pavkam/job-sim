@@ -752,6 +752,7 @@ export const romania = countryModel({
     employersLeftAfter1: table.companies.employersLeftAfter1.ROU,
     employersLeftAfter3: table.companies.employersLeftAfter3.ROU,
     employersLeftAfter5: table.companies.employersLeftAfter5.ROU,
+    peoplePerPlace: table.companies.peoplePerPlace.ROU,
   },
 
   farms: {

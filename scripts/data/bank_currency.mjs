@@ -62,6 +62,8 @@ for (const r of ecb('BSI/M..N.A.A20.A.1.U6.2240+2250.Z01+Z06+Z41.E?lastNObservat
   (balance[r.REF_AREA + ' ' + r.BS_COUNT_SECTOR] ??= {})[r.CURRENCY_TRANS] = [r.TIME_PERIOD, Number(r.OBS_VALUE), r.KEY];
 }
 const direct = new Set();
+/** Countries whose own central bank says it. Their rows come from running_loans_brazil.mjs and running_loans_turkey.mjs. */
+const OWN_SOURCE = new Set(['BRA', 'TUR']);
 for (const [key, by] of Object.entries(balance)) {
   const [area, sector] = key.split(' ');
   const iso = ISO[area];
@@ -95,7 +97,7 @@ for (const s of series(fetchTo(FSI + '..FSI131_AFSI_PT.A?startPeriod=2021', 'fsi
 const NO_OWN = new Set(['SLV', 'TLS', 'ECU', 'PAN', 'FSM', 'PLW', 'MHL', 'PSE']);
 const dropped = { noOwn: [], zero: [], noPosition: [], abroad: [] };
 for (const [iso, [year, percent]] of Object.entries(total).sort()) {
-  if (!COUNTRIES.has(iso) || direct.has(iso)) {
+  if (!COUNTRIES.has(iso) || direct.has(iso) || OWN_SOURCE.has(iso)) {
     continue;
   }
   if (NO_OWN.has(iso)) {

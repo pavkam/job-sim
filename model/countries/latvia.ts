@@ -569,6 +569,7 @@ export const latvia = countryModel({
     employersLeftAfter1: table.companies.employersLeftAfter1.LVA,
     employersLeftAfter3: table.companies.employersLeftAfter3.LVA,
     employersLeftAfter5: table.companies.employersLeftAfter5.LVA,
+    peoplePerPlace: table.companies.peoplePerPlace.LVA,
   },
 
   farms: {

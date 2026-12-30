@@ -50,7 +50,14 @@ const young = now.PCT_TERM_ARM_1_4 / 100;
 const year = [...signed.keys()].sort().slice(-4);
 const newFixed = year.reduce((a, q) => a + (signed.get(q).TOT_LOANAMT / 1000) * (1 - signed.get(q).PCT_ARM / 100), 0);
 const middle = year.map((q) => owed.get(q)).reduce((a, q) => a + (q.TOT_UPB * (1 - (q.PCT_TERM_ARM_1_4 + q.PCT_TERM_ARM_5PL) / 100)) / 4, 0);
-const anew = newFixed / middle;
+const fixedOwed = (q) => owed.get(q).TOT_UPB * (1 - (owed.get(q).PCT_TERM_ARM_1_4 + owed.get(q).PCT_TERM_ARM_5PL) / 100);
+/** The quarter before the four, so that the growth is over the same year as the new loans. */
+const before = [...owed.keys()].sort().filter((q) => q < year[0]).at(-1);
+const grew = fixedOwed(year.at(-1)) / fixedOwed(before) - 1;
+/** Loans on top of the old ones, as a part of what is owed now. */
+const more = grew / (1 + grew);
+const allNew = newFixed / middle;
+const anew = allNew - more;
 
 // 2. Cards and all other loans that aren't for homes, billions of dollars, from the consumer credit release of the Federal Reserve
 const page = readFileSync(load('fed_g19.htm', 'https://www.federalreserve.gov/releases/g19/current/default.htm'), 'utf8').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
@@ -75,7 +82,7 @@ const add = (iso3, indicator, value, source_id, locator, quality, method_id, not
 };
 const T = 'nmdb-outstanding, National, All Mortgages, VALUE2, ' + lastOwed + ': ';
 add('USA', 'home_loans_owed_moving_rate', old, 'fhfa_nmdb_running', T + 'PCT_TERM_ARM_5PL', 'measured', 'm_running_loans_usa', 'Loans with a rate that can move, made more than four years ago. Another ' + percent(young) + ' was made later and may still have the fixed rate of its first years. Second loans on a home are left out', { note: 'At most ' + percent(old + young) + ', if all of them moved. No other publisher has it' });
-add('USA', 'home_loans_set_anew', anew, 'fhfa_nmdb_running', 'nmdb-new, National, All Mortgages, TOT_LOANAMT less PCT_ARM, VALUE2, ' + year[0] + ' to ' + year.at(-1) + ', over TOT_UPB less both PCT_TERM_ARM of nmdb-outstanding', 'estimated', 'm_running_loans_usa', 'New loans with a rate that stays, ' + Math.round(newFixed) + ' billion dollars in four quarters, over the ' + Math.round(middle) + ' billion owed at such rates', { note: 'People took new loans in place of old ones when rates fell, so in a year of rising rates it is lower' });
+add('USA', 'home_loans_set_anew', anew, 'fhfa_nmdb_running', 'nmdb-new, National, All Mortgages, TOT_LOANAMT less PCT_ARM, VALUE2, ' + year[0] + ' to ' + year.at(-1) + ', over TOT_UPB less both PCT_TERM_ARM of nmdb-outstanding', 'estimated', 'm_running_loans_usa', 'New loans with a rate that stays, ' + Math.round(newFixed) + ' billion dollars in four quarters, over the ' + Math.round(middle) + ' billion owed at such rates, ' + percent(allNew) + ', less ' + percent(more) + ' that only made what is owed larger', { note: 'People took new loans in place of old ones when rates fell, so in a year of rising rates it is lower' });
 add('USA', 'household_loans_moving_rate', part(old), 'fed_g19', 'G.19, revolving and nonrevolving credit, seasonally adjusted, latest month; home loans from the National Mortgage Database, ' + lastOwed, 'estimated', 'm_running_loans_usa', percent((cards * CARDS_MOVE) / all) + ' is owed on cards, whose rate mostly moves. Loans for cars and studies count as fixed', { note: 'At most ' + percent(part(old + young)) + ' if all home loans with a rate that can move did so. Balances paid in full each month cost no interest and are in it' });
 add('GBR', 'home_loans_owed_moving_rate', 1 - 0.888, 'fca_mlar', 'MLAR statistics, detailed tables, table 1.22 C: 88.8% of what was owed in 2026 Q3 had a fixed rate', 'measured', '', 'All home loans of regulated lenders without a fixed rate. A fixed rate there is agreed for some years, such as two or five, and then changes', { note: 'No second source read' });
 
@@ -92,6 +99,6 @@ writeTable('data/methods/' + OUT, ['method_id', 'title', 'explanation', 'formula
 
 Cards: the Federal Reserve writes that 93 percent of card offers by mail in 2025 had a rate that moves. We take that for all that is owed on cards. Loans for cars and studies count as fixed.
 
-What gets a new rate in a year: the home loans signed in four quarters at a rate that stays, over all that is owed at such rates.`, formula: 'part that moves = (home loans x part that moves + cards x 0.93) / all; set anew = new fixed loans of a year / fixed loans owed', inputs: 'home_loans_owed_moving_rate|home_loans_set_anew|household_loans_moving_rate' },
+What gets a new rate in a year: the home loans signed in four quarters at a rate that stays, over all that is owed at such rates. Some of them only make what is owed larger. We take off by how much such loans grew in that year, so that what is left are old loans that got a new rate.`, formula: 'part that moves = (home loans x part that moves + cards x 0.93) / all; set anew = new fixed loans of a year / fixed loans owed - growth / (1 + growth)', inputs: 'home_loans_owed_moving_rate|home_loans_set_anew|household_loans_moving_rate' },
 ]);
 console.log({ lastOwed, homes, cards, others, old, young, newFixed, middle, anew, year }, facts.map((f) => f.iso3 + ' ' + f.indicator + ' ' + f.value).join('\n'));

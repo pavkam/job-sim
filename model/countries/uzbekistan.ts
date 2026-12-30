@@ -340,6 +340,14 @@ export const uzbekistan = countryModel({
     countryOwesBanksAbroad: by.banks.countryOwesBanksAbroad.of(17_170_000_000, 2025, {
       at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), all reporting countries (5A), counterparty UZ',
     }),
+    loansInForeignMoney: measured(
+      share({ companies: 0.617 }),
+      from.cbuFsr2025.at(
+        'Loans of companies in foreign money, 236.8 trillion soum, over all loans of companies, 383.7 trillion, 1 January 2026',
+        2026,
+        'Loans of the state’s own companies are in it',
+      ),
+    ),
     countryOwesAbroadWithinAYear: by.banks.countryOwesAbroadWithinAYear.wbQeds.of(0.0404, 2025),
   },
 

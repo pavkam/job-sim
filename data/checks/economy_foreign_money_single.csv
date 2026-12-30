@@ -1,0 +1,4 @@
+iso3,indicator,category,check,second_source_id,second_value,compared_value,difference_pct,result,checked_by,checked_on,note
+UZB,loans_in_foreign_currency_by_borrower,companies,total,cbu_fsr_2025,383.7,383.7,0.0,agrees,researcher-1,2026-12-30,"Loans in foreign money and in soum add up to all loans of companies in the same report, in trillions of soum"
+KAZ,loans_in_foreign_currency_by_borrower,companies,range,,,,,no_second_source,researcher-1,2026-12-30,At most this. No second publisher has it
+EGY,loans_in_foreign_currency_by_borrower,companies,range,,,,,no_second_source,researcher-1,2026-12-30,One report counts loans and the other credit in all. The central bank’s own page couldn’t be read by a program

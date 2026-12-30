@@ -580,6 +580,7 @@ export const lithuania = countryModel({
     employersLeftAfter1: table.companies.employersLeftAfter1.LTU,
     employersLeftAfter3: table.companies.employersLeftAfter3.LTU,
     employersLeftAfter5: table.companies.employersLeftAfter5.LTU,
+    peoplePerPlace: table.companies.peoplePerPlace.LTU,
   },
 
   farms: {

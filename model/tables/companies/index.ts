@@ -10,5 +10,8 @@ export { employersLeftAfter1 } from './employersLeftAfter1';
 export { employersLeftAfter3 } from './employersLeftAfter3';
 export { employersLeftAfter5 } from './employersLeftAfter5';
 export { employersOpen } from './employersOpen';
+export { jobsInSmallPlaces } from './jobsInSmallPlaces';
+export { ownBusinessSmall } from './ownBusinessSmall';
+export { peoplePerPlace } from './peoplePerPlace';
 export { placesClose } from './placesClose';
 export { placesOpen } from './placesOpen';

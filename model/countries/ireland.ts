@@ -619,6 +619,7 @@ export const ireland = countryModel({
     employersOpen: table.companies.employersOpen.IRL,
     employersLeftAfter1: table.companies.employersLeftAfter1.IRL,
     employersLeftAfter3: table.companies.employersLeftAfter3.IRL,
+    peoplePerPlace: table.companies.peoplePerPlace.IRL,
   },
 
   farms: {

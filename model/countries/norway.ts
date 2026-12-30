@@ -656,6 +656,7 @@ export const norway = countryModel({
     employersLeftAfter1: table.companies.employersLeftAfter1.NOR,
     employersLeftAfter3: table.companies.employersLeftAfter3.NOR,
     employersLeftAfter5: table.companies.employersLeftAfter5.NOR,
+    peoplePerPlace: table.companies.peoplePerPlace.NOR,
   },
 
   farms: {

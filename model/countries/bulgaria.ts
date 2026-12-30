@@ -583,6 +583,7 @@ export const bulgaria = countryModel({
     employersLeftAfter1: table.companies.employersLeftAfter1.BGR,
     employersLeftAfter3: table.companies.employersLeftAfter3.BGR,
     employersLeftAfter5: table.companies.employersLeftAfter5.BGR,
+    peoplePerPlace: table.companies.peoplePerPlace.BGR,
   },
 
   farms: {

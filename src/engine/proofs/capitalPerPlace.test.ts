@@ -36,7 +36,9 @@ describe('the rate in what companies invest', () => {
   it('CP2 where a fact about capital is missing, the rate moves no investment, and no old rule steps in', async () => {
     const country = await library.country('DEU');
     for (const missing of [
-      'equity_price_per_profit',
+      'safe_return',
+      'owners_ask_for_risk',
+      'lenders_ask_for_risk',
       'company_capital_borrowed',
       'profit_tax_rate',
       'new_capital_tax',

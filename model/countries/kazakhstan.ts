@@ -343,6 +343,7 @@ export const kazakhstan = countryModel({
     countryOwesBanksAbroad: by.banks.countryOwesBanksAbroad.of(14_480_000_000, 2025, {
       at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), all reporting countries (5A), counterparty KZ',
     }),
+    loansInForeignMoney: estimatedBy(method.loansForeignMoneyParts),
     countryOwesAbroadWithinAYear: by.banks.countryOwesAbroadWithinAYear.wbQeds.of(0.07464, 2025),
   },
 

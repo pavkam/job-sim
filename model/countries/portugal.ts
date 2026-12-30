@@ -566,6 +566,7 @@ export const portugal = countryModel({
     employersLeftAfter1: table.companies.employersLeftAfter1.PRT,
     employersLeftAfter3: table.companies.employersLeftAfter3.PRT,
     employersLeftAfter5: table.companies.employersLeftAfter5.PRT,
+    peoplePerPlace: table.companies.peoplePerPlace.PRT,
   },
 
   farms: {

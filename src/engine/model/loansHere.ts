@@ -19,8 +19,8 @@ export interface LoansOf {
 
 /**
  * Where nobody knows how fast the other loans get a new rate, only those that follow the bank are counted: then this is the least that
- * moves. Loans in foreign money are left out: the bank here doesn't set their rate, now or when they are renewed. `follows` is a part of
- * all, those among them. Who lent it, banks here, funds or somebody abroad, isn't known by country.
+ * moves. Loans in foreign money are left out: the bank here doesn't set their rate, now or when they are renewed. `follows` and `aYear` are
+ * parts of what is owed in home money. Who lent it, banks here, funds or somebody abroad, isn't known by country.
  */
 function kindOf(
   owedBy: Borrower,
@@ -30,12 +30,11 @@ function kindOf(
   aYear: number | undefined,
 ): LoanKind {
   const known = aYear !== undefined && aYear > 0;
-  const following = owed0 * follows;
-  const atHome = Math.max(following, owed0 * (1 - inForeignMoney));
+  const atHome = owed0 * (1 - inForeignMoney);
   return {
     owedBy,
-    owed0: known ? atHome : following,
-    follows: known && atHome > 0 ? following / atHome : 1,
+    owed0: known ? atHome : atHome * follows,
+    follows: known ? follows : 1,
     setAnew: known ? Math.min(1, aYear / 12) : 0,
     // A part 1/n of loans whose rate is set for n years comes due in a year.
     years: known ? 1 / aYear : 0,

@@ -153,10 +153,7 @@ describe('interest on running loans in a run', () => {
             : (['bank_loans_companies'] as const);
         const owed = ids.reduce((sum, id) => sum + factOf(country, id)!.value, 0);
         const moves = kinds.reduce((sum, { owed0 }) => sum + owed0, 0);
-        const follows = kinds.reduce((sum, kind) => sum + kind.owed0 * kind.follows, 0);
-        expect(moves, `${where} ${owedBy}`).toBeLessThanOrEqual(
-          Math.max(owed * (1 - foreign), follows) + 1e-12,
-        );
+        expect(moves, `${where} ${owedBy}`).toBeLessThanOrEqual(owed * (1 - foreign) + 1e-12);
         asked[owedBy]++;
       }
     }

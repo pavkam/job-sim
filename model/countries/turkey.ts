@@ -368,7 +368,17 @@ export const turkey = countryModel({
     countryOwesBanksAbroad: by.banks.countryOwesBanksAbroad.of(128_300_000_000, 2025, {
       at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), all reporting countries (5A), counterparty TR',
     }),
-    loansInForeignMoney: estimatedBy(method.loansForeignMoneyFilled),
+    loansInForeignMoney: withRest(
+      measured(
+        share({ companies: 0.489 }),
+        from.tcmbFsr20262.at(
+          'Finansal İstikrar Raporu 2026-II, p. 19, table III.2.1: banks here lent companies 35.7% of all they owe in lira and 34.2% in foreign money, August 2026',
+          2026,
+          'Of what companies owe to banks here. 30.0% of these loans belong to companies whose exports of three years and own foreign money cover them in full, among the large ones (p. 22)',
+        ),
+      ),
+      estimatedBy(method.loansForeignMoneyBan),
+    ),
     countryOwesAbroadWithinAYear: by.banks.countryOwesAbroadWithinAYear.wbQeds.of(0.1035, 2025),
   },
 

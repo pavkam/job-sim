@@ -1,0 +1,7 @@
+iso3,indicator,category,check,second_source_id,second_value,compared_value,difference_pct,result,checked_by,checked_on,note
+TUR,household_loans_moving_rate,,range,,,,,no_second_source,researcher-1,2026-12-30,"The part of purchases by card that costs no interest isn’t published, so the part that really pays a moving rate is lower. No other publisher has it"
+TUR,household_loans_set_anew,,range,,,,,no_second_source,researcher-1,2026-12-30,"If all were repaid at once at their end it would be 69.8%, and at most 100.0%. No other publisher has it"
+TUR,company_loans_moving_rate,,range,,,,,no_second_source,researcher-1,2026-12-30,"People owe much on cards and overdrafts, so the part of companies alone may be lower. No other publisher has it"
+TUR,company_loans_set_anew,,range,,,,,no_second_source,researcher-1,2026-12-30,"If all were repaid at once at their end it would be 69.8%, and at most 100.0%. No other publisher has it"
+TUR,loans_in_foreign_currency_by_borrower,companies,second_source,imf_fsi_loans,0.3552,,37.7,differs_explained,researcher-1,2026-12-30,"The second value is for all loans of the banks. Those of people are in it, and people may not borrow foreign money"
+TUR,loans_in_foreign_currency_by_borrower,households,range,,,,,no_second_source,researcher-1,2026-12-30,No published figure read. The report on stability names none for people

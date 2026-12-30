@@ -619,6 +619,7 @@ export const czechRepublic = countryModel({
     employersLeftAfter1: table.companies.employersLeftAfter1.CZE,
     employersLeftAfter3: table.companies.employersLeftAfter3.CZE,
     employersLeftAfter5: table.companies.employersLeftAfter5.CZE,
+    peoplePerPlace: table.companies.peoplePerPlace.CZE,
   },
 
   farms: {

@@ -22,14 +22,24 @@ So when $f$ falls by a point, a new loan gets cheaper by a little more than a po
 
 **2. The state's debt.** The path of the state's interest is [879's](expected-path.md). This rule says who gets less: banks, funds, owners abroad and the central bank, each by what they hold (`public_debt_held_by`). Today the engine leaves that out, because `rate_on_gdp` was measured with it.
 
-**3. New places and machines.** The rate moves the cost of capital $u$ in rule 1 of [new workplaces](workplaces.md), and nothing else moves investment. What counts is the real rate that is expected over the life of the machine, one over the wear of the capital of companies (which fact that is stays open: `depreciation_rate` counts homes too), by [the path that everybody expects](expected-path.md) (973). A cut that is expected to last three years moves that mean by about a seventh of the cut. For the borrowed part it is the cost of new loans. The level at the start is what buyers of companies ask for, $1/P$ (`equity_price_per_profit`), and wear. It is not `lending_rate_companies`: that differs from country to country in what it measures, and for Turkey it would make capital cost less than nothing.
+**3. New places and machines.** The rate moves the cost of capital $u$ in rule 1 of [new workplaces](workplaces.md), and nothing else moves investment. What counts is the real rate that is expected over the life of the machine, one over the wear of the capital of companies (which fact that is stays open: `depreciation_rate` counts homes too), by [the path that everybody expects](expected-path.md) (973). A cut that is expected to last three years moves that mean by about a seventh of the cut. For the borrowed part it is the cost of new loans. The level at the start is wear and what owners and lenders ask: a safe return, the same everywhere, and something for the risk in that country, more for owners than for lenders. The rate moves the first and not the second. $1/P$ (`equity_price_per_profit`) stood here at first. It is what owners ask less the growth they expect, so it says what a company is worth and not what a machine must bring. It is not `lending_rate_companies`: that differs from country to country in what it measures, and for Turkey it would make capital cost less than nothing.
 
-**4. What people own, and what they put off.** Who isn't short of money answers in two ways at once: which part of their wealth they spend, and what the wealth is worth. Both hang on one number, $\varepsilon$, how readily people move spending to a later year: 0.35, from 0.1 to 0.8 ([what was read](../research/owners_and_machines.md)). For each year in which the real rate is expected to be a point lower,
+**4. What people own, and what they put off.** Who isn't short of money answers in two ways at once: which part of their wealth they spend, and what the wealth is worth. Both hang on one number, $\varepsilon$, how readily people move spending to a later year: 0.35, from 0.06 to 0.8 ([what was read](../research/owners_and_machines.md)). For each year in which the real rate is expected to be a point lower,
 
 - who owns something that pays for good (companies, homes, land) spends $\varepsilon$% more, since it is worth more,
 - who only has money at the bank spends $(1-\varepsilon)$% **less**, since it earns less and isn't worth more.
 
 A loan or a bond with some years to run lies between. The two go in together or not at all: one alone has the wrong sign for half of the people. Who is short of money goes by what is left each month: 1 and 2, and their pay. For who isn't, 4 is the whole answer to the rate: what 1 and 2 take from savers, lenders and owners of banks must not lower their spending a second time.
+
+**So it can go either way.** What those who aren't short of money spend a year, in % of GDP, right after a cut of the real rate by 1 point of which half is gone in three years. The rule alone, no run and without homes:
+
+| $\varepsilon$ | Brazil | Turkey | United States | Germany |
+| --- | --- | --- | --- | --- |
+| 0.06 | -0.11 | -0.63 | -0.12 | -0.43 |
+| 0.35 | +0.12 | -0.28 | +0.34 | -0.03 |
+| 0.8 | +0.48 | +0.27 | +1.06 | +0.62 |
+
+Neither theory nor what was read settles the sign, so a run shows all three. Looking twice as many years ahead changes nothing here. If a cut of 10 points stayed for good, owners in Brazil, the United States and Germany would have to ask for nothing for ever, and what they own would be worth more without end. Nobody can believe that, so there the rule gives no answer, and it says so. The home that somebody lives in doesn't count: it is worth more, but living in it costs as much more.
 
 **5. Not here.** What the country's money is worth has its own rule already and isn't added again. Homes follow with 987, until then a cheaper loan doesn't make them dearer. Loans in foreign money are 995.
 

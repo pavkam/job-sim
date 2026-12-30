@@ -672,6 +672,7 @@ export const malta = countryModel({
         ),
       },
     ),
+    peoplePerPlace: table.companies.peoplePerPlace.MLT,
   },
 
   farms: {

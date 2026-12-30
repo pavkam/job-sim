@@ -1740,6 +1740,24 @@ export const debtCurrency: Method = {
     ],
   },
 };
+export const loansForeignMoneyParts: Method = {
+  id: 'm_loans_foreign_money_parts',
+  title: 'Loans of companies in foreign money, from sums for all borrowers',
+  explanation:
+    'The central bank says how much of all loans is in foreign money and how much all companies owe, but not both together. Where it also says what people owe in foreign money, we take that off. Where it doesn’t, we count all of it as loans of companies, and the result is the most it can be.',
+  formula: 'part = (loans in foreign money - those of people) / (all loans - those of people)',
+  inputs: ['loans_in_foreign_currency_by_borrower'],
+  maths: {
+    tex: String.raw`v = \dfrac{V - V_p}{L - L_p}`,
+    where: [
+      'v: part of loans of companies in foreign money [loans_in_foreign_currency_by_borrower]',
+      'V: all loans in foreign money',
+      'V_p: those of people',
+      'L: all loans',
+      'L_p: loans of people',
+    ],
+  },
+};
 export const foreignPosition: Method = {
   id: 'm_foreign_position',
   title: 'What a country owns and owes abroad',
@@ -2183,6 +2201,60 @@ export const miningStateShareFill: Method = {
     ],
   },
 };
+export const ownBusinessSmall: Method = {
+  id: 'm_own_business_small',
+  title: 'Small businesses of one person',
+  explanation:
+    'The US tax records say for each kind of business how many without employees took in how much in the year. The number is the share that took in less than $25,000.\n\nIt is what came in, before any cost. For many it is a second job.',
+  formula: 'businesses that took in under $25,000 / all without employees',
+  inputs: [],
+  maths: {
+    tex: String.raw`s = \dfrac{N_{<25}}{N}`,
+    where: [
+      's: share that takes in little [own_business_small]',
+      'N_{<25}: businesses that took in under $25,000',
+      'N: all without employees',
+    ],
+  },
+};
+export const ownBusinessTakings: Method = {
+  id: 'm_own_business_takings',
+  title: 'What the middle business of one person takes in',
+  explanation:
+    'Half of the businesses without employees take in more than this in a year and half less.\n\nThe tax records give only classes, such as $10,000 to $24,999. We look for the class that holds the middle one and place it inside on a scale of ratios, because twice as much is as large a step from 10,000 as from 20,000. So the number can be off by a part of its class.',
+  formula: 'place of the middle one inside its class',
+  inputs: ['own_business_small'],
+  maths: {
+    tex: String.raw`m = a \left(\dfrac{b}{a}\right)^{\frac{N/2 - B}{n}}`,
+    where: [
+      'm: takings of the middle one [own_business_takings]',
+      'a: where its class begins',
+      'b: where it ends',
+      'N: all businesses',
+      'B: those in lower classes',
+      'n: those in this class',
+    ],
+  },
+};
+export const startMoney: Method = {
+  id: 'm_start_money',
+  title: 'The money a business starts with',
+  explanation:
+    "The US Census Bureau asked owners in 2012 with how much money the business was started or bought. The answers are classes. We look for the class that holds the middle one among those who named an amount, and place it inside on a scale of ratios.\n\nThree in ten owners who work alone said that the question doesn't fit them. They aren't counted, and most of them probably needed nothing. One in five owners with employees didn't know. Many businesses began long before 2012, and the amounts are in dollars of that time.\n\nOnly those still open in 2012 were asked.",
+  formula: 'place of the middle one inside its class',
+  inputs: [],
+  maths: {
+    tex: String.raw`m = a \left(\dfrac{b}{a}\right)^{\frac{N/2 - B}{n}}`,
+    where: [
+      'm: money of the middle one [own_business_start_money]',
+      'a: where its class begins',
+      'b: where it ends',
+      'N: all that named an amount',
+      'B: those in lower classes',
+      'n: those in this class',
+    ],
+  },
+};
 export const safeReturn: Method = {
   id: 'm_safe_return',
   title: 'What a safe loan pays after inflation',
@@ -2230,6 +2302,38 @@ export const lendersAskRisk: Method = {
       'l: what lenders ask a company on top of a safe return [lenders_ask_for_risk]',
       's: what they ask because the state might not pay',
       'c: what they ask on top of a company with the rating Baa2 or BBB',
+    ],
+  },
+};
+export const peoplePerPlace: Method = {
+  id: 'm_people_per_place',
+  title: 'How many people work in one place',
+  explanation:
+    'All people who work in a kind of business over the number of its places: shops, workshops, offices, schools. A company with ten shops has ten places.\n\nEurope counts owners who work there and also places where only the owner works. The United States count only places with employees, and only employees. So the American number is larger for the same shop. A European number below 1 means that many places have nobody who works there, as companies that only own a building.',
+  formula: 'people who work there / places',
+  inputs: [],
+  maths: {
+    tex: String.raw`n = \dfrac{E}{P}`,
+    where: [
+      'n: people in one place [people_per_place]',
+      'E: people who work in this kind of business',
+      'P: its places',
+    ],
+  },
+};
+export const jobsInSmallPlaces: Method = {
+  id: 'm_jobs_in_small_places',
+  title: 'Who works in a small place',
+  explanation:
+    'Of all employees in a kind of business, the share who work in a place with fewer than 20 people. Where it is large, one place that closes takes few jobs, but many places are near the size at which nobody more can be let go.',
+  formula: 'employees in places with fewer than 20 / all employees',
+  inputs: [],
+  maths: {
+    tex: String.raw`s = \dfrac{E_{<20}}{E}`,
+    where: [
+      's: share who work in small places [jobs_in_small_places]',
+      'E_{<20}: employees in places with fewer than 20',
+      'E: all employees of this kind',
     ],
   },
 };
@@ -2434,12 +2538,17 @@ export const loansSetAnew: Method = {
   id: 'm_loans_set_anew',
   title: 'Which part of the other loans gets a new rate in a year',
   explanation:
-    'Loans whose rate stays for years get today’s rate when they are signed or agreed anew. We add up what people signed for in the last twelve months and divide it by what they owe at such rates.\n\nThe banks report which part of new home loans has a rate that can move within a year. We leave that part out, and the same part of loans for other ends. Loans for consumption all count as having a fixed rate, which is a guess of ours. Where more than three quarters of all loans follow the bank, the rest is too small for this sum and we give no figure. A rate that changes by the old contract, without a new agreement, isn’t counted, so the true part can be higher.',
+    'Loans whose rate stays for years get today’s rate when they are signed or agreed anew. We add up what people signed for in the last twelve months and divide it by what they owe at such rates.\n\nThe banks report which part of new home loans has a rate that can move within a year. We leave that part out, and the same part of loans for other ends. Loans for consumption all count as having a fixed rate, which is a guess of ours. Where more than three quarters of all loans follow the bank, the rest is too small for this sum and we give no figure. A rate that changes by the old contract, without a new agreement, isn’t counted, so the true part can be higher.\n\nSome of the new loans only make what people owe larger. We take that off, so that what is left are old loans that got a new rate. How much was added is known for all loans together, so we take the same growth for those with a rate that stays.',
   formula:
-    'set anew = (new home loans x (1 - m) + new consumer loans + other new loans x (1 - m)) / (all loans x (1 - follow)); m = part of new home loans whose rate moves',
-  inputs: ['household_loans_set_anew', 'household_loans_moving_rate', 'home_loans_moving_rate'],
+    'set anew = (new home loans x (1 - m) + new consumer loans + other new loans x (1 - m)) / (all loans x (1 - follow)) - growth / (1 + growth); m = part of new home loans whose rate moves',
+  inputs: [
+    'household_loans_set_anew',
+    'household_loans_moving_rate',
+    'home_loans_moving_rate',
+    'household_loans_growth',
+  ],
   maths: {
-    tex: String.raw`a = \dfrac{(H + O)\,(1 - m) + C}{L\,(1 - f)}`,
+    tex: String.raw`a = \dfrac{(H + O)\,(1 - m) + C}{L\,(1 - f)} - \dfrac{g}{1 + g}`,
     where: [
       'a: part of the other loans that gets a new rate in a year',
       'H: new home loans of a year',
@@ -2448,6 +2557,7 @@ export const loansSetAnew: Method = {
       'm: part of new home loans whose rate moves [home_loans_moving_rate]',
       'L: all loans',
       "f: part that follows the bank's rate [household_loans_moving_rate]",
+      'g: growth of all loans in the year [household_loans_growth]',
     ],
   },
 };
@@ -2455,37 +2565,33 @@ export const loansMovingRateContract: Method = {
   id: 'm_loans_moving_rate_contract',
   title: 'Which part of running loans follows the bank’s rate, by contract',
   explanation:
-    'The central bank keeps a register of single loans, which says for each what its rate is tied to. We add up the loans that are tied to the rate of the central bank, or to the rate between banks for a day, which stays next to it. We divide them by all loans.\n\nLoans tied to another rate aren’t counted. Loans made for less than a year aren’t added either, unlike in the euro area: the register shows when a loan is due but not for how long it was made. They are in the part that gets a new rate soon.',
-  formula: 'follow = loans tied to the bank’s rate / all loans',
+    'The central bank keeps a register of single loans, which says for each what its rate is tied to. We add up the loans that are tied to the rate of the central bank, or to the rate between banks for a day, which stays next to it. We divide them by all loans in the money of the country.\n\nLoans tied to another rate aren’t counted. Loans made for less than a year aren’t added either, unlike in the euro area: the register shows when a loan is due but not for how long it was made. They are in the part that gets a new rate soon.',
+  formula: 'follow = loans tied to the bank’s rate / loans in home money',
   inputs: ['household_loans_moving_rate', 'company_loans_moving_rate'],
   maths: {
     tex: String.raw`f = \dfrac{B}{L}`,
     where: [
       "f: part of running loans that follows the bank's rate",
       "B: loans tied to the bank's rate or to the rate between banks for a day",
-      'L: all loans',
+      'L: all loans in the money of the country',
     ],
   },
 };
-export const loansMovingRateRule: Method = {
-  id: 'm_loans_moving_rate_rule',
-  title: 'Which part of running loans follows the bank’s rate, put together from a report',
+export const loansForeignMoneyTrade: Method = {
+  id: 'm_loans_foreign_money_trade',
+  title: 'Loans of companies in foreign money, from a register that doesn’t name the currency',
   explanation:
-    'The central bank doesn’t publish this part for people and for companies. We put it together from single figures in its report.\n\nPeople: the highest rate on cards and overdrafts is set by a rule that moves with the bank’s rate, and the report says that their rates follow it. So we count both as following, and all other loans as fixed.\n\nCompanies: the report says which part of all loans in lira has a fixed rate. We take the same part for companies. Their loans in foreign money follow rates abroad, so they count among the loans that don’t follow.',
+    'The register of Brazil says what a loan is for and what its rate is tied to, but not in which currency it is. Companies there borrow foreign money mostly to export or import. So we count loans for exports and imports, less those tied to the rate of the central bank or between banks at home, because these are in reais. We divide by all loans of companies.\n\nIt is a guess: some of these loans may be in reais, and some others in foreign money.',
   formula:
-    'people = (cards + overdrafts) / all loans; companies = (1 - fixed part) x loans in lira / all loans',
-  inputs: ['household_loans_moving_rate', 'company_loans_moving_rate'],
+    'in foreign money = loans for trade abroad not tied to a rate at home / all loans of companies',
+  inputs: ['loans_in_foreign_currency_by_borrower'],
   maths: {
-    tex: String.raw`f_p = \dfrac{C + O}{L_p}, \quad f_c = (1 - x)\,\dfrac{L_{own}}{L_c}`,
+    tex: String.raw`v = \dfrac{T - T_h}{L}`,
     where: [
-      'f_p: part for people',
-      'C: cards',
-      'O: overdrafts',
-      'L_p: all that people owe to banks',
-      'f_c: part for companies',
-      'x: part of loans in lira with a fixed rate',
-      'L_own: loans of companies in lira',
-      'L_c: all that companies owe to banks here',
+      'v: part of loans in foreign money [loans_in_foreign_currency_by_borrower]',
+      'T: loans of companies for exports and imports',
+      'T_h: those tied to a rate at home',
+      'L: all loans of companies',
     ],
   },
 };
@@ -2508,16 +2614,48 @@ export const loansSetAnewDue: Method = {
     ],
   },
 };
+export const loansMovingRateRule: Method = {
+  id: 'm_loans_moving_rate_rule',
+  title: 'Which part of running loans follows the bank’s rate, put together from a report',
+  explanation:
+    'The central bank doesn’t publish this part for people and for companies. We put it together from single figures in its report.\n\nPeople: the highest rate on cards and overdrafts is set by a rule that moves with the bank’s rate, and the report says that their rates follow it. So we count both as following, and all other loans as fixed.\n\nCompanies: the report says which part of all loans in lira has a fixed rate. We take the rest as following, and the same part for companies. Their loans in foreign money follow rates abroad and aren’t counted at all.',
+  formula:
+    'people = (cards + overdrafts) / all loans; companies = 1 - part of loans in lira with a fixed rate',
+  inputs: ['household_loans_moving_rate', 'company_loans_moving_rate'],
+  maths: {
+    tex: String.raw`f_p = \dfrac{C + O}{L_p}, \quad f_c = 1 - x`,
+    where: [
+      'f_p: part for people',
+      'C: cards',
+      'O: overdrafts',
+      'L_p: all that people owe to banks',
+      'f_c: part for companies',
+      'x: part of loans in lira with a fixed rate',
+    ],
+  },
+};
+export const loansForeignMoneyBan: Method = {
+  id: 'm_loans_foreign_money_ban',
+  title: 'Loans in foreign money where the law forbids them',
+  explanation:
+    'Where the law doesn’t let people borrow in foreign money, we take none. Loans from before the ban may still run, and nobody publishes how much is left of them.',
+  formula: 'in foreign money = 0',
+  inputs: ['loans_in_foreign_currency_by_borrower'],
+  maths: {
+    tex: String.raw`v = 0`,
+    where: ['v: part of loans in foreign money [loans_in_foreign_currency_by_borrower]'],
+  },
+};
 export const runningLoansUsa: Method = {
   id: 'm_running_loans_usa',
   title: 'Which loans follow the bank’s rate in the United States',
   explanation:
-    'Home loans: the database of the housing agency has one in twenty of all home loans. Few have a rate that can move, and such a loan can start with some years at a fixed rate. So we count the ones made more than four years ago.\n\nCards: the Federal Reserve writes that 93 percent of card offers by mail in 2025 had a rate that moves. We take that for all that is owed on cards. Loans for cars and studies count as fixed.\n\nWhat gets a new rate in a year: the home loans signed in four quarters at a rate that stays, over all that is owed at such rates.',
+    'Home loans: the database of the housing agency has one in twenty of all home loans. Few have a rate that can move, and such a loan can start with some years at a fixed rate. So we count the ones made more than four years ago.\n\nCards: the Federal Reserve writes that 93 percent of card offers by mail in 2025 had a rate that moves. We take that for all that is owed on cards. Loans for cars and studies count as fixed.\n\nWhat gets a new rate in a year: the home loans signed in four quarters at a rate that stays, over all that is owed at such rates. Some of them only make what is owed larger. We take off by how much such loans grew in that year, so that what is left are old loans that got a new rate.',
   formula:
-    'part that moves = (home loans x part that moves + cards x 0.93) / all; set anew = new fixed loans of a year / fixed loans owed',
+    'part that moves = (home loans x part that moves + cards x 0.93) / all; set anew = new fixed loans of a year / fixed loans owed - growth / (1 + growth)',
   inputs: ['home_loans_owed_moving_rate', 'home_loans_set_anew', 'household_loans_moving_rate'],
   maths: {
-    tex: String.raw`m = \dfrac{H \, v + 0.93 \, C}{H + C + O}, \quad n = \dfrac{S}{F}`,
+    tex: String.raw`m = \dfrac{H \, v + 0.93 \, C}{H + C + O}, \quad n = \dfrac{S}{F} - \dfrac{g}{1 + g}`,
     where: [
       'm: part of what households owe that moves [household_loans_moving_rate]',
       'H: home loans',
@@ -2527,6 +2665,7 @@ export const runningLoansUsa: Method = {
       'n: part set anew in a year [home_loans_set_anew]',
       'S: home loans signed in a year at a rate that stays',
       'F: home loans owed at such rates',
+      'g: growth of them in the year',
     ],
   },
 };

@@ -650,6 +650,7 @@ export const netherlands = countryModel({
     employersLeftAfter1: table.companies.employersLeftAfter1.NLD,
     employersLeftAfter3: table.companies.employersLeftAfter3.NLD,
     employersLeftAfter5: table.companies.employersLeftAfter5.NLD,
+    peoplePerPlace: table.companies.peoplePerPlace.NLD,
   },
 
   farms: {

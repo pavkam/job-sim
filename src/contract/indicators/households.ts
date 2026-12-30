@@ -120,7 +120,7 @@ export const HOUSEHOLDS = [
     by: '',
     topic: 'economy',
     need: 'app',
-    what: 'Part of all that households owe to banks whose rate moves with the central bank’s, or that runs for up to a year',
+    what: 'Of what households owe to banks in the money of the country, the part whose rate moves with the central bank’s, or that runs for up to a year',
   },
   {
     id: 'home_loans_owed_moving_rate',
@@ -136,7 +136,7 @@ export const HOUSEHOLDS = [
     by: '',
     topic: 'economy',
     need: 'app',
-    what: 'Part of the home loans with a rate that stays which gets a new rate within a year',
+    what: 'Of the home loans that people already have at a rate that stays, the part that gets a new rate within a year',
   },
   {
     id: 'household_loans_growth',
@@ -152,7 +152,7 @@ export const HOUSEHOLDS = [
     by: '',
     topic: 'economy',
     need: 'app',
-    what: 'Part of the loans of households with a rate that stays which gets a new rate within a year',
+    what: 'Of the loans that people already have in the money of the country at a rate that stays, the part that gets a new rate within a year',
   },
   {
     id: 'households_short_of_money',

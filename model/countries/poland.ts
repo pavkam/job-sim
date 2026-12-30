@@ -702,6 +702,7 @@ export const poland = countryModel({
     employersLeftAfter1: table.companies.employersLeftAfter1.POL,
     employersLeftAfter3: table.companies.employersLeftAfter3.POL,
     employersLeftAfter5: table.companies.employersLeftAfter5.POL,
+    peoplePerPlace: table.companies.peoplePerPlace.POL,
   },
 
   farms: {

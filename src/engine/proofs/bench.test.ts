@@ -18,6 +18,7 @@ import { comparePrices, PRICE_SLUMPS } from '../priceCrises';
 import { DRAWS, worldDrawsOf } from '../range';
 import { TAXONOMY } from '../taxonomy';
 import { tiesFrom } from '../ties';
+import { brazilLoans } from './brazilLoans';
 import { openProofs } from './cases';
 import {
   against,
@@ -239,6 +240,17 @@ async function prices(): Promise<Row[]> {
   return rows;
 }
 
+/** What running loans cost, points of rate against October 2016. The rule for them alone, not a whole run. */
+async function runningLoans(): Promise<Row[]> {
+  return brazilLoans(await library.country('BRA')).map(({ day, who, engine, real }) => ({
+    bench: 'running loans, the rule alone',
+    case: 'BRA 2016-2020',
+    figure: `rate paid by ${day}, ${who}, points`,
+    engine: 100 * engine,
+    real: 100 * real,
+  }));
+}
+
 /** GDP against the same run without it, % of the GDP of the start, after 2, 5 and 10 years. */
 async function lasting(
   bench: string,
@@ -335,6 +347,7 @@ describe.runIf(process.env.BENCH === '1')('the test bench', () => {
       ...(await crises()),
       ...(await bothForms()),
       ...(await prices()),
+      ...(await runningLoans()),
       ...(await lasting('budget cut for good, 1% of GDP', () => ({ probe: { stateCut: 0.01 } }))),
       ...(await lasting('exports lost for good, 1% of GDP', (_, months, share) => ({
         lost: new Float64Array(months + 1).fill(share),

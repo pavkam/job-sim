@@ -597,6 +597,7 @@ export const estonia = countryModel({
     employersLeftAfter1: table.companies.employersLeftAfter1.EST,
     employersLeftAfter3: table.companies.employersLeftAfter3.EST,
     employersLeftAfter5: table.companies.employersLeftAfter5.EST,
+    peoplePerPlace: table.companies.peoplePerPlace.EST,
   },
 
   farms: {

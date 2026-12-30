@@ -849,6 +849,12 @@ export const usa = countryModel({
     cashUnderMonth: withRest(table.companies.cashUnderMonth.USA, estimatedBy(method.cashShares)),
     cashOverQuarter: withRest(table.companies.cashOverQuarter.USA, estimatedBy(method.cashShares)),
     cashMonths: estimatedBy(method.cashMonths),
+    ownBusinessSmall: table.companies.ownBusinessSmall.USA,
+    ownBusinessTakings: estimatedBy(method.ownBusinessTakings),
+    ownBusinessStartMoney: estimatedBy(method.startMoney),
+    employerStartMoney: estimatedBy(method.startMoney),
+    peoplePerPlace: table.companies.peoplePerPlace.USA,
+    jobsInSmallPlaces: table.companies.jobsInSmallPlaces.USA,
   },
 
   farms: {

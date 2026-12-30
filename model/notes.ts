@@ -598,6 +598,10 @@ export const ownersAskForRisk2 =
   'On top of the safe return. From the rating of the state’s debt, so it says more about the country than about its companies';
 export const lendersAskForRisk =
   'On top of the safe return, for a company in the middle. Small ones pay more';
+export const peoplePerPlace =
+  'Owners who work there count too. Places without any employee are among them, so the middle place is smaller';
+export const peoplePerPlace2 =
+  'Owners who work there count too. Places without any employee are among them, so the middle place is smaller. Only those that sell on the market: schools and care run by the state are mostly missing';
 export const policyRateAbroad =
   'This place is counted with the money of USA, so nobody on that money is in the mean.';
 export const policyRateAbroad2 =

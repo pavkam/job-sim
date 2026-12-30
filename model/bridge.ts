@@ -272,6 +272,12 @@ export const SECTIONS = {
     cashUnderMonth: 'cash_under_month',
     cashOverQuarter: 'cash_over_quarter',
     cashMonths: 'cash_months',
+    ownBusinessSmall: 'own_business_small',
+    ownBusinessTakings: 'own_business_takings',
+    ownBusinessStartMoney: 'own_business_start_money',
+    employerStartMoney: 'employer_start_money',
+    peoplePerPlace: 'people_per_place',
+    jobsInSmallPlaces: 'jobs_in_small_places',
   },
   banks: {
     paysSavers: 'bank_savings_rate',

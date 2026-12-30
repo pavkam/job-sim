@@ -1,6 +1,7 @@
 /** What capital costs by the path of the rate, and the cheapest mix of people and capital. Equations: docs/model/equations.md. */
 import { describe, expect, it } from 'vitest';
 import {
+  askedAtStart,
   beginCapitalCost,
   cheapestMix,
   type CapitalCostSetup,
@@ -17,7 +18,9 @@ const CASES = Array.from({ length: 200 }, (_, n) => {
   const between = (low: number, high: number): number => low + (high - low) * next();
   const setup: CapitalCostSetup = {
     wear: between(0.02, 0.1),
-    pricePerProfit: between(5, 40),
+    safeReturn: between(0, 0.03),
+    ownersForRisk: between(0.04, 0.2),
+    lendersForRisk: between(0.005, 0.12),
     borrowed: between(0, 0.8),
     tax: between(0, 0.4),
     taxOnReturn: between(-0.2, 0.6),
@@ -107,10 +110,10 @@ describe('what capital costs', () => {
   // The books of a year for a dollar of capital: what it earns, less wear, the state's part and what lenders get after what prices take.
   it('UC6 what a machine has to earn more pays the tax and the lenders, and owners get what they ask', () => {
     for (const { name, setup, between } of CASES) {
-      const { wear, borrowed, tax, taxOnReturn, failing, lost, pricePerProfit } = setup;
+      const { wear, borrowed, tax, taxOnReturn, failing, lost } = setup;
       const [rate, inflation] = [between(0, 0.05), between(0, 0.02)];
       const now = beginCapitalCost(setup)(lasting(rate, inflation));
-      const earnedMore = (now.cost - 1) * (wear + (1 + taxOnReturn) / pricePerProfit);
+      const earnedMore = (now.cost - 1) * (wear + (1 + taxOnReturn) * askedAtStart(setup));
       const interestMore = (borrowed * rate) / (1 - failing * lost);
       const loanWearsAway = borrowed * inflation;
       // The state takes its part of what is left to all who paid for the machine, and gives up its tax on what goes to lenders.
@@ -124,8 +127,8 @@ describe('what capital costs', () => {
   // Bought for 1, a machine that wears out bit by bit earns its price back, at the return that is asked and after tax.
   it('UC7 over its life a machine earns back what it cost', () => {
     for (const { name, setup } of CASES) {
-      const { wear, taxOnReturn, pricePerProfit } = setup;
-      const asked = 1 / pricePerProfit;
+      const { wear, taxOnReturn } = setup;
+      const asked = askedAtStart(setup);
       // How much dearer a year gets when wear is all that is asked for says what a year costs at the start.
       const year0 = wear / beginCapitalCost(setup)(lasting(-1)).cost;
       let [left, back] = [1, 0];
@@ -142,10 +145,10 @@ describe('what capital costs', () => {
   // The books in another form: a tax on what is earned less what wears out is one case of the rule.
   it('UC12 where the law takes off just what wears out, the state gets its tax on the profit and owners the rest', () => {
     for (const { name, setup } of CASES) {
-      const { tax, wear, pricePerProfit } = setup;
+      const { tax, wear } = setup;
       const plain = { ...setup, taxOnReturn: tax / (1 - tax) };
       const year0 = wear / beginCapitalCost(plain)(lasting(-1)).cost;
-      expect((year0 - wear) * (1 - tax), name).toBeCloseTo(1 / pricePerProfit, 12);
+      expect((year0 - wear) * (1 - tax), name).toBeCloseTo(askedAtStart(setup), 12);
     }
   });
 
@@ -157,16 +160,41 @@ describe('what capital costs', () => {
       const own = beginCapitalCost({ ...safe, borrowed: 0 });
       expect(own(lasting(0, -by)).cost, name).toBeCloseTo(own(lasting(by)).cost, 12);
       const cost = beginCapitalCost(safe);
-      const start = setup.wear + (1 + setup.taxOnReturn) / setup.pricePerProfit;
+      const start = setup.wear + (1 + setup.taxOnReturn) * askedAtStart(setup);
       const more = ((1 + setup.taxOnReturn) * setup.borrowed * setup.tax * by) / start;
       expect(cost(lasting(0, -by)).cost - cost(lasting(by)).cost, name).toBeCloseTo(more, 12);
+    }
+  });
+
+  // Theory: who builds a machine could lend the money safely instead. The rate moves that choice, not the risk of the machine.
+  it('UC14 a cut takes the safe part and leaves what is asked for the risk', () => {
+    for (const { name, setup } of CASES) {
+      const own = { ...setup, borrowed: 0 };
+      const now = beginCapitalCost(own)(lasting(-setup.safeReturn));
+      const year0 = setup.wear + (1 + setup.taxOnReturn) * askedAtStart(own);
+      const left = setup.wear + (1 + setup.taxOnReturn) * setup.ownersForRisk;
+      expect(now.atFloor, name).toBe(false);
+      expect(now.cost * year0, name).toBeCloseTo(left, 12);
+    }
+  });
+
+  // Theory: who lends is paid before the owners, so lenders ask for less. More loans make capital cheaper as long as they do.
+  it('UC15 what is asked lies between what lenders and what owners ask, by the part that each has paid for', () => {
+    for (const { name, setup } of CASES) {
+      const [owners, lenders] = [0, 1].map(borrowed => askedAtStart({ ...setup, borrowed }));
+      expect(owners, name).toBeCloseTo(setup.safeReturn + setup.ownersForRisk, 12);
+      expect(lenders, name).toBeCloseTo(setup.safeReturn + setup.lendersForRisk, 12);
+      expect(askedAtStart(setup), name).toBeCloseTo(
+        (1 - setup.borrowed) * owners! + setup.borrowed * lenders!,
+        12,
+      );
     }
   });
 
   it('UC8 however deep the cut, capital costs at least its wear, and the function says when that floor holds', () => {
     for (const { name, setup } of CASES) {
       const cost = beginCapitalCost(setup);
-      const start = setup.wear + (1 + setup.taxOnReturn) / setup.pricePerProfit;
+      const start = setup.wear + (1 + setup.taxOnReturn) * askedAtStart(setup);
       const deep = cost(lasting(-1));
       expect(deep.atFloor, name).toBe(true);
       expect(deep.cost, name).toBeCloseTo(setup.wear / start, 12);

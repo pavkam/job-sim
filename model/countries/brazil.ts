@@ -393,7 +393,7 @@ export const brazil = countryModel({
     countryOwesBanksAbroad: by.banks.countryOwesBanksAbroad.of(241_700_000_000, 2025, {
       at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), all reporting countries (5A), counterparty BR',
     }),
-    loansInForeignMoney: estimatedBy(method.loansForeignMoneyFilled),
+    loansInForeignMoney: estimatedBy(method.loansForeignMoneyTrade),
     countryOwesAbroadWithinAYear: by.banks.countryOwesAbroadWithinAYear.wbQeds.of(0.04935, 2025),
   },
 
@@ -668,15 +668,7 @@ export const brazil = countryModel({
         'All loans of banks to legal persons, also under rules on what they are for, so a few that work in finance are among them',
       ),
     ),
-    bankLoansWithMovingRate: measured(
-      share(0.267),
-      from.bcbScrData.at(
-        'scrdata_202610.csv, cliente PJ, indexador Flutuantes over all, carteira_ativa',
-        2026,
-        'Loans of companies tied to the rate of the central bank or to the rate between banks for a day. Another 20.2% is tied to other rates, such as those of the state bank for development or rates abroad. The file doesn’t say which',
-      ),
-      method.loansMovingRateContract,
-    ),
+    bankLoansWithMovingRate: estimatedBy(method.loansMovingRateContract),
     bankLoansSetAnew: estimatedBy(method.loansSetAnewDue),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.4533, 2025, {
       note: note.lendingRateCompanies2,
@@ -801,11 +793,11 @@ export const brazil = countryModel({
       note: 'Loans for homes are 31.0% of what banks lent to people (1,475,985 of 4,756,827 million reais, Banco Central do Brasil), 2026-11',
     }),
     loansWithMovingRate: measured(
-      share(0.0177),
+      share(0.0179),
       from.bcbScrData.at(
-        'scrdata_202610.csv, cliente PF, indexador Flutuantes over all, carteira_ativa',
+        'scrdata_202610.csv, cliente PF, indexador Flutuantes over all but loans for trade abroad with another indexador, carteira_ativa',
         2026,
-        'Loans of people tied to the rate of the central bank or to the rate between banks for a day. Another 30.4% is tied to other rates, almost all of them home loans. By law their rate moves by much less than the bank’s',
+        'Loans of people tied to the rate of the central bank or to the rate between banks for a day. Another 30.5% is tied to other rates, almost all of them home loans. By law their rate moves by much less than the bank’s',
       ),
       method.loansMovingRateContract,
     ),

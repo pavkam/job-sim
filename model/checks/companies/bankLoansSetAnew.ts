@@ -6,13 +6,13 @@ export const bankLoansSetAnew: readonly Check[] = [
     'no_second_source',
     'researcher-1',
     '2026-12-30',
-    'It can’t be less than what is due within a year, 49.1%, and not more than four times what is due within 90 days, 100.0%. No other publisher has it',
+    'It can’t be less than what is due within a year, 46.5%, and not more than four times what is due within 90 days, 99.9%. No other publisher has it',
   ).of({ BRA: 'whole' }),
   check(
     'range',
     'no_second_source',
     'researcher-1',
     '2026-12-30',
-    'It can’t be more than the part of these loans that is in lira, 32.9%. No other publisher has it',
+    'If all were repaid at once at their end it would be 69.8%, and at most 100.0%. No other publisher has it',
   ).of({ TUR: 'whole' }),
 ];

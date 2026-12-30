@@ -32,6 +32,6 @@ export const bankLoansWithMovingRate: readonly Check[] = [
     'no_second_source',
     'researcher-1',
     '2026-12-30',
-    'It can’t be more than all that is owed in lira, 51.1%. No other publisher has it',
+    'People owe much on cards and overdrafts, so the part of companies alone may be lower. No other publisher has it',
   ).of({ TUR: 'whole' }),
 ];

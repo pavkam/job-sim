@@ -523,6 +523,7 @@ export const austria = countryModel({
     employersLeftAfter1: table.companies.employersLeftAfter1.AUT,
     employersLeftAfter3: table.companies.employersLeftAfter3.AUT,
     employersLeftAfter5: table.companies.employersLeftAfter5.AUT,
+    peoplePerPlace: table.companies.peoplePerPlace.AUT,
   },
 
   farms: {

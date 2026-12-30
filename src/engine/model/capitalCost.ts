@@ -9,8 +9,13 @@ import { perPointOfFunding } from './runningLoans';
 export interface CapitalCostSetup {
   /** Part of the capital that wears out in a year. A machine lasts one over it, in years. */
   readonly wear: number;
-  /** What buyers of companies pay for a dollar of yearly profit after tax. One over it is what they ask for a year. */
-  readonly pricePerProfit: number;
+  /**
+   * What a year's use of a dollar has to bring after what prices take, a share a year: what the safest loan brings, and what owners and
+   * lenders of companies ask on top of it for the risk that they run in this country.
+   */
+  readonly safeReturn: number;
+  readonly ownersForRisk: number;
+  readonly lendersForRisk: number;
   /** Part of the capital that is paid for with loans. */
   readonly borrowed: number;
   /** Tax on another dollar of profit. A dollar of interest saves this much of it. */
@@ -38,14 +43,22 @@ export interface CapitalCostNow {
   readonly atFloor: boolean;
 }
 
+/** What owners and lenders together ask at the start. The tax that interest saves is in `taxOnReturn`. */
+export const askedAtStart = (
+  setup: Pick<CapitalCostSetup, 'safeReturn' | 'ownersForRisk' | 'lendersForRisk' | 'borrowed'>,
+): number =>
+  setup.safeReturn +
+  (1 - setup.borrowed) * setup.ownersForRisk +
+  setup.borrowed * setup.lendersForRisk;
+
 /**
- * What owners ask at the start stands for owners and lenders together. Of it a cut takes only the safe part. What they ask for the
- * risk stays, but nobody tells the two apart, so nothing at all is the lowest that it can be.
+ * A cut takes from the safe part only. What is asked for the risk stays, so capital keeps a cost well above its wear, also where the safe
+ * part falls below nothing. Only a cut deeper than both together would meet the floor.
  */
 export function beginCapitalCost(setup: CapitalCostSetup): (now: ExpectedNow) => CapitalCostNow {
   const { wear, borrowed, tax, taxOnReturn } = setup;
   const life = 1 / wear;
-  const asked0 = 1 / setup.pricePerProfit;
+  const asked0 = askedAtStart(setup);
   /** A year of capital, when owners and lenders ask so much of it after tax. */
   const yearOf = (asked: number): number => wear + asked * (1 + taxOnReturn);
   return ({ rateMoved, inflationMoved }) => {

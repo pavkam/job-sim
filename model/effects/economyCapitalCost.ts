@@ -26,7 +26,7 @@ export const economyCapitalCost: readonly Effect[] = [
     outcome: 'household_spending',
     form: 'elasticity',
     default: 0.35,
-    low: 0.1,
+    low: 0.06,
     high: 0.8,
     unit: '% more spending next year against this one when saving pays 1 point more',
     lagMonths: 0,

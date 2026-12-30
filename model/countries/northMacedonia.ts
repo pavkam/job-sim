@@ -668,6 +668,7 @@ export const northMacedonia = countryModel({
         ),
       },
     ),
+    peoplePerPlace: table.companies.peoplePerPlace.MKD,
   },
 
   farms: {

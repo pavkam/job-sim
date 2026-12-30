@@ -519,6 +519,18 @@ export interface Companies {
   readonly cashOverQuarter?: Known<'share', Partial<By<Industry>>>;
   /** How many months of all its costs the cash of the middle small company of this kind covers. Not read yet. */
   readonly cashMonths?: Known<'months', Partial<By<Industry>>>;
+  /** Of the businesses of this kind without employees, the share that takes in less than 25,000 dollars a year. Not read yet. */
+  readonly ownBusinessSmall?: Known<'share', Partial<By<Industry>>>;
+  /** What the middle business of this kind without employees takes in a year, before any costs. Not read yet. */
+  readonly ownBusinessTakings?: Known<'dollars a year', Partial<By<Industry>>>;
+  /** Money with which the middle business of this kind without employees was started. Not read yet. */
+  readonly ownBusinessStartMoney?: Known<'dollars', Partial<By<Industry>>>;
+  /** Money with which the middle business of this kind that has employees was started. Not read yet. */
+  readonly employerStartMoney?: Known<'dollars', Partial<By<Industry>>>;
+  /** How many people work in one place of this kind: one shop, one workshop, one school. Not read yet. */
+  readonly peoplePerPlace?: Known<'people', Partial<By<Industry>>>;
+  /** Of the employees of this kind, the share who work in a place with fewer than 20. Not read yet. */
+  readonly jobsInSmallPlaces?: Known<'share', Partial<By<Industry>>>;
 }
 
 export interface Banks {

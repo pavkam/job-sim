@@ -566,6 +566,7 @@ export const cyprus = countryModel({
         ),
       },
     ),
+    peoplePerPlace: table.companies.peoplePerPlace.CYP,
   },
 
   farms: {
