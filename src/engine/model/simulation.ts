@@ -1,0 +1,95 @@
+/** A run from the outside: what it is given by other countries and by proofs, and what it hands out month by month. */
+import type { Run } from '../../contract';
+import type { Currency } from './currency';
+import type { Earnings } from './earnings';
+import type { BankAbroad, MoneyTold } from './money';
+import type { Away, TradeMoved } from './pull';
+import type { WorthNow, WorthTold } from './worth';
+
+/** What other countries do to this one, month by month. Used by the world run. */
+export interface Abroad {
+  /** Demand from abroad that is lost, as a share of starting exports. */
+  readonly exportsLost: ArrayLike<number>;
+  /** What owners here get from companies abroad, compared with the start, dollars a year. */
+  readonly profitsReceived?: ArrayLike<number>;
+  /** What its central bank hears from others. */
+  readonly bank?: BankAbroad;
+  /** Why its money is worth more or less than at the start, by month. Absent where the others aren't run. */
+  readonly worth?: readonly WorthNow[];
+  /** What the dollar and the euro are worth against all moneys, by month, 1 at the start. */
+  readonly moneys?: { readonly dollar: ArrayLike<number>; readonly euro: ArrayLike<number> };
+  /** Share of its exports that is missing only while the buyers make less than in normal times, by month. */
+  readonly exportsInSlump?: ArrayLike<number>;
+  /** What prices here and elsewhere did to its trade. Absent where the others aren't run: their prices stand still. */
+  readonly moved?: TradeMoved;
+}
+
+/** A run that goes one month at a time, so that countries can go together and feel each other's losses. */
+export interface Simulation {
+  /** Months in order, from 1. */
+  step(month: number): void;
+  /** Dollars a year at the start. */
+  readonly exports: number;
+  readonly imports: number;
+  /** Share by which the country buys less from abroad than at the start, after the last step. */
+  importsLost(): number;
+  /** How far buyers move away from what is made here because of its price and its money, after the last step (pull.ts). */
+  away(): Away;
+  /** What leaves for owners abroad, compared with the start, dollars a year, after the last step. */
+  profitsSent(): number;
+  /** Its money, and what others hear of it after the last step. */
+  readonly currency: Currency;
+  moneyTold(): MoneyTold;
+  worthTold(): WorthTold;
+  /** Why its money is worth more or less than at the start. */
+  worthNow(): WorthNow;
+  /** Share of its imports that is missing only while it makes less than in normal times. */
+  importsInSlump(): number;
+  /** The run up to a month that is done, or all of it. It changes nothing, so the months can go on after it. */
+  finish(until?: number): Run;
+  /** What people earn, of the months that are done. Apart from the run, because it takes time that a world of countries doesn't have. */
+  earn(run: Run): Run['earn'];
+  /** For proofs: who is counted there in a month. */
+  earnKinds(run: Run, month: number): ReturnType<Earnings['kinds']>;
+}
+
+/** Index 0 is the start. */
+export interface Missing {
+  readonly exports: ArrayLike<number>;
+  readonly state: ArrayLike<number>;
+  /** Homes built new and repaired. */
+  readonly homes: ArrayLike<number>;
+}
+
+/** For proofs and tests only, never for the app: moves something that nobody draws in a scenario. */
+export interface Probe {
+  /** Every price this much of what it is, from the start. Nothing in prices of the start may change by it. */
+  readonly pricesTimes?: number;
+  /** The state buys this share of GDP at the start a year less, from month 1, for experiments with a cut of demand alone. */
+  readonly stateCut?: number;
+  /**
+   * What others buy more or less of than at the start, by month, as a share of GDP at the start: below 0 is less. For real crises, where
+   * it is known from the accounts. What is given here is not worked out by the model: what is sold abroad doesn't answer to prices, and
+   * homes don't answer to what people earn or to what banks lend. What the state buys comes on top of stateCut.
+   */
+  readonly missing?: Missing;
+  /**
+   * For real crises, where the accounts tell it: by kind of business and month, the share of its jobs at the start that went so far,
+   * never below 0: jobs that a kind won aren't taken off, they are new jobs of the scenario. The
+   * jobs that the scenario takes from a group then come from these kinds. Without it each kind loses the same share of a group. The
+   * number of people by kind that a run gives back doesn't follow it.
+   */
+  readonly lostFrom?: readonly ArrayLike<number>[];
+  /**
+   * Whether what happens here happens in this country alone, as in a crisis of the past. A drawn story happens everywhere: machines are
+   * for sale to all. By default a cut of what the state buys is alone and a story is not.
+   */
+  readonly alone?: boolean;
+  /**
+   * The banks of the others: they see the same happen to a country like this one, from the mean rate abroad, and its money stands
+   * still. The run makes this one itself.
+   */
+  readonly others?: boolean;
+  /** For proofs: false turns off the way back from a lasting fall of demand. Not built yet, so off and on are the same. */
+  readonly wayBack?: boolean;
+}

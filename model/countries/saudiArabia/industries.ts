@@ -105,7 +105,7 @@ export const industries: Industries = {
       list('of GDP', { mining: 0.20068, utilities: 0.013873 }),
       method.sectorUn,
       from.unAmaBranches.at(
-        'Value added by economic activity at current prices, US dollars: ISIC rev. 3 C-E less D, over GDP, 2024',
+        'UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 C-E less D, over GDP, 2024',
         2024,
         'Mining and utilities together are 21.5% of GDP. What the ground earns is 22.8% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 1.6%. The branch is too small for both, so each was cut to 88%.',
       ),

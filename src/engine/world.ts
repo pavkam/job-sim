@@ -23,7 +23,7 @@ import { beyondLimits, beyondReal } from './model/beyond';
 import { debtOfAll } from './model/debt';
 import { beyondSpans } from './model/spans';
 import type { BankAbroad } from './model/money';
-import type { Abroad, Simulation } from './model/run';
+import type { Abroad, Simulation } from './model/simulation';
 import { linkBanks } from './banks';
 import { linkOwners } from './owners';
 import type { Pace } from './pace';

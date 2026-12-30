@@ -39,6 +39,15 @@ export interface RentNow {
   readonly landlordsCut: number;
 }
 
+/** What rents did, by month, index 0 is the start. */
+export interface RentsByMonth {
+  /** Rent of each fifth against the start, after inflation. */
+  readonly fifths: readonly Float64Array[];
+  readonly saved: Float64Array;
+  readonly landlordsLose: Float64Array;
+  readonly taxLost: Float64Array;
+}
+
 /** Where nobody knows who rents, no rent moves. */
 export const NO_RENT: RentNow = {
   rents: [1, 1, 1, 1, 1],

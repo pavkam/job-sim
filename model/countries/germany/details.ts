@@ -1093,21 +1093,21 @@ export const companies = {
     ),
   ),
   lostToCrime: estimated(
-    ofGdp(0.00166),
-    method.businessCrimeFromShrink,
-    from.sensormaticShrink2017.at(
-      'Sensormatic Global Shrink Index 2017-2018, Figure 2.3 (1.43% of sales, USD 6.28 bn) / World Bank NY.GDP.MKTP.CD 2017',
-      2017,
-      note.businessCrimeCost15,
+    ofGdp(0.000119),
+    method.businessCrimeFromPolice,
+    from.bkaPks2024T07.at(
+      'PKS 2024 Tabelle 07, Schadenssumme of keys *10*00, *15*00, *25*00 and *45*00; over Eurostat GDP 2024 (4386940 m EUR)',
+      2024,
+      'Only theft from business premises that the police recorded. Fraud and theft that nobody reports are not in it, so this is a low figure',
     ),
   ),
   theftInsured: estimated(
-    ofGdp(0.000147),
-    method.insuredTheftSum,
-    from.gdvTheft2024.at(
-      'GDV via cash-online (4 April 2025): 350 m EUR for burglaries in homes; GDV via autohaus.de: 293 m EUR for stolen cars; over Eurostat GDP 2024 (4386940 m EUR)',
+    ofGdp(0.0002),
+    method.insuredTheftFromPolice,
+    from.bkaPks2024T07.at(
+      'PKS 2024 Tabelle 07, Schadenssumme of keys 435*00 (burglary of homes) and ***100 (motor cars); over Eurostat GDP 2024 (4386940 m EUR)',
       2024,
-      'Home burglary and stolen cars only; theft from firms and bicycles is not in it, so this is a low figure',
+      'The value the police recorded as taken. Not all of it is insured and some cars are found again, so this is likely a high figure',
     ),
   ),
   capital: measured(

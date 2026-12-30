@@ -32,7 +32,7 @@ A test: in a 2020-like run the resident unemployment rate should rise by about 1
 - `benefit_months` 34.5 and `benefit_replacement` 0.395 are medians of AUS, NZL, KOR and JPN. With coverage 0 they do nothing today. Real: Jobseeker Support, 6 months, at most S$6,000 (US$4,589).
 - `workforce` 3,518,830 (ILO modelled) against 4,092,100 by MOM (resident labour force mid-2025 plus foreign workforce Dec 2025), 16% more; 7% more without domestic workers. Recorded as `differs_open` in `data/checks/economy_countries.csv`.
 - `savings_months` 3.4 is a fill; CPF balances are not in it and are mostly locked.
-- `office_vacancy` 9.3% comes from Savills' European spotlight; it isn't about Singapore.
+- `office_vacancy` 6.25% is a normal level from a study of US cities in the 1980s; Singapore publishes its own figure, which we have not yet read.
 - `sector_value_added` is our split of the World Bank's three sectors; real estate at 15.9% of GDP looks high. Not checked against SingStat yet.
 - Wealth, income sources, saving by tenth: all fills from other rich countries.
 - Homes follow the US-shaped loan and price rule. They shouldn't (section 2).

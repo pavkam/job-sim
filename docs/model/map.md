@@ -79,11 +79,9 @@ Yes, where a slump took it. Let the state buy less, up to 6% of GDP after two ye
 
 ## Where to cut
 
-- **Everybody meets in the wiring.** Of 96 landings in `run.ts` in three days, 78 touched the 525 lines that tie the parts together.
-- **And in five lists:** `indicators.ts`, `causes.ts`, `explain.ts`, `effects.ts` and `month.ts`, which says what crosses from part to part. Of 103 changes to the first, 92 only added lines. The last changed 26 times: 262 lines came and 16 went.
-- **The first four are cut:** each part has its own file in `contract/indicators/` and in `engine/model/series/`. A test makes sure that nothing stands in two of them.
-- **So two pieces of work, with the same numbers to the last bit** (the golden test proves it). Each part keeps its own causes, facts and effects, and the lists are put together from them (step 8 of [ARCHITECTURE.md](../ARCHITECTURE.md#5-the-way-there)). And each part ties itself in, so `run.ts` holds only the order.
-- **The parts:** people and work, companies, households and owners, homes and banks, state, money, world. What crosses a border is in `month.ts`: `Work`, `MoneyNow`, `Wanted` and `PeopleNow`. These borders aren't fixed yet, every new rule adds to them. So the cut also gives each part its own piece of `month.ts`, and a change to what others read is announced.
+- **Everybody met in the wiring.** Of 96 landings in `run.ts` in three days, 78 touched the 525 lines that tied the parts together. And in five lists: `indicators.ts`, `causes.ts`, `explain.ts`, `effects.ts` and `month.ts`. Of 103 changes to the first, 92 only added lines.
+- **Both are cut now, with the same numbers to the last bit.** Each part ties itself in (`engine/model/parts/`), keeps its own causes, facts and studies (`engine/model/series/`) and its own indicators (`contract/indicators/`). `run.ts` holds only the order.
+- **The parts:** people and work, companies, households and owners, homes and banks, state, money, world. What crosses a border is in `engine/model/month/`: `Work`, `MoneyNow`, `Wanted` and `PeopleNow`, one file for each writer. These borders aren't fixed yet, every new rule adds to them, so a change to what others read is announced.
 
 ## How we stop writing things twice
 

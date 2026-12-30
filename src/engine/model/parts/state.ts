@@ -1,0 +1,94 @@
+/** The state's books and its debt. */
+import { factOf } from '../../../contract';
+import { sharesOf, timesOf } from '../claims';
+import { ownCode } from '../currency';
+import type { Labour } from '../labour';
+import type { PeopleNow, Wanted, Work } from '../month';
+import { beginState } from '../state';
+import { beginStateDebt } from '../stateDebt';
+import type { Households } from './households';
+import type { Prices } from './money';
+import type { Setting } from './setting';
+
+export function beginStateBooks(
+  setting: Setting,
+  labour: Labour,
+  { benefitPay, benefitPayBefore, theft }: Households,
+  { dealings, last }: Prices,
+) {
+  const {
+    country,
+    definition,
+    start,
+    fact,
+    gdp0,
+    e,
+    profits0,
+    heldAtStart,
+    taxOnPay,
+    policing,
+    healthPerIll,
+    base,
+    taxes,
+    kept,
+    stateCut,
+    book,
+  } = setting;
+  const { supportPay, support0, savedCost, statePay } = labour;
+
+  const taxesAtWork = definition.taxation.rule({ brings: taxes, onPay: taxOnPay });
+  const debtYears = factOf(country, 'debt_maturity')?.value ?? 1;
+  const stateDebt = beginStateDebt({
+    owed0: base.debtOwed,
+    rate0: fact('interest_rate_debt'),
+    inflation: factOf(country, 'inflation_expected')?.value ?? 0,
+    years: debtYears,
+    heldBy: heldAtStart,
+  });
+  // What the central bank does to its rate doesn't reach what the state pays yet. First comes a rule for what lenders expect of it in
+  // the years ahead: with today's, they'd take each cut to last for ever (docs/model/state-budget-plan.md).
+  const bankMoved = (): number => 0;
+  const expectedMoved = (): number => 0;
+  const state = beginState(e, {
+    start,
+    taxes: taxesAtWork,
+    kept,
+    priceLevel: () => last()?.homePrice ?? 1,
+    owes: timesOf(
+      (factOf(country, 'public_debt')?.value ?? 0) * gdp0,
+      sharesOf(country, 'state_debt_in_currency', ownCode(definition.money.currency)),
+    ),
+    weigh: dealings.weigh,
+    gdp0,
+    profits0,
+    benefitPay,
+    supportPay,
+    benefitPayBefore,
+    support0,
+    healthPerIll,
+    policing,
+    theft,
+    debt: stateDebt,
+    bankMoved,
+    expectedMoved,
+    rateOnDebt: fact('interest_rate_debt'),
+    stateCut,
+    statePay,
+    savedCost,
+  });
+
+  return {
+    state,
+    /** What those who hold its debt here have more to spend from the interest, after tax, dollars a year. */
+    interestHere: (): number => {
+      const { toSpend, taxed } = stateDebt.interest(bankMoved());
+      return toSpend - taxesAtWork.onInterest(taxed, start.labourIncome);
+    },
+    keepTheBooks: (month: number, work: Work, wanted: Wanted, now: PeopleNow): void => {
+      dealings.weighAgain(month, last());
+      state.step(month, work, wanted, now, book);
+      dealings.trade(month, wanted.lostAbroad);
+    },
+  };
+}
+export type StateBooks = ReturnType<typeof beginStateBooks>;

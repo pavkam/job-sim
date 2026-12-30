@@ -14,7 +14,8 @@ import {
 import { parseCsv } from '../src/engine/csv';
 import { toEffect, type PackedEffect } from '../src/engine/files';
 import { withOwnRules } from '../src/engine/model/define';
-import { beginRun, type Abroad, type Simulation } from '../src/engine/model/run';
+import { beginRun } from '../src/engine/model/run';
+import type { Abroad, Simulation } from '../src/engine/model/simulation';
 import { TAXONOMY } from '../src/engine/taxonomy';
 import { runWorld, scenarioIn } from '../src/engine/world';
 import type { Country } from './kit/country';

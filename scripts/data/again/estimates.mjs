@@ -226,7 +226,6 @@ function society() {
   const women = worldBank('SP.DYN.AMRT.FE');
   const badLoans = worldBank('FB.AST.NPER.ZS');
   const credit = worldBank('FD.AST.PRVT.GD.ZS');
-  const gdp = worldBank('NY.GDP.MKTP.CD');
   const answers = ['fin24ba', 'fin24bb', 'fin24bc', 'fin24bd'].map(code => worldBank(code, '&source=28'));
   const edges = [0, 0.5, 1.5, 2.5, 4];
   const months = shares => {
@@ -264,18 +263,14 @@ function society() {
       value: (at(credit, fact) / 100) * 0.1585,
       note: `${again}. The European ratio (0.158) was not worked out again`,
     })),
-    ...by('business_crime_from_shrink').map(fact => ({
-      fact,
-      value: (Number(/USD ([\d.]+) bn/.exec(fact.locator)[1]) * 1e9) / at(gdp, fact),
-      note: 'GDP read again at the World Bank, the losses taken from the locator',
-    })),
-    ...by('insured_theft_scaled').map(fact => ({
-      fact,
-      value:
-        valueOf('DEU', 'insured_theft_losses') *
-        Math.min(3, Math.max(0.2, valueOf(fact.iso3, 'theft_rate') / german)),
-    })),
-    ...by('insured_theft_sum').map(fact => ({ fact, value: (350 + 293) / 4_386_940, note: said })),
+    ...['business_crime_scaled', 'insured_theft_scaled'].flatMap(method =>
+      by(method).map(fact => ({
+        fact,
+        value:
+          valueOf('DEU', fact.indicator) *
+          Math.min(3, Math.max(0.2, valueOf(fact.iso3, 'theft_rate') / german)),
+      })),
+    ),
     ...by('office_loans_eba').map(fact => ({
       fact,
       value:

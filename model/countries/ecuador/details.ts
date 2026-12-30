@@ -332,9 +332,9 @@ export const work = {
 
 export const jobLoss = {
   benefitMonths: estimated(
-    months(8.5),
+    months(6),
     method.fillMedian,
-    from.ourFill.at('Median of 20 countries: Upper-middle income', 2025, note.benefitMonths),
+    from.ourFill.at('Median of 14 countries: Upper-middle income', 2025, note.benefitMonths),
   ),
   assistance: estimated(
     share(0.07),
@@ -913,19 +913,19 @@ export const companies = {
     ),
   ),
   lostToCrime: estimated(
-    ofGdp(0.00113),
+    ofGdp(0.000024),
     method.gapMedianPeers,
-    from.sensormaticShrink2017.at(
-      'median of 3 countries with the same income level: BRA CHN MEX',
-      2017,
-      note.businessCrimeCost8,
+    from.bkaPks2024T07.at(
+      'median of 6 countries with the same income level: ALB MKD MNE SRB TUR XKX',
+      2024,
+      note.businessCrimeCost9,
     ),
   ),
   theftInsured: estimated(
-    ofGdp(0.000029),
+    ofGdp(0.00004),
     method.gapMedianPeers,
-    from.gdvTheft2024.at(
-      'median of 6 countries with the same income level: MNE MKD ALB SRB TUR XKX',
+    from.bkaPks2024T07.at(
+      'median of 6 countries with the same income level: ALB MKD MNE SRB TUR XKX',
       2024,
       note.insuredTheftLosses9,
     ),
@@ -969,12 +969,12 @@ export const banks = {
     ),
   ),
   officesEmpty: estimated(
-    share(0.093),
-    method.officeVacancyRegional,
-    from.savillsEuropeOfficeQ32025.at(
-      'Savills, European Office Occupational Spotlight Q3 2025, p. 2: average European office vacancy 9.3%',
-      2025,
-      note.officeVacancy2,
+    share(0.0625),
+    method.officeVacancyNatural,
+    from.shillingVacancy1992.at(
+      'Shilling, Sirmans and Corgel, Journal of Urban Economics 31, pp. 140-143: mean natural vacancy rates from 3.91% to 8.59%; we take the middle',
+      1992,
+      note.officeVacancy,
     ),
   ),
 } satisfies Partial<Country['banks']>;
@@ -1186,7 +1186,7 @@ export const abroad = {
     method.debtCurrency,
   ),
   ownsIn: estimated(
-    share({ USD: 0.6387, EUR: 0.1796, other: 0.1817 }),
+    share({ USD: 0.6929, EUR: 0.1085, other: 0.1986 }),
     method.currencySharesFilled,
     from.imfIipSplit.at(
       'IMF IIP, ECU, A_P, by kind, 2025; currencies of each kind from the sources in the note',

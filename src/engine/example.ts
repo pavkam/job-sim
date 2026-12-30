@@ -47,7 +47,8 @@ import {
 import type { Port, PortEvents } from './client';
 import { createHost, type Host } from './host';
 import type { Response } from './messages';
-import { simulate, type Abroad } from './model/run';
+import { simulate } from './model/run';
+import type { Abroad } from './model/simulation';
 import { TAXONOMY } from './taxonomy';
 
 const NAMES: Readonly<Record<string, string>> = {

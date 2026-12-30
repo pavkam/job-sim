@@ -252,12 +252,6 @@ export const benefitLawSecondUkr = source({
   url: 'https://news.dtkt.ua/society/community/87611-iakii-maksimalnii-termin-nadannia-dopomogi-po-bezrobittiu-pid-cas-diyi-vs',
   read: '2026-12-30',
 });
-export const benefitLawCoe = source({
-  title: 'MISSCEO 2022, comparative table on unemployment',
-  publisher: 'Council of Europe',
-  url: 'https://rm.coe.int/missceo-2022-unemployment-en/1680af75b7',
-  read: '2026-12-30',
-});
 export const benefitLawDza = source({
   title: 'Social security of employees in Algeria',
   publisher: 'CLEISS',
@@ -671,12 +665,6 @@ export const companyLossesPhl = source({
   title: 'Tax reform act of 1997, section 34(D)(3)',
   publisher: 'The Lawphil Project',
   url: 'https://lawphil.net/statutes/repacts/ra1997/ra_8424_1997.html',
-  read: '2026-12-30',
-});
-export const companyLossesTable = source({
-  title: 'International Tax Competitiveness Index 2026, source data',
-  publisher: 'Tax Foundation',
-  url: 'https://raw.githubusercontent.com/TaxFoundation/international-tax-competitiveness-index/master/source_data/index_data_2026.csv',
   read: '2026-12-30',
 });
 export const figaro = source({
@@ -1109,13 +1097,6 @@ export const wbQedsCurrency = source({
   title: 'Quarterly External Debt Statistics SDDS: debt in domestic and in foreign currency',
   publisher: 'World Bank',
   url: 'https://databank.worldbank.org/source/quarterly-external-debt-statistics-sdds',
-  read: '2026-12-30',
-});
-export const bls2015 = source({
-  title:
-    'International Currency Exposures, Valuation Effects and the Global Financial Crisis: data for 117 countries',
-  publisher: 'Benetrix, Lane and Shambaugh',
-  url: 'https://agustinbenetrix.org/data/',
   read: '2026-12-30',
 });
 export const brzozaKotlowski2016 = source({
@@ -2259,16 +2240,58 @@ export const mlitHousingSurvey = source({
   url: 'https://www.mlit.go.jp/report/press/content/002012180.pdf',
   read: '2026-12-30',
 });
+export const acprHomeLoans2025 = source({
+  title: 'Le financement de l’habitat en 2025, Analyses et synthèses 183 (in French)',
+  publisher: 'Autorité de contrôle prudentiel et de résolution, France',
+  url: 'https://acpr.banque-france.fr/system/files/2026-07/202607_AS183_Financement_habitat_2025.pdf',
+  read: '2026-12-30',
+});
+export const bancaItaliaCredit2026 = source({
+  title: 'La domanda e l’offerta di credito a livello territoriale, July 2026 (in Italian)',
+  publisher: "Banca d'Italia",
+  url: 'https://www.bancaditalia.it/pubblicazioni/economie-regionali/2026/2026-0021/index.html',
+  read: '2026-12-30',
+});
+export const bancoPortugalLoans2025 = source({
+  title: 'Macroprudential measures in Portugal, progress report, March 2025',
+  publisher: 'Banco de Portugal',
+  url: 'https://www.bportugal.pt/sites/default/files/documents/2025-05/acompanhamento_recomendacao_macroprudencial_2025_en.pdf',
+  read: '2026-12-30',
+});
+export const bankaSlovenijeLoans2025 = source({
+  title: 'Banka Slovenije’s measures mean that credit standards remain adequate',
+  publisher: 'Banka Slovenije',
+  url: 'https://www.bsi.si/en/media/posts/banka-slovenije-s-measures-mean-that-credit-standards-remain-adequate-despite-the-many-external-risks-and-shocks',
+  read: '2026-12-30',
+});
+export const latvijasBankaStability2026 = source({
+  title: 'Financial Stability Report 2026',
+  publisher: 'Latvijas Banka',
+  url: 'https://datnes.latvijasbanka.lv/fsp/FSP_2026_EN.pdf',
+  read: '2026-12-30',
+});
+export const suomenPankkiMaturities2026 = source({
+  title: 'Housing loan maturities have lengthened, 27 March 2026',
+  publisher: 'Bank of Finland',
+  url: 'https://www.suomenpankki.fi/en/statistics/statistical-news/mfi-balance-sheet/2026/housing-loan-maturities-have-lengthened/',
+  read: '2026-12-30',
+});
+export const ineMortgages202512 = source({
+  title: 'Estadística de Hipotecas, December 2025 (in Spanish)',
+  publisher: 'Instituto Nacional de Estadística, Spain',
+  url: 'https://www.ine.es/dyngs/Prensa/H1225.htm',
+  read: '2026-12-30',
+});
+export const centralBankIrelandLoans = source({
+  title: 'New Mortgage Lending Statistics',
+  publisher: 'Central Bank of Ireland',
+  url: 'https://opendata.centralbank.ie/dataset/lti-ltv-distribution-share-of-loans',
+  read: '2026-12-30',
+});
 export const mojPossession2026 = source({
   title: 'Mortgage and landlord possession statistics, April to June 2026',
   publisher: 'Ministry of Justice, United Kingdom',
   url: 'https://www.gov.uk/government/statistics/mortgage-and-landlord-possession-statistics-april-to-june-2026/mortgage-and-landlord-possession-statistics-april-to-june-2026',
-  read: '2026-12-30',
-});
-export const oecdPropertyTaxValues2014 = source({
-  title: 'The recurrent tax on immovable property: coverage, assessment and valuation, 2014',
-  publisher: 'OECD',
-  url: 'https://oecd.org/content/dam/oecd/en/topics/policy-sub-issues/fiscal-federalism-network/coverage-assessment-and-valuation-oecd-countries-2014.pdf',
   read: '2026-12-30',
 });
 export const oecdEo120 = source({
@@ -2276,13 +2299,6 @@ export const oecdEo120 = source({
     'Economic Outlook No 120: headline inflation, and harmonised headline inflation for the euro area, projections 2026 and 2027',
   publisher: 'OECD',
   url: 'https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO@DF_EO,1.6/.CPI_YTYPCT.A?startPeriod=2026&endPeriod=2028',
-  read: '2026-12-29',
-});
-export const adbAdoDec2026 = source({
-  title:
-    'Asian Development Outlook December 2026, Table 1: GDP growth rate and inflation, December forecasts for 2026 and 2027',
-  publisher: 'Asian Development Bank',
-  url: 'https://www.adb.org/sites/default/files/publication/1190496/asian-development-outlook-december-2026.pdf',
   read: '2026-12-29',
 });
 export const cbTargetAlb = source({
@@ -2620,13 +2636,6 @@ export const ecbBulgariaEuro = source({
   url: 'https://www.ecb.europa.eu/euro/changeover/bulgaria/html/index.en.html',
   read: '2026-12-29',
 });
-export const irrEra2026 = source({
-  title:
-    'Ilzetzki, Reinhart and Rogoff: de facto exchange rate arrangements, fine classification, monthly 1940-2025 (Beta version, last update 5 October 2026)',
-  publisher: 'Ilzetzki Reinhart Rogoff',
-  url: 'https://www.ilzetzki.com/irr-data',
-  read: '2026-12-29',
-});
 export const policyRates = source({
   title: 'Central bank policy rates (WS_CBPOL)',
   publisher: 'Bank for International Settlements',
@@ -2822,10 +2831,10 @@ export const eurostatCofog = source({
 });
 export const unSnaMainAggregates = source({
   title:
-    'National Accounts: Analysis of Main Aggregates (AMA), GDP and its breakdown at current prices in US Dollars',
-  publisher: 'United Nations Statistics Division',
-  url: 'https://unstats.un.org/unsd/snaama/downloads',
-  read: '2026-12-29',
+    'National Accounts Estimates of Main Aggregates, GDP and its breakdown at current prices in US Dollars',
+  publisher: 'United Nations Statistics Division, read at UNdata',
+  url: 'https://data.un.org/Data.aspx?d=SNAAMA&f=grID%3a101',
+  read: '2026-12-30',
 });
 export const unWpp2024 = source({
   title: 'World Population Prospects 2024: total population by sex, medium variant',
@@ -2916,9 +2925,9 @@ export const undataAccounts = source({
 });
 export const unAmaBranches = source({
   title:
-    'National Accounts Main Aggregates: value added by economic activity at current prices in US dollars, all countries',
-  publisher: 'United Nations Statistics Division',
-  url: 'https://unstats.un.org/unsd/snaama/Downloads',
+    'National Accounts Estimates of Main Aggregates: value added by economic activity at current prices in US dollars, all countries',
+  publisher: 'United Nations Statistics Division, read at UNdata',
+  url: 'https://data.un.org/Data.aspx?d=SNAAMA&f=grID%3a201',
   read: '2026-12-30',
 });
 export const eurostatDebtCurrency = source({
@@ -3613,12 +3622,6 @@ export const fdicBankfindSummary = source({
   url: 'https://banks.data.fdic.gov/api/summary',
   read: '2026-12-29',
 });
-export const unIgme2020 = source({
-  title: 'Levels and trends in child mortality, report 2020, on the ranges of its estimates',
-  publisher: 'UN Inter-agency Group for Child Mortality Estimation',
-  url: 'https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/un-igme-child-mortality-report-2020.pdf.pdf',
-  read: '2026-12-30',
-});
 export const iloFarmStatus = source({
   title: 'Employment by sex, status in employment and economic activity',
   publisher: 'ILO',
@@ -3902,29 +3905,11 @@ export const worldBankBirths = source({
   url: 'https://data.worldbank.org/indicator/SP.DYN.IMRT.IN',
   read: '2026-12-30',
 });
-export const whoGhoImr = source({
-  title: 'Global Health Observatory: infant mortality rate by sex',
-  publisher: 'World Health Organization',
-  url: 'https://www.who.int/data/gho',
-  read: '2026-12-30',
-});
-export const aimTable = source({
-  title: 'Monetary policy frameworks by country and year, 1974 to 2023',
-  publisher: 'Heriot-Watt University',
-  url: 'https://monetaryframeworks.org/wp-content/uploads/2025/01/globalclassification_update_2024_1.xlsx',
-  read: '2026-12-30',
-});
 export const aimOecca = source({
   title:
     'Monetary policy frameworks, notes on single countries: other Europe, Caucasus and Central Asia',
   publisher: 'Heriot-Watt University',
   url: 'https://monetaryframeworks.org/wp-content/uploads/2022/11/individual-country-details-oecca-nov-2022.pdf',
-  read: '2026-12-30',
-});
-export const aimHandbook = source({
-  title: 'State of the art of inflation targeting, handbook 29',
-  publisher: 'Bank of England',
-  url: 'https://www.bankofengland.co.uk/-/media/boe/files/ccbs/resources/state-of-the-art-inflation-targeting',
   read: '2026-12-30',
 });
 export const aimEuro = source({
@@ -4171,20 +4156,6 @@ export const oecdHealthRemun = source({
     'Remuneration of health professionals (DF_REMUN), annual income as a factor of the average annual wage',
   publisher: 'OECD Health Statistics',
   url: 'https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_REAC_EMP@DF_REMUN/all',
-  read: '2026-12-29',
-});
-export const wid = source({
-  title:
-    'World Inequality Database: pre-tax national income share by tenth (sptinc992j), bulk download',
-  publisher: 'World Inequality Lab',
-  url: 'https://wid.world/bulk_download/wid_all_data.zip',
-  read: '2026-12-29',
-});
-export const witsComtrade = source({
-  title:
-    'WITS TradeStats: export trade value by partner, all products (UN Comtrade data), 2022 and 2023',
-  publisher: 'World Bank, World Integrated Trade Solution',
-  url: 'https://wits.worldbank.org/API/V1/SDMX/V21/datasource/tradestats-trade/reporter/DEU/year/2022/partner/all/product/Total/indicator/XPRT-TRD-VL',
   read: '2026-12-29',
 });
 export const eurostatCo3 = source({
@@ -4558,6 +4529,13 @@ export const eurostatCrisisAccounts = source({
     'National accounts of the years of past crises: GDP and its parts, homes built, the state, and kinds of business',
   publisher: 'Eurostat',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table',
+  read: '2026-12-30',
+});
+export const oecdCrisisAccounts = source({
+  title:
+    'Annual national accounts of the years of past crises: GDP by spending and income, homes built, the state, and kinds of business',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/',
   read: '2026-12-30',
 });
 export const undataPay = source({
@@ -6080,24 +6058,6 @@ export const wbWdiLifeExpectancy = source({
   url: 'https://data.worldbank.org/indicator/SP.DYN.LE00.IN',
   read: '2026-12-29',
 });
-export const whoGhoHomicide = source({
-  title: 'Estimates of rates of homicides per 100 000 population, VIOLENCE_HOMICIDERATE',
-  publisher: 'World Health Organization, Global Health Observatory',
-  url: 'https://ghoapi.azureedge.net/api/VIOLENCE_HOMICIDERATE',
-  read: '2026-12-29',
-});
-export const whoGhoSuicide = source({
-  title: 'Crude suicide rates (per 100 000 population), SDGSUICIDE',
-  publisher: 'World Health Organization, Global Health Observatory',
-  url: 'https://ghoapi.azureedge.net/api/SDGSUICIDE',
-  read: '2026-12-29',
-});
-export const whoGhoLifeExpectancy = source({
-  title: 'Life expectancy at birth (years), WHOSIS_000001',
-  publisher: 'World Health Organization, Global Health Observatory',
-  url: 'https://ghoapi.azureedge.net/api/WHOSIS_000001',
-  read: '2026-12-29',
-});
 export const blsCpsFlows = source({
   title:
     'Labor force flows unemployed to employed (LNS17100000) and unemployment level (LNS13000000)',
@@ -6161,29 +6121,18 @@ export const credailyMoodys2025 = source({
   url: 'https://www.credaily.com/briefs/office-vacancy-hits-20-6-in-us-as-leasing-demand-slumps/',
   read: '2026-12-29',
 });
-export const savillsEuropeOfficeQ32025 = source({
-  title: 'European Office Occupational Spotlight Q3 2025',
-  publisher: 'Savills',
-  url: 'https://pdf.euro.savills.co.uk/european/european-commercial-markets/european-office-occupational-spotlight-q3-2025.pdf',
-  read: '2026-12-29',
+export const shillingVacancy1992 = source({
+  title:
+    'Natural office vacancy rates: some additional estimates (J. D. Shilling, C. F. Sirmans, J. B. Corgel)',
+  publisher: 'Journal of Urban Economics 31, 1992; copy in eCommons, Cornell University',
+  url: 'https://ecommons.cornell.edu/bitstreams/e9f562f1-1c6a-4d57-a65c-bc50eb37a02e/download',
+  read: '2026-12-30',
 });
-export const sensormaticShrink2017 = source({
-  title: 'Global Shrink Index 2017-2018',
-  publisher: 'Sensormatic Solutions and IHL Group',
-  url: 'https://ram.memberclicks.net/assets/docs/Sensormatic-Global-Shrink-Index.pdf',
-  read: '2026-12-29',
-});
-export const gdvTheft2024 = source({
-  title: 'GDV theft statistics 2024: home burglary (cash-online) and car theft (autohaus.de)',
-  publisher: 'GDV, as reported by cash-online and autohaus.de',
-  url: 'https://www.cash-online.de/a/gdv-einbruchserie-kostet-versicherer-350-millionen-euro-695409/ and https://www.autohaus.de/nachrichten/schadenbusiness/kfz-diebstahlreport-2024-versicherer-zahlen-ueber-290-millionen-euro-fuer-gestohlene-autos-3712146',
-  read: '2026-12-29',
-});
-export const adacCarTheft = source({
-  title: 'Kfz-Diebstahl-Statistik',
-  publisher: 'ADAC',
-  url: 'https://www.adac.de/news/kfz-diebstahl-statistik/',
-  read: '2026-12-29',
+export const bkaPks2024T07 = source({
+  title: 'Polizeiliche Kriminalstatistik 2024, Tabelle 07: offences by value of damage',
+  publisher: 'Bundeskriminalamt',
+  url: 'https://www.bka.de/SharedDocs/Downloads/DE/Publikationen/PolizeilicheKriminalstatistik/2024/Bund/Faelle/BU-F-07-T07-Schaden_xls.xlsx?__blob=publicationFile&v=2',
+  read: '2026-12-30',
 });
 export const eurostatLfsiLongQ = source({
   title: 'Labour market transitions - quarterly data (lfsi_long_q)',
@@ -6411,13 +6360,6 @@ export const iloEmpEc2 = source({
   url: 'https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_EC2_NB_A&lang=en&type=both&format=.csv&channel=ilostat',
   read: '2026-12-28',
 });
-export const eccbBopBpm6 = source({
-  title:
-    'Balance of payments transactions (BPM6), annual, by member country: travel credit and debit',
-  publisher: 'Eastern Caribbean Central Bank',
-  url: 'https://www.eccb-centralbank.org/statistics-category/external-sector/balance-of-payments-transactions-bpm6-f16/a',
-  read: '2026-12-29',
-});
 export const mmaMsNov2026 = source({
   title: 'Monthly Statistics, November 2026: tourism indicators, travel receipts',
   publisher: 'Maldives Monetary Authority',
@@ -6464,12 +6406,6 @@ export const ecMercosurInterim = source({
   title: 'Provisional application of the EU-Mercosur agreement',
   publisher: 'European Commission',
   url: 'https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/mercosur/eu-mercosur-agreement/factsheet-provisional-application-eu-mercosur-agreement-how-export-agricultural-goods_en',
-  read: '2026-12-30',
-});
-export const witsCustoms = source({
-  title: 'TradeStats: customs rates applied and most favoured nation, and imports, by partner',
-  publisher: 'World Bank, World Integrated Trade Solution',
-  url: 'https://wits.worldbank.org/',
   read: '2026-12-30',
 });
 export const usafactsCustoms = source({
@@ -6573,5 +6509,11 @@ export const iloWorkplaceSize = source({
   title: 'Employment by sex, economic activity and establishment size',
   publisher: 'ILO',
   url: 'https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_EST_NB_A',
+  read: '2026-12-30',
+});
+export const whoGhoImr = source({
+  title: 'Global Health Observatory: infant mortality rate by sex',
+  publisher: 'World Health Organization',
+  url: 'https://www.who.int/data/gho',
   read: '2026-12-30',
 });

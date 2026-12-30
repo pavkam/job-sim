@@ -78,6 +78,6 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 ## In the code
 
-- The order of a month: [`runMonth`](../../src/engine/model/month.ts), with the stages it calls in [`Stages`](../../src/engine/model/month.ts). [`beginRun`](../../src/engine/model/run.ts) wires them together for a country from blocks of their own, such as [`beginLabour`](../../src/engine/model/labour.ts), [`beginOutput`](../../src/engine/model/output.ts), [`beginState`](../../src/engine/model/state.ts) and [`beginHousing`](../../src/engine/model/housing.ts), [`beginWorry`](../../src/engine/model/worry.ts) and [`beginMoney`](../../src/engine/model/money.ts).
+- The order of a month: [`runMonth`](../../src/engine/model/month.ts), with the stages it calls in [`Stages`](../../src/engine/model/month.ts). [`beginRun`](../../src/engine/model/run.ts) puts the parts of a country in order, each of which begins in [`parts`](../../src/engine/model/parts) from blocks of its own, such as [`beginLabour`](../../src/engine/model/labour.ts), [`beginOutput`](../../src/engine/model/output.ts), [`beginState`](../../src/engine/model/state.ts) and [`beginHousing`](../../src/engine/model/housing.ts), [`beginWorry`](../../src/engine/model/worry.ts) and [`beginMoney`](../../src/engine/model/money.ts).
 - Whole people: [`Ledger`](../../src/engine/model/ledger.ts).
 - Series and their causes: [`Book`](../../src/engine/model/book.ts).

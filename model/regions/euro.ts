@@ -4,19 +4,19 @@
  */
 import { countryModel, type Country } from '../kit/country';
 import { estimated, share } from '../kit/number';
-import { officeVacancyRegional } from '../methods';
+import { officeVacancyNatural } from '../methods';
 import { euro } from '../money/euro';
-import { savillsEuropeOfficeQ32025 } from '../sources';
+import { shillingVacancy1992 } from '../sources';
 
 const banks = {
-  /** Nobody publishes it country by country, so each gets the average of Europe's large cities. */
+  /** No open figure country by country, so each gets what is normal for a market at rest. */
   officesEmpty: estimated(
-    share(0.093),
-    officeVacancyRegional,
-    savillsEuropeOfficeQ32025.at(
-      'European Office Occupational Spotlight Q3 2025, p. 2',
-      2025,
-      'The European average of the large office cities Savills follows, given to each European country; single cities range from under 3% to 17.5% (Dublin)',
+    share(0.0625),
+    officeVacancyNatural,
+    shillingVacancy1992.at(
+      'Journal of Urban Economics 31, pp. 140-143: mean natural vacancy rates from 3.91% to 8.59%; we take the middle',
+      1992,
+      'What is normal for a market at rest, from US cities in the 1980s. It says nothing about how many offices stand empty here today',
     ),
   ),
 } satisfies Partial<Country['banks']>;

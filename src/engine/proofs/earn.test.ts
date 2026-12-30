@@ -16,7 +16,8 @@ import {
 import { openLibrary } from '../data/library';
 import { explainRun } from '../explain';
 import { partBelow, payAt, type Kind } from '../model/earnings';
-import { beginRun, simulate, type Simulation } from '../model/run';
+import { beginRun, simulate } from '../model/run';
+import type { Simulation } from '../model/simulation';
 import { TAXONOMY } from '../taxonomy';
 import { apart, byGroup, openProofs, told } from './cases';
 

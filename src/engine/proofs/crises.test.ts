@@ -10,7 +10,8 @@ import { emptyScenario, factOf, GROUP_IDS } from '../../contract';
 import { keptByOwners, lendingOf, wherePayGoes } from '../accounts';
 import { followJobs, lostByKind } from '../compare';
 import type { PackedKind } from '../files';
-import { simulate, type Missing } from '../model/run';
+import { simulate } from '../model/run';
+import type { Missing } from '../model/simulation';
 import { TAXONOMY } from '../taxonomy';
 import { apart, openProofs } from './cases';
 

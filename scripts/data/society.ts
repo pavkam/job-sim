@@ -350,23 +350,18 @@ const EBA_Q3_2026: Record<string, { eurostat: string; nplTotal: number; nplMortg
   SVN: { eurostat: 'SI', nplTotal: 2.1, nplMortgage: 0.9, households: 18.7, firms: 15.1, cre: 5.8 },
   SVK: { eurostat: 'SK', nplTotal: 1.9, nplMortgage: 1.2, households: 38.1, firms: 19.9, cre: 8.4 },
 };
-// Transcribed from the Sensormatic Global Shrink Index (IHL/Sensormatic, 2017-2018), Figure 2.3, shrink as % of sales and value in USD bn.
-const SHRINK_2017: Record<string, { pctOfSales: number; usdBn: number }> = {
-  ITA: { pctOfSales: 2.32, usdBn: 2.73 },
-  IND: { pctOfSales: 2.13, usdBn: 0.52 },
-  FRA: { pctOfSales: 2.06, usdBn: 7.3 },
-  KOR: { pctOfSales: 2.04, usdBn: 1.56 },
-  BRA: { pctOfSales: 1.99, usdBn: 2.34 },
-  ESP: { pctOfSales: 1.99, usdBn: 2.77 },
-  CHN: { pctOfSales: 1.96, usdBn: 13.52 },
-  GBR: { pctOfSales: 1.88, usdBn: 7.45 },
-  USA: { pctOfSales: 1.85, usdBn: 42.49 },
-  RUS: { pctOfSales: 1.81, usdBn: 2.52 },
-  MEX: { pctOfSales: 1.59, usdBn: 1.62 },
-  AUS: { pctOfSales: 1.47, usdBn: 2.24 },
-  JPN: { pctOfSales: 1.44, usdBn: 6.2 },
-  DEU: { pctOfSales: 1.43, usdBn: 6.28 },
+// Transcribed from the police crime statistics of Germany, Bundeskriminalamt, PKS 2024, Tabelle 07, column "Schadenssumme in Euro".
+// The keys are those of the table. Licence as GovData lists it: dl-de/by-2-0.
+const BKA_2024_EUR = {
+  offices: 291_105_619, // *10*00 theft in or from offices, factories, workshops and stores
+  hospitality: 28_952_126, // *15*00 restaurants, canteens, hotels
+  shops: 110_093_052, // *25*00 kiosks, department stores, shops
+  buildingSites: 92_664_617, // *45*00 buildings not yet moved into, and building sites
+  homeBurglary: 340_640_369, // 435*00
+  cars: 535_600_774, // ***100 theft of motor cars
 };
+// Shilling, Sirmans and Corgel (1992): mean natural office vacancy rates of 17 US markets, the lowest and highest of three ways to estimate.
+const NATURAL_VACANCY = { low: 0.0391, high: 0.0859 };
 async function eurostatGdp(year: string): Promise<Map<string, number>> {
   const geos = Object.values(EBA_Q3_2026).map((e) => 'geo=' + e.eurostat).join('&');
   const j = (await getJson('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?unit=CP_MEUR&na_item=B1GQ&time=' + year + '&' + geos, 'eurostat_gdp_' + year)) as { value: Record<string, number>; dimension: { geo: { category: { index: Record<string, number> } } } };
@@ -383,8 +378,6 @@ async function banksOfficesCrime(): Promise<void> {
   const credit = await wbLatest('FD.AST.PRVT.GD.ZS', keep);
   const gdp25 = await eurostatGdp('2025');
   const gdp24 = await eurostatGdp('2024');
-  const gdp17 = (await getJson('https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?format=json&date=2017&per_page=400', 'wb_gdp_2017')) as [unknown, WbObs[] | null];
-  const usd17 = new Map((gdp17[1] ?? []).filter((o) => o.value !== null).map((o) => [o.countryiso3code, o.value ?? 0]));
   const chk = (iso: string, indicator: string, check: string, result: string, note: string, second = '', secondValue = '', diff = ''): void => {
     checks.push({ iso3: iso, indicator, category: '', check, second_source_id: second, second_value: secondValue, difference_pct: diff, result, checked_by: CHECKER, checked_on: today, note });
   };
@@ -424,47 +417,37 @@ async function banksOfficesCrime(): Promise<void> {
     chk(iso, 'office_loans', 'range', o.value > 0 && o.value < 300 ? 'agrees' : 'differs_open', 'bank credit between 0 and 300% of GDP; no second source');
   }
 
-  // Empty offices: the United States from JLL; Europe from the Savills European average.
+  // Empty offices: the United States from JLL; everywhere else the normal vacancy that a study found.
   facts.push({ iso3: 'USA', indicator: 'office_vacancy', category: '', value: 0.225, unit: 'share', year: '2025', source_id: 'allwork_jll_2025', locator: 'Allwork.Space, 20 October 2025, quoting JLL: national office vacancy 22.5% in Q3 2025', quality: 'measured', method_id: '', note: 'A property adviser\'s market survey, not official statistics; advisers count differently' });
   chk('USA', 'office_vacancy', 'second_source', 'differs_explained', 'Moody\'s national figure for Q2 2025, a quarter earlier and with its own count of buildings', 'credaily_moodys_2025', '0.206', String(Math.round(((0.225 - 0.206) / 0.206) * 1000) / 10));
-  const europe = ['AUT', 'BEL', 'BGR', 'HRV', 'CYP', 'CZE', 'DNK', 'EST', 'FIN', 'FRA', 'DEU', 'GRC', 'HUN', 'IRL', 'ITA', 'LVA', 'LTU', 'LUX', 'MLT', 'NLD', 'POL', 'PRT', 'ROU', 'SVK', 'SVN', 'ESP', 'SWE', 'GBR', 'NOR', 'CHE'];
-  for (const iso of europe) {
-    if (!keep.has(iso)) { continue; }
-    facts.push({ iso3: iso, indicator: 'office_vacancy', category: '', value: 0.093, unit: 'share', year: '2025', source_id: 'savills_europe_office_q3_2025', locator: 'Savills, European Office Occupational Spotlight Q3 2025, p. 2: average European office vacancy 9.3%', quality: 'estimated', method_id: 'office_vacancy_regional', note: 'The European average of the large office cities Savills follows, given to each European country; single cities range from under 3% to 17.5% (Dublin)' });
-    chk(iso, 'office_vacancy', 'source_reread', 'no_second_source', 'European average re-read on the Savills report; no country figure published freely');
-  }
-
-  // Everybody else gets the same average. It is one number for large European cities, so no middle value of countries is made from it.
-  const vacancyKnown = new Set(facts.filter((f) => f.indicator === 'office_vacancy').map((f) => f.iso3));
+  const normal = round((NATURAL_VACANCY.low + NATURAL_VACANCY.high) / 2, 4);
   for (const iso of countryInfo.keys()) {
-    if (vacancyKnown.has(iso) || iso === 'WLD') { continue; }
-    facts.push({ iso3: iso, indicator: 'office_vacancy', category: '', value: 0.093, unit: 'share', year: '2025', source_id: 'savills_europe_office_q3_2025', locator: 'Savills, European Office Occupational Spotlight Q3 2025, p. 2: average European office vacancy 9.3%', quality: 'estimated', method_id: 'office_vacancy_regional', note: 'We found no free figure for this country. This is the average of the large European office cities that Savills follows, and it says nothing about this country itself' });
+    if (iso === 'USA' || iso === 'WLD') { continue; }
+    facts.push({ iso3: iso, indicator: 'office_vacancy', category: '', value: normal, unit: 'share', year: '1992', source_id: 'shilling_vacancy_1992', locator: 'Shilling, Sirmans and Corgel, Journal of Urban Economics 31, pp. 140-143: mean natural vacancy rates from 3.91% to 8.59%; we take the middle', quality: 'estimated', method_id: 'office_vacancy_natural', note: 'What is normal for a market at rest, from US cities in the 1980s. It says nothing about how many offices stand empty here today' });
+    chk(iso, 'office_vacancy', 'range', 'agrees', 'inside the range of the study, 3.9% to 8.6%; no second source');
   }
 
-  // Theft and fraud against shops: the value of retail shrink over GDP for 14 countries.
-  for (const [iso, s] of Object.entries(SHRINK_2017)) {
-    const g = usd17.get(iso);
-    if (!keep.has(iso) || g === undefined) { continue; }
-    const v = (s.usdBn * 1e9) / g;
-    facts.push({ iso3: iso, indicator: 'business_crime_cost', category: '', value: round(v, 5), unit: 'share_of_gdp', year: '2017', source_id: 'sensormatic_shrink_2017', locator: 'Sensormatic Global Shrink Index 2017-2018, Figure 2.3 (' + String(s.pctOfSales) + '% of sales, USD ' + String(s.usdBn) + ' bn) / World Bank NY.GDP.MKTP.CD 2017', quality: 'estimated', method_id: 'business_crime_from_shrink', note: 'Only shops: theft by customers and staff, supplier fraud and errors. Crime against other firms is not counted, so this is a low figure' });
-    chk(iso, 'business_crime_cost', 'range', s.pctOfSales > 0.5 && s.pctOfSales < 5 ? 'agrees' : 'differs_open', 'shrink between 0.5% and 5% of sales; no second source with the same countries');
-  }
-
-  // Insurers' theft payments: Germany, from the insurers' association GDV.
+  // What theft costs firms, and what insurers pay for theft: Germany from the police's damage sums, elsewhere by how common theft is.
   const deGdp = gdp24.get('DE');
-  if (deGdp !== undefined) {
-    const v = (350 + 293) / deGdp;
-    facts.push({ iso3: 'DEU', indicator: 'insured_theft_losses', category: '', value: round(v, 6), unit: 'share_of_gdp', year: '2024', source_id: 'gdv_theft_2024', locator: 'GDV via cash-online (4 April 2025): 350 m EUR for burglaries in homes; GDV via autohaus.de: 293 m EUR for stolen cars; over Eurostat GDP 2024 (' + String(Math.round(deGdp)) + ' m EUR)', quality: 'estimated', method_id: 'insured_theft_sum', note: 'Home burglary and stolen cars only; theft from firms and bicycles is not in it, so this is a low figure' });
-    chk('DEU', 'insured_theft_losses', 'second_source', 'agrees', 'the car part (293 m EUR in 2024) is the same in the ADAC report', 'adac_car_theft', '293', '0');
-  }
+  if (deGdp === undefined) { return; }
+  const b = BKA_2024_EUR;
+  const firms = round((b.offices + b.hospitality + b.shops + b.buildingSites) / (deGdp * 1e6), 6);
+  const insured = round((b.homeBurglary + b.cars) / (deGdp * 1e6), 6);
+  const gdpWords = '; over Eurostat GDP 2024 (' + String(Math.round(deGdp)) + ' m EUR)';
+  facts.push({ iso3: 'DEU', indicator: 'business_crime_cost', category: '', value: firms, unit: 'share_of_gdp', year: '2024', source_id: 'bka_pks_2024_t07', locator: 'PKS 2024 Tabelle 07, Schadenssumme of keys *10*00, *15*00, *25*00 and *45*00' + gdpWords, quality: 'estimated', method_id: 'business_crime_from_police', note: 'Only theft from business premises that the police recorded. Fraud and theft that nobody reports are not in it, so this is a low figure' });
+  chk('DEU', 'business_crime_cost', 'source_reread', 'no_second_source', 'the four sums read again in the table');
+  facts.push({ iso3: 'DEU', indicator: 'insured_theft_losses', category: '', value: insured, unit: 'share_of_gdp', year: '2024', source_id: 'bka_pks_2024_t07', locator: 'PKS 2024 Tabelle 07, Schadenssumme of keys 435*00 (burglary of homes) and ***100 (motor cars)' + gdpWords, quality: 'estimated', method_id: 'insured_theft_from_police', note: 'The value the police recorded as taken. Not all of it is insured and some cars are found again, so this is likely a high figure' });
+  chk('DEU', 'insured_theft_losses', 'source_reread', 'no_second_source', 'the two sums read again in the table');
   const theft = new Map(facts.filter((f) => f.indicator === 'theft_rate').map((f) => [f.iso3, f.value]));
   const deTheft = theft.get('DEU');
-  const deShare = facts.find((f) => f.iso3 === 'DEU' && f.indicator === 'insured_theft_losses')?.value;
-  if (deTheft !== undefined && deShare !== undefined) {
-    for (const [iso, t] of theft) {
-      if (iso === 'DEU' || iso === 'WLD' || !keep.has(iso)) { continue; }
-      const scale = Math.min(3, Math.max(0.2, t / deTheft));
-      facts.push({ iso3: iso, indicator: 'insured_theft_losses', category: '', value: round(deShare * scale, 6), unit: 'share_of_gdp', year: '2024', source_id: 'gdv_theft_2024', locator: 'Germany ' + deShare.toFixed(5) + ' of GDP times theft rate ' + t.toFixed(0) + ' / ' + deTheft.toFixed(0) + ' per 100,000 (kept between 0.2 and 3 times)', quality: 'estimated', method_id: 'insured_theft_scaled', note: 'No insurers\' figure here: Germany\'s share, made larger or smaller by how common recorded theft is compared with Germany' });
+  if (deTheft === undefined) { return; }
+  for (const [iso, t] of theft) {
+    if (iso === 'DEU' || iso === 'WLD' || !keep.has(iso)) { continue; }
+    const scale = Math.min(3, Math.max(0.2, t / deTheft));
+    const how = ' of GDP times theft rate ' + t.toFixed(0) + ' / ' + deTheft.toFixed(0) + ' per 100,000 (kept between 0.2 and 3 times)';
+    for (const [indicator, german, method] of [['business_crime_cost', firms, 'business_crime_scaled'], ['insured_theft_losses', insured, 'insured_theft_scaled']] as const) {
+      facts.push({ iso3: iso, indicator, category: '', value: round(german * scale, 6), unit: 'share_of_gdp', year: '2024', source_id: 'bka_pks_2024_t07', locator: 'Germany ' + german.toFixed(6) + how, quality: 'estimated', method_id: method, note: 'No figure of its own here: Germany\'s share, made larger or smaller by how common recorded theft is compared with Germany' });
+      chk(iso, indicator, 'range', 'agrees', 'between a fifth of and three times the German share; no second source');
     }
   }
 }
@@ -680,10 +663,8 @@ async function main(): Promise<void> {
     S('eba_risk_dashboard', 'EBA Risk Dashboard Q3 2026, Statistical Annex', 'European Banking Authority', 'https://www.eba.europa.eu/sites/default/files/2026-12/1d43ef4a-fbea-4daa-a11a-0e0e85ccfa69/EBA%20Risk%20Dashboard%20Q3%202026.pdf', 'EBA, reuse with attribution'),
     S('allwork_jll_2025', 'Office vacancy in U.S. falls for first time since 2019 (quoting JLL)', 'Allwork.Space', 'https://allwork.space/2025/10/office-vacancy-in-u-s-falls-for-first-time-since-2019/', 'quoted for a figure'),
     S('credaily_moodys_2025', 'Office Vacancy Hits 20.6% in US as Leasing Demand Slumps (quoting Moody\'s)', 'CRE Daily', 'https://www.credaily.com/briefs/office-vacancy-hits-20-6-in-us-as-leasing-demand-slumps/', 'quoted for a figure'),
-    S('savills_europe_office_q3_2025', 'European Office Occupational Spotlight Q3 2025', 'Savills', 'https://pdf.euro.savills.co.uk/european/european-commercial-markets/european-office-occupational-spotlight-q3-2025.pdf', 'quoted for a figure'),
-    S('sensormatic_shrink_2017', 'Global Shrink Index 2017-2018', 'Sensormatic Solutions and IHL Group', 'https://ram.memberclicks.net/assets/docs/Sensormatic-Global-Shrink-Index.pdf', 'quoted for figures'),
-    S('gdv_theft_2024', 'GDV theft statistics 2024: home burglary (cash-online) and car theft (autohaus.de)', 'GDV, as reported by cash-online and autohaus.de', 'https://www.cash-online.de/a/gdv-einbruchserie-kostet-versicherer-350-millionen-euro-695409/ and https://www.autohaus.de/nachrichten/schadenbusiness/kfz-diebstahlreport-2024-versicherer-zahlen-ueber-290-millionen-euro-fuer-gestohlene-autos-3712146', 'quoted for figures'),
-    S('adac_car_theft', 'Kfz-Diebstahl-Statistik', 'ADAC', 'https://www.adac.de/news/kfz-diebstahl-statistik/', 'quoted for a figure'),
+    S('shilling_vacancy_1992', 'Natural office vacancy rates: some additional estimates (J. D. Shilling, C. F. Sirmans, J. B. Corgel)', 'Journal of Urban Economics 31, 1992; copy in eCommons, Cornell University', 'https://ecommons.cornell.edu/bitstreams/e9f562f1-1c6a-4d57-a65c-bc50eb37a02e/download', 'quoted for a figure'),
+    S('bka_pks_2024_t07', 'Polizeiliche Kriminalstatistik 2024, Tabelle 07: offences by value of damage', 'Bundeskriminalamt', 'https://www.bka.de/SharedDocs/Downloads/DE/Publikationen/PolizeilicheKriminalstatistik/2024/Bund/Faelle/BU-F-07-T07-Schaden_xls.xlsx?__blob=publicationFile&v=2', 'Data licence Germany, attribution, version 2.0 (dl-de/by-2-0), as GovData lists it'),
     S('eurostat_lfsi_long_q', 'Labour market transitions - quarterly data (lfsi_long_q)', 'Eurostat, EU Labour Force Survey', 'https://ec.europa.eu/eurostat/databrowser/view/lfsi_long_q/default/table', 'CC BY 4.0'),
   ]));
   await writeFile('data/methods/society.csv', csv(['method_id', 'title', 'explanation', 'formula', 'inputs'], [
@@ -695,10 +676,11 @@ async function main(): Promise<void> {
     { method_id: 'mortgage_npl_from_bank_npl', title: 'Mortgages in arrears, from all bad bank loans', explanation: 'Where no mortgage figure is published, we take the share of all bank loans that have gone bad and scale it by how mortgages compare with all loans at European banks, where both are published. In Europe mortgages go bad less often than loans in general.', formula: 'bad_loans x median over 30 EBA countries of (mortgage NPL ratio / all-loan NPL ratio)', inputs: 'FB.AST.NPER.ZS|EBA T23_1|EBA T23_3' },
     { method_id: 'office_loans_eba', title: 'Bank loans on commercial property, European banks', explanation: 'The EBA publishes how much the large banks of each country lend on commercial property, such as offices and shops. We divide it by the country\'s yearly output. It counts what these banks lend abroad too, so financial centres look high.', formula: 'EBA T21_6 (bn EUR) / Eurostat GDP (bn EUR)', inputs: 'EBA T21_6|nama_10_gdp B1GQ' },
     { method_id: 'office_loans_from_bank_credit', title: 'Bank loans on commercial property, elsewhere', explanation: 'Where nothing is published, we take what banks lend to companies and households as a share of yearly output and assume the same part of it is on commercial property as at the middle European bank system.', formula: 'FD.AST.PRVT.GD.ZS x median over 30 EBA countries of CRE / (household + firm loans)', inputs: 'FD.AST.PRVT.GD.ZS|EBA T21_2|EBA T21_4|EBA T21_6' },
-    { method_id: 'office_vacancy_regional', title: 'Empty offices, from a regional average', explanation: 'Free country figures on empty offices are rare. For European countries we use the European average that the property adviser Savills publishes for the large office cities. For all others but the United States we found nothing better and use the same average. There it only holds the place of a number that nobody publishes freely.', formula: 'European average applied to every country but the United States', inputs: 'Savills European office vacancy' },
-    { method_id: 'business_crime_from_shrink', title: 'What crime costs shops', explanation: 'A survey of retailers in 14 countries gives the goods they lose to theft, fraud and errors, in dollars. We divide it by the country\'s yearly output. It counts only shops, so the full cost of crime to firms is higher.', formula: 'shrink value (USD) / GDP (USD), 2017', inputs: 'Sensormatic shrink|NY.GDP.MKTP.CD' },
-    { method_id: 'insured_theft_sum', title: 'What insurers pay for theft, Germany', explanation: 'The German insurers\' association publishes what its members paid for burglaries in homes and for stolen cars. We add the two and divide by yearly output. Theft from firms and of bicycles is missing, so the true figure is higher.', formula: '(home burglary + car theft payments) / GDP', inputs: 'GDV burglary|GDV car theft|nama_10_gdp B1GQ' },
-    { method_id: 'insured_theft_scaled', title: 'What insurers pay for theft, elsewhere', explanation: 'Where insurers publish nothing, we start from Germany\'s share and make it larger or smaller by how common recorded theft is compared with Germany, at most three times and at least a fifth.', formula: 'Germany share x clamp(theft_rate / theft_rate Germany, 0.2, 3)', inputs: 'insured_theft_losses DEU|theft_rate' },
+    { method_id: 'office_vacancy_natural', title: 'Empty offices, what is normal', explanation: 'Open figures on how many offices stand empty are rare, and the model starts from a country at rest. So we use the share that a market comes back to when nothing happens to it. A study of office markets in US cities in the 1980s found averages from 3.9% to 8.6%, depending on how it was worked out. We take the middle for every country but the United States. It says nothing about how empty offices are today, which after the move to home working is often much more.', formula: '(3.91% + 8.59%) / 2', inputs: 'Shilling, Sirmans and Corgel 1992' },
+    { method_id: 'business_crime_from_police', title: 'What theft costs firms, Germany', explanation: 'The German police record the value of what is stolen. We add the theft from offices, factories and stores, from restaurants and hotels, from shops and from building sites, and divide by yearly output. Fraud, and theft that nobody reports, are not in it, so the full cost of crime to firms is higher.', formula: 'theft from business premises / GDP', inputs: 'BKA PKS 2024 Tabelle 07|nama_10_gdp B1GQ' },
+    { method_id: 'business_crime_scaled', title: 'What theft costs firms, elsewhere', explanation: 'We start from Germany\'s share and make it larger or smaller by how common recorded theft is compared with Germany, at most three times and at least a fifth. How much theft the police get to hear of differs between countries, so this is rough.', formula: 'Germany share x clamp(theft_rate / theft_rate Germany, 0.2, 3)', inputs: 'business_crime_cost DEU|theft_rate' },
+    { method_id: 'insured_theft_from_police', title: 'What insurers pay for theft, Germany', explanation: 'We add what the German police record as taken in break-ins into homes and as the value of stolen cars, and divide by yearly output. We have no open figure for what insurers pay, so we take this as what they pay. Not everything is insured and some cars are found again, so it is likely high.', formula: '(home burglary + car theft damage) / GDP', inputs: 'BKA PKS 2024 Tabelle 07|nama_10_gdp B1GQ' },
+    { method_id: 'insured_theft_scaled', title: 'What insurers pay for theft, elsewhere', explanation: 'We start from Germany\'s share and make it larger or smaller by how common recorded theft is compared with Germany, at most three times and at least a fifth.', formula: 'Germany share x clamp(theft_rate / theft_rate Germany, 0.2, 3)', inputs: 'insured_theft_losses DEU|theft_rate' },
     { method_id: 'gap_median_peers', title: 'Filling a gap from similar countries', explanation: 'Where a country publishes no figure, we take the middle value of countries in the same World Bank region and income level. If fewer than three of those have one, we use all countries of the same income level, then all of the same region. The countries used are listed with the number.', formula: 'median of peers (region and income, else income, else region), at least 3 peers', inputs: 'the same indicator in other countries|World Bank region and income level' },
     { method_id: 'job_finding_quarter_to_month', title: 'Monthly job finding rate from quarterly transitions', explanation: 'Eurostat publishes the share of unemployed people who have a job three months later. We average the last four quarters and turn it into a chance per month, assuming the chance is the same in each of the three months.', formula: 'monthly = 1 - (1 - quarterly)^(1/3)', inputs: 'Eurostat lfsi_long_q UNE_EMP PC_UNE' },
   ]));

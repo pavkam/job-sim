@@ -921,19 +921,19 @@ export const companies = {
     ),
   ),
   lostToCrime: estimated(
-    ofGdp(0.0002),
-    method.businessCrimeFromShrink,
-    from.sensormaticShrink2017.at(
-      'Sensormatic Global Shrink Index 2017-2018, Figure 2.3 (2.13% of sales, USD 0.52 bn) / World Bank NY.GDP.MKTP.CD 2017',
-      2017,
-      note.businessCrimeCost15,
+    ofGdp(0.000058),
+    method.gapMedianPeers,
+    from.bkaPks2024T07.at(
+      'median of 33 countries with the same data (any country): DEU ALB AUT BEL BGR CHE CYP CZE DNK ESP FIN FRA GRC HRV IRL ISL LIE LTU LUX LVA MKD MLT MNE NLD POL PRT ROU SRB SVK SVN SWE TUR XKX',
+      2024,
+      'No published figure for this country. Estimated from similar countries (South Asia, lower middle income).',
     ),
   ),
   theftInsured: estimated(
-    ofGdp(0.000072),
+    ofGdp(0.000098),
     method.gapMedianPeers,
-    from.gdvTheft2024.at(
-      'median of 33 countries with the same data (any country): DEU BEL BGR CZE DNK IRL GRC ESP FRA HRV CYP LVA LTU LUX MLT NLD AUT POL PRT ROU SVN SVK FIN SWE ISL LIE CHE MNE MKD ALB SRB TUR XKX',
+    from.bkaPks2024T07.at(
+      'median of 33 countries with the same data (any country): DEU ALB AUT BEL BGR CHE CYP CZE DNK ESP FIN FRA GRC HRV IRL ISL LIE LTU LUX LVA MKD MLT MNE NLD POL PRT ROU SRB SVK SVN SWE TUR XKX',
       2024,
       'No published figure for this country. Estimated from similar countries (South Asia, lower middle income).',
     ),
@@ -977,12 +977,12 @@ export const banks = {
     ),
   ),
   officesEmpty: estimated(
-    share(0.093),
-    method.officeVacancyRegional,
-    from.savillsEuropeOfficeQ32025.at(
-      'Savills, European Office Occupational Spotlight Q3 2025, p. 2: average European office vacancy 9.3%',
-      2025,
-      note.officeVacancy2,
+    share(0.0625),
+    method.officeVacancyNatural,
+    from.shillingVacancy1992.at(
+      'Shilling, Sirmans and Corgel, Journal of Urban Economics 31, pp. 140-143: mean natural vacancy rates from 3.91% to 8.59%; we take the middle',
+      1992,
+      note.officeVacancy,
     ),
   ),
 } satisfies Partial<Country['banks']>;
@@ -1192,14 +1192,14 @@ export const abroad = {
     method.debtCurrency,
   ),
   ownsIn: estimated(
-    share({ own: 0.02285, USD: 0.4681, EUR: 0.1341, other: 0.3749 }),
+    share({ own: 0, USD: 0.4433, EUR: 0.2012, other: 0.3555 }),
     method.currencySharesFilled,
     from.imfIipSplit.at(
       'IMF IIP, IND, A_P, by kind, 2025; currencies of each kind from the sources in the note',
       2025,
       {
-        own: "Whole companies 16%: the money of the countries they are in, 2025; shares 1%: the IMF by currency, 2025; bonds 1%: the IMF by currency, 2025; loans and deposits 25%: the table of 2012; reserves 58%: the world's mix, with 18% gold as other. This is its own money",
-        rest: "Whole companies 16%: the money of the countries they are in, 2025; shares 1%: the IMF by currency, 2025; bonds 1%: the IMF by currency, 2025; loans and deposits 25%: the table of 2012; reserves 58%: the world's mix, with 18% gold as other",
+        own: "Whole companies 16%: the money of the countries they are in, 2025; shares 1%: the IMF by currency, 2025; bonds 1%: the IMF by currency, 2025; loans and deposits 25%: the middle of similar countries; reserves 58%: the world's mix, with 18% gold as other. This is its own money",
+        rest: "Whole companies 16%: the money of the countries they are in, 2025; shares 1%: the IMF by currency, 2025; bonds 1%: the IMF by currency, 2025; loans and deposits 25%: the middle of similar countries; reserves 58%: the world's mix, with 18% gold as other",
       },
     ),
   ),

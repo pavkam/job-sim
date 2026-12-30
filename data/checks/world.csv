@@ -2,10 +2,10 @@ iso3,indicator,category,check,second_source_id,second_value,difference_pct,resul
 TWN,average_pay,,range,,,,no_second_source,researcher-3,2026-12-30,"from 4 peers, between 26330.4 and 53224.4"
 TWN,savings_months,,range,,,,no_second_source,researcher-3,2026-12-30,"from 4 peers, between 3.395 and 3.94"
 TWN,mortgage_default_rate,,range,,,,no_second_source,researcher-3,2026-12-30,"from 4 peers, between 0.0017 and 0.0102"
-TWN,office_vacancy,,range,,,,no_second_source,researcher-3,2026-12-30,"from 4 peers, between 0.093 and 0.093"
+TWN,office_vacancy,,range,,,,no_second_source,researcher-3,2026-12-30,"from 4 peers, between 0.0625 and 0.0625"
 TWN,office_loans,,range,,,,no_second_source,researcher-3,2026-12-30,"from 4 peers, between 0.1812 and 0.3528"
-TWN,business_crime_cost,,range,,,,no_second_source,researcher-3,2026-12-30,"from 4 peers, between 0.00091 and 0.00123"
-TWN,insured_theft_losses,,range,,,,no_second_source,researcher-3,2026-12-30,"from 4 peers, between 0.000084 and 0.000084"
+TWN,business_crime_cost,,range,,,,no_second_source,researcher-3,2026-12-30,"from 4 peers, between 0.000068 and 0.000068"
+TWN,insured_theft_losses,,range,,,,no_second_source,researcher-3,2026-12-30,"from 4 peers, between 0.000114 and 0.000114"
 TWN,theft_rate,,range,,,,no_second_source,researcher-3,2026-12-30,"from 4 peers, between 1017.1 and 1017.1"
 TWN,working_age_death_rate,,range,,,,no_second_source,researcher-3,2026-12-30,"from 4 peers, between 83.7 and 115.3"
 TWN,trust_in_government,,range,,,,no_second_source,researcher-3,2026-12-30,"from 4 peers, between 0.24 and 0.415"
@@ -53,10 +53,10 @@ WLD,employment_by_sector,arts_sport,range,,,,no_second_source,researcher-3,2026-
 WLD,employment_by_sector,personal_household,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.010386) and highest (0.267036) country; no published world figure read
 WLD,savings_months,,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.55) and highest (3.97) country; no published world figure read
 WLD,mortgage_default_rate,,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.0016) and highest (0.2063) country; no published world figure read
-WLD,office_vacancy,,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.093) and highest (0.225) country; no published world figure read
+WLD,office_vacancy,,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.0625) and highest (0.225) country; no published world figure read
 WLD,office_loans,,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.0047) and highest (0.3645) country; no published world figure read
-WLD,business_crime_cost,,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.0002) and highest (0.00282) country; no published world figure read
-WLD,insured_theft_losses,,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.000029) and highest (0.000286) country; no published world figure read
+WLD,business_crime_cost,,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.000024) and highest (0.000231) country; no published world figure read
+WLD,insured_theft_losses,,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.00004) and highest (0.000389) country; no published world figure read
 WLD,theft_rate,,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (109.2) and highest (3473) country; no published world figure read
 WLD,trust_in_government,,range,,,,no_second_source,researcher-3,2026-12-30,between the lowest (0.186) and highest (0.619) country; no published world figure read
 WLD,employment_by_sector,,total,,,0.000044,agrees,researcher-3,2026-12-30,sector shares add up to 1

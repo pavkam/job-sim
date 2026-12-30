@@ -1,0 +1,29 @@
+/** What a month at work and out of work comes to, for the parts of the model that follow. */
+export interface Work {
+  /** Share of the starting workforce that lost its place at work, wherever it is now. */
+  readonly without: number;
+  /**
+   * The same people, each counted by the part of their pay after tax that nothing replaces: 1 without any income, 0.4 on benefits of
+   * 60%, and what is missing in informal work, on shorter hours or in a job from the state. Loans fail by this.
+   */
+  readonly incomeLost: number;
+  readonly labourIncome: number;
+  /** Income tax and contributions that people at work pay out of their pay, dollars a year (payTax.ts). */
+  readonly taxOnPay: number;
+  /** What people cut because they are paid less, after tax. */
+  readonly payGap: number;
+  /** The same by group, the parts of payGap. Labour's own array, read only. */
+  readonly payGapBy: Float64Array;
+  /** What everyone at work would have after tax at usual pay, by the group they came from, and by the group they work in. */
+  readonly stillAtWork: number;
+  readonly atUsualPay: number;
+  readonly payLost: number;
+  /** What the same pay buys more because prices fell, dollars a year. Part of labourIncome. */
+  readonly pricesGain: number;
+  /** What of it is left after tax. */
+  readonly pricesGainKept: number;
+  /** What buyers pay people who fell back on informal work and no longer spend at companies, dollars a year (informal.ts). */
+  readonly informalNet: number;
+  /** What companies pay less for the same work because more people look for it, dollars a year. */
+  readonly paySaved: number;
+}

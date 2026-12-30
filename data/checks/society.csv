@@ -1,18 +1,221 @@
 iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
-AUS,business_crime_cost,,range,,,,agrees,researcher-3,2026-12-29,shrink between 0.5% and 5% of sales; no second source with the same countries
-BRA,business_crime_cost,,range,,,,agrees,researcher-3,2026-12-29,shrink between 0.5% and 5% of sales; no second source with the same countries
-CHN,business_crime_cost,,range,,,,agrees,researcher-3,2026-12-29,shrink between 0.5% and 5% of sales; no second source with the same countries
-DEU,business_crime_cost,,range,,,,agrees,researcher-3,2026-12-29,shrink between 0.5% and 5% of sales; no second source with the same countries
-ESP,business_crime_cost,,range,,,,agrees,researcher-3,2026-12-29,shrink between 0.5% and 5% of sales; no second source with the same countries
-FRA,business_crime_cost,,range,,,,agrees,researcher-3,2026-12-29,shrink between 0.5% and 5% of sales; no second source with the same countries
-GBR,business_crime_cost,,range,,,,agrees,researcher-3,2026-12-29,shrink between 0.5% and 5% of sales; no second source with the same countries
-IND,business_crime_cost,,range,,,,agrees,researcher-3,2026-12-29,shrink between 0.5% and 5% of sales; no second source with the same countries
-ITA,business_crime_cost,,range,,,,agrees,researcher-3,2026-12-29,shrink between 0.5% and 5% of sales; no second source with the same countries
-JPN,business_crime_cost,,range,,,,agrees,researcher-3,2026-12-29,shrink between 0.5% and 5% of sales; no second source with the same countries
-KOR,business_crime_cost,,range,,,,agrees,researcher-3,2026-12-29,shrink between 0.5% and 5% of sales; no second source with the same countries
-MEX,business_crime_cost,,range,,,,agrees,researcher-3,2026-12-29,shrink between 0.5% and 5% of sales; no second source with the same countries
-RUS,business_crime_cost,,range,,,,agrees,researcher-3,2026-12-29,shrink between 0.5% and 5% of sales; no second source with the same countries
-USA,business_crime_cost,,range,,,,agrees,researcher-3,2026-12-29,shrink between 0.5% and 5% of sales; no second source with the same countries
+ABW,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+AFG,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+AGO,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ALB,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+AND,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ARE,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ARG,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ARM,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ASM,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ATG,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+AUS,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+AUT,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+AZE,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BDI,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BEL,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BEN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BFA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BGD,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BGR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BHR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BHS,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BIH,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BLR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BLZ,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BMU,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BOL,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BRA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BRB,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BRN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BTN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BWA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CAF,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CAN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CHE,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CHI,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CHL,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CHN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CIV,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CMR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+COD,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+COG,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+COL,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+COM,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CPV,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CRI,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CUB,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CUW,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CYM,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CYP,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CZE,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+DEU,business_crime_cost,,source_reread,,,,no_second_source,reviewer-1,2026-12-30,the sums read again in the table of the police
+DJI,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+DMA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+DNK,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+DOM,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+DZA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ECU,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+EGY,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ERI,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ESP,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+EST,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ETH,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+FIN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+FJI,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+FRA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+FRO,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+FSM,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GAB,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GBR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GEO,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GHA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GIB,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GIN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GMB,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GNB,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GNQ,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GRC,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GRD,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GRL,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GTM,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GUM,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GUY,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+HKG,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+HND,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+HRV,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+HTI,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+HUN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+IDN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+IMN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+IND,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+IRL,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+IRN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+IRQ,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ISL,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ISR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ITA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+JAM,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+JOR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+JPN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+KAZ,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+KEN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+KGZ,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+KHM,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+KIR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+KNA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+KOR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+KWT,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LAO,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LBN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LBR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LBY,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LCA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LIE,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LKA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LSO,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LTU,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LUX,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LVA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MAC,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MAF,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MAR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MCO,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MDA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MDG,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MDV,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MEX,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MHL,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MKD,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MLI,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MLT,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MMR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MNE,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MNG,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MNP,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MOZ,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MRT,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MUS,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MWI,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MYS,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NAM,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NCL,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NER,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NGA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NIC,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NLD,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NOR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NPL,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NRU,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NZL,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+OMN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PAK,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PAN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PER,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PHL,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PLW,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PNG,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+POL,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PRI,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PRK,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PRT,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PRY,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PSE,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PYF,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+QAT,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ROU,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+RUS,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+RWA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SAU,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SDN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SEN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SGP,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SLB,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SLE,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SLV,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SMR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SOM,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SRB,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SSD,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+STP,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SUR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SVK,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SVN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SWE,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SWZ,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SXM,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SYC,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SYR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TCA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TCD,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TGO,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+THA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TJK,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TKM,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TLS,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TON,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TTO,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TUN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TUR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TUV,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TZA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+UGA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+UKR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+URY,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+USA,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+UZB,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+VCT,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+VEN,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+VGB,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+VIR,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+VNM,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+VUT,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+WSM,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+XKX,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+YEM,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ZAF,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ZMB,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ZWE,business_crime_cost,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
 ABW,homicide_rate,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 AFG,homicide_rate,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 AGO,homicide_rate,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
@@ -210,7 +413,223 @@ YEM,homicide_rate,,second_source,,,,no_second_source,review,2026-12-30,"The tabl
 ZAF,homicide_rate,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ZMB,homicide_rate,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ZWE,homicide_rate,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
-DEU,insured_theft_losses,,second_source,adac_car_theft,293,0,agrees,researcher-3,2026-12-29,the car part (293 m EUR in 2024) is the same in the ADAC report
+ABW,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+AFG,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+AGO,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ALB,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+AND,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ARE,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ARG,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ARM,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ASM,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ATG,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+AUS,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+AUT,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+AZE,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BDI,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BEL,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BEN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BFA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BGD,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BGR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BHR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BHS,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BIH,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BLR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BLZ,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BMU,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BOL,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BRA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BRB,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BRN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BTN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+BWA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CAF,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CAN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CHE,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CHI,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CHL,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CHN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CIV,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CMR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+COD,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+COG,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+COL,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+COM,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CPV,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CRI,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CUB,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CUW,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CYM,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CYP,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+CZE,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+DEU,insured_theft_losses,,source_reread,,,,no_second_source,reviewer-1,2026-12-30,the sums read again in the table of the police
+DJI,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+DMA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+DNK,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+DOM,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+DZA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ECU,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+EGY,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ERI,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ESP,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+EST,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ETH,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+FIN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+FJI,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+FRA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+FRO,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+FSM,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GAB,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GBR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GEO,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GHA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GIB,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GIN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GMB,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GNB,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GNQ,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GRC,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GRD,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GRL,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GTM,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GUM,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+GUY,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+HKG,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+HND,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+HRV,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+HTI,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+HUN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+IDN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+IMN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+IND,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+IRL,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+IRN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+IRQ,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ISL,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ISR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ITA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+JAM,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+JOR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+JPN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+KAZ,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+KEN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+KGZ,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+KHM,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+KIR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+KNA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+KOR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+KWT,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LAO,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LBN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LBR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LBY,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LCA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LIE,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LKA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LSO,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LTU,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LUX,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+LVA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MAC,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MAF,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MAR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MCO,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MDA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MDG,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MDV,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MEX,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MHL,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MKD,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MLI,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MLT,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MMR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MNE,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MNG,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MNP,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MOZ,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MRT,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MUS,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MWI,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+MYS,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NAM,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NCL,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NER,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NGA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NIC,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NLD,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NOR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NPL,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NRU,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+NZL,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+OMN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PAK,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PAN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PER,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PHL,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PLW,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PNG,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+POL,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PRI,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PRK,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PRT,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PRY,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PSE,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+PYF,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+QAT,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ROU,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+RUS,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+RWA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SAU,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SDN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SEN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SGP,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SLB,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SLE,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SLV,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SMR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SOM,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SRB,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SSD,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+STP,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SUR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SVK,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SVN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SWE,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SWZ,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SXM,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SYC,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+SYR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TCA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TCD,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TGO,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+THA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TJK,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TKM,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TLS,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TON,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TTO,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TUN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TUR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TUV,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+TZA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+UGA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+UKR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+URY,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+USA,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+UZB,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+VCT,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+VEN,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+VGB,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+VIR,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+VNM,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+VUT,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+WSM,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+XKX,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+YEM,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ZAF,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ZMB,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
+ZWE,insured_theft_losses,,range,,,,agrees,reviewer-1,2026-12-30,between a fifth of and three times the German share; no second source
 AUT,job_finding_rate,,range,,,,agrees,researcher-3,2026-12-29,monthly rate between 1% and 60%; no independent second source with the same definition
 BEL,job_finding_rate,,range,,,,agrees,researcher-3,2026-12-29,monthly rate between 1% and 60%; no independent second source with the same definition
 BGR,job_finding_rate,,range,,,,agrees,researcher-3,2026-12-29,monthly rate between 1% and 60%; no independent second source with the same definition
@@ -805,37 +1224,223 @@ YEM,office_loans,,range,,,,agrees,researcher-3,2026-12-29,bank credit between 0 
 ZAF,office_loans,,range,,,,agrees,researcher-3,2026-12-29,bank credit between 0 and 300% of GDP; no second source
 ZMB,office_loans,,range,,,,agrees,researcher-3,2026-12-29,bank credit between 0 and 300% of GDP; no second source
 ZWE,office_loans,,range,,,,agrees,researcher-3,2026-12-29,bank credit between 0 and 300% of GDP; no second source
-AUT,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-BEL,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-BGR,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-CHE,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-CYP,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-CZE,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-DEU,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-DNK,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-ESP,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-EST,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-FIN,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-FRA,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-GBR,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-GRC,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-HRV,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-HUN,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-IRL,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-ITA,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-LTU,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-LUX,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-LVA,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-MLT,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-NLD,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-NOR,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-POL,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-PRT,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-ROU,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-SVK,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-SVN,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
-SWE,office_vacancy,,source_reread,,,,no_second_source,researcher-3,2026-12-29,European average re-read on the Savills report; no country figure published freely
+ABW,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+AFG,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+AGO,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+ALB,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+AND,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+ARE,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+ARG,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+ARM,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+ASM,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+ATG,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+AUS,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+AUT,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+AZE,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+BDI,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+BEL,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+BEN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+BFA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+BGD,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+BGR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+BHR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+BHS,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+BIH,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+BLR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+BLZ,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+BMU,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+BOL,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+BRA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+BRB,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+BRN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+BTN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+BWA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+CAF,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+CAN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+CHE,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+CHI,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+CHL,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+CHN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+CIV,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+CMR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+COD,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+COG,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+COL,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+COM,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+CPV,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+CRI,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+CUB,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+CUW,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+CYM,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+CYP,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+CZE,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+DEU,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+DJI,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+DMA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+DNK,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+DOM,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+DZA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+ECU,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+EGY,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+ERI,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+ESP,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+EST,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+ETH,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+FIN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+FJI,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+FRA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+FRO,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+FSM,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+GAB,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+GBR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+GEO,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+GHA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+GIB,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+GIN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+GMB,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+GNB,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+GNQ,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+GRC,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+GRD,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+GRL,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+GTM,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+GUM,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+GUY,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+HKG,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+HND,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+HRV,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+HTI,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+HUN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+IDN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+IMN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+IND,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+IRL,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+IRN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+IRQ,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+ISL,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+ISR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+ITA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+JAM,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+JOR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+JPN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+KAZ,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+KEN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+KGZ,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+KHM,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+KIR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+KNA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+KOR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+KWT,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+LAO,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+LBN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+LBR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+LBY,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+LCA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+LIE,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+LKA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+LSO,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+LTU,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+LUX,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+LVA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MAC,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MAF,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MAR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MCO,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MDA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MDG,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MDV,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MEX,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MHL,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MKD,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MLI,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MLT,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MMR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MNE,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MNG,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MNP,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MOZ,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MRT,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MUS,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MWI,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+MYS,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+NAM,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+NCL,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+NER,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+NGA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+NIC,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+NLD,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+NOR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+NPL,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+NRU,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+NZL,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+OMN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+PAK,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+PAN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+PER,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+PHL,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+PLW,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+PNG,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+POL,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+PRI,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+PRK,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+PRT,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+PRY,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+PSE,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+PYF,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+QAT,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+ROU,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+RUS,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+RWA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SAU,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SDN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SEN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SGP,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SLB,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SLE,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SLV,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SMR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SOM,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SRB,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SSD,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+STP,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SUR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SVK,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SVN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SWE,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SWZ,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SXM,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SYC,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+SYR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+TCA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+TCD,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+TGO,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+THA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+TJK,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+TKM,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+TLS,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+TON,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+TTO,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+TUN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+TUR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+TUV,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+TZA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+UGA,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+UKR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+URY,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
 USA,office_vacancy,,second_source,credaily_moodys_2025,0.206,9.2,differs_explained,researcher-3,2026-12-29,"Moody's national figure for Q2 2025, a quarter earlier and with its own count of buildings"
+UZB,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+VCT,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+VEN,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+VGB,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+VIR,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+VNM,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+VUT,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+WSM,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+XKX,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+YEM,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+ZAF,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+ZMB,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
+ZWE,office_vacancy,,range,,,,agrees,reviewer-1,2026-12-30,"inside the range of the study, 3.9% to 8.6%; no second source"
 ALB,police_officers,,range,,,,agrees,researcher-3,2026-12-29,"between 50 and 1,500 per 100,000; UNODC, the second source, was down for maintenance on 2026-12-29"
 AUT,police_officers,,range,,,,agrees,researcher-3,2026-12-29,"between 50 and 1,500 per 100,000; UNODC, the second source, was down for maintenance on 2026-12-29"
 BEL,police_officers,,range,,,,agrees,researcher-3,2026-12-29,"between 50 and 1,500 per 100,000; UNODC, the second source, was down for maintenance on 2026-12-29"

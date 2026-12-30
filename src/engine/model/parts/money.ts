@@ -1,0 +1,137 @@
+/** Prices, the bank that sets the rate, what the money is worth, and how buyers follow all that. */
+import { factOf } from '../../../contract';
+import { calmingOf } from '../calming';
+import { ownCode, ownCurrency, type Currency } from '../currency';
+import { beginDealings } from '../dealings';
+import { beginKindPrices, budgetsOf } from '../kindPrices';
+import { beginMoney, PASSED_WITHIN } from '../money';
+import type { MoneyNow, Work } from '../month';
+import { clamp } from '../numbers';
+import type { Output } from '../output';
+import { beginPull, billedAtHome } from '../pull';
+import type { Simulation } from '../simulation';
+import type { State } from '../state';
+import type { Households } from './households';
+import type { Setting } from './setting';
+
+/** What other parts did last month. Asked for late, since they run after money. */
+export interface AfterMoney {
+  readonly made: Pick<Output, 'savedPay' | 'savedBy' | 'gap'>;
+  readonly importsLost: State['importsLost'];
+  /** A country like this one with money of its own, in which the same happens. */
+  readonly alike: (currency: Currency) => Simulation;
+}
+
+export function beginPrices(
+  setting: Setting,
+  { society, tenants }: Households,
+  { made, importsLost, alike }: AfterMoney,
+) {
+  const {
+    country,
+    scenario,
+    taxonomy,
+    definition,
+    abroad,
+    probe,
+    effects,
+    start,
+    fact,
+    months,
+    gdp0,
+    sectors,
+    e,
+    base,
+    usualRise,
+    kept,
+    alone,
+    book,
+  } = setting;
+
+  /** This month's, undefined before the first. */
+  let last: MoneyNow | undefined;
+  // Where FIGARO has no table, the share of all goods used that is made abroad stands in, as for machines.
+  const madeAbroad = clamp(factOf(country, 'consumption_import_share')?.value ?? 1 - kept, 0, 1);
+  const budgets = budgetsOf(country, start, taxonomy, madeAbroad, tenants?.pay);
+  const kindPrices =
+    budgets &&
+    beginKindPrices(budgets, {
+      sales: sectors.sales.map(share => share * gdp0),
+      months,
+      passOn: effects.of('cost_price_pass_through'),
+      within: PASSED_WITHIN,
+    });
+  const moneyCode = ownCode(definition.money.currency);
+  const rateAbroad = factOf(country, 'policy_rate_abroad')?.value;
+  const dealings = beginDealings({
+    country,
+    start,
+    e,
+    effects,
+    fact,
+    currency: definition.money.currency,
+    kept,
+    alone,
+    abroad,
+    probe,
+    told: () => currency.told(),
+    importsLost,
+    profitsSent: () => society.profitsSent(),
+    likeThis: () => alike(ownCurrency(rateAbroad ?? 0)),
+  });
+  const { onePrice, wishedAbroad, priceAbroad } = dealings;
+  const currency = beginMoney(definition.money.currency, {
+    abroad: () => abroad?.bank,
+    effects,
+    alone,
+    gdp0,
+    consumption0: start.consumption,
+    investment0: start.investment,
+    calming: probe?.others ? undefined : calmingOf(country, scenario.from),
+    ...(abroad === undefined &&
+      !alone &&
+      !probe?.others &&
+      rateAbroad !== undefined && { rateAbroad, wishedAbroad }),
+    unemployment0: base.unemploymentRate,
+    payShare: start.labourIncome / gdp0,
+    usualRise,
+    months,
+    worth: dealings.worth,
+    buysAbroad: dealings.buysAbroad,
+    pricesApart: () => dealings.worthNow().pricesApart ?? 0,
+    // Read from the month before: output runs after money.
+    savedPay: () => made.savedPay(),
+    gap: () => made.gap(),
+    ...(kindPrices && {
+      inPrices: paySaved => kindPrices.save(made.savedBy(), paySaved / start.labourIncome),
+    }),
+    madeAtHome: 1 - (budgets?.all.abroad ?? madeAbroad),
+    ...(tenants && {
+      savedOnRent: () => tenants.now().saved / (budgets?.spending ?? start.consumption),
+    }),
+    ...(probe?.pricesTimes !== undefined && { pricesTimes: probe.pricesTimes }),
+  });
+  const pull = beginPull(e, {
+    kept,
+    onePrice,
+    billedAtHome: billedAtHome(country, moneyCode),
+    moved: abroad?.moved,
+    // The world run compares the prices of all countries itself. In a run of one, others go through the same until their banks can do
+    // what this one can't.
+    ...(abroad === undefined && !alone && { priceAbroad }),
+  });
+
+  return {
+    kindPrices,
+    currency,
+    dealings,
+    pull,
+    last: () => last,
+    moveMoney: (month: number, work: Work): MoneyNow => {
+      last = currency.step(month, work, book);
+      kindPrices?.note(month, last.importsDearer);
+      return last;
+    },
+  };
+}
+export type Prices = ReturnType<typeof beginPrices>;

@@ -1018,19 +1018,19 @@ export const companies = {
     ),
   ),
   lostToCrime: estimated(
-    ofGdp(0.00113),
-    method.businessCrimeFromShrink,
-    from.sensormaticShrink2017.at(
-      'Sensormatic Global Shrink Index 2017-2018, Figure 2.3 (1.99% of sales, USD 2.34 bn) / World Bank NY.GDP.MKTP.CD 2017',
-      2017,
-      note.businessCrimeCost15,
+    ofGdp(0.000024),
+    method.gapMedianPeers,
+    from.bkaPks2024T07.at(
+      'median of 6 countries with the same income level: ALB MKD MNE SRB TUR XKX',
+      2024,
+      note.businessCrimeCost9,
     ),
   ),
   theftInsured: estimated(
-    ofGdp(0.000029),
+    ofGdp(0.00004),
     method.gapMedianPeers,
-    from.gdvTheft2024.at(
-      'median of 6 countries with the same income level: MNE MKD ALB SRB TUR XKX',
+    from.bkaPks2024T07.at(
+      'median of 6 countries with the same income level: ALB MKD MNE SRB TUR XKX',
       2024,
       note.insuredTheftLosses9,
     ),
@@ -1074,12 +1074,12 @@ export const banks = {
     ),
   ),
   officesEmpty: estimated(
-    share(0.093),
-    method.officeVacancyRegional,
-    from.savillsEuropeOfficeQ32025.at(
-      'Savills, European Office Occupational Spotlight Q3 2025, p. 2: average European office vacancy 9.3%',
-      2025,
-      note.officeVacancy2,
+    share(0.0625),
+    method.officeVacancyNatural,
+    from.shillingVacancy1992.at(
+      'Shilling, Sirmans and Corgel, Journal of Urban Economics 31, pp. 140-143: mean natural vacancy rates from 3.91% to 8.59%; we take the middle',
+      1992,
+      note.officeVacancy,
     ),
   ),
 } satisfies Partial<Country['banks']>;

@@ -42,7 +42,7 @@ The 2020 test for the code: the jobs lost in towns should mostly reappear as low
 - `informal_share` 63.2% (ILO, 2024) against 52.4% (NSO 2025). The definitions differ: NSO counts workers with no social security from their work. Recorded as `differs_explained`.
 - `unemployment_rate` 0.6% (ILO modelled) against 0.7% (NSO Q4 2025). They agree within rounding.
 - `public_debt` 64.7% agrees with the IMF's 64.8%.
-- `office_vacancy` is the European average (Savills Europe). It says nothing about Bangkok.
+- `office_vacancy` is a normal level from a study of US cities in the 1980s. It says nothing about Bangkok.
 - Our model has no farm to go back to. Unemployment and the loss of spending will be too high, and the fall in pay too small.
 
 ## 5. Industries that work differently here

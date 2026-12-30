@@ -184,7 +184,7 @@ export const currencyShares: Method = {
 export const currencySharesFilled: Method = {
   title: 'Which money it is owed and owned in, filled where nobody tells',
   explanation:
-    "The same sum over the kinds. Where a country doesn't tell the IMF its currencies, we take the next best source, and the note of each record names it.\n\nWhat it owes\n\nThe World Bank has for 45 countries how much of the debt abroad is in the country's own money. For the rest we take the middle of countries with similar income. The part in foreign money is split as the debt abroad of the state is, else as in a table of 117 countries for 2012.\n\nWhat it owns\n\nShares and bonds go by the IMF's table by currency, or by the money of the country where they are. Companies go by the money of the country where they are. Loans and deposits go by the table for 2012, or by the middle of countries with similar income. Reserves get the world's mix, because most central banks keep theirs secret. Gold counts as other.",
+    "The same sum over the kinds. Where a country doesn't tell the IMF its currencies, we take the next best source, and the note of each record names it.\n\nWhat it owes\n\nThe World Bank has for 45 countries how much of the debt abroad is in the country's own money. For the rest we take the middle of countries with similar income. The part in foreign money is split as the debt abroad of the state is, else as in the middle of countries with similar income.\n\nWhat it owns\n\nShares and bonds go by the IMF's table by currency, or by the money of the country where they are. Companies go by the money of the country where they are. Loans and deposits go by the middle of countries with similar income, or of all countries that tell where none of that income does. Reserves get the world's mix, because most central banks keep theirs secret. Gold counts as other.",
 };
 export const debtCosts: Method = {
   title: 'What the state pays on new debt',
@@ -315,6 +315,11 @@ export const taiwanSpending: Method = {
   title: 'What the state spends in Taiwan',
   explanation:
     'The IMF counts the budgets of Taiwan’s government at all levels but leaves out its social insurances (health, pensions, work accidents, unemployment). For other countries they are included, and Taiwan’s taxes include what people and companies pay into them. So we add these contributions to the spending and take it that the insurances pay out as much as they collect. In truth they may save a part or spend more.',
+};
+export const worldOfAccounts: Method = {
+  title: 'The world as the sum of the countries',
+  explanation:
+    'The United Nations table lists countries and no total for the world. The world is the sum of all countries in it, for GDP and for each part, and each part is then taken over that GDP. It comes out within a third of a point of GDP of the total that the United Nations Statistics Division publishes itself.',
 };
 export const bankLoansOther: Method = {
   title: 'Bank loans to all other countries',
@@ -516,6 +521,11 @@ export const homeLoanMiddle: Method = {
   explanation:
     'The source gives a range, or one number for each group of buyers or kind of home, and no average of all. We took the middle.',
 };
+export const homeLoanGroups: Method = {
+  title: 'The average of two groups of buyers',
+  explanation:
+    'The source gives one average for people who buy their first home and one for those who buy again. We weighed each by its number of loans.',
+};
 export const homesSold: Method = {
   title: 'Homes sold in a year',
   explanation:
@@ -530,11 +540,6 @@ export const homeTaxGdp: Method = {
   title: 'Tax on homes where only the tax of all owners is known',
   explanation:
     'The country reports the yearly tax on land and buildings for all owners together, firms too. We gave homes the middle share of the countries that report both.',
-};
-export const homeTaxRenewal: Method = {
-  title: 'How fast the taxed value follows the price',
-  explanation:
-    'Many countries tax a home by an old value in a register. If values are renewed every three years, a third of a change in price reaches the tax in an average year. If they are never renewed, or the tax goes by area or by consumer prices, nothing does: 0.',
 };
 export const homeLendingMedian: Method = {
   title: 'Home loans and sales where nothing was found',
@@ -1354,25 +1359,30 @@ export const officeLoansFromBankCredit: Method = {
   explanation:
     'Where nothing is published, we take what banks lend to companies and households as a share of yearly output and assume the same part of it is on commercial property as at the middle European bank system.',
 };
-export const officeVacancyRegional: Method = {
-  title: 'Empty offices, from a regional average',
+export const officeVacancyNatural: Method = {
+  title: 'Empty offices, what is normal',
   explanation:
-    'Free country figures on empty offices are rare. For European countries we use the European average that the property adviser Savills publishes for the large office cities. For all others but the United States we found nothing better and use the same average. There it only holds the place of a number that nobody publishes freely.',
+    'Open figures on how many offices stand empty are rare, and the model starts from a country at rest. So we use the share that a market comes back to when nothing happens to it. A study of office markets in US cities in the 1980s found averages from 3.9% to 8.6%, depending on how it was worked out. We take the middle for every country but the United States. It says nothing about how empty offices are today, which after the move to home working is often much more.',
 };
-export const businessCrimeFromShrink: Method = {
-  title: 'What crime costs shops',
+export const businessCrimeFromPolice: Method = {
+  title: 'What theft costs firms, Germany',
   explanation:
-    "A survey of retailers in 14 countries gives the goods they lose to theft, fraud and errors, in dollars. We divide it by the country's yearly output. It counts only shops, so the full cost of crime to firms is higher.",
+    'The German police record the value of what is stolen. We add the theft from offices, factories and stores, from restaurants and hotels, from shops and from building sites, and divide by yearly output. Fraud, and theft that nobody reports, are not in it, so the full cost of crime to firms is higher.',
 };
-export const insuredTheftSum: Method = {
+export const businessCrimeScaled: Method = {
+  title: 'What theft costs firms, elsewhere',
+  explanation:
+    "We start from Germany's share and make it larger or smaller by how common recorded theft is compared with Germany, at most three times and at least a fifth. How much theft the police get to hear of differs between countries, so this is rough.",
+};
+export const insuredTheftFromPolice: Method = {
   title: 'What insurers pay for theft, Germany',
   explanation:
-    "The German insurers' association publishes what its members paid for burglaries in homes and for stolen cars. We add the two and divide by yearly output. Theft from firms and of bicycles is missing, so the true figure is higher.",
+    'We add what the German police record as taken in break-ins into homes and as the value of stolen cars, and divide by yearly output. We have no open figure for what insurers pay, so we take this as what they pay. Not everything is insured and some cars are found again, so it is likely high.',
 };
 export const insuredTheftScaled: Method = {
   title: 'What insurers pay for theft, elsewhere',
   explanation:
-    "Where insurers publish nothing, we start from Germany's share and make it larger or smaller by how common recorded theft is compared with Germany, at most three times and at least a fifth.",
+    "We start from Germany's share and make it larger or smaller by how common recorded theft is compared with Germany, at most three times and at least a fifth.",
 };
 export const gapMedianPeers: Method = {
   title: 'Filling a gap from similar countries',
@@ -1464,25 +1474,10 @@ export const travelShareGdp: Method = {
   explanation:
     "The IMF balance of payments counts, in US dollars, what visitors from abroad spend in a country on lodging, food, local transport, shopping and the like (travel credit), and what the country's own people spend when they travel abroad (travel debit). Fares for flights and ships to and from the country are not included: they are counted as transport. We divide by the country's GDP in US dollars of the same year from the World Bank and take the newest year that both publish. Travel credit includes students and patients from abroad and the purchases of short-term foreign workers, so it is a little more than tourism alone.",
 };
-export const customsOther: Method = {
-  title: 'Customs on goods from all other partners',
-  explanation:
-    'The partners that make up 95% of what a country buys abroad have a row each. This is the rest: the average of their rates, each counted by how much is bought from it.',
-};
 export const customsUsa: Method = {
   title: 'American customs today',
   explanation:
     'The United States raised its customs in 2025 and changed them several times since. Tables of rates are too old for that. So we take the customs that were counted at the border in one month and divide them by what the goods were worth.',
-};
-export const customsUnion: Method = {
-  title: 'No customs inside a customs union',
-  explanation:
-    'Members of a customs union take no customs from each other. We set 0 where the source has nothing or lacks the agreements of this country, and only for a union that works: at least four of five of its members take less than a fifth of the full rate from each other. Where a union is one mostly on paper, the rate that is really taken stays.\n\nWhich agreement counts between two countries? The deepest one that both are in: a customs union before free trade before a partial agreement. Germany and France share many agreements, for example the one of the European Union with Japan, but between them the union counts.',
-};
-export const customsFullEu: Method = {
-  title: 'What members of the European Union would take from each other without the union',
-  explanation:
-    'Nobody publishes this, since no customs are taken there. We used the average of the full rates that this member takes on goods from outside the union, each counted by how much is bought. Goods from other members are different goods, for example more cars and food, so the true rate could be higher.',
 };
 export const wealthByAsset: Method = {
   title: 'What households own by kind of asset',

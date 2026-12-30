@@ -1,6 +1,6 @@
 /** What households, companies and other countries want to buy, compared with the start, by reason. */
 import type { Pull } from './pull';
-import type { Abroad, Missing } from './run';
+import type { Abroad, Missing } from './simulation';
 import type { Book } from './book';
 import { beginCapital } from './capital';
 import {

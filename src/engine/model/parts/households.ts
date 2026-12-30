@@ -1,0 +1,151 @@
+/** Those who live here: what they have, whether they rent, what they fear, and what becomes of trust, theft and unrest. */
+import { factOf } from '../../../contract';
+import { hash, random } from '../../random';
+import { Distribution } from '../distribution';
+import { beginEarnings } from '../earnings';
+import type { Labour } from '../labour';
+import type { PeopleNow, Work } from '../month';
+import { beginSociety, infantsAt } from '../society';
+import { FIFTHS, tenantsOf, type RentsByMonth } from '../tenants';
+import { beginTheft } from '../theft';
+import { beginWorry } from '../worry';
+import type { Setting } from './setting';
+
+/** `priceLevel`: prices without rents this month, 1 at the start. */
+export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: () => number) {
+  const {
+    country,
+    scenario,
+    taxonomy,
+    abroad,
+    effects,
+    start,
+    fact,
+    months,
+    total,
+    gdp0,
+    jobs0,
+    working0,
+    e,
+    profits0,
+    ownedAbroad,
+    ownedHere,
+    societyAt,
+    base,
+    taxes,
+    groupPay,
+    groupMarketPay,
+    book,
+  } = setting;
+  const {
+    replaced,
+    afterTax,
+    averageAfterTax,
+    supportPay,
+    informal,
+    informalEarned,
+    support0,
+    statePay,
+    stateKept,
+  } = labour;
+
+  const benefitPay = afterTax.map(own => own * replaced);
+  /** What someone gets who was on benefits before the shock. Today's rules hold for them, whatever the scenario says. */
+  const benefitPayBefore = averageAfterTax * fact('benefit_replacement');
+  const incomes = new Distribution(country, months, {
+    jobs: jobs0,
+    pay: Float64Array.from(afterTax),
+    onBenefits: new Float64Array(jobs0.length),
+    benefitPay,
+    benefitsBefore: start.onBenefits,
+    benefitPayBefore,
+    onSupport: support0,
+    supportPay,
+    noIncome: start.noIncome - support0,
+    sharing: effects.of('household_sharing'),
+    profitsSeen: effects.of('profits_in_inequality'),
+    // Where companies belong to owners abroad, fewer owners live here, each as rich as elsewhere.
+    owners: effects.of('owners_share') * total * ownedHere,
+    payout: e.payout * ownedHere * Math.max(0, profits0 - taxes.profit),
+  });
+
+  const draw = random(hash(`${country.iso3} ${scenario.seed}`));
+
+  const society = beginSociety(societyAt, e, {
+    start,
+    incomes,
+    groupPay,
+    afterTax,
+    stateKept,
+    total,
+    months,
+    gdp0,
+    profits0,
+    profitTax: taxes.profit,
+    owners: { abroad: ownedAbroad, paidOut: e.paidAbroad },
+    fromAbroad: abroad?.profitsReceived,
+    draw,
+    infants: infantsAt(indicator => factOf(country, indicator)?.value, effects),
+  });
+  const earnings = beginEarnings({
+    country,
+    taxonomy,
+    start,
+    working0,
+    groupPay,
+    groupMarketPay,
+    afterTax,
+    benefitFloor: e.benefitFloor,
+    supportPay,
+    statePay,
+    total,
+    informal,
+    informalEarned,
+  });
+  const tenants = tenantsOf(country, start, effects);
+  const rents: RentsByMonth | undefined = tenants && {
+    fifths: FIFTHS.map(() => new Float64Array(months + 1).fill(1)),
+    saved: new Float64Array(months + 1),
+    landlordsLose: new Float64Array(months + 1),
+    taxLost: new Float64Array(months + 1),
+  };
+  const worry = beginWorry(effects, {
+    groupPay,
+    payPart: start.payPart,
+    stateKept,
+    unemployment0: base.unemploymentRate,
+    months,
+  });
+  const theft = beginTheft({
+    perWithout: e.theft,
+    fromCompanies0: base.crimeCost,
+    fromInsurers0: base.insuranceLosses,
+  });
+
+  return {
+    benefitPay,
+    benefitPayBefore,
+    incomes,
+    society,
+    earnings,
+    tenants,
+    rents,
+    worry,
+    theft,
+    moveWorry: (month: number, now: PeopleNow): void => worry.step(month, now, book),
+    moveSociety: (month: number, work: Work, now: PeopleNow): void => {
+      theft.step(month, work.without, book);
+      society.step(month, work, now, book);
+      if (tenants && rents) {
+        tenants.step(incomes.incomes(month), priceLevel());
+        const rent = tenants.now();
+        rents.fifths.forEach((values, q) => (values[month] = rent.rents[q]!));
+        rents.saved[month] = rent.saved;
+        rents.landlordsLose[month] = rent.landlordsLose;
+        rents.taxLost[month] = rent.taxLost;
+      }
+      earnings.record(month, now);
+    },
+  };
+}
+export type Households = ReturnType<typeof beginHouseholds>;

@@ -34,7 +34,7 @@ A test: a job shock in Ghana should move informal work and income much more than
 - `benefit_months` 9 and `benefit_replacement` 0.59 are fills. With coverage 0 they do nothing. Real: none.
 - `unemployment_rate` 3.2% (ILO modelled). Ghana's own quarterly survey (AHIES) publishes a rate of its own, which counts by GSS's definitions, not the ILO model's; the GSS PDFs could not be opened (404), so no GSS number is recorded or compared here.
 - `sector_value_added`: mining 4.4% of GDP is our split of the World Bank's industry total. Gold exports alone were about 18% of GDP in 2025 (US$20.98 billion over GDP of about US$114 billion at 12.56 cedis a dollar, World Bank rate). Value added is smaller than sales, but mining may be too low. Not checked against GSS GDP tables.
-- `office_vacancy` 9.3% is from Savills' European spotlight, not about Ghana.
+- `office_vacancy` 6.25% is a normal level from a study of US cities in the 1980s, not about Ghana.
 - Wealth, income sources, saving by tenth, police and prison spending, `consumer_debt`: fills.
 
 ## 5. For the code

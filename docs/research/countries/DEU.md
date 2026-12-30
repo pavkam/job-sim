@@ -34,7 +34,7 @@ The 2020 test for the code: a large loss of work should mostly appear as short-t
 
 - `benefit_months` 12 and `benefit_replacement` 0.6 agree with the law for a worker under 50 without children. Older workers get up to 24 months.
 - `benefit_coverage` 1.0 (ILO, 2022) probably counts the basic income too. The share of the unemployed who get unemployment insurance itself is lower, but no figure was opened. Open.
-- `office_vacancy` 9.3% is the European average (Savills Europe), not a German figure.
+- `office_vacancy` 6.25% is a normal level from a study of US cities in the 1980s, not a German figure.
 - `savings_months` 3.18 is an estimate from the OECD wealth database.
 - There is no short-time work in our model: the biggest German channel is missing.
 

@@ -446,6 +446,8 @@ export const homeTaxShare =
   'Over all homes, also those that companies and towns let. Land is all land of households, so a little farmland and garden is in it.';
 export const homeTaxShare2 =
   'The country reports only the tax of all owners, firms too. We gave homes 41% of it, the middle share of 16 countries that report both. Land is all land of households, so a little farmland and garden is in it.';
+export const homeLoanYears =
+  'Nothing was found for this country. We took the middle value of 8 countries (Europe and Central Asia, High income).';
 export const homesSoldShare =
   'Nothing was found for this country. We took the middle value of 14 countries (Europe and Central Asia, High income).';
 export const homesSoldShare2 =
@@ -453,9 +455,6 @@ export const homesSoldShare2 =
 export const homesSoldShare3 = 'Only homes that households bought.';
 export const homeTaxGdp =
   'The country reports only the tax of all owners, firms too. We gave homes 49% of it, the middle share of 36 countries that report both.';
-export const homeTaxRenewal =
-  'Nothing was found for this country. We took the middle value of 16 countries (Europe and Central Asia, High income).';
-export const homeTaxRenewal2 = 'The law may have changed since 2014.';
 export const householdBuysShare =
   'FIGARO gives this kind of business together with another. What is bought is split by what each adds to GDP, and both get the same share from abroad.';
 export const householdImportShare =
@@ -1697,35 +1696,35 @@ export const governmentBondYield10y =
 export const equityPricePerProfit =
   'No figure, or fewer than ten listed companies. Companies that are not listed may be worth less for each dollar of profit';
 export const businessCrimeCost =
-  'No published figure for this country. Estimated from similar countries (East Asia & Pacific, high income).';
+  "No figure of its own here: Germany's share, made larger or smaller by how common recorded theft is compared with Germany";
 export const businessCrimeCost2 =
-  'No published figure for this country. Estimated from similar countries (East Asia & Pacific, lower middle income).';
+  'No published figure for this country. Estimated from similar countries (East Asia & Pacific, high income).';
 export const businessCrimeCost3 =
-  'No published figure for this country. Estimated from similar countries (East Asia & Pacific, upper middle income).';
+  'No published figure for this country. Estimated from similar countries (East Asia & Pacific, lower middle income).';
 export const businessCrimeCost4 =
-  'No published figure for this country. Estimated from similar countries (Europe & Central Asia, high income).';
+  'No published figure for this country. Estimated from similar countries (East Asia & Pacific, upper middle income).';
 export const businessCrimeCost5 =
-  'No published figure for this country. Estimated from similar countries (Europe & Central Asia, upper middle income).';
+  'No published figure for this country. Estimated from similar countries (Europe & Central Asia, high income).';
 export const businessCrimeCost6 =
-  'No published figure for this country. Estimated from similar countries (Latin America & Caribbean, high income).';
+  'No published figure for this country. Estimated from similar countries (Europe & Central Asia, upper middle income).';
 export const businessCrimeCost7 =
-  'No published figure for this country. Estimated from similar countries (Latin America & Caribbean, lower middle income).';
+  'No published figure for this country. Estimated from similar countries (Latin America & Caribbean, high income).';
 export const businessCrimeCost8 =
-  'No published figure for this country. Estimated from similar countries (Latin America & Caribbean, upper middle income).';
+  'No published figure for this country. Estimated from similar countries (Latin America & Caribbean, lower middle income).';
 export const businessCrimeCost9 =
-  'No published figure for this country. Estimated from similar countries (Middle East, North Africa, Afghanistan & Pakistan, high income).';
+  'No published figure for this country. Estimated from similar countries (Latin America & Caribbean, upper middle income).';
 export const businessCrimeCost10 =
-  'No published figure for this country. Estimated from similar countries (Middle East, North Africa, Afghanistan & Pakistan, lower middle income).';
+  'No published figure for this country. Estimated from similar countries (Middle East, North Africa, Afghanistan & Pakistan, high income).';
 export const businessCrimeCost11 =
-  'No published figure for this country. Estimated from similar countries (Middle East, North Africa, Afghanistan & Pakistan, upper middle income).';
+  'No published figure for this country. Estimated from similar countries (Middle East, North Africa, Afghanistan & Pakistan, lower middle income).';
 export const businessCrimeCost12 =
-  'No published figure for this country. Estimated from similar countries (Sub-Saharan Africa, low income).';
+  'No published figure for this country. Estimated from similar countries (Middle East, North Africa, Afghanistan & Pakistan, upper middle income).';
 export const businessCrimeCost13 =
-  'No published figure for this country. Estimated from similar countries (Sub-Saharan Africa, lower middle income).';
+  'No published figure for this country. Estimated from similar countries (Sub-Saharan Africa, low income).';
 export const businessCrimeCost14 =
-  'No published figure for this country. Estimated from similar countries (Sub-Saharan Africa, upper middle income).';
+  'No published figure for this country. Estimated from similar countries (Sub-Saharan Africa, lower middle income).';
 export const businessCrimeCost15 =
-  'Only shops: theft by customers and staff, supplier fraud and errors. Crime against other firms is not counted, so this is a low figure';
+  'No published figure for this country. Estimated from similar countries (Sub-Saharan Africa, upper middle income).';
 export const homicideRate =
   'No published figure for this country. Estimated from similar countries (Sub-Saharan Africa, low income).';
 export const homicideRate2 =
@@ -1733,7 +1732,7 @@ export const homicideRate2 =
 export const homicideRate3 =
   'UNODC data as published by the World Bank; recorded intentional homicides';
 export const insuredTheftLosses =
-  "No insurers' figure here: Germany's share, made larger or smaller by how common recorded theft is compared with Germany";
+  "No figure of its own here: Germany's share, made larger or smaller by how common recorded theft is compared with Germany";
 export const insuredTheftLosses2 =
   'No published figure for this country. Estimated from similar countries (East Asia & Pacific, high income).';
 export const insuredTheftLosses3 =
@@ -1789,9 +1788,7 @@ export const officeLoans4 =
 export const officeLoans5 =
   'No published figure here: bank lending to companies and households, times the share of commercial property in it at European banks';
 export const officeVacancy =
-  'The European average of the large office cities Savills follows, given to each European country; single cities range from under 3% to 17.5% (Dublin)';
-export const officeVacancy2 =
-  'We found no free figure for this country. This is the average of the large European office cities that Savills follows, and it says nothing about this country itself';
+  'What is normal for a market at rest, from US cities in the 1980s. It says nothing about how many offices stand empty here today';
 export const policeOfficers = 'Police officers per 100,000 people, as reported to Eurostat';
 export const savingsMonths =
   'How long people say their household could cover expenses if it lost its main income, by savings, borrowing, selling things or help from family';
@@ -2048,250 +2045,6 @@ export const inTradeAgreement124 = 'United Kingdom - Pacific States: free trade 
 export const inTradeAgreement125 = 'United Kingdom - SACU and Mozambique: free trade in goods.';
 export const inTradeAgreement126 =
   'West African Economic and Monetary Union (WAEMU): a customs union.';
-export const customsRatePaid = 'Goods from there are 0.2% of all imports in 2023.';
-export const customsRatePaid2 = 'Goods from there are 0.3% of all imports in 2021.';
-export const customsRatePaid3 = 'Goods from there are 0.3% of all imports in 2023.';
-export const customsRatePaid4 = 'Goods from there are 0.4% of all imports in 2021.';
-export const customsRatePaid5 = 'Goods from there are 0.4% of all imports in 2022.';
-export const customsRatePaid6 = 'Goods from there are 0.4% of all imports in 2023.';
-export const customsRatePaid7 =
-  'Goods from there are 0.4% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
-export const customsRatePaid8 = 'Goods from there are 0.5% of all imports in 2021.';
-export const customsRatePaid9 = 'Goods from there are 0.5% of all imports in 2022.';
-export const customsRatePaid10 = 'Goods from there are 0.5% of all imports in 2023.';
-export const customsRatePaid11 =
-  'Goods from there are 0.5% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
-export const customsRatePaid12 = 'Goods from there are 0.6% of all imports in 2021.';
-export const customsRatePaid13 = 'Goods from there are 0.6% of all imports in 2022.';
-export const customsRatePaid14 = 'Goods from there are 0.6% of all imports in 2023.';
-export const customsRatePaid15 =
-  'Goods from there are 0.6% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
-export const customsRatePaid16 = 'Goods from there are 0.7% of all imports in 2021.';
-export const customsRatePaid17 = 'Goods from there are 0.7% of all imports in 2022.';
-export const customsRatePaid18 = 'Goods from there are 0.7% of all imports in 2023.';
-export const customsRatePaid19 =
-  'Goods from there are 0.7% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
-export const customsRatePaid20 = 'Goods from there are 0.8% of all imports in 2021.';
-export const customsRatePaid21 = 'Goods from there are 0.8% of all imports in 2022.';
-export const customsRatePaid22 = 'Goods from there are 0.8% of all imports in 2023.';
-export const customsRatePaid23 =
-  'Goods from there are 0.8% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
-export const customsRatePaid24 = 'Goods from there are 0.9% of all imports in 2021.';
-export const customsRatePaid25 = 'Goods from there are 0.9% of all imports in 2022.';
-export const customsRatePaid26 = 'Goods from there are 0.9% of all imports in 2023.';
-export const customsRatePaid27 =
-  'Goods from there are 0.9% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
-export const customsRatePaid28 = 'Goods from there are 1.0% of all imports in 2022.';
-export const customsRatePaid29 = 'Goods from there are 1.0% of all imports in 2023.';
-export const customsRatePaid30 =
-  'Goods from there are 1.0% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
-export const customsRatePaid31 = 'Goods from there are 1.1% of all imports in 2021.';
-export const customsRatePaid32 = 'Goods from there are 1.1% of all imports in 2023.';
-export const customsRatePaid33 =
-  'Goods from there are 1.1% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
-export const customsRatePaid34 = 'Goods from there are 1.2% of all imports in 2021.';
-export const customsRatePaid35 = 'Goods from there are 1.2% of all imports in 2022.';
-export const customsRatePaid36 = 'Goods from there are 1.2% of all imports in 2023.';
-export const customsRatePaid37 =
-  'Goods from there are 1.2% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
-export const customsRatePaid38 = 'Goods from there are 1.3% of all imports in 2021.';
-export const customsRatePaid39 = 'Goods from there are 1.3% of all imports in 2023.';
-export const customsRatePaid40 =
-  'Goods from there are 1.3% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
-export const customsRatePaid41 = 'Goods from there are 1.4% of all imports in 2023.';
-export const customsRatePaid42 = 'Goods from there are 1.5% of all imports in 2023.';
-export const customsRatePaid43 = 'Goods from there are 1.6% of all imports in 2021.';
-export const customsRatePaid44 = 'Goods from there are 1.6% of all imports in 2023.';
-export const customsRatePaid45 = 'Goods from there are 1.7% of all imports in 2021.';
-export const customsRatePaid46 = 'Goods from there are 1.7% of all imports in 2022.';
-export const customsRatePaid47 = 'Goods from there are 1.7% of all imports in 2023.';
-export const customsRatePaid48 = 'Goods from there are 1.8% of all imports in 2023.';
-export const customsRatePaid49 = 'Goods from there are 1.9% of all imports in 2023.';
-export const customsRatePaid50 = 'Goods from there are 10.7% of all imports in 2023.';
-export const customsRatePaid51 = 'Goods from there are 10.8% of all imports in 2023.';
-export const customsRatePaid52 = 'Goods from there are 11.3% of all imports in 2023.';
-export const customsRatePaid53 = 'Goods from there are 11.6% of all imports in 2023.';
-export const customsRatePaid54 = 'Goods from there are 2.0% of all imports in 2023.';
-export const customsRatePaid55 = 'Goods from there are 2.1% of all imports in 2022.';
-export const customsRatePaid56 = 'Goods from there are 2.1% of all imports in 2023.';
-export const customsRatePaid57 =
-  'Goods from there are 2.1% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
-export const customsRatePaid58 = 'Goods from there are 2.2% of all imports in 2023.';
-export const customsRatePaid59 =
-  'Goods from there are 2.2% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
-export const customsRatePaid60 = 'Goods from there are 2.3% of all imports in 2023.';
-export const customsRatePaid61 = 'Goods from there are 2.4% of all imports in 2023.';
-export const customsRatePaid62 = 'Goods from there are 2.5% of all imports in 2023.';
-export const customsRatePaid63 =
-  'Goods from there are 2.5% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
-export const customsRatePaid64 = 'Goods from there are 2.6% of all imports in 2023.';
-export const customsRatePaid65 = 'Goods from there are 2.7% of all imports in 2023.';
-export const customsRatePaid66 =
-  'Goods from there are 2.7% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
-export const customsRatePaid67 = 'Goods from there are 2.8% of all imports in 2023.';
-export const customsRatePaid68 = 'Goods from there are 2.9% of all imports in 2023.';
-export const customsRatePaid69 =
-  'Goods from there are 2.9% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
-export const customsRatePaid70 = 'Goods from there are 3.0% of all imports in 2023.';
-export const customsRatePaid71 = 'Goods from there are 3.1% of all imports in 2023.';
-export const customsRatePaid72 = 'Goods from there are 3.2% of all imports in 2023.';
-export const customsRatePaid73 = 'Goods from there are 3.3% of all imports in 2023.';
-export const customsRatePaid74 = 'Goods from there are 3.4% of all imports in 2023.';
-export const customsRatePaid75 = 'Goods from there are 3.5% of all imports in 2023.';
-export const customsRatePaid76 = 'Goods from there are 3.6% of all imports in 2023.';
-export const customsRatePaid77 = 'Goods from there are 3.7% of all imports in 2023.';
-export const customsRatePaid78 = 'Goods from there are 3.8% of all imports in 2023.';
-export const customsRatePaid79 = 'Goods from there are 3.9% of all imports in 2023.';
-export const customsRatePaid80 = 'Goods from there are 4.0% of all imports in 2023.';
-export const customsRatePaid81 = 'Goods from there are 4.1% of all imports in 2023.';
-export const customsRatePaid82 = 'Goods from there are 4.2% of all imports in 2023.';
-export const customsRatePaid83 = 'Goods from there are 4.3% of all imports in 2023.';
-export const customsRatePaid84 = 'Goods from there are 4.4% of all imports in 2023.';
-export const customsRatePaid85 = 'Goods from there are 4.5% of all imports in 2023.';
-export const customsRatePaid86 = 'Goods from there are 4.6% of all imports in 2023.';
-export const customsRatePaid87 = 'Goods from there are 4.7% of all imports in 2023.';
-export const customsRatePaid88 = 'Goods from there are 4.8% of all imports in 2023.';
-export const customsRatePaid89 = 'Goods from there are 4.9% of all imports in 2023.';
-export const customsRatePaid90 = 'Goods from there are 5.0% of all imports in 2023.';
-export const customsRatePaid91 = 'Goods from there are 5.1% of all imports in 2023.';
-export const customsRatePaid92 = 'Goods from there are 5.2% of all imports in 2023.';
-export const customsRatePaid93 = 'Goods from there are 5.3% of all imports in 2023.';
-export const customsRatePaid94 = 'Goods from there are 5.4% of all imports in 2023.';
-export const customsRatePaid95 = 'Goods from there are 5.5% of all imports in 2023.';
-export const customsRatePaid96 = 'Goods from there are 5.6% of all imports in 2023.';
-export const customsRatePaid97 = 'Goods from there are 5.7% of all imports in 2023.';
-export const customsRatePaid98 = 'Goods from there are 5.8% of all imports in 2023.';
-export const customsRatePaid99 = 'Goods from there are 5.9% of all imports in 2023.';
-export const customsRatePaid100 = 'Goods from there are 6.1% of all imports in 2023.';
-export const customsRatePaid101 = 'Goods from there are 6.2% of all imports in 2023.';
-export const customsRatePaid102 = 'Goods from there are 6.3% of all imports in 2023.';
-export const customsRatePaid103 = 'Goods from there are 6.4% of all imports in 2023.';
-export const customsRatePaid104 = 'Goods from there are 6.5% of all imports in 2023.';
-export const customsRatePaid105 = 'Goods from there are 6.6% of all imports in 2023.';
-export const customsRatePaid106 = 'Goods from there are 6.7% of all imports in 2023.';
-export const customsRatePaid107 = 'Goods from there are 6.8% of all imports in 2023.';
-export const customsRatePaid108 = 'Goods from there are 7.0% of all imports in 2023.';
-export const customsRatePaid109 = 'Goods from there are 7.1% of all imports in 2023.';
-export const customsRatePaid110 = 'Goods from there are 7.2% of all imports in 2023.';
-export const customsRatePaid111 = 'Goods from there are 7.3% of all imports in 2023.';
-export const customsRatePaid112 = 'Goods from there are 7.4% of all imports in 2023.';
-export const customsRatePaid113 = 'Goods from there are 7.6% of all imports in 2023.';
-export const customsRatePaid114 = 'Goods from there are 8.3% of all imports in 2023.';
-export const customsRatePaid115 = 'Goods from there are 8.7% of all imports in 2023.';
-export const customsRatePaid116 = 'Goods from there are 8.8% of all imports in 2023.';
-export const customsRatePaid117 = 'Goods from there are 9.0% of all imports in 2023.';
-export const customsRatePaid118 = 'Goods from there are 9.4% of all imports in 2023.';
-export const customsRateFull = 'Goods from there are 0.2% of all imports in 2023.';
-export const customsRateFull2 = 'Goods from there are 0.3% of all imports in 2021.';
-export const customsRateFull3 = 'Goods from there are 0.3% of all imports in 2023.';
-export const customsRateFull4 = 'Goods from there are 0.4% of all imports in 2021.';
-export const customsRateFull5 = 'Goods from there are 0.4% of all imports in 2022.';
-export const customsRateFull6 = 'Goods from there are 0.4% of all imports in 2023.';
-export const customsRateFull7 = 'Goods from there are 0.5% of all imports in 2021.';
-export const customsRateFull8 = 'Goods from there are 0.5% of all imports in 2022.';
-export const customsRateFull9 = 'Goods from there are 0.5% of all imports in 2023.';
-export const customsRateFull10 = 'Goods from there are 0.6% of all imports in 2021.';
-export const customsRateFull11 = 'Goods from there are 0.6% of all imports in 2022.';
-export const customsRateFull12 = 'Goods from there are 0.6% of all imports in 2023.';
-export const customsRateFull13 = 'Goods from there are 0.7% of all imports in 2021.';
-export const customsRateFull14 = 'Goods from there are 0.7% of all imports in 2022.';
-export const customsRateFull15 = 'Goods from there are 0.7% of all imports in 2023.';
-export const customsRateFull16 = 'Goods from there are 0.8% of all imports in 2021.';
-export const customsRateFull17 = 'Goods from there are 0.8% of all imports in 2022.';
-export const customsRateFull18 = 'Goods from there are 0.8% of all imports in 2023.';
-export const customsRateFull19 = 'Goods from there are 0.9% of all imports in 2021.';
-export const customsRateFull20 = 'Goods from there are 0.9% of all imports in 2022.';
-export const customsRateFull21 = 'Goods from there are 0.9% of all imports in 2023.';
-export const customsRateFull22 = 'Goods from there are 1.0% of all imports in 2022.';
-export const customsRateFull23 = 'Goods from there are 1.0% of all imports in 2023.';
-export const customsRateFull24 = 'Goods from there are 1.1% of all imports in 2021.';
-export const customsRateFull25 = 'Goods from there are 1.1% of all imports in 2023.';
-export const customsRateFull26 = 'Goods from there are 1.2% of all imports in 2021.';
-export const customsRateFull27 = 'Goods from there are 1.2% of all imports in 2022.';
-export const customsRateFull28 = 'Goods from there are 1.2% of all imports in 2023.';
-export const customsRateFull29 = 'Goods from there are 1.3% of all imports in 2021.';
-export const customsRateFull30 = 'Goods from there are 1.3% of all imports in 2023.';
-export const customsRateFull31 = 'Goods from there are 1.4% of all imports in 2021.';
-export const customsRateFull32 = 'Goods from there are 1.4% of all imports in 2023.';
-export const customsRateFull33 = 'Goods from there are 1.5% of all imports in 2023.';
-export const customsRateFull34 = 'Goods from there are 1.6% of all imports in 2021.';
-export const customsRateFull35 = 'Goods from there are 1.6% of all imports in 2023.';
-export const customsRateFull36 = 'Goods from there are 1.7% of all imports in 2021.';
-export const customsRateFull37 = 'Goods from there are 1.7% of all imports in 2022.';
-export const customsRateFull38 = 'Goods from there are 1.7% of all imports in 2023.';
-export const customsRateFull39 = 'Goods from there are 1.8% of all imports in 2023.';
-export const customsRateFull40 = 'Goods from there are 1.9% of all imports in 2023.';
-export const customsRateFull41 = 'Goods from there are 10.7% of all imports in 2023.';
-export const customsRateFull42 = 'Goods from there are 10.8% of all imports in 2023.';
-export const customsRateFull43 = 'Goods from there are 11.3% of all imports in 2023.';
-export const customsRateFull44 = 'Goods from there are 11.6% of all imports in 2023.';
-export const customsRateFull45 = 'Goods from there are 11.9% of all imports in 2023.';
-export const customsRateFull46 = 'Goods from there are 2.0% of all imports in 2022.';
-export const customsRateFull47 = 'Goods from there are 2.0% of all imports in 2023.';
-export const customsRateFull48 = 'Goods from there are 2.1% of all imports in 2022.';
-export const customsRateFull49 = 'Goods from there are 2.1% of all imports in 2023.';
-export const customsRateFull50 = 'Goods from there are 2.2% of all imports in 2021.';
-export const customsRateFull51 = 'Goods from there are 2.2% of all imports in 2023.';
-export const customsRateFull52 = 'Goods from there are 2.3% of all imports in 2023.';
-export const customsRateFull53 = 'Goods from there are 2.4% of all imports in 2023.';
-export const customsRateFull54 = 'Goods from there are 2.5% of all imports in 2023.';
-export const customsRateFull55 = 'Goods from there are 2.6% of all imports in 2023.';
-export const customsRateFull56 = 'Goods from there are 2.7% of all imports in 2023.';
-export const customsRateFull57 = 'Goods from there are 2.8% of all imports in 2023.';
-export const customsRateFull58 = 'Goods from there are 2.9% of all imports in 2023.';
-export const customsRateFull59 = 'Goods from there are 3.0% of all imports in 2023.';
-export const customsRateFull60 = 'Goods from there are 3.1% of all imports in 2023.';
-export const customsRateFull61 = 'Goods from there are 3.2% of all imports in 2023.';
-export const customsRateFull62 = 'Goods from there are 3.3% of all imports in 2023.';
-export const customsRateFull63 = 'Goods from there are 3.4% of all imports in 2023.';
-export const customsRateFull64 = 'Goods from there are 3.5% of all imports in 2023.';
-export const customsRateFull65 = 'Goods from there are 3.6% of all imports in 2023.';
-export const customsRateFull66 = 'Goods from there are 3.7% of all imports in 2023.';
-export const customsRateFull67 = 'Goods from there are 3.8% of all imports in 2023.';
-export const customsRateFull68 = 'Goods from there are 3.9% of all imports in 2023.';
-export const customsRateFull69 = 'Goods from there are 4.0% of all imports in 2023.';
-export const customsRateFull70 = 'Goods from there are 4.1% of all imports in 2023.';
-export const customsRateFull71 = 'Goods from there are 4.2% of all imports in 2023.';
-export const customsRateFull72 = 'Goods from there are 4.3% of all imports in 2023.';
-export const customsRateFull73 = 'Goods from there are 4.4% of all imports in 2023.';
-export const customsRateFull74 = 'Goods from there are 4.5% of all imports in 2023.';
-export const customsRateFull75 = 'Goods from there are 4.6% of all imports in 2023.';
-export const customsRateFull76 = 'Goods from there are 4.7% of all imports in 2023.';
-export const customsRateFull77 = 'Goods from there are 4.8% of all imports in 2023.';
-export const customsRateFull78 = 'Goods from there are 4.9% of all imports in 2023.';
-export const customsRateFull79 = 'Goods from there are 5.0% of all imports in 2023.';
-export const customsRateFull80 = 'Goods from there are 5.1% of all imports in 2023.';
-export const customsRateFull81 = 'Goods from there are 5.2% of all imports in 2023.';
-export const customsRateFull82 = 'Goods from there are 5.3% of all imports in 2023.';
-export const customsRateFull83 = 'Goods from there are 5.4% of all imports in 2023.';
-export const customsRateFull84 = 'Goods from there are 5.5% of all imports in 2023.';
-export const customsRateFull85 = 'Goods from there are 5.6% of all imports in 2023.';
-export const customsRateFull86 = 'Goods from there are 5.7% of all imports in 2023.';
-export const customsRateFull87 = 'Goods from there are 5.8% of all imports in 2023.';
-export const customsRateFull88 = 'Goods from there are 5.9% of all imports in 2023.';
-export const customsRateFull89 = 'Goods from there are 6.0% of all imports in 2023.';
-export const customsRateFull90 = 'Goods from there are 6.1% of all imports in 2023.';
-export const customsRateFull91 = 'Goods from there are 6.2% of all imports in 2023.';
-export const customsRateFull92 = 'Goods from there are 6.3% of all imports in 2023.';
-export const customsRateFull93 = 'Goods from there are 6.4% of all imports in 2023.';
-export const customsRateFull94 = 'Goods from there are 6.5% of all imports in 2023.';
-export const customsRateFull95 = 'Goods from there are 6.6% of all imports in 2023.';
-export const customsRateFull96 = 'Goods from there are 6.7% of all imports in 2023.';
-export const customsRateFull97 = 'Goods from there are 6.8% of all imports in 2023.';
-export const customsRateFull98 = 'Goods from there are 6.9% of all imports in 2023.';
-export const customsRateFull99 = 'Goods from there are 7.0% of all imports in 2023.';
-export const customsRateFull100 = 'Goods from there are 7.1% of all imports in 2023.';
-export const customsRateFull101 = 'Goods from there are 7.2% of all imports in 2023.';
-export const customsRateFull102 = 'Goods from there are 7.3% of all imports in 2023.';
-export const customsRateFull103 = 'Goods from there are 7.4% of all imports in 2023.';
-export const customsRateFull104 = 'Goods from there are 7.6% of all imports in 2023.';
-export const customsRateFull105 = 'Goods from there are 8.0% of all imports in 2023.';
-export const customsRateFull106 = 'Goods from there are 8.3% of all imports in 2023.';
-export const customsRateFull107 = 'Goods from there are 8.7% of all imports in 2023.';
-export const customsRateFull108 = 'Goods from there are 8.8% of all imports in 2023.';
-export const customsRateFull109 = 'Goods from there are 9.0% of all imports in 2023.';
-export const customsRateFull110 = 'Goods from there are 9.1% of all imports in 2023.';
-export const customsRateFull111 = 'Goods from there are 9.4% of all imports in 2023.';
 export const wealthByAsset =
   'Dwellings and all land of households, including a little land that is not under homes';
 export const wealthByAsset2 =

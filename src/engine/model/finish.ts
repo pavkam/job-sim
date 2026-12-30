@@ -1,0 +1,163 @@
+/** What a run hands out: whole people, series with their causes, and what lies beyond what anyone has seen. */
+import {
+  GROUP_IDS,
+  shareOut,
+  type GroupId,
+  type GroupSeries,
+  type MetricId,
+  type Run,
+  type Series,
+} from '../../contract';
+import { beyondLimits, beyondReal } from './beyond';
+import { splitOccupations } from './occupations';
+import type { jobsPerSalesOf } from './rules';
+import { beyondSpans } from './spans';
+import { tierSeries } from './tiers';
+import type { Labour } from './labour';
+import type { Companies } from './parts/companies';
+import type { Households } from './parts/households';
+import type { Prices } from './parts/money';
+import type { Setting } from './parts/setting';
+
+const GROUPS = GROUP_IDS.length;
+
+/** The parts of a run, which keep what they did by month: index 0 is the start. */
+export interface Parts {
+  readonly setting: Setting;
+  readonly labour: Labour;
+  readonly households: Households;
+  readonly companies: Companies;
+  readonly prices: Prices;
+  readonly jobsPerSales: ReturnType<typeof jobsPerSalesOf>;
+}
+
+/** The run up to a month that is done. Only reads, and copies what it hands out before the end, so that the months can go on after it. */
+export function finishRun(
+  { setting, labour, households, companies, prices, jobsPerSales }: Parts,
+  until: number,
+): Run {
+  const {
+    country,
+    scenario,
+    taxonomy,
+    months,
+    total,
+    jobs0,
+    sectors,
+    book,
+    groupPay,
+    groupMarketPay,
+  } = setting;
+  const { ledger, longOut, informalOut, informalPay } = labour;
+  const { incomes, society, rents } = households;
+  const { sectorSales, sectorJobSales, tiers, tierSales } = companies;
+  const { currency, kindPrices } = prices;
+  const entries = until + 1;
+  const cut = (values: Float64Array): Float64Array =>
+    entries === values.length ? values : values.slice(0, entries);
+  const cutSeries = (series: Series): Series => ({
+    ...series,
+    values: cut(series.values),
+    causes: series.causes.map(cause => ({ ...cause, values: cut(cause.values) })),
+  });
+  const isWhole = until === months;
+  const people = ledger.people.map(cut);
+  const metrics = isWhole
+    ? book.series
+    : (Object.fromEntries(
+        Object.entries(book.series).map(([id, series]) => [id, cutSeries(series)]),
+      ) as Record<MetricId, Series>);
+  const informal = cut(informalOut);
+  // Whole people by kind of business: the jobs of each group there, moved by its own sales
+  const inSectors = sectorSales.map(() => new Float64Array(entries));
+  const monthsDown = new Float64Array(sectors.count);
+  for (let m = 0; m < entries; m++) {
+    const weights = sectorJobSales.map((values, s) => {
+      monthsDown[s] = values[m]! < 1 ? monthsDown[s]! + 1 : 0;
+      let there = 0;
+      for (let g = 0; g < GROUPS; g++) {
+        if (jobs0[g]! > 0) {
+          there += (sectors.jobs[s * GROUPS + g]! * people[g]![m]!) / jobs0[g]!;
+        }
+      }
+      return there * Math.max(0, 1 + jobsPerSales(s, monthsDown[s]) * (values[m]! - 1));
+    });
+    shareOut(weights, metrics.employed.values[m]!).forEach(
+      (count, s) => (inSectors[s]![m] = count),
+    );
+  }
+  const all = currency.finish?.();
+  const kinds = all && kindPrices?.finish(all.priceLevel, all.costLevel);
+  const money = all && {
+    ...all,
+    ...(all.policyRate && { policyRate: cutSeries(all.policyRate) }),
+    priceLevel: cutSeries(all.priceLevel),
+    costLevel: cut(all.costLevel),
+    homePrice: cut(all.homePrice),
+    worth: cut(all.worth),
+    ...(kinds && {
+      kinds: {
+        necessities: cutSeries(kinds.necessities),
+        goods: cutSeries(kinds.goods),
+        services: cutSeries(kinds.services),
+        ...(kinds.homes && { homes: cutSeries(kinds.homes) }),
+      },
+    }),
+  };
+  const pieces = { metrics, informal, total, ...(money && { money }) };
+  const beyond = beyondReal(pieces);
+  const beyondAll = beyondLimits(pieces);
+  const beyondStudies = beyondSpans(pieces);
+  return {
+    scenario,
+    months: until,
+    total,
+    people,
+    flows: ledger.flows().map(flow => ({ ...flow, people: cut(flow.people) })),
+    metrics,
+    groups: Object.fromEntries(
+      GROUP_IDS.map((id, g) => [
+        id,
+        { pay: cut(groupPay[g]!), marketPay: cut(groupMarketPay[g]!) } satisfies GroupSeries,
+      ]),
+    ) as Record<GroupId, GroupSeries>,
+    fifths: incomes.fifths.map(cut),
+    ...(rents && {
+      rents: {
+        fifths: rents.fifths.map(cut),
+        saved: cut(rents.saved),
+        landlordsLose: cut(rents.landlordsLose),
+        taxLost: cut(rents.taxLost),
+      },
+    }),
+    unrest: society.unrest
+      .filter(({ from }) => from <= until)
+      .map(({ from, to }) => ({ from, to: Math.min(to, until) })),
+    unrestRange: { low: cut(society.unrestRange.low), high: cut(society.unrestRange.high) },
+    longOut: cut(longOut),
+    informal,
+    informalPay: cut(informalPay),
+    occupations: splitOccupations(country, taxonomy, people, scenario),
+    sectors: taxonomy.sectors.map(({ id }, s) => {
+      const t = tiers.findIndex(({ sector }) => sector === s);
+      const [tier, its] = [tiers[t], tierSales[t]];
+      return {
+        id,
+        sales: cut(sectorSales[s]!),
+        ...(tier &&
+          its && {
+            tiers: {
+              basic: tierSeries(tier, true, its.basic, cut),
+              higher: tierSeries(tier, false, its.higher, cut),
+            },
+          }),
+        people: inSectors[s]!,
+      };
+    }),
+    ...(beyond && { beyond }),
+    ...(beyondAll.length > 0 && { beyondAll }),
+    ...(beyondStudies.length > 0 && { beyondStudies }),
+    ...(money && { money }),
+    ...(sectors.oversold && { exportsOversold: sectors.oversold }),
+  };
+}

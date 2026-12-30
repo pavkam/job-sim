@@ -22,11 +22,13 @@ Measured on 2026-12-29 at commit b1a7489, on a Linux computer with 4 cores. What
                          └► occupations, beyond
 ```
 
-- **Sizes.** Contract 2,500 lines, engine 6,401 (and 2,842 of tests), app 30,480. `model/run.ts` is 1,874 lines, 29% of the engine, and 1,737 of them are one function, `beginRun`.
+- **Sizes at the start.** Contract 2,500 lines, engine 6,401 (and 2,842 of tests), app 30,480. `model/run.ts` was 1,874 lines, 29% of the engine, and 1,737 of them were one function, `beginRun`. Now it has 220 and only says who runs when.
 - **The boundary holds.** The app reaches the engine only through `Simulator`. Nothing outside `src/engine` imports from it except `main.tsx`, which starts the worker. So everything below can change without touching the app, as long as `Run` keeps its shape.
 - **Every service runs `simulate`.** Range, compare, contrast and the world call the same `beginRun`. So does explain, through the run it is handed. A change in the month changes all of them at once, which is good, and makes one golden test cover all of them.
 
-**What is mixed in `beginRun`.** It is a closure: 144 names declared at its top (14 of them `let`), shared by 31 inner functions. It holds five things that would each be a module:
+**The parts today.** Each part begins itself in `model/parts/` and hands back its stages: `households`, `money`, `homes` (with the banks), `companies` (with their buyers) and `state`. People and work are `labour.ts`. All read the same `setting`. What a country has to do with all others is in `dealings.ts`. Whoever adds a rule changes its part, and `run.ts` only where a part needs something new from another. What crosses from part to part is in `model/month/`, one file for each writer, and a change there is announced.
+
+**What was mixed in `beginRun` at the start.** It was a closure: 144 names declared at its top (14 of them `let`), shared by 31 inner functions. It holds five things that would each be a module:
 
 | Part | Functions | Lines | Writes |
 | --- | --- | --- | --- |
@@ -38,7 +40,7 @@ Measured on 2026-12-29 at commit b1a7489, on a Linux computer with 4 cores. What
 
 The heart of the coupling is the people: `covered` and `others` (out of work, by group and months out) are written by 5 functions, `others` by 7, `jobs`, `payMass` and `agreedPay` by 5, `informal` by 5, `onSupport` by 5. Three of the five policy functions write labour state directly. Money and society are cleaner: they read one summary of the month (`Work`), last month's `sales` and the `book`, and write only the book. The month already has a fixed order and a one-month lag (jobs follow last month's sales). That lag is what makes the cut possible without changing a number.
 
-**Two more couplings.** What a metric's (i) shows is kept by hand, one file for each part of the model in `model/series/`: what moves its series, which facts they start from, and which studies they are only held against. `causes.ts`, `explain.ts` and `effects.ts` put the parts together. A new indicator goes into the file of its part in `contract/indicators/`. The metric itself is in `contract/metrics.ts`. Adding a mechanism means touching its part and, so far, `run.ts`. The world links countries by one channel only, `Abroad.exportsLost`, through `trade.ts`.
+**Two more couplings.** What a metric's (i) shows is kept by hand, one file for each part of the model in `model/series/`: what moves its series, which facts they start from, and which studies they are only held against. `causes.ts`, `explain.ts` and `effects.ts` put the parts together. A new indicator goes into the file of its part in `contract/indicators/`. The metric itself is in `contract/metrics.ts`. Adding a mechanism means touching its part. The world links countries by one channel only, `Abroad.exportsLost`, through `trade.ts`.
 
 ## 2. The target
 

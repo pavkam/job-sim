@@ -19,7 +19,8 @@ import { checksOf } from './checks';
 import type { Crisis } from './crises';
 import type { LibraryFile, PackedEffect, PackedEpisode, PackedKind } from './files';
 import { readEffects } from './model/effects';
-import { simulate, type Missing } from './model/run';
+import { simulate } from './model/run';
+import type { Missing } from './model/simulation';
 import { prepare } from './model/start';
 import { TAXONOMY } from './taxonomy';
 

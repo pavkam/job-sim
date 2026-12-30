@@ -1177,19 +1177,19 @@ export const companies = {
     ),
   ),
   lostToCrime: estimated(
-    ofGdp(0.00217),
-    method.businessCrimeFromShrink,
-    from.sensormaticShrink2017.at(
-      'Sensormatic Global Shrink Index 2017-2018, Figure 2.3 (1.85% of sales, USD 42.49 bn) / World Bank NY.GDP.MKTP.CD 2017',
-      2017,
-      note.businessCrimeCost15,
+    ofGdp(0.000068),
+    method.gapMedianPeers,
+    from.bkaPks2024T07.at(
+      'median of 27 countries with the same income level: DEU AUT BEL BGR CHE CYP CZE DNK ESP FIN FRA GRC HRV IRL ISL LIE LTU LUX LVA MLT NLD POL PRT ROU SVK SVN SWE',
+      2024,
+      'No published figure for this country. Estimated from similar countries (North America, high income).',
     ),
   ),
   theftInsured: estimated(
-    ofGdp(0.000084),
+    ofGdp(0.000114),
     method.gapMedianPeers,
-    from.gdvTheft2024.at(
-      'median of 27 countries with the same income level: DEU BEL BGR CZE DNK IRL GRC ESP FRA HRV CYP LVA LTU LUX MLT NLD AUT POL PRT ROU SVN SVK FIN SWE ISL LIE CHE',
+    from.bkaPks2024T07.at(
+      'median of 27 countries with the same income level: DEU AUT BEL BGR CHE CYP CZE DNK ESP FIN FRA GRC HRV IRL ISL LIE LTU LUX LVA MLT NLD POL PRT ROU SVK SVN SWE',
       2024,
       'No published figure for this country. Estimated from similar countries (North America, high income).',
     ),

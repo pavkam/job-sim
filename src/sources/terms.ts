@@ -151,6 +151,16 @@ export const TERMS: readonly Terms[] = [
     changed: CHANGED,
   },
   {
+    id: 'bka',
+    name: 'Bundeskriminalamt (German Federal Criminal Police Office)',
+    publisher: /^Bundeskriminalamt/,
+    licence: 'Data licence Germany, attribution, version 2.0 (dl-de/by-2-0)',
+    url: 'https://www.govdata.de/dl-de/by-2-0',
+    asks: 'Anyone may use and change the data, also for money, when the source and the licence are named and changes are said.',
+    credit: 'Bundeskriminalamt, Polizeiliche Kriminalstatistik 2024, Tabelle 07, dl-de/by-2-0',
+    changed: CHANGED,
+  },
+  {
     id: 'commission',
     name: 'European Commission',
     publisher: /^European Commission/,

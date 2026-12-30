@@ -1,0 +1,129 @@
+/** Who buys what, and what companies make, invest and sell. */
+import { BAND_IDS, factOf, GROUP_IDS } from '../../../contract';
+import { beginDemand } from '../demand';
+import { industriesOf } from '../industries';
+import type { Labour } from '../labour';
+import { machineCostOf } from '../machines';
+import type { MoneyNow, PeopleNow, Wanted, Work } from '../month';
+import { clamp } from '../numbers';
+import { beginOutput } from '../output';
+import { tierSalesOf, tiersOf } from '../tiers';
+import type { Prices } from './money';
+import type { Setting } from './setting';
+
+export function beginCompanies(
+  setting: Setting,
+  labour: Labour,
+  { pull, dealings }: Pick<Prices, 'pull' | 'dealings'>,
+) {
+  const {
+    country,
+    scenario,
+    taxonomy,
+    definition,
+    abroad,
+    probe,
+    effects,
+    start,
+    fact,
+    months,
+    income,
+    gdp0,
+    sectors,
+    jobs0,
+    working0,
+    e,
+    ownedAbroad,
+    kept,
+    missing,
+    stateCut,
+    book,
+  } = setting;
+  const { shock, lostToSales, filled, filledPay, sales, jobSales, statePay } = labour;
+
+  const sectorSales = Array.from({ length: sectors.count }, () =>
+    new Float64Array(months + 1).fill(1),
+  );
+  const sectorJobSales = Array.from({ length: sectors.count }, () =>
+    new Float64Array(months + 1).fill(1),
+  );
+  const tiers = tiersOf(
+    taxonomy.sectors.map(({ id }) => id),
+    effects,
+  );
+  const tierSales = tiers.map(() => ({ basic: tierSalesOf(months), higher: tierSalesOf(months) }));
+
+  const spentOfMore =
+    GROUP_IDS.reduce((sum, _, g) => sum + jobs0[g]! * start.mpc[g]!, 0) / working0;
+
+  const production = beginOutput({
+    start,
+    sectors,
+    industries: industriesOf(
+      taxonomy.sectors.map(({ id }) => id),
+      definition.industries,
+    ),
+    gdp0,
+    income,
+    jobs0,
+    shock,
+    filled,
+    filledPay,
+    lostToSales,
+    sales,
+    sectorSales,
+    tiers,
+    tierSales,
+    jobSales,
+    sectorJobSales,
+    outputKept: scenario.outputKept,
+    lostFrom: probe?.lostFrom,
+    machineCost: machineCostOf(
+      scenario,
+      effects.of('automation_cost_share_robots'),
+      effects.of('automation_cost_share_ai'),
+    ),
+    // Software and computer services, computers and machines: what of them is bought abroad (FIGARO).
+    // Where FIGARO has no row (or a test country lacks it), the import share of all that is bought here.
+    machinesImported: clamp(factOf(country, 'machine_import_share')?.value ?? 1 - kept, 0, 1),
+    statePay,
+    cheaperHiring: scenario.policy === 'cheaperHiring',
+    buysTraining: scenario.policy === 'training',
+    stateCut,
+  });
+  const demand = beginDemand(e, {
+    start,
+    gdp0,
+    spentOfMore,
+    spentByPoorest: effects.ofBand('mpc_by_band', BAND_IDS[0]),
+    ownedAbroad,
+    abroad,
+    missing,
+    pull,
+    sectorSales,
+    capitalPerValueAdded: taxonomy.sectors.map(({ id }) => fact('capital_per_value_added', id)),
+    capitalToGdp: fact('business_capital_to_gdp'),
+    stateInvests: fact('state_investment_share_gdp'),
+    stateItself: taxonomy.sectors.findIndex(({ id }) => id === 'public_admin'),
+  });
+
+  return {
+    sectorSales,
+    sectorJobSales,
+    tiers,
+    tierSales,
+    production,
+    askFor: (
+      month: number,
+      work: Work,
+      badLoans: number,
+      money: MoneyNow,
+      now: PeopleNow,
+    ): Wanted => demand.askFor(month, work, badLoans, money, now, book),
+    makeAndSell: (month: number, wanted: Wanted, now: PeopleNow): void => {
+      const gained = dealings.gain(wanted.lostAbroad, pull.onBills());
+      production.step(month, wanted, now, book, gained);
+    },
+  };
+}
+export type Companies = ReturnType<typeof beginCompanies>;
