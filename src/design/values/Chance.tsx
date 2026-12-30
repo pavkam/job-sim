@@ -24,9 +24,16 @@ export function ChanceBar({ chance, low, high }: Props) {
   );
 }
 
-/** "35%, between 1% and 90%". Stacked, the range has a line of its own, which stays free when there is none to say. */
-export function Chance({ stacked = false, ...props }: Props & { readonly stacked?: boolean }) {
-  const range = sayRange(props.low, props.high);
+/**
+ * "35%, between 1% and 90%". Stacked, the range has a line of its own, which stays free when there is none to say.
+ * A run beyond what the model can say has `caution` there instead: its range would look like knowledge. The bar still shows it.
+ */
+export function Chance({
+  stacked = false,
+  caution,
+  ...props
+}: Props & { readonly stacked?: boolean; readonly caution?: string | undefined }) {
+  const range = caution ?? sayRange(props.low, props.high);
   return (
     <span className={styles.value} data-stacked={stacked}>
       <ChanceBar {...props} />

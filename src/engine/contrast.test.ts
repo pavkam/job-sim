@@ -3,6 +3,7 @@ import { expect, test } from 'vitest';
 import {
   CONTRAST_CAUSES,
   CONTRAST_METRICS,
+  CONTRAST_WORDS,
   contrastAt,
   emptyScenario,
   HARD_TO_RANK,
@@ -15,6 +16,8 @@ import {
 } from '../contract';
 import { toShocks } from '../curves/shape';
 import { STORIES } from '../curves/stories';
+import { scenarioFor } from '../curves/useScenario';
+import { readyIn } from '../scenario/useBuilder';
 import { FACTS, OF_NO_GROUP, withFactsOf, withLawOf } from './contrast';
 import { openLibrary } from './data/library';
 import { createHost } from './host';
@@ -140,10 +143,15 @@ test('every fact that a run reads is in exactly one group, or left out with a re
   });
   // Its own rate, a union's, a peg and another country's money. With and without figures on informal work, and rich and poor.
   for (const iso3 of ['USA', 'DEU', 'DNK', 'ECU', 'BRA', 'IND', 'NGA', 'SAU', 'JPN', 'TKM']) {
-    const country = watched(await library.country(iso3));
+    const plain = await library.country(iso3);
+    const country = watched(plain);
     linkOwners([country]);
     for (const lossesWithin of ['evenly', 'exposure'] as const) {
       simulate(country, { ...shockIn(iso3), lossesWithin }, effects, TAXONOMY);
+    }
+    for (const { draft: offered } of readyIn(plain, TAXONOMY)) {
+      const scenario = scenarioFor(iso3, { draft: offered, outputKept: 0.8, benefits: 1 });
+      simulate(country, scenario, effects, TAXONOMY);
     }
   }
   expect(read.size).toBeGreaterThan(50);
@@ -174,10 +182,55 @@ test('with all groups of the other at once a country does as the other does', as
     const there = endOf(simulate(other, shockIn(b), effects, TAXONOMY));
     // What is left is OF_NO_GROUP: people's lives, which hardly act back.
     swapped.forEach((value, k) => {
-      expect(Math.abs(value - there[k]!), `${a} with all of ${b}`).toBeLessThan(0.0005);
+      expect(Math.abs(value - there[k]!), `${a} with all of ${b}`).toBeLessThan(0.0002);
     });
   }
 });
+
+test('each sentence about a fact says what the model does with it', async () => {
+  const library = openLibrary(load);
+  const effects = await library.effects();
+  const lossIn = (country: Country): number => {
+    const { metrics, months } = simulate(country, shockIn(country.iso3), effects, TAXONOMY);
+    return 1 - metrics.gdp.values[months]! / metrics.gdp.baseline;
+  };
+  const places = [
+    'USA',
+    'DEU',
+    'BRA',
+    'IND',
+    'FRA',
+    'JPN',
+    'NGA',
+    'GBR',
+    'POL',
+    'IDN',
+    'MEX',
+    'SWE',
+  ];
+  const countries = await Promise.all(places.map(place => library.country(place)));
+  const losses = countries.map(lossIn);
+  for (const { facts } of Object.values(CONTRAST_WORDS)) {
+    for (const [id, { more, less }] of Object.entries(facts)) {
+      // Said of who sets the rate, which is more than this one fact.
+      if (id === 'union_gdp_weight') {
+        continue;
+      }
+      expect(more === undefined, `${id}: one direction`).toBe(less !== undefined);
+      // How much more is lost with more of it, over each country and the next.
+      const withMore = countries.reduce((sum, country, k) => {
+        const given = countries[(k + 1) % countries.length]!.facts[id];
+        const own = country.facts[id];
+        if (given === undefined || own === undefined || given.value === own.value) {
+          return sum;
+        }
+        const lost = lossIn({ ...country, facts: { ...country.facts, [id]: given } }) - losses[k]!;
+        return sum + (given.value > own.value ? lost : -lost);
+      }, 0);
+      expect(Math.sign(withMore), `${id}: ${more ?? less}`).toBe(more === undefined ? -1 : 1);
+    }
+  }
+}, 60_000);
 
 test('no country is left with less than the imports of either', async () => {
   const library = openLibrary(load);

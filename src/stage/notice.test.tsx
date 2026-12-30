@@ -7,7 +7,8 @@ import { toShocks } from '../curves/shape';
 import { STORIES } from '../curves/stories';
 import { exampleHost } from '../engine/example';
 import { MISSING_LIMITS } from '../engine/model/limits';
-import { NO_LIMIT_YET, outsideAt, reasonsAt, studiesAt } from './beyond';
+import { Chance } from '../design/values';
+import { NO_LIMIT_YET, NOT_LIKELY, outsideAt, reasonsAt, studiesAt } from './beyond';
 import { StageClock } from './clock';
 import { NotAForecast } from './NotAForecast';
 import { dateWords } from './words';
@@ -121,4 +122,11 @@ test('a world run names the countries that are outside', () => {
   } as never;
   expect(outsideAt(world, 4).countries).toEqual([]);
   expect(outsideAt(world, 5)).toEqual({ countries: ['DEU'], of: 2 });
+});
+
+test('beyond the model the chance of unrest is not to be read as likely, instead of a range that looks like knowledge', () => {
+  const { rerender } = render(<Chance chance={0.51} low={0.01} high={0.995} />);
+  expect(document.body.textContent).toBe('51%, between 1% and over 99%');
+  rerender(<Chance chance={0.51} low={0.01} high={0.995} caution={NOT_LIKELY} />);
+  expect(document.body.textContent).toBe('51%, not to be read as likely');
 });

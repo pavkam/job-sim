@@ -44,7 +44,11 @@ export const POLICIES = [
         less: 'People spend more, so companies sell more and need more people.',
       },
       noIncome: { less: 'The money goes first to those who get no unemployment benefits.' },
-      gdp: { more: 'People without work spend more, so companies sell more.' },
+      gdp: {
+        more: 'People without work spend more, so companies sell more.',
+        less: 'Where most work is informal, fewer fall back on it. They make and sell less, and less is built.',
+      },
+      averagePay: { less: 'More people look for work, and that holds pay down.' },
       publicDebt: {
         more: 'The state borrows the money. Some of it comes back in taxes, but not all.',
       },

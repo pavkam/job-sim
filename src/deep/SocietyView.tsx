@@ -4,6 +4,7 @@ import { GROUP_IDS, nodeIndex, WORLD } from '../contract';
 import type { Run, WorldRun } from '../contract';
 import type { GroupId } from '../contract';
 import { groupColor } from '../design/tokens';
+import { NOT_LIKELY, reasonsAt } from '../stage/beyond';
 import type { StageClock } from '../stage/clock';
 import { Explain } from '../stage/Explain';
 import { Scale, sayChance, sayLevel, sayRange, ChanceBar } from '../design/values';
@@ -217,7 +218,9 @@ export function SocietyView({ run, clock, entry }: Props) {
               )}
               words={sayChance}
               change={() =>
-                sayRange(run.unrestRange.low[entry] ?? 0, run.unrestRange.high[entry] ?? 0)
+                reasonsAt(run, entry).length > 0
+                  ? NOT_LIKELY
+                  : sayRange(run.unrestRange.low[entry] ?? 0, run.unrestRange.high[entry] ?? 0)
               }
             />
             <SmallChart

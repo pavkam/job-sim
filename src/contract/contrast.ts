@@ -85,12 +85,16 @@ interface Words {
   readonly facts: Partial<Record<IndicatorId, { readonly more?: string; readonly less?: string }>>;
 }
 
-const WORDS: Readonly<Record<ContrastCause, Words>> = {
+/** Only what the model does: a test swaps each of these facts alone and holds the sentence against the result. */
+export const CONTRAST_WORDS: Readonly<Record<ContrastCause, Words>> = {
   work: { name: 'Kinds of work', facts: {} },
   benefits: {
     name: 'Benefits',
     facts: {
       benefit_coverage: { less: 'fewer of those without work get unemployment benefits' },
+      benefit_right_after_job_loss: {
+        less: 'fewer of those who lose their job have a right to unemployment benefits',
+      },
       benefit_replacement: { less: 'benefits replace less of the pay that is gone' },
       benefit_months: { less: 'unemployment benefits end sooner' },
       assistance_coverage: { less: 'fewer people get basic support' },
@@ -102,7 +106,6 @@ const WORDS: Readonly<Record<ContrastCause, Words>> = {
     facts: {
       informal_share: {
         less: 'fewer people can fall back on informal work',
-        more: 'more people end up in informal work, which pays less',
       },
     },
   },
@@ -113,10 +116,6 @@ const WORDS: Readonly<Record<ContrastCause, Words>> = {
   homeLoans: {
     name: 'Loans',
     facts: {
-      mortgage_default_rate: { more: 'more home loans fail to begin with' },
-      bad_loans: { more: 'more loans fail to begin with' },
-      mortgage_debt: { more: 'people owe more on their homes' },
-      consumer_debt: { more: 'people owe more besides their home loans' },
       savings_months: { less: 'people have less saved' },
     },
   },
@@ -144,7 +143,9 @@ const WORDS: Readonly<Record<ContrastCause, Words>> = {
   spending: {
     name: 'Spending at home',
     facts: {
-      household_consumption: { more: 'more of its economy lives on what people at home buy' },
+      government_consumption: {
+        less: 'less of its economy is what the state buys, which goes on as before',
+      },
     },
   },
   pay: {
@@ -185,7 +186,7 @@ function sayWhy(
   }
   const said = facts.flatMap(fact => {
     const [there, here] = [fact[harder], fact[softer]];
-    const because = WORDS[cause].facts[fact.indicator]?.[there > here ? 'more' : 'less'];
+    const because = CONTRAST_WORDS[cause].facts[fact.indicator]?.[there > here ? 'more' : 'less'];
     const apart = Math.abs(there - here) / Math.max(Math.abs(there), Math.abs(here), 1e-12);
     return because === undefined || apart < 0.05 ? [] : [{ because, fact, apart }];
   });
@@ -218,7 +219,9 @@ export function contrastAt(contrast: Contrast, metric: ContrastMetric, month: nu
       const helps = amount / gap >= LEAST_PART && borrowed > (harder === 'own' ? own : other);
       const why = helps ? sayWhy(part, contrast, harder) : undefined;
       const { cause, estimated } = part;
-      return why ? [{ cause, name: WORDS[cause].name, amount, borrowed, estimated, ...why }] : [];
+      return why
+        ? [{ cause, name: CONTRAST_WORDS[cause].name, amount, borrowed, estimated, ...why }]
+        : [];
     })
     .sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount))
     .slice(0, MOST);

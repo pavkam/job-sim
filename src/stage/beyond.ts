@@ -33,6 +33,9 @@ export const noLimitWords = (): string => {
   return list.format([first, ...rest.map(name => name.toLowerCase())]).replace(/, and /, ' and ');
 };
 
+/** Beside the chance of unrest, once in a view, while the run is "Too extreme for this model". */
+export const NOT_LIKELY = 'not to be read as likely';
+
 /** The first month in which any figure is outside. */
 export const beyondFrom = ({ beyondAll }: Run): number | undefined => beyondAll?.[0]?.from;
 

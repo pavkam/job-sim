@@ -49,7 +49,8 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     'disability_coverage',
   ],
   informal: ['informal_share', 'informal_share_nonfarm'],
-  finding: ['job_finding_rate', 'unemployment_rate'],
+  // With how many of them die: more of those out of work do.
+  finding: ['job_finding_rate', 'unemployment_rate', 'working_age_death_rate'],
   // All that people and companies owe, what they could fall back on, and what makes loans fail.
   homeLoans: [
     'mortgage_debt',
@@ -107,7 +108,6 @@ export const OF_NO_GROUP: Partial<Record<IndicatorId, string>> = {
   sex_ratio_at_birth: SOCIETY,
   infant_mortality_girls: SOCIETY,
   infant_mortality_boys: SOCIETY,
-  working_age_death_rate: SOCIETY,
   theft_rate: SOCIETY,
   insured_theft_losses: SOCIETY,
   business_crime_cost: SOCIETY,
@@ -117,22 +117,18 @@ export const OF_NO_GROUP: Partial<Record<IndicatorId, string>> = {
 const SAID: Partial<Record<ContrastCause, readonly IndicatorId[]>> = {
   benefits: [
     'benefit_coverage',
+    'benefit_right_after_job_loss',
     'benefit_replacement',
     'benefit_months',
     'assistance_coverage',
     'assistance_replacement',
   ],
   informal: ['informal_share'],
-  homeLoans: [
-    'mortgage_debt',
-    'consumer_debt',
-    'savings_months',
-    'bad_loans',
-    'mortgage_default_rate',
-  ],
+  finding: ['job_finding_rate'],
+  homeLoans: ['savings_months'],
   taxes: ['tax_revenue'],
   investment: ['investment', 'machine_import_share'],
-  spending: ['household_consumption'],
+  spending: ['government_consumption'],
   pay: ['labour_share'],
 };
 

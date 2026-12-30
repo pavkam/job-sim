@@ -52,6 +52,7 @@ import { PhoneBand } from './PhoneBand';
 import { PhonePair } from './PhonePair';
 import { PhoneWords } from './PhoneWords';
 import { InOther } from './InOther';
+import { NOT_LIKELY, reasonsAt } from './beyond';
 import { inOther, useOther, type OtherFuture } from './other';
 import { AboutSign } from './AboutSign';
 import { PlaceContext, usePlaceIn } from './place';
@@ -498,6 +499,7 @@ function Mood({
             chance={metric('unrestChance')}
             low={run.unrestRange.low[entry]!}
             high={run.unrestRange.high[entry]!}
+            caution={reasonsAt(run, entry).length > 0 ? NOT_LIKELY : undefined}
           />
         </dd>
       </div>
