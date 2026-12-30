@@ -50,6 +50,8 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   informal_output_per_worker: 'How much an informal worker makes, compared with a formal one',
   informal_output_in_gdp: 'How much of informal work GDP counts',
   informal_entry_added_output: 'How much a newcomer to informal work adds',
+  infant_deaths_income_girls: 'How many more baby girls die when income falls',
+  infant_deaths_income_boys: 'How many more baby boys die when income falls',
   fiscal_tax_share: 'How much of the saving comes from taxes',
   informal_pay_crowding: 'How much informal pay falls when more people need informal work',
   cost_price_pass_through: 'How much of a saving in costs reaches prices',

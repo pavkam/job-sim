@@ -25,6 +25,11 @@ export const NUMBERS = import.meta.env.DEV
   ? later(async () => (await import('../design/values/NumbersPage')).NumbersPage)
   : undefined;
 
+/** Every formula in a box as wide as the panel, for the test of their width. Not linked. */
+export const FORMULAS = later(
+  async () => (await import('../provenance/FormulasPage')).FormulasPage,
+);
+
 export const SCREENS: readonly Later[] = [
   MAP,
   SCENARIO,

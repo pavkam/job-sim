@@ -1,0 +1,5 @@
+method_id,title,explanation,formula,inputs
+m_infant_deaths_income,More babies die when income falls below its trend,"In 59 poorer countries, when GDP per head fell below its trend, more babies died in their first year, and girls far more than boys. We take the number of girls and of boys born in a year from the birth rate, the population and how many boys are born for each girl. For each 1% that GDP per head is below its trend, 0.55 more of every 1,000 girls and 0.21 more of every 1,000 boys die before their first birthday.
+
+What this is and is not
+It is a link measured in surveys of mothers, not a trial, and it is for these 59 countries only. Richer countries are left out: the study says nothing about them.",girls_born = birth_rate x population / (1 + sex_ratio_at_birth); boys_born = girls_born x sex_ratio_at_birth; extra_infant_deaths = (girls_born x infant_deaths_income_girls + boys_born x infant_deaths_income_boys) / 1000 x gdp_gap_pct,birth_rate|population|sex_ratio_at_birth|infant_deaths_income_girls|infant_deaths_income_boys|infant_mortality_girls|infant_mortality_boys

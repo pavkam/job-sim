@@ -1,3 +1,10 @@
+/* An OpenType maths font, so that sums and fractions are drawn at a size one can read. OFL, see fonts/OFL.txt. */
+@font-face {
+  font-family: 'Noto Sans Math';
+  font-display: swap;
+  src: url('./fonts/noto-sans-math.woff2') format('woff2');
+}
+
 .plain {
   display: block;
   color: var(--ink-soft);
@@ -26,7 +33,10 @@
     linear-gradient(to left, rgb(13 59 69 / 0.22), transparent) right / 1rem 100% no-repeat scroll;
 }
 
+/* Under its words, as large as maths on a page of its own: sums with their limits under the sign, full-size fractions. */
 .math math {
+  math-style: normal;
+  font-family: 'Noto Sans Math', math;
   font-size: 1.05em;
 }
 
@@ -46,6 +56,10 @@
 
 .formula :is(msub, msup, msubsup, munder, mover, munderover, mmultiscripts) > :not(:first-child) {
   font-size: calc(var(--formula-size) * 0.71);
+}
+
+.part math {
+  font-family: 'Noto Sans Math', math;
 }
 
 /* Words and numbers in the app's own letters; only the signs keep the browser's maths font. */
@@ -94,7 +108,32 @@
   font-weight: var(--weight-strong);
 }
 
-.label {
+.numbers {
+  display: block;
+}
+
+.of {
+  display: block;
+  margin-top: var(--space-1);
   color: var(--ink-soft);
-  font-variant-numeric: tabular-nums;
+  font-size: var(--text-s);
+}
+
+.page {
+  margin-top: var(--space-2);
+  font-size: var(--text-s);
+}
+
+/* Temml's columns of aligned equations, so that equals sign stands under equals sign. */
+.formula :global(.tml-right) {
+  text-align: right;
+}
+
+.formula :global(.tml-left) {
+  text-align: left;
+}
+
+.formula :global(mtable.tml-jot) > mtr > mtd {
+  padding-top: 0.25em;
+  padding-bottom: 0.25em;
 }

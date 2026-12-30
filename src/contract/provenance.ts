@@ -49,6 +49,18 @@ export interface MethodRecord {
   readonly formulaMath?: MathNode;
   /** What each part of the formula means, where its name isn't plain. */
   readonly where?: readonly FormulaPart[];
+  /** A second line with the numbers in: each \text{⟨X⟩} stands for a value, which `values` says where to find. */
+  readonly numbersMath?: MathNode;
+  readonly values?: readonly NumberSource[];
+}
+
+/** Where the number for a placeholder of a formula comes from. */
+export interface NumberSource {
+  readonly symbol: string;
+  /** A fact key, with {category} for the category of the record shown. */
+  readonly key?: string;
+  /** Or a sum over all categories of one indicator times another. */
+  readonly sum?: readonly [string, string];
 }
 
 /** What a part of a formula means. */

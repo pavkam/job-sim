@@ -113,6 +113,13 @@ export interface ExplanationStep {
   readonly formulaMath?: MathNode;
   /** What each part of the formula means. */
   readonly where?: readonly FormulaPart[];
+  /** The formula again with the numbers in, for one record where several used it. */
+  readonly numbers?: {
+    readonly math: MathNode;
+    readonly values: Readonly<Record<string, { readonly value: number; readonly unit: Unit }>>;
+    /** The record the numbers are of, where the step stands for several: "Farming and fishing". */
+    readonly of?: string;
+  };
   readonly value?: number;
   readonly unit?: Unit;
   /** The value stands by itself. The others between the first and the last step are changes. */

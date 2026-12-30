@@ -30,7 +30,12 @@ export function Method({ steps }: { readonly steps: readonly ExplanationStep[] }
             </ol>
           )}
           {step.formula && (
-            <Formula formula={step.formula} math={step.formulaMath} where={step.where} />
+            <Formula
+              formula={step.formula}
+              math={step.formulaMath}
+              where={step.where}
+              numbers={step.numbers}
+            />
           )}
         </div>
       ))}

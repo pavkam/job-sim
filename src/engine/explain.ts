@@ -15,13 +15,13 @@ import {
   PLACE_NAMES,
   type Country,
   type EffectRecord,
-  type EquationRecord,
   type Explanation,
   type ExplanationStep,
   type FactKey,
   type FactRecord,
   type Indicator,
   type IndicatorId,
+  type MethodRecord,
   type MetricId,
   type PlaceId,
   type Quality,
@@ -224,6 +224,51 @@ function recordsOf(country: Country, id: IndicatorId, sources: Sources): FactRec
     .flatMap(key => recordOf(country, key, sources) ?? []);
 }
 
+const unitOf = (key: string): Unit | undefined =>
+  (INDICATORS as readonly Indicator[]).find(one => one.id === key.split(':')[0])?.unit;
+
+/**
+ * The formula of a method with the numbers of the first record that used it, where the method asks for numbers and the
+ * country has them all.
+ */
+function numbersFor(
+  method: MethodRecord,
+  facts: readonly FactRecord[],
+  country: Country,
+): ExplanationStep['numbers'] {
+  const records = facts.filter(fact => fact.method?.id === method.id);
+  const record = records[0];
+  if (method.numbersMath === undefined || method.values === undefined || record === undefined) {
+    return undefined;
+  }
+  const values: Record<string, { value: number; unit: Unit }> = {};
+  for (const { symbol, key, sum } of method.values) {
+    if (key !== undefined) {
+      const full = key.replace('{category}', record.category);
+      const value = country.facts[full]?.value;
+      const unit = unitOf(full);
+      if (value === undefined || unit === undefined) {
+        return undefined;
+      }
+      values[symbol] = { value, unit };
+    } else if (sum !== undefined) {
+      const [a, b] = sum;
+      const pairs = Object.keys(country.facts)
+        .filter(one => one.startsWith(`${a}:`))
+        .flatMap(one => {
+          const other = country.facts[`${b}${one.slice(a.length)}`];
+          return other === undefined ? [] : [country.facts[one]!.value * other.value];
+        });
+      if (pairs.length === 0) {
+        return undefined;
+      }
+      values[symbol] = { value: pairs.reduce((total, one) => total + one, 0), unit: 'ratio' };
+    }
+  }
+  const of = record.label.split(', ').slice(1).join(', ');
+  return { math: method.numbersMath, values, ...(records.length > 1 && of !== '' && { of }) };
+}
+
 export function explainFacts(
   country: Country,
   keys: readonly FactKey[],
@@ -236,12 +281,17 @@ export function explainFacts(
     ...new Map(
       facts.flatMap(({ method }) => (method ? [[method.id, method] as const] : [])),
     ).values(),
-  ].map(({ explanation, formula, formulaMath, where }) => ({
-    text: explanation,
-    ...(formula !== '' && { formula }),
-    ...(formulaMath && { formulaMath }),
-    ...(where && { where }),
-  }));
+  ].map(method => {
+    const { explanation, formula, formulaMath, where } = method;
+    const numbers = numbersFor(method, facts, country);
+    return {
+      text: explanation,
+      ...(formula !== '' && { formula }),
+      ...(formulaMath && { formulaMath }),
+      ...(where && { where }),
+      ...(numbers && { numbers }),
+    };
+  });
   return {
     title: only?.label ?? country.name,
     what: only?.label ?? 'All records behind this view.',
@@ -274,25 +324,27 @@ function ofMoney({ money }: Run): string | undefined {
   return `The interest rate follows that of ${money.decidedBy ?? 'the currency it is tied to'}, which this country’s slump doesn’t move. ${missing}`;
 }
 
-/** The maths of a rule for a step that it says in words. */
-const asMaths = (equation: EquationRecord | undefined) =>
-  equation && { formulaMath: equation.math, where: equation.where };
-
 /**
- * The rules of docs/model/equations.md, by their labels there, that make each number what it is. C9, that every number out
- * of a run is its start plus the parts that pushed it, stands with the last step instead.
+ * Rules of docs/model/equations.md, by their labels there, that say how a number moves, each with what it says in plain
+ * words. Identities that only count (C3, C9) say nothing a reader doesn't know, so they stand on that page alone.
  */
-const EQUATIONS_OF: Partial<Record<MetricId, readonly string[]>> = {
-  employed: ['C3'],
-  unemploymentRate: ['C4'],
-  jobsLostShock: ['C6'],
-  gdp: ['C7', 'C8'],
-  taxRevenue: ['C10', 'C16'],
-  budgetBalance: ['C11'],
-  publicDebt: ['C12'],
-  interestCost: ['C13'],
-  gini: ['C14'],
+const EQUATIONS_OF: Partial<Record<MetricId, readonly { label: string; says: string }[]>> = {
+  averagePay: [
+    { label: 'W1', says: 'Pay follows how many look for the same kind of work: the wage curve' },
+  ],
+  taxRevenue: [{ label: 'W8', says: 'Tax on pay follows the jobs and the pay per job' }],
+  publicDebt: [{ label: 'C12', says: 'A year’s deficit adds to the debt, a twelfth each month' }],
+  interestCost: [{ label: 'C13', says: 'New debt costs the interest after inflation' }],
 };
+
+/** Symbols of the rules that stand for an effect of data/effects. */
+const EFFECT_OF_SYMBOL: Readonly<Record<string, string>> = {
+  β: 'wage_curve',
+  η_T: 'tax_elasticity',
+};
+
+/** −0.1 as "−0.10". */
+const sayEffect = (value: number) => value.toFixed(2).replace('-', '−');
 
 export function explainRun(
   country: Country,
@@ -330,8 +382,7 @@ export function explainRun(
         ...(figure.of === 'gap' ? fifthsAt(run, month) : []),
         {
           text: 'In this month, each number rounded',
-          formula: figure.of === 'gap' ? 'highest ÷ lowest' : 'start + all changes',
-          ...(figure.of !== 'gap' && asMaths(sources.library.equations?.C9)),
+          ...(figure.of === 'gap' && { formula: 'highest ÷ lowest' }),
           value,
           unit,
         },
@@ -364,9 +415,22 @@ export function explainRun(
       .map(effect => withSources(effect, sources.library)),
     causes,
     ...(figure.of === 'metric' && {
-      equations: (EQUATIONS_OF[figure.id] ?? []).flatMap(
-        label => sources.library.equations?.[label] ?? [],
-      ),
+      equations: (EQUATIONS_OF[figure.id] ?? []).flatMap(({ label, says }) => {
+        const equation = sources.library.equations?.[label];
+        if (equation === undefined) {
+          return [];
+        }
+        // An effect in the rule is said with its value for this country, never by its code.
+        const where = equation.where.map(part => {
+          const effect = EFFECT_OF_SYMBOL[part.name];
+          const value =
+            effect === undefined ? undefined : effectRows(effects, effect, country)[0]?.default;
+          return value === undefined
+            ? part
+            : { ...part, what: `${part.what}, here ${sayEffect(value)}` };
+        });
+        return [{ ...equation, title: says, where }];
+      }),
     }),
     limits: [
       OF_A_PLACE[figure.id],

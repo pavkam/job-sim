@@ -98,11 +98,49 @@ export function whereOf(
     .filter(Boolean)
     .map(part => {
       const at = part.indexOf(':');
-      return { name: part.slice(0, at).trim(), what: part.slice(at + 1).trim() };
+      // [labour_share] names the quantity for the test, not for readers.
+      const what = part
+        .slice(at + 1)
+        .replace(/\s*\[[^\]]*\]/g, '')
+        .trim();
+      return { name: part.slice(0, at).trim(), what };
     });
   const words = wordsOf(tex);
   const named = inputs
     .filter(id => WHAT.has(id) && words.includes(id.replaceAll('_', ' ')))
     .map(id => ({ name: id.replaceAll('_', ' '), what: WHAT.get(id)! }));
   return [...own, ...named];
+}
+
+const MARKS: Readonly<Record<string, string>> = {
+  '\u0303': 'tilde',
+  '\u0302': 'hat',
+  '\u0304': 'bar',
+};
+
+/** One name as the "where" list writes it, as TeX: P_abroad, ρ_b,s, s̃_g,M, N^ins_t, U_t−1. */
+function texOfOne(name: string): string {
+  const [, base = '', rest = ''] = /^(\p{L}\p{M}?)(.*)$/u.exec(name) ?? [];
+  const letter = base[0] ?? '';
+  const mark = MARKS[base[1] ?? ''];
+  const head = mark ? `\\${mark}{${letter}}` : letter;
+  const up = /\^([^_]+)/.exec(rest)?.[1];
+  const down = /_([^^]+)/.exec(rest)?.[1];
+  const part = (text: string) =>
+    /^[A-Za-z]{2,}$/.test(text) ? `\\text{${text}}` : text.replace(/−/g, '-');
+  return `${head}${up ? `^{${part(up)}}` : ''}${down ? `_{${part(down)}}` : ''}${/^[^_^]/.test(rest) ? rest : ''}`;
+}
+
+/**
+ * The name of a part as TeX, where it is a symbol: one letter, perhaps with a mark and an index, or several separated by
+ * commas. Words and numbers stay as they are.
+ */
+export function texOfName(name: string): string | undefined {
+  const names = name.split(/,\s+/);
+  const isSymbol = (one: string) =>
+    /^\p{L}\p{M}?(?:[_^][^\s]+)*$/u.test(one) || /^\p{L}\p{M}?\*?$/u.test(one);
+  if (!names.every(isSymbol)) {
+    return undefined;
+  }
+  return names.map(texOfOne).join(',\\; ');
 }

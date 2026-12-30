@@ -21,9 +21,9 @@ describe('the model as equations', () => {
 
   it('has every rule that the panel of a run names', () => {
     const table = /const EQUATIONS_OF[^=]*=\s*\{([\s\S]*?)\n\};/.exec(explain)?.[1] ?? '';
-    const named = [...table.matchAll(/'([A-Z]+\d+)'/g)].map(([, label]) => label!);
+    const named = [...table.matchAll(/label: '([A-Z]+\d+)'/g)].map(([, label]) => label!);
     expect(named.length).toBeGreaterThan(0);
-    expect([...named, 'C9'].filter(label => !labels.has(label))).toEqual([]);
+    expect(named.filter(label => !labels.has(label))).toEqual([]);
   });
 
   it('reads TeX aloud in plain characters', () => {

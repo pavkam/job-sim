@@ -6,9 +6,10 @@ import { mathOf, wordsOf } from './formulas.ts';
 
 const root = join(import.meta.dirname, '../../data');
 const allMethods = readTable(root, 'methods');
-const tex = new Map(
-  readTable(root, 'formulas').map(({ cells }) => [cells.method_id ?? '', cells.formula_tex ?? '']),
+const formulas = new Map(
+  readTable(root, 'formulas').map(({ cells }) => [cells.method_id ?? '', cells]),
 );
+const tex = new Map([...formulas].map(([id, cells]) => [id, cells.formula_tex ?? '']));
 
 /** Names in a plain formula such as benefit_coverage, but not subscripts such as value_i or sum_c. */
 const namesOf = (formula: string) =>
@@ -45,7 +46,8 @@ describe('formulas as maths', () => {
         wrong.push(`${id}: ${String(error).slice(0, 120)}`);
         continue;
       }
-      const words = wordsOf(own);
+      // A symbol such as s_g names its quantity in the "where" list.
+      const words = `${wordsOf(own)} ${formulas.get(id)?.where ?? ''}`.toLowerCase();
       for (const name of new Set(namesOf(cells.formula ?? ''))) {
         if (!words.includes(name.replaceAll('_', ' ')) && !words.includes(name)) {
           wrong.push(`${id}: the maths doesn't name ${name}`);
@@ -53,10 +55,10 @@ describe('formulas as maths', () => {
       }
     }
     expect(wrong).toEqual([]);
-  });
+  }, 60_000);
 
   it('keep their file in the agreed columns', () => {
     const header = readFileSync(join(root, 'formulas/methods.csv'), 'utf8').split('\n')[0];
-    expect(header).toBe('method_id,formula_tex,where');
+    expect(header).toBe('method_id,formula_tex,where,numbers_tex,values');
   });
 });

@@ -121,5 +121,9 @@ export function noticesOf(root: string): string {
       ({ name, version, licence, text }) => `${name} ${version} (${licence})\n\n${text}`,
     ),
     `Jost, the typeface (SIL Open Font License 1.1)\n\n${readFileSync(font, 'utf8').trim()}`,
+    `Noto Sans Math, the typeface of the formulas (SIL Open Font License 1.1)\n\n${readFileSync(
+      join(root, 'src/provenance/fonts/OFL.txt'),
+      'utf8',
+    ).trim()}`,
   ].join(`\n\n${'-'.repeat(80)}\n\n`);
 }

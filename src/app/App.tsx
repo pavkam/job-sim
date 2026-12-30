@@ -11,6 +11,7 @@ import {
   HOW,
   MAP,
   NUMBERS,
+  FORMULAS,
   QUESTION,
   QUESTIONS,
   SCENARIO,
@@ -60,6 +61,7 @@ function Page() {
             <Route path="how-it-works" element={<HOW.Screen />} />
             <Route path="sources" element={<SOURCES.Screen />} />
             {NUMBERS && <Route path="numbers" element={<NUMBERS.Screen />} />}
+            <Route path="formulas" element={<FORMULAS.Screen />} />
             <Route path="*" element={<NoSuchPage />} />
           </Routes>
           <Landing />

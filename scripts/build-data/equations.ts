@@ -47,11 +47,20 @@ export function equationsOf(page: string): readonly Equation[] {
     const relations = [...own.matchAll(/\$([^$]+)\$/g)]
       .map(([, inline]) => inline!.trim())
       .filter(inline => /=|\\le|\\ge|\\in\b|<|>/.test(inline));
-    const parts = [...relations, ...(block === undefined ? [] : [block])];
+    // The rule itself: the block of maths, or else the first relation. What follows it are bounds that the proofs check.
+    // Two equations that the page writes side by side stand under each other, so that they fit a phone.
+    const parts = (block === undefined ? relations.slice(0, 1) : [block]).flatMap(part =>
+      part.split(/,?\s*\\qquad\s*/),
+    );
     if (parts.length === 0) {
       continue;
     }
-    const tex = parts.map(part => part.replace(/[.,]\s*$/, '')).join(', \\qquad ');
+    const all = parts.map(part => part.replace(/[.,]\s*$/, '').trim()).filter(Boolean);
+    // The rule moves something; bounds that the proofs check (≤, ≥) stay on the page.
+    const moving = all.filter(part => !/\\(le|ge|leq|geq)\b|[<>]/.test(part));
+    const lines = moving.length > 0 ? moving : all;
+    const tex =
+      lines.length === 1 ? lines[0]! : `\\begin{gathered} ${lines.join(' \\\\ ')} \\end{gathered}`;
     found.push({
       label: label!,
       title: words!.trim().replace(/[.:]$/, ''),
@@ -71,10 +80,19 @@ export function equationsOf(page: string): readonly Equation[] {
 const IN_WORDS: readonly { readonly name: string; readonly what: string }[] = [
   { name: 'Z_m', what: 'this number in month m' },
   { name: 'Z^0', what: 'the same number before the shock' },
-  {
-    name: String.raw`\Delta Z_{c,m}`,
-    what: 'what cause c added or took away, as in the list of steps',
-  },
+  { name: String.raw`\Delta Z_{c,m}`, what: 'what cause c added or took away' },
+  // W1: pay follows the unemployment of those who look for a group's jobs.
+  { name: 'W^*_h', what: 'pay for jobs of kind h, against pay at the start' },
+  { name: 'u_h', what: 'the share out of work among those who look for jobs of kind h' },
+  { name: 'u^0_h', what: 'the same share before the shock' },
+  { name: String.raw`\beta`, what: 'how strongly pay answers' },
+  // W8: income tax follows jobs and pay per job, social contributions follow labour income.
+  { name: String.raw`T^{\text{pay}}_m`, what: 'taxes on pay in month m' },
+  { name: String.raw`T^{\text{income},0}`, what: 'income tax at the start' },
+  { name: String.raw`T^{\text{social},0}`, what: 'social contributions at the start' },
+  { name: 'j_m', what: 'labour income from the number of jobs alone, against the start' },
+  { name: 'w_m', what: 'labour income per job, against the start' },
+  { name: String.raw`\eta_T`, what: 'how strongly income tax answers pay' },
 ];
 
 /** The rows of the table under "## Symbols": the symbol (before any = or \\in) and its meaning. */
@@ -100,21 +118,29 @@ export function symbolsOf(page: string): readonly Symbol[] {
 function uses(tex: string, name: string): boolean {
   const head = /^(\\[a-zA-Z]+|[A-Za-z])/.exec(name)?.[1];
   const bare = tex.replace(/\\(text|operatorname|mathbb|mathrm)\{[^}]*\}/g, ' ');
-  if (/[_^\\]/.test(name) && bare.replace(/\s/g, '').includes(name.replace(/\s/g, ''))) {
+  const squeezed = name.replace(/\s/g, '');
+  if (
+    /[_^\\]/.test(name) &&
+    (bare.replace(/\s/g, '').includes(squeezed) || tex.replace(/\s/g, '').includes(squeezed))
+  ) {
     return true;
   }
   if (head === undefined) {
     return false;
   }
   const escaped = head.replace(/\\/g, '\\\\');
-  // A symbol written with an index, as R_m, is only that symbol where the TeX gives it one: R(\varepsilon) is another.
-  const after = name.length > head.length ? '(?=[_^])' : '(?![a-zA-Z])';
+  // A symbol with an index, as R_m, is only that symbol where the TeX writes it so: R(\varepsilon) and R^0 are others.
+  if (name.length > head.length) {
+    return false;
+  }
+  const after = '(?![a-zA-Z])';
   return new RegExp(`(?<![\\\\a-zA-Z])${escaped}${after}`).test(bare);
 }
 
 const GREEK: Readonly<Record<string, string>> = {
   alpha: 'α',
   beta: 'β',
+  eta: 'η',
   lambda: 'λ',
   varepsilon: 'ε',
   pi: 'π',
@@ -123,6 +149,10 @@ const GREEK: Readonly<Record<string, string>> = {
 };
 
 const SPOKEN: readonly (readonly [RegExp, string | ((...parts: string[]) => string)])[] = [
+  [/\\(begin|end)\{(gathered|aligned)\}/g, ' '],
+  [/\\[Bb]ig(?![a-zA-Z])/g, ''],
+  [/\\\\/g, ';'],
+  [/&/g, ''],
   [/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1) / ($2)'],
   [/\\tfrac(\d)(\d)/g, '$1/$2'],
   [/\\text\{([^}]*)\}/g, '$1'],

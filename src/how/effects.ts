@@ -194,6 +194,14 @@ const SAID: Readonly<Record<string, Said>> = {
     percent,
     'Someone who turns to informal work in a slump adds # of what an informal worker makes; the rest they take from those already there.',
   ],
+  infant_deaths_income_girls: [
+    plain,
+    'In the poorer countries studied, for each 1% that income per person falls below its usual path, # more of every 1,000 baby girls die before their first birthday.',
+  ],
+  infant_deaths_income_boys: [
+    plain,
+    'In the poorer countries studied, for each 1% that income per person falls below its usual path, # more of every 1,000 baby boys die before their first birthday.',
+  ],
   fiscal_tax_share: [
     percent,
     'When a state saves, # of the saving comes from higher taxes and the rest from lower spending.',

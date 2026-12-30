@@ -14,6 +14,7 @@ import type {
   PackedFact,
   PackedRecord,
 } from '../../src/engine/files.ts';
+import type { FormulaPart, MethodRecord, NumberSource } from '../../src/contract/provenance.ts';
 import { ALL_COUNTRIES, listOf, toEffect } from '../../src/engine/files.ts';
 import { checkIds, episodeId, factId, placeOf, rowsBy, wholeId } from './check.ts';
 import type { Coverage } from './coverage.ts';
@@ -21,9 +22,38 @@ import { isOwnCheck } from './entered.ts';
 import { noticesOf, sourcesOf } from './sources.ts';
 import { OPTIONAL, TABLES, type Data, type Row, type TableId } from './data.ts';
 import { equationsOf, spokenOf } from './equations.ts';
-import { mathOf, whereOf } from './formulas.ts';
+import { mathOf, texOfName, whereOf } from './formulas.ts';
 
 type Cells = Row['cells'];
+
+/** A symbol such as s_g or V_s is shown as maths in the "where" list; a name of words stays words. */
+const withMath = (part: FormulaPart): FormulaPart => {
+  const tex = texOfName(part.name);
+  return tex === undefined ? part : { ...part, math: mathOf(tex, true) };
+};
+
+/** The second line with the numbers in, and where each of its numbers comes from. */
+function numbersOf(cells: Cells): Pick<MethodRecord, 'numbersMath' | 'values'> {
+  const tex = cells.numbers_tex ?? '';
+  if (tex === '') {
+    return {};
+  }
+  const values = (cells.values ?? '').split('|').map((part): NumberSource => {
+    const [symbol = '', from = ''] = part.split('=').map(one => one.trim());
+    const [a, b] = from.startsWith('sum:') ? from.slice(4).split('*') : [];
+    return a !== undefined && b !== undefined ? { symbol, sum: [a, b] } : { symbol, key: from };
+  });
+  const wanted = [...tex.matchAll(/⟨([^⟩]+)⟩/g)].map(([, symbol]) => symbol!);
+  const missing = wanted.filter(symbol => !values.some(one => one.symbol === symbol));
+  if (missing.length > 0) {
+    throw new Error(`data/formulas: no value for ${missing.join(', ')} in ${cells.method_id}`);
+  }
+  // The formula and the line with the numbers in one block, so that their equals signs stand under each other.
+  const formula = cells.formula_tex ?? '';
+  const at = formula.indexOf('=');
+  const aligned = String.raw`\begin{aligned} ${formula.slice(0, at)} &= ${formula.slice(at + 1)} \\ &${tex} \end{aligned}`;
+  return { numbersMath: mathOf(aligned), values };
+}
 const text = (cells: Cells, column: string): string => cells[column] ?? '';
 const keyOf = (cells: Cells): string =>
   text(cells, 'category') === ''
@@ -157,8 +187,9 @@ export function writeApp(data: Data, coverage: Coverage, folder: string, root: s
             inputs,
             ...(tex && {
               formulaMath: mathOf(tex),
-              where: whereOf(tex, text(formulas[id] ?? {}, 'where'), inputs),
+              where: whereOf(tex, text(formulas[id] ?? {}, 'where'), inputs).map(withMath),
             }),
+            ...numbersOf(formulas[id] ?? {}),
           },
         ];
       }),
