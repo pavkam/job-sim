@@ -274,6 +274,7 @@ export const dominica = placeOnMap({
     }),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.6112, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0472, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0.0003, 2021),
     slumpsLast: estimatedBy(method.slumpMonths),
   },
@@ -325,6 +326,9 @@ export const dominica = placeOnMap({
   // Households and homes
 
   households: {
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     povertyLine: by.households.povertyLine.of(1770, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 6.897 international dollars of 2021 a day',

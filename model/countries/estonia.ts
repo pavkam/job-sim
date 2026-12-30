@@ -480,6 +480,9 @@ export const estonia = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.58755, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.6779, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0441, 2023),
+    wearsOutWithoutHomes: by.economy.wearsOutWithoutHomes.of(0.146, 2024, {
+      note: 'Everything that wears out is 17.1% of GDP, homes 2.4%',
+    }),
     homes: by.economy.homes.of(0.9795, 2023),
     wearOfHomes: by.economy.wearOfHomes.of(0.0248, 2024, {
       at: 'Eurostat nama_10_nfa_st (N111N, all industries, CLV15_MNAC) and nama_10_a64_p5 (N111G, P51G, CLV15_MNAC), 13 years to 2024',
@@ -637,6 +640,10 @@ export const estonia = countryModel({
       note: 'Loans for homes are 79.7% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
     loansWithMovingRate: estimatedBy(method.loansMovingRate),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.36, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.007, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

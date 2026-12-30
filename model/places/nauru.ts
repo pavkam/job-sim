@@ -293,6 +293,7 @@ export const nauru = placeOnMap({
     imports: by.economy.imports.unSnaMainAggregates.of(0.976261, 2024, {
       note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 98.8% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
     }),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0, 2021),
     slumpsLast: estimatedBy(method.slumpMonths),
   },
@@ -394,6 +395,9 @@ export const nauru = placeOnMap({
       },
     ),
     payTaxes: estimatedBy(method.taxProgressivity),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     povertyLine: by.households.povertyLine.of(1905, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 4.936 international dollars of 2021 a day',
       note: '4.94 a day in international dollars of 2021. The newest survey is of 2012, and the World Bank carries it on to 2025. What one person lives on, after taxes and help from the state; pay is before tax, and one pay often feeds a family.',

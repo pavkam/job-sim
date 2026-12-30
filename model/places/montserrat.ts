@@ -128,4 +128,11 @@ export const montserrat = placeOnMap({
   farms: {
     workers: estimatedBy(method.farmStatus),
   },
+
+  // Households and homes
+
+  households: {
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+  },
 });

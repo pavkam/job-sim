@@ -123,6 +123,14 @@ describe.each(NEW_RULES)('the new rules, the rate $rate', newRules => {
         run.metrics.consumption.causes
           .filter(({ id }) => causes.includes(id))
           .reduce((sum, { values }) => sum + values[m]!, 0);
+      // What a company builds with it keeps first (docs/model/workplaces.md, rule 2), so that is no income of owners. In Brazil, where
+      // the rate stays low, companies build more by 2.5% of GDP. Read from what is invested in the run, never from the owners' rule.
+      const keptToBuild = (m: number): number => {
+        const more = run.metrics.investment.causes
+          .filter(({ id }) => id !== 'homes')
+          .reduce((sum, { values }) => sum + values[m]!, 0);
+        return Math.max(0, Math.min(leftForOwners(run, m), more));
+      };
       const side = (moved: (m: number) => number, spent: (m: number) => number): Side[] => {
         let lasting = 0;
         return Array.from({ length: run.months }, (_, k) => {
@@ -134,7 +142,7 @@ describe.each(NEW_RULES)('the new rules, the rate $rate', newRules => {
       return {
         part: spentOfLasting(run, country, newRules.lasting!),
         owners: side(
-          m => (1 - abroad) * leftForOwners(run, m),
+          m => (1 - abroad) * (leftForOwners(run, m) - keptToBuild(m)),
           m => wherePayGoes(run, m, abroad).ownersSpend,
         ),
         // What the same pay buys more isn't counted, neither as had nor as spent.

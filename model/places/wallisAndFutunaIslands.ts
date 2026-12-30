@@ -82,6 +82,8 @@ export const wallisAndFutunaIslands = placeOnMap({
   // Households and homes
 
   households: {
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     livesAs: by.households.livesAs.of(
       {
         alone: 0.02384,

@@ -85,6 +85,9 @@ export const unitedStatesVirginIslands = placeOnMap({
   // Households and homes
 
   households: {
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     online: by.households.online.of(0.6438, 2017),
     electricity: by.households.electricity.of(1, 2024),
   },

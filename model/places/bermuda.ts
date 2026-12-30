@@ -189,6 +189,7 @@ export const bermuda = placeOnMap({
     }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.0195, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0551, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0, 2021),
     slumpsLast: estimatedBy(method.slumpMonths),
   },
@@ -273,6 +274,9 @@ export const bermuda = placeOnMap({
   // Households and homes
 
   households: {
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),

@@ -264,6 +264,7 @@ export const andorra = placeOnMap({
     imports: by.economy.imports.unSnaMainAggregates.of(0.330123, 2024, {
       note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 99.1% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
     }),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0, 2021),
     slumpsLast: estimatedBy(method.slumpMonths),
   },
@@ -294,6 +295,9 @@ export const andorra = placeOnMap({
   // Households and homes
 
   households: {
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     povertyLine: by.households.povertyLine.of(9962, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 32 international dollars of 2021 a day',
       note: '32.00 a day in international dollars of 2021. There is no household survey of this country: the World Bank predicts how its people live from GDP per person, child mortality, life expectancy and how many live in the countryside, so this is rough. What one person lives on, after taxes and help from the state; pay is before tax, and one pay often feeds a family.',

@@ -490,6 +490,9 @@ export const slovenia = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.61927, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(6.4911, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0455, 2023),
+    wearsOutWithoutHomes: by.economy.wearsOutWithoutHomes.of(0.154, 2024, {
+      note: 'Everything that wears out is 18.2% of GDP, homes 2.9%',
+    }),
     homes: by.economy.homes.of(0.9132, 2024),
     wearOfHomes: by.economy.wearOfHomes.of(0.0314, 2024),
     resourceRents: by.economy.resourceRents.of(0.0019, 2021),
@@ -668,6 +671,10 @@ export const slovenia = countryModel({
     }),
     loansWithMovingRate: estimatedBy(method.loansMovingRate),
     loansSetAnew: estimatedBy(method.loansSetAnew),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.239, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.009, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

@@ -532,6 +532,7 @@ export const mexico = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.37985, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.0078, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0383, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0.0364, 2021),
@@ -714,6 +715,33 @@ export const mexico = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.16713 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 48.7% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
+    shortOfMoney: measured(
+      share(0.847),
+      from.inegiEnfih.at(
+        'ENFIH 2019, tconcentradora, weight FAC_HOG, V_CTACHQS + V_NOMPEN + V_CTAGOB + V_PRVINVR + V_OTROAF below ING_TOTAL / 12',
+        2019,
+        'Counted by us over the 17,765 rows of the survey. Pension savings are left out',
+      ),
+      method.shortOfMoney,
+    ),
+    shortOfMoneyOweHomeLoans: measured(
+      share(0.786),
+      from.inegiEnfih.at(
+        'ENFIH 2019, tconcentradora, weight FAC_HOG, V_CTACHQS + V_NOMPEN + V_CTAGOB + V_PRVINVR + V_OTROAF below ING_TOTAL / 12',
+        2019,
+        'Counted by us. They are 85% of households',
+      ),
+      method.shortOfMoney,
+    ),
+    shortOfMoneyOweOtherLoans: measured(
+      share(0.755),
+      from.inegiEnfih.at(
+        'ENFIH 2019, tconcentradora, weight FAC_HOG, V_CTACHQS + V_NOMPEN + V_CTAGOB + V_PRVINVR + V_OTROAF below ING_TOTAL / 12',
+        2019,
+        'Counted by us. They are 85% of households',
+      ),
+      method.shortOfMoney,
+    ),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: by.households.rent.oecdRentsPaid.of(0.0275, 2025, {

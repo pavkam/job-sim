@@ -43,4 +43,11 @@ export const loansWithMovingRate: readonly Check[] = [
     '2026-12-30',
     'The part of purchases by card that costs no interest isn’t published, so the part that really pays a moving rate is lower. No other publisher has it',
   ).of({ TUR: 'whole' }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-30',
+    'At most 12.8% if all home loans with a rate that can move did so. Balances paid in full each month cost no interest and are in it',
+  ).of({ USA: 'whole' }),
 ];

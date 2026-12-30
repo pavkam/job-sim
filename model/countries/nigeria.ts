@@ -511,6 +511,7 @@ export const nigeria = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.75126, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(8.8157, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0282, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0.0855, 2021),
@@ -697,6 +698,9 @@ export const nigeria = countryModel({
     ),
     mortgages: estimatedBy(method.fillMedian),
     otherDebt: estimatedBy(method.fillMedian),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rentAdvance: measured(

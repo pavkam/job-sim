@@ -242,6 +242,18 @@ export interface Households {
   readonly loansWithMovingRate?: Known<'share'>;
   /** Part of the loans of households with a rate that stays which gets a new rate within a year. */
   readonly loansSetAnew?: Known<'share'>;
+  /** Part of all home loans owed whose rate can move at once. */
+  readonly homeLoansWithMovingRate?: Known<'share'>;
+  /** Part of the home loans with a rate that stays which gets a new rate within a year. */
+  readonly homeLoansSetAnew?: Known<'share'>;
+  /** Households with less in cash, deposits, shares and bonds than a month of their own income. */
+  readonly shortOfMoney?: Known<'share'>;
+  /** Part of all home loans that these households owe. */
+  readonly shortOfMoneyOweHomeLoans?: Known<'share'>;
+  /** Part of all other loans to households that they owe. */
+  readonly shortOfMoneyOweOtherLoans?: Known<'share'>;
+  /** People whose household could not pay a bill of about a month at the poverty line from its own money. */
+  readonly cannotPayAMonthOfBasics?: Known<'share'>;
   /** Share of mortgages in serious arrears. */
   readonly mortgagesUnpaid: Known<'share'>;
   /** Share of this band’s spending on eating out that goes to cheap places: fast food, take-away, snacks and canteens. */
@@ -392,6 +404,8 @@ export interface Economy {
   readonly capitalPerGdp?: Known<'ratio'>;
   /** Share of the capital stock that wears out in a year. */
   readonly wearOfCapital?: Known<'share'>;
+  /** Machines, buildings, roads and software that wear out in a year, homes left out, as a part of GDP. */
+  readonly wearsOutWithoutHomes?: Known<'of GDP'>;
   /** What all homes are worth after wear, without land, as a share of GDP. */
   readonly homes: Known<'of GDP'>;
   /** Share of the stock of homes that wears out in a year. */
@@ -473,6 +487,22 @@ export interface Companies {
   readonly placesClose?: Known<'share', Partial<By<Industry>>>;
   /** Single shops, offices and factories of this kind that open in a normal year, also of a company that is there already, as a year's share of all that were active in that year. Not read yet. */
   readonly placesOpen?: Known<'share', Partial<By<Industry>>>;
+  /** Of companies with employees of this kind that had stopped, the share whose owner named too little cash or sales. Several reasons were allowed. Not read yet. */
+  readonly closedForLackOfSales?: Known<'share', Partial<By<Industry>>>;
+  /** Of companies with employees of this kind that had stopped, the share whose owner had retired. Several reasons were allowed. Not read yet. */
+  readonly closedOwnerRetired?: Known<'share', Partial<By<Industry>>>;
+  /** Of companies with employees of this kind that had stopped for their owner, the share that was sold. Several reasons were allowed. Not read yet. */
+  readonly closedSold?: Known<'share', Partial<By<Industry>>>;
+  /** Of companies with employees of this kind that had stopped, the share whose owner named another reason than those on the list. Several reasons were allowed. Not read yet. */
+  readonly closedOtherReason?: Known<'share', Partial<By<Industry>>>;
+  /** Part of the closings of companies with employees of this kind that is about money, not about the owner. Sold is not closed. Not read yet. */
+  readonly closingsForMoney?: Known<'share', Partial<By<Industry>>>;
+  /** Of small companies with employees of this kind, the share whose cash covers less than a month of all their costs. Not read yet. */
+  readonly cashUnderMonth?: Known<'share', Partial<By<Industry>>>;
+  /** Of small companies with employees of this kind, the share whose cash covers three months or more of all their costs. Not read yet. */
+  readonly cashOverQuarter?: Known<'share', Partial<By<Industry>>>;
+  /** How many months of all its costs the cash of the middle small company of this kind covers. Not read yet. */
+  readonly cashMonths?: Known<'months', Partial<By<Industry>>>;
 }
 
 export interface Banks {

@@ -476,6 +476,9 @@ export const latvia = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.66504, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(7.8772, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0317, 2023),
+    wearsOutWithoutHomes: by.economy.wearsOutWithoutHomes.of(0.164, 2024, {
+      note: 'Everything that wears out is 19.2% of GDP, homes 2.8%',
+    }),
     homes: by.economy.homes.of(0.9283, 2023),
     wearOfHomes: by.economy.wearOfHomes.of(0.0303, 2024, {
       at: 'Eurostat nama_10_nfa_st (N111N, all industries, CLV15_MNAC) and nama_10_a64_p5 (N111G, P51G, CLV15_MNAC), 13 years to 2024',
@@ -610,6 +613,10 @@ export const latvia = countryModel({
       note: 'Loans for homes are 64.8% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
     loansWithMovingRate: estimatedBy(method.loansMovingRate),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.437, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.004, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

@@ -118,6 +118,8 @@ export const demRepKorea = placeOnMap({
   // Households and homes
 
   households: {
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     electricity: by.households.electricity.of(0.614, 2024),
   },
 });

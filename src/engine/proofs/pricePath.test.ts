@@ -48,9 +48,9 @@ const inMonth = (mean: (years: number) => number, m: number): number =>
 
 describe('the path of prices that everybody expects', () => {
   it('PP1 without a shock nothing moves, however fast prices rise and calm down', () => {
-    for (const { name, rule, without, rate0 } of CASES) {
+    for (const { name, rule, without } of CASES) {
       for (const expects of [pricesComeBack, pricesStay]) {
-        const real = inWhatItBuys(without, { rateIn: () => rate0 }, rate0, expects(rule)(STILL));
+        const real = inWhatItBuys(without, { away: () => 0 }, expects(rule)(STILL));
         for (const years of [1 / 12, 1, 7, 30]) {
           expect(real.rateMoved(years), name).toBeCloseTo(0, 15);
           expect(real.inflationMoved(years), name).toBeCloseTo(0, 15);
@@ -83,7 +83,7 @@ describe('the path of prices that everybody expects', () => {
   it('PP4 the rate less inflation is the change of the real rate, month by month', () => {
     for (const { name, rule, now, without, rate0, rate } of CASES) {
       const prices = pricesComeBack(rule)(now);
-      const real = inWhatItBuys(without, rate, rate0, prices);
+      const real = inWhatItBuys(without, rate, prices);
       for (const m of [0, 1, 11, 60, 200]) {
         const usual = 1 + without.rate(m);
         const nominal = Math.max(1 + without.floor, usual + rate.rateIn(m) - rate0);
@@ -97,11 +97,11 @@ describe('the path of prices that everybody expects', () => {
 
   // Fisher: a lender who gets as much more as prices rise more is where they were.
   it('PP5 a rate that rises with prices moves nothing', () => {
-    for (const { name, rule, now, without, rate0 } of CASES) {
+    for (const { name, rule, now, without } of CASES) {
       const prices = pricesStay(rule)(now);
-      const rateIn = (m: number): number =>
-        rate0 + ((1 + without.rate(m)) * prices(m)) / (1 + without.inflation(m));
-      const real = inWhatItBuys({ ...without, floor: -1 }, { rateIn }, rate0, prices);
+      const away = (m: number): number =>
+        ((1 + without.rate(m)) * prices(m)) / (1 + without.inflation(m));
+      const real = inWhatItBuys({ ...without, floor: -1 }, { away }, prices);
       for (const years of [1, 10, 30]) {
         expect(real.rateMoved(years) - real.inflationMoved(years), name).toBeCloseTo(0, 12);
       }
@@ -109,9 +109,9 @@ describe('the path of prices that everybody expects', () => {
   });
 
   it('PP6 nobody expects a rate below the floor, also once the usual rate has come down', () => {
-    for (const { name, rule, without, rate0, between } of CASES) {
-      const deep = { rateIn: (): number => rate0 - between(0.3, 0.6) };
-      const real = inWhatItBuys(without, deep, rate0, pricesComeBack(rule)(STILL));
+    for (const { name, rule, without, between } of CASES) {
+      const deep = { away: (): number => -between(0.3, 0.6) };
+      const real = inWhatItBuys(without, deep, pricesComeBack(rule)(STILL));
       for (const m of [0, 24, 120]) {
         const lowest = -without.rate(m) / (1 + without.inflation(m));
         expect(inMonth(real.rateMoved, m), name).toBeGreaterThanOrEqual(lowest - 1e-10);
@@ -176,7 +176,7 @@ describe('the path of prices that everybody expects', () => {
     // Each month what people expect takes a twelfth of the push along.
     expect(path(240)).toBeCloseTo(push * (1 + 240 / 12), 12);
     const without = { inflation: () => 0, rate: () => 0.05, floor: 0 };
-    const real = inWhatItBuys(without, { rateIn: () => 0.05 }, 0.05, path);
+    const real = inWhatItBuys(without, { away: () => 0 }, path);
     expect(real.inflationMoved(20)).toBeLessThan(push);
     expect(Number.isFinite(real.inflationMoved(20))).toBe(true);
   });

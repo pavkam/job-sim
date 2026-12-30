@@ -538,6 +538,9 @@ export const hungary = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.51296, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.9519, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0442, 2023),
+    wearsOutWithoutHomes: by.economy.wearsOutWithoutHomes.of(0.169, 2024, {
+      note: 'Everything that wears out is 19.8% of GDP, homes 2.9%',
+    }),
     homes: by.economy.homes.of(1.1013, 2024),
     wearOfHomes: by.economy.wearOfHomes.of(0.0264, 2024),
     resourceRents: by.economy.resourceRents.of(0.004, 2021),
@@ -625,7 +628,9 @@ export const hungary = countryModel({
     }),
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
-    capital: by.companies.capital.eurostatNfaIndustry.of(3.2644, 2023),
+    capital: by.companies.capital.eurostatNfaIndustry.of(3.2644, 2023, {
+      note: 'All fixed capital but homes, as years of GDP. High for Europe: 2.4 years of it are roads and buildings other than homes, against 1.1 in the European Union (same table, N112N)',
+    }),
     borrowed: by.companies.borrowed.of(0.175, 2025),
     profitTax: by.companies.profitTax.of(0.09, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.18984, 2025),
@@ -689,6 +694,10 @@ export const hungary = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.17005 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 43.4% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.305, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.014, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

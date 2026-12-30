@@ -84,8 +84,7 @@ export interface WithoutShock {
  */
 export function inWhatItBuys(
   without: WithoutShock,
-  rate: Pick<RatePath, 'rateIn'>,
-  rate0: number,
+  { away }: Pick<RatePath, 'away'>,
   prices: PricePath,
 ): ExpectedNow {
   const sums = { rate: [0], inflation: [0] };
@@ -93,7 +92,7 @@ export function inWhatItBuys(
     for (let m = sums.rate.length - 1; m < months; m++) {
       const [usual, rises] = [without.rate(m), 1 + without.inflation(m)];
       // As the usual rate comes down, there is less room above the floor.
-      const moved = Math.max(Math.min(0, without.floor - usual), rate.rateIn(m) - rate0);
+      const moved = Math.max(Math.min(0, without.floor - usual), away(m));
       const risesNow = rises + prices(m);
       sums.rate.push(sums.rate[m]! + moved / risesNow);
       sums.inflation.push(sums.inflation[m]! + ((1 + usual) * prices(m)) / (risesNow * rises));

@@ -304,6 +304,7 @@ export const grenada = placeOnMap({
     imports: by.economy.imports.unSnaMainAggregates.of(0.684341, 2024),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.2734, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.044, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0, 2021),
     slumpsLast: estimatedBy(method.slumpMonths),
   },
@@ -406,6 +407,9 @@ export const grenada = placeOnMap({
       },
     ),
     payTaxes: estimatedBy(method.taxProgressivity),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     povertyLine: by.households.povertyLine.of(2316, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 8.64 international dollars of 2021 a day',

@@ -11,6 +11,7 @@ import { CLOSE_WITHIN, FELT_WITHIN, type BankRule } from './centralBank';
 import type { Currency } from './currency';
 import type { Effects } from './effects';
 import type { MoneyNow, Work } from './month';
+import { inWhatItBuys, type ExpectPrices } from './pricePath';
 import type { ExpectRate, RatePath } from './ratePath';
 
 /**
@@ -139,10 +140,14 @@ export interface MoneySetup {
    */
   readonly savedOnRent?: () => number;
   /**
-   * What people make of where the bank stands, and the months in which the country's slumps faded. Without it they expect a rate to
-   * stay as long again as it already has.
+   * What people make of where the bank and prices stand, and the months in which the country's slumps faded. Without it they expect a
+   * rate to stay as long again as it already has.
    */
-  readonly expects?: { readonly rate: ExpectRate; readonly gapFades: number };
+  readonly expects?: {
+    readonly rate: ExpectRate;
+    readonly prices: ExpectPrices;
+    readonly gapFades: number;
+  };
   /** For proofs only: every price this much of what it is, from the start, and nothing else. Nothing real may change by it. */
   readonly pricesTimes?: number;
 }
@@ -530,6 +535,24 @@ function moving(
         ? // The larger of the two, so that a rate below the floor at the start isn't expected to rise for that.
           expectedMean(years, policyRate - rate0, lasts) - Math.max(e.floor, rate0)
         : Math.max(lowestOwn - rate0, path.moved(years));
+    // Against the same month without the shock, in which prices may still calm down, and the bank's usual rate with them.
+    const expectedReal =
+      path &&
+      setup.expects &&
+      inWhatItBuys(
+        {
+          inflation: ahead => setup.calming?.inflation(month + ahead) ?? setup.usualRise ?? 0,
+          rate: ahead =>
+            rate0 + (kind === 'target' ? (setup.calming?.usualRate(month + ahead) ?? 0) : 0),
+          floor: Math.min(rate0, e.floor),
+        },
+        path,
+        setup.expects.prices({
+          anchoring: e.anchoring,
+          gapFades: setup.expects.gapFades,
+          costsReach: PASSED_WITHIN,
+        })({ expected: at.expected, byGap: pushed, byCosts: follows + byPay + costs + imports }),
+      );
     // Where the same happens everywhere, others cut as this bank does, from their own rate down to the floor. Only what is left
     // between them moves money.
     const lowest = setup.rateAbroad === undefined ? undefined : e.floor - setup.rateAbroad;
@@ -586,6 +609,7 @@ function moving(
             : rate0 + expectedMoved(years),
       rateMoved: policyRate - rate0,
       expectedMoved,
+      ...(expectedReal && { expectedReal }),
     };
   }
   function finish(): RunMoney {

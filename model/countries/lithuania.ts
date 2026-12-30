@@ -482,6 +482,9 @@ export const lithuania = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.56765, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.4015, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0477, 2023),
+    wearsOutWithoutHomes: by.economy.wearsOutWithoutHomes.of(0.111, 2024, {
+      note: 'Everything that wears out is 12.5% of GDP, homes 1.4%',
+    }),
     homes: by.economy.homes.of(0.7239, 2023),
     wearOfHomes: by.economy.wearOfHomes.of(0.0198, 2024, {
       at: 'Eurostat nama_10_nfa_st (N111N, all industries, CLV15_MNAC) and nama_10_a64_p5 (N111G, P51G, CLV15_MNAC), 13 years to 2024',
@@ -621,6 +624,10 @@ export const lithuania = countryModel({
       note: 'Loans for homes are 82.0% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-11',
     }),
     loansWithMovingRate: estimatedBy(method.loansMovingRate),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.411, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.006, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

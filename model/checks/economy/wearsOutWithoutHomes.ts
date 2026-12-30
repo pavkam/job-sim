@@ -1,0 +1,75 @@
+import { check, type Check } from '../../kit/check';
+import * as from from '../../sources';
+
+export const wearsOutWithoutHomes: readonly Check[] = [
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-30',
+    'Where the OECD has the same country and year (40 times), the World Bank is mostly within 0.4 points of GDP and nine times in ten within 1.6',
+  ).of({
+    'ABW AFG AGO ALB AND ARE ARG ARM ATG AZE BDI BEN BFA BHR BHS BIH BLR BLZ BMU BOL BRA BRB BRN BWA CAF CHE CHL CHN CIV CMR COD COG COL COM CPV CUB CUW CYM CYP DJI DMA DOM DZA ECU EGY ETH FJI FSM GAB GHA GIN GMB GNB GNQ GRD GTM GUY HKG HND HTI IDN IND IRN IRQ JAM JOR KEN KGZ KHM KIR KNA KWT LAO LBN LBR LBY LCA LIE LKA LSO MAC MAR MDA MDG MDV MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NER NGA NIC NOR NPL NRU PAK PAN PER PHL PLW PNG PRI PRY PSE QAT RUS RWA SAU SDN SEN SGP SLB SLE SLV SMR SOM SRB SSD STP SUR SWZ SXM SYC SYR TCA TCD TGO THA TJK TKM TON TTO TUN TUV TZA UGA UKR URY UZB VCT VNM VUT WSM XKX YEM ZMB ZWE':
+      'whole',
+  }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-30',
+    'No second publisher read yet',
+  ).of({ 'AUS CAN CRI GBR GEO ISR JPN KAZ KOR MEX NZL USA ZAF': 'whole' }),
+  check(
+    'second_source',
+    'agrees',
+    'researcher-1',
+    '2026-12-30',
+    'The total from Eurostat, with the same homes taken off. Both get their numbers from the statistics office of the country',
+    from.eurostatWear,
+  ).with(['value', 'off'], {
+    AUT: [0.177, 0],
+    BEL: [0.157, 0],
+    BGR: [0.0541, 0.6],
+    CZE: [0.198, 0],
+    DEU: [0.147, 0],
+    DNK: [0.15, 0],
+    ESP: [0.127, 0],
+    EST: [0.146, 0],
+    FIN: [0.159, -0.2],
+    FRA: [0.149, 0],
+    GRC: [0.0961, 0],
+    HRV: [0.126, 0],
+    HUN: [0.169, 0],
+    IRL: [0.23, 0],
+    ITA: [0.137, 0],
+    LTU: [0.111, 0],
+    LUX: [0.106, 3.1],
+    LVA: [0.164, 0],
+    NLD: [0.129, 0],
+    POL: [0.0914, -0.3],
+    PRT: [0.125, 0],
+    ROU: [0.138, 0],
+    SVK: [0.14, 0],
+    SVN: [0.154, 0],
+    SWE: [0.154, 0],
+    TUR: [0.161, 0.4],
+  }),
+  check(
+    'second_source',
+    'differs_open',
+    'researcher-1',
+    '2026-12-30',
+    'The total from Eurostat, with the same homes taken off. Both get their numbers from the statistics office of the country',
+    from.eurostatWear,
+  ).with(['value', 'off'], { ISL: [0.131, 11.2] }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-30',
+    'The only source changed what it counts',
+  ).of({ 'BGD BTN OMN TLS': 'whole' }),
+  check('range', 'no_second_source', 'researcher-1', '2026-12-30', 'No source has it').of({
+    'GUM NCL PYF TWN VEN WLD': 'whole',
+  }),
+];

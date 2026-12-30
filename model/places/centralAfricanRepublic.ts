@@ -245,6 +245,7 @@ export const centralAfricanRepublic = placeOnMap({
     goesToWorkers: by.economy.goesToWorkers.of(0.31267, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(7.6743, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0342, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0.1026, 2021),
     slumpsLast: estimatedBy(method.slumpMonths),
     miningIsFuel: estimatedBy(method.miningFuelShareRents),
@@ -340,6 +341,9 @@ export const centralAfricanRepublic = placeOnMap({
     payTaxes: estimatedBy(method.taxProgressivity),
     mortgages: estimatedBy(method.householdSplit),
     otherDebt: estimatedBy(method.householdSplit),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     povertyLine: by.households.povertyLine.of(579.4, 2025, {
       note: '3.00 a day in international dollars of 2021, the lowest line used anywhere. The newest survey is of 2021, and the World Bank carries it on to 2025. What one person lives on, after taxes and help from the state; pay is before tax, and one pay often feeds a family.',

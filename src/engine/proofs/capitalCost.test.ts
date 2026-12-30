@@ -149,6 +149,20 @@ describe('what capital costs', () => {
     }
   });
 
+  // What counts is the rate in what money buys. The state takes back a part of higher interest, but not of prices that fall.
+  it('UC13 prices expected to fall cost as much as a rate higher by the same, and on loans more by the tax that interest saves', () => {
+    for (const { name, setup, between } of CASES) {
+      const safe = { ...setup, failing: 0 };
+      const by = between(0.001, 0.03);
+      const own = beginCapitalCost({ ...safe, borrowed: 0 });
+      expect(own(lasting(0, -by)).cost, name).toBeCloseTo(own(lasting(by)).cost, 12);
+      const cost = beginCapitalCost(safe);
+      const start = setup.wear + (1 + setup.taxOnReturn) / setup.pricePerProfit;
+      const more = ((1 + setup.taxOnReturn) * setup.borrowed * setup.tax * by) / start;
+      expect(cost(lasting(0, -by)).cost - cost(lasting(by)).cost, name).toBeCloseTo(more, 12);
+    }
+  });
+
   it('UC8 however deep the cut, capital costs at least its wear, and the function says when that floor holds', () => {
     for (const { name, setup } of CASES) {
       const cost = beginCapitalCost(setup);

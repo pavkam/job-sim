@@ -556,6 +556,7 @@ export const norway = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.45928, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.1895, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0413, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     homes: by.economy.homes.of(0.9194, 2022),
     wearOfHomes: by.economy.wearOfHomes.of(0.0236, 2024, {
       at: 'Eurostat nama_10_nfa_st (N111N, all industries, CLV15_MNAC) and nama_10_a64_p5 (N111G, P51G, CLV15_MNAC), 12 years to 2024',
@@ -695,6 +696,10 @@ export const norway = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.88616 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 83.9% of loans to households from banks and other lenders at home, secured on a home (Statistics Norway, table 08101), 2025-12',
     }),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.227, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.003, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.208, 2026),

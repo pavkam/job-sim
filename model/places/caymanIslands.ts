@@ -137,6 +137,7 @@ export const caymanIslands = placeOnMap({
     }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.5383, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0386, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0, 2021),
   },
 
@@ -193,6 +194,9 @@ export const caymanIslands = placeOnMap({
   // Households and homes
 
   households: {
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),

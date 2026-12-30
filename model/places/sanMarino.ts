@@ -255,6 +255,7 @@ export const sanMarino = placeOnMap({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1414916954, 2023),
     exports: by.economy.exports.worldBank.of(1.859927973, 2023),
     imports: by.economy.imports.worldBank.of(1.549906028, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0, 2020),
     slumpsLast: estimatedBy(method.slumpMonths),
   },
@@ -336,6 +337,9 @@ export const sanMarino = placeOnMap({
   // Households and homes
 
   households: {
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     online: by.households.online.of(0.9735, 2024),
     electricity: by.households.electricity.of(1, 2024),

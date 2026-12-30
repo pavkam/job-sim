@@ -1,0 +1,6 @@
+method_id,title,explanation,formula,inputs
+m_wear_without_homes,What wears out in a year besides homes,"Statistics offices work out how much of all machines, buildings, roads, software and homes wears out or gets out of date in a year. We take this as a part of GDP and take off what wears out of homes: what homes are worth, times the part of them that wears out in a year. Where homes aren't measured, we take off 16.0% of the total, the middle of 28 countries that measure both. Tried on each of these as if we didn't know it, half are wrong by less than 0.5 points of GDP and nine in ten by less than 2.3.
+
+The wear of public buildings and roads is in it. GDP counts it as work of the state, so it is part of what is made in a year but nobody earns it.
+
+The World Bank gives the number as a part of national income. We turn that into a part of GDP with its own two totals.",wear without homes = everything that wears out / GDP - homes / GDP x part of homes that wears out,wear_without_homes|dwellings_stock|dwellings_wear

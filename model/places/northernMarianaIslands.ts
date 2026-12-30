@@ -75,6 +75,8 @@ export const northernMarianaIslands = placeOnMap({
   // Households and homes
 
   households: {
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     electricity: by.households.electricity.of(1, 2024),
   },
 });

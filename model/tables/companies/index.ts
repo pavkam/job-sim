@@ -3,6 +3,8 @@ export { businessesLeftAfter1 } from './businessesLeftAfter1';
 export { businessesLeftAfter3 } from './businessesLeftAfter3';
 export { businessesLeftAfter5 } from './businessesLeftAfter5';
 export { businessesOpen } from './businessesOpen';
+export { cashOverQuarter } from './cashOverQuarter';
+export { cashUnderMonth } from './cashUnderMonth';
 export { employersClose } from './employersClose';
 export { employersLeftAfter1 } from './employersLeftAfter1';
 export { employersLeftAfter3 } from './employersLeftAfter3';

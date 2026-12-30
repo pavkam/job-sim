@@ -300,6 +300,7 @@ export const antiguaAndBarbuda = placeOnMap({
     imports: by.economy.imports.unSnaMainAggregates.of(0.580798, 2024),
     capitalPerGdp: by.economy.capitalPerGdp.of(7.191, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0274, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0, 2021),
     slumpsLast: estimatedBy(method.slumpMonths),
   },
@@ -340,6 +341,9 @@ export const antiguaAndBarbuda = placeOnMap({
   // Households and homes
 
   households: {
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),

@@ -205,10 +205,12 @@ for (const geo of stock.geos) {
   }
   measured.set(iso3, byKind);
   const total = of(geo, ['TOTAL']);
+  // Asked twice: is it an error? It isn't, the statistics office counts that much. Read on 2026-12-30
+  const high = { HRV: '. High for Europe: 2.3 years of it are roads and buildings other than homes, against 1.1 in the European Union (same table, N112N)', HUN: '. High for Europe: 2.4 years of it are roads and buildings other than homes, against 1.1 in the European Union (same table, N112N)' }[iso3] ?? '';
   const g = total && gdp.at({ geo, time: String(total.y) });
   if (total && g) {
     totals.set(iso3, total.k / g);
-    fact(iso3, 'business_capital_to_gdp', '', total.k / g, 'ratio', total.y, 'eurostat_nfa_industry', 'Eurostat nama_10_nfa_st, TOTAL, N11N less N111N, CRC_MNAC, ' + total.y + ', over nama_10_gdp B1GQ CP_MNAC', 'measured', 'm_business_capital', 'All fixed capital but homes, as years of GDP');
+    fact(iso3, 'business_capital_to_gdp', '', total.k / g, 'ratio', total.y, 'eurostat_nfa_industry', 'Eurostat nama_10_nfa_st, TOTAL, N11N less N111N, CRC_MNAC, ' + total.y + ', over nama_10_gdp B1GQ CP_MNAC', 'measured', 'm_business_capital', 'All fixed capital but homes, as years of GDP' + high);
     // The sections add up to the whole
     let sum = 0;
     let all = true;

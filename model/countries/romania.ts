@@ -627,6 +627,9 @@ export const romania = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.44549, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.5412, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0577, 2023),
+    wearsOutWithoutHomes: by.economy.wearsOutWithoutHomes.of(0.138, 2024, {
+      note: 'Everything that wears out is 15.4% of GDP, homes 1.6%',
+    }),
     homes: by.economy.homes.of(0.4157, 2023),
     wearOfHomes: by.economy.wearOfHomes.of(0.039, 2024, {
       at: 'Eurostat nama_10_nfa_st (N111N, all industries, CLV15_MNAC) and nama_10_a64_p5 (N111G, P51G, CLV15_MNAC), 13 years to 2024',
@@ -789,6 +792,10 @@ export const romania = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.1075 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 56.4% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-10',
     }),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.378, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.017, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

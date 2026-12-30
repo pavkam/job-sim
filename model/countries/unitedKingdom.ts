@@ -532,6 +532,7 @@ export const unitedKingdom = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.57704, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.9118, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0391, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0.0059, 2021),
@@ -717,6 +718,17 @@ export const unitedKingdom = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.76176 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 90.7% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2021-12',
     }),
+    homeLoansWithMovingRate: measured(
+      share(0.112),
+      from.fcaMlar.at(
+        'MLAR statistics, detailed tables, table 1.22 C: 88.8% of what was owed in 2026 Q3 had a fixed rate',
+        2026,
+        'All home loans of regulated lenders without a fixed rate. A fixed rate there is agreed for some years, such as two or five, and then changes',
+      ),
+    ),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: measured(
       share({

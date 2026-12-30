@@ -27,6 +27,8 @@ export interface RateNow {
 }
 
 export interface RatePath {
+  /** How far it lies from the start so many months from now, 0 for today. */
+  readonly away: (months: number) => number;
   /** How far its mean over the coming years lies from the start. */
   readonly moved: (years: number) => number;
   /** The rate so many months from now, 0 for today. */
@@ -56,12 +58,14 @@ function pathOf(rate0: number, next: () => number): RatePath {
     upTo(months);
     return sums[months]! / months;
   };
+  const awayIn = (months: number): number => {
+    upTo(months + 1);
+    return away[months]!;
+  };
   return {
     moved,
-    rateIn: months => {
-      upTo(months + 1);
-      return rate0 + away[months]!;
-    },
+    away: awayIn,
+    rateIn: months => rate0 + awayIn(months),
     mean: years => rate0 + moved(years),
   };
 }

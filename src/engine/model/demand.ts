@@ -3,6 +3,7 @@ import type { Pull } from './pull';
 import type { Abroad, Missing } from './simulation';
 import type { Book } from './book';
 import { beginCapital } from './capital';
+import type { CapitalPerPlace } from './capitalPerPlace';
 import {
   BUYERS,
   EVERYONE,
@@ -43,6 +44,11 @@ export interface DemandSetup {
   readonly stateItself: number;
   /** What the state invests a year, buildings and machines, as a share of GDP. */
   readonly stateInvests: number;
+  /**
+   * How much capital goes into a place that is built this month, against the start, by the part of it that is replaced in a year. With
+   * it the bank's rate moves what companies invest through this alone. Without it, by what money.ts adds.
+   */
+  readonly capitalPerPlace?: (wear: number) => CapitalPerPlace;
   /**
    * What people who were out of work before the shock get from the state now, against the start, dollars a year. Who finds work has the
    * pay and no longer the benefit. Without it they spend as if they had both.
@@ -88,6 +94,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     expectMonths: e.salesExpectedMonths,
     gapMonths: e.capitalGapMonths,
   });
+  const perPlace = setup.capitalPerPlace?.(capital.replaced);
   const made = new Float64Array(sectors.count);
   /**
    * Last month, in US dollars a year: what was asked for to go into the capital, the same without what the bank's rate added, and all
@@ -185,7 +192,11 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     if (month > 1 && asked.all > 0) {
       const delivered = Math.max(0, setup.start.investment + book.change('investment', month - 1));
       const part = invested > 0 ? delivered / asked.all / invested : 0;
-      capital.build(asked.capital * part, asked.atUsualRate * part);
+      // Places with less capital in them make as much, so then the capital counts by the places that were built.
+      capital.build(
+        (perPlace ? asked.atUsualRate : asked.capital) * part,
+        asked.atUsualRate * part,
+      );
       investedMore = (asked.capital * part - 1) * invested;
     }
     // Each kind of business goes by what it sells itself: it replaces what wears out and closes the gap to what it needs.
@@ -217,14 +228,18 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const byBanksHomes = missing ? 0 : pushByBanks * perPushNew;
     const byHomesRepair = homesRepair0 * (missing ? given : Math.expm1(e.homesRepair * homes.push));
     const byBanks = pushByBanks * perPush + byBanksHomes;
-    const businesses = bySales + byTax + pushByBanks * perPush + money.investmentPush;
+    const atUsualRate = bySales + byTax + pushByBanks * perPush;
+    const byRateInvesting = perPlace
+      ? Math.max(0, invested + atUsualRate) * (perPlace(money) - 1)
+      : money.investmentPush;
+    const businesses = atUsualRate + byRateInvesting;
     const businessMove = allInvested > 0 ? businesses / allInvested : 0;
     building[0] = byHomesNew + byBanksHomes;
     building[1] = byHomesRepair;
     building[2] = businessMove * sectors.building[2]! * gdp;
     building[3] = 0;
     asked.capital = Math.max(0, invested + businesses);
-    asked.atUsualRate = Math.max(0, invested + businesses - money.investmentPush);
+    asked.atUsualRate = Math.max(0, invested + businesses - byRateInvesting);
     asked.all = setup.start.investment + businesses + byHomesNew + byBanksHomes + byHomesRepair;
     setup.pull.step(money);
     // Never more than all: what other countries no longer buy, less what they buy because goods from here got cheaper.
@@ -260,7 +275,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       informalNet,
       lostAbroad,
       replaced,
-      byRateInvesting: money.investmentPush,
+      byRateInvesting,
       byPrices,
       byDebts,
       byBuyer,

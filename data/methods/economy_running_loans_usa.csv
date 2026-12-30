@@ -1,0 +1,6 @@
+method_id,title,explanation,formula,inputs
+m_running_loans_usa,Which loans follow the bank’s rate in the United States,"Home loans: the database of the housing agency has one in twenty of all home loans. Few have a rate that can move, and such a loan can start with some years at a fixed rate. So we count the ones made more than four years ago.
+
+Cards: the Federal Reserve writes that 93 percent of card offers by mail in 2025 had a rate that moves. We take that for all that is owed on cards. Loans for cars and studies count as fixed.
+
+What gets a new rate in a year: the home loans signed in four quarters at a rate that stays, over all that is owed at such rates.",part that moves = (home loans x part that moves + cards x 0.93) / all; set anew = new fixed loans of a year / fixed loans owed,home_loans_owed_moving_rate|home_loans_set_anew|household_loans_moving_rate

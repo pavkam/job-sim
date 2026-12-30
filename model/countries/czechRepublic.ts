@@ -542,6 +542,9 @@ export const czechRepublic = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.53988, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.8941, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0527, 2023),
+    wearsOutWithoutHomes: by.economy.wearsOutWithoutHomes.of(0.198, 2024, {
+      note: 'Everything that wears out is 22.1% of GDP, homes 2.2%',
+    }),
     homes: by.economy.homes.of(1.5726, 2024),
     wearOfHomes: by.economy.wearOfHomes.of(0.0142, 2024),
     resourceRents: by.economy.resourceRents.of(0.0039, 2021),
@@ -700,6 +703,10 @@ export const czechRepublic = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.30838 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 76.6% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-10',
     }),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.187, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.006, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

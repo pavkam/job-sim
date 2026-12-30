@@ -521,6 +521,7 @@ export const ghana = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.42497, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.7917, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.042, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0.1335, 2021),
@@ -696,6 +697,9 @@ export const ghana = countryModel({
     ),
     mortgages: estimatedBy(method.fillMedian),
     otherDebt: estimatedBy(method.fillMedian),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rentAdvance: measured(

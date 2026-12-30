@@ -78,7 +78,7 @@ Tried apart from the engine, for one kind of business with **invented numbers** 
 ## What we don't know
 
 - No study we found follows places up to the end of their lease. The rule rests on arithmetic.
-- Many closures aren't about money: owners retire, sell or move. They are in the normal rate, so our spread is too wide.
+- Many closures aren't about money: owners retire, fall ill or begin something else. In the US that is [about half](closing_reasons.md), more in health and care, less in restaurants. They are in the normal rate, so our spread is too wide unless they are taken out first.
 - A shock that hits towns differently closes more places than an even one. We only have the even one.
 - **Not for the state's own places.** Schools, most hospitals and offices close by a decision on a budget. In the US a 10% fall in pupils raises the chance that a public school closes by only 0.3 percent in the paper's words ([Goulas](https://docs.iza.org/dp17902.pdf), p. 5). Who works alone has no staff to let go and stays while it pays more than what else there is. That comes with the self-employed.
 
@@ -90,8 +90,8 @@ Tried apart from the engine, for one kind of business with **invented numbers** 
 | Length of leases | 38 countries on the unfinished branch, weak: two law firms' guides |
 | Places closing and opening in a normal year | [Found](business_lives.md): companies in 36 countries, places only in the USA |
 | People in a place, by kind | Three sizes for all kinds together (`people_by_workplace_size`), by kind missing |
-| Smallest staff $\varphi$ | Missing. Child care by law, others hard |
-| Reserves in months of costs | Missing. Only the cash of all companies together (`company_cash`) |
+| Smallest staff $\varphi$ | [Studies](keeping_open.md) from 14 to 63%, by kind only factories and the rest. Child care by law |
+| Reserves in months of costs | [Found](keeping_open.md) by kind for the USA. Elsewhere only the cash of all companies together (`company_cash`) |
 | Places that lose money in a normal year | Missing, a test |
 
 The unit is the **place** (Eurostat: local unit, US: establishment), since customers and staff belong to it. Debts belong to the company. Where only companies are counted, we say so.

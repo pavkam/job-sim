@@ -53,3 +53,23 @@ The same loans of one to two years push the figures of the other nine countries 
 **Not the same as in the euro area.** Loans made for less than a year are in the part that follows there, and in the part set anew here.
 
 **Not found at an open place:** for both, for how many years a new rate is fixed, and which part of a move reaches savers.
+
+## United States and the United Kingdom
+Script: `scripts/data/running_loans_usa.mjs`.
+
+| Fact | United States | United Kingdom |
+| --- | --- | --- |
+| `home_loans_owed_moving_rate` | 3.8% (at most 8.0%) | 11.2% |
+| `home_loans_set_anew` | 14.5% | not found |
+| `household_loans_moving_rate` | 9.8% (at most 12.8%) | not found |
+
+- **Home loans in the US** come from the National Mortgage Database, one in twenty of all first loans on homes. 8.0% of what is owed has a rate that can move. Half of that was made in the last four years and may still have a fixed rate, so it doesn't count.
+- **Cards** are 7.6% of what people owe. 93% of the offers by mail in 2025 had a rate that moves ([Federal Reserve](https://www.federalreserve.gov/publications/files/ccprofit2026.pdf), page 8). We take that part for all cards.
+- **Second loans on a home** are in neither, and no part set anew was found for car and student loans. So `household_loans_set_anew` stays empty.
+- **The UK figure** is a single one, quoted. How many fixed rates end within a year wasn't found at a place that allows its use.
+
+**Looked for and not found:**
+- Companies in the US and the UK: no recent figure at an open place. The Bank of England writes only that much of their lending is at floating rates.
+- Japan: the central bank writes that floating rates account for the majority of housing loans, without a number.
+- China: no part of loans that follows the bank was found.
+- India: the site of the central bank refuses programs. A person can fetch it.

@@ -558,6 +558,7 @@ export const iceland = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.63627, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(6.1293, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0371, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0, 2021),
@@ -733,6 +734,9 @@ export const iceland = countryModel({
     savingsLast: estimatedBy(method.gapMedianPeers),
     mortgages: estimatedBy(method.householdSplit),
     otherDebt: estimatedBy(method.householdSplit),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.009, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: by.households.rent.oecdRentsPaid.of(0.0585, 2025, {

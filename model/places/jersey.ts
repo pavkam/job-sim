@@ -1,4 +1,6 @@
 import { placeOnMap } from '../kit/country';
+import { estimatedBy } from '../kit/estimate';
+import * as method from '../methods';
 import * as by from '../series';
 import * as table from '../tables';
 
@@ -60,5 +62,12 @@ export const jersey = placeOnMap({
     }),
     profitTax: by.companies.profitTax.of(0, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0, 2025),
+  },
+
+  // Households and homes
+
+  households: {
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
   },
 });

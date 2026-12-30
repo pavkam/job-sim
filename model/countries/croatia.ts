@@ -457,6 +457,9 @@ export const croatia = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.6291, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.2075, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0486, 2023),
+    wearsOutWithoutHomes: by.economy.wearsOutWithoutHomes.of(0.126, 2024, {
+      note: 'Everything that wears out is 15.2% of GDP, homes 2.7%',
+    }),
     homes: by.economy.homes.of(1.0731, 2023),
     wearOfHomes: by.economy.wearOfHomes.of(0.0248, 2024, {
       at: 'Eurostat nama_10_nfa_st (N111N, all industries, CLV15_MNAC) and nama_10_a64_p5 (N111G, P51G, CLV15_MNAC), 13 years to 2024',
@@ -529,7 +532,9 @@ export const croatia = countryModel({
     }),
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
-    capital: by.companies.capital.eurostatNfaIndustry.of(3.1099, 2023),
+    capital: by.companies.capital.eurostatNfaIndustry.of(3.1099, 2023, {
+      note: 'All fixed capital but homes, as years of GDP. High for Europe: 2.3 years of it are roads and buildings other than homes, against 1.1 in the European Union (same table, N112N)',
+    }),
     borrowed: by.companies.borrowed.of(0.281, 2025),
     profitTax: by.companies.profitTax.of(0.18, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.06933, 2025),
@@ -593,6 +598,10 @@ export const croatia = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.303 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 50.6% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-11',
     }),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.312, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.012, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

@@ -517,6 +517,9 @@ export const sweden = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.53686, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.895, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0461, 2023),
+    wearsOutWithoutHomes: by.economy.wearsOutWithoutHomes.of(0.154, 2024, {
+      note: 'Everything that wears out is 18.4% of GDP, homes 2.9%',
+    }),
     homes: by.economy.homes.of(1.1827, 2024),
     wearOfHomes: by.economy.wearOfHomes.of(0.0247, 2024, {
       at: 'Eurostat nama_10_nfa_st (N111N, all industries, CLV15_MNAC) and nama_10_a64_p5 (N111G, P51G, CLV15_MNAC), 13 years to 2024',
@@ -706,6 +709,10 @@ export const sweden = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.82688 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 77.6% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.23, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.002, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.115, 2026),

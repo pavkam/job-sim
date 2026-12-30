@@ -20,3 +20,4 @@ export { usualGrowth } from './usualGrowth';
 export { usualRiseOfPrices } from './usualRiseOfPrices';
 export { wearOfCapital } from './wearOfCapital';
 export { wearOfHomes } from './wearOfHomes';
+export { wearsOutWithoutHomes } from './wearsOutWithoutHomes';

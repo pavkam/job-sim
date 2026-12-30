@@ -208,6 +208,8 @@ export const eritrea = placeOnMap({
   // Households and homes
 
   households: {
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     online: by.households.online.of(0.1435, 2020),
     electricity: by.households.electricity.of(0.553, 2024),
   },

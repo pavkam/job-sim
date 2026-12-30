@@ -9,7 +9,7 @@ import type { MoneyNow, Work } from '../month';
 import { clamp } from '../numbers';
 import type { Output } from '../output';
 import { beginPull, billedAtHome } from '../pull';
-import { comesBack, staysForGood } from '../ratePath';
+import { WAYS } from '../pricePath';
 import type { Simulation } from '../simulation';
 import type { State } from '../state';
 import type { Households } from './households';
@@ -112,7 +112,7 @@ export function beginPrices(
     }),
     ...(probe?.newRules?.rate && {
       expects: {
-        rate: probe.newRules.rate === 'stays' ? staysForGood : comesBack,
+        ...WAYS[probe.newRules.rate],
         gapFades: fact('slump_months'),
       },
     }),

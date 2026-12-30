@@ -175,6 +175,7 @@ export const kosovo = placeOnMap({
     stateBuys: by.economy.stateBuys.unSnaMainAggregates.of(0.12349, 2024),
     exports: by.economy.exports.unSnaMainAggregates.of(0.419208, 2024),
     imports: by.economy.imports.unSnaMainAggregates.of(0.723397, 2024),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0.0093, 2021),
     miningIsFuel: estimatedBy(method.miningFuelShareRents),
   },
@@ -241,6 +242,9 @@ export const kosovo = placeOnMap({
       note: note.gini3,
     }),
     payTaxes: estimatedBy(method.taxProgressivity),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     rent: by.households.rent.eurostatRentsPaid.of(0.0059, 2017),
     rentByIncome: by.households.rentByIncome.of(

@@ -523,6 +523,7 @@ export const singapore = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.43218, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.2716, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0587, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0, 2021),
@@ -624,6 +625,9 @@ export const singapore = countryModel({
     ),
     mortgages: estimatedBy(method.householdSplit),
     otherDebt: estimatedBy(method.householdSplit),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     publicHousing: measured(

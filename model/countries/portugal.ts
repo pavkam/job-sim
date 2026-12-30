@@ -487,6 +487,9 @@ export const portugal = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.57587, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(7.3572, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0336, 2023),
+    wearsOutWithoutHomes: by.economy.wearsOutWithoutHomes.of(0.125, 2024, {
+      note: 'Everything that wears out is 17.7% of GDP, homes 5.2%',
+    }),
     homes: by.economy.homes.of(1.3643, 2024),
     wearOfHomes: by.economy.wearOfHomes.of(0.0379, 2024, {
       at: 'Eurostat nama_10_nfa_st (N111N, all industries, CLV15_MNAC) and nama_10_a64_p5 (N111G, P51G, CLV15_MNAC), 13 years to 2024',
@@ -622,6 +625,10 @@ export const portugal = countryModel({
     }),
     loansWithMovingRate: estimatedBy(method.loansMovingRate),
     loansSetAnew: estimatedBy(method.loansSetAnew),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.292, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.008, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.061, 2026),

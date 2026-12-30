@@ -1,0 +1,4 @@
+source_id,title,publisher,url,accessed,licence
+oecd_wear,"Annual national disposable income, saving and net lending: consumption of fixed capital",OECD,https://data-explorer.oecd.org/,2026-12-30,OECD terms: free reuse with the source named
+wb_wear,Adjusted savings: consumption of fixed capital,World Bank,https://data.worldbank.org/indicator/NY.ADJ.DKAP.GN.ZS,2026-12-30,"CC BY 4.0, as the licence field of this indicator says"
+eurostat_wear,National accounts by industry: consumption of fixed capital,Eurostat,https://ec.europa.eu/eurostat/databrowser/view/nama_10_a64,2026-12-30,Eurostat reuse policy: free with the source named

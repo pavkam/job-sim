@@ -210,6 +210,12 @@ export const spend = {
     { error: noneKnown, note: note.consumptionShareByBand2, method: method.quintileToDecile },
   ),
 };
+export const cannotPayAMonthOfBasics = measures(
+  'share',
+  from.eurostatSilcBill,
+  'Eurostat ilc_mdes04, A.TOTAL.TOTAL.PC, {code}, {year}',
+  { error: noneKnown, note: note.cannotPayAMonthOfBasics },
+);
 export const save = models(
   'share',
   from.oecdDna,

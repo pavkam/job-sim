@@ -268,6 +268,9 @@ export const faeroeIslands = placeOnMap({
   // Households and homes
 
   households: {
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     povertyLine: estimatedBy(method.povertyLineGdp),
     belowPovertyLine: by.households.belowPovertyLine.of(0.1318, 2025, {
       note: note.belowPovertyLine10,

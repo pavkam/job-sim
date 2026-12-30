@@ -513,6 +513,9 @@ export const luxembourg = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.5308, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.9378, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0449, 2023),
+    wearsOutWithoutHomes: by.economy.wearsOutWithoutHomes.of(0.11, 2024, {
+      note: 'Everything that wears out is 13.2% of GDP, homes 2.2%',
+    }),
     homes: by.economy.homes.of(0.7044, 2023),
     wearOfHomes: by.economy.wearOfHomes.of(0.0314, 2024, {
       at: 'Eurostat nama_10_nfa_st (N111N, all industries, CLV15_MNAC) and nama_10_a64_p5 (N111G, P51G, CLV15_MNAC), 13 years to 2024',
@@ -871,6 +874,10 @@ export const luxembourg = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.61867 of GDP, times one minus the share of home loans',
     }),
     loansWithMovingRate: estimatedBy(method.loansMovingRate),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.218, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.016, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

@@ -454,6 +454,7 @@ export const austria = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.62058, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.6297, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0448, 2023),
+    wearsOutWithoutHomes: by.economy.wearsOutWithoutHomes.of(0.177, 2024),
     homes: by.economy.homes.of(1.7412, 2024),
     wearOfHomes: by.economy.wearOfHomes.of(0.0183, 2024),
     resourceRents: by.economy.resourceRents.of(0.0012, 2021),
@@ -568,6 +569,10 @@ export const austria = countryModel({
     }),
     loansWithMovingRate: estimatedBy(method.loansMovingRate),
     loansSetAnew: estimatedBy(method.loansSetAnew),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.209, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.011, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

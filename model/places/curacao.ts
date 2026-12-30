@@ -162,6 +162,7 @@ export const curacao = placeOnMap({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1447828743, 2018),
     exports: by.economy.exports.worldBank.of(0.6324600087, 2018),
     imports: by.economy.imports.worldBank.of(0.9202285791, 2018),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0, 2021),
     slumpsLast: estimatedBy(method.slumpMonths),
   },
@@ -242,6 +243,9 @@ export const curacao = placeOnMap({
   // Households and homes
 
   households: {
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     povertyLine: estimatedBy(method.povertyLineGdp),
     belowPovertyLine: by.households.belowPovertyLine.of(0.2215, 2025, {

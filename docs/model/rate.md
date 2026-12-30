@@ -65,7 +65,7 @@ So people and companies in Brazil would **get** less, not more, unless the state
 2. If everybody spent the same part of a dollar, parts 1 and 2 would move no spending at all.
 3. If all loans keep their rate for good, a cut reaches no running loan. If all move at once, it reaches all in that month.
 4. A cut that everybody expects to be gone next month moves investment by almost nothing.
-5. A bank that never moves gives the same run as without this rule.
+5. A bank that never moves, and prices that nobody expects to move, give the same run as without this rule. Where the bank never moves but prices fall, a loan costs more in what money buys, by the part that is borrowed times what the tax takes off, and companies build less.
 6. **Tests, never sources:** Brazil's cost of running loans month by month, 2016 to 2026, down and up. For the United States, the range of the studies behind `rate_on_gdp`, 0.3 to 1.5% of GDP per point.
 
 ## What I expect

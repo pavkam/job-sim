@@ -253,6 +253,7 @@ export const marshallIslands = placeOnMap({
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
       note: note.imports3,
     }),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0, 2021),
     slumpsLast: estimatedBy(method.slumpMonths),
   },
@@ -380,6 +381,9 @@ export const marshallIslands = placeOnMap({
       },
     ),
     payTaxes: estimatedBy(method.taxProgressivity),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     povertyLine: by.households.povertyLine.of(3050, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 7.117 international dollars of 2021 a day',
       note: '7.12 a day in international dollars of 2021. The newest survey is of 2019, and the World Bank carries it on to 2025. What one person lives on, after taxes and help from the state; pay is before tax, and one pay often feeds a family.',

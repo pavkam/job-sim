@@ -1302,6 +1302,80 @@ export const newCapitalTaxFill: Method = {
     ],
   },
 };
+export const cashShares: Method = {
+  id: 'm_cash_shares',
+  title: 'How long the cash of small companies lasts',
+  explanation:
+    'The US Census Bureau asked small companies how long the cash they have, loans and aid included, would cover their business. They could pick a step, from none to three months or more. The number is the share of those who knew, the mean of nine weeks in early 2022.\n\nSmall numbers are kept secret. So the share with less than a month is what remains when the longer steps are taken away. Where a kind has several branches, each counts by its number of companies.\n\nThis was after two years of pandemic, when many had state aid in the bank. In a normal year companies probably hold less.',
+  formula: 'companies that named the step / companies that knew',
+  inputs: [],
+  maths: {
+    tex: String.raw`c = \dfrac{\sum_t A_t}{\sum_t (1 - U_t)}`,
+    where: [
+      'c: share with cash for this long [cash_under_month]',
+      'A_t: share that named this step in week t',
+      'U_t: share that did not know',
+    ],
+  },
+};
+export const cashMonths: Method = {
+  id: 'm_cash_months',
+  title: 'The middle company and its cash',
+  explanation:
+    "Half of the companies have more cash than this and half less.\n\nWe know which share has less than four weeks' worth and which has three months or more. We read the middle off a line between the two, with time on a scale of ratios, since going from one month to two matters as much as from two to four. The answers leave a gap between two months and three, and we set that step at two and a half.",
+  formula:
+    'line between the share under four weeks and the share over two and a half months, at one half',
+  inputs: ['cash_under_month', 'cash_over_quarter'],
+  maths: {
+    tex: String.raw`M = a \left(\dfrac{b}{a}\right)^{\frac{1/2 - s}{1 - l - s}}`,
+    where: [
+      'M: months of the middle company [cash_months]',
+      'a: four weeks, in months',
+      'b: 2.5 months',
+      's: share under a month [cash_under_month]',
+      'l: share with three months or more [cash_over_quarter]',
+    ],
+  },
+};
+export const closingReasons: Method = {
+  id: 'm_closing_reasons',
+  title: 'Why companies stopped, as their owners say',
+  explanation:
+    'The Census Bureau asked the owners of companies with employees whether the company had stopped, and why. The number is the share of those that had stopped whose owner ticked this reason.\n\nSeveral reasons could be ticked, so the shares add up to more than one. In 2017 one in five ticked "another reason", in 2012 one in three.\n\nWho answers is a weak spot. Closed companies are harder to reach, so some are probably missing. Where the uncertainty from the sample is above 30%, we leave the number out. Where the survey has one number for several of our kinds, each gets it, marked as an estimate.',
+  formula: 'owners who ticked the reason / owners whose company had stopped',
+  inputs: [],
+  maths: {
+    tex: String.raw`r = \dfrac{A_r}{R - L}`,
+    where: [
+      'r: share that names this reason [closings_low_sales]',
+      'A_r: companies whose owner ticked it',
+      'R: companies that reported whether they still run',
+      'L: companies that still run',
+    ],
+  },
+};
+export const closingsForMoney: Method = {
+  id: 'm_closings_for_money',
+  title: 'What part of closings is about money',
+  explanation:
+    'A company that is sold goes on, so it isn\'t a closing here. Of the rest we compare two groups: those whose owner named too little cash or sales, and those whose owner named a reason of their own, that is retired, ill, died, away with the army, a single job that was done, or another business begun.\n\nThe estimate is the first group as a share of both. It takes for granted that those who only said "another reason" are split in the same way. Nobody knows that, so the note gives a wide range. At its lower end stand only those who named money, among all that stopped. At its upper end stand all but those who named a reason of their own.\n\nWe put the surveys of 2012 and 2017 together. In 2012 more owners named money than in 2017. Where a small reason is kept secret for 2017, we take its share of 2012.',
+  formula: 'named money / (named money + named a reason of the owner), 2012 and 2017 together',
+  inputs: [
+    'closings_low_sales',
+    'closings_owner_retired',
+    'closings_sold',
+    'closings_other_reason',
+  ],
+  maths: {
+    tex: String.raw`m = \dfrac{\sum_t C_t}{\sum_t (C_t + W_t)}`,
+    where: [
+      'm: part of closings that is about money [closings_for_money]',
+      'C_t: companies whose owner named too little cash or sales [closings_low_sales]',
+      'W_t: all ticks for a reason of the owner',
+      't: 2012 and 2017',
+    ],
+  },
+};
 export const consumptionImportFigaro: Method = {
   id: 'm_consumption_import_figaro',
   title: 'How much of what households buy comes from abroad',
@@ -2384,6 +2458,28 @@ export const loansSetAnewDue: Method = {
     ],
   },
 };
+export const runningLoansUsa: Method = {
+  id: 'm_running_loans_usa',
+  title: 'Which loans follow the bank’s rate in the United States',
+  explanation:
+    'Home loans: the database of the housing agency has one in twenty of all home loans. Few have a rate that can move, and such a loan can start with some years at a fixed rate. So we count the ones made more than four years ago.\n\nCards: the Federal Reserve writes that 93 percent of card offers by mail in 2025 had a rate that moves. We take that for all that is owed on cards. Loans for cars and studies count as fixed.\n\nWhat gets a new rate in a year: the home loans signed in four quarters at a rate that stays, over all that is owed at such rates.',
+  formula:
+    'part that moves = (home loans x part that moves + cards x 0.93) / all; set anew = new fixed loans of a year / fixed loans owed',
+  inputs: ['home_loans_owed_moving_rate', 'home_loans_set_anew', 'household_loans_moving_rate'],
+  maths: {
+    tex: String.raw`m = \dfrac{H \, v + 0.93 \, C}{H + C + O}, \quad n = \dfrac{S}{F}`,
+    where: [
+      'm: part of what households owe that moves [household_loans_moving_rate]',
+      'H: home loans',
+      'v: part of them that moves [home_loans_owed_moving_rate]',
+      'C: owed on cards',
+      'O: other loans',
+      'n: part set anew in a year [home_loans_set_anew]',
+      'S: home loans signed in a year at a rate that stays',
+      'F: home loans owed at such rates',
+    ],
+  },
+};
 export const tivaShare: Method = {
   id: 'm_tiva_share',
   title: 'Kinds of business from the OECD trade tables',
@@ -2470,6 +2566,68 @@ export const sectorUn: Method = {
     ],
   },
 };
+export const shortOfMoney: Method = {
+  id: 'm_short_of_money',
+  title: 'Who is short of money, counted in a survey',
+  explanation:
+    "A household is short of money when all it has in cash, in the bank, in shares and in bonds is less than one month of its own income before tax. Savings for a pension don't count, because one can't get at them at once. We count these households in the raw answers of a survey, each with its weight, and add up what they owe.\n\nThe poverty line would be another measure. Fewer people have less than a month at the poverty line. In the United States they owe only about 12 to 14% of home loans. That is the least it can be, because who lacks a month at the poverty line nearly always lacks a month of their own income too.",
+  formula:
+    'share = weight of households with money < income / 12, over the weight of all; the same with what they owe',
+  inputs: [
+    'households_short_of_money',
+    'short_of_money_owe_home_loans',
+    'short_of_money_owe_other_loans',
+  ],
+  maths: {
+    tex: String.raw`s = \dfrac{\sum_i w_i \, [M_i < Y_i / 12]}{\sum_i w_i}`,
+    where: [
+      's: households short of money [households_short_of_money]',
+      'w_i: how many households one answer stands for',
+      'M_i: its cash, deposits, shares and bonds',
+      'Y_i: its income in a year',
+    ],
+  },
+};
+export const shortOfMoneyLink: Method = {
+  id: 'm_short_of_money_link',
+  title: 'Who is short of money, from what is published',
+  explanation:
+    "The OECD counts people with less than three months at the poverty line in cash, deposits, shares and bonds. In the United States 46% are below that and 41% below a month of their own income. We take the same distance for the other countries of the OECD. One country to learn this from is thin, so the range is wide: from those who can't pay a month of basics up to the number of the OECD itself.\n\nWhere only Eurostat has asked, who can't pay a month of basics from their own money, we add the usual distance between the two. Tried on 23 countries as if we didn't know them, half are off by less than 7 points and nine in ten by less than 22.\n\nElsewhere we go by income per person: the poorer a country, the more people are short of money. Tried on 32 countries, half are off by less than 7 points and nine in ten by less than 30. Nearly all of these are rich countries, so for poor ones it is a rough guess.",
+  formula:
+    'scale(share) = scale(published share) + usual distance, on the scale of the normal curve',
+  inputs: ['households_short_of_money', 'cannot_pay_a_month_of_basics'],
+  maths: {
+    tex: String.raw`s = \Phi(\Phi^{-1}(p) + d)`,
+    where: [
+      's: households short of money [households_short_of_money]',
+      'p: the published share',
+      'd: the usual distance between the two',
+      'Φ: the normal curve',
+    ],
+  },
+};
+export const shortOfMoneyLoans: Method = {
+  id: 'm_short_of_money_loans',
+  title: 'Which part of loans those short of money owe',
+  explanation:
+    'People who are short of money owe a bit less than their share of households. In the United States they are 41% of households and owe 24% of home loans and 38% of other loans. In Mexico they are 85% and owe 79% and 76%. For other countries we take the middle of the two distances, and the two themselves as the range. We found no other country that publishes it.',
+  formula:
+    'scale(part of loans) = scale(share of households) - distance, on the scale of the normal curve',
+  inputs: [
+    'households_short_of_money',
+    'short_of_money_owe_home_loans',
+    'short_of_money_owe_other_loans',
+  ],
+  maths: {
+    tex: String.raw`\ell = \Phi(\Phi^{-1}(s) - g)`,
+    where: [
+      'ℓ: part of the loans they owe [short_of_money_owe_home_loans]',
+      's: households short of money [households_short_of_money]',
+      'g: the distance in the surveys of two countries',
+      'Φ: the normal curve',
+    ],
+  },
+};
 export const stateDebtCurrency: Method = {
   id: 'm_state_debt_currency',
   title: 'In which money the state owes its debt',
@@ -2535,6 +2693,25 @@ export const monetaryRegimeTaiwan: Method = {
     'The IMF sorts the money policy of its members into kinds, and Taiwan is not a member. Its central bank sets its own policy rate: in December 2026 it raised it by 0.125 points, and it says it does so to keep prices and the financial system stable and, within that, to help the economy grow. That is the kind the IMF calls a central bank that sets its own rate, so we give Taiwan that kind. It has no published inflation target.',
   formula: '',
   inputs: ['policy_rate'],
+};
+export const wearWithoutHomes: Method = {
+  id: 'm_wear_without_homes',
+  title: 'What wears out in a year besides homes',
+  explanation:
+    "Statistics offices work out how much of all machines, buildings, roads, software and homes wears out or gets out of date in a year. We take this as a part of GDP and take off what wears out of homes: what homes are worth, times the part of them that wears out in a year. Where homes aren't measured, we take off 16.0% of the total, the middle of 28 countries that measure both. Tried on each of these as if we didn't know it, half are wrong by less than 0.5 points of GDP and nine in ten by less than 2.3.\n\nThe wear of public buildings and roads is in it. GDP counts it as work of the state, so it is part of what is made in a year but nobody earns it.\n\nThe World Bank gives the number as a part of national income. We turn that into a part of GDP with its own two totals.",
+  formula:
+    'wear without homes = everything that wears out / GDP - homes / GDP x part of homes that wears out',
+  inputs: ['wear_without_homes', 'dwellings_stock', 'dwellings_wear'],
+  maths: {
+    tex: String.raw`w = \dfrac{W}{Y} - h \, \delta_H`,
+    where: [
+      'w: wear without homes [wear_without_homes]',
+      'W: everything that wears out in a year',
+      'Y: GDP',
+      'h: what homes are worth over GDP [dwellings_stock]',
+      'δ_H: part of homes that wears out in a year [dwellings_wear]',
+    ],
+  },
 };
 export const worldPriceShare: Method = {
   id: 'm_world_price_share',

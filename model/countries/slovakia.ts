@@ -520,6 +520,9 @@ export const slovakia = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.53788, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.9376, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0487, 2023),
+    wearsOutWithoutHomes: by.economy.wearsOutWithoutHomes.of(0.14, 2024, {
+      note: 'Everything that wears out is 16.4% of GDP, homes 2.4%',
+    }),
     homes: by.economy.homes.of(1.2682, 2024),
     wearOfHomes: by.economy.wearOfHomes.of(0.0191, 2024),
     resourceRents: by.economy.resourceRents.of(0.0023, 2021),
@@ -635,6 +638,10 @@ export const slovakia = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.43399 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 75.4% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-11',
     }),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.26, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.012, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

@@ -249,6 +249,7 @@ export const tuvalu = placeOnMap({
     stateBuys: by.economy.stateBuys.unSnaMainAggregates.of(0.86958, 2024),
     exports: by.economy.exports.unSnaMainAggregates.of(0.0646875, 2024),
     imports: by.economy.imports.unSnaMainAggregates.of(0.787811, 2024),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0, 2021),
     slumpsLast: estimatedBy(method.slumpMonths),
   },
@@ -382,6 +383,9 @@ export const tuvalu = placeOnMap({
       },
     ),
     payTaxes: estimatedBy(method.taxProgressivity),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     povertyLine: by.households.povertyLine.of(2476, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 6.562 international dollars of 2021 a day',
       note: '6.56 a day in international dollars of 2021. The newest survey is of 2010, and the World Bank carries it on to 2025. What one person lives on, after taxes and help from the state; pay is before tax, and one pay often feeds a family.',

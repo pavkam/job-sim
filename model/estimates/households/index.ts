@@ -1,4 +1,5 @@
 export { eatOutCheaply } from './eatOutCheaply';
+export { homeLoansSetAnew } from './homeLoansSetAnew';
 export { homes } from './homes';
 export { income } from './income';
 export { inequality } from './inequality';
@@ -15,6 +16,9 @@ export { rentByIncome } from './rentByIncome';
 export { runningRents } from './runningRents';
 export { save } from './save';
 export { savingsLast } from './savingsLast';
+export { shortOfMoney } from './shortOfMoney';
+export { shortOfMoneyOweHomeLoans } from './shortOfMoneyOweHomeLoans';
+export { shortOfMoneyOweOtherLoans } from './shortOfMoneyOweOtherLoans';
 export { spend } from './spend';
 export { tenantsMove } from './tenantsMove';
 export { wealth } from './wealth';

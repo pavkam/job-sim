@@ -84,7 +84,11 @@ export function openProofs(load: Load) {
   };
 }
 
-const EVERY_NEW_RULE: NewRules = { bankCounts: 'all idle', endedBenefits: 'not spent' };
+const EVERY_NEW_RULE: NewRules = {
+  bankCounts: 'all idle',
+  investment: 'by what capital costs',
+  endedBenefits: 'not spent',
+};
 /**
  * All new rules together, at both ends of what theory leaves open in them. Where people pile up money the rate has to stay low, so those
  * two ends go together (docs/model/expected-path.md).

@@ -12,6 +12,8 @@ const AROUND = 10;
 const AHEAD = 72;
 
 export interface Calming {
+  /** How fast prices rise in this month without the shock, a share a year. */
+  inflation(month: number): number;
   /** How much faster prices rise in this month than in the mean of the years ahead, without the shock, a share a year. */
   above(month: number): number;
   /** How far the usual rate of the bank has come down with them, 0 or less. */
@@ -37,7 +39,7 @@ export function calmingOf(country: Country, from: number): Calming | undefined {
     const expected = factOf(country, 'inflation_expected')?.value;
     return now === undefined || expected === undefined
       ? undefined
-      : { above: () => now - expected, usualRate: () => 0 };
+      : { inflation: () => now, above: () => now - expected, usualRate: () => 0 };
   }
   const inflation = (month: number): number => {
     const next = path.findIndex(({ middle }) => middle >= month);
@@ -57,6 +59,7 @@ export function calmingOf(country: Country, from: number): Calming | undefined {
   // A bank looks as far ahead as its rate takes to be felt.
   const sees = (month: number): number => inflation(month + CLOSE_WITHIN);
   return {
+    inflation,
     above: month => inflation(month) - ahead(month),
     usualRate: month => Math.min(0, sees(month) - sees(0)),
   };

@@ -776,6 +776,11 @@ export const wholeWorld: World = {
         'Calculated by us, not published for the world',
       ),
     ),
+    wearsOutWithoutHomes: estimated(
+      ofGdp(0.102),
+      method.fillMedian,
+      from.wbWear.at('Median of 196 countries: all countries', 2021, note.wearWithoutHomes),
+    ),
     homes: estimated(
       ofGdp(1.2237),
       method.banksFill,
@@ -1384,6 +1389,33 @@ export const wholeWorld: World = {
         'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 94% has a published figure',
         2025,
         'Calculated by us, not published for the world',
+      ),
+    ),
+    shortOfMoney: estimated(
+      share(0.638),
+      method.shortOfMoneyLink,
+      from.wbGdpPersonPpp.at(
+        'World Bank NY.GDP.PCAP.PP.CD, WLD, on the line through 32 countries',
+        2025,
+        'A guess. Between 34% and 93%',
+      ),
+    ),
+    shortOfMoneyOweHomeLoans: estimated(
+      share(0.5),
+      method.shortOfMoneyLoans,
+      from.wbGdpPersonPpp.at(
+        'households_short_of_money of WLD (64%), less the gap for home loans in the United States and Mexico',
+        2025,
+        'A guess. Between 45% and 55% if the share of households is right',
+      ),
+    ),
+    shortOfMoneyOweOtherLoans: estimated(
+      share(0.559),
+      method.shortOfMoneyLoans,
+      from.wbGdpPersonPpp.at(
+        'households_short_of_money of WLD (64%), less the gap for other loans in the United States and Mexico',
+        2025,
+        'A guess. Between 51% and 61% if the share of households is right',
       ),
     ),
     mortgagesUnpaid: estimated(

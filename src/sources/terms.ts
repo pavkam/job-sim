@@ -228,6 +228,17 @@ export const TERMS: readonly Terms[] = [
     credit: 'Board of Governors of the Federal Reserve System, Survey of Consumer Finances',
   },
   {
+    id: 'inegi',
+    name: 'INEGI, the statistics office of Mexico',
+    publisher: /^INEGI$/,
+    licence: 'Términos de Libre Uso de la Información del INEGI',
+    url: 'https://www.inegi.org.mx/inegi/terminos.html',
+    asks: `${ANY_USE} Who changes or works with the numbers has to say so, and nothing may suggest that they did it or endorse it.`,
+    credit: 'Fuente: INEGI, Encuesta Nacional sobre las Finanzas de los Hogares 2019',
+    changed:
+      'We counted the households short of money and what they owe ourselves, from the open data of the survey.',
+  },
+  {
     id: 'cepii',
     name: 'CEPII',
     publisher: /^CEPII$/,

@@ -40,4 +40,11 @@ export const westernSahara = placeOnMap({
   companies: {
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
+
+  // Households and homes
+
+  households: {
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+  },
 });

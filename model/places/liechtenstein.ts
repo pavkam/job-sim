@@ -212,6 +212,7 @@ export const liechtenstein = placeOnMap({
     imports: by.economy.imports.unSnaMainAggregates.of(0.619362, 2024, {
       note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 98.1% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
     }),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0, 2020),
     slumpsLast: estimatedBy(method.slumpMonths),
   },
@@ -246,6 +247,8 @@ export const liechtenstein = placeOnMap({
   // Households and homes
 
   households: {
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.006, 2026),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),

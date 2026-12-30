@@ -220,6 +220,7 @@ export const equatorialGuinea = placeOnMap({
     goesToWorkers: by.economy.goesToWorkers.of(0.40674, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.2296, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.059, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0.235, 2021),
     slumpsLast: estimatedBy(method.slumpMonths),
     miningIsFuel: estimatedBy(method.miningFuelShareRents),
@@ -323,6 +324,9 @@ export const equatorialGuinea = placeOnMap({
       },
     ),
     payTaxes: estimatedBy(method.taxProgressivity),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     povertyLine: by.households.povertyLine.of(957.1, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 4.669 international dollars of 2021 a day',

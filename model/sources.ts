@@ -2104,6 +2104,40 @@ export const ecEffectiveTaxQuoted = source({
   read: '2026-12-30',
   licence: 'quoted for five single figures; the table is the work of KPMG',
 });
+export const censusSbps = source({
+  id: 'census_sbps',
+  title: 'Small Business Pulse Survey, by sub-sector, weeks of 2020 and 2022',
+  publisher: 'U.S. Census Bureau',
+  url: 'https://portal.census.gov/pulse/data/',
+  read: '2026-12-30',
+  licence: 'Public domain (US government)',
+});
+export const jpmcBufferDays = source({
+  id: 'jpmc_buffer_days',
+  title: 'Cash is King: Flows, Balances, and Buffer Days, 2016, PDF p. 17',
+  publisher: 'JPMorgan Chase Institute',
+  url: 'https://impact.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/documents/jpmc-institute-small-business-report.pdf',
+  read: '2026-12-30',
+  licence: 'All rights reserved. Single findings quoted, no table taken',
+});
+export const censusAbs2017 = source({
+  id: 'census_abs_2017',
+  title:
+    'Annual Business Survey 2017, characteristics of businesses, reasons that the business ceased operations',
+  publisher: 'U.S. Census Bureau',
+  url: 'https://www2.census.gov/programs-surveys/abs/data/2017/',
+  read: '2026-12-30',
+  licence: 'Public domain (US government)',
+});
+export const censusSbo2012 = source({
+  id: 'census_sbo_2012',
+  title:
+    'Survey of Business Owners 2012, table SB1200CSCB64, reasons that a business ceased operations',
+  publisher: 'U.S. Census Bureau',
+  url: 'https://www2.census.gov/econ2012/SB/sector00/',
+  read: '2026-12-30',
+  licence: 'Public domain (US government)',
+});
 export const eurostatNaioEu27 = source({
   id: 'eurostat_naio_eu27',
   title:
@@ -4024,6 +4058,39 @@ export const tcmbFsr20262 = source({
   licence:
     'quoted for single figures with the source named, as its terms allow; not for business use',
 });
+export const fhfaNmdbRunning = source({
+  id: 'fhfa_nmdb_running',
+  title: 'National Mortgage Database, home loans that are owed and new home loans, by quarter',
+  publisher: 'U.S. Federal Housing Finance Agency',
+  url: 'https://www.fhfa.gov/data/nmdb',
+  read: '2026-12-30',
+  licence: 'Public domain (work of the US government)',
+});
+export const fedG19 = source({
+  id: 'fed_g19',
+  title: 'Consumer credit, monthly release',
+  publisher: 'Board of Governors of the Federal Reserve System',
+  url: 'https://www.federalreserve.gov/releases/g19/current/default.htm',
+  read: '2026-12-30',
+  licence: 'Public domain (US government work)',
+});
+export const fedCardReport2026 = source({
+  id: 'fed_card_report_2026',
+  title:
+    'Report to the Congress on the profitability of credit card operations of depository institutions, December 2026',
+  publisher: 'Board of Governors of the Federal Reserve System',
+  url: 'https://www.federalreserve.gov/publications/files/ccprofit2026.pdf',
+  read: '2026-12-30',
+  licence: 'Public domain (US government work)',
+});
+export const fcaMlar = source({
+  id: 'fca_mlar',
+  title: 'Mortgage lenders and administrators statistics, detailed tables',
+  publisher: 'Financial Conduct Authority and Bank of England',
+  url: 'https://www.fca.org.uk/publication/data/mlar-statistics-detailed-long-run.xlsx',
+  read: '2026-12-30',
+  licence: 'quoted for a single figure; no statement of an open licence was found',
+});
 export const oecdTiva2026 = source({
   id: 'oecd_tiva_2026',
   title: 'Trade in Value Added (TiVA) 2026 edition: Principal Indicators, levels',
@@ -4074,6 +4141,40 @@ export const unAmaBranches = source({
   url: 'https://data.un.org/Data.aspx?d=SNAAMA&f=grID%3a201',
   read: '2026-12-30',
   licence: 'UNdata terms of use: may be copied and distributed with UNdata named as the source',
+});
+export const inegiEnfih = source({
+  id: 'inegi_enfih',
+  title: 'Encuesta Nacional sobre las Finanzas de los Hogares 2019 (household finances), open data',
+  publisher: 'INEGI',
+  url: 'https://www.inegi.org.mx/programas/enfih/2019/',
+  read: '2026-12-30',
+  licence:
+    'Términos de Libre Uso de la Información del INEGI: free reuse, also for money, with the source named',
+});
+export const eurostatSilcBill = source({
+  id: 'eurostat_silc_bill',
+  title: 'Inability to face unexpected financial expenses',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_mdes04',
+  read: '2026-12-30',
+  licence: 'Eurostat reuse policy: free with the source named',
+});
+export const wbGdpPersonPpp = source({
+  id: 'wb_gdp_person_ppp',
+  title: 'GDP per person in prices that compare what money buys',
+  publisher: 'World Bank',
+  url: 'https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD',
+  read: '2026-12-30',
+  licence: 'CC BY 4.0',
+});
+export const kvw2014 = source({
+  id: 'kvw_2014',
+  title:
+    'The Wealthy Hand-to-Mouth. G. Kaplan, G. L. Violante and J. Weidner, Brookings Papers on Economic Activity, Spring 2014',
+  publisher: 'Brookings Institution',
+  url: 'https://www.brookings.edu/wp-content/uploads/2016/07/2014a_Kaplan.pdf',
+  read: '2026-12-30',
+  licence: 'quoted for a finding; the authors keep all rights',
 });
 export const eurostatDebtCurrency = source({
   id: 'eurostat_debt_currency',
@@ -4232,6 +4333,30 @@ export const dgbasCpi202512 = source({
   url: 'https://eng.stat.gov.tw/News_Content.aspx?n=2329&s=235729',
   read: '2026-12-30',
   licence: 'Open Government Data License, version 1.0 (Taiwan): free to use with attribution',
+});
+export const oecdWear = source({
+  id: 'oecd_wear',
+  title: 'Annual national disposable income, saving and net lending: consumption of fixed capital',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/',
+  read: '2026-12-30',
+  licence: 'OECD terms: free reuse with the source named',
+});
+export const wbWear = source({
+  id: 'wb_wear',
+  title: 'Adjusted savings: consumption of fixed capital',
+  publisher: 'World Bank',
+  url: 'https://data.worldbank.org/indicator/NY.ADJ.DKAP.GN.ZS',
+  read: '2026-12-30',
+  licence: 'CC BY 4.0, as the licence field of this indicator says',
+});
+export const eurostatWear = source({
+  id: 'eurostat_wear',
+  title: 'National accounts by industry: consumption of fixed capital',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a64',
+  read: '2026-12-30',
+  licence: 'Eurostat reuse policy: free with the source named',
 });
 export const wbWorldPriceGoods = source({
   id: 'wb_world_price_goods',

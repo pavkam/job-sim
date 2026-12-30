@@ -227,6 +227,7 @@ export const saintKittsAndNevis = placeOnMap({
     imports: by.economy.imports.unSnaMainAggregates.of(0.548311, 2024),
     capitalPerGdp: by.economy.capitalPerGdp.of(10.754, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0344, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0, 2021),
     slumpsLast: estimatedBy(method.slumpMonths),
   },
@@ -250,6 +251,9 @@ export const saintKittsAndNevis = placeOnMap({
   // Households and homes
 
   households: {
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     povertyLine: by.households.povertyLine.of(3854, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 11.587 international dollars of 2021 a day',

@@ -117,6 +117,16 @@ export const usualRiseOfPrices = models(
   'WEO, NGDP_D, 2029, 2030, {year}',
   { error: noneKnown, note: note.trendGrowthPrices, method: method.trendGrowth },
 );
+export const wearsOutWithoutHomes = measures(
+  'of GDP',
+  from.oecdWear,
+  'OECD DSD_NAMAIN10@DF_TABLE2, {code}, S1, P51C over B1GQ, XDC, V, {year}, less homes: dwellings_stock x dwellings_wear',
+  {
+    error: noneKnown,
+    note: 'Everything that wears out is 20.9% of GDP, homes 3.2%',
+    method: method.wearWithoutHomes,
+  },
+);
 export const homes = measures(
   'of GDP',
   from.eurostatNfaDwellings,

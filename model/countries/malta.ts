@@ -459,6 +459,7 @@ export const malta = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.48506, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.2797, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0656, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     homes: by.economy.homes.of(0.6336, 2024),
     wearOfHomes: by.economy.wearOfHomes.of(0.033, 2024),
     resourceRents: by.economy.resourceRents.of(0, 2021),
@@ -711,6 +712,10 @@ export const malta = countryModel({
       note: 'Loans for homes are 90.2% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-11',
     }),
     loansWithMovingRate: estimatedBy(method.loansMovingRate),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.187, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.008, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

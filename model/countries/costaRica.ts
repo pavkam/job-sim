@@ -519,6 +519,7 @@ export const costaRica = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.55393, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.2403, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0497, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0.0076, 2021),
@@ -656,6 +657,9 @@ export const costaRica = countryModel({
     savingsLast: estimatedBy(method.savingsMonthsFindex),
     mortgages: estimatedBy(method.householdSplit),
     otherDebt: estimatedBy(method.householdSplit),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: by.households.rent.oecdRentsPaid.of(0.0283, 2021, {

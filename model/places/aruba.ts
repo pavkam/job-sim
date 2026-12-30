@@ -263,6 +263,7 @@ export const aruba = placeOnMap({
     imports: by.economy.imports.unSnaMainAggregates.of(0.777149, 2024),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.968, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0359, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0, 2021),
     slumpsLast: estimatedBy(method.slumpMonths),
     miningIsFuel: estimatedBy(method.miningFuelShareRents),
@@ -318,6 +319,9 @@ export const aruba = placeOnMap({
   // Households and homes
 
   households: {
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),

@@ -1,0 +1,11 @@
+method_id,title,explanation,formula,inputs
+m_closing_reasons,"Why companies stopped, as their owners say","The Census Bureau asked the owners of companies with employees whether the company had stopped, and why. The number is the share of those that had stopped whose owner ticked this reason.
+
+Several reasons could be ticked, so the shares add up to more than one. In 2017 one in five ticked ""another reason"", in 2012 one in three.
+
+Who answers is a weak spot. Closed companies are harder to reach, so some are probably missing. Where the uncertainty from the sample is above 30%, we leave the number out. Where the survey has one number for several of our kinds, each gets it, marked as an estimate.",owners who ticked the reason / owners whose company had stopped,
+m_closings_for_money,What part of closings is about money,"A company that is sold goes on, so it isn't a closing here. Of the rest we compare two groups: those whose owner named too little cash or sales, and those whose owner named a reason of their own, that is retired, ill, died, away with the army, a single job that was done, or another business begun.
+
+The estimate is the first group as a share of both. It takes for granted that those who only said ""another reason"" are split in the same way. Nobody knows that, so the note gives a wide range. At its lower end stand only those who named money, among all that stopped. At its upper end stand all but those who named a reason of their own.
+
+We put the surveys of 2012 and 2017 together. In 2012 more owners named money than in 2017. Where a small reason is kept secret for 2017, we take its share of 2012.","named money / (named money + named a reason of the owner), 2012 and 2017 together",closings_low_sales;closings_owner_retired;closings_sold;closings_other_reason

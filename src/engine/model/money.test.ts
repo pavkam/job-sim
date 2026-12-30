@@ -78,7 +78,11 @@ function begin(currency: Currency, own: MoneySetup): Money {
   };
 }
 /** Prices that rise this much faster than people expect, and don't calm down by themselves. */
-const standing = (above: number): Calming => ({ above: () => above, usualRate: () => 0 });
+const standing = (above: number): Calming => ({
+  inflation: () => above,
+  above: () => above,
+  usualRate: () => 0,
+});
 const run = (use: keyof typeof CURRENCIES | Currency, gap: number, months: number, more = {}) => {
   const money = begin(typeof use === 'string' ? CURRENCIES[use] : use, { ...setup, ...more });
   let now = money.step(1, NOBODY_INFORMAL, bookWith(gap));
@@ -249,11 +253,11 @@ describe('money', () => {
   });
 
   it('has less room above the floor where its usual rate comes down as prices calm down', () => {
-    const calming: Calming = { above: () => 0, usualRate: () => -0.015 };
+    const calming: Calming = { inflation: () => 0, above: () => 0, usualRate: () => -0.015 };
     // A rate of 4% that would be 2.5% by then without the shock: only those 2.5 points can go.
     expect(run('target', 0.1, 120, { calming }).policyRate).toBeCloseTo(0.015, 12);
     // Never above where it began, and a union's bank doesn't go by one member.
-    const far: Calming = { above: () => 0, usualRate: () => -0.2 };
+    const far: Calming = { inflation: () => 0, above: () => 0, usualRate: () => -0.2 };
     expect(run('target', 0.1, 120, { calming: far }).policyRate).toBeLessThanOrEqual(0.04);
     expect(run('union', 0.1, 480, { calming, alone: false }).policyRate).toBe(0);
   });

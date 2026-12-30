@@ -1,5 +1,6 @@
 /** Who buys what, and what companies make, invest and sell. */
 import { BAND_IDS, factOf, GROUP_IDS } from '../../../contract';
+import { capitalPerPlaceOf } from '../capitalPerPlace';
 import { beginDemand } from '../demand';
 import { industriesOf } from '../industries';
 import type { Labour } from '../labour';
@@ -47,6 +48,11 @@ export function beginCompanies(
   } = setting;
   const { shock, lostToSales, filled, filledPay, sales, jobSales, statePay } = labour;
   const { supportPay, support0 } = labour;
+  if (probe?.newRules?.investment && !probe.newRules.rate) {
+    throw new Error(
+      'What capital costs goes by the path of the rate: turn on `rate` with `investment`',
+    );
+  }
 
   const sectorSales = Array.from({ length: sectors.count }, () =>
     new Float64Array(months + 1).fill(1),
@@ -119,6 +125,10 @@ export function beginCompanies(
         ofPassing: start.mpc,
       }),
       ownersSpending,
+    }),
+    ...(probe?.newRules?.investment && {
+      capitalPerPlace: (wear: number) =>
+        capitalPerPlaceOf(country, effects, start.labourIncome / gdp0, wear),
     }),
     ...(probe?.newRules?.endedBenefits && {
       paidBefore: ({ before }: PeopleNow) =>

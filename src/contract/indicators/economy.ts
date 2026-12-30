@@ -115,6 +115,14 @@ export const ECONOMY = [
     what: 'Share of the capital stock that wears out in a year',
   },
   {
+    id: 'wear_without_homes',
+    unit: 'share_of_gdp',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Machines, buildings, roads and software that wear out in a year, homes left out, as a part of GDP',
+  },
+  {
     id: 'slump_months',
     unit: 'months',
     by: '',

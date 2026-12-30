@@ -204,6 +204,7 @@ export const federatedStatesOfMicronesia = placeOnMap({
     imports: by.economy.imports.unSnaMainAggregates.of(0.691308, 2024, {
       note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 104.9% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
     }),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0.0002, 2021),
     slumpsLast: estimatedBy(method.slumpMonths),
   },
@@ -303,6 +304,9 @@ export const federatedStatesOfMicronesia = placeOnMap({
       },
     ),
     payTaxes: estimatedBy(method.taxProgressivity),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     povertyLine: by.households.povertyLine.of(1565, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 3.736 international dollars of 2021 a day',

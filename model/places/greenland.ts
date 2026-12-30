@@ -185,6 +185,9 @@ export const greenland = placeOnMap({
   // Households and homes
 
   households: {
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     online: by.households.online.of(0.6948, 2017),
     electricity: by.households.electricity.of(1, 2024),
   },

@@ -1,6 +1,6 @@
 # How a business shuts, closes and opens
 
-**A design, not built yet** (task 1156, one set with [new workplaces](workplaces.md), 1044, and with companies that fail, 874). It rests on [what was read](../research/closing.md). All runs here are [a trial apart from the engine](../../scripts/docs/closing_trial.mjs), for one kind of business with **invented numbers**. They show the shape, not a country.
+**Built as [one function](../../src/engine/model/openPlaces.ts) with [its proofs](../../src/engine/proofs/openPlaces.test.ts), and not tied into the run yet** (tasks 1156 and 1187, one set with [new workplaces](workplaces.md), 1044, and with companies that fail, 874). It rests on [what was read](../research/closing.md). All runs here are [a trial](../../scripts/docs/closing_trial.mjs) of that function, for one kind of business with **invented numbers**. They show the shape, not a country.
 
 ## In plain words
 
@@ -11,9 +11,9 @@ A child care centre has rent to pay and can't run a group without a carer. If a 
 A dollar of normal sales pays four things. All but one come from the accounts of that kind of business in that country:
 
 - $v$, what follows customers: goods bought, and the part $1-\varphi$ of the staff
-- $s$, what ends when the doors shut: the smallest staff, the part $\varphi$, and upkeep
+- $s$, what ends when the doors shut: the smallest staff, the part $\varphi$, and upkeep. The accounts say what all open places pay together. In normal times a few are shut, so each open one pays a little more
 - $r$, rent, which runs until the lease ends
-- the rest, for lenders, tax and owners
+- the rest, for lenders ($d$, interest and repayment), tax and owners
 
 Places differ by $z$, how well each does. Those that are open share the customers $S$:
 
@@ -27,12 +27,12 @@ The sum is over what each can sell, not over the number of places. Otherwise the
 
 **1. Shut the doors.** Where $(1-v)\,q\,e^{z} < s$, opening costs more than it brings. The place shuts and all its staff go. Its rent runs on. If customers come back before the lease ends or the money is gone, it opens again. So a short stop isn't the same as the end.
 
-**The least able shut first, and their customers go to the next.** The line is where the last one still open just pays its staff *after* that. There is one such line, since every place that shuts makes the next one better off. If all looked at the sales of the same morning, 30% fewer customers would shut half of the places at once (48%), and half as many customers all of them. In order it is 11% and 35%. By shutting, what open places can sell never falls by more than customers did.
+**The least able shut first, and their customers go to the next.** The line is where the last one still open just pays its staff *after* that. There is one such line, since every place that shuts makes the next one better off. If all looked at the sales of the same morning, too many would shut: each would count on the share it had while the others were open. By shutting, what open places can sell never falls by more than customers did.
 
 **2. Close for good**, by whichever comes first:
 
 - **The lease ends** and $b < 0$ at the sales that are *expected* ([what lasts](equations.md#what-lasts-in-an-income), the path that builders read too). Of leases of $T$ years, $1/(12\,T)$ end in a month.
-- **The money is gone.** Who loses $-b$ a year, or the rent while shut, and has reserves $R$, closes at the rate $-b/(12\,R)$ a month.
+- **The money is gone.** Debts are paid from the same money. Who has $b < 0$ and loses $d - b$ a year, or $r + d$ while shut, and has reserves for $R$ years of $s + r$, closes at the rate $(d - b)/(12\,R\,(s + r))$ a month.
 - **For reasons of their own**, such as an owner who retires: the part $a$ a year, the same in good and bad times. It stays out of the spread.
 
 **3. Open.** New places come as in [rule 1](workplaces.md#rule-1-a-place-is-built-when-it-is-needed-and-pays), at its pace, until a new one expects just what it costs to set up. At the start as many open as close, which sets that cost. When pay, rent or interest rise more than prices, fewer places can live from the same customers. This replaces the line $p \ge c$ there, which knows only an average place.
@@ -49,30 +49,36 @@ The sum is over what each can sell, not over the number of places. Otherwise the
 | less than its debts ask, but $b \ge 0$ | when its money is gone it can't pay. A new owner runs it, and the staff stay | the owner, and the lender a part |
 | $b < 0$ | rule 2 | the owner, the lender, the landlord until somebody else rents, the staff their notice and what the law gives them, if money is left |
 
+The new owner owes as much as others of that kind do. That is an assumption: it keeps all places of a kind alike.
+
 So bad loans are a result. In 874 the spread is set so that today's bad loans come out. That number becomes a test.
 
 ## No spread is guessed
 
 The width $\sigma$ of $z$ is the one at which as many places close for money in a normal year as really do. Then three things that nobody put in can be held against facts: how many places lose money in a normal year, what a new place costs to set up, and how many loans go bad.
 
-**It hangs on $a$.** If all normal closures were about money, $\sigma$ would be 0.17. If half of them have other reasons, it is 0.12, and 10% fewer customers shut 0.4% of the places in the first month and not 1.5%. After a year the two are close, 5.3 and 5.9%. Until research has a source, half is our assumption, from none to three quarters, and marked.
+**It hangs on $a$, a little.** Why owners in the United States stopped was asked twice, and they could name several reasons. Research's estimate from that is that 45% of closures are for money, from 21 to 64%, with large differences by kind: two thirds in restaurants, a quarter in health and care. It isn't a measurement, and its record isn't on main yet. In the trial $\sigma$ is then 0.10, from 0.08 to 0.12, and 10% fewer customers shut 0.1% of the places in the first month, from none to 0.3%. After a year the three are close: 6.8 to 7.6%.
+
+**It hangs on $R$ in the first half year.** Research takes about a month of all costs for an ordinary small company, from half a month to two. This record is on its way too. That is 0.11 of a year's $s + r$ in the trial, from 0.055 to 0.22. With 10% fewer customers 6.5% of the places are shut or gone after six months, from 4.7 to 8%. After two years it is 7.3 to 8.4%.
 
 ## What the trial shows
 
-Places open, % against the start. With $v$ 0.20, $s$ 0.55, $r$ 0.15, leases of 5 years, reserves of 15% of a year's fixed costs, 8% closing a year and half of them for other reasons, $\delta$ 0.2, news taken for lasting over 37 months. In a normal year 8% of the places then lose money.
+Places open, % against the start. With $v$ 0.20, $s$ 0.55, $r$ 0.15, $d$ 0.04, leases of 5 years, $R$ 0.11, 8% closing a year and 45% of them for money, $\delta$ 0.2, news taken for lasting over 37 months. In a normal year 3% of the places then lose money before their debts, and a new one costs half a year of sales.
 
-| Customers | 1 month | 6 months | 1 year | 2 years | 5 years | In the end |
+| | 1 month | 6 months | 1 year | 2 years | 5 years | In the end |
 | --- | --- | --- | --- | --- | --- | --- |
 | No change | 0 | 0 | 0 | 0 | 0 | 0 |
-| −1% | 0 | −0.2 | −0.3 | −0.5 | −0.8 | −1 |
-| −10% | −0.4 | −4 | −5 | −7 | −9 | −10 |
-| −30% | −11 | −19 | −22 | −23 | −27 | −30 |
-| −50% | −35 | −38 | −40 | −42 | −46 | −50 |
-| −30% for six months | −11 | −19 | −12 | −5 | −1 | 0 |
+| 1% fewer customers | 0 | −0.5 | −0.6 | −0.8 | −1 | −1 |
+| 10% fewer | −0.1 | −6.5 | −7 | −8 | −9 | −10 |
+| 30% fewer | −10 | −24 | −25 | −26 | −28 | −30 |
+| 50% fewer | −34 | −42 | −43 | −45 | −48 | −50 |
+| 30% fewer for six months | −10 | −24 | −16 | −6 | −2 | 0 |
+| Staff 3% dearer, prices not | 0 | −2 | −2 | −2 | −2 | −2 |
 
-- **Each place goes in one step, and at first a country isn't in proportion either.** Five times the fall shuts some 80 times as many places in the first month.
+- **Each place goes in one step, and at first a country isn't in proportion either.** Three times the fall, 30% and not 10%, shuts far more than three times as many places in the first month: 10%, not 0.1%.
 - **It comes back slowly.** Half a year after the customers are back, two thirds of the shut places are still missing: their leases or their money ended.
 - **$\delta$ matters little.** From 0.1 to 0.3 the first two years move by less than a point.
+- **Debts fail with the places.** In a normal year 7% of them, from 5 to 12% over the range of $R$, with 30% fewer customers 48%. The first number is the test against bad loans.
 - **The sum over a whole kind of business is smooth.** A town with one child care centre sees the jump. The engine has no towns, so the app shows that as a worked example and gives closed places as a number.
 
 ## Who works for themselves
@@ -95,17 +101,27 @@ Schools, public hospitals and offices close by a decision on a budget, not by th
 - **Companies that fail** (874): the spread that comes from bad loans turns from an input into a test.
 - **[The map](map.md)**: let people go when sales fall, fail, pay rent when sales fall, found companies.
 
-## Proofs it must pass
+## Proofs it passes
 
-1. Without a shock as many open as close, in every kind and country, to the last digit.
+CL1 to CL11, with drawn kinds of business, all but the sixth in [one file](../../src/engine/proofs/openPlaces.test.ts):
+
+1. Without a shock as many open as close and nothing moves, in 20 years. As many close as was measured.
 2. The sales of all open places add up to $S$.
-3. By shutting, what open places can sell never falls by more than customers did, in any month. Only leases and money that end can take more.
+3. By shutting, what open places can sell never falls by more than customers did, in any month. Only leases and money that end take more.
 4. $S$ held for good: the number of open places goes to $S$ and rests there.
-5. A small shock twice as large does twice as much.
-6. A country twice as large has twice the places, each as large as before.
+5. A small shock twice as large does twice as much. Finer steps of luck change no answer by more than a fiftieth of the shock.
+6. A country twice as large has twice the places, each as large as before. This holds by the form: the function is given no size.
 7. Shut for a month and the customers back: the same places open again, less those whose lease or money ended.
-8. Pay, rent and debts of a place that closes each have somebody who loses them, to the dollar.
+8. Every dollar has somebody who gets it, and unpaid rent somebody who loses it, until that lease ends. A normal month shows just the accounts that went in. After five years with no customer at all the places come back. *Not covered yet:* who loses the debts and the notice pay of a place that closes. The function says which part of the debts fail. How many dollars lenders lose and what the law gives the staff come with 874 and the tie-in, and need a proof there.
 9. All costs and all prices twice as high: nothing changes.
+10. Dearer staff, rent or building: fewer places for the same customers, and cheaper ones more.
+11. Who earns staff and rent is never closed for debts.
+
+Before the engine's function there was a simpler trial, written apart from it. With the same numbers and no debts the two differ by half a point at most, over five years.
+
+**How exact it is.** Places stand on 100 steps of luck, a hundredth of a spread wide where a lease isn't renewed any more, and wider further off. With steps of one width a shock of 1% was a third too large after two years, since a wide step mixed who leaves with who stays, month after month.
+
+**Where it stops.** Some facts can't be true together: with leases of 15 years and money for months, a quarter of the places can't close in a normal year. That is an error and not a guess. Of 300 kinds drawn well beyond what research found, fewer than 10 are refused, all where nearly half of the places would have to lose money in a normal year. Whoever ties this in checks every kind in every country.
 
 ## What I expect
 
@@ -118,9 +134,10 @@ No run of this exists in the engine. Past crises then test it, and nothing is ch
 ## What we leave out
 
 - **Waiting.** Who can't come back for free holds on longer. We close places too early.
+- **Unlike purses.** Some places have money for a week, others for a year. Here all of a kind have as much. So the first months close too few places and later ones too many.
 - **Empty streets.** Where shops close, neighbours can lose customers too. Here they always gain.
 - **Uneven shocks.** One that hits some towns hard shuts more places than an even one.
 
 ## Facts it needs
 
-On main or on the way: rent and goods bought by kind, pay by kind, leases in 38 countries. Asked of research (1151): the smallest staff $\varphi$, reserves in months of costs, places closing and opening in a normal year. New here: **why places close** ($a$), and as tests how many lose money in a normal year and how many new ones are left after one and five years. A number that no source gives is our assumption, with a range and marked: $\delta$ is 0.2, from 0.1 to 0.3.
+On main or on the way: rent and goods bought by kind, pay by kind, leases in 38 countries. Asked of research (1151): the smallest staff $\varphi$, reserves in months of costs, places closing and opening in a normal year. **Why places close** ($a$) and how long their money lasts ($R$) are estimates, by kind to come. As tests: how many new ones are left after one and five years, and how many loans go bad. A number that no source gives is our assumption, with a range and marked: $\delta$ is 0.2, from 0.1 to 0.3.

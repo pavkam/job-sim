@@ -450,6 +450,7 @@ export const cyprus = countryModel({
     goesToWorkers: by.economy.goesToWorkers.of(0.4885, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(6.7605, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0355, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     homes: by.economy.homes.of(1.25, 2024),
     wearOfHomes: by.economy.wearOfHomes.of(0.0239, 2024, {
       at: 'Eurostat nama_10_nfa_st (N111N, all industries, CLV15_MNAC) and nama_10_a64_p5 (N111G, P51G, CLV15_MNAC), 13 years to 2024',
@@ -607,6 +608,10 @@ export const cyprus = countryModel({
     }),
     loansWithMovingRate: estimatedBy(method.loansMovingRate),
     loansSetAnew: estimatedBy(method.loansSetAnew),
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.32, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.015, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

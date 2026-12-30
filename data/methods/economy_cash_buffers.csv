@@ -1,0 +1,9 @@
+method_id,title,explanation,formula,inputs
+m_cash_shares,How long the cash of small companies lasts,"The US Census Bureau asked small companies how long the cash they have, loans and aid included, would cover their business. They could pick a step, from none to three months or more. The number is the share of those who knew, the mean of nine weeks in early 2022.
+
+Small numbers are kept secret. So the share with less than a month is what remains when the longer steps are taken away. Where a kind has several branches, each counts by its number of companies.
+
+This was after two years of pandemic, when many had state aid in the bank. In a normal year companies probably hold less.",companies that named the step / companies that knew,
+m_cash_months,The middle company and its cash,"Half of the companies have more cash than this and half less.
+
+We know which share has less than four weeks' worth and which has three months or more. We read the middle off a line between the two, with time on a scale of ratios, since going from one month to two matters as much as from two to four. The answers leave a gap between two months and three, and we set that step at two and a half.","line between the share under four weeks and the share over two and a half months, at one half",cash_under_month;cash_over_quarter

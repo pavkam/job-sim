@@ -108,8 +108,12 @@ async function takesNoneBack(newRules?: NewRules): Promise<void> {
   const effects = await library.effects();
   const of = (id: string): number => effects.find(effect => effect.id === id)!.default;
   const needs = 1 / (-of('rate_on_gdp') * 100);
-  const lost = 0.02;
-  for (const where of ['USA', 'JPN', 'BRA']) {
+  /** By country, the months in which it has to hold: a small shock alone leaves few of them where new machines close the gap. */
+  const seen = { USA: 0, JPN: 0, BRA: 0 };
+  const cases = (['USA', 'JPN', 'BRA'] as const).flatMap(where =>
+    [0.02, 0.04, 0.06].map(lost => ({ where, lost })),
+  );
+  for (const { where, lost } of cases) {
     const quiet = emptyScenario(where, 2027, 2046);
     const shock = Array.from({ length: yearCount(quiet) }, (_, k) => (k < 8 ? lost : 0));
     const scenario = {
@@ -122,9 +126,18 @@ async function takesNoneBack(newRules?: NewRules): Promise<void> {
     const { gdp, capacity, unemploymentRate: out } = metrics;
     const part = (id: string, m: number): number =>
       capacity.causes.find(cause => cause.id === id)?.values[m] ?? 0;
-    /** What is made less what people could make in normal times, over GDP at the start. */
+    const machines = gdp.causes.find(({ id }) => id === 'machines')!.values;
+    /**
+     * What is made less what people could make in normal times, over GDP at the start. What is paid abroad for machines lowers GDP too,
+     * but leaves no goods unmade.
+     */
     const unmade = (m: number): number =>
-      (gdp.values[m]! - gdp.baseline - part('lost', m) - part('created', m) - part('worry', m)) /
+      (gdp.values[m]! -
+        gdp.baseline -
+        machines[m]! -
+        part('lost', m) -
+        part('created', m) -
+        part('worry', m)) /
       gdp.baseline;
     const people = (m: number): number => -(out.values[m]! - out.baseline) / (1 - out.baseline);
     const months = Array.from({ length: help.length - 13 }, (_, k) => k + 13);
@@ -132,14 +145,17 @@ async function takesNoneBack(newRules?: NewRules): Promise<void> {
     const idle = months.filter(m =>
       [m, m - 1].every(k => unmade(k) < -2 * of('bank_gap_unsure') && people(k) < 0),
     );
-    expect(idle.length, `${where}: the case has such months`).toBeGreaterThan(24);
+    seen[where] += idle.length;
     const back = idle.filter(
       m => help[m - 1]! > people(m) * needs + 1e-9 && help[m]! > help[m - 1]! + 1e-9,
     );
     const first = back[0] ?? 0;
     expect(
       back.length,
-      `${where}: takes back help in ${back.length} of ${idle.length} months, first in month ${first}: ${help[first - 1]} -> ${help[first]}, people ${people(first)}, unmade ${unmade(first)}`,
+      `${where}, ${lost} a year: takes back help in ${back.length} of ${idle.length} months, first in month ${first}: ${help[first - 1]} -> ${help[first]}, people ${people(first)}, unmade ${unmade(first)}`,
     ).toBe(0);
+  }
+  for (const [where, months] of Object.entries(seen)) {
+    expect(months, `${where}: the cases have such months`).toBeGreaterThan(24);
   }
 }

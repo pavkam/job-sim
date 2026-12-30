@@ -1,3 +1,5 @@
+import type { ExpectedNow } from '../capitalCost';
+
 /**
  * Prices, the central bank's rate and what they do to demand this month. Under the money 'none' prices stand still and the rate
  * stays at its start, so nothing here moves.
@@ -37,4 +39,6 @@ export interface MoneyNow {
   /** How far the bank's rate and that mean have moved from their start: known also where nobody publishes the rate. */
   readonly rateMoved: number;
   readonly expectedMoved: (years: number) => number;
+  /** The same change and that of inflation, in what money buys (pricePath.ts). Only where people read a path of the rate. */
+  readonly expectedReal?: ExpectedNow;
 }

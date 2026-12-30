@@ -101,6 +101,7 @@ export const turksAndCaicosIslands = placeOnMap({
     imports: by.economy.imports.unSnaMainAggregates.of(0.561612, 2024),
     capitalPerGdp: by.economy.capitalPerGdp.of(7.2751, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0285, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0, 2021),
   },
 
@@ -119,6 +120,9 @@ export const turksAndCaicosIslands = placeOnMap({
   // Households and homes
 
   households: {
+    shortOfMoney: estimatedBy(method.shortOfMoneyLink),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     povertyLine: estimatedBy(method.povertyLineGdp),
     belowPovertyLine: by.households.belowPovertyLine.of(0.2177, 2025, {
       note: note.belowPovertyLine10,

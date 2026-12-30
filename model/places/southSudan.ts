@@ -235,6 +235,7 @@ export const southSudan = placeOnMap({
       note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 100.6% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
     }),
     goesToWorkers: by.economy.goesToWorkers.of(0.37567, 2023),
+    wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     miningIsFuel: estimatedBy(method.miningFuelShareRents),
   },
 
@@ -322,6 +323,8 @@ export const southSudan = placeOnMap({
       },
     ),
     payTaxes: estimatedBy(method.taxProgressivity),
+    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     povertyLine: by.households.povertyLine.of(209.2, 2025, {
       note: '3.00 a day in international dollars of 2021, the lowest line used anywhere. The newest survey is of 2016, and the World Bank carries it on to 2025. What one person lives on, after taxes and help from the state; pay is before tax, and one pay often feeds a family.',
     }),

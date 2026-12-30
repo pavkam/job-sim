@@ -1,0 +1,5 @@
+source_id,title,publisher,url,accessed,licence
+inegi_enfih,"Encuesta Nacional sobre las Finanzas de los Hogares 2019 (household finances), open data",INEGI,https://www.inegi.org.mx/programas/enfih/2019/,2026-12-30,"Términos de Libre Uso de la Información del INEGI: free reuse, also for money, with the source named"
+eurostat_silc_bill,Inability to face unexpected financial expenses,Eurostat,https://ec.europa.eu/eurostat/databrowser/view/ilc_mdes04,2026-12-30,Eurostat reuse policy: free with the source named
+wb_gdp_person_ppp,GDP per person in prices that compare what money buys,World Bank,https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD,2026-12-30,CC BY 4.0
+kvw_2014,"The Wealthy Hand-to-Mouth. G. Kaplan, G. L. Violante and J. Weidner, Brookings Papers on Economic Activity, Spring 2014",Brookings Institution,https://www.brookings.edu/wp-content/uploads/2016/07/2014a_Kaplan.pdf,2026-12-30,quoted for a finding; the authors keep all rights
