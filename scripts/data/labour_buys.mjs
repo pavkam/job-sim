@@ -29,6 +29,34 @@ for (const [name, url] of Object.entries(FILES)) {
     execFileSync('curl', ['-s', '-f', '-L', '-m', '3600', '-A', UA, '-o', RAW + '/' + name, url]);
   }
 }
+/** One CSV line into cells, with quoted cells. */
+function cells(line) {
+  const out = [];
+  let cur = '';
+  let quoted = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (quoted) {
+      if (ch === '"' && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else if (ch === '"') {
+        quoted = false;
+      } else {
+        cur += ch;
+      }
+    } else if (ch === '"') {
+      quoted = true;
+    } else if (ch === ',') {
+      out.push(cur);
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur);
+  return out;
+}
 const q = (s) => '"' + String(s).replaceAll('"', '""') + '"';
 const r3 = (v) => Math.round(v * 1000) / 1000;
 const FIFTHS = [
@@ -120,7 +148,10 @@ function ukShare(file) {
     return { cheap, full, share: cheap / (cheap + full) };
   });
 }
-const uk = mean2(ukShare('ons_wb1_fye2025.xlsx'), ukShare('ons_wb1_fye2024.xlsx'));
+const ukLast = ukShare('ons_wb1_fye2025.xlsx');
+const ukBefore = ukShare('ons_wb1_fye2024.xlsx');
+const uk = mean2(ukLast, ukBefore);
+const ukLevels = ukLast.map((x, k) => ({ cheap: (x.cheap + ukBefore[k].cheap) / 2, full: (x.full + ukBefore[k].full) / 2 }));
 
 // Facts
 const head = 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note';
@@ -170,11 +201,412 @@ if (all.some((v) => !(v > 0.1 && v < 0.9))) {
   throw new Error('a cheap share out of range: ' + all.join(' '));
 }
 
+
+// ---------------------------------------------------------------------------------------------
+// Part 2: budget shares by fifth for ten kinds of spending, and how each half of households cuts them.
+const EUROSTAT = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/';
+const CE_2023 = 'https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-income-quintiles-before-taxes-2023.xlsx';
+const MORE = {
+  'hbs_str_t223_all.json': EUROSTAT + 'hbs_str_t223?format=JSON&lang=EN',
+  'hbs_exp_t133_all.json': EUROSTAT + 'hbs_exp_t133?format=JSON&lang=EN',
+  'nama_cp00.json': EUROSTAT + 'nama_10_co3_p3?format=JSON&unit=CLV10_MEUR&coicop=TOTAL&sinceTimePeriod=2004&untilTimePeriod=2021&lang=EN',
+  'nama_pop.json': EUROSTAT + 'nama_10_pe?format=JSON&unit=THS_PER&na_item=POP_NC&sinceTimePeriod=2004&untilTimePeriod=2021&lang=EN',
+  'ce_quintiles_2023.xlsx': ARCHIVE + CE_2023,
+};
+for (const [name, url] of Object.entries(MORE)) {
+  if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
+    execFileSync('curl', ['-s', '-f', '-L', '-m', '600', '-A', UA, '-o', RAW + '/' + name, url]);
+  }
+}
+/** A reader of one Eurostat JSON-stat table: the value at given codes, or undefined. */
+function jsonStat(name) {
+  const j = JSON.parse(readFileSync(RAW + '/' + name, 'utf8'));
+  const index = Object.fromEntries(j.id.map((d) => [d, j.dimension[d].category.index]));
+  const at = (codes) => {
+    let k = 0;
+    for (let i = 0; i < j.id.length; i++) {
+      const v = index[j.id[i]][codes[j.id[i]]];
+      if (v === undefined) {
+        return undefined;
+      }
+      k = k * j.size[i] + v;
+    }
+    return j.value[String(k)];
+  };
+  return { at, geos: Object.keys(index.geo ?? {}) };
+}
+const hbs = jsonStat('hbs_str_t223_all.json');
+const level = jsonStat('hbs_exp_t133_all.json');
+const nama = jsonStat('nama_cp00.json');
+const pop = jsonStat('nama_pop.json');
+const QU = ['QU1', 'QU2', 'QU3', 'QU4', 'QU5'];
+/** COICOP groups of each kind. Eating out is one kind in the survey and split by eating_out_cheap_share_by_band. */
+const KIND_CODES = {
+  food_home: ['CP011', 'CP012'],
+  eat_out: ['CP111'],
+  travel: ['CP096', 'CP112', 'CP073'],
+  leisure: ['CP094'],
+  care: ['CP124'],
+  rent: ['CP041', 'CP042'],
+  energy: ['CP045'],
+  goods: ['CP02', 'CP03', 'CP051', 'CP052', 'CP053', 'CP054', 'CP055', 'CP061', 'CP071', 'CP082', 'CP091', 'CP092', 'CP093', 'CP095', 'CP123'],
+};
+const KINDS = [...Object.keys(KIND_CODES), 'other'];
+/** Shares of a fifth's spending by kind, or null where a group is missing. */
+function sharesOf(geo, time) {
+  const out = {};
+  for (const qu of QU) {
+    const row = {};
+    let sum = 0;
+    for (const [kind, codes] of Object.entries(KIND_CODES)) {
+      let s = 0;
+      for (const coicop of codes) {
+        const v = hbs.at({ freq: 'A', quant_inc: qu, coicop, unit: 'PM', geo, time });
+        if (v === undefined || v === null) {
+          return null;
+        }
+        s += v / 1000;
+      }
+      row[kind] = s;
+      sum += s;
+    }
+    row.other = 1 - sum;
+    if (row.other < 0) {
+      return null;
+    }
+    out[qu] = row;
+  }
+  return out;
+}
+const perAdult = (geo, quant_inc, time) => level.at({ freq: 'A', quant_inc, unit: 'PPS_AE', geo, time });
+
+// Each survey group onto our kinds of business: the same weights as scripts/data/spending_bands.mjs (our judgement, see m_spending_ratio_by_band).
+// Goods reach households through shops: of each unit, 0.3 goes to retail, 0.1 to wholesale and 0.6 to who made it.
+const GOODS = { retail: 0.3, wholesale: 0.1 };
+const goods = makers => ({ ...GOODS, ...Object.fromEntries(Object.entries(makers).map(([s, w]) => [s, w * 0.6])) });
+
+// COICOP groups (household budget survey) to our kinds of business. Our judgement; see the method.
+const COICOP = {
+  CP011: goods({ agri: 0.4, mfg_food: 0.6 }),
+  CP012: goods({ mfg_food: 1 }),
+  CP021: goods({ mfg_food: 1 }),
+  CP022: goods({ mfg_food: 1 }),
+  CP031: goods({ mfg_light: 1 }),
+  CP032: goods({ mfg_light: 1 }),
+  CP041: { real_estate: 1 },
+  CP042: { real_estate: 1 },
+  CP043: { construction: 1 },
+  CP044: { utilities: 1 },
+  CP045: { utilities: 1 },
+  CP051: goods({ mfg_light: 1 }),
+  CP052: goods({ mfg_light: 1 }),
+  CP053: goods({ mfg_elec_veh: 1 }),
+  CP054: goods({ mfg_process: 1 }),
+  CP055: goods({ mfg_metal: 1 }),
+  CP056: { personal_household: 0.5, ...goods({ mfg_process: 0.5 }) },
+  CP061: goods({ mfg_process: 1 }),
+  CP062: { health: 1 },
+  CP063: { health: 1 },
+  CP071: goods({ mfg_elec_veh: 1 }),
+  CP072: { retail: 0.5, ...goods({ mfg_process: 0.5 }) },
+  CP073: { transport: 1 },
+  CP081: { logistics: 1 },
+  CP082: goods({ mfg_elec_veh: 1 }),
+  CP083: { info_comms: 1 },
+  CP091: goods({ mfg_elec_veh: 1 }),
+  CP092: goods({ mfg_elec_veh: 1 }),
+  CP093: goods({ mfg_light: 1 }),
+  CP094: { arts_sport: 0.7, info_comms: 0.3 },
+  CP095: goods({ info_comms: 1 }),
+  CP096: { hotels: 0.4, transport: 0.3, admin_support: 0.3 },
+  CP101: { education: 1 },
+  CP102: { education: 1 },
+  CP103: { education: 1 },
+  CP104: { education: 1 },
+  CP105: { education: 1 },
+  CP111: { food_service: 1 },
+  CP112: { hotels: 1 },
+  CP121: { personal_household: 0.5, ...goods({ mfg_process: 0.5 }) },
+  CP123: goods({ mfg_light: 1 }),
+  CP124: { social_care: 1 },
+  CP125: { insurance: 1 },
+  CP126: { banking: 1 },
+  CP127: { legal_account: 0.5, personal_household: 0.5 },
+};
+
+// Budget shares, Europe: the newest of 2020, 2015 and 2010 for each country
+const ISO2 = { BE: 'BEL', BG: 'BGR', CZ: 'CZE', DK: 'DNK', DE: 'DEU', EE: 'EST', IE: 'IRL', EL: 'GRC', ES: 'ESP', FR: 'FRA', HR: 'HRV', IT: 'ITA', CY: 'CYP', LV: 'LVA', LT: 'LTU', LU: 'LUX', HU: 'HUN', MT: 'MLT', NL: 'NLD', AT: 'AUT', PL: 'POL', PT: 'PRT', RO: 'ROU', SI: 'SVN', SK: 'SVK', FI: 'FIN', SE: 'SWE', NO: 'NOR', UK: 'GBR', ME: 'MNE', MK: 'MKD', RS: 'SRB', TR: 'TUR', XK: 'XKX' };
+const measured = {};
+for (const [geo, iso3] of Object.entries(ISO2)) {
+  const time = ['2020', '2015', '2010'].find((t) => sharesOf(geo, t) && QU.every((qu) => perAdult(geo, qu, t)));
+  if (time) {
+    measured[iso3] = { geo, time, shares: sharesOf(geo, time), totals: QU.map((qu) => perAdult(geo, qu, time)) };
+  }
+}
+if (Object.keys(measured).length < 30) {
+  throw new Error('Eurostat: only ' + Object.keys(measured).length + ' countries with all kinds');
+}
+
+// Budget shares, United States: BLS CE 2023, Table 1101, annual means by fifth of income before taxes
+const ce = {};
+{
+  const rows = xlsxSheet('ce_quintiles_2023.xlsx', 'Table 1101');
+  let item = null;
+  for (const r of rows) {
+    const a = String(r.A ?? '').trim();
+    if (a === 'Mean' && item) {
+      ce[item] = ['C', 'D', 'E', 'F', 'G'].map((c) => Number(r[c]));
+    } else if (a && !/^(Share|SE|RSE)$/.test(a)) {
+      item = a;
+    }
+  }
+}
+const ceSum = (items) =>
+  [0, 1, 2, 3, 4].map((k) =>
+    items.reduce((s, it) => {
+      const [name, sign] = it.startsWith('-') ? [it.slice(1), -1] : [it, 1];
+      const v = ce[name]?.[k];
+      if (!Number.isFinite(v)) {
+        throw new Error('BLS CE 2023: no mean for ' + name + ' in fifth ' + (k + 1));
+      }
+      return s + sign * v;
+    }, 0),
+  );
+const CE_KINDS = {
+  food_home: ['Food at home'],
+  eat_out: ['Food away from home'],
+  travel: ['Other lodging', 'Public and other transportation'],
+  leisure: ['Fees and admissions'],
+  care: ['Household operations', '-Other household expenses'],
+  rent: ['Owned dwellings', 'Rented dwellings'],
+  energy: ['Natural gas', 'Electricity', 'Fuel oil and other fuels'],
+  goods: ['Vehicle purchases (net outlay)', 'Apparel and services', 'Household furnishings and equipment', 'Housekeeping supplies', 'Alcoholic beverages', 'Tobacco products and smoking supplies', 'Reading', 'Drugs', 'Medical supplies', 'Pets, toys, hobbies, and playground equipment'],
+};
+const ceTotal = ceSum(['Average annual expenditures', '-Personal insurance and pensions', '-Cash contributions']);
+const usShares = {};
+QU.forEach((qu, k) => {
+  const row = {};
+  let sum = 0;
+  for (const [kind, items] of Object.entries(CE_KINDS)) {
+    row[kind] = ceSum(items)[k] / ceTotal[k];
+    sum += row[kind];
+  }
+  row.other = 1 - sum;
+  usShares[qu] = row;
+});
+measured.USA = { shares: usShares, totals: ceTotal, us: true };
+
+// How each kind moves with total spending, from one fifth to the next (lower half: fifths 1 to 3, upper: 3 to 5)
+const steps = (sh, totals, kind) =>
+  [0, 1, 2, 3].map((i) => {
+    const a = sh[QU[i]][kind];
+    const b = sh[QU[i + 1]][kind];
+    return a > 0.003 && b > 0.003 ? 1 + Math.log(b / a) / Math.log(totals[i + 1] / totals[i]) : null;
+  });
+const sorted = (a) => a.filter((x) => x !== null && Number.isFinite(x)).sort((x, y) => x - y);
+const median = (a) => {
+  const s = sorted(a);
+  const n = s.length;
+  return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+};
+const quartile = (a, p) => {
+  const s = sorted(a);
+  return s[Math.floor(p * (s.length - 1))];
+};
+const HALF_STEPS = { lower: [0, 1], upper: [2, 3] };
+const europe = Object.entries(measured).filter(([, m]) => !m.us);
+const gradient = {};
+for (const kind of KINDS) {
+  for (const [half, idx] of Object.entries(HALF_STEPS)) {
+    const pooled = europe.flatMap(([, m]) => idx.map((i) => steps(m.shares, m.totals, kind)[i]));
+    const us = median(idx.map((i) => steps(usShares, ceTotal, kind)[i]));
+    gradient[kind + '_' + half] = { med: median(pooled), lo: quartile(pooled, 0.25), hi: quartile(pooled, 0.75), n: sorted(pooled).length, us };
+  }
+}
+// Within eating out: cheap places and full service against eating out as a whole (US series and UK table, two years each)
+const within = (cheap, full) =>
+  [0, 1, 2, 3].map((i) => {
+    const all = Math.log((cheap[i + 1] + full[i + 1]) / (cheap[i] + full[i]));
+    return { cheap: Math.log(cheap[i + 1] / cheap[i]) / all, full: Math.log(full[i + 1] / full[i]) / all };
+  });
+const usWithin = within(
+  [2, 3, 4, 5, 6].map((k) => (cx['190400']['2022'][k] + cx['190400']['2023'][k]) / 2),
+  [2, 3, 4, 5, 6].map((k) => (cx['190500']['2022'][k] + cx['190500']['2023'][k]) / 2),
+);
+const ukWithin = within(
+  ukLevels.map((x) => x.cheap),
+  ukLevels.map((x) => x.full),
+);
+for (const part of ['cheap', 'full']) {
+  for (const [half, idx] of Object.entries(HALF_STEPS)) {
+    const ratio = (median(idx.map((i) => usWithin[i][part])) + median(idx.map((i) => ukWithin[i][part]))) / 2;
+    const g = gradient['eat_out_' + half];
+    gradient['eat_out_' + part + '_' + half] = { med: g.med * ratio, lo: g.lo * ratio, hi: g.hi * ratio, n: g.n, ratio };
+  }
+}
+
+// Second reading: Greece 2010-2015, a real slump (household spending per person -12%, national accounts), upper two fifths
+const greece = (() => {
+  const real = (t) => nama.at({ freq: 'A', unit: 'CLV10_MEUR', coicop: 'TOTAL', geo: 'EL', time: t }) / pop.at({ freq: 'A', unit: 'THS_PER', na_item: 'POP_NC', geo: 'EL', time: t });
+  const na = real('2015') / real('2010');
+  const all = perAdult('EL', 'TOTAL', '2015') / perAdult('EL', 'TOTAL', '2010');
+  const a = sharesOf('EL', '2010');
+  const b = sharesOf('EL', '2015');
+  const out = { na };
+  for (const [half, qs] of Object.entries({ lower: ['QU1', 'QU2'], upper: ['QU4', 'QU5'] })) {
+    let ta = 0;
+    let tb = 0;
+    const ka = {};
+    const kb = {};
+    for (const qu of qs) {
+      const va = perAdult('EL', qu, '2010');
+      const vb = (perAdult('EL', qu, '2015') * na) / all;
+      ta += va;
+      tb += vb;
+      for (const kind of KINDS) {
+        ka[kind] = (ka[kind] ?? 0) + va * a[qu][kind];
+        kb[kind] = (kb[kind] ?? 0) + vb * b[qu][kind];
+      }
+    }
+    out[half] = { fall: tb / ta - 1, ...Object.fromEntries(KINDS.map((kind) => [kind, Math.log(kb[kind] / ka[kind]) / Math.log(tb / ta)])) };
+  }
+  return out;
+})();
+
+// Facts: budget shares by tenth (both tenths of a fifth equal), measured where read, else the median of the same income level
+const SHARE = 'spending_share_by_band';
+const taxonomy = readFileSync('data/taxonomy/countries.csv', 'utf8').trim().split('\n').slice(1).map(cells);
+const levelOf = new Map(taxonomy.map((c) => [c[0], c[3]]));
+const shareFacts = [];
+const shareChecks = [];
+const LOC_EU = (m) => 'Eurostat hbs_str_t223, ' + m.time + ', fifth ' + '#' + ' of equivalised income: COICOP groups of the kind, per mille of the fifth\'s spending';
+for (const [iso3, m] of Object.entries(measured)) {
+  QU.forEach((qu, k) => {
+    for (const band of FIFTHS[k]) {
+      for (const kind of KINDS) {
+        const loc = m.us
+          ? 'BLS CE 2023, Table 1101, fifth ' + (k + 1) + ' of income before taxes: ' + (kind === 'other' ? 'the rest' : CE_KINDS[kind].join(' + ').replaceAll('+ -', '- ')) + ', over average annual expenditures less personal insurance, pensions and cash contributions'
+          : LOC_EU(m).replace('#', String(k + 1)) + ' (' + (kind === 'other' ? 'the rest' : KIND_CODES[kind].join(' + ')) + ')';
+        shareFacts.push([iso3, SHARE, band + '|' + kind, r3(m.shares[qu][kind]), 'share', m.us ? 2023 : m.time, m.us ? 'bls_ce_quintiles_2023' : 'eurostat_hbs', q(loc), 'measured', 'm_spending_share_by_band', NOTE].join(','));
+      }
+    }
+  });
+}
+const byLevel = {};
+for (const [iso3, m] of Object.entries(measured)) {
+  (byLevel[levelOf.get(iso3)] ??= []).push(m);
+}
+const donorsFor = (lvl) => (byLevel[lvl]?.length >= 3 ? [lvl, byLevel[lvl]] : ['Upper-middle income', byLevel['Upper-middle income']]);
+for (const [iso3, lvl] of levelOf) {
+  if (measured[iso3]) {
+    continue;
+  }
+  const [donorLevel, donors] = iso3 === 'WLD' ? ['all income levels', Object.values(measured)] : donorsFor(lvl);
+  QU.forEach((qu, k) => {
+    const raw = Object.fromEntries(KINDS.map((kind) => [kind, median(donors.map((m) => m.shares[qu][kind]))]));
+    const total = Object.values(raw).reduce((s, v) => s + v, 0);
+    for (const band of FIFTHS[k]) {
+      for (const kind of KINDS) {
+        shareFacts.push([iso3, SHARE, band + '|' + kind, r3(raw[kind] / total), 'share', 2020, 'eurostat_hbs', q('Median of the ' + donors.length + ' measured countries of ' + donorLevel.toLowerCase() + ' for fifth ' + (k + 1) + ', scaled so that the kinds add up to 1 (they added up to ' + r3(total) + ')'), 'estimated', 'm_spending_share_fill', q('Estimated, not measured' + (donorLevel === lvl ? '' : ': no survey by income fifth was read for a country of this income level'))].join(','));
+      }
+    }
+  });
+}
+// Checks: the kinds of each band add up to 1, every share in range, and the UK against its own survey
+const sums = new Map();
+for (const f of shareFacts) {
+  const [iso3, , cat, value] = f.split(',');
+  const band = cat.split('|')[0];
+  sums.set(iso3 + '|' + band, (sums.get(iso3 + '|' + band) ?? 0) + Number(value));
+}
+for (const f of shareFacts) {
+  const [iso3, , cat, value] = f.split(',');
+  const sum = sums.get(iso3 + '|' + cat.split('|')[0]);
+  const ok = Math.abs(sum - 1) <= 0.006 && Number(value) >= 0 && Number(value) <= 1;
+  shareChecks.push([iso3, SHARE, cat, 'total', '', '', '', ok ? 'agrees' : 'differs_open', ME, today, q('Between 0 and 1; the ten kinds of this band add up to ' + r3(sum)), '', ''].join(','));
+}
+if (shareChecks.some((c) => c.includes('differs_open'))) {
+  throw new Error('a band whose kinds do not add up to 1');
+}
+
+// Effects: how each half cuts each kind when its own spending falls
+const WORDS = { food_home: 'food for home', eat_out_cheap: 'fast food, take-away and canteens', eat_out_full: 'restaurants with table service', travel: 'travel and holidays (fares, hotels, package holidays)', leisure: 'sport, culture and entertainment', care: 'paid care and help at home', rent: 'housing (rent, or the rent an owner saves)', energy: 'energy at home', goods: 'goods (clothes, furniture, appliances, cars, electronics, medicines)', other: 'everything else (health care, education, insurance, phones, personal care, car running costs)' };
+const r2 = (v) => Math.round(v * 100) / 100;
+const effects = [];
+for (const kind of Object.keys(WORDS)) {
+  for (const half of ['lower', 'upper']) {
+    const g = gradient[kind + '_' + half];
+    const split = kind.startsWith('eat_out_');
+    const base = split ? 'eat_out' : kind;
+    const usGrad = gradient[base + '_' + half].us;
+    const gr = greece[half][base];
+    const halfWords = half === 'lower' ? 'the poorer half (fifths 1 and 2 and half of 3)' : 'the richer half (half of fifth 3, fifths 4 and 5)';
+    const locator =
+      'Our calculation (scripts/data/labour_buys.mjs): Eurostat hbs_str_t223 and hbs_exp_t133, ' + g.n + ' steps between neighbouring fifths in ' + europe.length + ' countries, median and middle half. ' +
+      (split ? 'Eating out as a whole ' + r2(gradient['eat_out_' + half].med) + ', times ' + r2(g.ratio) + ' for this part, from BLS CE series 190400/190500 (2022-2023) and ONS table 3.1E5 (2023-2025). ' : '') +
+      'Second readings: BLS CE 2023 Table 1101 ' + (Number.isFinite(usGrad) ? r2(usGrad) : 'not read') + '; Greece 2010-2015, ' + (half === 'lower' ? 'fifths 1-2' : 'fifths 4-5') + ' ' + (Number.isFinite(gr) ? r2(gr) : 'not read') + ' (their spending ' + Math.round(greece[half].fall * 100) + '%)';
+    const confidence = g.n >= 40 && Math.abs((usGrad ?? g.med) - g.med) < 0.6 ? 'medium' : 'low';
+    const note =
+      'When households in ' + halfWords + ' spend 1% less in all, they spend about ' + r2(g.med) + '% less on ' + WORDS[kind] + '. ' +
+      'Measured as the difference between richer and poorer households at one time, not over a slump; in a short slump, eating out and travel fell less steeply in Greece. ' +
+      (kind === 'energy' ? 'In Greece energy rose while spending fell, through higher energy taxes. ' : '') +
+      (half === 'upper' ? 'Greece: the richest fifth lost most also because taxes on it rose and because the households counted richest changed. ' : 'Greece: the poorest fifths spent only 4% less, too little to read a cut. ') +
+      'Cuts of a household\'s own spending; spending_elasticity_<business>_<rich|poorer> says how a country\'s total moves by kind of business';
+    effects.push(['spending_cut_' + kind + '_' + half, 'household_spending_change', kind + '_spending', 'elasticity', r2(g.med), r2(g.lo), r2(g.hi), '% change in this kind of spending per 1% change in the household\'s total spending', 0, 'WLD', split ? 'eurostat_hbs|bls_ce_series|ons_family_spending' : 'eurostat_hbs|eurostat_hbs_levels|bls_ce_quintiles_2023|eurostat_co3_p3', locator, confidence, note]);
+  }
+}
+
+// Kinds of spending onto our kinds of business, weighted by what households in the measured European countries spend on each group
+const KIND_GROUPS = { ...KIND_CODES };
+const groupsAll = ['CP011', 'CP012', 'CP021', 'CP022', 'CP031', 'CP032', 'CP041', 'CP042', 'CP043', 'CP044', 'CP045', 'CP051', 'CP052', 'CP053', 'CP054', 'CP055', 'CP056', 'CP061', 'CP062', 'CP063', 'CP071', 'CP072', 'CP073', 'CP081', 'CP082', 'CP083', 'CP091', 'CP092', 'CP093', 'CP094', 'CP095', 'CP096', 'CP101', 'CP102', 'CP103', 'CP104', 'CP105', 'CP111', 'CP112', 'CP121', 'CP123', 'CP124', 'CP125', 'CP126', 'CP127'];
+const expand = (codes) => codes.flatMap((c) => (c === 'CP02' ? ['CP021', 'CP022'] : c === 'CP03' ? ['CP031', 'CP032'] : [c]));
+const used = new Set(Object.values(KIND_GROUPS).flatMap(expand));
+KIND_GROUPS.other = groupsAll.filter((c) => !used.has(c));
+const weightOf = (coicop) => {
+  let s = 0;
+  for (const [, m] of europe) {
+    for (const qu of QU) {
+      s += (hbs.at({ freq: 'A', quant_inc: qu, coicop, unit: 'PM', geo: m.geo, time: m.time }) ?? 0) / 1000;
+    }
+  }
+  return s;
+};
+const mapRows = [];
+for (const [kind, codes] of Object.entries(KIND_GROUPS)) {
+  const out = {};
+  let total = 0;
+  for (const c of expand(codes)) {
+    const w = weightOf(c);
+    for (const [sector, x] of Object.entries(COICOP[c] ?? {})) {
+      out[sector] = (out[sector] ?? 0) + w * x;
+    }
+    total += w * Object.values(COICOP[c] ?? {}).reduce((a, b) => a + b, 0);
+  }
+  const kinds = kind === 'eat_out' ? ['eat_out_cheap', 'eat_out_full'] : [kind];
+  for (const k of kinds) {
+    for (const [sector, v] of Object.entries(out).sort((a, b) => b[1] - a[1])) {
+      mapRows.push([k, sector, r3(v / total), q(expand(codes).join(' '))].join(','));
+    }
+  }
+}
+
+const SPENDING_KINDS = 'kind,sector,share,coicop\n' + mapRows.join('\n') + '\n';
+
 const sources = [
   ['bls_ce_series', 'Consumer Expenditure Surveys, annual means by fifth of income before taxes (time series database)', 'U.S. Bureau of Labor Statistics', BLS_CX, today, 'Public domain (U.S. federal government work); read from the Internet Archive copy because bls.gov refuses scripts'],
+  ['bls_ce_quintiles_2023', 'Consumer Expenditure Surveys 2023, Table 1101: quintiles of income before taxes, annual expenditure means', 'U.S. Bureau of Labor Statistics', CE_2023, today, 'Public domain (U.S. federal government work); read from the Internet Archive copy because bls.gov refuses scripts'],
   ['ons_family_spending', 'Family spending in the UK, workbook 1: detailed expenditure and trends, financial years ending 2024 and 2025', 'Office for National Statistics', 'https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/datasets/familyspendingworkbook1detailedexpenditureandtrends', today, 'quoted for figures, under the Open Government Licence v3.0'],
+  ['eurostat_hbs_levels', 'Household budget survey: mean consumption expenditure per adult equivalent by income quintile, in purchasing power standards (hbs_exp_t133)', 'Eurostat', 'https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t133/default/table', today, 'Eurostat reuse policy: free with attribution'],
+  ['eurostat_nama_pe', 'Population and employment, national accounts (nama_10_pe)', 'Eurostat', 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_pe/default/table', today, 'Eurostat reuse policy: free with attribution'],
 ];
-writeFileSync('data/facts/labour_buys.csv', head + '\n' + facts.join('\n') + '\n');
-writeFileSync('data/checks/labour_buys.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note,second_year,compared_value\n' + checks.join('\n') + '\n');
+writeFileSync('data/facts/labour_buys.csv', head + '\n' + [...facts, ...shareFacts].join('\n') + '\n');
+writeFileSync('data/checks/labour_buys.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note,second_year,compared_value\n' + [...checks, ...shareChecks].join('\n') + '\n');
 writeFileSync('data/sources/labour_buys.csv', 'source_id,title,publisher,url,accessed,licence\n' + sources.map((s) => s.map(q).join(',')).join('\n') + '\n');
-console.log('US', us.map((x) => r3(x.share)).join(' '), '| UK', uk.map((x) => r3(x.share)).join(' '), '| fill', fill.join(' '));
+writeFileSync('data/effects/labour_buys.csv', 'effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note\n' + effects.map((e) => e.map((v, i) => ([7, 11, 13].includes(i) ? q(v) : v)).join(',')).join('\n') + '\n');
+writeFileSync('data/taxonomy/spending_kinds.csv', SPENDING_KINDS);
+console.log('cheap: US', us.map((x) => r3(x.share)).join(' '), '| UK', uk.map((x) => r3(x.share)).join(' '), '| fill', fill.join(' '));
+console.log('measured shares:', Object.keys(measured).length, 'countries; facts', shareFacts.length);
+for (const e of effects) {
+  console.log(e[0], e[4], e[5], e[6], e[12]);
+}
+console.log('Greece', JSON.stringify(greece));

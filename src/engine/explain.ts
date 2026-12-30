@@ -76,7 +76,7 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
     'sector_value_added',
     'employment_by_sector',
   ],
-  consumption: ['gdp', 'household_consumption', ...WHO_SAVES],
+  consumption: ['gdp', 'household_consumption', ...WHO_SAVES, 'profit_owned_abroad'],
   investment: ['gdp', 'investment'],
   capacity: ['gdp', 'employment_by_group', 'pay_by_group', 'employment_by_sector'],
   gdp: [
@@ -120,11 +120,14 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
   badLoans: ['bad_loans', 'mortgage_debt', 'consumer_debt', 'office_loans'],
   bankLosses: ['gdp', 'bad_loans', 'mortgage_debt', 'consumer_debt', 'office_loans'],
   housePrices: ['workforce'],
-  gini: ['gini', 'income_share_by_band', 'benefit_replacement', ...SUPPORT],
+  gini: ['gini', 'income_share_by_band', 'benefit_replacement', ...SUPPORT, 'profit_owned_abroad'],
   resentment: ['trust_in_government', 'gini'],
   unrestChance: ['gini'],
   unrestCost: ['gdp'],
 };
+
+/** Read only where the other countries run too: who gets the profits that leave them. */
+const ARRIVING: IndicatorId = 'profit_received_abroad';
 
 /** What each place needs besides the facts about unemployment. */
 const PLACE_FACTS: Readonly<Record<PlaceId, readonly IndicatorId[]>> = {
@@ -143,6 +146,7 @@ const OCCUPATION_FACTS: readonly IndicatorId[] = [
 /** Every fact that some (i) of a simulated number names. */
 export const NAMED_FACTS: ReadonlySet<IndicatorId> = new Set([
   ...OCCUPATION_FACTS,
+  ARRIVING,
   ...Object.values(FACTS).flat(),
   ...Object.values(PLACE_FACTS).flat(),
 ]);
@@ -371,6 +375,9 @@ export function explainRun(
     POLICIES.find(({ id }) => id === run.scenario.policy)?.effects ?? [];
   const isAdded = figure.of === 'people' && before === 0 && value !== 0;
   const behind = effectsBehind(run, metric, month);
+  const hasArriving =
+    figure.id === 'consumption' &&
+    (country.iso3 === WORLD || causes.some(({ cause }) => cause.id === 'profitsAbroad'));
   const steps: ExplanationStep[] = isAdded
     ? addedByYear(values, month, run.scenario.from)
     : [
@@ -405,8 +412,8 @@ export function explainRun(
       ...(figure.of === 'occupation' ? OCCUPATION_FACTS : []).flatMap(
         id => recordOf(country, factKey(id, figure.id), sources) ?? [],
       ),
-      ...[...new Set([...own.facts, ...FACTS[metric]])].flatMap(id =>
-        recordsOf(country, id, sources),
+      ...[...new Set([...own.facts, ...FACTS[metric], ...(hasArriving ? [ARRIVING] : [])])].flatMap(
+        id => recordsOf(country, id, sources),
       ),
     ],
     effects: [...new Set([...own.effects, ...behind, ...ofAnswer])]

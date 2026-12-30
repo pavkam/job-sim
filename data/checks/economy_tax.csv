@@ -1,18 +1,18 @@
 iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
-CUB,tax_revenue,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 2% and 70% of GDP
-CUB,tax_revenue,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CUB,tax_by_type,income,total,,0.229067,0.00,agrees,job-shock-research-2,2026-12-29,The seven types add up to the total of taxes and social contributions
-CUB,tax_by_type,income,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CUB,tax_by_type,profit,total,,0.229067,0.00,agrees,job-shock-research-2,2026-12-29,The seven types add up to the total of taxes and social contributions
-CUB,tax_by_type,profit,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CUB,tax_by_type,social,total,,0.229067,0.00,agrees,job-shock-research-2,2026-12-29,The seven types add up to the total of taxes and social contributions
-CUB,tax_by_type,social,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CUB,tax_by_type,consumption,total,,0.229067,0.00,agrees,job-shock-research-2,2026-12-29,The seven types add up to the total of taxes and social contributions
-CUB,tax_by_type,consumption,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CUB,tax_by_type,property,total,,0.229067,0.00,agrees,job-shock-research-2,2026-12-29,The seven types add up to the total of taxes and social contributions
-CUB,tax_by_type,property,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CUB,tax_by_type,trade,total,,0.229067,0.00,agrees,job-shock-research-2,2026-12-29,The seven types add up to the total of taxes and social contributions
-CUB,tax_by_type,trade,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CUB,tax_by_type,other,total,,0.229067,0.00,agrees,job-shock-research-2,2026-12-29,The seven types add up to the total of taxes and social contributions
-CUB,tax_by_type,other,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CUB,tax_by_type,income,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
+CUB,tax_revenue,,range,,,,agrees,researcher-2,2026-12-29,Between 2% and 70% of GDP
+CUB,tax_revenue,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CUB,tax_by_type,income,total,,0.229067,0.00,agrees,researcher-2,2026-12-29,The seven types add up to the total of taxes and social contributions
+CUB,tax_by_type,income,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CUB,tax_by_type,profit,total,,0.229067,0.00,agrees,researcher-2,2026-12-29,The seven types add up to the total of taxes and social contributions
+CUB,tax_by_type,profit,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CUB,tax_by_type,social,total,,0.229067,0.00,agrees,researcher-2,2026-12-29,The seven types add up to the total of taxes and social contributions
+CUB,tax_by_type,social,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CUB,tax_by_type,consumption,total,,0.229067,0.00,agrees,researcher-2,2026-12-29,The seven types add up to the total of taxes and social contributions
+CUB,tax_by_type,consumption,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CUB,tax_by_type,property,total,,0.229067,0.00,agrees,researcher-2,2026-12-29,The seven types add up to the total of taxes and social contributions
+CUB,tax_by_type,property,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CUB,tax_by_type,trade,total,,0.229067,0.00,agrees,researcher-2,2026-12-29,The seven types add up to the total of taxes and social contributions
+CUB,tax_by_type,trade,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CUB,tax_by_type,other,total,,0.229067,0.00,agrees,researcher-2,2026-12-29,The seven types add up to the total of taxes and social contributions
+CUB,tax_by_type,other,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CUB,tax_by_type,income,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read

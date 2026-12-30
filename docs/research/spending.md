@@ -95,7 +95,7 @@ The rest is kept, pays for worn machines, or goes as interest and tax.
 
 **Together:** the model now spends 0.5 × 0.5 = 25% of a change in profits. The evidence gives 0.20 × 0.35 = 7%, from 0.13 × 0.16 = 2% to 0.59 × 0.35 = 21%.
 
-On the user's run, the lead measured US household spending −10.4% with `profit_payout` at 0.5 and −14.5% without it. So the evidence points to roughly −13%, more of it in shops, building and care. That is our arithmetic, not a run.
+On one run of ours we measured US household spending −10.4% with `profit_payout` at 0.5 and −14.5% without it. So the evidence points to roughly −13%, more of it in shops, building and care. That is our arithmetic, not a run.
 
 **What it can't say:** the data are European. Where more firms are family-owned, more may reach households. The engine's "profits" are everything that isn't pay: GDP less labour income, including what the self-employed earn. That is wider than company surplus.
 

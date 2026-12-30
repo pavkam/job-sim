@@ -32,6 +32,29 @@ const SPENT_ON: Readonly<Record<string, string>> = {
 
 const GROUPS = ['rich', 'poorer'] as const;
 
+/** What a household spends on, in the kinds of the household budget surveys. */
+const CUT_ON: Readonly<Record<string, string>> = {
+  food_home: 'food for home',
+  eat_out_cheap: 'fast food, take-away and canteens',
+  eat_out_full: 'restaurants with table service',
+  travel: 'travel and holidays',
+  leisure: 'sport, culture and entertainment',
+  care: 'paid care and help at home',
+  rent: 'housing',
+  energy: 'energy at home',
+  goods: 'goods such as clothes, furniture, cars and electronics',
+  other: 'everything else',
+};
+const HALVES = { lower: 'poorer', upper: 'richer' } as const;
+
+/** spending_cut_<kind>_<lower|upper>: how the poorer and the richer half of households cut each kind of their own spending. */
+export const CUT_EFFECTS: readonly (readonly [id: string, words: string, half: string])[] =
+  Object.entries(CUT_ON).flatMap(([kind, words]) =>
+    Object.entries(HALVES).map(
+      ([half, who]) => [`spending_cut_${kind}_${half}`, words, who] as const,
+    ),
+  );
+
 /** spending_elasticity_<sector>_<rich|poorer>, with the words for its kind of business and for the countries. */
 export const SPENDING_EFFECTS: readonly (readonly [
   id: string,

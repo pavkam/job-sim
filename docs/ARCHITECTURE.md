@@ -181,7 +181,7 @@ Steps that only move code must give **exactly the same numbers, to the last bit*
 | --- | --- | --- |
 | 0 | Golden test | same (landed) |
 | 1 | Types `Work`, `Wanted`, `Month`, and `model/month.ts` in today's order | same |
-| — | The lead sees the sketch above | |
+| — | The sketch above is agreed | |
 | 2 | `Block`, `Implementation`, definitions, `fromFacts` = `standard` everywhere | same |
 | 3 | `society`, `state`, `demand` as blocks | same |
 | 4 | `housing` out of `finance` (`mortgage_market` = today) | same |

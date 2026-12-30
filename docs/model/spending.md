@@ -47,13 +47,16 @@ Each month the model adds up the drop in spending of everyone touched by the sho
 **Owners.** A change in profits after tax reaches the owners little by little:
 
 $$
-P_m = P_{m-1} + \frac{\Delta\Pi_{m-1} - P_{m-1}}{T_\Pi}, \qquad \Delta C^{\text{owners}}_m = P_m\cdot \omega \cdot \mu_D
+P_m = P_{m-1} + \frac{\Delta\Pi_{m-1} - P_{m-1}}{T_\Pi}, \qquad \Delta C^{\text{owners}}_m = \big((1 - f)\,P_m + A_m\big)\cdot \frac{\omega}{1 - f_{\text{ref}}} \cdot \mu_D
 $$
 
 - $\Delta\Pi$: change in profits after tax, last month (`keptProfits`). $P$: the part that has reached them so far (`payoutMoved`).
 - $T_\Pi$: `profit_payout_months`. $\omega$: `profit_payout_households` (0.20), the share of a change in companies' profits that reaches households as dividends within two years. The rest stays in the companies or goes to owners abroad and to funds.
+- $f$: `profit_owned_abroad`, the share of this country's profits that belongs to owners abroad: 4% in the United States, 69% in Ireland. They don't spend it here. In financial centres such as Luxembourg it is counted as all of it.
+- $f_{\text{ref}}$: `profit_abroad_reference`, the same share in the 12 countries of the European Union where $\omega$ was measured. $\omega$ counts only the dividends that households there received, so their owners abroad are already out of it. Taking off $f$ alone would count them twice.
+- $A$: what owners here get from companies abroad, compared with the start. Only in a run of the whole world (see [The world](world.md)), otherwise 0.
 - $\mu_D$: `mpc_dividends` (0.35), the share of a change in dividends that households spend.
-- So 7 cents of a dollar more profit are spent. Who gets profits in the measure of inequality still follows `profit_payout`.
+- So about 7 cents of a dollar more profit are spent, 2 to 3 in Ireland and none in Luxembourg. When profits fall, owners abroad bear their part of the loss. The (i) of household spending shows three lines: what owners would spend if all lived here, what those abroad take from it, and what comes from companies abroad. Who gets profits in the measure of inequality still follows `profit_payout`.
 
 **Homes.** Homes worth less make their owners spend less only if research finds a `housing_wealth_effect`. Until then this link is off.
 
@@ -145,11 +148,11 @@ Household spending of the whole country, from the engine, in billions of dollars
 
 | Month | Out of work | Lower pay | Owners | Rest | All, change |
 | --- | --- | --- | --- | --- | --- |
-| 12 | −26.9 | −28.6 | +2.6 | −2.0 | −53.1 |
-| 24 | −31.8 | −60.2 | +7.8 | −0.6 | −73.7 |
-| 60 | −27.5 | −67.7 | +13.7 | −2.2 | −60.0 |
+| 12 | −26.9 | −28.6 | +2.9 | −2.0 | −52.9 |
+| 24 | −31.8 | −60.2 | +8.8 | −0.6 | −73.1 |
+| 60 | −27.4 | −67.5 | +15.5 | −2.3 | −59.0 |
 
-In month 12 lower pay weighs more, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.3% less after five years, and companies have 203,739 fewer jobs because their sales fell.
+In month 12 lower pay weighs more, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.3% less after five years, and companies have 200,180 fewer jobs because their sales fell.
 <!-- /example -->
 
 ## What it leaves out

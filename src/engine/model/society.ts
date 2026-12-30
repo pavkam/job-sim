@@ -17,6 +17,14 @@ const GROUPS = 8;
 /** Months that a drawn time of unrest lasts. */
 const UNREST_MONTHS = 2;
 
+/** Whom the companies of a country belong to. */
+export interface Owners {
+  /** Part of the profits that belongs to owners abroad. */
+  readonly abroad: number;
+  /** Part of those profits that leaves the country. The rest stays in the companies here. */
+  readonly paidOut: number;
+}
+
 export interface SocietySetup {
   readonly start: Start;
   readonly incomes: Distribution;
@@ -29,12 +37,17 @@ export interface SocietySetup {
   readonly gdp0: number;
   readonly profits0: number;
   readonly profitTax: number;
+  readonly owners: Owners;
+  /** What owners here get from companies abroad, compared with the start, dollars a year. */
+  readonly fromAbroad: ArrayLike<number> | undefined;
   readonly draw: () => number;
 }
 
 export interface Society {
   /** What owners have got so far of a change in profits after tax. Demand reads it. */
   payoutMoved(): number;
+  /** The part of it that left for owners abroad. */
+  profitsSent(): number;
   step(month: number, work: Work, now: PeopleNow, book: Book): void;
   readonly unrest: { from: number; to: number }[];
   readonly unrestRange: { readonly low: Float64Array; readonly high: Float64Array };
@@ -73,7 +86,9 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
     // Owners get and spend a change in profits little by little.
     const keptProfits = profitsBefore - book.change('taxOnProfits', month - 1);
     state.payoutMoved += (keptProfits - state.payoutMoved) / e.payoutMonths;
-    const payout = setup.profits0 - setup.profitTax + state.payoutMoved;
+    const payout =
+      (1 - setup.owners.abroad) * (setup.profits0 - setup.profitTax + state.payoutMoved) +
+      (setup.fromAbroad?.[month] ?? 0);
     for (let g = 0; g < GROUPS; g++) {
       netPay[g] = (setup.groupPay[g]![month]! / setup.start.payPart) * (1 - setup.start.taxOnPay);
     }
@@ -100,7 +115,7 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
         sumOf(now.away.leftWorkforce) +
         sumOf(now.away.ill) +
         sumOf(now.away.crime),
-      payout: e.payout * Math.max(0, payout),
+      payout: e.payout * e.perOwnedHere * Math.max(0, payout),
       hiredByState: {
         count: sumOf(now.hiredByState),
         pay: setup.statePay * (1 - setup.start.taxOnPay),
@@ -147,6 +162,7 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
 
   return {
     payoutMoved: () => state.payoutMoved,
+    profitsSent: () => setup.owners.abroad * setup.owners.paidOut * state.payoutMoved,
     step,
     unrest,
     unrestRange,

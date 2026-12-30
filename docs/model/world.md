@@ -2,7 +2,7 @@
 
 ## In plain words
 
-When you choose the world, every country that can be simulated runs at the same time, month by month. Each goes through its own month as in a run alone. In addition, when a country buys less from abroad, the countries that sell to it sell less, a month later. So a shock in one country reaches its trading partners, and from them their partners.
+When you choose the world, every country that can be simulated runs at the same time, month by month. Each goes through its own month as in a run alone. In addition, when a country buys less from abroad, the countries that sell to it sell less, a month later. And when its companies make more or less profit, so do their owners in other countries. So a shock in one country reaches its trading partners, and from them their partners.
 
 Choosing a single country can also run inside the world: then only that country is shocked, and the others feel it only through trade.
 
@@ -32,7 +32,18 @@ Sellers and buyers never report quite the same trade, so a buyer's loss is divid
 
 **A month later.** What countries buy less in month $m$ is missing from the sales of the others in month $m+1$. In that month each seller's exports fall by $x_s$, and that falls on its kinds of business by how much they sell abroad (see [Spending and the loop to jobs](spending.md)). Because of the lag the order of the countries doesn't matter: all of them finish month $m$ before any trade passes on.
 
-**Adding up.** People, flows between places and money in dollars are added over all countries. Rates are averaged: by workforce for those about people, such as unemployment and the share of the five fifths, by GDP for those about money, such as public debt in points of GDP. Pay in a group is averaged over the people who work in it. A country opened from a world run is run again alone with the exports it lost in the world, and gives the same numbers, which a test checks.
+**Profits of owners abroad.** A part of the profits in country $c$ belongs to owners abroad, and a part of that is paid out to them. What they get more or less than at the start arrives in the other countries a month later:
+
+$$
+S_c = f_c\,q\,P_c, \qquad A_j = w_j \sum_{c \ne j} \frac{S_c}{\sum_{i \ne c} w_i}, \qquad w_j = Y_j\,r_j\,(1 - f_j)
+$$
+
+- $f_c$: `profit_owned_abroad`. $q$: `profit_abroad_payout_share`. $P_c$: the change in profits after tax that owners have got so far (see [Spending and the loop to jobs](spending.md)). The rest of what belongs to them stays in the companies and does nothing, as other profits that are kept.
+- $w_j$: who gets it, by GDP $Y_j$ times `profit_received_abroad` $r_j$, the profits that owners there get from abroad today, as a share of GDP: 3.4% in the United States, 0.25% in India. $1 - f_j$ leaves out what would only pass through, as in a financial centre.
+- What arrives goes to owners, who spend a part of it, and never into the profits of companies there. Every dollar that leaves arrives once, a month later, also when profits fall and less is sent. Only what leaves in the last month is still on its way at the end. In a run of one country alone nothing comes back, because the others aren't run. In the sum of the world, owners abroad are owners like all others, so what leaves and what arrives is counted with them and has no line of its own.
+- We don't use figures by pair of countries. So the profits of every country go to all who receive any, in the same proportions, also where its companies belong mostly to one neighbour.
+
+**Adding up.** People, flows between places and money in dollars are added over all countries. Rates are averaged: by workforce for those about people, such as unemployment and the share of the five fifths, by GDP for those about money, such as public debt in points of GDP. Pay in a group is averaged over the people who work in it. A country opened from a world run is run again alone with the exports it lost and the profits its owners got in the world, and gives the same numbers, which a test checks.
 
 **Why this way.** Trade is the largest channel by which a slump abroad reaches a country, and the one the data covers for all countries. A lag of one month is the simplest rule that keeps the result independent of the order and lets each country keep its own month.
 
@@ -40,7 +51,7 @@ Sellers and buyers never report quite the same trade, so a buyer's loss is divid
 - **Who loses the sale:** the 15 largest buyers of each country's goods are known (`exports_to`). Everything else, services and smaller partners, is about half of exports in a typical country. We spread it over what the others import beyond the known part. That is an assumption.
 - **It adds up.** Every dollar not bought is a dollar not sold by someone. The order of the countries doesn't matter.
 <!-- example:world -->
-- **What it looks like.** If all groups in the United States lose 3% of their jobs a year for ten years and nobody else does, GDP after ten years is 15.0% lower there, 4.7% in Vietnam, 4.4% in Cambodia, 3.7% in Mexico, 3.3% in Taiwan, and 1.1% in Germany. If only Germany does, Czech Republic is hit most (1.6%), then Netherlands (1.4%). No new jobs, pay unchanged, output kept in full, 2027 to 2036. We haven't compared these sizes with a study yet. If every country loses as many, the hardest hit are China (26.1%), Qatar (25.6%), Taiwan (24.3%), leaving out the countries whose figures can't be ranked (`HARD_TO_RANK` in `src/contract/ranking.ts`). Our own rule for investment shapes this order, so don't read it as a finding.
+- **What it looks like.** If all groups in the United States lose 3% of their jobs a year for ten years and nobody else does, GDP after ten years is 14.9% lower there, 4.6% in Vietnam, 4.4% in Cambodia, 3.7% in Mexico, 3.3% in Taiwan, and 1.1% in Germany. If only Germany does, Czech Republic is hit most (1.6%), then Slovakia (1.3%). No new jobs, pay unchanged, output kept in full, 2027 to 2036. We haven't compared these sizes with a study yet. If every country loses as many, the hardest hit are China (25.5%), Qatar (25.3%), Taiwan (24.1%), leaving out the countries whose figures can't be ranked (`HARD_TO_RANK` in `src/contract/ranking.ts`). Our own rule for investment shapes this order, so don't read it as a finding.
 <!-- /example -->
 - **Countries with doubtful figures** (measured on 2026-12-29): Turkmenistan would come first in that run (34% lower) and fifth when only the United States is hit, but only with the UN's figures (exports 74% of GDP, investment 50%). With the World Bank's (14% and 17%, and household spending set by us to 60%) it falls to 23rd and 149th place. Guyana's figures are of 2005, before its oil. So lists of the hardest hit should leave both out (`HARD_TO_RANK` in `src/contract/ranking.ts`).
 - **Why one country is hit harder than another.** `Simulator.contrast` runs each country again with one group of facts of the other: kinds of work, benefits, informal work, finding work, home loans and savings, taxes, exports, investment, spending at home, the share of pay, kinds of business. The mean of what that changes in both directions is the part of the gap that the group explains. Imports take what is left, but never less than the smaller imports of the two. Facts work together, so the parts don't add up exactly: in 87% of the 172 gaps of half a point or more that we tried with random pairs they come within a third. Where they miss it by more than half, the app gives no reason. These are reasons inside our model, not findings about the countries.
@@ -51,5 +62,6 @@ Sellers and buyers never report quite the same trade, so a buyer's loss is divid
 
 - The world run: [`runWorld`](../../src/engine/world.ts), and who gets which shock: [`scenarioIn`](../../src/engine/world.ts).
 - Who sells to whom: [`linkTrade`](../../src/engine/trade.ts).
+- Whom the companies belong to: [`linkOwners`](../../src/engine/owners.ts).
 - What a country buys less: `importsMoved` in [`beginState`](../../src/engine/model/state.ts), and the lost exports in [`beginOutput`](../../src/engine/model/output.ts).
 - What comes next for the world (tourists, holdings of shares and bonds abroad, money sent home): [ARCHITECTURE.md](../ARCHITECTURE.md#4-where-the-new-things-plug-in).

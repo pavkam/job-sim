@@ -23,6 +23,7 @@ import { createSimulator, newestOnly } from '../client';
 import { EXAMPLE_EFFECTS, exampleCountry, exampleHost, examplePort, exampleRun } from '../example';
 import { NAMED_FACTS } from '../explain';
 import type { PackedEffect } from '../files';
+import { linkOwners } from '../owners';
 import { TAXONOMY } from '../taxonomy';
 import modelOverview from '../../../docs/MODEL.md?raw';
 import { CAUSES, type CauseInfo } from './causes';
@@ -709,6 +710,8 @@ describe('the host', () => {
       },
     });
     exampleRun({ ...country, facts }, { ...shocked({ created: 0.01 }), lossesWithin: 'exposure' });
+    // Read only where all countries run together.
+    linkOwners([{ ...country, facts }]);
     // The app works out the pay of an occupation itself, with occupationPay().
     expect([...read, 'pay_by_occupation'].sort()).toEqual([...NAMED_FACTS].sort());
   });

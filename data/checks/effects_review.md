@@ -1,4 +1,4 @@
-# Effects review (job-shock-review, 2026-12-28)
+# Effects review (reviewer-1, 2026-12-28)
 
 Method: for each of the 32 rows of data/effects/effects.csv I read the abstract of every cited source from OpenAlex, Crossref or Europe PMC by DOI (own fetch code in tests/evidence/effects_fetch*.mjs, not the researcher's), and compared every number in the locator with it. 82 of 94 numbers appear in the cited abstracts. The other 12 are explained below. Then I read each claim, default, low and high against the abstract text.
 

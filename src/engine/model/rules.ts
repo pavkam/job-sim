@@ -38,6 +38,12 @@ export function readRules(effects: Effects) {
     payout: effects.of('profit_payout'),
     dividends: effects.of('profit_payout_households'),
     dividendsSpent: effects.of('mpc_dividends'),
+    paidAbroad: effects.of('profit_abroad_payout_share'),
+    /**
+     * What owners get was measured per dollar of all profits, where a part of them (profit_abroad_reference) belonged to owners
+     * abroad. Per dollar that belongs to owners at home it is this much more.
+     */
+    perOwnedHere: 1 / (1 - clamp(effects.of('profit_abroad_reference'), 0, 0.99)),
     payoutMonths: Math.max(1, effects.of('profit_payout_months')),
     wealth: effects.maybe('housing_wealth_effect') ?? 0,
     investment: effects.of('investment_response'),

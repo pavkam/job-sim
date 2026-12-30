@@ -1,5 +1,5 @@
 iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
-GUM,investment,,total,bea_guam_gdp,0.999,-0.1,agrees,job-shock-dev-3,2026-12-29,"Table 1.1, 2022: consumption 4,140 + investment 2,013 + state 4,633 + exports 545 - imports 4,421 = 6,910 GDP; exports and imports agree with the World Bank shares we have (7.9% and 64.0%)"
-GUM,government_consumption,,total,bea_guam_gdp,0.999,-0.1,agrees,job-shock-dev-3,2026-12-29,"Table 1.1, 2022: the five parts add up to GDP (99.9% after rounding)"
-GUM,investment,,second_source,,,,no_second_source,job-shock-dev-3,2026-12-29,The World Bank and the UN give no investment for Guam
-GUM,government_consumption,,second_source,,,,no_second_source,job-shock-dev-3,2026-12-29,The World Bank and the UN give no state consumption for Guam
+GUM,investment,,total,bea_guam_gdp,0.999,-0.1,agrees,developer-3,2026-12-29,"Table 1.1, 2022: consumption 4,140 + investment 2,013 + state 4,633 + exports 545 - imports 4,421 = 6,910 GDP; exports and imports agree with the World Bank shares we have (7.9% and 64.0%)"
+GUM,government_consumption,,total,bea_guam_gdp,0.999,-0.1,agrees,developer-3,2026-12-29,"Table 1.1, 2022: the five parts add up to GDP (99.9% after rounding)"
+GUM,investment,,second_source,,,,no_second_source,developer-3,2026-12-29,The World Bank and the UN give no investment for Guam
+GUM,government_consumption,,second_source,,,,no_second_source,developer-3,2026-12-29,The World Bank and the UN give no state consumption for Guam

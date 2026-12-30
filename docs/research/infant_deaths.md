@@ -1,6 +1,6 @@
 # Babies die when incomes fall in poor countries
 
-Task 572: how many more infants die when a poor country's income falls below its trend, for the countries of the study only. Shown soberly: these are deaths of babies.
+How many more infants die when a poor country's income falls below its trend, for the countries of the study only. Shown soberly: these are deaths of babies.
 
 ## What was found
 

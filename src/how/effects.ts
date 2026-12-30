@@ -1,7 +1,7 @@
 /** Every effect as a sentence around its number, so that nobody has to read an elasticity. */
 import type { EffectRecord, Explanation } from '../contract';
 import { effectWords } from '../provenance/words';
-import { SPENDING_EFFECTS } from './spending';
+import { CUT_EFFECTS, SPENDING_EFFECTS } from './spending';
 import type { Where } from './topics';
 
 const digits = (value: number, most: number) =>
@@ -244,6 +244,15 @@ const SAID: Readonly<Record<string, Said>> = {
       [
         value => percent(value / 100),
         `When households in ${where} countries spend 1% less, they spend # less on ${words}.`,
+      ],
+    ]),
+  ),
+  ...Object.fromEntries(
+    CUT_EFFECTS.map(([id, words, who]): [string, Said] => [
+      id,
+      [
+        value => percent(value / 100),
+        `When households in the ${who} half spend 1% less, they spend # less on ${words}.`,
       ],
     ]),
   ),

@@ -15,6 +15,8 @@ import moneyCsv from '../../data/effects/money.csv?raw';
 import labourSpendingCsv from '../../data/effects/labour_spending.csv?raw';
 import spendingCsv from '../../data/effects/spending.csv?raw';
 import informalCsv from '../../data/effects/informal_absorption.csv?raw';
+import profitsAbroadCsv from '../../data/effects/profits_abroad.csv?raw';
+import profitsReceivedCsv from '../../data/effects/profits_received.csv?raw';
 import { parseCsv } from './csv';
 import { withExampleFacts } from './exampleFacts';
 import {
@@ -45,6 +47,8 @@ const sourced = [
   ...parseCsv(spendingCsv),
   ...parseCsv(labourSpendingCsv),
   ...parseCsv(informalCsv),
+  ...parseCsv(profitsAbroadCsv),
+  ...parseCsv(profitsReceivedCsv),
 ].map(toEffect);
 export const EXAMPLE_EFFECTS: readonly PackedEffect[] = [
   ...sourced,

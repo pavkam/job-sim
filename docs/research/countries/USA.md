@@ -28,7 +28,7 @@ Every number below was read on 2026-12-29 in the source named next to it. Facts 
 | --- | --- | --- |
 | 2020 COVID | Unemployment 14.7% in April; 18.1 million on temporary layoff; payrolls −20.5 million; leisure and hospitality −47% | BLS, April 2020 |
 | 2023–25 layoffs (tech and others) | 3.3 million long-tenured workers displaced; 66.1% back at work by January 2026; 49% of those back full time earn as much as before | BLS, August 2026 |
-| 2001, 2008 by occupation | Laid-off computer workers and office clerks compared | `docs/research/cohorts.md` (job-shock-research-3) |
+| 2001, 2008 by occupation | Laid-off computer workers and office clerks compared | `docs/research/cohorts.md` |
 
 ## 4. What our data has wrong or guessed
 

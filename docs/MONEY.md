@@ -4,7 +4,7 @@ A design on paper, written on 2026-12-29 at commit 41ec528. Nothing here is buil
 
 ## 1. What is missing today, checked in the code
 
-The lead's finding holds. No run reads `inflation`; it is only shown (`src/contract/indicators.ts`). `src/engine` has no price level, policy rate or exchange rate. All money is real, in US dollars of the data year (`src/contract/metrics.ts`, line 1), which is a sound base.
+The first finding holds. No run reads `inflation`; it is only shown (`src/contract/indicators.ts`). `src/engine` has no price level, policy rate or exchange rate. All money is real, in US dollars of the data year (`src/contract/metrics.ts`, line 1), which is a sound base.
 
 | Where | What the code does | Wrong in sign or size |
 | --- | --- | --- |
@@ -125,4 +125,4 @@ us_rate_abroad,us_policy_rate,gdp,semi_elasticity,-0.008,-0.005,-0.012,same,36,E
 
 **Left out:** waiting to buy and extra debt deflation (2.4), money supply and reserves, world energy and food prices, a currency modelled from scratch, a state that prints money to pay debt.
 
-**Step 2, after the lead's yes**, one landing each: (1) the money mechanism with today's numbers; (2) facts; (3) real interest on state debt; (4) prices and the pay floor; (5) the rule and its channels; (6) US and union channels in the world run; (7) the screen.
+**Step 2, once step 1 was agreed**, one landing each: (1) the money mechanism with today's numbers; (2) facts; (3) real interest on state debt; (4) prices and the pay floor; (5) the rule and its channels; (6) US and union channels in the world run; (7) the screen.

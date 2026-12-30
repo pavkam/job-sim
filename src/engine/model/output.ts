@@ -41,7 +41,7 @@ export function beginOutput(setup: OutputSetup): Output {
   const state = { madeForState: 0 };
 
   function step(month: number, wanted: Wanted, now: PeopleNow, book: Book): void {
-    const { byJobless, byPay, byOwners, byHomes, byPolicy, byRate, wantedSpending } = wanted;
+    const { byJobless, byPay, byHomes, byPolicy, byRate, wantedSpending } = wanted;
     const { bySales, byBanks, byTax, lostAbroad, byRateInvesting } = wanted;
     const investmentMove =
       setup.start.investment > 0
@@ -116,7 +116,9 @@ export function beginOutput(setup: OutputSetup): Output {
     book.add('consumption', month, {
       jobless: byJobless,
       pay: byPay,
-      owners: byOwners,
+      owners: wanted.byOwners,
+      ownersAbroad: wanted.byOwnersAbroad,
+      profitsAbroad: wanted.byProfitsAbroad,
       homes: byHomes,
       policy: byPolicy,
       rate: byRate,

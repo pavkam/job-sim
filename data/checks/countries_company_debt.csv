@@ -1,475 +1,475 @@
 iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
-ABW,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-ABW,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-AFG,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-AFG,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-AGO,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-AGO,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-AIA,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-AIA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ALA,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-ALA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ALB,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-ALB,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-AND,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-AND,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ARE,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-ARE,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ARG,company_debt,,second_source,bis_total_credit,0.184,1.2,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-ARG,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ARM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-ARM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ASM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-ASM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ATF,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-ATF,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ATG,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-ATG,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-AUS,company_debt,,second_source,bis_total_credit,0.611,-0.42,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-AUS,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-AUT,company_debt,,second_source,bis_total_credit,0.891,-0.11,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-AUT,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-AZE,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-AZE,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BDI,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-BDI,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BEL,company_debt,,second_source,bis_total_credit,1.252,-2.17,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-BEL,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BEN,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-BEN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BFA,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-BFA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BGD,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-BGD,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BGR,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-BGR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BHR,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-BHR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BHS,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-BHS,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BIH,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-BIH,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BLM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-BLM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BLR,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-BLR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BLZ,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-BLZ,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BMU,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-BMU,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BOL,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-BOL,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BRA,company_debt,,second_source,bis_total_credit,0.57,0.2,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-BRA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BRB,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-BRB,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BRN,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-BRN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BTN,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-BTN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-BWA,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-BWA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-CAF,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-CAF,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-CAN,company_debt,,second_source,bis_total_credit,1.184,-0.31,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-CAN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-CHE,company_debt,,second_source,bis_total_credit,1.322,3.09,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-CHE,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-CHL,company_debt,,second_source,bis_total_credit,0.944,-0.21,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-CHL,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-CHN,company_debt,,second_source,bis_total_credit,1.377,4.72,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-CHN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-CIV,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-CIV,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-CMR,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-CMR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-COD,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-COD,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-COG,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-COG,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-COK,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-COK,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-COL,company_debt,,second_source,bis_total_credit,0.2905,0.47,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-COL,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-COM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-COM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-CPV,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-CPV,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-CRI,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-CRI,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-CUB,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-CUB,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-CUW,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-CUW,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-CYM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-CYM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-CYP,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-CYP,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-CZE,company_debt,,second_source,bis_total_credit,0.565,1.07,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-CZE,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-DEU,company_debt,,second_source,bis_total_credit,0.868,3.09,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-DEU,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-DJI,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-DJI,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-DMA,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-DMA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-DNK,company_debt,,second_source,bis_total_credit,1.35,-6.56,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-DNK,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-DOM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-DOM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-DZA,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-DZA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ECU,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-ECU,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-EGY,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-EGY,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ERI,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-ERI,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ESH,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-ESH,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ESP,company_debt,,second_source,bis_total_credit,0.804,-0.15,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-ESP,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-EST,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-EST,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ETH,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-ETH,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-FIN,company_debt,,second_source,bis_total_credit,1.157,1.47,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-FIN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-FJI,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-FJI,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-FLK,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-FLK,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-FRA,company_debt,,second_source,bis_total_credit,1.531,1.2,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-FRA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-FRO,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-FRO,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-FSM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-FSM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-GAB,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-GAB,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-GBR,company_debt,,second_source,bis_total_credit,0.626,-2.32,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-GBR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-GEO,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-GEO,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-GGY,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-GGY,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-GHA,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-GHA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-GIN,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-GIN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-GMB,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-GMB,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-GNB,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-GNB,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-GNQ,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-GNQ,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-GRC,company_debt,,second_source,bis_total_credit,0.579,-3.77,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-GRC,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-GRD,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-GRD,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-GRL,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-GRL,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-GTM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-GTM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-GUM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-GUM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-GUY,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-GUY,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-HKG,company_debt,,second_source,bis_total_credit,2.374,1.11,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-HKG,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-HMD,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-HMD,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-HND,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-HND,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-HRV,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-HRV,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-HTI,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-HTI,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-HUN,company_debt,,second_source,bis_total_credit,0.777,-6.42,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-HUN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-IDN,company_debt,,second_source,bis_total_credit,0.31,-29.03,differs_open,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024. Not explained yet: the BIS counts debt securities at market value, the IMF at face value, and the two may cover lenders differently"
-IDN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-IMN,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-IMN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-IND,company_debt,,second_source,bis_total_credit,0.508,-2,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-IND,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-IOT,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-IOT,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-IRL,company_debt,,second_source,bis_total_credit,1.181,1.64,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-IRL,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-IRN,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-IRN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-IRQ,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-IRQ,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ISL,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-ISL,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ISR,company_debt,,second_source,bis_total_credit,0.693,0.29,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-ISR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ITA,company_debt,,second_source,bis_total_credit,0.586,1.04,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-ITA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-JAM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-JAM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-JEY,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-JEY,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-JOR,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-JOR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-JPN,company_debt,,second_source,bis_total_credit,1.114,4.42,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-JPN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-KAZ,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-KAZ,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-KEN,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-KEN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-KGZ,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-KGZ,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-KHM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-KHM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-KIR,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-KIR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-KNA,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-KNA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-KOR,company_debt,,second_source,bis_total_credit,1.105,0.01,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-KOR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-KWT,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-KWT,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-LAO,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-LAO,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-LBN,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-LBN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-LBR,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-LBR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-LBY,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-LBY,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-LCA,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-LCA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-LIE,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-LIE,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-LKA,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-LKA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-LSO,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-LSO,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-LTU,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-LTU,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-LUX,company_debt,,second_source,bis_total_credit,4.262,-11.27,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-LUX,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-LVA,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-LVA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MAC,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-MAC,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MAF,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-MAF,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MAR,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-MAR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MCO,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-MCO,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MDA,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-MDA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MDG,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-MDG,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MDV,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-MDV,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MEX,company_debt,,second_source,bis_total_credit,0.226,-1.2,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-MEX,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MHL,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-MHL,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MKD,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-MKD,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MLI,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-MLI,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MLT,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-MLT,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MMR,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-MMR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MNE,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-MNE,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MNG,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-MNG,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MNP,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-MNP,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MOZ,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-MOZ,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MRT,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-MRT,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MSR,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-MSR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MUS,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-MUS,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MWI,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-MWI,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-MYS,company_debt,,second_source,bis_total_credit,0.872,0.4,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-MYS,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-NAM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-NAM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-NCL,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-NCL,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-NER,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-NER,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-NFK,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-NFK,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-NGA,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-NGA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-NIC,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-NIC,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-NIU,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-NIU,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-NLD,company_debt,,second_source,bis_total_credit,1.78,-4.25,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-NLD,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-NOR,company_debt,,second_source,bis_total_credit,1.38,4.59,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-NOR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-NPL,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-NPL,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-NRU,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-NRU,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-NZL,company_debt,,second_source,bis_total_credit,0.701,-0.45,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-NZL,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-OMN,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-OMN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-PAK,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-PAK,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-PAN,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-PAN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-PCN,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-PCN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-PER,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-PER,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-PHL,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-PHL,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-PLW,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-PLW,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-PNG,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-PNG,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-POL,company_debt,,second_source,bis_total_credit,0.356,-0.19,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-POL,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-PRI,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-PRI,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-PRK,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-PRK,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-PRT,company_debt,,second_source,bis_total_credit,0.77,0.29,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-PRT,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-PRY,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-PRY,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-PSE,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-PSE,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-PYF,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-PYF,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-QAT,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-QAT,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ROU,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-ROU,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-RUS,company_debt,,second_source,bis_total_credit,0.787,-2.78,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-RUS,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-RWA,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-RWA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SAU,company_debt,,second_source,bis_total_credit,0.403,14.21,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-SAU,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SDN,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-SDN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SEN,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-SEN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SGP,company_debt,,second_source,bis_total_credit,1.174,4.54,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-SGP,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SGS,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-SGS,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SHN,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-SHN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SLB,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-SLB,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SLE,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-SLE,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SLV,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-SLV,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SMR,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-SMR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SOM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-SOM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SPM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-SPM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SRB,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-SRB,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SSD,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-SSD,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-STP,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-STP,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SUR,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-SUR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SVK,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-SVK,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SVN,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-SVN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SWE,company_debt,,second_source,bis_total_credit,1.642,-0.2,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-SWE,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SWZ,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-SWZ,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SXM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-SXM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SYC,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-SYC,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-SYR,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-SYR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-TCA,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-TCA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-TCD,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-TCD,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-TGO,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-TGO,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-THA,company_debt,,second_source,bis_total_credit,0.855,6.78,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2023"
-THA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-TJK,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-TJK,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-TKM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-TKM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-TLS,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-TLS,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-TON,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-TON,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-TTO,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-TTO,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-TUN,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-TUN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-TUR,company_debt,,second_source,bis_total_credit,0.373,2.86,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-TUR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-TUV,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-TUV,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-TWN,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-TWN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-TZA,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-TZA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-UGA,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-UGA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-UKR,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-UKR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-URY,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-URY,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-USA,company_debt,,second_source,bis_total_credit,0.761,-3.07,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-USA,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-UZB,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-UZB,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-VAT,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-VAT,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-VCT,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-VCT,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-VEN,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-VEN,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-VGB,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-VGB,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-VIR,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-VIR,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-VNM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-VNM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-VUT,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-VUT,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-WLF,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-WLF,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-WSM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
-WSM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-XKX,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-XKX,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-YEM,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-YEM,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ZAF,company_debt,,second_source,bis_total_credit,0.331,0.14,agrees,job-shock-research-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
-ZAF,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ZMB,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-ZMB,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-ZWE,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-ZWE,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
-WLD,company_debt,,second_source,,,,no_second_source,job-shock-research-3,2026-12-29,A guess from other countries: there is nothing to compare it with
-WLD,company_debt,,range,,,,agrees,job-shock-research-3,2026-12-29,Between 0 and 400% of GDP
+ABW,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+ABW,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+AFG,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+AFG,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+AGO,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+AGO,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+AIA,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+AIA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ALA,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+ALA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ALB,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+ALB,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+AND,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+AND,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ARE,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+ARE,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ARG,company_debt,,second_source,bis_total_credit,0.184,1.2,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+ARG,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ARM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+ARM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ASM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+ASM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ATF,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+ATF,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ATG,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+ATG,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+AUS,company_debt,,second_source,bis_total_credit,0.611,-0.42,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+AUS,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+AUT,company_debt,,second_source,bis_total_credit,0.891,-0.11,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+AUT,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+AZE,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+AZE,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BDI,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+BDI,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BEL,company_debt,,second_source,bis_total_credit,1.252,-2.17,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+BEL,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BEN,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+BEN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BFA,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+BFA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BGD,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+BGD,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BGR,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+BGR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BHR,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+BHR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BHS,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+BHS,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BIH,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+BIH,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BLM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+BLM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BLR,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+BLR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BLZ,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+BLZ,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BMU,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+BMU,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BOL,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+BOL,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BRA,company_debt,,second_source,bis_total_credit,0.57,0.2,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+BRA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BRB,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+BRB,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BRN,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+BRN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BTN,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+BTN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+BWA,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+BWA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+CAF,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+CAF,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+CAN,company_debt,,second_source,bis_total_credit,1.184,-0.31,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+CAN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+CHE,company_debt,,second_source,bis_total_credit,1.322,3.09,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+CHE,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+CHL,company_debt,,second_source,bis_total_credit,0.944,-0.21,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+CHL,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+CHN,company_debt,,second_source,bis_total_credit,1.377,4.72,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+CHN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+CIV,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+CIV,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+CMR,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+CMR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+COD,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+COD,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+COG,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+COG,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+COK,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+COK,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+COL,company_debt,,second_source,bis_total_credit,0.2905,0.47,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+COL,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+COM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+COM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+CPV,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+CPV,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+CRI,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+CRI,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+CUB,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+CUB,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+CUW,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+CUW,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+CYM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+CYM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+CYP,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+CYP,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+CZE,company_debt,,second_source,bis_total_credit,0.565,1.07,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+CZE,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+DEU,company_debt,,second_source,bis_total_credit,0.868,3.09,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+DEU,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+DJI,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+DJI,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+DMA,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+DMA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+DNK,company_debt,,second_source,bis_total_credit,1.35,-6.56,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+DNK,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+DOM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+DOM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+DZA,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+DZA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ECU,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+ECU,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+EGY,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+EGY,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ERI,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+ERI,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ESH,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+ESH,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ESP,company_debt,,second_source,bis_total_credit,0.804,-0.15,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+ESP,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+EST,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+EST,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ETH,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+ETH,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+FIN,company_debt,,second_source,bis_total_credit,1.157,1.47,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+FIN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+FJI,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+FJI,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+FLK,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+FLK,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+FRA,company_debt,,second_source,bis_total_credit,1.531,1.2,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+FRA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+FRO,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+FRO,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+FSM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+FSM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+GAB,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+GAB,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+GBR,company_debt,,second_source,bis_total_credit,0.626,-2.32,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+GBR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+GEO,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+GEO,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+GGY,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+GGY,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+GHA,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+GHA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+GIN,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+GIN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+GMB,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+GMB,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+GNB,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+GNB,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+GNQ,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+GNQ,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+GRC,company_debt,,second_source,bis_total_credit,0.579,-3.77,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+GRC,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+GRD,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+GRD,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+GRL,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+GRL,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+GTM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+GTM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+GUM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+GUM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+GUY,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+GUY,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+HKG,company_debt,,second_source,bis_total_credit,2.374,1.11,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+HKG,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+HMD,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+HMD,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+HND,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+HND,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+HRV,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+HRV,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+HTI,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+HTI,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+HUN,company_debt,,second_source,bis_total_credit,0.777,-6.42,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+HUN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+IDN,company_debt,,second_source,bis_total_credit,0.31,-29.03,differs_open,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024. Not explained yet: the BIS counts debt securities at market value, the IMF at face value, and the two may cover lenders differently"
+IDN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+IMN,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+IMN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+IND,company_debt,,second_source,bis_total_credit,0.508,-2,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+IND,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+IOT,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+IOT,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+IRL,company_debt,,second_source,bis_total_credit,1.181,1.64,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+IRL,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+IRN,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+IRN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+IRQ,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+IRQ,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ISL,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+ISL,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ISR,company_debt,,second_source,bis_total_credit,0.693,0.29,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+ISR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ITA,company_debt,,second_source,bis_total_credit,0.586,1.04,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+ITA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+JAM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+JAM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+JEY,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+JEY,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+JOR,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+JOR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+JPN,company_debt,,second_source,bis_total_credit,1.114,4.42,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+JPN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+KAZ,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+KAZ,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+KEN,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+KEN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+KGZ,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+KGZ,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+KHM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+KHM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+KIR,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+KIR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+KNA,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+KNA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+KOR,company_debt,,second_source,bis_total_credit,1.105,0.01,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+KOR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+KWT,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+KWT,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+LAO,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+LAO,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+LBN,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+LBN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+LBR,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+LBR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+LBY,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+LBY,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+LCA,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+LCA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+LIE,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+LIE,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+LKA,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+LKA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+LSO,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+LSO,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+LTU,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+LTU,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+LUX,company_debt,,second_source,bis_total_credit,4.262,-11.27,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+LUX,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+LVA,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+LVA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MAC,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+MAC,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MAF,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+MAF,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MAR,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+MAR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MCO,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+MCO,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MDA,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+MDA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MDG,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+MDG,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MDV,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+MDV,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MEX,company_debt,,second_source,bis_total_credit,0.226,-1.2,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+MEX,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MHL,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+MHL,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MKD,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+MKD,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MLI,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+MLI,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MLT,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+MLT,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MMR,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+MMR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MNE,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+MNE,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MNG,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+MNG,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MNP,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+MNP,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MOZ,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+MOZ,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MRT,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+MRT,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MSR,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+MSR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MUS,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+MUS,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MWI,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+MWI,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+MYS,company_debt,,second_source,bis_total_credit,0.872,0.4,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+MYS,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+NAM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+NAM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+NCL,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+NCL,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+NER,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+NER,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+NFK,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+NFK,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+NGA,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+NGA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+NIC,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+NIC,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+NIU,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+NIU,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+NLD,company_debt,,second_source,bis_total_credit,1.78,-4.25,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+NLD,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+NOR,company_debt,,second_source,bis_total_credit,1.38,4.59,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+NOR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+NPL,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+NPL,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+NRU,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+NRU,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+NZL,company_debt,,second_source,bis_total_credit,0.701,-0.45,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+NZL,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+OMN,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+OMN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+PAK,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+PAK,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+PAN,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+PAN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+PCN,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+PCN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+PER,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+PER,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+PHL,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+PHL,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+PLW,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+PLW,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+PNG,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+PNG,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+POL,company_debt,,second_source,bis_total_credit,0.356,-0.19,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+POL,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+PRI,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+PRI,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+PRK,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+PRK,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+PRT,company_debt,,second_source,bis_total_credit,0.77,0.29,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+PRT,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+PRY,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+PRY,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+PSE,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+PSE,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+PYF,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+PYF,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+QAT,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+QAT,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ROU,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+ROU,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+RUS,company_debt,,second_source,bis_total_credit,0.787,-2.78,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+RUS,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+RWA,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+RWA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SAU,company_debt,,second_source,bis_total_credit,0.403,14.21,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+SAU,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SDN,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+SDN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SEN,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+SEN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SGP,company_debt,,second_source,bis_total_credit,1.174,4.54,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+SGP,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SGS,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+SGS,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SHN,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+SHN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SLB,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+SLB,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SLE,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+SLE,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SLV,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+SLV,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SMR,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+SMR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SOM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+SOM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SPM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+SPM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SRB,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+SRB,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SSD,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+SSD,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+STP,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+STP,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SUR,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+SUR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SVK,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+SVK,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SVN,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+SVN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SWE,company_debt,,second_source,bis_total_credit,1.642,-0.2,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+SWE,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SWZ,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+SWZ,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SXM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+SXM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SYC,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+SYC,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+SYR,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+SYR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+TCA,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+TCA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+TCD,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+TCD,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+TGO,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+TGO,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+THA,company_debt,,second_source,bis_total_credit,0.855,6.78,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2023"
+THA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+TJK,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+TJK,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+TKM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+TKM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+TLS,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+TLS,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+TON,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+TON,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+TTO,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+TTO,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+TUN,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+TUN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+TUR,company_debt,,second_source,bis_total_credit,0.373,2.86,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+TUR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+TUV,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+TUV,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+TWN,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+TWN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+TZA,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+TZA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+UGA,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+UGA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+UKR,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+UKR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+URY,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+URY,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+USA,company_debt,,second_source,bis_total_credit,0.761,-3.07,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+USA,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+UZB,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+UZB,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+VAT,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+VAT,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+VCT,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+VCT,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+VEN,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+VEN,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+VGB,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+VGB,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+VIR,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+VIR,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+VNM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+VNM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+VUT,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+VUT,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+WLF,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+WLF,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+WSM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,The BIS total credit statistics have no figure for this country and year
+WSM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+XKX,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+XKX,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+YEM,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+YEM,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ZAF,company_debt,,second_source,bis_total_credit,0.331,0.14,agrees,researcher-3,2026-12-29,"BIS credit to non-financial corporations from all sectors, market value, end of 2024"
+ZAF,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ZMB,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+ZMB,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+ZWE,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+ZWE,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP
+WLD,company_debt,,second_source,,,,no_second_source,researcher-3,2026-12-29,A guess from other countries: there is nothing to compare it with
+WLD,company_debt,,range,,,,agrees,researcher-3,2026-12-29,Between 0 and 400% of GDP

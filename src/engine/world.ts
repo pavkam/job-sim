@@ -22,6 +22,7 @@ import {
 import { beyondLimits, beyondReal } from './model/beyond';
 import { beyondSpans } from './model/spans';
 import type { Abroad, Simulation } from './model/run';
+import { linkOwners } from './owners';
 import type { Pace } from './pace';
 import { linkTrade } from './trade';
 
@@ -39,13 +40,14 @@ const MONTHS_PART = 0.8;
 
 export interface LinkedWorld {
   readonly world: WorldRun;
-  /** What each country could no longer sell abroad, by month. With it, a country runs alone as it did here. */
+  /** What each country could no longer sell abroad and what its owners got from there, by month. With it, a country runs alone as it did here. */
   readonly abroad: ReadonlyMap<string, Abroad>;
 }
 
 /**
  * Runs all countries together, month by month, and adds them up. What a country buys less in one month is missing in the
- * sales of the others in the next, so the order of the countries doesn't matter.
+ * sales of the others in the next, and profits that leave for owners abroad arrive there in the next, so the order of the
+ * countries doesn't matter.
  */
 export function runWorld(
   scenario: Scenario,
@@ -114,9 +116,9 @@ export function beginWorld(
   let sectors: Run['sectors'] = [];
   let total = 0;
 
-  const exportsLost = countries.map(empty);
+  const abroad = countries.map(() => ({ exportsLost: empty(), profitsReceived: empty() }));
   const running = countries.map((country, c) =>
-    begin(country, scenarioIn(scenario, country.iso3), { exportsLost: exportsLost[c]! }),
+    begin(country, scenarioIn(scenario, country.iso3), abroad[c]!),
   );
   const passOn = linkTrade(
     countries.map((country, c) => ({
@@ -125,6 +127,7 @@ export function beginWorld(
       imports: running[c]!.imports,
     })),
   );
+  const passProfits = linkOwners(countries);
   const step = (month: number): void => {
     running.forEach(one => one.step(month));
     if (month % 6 === 0) {
@@ -137,7 +140,9 @@ export function beginWorld(
     }
     if (month + 1 < entries) {
       const lost = passOn(running.map(one => one.importsLost()));
-      lost.forEach((share, c) => (exportsLost[c]![month + 1] = share));
+      lost.forEach((share, c) => (abroad[c]!.exportsLost[month + 1] = share));
+      const received = passProfits(running.map(one => one.profitsSent()));
+      received.forEach((value, c) => (abroad[c]!.profitsReceived[month + 1] = value));
     }
   };
 
@@ -208,6 +213,9 @@ export function beginWorld(
       });
     });
     metrics.unemploymentRate = ofAllPeople(metrics.unemploymentRate, people);
+    for (const { id } of METRICS) {
+      metrics[id] = withAllOwners(metrics[id]);
+    }
     const all = beyondReal({ metrics, informal, total });
     const allLimits = beyondLimits({ metrics, informal, total });
     const studies = beyondSpans({ metrics });
@@ -243,7 +251,7 @@ export function beginWorld(
     };
     return {
       world,
-      abroad: new Map(countries.map(({ iso3 }, c) => [iso3, { exportsLost: exportsLost[c]! }])),
+      abroad: new Map(countries.map(({ iso3 }, c) => [iso3, abroad[c]!])),
     };
   };
   return { months: entries - 1, step, finish };
@@ -283,6 +291,23 @@ function add(into: Float64Array, from: Float64Array, weight: number): void {
   for (let m = 0; m < into.length; m++) {
     into[m]! += from[m]! * weight;
   }
+}
+
+/** Owners abroad are owners in the world too: what leaves one country for them arrives in another. So the sum has one line for all. */
+function withAllOwners(series: Series): Series {
+  const causes = series.causes.filter(({ id }) => id !== 'ownersAbroad' && id !== 'profitsAbroad');
+  const owners = causes.find(({ id }) => id === 'owners');
+  if (owners === undefined) {
+    return series;
+  }
+  const abroad = series.causes.filter(cause => !causes.includes(cause));
+  const values = owners.values.map((value, m) =>
+    abroad.reduce((sum, cause) => sum + cause.values[m]!, value),
+  );
+  return {
+    ...series,
+    causes: causes.map(cause => (cause === owners ? { ...cause, values } : cause)),
+  };
 }
 
 function emptyLike(run: Run, entries: number): Record<MetricId, Series> {

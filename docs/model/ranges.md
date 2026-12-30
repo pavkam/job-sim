@@ -37,17 +37,17 @@ The 200 positions of an effect are spread evenly: one in each two-hundredth of t
 ## Example
 
 <!-- example:ranges -->
-The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years. From the engine, with 82 effects that moved a line when varied:
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years. From the engine, with 89 effects that moved a line when varied:
 
 | | Main run | Band |
 | --- | --- | --- |
-| GDP, change | −0.22% | −0.39% to −0.18% |
-| Household spending, change | −0.29% | −0.50% to −0.22% |
-| Unemployment rate | 4.81% | 4.67% to 4.94% |
+| GDP, change | −0.21% | −0.37% to −0.12% |
+| Household spending, change | −0.28% | −0.46% to −0.14% |
+| Unemployment rate | 4.81% | 4.65% to 4.92% |
 | Chance of unrest within a year | 2.1% | 0.5% to 5.6%, its three rules at their ends |
 
-- **The band is lopsided.** GDP can fall 1.8 times as much as in the main run, but hardly less. Strong effects feed each other: more pay lost means less spending, fewer sales, more jobs lost. Weak ones only take a little away.
-- **Drivers of GDP**: `wage_curve` (−0.18% at its low end, −0.31% at its high end), `mpc_by_band` (−0.17% at its low end, −0.27% at its high end), `investment_response`. Of unemployment: `labour_demand_elasticity` (5.00% at its low end, 4.68% at its high end), `wage_curve`, `pay_adjust_months`.
+- **The band is lopsided.** GDP can fall 1.7 times as much as in the main run, but hardly less. Strong effects feed each other: more pay lost means less spending, fewer sales, more jobs lost. Weak ones only take a little away.
+- **Drivers of GDP**: `wage_curve` (−0.17% at its low end, −0.31% at its high end), `rate_on_gdp` (−0.27% at its low end, −0.14% at its high end), `mpc_by_band`. Of unemployment: `labour_demand_elasticity` (4.99% at its low end, 4.68% at its high end), `wage_curve`, `pay_adjust_months`.
 - **Unrest is the least sure result.** Its chance spans a factor of 11. Never show it without its range.
 <!-- /example -->
 

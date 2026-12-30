@@ -24,7 +24,10 @@ export interface Wanted {
   readonly byTax: number;
   readonly byJobless: number;
   readonly byPay: number;
+  /** As if all owners lived here, what those abroad take from it, and what owners here spend of profits from abroad. */
   readonly byOwners: number;
+  readonly byOwnersAbroad: number;
+  readonly byProfitsAbroad: number;
   readonly byHomes: number;
   readonly wantedSpending: number;
   readonly bySales: number;

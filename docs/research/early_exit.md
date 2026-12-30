@@ -1,6 +1,6 @@
 # Leaving work for good after a layoff
 
-Task 576: how many older people who lose work leave for good, by country where the data allow it, and what the state pays them.
+How many older people who lose work leave for good, by country where the data allow it, and what the state pays them.
 
 ## What was found
 

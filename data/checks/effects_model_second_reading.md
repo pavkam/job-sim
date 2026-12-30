@@ -1,6 +1,6 @@
 # Effects of the model, read a second time
 
-Reader: job-shock-review-2, 2026-12-29. First reader: whoever entered the rows in `data/effects/model.csv`.
+Reader: reviewer-2, 2026-12-29. First reader: whoever entered the rows in `data/effects/model.csv`.
 All papers were opened today from the links in `data/sources/model.csv`, the cited pages read as pages and the text around them for the sense. "Agrees" means: the number, the page and what our row says it means.
 
 ## downgrade_share (IZA DP 13307)

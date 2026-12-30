@@ -133,5 +133,7 @@ export function withExampleFacts(
   // New facts go last: every draw moves the ones after it, and with them every example.
   set('assistance_replacement', between(0, 0.4));
   set('assistance_coverage', between(0.3, 0.7));
+  set('profit_owned_abroad', between(0, 0.3));
+  set('profit_received_abroad', between(0.005, 0.05));
   return facts;
 }

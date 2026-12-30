@@ -8,7 +8,7 @@ Crime as a whole also follows the share without work. The model doesn't count cr
 
 ## Inequality
 
-The model sorts 21 kinds of people by their income after tax: workers in each of the eight groups, people on benefits from each group, those on benefits from before the shock, on basic support, without income, owners, and people in jobs from the state. Owners are `owners_share` of the workforce and share what profits pay out. It computes the Gini coefficient of these incomes three times, so that the change splits into parts:
+The model sorts 21 kinds of people by their income after tax: workers in each of the eight groups, people on benefits from each group, those on benefits from before the shock, on basic support, without income, owners, and people in jobs from the state. Owners are `owners_share` of the workforce and share what profits pay out. Where more of the companies belong to owners abroad (`profit_owned_abroad`) than in the countries where dividends were measured, fewer owners live here, each as rich, and they get as much less of the profits. It computes the Gini coefficient of these incomes three times, so that the change splits into parts:
 
 $$
 \Delta G = s\,\big(G_{\text{people}} - G_0\big) + s\,\big(G_{\text{pay}} - G_{\text{people}}\big) + \omega_G\,\big(G_{\text{owners}} - G_{\text{pay}}\big) + \Delta G_{\text{policy}}

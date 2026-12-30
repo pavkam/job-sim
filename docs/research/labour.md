@@ -27,5 +27,5 @@ Totals (majors, sections, groups, occupations, sectors) agree. Rates in range. I
 - The licence of ILOSTAT data is not verified (their terms page refused our request).
 - Episode pay is nominal local currency: no open price index could be read.
 
-## Detailed jobs against published counts (task 209, 2026-12-29)
+## Detailed jobs against published counts (2026-12-29)
 Doctors and nurses (World Bank WDI density times population, from WHO and OECD; WHO's own terms limit its table to public health use, so we take the CC BY 4.0 World Bank copy; nurses scaled to ISCO professionals by the US ratio), and primary/early-years teachers (World Bank SE.PRM.TCHR and SE.PRE.TCHR, from UNESCO, CC BY 4.0) now use published head counts in 171, 171 and 157 countries. Against those counts the old US split of the parent occupation was off by a median of 54% (doctors), 34% (nurses) and 29% (teachers); the within-50% rate was 78 of 171, 108 of 171 and 123 of 157. The other detailed jobs (software, accountants, lawyers, shop assistants, cashiers, fast food, lorry drivers, call centres, delivery) have no published count and still use the US split, so expect errors of this size or more outside rich countries.

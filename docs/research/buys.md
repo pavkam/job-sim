@@ -9,7 +9,7 @@ Of what one income tenth spends on eating out, the share that goes to cheap plac
 - **United States:** BLS Consumer Expenditure Surveys, by fifth of income before taxes. Series 190400 (food at fast food, carry out, delivery, cafeterias) and 190500 (full-service restaurants), 2022 and 2023, the only years with this split. bls.gov refuses programs, so the Internet Archive copy of the time-series database was read.
 - **United Kingdom:** ONS Family Spending, table 3.1E5, by fifth of equivalised disposable income, April 2023 to March 2025. Cheap means take-away meals eaten at home, other take-away and snack food, and canteens (11.1.3 to 11.1.5). Full service means restaurant and café meals (11.1.1).
 - **Each value** is the mean of the two years. Both tenths of a fifth take the fifth's value.
-- **Everyone else:** the mean of the US and the UK for the same fifth, marked estimated. The lead accepted this stated rule because the user asked for the split by name.
+- **Everyone else:** the mean of the US and the UK for the same fifth, marked estimated. This stated rule was accepted because the split by name was asked for.
 
 | Fifth | US 2022 | US 2023 | UK 2023-24 | UK 2024-25 | Elsewhere (estimated) |
 | --- | --- | --- | --- | --- | --- |
@@ -32,3 +32,50 @@ Of what one income tenth spends on eating out, the share that goes to cheap plac
 ## What it can't say
 - Nothing was measured outside the two countries. Where eating out is mostly street food, the cheap share is surely higher than the rule gives.
 - The 2020 closures are not in these years.
+
+# Who buys what: shares by kind, and how each half cuts
+
+Facts: `spending_share_by_band` (category `<band>|<kind>`) in the same files. Effects: `spending_cut_<kind>_<lower|upper>` in `data/effects/labour_buys.csv`. Kinds onto our kinds of business: `data/taxonomy/spending_kinds.csv`, with shares adding up to 1 for each kind and the same weights as `spending_bands.mjs`.
+
+## Shares
+- **Nine kinds:** food for home, eating out, travel and holidays, sport, culture and entertainment, paid care (home help, nurseries, care homes), housing, energy at home, goods, and everything else. Eating out is split further by `eating_out_cheap_share_by_band`.
+- **Measured:** 33 European countries (Eurostat household budget survey, newest of 2020, 2015 and 2010) and the US (BLS CE 2023, Table 1101).
+- **US housing:** owners count what they pay, not the rent they save, so the US housing share is lower than Europe's.
+- **Everyone else:** the median of the measured countries of the same income level, scaled to add up to 1, marked estimated. Poorer countries take the upper-middle median (Montenegro, North Macedonia, Serbia, Türkiye, Kosovo).
+- **Brazil, Japan and India** are next. Their surveys are read but not yet in.
+
+## How each half cuts
+When a household's total spending is 1% lower, by how many percent each kind is lower. The value is measured between neighbouring fifths of the same country and year: median over 33 countries, with the middle half as the range. Lower is fifths 1 to 3, upper is 3 to 5.
+
+| Kind | Poorer half | Richer half |
+| --- | --- | --- |
+| Food for home | 0.66 (0.51 to 0.91) | 0.38 (0.21 to 0.52) |
+| Fast food, take-away, canteens | 1.55 (0.9 to 2.36) | 1.6 (1.15 to 2.06) |
+| Restaurants with table service | 1.83 (1.07 to 2.79) | 2.45 (1.77 to 3.16) |
+| Travel and holidays | 1.8 (1 to 3.04) | 2.65 (1.8 to 3.16) |
+| Sport, culture, entertainment | 1 (0.41 to 1.89) | 1.68 (1 to 2.68) |
+| Paid care | 1.98 (1 to 2.36) | 2.42 (0.42 to 4.76) |
+| Housing | 0.41 (-0.54 to 0.72) | 0.37 (-0.47 to 0.67) |
+| Energy at home | 0.23 (-0.16 to 0.58) | 0.13 (-0.24 to 0.36) |
+| Goods | 1.41 (1.19 to 1.82) | 1.52 (1.24 to 1.83) |
+| Everything else | 1.6 (1.22 to 2.02) | 1.24 (0.97 to 1.49) |
+
+- **Eating out split:** within eating out, cheap places move about 0.8 to 0.9 times as much as eating out as a whole, and table service 1.1 to 1.2 times (US series and UK table). So a richer household that cuts back cuts restaurants more than fast food.
+- **Second reading, the US 2023 table by fifth:**
+  - Goods (1.40 and 1.26) and energy (0.56 and 0.51) agree.
+  - Food for home is a little higher (0.77 and 0.68).
+  - Eating out is lower (1.23 and 1.29), travel lower (1.43 and 1.95), sport and culture higher (2.05 and 2.22).
+- **Second reading, Greece 2010-2015,** a real slump (spending per person -12%), upper two fifths, whose spending fell 18%:
+  - Goods 1.56 and housing 0.25 agree.
+  - Eating out 1.33 and travel 0.86 fell less steeply than the gradient between fifths, as short slumps usually do.
+  - Food for home held (-0.14).
+  - Energy rose despite the fall (-0.96) because energy taxes went up.
+- **Greece cautions:** the richest fifth lost most also because taxes on it rose, and because the households counted richest after the slump are not the same ones. The poorer fifths spent only 4% less, too little to read.
+- **2020 is left out.** Restaurants and travel stopped then because they were closed, not because people had less.
+
+## Fear for the job
+Measured in `worry.md`, by income quarter (EC consumer survey): planned large purchases fall equally in every quarter. Planned saving falls in all of them, so the extra saving of people in work (`precautionary_saving`) comes from the upper groups.
+
+## What it can't say
+- **Differences between richer and poorer households at one time are not a slump.** They show how spending differs with permanent income, and cuts in a short slump are usually smaller for holidays and eating out. Greece is the one measured slump, and it is confounded.
+- **Paid care is measured in few countries:** many surveys put it under other groups.

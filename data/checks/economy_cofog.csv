@@ -1,761 +1,761 @@
 iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
-CHL,unemployment_spending,,range,,,,agrees,job-shock-dev-2,2026-12-29,Between 0 and 40% of GDP
-CHL,unemployment_spending,,second_source,,,,no_second_source,job-shock-dev-2,2026-12-29,The IMF has no figure
-CRI,unemployment_spending,,range,,,,agrees,job-shock-dev-2,2026-12-29,Between 0 and 40% of GDP
-CRI,unemployment_spending,,second_source,,,,no_second_source,job-shock-dev-2,2026-12-29,"The IMF reports 0, which can’t be all, as the OECD lists spending"
-KOR,unemployment_spending,,range,,,,agrees,job-shock-dev-2,2026-12-29,Between 0 and 40% of GDP
-KOR,unemployment_spending,,second_source,,,,no_second_source,job-shock-dev-2,2026-12-29,The IMF has no figure
-NZL,unemployment_spending,,range,,,,agrees,job-shock-dev-2,2026-12-29,Between 0 and 40% of GDP
-NZL,unemployment_spending,,second_source,,,,no_second_source,job-shock-dev-2,2026-12-29,The IMF has no figure
-USA,unemployment_spending,,range,,,,agrees,job-shock-dev-2,2026-12-29,Between 0 and 40% of GDP
-USA,unemployment_spending,,second_source,,,,no_second_source,job-shock-dev-2,2026-12-29,The IMF has no figure
-AFG,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AFG,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AFG,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AFG,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AFG,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AFG,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AFG,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AFG,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ALB,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ALB,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ALB,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ALB,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ALB,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ALB,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ALB,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ALB,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AND,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AND,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AND,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AND,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AND,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AND,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AND,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AND,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ARE,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ARE,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ARE,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ARE,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ARE,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ARE,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ARE,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ARE,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ARM,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ARM,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ARM,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ARM,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ARM,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ARM,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ARM,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ARM,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AUS,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AUS,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AUS,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AUS,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AUS,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AUS,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AUS,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AUS,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AUT,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AUT,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AUT,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AUT,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AUT,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AUT,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AUT,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AUT,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AZE,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AZE,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AZE,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AZE,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AZE,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-AZE,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-BEL,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-BEL,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-BEL,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-BEL,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-BEL,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-BEL,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-BEL,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-BEL,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-BGR,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-BGR,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-BGR,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-BGR,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-BGR,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-BGR,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-BGR,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-BGR,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-BLR,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-BLR,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-BLR,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-BLR,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-BLR,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-BLR,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-BLR,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-BLR,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-BRA,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-BRA,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-BRA,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-BRA,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-BRA,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-BRA,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-BRA,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-BRA,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-CAN,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-CAN,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-CAN,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-CAN,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-CAN,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-CAN,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-CAN,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-CAN,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-CHE,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-CHE,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-CHE,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-CHE,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-CHE,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-CHE,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-CHE,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-CHE,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-CHN,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-CHN,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-CRI,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-CRI,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-CYP,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-CYP,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-CYP,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-CYP,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-CYP,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-CYP,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-CYP,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-CYP,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-CZE,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-CZE,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-CZE,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-CZE,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-CZE,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-CZE,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-CZE,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-CZE,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-DEU,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-DEU,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-DEU,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-DEU,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-DEU,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-DEU,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-DEU,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-DEU,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-DNK,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-DNK,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-DNK,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-DNK,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-DNK,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-DNK,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-DNK,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-DNK,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-DOM,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-DOM,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-DOM,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-DOM,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-DOM,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-DOM,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-DOM,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-DOM,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-EGY,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-EGY,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ESP,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ESP,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ESP,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ESP,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ESP,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ESP,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ESP,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ESP,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-EST,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-EST,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-EST,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-EST,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-EST,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-EST,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-EST,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-EST,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-FIN,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-FIN,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-FIN,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-FIN,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-FIN,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-FIN,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-FIN,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-FIN,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-FRA,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-FRA,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-FRA,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-FRA,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-FRA,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-FRA,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-FRA,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-FRA,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-GBR,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-GBR,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-GBR,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-GBR,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-GBR,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-GBR,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-GBR,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-GBR,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-GEO,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-GEO,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-GEO,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-GEO,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-GEO,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-GEO,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-GEO,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-GEO,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-GRC,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-GRC,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-GRC,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-GRC,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-GRC,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-GRC,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-GRC,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-GRC,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-GTM,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-GTM,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-GTM,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-GTM,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-GTM,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-GTM,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-GTM,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-GTM,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-HKG,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-HKG,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-HKG,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-HKG,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-HKG,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-HKG,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-HKG,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-HKG,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-HRV,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-HRV,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-HRV,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-HRV,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-HRV,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-HRV,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-HRV,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-HRV,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-HUN,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-HUN,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-HUN,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-HUN,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-HUN,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-HUN,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-HUN,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-HUN,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-IDN,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-IDN,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-IRL,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-IRL,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-IRL,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-IRL,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-IRL,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-IRL,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-IRL,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-IRL,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ISL,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ISL,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ISL,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ISL,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ISL,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ISL,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ISL,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ISL,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ISR,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ISR,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ISR,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ISR,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ISR,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ISR,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ISR,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ISR,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ITA,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ITA,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ITA,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ITA,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ITA,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ITA,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ITA,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ITA,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-JPN,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-JPN,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-JPN,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-JPN,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-JPN,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-JPN,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-JPN,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-JPN,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-KAZ,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-KAZ,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-KAZ,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-KAZ,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-KAZ,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-KAZ,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-KAZ,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-KAZ,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-KEN,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-KEN,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-KEN,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-KEN,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-KEN,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-KEN,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-KEN,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-KEN,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-KGZ,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-KGZ,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-KGZ,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-KGZ,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-KIR,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-KIR,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-LTU,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-LTU,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-LTU,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-LTU,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-LTU,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-LTU,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-LTU,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-LTU,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-LUX,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-LUX,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-LUX,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-LUX,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-LUX,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-LUX,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-LUX,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-LUX,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-LVA,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-LVA,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-LVA,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-LVA,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-LVA,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-LVA,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-LVA,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-LVA,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MAC,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MAC,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MDA,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MDA,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MDA,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MDA,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MDA,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MDA,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MDA,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MDA,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MLT,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MLT,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MLT,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MLT,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MLT,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MLT,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MLT,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MLT,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MMR,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MMR,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MMR,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MMR,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MMR,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MMR,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MMR,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MMR,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MNG,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MNG,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MNG,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MNG,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MNG,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MNG,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MUS,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MUS,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MUS,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MUS,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MUS,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MUS,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-MUS,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-MUS,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NAM,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NAM,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NAM,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NAM,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NAM,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NAM,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NAM,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NAM,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NLD,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NLD,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NLD,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NLD,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NLD,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NLD,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NLD,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NLD,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NOR,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NOR,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NOR,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NOR,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NOR,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NOR,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NOR,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NOR,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NPL,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NPL,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NPL,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NPL,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NPL,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NPL,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NPL,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NPL,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NRU,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NRU,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NRU,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NRU,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NRU,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NRU,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NRU,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NRU,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-NZL,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-NZL,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-PAN,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-PAN,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-PAN,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-PAN,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-PAN,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-PAN,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-POL,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-POL,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-POL,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-POL,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-POL,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-POL,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-POL,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-POL,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-PRT,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-PRT,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-PRT,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-PRT,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-PRT,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-PRT,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-PRT,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-PRT,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ROU,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ROU,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ROU,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ROU,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ROU,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ROU,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ROU,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ROU,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-RUS,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-RUS,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-RUS,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-RUS,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-RUS,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-RUS,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-RUS,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-RUS,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SGP,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SGP,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SGP,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SGP,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SGP,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SGP,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SGP,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SGP,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SLV,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SLV,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SLV,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SLV,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SLV,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SLV,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SLV,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SLV,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SMR,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SMR,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SMR,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SMR,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SMR,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SMR,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SMR,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SMR,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SOM,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SOM,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SOM,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SOM,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SOM,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SOM,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SOM,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SOM,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SRB,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SRB,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SVK,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SVK,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SVK,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SVK,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SVK,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SVK,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SVK,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SVK,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SVN,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SVN,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SVN,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SVN,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SVN,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SVN,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SVN,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SVN,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SWE,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SWE,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SWE,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SWE,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SWE,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SWE,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-SWE,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-SWE,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-THA,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-THA,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-THA,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-THA,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-THA,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-THA,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-THA,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-THA,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-TJK,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-TJK,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-TJK,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-TJK,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-TLS,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-TLS,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-TUR,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-TUR,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-TUR,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-TUR,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-TUR,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-TUR,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-TUR,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-TUR,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-UKR,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-UKR,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-UKR,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-UKR,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-UKR,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-UKR,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-UKR,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-UKR,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-USA,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-USA,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-UZB,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-UZB,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-UZB,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-UZB,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-YEM,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-YEM,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ZAF,police_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ZAF,police_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ZAF,prison_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ZAF,prison_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ZAF,unemployment_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ZAF,unemployment_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-ZAF,welfare_spending,,range,,,,agrees,job-shock-research-2,2026-12-29,Between 0 and 40% of GDP
-ZAF,welfare_spending,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF GFS series was read
-AFG,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-AGO,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-ALB,health_spending,,second_source,imf_gfs_cofog,0.0273575,-0.76,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-AND,health_spending,,second_source,imf_gfs_cofog,0.0667845,1.23,differs_open,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-ARE,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-ARG,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-ARM,health_spending,,second_source,imf_gfs_cofog,0.0149607,0.03,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-ATG,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-AUS,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-AUT,health_spending,,second_source,imf_gfs_cofog,0.0913749,0.61,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-AZE,health_spending,,second_source,imf_gfs_cofog,0.0140603,0.01,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-BDI,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-BEL,health_spending,,second_source,imf_gfs_cofog,0.0780921,-0.15,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-BEN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-BFA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-BGD,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-BGR,health_spending,,second_source,imf_gfs_cofog,0.0550044,0.53,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-BHR,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-BHS,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-BIH,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-BLR,health_spending,,second_source,imf_gfs_cofog,0.0544322,0.72,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-BLZ,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-BOL,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-BRA,health_spending,,second_source,imf_gfs_cofog,0.0471895,0.43,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-BRB,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-BRN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-BTN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-BWA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-CAF,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-CAN,health_spending,,second_source,imf_gfs_cofog,0.0865728,0.72,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-CHE,health_spending,,second_source,imf_gfs_cofog,0.0211706,-1.75,differs_open,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-CHL,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-CHN,health_spending,,second_source,imf_gfs_cofog,0.0333335,-0.06,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-CIV,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-CMR,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-COD,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-COG,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-COL,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-COM,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-CPV,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-CRI,health_spending,,second_source,imf_gfs_cofog,0.0630956,1.70,differs_open,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-CUB,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-CYP,health_spending,,second_source,imf_gfs_cofog,0.0606414,-0.17,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-CZE,health_spending,,second_source,imf_gfs_cofog,0.0884993,1.74,differs_open,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-DEU,health_spending,,second_source,imf_gfs_cofog,0.0739955,-1.89,differs_open,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-DJI,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-DMA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-DNK,health_spending,,second_source,imf_gfs_cofog,0.0830624,0.47,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-DOM,health_spending,,second_source,imf_gfs_cofog,0.0167379,-1.27,differs_open,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-DZA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-ECU,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-EGY,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-ERI,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-ESP,health_spending,,second_source,imf_gfs_cofog,0.0646752,-0.28,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-EST,health_spending,,second_source,imf_gfs_cofog,0.0649154,0.83,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-ETH,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-FIN,health_spending,,second_source,imf_gfs_cofog,0.0764712,-0.85,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-FJI,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-FRA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-FSM,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-GAB,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-GBR,health_spending,,second_source,imf_gfs_cofog,0.0857554,-0.41,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-GEO,health_spending,,second_source,imf_gfs_cofog,0.0226377,-0.05,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-GHA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-GIN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-GMB,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-GNB,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-GNQ,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-GRC,health_spending,,second_source,imf_gfs_cofog,0.0589578,1.65,differs_open,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-GRD,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-GTM,health_spending,,second_source,imf_gfs_cofog,0.0235547,-0.08,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-GUY,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-HND,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-HRV,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-HTI,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-HUN,health_spending,,second_source,imf_gfs_cofog,0.0404619,-0.63,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-IDN,health_spending,,second_source,imf_gfs_cofog,0.0144151,-0.01,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-IND,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-IRL,health_spending,,second_source,imf_gfs_cofog,0.0502586,-0.01,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-IRN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-IRQ,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-ISL,health_spending,,second_source,imf_gfs_cofog,0.0819535,0.92,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-ISR,health_spending,,second_source,imf_gfs_cofog,0.0512687,0.50,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-ITA,health_spending,,second_source,imf_gfs_cofog,0.0651734,0.37,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-JAM,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-JOR,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-JPN,health_spending,,second_source,imf_gfs_cofog,0.0813353,-0.98,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-KAZ,health_spending,,second_source,imf_gfs_cofog,0.0258316,0.10,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-KEN,health_spending,,second_source,imf_gfs_cofog,0.00582219,-1.37,differs_open,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-KGZ,health_spending,,second_source,imf_gfs_cofog,0.0281576,0.41,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-KHM,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-KIR,health_spending,,second_source,imf_gfs_cofog,0.100238,1.44,differs_open,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-KNA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-KOR,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-KWT,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-LAO,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-LBN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-LBR,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-LBY,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-LCA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-LIE,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-LKA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-LSO,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-LTU,health_spending,,second_source,imf_gfs_cofog,0.0526498,0.51,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-LUX,health_spending,,second_source,imf_gfs_cofog,0.0561396,0.49,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-LVA,health_spending,,second_source,imf_gfs_cofog,0.0528679,0.96,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-MAR,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-MCO,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-MDA,health_spending,,second_source,imf_gfs_cofog,0.0525112,0.57,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-MDG,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-MDV,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-MEX,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-MHL,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-MKD,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-MLI,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-MLT,health_spending,,second_source,imf_gfs_cofog,0.0503899,-0.80,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-MMR,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-MNE,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-MNG,health_spending,,second_source,imf_gfs_cofog,0.0307534,0.35,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-MOZ,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-MRT,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-MUS,health_spending,,second_source,imf_gfs_cofog,0.0259912,0.13,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-MWI,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-MYS,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-NAM,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-NER,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-NGA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-NIC,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-NLD,health_spending,,second_source,imf_gfs_cofog,0.0713491,0.41,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-NOR,health_spending,,second_source,imf_gfs_cofog,0.0798138,-0.14,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-NPL,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-NRU,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-NZL,health_spending,,second_source,imf_gfs_cofog,0.0737944,-0.49,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-OMN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-PAK,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-PAN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-PER,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-PHL,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-PLW,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-PNG,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-POL,health_spending,,second_source,imf_gfs_cofog,0.0571289,0.21,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-PRT,health_spending,,second_source,imf_gfs_cofog,0.0673527,0.57,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-PRY,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-PSE,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-QAT,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-ROU,health_spending,,second_source,imf_gfs_cofog,0.0470855,0.38,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-RUS,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-RWA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-SAU,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-SDN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-SEN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-SGP,health_spending,,second_source,imf_gfs_cofog,0.0253373,-0.09,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-SLB,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-SLE,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-SLV,health_spending,,second_source,imf_gfs_cofog,0.0577362,0.15,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-SMR,health_spending,,second_source,imf_gfs_cofog,0.0500113,-0.74,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-SOM,health_spending,,second_source,imf_gfs_cofog,0.00542199,0.01,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-SRB,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-SSD,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-STP,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-SUR,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-SVK,health_spending,,second_source,imf_gfs_cofog,0.0662798,0.82,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-SVN,health_spending,,second_source,imf_gfs_cofog,0.0732637,0.52,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-SWE,health_spending,,second_source,imf_gfs_cofog,0.0743438,-2.17,differs_open,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-SWZ,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-SYC,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-SYR,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-TCD,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-TGO,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-THA,health_spending,,second_source,imf_gfs_cofog,0.0169752,-1.84,differs_open,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-TJK,health_spending,,second_source,imf_gfs_cofog,0.0280049,0.90,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-TKM,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-TLS,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-TON,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-TTO,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-TUN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-TUR,health_spending,,second_source,imf_gfs_cofog,0.0511264,1.87,differs_open,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-TUV,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-TZA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-UGA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-UKR,health_spending,,second_source,imf_gfs_cofog,0.0375666,-0.52,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-URY,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-USA,health_spending,,second_source,imf_gfs_cofog,0.100453,1.04,differs_open,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-UZB,health_spending,,second_source,imf_gfs_cofog,0.0279317,0.41,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-VCT,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-VEN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-VNM,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-VUT,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-WLD,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-WSM,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-YEM,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-ZAF,health_spending,,second_source,imf_gfs_cofog,0.0463099,-0.86,agrees,job-shock-research-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
-ZMB,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
-ZWE,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,job-shock-research-2,2026-12-29,IMF COFOG has no health value for this country and year
+CHL,unemployment_spending,,range,,,,agrees,developer-2,2026-12-29,Between 0 and 40% of GDP
+CHL,unemployment_spending,,second_source,,,,no_second_source,developer-2,2026-12-29,The IMF has no figure
+CRI,unemployment_spending,,range,,,,agrees,developer-2,2026-12-29,Between 0 and 40% of GDP
+CRI,unemployment_spending,,second_source,,,,no_second_source,developer-2,2026-12-29,"The IMF reports 0, which can’t be all, as the OECD lists spending"
+KOR,unemployment_spending,,range,,,,agrees,developer-2,2026-12-29,Between 0 and 40% of GDP
+KOR,unemployment_spending,,second_source,,,,no_second_source,developer-2,2026-12-29,The IMF has no figure
+NZL,unemployment_spending,,range,,,,agrees,developer-2,2026-12-29,Between 0 and 40% of GDP
+NZL,unemployment_spending,,second_source,,,,no_second_source,developer-2,2026-12-29,The IMF has no figure
+USA,unemployment_spending,,range,,,,agrees,developer-2,2026-12-29,Between 0 and 40% of GDP
+USA,unemployment_spending,,second_source,,,,no_second_source,developer-2,2026-12-29,The IMF has no figure
+AFG,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AFG,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AFG,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AFG,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AFG,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AFG,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AFG,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AFG,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ALB,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ALB,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ALB,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ALB,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ALB,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ALB,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ALB,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ALB,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AND,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AND,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AND,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AND,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AND,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AND,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AND,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AND,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ARE,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ARE,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ARE,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ARE,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ARE,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ARE,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ARE,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ARE,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ARM,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ARM,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ARM,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ARM,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ARM,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ARM,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ARM,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ARM,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AUS,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AUS,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AUS,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AUS,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AUS,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AUS,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AUS,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AUS,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AUT,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AUT,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AUT,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AUT,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AUT,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AUT,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AUT,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AUT,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AZE,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AZE,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AZE,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AZE,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AZE,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+AZE,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+BEL,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+BEL,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+BEL,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+BEL,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+BEL,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+BEL,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+BEL,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+BEL,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+BGR,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+BGR,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+BGR,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+BGR,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+BGR,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+BGR,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+BGR,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+BGR,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+BLR,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+BLR,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+BLR,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+BLR,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+BLR,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+BLR,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+BLR,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+BLR,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+BRA,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+BRA,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+BRA,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+BRA,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+BRA,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+BRA,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+BRA,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+BRA,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+CAN,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+CAN,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+CAN,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+CAN,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+CAN,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+CAN,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+CAN,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+CAN,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+CHE,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+CHE,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+CHE,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+CHE,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+CHE,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+CHE,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+CHE,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+CHE,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+CHN,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+CHN,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+CRI,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+CRI,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+CYP,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+CYP,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+CYP,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+CYP,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+CYP,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+CYP,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+CYP,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+CYP,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+CZE,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+CZE,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+CZE,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+CZE,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+CZE,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+CZE,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+CZE,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+CZE,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+DEU,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+DEU,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+DEU,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+DEU,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+DEU,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+DEU,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+DEU,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+DEU,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+DNK,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+DNK,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+DNK,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+DNK,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+DNK,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+DNK,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+DNK,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+DNK,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+DOM,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+DOM,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+DOM,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+DOM,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+DOM,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+DOM,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+DOM,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+DOM,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+EGY,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+EGY,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ESP,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ESP,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ESP,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ESP,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ESP,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ESP,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ESP,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ESP,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+EST,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+EST,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+EST,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+EST,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+EST,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+EST,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+EST,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+EST,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+FIN,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+FIN,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+FIN,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+FIN,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+FIN,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+FIN,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+FIN,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+FIN,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+FRA,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+FRA,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+FRA,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+FRA,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+FRA,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+FRA,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+FRA,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+FRA,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+GBR,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+GBR,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+GBR,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+GBR,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+GBR,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+GBR,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+GBR,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+GBR,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+GEO,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+GEO,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+GEO,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+GEO,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+GEO,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+GEO,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+GEO,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+GEO,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+GRC,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+GRC,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+GRC,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+GRC,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+GRC,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+GRC,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+GRC,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+GRC,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+GTM,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+GTM,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+GTM,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+GTM,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+GTM,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+GTM,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+GTM,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+GTM,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+HKG,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+HKG,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+HKG,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+HKG,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+HKG,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+HKG,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+HKG,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+HKG,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+HRV,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+HRV,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+HRV,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+HRV,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+HRV,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+HRV,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+HRV,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+HRV,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+HUN,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+HUN,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+HUN,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+HUN,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+HUN,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+HUN,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+HUN,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+HUN,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+IDN,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+IDN,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+IRL,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+IRL,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+IRL,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+IRL,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+IRL,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+IRL,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+IRL,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+IRL,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ISL,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ISL,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ISL,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ISL,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ISL,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ISL,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ISL,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ISL,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ISR,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ISR,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ISR,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ISR,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ISR,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ISR,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ISR,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ISR,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ITA,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ITA,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ITA,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ITA,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ITA,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ITA,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ITA,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ITA,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+JPN,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+JPN,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+JPN,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+JPN,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+JPN,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+JPN,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+JPN,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+JPN,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+KAZ,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+KAZ,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+KAZ,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+KAZ,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+KAZ,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+KAZ,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+KAZ,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+KAZ,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+KEN,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+KEN,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+KEN,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+KEN,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+KEN,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+KEN,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+KEN,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+KEN,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+KGZ,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+KGZ,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+KGZ,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+KGZ,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+KIR,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+KIR,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+LTU,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+LTU,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+LTU,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+LTU,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+LTU,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+LTU,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+LTU,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+LTU,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+LUX,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+LUX,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+LUX,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+LUX,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+LUX,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+LUX,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+LUX,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+LUX,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+LVA,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+LVA,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+LVA,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+LVA,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+LVA,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+LVA,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+LVA,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+LVA,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MAC,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MAC,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MDA,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MDA,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MDA,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MDA,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MDA,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MDA,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MDA,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MDA,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MLT,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MLT,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MLT,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MLT,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MLT,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MLT,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MLT,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MLT,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MMR,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MMR,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MMR,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MMR,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MMR,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MMR,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MMR,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MMR,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MNG,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MNG,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MNG,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MNG,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MNG,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MNG,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MUS,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MUS,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MUS,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MUS,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MUS,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MUS,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+MUS,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+MUS,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NAM,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NAM,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NAM,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NAM,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NAM,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NAM,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NAM,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NAM,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NLD,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NLD,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NLD,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NLD,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NLD,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NLD,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NLD,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NLD,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NOR,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NOR,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NOR,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NOR,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NOR,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NOR,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NOR,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NOR,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NPL,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NPL,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NPL,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NPL,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NPL,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NPL,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NPL,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NPL,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NRU,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NRU,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NRU,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NRU,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NRU,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NRU,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NRU,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NRU,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+NZL,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+NZL,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+PAN,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+PAN,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+PAN,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+PAN,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+PAN,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+PAN,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+POL,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+POL,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+POL,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+POL,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+POL,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+POL,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+POL,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+POL,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+PRT,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+PRT,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+PRT,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+PRT,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+PRT,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+PRT,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+PRT,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+PRT,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ROU,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ROU,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ROU,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ROU,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ROU,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ROU,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ROU,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ROU,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+RUS,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+RUS,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+RUS,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+RUS,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+RUS,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+RUS,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+RUS,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+RUS,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SGP,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SGP,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SGP,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SGP,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SGP,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SGP,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SGP,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SGP,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SLV,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SLV,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SLV,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SLV,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SLV,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SLV,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SLV,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SLV,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SMR,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SMR,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SMR,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SMR,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SMR,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SMR,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SMR,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SMR,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SOM,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SOM,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SOM,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SOM,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SOM,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SOM,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SOM,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SOM,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SRB,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SRB,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SVK,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SVK,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SVK,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SVK,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SVK,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SVK,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SVK,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SVK,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SVN,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SVN,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SVN,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SVN,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SVN,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SVN,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SVN,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SVN,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SWE,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SWE,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SWE,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SWE,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SWE,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SWE,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+SWE,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+SWE,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+THA,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+THA,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+THA,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+THA,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+THA,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+THA,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+THA,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+THA,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+TJK,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+TJK,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+TJK,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+TJK,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+TLS,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+TLS,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+TUR,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+TUR,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+TUR,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+TUR,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+TUR,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+TUR,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+TUR,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+TUR,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+UKR,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+UKR,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+UKR,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+UKR,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+UKR,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+UKR,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+UKR,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+UKR,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+USA,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+USA,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+UZB,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+UZB,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+UZB,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+UZB,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+YEM,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+YEM,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ZAF,police_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ZAF,police_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ZAF,prison_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ZAF,prison_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ZAF,unemployment_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ZAF,unemployment_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+ZAF,welfare_spending,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40% of GDP
+ZAF,welfare_spending,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF GFS series was read
+AFG,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+AGO,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+ALB,health_spending,,second_source,imf_gfs_cofog,0.0273575,-0.76,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+AND,health_spending,,second_source,imf_gfs_cofog,0.0667845,1.23,differs_open,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+ARE,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+ARG,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+ARM,health_spending,,second_source,imf_gfs_cofog,0.0149607,0.03,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+ATG,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+AUS,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+AUT,health_spending,,second_source,imf_gfs_cofog,0.0913749,0.61,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+AZE,health_spending,,second_source,imf_gfs_cofog,0.0140603,0.01,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+BDI,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+BEL,health_spending,,second_source,imf_gfs_cofog,0.0780921,-0.15,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+BEN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+BFA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+BGD,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+BGR,health_spending,,second_source,imf_gfs_cofog,0.0550044,0.53,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+BHR,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+BHS,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+BIH,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+BLR,health_spending,,second_source,imf_gfs_cofog,0.0544322,0.72,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+BLZ,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+BOL,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+BRA,health_spending,,second_source,imf_gfs_cofog,0.0471895,0.43,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+BRB,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+BRN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+BTN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+BWA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+CAF,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+CAN,health_spending,,second_source,imf_gfs_cofog,0.0865728,0.72,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+CHE,health_spending,,second_source,imf_gfs_cofog,0.0211706,-1.75,differs_open,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+CHL,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+CHN,health_spending,,second_source,imf_gfs_cofog,0.0333335,-0.06,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+CIV,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+CMR,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+COD,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+COG,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+COL,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+COM,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+CPV,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+CRI,health_spending,,second_source,imf_gfs_cofog,0.0630956,1.70,differs_open,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+CUB,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+CYP,health_spending,,second_source,imf_gfs_cofog,0.0606414,-0.17,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+CZE,health_spending,,second_source,imf_gfs_cofog,0.0884993,1.74,differs_open,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+DEU,health_spending,,second_source,imf_gfs_cofog,0.0739955,-1.89,differs_open,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+DJI,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+DMA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+DNK,health_spending,,second_source,imf_gfs_cofog,0.0830624,0.47,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+DOM,health_spending,,second_source,imf_gfs_cofog,0.0167379,-1.27,differs_open,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+DZA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+ECU,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+EGY,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+ERI,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+ESP,health_spending,,second_source,imf_gfs_cofog,0.0646752,-0.28,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+EST,health_spending,,second_source,imf_gfs_cofog,0.0649154,0.83,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+ETH,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+FIN,health_spending,,second_source,imf_gfs_cofog,0.0764712,-0.85,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+FJI,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+FRA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+FSM,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+GAB,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+GBR,health_spending,,second_source,imf_gfs_cofog,0.0857554,-0.41,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+GEO,health_spending,,second_source,imf_gfs_cofog,0.0226377,-0.05,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+GHA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+GIN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+GMB,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+GNB,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+GNQ,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+GRC,health_spending,,second_source,imf_gfs_cofog,0.0589578,1.65,differs_open,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+GRD,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+GTM,health_spending,,second_source,imf_gfs_cofog,0.0235547,-0.08,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+GUY,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+HND,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+HRV,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+HTI,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+HUN,health_spending,,second_source,imf_gfs_cofog,0.0404619,-0.63,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+IDN,health_spending,,second_source,imf_gfs_cofog,0.0144151,-0.01,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+IND,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+IRL,health_spending,,second_source,imf_gfs_cofog,0.0502586,-0.01,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+IRN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+IRQ,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+ISL,health_spending,,second_source,imf_gfs_cofog,0.0819535,0.92,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+ISR,health_spending,,second_source,imf_gfs_cofog,0.0512687,0.50,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+ITA,health_spending,,second_source,imf_gfs_cofog,0.0651734,0.37,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+JAM,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+JOR,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+JPN,health_spending,,second_source,imf_gfs_cofog,0.0813353,-0.98,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+KAZ,health_spending,,second_source,imf_gfs_cofog,0.0258316,0.10,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+KEN,health_spending,,second_source,imf_gfs_cofog,0.00582219,-1.37,differs_open,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+KGZ,health_spending,,second_source,imf_gfs_cofog,0.0281576,0.41,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+KHM,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+KIR,health_spending,,second_source,imf_gfs_cofog,0.100238,1.44,differs_open,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+KNA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+KOR,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+KWT,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+LAO,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+LBN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+LBR,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+LBY,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+LCA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+LIE,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+LKA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+LSO,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+LTU,health_spending,,second_source,imf_gfs_cofog,0.0526498,0.51,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+LUX,health_spending,,second_source,imf_gfs_cofog,0.0561396,0.49,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+LVA,health_spending,,second_source,imf_gfs_cofog,0.0528679,0.96,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+MAR,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+MCO,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+MDA,health_spending,,second_source,imf_gfs_cofog,0.0525112,0.57,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+MDG,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+MDV,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+MEX,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+MHL,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+MKD,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+MLI,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+MLT,health_spending,,second_source,imf_gfs_cofog,0.0503899,-0.80,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+MMR,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+MNE,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+MNG,health_spending,,second_source,imf_gfs_cofog,0.0307534,0.35,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+MOZ,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+MRT,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+MUS,health_spending,,second_source,imf_gfs_cofog,0.0259912,0.13,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+MWI,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+MYS,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+NAM,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+NER,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+NGA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+NIC,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+NLD,health_spending,,second_source,imf_gfs_cofog,0.0713491,0.41,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+NOR,health_spending,,second_source,imf_gfs_cofog,0.0798138,-0.14,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+NPL,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+NRU,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+NZL,health_spending,,second_source,imf_gfs_cofog,0.0737944,-0.49,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+OMN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+PAK,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+PAN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+PER,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+PHL,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+PLW,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+PNG,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+POL,health_spending,,second_source,imf_gfs_cofog,0.0571289,0.21,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+PRT,health_spending,,second_source,imf_gfs_cofog,0.0673527,0.57,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+PRY,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+PSE,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+QAT,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+ROU,health_spending,,second_source,imf_gfs_cofog,0.0470855,0.38,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+RUS,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+RWA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+SAU,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+SDN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+SEN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+SGP,health_spending,,second_source,imf_gfs_cofog,0.0253373,-0.09,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+SLB,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+SLE,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+SLV,health_spending,,second_source,imf_gfs_cofog,0.0577362,0.15,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+SMR,health_spending,,second_source,imf_gfs_cofog,0.0500113,-0.74,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+SOM,health_spending,,second_source,imf_gfs_cofog,0.00542199,0.01,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+SRB,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+SSD,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+STP,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+SUR,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+SVK,health_spending,,second_source,imf_gfs_cofog,0.0662798,0.82,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+SVN,health_spending,,second_source,imf_gfs_cofog,0.0732637,0.52,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+SWE,health_spending,,second_source,imf_gfs_cofog,0.0743438,-2.17,differs_open,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+SWZ,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+SYC,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+SYR,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+TCD,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+TGO,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+THA,health_spending,,second_source,imf_gfs_cofog,0.0169752,-1.84,differs_open,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+TJK,health_spending,,second_source,imf_gfs_cofog,0.0280049,0.90,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+TKM,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+TLS,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+TON,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+TTO,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+TUN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+TUR,health_spending,,second_source,imf_gfs_cofog,0.0511264,1.87,differs_open,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+TUV,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+TZA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+UGA,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+UKR,health_spending,,second_source,imf_gfs_cofog,0.0375666,-0.52,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+URY,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+USA,health_spending,,second_source,imf_gfs_cofog,0.100453,1.04,differs_open,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+UZB,health_spending,,second_source,imf_gfs_cofog,0.0279317,0.41,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+VCT,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+VEN,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+VNM,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+VUT,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+WLD,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+WSM,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+YEM,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+ZAF,health_spending,,second_source,imf_gfs_cofog,0.0463099,-0.86,agrees,researcher-2,2026-12-29,"Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions"
+ZMB,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year
+ZWE,health_spending,,second_source,imf_gfs_cofog,,,no_second_source,researcher-2,2026-12-29,IMF COFOG has no health value for this country and year

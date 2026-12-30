@@ -1,6 +1,6 @@
 # Oil, ores and food when the world buys less
 
-Task 580: how much world prices of fuel, ores and food fall in a world slump, who loses and who gains, and whose state lives on them.
+How much world prices of fuel, ores and food fall in a world slump, who loses and who gains, and whose state lives on them.
 
 ## What was found
 

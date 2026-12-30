@@ -27,7 +27,7 @@ import { Book } from './book';
 import { readEffects, type Effects } from './effects';
 import { Distribution } from './distribution';
 import { definitionOf } from './define';
-import { sumOf } from './numbers';
+import { clamp, sumOf } from './numbers';
 import { jobsPerSalesOf, readRules } from './rules';
 import { runMonth, type PeopleNow, type Stages } from './month';
 import { beginDemand } from './demand';
@@ -48,9 +48,12 @@ const OFFICE_GROUPS = (['office', 'knowledge', 'executive'] as const).map(nodeIn
 
 const zeros = (): Float64Array => new Float64Array(GROUPS);
 
-/** Demand from abroad that is lost each month, as a share of starting exports. Used by the world run. */
+/** What other countries do to this one, month by month. Used by the world run. */
 export interface Abroad {
+  /** Demand from abroad that is lost, as a share of starting exports. */
   readonly exportsLost: ArrayLike<number>;
+  /** What owners here get from companies abroad, compared with the start, dollars a year. */
+  readonly profitsReceived?: ArrayLike<number>;
 }
 
 /** A run that goes one month at a time, so that countries can go together and feel each other's losses. */
@@ -62,6 +65,8 @@ export interface Simulation {
   readonly imports: number;
   /** Share by which the country buys less from abroad than at the start, after the last step. */
   importsLost(): number;
+  /** What leaves for owners abroad, compared with the start, dollars a year, after the last step. */
+  profitsSent(): number;
   /** After the last month. */
   finish(): Run;
 }
@@ -164,6 +169,10 @@ export function beginRun(
   // Money before the shock
   const share = (indicator: IndicatorId): number => fact(indicator) * gdp0;
   const profits0 = gdp0 - start.labourIncome;
+  /** Part of the profits that belongs to owners abroad. */
+  const ownedAbroad = clamp(fact('profit_owned_abroad'), 0, 1);
+  /** What owners at home get of the profits, against the countries in which that was measured. */
+  const ownedHere = (1 - ownedAbroad) * e.perOwnedHere;
   const debts = {
     homes: share('mortgage_debt'),
     other: share('consumer_debt'),
@@ -314,8 +323,9 @@ export function beginRun(
     noIncome: start.noIncome - support0,
     sharing: effects.of('household_sharing'),
     profitsSeen: effects.of('profits_in_inequality'),
-    owners: effects.of('owners_share') * total,
-    payout: e.payout * Math.max(0, profits0 - taxes.profit),
+    // Where companies belong to owners abroad, fewer owners live here, each as rich as elsewhere.
+    owners: effects.of('owners_share') * total * ownedHere,
+    payout: e.payout * ownedHere * Math.max(0, profits0 - taxes.profit),
   });
 
   const draw = random(hash(`${country.iso3} ${scenario.seed}`));
@@ -337,6 +347,8 @@ export function beginRun(
     gdp0,
     profits0,
     profitTax: taxes.profit,
+    owners: { abroad: ownedAbroad, paidOut: e.paidAbroad },
+    fromAbroad: abroad?.profitsReceived,
     draw,
   });
   const currency = beginMoney(definition.money.use, {
@@ -386,7 +398,7 @@ export function beginRun(
     statePay,
     cheaperHiring: scenario.policy === 'cheaperHiring',
   });
-  const demand = beginDemand(e, { start, gdp0, spentOfMore, abroad });
+  const demand = beginDemand(e, { start, gdp0, spentOfMore, ownedAbroad, abroad });
   const state = beginState(e, {
     start,
     taxes,
@@ -516,6 +528,7 @@ export function beginRun(
     imports: Math.max(0, start.imports),
     step,
     importsLost: () => -state.importsMoved(),
+    profitsSent: () => society.profitsSent(),
     finish,
   };
 }

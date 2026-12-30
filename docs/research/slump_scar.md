@@ -1,6 +1,6 @@
 # What a long slump leaves behind
 
-Task 584: less investment means fewer machines, people out of work for years leave or lose skills, and output stays lower. What studies agree on, where they disagree, and what the model already counts.
+Less investment means fewer machines, people out of work for years leave or lose skills, and output stays lower. What studies agree on, where they disagree, and what the model already counts.
 
 ## What studies find
 
@@ -13,7 +13,7 @@ Task 584: less investment means fewer machines, people out of work for years lea
 | Way | Where it is counted |
 | --- | --- |
 | Fewer machines | **New:** `m_capital_scar`. The stock wears out at `depreciation_rate` and grows with `investment`; output falls by (1 − `labour_share`) times the stock's shortfall. |
-| People who leave for good | `early_retirement_<age>`, `disabled_after_job_loss_<age>` (task 576), `exit_workforce` |
+| People who leave for good | `early_retirement_<age>`, `disabled_after_job_loss_<age>` ([early exit](early_exit.md)), `exit_workforce` |
 | Lost skills and pay | `lasting_pay_loss` (20% of pay, twice that when unemployment is above 8%) |
 | Lower output per worker | Nothing (`productivity_scar` 0) |
 

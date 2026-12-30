@@ -1,0 +1,35 @@
+/** Whom companies belong to, so that a profit that leaves one country arrives in the others. */
+import { factOf, type Country, type IndicatorId } from '../contract';
+
+/** Turns what each country sends to owners abroad into what the owners in each get, dollars a year. */
+export type PassProfits = (sent: readonly number[]) => number[];
+
+/**
+ * How much of what leaves the others arrives in each country: by the profits its owners get from abroad today. What belongs to
+ * owners abroad isn't counted, because it would only pass through, as in a financial centre.
+ */
+function weightsOf(countries: readonly Country[]): readonly number[] {
+  const of = (country: Country, id: IndicatorId) => Math.max(0, factOf(country, id)?.value ?? 0);
+  return countries.map(
+    country =>
+      of(country, 'gdp') *
+      of(country, 'profit_received_abroad') *
+      (1 - Math.min(1, of(country, 'profit_owned_abroad'))),
+  );
+}
+
+/** Every dollar sent arrives once, in another country than the one it left. The same when profits fall and less is sent. */
+export function linkOwners(countries: readonly Country[]): PassProfits {
+  const weights = weightsOf(countries);
+  const all = weights.reduce((a, b) => a + b, 0);
+  return sent => {
+    // What each country sends, by unit of weight of all the others. Where nobody else could get it, which no real world has, it
+    // arrives nowhere.
+    const perWeight = sent.map((value, k) => {
+      const others = all - weights[k]!;
+      return others > 0 ? value / others : 0;
+    });
+    const together = perWeight.reduce((a, b) => a + b, 0);
+    return weights.map((weight, k) => weight * (together - perWeight[k]!));
+  };
+}

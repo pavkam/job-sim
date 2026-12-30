@@ -480,7 +480,7 @@ export const INDICATORS = [
     unit: 'share',
     by: '',
     topic: 'economy',
-    need: 'app',
+    need: 'engine',
     what: 'Share of the profits of companies here that belongs to owners abroad',
   },
   {
@@ -488,7 +488,7 @@ export const INDICATORS = [
     unit: 'share_of_gdp',
     by: '',
     topic: 'economy',
-    need: 'app',
+    need: 'engine',
     what: 'Profits that owners here get from companies abroad, as a share of GDP',
   },
   {
@@ -506,6 +506,14 @@ export const INDICATORS = [
     topic: 'economy',
     need: 'app',
     what: 'Share of this band’s spending that goes to this kind of business, divided by the same share for all households',
+  },
+  {
+    id: 'spending_share_by_band',
+    unit: 'share',
+    by: 'band|spending',
+    topic: 'economy',
+    need: 'engine',
+    what: 'Share of this band’s spending that goes to one kind of spending: food for home, eating out, travel, leisure, paid care, housing, energy at home, goods or everything else',
   },
   {
     id: 'eating_out_cheap_share_by_band',

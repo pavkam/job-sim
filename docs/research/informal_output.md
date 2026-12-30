@@ -1,6 +1,6 @@
 # What informal work adds to output
 
-The lead's question: what do people who fall back on informal work add to output?
+The question: what do people who fall back on informal work add to output?
 
 ## What was found
 

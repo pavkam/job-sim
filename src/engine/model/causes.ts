@@ -240,6 +240,20 @@ export const CAUSES = {
       effects: ['profit_payout_households', 'mpc_dividends', 'profit_payout_months'],
     },
     {
+      id: 'ownersAbroad',
+      up: 'Owners abroad bear a part of the lost profits',
+      down: 'A part of the higher profits goes to owners abroad',
+      moves: 'opposite',
+      from: 'profits',
+      effects: ['profit_abroad_reference', 'profit_payout_households', 'mpc_dividends'],
+    },
+    {
+      id: 'profitsAbroad',
+      up: 'Owners here get more from companies abroad',
+      down: 'Owners here get less from companies abroad',
+      effects: ['profit_abroad_payout_share', 'profit_payout_households', 'mpc_dividends'],
+    },
+    {
       id: 'homes',
       up: 'Homes are worth more, so their owners spend more',
       down: 'Homes are worth less, so their owners spend less',
@@ -746,7 +760,13 @@ export const CAUSES = {
       down: 'Owners get less from profits',
       moves: 'same',
       from: 'profits',
-      effects: ['profit_payout', 'profit_payout_months', 'profits_in_inequality', 'owners_share'],
+      effects: [
+        'profit_payout',
+        'profit_payout_months',
+        'profit_abroad_reference',
+        'profits_in_inequality',
+        'owners_share',
+      ],
     },
     {
       id: 'policy',

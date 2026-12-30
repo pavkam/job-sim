@@ -21,6 +21,8 @@ export interface DemandSetup {
   readonly gdp0: number;
   /** Part of what an answer pays to everyone that is spent. */
   readonly spentOfMore: number;
+  /** Part of the profits that belongs to owners abroad. */
+  readonly ownedAbroad: number;
   readonly abroad: Abroad | undefined;
 }
 
@@ -53,8 +55,12 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const byPay =
       -(1 - setup.start.taxOnPay) *
       (payGap + (moved - extraWork) * (sumOf(setup.start.mpc) / GROUPS));
-    // Of a dollar more profit, households get a part as dividends and spend a part of that.
-    const byOwners = now.payoutMoved * e.dividends * e.dividendsSpent;
+    // Of a dollar more profit, households get a part as dividends and spend a part of that. What belongs to owners abroad isn't
+    // spent here, and what comes from companies abroad is.
+    const perDollar = e.dividends * e.dividendsSpent * e.perOwnedHere;
+    const byOwners = now.payoutMoved * perDollar;
+    const byOwnersAbroad = -setup.ownedAbroad * byOwners;
+    const byProfitsAbroad = (setup.abroad?.profitsReceived?.[month] ?? 0) * perDollar;
     const byHomes = e.wealth * book.change('housePrices', month) * setup.start.consumption;
     const byPolicy = now.levy * setup.spentOfMore;
     // The same by who cuts it, for what each kind of business loses. Owners and everyone shared alike are buyers of their own.
@@ -62,10 +68,11 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     for (let g = 0; g < GROUPS; g++) {
       byBuyer[g] = -now.spendingLost[g]! - keptOfPay * payGapBy[g]!;
     }
-    byBuyer[OWNERS] = byOwners;
+    byBuyer[OWNERS] = byOwners + byOwnersAbroad + byProfitsAbroad;
     // The rate comes last, so that the sum of today's terms keeps its order.
     const byRate = money.spendingPush;
-    const wantedSpending = byJobless + byPay + byOwners + byHomes + byPolicy + byRate;
+    const wantedSpending =
+      byJobless + byPay + byOwners + byOwnersAbroad + byProfitsAbroad + byHomes + byPolicy + byRate;
     byBuyer[EVERYONE] =
       -keptOfPay * (moved - extraWork) * (sumOf(setup.start.mpc) / GROUPS) +
       byHomes +
@@ -87,6 +94,8 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byJobless,
       byPay,
       byOwners,
+      byOwnersAbroad,
+      byProfitsAbroad,
       byHomes,
       byPolicy,
       byRate,

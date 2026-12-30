@@ -29,7 +29,7 @@ People who keep their job also spend less when they fear for it. This file defin
 > worry = 7.7 × the rise of unemployment over the last 12 months + 0.70 × the level of unemployment
 
 - **The speed counts most.** A rise of 1 point in a year adds 7.7 (the middle half of the 27 countries: 6.6 to 11.2). The same level 1 point higher adds only 0.7, and countries differ even in its sign (−0.5 to 2.2): people get used to a high level.
-- **So worry rises at first and then turns around** once unemployment stops rising, even while it stays high. That is the pattern the lead expected.
+- **So worry rises at first and then turns around** once unemployment stops rising, even while it stays high. That is the pattern we expected.
 - **Not tested:** the effect of benefits and debts on worry. Sverke and others (below) find that job insecurity hurts work less in welfare states with strong protection, but that is about work, not worry.
 
 ## From worry to spending

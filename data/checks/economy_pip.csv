@@ -1,614 +1,614 @@
 iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
-AGO,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-AGO,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-AGO,gini,,second_source,wb_wdi_2,0.513,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-AGO,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-ALB,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-ALB,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-ALB,gini,,second_source,wb_wdi_2,0.294,-0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-ALB,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-ARE,income_share_by_band,d10,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-ARE,gini,,second_source,wb_wdi_2,0.264,0.000,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-ARE,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-ARM,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-ARM,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-ARM,gini,,second_source,wb_wdi_2,0.274,-0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-ARM,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-AUS,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-AUS,gini,,second_source,wb_wdi_2,0.338,-0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-AUS,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-AUT,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-AUT,gini,,second_source,wb_wdi_2,0.312,0.000,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-AUT,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-AZE,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-AZE,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-AZE,gini,,second_source,wb_wdi_2,0.266,0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-AZE,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-BDI,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-BDI,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BDI,gini,,second_source,wb_wdi_2,0.375,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-BDI,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-BEL,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BEL,gini,,second_source,wb_wdi_2,0.268,-0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-BEL,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-BEN,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-BEN,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BEN,gini,,second_source,wb_wdi_2,0.344,0.000,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-BEN,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-BFA,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-BFA,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BFA,gini,,second_source,wb_wdi_2,0.374,0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-BFA,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-BGD,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-BGD,income_share_by_band,d10,total,,1.0002,0.020,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BGD,gini,,second_source,wb_wdi_2,0.309,-0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-BGD,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-BGR,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BGR,gini,,second_source,wb_wdi_2,0.395,0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-BGR,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-BIH,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-BIH,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BIH,gini,,second_source,wb_wdi_2,0.303,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-BIH,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-BLR,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-BLR,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BLR,gini,,second_source,wb_wdi_2,0.244,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-BLR,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-BLZ,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-BLZ,income_share_by_band,d10,total,,1.0002,0.020,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BLZ,gini,,second_source,wb_wdi_2,0.399,-0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-BLZ,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-BOL,income_share_by_band,d10,total,,1.0002,0.020,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BOL,gini,,second_source,wb_wdi_2,0.409,0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-BOL,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-BRA,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BRA,gini,,second_source,wb_wdi_2,0.503,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-BRA,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-BRB,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-BRB,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BRB,gini,,second_source,wb_wdi_2,0.341,0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-BRB,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-BTN,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-BTN,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BTN,gini,,second_source,wb_wdi_2,0.285,0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-BTN,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-BWA,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-BWA,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BWA,gini,,second_source,wb_wdi_2,0.549,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-BWA,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-CAF,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-CAF,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CAF,gini,,second_source,wb_wdi_2,0.43,-0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-CAF,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-CAN,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CAN,gini,,second_source,wb_wdi_2,0.315,0.000,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-CAN,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-CHE,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CHE,gini,,second_source,wb_wdi_2,0.335,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-CHE,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-CHL,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CHL,gini,,second_source,wb_wdi_2,0.43,-0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-CHL,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-CHN,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-CHN,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CHN,gini,,second_source,wb_wdi_2,0.36,-0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-CHN,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-CIV,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-CIV,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CIV,gini,,second_source,wb_wdi_2,0.353,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-CIV,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-CMR,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-CMR,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CMR,gini,,second_source,wb_wdi_2,0.422,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-CMR,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-COD,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-COD,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-COD,gini,,second_source,wb_wdi_2,0.447,0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-COD,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-COG,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-COG,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-COG,gini,,second_source,wb_wdi_2,0.489,-0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-COG,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-COL,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-COL,gini,,second_source,wb_wdi_2,0.544,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-COL,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-COM,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-COM,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-COM,gini,,second_source,wb_wdi_2,0.303,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-COM,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-CPV,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-CPV,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CPV,gini,,second_source,wb_wdi_2,0.424,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-CPV,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-CRI,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CRI,gini,,second_source,wb_wdi_2,0.455,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-CRI,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-CYP,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CYP,gini,,second_source,wb_wdi_2,0.318,-0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-CYP,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-CZE,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CZE,gini,,second_source,wb_wdi_2,0.257,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-CZE,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-DEU,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-DEU,gini,,second_source,wb_wdi_2,0.337,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-DEU,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-DJI,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-DJI,income_share_by_band,d10,total,,0.9998,-0.020,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-DJI,gini,,second_source,wb_wdi_2,0.416,0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-DJI,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-DNK,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-DNK,gini,,second_source,wb_wdi_2,0.299,-0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-DNK,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-DOM,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-DOM,gini,,second_source,wb_wdi_2,0.39,0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-DOM,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-DZA,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-DZA,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-DZA,gini,,second_source,wb_wdi_2,0.276,-0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-DZA,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-ECU,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-ECU,gini,,second_source,wb_wdi_2,0.459,-0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-ECU,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-EGY,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-EGY,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-EGY,gini,,second_source,wb_wdi_2,0.285,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-EGY,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-ESP,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-ESP,gini,,second_source,wb_wdi_2,0.334,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-ESP,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-EST,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-EST,gini,,second_source,wb_wdi_2,0.307,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-EST,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-ETH,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-ETH,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-ETH,gini,,second_source,wb_wdi_2,0.311,-0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-ETH,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-FIN,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-FIN,gini,,second_source,wb_wdi_2,0.274,-0.000,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-FIN,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-FJI,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-FJI,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-FJI,gini,,second_source,wb_wdi_2,0.307,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-FJI,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-FRA,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-FRA,gini,,second_source,wb_wdi_2,0.318,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-FRA,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-FSM,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-FSM,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-FSM,gini,,second_source,wb_wdi_2,0.401,0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-FSM,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-GAB,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-GAB,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GAB,gini,,second_source,wb_wdi_2,0.38,-0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-GAB,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-GBR,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GBR,gini,,second_source,wb_wdi_2,0.324,-0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-GBR,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-GEO,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-GEO,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GEO,gini,,second_source,wb_wdi_2,0.339,0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-GEO,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-GHA,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-GHA,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GHA,gini,,second_source,wb_wdi_2,0.435,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-GHA,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-GIN,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-GIN,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GIN,gini,,second_source,wb_wdi_2,0.296,0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-GIN,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-GMB,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-GMB,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GMB,gini,,second_source,wb_wdi_2,0.388,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-GMB,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-GNB,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-GNB,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GNB,gini,,second_source,wb_wdi_2,0.334,-0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-GNB,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-GNQ,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-GNQ,income_share_by_band,d10,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GNQ,gini,,second_source,wb_wdi_2,0.385,-0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-GNQ,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-GRC,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GRC,gini,,second_source,wb_wdi_2,0.334,-0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-GRC,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-GRD,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-GRD,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GRD,gini,,second_source,wb_wdi_2,0.438,-0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-GRD,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-GTM,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GTM,gini,,second_source,wb_wdi_2,0.452,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-GTM,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-GUY,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GUY,gini,,second_source,wb_wdi_2,0.451,0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-GUY,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-HND,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-HND,gini,,second_source,wb_wdi_2,0.457,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-HND,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-HRV,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-HRV,gini,,second_source,wb_wdi_2,0.301,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-HRV,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-HTI,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-HTI,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-HTI,gini,,second_source,wb_wdi_2,0.411,0.000,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-HTI,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-HUN,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-HUN,gini,,second_source,wb_wdi_2,0.306,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-HUN,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-IDN,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-IDN,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-IDN,gini,,second_source,wb_wdi_2,0.344,-0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-IDN,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-IND,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-IND,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-IND,gini,,second_source,wb_wdi_2,0.23,0.000,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-IND,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-IRL,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-IRL,gini,,second_source,wb_wdi_2,0.29,0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-IRL,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-IRN,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-IRN,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-IRN,gini,,second_source,wb_wdi_2,0.359,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-IRN,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-IRQ,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-IRQ,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-IRQ,gini,,second_source,wb_wdi_2,0.298,0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-IRQ,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-ISL,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-ISL,gini,,second_source,wb_wdi_2,0.268,0.000,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-ISL,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-ISR,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-ISR,gini,,second_source,wb_wdi_2,0.383,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-ISR,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-ITA,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-ITA,gini,,second_source,wb_wdi_2,0.343,-0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-ITA,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-JAM,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-JAM,income_share_by_band,d10,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-JAM,gini,,second_source,wb_wdi_2,0.399,0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-JAM,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-JOR,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-JOR,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-JOR,gini,,second_source,wb_wdi_2,0.337,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-JOR,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-JPN,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-JPN,gini,,second_source,wb_wdi_2,0.323,-0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-JPN,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-KAZ,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-KAZ,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-KAZ,gini,,second_source,wb_wdi_2,0.292,0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-KAZ,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-KEN,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-KEN,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-KEN,gini,,second_source,wb_wdi_2,0.385,-0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-KEN,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-KGZ,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-KGZ,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-KGZ,gini,,second_source,wb_wdi_2,0.275,-0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-KGZ,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-KIR,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-KIR,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-KIR,gini,,second_source,wb_wdi_2,0.247,-0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-KIR,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-KOR,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-KOR,gini,,second_source,wb_wdi_2,0.329,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-KOR,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-LAO,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-LAO,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-LAO,gini,,second_source,wb_wdi_2,0.347,-0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-LAO,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-LBN,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-LBN,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-LBN,gini,,second_source,wb_wdi_2,0.355,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-LBN,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-LBR,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-LBR,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-LBR,gini,,second_source,wb_wdi_2,0.353,0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-LBR,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-LCA,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-LCA,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-LCA,gini,,second_source,wb_wdi_2,0.437,0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-LCA,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-LKA,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-LKA,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-LKA,gini,,second_source,wb_wdi_2,0.377,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-LKA,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-LSO,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-LSO,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-LSO,gini,,second_source,wb_wdi_2,0.449,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-LSO,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-LTU,income_share_by_band,d10,total,,1.0002,0.020,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-LTU,gini,,second_source,wb_wdi_2,0.36,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-LTU,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-LUX,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-LUX,gini,,second_source,wb_wdi_2,0.336,0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-LUX,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-LVA,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-LVA,gini,,second_source,wb_wdi_2,0.34,0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-LVA,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-MAR,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-MAR,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MAR,gini,,second_source,wb_wdi_2,0.395,-0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-MAR,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-MDA,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-MDA,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MDA,gini,,second_source,wb_wdi_2,0.268,0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-MDA,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-MDG,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-MDG,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MDG,gini,,second_source,wb_wdi_2,0.368,-0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-MDG,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-MDV,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-MDV,income_share_by_band,d10,total,,1.0002,0.020,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MDV,gini,,second_source,wb_wdi_2,0.293,0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-MDV,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-MEX,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MEX,gini,,second_source,wb_wdi_2,0.426,-0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-MEX,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-MHL,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-MHL,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MHL,gini,,second_source,wb_wdi_2,0.355,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-MHL,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-MKD,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MKD,gini,,second_source,wb_wdi_2,0.335,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-MKD,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-MLI,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-MLI,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MLI,gini,,second_source,wb_wdi_2,0.357,0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-MLI,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-MLT,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MLT,gini,,second_source,wb_wdi_2,0.318,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-MLT,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-MMR,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-MMR,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MMR,gini,,second_source,wb_wdi_2,0.307,0.000,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-MMR,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-MNE,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MNE,gini,,second_source,wb_wdi_2,0.343,-0.000,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-MNE,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-MNG,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-MNG,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MNG,gini,,second_source,wb_wdi_2,0.314,-0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-MNG,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-MOZ,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-MOZ,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MOZ,gini,,second_source,wb_wdi_2,0.496,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-MOZ,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-MRT,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-MRT,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MRT,gini,,second_source,wb_wdi_2,0.32,0.000,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-MRT,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-MUS,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-MUS,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MUS,gini,,second_source,wb_wdi_2,0.368,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-MUS,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-MWI,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-MWI,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MWI,gini,,second_source,wb_wdi_2,0.385,-0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-MWI,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-MYS,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MYS,gini,,second_source,wb_wdi_2,0.407,0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-MYS,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-NAM,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-NAM,income_share_by_band,d10,total,,0.9998,-0.020,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NAM,gini,,second_source,wb_wdi_2,0.591,0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-NAM,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-NER,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-NER,income_share_by_band,d10,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NER,gini,,second_source,wb_wdi_2,0.329,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-NER,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-NGA,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-NGA,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NGA,gini,,second_source,wb_wdi_2,0.339,0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-NGA,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-NIC,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NIC,gini,,second_source,wb_wdi_2,0.462,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-NIC,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-NLD,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NLD,gini,,second_source,wb_wdi_2,0.257,-0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-NLD,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-NOR,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NOR,gini,,second_source,wb_wdi_2,0.265,-0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-NOR,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-NPL,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-NPL,income_share_by_band,d10,total,,0.9998,-0.020,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NPL,gini,,second_source,wb_wdi_2,0.3,-0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-NPL,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-NRU,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-NRU,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NRU,gini,,second_source,wb_wdi_2,0.324,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-NRU,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-PAK,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-PAK,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-PAK,gini,,second_source,wb_wdi_2,0.335,-0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-PAK,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-PAN,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-PAN,gini,,second_source,wb_wdi_2,0.497,-0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-PAN,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-PER,income_share_by_band,d10,total,,1.0003,0.030,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-PER,gini,,second_source,wb_wdi_2,0.401,-0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-PER,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-PHL,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-PHL,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-PHL,gini,,second_source,wb_wdi_2,0.393,4.100,differs_open,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-PHL,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-PNG,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-PNG,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-PNG,gini,,second_source,wb_wdi_2,0.419,0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-PNG,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-POL,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-POL,gini,,second_source,wb_wdi_2,0.285,0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-POL,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-PRT,income_share_by_band,d10,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-PRT,gini,,second_source,wb_wdi_2,0.339,0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-PRT,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-PRY,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-PRY,gini,,second_source,wb_wdi_2,0.442,-0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-PRY,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-PSE,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-PSE,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-PSE,gini,,second_source,wb_wdi_2,0.364,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-PSE,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-QAT,income_share_by_band,d10,total,,1.0002,0.020,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-QAT,gini,,second_source,wb_wdi_2,0.351,-0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-QAT,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-ROU,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-ROU,gini,,second_source,wb_wdi_2,0.298,-0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-ROU,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-RUS,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-RUS,gini,,second_source,wb_wdi_2,0.33,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-RUS,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-RWA,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-RWA,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-RWA,gini,,second_source,wb_wdi_2,0.394,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-RWA,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-SDN,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-SDN,income_share_by_band,d10,total,,1.0002,0.020,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SDN,gini,,second_source,wb_wdi_2,0.342,-0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-SDN,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-SEN,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-SEN,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SEN,gini,,second_source,wb_wdi_2,0.362,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-SEN,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-SLB,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-SLB,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SLB,gini,,second_source,wb_wdi_2,0.371,0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-SLB,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-SLE,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-SLE,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SLE,gini,,second_source,wb_wdi_2,0.357,0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-SLE,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-SLV,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SLV,gini,,second_source,wb_wdi_2,0.398,-0.000,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-SLV,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-SRB,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SRB,gini,,second_source,wb_wdi_2,0.328,-0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-SRB,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-SSD,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-SSD,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SSD,gini,,second_source,wb_wdi_2,0.44,-0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-SSD,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-STP,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-STP,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-STP,gini,,second_source,wb_wdi_2,0.407,-0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-STP,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-SUR,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-SUR,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SUR,gini,,second_source,wb_wdi_2,0.392,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-SUR,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-SVK,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SVK,gini,,second_source,wb_wdi_2,0.238,-0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-SVK,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-SVN,income_share_by_band,d10,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SVN,gini,,second_source,wb_wdi_2,0.247,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-SVN,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-SWE,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SWE,gini,,second_source,wb_wdi_2,0.293,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-SWE,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-SWZ,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-SWZ,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SWZ,gini,,second_source,wb_wdi_2,0.546,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-SWZ,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-SYC,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SYC,gini,,second_source,wb_wdi_2,0.321,-0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-SYC,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-SYR,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-SYR,income_share_by_band,d10,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SYR,gini,,second_source,wb_wdi_2,0.264,0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-SYR,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-TCD,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-TCD,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-TCD,gini,,second_source,wb_wdi_2,0.374,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-TCD,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-TGO,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-TGO,income_share_by_band,d10,total,,1.0002,0.020,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-TGO,gini,,second_source,wb_wdi_2,0.379,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-TGO,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-THA,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-THA,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-THA,gini,,second_source,wb_wdi_2,0.333,-0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-THA,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-TJK,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-TJK,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-TJK,gini,,second_source,wb_wdi_2,0.361,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-TJK,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-TKM,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-TKM,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-TKM,gini,,second_source,wb_wdi_2,0.408,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-TKM,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-TLS,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-TLS,income_share_by_band,d10,total,,0.9998,-0.020,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-TLS,gini,,second_source,wb_wdi_2,0.287,0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-TLS,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-TON,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-TON,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-TON,gini,,second_source,wb_wdi_2,0.271,0.000,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-TON,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-TTO,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-TTO,gini,,second_source,wb_wdi_2,0.402,0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-TTO,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-TUN,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-TUN,income_share_by_band,d10,total,,0.9998,-0.020,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-TUN,gini,,second_source,wb_wdi_2,0.337,-0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-TUN,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-TUR,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-TUR,gini,,second_source,wb_wdi_2,0.437,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-TUR,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-TUV,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-TUV,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-TUV,gini,,second_source,wb_wdi_2,0.391,-0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-TUV,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-TZA,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-TZA,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-TZA,gini,,second_source,wb_wdi_2,0.405,0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-TZA,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-UGA,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-UGA,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-UGA,gini,,second_source,wb_wdi_2,0.382,0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-UGA,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-UKR,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-UKR,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-UKR,gini,,second_source,wb_wdi_2,0.256,-0.030,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-UKR,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-URY,income_share_by_band,d10,total,,0.9998,-0.020,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-URY,gini,,second_source,wb_wdi_2,0.4,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-URY,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-USA,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-USA,gini,,second_source,wb_wdi_2,0.418,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-USA,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-UZB,income_share_by_band,d10,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-UZB,gini,,second_source,wb_wdi_2,0.327,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-UZB,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-VEN,income_share_by_band,d10,total,,1.0002,0.020,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-VEN,gini,,second_source,wb_wdi_2,0.447,0.000,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-VEN,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-VNM,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-VNM,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-VNM,gini,,second_source,wb_wdi_2,0.361,0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-VNM,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-VUT,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-VUT,income_share_by_band,d10,total,,0.9999,-0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-VUT,gini,,second_source,wb_wdi_2,0.323,-0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-VUT,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-WSM,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-WSM,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-WSM,gini,,second_source,wb_wdi_2,0.387,-0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-WSM,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-XKX,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-XKX,gini,,second_source,wb_wdi_2,0.383,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-XKX,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-YEM,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-YEM,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-YEM,gini,,second_source,wb_wdi_2,0.367,-0.010,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-YEM,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-ZAF,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-ZAF,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-ZAF,gini,,second_source,wb_wdi_2,0.541,0.050,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-ZAF,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-ZMB,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-ZMB,income_share_by_band,d10,total,,1.0001,0.010,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-ZMB,gini,,second_source,wb_wdi_2,0.515,0.020,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-ZMB,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
-ZWE,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the PIP survey was read
-ZWE,income_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-ZWE,gini,,second_source,wb_wdi_2,0.503,0.040,agrees,job-shock-research-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
-ZWE,income_share_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+AGO,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+AGO,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+AGO,gini,,second_source,wb_wdi_2,0.513,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+AGO,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+ALB,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+ALB,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+ALB,gini,,second_source,wb_wdi_2,0.294,-0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+ALB,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+ARE,income_share_by_band,d10,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+ARE,gini,,second_source,wb_wdi_2,0.264,0.000,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+ARE,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+ARM,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+ARM,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+ARM,gini,,second_source,wb_wdi_2,0.274,-0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+ARM,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+AUS,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+AUS,gini,,second_source,wb_wdi_2,0.338,-0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+AUS,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+AUT,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+AUT,gini,,second_source,wb_wdi_2,0.312,0.000,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+AUT,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+AZE,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+AZE,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+AZE,gini,,second_source,wb_wdi_2,0.266,0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+AZE,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+BDI,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+BDI,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BDI,gini,,second_source,wb_wdi_2,0.375,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+BDI,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+BEL,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BEL,gini,,second_source,wb_wdi_2,0.268,-0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+BEL,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+BEN,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+BEN,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BEN,gini,,second_source,wb_wdi_2,0.344,0.000,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+BEN,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+BFA,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+BFA,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BFA,gini,,second_source,wb_wdi_2,0.374,0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+BFA,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+BGD,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+BGD,income_share_by_band,d10,total,,1.0002,0.020,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BGD,gini,,second_source,wb_wdi_2,0.309,-0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+BGD,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+BGR,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BGR,gini,,second_source,wb_wdi_2,0.395,0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+BGR,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+BIH,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+BIH,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BIH,gini,,second_source,wb_wdi_2,0.303,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+BIH,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+BLR,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+BLR,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BLR,gini,,second_source,wb_wdi_2,0.244,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+BLR,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+BLZ,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+BLZ,income_share_by_band,d10,total,,1.0002,0.020,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BLZ,gini,,second_source,wb_wdi_2,0.399,-0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+BLZ,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+BOL,income_share_by_band,d10,total,,1.0002,0.020,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BOL,gini,,second_source,wb_wdi_2,0.409,0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+BOL,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+BRA,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BRA,gini,,second_source,wb_wdi_2,0.503,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+BRA,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+BRB,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+BRB,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BRB,gini,,second_source,wb_wdi_2,0.341,0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+BRB,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+BTN,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+BTN,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BTN,gini,,second_source,wb_wdi_2,0.285,0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+BTN,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+BWA,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+BWA,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BWA,gini,,second_source,wb_wdi_2,0.549,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+BWA,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+CAF,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+CAF,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CAF,gini,,second_source,wb_wdi_2,0.43,-0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+CAF,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+CAN,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CAN,gini,,second_source,wb_wdi_2,0.315,0.000,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+CAN,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+CHE,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CHE,gini,,second_source,wb_wdi_2,0.335,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+CHE,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+CHL,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CHL,gini,,second_source,wb_wdi_2,0.43,-0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+CHL,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+CHN,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+CHN,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CHN,gini,,second_source,wb_wdi_2,0.36,-0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+CHN,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+CIV,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+CIV,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CIV,gini,,second_source,wb_wdi_2,0.353,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+CIV,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+CMR,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+CMR,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CMR,gini,,second_source,wb_wdi_2,0.422,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+CMR,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+COD,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+COD,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+COD,gini,,second_source,wb_wdi_2,0.447,0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+COD,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+COG,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+COG,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+COG,gini,,second_source,wb_wdi_2,0.489,-0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+COG,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+COL,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+COL,gini,,second_source,wb_wdi_2,0.544,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+COL,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+COM,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+COM,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+COM,gini,,second_source,wb_wdi_2,0.303,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+COM,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+CPV,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+CPV,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CPV,gini,,second_source,wb_wdi_2,0.424,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+CPV,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+CRI,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CRI,gini,,second_source,wb_wdi_2,0.455,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+CRI,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+CYP,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CYP,gini,,second_source,wb_wdi_2,0.318,-0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+CYP,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+CZE,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CZE,gini,,second_source,wb_wdi_2,0.257,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+CZE,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+DEU,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+DEU,gini,,second_source,wb_wdi_2,0.337,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+DEU,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+DJI,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+DJI,income_share_by_band,d10,total,,0.9998,-0.020,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+DJI,gini,,second_source,wb_wdi_2,0.416,0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+DJI,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+DNK,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+DNK,gini,,second_source,wb_wdi_2,0.299,-0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+DNK,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+DOM,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+DOM,gini,,second_source,wb_wdi_2,0.39,0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+DOM,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+DZA,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+DZA,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+DZA,gini,,second_source,wb_wdi_2,0.276,-0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+DZA,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+ECU,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+ECU,gini,,second_source,wb_wdi_2,0.459,-0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+ECU,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+EGY,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+EGY,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+EGY,gini,,second_source,wb_wdi_2,0.285,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+EGY,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+ESP,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+ESP,gini,,second_source,wb_wdi_2,0.334,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+ESP,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+EST,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+EST,gini,,second_source,wb_wdi_2,0.307,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+EST,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+ETH,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+ETH,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+ETH,gini,,second_source,wb_wdi_2,0.311,-0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+ETH,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+FIN,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+FIN,gini,,second_source,wb_wdi_2,0.274,-0.000,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+FIN,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+FJI,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+FJI,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+FJI,gini,,second_source,wb_wdi_2,0.307,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+FJI,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+FRA,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+FRA,gini,,second_source,wb_wdi_2,0.318,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+FRA,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+FSM,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+FSM,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+FSM,gini,,second_source,wb_wdi_2,0.401,0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+FSM,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+GAB,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+GAB,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GAB,gini,,second_source,wb_wdi_2,0.38,-0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+GAB,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+GBR,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GBR,gini,,second_source,wb_wdi_2,0.324,-0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+GBR,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+GEO,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+GEO,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GEO,gini,,second_source,wb_wdi_2,0.339,0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+GEO,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+GHA,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+GHA,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GHA,gini,,second_source,wb_wdi_2,0.435,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+GHA,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+GIN,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+GIN,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GIN,gini,,second_source,wb_wdi_2,0.296,0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+GIN,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+GMB,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+GMB,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GMB,gini,,second_source,wb_wdi_2,0.388,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+GMB,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+GNB,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+GNB,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GNB,gini,,second_source,wb_wdi_2,0.334,-0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+GNB,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+GNQ,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+GNQ,income_share_by_band,d10,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GNQ,gini,,second_source,wb_wdi_2,0.385,-0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+GNQ,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+GRC,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GRC,gini,,second_source,wb_wdi_2,0.334,-0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+GRC,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+GRD,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+GRD,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GRD,gini,,second_source,wb_wdi_2,0.438,-0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+GRD,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+GTM,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GTM,gini,,second_source,wb_wdi_2,0.452,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+GTM,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+GUY,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GUY,gini,,second_source,wb_wdi_2,0.451,0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+GUY,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+HND,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+HND,gini,,second_source,wb_wdi_2,0.457,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+HND,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+HRV,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+HRV,gini,,second_source,wb_wdi_2,0.301,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+HRV,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+HTI,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+HTI,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+HTI,gini,,second_source,wb_wdi_2,0.411,0.000,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+HTI,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+HUN,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+HUN,gini,,second_source,wb_wdi_2,0.306,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+HUN,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+IDN,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+IDN,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+IDN,gini,,second_source,wb_wdi_2,0.344,-0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+IDN,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+IND,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+IND,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+IND,gini,,second_source,wb_wdi_2,0.23,0.000,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+IND,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+IRL,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+IRL,gini,,second_source,wb_wdi_2,0.29,0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+IRL,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+IRN,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+IRN,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+IRN,gini,,second_source,wb_wdi_2,0.359,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+IRN,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+IRQ,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+IRQ,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+IRQ,gini,,second_source,wb_wdi_2,0.298,0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+IRQ,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+ISL,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+ISL,gini,,second_source,wb_wdi_2,0.268,0.000,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+ISL,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+ISR,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+ISR,gini,,second_source,wb_wdi_2,0.383,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+ISR,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+ITA,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+ITA,gini,,second_source,wb_wdi_2,0.343,-0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+ITA,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+JAM,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+JAM,income_share_by_band,d10,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+JAM,gini,,second_source,wb_wdi_2,0.399,0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+JAM,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+JOR,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+JOR,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+JOR,gini,,second_source,wb_wdi_2,0.337,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+JOR,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+JPN,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+JPN,gini,,second_source,wb_wdi_2,0.323,-0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+JPN,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+KAZ,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+KAZ,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+KAZ,gini,,second_source,wb_wdi_2,0.292,0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+KAZ,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+KEN,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+KEN,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+KEN,gini,,second_source,wb_wdi_2,0.385,-0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+KEN,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+KGZ,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+KGZ,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+KGZ,gini,,second_source,wb_wdi_2,0.275,-0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+KGZ,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+KIR,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+KIR,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+KIR,gini,,second_source,wb_wdi_2,0.247,-0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+KIR,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+KOR,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+KOR,gini,,second_source,wb_wdi_2,0.329,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+KOR,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+LAO,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+LAO,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+LAO,gini,,second_source,wb_wdi_2,0.347,-0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+LAO,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+LBN,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+LBN,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+LBN,gini,,second_source,wb_wdi_2,0.355,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+LBN,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+LBR,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+LBR,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+LBR,gini,,second_source,wb_wdi_2,0.353,0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+LBR,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+LCA,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+LCA,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+LCA,gini,,second_source,wb_wdi_2,0.437,0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+LCA,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+LKA,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+LKA,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+LKA,gini,,second_source,wb_wdi_2,0.377,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+LKA,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+LSO,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+LSO,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+LSO,gini,,second_source,wb_wdi_2,0.449,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+LSO,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+LTU,income_share_by_band,d10,total,,1.0002,0.020,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+LTU,gini,,second_source,wb_wdi_2,0.36,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+LTU,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+LUX,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+LUX,gini,,second_source,wb_wdi_2,0.336,0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+LUX,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+LVA,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+LVA,gini,,second_source,wb_wdi_2,0.34,0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+LVA,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+MAR,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+MAR,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MAR,gini,,second_source,wb_wdi_2,0.395,-0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+MAR,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+MDA,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+MDA,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MDA,gini,,second_source,wb_wdi_2,0.268,0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+MDA,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+MDG,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+MDG,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MDG,gini,,second_source,wb_wdi_2,0.368,-0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+MDG,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+MDV,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+MDV,income_share_by_band,d10,total,,1.0002,0.020,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MDV,gini,,second_source,wb_wdi_2,0.293,0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+MDV,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+MEX,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MEX,gini,,second_source,wb_wdi_2,0.426,-0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+MEX,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+MHL,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+MHL,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MHL,gini,,second_source,wb_wdi_2,0.355,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+MHL,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+MKD,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MKD,gini,,second_source,wb_wdi_2,0.335,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+MKD,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+MLI,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+MLI,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MLI,gini,,second_source,wb_wdi_2,0.357,0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+MLI,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+MLT,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MLT,gini,,second_source,wb_wdi_2,0.318,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+MLT,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+MMR,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+MMR,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MMR,gini,,second_source,wb_wdi_2,0.307,0.000,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+MMR,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+MNE,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MNE,gini,,second_source,wb_wdi_2,0.343,-0.000,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+MNE,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+MNG,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+MNG,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MNG,gini,,second_source,wb_wdi_2,0.314,-0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+MNG,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+MOZ,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+MOZ,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MOZ,gini,,second_source,wb_wdi_2,0.496,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+MOZ,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+MRT,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+MRT,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MRT,gini,,second_source,wb_wdi_2,0.32,0.000,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+MRT,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+MUS,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+MUS,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MUS,gini,,second_source,wb_wdi_2,0.368,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+MUS,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+MWI,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+MWI,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MWI,gini,,second_source,wb_wdi_2,0.385,-0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+MWI,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+MYS,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MYS,gini,,second_source,wb_wdi_2,0.407,0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+MYS,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+NAM,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+NAM,income_share_by_band,d10,total,,0.9998,-0.020,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NAM,gini,,second_source,wb_wdi_2,0.591,0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+NAM,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+NER,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+NER,income_share_by_band,d10,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NER,gini,,second_source,wb_wdi_2,0.329,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+NER,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+NGA,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+NGA,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NGA,gini,,second_source,wb_wdi_2,0.339,0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+NGA,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+NIC,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NIC,gini,,second_source,wb_wdi_2,0.462,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+NIC,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+NLD,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NLD,gini,,second_source,wb_wdi_2,0.257,-0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+NLD,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+NOR,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NOR,gini,,second_source,wb_wdi_2,0.265,-0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+NOR,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+NPL,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+NPL,income_share_by_band,d10,total,,0.9998,-0.020,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NPL,gini,,second_source,wb_wdi_2,0.3,-0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+NPL,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+NRU,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+NRU,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NRU,gini,,second_source,wb_wdi_2,0.324,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+NRU,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+PAK,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+PAK,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+PAK,gini,,second_source,wb_wdi_2,0.335,-0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+PAK,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+PAN,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+PAN,gini,,second_source,wb_wdi_2,0.497,-0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+PAN,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+PER,income_share_by_band,d10,total,,1.0003,0.030,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+PER,gini,,second_source,wb_wdi_2,0.401,-0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+PER,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+PHL,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+PHL,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+PHL,gini,,second_source,wb_wdi_2,0.393,4.100,differs_open,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+PHL,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+PNG,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+PNG,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+PNG,gini,,second_source,wb_wdi_2,0.419,0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+PNG,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+POL,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+POL,gini,,second_source,wb_wdi_2,0.285,0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+POL,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+PRT,income_share_by_band,d10,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+PRT,gini,,second_source,wb_wdi_2,0.339,0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+PRT,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+PRY,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+PRY,gini,,second_source,wb_wdi_2,0.442,-0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+PRY,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+PSE,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+PSE,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+PSE,gini,,second_source,wb_wdi_2,0.364,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+PSE,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+QAT,income_share_by_band,d10,total,,1.0002,0.020,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+QAT,gini,,second_source,wb_wdi_2,0.351,-0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+QAT,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+ROU,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+ROU,gini,,second_source,wb_wdi_2,0.298,-0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+ROU,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+RUS,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+RUS,gini,,second_source,wb_wdi_2,0.33,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+RUS,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+RWA,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+RWA,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+RWA,gini,,second_source,wb_wdi_2,0.394,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+RWA,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+SDN,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+SDN,income_share_by_band,d10,total,,1.0002,0.020,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SDN,gini,,second_source,wb_wdi_2,0.342,-0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+SDN,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+SEN,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+SEN,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SEN,gini,,second_source,wb_wdi_2,0.362,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+SEN,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+SLB,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+SLB,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SLB,gini,,second_source,wb_wdi_2,0.371,0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+SLB,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+SLE,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+SLE,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SLE,gini,,second_source,wb_wdi_2,0.357,0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+SLE,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+SLV,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SLV,gini,,second_source,wb_wdi_2,0.398,-0.000,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+SLV,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+SRB,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SRB,gini,,second_source,wb_wdi_2,0.328,-0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+SRB,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+SSD,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+SSD,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SSD,gini,,second_source,wb_wdi_2,0.44,-0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+SSD,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+STP,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+STP,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+STP,gini,,second_source,wb_wdi_2,0.407,-0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+STP,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+SUR,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+SUR,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SUR,gini,,second_source,wb_wdi_2,0.392,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+SUR,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+SVK,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SVK,gini,,second_source,wb_wdi_2,0.238,-0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+SVK,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+SVN,income_share_by_band,d10,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SVN,gini,,second_source,wb_wdi_2,0.247,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+SVN,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+SWE,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SWE,gini,,second_source,wb_wdi_2,0.293,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+SWE,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+SWZ,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+SWZ,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SWZ,gini,,second_source,wb_wdi_2,0.546,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+SWZ,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+SYC,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SYC,gini,,second_source,wb_wdi_2,0.321,-0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+SYC,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+SYR,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+SYR,income_share_by_band,d10,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SYR,gini,,second_source,wb_wdi_2,0.264,0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+SYR,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+TCD,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+TCD,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+TCD,gini,,second_source,wb_wdi_2,0.374,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+TCD,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+TGO,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+TGO,income_share_by_band,d10,total,,1.0002,0.020,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+TGO,gini,,second_source,wb_wdi_2,0.379,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+TGO,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+THA,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+THA,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+THA,gini,,second_source,wb_wdi_2,0.333,-0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+THA,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+TJK,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+TJK,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+TJK,gini,,second_source,wb_wdi_2,0.361,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+TJK,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+TKM,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+TKM,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+TKM,gini,,second_source,wb_wdi_2,0.408,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+TKM,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+TLS,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+TLS,income_share_by_band,d10,total,,0.9998,-0.020,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+TLS,gini,,second_source,wb_wdi_2,0.287,0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+TLS,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+TON,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+TON,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+TON,gini,,second_source,wb_wdi_2,0.271,0.000,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+TON,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+TTO,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+TTO,gini,,second_source,wb_wdi_2,0.402,0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+TTO,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+TUN,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+TUN,income_share_by_band,d10,total,,0.9998,-0.020,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+TUN,gini,,second_source,wb_wdi_2,0.337,-0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+TUN,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+TUR,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+TUR,gini,,second_source,wb_wdi_2,0.437,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+TUR,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+TUV,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+TUV,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+TUV,gini,,second_source,wb_wdi_2,0.391,-0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+TUV,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+TZA,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+TZA,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+TZA,gini,,second_source,wb_wdi_2,0.405,0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+TZA,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+UGA,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+UGA,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+UGA,gini,,second_source,wb_wdi_2,0.382,0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+UGA,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+UKR,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+UKR,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+UKR,gini,,second_source,wb_wdi_2,0.256,-0.030,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+UKR,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+URY,income_share_by_band,d10,total,,0.9998,-0.020,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+URY,gini,,second_source,wb_wdi_2,0.4,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+URY,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+USA,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+USA,gini,,second_source,wb_wdi_2,0.418,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+USA,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+UZB,income_share_by_band,d10,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+UZB,gini,,second_source,wb_wdi_2,0.327,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+UZB,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+VEN,income_share_by_band,d10,total,,1.0002,0.020,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+VEN,gini,,second_source,wb_wdi_2,0.447,0.000,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+VEN,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+VNM,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+VNM,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+VNM,gini,,second_source,wb_wdi_2,0.361,0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+VNM,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+VUT,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+VUT,income_share_by_band,d10,total,,0.9999,-0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+VUT,gini,,second_source,wb_wdi_2,0.323,-0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+VUT,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+WSM,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+WSM,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+WSM,gini,,second_source,wb_wdi_2,0.387,-0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+WSM,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+XKX,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+XKX,gini,,second_source,wb_wdi_2,0.383,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+XKX,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+YEM,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+YEM,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+YEM,gini,,second_source,wb_wdi_2,0.367,-0.010,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+YEM,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+ZAF,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+ZAF,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+ZAF,gini,,second_source,wb_wdi_2,0.541,0.050,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+ZAF,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+ZMB,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+ZMB,income_share_by_band,d10,total,,1.0001,0.010,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+ZMB,gini,,second_source,wb_wdi_2,0.515,0.020,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+ZMB,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7
+ZWE,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the PIP survey was read
+ZWE,income_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+ZWE,gini,,second_source,wb_wdi_2,0.503,0.040,agrees,researcher-2,2026-12-29,"WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source"
+ZWE,income_share_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Poorest tenth between 0 and richest tenth; richest tenth at most 0.7

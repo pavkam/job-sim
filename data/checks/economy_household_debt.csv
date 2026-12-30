@@ -1,345 +1,345 @@
 iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
-AFG,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-AFG,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-AFG,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-AFG,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-ALB,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-ALB,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-ALB,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-ALB,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-ARE,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-ARE,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-ARE,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-ARE,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-ARG,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-ARG,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-ARG,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-ARG,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-AUS,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-AUS,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-AUS,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-AUS,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-AUT,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-AUT,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-AUT,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-AUT,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-BEL,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-BEL,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-BEL,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-BEL,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-BGD,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-BGD,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-BGD,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-BGD,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-BGR,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-BGR,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-BGR,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-BGR,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-BRA,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-BRA,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-BRA,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-BRA,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-CAF,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-CAF,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-CAF,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-CAF,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-CAN,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-CAN,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-CAN,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-CAN,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-CHE,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-CHE,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-CHE,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-CHE,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-CHL,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-CHL,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-CHL,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-CHL,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-CHN,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-CHN,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-CHN,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-CHN,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-CMR,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-CMR,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-CMR,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-CMR,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-COG,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-COG,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-COG,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-COG,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-COL,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-COL,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-COL,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-COL,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-CRI,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-CRI,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-CRI,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-CRI,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-CYP,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-CYP,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-CYP,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-CYP,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-CZE,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-CZE,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-CZE,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-CZE,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-DEU,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-DEU,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-DEU,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-DEU,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-DNK,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-DNK,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-DNK,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-DNK,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-ESP,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-ESP,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-ESP,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-ESP,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-EST,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-EST,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-EST,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-EST,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-FIN,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-FIN,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-FIN,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-FIN,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-FRA,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-FRA,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-FRA,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-FRA,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-GBR,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-GBR,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-GBR,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-GBR,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-GRC,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-GRC,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-GRC,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-GRC,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-HKG,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-HKG,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-HKG,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-HKG,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-HND,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-HND,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-HND,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-HND,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-HRV,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-HRV,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-HRV,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-HRV,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-HUN,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-HUN,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-HUN,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-HUN,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-IDN,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-IDN,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-IDN,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-IDN,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-IND,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-IND,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-IND,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-IND,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-IRL,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-IRL,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-IRL,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-IRL,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-ISL,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-ISL,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-ISL,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-ISL,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-ISR,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-ISR,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-ISR,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-ISR,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-ITA,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-ITA,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-ITA,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-ITA,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-JOR,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-JOR,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-JOR,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-JOR,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-JPN,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-JPN,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-JPN,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-JPN,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-KAZ,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-KAZ,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-KAZ,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-KAZ,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-KOR,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-KOR,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-KOR,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-KOR,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-LKA,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-LKA,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-LKA,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-LKA,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-LSO,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-LSO,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-LSO,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-LSO,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-LTU,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-LTU,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-LTU,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-LTU,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-LUX,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-LUX,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-LUX,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-LUX,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-LVA,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-LVA,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-LVA,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-LVA,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-MAR,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-MAR,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-MAR,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-MAR,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-MEX,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-MEX,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-MEX,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-MEX,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-MKD,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-MKD,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-MKD,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-MKD,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-MLT,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-MLT,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-MLT,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-MLT,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-MMR,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-MMR,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-MMR,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-MMR,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-MUS,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-MUS,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-MUS,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-MUS,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-MYS,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-MYS,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-MYS,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-MYS,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-NIC,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-NIC,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-NIC,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-NIC,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-NLD,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-NLD,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-NLD,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-NLD,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-NOR,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-NOR,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-NOR,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-NOR,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-NPL,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-NPL,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-NPL,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-NPL,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-NZL,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-NZL,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-NZL,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-NZL,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-PAK,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-PAK,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-PAK,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-PAK,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-PER,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-PER,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-PER,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-PER,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-POL,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-POL,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-POL,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-POL,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-PRT,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-PRT,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-PRT,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-PRT,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-PRY,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-PRY,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-PRY,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-PRY,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-ROU,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-ROU,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-ROU,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-ROU,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-RUS,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-RUS,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-RUS,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-RUS,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-SAU,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-SAU,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-SAU,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-SAU,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-SGP,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-SGP,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-SGP,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-SGP,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-SLB,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-SLB,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-SLB,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-SLB,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-SLE,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-SLE,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-SLE,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-SLE,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-SLV,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-SLV,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-SLV,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-SLV,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-STP,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-STP,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-STP,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-STP,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-SUR,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-SUR,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-SUR,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-SUR,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-SVK,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-SVK,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-SVK,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-SVK,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-SVN,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-SVN,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-SVN,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-SVN,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-SWE,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-SWE,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-SWE,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-SWE,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-TCD,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-TCD,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-TCD,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-TCD,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-THA,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-THA,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-THA,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-THA,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-TJK,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-TJK,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-TJK,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-TJK,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-TUR,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-TUR,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-TUR,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-TUR,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-UKR,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-UKR,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-UKR,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-UKR,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-USA,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-USA,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-USA,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-USA,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-VUT,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-VUT,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-VUT,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-VUT,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-WSM,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-WSM,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-WSM,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-WSM,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-ZAF,mortgage_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-ZAF,mortgage_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
-ZAF,consumer_debt,,range,,,,agrees,job-shock-research-2,2026-12-29,Household debt between 0 and 250% of GDP
-ZAF,consumer_debt,,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the IMF total and the Eurostat split were read
+AFG,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+AFG,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+AFG,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+AFG,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+ALB,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+ALB,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+ALB,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+ALB,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+ARE,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+ARE,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+ARE,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+ARE,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+ARG,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+ARG,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+ARG,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+ARG,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+AUS,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+AUS,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+AUS,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+AUS,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+AUT,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+AUT,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+AUT,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+AUT,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+BEL,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+BEL,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+BEL,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+BEL,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+BGD,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+BGD,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+BGD,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+BGD,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+BGR,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+BGR,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+BGR,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+BGR,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+BRA,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+BRA,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+BRA,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+BRA,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+CAF,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+CAF,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+CAF,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+CAF,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+CAN,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+CAN,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+CAN,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+CAN,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+CHE,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+CHE,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+CHE,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+CHE,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+CHL,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+CHL,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+CHL,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+CHL,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+CHN,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+CHN,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+CHN,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+CHN,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+CMR,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+CMR,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+CMR,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+CMR,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+COG,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+COG,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+COG,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+COG,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+COL,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+COL,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+COL,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+COL,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+CRI,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+CRI,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+CRI,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+CRI,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+CYP,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+CYP,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+CYP,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+CYP,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+CZE,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+CZE,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+CZE,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+CZE,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+DEU,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+DEU,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+DEU,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+DEU,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+DNK,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+DNK,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+DNK,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+DNK,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+ESP,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+ESP,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+ESP,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+ESP,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+EST,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+EST,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+EST,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+EST,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+FIN,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+FIN,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+FIN,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+FIN,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+FRA,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+FRA,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+FRA,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+FRA,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+GBR,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+GBR,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+GBR,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+GBR,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+GRC,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+GRC,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+GRC,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+GRC,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+HKG,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+HKG,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+HKG,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+HKG,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+HND,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+HND,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+HND,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+HND,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+HRV,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+HRV,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+HRV,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+HRV,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+HUN,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+HUN,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+HUN,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+HUN,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+IDN,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+IDN,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+IDN,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+IDN,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+IND,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+IND,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+IND,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+IND,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+IRL,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+IRL,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+IRL,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+IRL,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+ISL,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+ISL,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+ISL,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+ISL,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+ISR,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+ISR,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+ISR,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+ISR,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+ITA,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+ITA,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+ITA,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+ITA,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+JOR,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+JOR,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+JOR,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+JOR,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+JPN,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+JPN,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+JPN,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+JPN,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+KAZ,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+KAZ,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+KAZ,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+KAZ,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+KOR,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+KOR,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+KOR,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+KOR,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+LKA,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+LKA,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+LKA,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+LKA,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+LSO,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+LSO,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+LSO,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+LSO,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+LTU,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+LTU,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+LTU,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+LTU,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+LUX,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+LUX,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+LUX,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+LUX,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+LVA,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+LVA,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+LVA,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+LVA,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+MAR,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+MAR,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+MAR,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+MAR,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+MEX,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+MEX,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+MEX,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+MEX,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+MKD,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+MKD,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+MKD,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+MKD,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+MLT,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+MLT,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+MLT,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+MLT,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+MMR,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+MMR,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+MMR,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+MMR,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+MUS,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+MUS,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+MUS,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+MUS,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+MYS,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+MYS,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+MYS,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+MYS,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+NIC,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+NIC,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+NIC,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+NIC,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+NLD,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+NLD,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+NLD,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+NLD,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+NOR,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+NOR,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+NOR,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+NOR,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+NPL,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+NPL,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+NPL,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+NPL,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+NZL,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+NZL,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+NZL,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+NZL,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+PAK,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+PAK,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+PAK,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+PAK,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+PER,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+PER,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+PER,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+PER,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+POL,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+POL,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+POL,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+POL,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+PRT,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+PRT,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+PRT,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+PRT,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+PRY,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+PRY,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+PRY,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+PRY,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+ROU,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+ROU,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+ROU,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+ROU,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+RUS,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+RUS,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+RUS,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+RUS,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+SAU,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+SAU,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+SAU,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+SAU,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+SGP,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+SGP,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+SGP,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+SGP,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+SLB,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+SLB,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+SLB,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+SLB,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+SLE,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+SLE,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+SLE,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+SLE,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+SLV,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+SLV,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+SLV,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+SLV,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+STP,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+STP,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+STP,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+STP,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+SUR,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+SUR,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+SUR,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+SUR,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+SVK,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+SVK,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+SVK,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+SVK,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+SVN,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+SVN,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+SVN,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+SVN,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+SWE,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+SWE,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+SWE,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+SWE,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+TCD,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+TCD,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+TCD,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+TCD,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+THA,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+THA,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+THA,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+THA,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+TJK,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+TJK,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+TJK,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+TJK,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+TUR,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+TUR,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+TUR,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+TUR,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+UKR,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+UKR,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+UKR,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+UKR,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+USA,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+USA,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+USA,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+USA,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+VUT,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+VUT,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+VUT,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+VUT,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+WSM,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+WSM,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+WSM,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+WSM,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+ZAF,mortgage_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+ZAF,mortgage_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read
+ZAF,consumer_debt,,range,,,,agrees,researcher-2,2026-12-29,Household debt between 0 and 250% of GDP
+ZAF,consumer_debt,,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the IMF total and the Eurostat split were read

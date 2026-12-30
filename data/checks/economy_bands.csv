@@ -1,521 +1,521 @@
 iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
-AUS,saving_rate_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-AUS,saving_rate_by_band,d2,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-AUS,saving_rate_by_band,d3,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-AUS,saving_rate_by_band,d4,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-AUS,saving_rate_by_band,d5,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-AUS,saving_rate_by_band,d6,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-AUS,saving_rate_by_band,d7,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-AUS,saving_rate_by_band,d8,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-AUS,saving_rate_by_band,d9,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-AUS,saving_rate_by_band,d10,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-AUS,saving_rate_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,consumption_share_by_band,d1,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-AUS,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,saving_rate_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,consumption_share_by_band,d2,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-AUS,consumption_share_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,saving_rate_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,consumption_share_by_band,d3,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-AUS,consumption_share_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,saving_rate_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,consumption_share_by_band,d4,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-AUS,consumption_share_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,saving_rate_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,consumption_share_by_band,d5,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-AUS,consumption_share_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,saving_rate_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,consumption_share_by_band,d6,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-AUS,consumption_share_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,saving_rate_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,consumption_share_by_band,d7,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-AUS,consumption_share_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,saving_rate_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,consumption_share_by_band,d8,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-AUS,consumption_share_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,saving_rate_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,consumption_share_by_band,d9,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-AUS,consumption_share_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,saving_rate_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-AUS,consumption_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-AUS,consumption_share_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,saving_rate_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-BEL,saving_rate_by_band,d2,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-BEL,saving_rate_by_band,d3,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-BEL,saving_rate_by_band,d4,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-BEL,saving_rate_by_band,d5,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-BEL,saving_rate_by_band,d6,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-BEL,saving_rate_by_band,d7,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-BEL,saving_rate_by_band,d8,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-BEL,saving_rate_by_band,d9,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-BEL,saving_rate_by_band,d10,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-BEL,saving_rate_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,consumption_share_by_band,d1,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BEL,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,saving_rate_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,consumption_share_by_band,d2,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BEL,consumption_share_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,saving_rate_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,consumption_share_by_band,d3,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BEL,consumption_share_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,saving_rate_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,consumption_share_by_band,d4,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BEL,consumption_share_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,saving_rate_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,consumption_share_by_band,d5,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BEL,consumption_share_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,saving_rate_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,consumption_share_by_band,d6,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BEL,consumption_share_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,saving_rate_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,consumption_share_by_band,d7,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BEL,consumption_share_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,saving_rate_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,consumption_share_by_band,d8,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BEL,consumption_share_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,saving_rate_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,consumption_share_by_band,d9,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BEL,consumption_share_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,saving_rate_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-BEL,consumption_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-BEL,consumption_share_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,saving_rate_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CAN,saving_rate_by_band,d2,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CAN,saving_rate_by_band,d3,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CAN,saving_rate_by_band,d4,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CAN,saving_rate_by_band,d5,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CAN,saving_rate_by_band,d6,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CAN,saving_rate_by_band,d7,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CAN,saving_rate_by_band,d8,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CAN,saving_rate_by_band,d9,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CAN,saving_rate_by_band,d10,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CAN,saving_rate_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,consumption_share_by_band,d1,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CAN,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,saving_rate_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,consumption_share_by_band,d2,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CAN,consumption_share_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,saving_rate_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,consumption_share_by_band,d3,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CAN,consumption_share_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,saving_rate_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,consumption_share_by_band,d4,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CAN,consumption_share_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,saving_rate_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,consumption_share_by_band,d5,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CAN,consumption_share_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,saving_rate_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,consumption_share_by_band,d6,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CAN,consumption_share_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,saving_rate_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,consumption_share_by_band,d7,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CAN,consumption_share_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,saving_rate_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,consumption_share_by_band,d8,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CAN,consumption_share_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,saving_rate_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,consumption_share_by_band,d9,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CAN,consumption_share_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,saving_rate_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CAN,consumption_share_by_band,d10,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CAN,consumption_share_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,saving_rate_by_band,d1,range,,,,differs_open,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CRI,saving_rate_by_band,d2,range,,,,differs_open,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CRI,saving_rate_by_band,d3,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CRI,saving_rate_by_band,d4,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CRI,saving_rate_by_band,d5,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CRI,saving_rate_by_band,d6,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CRI,saving_rate_by_band,d7,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CRI,saving_rate_by_band,d8,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CRI,saving_rate_by_band,d9,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CRI,saving_rate_by_band,d10,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CRI,saving_rate_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,consumption_share_by_band,d1,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CRI,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,saving_rate_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,consumption_share_by_band,d2,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CRI,consumption_share_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,saving_rate_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,consumption_share_by_band,d3,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CRI,consumption_share_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,saving_rate_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,consumption_share_by_band,d4,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CRI,consumption_share_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,saving_rate_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,consumption_share_by_band,d5,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CRI,consumption_share_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,saving_rate_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,consumption_share_by_band,d6,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CRI,consumption_share_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,saving_rate_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,consumption_share_by_band,d7,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CRI,consumption_share_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,saving_rate_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,consumption_share_by_band,d8,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CRI,consumption_share_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,saving_rate_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,consumption_share_by_band,d9,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CRI,consumption_share_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,saving_rate_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CRI,consumption_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CRI,consumption_share_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,saving_rate_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CZE,saving_rate_by_band,d2,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CZE,saving_rate_by_band,d3,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CZE,saving_rate_by_band,d4,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CZE,saving_rate_by_band,d5,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CZE,saving_rate_by_band,d6,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CZE,saving_rate_by_band,d7,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CZE,saving_rate_by_band,d8,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CZE,saving_rate_by_band,d9,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CZE,saving_rate_by_band,d10,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-CZE,saving_rate_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,consumption_share_by_band,d1,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CZE,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,saving_rate_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,consumption_share_by_band,d2,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CZE,consumption_share_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,saving_rate_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,consumption_share_by_band,d3,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CZE,consumption_share_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,saving_rate_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,consumption_share_by_band,d4,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CZE,consumption_share_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,saving_rate_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,consumption_share_by_band,d5,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CZE,consumption_share_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,saving_rate_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,consumption_share_by_band,d6,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CZE,consumption_share_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,saving_rate_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,consumption_share_by_band,d7,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CZE,consumption_share_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,saving_rate_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,consumption_share_by_band,d8,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CZE,consumption_share_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,saving_rate_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,consumption_share_by_band,d9,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CZE,consumption_share_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,saving_rate_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-CZE,consumption_share_by_band,d10,total,,1,-0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-CZE,consumption_share_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,saving_rate_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-FRA,saving_rate_by_band,d2,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-FRA,saving_rate_by_band,d3,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-FRA,saving_rate_by_band,d4,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-FRA,saving_rate_by_band,d5,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-FRA,saving_rate_by_band,d6,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-FRA,saving_rate_by_band,d7,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-FRA,saving_rate_by_band,d8,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-FRA,saving_rate_by_band,d9,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-FRA,saving_rate_by_band,d10,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-FRA,saving_rate_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,consumption_share_by_band,d1,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-FRA,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,saving_rate_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,consumption_share_by_band,d2,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-FRA,consumption_share_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,saving_rate_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,consumption_share_by_band,d3,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-FRA,consumption_share_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,saving_rate_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,consumption_share_by_band,d4,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-FRA,consumption_share_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,saving_rate_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,consumption_share_by_band,d5,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-FRA,consumption_share_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,saving_rate_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,consumption_share_by_band,d6,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-FRA,consumption_share_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,saving_rate_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,consumption_share_by_band,d7,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-FRA,consumption_share_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,saving_rate_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,consumption_share_by_band,d8,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-FRA,consumption_share_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,saving_rate_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,consumption_share_by_band,d9,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-FRA,consumption_share_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,saving_rate_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-FRA,consumption_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-FRA,consumption_share_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,saving_rate_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-GBR,saving_rate_by_band,d2,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-GBR,saving_rate_by_band,d3,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-GBR,saving_rate_by_band,d4,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-GBR,saving_rate_by_band,d5,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-GBR,saving_rate_by_band,d6,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-GBR,saving_rate_by_band,d7,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-GBR,saving_rate_by_band,d8,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-GBR,saving_rate_by_band,d9,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-GBR,saving_rate_by_band,d10,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-GBR,saving_rate_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,consumption_share_by_band,d1,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GBR,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,saving_rate_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,consumption_share_by_band,d2,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GBR,consumption_share_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,saving_rate_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,consumption_share_by_band,d3,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GBR,consumption_share_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,saving_rate_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,consumption_share_by_band,d4,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GBR,consumption_share_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,saving_rate_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,consumption_share_by_band,d5,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GBR,consumption_share_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,saving_rate_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,consumption_share_by_band,d6,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GBR,consumption_share_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,saving_rate_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,consumption_share_by_band,d7,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GBR,consumption_share_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,saving_rate_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,consumption_share_by_band,d8,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GBR,consumption_share_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,saving_rate_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,consumption_share_by_band,d9,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GBR,consumption_share_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,saving_rate_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-GBR,consumption_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-GBR,consumption_share_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,saving_rate_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-IRL,saving_rate_by_band,d2,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-IRL,saving_rate_by_band,d3,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-IRL,saving_rate_by_band,d4,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-IRL,saving_rate_by_band,d5,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-IRL,saving_rate_by_band,d6,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-IRL,saving_rate_by_band,d7,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-IRL,saving_rate_by_band,d8,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-IRL,saving_rate_by_band,d9,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-IRL,saving_rate_by_band,d10,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-IRL,saving_rate_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,consumption_share_by_band,d1,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-IRL,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,saving_rate_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,consumption_share_by_band,d2,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-IRL,consumption_share_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,saving_rate_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,consumption_share_by_band,d3,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-IRL,consumption_share_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,saving_rate_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,consumption_share_by_band,d4,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-IRL,consumption_share_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,saving_rate_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,consumption_share_by_band,d5,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-IRL,consumption_share_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,saving_rate_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,consumption_share_by_band,d6,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-IRL,consumption_share_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,saving_rate_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,consumption_share_by_band,d7,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-IRL,consumption_share_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,saving_rate_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,consumption_share_by_band,d8,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-IRL,consumption_share_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,saving_rate_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,consumption_share_by_band,d9,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-IRL,consumption_share_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,saving_rate_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-IRL,consumption_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-IRL,consumption_share_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,saving_rate_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-MEX,saving_rate_by_band,d2,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-MEX,saving_rate_by_band,d3,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-MEX,saving_rate_by_band,d4,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-MEX,saving_rate_by_band,d5,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-MEX,saving_rate_by_band,d6,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-MEX,saving_rate_by_band,d7,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-MEX,saving_rate_by_band,d8,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-MEX,saving_rate_by_band,d9,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-MEX,saving_rate_by_band,d10,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-MEX,saving_rate_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,consumption_share_by_band,d1,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MEX,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,saving_rate_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,consumption_share_by_band,d2,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MEX,consumption_share_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,saving_rate_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,consumption_share_by_band,d3,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MEX,consumption_share_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,saving_rate_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,consumption_share_by_band,d4,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MEX,consumption_share_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,saving_rate_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,consumption_share_by_band,d5,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MEX,consumption_share_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,saving_rate_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,consumption_share_by_band,d6,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MEX,consumption_share_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,saving_rate_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,consumption_share_by_band,d7,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MEX,consumption_share_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,saving_rate_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,consumption_share_by_band,d8,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MEX,consumption_share_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,saving_rate_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,consumption_share_by_band,d9,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MEX,consumption_share_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,saving_rate_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-MEX,consumption_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-MEX,consumption_share_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,saving_rate_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NLD,saving_rate_by_band,d2,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NLD,saving_rate_by_band,d3,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NLD,saving_rate_by_band,d4,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NLD,saving_rate_by_band,d5,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NLD,saving_rate_by_band,d6,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NLD,saving_rate_by_band,d7,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NLD,saving_rate_by_band,d8,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NLD,saving_rate_by_band,d9,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NLD,saving_rate_by_band,d10,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NLD,saving_rate_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,consumption_share_by_band,d1,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NLD,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,saving_rate_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,consumption_share_by_band,d2,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NLD,consumption_share_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,saving_rate_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,consumption_share_by_band,d3,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NLD,consumption_share_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,saving_rate_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,consumption_share_by_band,d4,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NLD,consumption_share_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,saving_rate_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,consumption_share_by_band,d5,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NLD,consumption_share_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,saving_rate_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,consumption_share_by_band,d6,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NLD,consumption_share_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,saving_rate_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,consumption_share_by_band,d7,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NLD,consumption_share_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,saving_rate_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,consumption_share_by_band,d8,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NLD,consumption_share_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,saving_rate_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,consumption_share_by_band,d9,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NLD,consumption_share_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,saving_rate_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NLD,consumption_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NLD,consumption_share_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,saving_rate_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NZL,saving_rate_by_band,d2,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NZL,saving_rate_by_band,d3,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NZL,saving_rate_by_band,d4,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NZL,saving_rate_by_band,d5,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NZL,saving_rate_by_band,d6,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NZL,saving_rate_by_band,d7,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NZL,saving_rate_by_band,d8,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NZL,saving_rate_by_band,d9,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NZL,saving_rate_by_band,d10,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-NZL,saving_rate_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,consumption_share_by_band,d1,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NZL,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,saving_rate_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,consumption_share_by_band,d2,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NZL,consumption_share_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,saving_rate_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,consumption_share_by_band,d3,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NZL,consumption_share_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,saving_rate_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,consumption_share_by_band,d4,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NZL,consumption_share_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,saving_rate_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,consumption_share_by_band,d5,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NZL,consumption_share_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,saving_rate_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,consumption_share_by_band,d6,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NZL,consumption_share_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,saving_rate_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,consumption_share_by_band,d7,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NZL,consumption_share_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,saving_rate_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,consumption_share_by_band,d8,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NZL,consumption_share_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,saving_rate_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,consumption_share_by_band,d9,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NZL,consumption_share_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,saving_rate_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-NZL,consumption_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-NZL,consumption_share_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,saving_rate_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SVN,saving_rate_by_band,d2,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SVN,saving_rate_by_band,d3,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SVN,saving_rate_by_band,d4,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SVN,saving_rate_by_band,d5,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SVN,saving_rate_by_band,d6,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SVN,saving_rate_by_band,d7,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SVN,saving_rate_by_band,d8,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SVN,saving_rate_by_band,d9,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SVN,saving_rate_by_band,d10,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SVN,saving_rate_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,consumption_share_by_band,d1,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SVN,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,saving_rate_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,consumption_share_by_band,d2,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SVN,consumption_share_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,saving_rate_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,consumption_share_by_band,d3,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SVN,consumption_share_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,saving_rate_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,consumption_share_by_band,d4,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SVN,consumption_share_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,saving_rate_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,consumption_share_by_band,d5,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SVN,consumption_share_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,saving_rate_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,consumption_share_by_band,d6,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SVN,consumption_share_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,saving_rate_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,consumption_share_by_band,d7,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SVN,consumption_share_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,saving_rate_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,consumption_share_by_band,d8,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SVN,consumption_share_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,saving_rate_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,consumption_share_by_band,d9,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SVN,consumption_share_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,saving_rate_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SVN,consumption_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SVN,consumption_share_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,saving_rate_by_band,d1,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SWE,saving_rate_by_band,d2,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SWE,saving_rate_by_band,d3,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SWE,saving_rate_by_band,d4,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SWE,saving_rate_by_band,d5,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SWE,saving_rate_by_band,d6,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SWE,saving_rate_by_band,d7,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SWE,saving_rate_by_band,d8,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SWE,saving_rate_by_band,d9,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SWE,saving_rate_by_band,d10,range,,,,agrees,job-shock-research-2,2026-12-29,Between -150% and 80% of income
-SWE,saving_rate_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,consumption_share_by_band,d1,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SWE,consumption_share_by_band,d1,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,saving_rate_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,consumption_share_by_band,d2,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SWE,consumption_share_by_band,d2,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,saving_rate_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,consumption_share_by_band,d3,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SWE,consumption_share_by_band,d3,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,saving_rate_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,consumption_share_by_band,d4,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SWE,consumption_share_by_band,d4,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,saving_rate_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,consumption_share_by_band,d5,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SWE,consumption_share_by_band,d5,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,saving_rate_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,consumption_share_by_band,d6,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SWE,consumption_share_by_band,d6,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,saving_rate_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,consumption_share_by_band,d7,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SWE,consumption_share_by_band,d7,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,saving_rate_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,consumption_share_by_band,d8,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SWE,consumption_share_by_band,d8,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,saving_rate_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,consumption_share_by_band,d9,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SWE,consumption_share_by_band,d9,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,saving_rate_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
-SWE,consumption_share_by_band,d10,total,,1,0.000,agrees,job-shock-research-2,2026-12-29,The ten shares add up to 1
-SWE,consumption_share_by_band,d10,second_source,,,,no_second_source,job-shock-research-2,2026-12-29,Only the OECD series was read
+AUS,saving_rate_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+AUS,saving_rate_by_band,d2,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+AUS,saving_rate_by_band,d3,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+AUS,saving_rate_by_band,d4,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+AUS,saving_rate_by_band,d5,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+AUS,saving_rate_by_band,d6,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+AUS,saving_rate_by_band,d7,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+AUS,saving_rate_by_band,d8,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+AUS,saving_rate_by_band,d9,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+AUS,saving_rate_by_band,d10,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+AUS,saving_rate_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,consumption_share_by_band,d1,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+AUS,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,saving_rate_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,consumption_share_by_band,d2,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+AUS,consumption_share_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,saving_rate_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,consumption_share_by_band,d3,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+AUS,consumption_share_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,saving_rate_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,consumption_share_by_band,d4,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+AUS,consumption_share_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,saving_rate_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,consumption_share_by_band,d5,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+AUS,consumption_share_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,saving_rate_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,consumption_share_by_band,d6,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+AUS,consumption_share_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,saving_rate_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,consumption_share_by_band,d7,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+AUS,consumption_share_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,saving_rate_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,consumption_share_by_band,d8,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+AUS,consumption_share_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,saving_rate_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,consumption_share_by_band,d9,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+AUS,consumption_share_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,saving_rate_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+AUS,consumption_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+AUS,consumption_share_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,saving_rate_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+BEL,saving_rate_by_band,d2,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+BEL,saving_rate_by_band,d3,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+BEL,saving_rate_by_band,d4,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+BEL,saving_rate_by_band,d5,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+BEL,saving_rate_by_band,d6,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+BEL,saving_rate_by_band,d7,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+BEL,saving_rate_by_band,d8,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+BEL,saving_rate_by_band,d9,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+BEL,saving_rate_by_band,d10,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+BEL,saving_rate_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,consumption_share_by_band,d1,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BEL,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,saving_rate_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,consumption_share_by_band,d2,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BEL,consumption_share_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,saving_rate_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,consumption_share_by_band,d3,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BEL,consumption_share_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,saving_rate_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,consumption_share_by_band,d4,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BEL,consumption_share_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,saving_rate_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,consumption_share_by_band,d5,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BEL,consumption_share_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,saving_rate_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,consumption_share_by_band,d6,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BEL,consumption_share_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,saving_rate_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,consumption_share_by_band,d7,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BEL,consumption_share_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,saving_rate_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,consumption_share_by_band,d8,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BEL,consumption_share_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,saving_rate_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,consumption_share_by_band,d9,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BEL,consumption_share_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,saving_rate_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+BEL,consumption_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+BEL,consumption_share_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,saving_rate_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CAN,saving_rate_by_band,d2,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CAN,saving_rate_by_band,d3,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CAN,saving_rate_by_band,d4,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CAN,saving_rate_by_band,d5,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CAN,saving_rate_by_band,d6,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CAN,saving_rate_by_band,d7,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CAN,saving_rate_by_band,d8,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CAN,saving_rate_by_band,d9,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CAN,saving_rate_by_band,d10,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CAN,saving_rate_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,consumption_share_by_band,d1,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CAN,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,saving_rate_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,consumption_share_by_band,d2,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CAN,consumption_share_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,saving_rate_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,consumption_share_by_band,d3,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CAN,consumption_share_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,saving_rate_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,consumption_share_by_band,d4,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CAN,consumption_share_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,saving_rate_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,consumption_share_by_band,d5,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CAN,consumption_share_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,saving_rate_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,consumption_share_by_band,d6,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CAN,consumption_share_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,saving_rate_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,consumption_share_by_band,d7,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CAN,consumption_share_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,saving_rate_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,consumption_share_by_band,d8,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CAN,consumption_share_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,saving_rate_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,consumption_share_by_band,d9,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CAN,consumption_share_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,saving_rate_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CAN,consumption_share_by_band,d10,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CAN,consumption_share_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,saving_rate_by_band,d1,range,,,,differs_open,researcher-2,2026-12-29,Between -150% and 80% of income
+CRI,saving_rate_by_band,d2,range,,,,differs_open,researcher-2,2026-12-29,Between -150% and 80% of income
+CRI,saving_rate_by_band,d3,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CRI,saving_rate_by_band,d4,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CRI,saving_rate_by_band,d5,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CRI,saving_rate_by_band,d6,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CRI,saving_rate_by_band,d7,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CRI,saving_rate_by_band,d8,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CRI,saving_rate_by_band,d9,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CRI,saving_rate_by_band,d10,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CRI,saving_rate_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,consumption_share_by_band,d1,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CRI,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,saving_rate_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,consumption_share_by_band,d2,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CRI,consumption_share_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,saving_rate_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,consumption_share_by_band,d3,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CRI,consumption_share_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,saving_rate_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,consumption_share_by_band,d4,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CRI,consumption_share_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,saving_rate_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,consumption_share_by_band,d5,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CRI,consumption_share_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,saving_rate_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,consumption_share_by_band,d6,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CRI,consumption_share_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,saving_rate_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,consumption_share_by_band,d7,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CRI,consumption_share_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,saving_rate_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,consumption_share_by_band,d8,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CRI,consumption_share_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,saving_rate_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,consumption_share_by_band,d9,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CRI,consumption_share_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,saving_rate_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CRI,consumption_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CRI,consumption_share_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,saving_rate_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CZE,saving_rate_by_band,d2,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CZE,saving_rate_by_band,d3,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CZE,saving_rate_by_band,d4,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CZE,saving_rate_by_band,d5,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CZE,saving_rate_by_band,d6,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CZE,saving_rate_by_band,d7,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CZE,saving_rate_by_band,d8,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CZE,saving_rate_by_band,d9,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CZE,saving_rate_by_band,d10,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+CZE,saving_rate_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,consumption_share_by_band,d1,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CZE,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,saving_rate_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,consumption_share_by_band,d2,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CZE,consumption_share_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,saving_rate_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,consumption_share_by_band,d3,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CZE,consumption_share_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,saving_rate_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,consumption_share_by_band,d4,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CZE,consumption_share_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,saving_rate_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,consumption_share_by_band,d5,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CZE,consumption_share_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,saving_rate_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,consumption_share_by_band,d6,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CZE,consumption_share_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,saving_rate_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,consumption_share_by_band,d7,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CZE,consumption_share_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,saving_rate_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,consumption_share_by_band,d8,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CZE,consumption_share_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,saving_rate_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,consumption_share_by_band,d9,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CZE,consumption_share_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,saving_rate_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+CZE,consumption_share_by_band,d10,total,,1,-0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+CZE,consumption_share_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,saving_rate_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+FRA,saving_rate_by_band,d2,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+FRA,saving_rate_by_band,d3,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+FRA,saving_rate_by_band,d4,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+FRA,saving_rate_by_band,d5,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+FRA,saving_rate_by_band,d6,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+FRA,saving_rate_by_band,d7,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+FRA,saving_rate_by_band,d8,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+FRA,saving_rate_by_band,d9,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+FRA,saving_rate_by_band,d10,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+FRA,saving_rate_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,consumption_share_by_band,d1,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+FRA,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,saving_rate_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,consumption_share_by_band,d2,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+FRA,consumption_share_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,saving_rate_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,consumption_share_by_band,d3,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+FRA,consumption_share_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,saving_rate_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,consumption_share_by_band,d4,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+FRA,consumption_share_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,saving_rate_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,consumption_share_by_band,d5,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+FRA,consumption_share_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,saving_rate_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,consumption_share_by_band,d6,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+FRA,consumption_share_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,saving_rate_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,consumption_share_by_band,d7,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+FRA,consumption_share_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,saving_rate_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,consumption_share_by_band,d8,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+FRA,consumption_share_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,saving_rate_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,consumption_share_by_band,d9,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+FRA,consumption_share_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,saving_rate_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+FRA,consumption_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+FRA,consumption_share_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,saving_rate_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+GBR,saving_rate_by_band,d2,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+GBR,saving_rate_by_band,d3,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+GBR,saving_rate_by_band,d4,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+GBR,saving_rate_by_band,d5,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+GBR,saving_rate_by_band,d6,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+GBR,saving_rate_by_band,d7,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+GBR,saving_rate_by_band,d8,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+GBR,saving_rate_by_band,d9,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+GBR,saving_rate_by_band,d10,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+GBR,saving_rate_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,consumption_share_by_band,d1,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GBR,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,saving_rate_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,consumption_share_by_band,d2,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GBR,consumption_share_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,saving_rate_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,consumption_share_by_band,d3,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GBR,consumption_share_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,saving_rate_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,consumption_share_by_band,d4,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GBR,consumption_share_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,saving_rate_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,consumption_share_by_band,d5,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GBR,consumption_share_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,saving_rate_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,consumption_share_by_band,d6,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GBR,consumption_share_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,saving_rate_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,consumption_share_by_band,d7,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GBR,consumption_share_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,saving_rate_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,consumption_share_by_band,d8,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GBR,consumption_share_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,saving_rate_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,consumption_share_by_band,d9,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GBR,consumption_share_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,saving_rate_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+GBR,consumption_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+GBR,consumption_share_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,saving_rate_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+IRL,saving_rate_by_band,d2,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+IRL,saving_rate_by_band,d3,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+IRL,saving_rate_by_band,d4,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+IRL,saving_rate_by_band,d5,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+IRL,saving_rate_by_band,d6,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+IRL,saving_rate_by_band,d7,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+IRL,saving_rate_by_band,d8,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+IRL,saving_rate_by_band,d9,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+IRL,saving_rate_by_band,d10,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+IRL,saving_rate_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,consumption_share_by_band,d1,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+IRL,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,saving_rate_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,consumption_share_by_band,d2,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+IRL,consumption_share_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,saving_rate_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,consumption_share_by_band,d3,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+IRL,consumption_share_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,saving_rate_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,consumption_share_by_band,d4,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+IRL,consumption_share_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,saving_rate_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,consumption_share_by_band,d5,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+IRL,consumption_share_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,saving_rate_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,consumption_share_by_band,d6,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+IRL,consumption_share_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,saving_rate_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,consumption_share_by_band,d7,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+IRL,consumption_share_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,saving_rate_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,consumption_share_by_band,d8,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+IRL,consumption_share_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,saving_rate_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,consumption_share_by_band,d9,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+IRL,consumption_share_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,saving_rate_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+IRL,consumption_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+IRL,consumption_share_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,saving_rate_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+MEX,saving_rate_by_band,d2,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+MEX,saving_rate_by_band,d3,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+MEX,saving_rate_by_band,d4,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+MEX,saving_rate_by_band,d5,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+MEX,saving_rate_by_band,d6,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+MEX,saving_rate_by_band,d7,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+MEX,saving_rate_by_band,d8,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+MEX,saving_rate_by_band,d9,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+MEX,saving_rate_by_band,d10,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+MEX,saving_rate_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,consumption_share_by_band,d1,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MEX,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,saving_rate_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,consumption_share_by_band,d2,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MEX,consumption_share_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,saving_rate_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,consumption_share_by_band,d3,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MEX,consumption_share_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,saving_rate_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,consumption_share_by_band,d4,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MEX,consumption_share_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,saving_rate_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,consumption_share_by_band,d5,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MEX,consumption_share_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,saving_rate_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,consumption_share_by_band,d6,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MEX,consumption_share_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,saving_rate_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,consumption_share_by_band,d7,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MEX,consumption_share_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,saving_rate_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,consumption_share_by_band,d8,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MEX,consumption_share_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,saving_rate_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,consumption_share_by_band,d9,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MEX,consumption_share_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,saving_rate_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+MEX,consumption_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+MEX,consumption_share_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,saving_rate_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NLD,saving_rate_by_band,d2,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NLD,saving_rate_by_band,d3,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NLD,saving_rate_by_band,d4,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NLD,saving_rate_by_band,d5,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NLD,saving_rate_by_band,d6,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NLD,saving_rate_by_band,d7,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NLD,saving_rate_by_band,d8,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NLD,saving_rate_by_band,d9,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NLD,saving_rate_by_band,d10,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NLD,saving_rate_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,consumption_share_by_band,d1,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NLD,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,saving_rate_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,consumption_share_by_band,d2,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NLD,consumption_share_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,saving_rate_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,consumption_share_by_band,d3,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NLD,consumption_share_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,saving_rate_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,consumption_share_by_band,d4,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NLD,consumption_share_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,saving_rate_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,consumption_share_by_band,d5,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NLD,consumption_share_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,saving_rate_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,consumption_share_by_band,d6,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NLD,consumption_share_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,saving_rate_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,consumption_share_by_band,d7,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NLD,consumption_share_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,saving_rate_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,consumption_share_by_band,d8,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NLD,consumption_share_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,saving_rate_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,consumption_share_by_band,d9,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NLD,consumption_share_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,saving_rate_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NLD,consumption_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NLD,consumption_share_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,saving_rate_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NZL,saving_rate_by_band,d2,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NZL,saving_rate_by_band,d3,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NZL,saving_rate_by_band,d4,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NZL,saving_rate_by_band,d5,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NZL,saving_rate_by_band,d6,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NZL,saving_rate_by_band,d7,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NZL,saving_rate_by_band,d8,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NZL,saving_rate_by_band,d9,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NZL,saving_rate_by_band,d10,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+NZL,saving_rate_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,consumption_share_by_band,d1,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NZL,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,saving_rate_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,consumption_share_by_band,d2,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NZL,consumption_share_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,saving_rate_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,consumption_share_by_band,d3,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NZL,consumption_share_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,saving_rate_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,consumption_share_by_band,d4,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NZL,consumption_share_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,saving_rate_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,consumption_share_by_band,d5,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NZL,consumption_share_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,saving_rate_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,consumption_share_by_band,d6,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NZL,consumption_share_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,saving_rate_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,consumption_share_by_band,d7,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NZL,consumption_share_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,saving_rate_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,consumption_share_by_band,d8,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NZL,consumption_share_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,saving_rate_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,consumption_share_by_band,d9,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NZL,consumption_share_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,saving_rate_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+NZL,consumption_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+NZL,consumption_share_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,saving_rate_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SVN,saving_rate_by_band,d2,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SVN,saving_rate_by_band,d3,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SVN,saving_rate_by_band,d4,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SVN,saving_rate_by_band,d5,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SVN,saving_rate_by_band,d6,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SVN,saving_rate_by_band,d7,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SVN,saving_rate_by_band,d8,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SVN,saving_rate_by_band,d9,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SVN,saving_rate_by_band,d10,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SVN,saving_rate_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,consumption_share_by_band,d1,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SVN,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,saving_rate_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,consumption_share_by_band,d2,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SVN,consumption_share_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,saving_rate_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,consumption_share_by_band,d3,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SVN,consumption_share_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,saving_rate_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,consumption_share_by_band,d4,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SVN,consumption_share_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,saving_rate_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,consumption_share_by_band,d5,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SVN,consumption_share_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,saving_rate_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,consumption_share_by_band,d6,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SVN,consumption_share_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,saving_rate_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,consumption_share_by_band,d7,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SVN,consumption_share_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,saving_rate_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,consumption_share_by_band,d8,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SVN,consumption_share_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,saving_rate_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,consumption_share_by_band,d9,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SVN,consumption_share_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,saving_rate_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SVN,consumption_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SVN,consumption_share_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,saving_rate_by_band,d1,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SWE,saving_rate_by_band,d2,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SWE,saving_rate_by_band,d3,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SWE,saving_rate_by_band,d4,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SWE,saving_rate_by_band,d5,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SWE,saving_rate_by_band,d6,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SWE,saving_rate_by_band,d7,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SWE,saving_rate_by_band,d8,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SWE,saving_rate_by_band,d9,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SWE,saving_rate_by_band,d10,range,,,,agrees,researcher-2,2026-12-29,Between -150% and 80% of income
+SWE,saving_rate_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,consumption_share_by_band,d1,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SWE,consumption_share_by_band,d1,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,saving_rate_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,consumption_share_by_band,d2,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SWE,consumption_share_by_band,d2,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,saving_rate_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,consumption_share_by_band,d3,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SWE,consumption_share_by_band,d3,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,saving_rate_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,consumption_share_by_band,d4,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SWE,consumption_share_by_band,d4,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,saving_rate_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,consumption_share_by_band,d5,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SWE,consumption_share_by_band,d5,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,saving_rate_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,consumption_share_by_band,d6,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SWE,consumption_share_by_band,d6,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,saving_rate_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,consumption_share_by_band,d7,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SWE,consumption_share_by_band,d7,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,saving_rate_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,consumption_share_by_band,d8,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SWE,consumption_share_by_band,d8,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,saving_rate_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,consumption_share_by_band,d9,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SWE,consumption_share_by_band,d9,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,saving_rate_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
+SWE,consumption_share_by_band,d10,total,,1,0.000,agrees,researcher-2,2026-12-29,The ten shares add up to 1
+SWE,consumption_share_by_band,d10,second_source,,,,no_second_source,researcher-2,2026-12-29,Only the OECD series was read
