@@ -35,6 +35,14 @@ export function scenarioIn(scenario: Scenario, iso3: string): Scenario {
 
 /** Hears which part of the work is done, 0 to 1. */
 export type Report = (progress: Progress) => void;
+/** Hears the months that are done, long before the last one is. */
+export type OnPart = (world: WorldRun) => void;
+/**
+ * After how many months the world is handed on. Adding up costs by the month, so there are few, each about three times the
+ * last: by the time one has played, the next is there.
+ */
+export const PARTS: readonly number[] = [12, 36, 108];
+
 /** About how much of the work is done when all months are calculated. The rest is adding up. */
 const MONTHS_PART = 0.8;
 
@@ -69,11 +77,15 @@ export async function runWorldPaced(
   begin: (country: Country, scenario: Scenario, abroad: Abroad) => Simulation,
   report: Report,
   pace: Pace,
+  onPart: OnPart = () => undefined,
 ): Promise<LinkedWorld> {
   const work = beginWorld(scenario, countries, begin, report);
   for (let month = 1; month <= work.months; month++) {
     work.step(month);
     await pace(countries.length);
+    if (PARTS.includes(month) && month < work.months) {
+      onPart(work.part(month));
+    }
   }
   return work.finish();
 }
@@ -83,6 +95,8 @@ export interface WorldWork {
   readonly months: number;
   /** Months in order, from 1. */
   step(month: number): void;
+  /** The world of the first months, when they are done: a shorter run with the same numbers as the whole one has there. */
+  part(months: number): WorldRun;
   /** After the last month: each country's run, added up. */
   finish(): LinkedWorld;
 }
@@ -93,31 +107,14 @@ export function beginWorld(
   begin: (country: Country, scenario: Scenario, abroad: Abroad) => Simulation,
   report: Report = () => undefined,
 ): WorldWork {
-  const entries = yearCount(scenario) * 12 + 1;
-  const empty = (): Float64Array => new Float64Array(entries);
-  const people = NODE_IDS.map(empty);
-  const flows = new Map<string, Flow>();
-  const pay = GROUP_IDS.map(empty);
-  const marketPay = GROUP_IDS.map(empty);
-  const fifths = Array.from({ length: 5 }, empty);
-  const unrestRange = { low: empty(), high: empty() };
-  const longOut = empty();
-  const informal = empty();
-  const unrest: Run['unrest'][] = [];
-  const beyond: Run['beyond'][] = [];
-  const oversold: Run['exportsOversold'][] = [];
-  const series = Object.fromEntries(
-    WORLD_METRIC_IDS.map(id => [id, new Float32Array(entries * countries.length)]),
-  ) as Record<WorldMetricId, Float32Array>;
-  const informalBy = new Float32Array(entries * countries.length);
+  const all = yearCount(scenario) * 12;
   const allPeople = countries.reduce((sum, country) => sum + weightOf(country, 'workforce'), 0);
   const allGdp = countries.reduce((sum, country) => sum + weightOf(country, 'gdp'), 0);
-  let metrics: Record<MetricId, Series> | undefined;
-  let occupations: Run['occupations'] = [];
-  let sectors: Run['sectors'] = [];
-  let total = 0;
 
-  const abroad = countries.map(() => ({ exportsLost: empty(), profitsReceived: empty() }));
+  const abroad = countries.map(() => ({
+    exportsLost: new Float64Array(all + 1),
+    profitsReceived: new Float64Array(all + 1),
+  }));
   const running = countries.map((country, c) =>
     begin(country, scenarioIn(scenario, country.iso3), abroad[c]!),
   );
@@ -133,13 +130,13 @@ export function beginWorld(
     running.forEach(one => one.step(month));
     if (month % 6 === 0) {
       report({
-        part: (MONTHS_PART * month) / entries,
+        part: (MONTHS_PART * month) / (all + 1),
         doing: 'months',
         done: month,
-        of: entries - 1,
+        of: all,
       });
     }
-    if (month + 1 < entries) {
+    if (month < all) {
       const lost = passOn(running.map(one => one.importsLost()));
       lost.forEach((share, c) => (abroad[c]!.exportsLost[month + 1] = share));
       const received = passProfits(running.map(one => one.profitsSent()));
@@ -147,11 +144,33 @@ export function beginWorld(
     }
   };
 
-  const finish = (): LinkedWorld => {
+  /** Adds up the first months of all countries. Every sum begins anew, so it can be asked for again when more are done. */
+  const addUp = (months: number, tell: Report): WorldRun => {
+    const entries = months + 1;
+    const empty = (): Float64Array => new Float64Array(entries);
+    const people = NODE_IDS.map(empty);
+    const flows = new Map<string, Flow>();
+    const pay = GROUP_IDS.map(empty);
+    const marketPay = GROUP_IDS.map(empty);
+    const fifths = Array.from({ length: 5 }, empty);
+    const unrestRange = { low: empty(), high: empty() };
+    const longOut = empty();
+    const informal = empty();
+    const unrest: Run['unrest'][] = [];
+    const beyond: Run['beyond'][] = [];
+    const oversold: Run['exportsOversold'][] = [];
+    const series = Object.fromEntries(
+      WORLD_METRIC_IDS.map(id => [id, new Float32Array(entries * countries.length)]),
+    ) as Record<WorldMetricId, Float32Array>;
+    const informalBy = new Float32Array(entries * countries.length);
+    let metrics: Record<MetricId, Series> | undefined;
+    let occupations: Run['occupations'] = [];
+    let sectors: Run['sectors'] = [];
+    let total = 0;
     countries.forEach((country, c) => {
-      const run = running[c]!.finish();
+      const run = running[c]!.finish(months);
       if (c % 20 === 0) {
-        report({
+        tell({
           part: MONTHS_PART + ((1 - MONTHS_PART) * c) / countries.length,
           doing: 'countries',
           done: c,
@@ -221,10 +240,10 @@ export function beginWorld(
     for (const { id } of METRICS) {
       metrics[id] = withAllOwners(metrics[id]);
     }
-    const all = beyondReal({ metrics, informal, total });
+    const beyondAny = beyondReal({ metrics, informal, total });
     const allLimits = beyondLimits({ metrics, informal, total });
     const studies = beyondSpans({ metrics });
-    const world: WorldRun = {
+    return {
       countries: countries.map(({ iso3 }) => iso3),
       unrest,
       beyond,
@@ -233,7 +252,7 @@ export function beginWorld(
       informal: informalBy,
       total: {
         scenario,
-        months: entries - 1,
+        months,
         total,
         people,
         flows: [...flows.values()],
@@ -252,17 +271,21 @@ export function beginWorld(
         informal,
         occupations,
         sectors,
-        ...(all && { beyond: all }),
+        ...(beyondAny && { beyond: beyondAny }),
         ...(allLimits.length > 0 && { beyondAll: allLimits }),
         ...(studies.length > 0 && { beyondStudies: studies }),
       },
     };
-    return {
-      world,
-      abroad: new Map(countries.map(({ iso3 }, c) => [iso3, abroad[c]!])),
-    };
   };
-  return { months: entries - 1, step, finish };
+  return {
+    months: all,
+    step,
+    part: months => addUp(months, () => undefined),
+    finish: () => ({
+      world: addUp(all, report),
+      abroad: new Map(countries.map(({ iso3 }, c) => [iso3, abroad[c]!])),
+    }),
+  };
 }
 
 const LOOKING = [NODE_IDS.indexOf('benefits'), NODE_IDS.indexOf('noIncome')];

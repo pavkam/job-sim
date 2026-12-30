@@ -1,6 +1,6 @@
 import { download } from './data/download';
 import { createHost } from './host';
-import type { Progress } from '../contract';
+import type { Progress, WorldRun } from '../contract';
 import type { Call, Request, Response } from './messages';
 
 const host = createHost(path => download(path, name => fetch(new URL(name, self.name))));
@@ -12,8 +12,10 @@ async function answer({ id, call, args }: Request): Promise<Response> {
   try {
     const report = (progress: Progress): void =>
       self.postMessage({ id, progress } satisfies Response);
-    // The calls that can take long hear how far they are. Their report comes after their own arguments.
-    const all = FOLLOWED[call] === undefined ? args : [...args.slice(0, FOLLOWED[call]), report];
+    // The calls that can take long hear how far they are. Their report comes after their own arguments, and then what hears the parts of a world.
+    const onPart = (part: WorldRun): void => self.postMessage({ id, part } satisfies Response);
+    const all =
+      FOLLOWED[call] === undefined ? args : [...args.slice(0, FOLLOWED[call]), report, onPart];
     const value = await (host[call] as (...all: readonly unknown[]) => unknown)(...all);
     return { id, ok: true, value };
   } catch (error) {

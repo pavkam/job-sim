@@ -62,6 +62,12 @@ export interface Simulator {
     scenario: Scenario,
     /** Told now and then how far the work is. Equal calls share one answer and all hear it. Not told when the answer is already there or another scenario was asked for. */
     onProgress?: (progress: Progress) => void,
+    /**
+     * Hears the months that are done, long before the last one is. Each time it is a shorter run whose numbers no longer change:
+     * `total.months` is its last month, all arrays end there, and `total.scenario` is the whole one. Who asks later hears the
+     * newest one at once. Not told once the whole run is there.
+     */
+    onPart?: (world: WorldRun) => void,
   ): Promise<WorldRun | undefined>;
   /** The full run of one country inside `world(scenario)`. Undefined when it was cancelled. Told how far the world is, if it has to run. */
   runInWorld(

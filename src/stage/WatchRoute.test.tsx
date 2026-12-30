@@ -1,9 +1,9 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { useState, type ComponentProps } from 'react';
+import { useEffect, useState, type ComponentProps } from 'react';
 import { Link, MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { SimulatorContext } from '../app/simulator';
-import { POLICY_IDS, type Scenario, type Simulator } from '../contract';
+import { POLICY_IDS, type Scenario, type Simulator, type WorldRun } from '../contract';
 import { STORIES } from '../curves/stories';
 import { useScenario } from '../curves/useScenario';
 import { exampleCountry, exampleHost } from '../engine/example';
@@ -16,6 +16,8 @@ vi.mock('./WatchScreen', () => ({
   WatchScreen: ({ run, resume, onMonth }: ComponentProps<typeof WatchScreen>) => {
     const [mount] = useState(() => ++mounted);
     const [before] = useState(() => resume?.());
+    // As the real one does, it says where it begins.
+    useEffect(() => onMonth?.(before?.month ?? 0, before?.playing ?? true), [before, onMonth]);
     return (
       <>
         <p>
@@ -25,11 +27,15 @@ vi.mock('./WatchScreen', () => ({
           {run.scenario.where} from month {before?.month ?? 0}
           {before?.playing === false && ', paused'}
         </p>
+        <p>
+          screen {mount} has {run.months} months
+        </p>
         <button onClick={() => onMonth?.(37, false)}>Pause in month 37</button>
       </>
     );
   },
 }));
+vi.mock('../world/WorldWait', () => ({ WorldWait: () => <p>all countries are worked out</p> }));
 vi.mock('../map/countryShape', () => ({ countryShape: () => Promise.resolve(null) }));
 
 const start = useScenario.getState();
@@ -72,10 +78,10 @@ const PATIENCE = 10_000;
 const see = (what: () => HTMLElement) =>
   waitFor(() => expect(what()).toBeDefined(), { timeout: PATIENCE });
 
-const openWatch = (simulator: Simulator) =>
+const openWatch = (simulator: Simulator, address = '/country/USA/watch') =>
   render(
     <SimulatorContext value={simulator}>
-      <MemoryRouter initialEntries={['/country/USA/watch']}>
+      <MemoryRouter initialEntries={[address]}>
         <Link to="/country/DEU/watch" state={SAME_MONTH}>
           Germany beside it
         </Link>
@@ -122,6 +128,64 @@ test(
     expect(screen.getByText('screen 1 policy none')).toBeDefined();
     hold.end?.();
     await see(() => screen.getByText(`screen 1 policy ${answer!}`));
+  },
+  3 * PATIENCE,
+);
+
+/** A world whose months are handed on when the test says so. */
+function worldInParts() {
+  const host = exampleHost();
+  const parts: WorldRun[] = [];
+  let hand: ((part: WorldRun) => void) | undefined;
+  let end: (() => void) | undefined;
+  const ended = new Promise<void>(resolve => (end = resolve));
+  const simulator: Simulator = {
+    ...simulatorWith(Promise.resolve()),
+    world: async (scenario, _, onPart) => {
+      hand = onPart;
+      const all = await host.world(scenario, undefined, part => parts.push(part));
+      await ended;
+      return all;
+    },
+  };
+  return {
+    simulator,
+    give: (index: number) => act(() => hand?.(parts[index]!)),
+    ready: () => waitFor(() => expect(parts.length).toBeGreaterThan(1), { timeout: PATIENCE }),
+    end: () => end?.(),
+  };
+}
+
+test(
+  'the world plays its first months, and stays on the same screen when the others come',
+  async () => {
+    useScenario.getState().open({ draft: STORIES[0]!.draft, outputKept: 0.8, benefits: 1 });
+    const world = worldInParts();
+    openWatch(world.simulator, '/country/WLD/watch');
+    await world.ready();
+    expect(screen.queryByText(/screen 1/)).toBeNull();
+    world.give(0);
+    await see(() => screen.getByText('screen 1 has 12 months'));
+    world.give(1);
+    await see(() => screen.getByText('screen 1 has 36 months'));
+    world.end();
+    await see(() => screen.getByText('screen 1 has 228 months'));
+  },
+  3 * PATIENCE,
+);
+
+test(
+  'a link to a later month waits until that month is there',
+  async () => {
+    useScenario.getState().open({ draft: STORIES[0]!.draft, outputKept: 0.8, benefits: 1 });
+    const world = worldInParts();
+    openWatch(world.simulator, '/country/WLD/watch?month=30');
+    await world.ready();
+    world.give(0);
+    await act(() => new Promise(resolve => setTimeout(resolve, 50)));
+    expect(screen.queryByText(/screen 1/)).toBeNull();
+    world.give(1);
+    await see(() => screen.getByText('screen 1 has 36 months'));
   },
   3 * PATIENCE,
 );

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import type { CSSProperties } from 'react';
 import type { Run } from '../contract';
 import { beyondFrom } from './beyond';
@@ -9,6 +9,7 @@ import { LookCloserButton } from '../deep/LookCloserButton';
 import { LessSure } from './LessSure';
 import styles from './stage.module.css';
 import { useEntry, usePlaying } from './useClock';
+import { isWhole, wholeMonths } from './whole';
 import { dateWords } from './words';
 
 interface Props {
@@ -47,6 +48,8 @@ export function Timeline({ run, clock }: Pick<Props, 'run' | 'clock'>) {
   /** Playing goes on after the hand lets go of the timeline. */
   const resumeRef = useRef(false);
   const { from, to } = run.scenario;
+  const months = wholeMonths(run);
+  const isLater = (year: number) => (year - from) * 12 >= run.months;
   const [timelineRef, size] = useSize<HTMLDivElement>();
   const room = (size?.width ?? 0) / (to - from + 1);
   const every = room >= 40 ? 1 : room >= 20 ? 2 : 5;
@@ -70,13 +73,16 @@ export function Timeline({ run, clock }: Pick<Props, 'run' | 'clock'>) {
         ref={sliderRef}
         type="range"
         min={0}
-        max={run.months}
+        max={months}
         step="any"
         defaultValue={0}
         aria-label="Month"
-        aria-valuetext={`${month} ${year}${isBeyond ? ', too extreme for this model' : ''}`}
+        aria-valuetext={`${month} ${year}${isBeyond ? ', too extreme for this model' : ''}${isWhole(run) ? '' : '. Later months are still being worked out'}`}
         style={
-          { '--beyond': outside !== undefined ? outside / run.months : undefined } as CSSProperties
+          {
+            '--beyond': outside !== undefined ? outside / months : undefined,
+            '--ready': isWhole(run) ? undefined : run.months / months,
+          } as CSSProperties
         }
         onPointerDown={() => {
           resumeRef.current = playing;
@@ -108,12 +114,35 @@ export function Timeline({ run, clock }: Pick<Props, 'run' | 'clock'>) {
           Array.from({ length: to - from + 1 }, (_, k) => from + k)
             .filter(value => (value - from) % every === 0)
             .map(value => (
-              <li key={value} style={{ left: `${((value - from) / (to - from + 1)) * 100}%` }}>
+              <li
+                key={value}
+                data-later={isLater(value)}
+                style={{ left: `${((value - from) / (to - from + 1)) * 100}%` }}
+              >
                 {value}
               </li>
             ))}
       </ol>
+      {!isWhole(run) && (
+        <Coming
+          clock={clock}
+          isShort={(size?.width ?? 0) * (1 - run.months / months) < ROOM_FOR_LATER}
+        />
+      )}
     </div>
+  );
+}
+
+/** The long words, the knob, and some of the line between them. */
+const ROOM_FOR_LATER = 220;
+
+/** Over the months that nobody can go to yet. Stronger while the play waits for them. */
+function Coming({ clock, isShort }: Pick<Props, 'clock'> & { readonly isShort: boolean }) {
+  const waits = useSyncExternalStore(clock.subscribe, clock.waits);
+  return (
+    <span className={styles.coming} data-waits={waits} aria-hidden="true">
+      {isShort ? 'Working it out' : 'Working out the later months'}
+    </span>
   );
 }
 
@@ -138,7 +167,9 @@ export function Transport({ run, clock, ranged, closer }: Props) {
       </div>
       <Timeline run={run} clock={clock} />
       {ranged && <LessSure run={run} clock={clock} there={ranged.there} />}
-      {closer && <LookCloserButton open={closer.open} onToggle={closer.onToggle} />}
+      {closer && (
+        <LookCloserButton open={closer.open} onToggle={closer.onToggle} isReady={isWhole(run)} />
+      )}
     </div>
   );
 }

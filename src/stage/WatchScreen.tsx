@@ -70,6 +70,7 @@ import styles from './stage.module.css';
 import { useTour, YOUR_TURN } from './tour';
 import { TourText } from './TourText';
 import { Transport } from './Transport';
+import { isWhole, wholeMonths } from './whole';
 import { TrueSize } from './TrueSize';
 import { useBorrowed } from './useBorrowed';
 import { hasLine, useArrival } from '../share/arrival';
@@ -126,7 +127,8 @@ export function WatchScreen({ run, playing = false, clock: given, start, resume,
     }
     const before = start === undefined ? resume?.() : null;
     const goesOn = before && before.month > 0 ? before : null;
-    const made = new StageClock(run.months, {
+    const made = new StageClock(wholeMonths(run), {
+      ready: run.months,
       calm: wantsCalm(),
       playing: goesOn ? goesOn.playing : playing && start === undefined,
       quiet,
@@ -137,11 +139,12 @@ export function WatchScreen({ run, playing = false, clock: given, start, resume,
     return made;
   });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!given) {
       clock.setQuiet(quiet);
+      clock.setReady(run.months);
     }
-  }, [clock, given, quiet]);
+  }, [clock, given, quiet, run.months]);
 
   useLayoutEffect(() => {
     if (start !== undefined) {
@@ -294,7 +297,7 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
     let was = clock.state().playing;
     return clock.subscribe(() => {
       const { playing } = clock.state();
-      if (was && !playing && clock.now() >= run.months) {
+      if (was && !playing && clock.now() >= clock.months) {
         rememberView('futures');
         setCloser('byItself');
       }
@@ -532,21 +535,23 @@ function Stage({
   readonly onMode: (mode: WorldMode) => void;
 }) {
   const world = useWorldRun();
+  const isReady = isWhole(props.run);
+  const [beganEarly] = useState(!isReady);
   if (!world) {
     return <PeopleStage {...props} />;
   }
   const { run, clock, closer, onCloseCloser, size } = props;
-  return mode === 'people' ? (
+  return mode === 'people' && isReady ? (
     <PeopleStage
       {...props}
       worldSwitch={at => <MapPeopleSwitch mode={mode} onMode={onMode} at={at} />}
     />
   ) : (
     <section className={styles.stage} aria-label="The world">
-      <WorldStage world={world} run={run} clock={clock}>
-        <MapPeopleSwitch mode={mode} onMode={onMode} />
+      <WorldStage world={world} run={run} clock={clock} beganEarly={beganEarly}>
+        <MapPeopleSwitch mode={isReady ? mode : 'map'} onMode={onMode} disabled={!isReady} />
       </WorldStage>
-      {closer && (
+      {closer && isReady && (
         <CloserLook
           run={run}
           clock={clock}

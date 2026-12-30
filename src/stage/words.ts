@@ -3,6 +3,7 @@ import { formatMoney, formatPeople, formatPercent } from '../app/format';
 import { dateOf, GROUP_IDS, nodeIndex, MOST_TIMES } from '../contract';
 import type { MetricId, PlaceId, Run } from '../contract';
 import { sayChanceInFull } from '../design/values';
+import { wholeMonths } from './whole';
 
 const MONTHS = [
   'January',
@@ -24,7 +25,7 @@ export function dateWords(
   run: Run,
   entry: number,
 ): { readonly month: string; readonly year: number } {
-  const { year, month } = dateOf(run.scenario, Math.min(run.months, entry + 1));
+  const { year, month } = dateOf(run.scenario, Math.min(wholeMonths(run), entry + 1));
   return { month: MONTHS[month - 1]!, year };
 }
 

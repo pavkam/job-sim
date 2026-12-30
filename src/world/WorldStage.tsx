@@ -13,8 +13,18 @@ import { Caption } from '../stage/Caption';
 import type { StageClock } from '../stage/clock';
 import { NotAForecast } from '../stage/NotAForecast';
 import { useEntry } from '../stage/useClock';
+import { isWhole, NOT_YET } from '../stage/whole';
 import { dateWords } from '../stage/words';
-import { ABROAD_FACT, inForm, mostAt, paintsAt, stepsFor, unrestAt, WORLD_FACTS } from './facts';
+import {
+  ABROAD_FACT,
+  inForm,
+  mostAt,
+  paintsAt,
+  stepsAhead,
+  stepsFor,
+  unrestAt,
+  WORLD_FACTS,
+} from './facts';
 import { useShockFrom } from './context';
 import type { Form, WorldFact } from './facts';
 import { useClockDriver } from './useClockDriver';
@@ -29,6 +39,8 @@ interface Props {
   readonly world: WorldRun;
   readonly run: Run;
   readonly clock: StageClock;
+  /** It began to play before all its months were worked out, so its colours were set ahead. They stay. */
+  readonly beganEarly: boolean;
   /** Map | People. It stands in here, so that on a phone it scrolls away with the map. */
   readonly children: ReactNode;
 }
@@ -39,7 +51,7 @@ const LABEL_ROOM = 320;
 const capital = (words: string) => words.charAt(0).toUpperCase() + words.slice(1);
 
 /** The world run as a map whose colours change with the months. A click on a country opens its card. */
-export function WorldStage({ world, run, clock, children }: Props) {
+export function WorldStage({ world, run, clock, beganEarly, children }: Props) {
   const navigate = useNavigate();
   const simulator = useSimulator();
   useClockDriver(clock);
@@ -48,9 +60,13 @@ export function WorldStage({ world, run, clock, children }: Props) {
   // With a shock in one country, the map shows what it does to the others, and that country stands outside the scale.
   const shock = useShockFrom();
   const facts = shock ? [ABROAD_FACT, ...WORLD_FACTS] : WORLD_FACTS;
-  const [topic, setTopic] = useState<WorldFact>(facts[0]!);
+  const [chosen, setChosen] = useState<WorldFact>(facts[0]!);
   // Kept when a topic without a number is looked at in between. List, map and legend all follow it.
-  const [form, setForm] = useState<Form>('share');
+  const [chosenForm, setChosenForm] = useState<Form>('share');
+  // Their scales come from the highest value of the whole run, so the others wait until it is known.
+  const isReady = isWhole(run);
+  const topic = isReady ? chosen : facts[0]!;
+  const form = isReady ? chosenForm : 'share';
   const fact = inForm(topic, form);
   const [picked, setPicked] = useState<string | null>(null);
   const [hovered, setHovered] = useState<Target | null>(null);
@@ -64,7 +80,11 @@ export function WorldStage({ world, run, clock, children }: Props) {
   const tablet = useTablet();
   const low = useLowWindow();
   const unrest = useMemo(() => unrestAt(world, entry), [world, entry]);
-  const steps = useMemo(() => stepsFor(world, fact, shock), [world, fact, shock]);
+  const steps = useMemo(
+    () =>
+      beganEarly && fact.roundSteps && !shock ? stepsAhead(world) : stepsFor(world, fact, shock),
+    [world, fact, shock, beganEarly],
+  );
   const paints = useMemo(() => {
     const all = paintsAt(world, fact, steps, entry);
     if (shock) {
@@ -73,7 +93,7 @@ export function WorldStage({ world, run, clock, children }: Props) {
     return all;
   }, [world, fact, steps, entry, shock]);
   // On a tablet it stands in the band below, and with a shock in one country the sentence under the list says it.
-  const saysEnding = !shock && entry >= run.months && (phone || !tablet);
+  const saysEnding = !shock && entry >= clock.months && (phone || !tablet);
   // In a low window the list gives up lines, so that the sentences below it aren't cut. In a high one the menu of countries
   // stands there too, and the ending takes the room of one line.
   const shown = phone ? 5 : low ? (shock ? 3 : 4) : saysEnding ? 4 : 5;
@@ -160,7 +180,9 @@ export function WorldStage({ world, run, clock, children }: Props) {
                   />
                 )}
               </h3>
-              {topic.number && <FormSwitch topic={topic} form={form} onForm={setForm} />}
+              {topic.number && (
+                <FormSwitch topic={topic} form={form} onForm={setChosenForm} disabled={!isReady} />
+              )}
             </div>
             <ol className={styles.most}>
               {most.map(({ iso3 }) => (
@@ -277,10 +299,12 @@ export function WorldStage({ world, run, clock, children }: Props) {
             <span className={styles.spoken}>Colour the map by</span>
             <select
               value={topic.id}
+              disabled={!isReady}
+              title={isReady ? undefined : NOT_YET}
               onChange={event => {
                 const next = facts.find(({ id }) => id === event.target.value);
                 if (next) {
-                  setTopic(next);
+                  setChosen(next);
                 }
               }}
             >
@@ -307,9 +331,13 @@ export function WorldStage({ world, run, clock, children }: Props) {
             const to = fact.format(
               index === mapRamp.length - 1 ? steps.highest : steps.breaks[index]!,
             );
+            const words =
+              steps.isOpen && index === mapRamp.length - 1
+                ? `${from} and more`
+                : `${from} to ${to}`;
             return (
-              <li key={colour} style={{ background: colour }} title={`${from} to ${to}`}>
-                <span className={styles.spoken}>{`${from} to ${to}`}</span>
+              <li key={colour} style={{ background: colour }} title={words}>
+                <span className={styles.spoken}>{words}</span>
               </li>
             );
           })}
@@ -371,10 +399,11 @@ interface FormProps {
   readonly topic: WorldFact;
   readonly form: Form;
   readonly onForm: (form: Form) => void;
+  readonly disabled: boolean;
 }
 
 /** % | Number, in the head of the list: what is ranked and what colours the map. */
-function FormSwitch({ topic, form, onForm }: FormProps) {
+function FormSwitch({ topic, form, onForm, disabled }: FormProps) {
   return (
     <div className={styles.forms} role="group" aria-label="Rank and colour by">
       {(['share', 'number'] as const).map(id => {
@@ -385,7 +414,8 @@ function FormSwitch({ topic, form, onForm }: FormProps) {
             type="button"
             aria-pressed={form === id}
             aria-label={inWords}
-            title={inWords}
+            title={disabled ? NOT_YET : inWords}
+            disabled={disabled && form !== id}
             onClick={() => onForm(id)}
           >
             {sign}
@@ -399,12 +429,14 @@ function FormSwitch({ topic, form, onForm }: FormProps) {
 interface SwitchProps {
   readonly mode: 'map' | 'people';
   readonly onMode: (mode: 'map' | 'people') => void;
+  /** The people need the whole run, to know how many places there have to be. */
+  readonly disabled?: boolean;
   /** Where it stands when the people fill the stage. Bottom left on the map. */
   readonly at?: { readonly left: number; readonly top: number };
 }
 
 /** Map | People, at the lower left of a world run. */
-export function MapPeopleSwitch({ mode, onMode, at }: SwitchProps) {
+export function MapPeopleSwitch({ mode, onMode, disabled = false, at }: SwitchProps) {
   return (
     <div
       className={styles.switch}
@@ -413,8 +445,14 @@ export function MapPeopleSwitch({ mode, onMode, at }: SwitchProps) {
       style={at ? { left: at.left, right: 'auto', top: at.top, bottom: 'auto' } : undefined}
     >
       {(['map', 'people'] as const).map(id => (
-        <label key={id}>
-          <input type="radio" name="world-view" checked={mode === id} onChange={() => onMode(id)} />
+        <label key={id} title={disabled && mode !== id ? NOT_YET : undefined}>
+          <input
+            type="radio"
+            name="world-view"
+            checked={mode === id}
+            disabled={disabled && mode !== id}
+            onChange={() => onMode(id)}
+          />
           <span>{id === 'map' ? 'Map' : 'People'}</span>
         </label>
       ))}

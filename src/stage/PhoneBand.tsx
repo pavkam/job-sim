@@ -8,6 +8,7 @@ import styles from './phone.module.css';
 import { Futures } from './InOther';
 import { PlayButton, Timeline } from './Transport';
 import { usePlaying } from './useClock';
+import { isWhole } from './whole';
 
 interface Props {
   readonly run: Run;
@@ -59,7 +60,7 @@ export function PhoneBand({
         >
           {SPEEDS[speed].name}
         </button>
-        <LookCloserButton open={closer} onToggle={onCloser} />
+        <LookCloserButton open={closer} onToggle={onCloser} isReady={isWhole(run)} />
       </div>
       <div className={styles.time}>
         <span>{from}</span>

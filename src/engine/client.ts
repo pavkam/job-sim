@@ -5,6 +5,7 @@ import {
   type Run,
   type Scenario,
   type Simulator,
+  type WorldRun,
 } from '../contract';
 import { roughRanges, WORLD_DRAWS } from './rough';
 import type { Call, Request, Response } from './messages';
@@ -31,6 +32,12 @@ const QUIET = 150;
 /** The app may lie in any folder, and only the page knows which. So the worker gets the place of the data as its name. */
 export function startWorker(data: string): Port {
   return new Worker(new URL('./worker.ts', import.meta.url), { type: 'module', name: data });
+}
+
+/** What someone who waits hears on the way. */
+interface Following {
+  readonly onProgress?: ((progress: Progress) => void) | undefined;
+  readonly onPart?: ((part: WorldRun) => void) | undefined;
 }
 
 /** Work in many small pieces that waits behind everything else. */
@@ -94,7 +101,7 @@ function worldPool({ start, cores }: Spares): WorldPool {
     new Promise<Float32Array[] | undefined>((resolve, reject) => {
       stopped.push(() => resolve(undefined));
       worker.addEventListener('message', ({ data }) => {
-        if (!('progress' in data)) {
+        if ('ok' in data) {
           if (data.ok) {
             resolve(data.value as Float32Array[]);
           } else {
@@ -150,6 +157,7 @@ export function createSimulator(port: Port, spares?: Spares): Simulator {
       resolve: (value: never) => void;
       reject: (error: Error) => void;
       onProgress: ((progress: Progress) => void) | undefined;
+      onPart: ((part: WorldRun) => void) | undefined;
       /** The scenario asked about, for `cancel`. */
       key: string | undefined;
     }
@@ -163,6 +171,10 @@ export function createSimulator(port: Port, spares?: Spares): Simulator {
     const waiting = open.get(data.id);
     if ('progress' in data) {
       waiting?.onProgress?.(data.progress);
+      return;
+    }
+    if ('part' in data) {
+      waiting?.onPart?.(data.part);
       return;
     }
     open.delete(data.id);
@@ -189,7 +201,7 @@ export function createSimulator(port: Port, spares?: Spares): Simulator {
     close(`The simulator could not start or broke off${message ? `: ${message}` : ''}`),
   );
   const askAndFollow = <T>(
-    onProgress: ((progress: Progress) => void) | undefined,
+    { onProgress, onPart }: Following,
     call: Call,
     ...args: readonly unknown[]
   ): Promise<T> =>
@@ -202,25 +214,26 @@ export function createSimulator(port: Port, spares?: Spares): Simulator {
       pool?.stop();
       const id = next++;
       const key = CANCELLED.includes(call) ? JSON.stringify(args[0]) : undefined;
-      open.set(id, { resolve, reject, onProgress, key });
+      open.set(id, { resolve, reject, onProgress, onPart, key });
       port.postMessage({ id, call, args });
     });
   const ask = <T>(call: Call, ...args: readonly unknown[]): Promise<T> =>
-    askAndFollow<T>(undefined, call, ...args);
+    askAndFollow<T>({}, call, ...args);
 
-  type Told = ((progress: Progress) => void) | undefined;
-  const run = newestOnly((scenario, onProgress) =>
-    askAndFollow(onProgress as Told, 'run', scenario),
+  const run = newestOnly((scenario, following) =>
+    askAndFollow(following as Following, 'run', scenario),
   );
-  const world = newestOnly((scenario, onProgress) =>
-    askAndFollow(onProgress as Told, 'world', scenario),
+  const world = newestOnly((scenario, following) =>
+    askAndFollow(following as Following, 'world', scenario),
   );
   /** The newest world call while it isn't answered. Equal calls share it. */
   let newestWorld:
     | {
         readonly key: string;
         readonly answer: ReturnType<Simulator['world']>;
-        readonly listeners: Set<(progress: Progress) => void>;
+        readonly listeners: Set<Following>;
+        /** The months that are done, for those who ask later. */
+        part?: WorldRun;
       }
     | undefined;
   let newestRange = 0;
@@ -294,16 +307,24 @@ export function createSimulator(port: Port, spares?: Spares): Simulator {
     taxonomy: () => ask('taxonomy'),
     countries: () => ask('countries'),
     country: iso3 => ask('country', iso3),
-    run: (scenario, onProgress) => run(scenario, onProgress) as ReturnType<Simulator['run']>,
-    world: (scenario, onProgress) => {
+    run: (scenario, onProgress) => run(scenario, { onProgress }) as ReturnType<Simulator['run']>,
+    world: (scenario, onProgress, onPart) => {
       const key = JSON.stringify(scenario);
       if (newestWorld?.key !== key) {
-        const listeners = new Set<(progress: Progress) => void>();
+        const listeners = new Set<Following>();
         // Only the newest call is told, so that a progress line doesn't run twice while someone drags.
-        const tell = (progress: Progress): void => {
-          if (newestWorld?.listeners === listeners) {
-            listeners.forEach(listener => listener(progress));
-          }
+        const tell: Following = {
+          onProgress: progress => {
+            if (newestWorld?.listeners === listeners) {
+              listeners.forEach(one => one.onProgress?.(progress));
+            }
+          },
+          onPart: part => {
+            if (newestWorld?.listeners === listeners) {
+              newestWorld.part = part;
+              listeners.forEach(one => one.onPart?.(part));
+            }
+          },
         };
         const forget = (): void => {
           if (newestWorld?.listeners === listeners) {
@@ -314,8 +335,9 @@ export function createSimulator(port: Port, spares?: Spares): Simulator {
         newestWorld = { key, answer, listeners };
         answer.then(forget, forget);
       }
-      if (onProgress) {
-        newestWorld.listeners.add(onProgress);
+      newestWorld.listeners.add({ onProgress, onPart });
+      if (newestWorld.part) {
+        onPart?.(newestWorld.part);
       }
       return newestWorld.answer;
     },
@@ -355,7 +377,7 @@ export function createSimulator(port: Port, spares?: Spares): Simulator {
       );
     },
     runInWorld: (scenario, iso3, onProgress) =>
-      askAndFollow(onProgress, 'runInWorld', scenario, iso3),
+      askAndFollow({ onProgress }, 'runInWorld', scenario, iso3),
     cancel: scenario => {
       const key = JSON.stringify(scenario);
       // The worker stops the work at its next pause.

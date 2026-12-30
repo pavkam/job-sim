@@ -1,6 +1,8 @@
 /**
  * A finished run. It is computed at once for all months, so every month can be shown at any time.
  *
+ * The world also comes in parts while it is still worked out: runs of its first months, see `Simulator.world`.
+ *
  * Time: every array has `months + 1` entries. Entry 0 is the state before the first month. Entry m is the end of month m,
  * and month 1 is January of `scenario.from`.
  *

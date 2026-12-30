@@ -1,9 +1,10 @@
 /** What the world map can show while a world run plays, and how it is coloured. No React, so it can be tested. */
 import { formatMoney, formatPeople, formatPercent } from '../app/format';
-import { HARD_TO_RANK } from '../contract';
+import { effectiveShares, GROUP_IDS, HARD_TO_RANK, yearCount } from '../contract';
 import type { WorldMetricId, WorldRun } from '../contract';
 import { mapRamp } from '../design/tokens';
 import { sayLevel } from '../design/values';
+import type { Steps } from './legend';
 import { informalWords, jobsGone, jobsIn, shareGone } from './jobsGone';
 
 /** Of many facts there is a share and a number: 9.3% of the jobs, or 2.3 million jobs. */
@@ -234,13 +235,6 @@ export const ABROAD_FACT: WorldFact = {
   },
 };
 
-export interface Steps {
-  /** The four values between the five colours. */
-  readonly breaks: readonly number[];
-  readonly lowest: number;
-  readonly highest: number;
-}
-
 /**
  * Five steps fixed for the whole run, so a colour means the same in every month. The limits are taken from each
  * country's own highest value in the run, so that countries can still be told apart when the shock is at its worst.
@@ -279,6 +273,42 @@ export function rounded(breaks: readonly number[], lowest: number, highest: numb
     }
   }
   return [...breaks];
+}
+
+/** Every lost job takes others with it, and no country has the average mix of jobs: this much more goes in the hardest hit. */
+const BEYOND_DRAWN = 1.3;
+/** Where new jobs make up for all losses on paper, some countries still lose this part of them. */
+const LEAST_OF_LOST = 0.2;
+
+/** About the largest share of jobs that will be gone in any large country, by the job losses and new jobs that were drawn. */
+function drawnTop({ total }: WorldRun): number {
+  const people = GROUP_IDS.map((_, group) => total.people[group]?.[0] ?? 0);
+  const everyone = people.reduce((sum, count) => sum + count, 0);
+  if (everyone === 0) {
+    return 0;
+  }
+  const inYear = (which: 'lost' | 'created') => {
+    const shares = GROUP_IDS.map(id => effectiveShares(total.scenario, id, which));
+    return (year: number) =>
+      shares.reduce((sum, share, group) => sum + (share[year] ?? 0) * people[group]!, 0) / everyone;
+  };
+  const [lostIn, createdIn] = [inYear('lost'), inYear('created')];
+  let [lost, gone, most] = [0, 0, 0];
+  for (let year = 0; year < yearCount(total.scenario); year += 1) {
+    lost += lostIn(year);
+    gone += lostIn(year) - createdIn(year);
+    most = Math.max(most, gone);
+  }
+  return Math.max(BEYOND_DRAWN * most, LEAST_OF_LOST * lost);
+}
+
+/**
+ * The scale of the share of jobs gone before the run is worked out to its end, so that a colour means the same from the first
+ * month to the last. Nobody knows the highest country yet, so the last colour is open.
+ */
+export function stepsAhead(world: WorldRun): Steps {
+  const breaks = roundBreaks(drawnTop(world));
+  return { breaks, lowest: 0, highest: breaks[0]! * mapRamp.length, isOpen: true };
 }
 
 export function stepsFor(world: WorldRun, fact: WorldFact, skip: string | null = null): Steps {

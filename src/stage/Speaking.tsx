@@ -9,6 +9,7 @@ import { useOther } from './other';
 import { useShockFrom } from '../world/context';
 import { MomentContext, SpokenContext } from './spoken';
 import { useEntry, usePlaying } from './useClock';
+import { isWhole } from './whole';
 
 interface Props {
   readonly run: Run;
@@ -19,7 +20,9 @@ interface Props {
 }
 
 /** Tells everything on the stage which sentence stands under the date and what it speaks of. A step pointed at in the sheet goes first. */
-export function Speaking({ run, clock, silent, children }: Props) {
+export function Speaking({ run, clock, silent: wanted, children }: Props) {
+  // The sentences are chosen from the whole run: the worst month isn't known before the last one.
+  const silent = isWhole(run) ? wanted : 'all';
   const entry = useEntry(clock);
   const { speed } = usePlaying(clock);
   const { pointed } = useSheetState();

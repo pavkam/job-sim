@@ -25,6 +25,8 @@ export interface Playing {
 
 export class StageClock {
   readonly months: number;
+  /** The last month that is worked out. Playing waits there until there are more. */
+  private ready: number;
   readonly calm: boolean;
   private time = 0;
   private rest = 0;
@@ -46,15 +48,18 @@ export class StageClock {
       playing = false,
       monthsPerSecond,
       quiet = 0,
+      ready = months,
     }: {
       speed?: Speed;
       calm?: boolean;
       playing?: boolean;
       monthsPerSecond?: number;
       quiet?: number;
+      ready?: number;
     } = {},
   ) {
     this.months = months;
+    this.ready = ready;
     this.calm = calm;
     this.playing = { playing, speed };
     this.pace = monthsPerSecond;
@@ -67,7 +72,7 @@ export class StageClock {
   /** From the first month: whoever wants less motion starts where something happens, everyone else gets there fast. */
   private begin(): void {
     if (this.calm) {
-      this.time = this.quiet;
+      this.time = Math.min(this.quiet, this.ready);
     } else {
       this.hurries = this.quiet > 0;
       this.slowedMs = 0;
@@ -78,6 +83,26 @@ export class StageClock {
   setQuiet(months: number): void {
     this.quiet = months;
   }
+
+  /** More months are worked out, or, for other curves, fewer. */
+  setReady(months: number): void {
+    if (months === this.ready) {
+      return;
+    }
+    this.ready = months;
+    // The last walkers walk on after the last month of all, but not into months that nobody knows yet.
+    if (this.isShort() && this.time > months) {
+      this.time = months;
+    }
+    this.tell();
+  }
+
+  private isShort(): boolean {
+    return this.ready < this.months;
+  }
+
+  /** Whether it plays but has to wait for the next months. */
+  readonly waits = (): boolean => this.playing.playing && this.isShort() && this.time >= this.ready;
 
   /** Months a second at this speed, for this person. */
   paceAt(speed: Speed): number {
@@ -157,7 +182,7 @@ export class StageClock {
   /** Goes to a month. People are where that month has them. */
   seek(time: number): void {
     this.hurries = false;
-    this.time = Math.min(this.months, Math.max(0, time));
+    this.time = Math.min(this.ready, Math.max(0, time));
     this.rest = 1;
     this.restTime = this.time;
     this.tell();
@@ -165,12 +190,15 @@ export class StageClock {
 
   /** Moves on by the milliseconds since the last frame. */
   advance(ms: number): void {
-    if (!this.playing.playing) {
+    if (!this.playing.playing || this.waits()) {
       return;
     }
     const passed = Math.min(ms, LONGEST_FRAME_MS);
     this.time += (passed / 1000) * this.paceNow(passed);
     this.rest = Math.max(0, this.rest - passed / RISE_MS);
+    if (this.isShort()) {
+      this.time = Math.min(this.time, this.ready);
+    }
     // The last walkers still arrive after the last month.
     if (this.time >= this.months + LAST_STEPS_MONTHS) {
       this.time = this.months + LAST_STEPS_MONTHS;

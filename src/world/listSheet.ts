@@ -3,7 +3,8 @@ import { formatPeople, formatValue } from '../app/format';
 import { HARD_TO_RANK, metricInfo, type Explanation, type WorldRun } from '../contract';
 import { informalPart, jobsIn, type Jobs } from './jobsGone';
 import { sayValue } from '../provenance/words';
-import { inForm, LIST_FROM_WORKERS, type Form, type Steps, type WorldFact } from './facts';
+import { inForm, LIST_FROM_WORKERS, type Form, type WorldFact } from './facts';
+import type { Steps } from './legend';
 
 interface Shown {
   readonly world: WorldRun;
@@ -95,12 +96,18 @@ export function behindScale({
     quality: 'simulated',
     steps: [
       {
-        text: fact.roundSteps
-          ? `Equal round steps from zero, chosen so that the highest country with at least ${formatPeople(LIST_FROM_WORKERS)} working people falls in the last one`
-          : 'Each colour holds about a fifth of the countries, counted over the whole run. The limits between them are rounded',
+        text: steps.isOpen
+          ? 'Equal round steps from zero. They were set by the job losses and new jobs in the scenario before all months were worked out, and stay, so that a colour means the same the whole time'
+          : fact.roundSteps
+            ? `Equal round steps from zero, chosen so that the highest country with at least ${formatPeople(LIST_FROM_WORKERS)} working people falls in the last one`
+            : 'Each colour holds about a fifth of the countries, counted over the whole run. The limits between them are rounded',
         formula: limits
           .slice(0, -1)
-          .map((from, k) => `${fact.format(from)} to ${fact.format(limits[k + 1]!)}`)
+          .map((from, k) =>
+            steps.isOpen && k === steps.breaks.length
+              ? `${fact.format(from)} and more`
+              : `${fact.format(from)} to ${fact.format(limits[k + 1]!)}`,
+          )
           .join('; '),
       },
     ],

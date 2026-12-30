@@ -124,6 +124,11 @@
   line-height: var(--lead-s);
 }
 
+.forms button:disabled {
+  color: var(--on-deep-soft);
+  cursor: default;
+}
+
 .forms button[aria-pressed='true'] {
   background: var(--on-deep);
   color: var(--deep);
@@ -354,6 +359,15 @@
   font: inherit;
 }
 
+.topic select:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.topic select:disabled + svg {
+  visibility: hidden;
+}
+
 .topic select option {
   color: var(--ink);
 }
@@ -508,6 +522,11 @@
   color: var(--on-deep);
   cursor: pointer;
   font-size: var(--text-s);
+}
+
+.switch input:disabled + span {
+  color: var(--on-deep-soft);
+  cursor: default;
 }
 
 .switch input:checked + span {

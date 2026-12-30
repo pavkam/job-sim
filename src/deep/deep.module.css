@@ -20,6 +20,13 @@
   background: var(--deep-raised);
 }
 
+.lookCloser:disabled {
+  border-color: var(--deep-line);
+  background: none;
+  color: var(--on-deep-soft);
+  cursor: default;
+}
+
 .lookCloser[aria-expanded='true'] {
   background: var(--on-deep);
   color: var(--deep);

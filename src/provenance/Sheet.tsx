@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEve
 import { useNavigate } from 'react-router';
 import type { GroupId, SimulatedFigure } from '../contract';
 import { useLoaded, useSimulator } from '../app/simulator';
+import { useWaitSign } from '../stage/useWaitSign';
 import { Origin } from './Origin';
 import type { SheetRequest } from './openSheet';
 import { Why } from './Why';
@@ -33,6 +34,8 @@ export function Sheet({ request, onPoint, onClosed }: Props) {
     return derive ? found.then(derive) : found;
   }, [simulator, question, known, derive]);
   const { value: explanation, failed } = useLoaded(promise);
+  // The numbers of a world that still plays its first months wait for its last one.
+  const isLong = useWaitSign(!explanation && !failed);
 
   // Before the effects of what is inside, which may want the focus for one of its parts.
   useLayoutEffect(() => {
@@ -161,6 +164,10 @@ export function Sheet({ request, onPoint, onClosed }: Props) {
           {!explanation && !failed && tab === 'origin' && question.kind === 'simulated' && (
             <h2 className={styles.waiting}>{name}</h2>
           )}
+          {/* It has to be there before the words come, or a screen reader may miss them. */}
+          <p className={styles.working} role="status">
+            {isLong && !explanation ? 'Working it out' : ''}
+          </p>
           {explanation && tab === 'origin' && (
             <Origin question={question} what={what} explanation={explanation} />
           )}

@@ -853,6 +853,8 @@
 .timeline input {
   --knob: 16px;
   --dashes: repeating-linear-gradient(to right, var(--deep) 0 4px, transparent 4px 10px);
+  /* Months that are still worked out: only a hairline is left of the line. */
+  --unknown: linear-gradient(var(--deep) 0 1.5px, transparent 1.5px 2.5px, var(--deep) 2.5px);
 
   display: block;
   width: calc(100% + var(--knob));
@@ -867,6 +869,8 @@
   height: 4px;
   border-radius: 2px;
   background:
+    var(--unknown) right calc(var(--knob) / 2) center /
+      calc((1 - var(--ready, 1)) * (100% - var(--knob))) 100% no-repeat,
     var(--dashes) right calc(var(--knob) / 2) center /
       calc((1 - var(--beyond, 1)) * (100% - var(--knob))) 100% no-repeat,
     linear-gradient(
@@ -881,6 +885,8 @@
   height: 4px;
   border-radius: 2px;
   background:
+    var(--unknown) right calc(var(--knob) / 2) center /
+      calc((1 - var(--ready, 1)) * (100% - var(--knob))) 100% no-repeat,
     var(--dashes) right calc(var(--knob) / 2) center /
       calc((1 - var(--beyond, 1)) * (100% - var(--knob))) 100% no-repeat,
     linear-gradient(
@@ -937,6 +943,28 @@
 
 .timeline li {
   position: absolute;
+}
+
+.timeline [data-later='true'] {
+  opacity: 0.45;
+}
+
+/* On the hairline, at its end, where nobody can pull the knob yet. */
+.coming {
+  position: absolute;
+  top: 14px;
+  right: 0;
+  padding-left: var(--space-1);
+  background: var(--deep);
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+  line-height: 1;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.coming[data-waits='true'] {
+  color: var(--on-deep);
 }
 
 .charts {

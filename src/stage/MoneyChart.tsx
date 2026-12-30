@@ -1,5 +1,5 @@
 import { area as areaPath, line as linePath } from 'd3-shape';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 import { pointIn } from '../app/bigScreen';
 import { useGlide } from '../curves/useGlide';
@@ -25,6 +25,7 @@ import { ChangeBar, mostOf, sayLeft } from '../design/values';
 import { lettersIn } from './shares';
 import { useSpoken } from './spoken';
 import { useTour } from './tour';
+import { isWhole } from './whole';
 import { metricChange, metricWords, MOST_TIMES, timesWords } from './words';
 
 interface Props {
@@ -151,7 +152,7 @@ export function MoneyChart({ id, run, clock, ranges }: Props) {
             ? 'lowest 20% have almost nothing'
             : isRough
               ? roughChange(value, baseline)
-              : metricChange(id, value, baseline, words, entry < lastChange)}
+              : metricChange(id, value, baseline, words, entry < lastChange || !isWhole(run))}
           {id === 'gini' && isWorld(run) && (
             <span className={styles.typical}>, typical country</span>
           )}
@@ -219,6 +220,17 @@ function shownSeries(run: Run, id: MetricId, country: Country | undefined) {
   return { name, short: name, ...run.metrics[id] };
 }
 
+/** Whether months were added to a run that was there already. */
+function useGrew(last: number): boolean {
+  const [seen, setSeen] = useState({ last, grew: false });
+  if (seen.last === last) {
+    return seen.grew;
+  }
+  const next = { last, grew: last > seen.last };
+  setSeen(next);
+  return next.grew;
+}
+
 /** The two lines of a series, with a dot at the month that plays. A click or a drag goes to a month. */
 export function ChartLines({
   values,
@@ -241,7 +253,9 @@ export function ChartLines({
   const dotRef = useRef<SVGCircleElement>(null);
   const width = size?.width ?? 0;
   const height = size?.height ?? 0;
-  const months = values.length - 1;
+  // The first months of a run stand where they will stand when all are there.
+  const { months } = clock;
+  const last = values.length - 1;
   const clipId = useId();
   const fadeId = useId();
   const boxId = useId();
@@ -256,18 +270,23 @@ export function ChartLines({
     () => extentOf(values, baseline, band),
     [values, baseline, band],
   );
-  const scale = useMemo(() => {
+  const reach = useMemo(() => {
     let { low, high } = { low: extent.low, high: extent.high };
     beside?.forEach(value => {
       low = Math.min(low, value);
       high = Math.max(high, value);
     });
     const missing = Math.max(0, Math.abs(baseline) * LEAST_RANGE - (high - low)) / 2;
-    low -= missing;
-    high += missing;
-    return (value: number) =>
-      PAD + (1 - (value - low) / Math.max(1e-12, high - low)) * Math.max(0, height - 2 * PAD);
-  }, [extent.low, extent.high, beside, baseline, height]);
+    return [low - missing, high + missing] as const;
+  }, [extent.low, extent.high, beside, baseline]);
+  // More months can only widen the scale. The lines ease into it, so that nobody takes it for a jump of the numbers.
+  const grew = useGrew(last);
+  const [low = 0, high = 0] = useGlide(reach, !grew || range !== undefined);
+  const scale = useCallback(
+    (value: number) =>
+      PAD + (1 - (value - low) / Math.max(1e-12, high - low)) * Math.max(0, height - 2 * PAD),
+    [low, high, height],
+  );
 
   const [sure, lessSure] = useMemo(() => {
     const between = (from: (k: number) => number, to: readonly number[]) =>
@@ -290,7 +309,7 @@ export function ChartLines({
   useEffect(() => {
     const move = () => {
       const time = clock.now();
-      const k = Math.min(months - 1, Math.floor(time));
+      const k = Math.max(0, Math.min(last - 1, Math.floor(time)));
       const value = values[k]! + (values[k + 1]! - values[k]!) * (time - k);
       const x = (time / months) * width;
       playedRef.current?.setAttribute('width', String(x));
@@ -299,7 +318,7 @@ export function ChartLines({
     };
     move();
     return clock.subscribe(move);
-  }, [clock, values, months, width, scale]);
+  }, [clock, values, months, last, width, scale]);
 
   const seek = (event: PointerEvent<HTMLDivElement>) => {
     if (event.buttons === 1) {

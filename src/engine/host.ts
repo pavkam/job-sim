@@ -7,6 +7,7 @@ import {
   type DifferenceRanges,
   type EffectRecord,
   type Explanation,
+  type Progress,
   type Question,
   type Ranges,
   type Run,
@@ -30,7 +31,7 @@ import { TAXONOMY } from './taxonomy';
 import { tiesFrom } from './ties';
 import { roughSeriesOf, WORLD_DRAWS } from './rough';
 import { paceFor, type Pace } from './pace';
-import { runWorldPaced, scenarioIn, type LinkedWorld, type Report } from './world';
+import { runWorldPaced, scenarioIn, type LinkedWorld, type OnPart, type Report } from './world';
 
 export interface Host {
   readonly taxonomy: () => Taxonomy;
@@ -54,7 +55,7 @@ export interface Host {
     scenario: Scenario,
     other: string,
   ) => Promise<Contrast | number | undefined>;
-  readonly world: (scenario: Scenario, report?: Report) => Promise<WorldRun>;
+  readonly world: (scenario: Scenario, report?: Report, onPart?: OnPart) => Promise<WorldRun>;
   readonly runInWorld: (scenario: Scenario, iso3: string, report?: Report) => Promise<Run>;
   readonly explain: (question: Question) => Promise<Explanation>;
   readonly effects: () => Promise<EffectRecord[]>;
@@ -65,24 +66,26 @@ export interface Host {
 
 /**
  * Remembers the newest answers, because the (i) asks several questions about the run on screen, and about the same run without
- * an answer to the job losses. All who wait hear progress.
+ * an answer to the job losses. All who wait hear what is told on the way: progress, and from the world its first months too.
  */
-function keepLast<T>(
-  work: (scenario: Scenario, report: Report, pace: Pace) => Promise<T>,
+function keepLast<T, Heard = Progress>(
+  work: (scenario: Scenario, tell: (heard: Heard) => void, pace: Pace) => Promise<T>,
   most = 1,
-): ((scenario: Scenario, report?: Report) => Promise<T>) & { forget(key: string): void } {
+): ((scenario: Scenario, hear?: (heard: Heard) => void) => Promise<T>) & {
+  forget(key: string): void;
+} {
   interface Kept {
     readonly answer: Promise<T>;
-    readonly reports: Set<Report>;
+    readonly listeners: Set<(heard: Heard) => void>;
     readonly stop: { cancelled: boolean };
   }
   const kept = new Map<string, Kept>();
   const begin = (scenario: Scenario, key: string): Kept => {
-    const reports = new Set<Report>();
+    const listeners = new Set<(heard: Heard) => void>();
     const stop = { cancelled: false };
     const answer = work(
       scenario,
-      part => reports.forEach(tell => tell(part)),
+      heard => listeners.forEach(hear => hear(heard)),
       paceFor(() => stop.cancelled),
     );
     answer.catch(() => {
@@ -91,9 +94,9 @@ function keepLast<T>(
         kept.delete(key);
       }
     });
-    return { answer, reports, stop };
+    return { answer, listeners, stop };
   };
-  const ask = (scenario: Scenario, report?: Report): Promise<T> => {
+  const ask = (scenario: Scenario, hear?: (heard: Heard) => void): Promise<T> => {
     const key = JSON.stringify(scenario);
     const one = kept.get(key) ?? begin(scenario, key);
     // The last one asked for is the last one to go.
@@ -103,8 +106,8 @@ function keepLast<T>(
     if (kept.size > most && oldest !== undefined) {
       kept.delete(oldest);
     }
-    if (report !== undefined) {
-      one.reports.add(report);
+    if (hear !== undefined) {
+      one.listeners.add(hear);
     }
     return one.answer;
   };
@@ -123,18 +126,21 @@ export function createHost(load: Load): Host {
   const library = openLibrary(load);
   /** The strengths of every draw of the world, the same for every scenario. */
   let worldDraws: ReturnType<typeof worldDrawsOf> | undefined;
-  const linked = keepLast(async (scenario, report, pace): Promise<LinkedWorld> => {
+  const linked = keepLast<LinkedWorld, Progress | WorldRun>(async (scenario, tell, pace) => {
     const [effects, countries] = await Promise.all([library.effects(), library.all()]);
     return runWorldPaced(
       scenario,
       countries,
       (country, own, abroad) => beginRun(country, own, effects, TAXONOMY, abroad),
-      report,
+      tell,
       pace,
+      tell,
     );
   });
-  const world = (scenario: Scenario, report?: Report): Promise<WorldRun> =>
-    linked(scenario, report).then(({ world: all }) => all);
+  const world = (scenario: Scenario, report?: Report, onPart?: OnPart): Promise<WorldRun> =>
+    linked(scenario, heard => ('countries' in heard ? onPart?.(heard) : report?.(heard))).then(
+      ({ world: all }) => all,
+    );
   const run = keepLast(async (scenario, report, pace): Promise<Run> => {
     if (scenario.where === WORLD) {
       return (await world(scenario, report)).total;
@@ -199,7 +205,10 @@ export function createHost(load: Load): Host {
     return contrasted.work;
   };
   const runInWorld = async (scenario: Scenario, iso3: string, report?: Report): Promise<Run> => {
-    const { world: all, abroad } = await linked(scenario, report);
+    const { world: all, abroad } = await linked(
+      scenario,
+      heard => 'countries' in heard || report?.(heard),
+    );
     if (iso3 === WORLD) {
       return all.total;
     }

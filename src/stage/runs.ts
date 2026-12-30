@@ -64,9 +64,17 @@ export const runInWorldFor = remembering<Run, [iso3: Iso3]>((tell, simulator, sc
   simulator.runInWorld(scenario, iso3, tell),
 );
 
+/** The months of a world that are worked out while the rest is still to come. */
+export interface FirstMonths {
+  readonly subscribe: (listener: () => void) => () => void;
+  /** The most there is so far. Undefined until the first of them are done. */
+  readonly newest: () => WorldRun | undefined;
+}
+
 interface WorldJob extends Job<WorldRun | undefined> {
   /** The sum of all countries, which is a run like any other. */
   readonly total: Promise<Run | undefined>;
+  readonly firstMonths: FirstMonths;
 }
 
 const newest = new WeakMap<Simulator, { readonly key: string; readonly job: WorldJob }>();
@@ -78,12 +86,26 @@ export function worldFor(simulator: Simulator, scenario: Scenario): WorldJob {
   if (known?.key === key) {
     return known.job;
   }
-  const started = withProgress(tell => simulator.world(scenario, tell));
+  let part: WorldRun | undefined;
+  const listeners = new Set<() => void>();
+  const started = withProgress(tell =>
+    simulator.world(scenario, tell, now => {
+      part = now;
+      listeners.forEach(listener => listener());
+    }),
+  );
   const total = tellsLike(
     started.promise.then(world => world?.total),
     started,
   );
-  const job = { ...started, total };
+  const firstMonths: FirstMonths = {
+    subscribe: listener => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+    newest: () => part,
+  };
+  const job = { ...started, total, firstMonths };
   newest.set(simulator, { key, job });
   const forget = () => {
     if (newest.get(simulator)?.job === job) {

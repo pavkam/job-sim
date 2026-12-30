@@ -13,7 +13,7 @@ import type { Future } from '../curves/futures';
 import { scenarioFor } from '../curves/useScenario';
 import type { Setup } from '../share/code';
 import { passOn, withProgress, type Job } from '../world/progress';
-import { runFor, runInWorldFor, worldFor } from './runs';
+import { runFor, runInWorldFor, worldFor, type FirstMonths } from './runs';
 import { isStopped, stop, type Question } from './stopped';
 
 export interface Watched {
@@ -78,6 +78,14 @@ export const worldOf = (simulator: Simulator, watched: Watched): Job<WorldRun | 
   watched.iso3 === WORLD && !isLeft(simulator, watched)
     ? worldFor(simulator, firstQuestion(watched).scenario)
     : NO_WORLD;
+
+const NO_MONTHS: FirstMonths = { subscribe: () => () => undefined, newest: () => undefined };
+
+/** The first months of the world, to play while the rest is worked out. Two futures wait for each other, so they have none. */
+export const firstMonthsOf = (simulator: Simulator, watched: Watched): FirstMonths =>
+  watched.iso3 === WORLD && !secondQuestion(watched) && !isLeft(simulator, watched)
+    ? worldFor(simulator, firstQuestion(watched).scenario).firstMonths
+    : NO_MONTHS;
 
 /** The run on the screen. For the world it is the sum of all countries, worked out once for both. */
 export function firstOf(simulator: Simulator, watched: Watched): Promise<Run | undefined> {

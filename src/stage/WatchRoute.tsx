@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { Navigate, useLocation, useParams } from 'react-router';
 import { withArticle } from '../app/names';
 import { useCountries, useCountry, useLoaded, useSimulator } from '../app/simulator';
@@ -13,6 +20,7 @@ import { WITHOUT_IT } from '../policies/words';
 import { PlaceContext } from './place';
 import {
   besideFor,
+  firstMonthsOf,
   firstOf,
   isLeft,
   leave,
@@ -35,6 +43,7 @@ import { useAsked } from './useAsked';
 import { SIGN_AFTER, useWaitSign } from './useWaitSign';
 import { Waiting } from './Waiting';
 import waiting from './waiting.module.css';
+import { isWhole } from './whole';
 import styles from './stage.module.css';
 
 /** Everything on the screen belongs to the same runs. */
@@ -102,7 +111,7 @@ export function WatchRoute() {
   const otherCountry = besideFor(watched);
   const otherPlace = countries?.find(one => one.iso3 === otherCountry)?.name ?? otherCountry ?? '';
   const {
-    value: run,
+    value: wholeRun,
     failed,
     reason,
     times,
@@ -123,11 +132,30 @@ export function WatchRoute() {
     isStopped,
   );
   const both = useMemo(() => inTurn(isPair ? [first, second] : [first]), [isPair, first, second]);
-  const { job } = useMemo(
-    () => ({ times, job: worldOf(simulator, watched) }),
+  const { job, firstMonths } = useMemo(
+    () => ({
+      times,
+      job: worldOf(simulator, watched),
+      firstMonths: firstMonthsOf(simulator, watched),
+    }),
     [simulator, watched, times],
   );
-  const { value: world } = useLoaded(job.promise);
+  const { value: wholeWorld } = useLoaded(job.promise);
+  const years = `${draft.from} to ${draft.to}`;
+  const key = `${within ? `${iso3}-in-${within}` : iso3} ${years}`;
+  // The last picture stays, with its month, until everything for the next one is there. Then people walk to their new places.
+  const [last, setLast] = useState<Picture | null>(null);
+  const part = useSyncExternalStore(firstMonths.subscribe, firstMonths.newest);
+  /** The first months play while the rest is worked out, unless someone wants to see a later one. */
+  const goesOn = sameMonth || last?.key === key;
+  const early = useMemo(() => {
+    const { kept } = useArrival.getState();
+    const wanted = start ?? (goesOn && kept?.years === years ? kept.month : 0);
+    return part && part.total.months >= wanted ? part : undefined;
+  }, [part, start, goesOn, years]);
+  // Both belong to the same months.
+  const world = wholeRun && wholeWorld ? wholeWorld : early;
+  const run = iso3 === WORLD ? ((wholeWorld ? wholeRun : undefined) ?? early?.total) : wholeRun;
   // Inside a world run the (i) asks about this country in that world, not about its own run without a shock.
   const asked = useMemo(
     () => (within ? { scenario: scenarioFor(within, watched.setup), inWorld: iso3 } : null),
@@ -149,8 +177,6 @@ export function WatchRoute() {
     run !== undefined &&
     (!isPair || beside !== null || otherFailed === true) &&
     (iso3 !== WORLD || world !== undefined);
-  const years = `${draft.from} to ${draft.to}`;
-  const key = `${within ? `${iso3}-in-${within}` : iso3} ${years}`;
   /** Another country goes on at the same month, playing or paused, so that a class can compare the two. */
   const { keep } = useArrival.getState();
   const tellTime = useCallback(
@@ -168,13 +194,11 @@ export function WatchRoute() {
     () => (ready && run ? { key, run, beside, asked, world: world ?? null } : null),
     [ready, key, run, beside, asked, world],
   );
-  // The last picture stays, with its month, until everything for the next one is there. Then people walk to their new places.
-  const [last, setLast] = useState<Picture | null>(null);
   if (next && next !== last) {
     setLast(next);
   }
   const picture = next ?? (last?.key === key ? last : null);
-  useOfferRun(picture?.run, picture?.beside);
+  useOfferRun(picture && isWhole(picture.run) ? picture.run : undefined, picture?.beside);
   // Whoever comes from another screen has waited there already, but hardly for the world (src/app/ahead.ts).
   const signed = useWaitSign(
     picture === null,
@@ -209,7 +233,13 @@ export function WatchRoute() {
       </h1>
       {/* It has to be there before the words come, or a screen reader may miss them. */}
       <p className={styles.spoken} role="status">
-        {isNext ? NEXT : signed ? 'Your scenario is being worked out' : ''}
+        {isNext
+          ? NEXT
+          : signed
+            ? 'Your scenario is being worked out'
+            : picture && !isWhole(picture.run)
+              ? 'The first months play. The later ones are still being worked out'
+              : ''}
       </p>
       {isNext && (
         <p className={waiting.again} aria-hidden="true">

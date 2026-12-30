@@ -2,8 +2,11 @@
 
 export interface Steps {
   readonly lowest: number;
+  /** The four values between the five colours. */
   readonly breaks: readonly number[];
   readonly highest: number;
+  /** The last colour also holds everything above `highest`. */
+  readonly isOpen?: boolean;
 }
 
 const NUMBER = /[−+-]?\$?[\d.,]+(?:k|m|bn|tn)?/;
@@ -31,7 +34,7 @@ function unitOf(text: string): string | undefined {
  */
 export function stepLabels(
   format: (value: number) => string,
-  { lowest, breaks, highest }: Steps,
+  { lowest, breaks, highest, isOpen = false }: Steps,
 ): string[] {
   const all = [lowest, ...breaks, highest].map(value => format(value));
   const units = all.map(unitOf);
@@ -47,6 +50,7 @@ export function stepLabels(
       return number;
     }
     // Short, so it doesn't run into the label before it: "26.8m".
-    return `${number}${units[index] ?? (index === last && text.includes('%') ? '%' : '')}`;
+    const unit = units[index] ?? (index === last && text.includes('%') ? '%' : '');
+    return `${number}${unit}${isOpen && index === last ? '+' : ''}`;
   });
 }

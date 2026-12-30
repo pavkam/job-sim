@@ -21,7 +21,7 @@ export function Caption({ run, clock }: Props) {
   const inPlace = usePlaceIn();
   const navigate = useNavigate();
   const asked = useAsked(run);
-  const atEnd = useEntry(clock) >= run.months;
+  const atEnd = useEntry(clock) >= clock.months;
   return (
     <div className={styles.caption}>
       <div aria-live="polite">
