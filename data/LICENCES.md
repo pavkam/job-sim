@@ -14,7 +14,7 @@ Looked up on 2026-12-29 and 2026-12-30. This is a guide, not legal advice. If yo
 | CIA, The World Factbook (religion) | Public domain, as a work of the US government | The CIA ended the Factbook on 4 February 2026. We read its last edition, of January 2026, from a weekly copy |
 | BIS (interest rates of central banks) | [Free to use](https://data.bis.org/help/legal) with the BIS named, also in something that is sold if it doesn't cost more for it | Nothing may look as if the BIS stood behind it |
 | US Census Bureau, Bureau of Labor Statistics, Federal Reserve | Public domain | |
-| WHO (second values in `data/checks`) | WHO terms for datasets: use for public health purposes, shown unchanged, with the source named | **Not for commercial use** |
+| WHO (second values in `data/checks`, and the ranges of infant deaths in `data/errors`) | WHO terms for datasets: use for public health purposes, shown unchanged, with the source named. Its data on infant deaths: CC BY-NC-SA 3.0 IGO | **Not for commercial use.** We write the ranges as shares: deaths per 1,000 births, divided by 1,000 |
 | UN Comtrade, through WITS (second values in `data/checks`) | Free apps and fewer than 100,000 records need no permission | We keep a few hundred |
 | Singapore Department of Statistics, SingStat (jobs by kind of business) | No licence is named on its site or in its Table Builder | We keep shares, not its table |
 | Ministry of Manpower, Singapore (one count: foreign domestic workers) | Its terms of use: no reuse for commercial purposes without its written permission | **Not for commercial use** |

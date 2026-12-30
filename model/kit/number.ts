@@ -76,6 +76,8 @@ export interface Part {
   readonly from: Place;
   readonly method?: Method;
   readonly value: unknown;
+  /** What the publisher says about how far off it may be, and where. */
+  readonly error?: PublishedError;
 }
 
 /** The source gives no error. That isn't an error of 0: everything worked out from this number says so. */
@@ -88,6 +90,12 @@ export const notStated = 'not stated';
 export type Spread =
   number | { readonly low: number; readonly high: number; readonly covers?: 0.9 | 0.95 | 0.99 };
 export type ErrorSaid = Spread | typeof notStated;
+/** For a table, one for each cell that has one. */
+export type Errors<V> = V extends number ? Spread : { readonly [K in keyof V]?: Errors<V[K]> };
+export interface PublishedError {
+  readonly said: unknown;
+  readonly from: Place;
+}
 const STANDARD_ERRORS = { 0.9: 1.6449, 0.95: 1.96, 0.99: 2.5758 } as const;
 
 /** One standard error, whichever way the error was said. */
@@ -209,7 +217,8 @@ class Known<U extends Unit, V = number> implements Sealed {
     if (before !== undefined) {
       return before;
     }
-    const parts = this.parts.flatMap(({ value, from, ...rest }) => {
+    const parts = this.parts.flatMap(({ value, from, error, ...rest }) => {
+      const said = (error?.said as Readonly<Record<string, unknown>> | undefined)?.[name];
       const own = (value as Readonly<Record<string, unknown>>)[name];
       const { at, note } = from;
       const place = {
@@ -217,7 +226,16 @@ class Known<U extends Unit, V = number> implements Sealed {
         at: textAt(at, name),
         ...(note !== undefined && { note: textAt(note, name) }),
       };
-      return own === undefined ? [] : [{ ...rest, from: place, value: own }];
+      return own === undefined
+        ? []
+        : [
+            {
+              ...rest,
+              from: place,
+              value: own,
+              ...(error !== undefined && said !== undefined && { error: { ...error, said } }),
+            },
+          ];
     });
     const value = this.value[name];
     if (value === undefined || value === null || parts.length === 0) {
@@ -227,10 +245,27 @@ class Known<U extends Unit, V = number> implements Sealed {
       unit: this.unit,
       value,
       parts,
-      said: notStated,
+      said: typeof value === 'number' ? saidIn(parts) : notStated,
     });
     this.#cells.set(name, cell);
     return cell;
+  }
+
+  /** The error that the publisher gives for this number, and where. For a table, by cell. */
+  within(said: Errors<V>, from: Place): Known<U, V> {
+    const [part, ...others] = this.parts;
+    if (part === undefined || others.length > 0 || part.error !== undefined) {
+      throw new Error('Give each published number its error once, before it is joined or used');
+    }
+    checkedAll(this.value, said);
+    const parts = [{ ...part, error: { said, from: published(from) } }];
+    return make({
+      unit: this.unit,
+      value: this.value,
+      parts,
+      said: typeof this.value === 'number' ? saidIn(parts) : notStated,
+      ...(this.what !== undefined && { what: this.what }),
+    });
   }
 
   multiply<B extends Unit>(
@@ -354,6 +389,29 @@ const worded = (text: string, who: string): string => {
   }
   return text;
 };
+/** What is said about one number. */
+const saidIn = (parts: readonly Part[]): ErrorSaid =>
+  (parts[0]?.error?.said as Spread | undefined) ?? notStated;
+const isSpread = (said: unknown): said is Spread =>
+  typeof said === 'number' ||
+  (typeof (said as { low?: unknown }).low === 'number' &&
+    typeof (said as { high?: unknown }).high === 'number');
+function checkedAll(value: unknown, said: unknown): void {
+  if (typeof value === 'number') {
+    if (!isSpread(said)) {
+      throw new Error('One number has one error');
+    }
+    checked(value, said);
+    return;
+  }
+  for (const [name, own] of Object.entries(said as Readonly<Record<string, unknown>>)) {
+    const cell = (value as Readonly<Record<string, unknown>>)[name];
+    if (cell === undefined) {
+      throw new Error(`An error for ${name}, which isn't in the table`);
+    }
+    checkedAll(cell, own);
+  }
+}
 const sameUnitOf = (all: readonly Sealed[]): Unit | undefined =>
   all.every(({ unit }) => unit === all[0]!.unit) ? all[0]!.unit : undefined;
 const sameUnit = <U extends Unit>(all: readonly Single[]): U | undefined =>
@@ -484,7 +542,14 @@ export const statistic = <U extends Unit>(
   checked(is.value, error);
   return make({
     ...is,
-    parts: [{ quality: 'measured', from: published(from), value: is.value }],
+    parts: [
+      {
+        quality: 'measured',
+        from: published(from),
+        value: is.value,
+        ...(error !== notStated && { error: { said: error, from } }),
+      },
+    ],
     what: worded(description, 'A statistic'),
     said: error,
   });

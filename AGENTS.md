@@ -43,6 +43,7 @@ The user, 2026-12-28: "all data has to be double checked, when there is no data 
 
 ### File formats
 - `data/facts/<topic>.csv`: `iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note`. One number a row. `category` is a taxonomy ID or empty. The world is `WLD`. `method_id` is required for `estimated` and for anything we calculated.
+- `data/errors/<topic>.csv`: `iso3,indicator,category,low,high,covers,source_id,locator`. The range that a publisher states for a fact, and what it covers (0.9, 0.95 or 0.99). Only for the same edition as the fact. No row means that no error is known to us.
 - `data/sources/<topic>.csv`: `source_id,title,publisher,url,accessed,licence`
 - `data/methods/<topic>.csv`: `method_id,title,explanation,formula,inputs`. The explanation is shown in the app. A blank line in it begins a new paragraph, and a first line of its own without a point at its end is the title of that paragraph. `inputs` lists indicators or effect IDs.
 - `data/checks/<topic>.csv`: `iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note`. `check` is `second_source`, `total`, `range` or `source_reread`. `result` is `agrees`, `differs_explained`, `differs_open` or `no_second_source`. Two more columns may be there: `second_year`, the year of the second value where it isn't ours, and `compared_value`, our number that it was compared with, in our unit, where that isn't the value of the record.

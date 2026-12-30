@@ -32,6 +32,10 @@ const read = folder =>
     .filter(f => f.endsWith('.csv'))
     .flatMap(f => parseCsv(readFileSync(`data/${folder}/${f}`, 'utf8')));
 const rows = read('facts');
+/** What publishers say about how far off their numbers may be, by fact. */
+const errors = Object.fromEntries(
+  read('errors').map(one => [[one.iso3, one.indicator, one.category].join('~'), one]),
+);
 const places = Object.fromEntries(
   parseCsv(readFileSync('data/taxonomy/countries.csv', 'utf8')).map(one => [one.iso3, one]),
 );
@@ -297,6 +301,33 @@ const placeOf = (cells, brief) => {
   }
   return all.join(', ').length <= 90 ? q(all.join(', ')) : (text(cells, 'locator') ?? "''");
 };
+/** The published error of a part, one for each cell that has one. */
+const errorOf = own => {
+  const found = own.flatMap(cell => {
+    const error = errors[[cell.iso3, cell.indicator, cell.category].join('~')];
+    return error ? [[cell, error]] : [];
+  });
+  if (found.length === 0) {
+    return '';
+  }
+  const [[first, { source_id: source, locator }]] = found;
+  if (
+    found.some(
+      ([cell, one]) =>
+        cell.category.includes('|') || one.source_id !== source || one.locator !== locator,
+    )
+  ) {
+    throw new Error(
+      `${first.iso3} ${first.indicator}: errors from several places, or in a table of two axes, have no form here yet`,
+    );
+  }
+  const said = ({ low, high, covers }) => `{ low: ${low}, high: ${high}, covers: ${covers} }`;
+  const all =
+    first.category === ''
+      ? said(found[0][1])
+      : `{ ${found.map(([cell, one]) => `${key(cell.category)}: ${said(one)}`).join(', ')} }`;
+  return `.within(${all}, from.${sourceName[source]}.at(${q(locator)}, ${first.year}))`;
+};
 /** The text of one fact, in as few parts as its origins allow. In `brief`, for a file that people read. */
 function fact(cells, used, big, brief = false) {
   const id = cells[0].indicator;
@@ -370,7 +401,7 @@ function fact(cells, used, big, brief = false) {
     if (first.quality === 'estimated') {
       return `estimated(${value}, ${how}, ${from})`;
     }
-    return `${first.quality}(${value}, ${from}${how ? `, ${how}` : ''})`;
+    return `${first.quality}(${value}, ${from}${how ? `, ${how}` : ''})${errorOf(own)}`;
   });
   if (parts.length > 1) {
     used.number.add('joined');

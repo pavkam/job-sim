@@ -107,6 +107,193 @@ export const jacobsonLindeRoszbach2011 = source({
   url: 'https://www.riksbank.se/globalassets/media/forskning/medarbetare/2011/jacobsonlinderoszbach_2011_final.pdf',
   read: '2026-12-29',
 });
+export const benefitLawBra = source({
+  title: 'New amounts of the unemployment benefit for 2026',
+  publisher: 'Agência Gov, Brazil',
+  url: 'https://agenciagov.ebc.com.br/noticias/202601/mte-reajusta-valores-do-beneficio-seguro-desemprego',
+  read: '2026-12-30',
+});
+export const benefitLawBraLaw = source({
+  title: 'Law 7998 of 1990 on the unemployment benefit',
+  publisher: 'Presidency of the Republic, Brazil',
+  url: 'https://www.planalto.gov.br/ccivil_03/leis/l7998.htm',
+  read: '2026-12-30',
+});
+export const benefitLawVnm = source({
+  title: 'Law on employment, article 39, consolidated text of 2026',
+  publisher: 'Government of Viet Nam',
+  url: 'https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/217-vbhn-vpqh.signed.pdf',
+  read: '2026-12-30',
+});
+export const benefitLawSecondVnm = source({
+  title: 'Changes to unemployment allowance entitlements from January 1, 2026',
+  publisher: 'LuatVietnam',
+  url: 'https://english.luatvietnam.vn/legal-updates/changes-to-unemployment-allowance-entitlements-from-january-1-2026-892-102953-article.html',
+  read: '2026-12-30',
+});
+export const benefitLawPhl = source({
+  title: 'Republic Act 11199, Social Security Act of 2018, section 14-B',
+  publisher: 'The LawPhil Project',
+  url: 'https://lawphil.net/statutes/repacts/ra2019/ra_11199_2019.html',
+  read: '2026-12-30',
+});
+export const benefitLawIdn = source({
+  title: 'Job loss insurance, benefits and who may join',
+  publisher: 'BPJS Ketenagakerjaan',
+  url: 'https://www.bpjsketenagakerjaan.go.id/jaminan-kehilangan-pekerjaan.html',
+  read: '2026-12-30',
+});
+export const benefitLawArg = source({
+  title: 'Resolution on the minimum wage and the unemployment benefit, 2026',
+  publisher: 'Consejo Nacional del Empleo, la Productividad y el Salario Mínimo, Vital y Móvil',
+  url: 'https://www.argentina.gob.ar/normativa/nacional/429565/texto',
+  read: '2026-12-30',
+});
+export const benefitLawArgLaw = source({
+  title: 'Law 24013 on employment, articles 117 and 118',
+  publisher: 'Government of Argentina',
+  url: 'https://www.argentina.gob.ar/normativa/nacional/ley-24013-412/actualizacion',
+  read: '2026-12-30',
+});
+export const benefitLawIrn = source({
+  title: 'Unemployment insurance law, article 7',
+  publisher: 'Research Center of the Islamic Parliament of Iran',
+  url: 'https://rc.majlis.ir/fa/law/show/91821',
+  read: '2026-12-30',
+});
+export const benefitLawOmn = source({
+  title: 'Social Protection Law, articles 115 and 119',
+  publisher: 'Decree',
+  url: 'https://decree.om/2023/rd20230052/',
+  read: '2026-12-30',
+});
+export const benefitLawBhr = source({
+  title: 'Law 4 of 2019 amending the law on insurance against unemployment',
+  publisher: 'Legislation and Legal Opinion Commission, Bahrain',
+  url: 'https://www.lloc.gov.bh/FullEn/K0419.docx',
+  read: '2026-12-30',
+});
+export const benefitLawBhrLaw = source({
+  title: 'Decree-law 78 of 2006 on insurance against unemployment',
+  publisher: 'Legislation and Legal Opinion Commission, Bahrain',
+  url: 'https://lloc.gov.bh/FullEn/L7806.docx',
+  read: '2026-12-30',
+});
+export const benefitLawEgy = source({
+  title: 'Law 148 of 2019 on social insurance and pensions, articles 88 and 89, in English',
+  publisher: 'Andersen Egypt',
+  url: 'https://eg.andersen.com/wp-content/uploads/2025/06/Law-No.-148-of-the-Year-2019-1.pdf',
+  read: '2026-12-30',
+});
+export const benefitLawChl = source({
+  title:
+    'Upper and lower amounts of the solidarity fund for the unemployed, March 2026 to February 2027',
+  publisher: 'Diario Oficial de la República de Chile',
+  url: 'https://www.diariooficial.interior.gob.cl/publicaciones/2026/03/05/44392/01/2775172.pdf',
+  read: '2026-12-30',
+});
+export const benefitLawSecondChl = source({
+  title: 'Asking for the unemployment insurance to be paid',
+  publisher: 'ChileAtiende',
+  url: 'https://www.chileatiende.gob.cl/fichas/62932-solicitud-del-pago-del-seguro-de-cesantia',
+  read: '2026-12-30',
+});
+export const benefitLawTha = source({
+  title: 'Social security raises the unemployment benefit from 50% to 60%',
+  publisher: 'Thai PBS Policy Watch',
+  url: 'https://policywatch.thaipbs.or.th/article/life-13',
+  read: '2026-12-30',
+});
+export const benefitLawRus = source({
+  title: 'Who gets unemployment benefits and how they are counted',
+  publisher: 'Parlamentskaya Gazeta',
+  url: 'https://www.pnp.ru/social/komu-polozheno-posobie-po-bezrabotice-i-kak-ego-rasschityvayut.html',
+  read: '2026-12-30',
+});
+export const benefitLawZaf = source({
+  title: 'Unemployment Insurance Act 63 of 2001, schedules 2 and 3',
+  publisher: 'Government of South Africa',
+  url: 'https://www.gov.za/sites/default/files/gcis_document/201409/a63-010.pdf',
+  read: '2026-12-30',
+});
+export const benefitLawZafChange = source({
+  title: 'Unemployment Insurance Amendment Act 10 of 2016',
+  publisher: 'Parliament of South Africa',
+  url: 'https://www.parliament.gov.za/storage/app/media/Acts/2016/Act_10_of_2016_Unemployment_Insurance_Amendment_Act.pdf',
+  read: '2026-12-30',
+});
+export const benefitLawZafCeiling = source({
+  title: 'Pay on which contributions to the unemployment fund are due',
+  publisher: 'South African Revenue Service',
+  url: 'https://www.sars.gov.za/latest-news/unemployment-insurance-fund-uif-contributions/',
+  read: '2026-12-30',
+});
+export const benefitLawChn = source({
+  title: "Social Insurance Law of the People's Republic of China, articles 46 and 47",
+  publisher: 'State Council of China',
+  url: 'https://www.gov.cn/guoqing/2021-10/29/content_5647616.htm',
+  read: '2026-12-30',
+});
+export const benefitLawChnLevel = source({
+  title: 'Unemployment benefit to rise step by step to 90% of the minimum wage',
+  publisher: 'National Development and Reform Commission, China',
+  url: 'https://www.ndrc.gov.cn/fggz/jyysr/jysrsbxf/202206/t20220627_1328819.html',
+  read: '2026-12-30',
+});
+export const benefitLawUkr = source({
+  title: 'The unemployed under martial law, what the law changes',
+  publisher: 'Ukrainian Parliament Commissioner for Human Rights',
+  url: 'https://www.ombudsman.gov.ua/news_details/status-bezrobitnogo-v-umovah-voyennogo-chasu-noveli-zakonodavstva',
+  read: '2026-12-30',
+});
+export const benefitLawSecondUkr = source({
+  title: 'The longest time of unemployment benefits under martial law',
+  publisher: 'Debet-Kredit',
+  url: 'https://news.dtkt.ua/society/community/87611-iakii-maksimalnii-termin-nadannia-dopomogi-po-bezrobittiu-pid-cas-diyi-vs',
+  read: '2026-12-30',
+});
+export const benefitLawCoe = source({
+  title: 'MISSCEO 2022, comparative table on unemployment',
+  publisher: 'Council of Europe',
+  url: 'https://rm.coe.int/missceo-2022-unemployment-en/1680af75b7',
+  read: '2026-12-30',
+});
+export const benefitLawDza = source({
+  title: 'Social security of employees in Algeria',
+  publisher: 'CLEISS',
+  url: 'https://www.cleiss.fr/docs/regimes/regime_algerie_salaries.html',
+  read: '2026-12-30',
+});
+export const benefitLawTun = source({
+  title: 'Social security of employees in Tunisia',
+  publisher: 'CLEISS',
+  url: 'https://www.cleiss.fr/docs/regimes/regime_tunisie_salaries.html',
+  read: '2026-12-30',
+});
+export const benefitLawCpv = source({
+  title: 'Social security of employees in Cabo Verde',
+  publisher: 'CLEISS',
+  url: 'https://www.cleiss.fr/docs/regimes/regime_capvert.html',
+  read: '2026-12-30',
+});
+export const benefitLawCol = source({
+  title: 'Law 2225 of 2022 on the protection of the unemployed, article 4',
+  publisher: 'Ministry of Foreign Affairs of Colombia',
+  url: 'https://cancilleria.gov.co/sites/default/files/Normograma/docs/ley_2225_2022.htm',
+  read: '2026-12-30',
+});
+export const benefitLawLao = source({
+  title: 'Law on social security of 2013, articles 44 to 46, in English',
+  publisher: 'FAOLEX',
+  url: 'https://faolex.fao.org/docs/pdf/lao208893.pdf',
+  read: '2026-12-30',
+});
+export const benefitLawUzb = source({
+  title: 'How unemployment benefits change in Uzbekistan',
+  publisher: 'Spot.uz',
+  url: 'https://www.spot.uz/ru/2025/08/09/unemployment-benefit/',
+  read: '2026-12-30',
+});
 export const dellErbaHausmannPanizza2013 = source({
   title:
     "Debt Levels, Debt Composition, and Sovereign Spreads in Emerging and Advanced Economies. S. Dell'Erba, R. Hausmann and U. Panizza, CID Working Paper 263 (2013)",
@@ -1847,6 +2034,164 @@ export const imfBopIncome = source({
   url: 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,BOP/',
   read: '2026-12-30',
 });
+export const nbimAbout = source({
+  title: 'About the fund',
+  publisher: 'Norges Bank Investment Management',
+  url: 'https://www.nbim.no/en/about-us/about-the-fund/',
+  read: '2026-12-30',
+});
+export const norBudget2026 = source({
+  title: 'National Budget 2026, chapter 3.1, English translation',
+  publisher: 'Norwegian Ministry of Finance',
+  url: 'https://www.regjeringen.no/contentassets/6b87b3bf3f2d43cc813e09630547cc9c/engelsk_kap_3.1.pdf',
+  read: '2026-12-30',
+});
+export const ifswfKwt = source({
+  title: 'Self-assessment 2022: Kuwait Investment Authority',
+  publisher: 'International Forum of Sovereign Wealth Funds',
+  url: 'https://www.ifswf.org/assessment/kia-2022',
+  read: '2026-12-30',
+});
+export const ifswfAre = source({
+  title: 'Self-assessment 2025: Abu Dhabi Investment Authority',
+  publisher: 'International Forum of Sovereign Wealth Funds',
+  url: 'https://www.ifswf.org/assessment/adia-2025',
+  read: '2026-12-30',
+});
+export const ifswfQat = source({
+  title: 'Self-assessment 2025: Qatar Investment Authority',
+  publisher: 'International Forum of Sovereign Wealth Funds',
+  url: 'https://www.ifswf.org/assessment/qia-2025',
+  read: '2026-12-30',
+});
+export const ifswfAze = source({
+  title: 'Self-assessment 2025: State Oil Fund of the Republic of Azerbaijan',
+  publisher: 'International Forum of Sovereign Wealth Funds',
+  url: 'https://www.ifswf.org/assessment/sofaz-2025',
+  read: '2026-12-30',
+});
+export const ifswfBwa = source({
+  title: 'Self-assessment 2025: Pula Fund',
+  publisher: 'International Forum of Sovereign Wealth Funds',
+  url: 'https://www.ifswf.org/assessment/pula-2025',
+  read: '2026-12-30',
+});
+export const ifswfTls = source({
+  title: 'Self-assessment 2025: Petroleum Fund of Timor-Leste',
+  publisher: 'International Forum of Sovereign Wealth Funds',
+  url: 'https://www.ifswf.org/assessment/tlpf-2025',
+  read: '2026-12-30',
+});
+export const ifswfNga = source({
+  title: 'Self-assessment 2025: Nigeria Sovereign Investment Authority',
+  publisher: 'International Forum of Sovereign Wealth Funds',
+  url: 'https://www.ifswf.org/assessment/nsia-2025',
+  read: '2026-12-30',
+});
+export const ifswfOmn = source({
+  title: 'Self-assessment 2025: Oman Investment Authority',
+  publisher: 'International Forum of Sovereign Wealth Funds',
+  url: 'https://www.ifswf.org/assessment/oia-2025',
+  read: '2026-12-30',
+});
+export const ifswfLby = source({
+  title: 'Self-assessment 2025: Libyan Investment Authority',
+  publisher: 'International Forum of Sovereign Wealth Funds',
+  url: 'https://www.ifswf.org/assessment/lia-2025',
+  read: '2026-12-30',
+});
+export const ifswfSgp = source({
+  title: 'Self-assessment 2025: GIC',
+  publisher: 'International Forum of Sovereign Wealth Funds',
+  url: 'https://www.ifswf.org/assessment/gic-2025',
+  read: '2026-12-30',
+});
+export const sgpNirc = source({
+  title: 'Net Investment Returns Contribution',
+  publisher: 'Ministry of Finance, Singapore',
+  url: 'https://www.mof.gov.sg/policies/reserves/net-investment-returns-contribution/',
+  read: '2026-12-30',
+});
+export const kwtDecree2026 = source({
+  title: 'Kuwaiti government to borrow from Future Generations Fund, 2 September 2026',
+  publisher: 'Arab News',
+  url: 'https://www.arabnews.pk/business/kuwaiti-government-to-borrow-from-future-generations-fund-3000122',
+  read: '2026-12-30',
+});
+export const kwtDecree2026B = source({
+  title: 'Kuwait allows borrowing from Future Generations Fund, 7 September 2026',
+  publisher: 'AGBI',
+  url: 'https://www.agbi.com/economy/2026/09/kuwait-allows-borrowing-from-future-generations-fund/',
+  read: '2026-12-30',
+});
+export const sofaz2025 = source({
+  title: 'Revenue and expenditure statement for January to December 2025',
+  publisher: 'State Oil Fund of the Republic of Azerbaijan',
+  url: 'https://oilfund.az/en/fund/press-room/news-archive/1759',
+  read: '2026-12-30',
+});
+export const kazPlan2027 = source({
+  title:
+    'Foreign-currency assets of the National Fund to increase to USD 70.6 billion by 2029, 25 August 2026',
+  publisher: 'Ministry of National Economy of the Republic of Kazakhstan',
+  url: 'https://www.gov.kz/memleket/entities/economy/press/news/details/1279482?lang=en',
+  read: '2026-12-30',
+});
+export const kazOil2027 = source({
+  title: 'What Kazakhstan expects to earn from oil in 2027, 15 October 2026',
+  publisher: 'The Astana Times',
+  url: 'https://astanatimes.com/2026/10/what-kazakhstan-expects-to-earn-from-oil-in-2027/',
+  read: '2026-12-30',
+});
+export const kazTransfers = source({
+  title:
+    "The transfer trap: why high oil prices aren't saving Kazakhstan's wealth fund, 15 April 2026",
+  publisher: 'Kursiv Media',
+  url: 'https://kz.kursiv.media/en/2026-04-15/engk-yeri-the-transfer-trap-why-high-oil-prices-arent-saving-kazakhstans-wealth-fund/',
+  read: '2026-12-30',
+});
+export const kazAssets2026 = source({
+  title: "Kazakhstan's National Fund earns KZT 10.2 trillion in 2025, 29 January 2026",
+  publisher: 'Kazinform',
+  url: 'https://qazinform.com/news/kazakhstans-national-fund-earns-kzt102tn-in-2025-driven-by-return-on-investment-7f474c',
+  read: '2026-12-30',
+});
+export const rusRule2026 = source({
+  title: 'Russia pauses budget rule changes as oil price spike eases pressure, 24 March 2026',
+  publisher: 'The Moscow Times',
+  url: 'https://www.themoscowtimes.com/2026/03/24/russia-pauses-budget-rule-changes-as-oil-price-spike-eases-pressure-reuters-a92320',
+  read: '2026-12-30',
+});
+export const ttoHsf = source({
+  title: 'Central government fiscal balance, Consolidated Fund and Heritage and Stabilisation Fund',
+  publisher: 'Ministry of Finance, Trinidad and Tobago',
+  url: 'https://www.finance.gov.tt/wp-content/uploads/2026/07/Central-Govt-Fiscal-Balance-Consolidate-and-HS-Funds.pdf',
+  read: '2026-12-30',
+});
+export const guyNrf2024 = source({
+  title: 'Natural Resource Fund, annual report 2024',
+  publisher: 'Ministry of Finance, Guyana',
+  url: 'https://finance.gov.gy/wp-content/uploads/2025/11/2024_NRF_Annual_Report_Final_Draft-JD0715_GE1507-Final-Print.pdf',
+  read: '2026-12-30',
+});
+export const dzaFrr = source({
+  title: 'Budget Algérie : le solde du FRR à un dinar, bientôt une tradition, 14 October 2025',
+  publisher: 'Maghreb Émergent',
+  url: 'https://maghrebemergent.news/fr/budget-algerie-le-solde-du-frr-a-un-dinar-bientot-une-tradition/',
+  read: '2026-12-30',
+});
+export const omnOia2025 = source({
+  title: 'OIA posts record OMR 2.9 billion profit in 2025',
+  publisher: 'Times of Oman',
+  url: 'https://timesofoman.com/article/171978-oia-posts-record-omr29-billion-profit-in-2025-ranks-3rd-globally',
+  read: '2026-12-30',
+});
+export const irqNoFund = source({
+  title: 'Report on public finances in Iraq, 11 May 2026',
+  publisher: 'The National',
+  url: 'https://thenationalnews.com/business/energy/2026/05/11/iraqs-pm-designate-confronts-worst-fiscal-crisis-in-decade-after-iran-war-oil-shock/',
+  read: '2026-12-30',
+});
 export const beaGuamGdp = source({
   title: 'Gross Domestic Product for Guam, 2022 (news release BEA 24-15, 15 April 2024)',
   publisher: 'U.S. Bureau of Economic Analysis',
@@ -3236,6 +3581,12 @@ export const fdicBankfindSummary = source({
   publisher: 'Federal Deposit Insurance Corporation',
   url: 'https://banks.data.fdic.gov/api/summary',
   read: '2026-12-29',
+});
+export const unIgme2020 = source({
+  title: 'Levels and trends in child mortality, report 2020, on the ranges of its estimates',
+  publisher: 'UN Inter-agency Group for Child Mortality Estimation',
+  url: 'https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/un-igme-child-mortality-report-2020.pdf.pdf',
+  read: '2026-12-30',
 });
 export const iloFarmStatus = source({
   title: 'Employment by sex, status in employment and economic activity',
@@ -5721,6 +6072,30 @@ export const dreesRsa2022 = source({
   publisher: 'DREES',
   url: 'https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2022-03/DD94.pdf',
   read: '2026-12-29',
+});
+export const taxLawRou = source({
+  title: 'Fiscal Code, Law 227 of 2015 with its changes',
+  publisher: 'FAOLEX',
+  url: 'https://faolex.fao.org/docs/pdf/rom232720.pdf',
+  read: '2026-12-30',
+});
+export const taxLawRouFree = source({
+  title: 'Ordinance 16 of 2022, the table of what stays free of tax',
+  publisher: 'National Agency for Fiscal Administration of Romania',
+  url: 'https://static.anaf.ro/static/10/Anaf/legislatie/OG_16_2022.pdf',
+  read: '2026-12-30',
+});
+export const taxLawRouMinimum = source({
+  title: 'Emergency ordinance 156 of 2024 with the minimum wage of 2025',
+  publisher: 'National Agency for Fiscal Administration of Romania',
+  url: 'https://static.anaf.ro/static/10/Anaf/legislatie/OUG_156_2024.pdf',
+  read: '2026-12-30',
+});
+export const eurostatAverageWorker = source({
+  title: 'Annual net earnings',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table',
+  read: '2026-12-30',
 });
 export const eurostatTemporary = source({
   title:

@@ -1,6 +1,13 @@
 /** Reads a number back: the formula it came from, each step with its source and error, and the same calculation with other inputs. */
 import type { MathNode } from '../../src/contract';
-import { standardError, worked, type Single, type Text, type Uncertainty } from './number';
+import {
+  standardError,
+  worked,
+  type Place,
+  type Single,
+  type Text,
+  type Uncertainty,
+} from './number';
 
 /** Goes through the calculation again, with each number that was given taken from `given`. One that is used twice is asked for once. */
 export function evaluate(result: Single, given: (input: Single) => number): number {
@@ -116,14 +123,22 @@ export interface Step {
   readonly formula?: string;
   readonly numbers?: string;
   readonly math?: { readonly formula: MathNode; readonly numbers: MathNode };
-  /** Where a number that was given comes from. */
-  readonly source?: {
-    readonly title: string;
-    readonly url: string;
-    readonly at: string;
-    readonly read: string;
-  };
+  /** Where a number that was given comes from, and where its error stands. */
+  readonly source?: StepSource;
+  readonly errorSource?: StepSource;
 }
+export interface StepSource {
+  readonly title: string;
+  readonly url: string;
+  readonly at: string;
+  readonly read: string;
+}
+const sourceOf = ({ source: { title, url, read }, at }: Place): StepSource => ({
+  title,
+  url,
+  at: firstOf(at),
+  read,
+});
 
 const inWords = ({ atLeast, notStated }: Uncertainty, unit: Single['unit']): string => {
   const known = atLeast > 0 ? `± ${say(atLeast, unit)}` : '';
@@ -160,7 +175,7 @@ export function stepsOf(result: Single): readonly Step[] {
     if (!shown || (inner !== undefined && given === undefined && inner.made.how === 'exact')) {
       return;
     }
-    const from = one.parts[0]?.from;
+    const { from, error } = one.parts[0] ?? {};
     const worksOut = given === undefined && one.made.how !== 'exact';
     const [formula, numbers] = [written(one, byName), written(one, byValue)];
     const said = given?.said;
@@ -185,14 +200,8 @@ export function stepsOf(result: Single): readonly Step[] {
         numbers: numbers.text,
         math: { formula: ['math', {}, formula.math], numbers: ['math', {}, numbers.math] },
       }),
-      ...(from && {
-        source: {
-          title: from.source.title,
-          url: from.source.url,
-          at: firstOf(from.at),
-          read: from.source.read,
-        },
-      }),
+      ...(from && { source: sourceOf(from) }),
+      ...(error && { errorSource: sourceOf(error.from) }),
     });
   };
   visit(result, true);

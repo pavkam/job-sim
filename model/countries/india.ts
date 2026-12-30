@@ -98,9 +98,9 @@ export const india = countryModel({
 
   jobLoss: {
     benefit: estimated(
-      share(0.59),
+      share(0.55),
       method.fillMedian,
-      from.ourFill.at('Median of 39 countries: all countries', 2025, note.benefitReplacement2),
+      from.ourFill.at('Median of 4 countries: Lower-middle income', 2025, note.benefitReplacement2),
     ),
     benefitReaches: measured(
       share(0),

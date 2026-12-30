@@ -654,6 +654,12 @@ export const households = {
       2025,
       'Share of occupied homes lived in by their owner (Current Population Survey / Housing Vacancy Survey).',
     ),
+  ).within(
+    { low: 0.652, high: 0.662, covers: 0.9 },
+    from.censusHvs2025q4.at(
+      'Table 4, fourth quarter 2025: margin of error 0.5 points, for a 90% interval',
+      2025,
+    ),
   ),
   mortgagesUnpaid: estimated(
     share(0.0063),

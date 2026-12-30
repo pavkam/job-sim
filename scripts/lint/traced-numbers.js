@@ -43,8 +43,8 @@ const nameOf = ({ callee }) => {
   // table(unit, columns)(rows)
   return callee.type === 'CallExpression' ? nameOf(callee) : undefined;
 };
-const isAt = ({ callee }) =>
-  callee.type === 'MemberExpression' && !callee.computed && callee.property.name === 'at';
+const isMethod = ({ callee }, name) =>
+  callee.type === 'MemberExpression' && !callee.computed && callee.property.name === name;
 /** The calls around a node, from the inside out, each with the argument that the node stands in. */
 function* callsAround(node) {
   for (let [inner, outer] = [node, node.parent]; outer; [inner, outer] = [outer, outer.parent]) {
@@ -72,9 +72,10 @@ const bareNumbers = {
       }
       for (const [call, position] of callsAround(node)) {
         const name = nameOf(call);
-        // The year of a place, or the error of a statistic.
+        // The year of a place, or an error.
         if (
-          (isAt(call) && position === 1) ||
+          (isMethod(call, 'at') && position === 1) ||
+          (isMethod(call, 'within') && position === 0) ||
           UNITS.has(name) ||
           (SAY_ERROR.has(name) && position === 1)
         ) {

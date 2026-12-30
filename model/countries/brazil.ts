@@ -99,12 +99,12 @@ export const brazil = countryModel({
   /** What someone gets who loses a job with a contract. */
   jobLoss: {
     benefit: estimated(
-      share(0.59),
-      method.fillMedian,
-      from.ourFill.at(
-        'Median of 39 countries: Lower-middle income or Upper-middle income or High income',
-        2025,
-        note.benefitReplacement2,
+      share(0.6965),
+      method.benefitLaws,
+      from.benefitLawBra.at(
+        '"O que exceder a R$ 2.222,17 multiplica-se por 0,5 e soma-se com R$ 1.777,74"; benefit_law_bra_law: "5 (cinco) parcelas, se o trabalhador comprovar"',
+        2026,
+        'Bands of 2026 set against average pay of 2025. Five months from 24 months of work on, so the same at five years',
       ),
     ),
     benefitReaches: measured(

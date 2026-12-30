@@ -6,7 +6,7 @@ import { detailOf, type Country as EngineCountry, type Fact } from '../src/contr
 import { SECTIONS, type Section } from './bridge';
 import type { Country } from './kit/country';
 import type { Outward } from './kit/link';
-import type { Method, Part, Sealed, Source, Text } from './kit/number';
+import type { Method, Part, PublishedError, Sealed, Source, Text } from './kit/number';
 import { OUTWARD } from './links';
 import { detailPublishedLowered } from './methods';
 import { exposure } from './work/exposure';
@@ -20,6 +20,8 @@ export interface Packed {
   readonly at: string;
   readonly note: string;
   readonly method?: Method;
+  /** What the publisher says about how far off it may be. The app doesn't show it yet. */
+  readonly error?: PublishedError;
 }
 const LINKS = {
   sellsTo: 'exports_to',
@@ -51,8 +53,12 @@ export function factsOf(country: Country): ReadonlyMap<string, Packed> {
         `${country.code}: ${indicator} is an assumption or worked out, and the app can't show that yet`,
       );
     }
-    for (const { quality, from, method, value } of known.parts) {
+    for (const { quality, from, method, value, error } of known.parts) {
       for (const [names, one] of cellsOf(value)) {
+        const said = names.reduce<unknown>(
+          (all, name) => (all as Readonly<Record<string, unknown>> | undefined)?.[name],
+          error?.said,
+        );
         const key = names.length === 0 ? indicator : `${indicator}:${names.join('|')}`;
         if (facts.has(key)) {
           throw new Error(`${country.code} says ${key} twice`);
@@ -66,6 +72,7 @@ export function factsOf(country: Country): ReadonlyMap<string, Packed> {
           at: textOf(from.at, cell),
           note: textOf(from.note, cell),
           ...(method && { method }),
+          ...(error && said !== undefined && { error: { ...error, said } }),
         });
       }
     }

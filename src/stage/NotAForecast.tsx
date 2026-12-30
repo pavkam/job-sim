@@ -4,6 +4,7 @@ import { withArticle } from '../app/names';
 import { useCountries } from '../app/simulator';
 import type { Run } from '../contract';
 import { useShockFrom, useWorldRun } from '../world/context';
+import { tiedWords, useTiedHere } from '../world/tied';
 import { noLimitWords, outsideAt, reasonsAt, studiesAt } from './beyond';
 import type { StageClock } from './clock';
 import styles from './notice.module.css';
@@ -30,12 +31,13 @@ export function NotAForecast({ run, clock, className = '' }: Props) {
   const studies = studiesAt(run, entry);
   const isShockBeyond = shock !== null && (outside?.countries.includes(shock) ?? false);
   const isBeyond = reasons.length > 0 || isShockBeyond;
+  const tied = useTiedHere(run, entry);
   return (
-    <div className={`${styles.notice} ${className}`} data-beyond={isBeyond}>
+    <div className={`${styles.notice} ${className}`} data-beyond={isBeyond || tied !== undefined}>
       <span aria-live="polite">
         <button type="button" popoverTarget={whyId}>
           <svg viewBox="0 0 16 16" aria-hidden="true">
-            {isBeyond ? (
+            {isBeyond || tied ? (
               <path d="M8 1.6 15 14.2H1zM8 6.2v4M8 12v.2" />
             ) : (
               <>
@@ -44,10 +46,21 @@ export function NotAForecast({ run, clock, className = '' }: Props) {
               </>
             )}
           </svg>
-          {isBeyond ? 'Too extreme for this model' : 'Simulation, not a forecast'}
+          {isBeyond
+            ? 'Too extreme for this model'
+            : tied
+              ? 'Its loss is probably too large'
+              : 'Simulation, not a forecast'}
         </button>
       </span>
       <div id={whyId} popover="auto" className={styles.why}>
+        {tied && (
+          <p>
+            <b>{tiedWords(tied)}</b> When that money gets dearer, what the country sells gets dearer
+            abroad. The model then lets it lose buyers as if others made the same, also where it
+            sells oil or gas.
+          </p>
+        )}
         {isBeyond ? (
           <>
             {reasons.length > 0 && (

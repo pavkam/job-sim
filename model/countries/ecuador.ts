@@ -101,10 +101,10 @@ export const ecuador = countryModel({
 
   jobLoss: {
     benefit: estimated(
-      share(0.59),
+      share(0.5),
       method.fillMedian,
       from.ourFill.at(
-        'Median of 39 countries: Lower-middle income or Upper-middle income or High income',
+        'Median of 20 countries: Upper-middle income',
         2025,
         note.benefitReplacement2,
       ),

@@ -31,6 +31,12 @@ export const population = {
       2024,
       note.infantMortalityGirls,
     ),
+  ).within(
+    { low: 0.008193, high: 0.010798, covers: 0.9 },
+    from.whoGhoImr.at(
+      "MDG_0000000001, SEX_FMLE, 2024: Low and High, over 1,000. UN IGME's bounds, which hold 90% by its report of 2020 (un_igme_2020)",
+      2024,
+    ),
   ),
   boysLostInFirstYear: modelled(
     share(0.0124),
@@ -38,6 +44,12 @@ export const population = {
       'World Bank API, SP.DYN.IMRT.MA.IN, 2024',
       2024,
       note.infantMortalityBoys,
+    ),
+  ).within(
+    { low: 0.010833, high: 0.014117, covers: 0.9 },
+    from.whoGhoImr.at(
+      "MDG_0000000001, SEX_MLE, 2024: Low and High, over 1,000. UN IGME's bounds, which hold 90% by its report of 2020 (un_igme_2020)",
+      2024,
     ),
   ),
   deathsOfWorkingAge: estimated(
@@ -331,13 +343,9 @@ export const work = {
 
 export const jobLoss = {
   benefitMonths: estimated(
-    months(9),
+    months(8.5),
     method.fillMedian,
-    from.ourFill.at(
-      'Median of 39 countries: Lower-middle income or Upper-middle income or High income',
-      2025,
-      note.benefitMonths,
-    ),
+    from.ourFill.at('Median of 20 countries: Upper-middle income', 2025, note.benefitMonths),
   ),
   assistance: estimated(
     share(0.07),

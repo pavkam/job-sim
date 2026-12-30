@@ -115,6 +115,14 @@ export const bankLoansTo =
   'What banks in this country, also branches of foreign banks, lent to or keep with anyone there.';
 export const owesBanksAbroad =
   'Loans and deposits that banks in 46 countries have given to banks, companies, households and the state here.';
+export const benefitReplacement =
+  'Calculated by the OECD tax-benefit model from the rules in force';
+export const benefitReplacement2 =
+  'Estimated, not measured; donors have values from different years, reference year 2025';
+export const benefitMonths =
+  'Estimated, not measured; donors have values from different years, reference year 2025';
+export const benefitMonths2 = 'Every month the OECD gives, from 1 to 60';
+export const benefitSteps = 'Holds to month 60, the last in the table';
 export const budgetRuleLimit = 'A reference value. A country above it gets a procedure and a date';
 export const budgetRuleLimit2 =
   'A reference value: a country above it must bring its debt down, not at once';
@@ -388,13 +396,6 @@ export const benefitCoverage2 =
   'Zero means no unemployment benefit scheme or none paying out, as reported to ILO';
 export const benefitCoverage3 =
   'Zero means no unemployment benefit scheme or none paying out, as reported to ILO. ILO also has 2020 (0.0%), a pandemic year, not used';
-export const benefitReplacement =
-  'Calculated by the OECD tax-benefit model from the rules in force';
-export const benefitReplacement2 =
-  'Estimated, not measured; donors have values from different years, reference year 2025';
-export const benefitMonths =
-  'Estimated, not measured; donors have values from different years, reference year 2025';
-export const benefitMonths2 = 'Every month the OECD gives, from 1 to 60';
 export const mortgageDebt =
   'Estimated, not measured; donors have values from different years, reference year 2025';
 export const mortgageDebt2 =
@@ -405,6 +406,8 @@ export const consumerDebt2 =
   'Mortgage share of 76% is the median of 20 euro-area countries: this country publishes no split';
 export const badLoans =
   'Estimated, not measured; donors have values from different years, reference year 2025';
+export const actualRentShare =
+  'Rents at the market price and reduced ones. Rents that owners would pay to themselves are left out.';
 export const foreignDebtInCurrency =
   'Debt that the state, banks and companies owe abroad. Stakes in companies are not in it.';
 export const foreignDebtInCurrency2 =
@@ -532,8 +535,6 @@ export const homeTenureShare3 =
   'Share of households. Tenants who pay a reduced rent are in it too, as this country does not tell them apart.';
 export const actualRentShareByIncome =
   'Cut to all that this fifth spends on rent, with the rent that owners save.';
-export const actualRentShare =
-  'Rents at the market price and reduced ones. Rents that owners would pay to themselves are left out.';
 export const homeTenureByIncome =
   'Share of the households in this fifth of income, the first being the poorest.';
 export const homeTenureByIncome2 =

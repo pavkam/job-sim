@@ -19,6 +19,7 @@ tester.run('bare-numbers', bareNumbers, {
     "const a = assumption(years(2), { low: 1, high: 3 }, 'How long people wait');",
     "const a = estimated(table('share', INDUSTRIES)({ agri: [0.127, -0.5] }), method.fill, here);",
     "const a = joined(measured(list('dollars', { USA: 168_700 }), here), modelled(ofGdp({ income: 0.1 }), here));",
+    'const a = modelled(share(0.0108), here).within({ low: 0.0092, high: 0.0128, covers: 0.9 }, there);',
     'const first = all[0]; const next = k + 1;',
   ],
   invalid: [

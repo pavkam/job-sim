@@ -31,6 +31,12 @@ export const population = {
       2024,
       note.infantMortalityGirls,
     ),
+  ).within(
+    { low: 0.009196, high: 0.012834, covers: 0.9 },
+    from.whoGhoImr.at(
+      "MDG_0000000001, SEX_FMLE, 2024: Low and High, over 1,000. UN IGME's bounds, which hold 90% by its report of 2020 (un_igme_2020)",
+      2024,
+    ),
   ),
   boysLostInFirstYear: modelled(
     share(0.0136),
@@ -38,6 +44,12 @@ export const population = {
       'World Bank API, SP.DYN.IMRT.MA.IN, 2024',
       2024,
       note.infantMortalityBoys,
+    ),
+  ).within(
+    { low: 0.011565, high: 0.015986, covers: 0.9 },
+    from.whoGhoImr.at(
+      "MDG_0000000001, SEX_MLE, 2024: Low and High, over 1,000. UN IGME's bounds, which hold 90% by its report of 2020 (un_igme_2020)",
+      2024,
     ),
   ),
   deathsOfWorkingAge: estimated(
@@ -415,12 +427,12 @@ export const work = {
 
 export const jobLoss = {
   benefitMonths: estimated(
-    months(9),
-    method.fillMedian,
-    from.ourFill.at(
-      'Median of 39 countries: Lower-middle income or Upper-middle income or High income',
-      2025,
-      note.benefitMonths,
+    months(5),
+    method.benefitLaws,
+    from.benefitLawBra.at(
+      '"O que exceder a R$ 2.222,17 multiplica-se por 0,5 e soma-se com R$ 1.777,74"; benefit_law_bra_law: "5 (cinco) parcelas, se o trabalhador comprovar"',
+      2026,
+      'Bands of 2026 set against average pay of 2025. Five months from 24 months of work on, so the same at five years',
     ),
   ),
   assistance: estimated(

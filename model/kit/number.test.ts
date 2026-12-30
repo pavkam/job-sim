@@ -13,6 +13,7 @@ import {
   assumption,
   definition,
   dollarsAYear,
+  joined,
   measured,
   monthsAYear,
   notStated,
@@ -174,6 +175,35 @@ describe('numbers that know where they come from', () => {
         .error()
         .adds.map(({ input }) => input),
     ).toEqual([zero]);
+  });
+
+  it('a published error stays with its number, through tables, joints and calculations', () => {
+    const there = from.whoGhoImr.at('Low and High', 2025);
+    const table = joined(
+      measured(share({ d1: 0.4, d2: 0.5 }), here).within(
+        { d1: { low: 0.3355, high: 0.4645, covers: 0.95 } },
+        there,
+      ),
+      measured(share({ d3: 0.1 }), here),
+    );
+    // Half of the width, over 1.96.
+    expect(table.cell('d1').error().atLeast).toBeCloseTo(0.0645 / 1.96, 12);
+    expect(table.cell('d1').parts[0]!.error!.from).toBe(there);
+    expect(table.cell('d2').error().notStated).toEqual([table.cell('d2')]);
+    const { atLeast, notStated: without } = sum(table.cell('d1'), table.cell('d2')).error();
+    expect([atLeast, without.length]).toEqual([table.cell('d1').error().atLeast, 1]);
+    expect(stepsOf(table.cell('d1'))[0]).toMatchObject({
+      error: '± 3.291%',
+      errorSource: { at: 'Low and High' },
+    });
+
+    const one = measured(share(0.4), here);
+    expect(() => one.within({ low: 0.5, high: 0.6, covers: 0.9 }, there)).toThrow(
+      /around the value/,
+    );
+    expect(() => one.within(0.01, there).within(0.02, there)).toThrow(/once/);
+    expect(() => one.minus(one).within(0.01, there)).toThrow(/published number/);
+    expect(() => one.within(0.01, from.teamModel.at('We think so', 2025))).toThrow(/is ours/);
   });
 
   it('a cell of a table is the same number each time it is asked for', () => {

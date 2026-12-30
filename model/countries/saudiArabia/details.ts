@@ -327,7 +327,7 @@ export const jobLoss = {
   benefitMonths: estimated(
     months(9),
     method.fillMedian,
-    from.ourFill.at('Median of 38 countries: High income', 2025, note.benefitMonths),
+    from.ourFill.at('Median of 42 countries: High income', 2025, note.benefitMonths),
   ),
   assistance: estimated(
     share(0.07),

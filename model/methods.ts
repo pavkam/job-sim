@@ -26,6 +26,16 @@ export const shortDebtAbroad: Method = {
   explanation:
     "What the state, banks and companies owe abroad and must pay back within a year, over GDP. If lenders abroad stop renewing it, this is what the country must find in foreign money.\n\nIt counts debt that was made for a year or less. Longer debt that happens to end this year isn't in it. Where a country reports nothing there is no number, which doesn't mean that it owes nothing.",
 };
+export const benefitLaws: Method = {
+  title: 'What the law pays those who lose their job',
+  explanation:
+    'We read the law, or the page of the office that pays. Many laws pay more or longer to some than to others, so we always take the same person, the one of the OECD table: single, without children, with average pay, insured for 20 to 25 years, younger than 50, laid off by the employer and claiming for the first time. The note says what somebody gets after five years, where that is less.\n\nWhere a limit decides\nMany laws name a share of the pay and a highest sum. Where the pay of the average employee is above the limit, we divide the highest sum by that pay. Such a rate is ours and marked as estimated, because pay and limit are often of different years.\n\nBefore or after deductions\nThe laws count the pay before taxes and contributions, the OECD what is left after them. Our shares are therefore rather low beside those of the OECD.\n\nMonths\nBenefits that change from week to week are turned into the mean of each month. As with the OECD, the days one waits for the first payment are left out. The rate is that of the second month. The number of months counts those that still pay at least 90% of it.',
+};
+export const benefitStepsOecd: Method = {
+  title: 'Unemployment benefits month by month',
+  explanation:
+    'The OECD works out from the rules of each country what is left of the pay after tax in each month without work, up to month 60. We write down each month in which that share changes. It is for a single person without children who earned the average wage. Social assistance is left out, because it is a fact of its own.',
+};
 export const budgetRules: Method = {
   title: "What limits a state's budget",
   explanation:
@@ -455,6 +465,26 @@ export const foreignReckoned: Method = {
   title: 'What Kuwait owns abroad, with its state fund',
   explanation:
     'Kuwait tells the IMF what it earns abroad, with the income of its state fund, the Kuwait Investment Authority. What the fund owns is not in what the country reports, since the law forbids to say how much it has. So in the books the country would earn more on its shares in a year than they are worth.\n\nWe turn it round. We take what Kuwait earned on shares and on bonds and divide it by the return that the middle one of all other places earned on the same kind. Loans, reserves and stakes in companies stay as published.\n\nThe result is about a fifth above the published property and the size of the fund taken together. The U.S. State Department gives that size only as "more than 1 trillion dollars", early in the year. If the fund earns more than the middle place on what it owns, our number is too high.',
+};
+export const fundRule: Method = {
+  title: 'What the rules of a state fund say',
+  explanation:
+    "We read the law, the budget or the fund's own account of itself, and sorted what it says into a few kinds: which income goes in, and when money may come out. The words themselves stand in each record. A rule is what is written. States also change their rules when money is short, as Kuwait did in 2026.",
+};
+export const fundAbroadRead: Method = {
+  title: 'How much of a fund is abroad, where only words tell',
+  explanation:
+    'The fund says in words where it invests, but gives no number for all of it. We turned the words into a share, and each record says in which direction it may be wrong.',
+};
+export const fundAbroadPart: Method = {
+  title: 'How much of a fund is abroad',
+  explanation:
+    "What the fund's foreign part is worth, divided by all that it is worth. Both come from the same report.",
+};
+export const fundOutIn: Method = {
+  title: 'How much of the oil income the budget takes out again',
+  explanation:
+    'What the fund paid to the budget in a year, divided by what oil and gas brought into the fund in that year. Below 1 the fund grows from oil. Above 1 the state spends more than oil brings in, and what the fund earns, or the fund itself, pays for it.',
 };
 export const homeWorth: Method = {
   title: 'Rent, tax and upkeep beside what homes are worth',
@@ -1329,6 +1359,11 @@ export const assistanceCoverage: Method = {
   title: 'Who really gets basic income support',
   explanation:
     'The ILO reports how many vulnerable people social assistance reaches. We multiply by the share of eligible people who claim it, 66% in France, the best measured case we read. Those who do not qualify because a partner earns or they have savings are not taken out, so the figure is on the high side. For the countries where the ILO has no figure (26 of them) we take the middle reach of the countries that have a scheme.',
+};
+export const taxLaws: Method = {
+  title: 'The steps of income tax, read in the law',
+  explanation:
+    'The law says from which income on which share is taxed, and what stays free of tax. We work out the tax at every pay by these rules, for a person without a partner or children who earns only pay, and write down from which pay on one more unit of money is taxed at which rate.\n\nThe steps count pay before contributions\nMost laws tax only what is left after social contributions. We turn that around: where 35% goes to contributions and the tax is 10% of the rest, a step has 6.5%. So the steps can be laid over pay as it stands in the contract. They are multiples of average pay.\n\nA rate that falls again\nSome laws take the free amount away while pay rises. In that stretch one more unit of money is taxed higher than above it. That is the law, not a mistake.\n\nThe script stops where the steps give another tax than the law, anywhere from a quarter of average pay to four times as much.',
 };
 export const temporaryByGroup: Method = {
   title: 'Jobs with an end date, by kind of work, Europe',

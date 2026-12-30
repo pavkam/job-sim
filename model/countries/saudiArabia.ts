@@ -103,9 +103,9 @@ export const saudiArabia = countryModel({
 
   jobLoss: {
     benefit: estimated(
-      share(0.59),
+      share(0.595),
       method.fillMedian,
-      from.ourFill.at('Median of 38 countries: High income', 2025, note.benefitReplacement2),
+      from.ourFill.at('Median of 42 countries: High income', 2025, note.benefitReplacement2),
     ),
     benefitReaches: measured(
       share(0.03),
