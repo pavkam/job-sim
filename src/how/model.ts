@@ -51,7 +51,7 @@ export const LINKS: readonly ModelLink[] = [
     from: 'jobs',
     to: 'jobless',
     path: 'M404 32H468',
-    effects: ['early_retirement', 'exit_workforce', 'return_to_workforce'],
+    effects: ['exit_workforce', 'return_to_workforce', 'disability_pay_share'],
     says: 'Everyone who loses a job is counted, month by month, until they work again.',
   },
   {

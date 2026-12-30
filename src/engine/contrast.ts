@@ -39,6 +39,14 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     'benefit_months',
     'assistance_coverage',
     'assistance_replacement',
+    // Who leaves work for good after a job loss, and what they then get.
+    'early_exit_retire_share',
+    'early_exit_retire_years',
+    'early_exit_disabled_share',
+    'early_exit_disabled_years',
+    'pension_coverage',
+    'pension_replacement',
+    'disability_coverage',
   ],
   informal: ['informal_share', 'informal_share_nonfarm'],
   finding: ['job_finding_rate', 'unemployment_rate'],
@@ -106,6 +114,13 @@ export const OF_NO_GROUP: Partial<Record<IndicatorId, string>> = {
 
 /** The facts that can be said as the reason, where a group has more than its main ones: at most those that contrastAt has words for. */
 const SAID: Partial<Record<ContrastCause, readonly IndicatorId[]>> = {
+  benefits: [
+    'benefit_coverage',
+    'benefit_replacement',
+    'benefit_months',
+    'assistance_coverage',
+    'assistance_replacement',
+  ],
   informal: ['informal_share'],
   homeLoans: [
     'mortgage_debt',

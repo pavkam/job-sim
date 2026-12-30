@@ -24,6 +24,11 @@
   background: var(--sun);
 }
 
+/* One number of the model, not a range. */
+.bar.point {
+  width: 10px;
+}
+
 .legend i {
   margin-right: var(--space-half);
 }
@@ -186,4 +191,59 @@
   margin-top: var(--space-1);
   color: var(--ink-soft);
   font-size: var(--text-s);
+}
+
+/* One number for each crisis, so the crises are the rows and nothing scrolls sideways. */
+.prices {
+  width: 100%;
+  max-width: 57rem;
+  margin-top: var(--space-2);
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.prices thead td {
+  width: 45%;
+}
+
+.prices thead th {
+  padding: 0 var(--space-1) var(--space-half);
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  font-weight: var(--weight-text);
+  line-height: var(--lead-s);
+  text-align: left;
+}
+
+.prices small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  font-weight: var(--weight-text);
+  line-height: var(--lead-s);
+}
+
+/* The (i) never stands alone on a line. */
+.end {
+  white-space: nowrap;
+}
+
+.prices tbody :is(th, td) {
+  height: 3.5rem;
+  padding: 0;
+  border-bottom: 1px solid var(--ground);
+  background: var(--plate);
+}
+
+.prices tbody th {
+  padding: var(--space-half) var(--space-1) var(--space-half) var(--space-2);
+  font-weight: var(--weight-strong);
+  text-align: left;
+}
+
+@media (max-width: 600px) {
+  .prices .cell {
+    grid-template-columns: minmax(0, 1fr) 3.5rem;
+  }
 }

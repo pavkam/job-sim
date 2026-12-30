@@ -154,5 +154,12 @@ export function withExampleFacts(
     ['homes_new', 'homes_renovation', 'business', 'state'],
     () => between(0.5, 1.5),
   );
+  set('early_exit_retire_share', between(0.03, 0.06));
+  set('early_exit_disabled_share', between(0.01, 0.03));
+  set('pension_coverage', between(0.3, 1));
+  set('disability_coverage', between(0.2, 1));
+  set('pension_replacement', between(0.3, 0.7));
+  set('early_exit_retire_years', between(1, 4));
+  set('early_exit_disabled_years', between(12, 22));
   return facts;
 }

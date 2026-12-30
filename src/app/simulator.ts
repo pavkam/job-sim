@@ -3,6 +3,7 @@ import { createContext, use, useCallback, useSyncExternalStore } from 'react';
 import type {
   Country,
   CrisisComparison,
+  PriceCrisis,
   EffectRecord,
   Iso3,
   Simulator,
@@ -105,6 +106,11 @@ export const effectRecordsOf = once<readonly EffectRecord[]>(simulator => simula
 /** After the effects: the simulator does one thing at a time, and they are wanted first. */
 export const comparisonOf = once<readonly CrisisComparison[]>(simulator =>
   effectRecordsOf(simulator).then(() => simulator.comparison()),
+);
+
+/** After the other crises, which stand above them. */
+export const priceCrisesOf = once<readonly PriceCrisis[]>(simulator =>
+  comparisonOf(simulator).then(() => simulator.priceCrises()),
 );
 
 /** Every country with the few facts that colour the map, and the world. */

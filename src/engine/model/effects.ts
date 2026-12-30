@@ -52,6 +52,13 @@ export const EVIDENCE_ONLY: readonly string[] = [
   // Not read by any implementation yet (docs/MONEY.md, 2.2).
   'cost_pass_through',
   'shortage_inflation',
+  // The rule of the team for who retires after a layoff, replaced by early_exit_retire_share. It leaves data/effects/model.csv.
+  'early_retirement',
+  // Shares by age at the layoff. The model reads them through early_exit_*, weighted by the age of each country's workers.
+  ...['y15_44', 'y45_54', 'y55_59', 'y60_64', 'y65'].flatMap(band => [
+    `early_retirement_${band}`,
+    `disabled_after_job_loss_${band}`,
+  ]),
   // The six answers in src/contract/policies.ts. Each leaves this list with the rule that reads it.
   'public_jobs_after',
   'public_jobs_cost_per_place',

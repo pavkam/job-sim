@@ -155,7 +155,8 @@ writeFileSync('data/facts/economy_slump_scar.csv', csv('iso3,indicator,category,
 writeFileSync('data/checks/economy_slump_scar.csv', csv('iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note,second_year', checks.map((c) => (c.length === 11 ? [...c, ''] : c))));
 writeFileSync('data/methods/slump_scar.csv', csv('method_id,title,explanation,formula,inputs', METHOD));
 writeFileSync('data/sources/slump_scar.csv', csv('source_id,title,publisher,url,accessed,licence', SOURCES.map(([id, t, p, u, l]) => [id, t, p, u, READ, l])));
-const mine = new Set(TEX.map((t) => t[0]));
-const formulas = readFileSync('data/formulas/methods.csv', 'utf8').split('\n').filter(Boolean).filter((l) => !mine.has(l.split(',')[0]));
-writeFileSync('data/formulas/methods.csv', formulas.join('\n') + '\n' + TEX.map((t) => t.map(quote).join(',')).join('\n') + '\n');
+// A formula that someone has since written in symbols stays as it is: only a missing one is added.
+const formulas = readFileSync('data/formulas/methods.csv', 'utf8').split('\n').filter(Boolean);
+const have = new Set(formulas.map((l) => l.split(',')[0]));
+writeFileSync('data/formulas/methods.csv', [...formulas, ...TEX.filter((t) => !have.has(t[0])).map((t) => t.map(quote).join(','))].join('\n') + '\n');
 console.log(JSON.stringify({ countries: Object.keys(pwt).length, sample: ['USA', 'DEU', 'JPN', 'IND', 'NGA', 'GRC'].map((i) => [i, pwt[i]]) }));

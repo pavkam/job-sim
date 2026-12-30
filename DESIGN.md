@@ -415,6 +415,7 @@ One picture that holds the whole model, and nine sentences that walk through it.
 - The model's range always runs from the smaller to the larger number: "67 to 68", "−12 to −10".
 - While it calculates (about 2 seconds), the rows stand there with the real dots, and the yellow bars grow in when they are ready.
 - A click on a cell opens the sheet with the records behind the real number.
+- **Prices are tested on their own,** below that table, from `Simulator.priceCrises()`: only the unemployment of four real crises goes in. One row for each crisis, 57rem wide at most, because there is one number and so nothing scrolls sideways on a phone. The marks are the same, ink for what happened and yellow for the model, on one scale with a mark at zero. Which ones come close (within 2 points) follows from the numbers. The three crises by which we set the rule have the asterisk, and a sentence says that nobody knows how prices would have gone on.
 - On a phone the sentences stand alone, each with its small part of the picture.
 
 ### Other sizes

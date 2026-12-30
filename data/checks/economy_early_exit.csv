@@ -1,368 +1,916 @@
 iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
 AFG,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 AFG,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+AFG,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+AFG,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+AFG,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 AGO,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 AGO,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+AGO,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+AGO,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+AGO,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 ALB,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 ALB,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+ALB,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ALB,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ALB,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 ARE,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 ARE,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+ARE,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ARE,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ARE,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 ARG,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 ARG,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+ARG,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ARG,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ARG,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 ARM,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 ARM,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+ARM,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ARM,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ARM,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 ATG,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 ATG,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+ATG,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ATG,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ATG,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 AUS,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 AUS,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+AUS,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+AUS,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+AUS,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 AUT,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 AUT,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+AUT,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+AUT,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+AUT,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 AZE,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 AZE,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+AZE,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+AZE,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+AZE,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 BDI,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 BDI,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+BDI,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BDI,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BDI,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 BEL,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 BEL,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+BEL,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BEL,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BEL,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 BEN,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 BEN,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+BEN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BEN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BEN,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 BFA,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 BFA,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+BFA,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BFA,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BFA,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 BGD,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 BGD,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+BGD,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BGD,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BGD,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 BGR,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 BGR,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+BGR,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BGR,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BGR,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 BHS,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 BHS,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+BHS,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BHS,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BHS,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 BIH,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 BIH,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+BIH,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BIH,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BIH,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 BLR,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 BLR,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+BLR,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BLR,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BLR,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 BLZ,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 BLZ,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+BLZ,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BLZ,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BLZ,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 BOL,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 BOL,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+BOL,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BOL,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BOL,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 BRA,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 BRA,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+BRA,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BRA,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BRA,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 BRB,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 BRB,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+BRB,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BRB,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BRB,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 BRN,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 BRN,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+BRN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BRN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BRN,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 BTN,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 BTN,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+BTN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BTN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BTN,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 BWA,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 BWA,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+BWA,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BWA,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+BWA,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 CAN,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 CAN,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+CAN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CAN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CAN,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 CHE,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 CHE,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+CHE,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CHE,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CHE,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 CHL,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 CHL,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+CHL,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CHL,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CHL,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 CIV,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 CIV,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+CIV,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CIV,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CIV,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 CMR,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 CMR,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+CMR,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CMR,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CMR,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 COD,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 COD,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+COD,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+COD,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+COD,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 COK,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 COK,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+COK,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+COK,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+COK,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 COL,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 COL,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+COL,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+COL,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+COL,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 COM,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 COM,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+COM,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+COM,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+COM,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 CPV,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 CPV,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+CPV,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CPV,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CPV,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 CRI,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 CRI,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+CRI,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CRI,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CRI,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 CUW,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 CUW,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+CUW,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CUW,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CUW,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 CYM,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 CYM,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+CYM,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CYM,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CYM,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 CYP,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 CYP,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+CYP,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CYP,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CYP,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 CZE,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 CZE,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+CZE,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CZE,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+CZE,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 DEU,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 DEU,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+DEU,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+DEU,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+DEU,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 DJI,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 DJI,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+DJI,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+DJI,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+DJI,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 DNK,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 DNK,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+DNK,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+DNK,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+DNK,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 DOM,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 DOM,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+DOM,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+DOM,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+DOM,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 DZA,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 DZA,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+DZA,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+DZA,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+DZA,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 ECU,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 ECU,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+ECU,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ECU,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ECU,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 EGY,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 EGY,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+EGY,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+EGY,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+EGY,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 ESP,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 ESP,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+ESP,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ESP,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ESP,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 EST,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 EST,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+EST,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+EST,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+EST,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 ETH,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 ETH,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+ETH,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ETH,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ETH,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 FIN,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 FIN,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+FIN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+FIN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+FIN,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 FJI,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 FJI,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+FJI,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+FJI,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+FJI,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 FLK,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 FLK,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+FLK,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+FLK,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+FLK,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 FRA,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 FRA,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+FRA,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+FRA,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+FRA,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 GAB,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 GAB,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+GAB,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GAB,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GAB,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 GBR,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 GBR,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+GBR,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GBR,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GBR,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 GEO,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 GEO,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+GEO,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GEO,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GEO,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 GHA,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 GHA,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+GHA,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GHA,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GHA,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 GIN,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 GIN,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+GIN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GIN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GIN,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 GMB,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 GMB,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+GMB,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GMB,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GMB,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 GNB,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 GNB,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+GNB,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GNB,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GNB,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 GNQ,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 GNQ,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+GNQ,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GNQ,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GNQ,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 GRC,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 GRC,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+GRC,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GRC,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GRC,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 GRD,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 GRD,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+GRD,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GRD,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GRD,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 GTM,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 GTM,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+GTM,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GTM,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GTM,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 GUY,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 GUY,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+GUY,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GUY,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+GUY,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 HKG,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 HKG,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+HKG,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+HKG,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+HKG,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 HND,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 HND,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+HND,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+HND,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+HND,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 HRV,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 HRV,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+HRV,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+HRV,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+HRV,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 HUN,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 HUN,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+HUN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+HUN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+HUN,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 IDN,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 IDN,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+IDN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+IDN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+IDN,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 IMN,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 IMN,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+IMN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+IMN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+IMN,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 IND,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 IND,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+IND,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+IND,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+IND,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 IRL,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 IRL,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+IRL,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+IRL,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+IRL,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 IRN,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 IRN,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+IRN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+IRN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+IRN,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 IRQ,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 IRQ,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+IRQ,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+IRQ,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+IRQ,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 ISL,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 ISL,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+ISL,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ISL,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ISL,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 ITA,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 ITA,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+ITA,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ITA,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ITA,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 JAM,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 JAM,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+JAM,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+JAM,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+JAM,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 JOR,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 JOR,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+JOR,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+JOR,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+JOR,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 JPN,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 JPN,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+JPN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+JPN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+JPN,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 KAZ,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 KAZ,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+KAZ,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+KAZ,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+KAZ,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 KEN,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 KEN,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+KEN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+KEN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+KEN,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 KGZ,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 KGZ,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+KGZ,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+KGZ,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+KGZ,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 KHM,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 KHM,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+KHM,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+KHM,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+KHM,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 KIR,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 KIR,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+KIR,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+KIR,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+KIR,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 KOR,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 KOR,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+KOR,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+KOR,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+KOR,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 KOS,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 KOS,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+KOS,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+KOS,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+KOS,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 LAO,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 LAO,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+LAO,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+LAO,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+LAO,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 LBN,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 LBN,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+LBN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+LBN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+LBN,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 LBR,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 LBR,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+LBR,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+LBR,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+LBR,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 LCA,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 LCA,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+LCA,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+LCA,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+LCA,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 LKA,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 LKA,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+LKA,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+LKA,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+LKA,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 LSO,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 LSO,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+LSO,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+LSO,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+LSO,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 LTU,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 LTU,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+LTU,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+LTU,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+LTU,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 LUX,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 LUX,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+LUX,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+LUX,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+LUX,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 LVA,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 LVA,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+LVA,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+LVA,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+LVA,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 MAC,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 MAC,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+MAC,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MAC,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MAC,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 MCO,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 MCO,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+MCO,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MCO,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MCO,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 MDA,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 MDA,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+MDA,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MDA,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MDA,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 MDG,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 MDG,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+MDG,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MDG,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MDG,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 MDV,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 MDV,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+MDV,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MDV,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MDV,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 MEX,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 MEX,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+MEX,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MEX,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MEX,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 MHL,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 MHL,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+MHL,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MHL,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MHL,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 MKD,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 MKD,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+MKD,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MKD,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MKD,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 MLI,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 MLI,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+MLI,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MLI,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MLI,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 MLT,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 MLT,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+MLT,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MLT,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MLT,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 MMR,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 MMR,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+MMR,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MMR,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MMR,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 MNE,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 MNE,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+MNE,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MNE,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MNE,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 MNG,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 MNG,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+MNG,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MNG,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MNG,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 MOZ,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 MOZ,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+MOZ,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MOZ,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MOZ,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 MRT,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 MRT,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+MRT,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MRT,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MRT,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 MSR,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 MSR,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+MSR,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MSR,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MSR,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 MUS,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 MUS,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+MUS,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MUS,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MUS,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 MWI,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 MWI,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+MWI,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MWI,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+MWI,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 NAM,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 NAM,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+NAM,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NAM,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NAM,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 NCL,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 NCL,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+NCL,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NCL,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NCL,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 NER,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 NER,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+NER,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NER,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NER,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 NGA,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 NGA,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+NGA,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NGA,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NGA,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 NIU,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 NIU,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+NIU,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NIU,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NIU,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 NLD,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 NLD,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+NLD,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NLD,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NLD,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 NOR,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 NOR,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+NOR,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NOR,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NOR,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 NPL,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 NPL,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+NPL,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NPL,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NPL,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 NRU,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 NRU,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+NRU,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NRU,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NRU,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 NZL,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 NZL,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+NZL,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NZL,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+NZL,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 PAK,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 PAK,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+PAK,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PAK,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PAK,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 PAN,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 PAN,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+PAN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PAN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PAN,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 PER,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 PER,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+PER,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PER,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PER,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 PHL,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 PHL,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+PHL,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PHL,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PHL,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 PLW,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 PLW,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+PLW,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PLW,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PLW,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 PNG,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 PNG,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+PNG,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PNG,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PNG,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 POL,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 POL,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+POL,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+POL,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+POL,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 PRI,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 PRI,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+PRI,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PRI,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PRI,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 PRT,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 PRT,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+PRT,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PRT,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PRT,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 PRY,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 PRY,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+PRY,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PRY,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PRY,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 PSE,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 PSE,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+PSE,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PSE,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+PSE,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 QAT,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 QAT,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+QAT,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+QAT,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+QAT,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 REU,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 REU,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+REU,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+REU,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+REU,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 ROU,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 ROU,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+ROU,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ROU,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ROU,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 RUS,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 RUS,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+RUS,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+RUS,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+RUS,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 RWA,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 RWA,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+RWA,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+RWA,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+RWA,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 SDN,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 SDN,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+SDN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SDN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SDN,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 SEN,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 SEN,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+SEN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SEN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SEN,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 SGP,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 SGP,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+SGP,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SGP,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SGP,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 SLE,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 SLE,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+SLE,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SLE,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SLE,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 SLV,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 SLV,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+SLV,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SLV,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SLV,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 SOM,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 SOM,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+SOM,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SOM,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SOM,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 SRB,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 SRB,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+SRB,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SRB,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SRB,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 STP,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 STP,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+STP,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+STP,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+STP,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 SUR,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 SUR,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+SUR,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SUR,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SUR,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 SVK,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 SVK,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+SVK,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SVK,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SVK,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 SVN,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 SVN,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+SVN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SVN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SVN,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 SWE,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 SWE,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+SWE,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SWE,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SWE,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 SWZ,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 SWZ,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+SWZ,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SWZ,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SWZ,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 SYC,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 SYC,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+SYC,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SYC,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+SYC,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 TCD,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 TCD,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+TCD,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TCD,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TCD,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 TGO,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 TGO,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+TGO,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TGO,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TGO,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 THA,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 THA,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+THA,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+THA,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+THA,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 TJK,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 TJK,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+TJK,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TJK,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TJK,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 TKL,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 TKL,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+TKL,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TKL,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TKL,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 TLS,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 TLS,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+TLS,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TLS,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TLS,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 TON,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 TON,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+TON,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TON,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TON,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 TTO,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 TTO,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+TTO,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TTO,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TTO,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 TUN,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 TUN,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+TUN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TUN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TUN,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 TUR,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 TUR,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+TUR,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TUR,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TUR,pension_age,,range,,,,differs_open,researcher-2,2026-12-29,Between 55 and 70. No second source read
 TUV,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 TUV,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+TUV,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TUV,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TUV,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 TWN,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 TWN,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+TWN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TWN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TWN,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 TZA,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 TZA,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+TZA,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TZA,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+TZA,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 UGA,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 UGA,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+UGA,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+UGA,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+UGA,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 UKR,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 UKR,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+UKR,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+UKR,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+UKR,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 URY,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 URY,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+URY,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+URY,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+URY,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 USA,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 USA,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+USA,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+USA,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+USA,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 UZB,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 UZB,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+UZB,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+UZB,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+UZB,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 VEN,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 VEN,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+VEN,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+VEN,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+VEN,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 VNM,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 VNM,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+VNM,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+VNM,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+VNM,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 VUT,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 VUT,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+VUT,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+VUT,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+VUT,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 WLF,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 WLF,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+WLF,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+WLF,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+WLF,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 WSM,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 WSM,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+WSM,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+WSM,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+WSM,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 ZAF,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 ZAF,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+ZAF,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ZAF,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ZAF,pension_age,,range,,,,agrees,researcher-2,2026-12-29,Between 55 and 70. No second source read
 ZMB,early_exit_retire_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 ZMB,early_exit_disabled_share,,total,,1,-0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+ZMB,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ZMB,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ZMB,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
 ZWE,early_exit_retire_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
 ZWE,early_exit_disabled_share,,total,,1,0.00,agrees,researcher-2,2026-12-29,The five age shares of employment add up to 1
+ZWE,early_exit_retire_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ZWE,early_exit_disabled_years,,range,,,,agrees,researcher-2,2026-12-29,Between 0 and 40 years. No second source
+ZWE,pension_age,,range,,,,no_second_source,researcher-2,2026-12-29,Estimated by method m_pension_age_fill; no publisher in our data gives it
+WLD,early_exit_retire_years,,second_source,,,,no_second_source,researcher-2,2026-12-29,Nothing to compare it with
+WLD,early_exit_disabled_years,,second_source,,,,no_second_source,researcher-2,2026-12-29,Nothing to compare it with
 ABW,pension_coverage,,range,,,,agrees,researcher-2,2026-12-29,A share between 0 and 1. No second source: the ILO collects the national figures (SDG 1.3.1)
 AFG,disability_coverage,,range,,,,agrees,researcher-2,2026-12-29,A share between 0 and 1. No second source: the ILO collects the national figures (SDG 1.3.1)
 AFG,pension_coverage,,range,,,,agrees,researcher-2,2026-12-29,A share between 0 and 1. No second source: the ILO collects the national figures (SDG 1.3.1)

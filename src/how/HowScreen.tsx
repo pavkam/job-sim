@@ -1,7 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useLocation } from 'react-router';
 import { WORLD, type EffectRecord } from '../contract';
-import { comparisonOf, effectRecordsOf, useLoaded, useSimulator } from '../app/simulator';
+import {
+  comparisonOf,
+  effectRecordsOf,
+  priceCrisesOf,
+  useLoaded,
+  useSimulator,
+} from '../app/simulator';
 import { ReligionNote } from '../app/ReligionNote';
 import { InfoButton } from '../provenance/InfoButton';
 import { SourceLink } from '../provenance/SourceLink';
@@ -11,6 +17,8 @@ import { behindCoverage, behindFitting, behindReal, verdictsOf, type Verdict } f
 import { COVERAGE, sayCoverage } from './coverage';
 import { groupEffects, placesOf, type SaidEffect } from './effects';
 import { EffectInfo, EveryEffect } from './EveryEffect';
+import { Prices } from './Prices';
+import { sayPrices } from './priceWords';
 import { LIMITS, LINKS, SENTENCES } from './model';
 import { Picture } from './Picture';
 import styles from './How.module.css';
@@ -30,6 +38,8 @@ export function HowScreen() {
   const { value: effects = NONE, failed } = useLoaded(loading);
   const comparing = useMemo(() => comparisonOf(simulator), [simulator]);
   const { value: crises, failed: notCompared } = useLoaded(comparing);
+  const pricing = useMemo(() => priceCrisesOf(simulator), [simulator]);
+  const { value: prices, failed: notPriced } = useLoaded(pricing);
   const verdicts = useMemo(() => verdictsOf(crises ?? []), [crises]);
   const fitting = verdicts.filter(({ fits }) => fits).length;
   const also = verdicts.filter(({ fits, fitsSecond }) => fits && fitsSecond).length;
@@ -179,6 +189,24 @@ export function HowScreen() {
               : 'Working out the crises, month by month'}
           </p>
         )}
+        <p className={styles.crash}>
+          <strong>We tested prices on their own.</strong> We gave the model only how many people
+          were out of work in {prices ? prices.length : 'some'} real crises, and it worked out what
+          that does to prices.{prices && ' ' + sayPrices(prices)}
+        </p>
+        {prices ? (
+          <Prices crises={prices} />
+        ) : (
+          <p className={styles.soft} role="status">
+            {notPriced ? 'The prices could not be calculated.' : 'Working out the prices'}
+          </p>
+        )}
+        <p className={styles.crash}>
+          Nobody knows how prices would have gone on without these crises. We let them rise as fast
+          as the central bank aims at today, and in Japan, where it had no aim yet, as in the years
+          before. Had they gone on everywhere as in the five years before, a rule without a limit
+          would fit better than ours.
+        </p>
       </section>
 
       <section className={styles.text}>

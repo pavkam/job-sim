@@ -7,6 +7,7 @@ import {
   type DifferenceRanges,
   type EffectRecord,
   type Explanation,
+  type PriceCrisis,
   type Progress,
   type Question,
   type Ranges,
@@ -19,6 +20,7 @@ import { openLibrary, summaryFrom, type Load } from './data/library';
 import { compareCrisis, CRISES } from './compare';
 import { beginContrast, type ContrastWork } from './contrast';
 import { explainFacts, explainRun, withSources, type Sources } from './explain';
+import { comparePrices, PRICE_SLUMPS } from './priceCrises';
 import { beginRun, simulate, simulatePaced } from './model/run';
 import {
   beginRange,
@@ -60,6 +62,7 @@ export interface Host {
   readonly explain: (question: Question) => Promise<Explanation>;
   readonly effects: () => Promise<EffectRecord[]>;
   readonly comparison: () => Promise<CrisisComparison[]>;
+  readonly priceCrises: () => Promise<PriceCrisis[]>;
   /** Stops the run or world of this scenario at its next pause. Whoever waits for it hears an error, the client has already let go. */
   readonly cancel: (scenario: Scenario) => void;
 }
@@ -263,6 +266,22 @@ export function createHost(load: Load): Host {
     effects: async () => {
       const [effects, file] = await Promise.all([library.effects(), library.sources()]);
       return effects.map(effect => withSources(effect, file));
+    },
+    priceCrises: async () => {
+      const [effects, episodes, file] = await Promise.all([
+        library.effects(),
+        library.episodes(),
+        library.sources(),
+      ]);
+      return Promise.all(
+        PRICE_SLUMPS.map(async slump => {
+          const [country, records] = await Promise.all([
+            library.country(slump.iso3),
+            library.records(slump.iso3),
+          ]);
+          return comparePrices(country, slump, episodes, effects, { records, library: file });
+        }),
+      );
     },
     comparison: async () => {
       const [effects, episodes, file, ...countries] = await Promise.all([

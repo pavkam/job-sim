@@ -59,6 +59,7 @@ function open(iso3 = 'USA') {
     effects: never,
     rangeOfDifference: never,
     comparison: never,
+    priceCrises: never,
     contrast: never,
     cancel: () => undefined,
     dispose: () => undefined,

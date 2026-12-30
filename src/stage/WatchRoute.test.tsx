@@ -67,6 +67,7 @@ function simulatorWith(held: Promise<void>): Simulator {
     range: never,
     rangeOfDifference: never,
     comparison: never,
+    priceCrises: never,
     contrast: never,
     cancel: () => undefined,
     dispose: () => undefined,

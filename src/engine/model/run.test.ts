@@ -333,7 +333,9 @@ describe('the model', () => {
       .filter(({ to }) => to === NODE_IDS.indexOf('ill'))
       .reduce((sum, { people }) => sum + people.reduce((a, b) => a + b, 0), 0);
     const mostIll = effect('illness_normal_entry') * (effect('illness_after_job_loss') - 1);
-    expect(fellIll).toBeLessThanOrEqual(1.05 * laidOff * mostIll);
+    // Those who leave work as disabled come out of the illness still due, and are more where the country's share is larger.
+    const disabled = country.facts.early_exit_disabled_share?.value ?? 0;
+    expect(fellIll).toBeLessThanOrEqual(1.05 * laidOff * Math.max(mostIll, disabled));
   });
 
   it('lets people fall back on informal work the more, the more work is informal, for less pay', () => {

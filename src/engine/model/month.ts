@@ -106,6 +106,16 @@ export interface PeopleNow {
     readonly ill: Float64Array;
     readonly crime: Float64Array;
   };
+  /**
+   * Who left work for good after a layoff and gets a pension or a disability benefit, by group, and what one of them gets a year,
+   * after tax. They are among away.leftWorkforce and away.ill, never on benefits.
+   */
+  readonly leftForGood: {
+    readonly onPension: Float64Array;
+    readonly onDisability: Float64Array;
+    readonly pensionPay: readonly number[];
+    readonly disabilityPay: readonly number[];
+  };
   /** Out of work before the shock. */
   readonly before: {
     readonly benefits: number;

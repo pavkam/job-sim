@@ -491,6 +491,7 @@ export function beginRun(
     hiredByState,
     onHours,
     away,
+    leftForGood: labour.leftForGood,
     before,
     get benefitRate() {
       return labour.rate;

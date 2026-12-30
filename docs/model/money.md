@@ -40,17 +40,17 @@ $
 
 ### Tested on real crises
 
-The unemployment that really happened goes into the price block, and its prices are set beside the real ones (World Bank, `SL.UEM.TOTL.NE.ZS` and `FP.CPI.TOTL.ZG`). Without the crisis, prices would have risen at the bank's target of 2% a year. Japan had no target, so it gets its mean of 1992 to 1996, 0.74%. This is the test in `src/engine/model/money.crises.test.ts`.
+The unemployment that really happened goes into the price block, and its prices are set beside the real ones (World Bank, `SL.UEM.TOTL.NE.ZS` and `FP.CPI.TOTL.ZG`). Without the crisis, prices would have risen at the bank's target of 2% a year. Japan had no target, so it gets its mean of 1992 to 1996, 0.74%. `src/engine/priceCrises.ts` works it out from `data/episodes/price_crises.csv`, for this test and for *How it works*.
 
 | Prices at the end, against the start | Unemployment rose by at most | Real | Straight curve | Bend at 1.95 | Bend at 5 |
 | --- | --- | --- | --- | --- | --- |
-| Greece 2009–2016 | 20 points | +5.9% | −7.6% | +13.2% | +7.9% |
-| Spain 2009–2016 | 14.8 points | +7.9% | −3.9% | +13.0% | +6.9% |
-| United States 2008–2012 | 5 points | +10.7% | +6.1% | +8.3% | +6.1% |
-| Japan 1998–2012 | 2 points | −3.3% | +6.9% | +6.9% | +6.9% |
+| Greece 2009–2016 | 20 points | +5.9% | −3.7% | +13.2% | +7.9% |
+| Spain 2009–2016 | 14.8 points | +7.9% | +0.4% | +13.0% | +7.2% |
+| United States 2008–2012 | 5 points | +10.7% | +6.6% | +8.3% | +6.6% |
+| Japan 1998–2012 | 2 points | −3.3% | +9.0% | +9.0% | +9.0% |
 
-- Against the path without the crisis, with the bend at 5: Greece ends 7.9% below it in the model and 9.6% below in reality, so the model falls a little less; Spain 8.7% against 7.9% and the United States 3.9% below against 0.3% above, so there it falls more; Japan 4.3% against 13.4%, the miss the other way. So a long, deep slump in the model lowers prices by about a point a year, as these crises did, and not faster.
-- Over Greece, Spain and the US the bend at 5 misses by 7.6 points in all, the bend at 1.95 by 14.8 and the straight curve by 29.9.
+- Against the path without the crisis, with the bend at 5: Greece ends 7.9% below it in the model and 9.6% below in reality, so the model falls a little less; Spain 8.5% against 7.9% and the United States 3.5% below against 0.3% above, so there it falls more; Japan 2.4% against 13.4%, the miss the other way. So a long, deep slump in the model lowers prices by about a point a year, as these crises did, and not faster.
+- Over Greece, Spain and the US the bend at 5 misses by 6.9 points in all, the bend at 1.95 by 14.7 and the straight curve by 21.2.
 - **Not sure:** if the path without the crisis is the inflation of the five years before, about 3.2% a year in Greece and Spain, the straight curve fits better.
 - **Japan fits no version.** Its unemployment rose by 2 points at most. Prices fell because people came to expect them to, and the block holds expectations at the target.
 - Greece raised its VAT and cut its minimum wage by law. Neither is in the block.

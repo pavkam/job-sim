@@ -408,6 +408,7 @@ export function createSimulator(port: Port, spares?: Spares): Simulator {
     explain: question => ask('explain', question),
     effects: () => ask('effects'),
     comparison: () => ask('comparison'),
+    priceCrises: () => ask('priceCrises'),
     dispose: () => {
       pool?.stop();
       port.terminate();

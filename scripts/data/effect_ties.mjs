@@ -124,8 +124,10 @@ writeFileSync('data/methods/effect_ties.csv', csv('method_id,title,explanation,f
   'pull = rho x common + root(1 - rho x rho) x own; place in range = direction x pull; together = rho of one x rho of other x direction of one x direction of other',
   [...new Set(out.map((r) => r[1]))].join('|')]]));
 const TEX = ['m_effect_ties', '\\text{pull} = \\rho \\times \\text{common} + \\sqrt{1 - \\rho^2} \\times \\text{own}; \\quad \\text{place in range} = \\text{direction} \\times \\text{pull}; \\quad \\text{together} = \\rho_1 \\rho_2 \\, \\text{direction}_1 \\text{direction}_2', 'common: the draw the group shares; own: the draw of the effect alone; both standard normal'];
-const formulas = readFileSync('data/formulas/methods.csv', 'utf8').split('\n').filter(Boolean).filter((l) => !l.startsWith(TEX[0] + ','));
-writeFileSync('data/formulas/methods.csv', formulas.join('\n') + '\n' + TEX.map(quote).join(',') + '\n');
+// A formula that someone has since written in symbols stays as it is: only a missing one is added.
+const formulas = readFileSync('data/formulas/methods.csv', 'utf8').split('\n').filter(Boolean);
+const written = formulas.some((l) => l.startsWith(TEX[0] + ','));
+writeFileSync('data/formulas/methods.csv', [...formulas, ...(written ? [] : [TEX.map(quote).join(',')])].join('\n') + '\n');
 const by = {};
 for (const r of out) {
   by[r[0]] = (by[r[0]] ?? 0) + 1;

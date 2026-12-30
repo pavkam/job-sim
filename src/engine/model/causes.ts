@@ -30,7 +30,7 @@ export const PLACE_EFFECTS = {
     'informal_absorption_share',
     'support_counts_from',
   ],
-  leftWorkforce: ['exit_workforce', 'return_to_workforce', 'early_retirement'],
+  leftWorkforce: ['exit_workforce', 'return_to_workforce'],
   ill: ['illness_after_job_loss', 'illness_normal_entry', 'recovery_from_illness'],
   crime: [
     'crime_entry',
@@ -608,6 +608,23 @@ export const CAUSES = {
       moves: 'same',
       from: 'unemploymentRate',
       effects: ['support_counts_from'],
+    },
+    {
+      id: 'pensions',
+      up: 'Some who lost their job retire early and get a pension',
+      down: 'Some who lost their job retire early and get a pension',
+      only: true,
+      moves: 'same',
+      from: 'unemploymentRate',
+    },
+    {
+      id: 'disability',
+      up: 'Some who lost their job leave work as disabled and get a disability benefit',
+      down: 'Some who lost their job leave work as disabled and get a disability benefit',
+      only: true,
+      moves: 'same',
+      from: 'unemploymentRate',
+      effects: ['disability_pay_share'],
     },
     {
       id: 'before',

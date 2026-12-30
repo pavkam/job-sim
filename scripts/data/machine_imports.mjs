@@ -103,7 +103,8 @@ const TEX = [
   ['m_machine_import_share', '\\text{machine import share} = \\frac{\\text{all use} - \\text{use from home}}{\\text{all use}}', 'summed over software and computer services, computers and electronics, and machinery'],
   ['m_machine_import_fill', '\\text{machine import share} = \\operatorname{median}_{\\text{high income or not}} \\text{machine import share}', 'over the FIGARO countries, high-income ones for a high-income country, middle-income ones for the rest'],
 ];
-const mine = new Set(TEX.map((t) => t[0]));
-const formulas = readFileSync('data/formulas/methods.csv', 'utf8').split('\n').filter(Boolean).filter((l) => !mine.has(l.split(',')[0]));
-writeFileSync('data/formulas/methods.csv', formulas.join('\n') + '\n' + TEX.map((t) => t.map(quote).join(',')).join('\n') + '\n');
+// A formula that someone has since written in symbols stays as it is: only a missing one is added.
+const formulas = readFileSync('data/formulas/methods.csv', 'utf8').split('\n').filter(Boolean);
+const have = new Set(formulas.map((l) => l.split(',')[0]));
+writeFileSync('data/formulas/methods.csv', [...formulas, ...TEX.filter((t) => !have.has(t[0])).map((t) => t.map(quote).join(','))].join('\n') + '\n');
 console.log(JSON.stringify({ measured: Object.keys(measured).length, filled: facts.length - Object.keys(measured).length, groups: Object.fromEntries(Object.entries(byGroup).map(([k, v]) => [k, [v.length, median(v).toFixed(2)]])), some: ['USA', 'DEU', 'IND', 'CHN', 'MEX', 'IRL'].map((i) => [i, measured[i]?.toFixed(3)]) }));

@@ -148,9 +148,10 @@ writeFileSync('data/facts/society_infant_deaths.csv', csv('iso3,indicator,catego
 writeFileSync('data/checks/society_infant_deaths.csv', csv('iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note,second_year', checks));
 writeFileSync('data/methods/infant_deaths.csv', csv('method_id,title,explanation,formula,inputs', METHOD));
 writeFileSync('data/sources/infant_deaths.csv', csv('source_id,title,publisher,url,accessed,licence', SOURCES.map(([id, t, p, u, l]) => [id, t, p, u, READ, l])));
-const mine = new Set(TEX.map((t) => t[0]));
-const formulas = readFileSync('data/formulas/methods.csv', 'utf8').split('\n').filter(Boolean).filter((l) => !mine.has(l.split(',')[0]));
-writeFileSync('data/formulas/methods.csv', formulas.join('\n') + '\n' + TEX.map((t) => t.map(quote).join(',')).join('\n') + '\n');
+// A formula that someone has since written in symbols stays as it is: only a missing one is added.
+const formulas = readFileSync('data/formulas/methods.csv', 'utf8').split('\n').filter(Boolean);
+const have = new Set(formulas.map((l) => l.split(',')[0]));
+writeFileSync('data/formulas/methods.csv', [...formulas, ...TEX.filter((t) => !have.has(t[0])).map((t) => t.map(quote).join(','))].join('\n') + '\n');
 const tally = {};
 for (const c of checks) {
   tally[c[1] + ' ' + c[7]] = (tally[c[1] + ' ' + c[7]] ?? 0) + 1;

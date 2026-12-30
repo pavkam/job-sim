@@ -2,7 +2,7 @@
 import type { Country, Taxonomy } from './country';
 import type { GroupId, Iso3, NodeId } from './ids';
 import type { MetricId } from './metrics';
-import type { CrisisComparison } from './comparison';
+import type { CrisisComparison, PriceCrisis } from './comparison';
 import type { Contrast } from './contrast';
 import type {
   EffectRecord,
@@ -88,6 +88,8 @@ export interface Simulator {
   effects(): Promise<readonly EffectRecord[]>;
   /** The model against real crises. Takes a second or two the first time, so ask only where it is shown. */
   comparison(): Promise<readonly CrisisComparison[]>;
+  /** How prices alone do against real crises. */
+  priceCrises(): Promise<readonly PriceCrisis[]>;
   dispose(): void;
 }
 

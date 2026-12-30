@@ -65,7 +65,7 @@ export function rowsOf(
 
 export const placeOn = ({ from, to }: Scale, value: number) => ((value - from) / (to - from)) * 100;
 
-const sheetOf = (
+export const sheetOf = (
   title: string,
   what: string,
   steps: readonly string[],
@@ -239,7 +239,7 @@ const shown = (value: number) => {
   return Number(size.toFixed(Math.abs(size) < 9.95 ? 1 : 0));
 };
 
-const NAMED: Readonly<Record<string, string>> = { USA: 'the United States' };
+export const NAMED: Readonly<Record<string, string>> = { USA: 'the United States' };
 
 /** Whether a real value lies in the range of the model, and whether a second source would say the same. */
 function judge(crisis: CrisisComparison, figure: ComparedFigure) {

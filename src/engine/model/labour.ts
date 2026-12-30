@@ -151,6 +151,33 @@ export function beginLabour(input: LabourInput) {
   const dropBenefits = dropWith(replaced);
   /** Pay after tax. The published rates of benefits and support are shares of it. */
   const afterTax = income.map(own => own * (1 - start.taxOnPay));
+  /**
+   * Of those laid off, who retire and who leave work as disabled, from the age of this country's workers (early_exit_*). Each
+   * person takes one route. Of them, those that the state's pensions and disability benefits reach get one, by group, a year.
+   */
+  const retireShare = clamp(fact('early_exit_retire_share'), 0, 1);
+  const disabledShare = clamp(fact('early_exit_disabled_share'), 0, 1 - retireShare);
+  const pensionReach = clamp(fact('pension_coverage'), 0, 1);
+  const disabilityReach = clamp(fact('disability_coverage'), 0, 1);
+  const pensionRate = clamp(fact('pension_replacement'), 0, 1);
+  const disabilityRate = clamp(fact('benefit_replacement') * e.disabilityPay, 0, 1);
+  /**
+   * Leaving early lasts until the usual pension age: then a young person takes the place, and the pension is no extra cost. Share
+   * of those who left early who reach it in a month, from the mean years until it (early_exit_*_years).
+   */
+  const ageOut = (years: number): number => 1 / Math.max(1, 12 * years);
+  const retiredReach = ageOut(fact('early_exit_retire_years'));
+  const disabledReach = ageOut(fact('early_exit_disabled_years'));
+  const leftForGood = {
+    onPension: zeros(),
+    onDisability: zeros(),
+    pensionPay: afterTax.map(own => own * pensionRate),
+    disabilityPay: afterTax.map(own => own * disabilityRate),
+  };
+  /** Those who retired after a layoff and haven't reached the pension age yet. */
+  const retiredEarly = zeros();
+  /** Those who left work as disabled after a layoff. They don't get well again: recovery skips them. */
+  const disabledEarly = zeros();
   const averageAfterTax = (start.labourIncome / working0) * (1 - start.taxOnPay);
   /** Everyone on support gets the same, whatever they earned. */
   const supportPay = averageAfterTax * supportRate;
@@ -297,10 +324,19 @@ export function beginLabour(input: LabourInput) {
 
   function dismiss(g: number, amount: number, month: number): void {
     laidOff[g]![month]! += amount;
-    const retiring = amount * e.earlyRetirement;
+    const retiring = amount * retireShare;
     away.leftWorkforce[g]! += retiring;
     ledger.add(GROUP_IDS[g]!, 'leftWorkforce', retiring);
-    putOut(g, amount - retiring);
+    retiredEarly[g]! += retiring;
+    leftForGood.onPension[g] = retiredEarly[g]! * pensionReach;
+    // Those who leave as disabled are part of the illness that losing a job brings, so they are taken off what is still due.
+    const disabled = amount * disabledShare;
+    away.ill[g]! += disabled;
+    ledger.add(GROUP_IDS[g]!, 'ill', disabled);
+    disabledEarly[g]! += disabled;
+    dueIll[g]! -= disabled;
+    leftForGood.onDisability[g] = disabledEarly[g]! * disabilityReach;
+    putOut(g, amount - retiring - disabled);
   }
 
   /** What is left of so many. Less than a thousandth of a person is nobody, only a trace of the arithmetic. */
@@ -708,7 +744,8 @@ export function beginLabour(input: LabourInput) {
       }
       // They are taken from those still out of work and those who fell back on informal work.
       const hit = pool + informal[g]!;
-      const ill = hit > 0 ? Math.min(0.2, dueIll[g]! / hit) : 0;
+      // Below 0 where more left as disabled at once than the rule has made due so far.
+      const ill = hit > 0 ? clamp(dueIll[g]! / hit, 0, 0.2) : 0;
       const death = hit > 0 ? Math.min(0.2, dueDeaths[g]! / hit) : 0;
       dueIll[g]! -= ill * hit;
       dueDeaths[g]! -= death * hit;
@@ -825,7 +862,19 @@ export function beginLabour(input: LabourInput) {
       leave('crime', crimes);
       informal[g]! += toInformal;
       ledger.add('noIncome', GROUP_IDS[g]!, toInformal);
-      const recovered = away.ill[g]! * e.recovery;
+      const recovered = Math.max(0, away.ill[g]! - disabledEarly[g]!) * e.recovery;
+      // Those who left early reach the usual pension age. Someone young looks for work in their place, without a right to benefits.
+      const retiredOld = retiredEarly[g]! * retiredReach;
+      const disabledOld = disabledEarly[g]! * disabledReach;
+      retiredEarly[g]! -= retiredOld;
+      disabledEarly[g]! -= disabledOld;
+      leftForGood.onPension[g] = retiredEarly[g]! * pensionReach;
+      leftForGood.onDisability[g] = disabledEarly[g]! * disabilityReach;
+      away.leftWorkforce[g]! -= retiredOld;
+      away.ill[g]! -= disabledOld;
+      others[g * BINS]! += retiredOld + disabledOld;
+      ledger.add('leftWorkforce', 'noIncome', retiredOld);
+      ledger.add('ill', 'noIncome', disabledOld);
       const freed = away.crime[g]! / e.crimeMonths;
       away.leftWorkforce[g]! -= backOnPay + backOnNothing;
       away.ill[g]! -= recovered;
@@ -869,7 +918,11 @@ export function beginLabour(input: LabourInput) {
         (onSupport[g]! - savingsGoneOnSupport) * onSupportLost +
         savingsGoneOnSupport * Math.max(onSupportLost, lasting * (1 - supportPart)) +
         onSavings * start.spending[g]! * e.dropNoIncome +
-        (savingsGone + Math.max(0, away.leftWorkforce[g]! - paused) + away.crime[g]!) * lasting +
+        (savingsGone +
+          Math.max(0, away.leftWorkforce[g]! - paused - leftForGood.onPension[g]!) +
+          away.crime[g]!) *
+          lasting +
+        leftForGood.onPension[g]! * start.spending[g]! * dropWith(pensionRate) +
         away.ill[g]! * start.spending[g]! * dropBenefits +
         away.diedEarly[g]! * start.spending[g]!;
     }
@@ -1274,6 +1327,7 @@ export function beginLabour(input: LabourInput) {
     supportPay,
     jobs,
     away,
+    leftForGood,
     longOut,
     informalOut,
     support0,

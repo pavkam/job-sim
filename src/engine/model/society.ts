@@ -154,19 +154,26 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
     for (let g = 0; g < GROUPS; g++) {
       netPay[g] = (setup.groupPay[g]![month]! / setup.start.payPart) * (1 - setup.start.taxOnPay);
     }
-    const onAny = now.onBenefits.map((count, g) => count + now.onLonger[g]!);
+    // Those who left work for good with a pension or a disability benefit live on it, as others on benefits do.
+    const { onPension, onDisability, pensionPay, disabilityPay } = now.leftForGood;
+    const onAny = now.onBenefits.map(
+      (count, g) => count + now.onLonger[g]! + onPension[g]! + onDisability[g]!,
+    );
     const paidEach = onAny.map((count, g) =>
       count > 0
         ? (setup.afterTax[g]! *
-            (now.onBenefits[g]! * now.benefitRate + now.onLonger[g]! * e.benefitFloor)) /
+            (now.onBenefits[g]! * now.benefitRate + now.onLonger[g]! * e.benefitFloor) +
+            onPension[g]! * pensionPay[g]! +
+            onDisability[g]! * disabilityPay[g]!) /
           count
         : 0,
     );
+    const leftWithPay = sumOf(onPension) + sumOf(onDisability);
     const spread = setup.incomes.at(month, {
       jobs: now.atWork,
       pay: netPay,
       onBenefits: onAny,
-      ...(now.paidOut > 0 && { benefitPay: paidEach }),
+      ...((now.paidOut > 0 || leftWithPay > 0) && { benefitPay: paidEach }),
       benefitsBefore: now.before.benefits,
       onSupport: now.before.support + sumOf(now.onSupport),
       noIncome:

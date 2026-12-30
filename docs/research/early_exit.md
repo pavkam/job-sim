@@ -37,3 +37,10 @@ On losing a job, a person goes one way only:
 - The survey counts those retired at the survey, including some who would have retired anyway. It is the share who leave, not the extra caused by the layoff.
 - `pension_replacement` is the rule for a full career at the normal age. Someone who leaves at 58 gets less, and in many poorer countries only a few get a pension at all (`pension_coverage`).
 - We found no data for the size of disability benefits by country; the model can use `benefit_replacement` until there is one, marked as our guess.
+
+## Only until the usual pension age
+Leaving work early lasts only until the usual pension age. We take that age from OECD Pensions at a Glance (DF_DPS, CRPLF22: the current age at which someone who began work at 22 gets a full pension, men and women averaged) for its 52 countries. Elsewhere we take the median of the OECD countries of the same World Bank income level, marked estimated; in many poorer countries the true age is lower. By the same age weights as the shares who leave, we take the mean years from the layoff to that age (`early_exit_retire_years`, `early_exit_disabled_years`). Those who retire are mostly over 60, so this is 1 to 4 years; those who leave as disabled are younger, so 13 to 22 years. Each year 1 in that many reach the pension age, and the pension or disability benefit stops being an extra cost.
+
+The number of people is held fixed. So, as in the run without the layoffs, a younger person enters the workforce in place of each one who reaches the pension age. The job is gone, so that person looks for work. That is why unemployment rises a little while GDP barely moves. The pensioners themselves don't look for work.
+
+No data we have gives the reduced rate of an early pension, so the full rate is kept, which is rather too much. The OECD rate is of pay before tax, applied to pay after tax.

@@ -102,10 +102,19 @@ describe('jobs', () => {
   }, 60_000);
 });
 
+/** What the state pays to people out of work: welfare without the pensions and disability benefits of those who left for good. */
+const benefitsCost = ({ metrics: { welfareCost } }: Run, month: number): number =>
+  welfareCost.values[month]! -
+  welfareCost.causes
+    .filter(({ id }) => id === 'pensions' || id === 'disability')
+    .reduce((sum, { values }) => sum + values[month]!, 0);
+
 describe('benefits', () => {
   // Theory: higher benefits pay more to the same people, and each point of pay replaced softens their drop in spending
   // (consumption_drop_per_replacement > 0). So with more generous benefits the state pays no less and households spend no
-  // less, in every month (W4). Nothing in the model makes people look less for work when benefits are higher.
+  // less, in every month (W4). Nothing in the model makes people look less for work when benefits are higher. Pensions and
+  // disability benefits of those who left work for good are left out: higher benefits keep some from losing their job at all,
+  // and then they never retire early.
   it('W4 more generous benefits cost the state no less and lower no spending', async () => {
     for (const one of await drawCases(24, 1401)) {
       const base = only(one, 'lost');
@@ -116,8 +125,7 @@ describe('benefits', () => {
       const m = firstMonth(
         less,
         k =>
-          more.metrics.welfareCost.values[k]! >=
-            less.metrics.welfareCost.values[k]! * (1 - SLACK) &&
+          benefitsCost(more, k) >= benefitsCost(less, k) * (1 - SLACK) &&
           more.metrics.consumption.values[k]! >= less.metrics.consumption.values[k]! * (1 - SLACK),
       );
       expect(

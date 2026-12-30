@@ -101,6 +101,14 @@ export function beginState(e: Rules, setup: StateSetup): State {
     book.add('welfareCost', month, {
       benefits,
       support: sumOf(now.onSupport) * setup.supportPay + now.supportInLonger,
+      pensions: now.leftForGood.onPension.reduce(
+        (sum, count, g) => sum + count * now.leftForGood.pensionPay[g]!,
+        0,
+      ),
+      disability: now.leftForGood.onDisability.reduce(
+        (sum, count, g) => sum + count * now.leftForGood.disabilityPay[g]!,
+        0,
+      ),
       before:
         (now.before.benefits - setup.start.onBenefits) * setup.benefitPayBefore +
         (now.before.support - setup.support0) * setup.supportPay,

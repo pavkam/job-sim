@@ -1,5 +1,6 @@
 source_id,title,publisher,url,accessed,licence
 ilostat_emp_age,"Employment by sex and age, thousands, annual","International Labour Organization, ILOSTAT",https://ilostat.ilo.org/data/,2026-12-29,CC BY 4.0
 oecd_pag_prr,Pensions at a Glance: pension replacement rates,OECD,https://data-explorer.oecd.org/,2026-12-29,CC BY 4.0
+oecd_pag_dps,"Pensions at a Glance: design of pension systems, retirement ages",OECD,https://data-explorer.oecd.org/,2026-12-29,CC BY 4.0
 chan_stevens_1999,"Job loss and retirement behavior of older men. S. Chan and A. H. Stevens, NBER Working Paper 6920 (1999)",National Bureau of Economic Research,https://nber.org/papers/w6920,2026-12-29,quoted for findings; the authors keep all rights
 tatsiramos_2010,"The effect of job displacement on the transitions to employment and early retirement for older workers in four European countries. K. Tatsiramos, IZA Discussion Paper 3069 (2007); Journal of Population Economics 23 (2010)",IZA Institute of Labor Economics,https://docs.iza.org/dp3069.pdf,2026-12-29,quoted for findings; the author keeps all rights

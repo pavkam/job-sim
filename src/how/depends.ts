@@ -53,6 +53,7 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   informal_entry_added_output: 'How much a newcomer to informal work adds',
   infant_deaths_income_girls: 'How many more baby girls die when income falls',
   infant_deaths_income_boys: 'How many more baby boys die when income falls',
+  disability_pay_share: 'What a disability benefit pays',
   infant_deaths_sample_mortality_girls: 'How many baby girls died in the study',
   infant_deaths_sample_mortality_boys: 'How many baby boys died in the study',
   infant_deaths_plain_share: "How far the study's numbers hold where fewer babies die",

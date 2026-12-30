@@ -204,6 +204,10 @@ const SAID: Readonly<Record<string, Said>> = {
     plain,
     'In the poorer countries studied, for each 1% that income per person falls below its usual path, # more of every 1,000 baby boys die before their first birthday.',
   ],
+  disability_pay_share: [
+    percent,
+    'Our assumption: a disability benefit pays # of what the unemployment benefit of the country pays.',
+  ],
   infant_deaths_sample_mortality_girls: [
     percent,
     'In the surveys of that study, # of baby girls died before their first birthday.',

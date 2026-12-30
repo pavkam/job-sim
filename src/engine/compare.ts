@@ -42,6 +42,11 @@ const MONEY = [
   'assistance_replacement',
   'assistance_coverage',
 ] as const;
+/** What a record of years long gone is, where the words for today's don't fit. */
+const OF_THEN: Partial<Record<IndicatorId, string>> = {
+  gdp: 'GDP a year, without price rises (constant dollars)',
+  inflation: 'Rise of consumer prices over the year before',
+};
 const CLOSE_ENOUGH = 1e-5;
 const MOST_TRIES = 20;
 
@@ -87,7 +92,7 @@ export class History {
           key: id,
           indicator: id,
           category: '',
-          label: id === 'gdp' ? 'GDP a year, without price rises (constant dollars)' : what,
+          label: OF_THEN[id] ?? what,
           unit,
           ...(source && { source }),
           locator: found.locator,

@@ -42,6 +42,16 @@ import { TAXONOMY } from './taxonomy';
 const JOBS: readonly IndicatorId[] = ['workforce', 'unemployment_rate', 'employment_by_group'];
 /** What someone lives on when unemployment benefits have ended. */
 const SUPPORT: readonly IndicatorId[] = ['assistance_replacement', 'assistance_coverage'];
+/** Who leaves work for good after a layoff, and what the state pays them. */
+const LEFT_FOR_GOOD: readonly IndicatorId[] = [
+  'early_exit_retire_share',
+  'early_exit_disabled_share',
+  'early_exit_retire_years',
+  'early_exit_disabled_years',
+  'pension_coverage',
+  'pension_replacement',
+  'disability_coverage',
+];
 const WHO_SAVES: readonly IndicatorId[] = [
   'benefit_replacement',
   'benefit_months',
@@ -119,6 +129,7 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
     'benefit_replacement',
     'benefit_months',
     ...SUPPORT,
+    ...LEFT_FOR_GOOD,
     'labour_share',
     'tax_revenue',
     'tax_by_type',
@@ -162,8 +173,18 @@ const USUAL_PRICES: readonly IndicatorId[] = ['inflation_expected'];
 const PLACE_FACTS: Readonly<Record<PlaceId, readonly IndicatorId[]>> = {
   benefits: ['benefit_coverage', 'benefit_right_after_job_loss', 'benefit_months', ...SUPPORT],
   noIncome: ['benefit_coverage', 'benefit_right_after_job_loss', 'benefit_months', ...SUPPORT],
-  leftWorkforce: [],
-  ill: [],
+  leftWorkforce: [
+    'early_exit_retire_share',
+    'early_exit_retire_years',
+    'pension_coverage',
+    'pension_replacement',
+  ],
+  ill: [
+    'early_exit_disabled_share',
+    'early_exit_disabled_years',
+    'disability_coverage',
+    'benefit_replacement',
+  ],
   crime: ['theft_rate'],
   diedEarly: ['working_age_death_rate'],
 };
@@ -251,7 +272,7 @@ function recordOf(
 }
 
 /** All records of an indicator, with every category it has. */
-function recordsOf(country: Country, id: IndicatorId, sources: Sources): FactRecord[] {
+export function recordsOf(country: Country, id: IndicatorId, sources: Sources): FactRecord[] {
   return Object.keys(country.facts)
     .filter(key => key === id || key.startsWith(`${id}:`))
     .flatMap(key => recordOf(country, key, sources) ?? []);
@@ -536,10 +557,16 @@ function addedByYear(values: Float64Array, month: number, from: number): Explana
 
 /** Whether more people are out of work than at the start and none of the money for it comes from the state. */
 function nobodyPaid({ metrics, people, total }: Run, month: number): boolean {
-  const { values, baseline } = metrics.welfareCost;
+  const { values, baseline, causes } = metrics.welfareCost;
+  // Pensions and disability benefits of those who left work for good are no help to those still out of work.
+  const forGood = causes
+    .filter(({ id }) => id === 'pensions' || id === 'disability')
+    .reduce((sum, cause) => sum + cause.values[month]!, 0);
   const out = (at: number): number =>
     people[nodeIndex('benefits')]![at]! + people[nodeIndex('noIncome')]![at]!;
-  return out(month) - out(0) > 0.001 * total && values[month]! - baseline <= 0.001 * baseline;
+  return (
+    out(month) - out(0) > 0.001 * total && values[month]! - forGood - baseline <= 0.001 * baseline
+  );
 }
 
 /** What the highest and the lowest fifth get, for the one divided by the other. */

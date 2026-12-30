@@ -15,7 +15,8 @@ const said = (iso3: string, benefits: number, month: number) =>
   benefitsWords(host, scenarioFor(iso3, { draft, outputKept: 0.8, benefits }), month, 'gdp');
 
 test('a dial that hardly moves the number says why, and whom it did move', async () => {
-  const sweden = await said('SWE', 0, 228);
+  // Not at the end: by then output in Sweden is almost back where it was, and there is nothing to explain.
+  const sweden = await said('SWE', 0, 60);
   expect(sweden).toMatch(/almost the same\. They end after \d+ months here\. After that \d+% get/);
   expect(sweden).toMatch(/[\d,]+ more people are out of work without an income\.$/);
   expect(await said('IND', 2, 228)).toMatch(/Almost nobody out of work gets them here/);

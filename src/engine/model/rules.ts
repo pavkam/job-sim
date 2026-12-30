@@ -16,7 +16,7 @@ export function readRules(effects: Effects) {
     hiring: effects.of('labour_demand_elasticity'),
     payLoss: effects.of('lasting_pay_loss'),
     longRatio: effects.of('reemployment_long_ratio'),
-    earlyRetirement: effects.of('early_retirement'),
+    disabilityPay: clamp(effects.of('disability_pay_share'), 0, 1),
     exit: effects.of('exit_workforce'),
     informalAbsorbed: clamp(effects.of('informal_absorption_share'), 0, 1),
     informalMonths: Math.max(1, effects.lag('informal_absorption_share')),
