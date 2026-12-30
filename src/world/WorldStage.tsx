@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
+import { windowSize } from '../app/bigScreen';
 import { withArticle } from '../app/names';
 import { useCountries } from '../app/simulator';
 import { WORLD, type Run, type WorldRun } from '../contract';
@@ -29,6 +30,9 @@ interface Props {
   /** Map | People. It stands in here, so that on a phone it scrolls away with the map. */
   readonly children: ReactNode;
 }
+
+/** The widest label: a long sentence under a long name. */
+const LABEL_ROOM = 320;
 
 const capital = (words: string) => words.charAt(0).toUpperCase() + words.slice(1);
 
@@ -77,6 +81,7 @@ export function WorldStage({ world, run, clock, children }: Props) {
     const value = shown.value(world, indexOf(iso3), entry);
     return value === undefined ? 'no number' : shown.format(value);
   };
+  const noteOn = (iso3: string) => fact.note?.(world, indexOf(iso3), entry);
   const inList = (iso3: string, shown: WorldFact) =>
     valueWords(iso3, shown.inList ? { ...shown, format: shown.inList } : shown);
 
@@ -93,7 +98,9 @@ export function WorldStage({ world, run, clock, children }: Props) {
           describe={iso3 =>
             indexOf(iso3) < 0
               ? `${nameOf(iso3)}: not in the run`
-              : `${nameOf(iso3)}, ${fact.name}: ${valueWords(iso3)}`
+              : [`${nameOf(iso3)}, ${fact.name}: ${valueWords(iso3)}`, noteOn(iso3)]
+                  .filter(Boolean)
+                  .join('. ')
           }
           onHover={setHovered}
           onPick={iso3 => {
@@ -195,6 +202,7 @@ export function WorldStage({ world, run, clock, children }: Props) {
               {fact.name}: <strong>{valueWords(picked)}</strong>
               {topic.number && `, ${valueWords(picked, fact === topic ? topic.number : topic)}`}
             </p>
+            {noteOn(picked) && <p className={styles.cardNote}>{noteOn(picked)}.</p>}
             <dl>
               {facts
                 .filter(other => other.id !== topic.id)
@@ -275,13 +283,7 @@ export function WorldStage({ world, run, clock, children }: Props) {
             );
           })}
         </ol>
-        {fact.metric === 'employed' && (
-          // India looks spared otherwise (UX, task 313).
-          <p className={styles.soft}>
-            In poorer countries many turn to informal work, which pays less. They don’t count as
-            jobs lost.
-          </p>
-        )}
+        {fact.counted && <p className={styles.soft}>{fact.counted}</p>}
         <p className={`${styles.soft} ${styles.keys}`}>
           {shock && (
             <span>
@@ -308,10 +310,13 @@ export function WorldStage({ world, run, clock, children }: Props) {
         <div
           className={styles.label}
           aria-hidden="true"
-          style={{ left: hovered.x + 12, top: hovered.y + 12 }}
+          // Near the right edge it opens to the left, or New Zealand's would leave the screen.
+          data-left={hovered.x > windowSize().width - LABEL_ROOM}
+          style={{ left: hovered.x, top: hovered.y + 12 }}
         >
           <strong>{nameOf(hovered.iso3)}</strong>
           <span>{valueWords(hovered.iso3)}</span>
+          {noteOn(hovered.iso3) && <span>{noteOn(hovered.iso3)}</span>}
         </div>
       )}
       {children}

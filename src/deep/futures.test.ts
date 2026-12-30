@@ -63,4 +63,10 @@ test('two countries are compared only in shares: parts of the workers, changes i
   expect(countryDifferenceWords(own, { run: other, name: 'Germany' }, 'the United States', 0)).toBe(
     'About the same share of jobs is gone in the United States as in Germany.',
   );
+  // Who does informal work since lost their job too, as on the world map.
+  const start = own.metrics.employed.values[0]!;
+  const turned = { ...own, informal: own.informal.map(() => start * 0.06) };
+  expect(countryDifferenceWords(turned, { run: other, name: 'Germany' }, 'India', 0)).toBe(
+    '6% of jobs are gone in India, 0% in Germany. Of the people who lost them, 100% in India now do informal work.',
+  );
 });

@@ -1,7 +1,9 @@
 /** Where a run takes an effect further than the study behind it looked, for the effect in the (i). */
 import { useMemo } from 'react';
+import { formatPeople, formatPercent } from '../app/format';
 import { useLoaded, useSimulator } from '../app/simulator';
 import { WORLD, type BeyondStudy, type Question, type Run } from '../contract';
+import { jobsOf, shareGone } from '../world/jobsGone';
 import { runFor, runInWorldFor, worldFor } from '../stage/runs';
 import { roughFrom } from '../stage/rough';
 import { dateWords } from '../stage/words';
@@ -82,6 +84,34 @@ export function roughWords(run: Run, question: Question): string | undefined {
   }
   const { month, year } = dateWords(run, from);
   return `Only roughly: since ${month} ${year} more jobs are missing than in any real crisis that we compared the model with. Benefits end after a while, and nobody has measured what a state pays when so many are without work for so long.`;
+}
+
+/** From here on informal work shows in the shares: half a percent of those who had work at the start. */
+const SHOWS = 0.005;
+
+/** Informal work is work, so more people work than jobs are left. Said wherever it makes a difference that shows. */
+export function informalSentence(run: Run, question: Question): string | undefined {
+  if (
+    question.kind !== 'simulated' ||
+    question.figure.of !== 'metric' ||
+    question.figure.id !== 'employed'
+  ) {
+    return undefined;
+  }
+  const jobs = jobsOf(run, question.month);
+  if (jobs.informal < jobs.start * SHOWS) {
+    return undefined;
+  }
+  const alone =
+    run.scenario.where === WORLD || question.inWorld !== undefined
+      ? ''
+      : ' The world map counts the same way, but there other countries lose jobs too and buy less from this one.';
+  return `Informal work counts as work here: ${formatPeople(jobs.informal)} of these people lost their job and now live from informal work, which pays less. Their jobs are gone all the same, so ${formatPercent(shareGone(jobs), 1)} of jobs are lost.${alone}`;
+}
+
+export function useInformal(question: Question): string | undefined {
+  const run = useRunOf(question);
+  return run && informalSentence(run, question);
 }
 
 export function useRough(question: Question): string | undefined {

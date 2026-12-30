@@ -12,7 +12,7 @@ import { RecordKindEntry } from './RecordKindEntry';
 import { Method } from './Method';
 import { richestWords } from './richest';
 import { roughChange, roughMoney } from '../stage/rough';
-import { useRough, useStudies } from './studies';
+import { useInformal, useRough, useStudies } from './studies';
 import {
   baselineOf,
   changeWords,
@@ -59,6 +59,7 @@ export function Origin({ question, what, explanation }: Props) {
     .filter(hasNumber);
   const beyond = useStudies(question);
   const rough = useRough(question);
+  const informal = useInformal(question);
   const said = what ?? explanation.what;
   const richest = richestWords(facts);
   const when = whenOf(question);
@@ -95,6 +96,7 @@ export function Origin({ question, what, explanation }: Props) {
       {question.kind === 'simulated' &&
         question.figure.of === 'metric' &&
         WHOLE[question.figure.id] !== undefined && <p>{WHOLE[question.figure.id]}</p>}
+      {informal && <p>{informal}</p>}
       <p className={styles.soft}>
         {`${said}${/[.!?]$/.test(said) ? '' : '.'} `}
         {simulated &&

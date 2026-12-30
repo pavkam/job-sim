@@ -24,7 +24,7 @@ It is made for teaching: someone who never studied economics should understand i
 - **Guess first:** six questions in which you draw your guess before the model shows its own.
 - **Share a run** with a link that holds the curves, the settings and the month. Works offline after the first visit.
 
-181 places can be simulated. 58 more only show what is known about them.
+181 places can be simulated. 59 more only show what is known about them.
 
 ## Start
 
@@ -79,12 +79,13 @@ The engine is plain TypeScript, runs in a Web Worker and gives the same result e
 | --- | --- |
 | How the model works, with its limits | [docs/MODEL.md](docs/MODEL.md) |
 | How the engine is built, and where it goes | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
-| Prices, interest rates and central banks (a design, not built yet) | [docs/MONEY.md](docs/MONEY.md) |
+| Prices, interest rates and central banks | [docs/model/money.md](docs/model/money.md) |
+| How people lose work, find work and fall back on informal work | [docs/model/work.md](docs/model/work.md) |
 | What is missing or weak | [docs/LATER.md](docs/LATER.md) |
 | Where the data comes from and what it can't say | [docs/research/](docs/research) |
 | How it should look and speak | [DESIGN.md](DESIGN.md) |
 
-**What comes next:** each country, industry and kind of worker defined as code, because Singapore and Ghana don't differ only in numbers. After that prices, interest rates and central banks, then tourism, wealth and money that moves between countries.
+**What comes next:** each country, industry and kind of worker defined as code, because Singapore and Ghana don't differ only in numbers. After that tourism, wealth and money that moves between countries. Prices, interest rates and central banks are built, except for exchange rates and what home loans cost.
 
 ## The data
 

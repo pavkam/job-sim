@@ -3,6 +3,7 @@ import { formatMoney, formatPeople, formatPercent } from '../app/format';
 import { nodeIndex } from '../contract';
 import type { MetricId, NodeId, Run, SimulatedFigure } from '../contract';
 import { sayPercent, sayWhole } from '../design/values';
+import { informalPart, jobsOf, shareGone } from '../world/jobsGone';
 import { changeWords, MOST_TIMES, timesWords, unrestWords } from '../stage/words';
 
 export interface FutureRow {
@@ -171,6 +172,9 @@ export const COUNTRY_ROWS: readonly FutureRow[] = FUTURE_ROWS.map(row => {
 
 const capitalFirst = (words: string) => words.charAt(0).toUpperCase() + words.slice(1);
 
+/** From this part on of those who lost their job, informal work is why so many still work. */
+const WORTH_SAYING = 0.1;
+
 /** The largest difference of two countries in one sentence, in the share of jobs that are gone. */
 export function countryDifferenceWords(
   run: Run,
@@ -178,13 +182,20 @@ export function countryDifferenceWords(
   ownName: string,
   entry: number,
 ): string {
-  const gone = (one: Run) => {
-    const start = workersAtStart(one);
-    return start > 0 ? Math.max(0, start - one.metrics.employed.values[entry]!) / start : 0;
-  };
+  const gone = (one: Run) => Math.max(0, shareGone(jobsOf(one, entry)));
   const [here, there] = [sayWhole(gone(run)), sayWhole(gone(other.run))];
+  const informal = [
+    { name: ownName, part: informalPart(jobsOf(run, entry)) },
+    { name: other.name, part: informalPart(jobsOf(other.run, entry)) },
+  ].flatMap(({ name, part }) =>
+    part !== undefined && part >= WORTH_SAYING ? [`${sayPercent(part)} in ${name}`] : [],
+  );
+  const since =
+    informal.length > 0
+      ? ` Of the people who lost them, ${informal.join(' and ')} now do informal work.`
+      : '';
   if (here === there) {
-    return `About the same share of jobs is gone in ${ownName} as in ${other.name}.`;
+    return `About the same share of jobs is gone in ${ownName} as in ${other.name}.${since}`;
   }
-  return `${capitalFirst(here)} of jobs are gone in ${ownName}, ${there} in ${other.name}.`;
+  return `${capitalFirst(here)} of jobs are gone in ${ownName}, ${there} in ${other.name}.${since}`;
 }

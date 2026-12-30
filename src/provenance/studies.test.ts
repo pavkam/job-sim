@@ -1,9 +1,15 @@
 import { beforeAll, expect, test } from 'vitest';
-import { emptyScenario, type BeyondStudy, type Run } from '../contract';
+import {
+  emptyScenario,
+  WORLD,
+  type BeyondStudy,
+  type Run,
+  type SimulatedFigure,
+} from '../contract';
 import { exampleHost } from '../engine/example';
 import { INPUTS } from '../engine/model/spans';
 import { dateWords } from '../stage/words';
-import { roughWords, studyWords } from './studies';
+import { informalSentence, roughWords, studyWords } from './studies';
 
 let run: Run;
 beforeAll(async () => {
@@ -68,4 +74,23 @@ test('the sheet of welfare costs says since when they are only rough, and why', 
     `since ${month} ${year} more jobs are missing than in any real crisis`,
   );
   expect(ask('gdp', 5)).toBeUndefined();
+});
+
+test('Working people says that informal work counts, and how many jobs are gone all the same', () => {
+  const start = run.metrics.employed.values[0]!;
+  const turned = (part: number): Run => ({
+    ...run,
+    informal: run.informal.map(() => start * part),
+  });
+  const ask = (figure: SimulatedFigure, where = 'USA') =>
+    ({ kind: 'simulated', scenario: { ...run.scenario, where }, month: 0, figure }) as const;
+  const employed = ask({ of: 'metric', id: 'employed' });
+  expect(informalSentence(turned(0.06), employed)).toContain('so 6% of jobs are lost.');
+  // On the map the others buy less too, so the number there is a little higher.
+  expect(informalSentence(turned(0.06), employed)).toContain('The world map counts the same way');
+  const world = { ...turned(0.06), scenario: { ...run.scenario, where: WORLD } };
+  expect(informalSentence(world, employed)).not.toContain('world map');
+  // Hardly anyone, and another number.
+  expect(informalSentence(turned(0.001), employed)).toBeUndefined();
+  expect(informalSentence(turned(0.06), ask({ of: 'metric', id: 'gdp' }))).toBeUndefined();
 });

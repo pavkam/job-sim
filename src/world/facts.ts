@@ -4,6 +4,7 @@ import { HARD_TO_RANK } from '../contract';
 import type { WorldMetricId, WorldRun } from '../contract';
 import { mapRamp } from '../design/tokens';
 import { sayLevel } from '../design/values';
+import { informalWords, jobsGone, jobsIn, shareGone } from './jobsGone';
 
 /** Of many facts there is a share and a number: 9.3% of the jobs, or 2.3 million jobs. */
 export type Form = 'share' | 'number';
@@ -30,6 +31,10 @@ export interface WorldFact {
   readonly leastTop?: (world: WorldRun, skip: string | null) => number;
   /** Whether a country is hit enough for the list. */
   readonly isListed?: (world: WorldRun, c: number, m: number) => boolean;
+  /** What counts and what doesn't, where the name leaves it open. For the legend and the (i). */
+  readonly counted?: string;
+  /** One more sentence on a country, under its number: on the map, on its card and in the (i). */
+  readonly note?: (world: WorldRun, c: number, m: number) => string | undefined;
   /** Round, equal steps instead of a fifth of the countries in each colour. */
   readonly roundSteps?: boolean;
 }
@@ -52,12 +57,6 @@ const signed = (share: number) =>
     ? 'as before'
     : `${share < 0 ? '−' : '+'}${formatPercent(Math.abs(share), 1)}`;
 
-const jobsGone = (world: WorldRun, c: number, m: number) => {
-  const start = at(world, 'employed', c, 0);
-  const now = at(world, 'employed', c, m);
-  return start === undefined || now === undefined ? undefined : Math.max(0, start - now);
-};
-
 /** Dollars a year less than at the start. Below zero it grew. */
 const gdpGone = (world: WorldRun, c: number, m: number) => {
   const start = at(world, 'gdp', c, 0);
@@ -77,6 +76,13 @@ const outOfWork = (world: WorldRun, c: number, m: number) => {
 /** "2.0%" below "14.1%", so that a column lines up. */
 const inColumn = (value: number) => `${(value * 100).toFixed(1)}%`;
 
+/** Without those in informal work poorer countries would look spared, and nobody would believe the list (the user, 2026-12-29). */
+const JOBS_LOST = {
+  metric: 'employed',
+  counted: 'People who lost their job and now do informal work count too.',
+  note: (world, c, m) => informalWords(jobsIn(world, c, m)),
+} satisfies Partial<WorldFact>;
+
 /**
  * The map opens on jobs lost since the start, not on the unemployment rate, which falls when people give up looking
  * (DESIGN.md, The whole world, month by month).
@@ -88,13 +94,10 @@ export const WORLD_FACTS: readonly WorldFact[] = [
     listName: 'Largest share of jobs lost',
     sign: '%',
     inWords: 'Share of all jobs',
-    metric: 'employed',
+    ...JOBS_LOST,
     value: (world, c, m) => {
-      const start = at(world, 'employed', c, 0);
-      const now = at(world, 'employed', c, m);
-      return start === undefined || now === undefined || start <= 0
-        ? undefined
-        : Math.max(0, 1 - now / start);
+      const jobs = jobsIn(world, c, m);
+      return jobs && jobs.start > 0 ? Math.max(0, shareGone(jobs)) : undefined;
     },
     format: value => formatPercent(value, 1),
     inList: inColumn,
@@ -105,8 +108,11 @@ export const WORLD_FACTS: readonly WorldFact[] = [
       listName: 'Most jobs lost',
       sign: 'Number',
       inWords: 'Number of jobs',
-      metric: 'employed',
-      value: jobsGone,
+      ...JOBS_LOST,
+      value: (world, c, m) => {
+        const jobs = jobsIn(world, c, m);
+        return jobs && Math.max(0, jobsGone(jobs));
+      },
       format: value => formatPeople(value),
     },
   },

@@ -210,3 +210,37 @@ test('GDP lost in dollars says its sign, and abroad the same countries are liste
   // As for the share, a small effect looks small: 1% of the largest economy among the others.
   expect(stepsFor(world, abroad, 'AAA').highest).toBeCloseTo(0.05, 6);
 });
+
+test('who fell back on informal work lost their job too: on the map, in the list, in the hint and in the (i)', () => {
+  const world = many([
+    { iso3: 'IND', workers: 6e8, lost: 0.04 },
+    { iso3: 'USA', workers: 1.7e8, lost: 0.14 },
+  ]);
+  // Of the people of India who lost their job, as many do informal work now as are still without any.
+  const turned = { ...world, informal: new Float32Array([0, 12e6, 24e6, 0, 0, 0]) };
+  expect(shareLost.value(turned, 0, 2)).toBeCloseTo(0.08, 6);
+  expect(shareLost.value(turned, 1, 2)).toBeCloseTo(0.14, 6);
+  expect(jobsLost.value(turned, 0, 2)! / 1e6).toBeCloseTo(48, 3);
+  // By number India now stands before the United States.
+  expect(mostAt(turned, jobsLost, 2).map(({ iso3 }) => iso3)).toEqual(['IND', 'USA']);
+  expect(mostAt({ ...world, informal: new Float32Array(6) }, jobsLost, 2)[0]?.iso3).toBe('IND');
+  expect(shareLost.note!(turned, 0, 2)).toBe('Of these people, 50% now do informal work');
+  expect(shareLost.note!(turned, 1, 2)).toBeUndefined();
+  const { steps, what } = behindList({
+    world: turned,
+    topic: shareLost,
+    form: 'number',
+    countries: ['IND', 'USA'],
+    entry: 2,
+    when: 'March 2027',
+    nameOf: iso3 => iso3,
+  });
+  expect(what).toContain('now do informal work count too');
+  // What it says there leads to the number: 600 - 552 = 48.
+  expect(steps[0]).toEqual({
+    text: 'IND: 48 million, 8%. Of these people, 50% now do informal work',
+    formula:
+      '600 million worked at the start. Now 552 million do, without the 24 million who turned to informal work',
+  });
+  expect(steps[1]!.formula).toBe('170 million worked at the start. Now 146 million do');
+});

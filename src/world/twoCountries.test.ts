@@ -5,6 +5,7 @@ import { FIRST_STORY } from '../curves/stories';
 import { exampleCountry, exampleRun } from '../engine/example';
 import {
   harderMonth,
+  informalIn,
   jobsGoneAt,
   scaledTo,
   smallerAt,
@@ -38,12 +39,33 @@ test('the other country is scaled to this one: amounts change, shares stay', () 
   expect(sum).toBeCloseTo(scaled.total, 0);
 });
 
-test('who still works and the jobs gone add up to those who had work at the start', () => {
+test('who still works and the jobs gone add up to those who had work at the start, and informal work counts in both', () => {
   const own = runOf('USA');
+  const start = own.metrics.employed.values[0]!;
+  // 4% of them do informal work since they lost their job: they work, and their job is gone (lead, task 697).
+  const turned = { ...own, informal: own.informal.map((_, m) => (m === 0 ? 0 : start * 0.04)) };
+  const none = { ...own, informal: own.informal.map(() => 0) };
   expect(stillWorkingAt(own, 0)).toBe(1);
   for (const m of [12, 60, own.months]) {
-    expect(stillWorkingAt(own, m) * 100 + jobsGoneAt(own, m)).toBeCloseTo(100, 9);
+    expect(stillWorkingAt(none, m) * 100 + jobsGoneAt(none, m)).toBeCloseTo(100, 9);
+    expect(stillWorkingAt(turned, m)).toBe(stillWorkingAt(none, m));
+    expect(jobsGoneAt(turned, m)).toBeCloseTo(jobsGoneAt(none, m) + 4, 9);
   }
+});
+
+test('informal work is named as the reason where it explains why more people keep working', () => {
+  const base = runOf('USA');
+  const withInformal = (run: Run, part: number): Run => ({
+    ...run,
+    informal: run.informal.map((_, m) => (m === 0 ? 0 : run.metrics.employed.values[0]! * part)),
+  });
+  const india = withInformal(shaped(base, 0.05, 4), 0.06);
+  const germany = withInformal(shaped(base, 0.05, 14), 0);
+  expect(informalIn(india, germany, 10)).toBe(india);
+  expect(informalIn(germany, india, 10)).toBe(india);
+  // Too little of it to be the reason, or no difference to explain.
+  expect(informalIn(withInformal(india, 0.01), germany, 10)).toBeUndefined();
+  expect(informalIn(india, shaped(base, 0.05, 5), 10)).toBeUndefined();
 });
 
 test('the comparison speaks of the month in which the harder-hit economy is lowest', () => {
@@ -88,7 +110,7 @@ test('harder means the economy; when the jobs say the opposite, a second sentenc
     harder: 'the United States',
     head: 'The same curves hit the United States harder',
     but: 'But more people keep working in the United States.',
-    fewerJobs: 'the United States',
+    moreWorkIn: 'the United States',
   });
   expect(
     twoWords(shaped(base, 0.074, 13), deu, 10, 'the United States', 'Germany').but,
@@ -98,7 +120,7 @@ test('harder means the economy; when the jobs say the opposite, a second sentenc
     harder: undefined,
     head: 'The economy shrinks about alike in both.',
     but: 'But more people keep working in the United States.',
-    fewerJobs: 'the United States',
+    moreWorkIn: 'the United States',
   });
   // Both alike: the old sentence.
   expect(twoWords(shaped(base, 0.0111, 12), deu, 10, 'the United States', 'Germany').head).toBe(

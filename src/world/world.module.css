@@ -238,6 +238,12 @@
   margin: var(--space-1) 0;
 }
 
+.cardNote {
+  margin: calc(var(--space-1) * -1) 0 var(--space-1);
+  color: var(--on-deep-soft);
+  font-size: var(--text-s);
+}
+
 .card dl {
   display: grid;
   gap: 2px;
@@ -438,6 +444,16 @@
   color: var(--ink);
   font-size: var(--text-s);
   pointer-events: none;
+  translate: 12px;
+  white-space: nowrap;
+}
+
+.label[data-left='true'] {
+  translate: calc(-100% - 12px);
+}
+
+.legend > p {
+  text-wrap: balance;
 }
 
 .spoken {

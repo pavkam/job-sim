@@ -324,8 +324,9 @@ export const LIMITS: readonly { readonly simple: string; readonly lost: string }
     lost: 'The recovery most countries see.',
   },
   {
-    simple: 'Where most work is informal, people who lose a job take informal work for less pay.',
-    lost: 'How many really do. That is our own guess.',
+    simple:
+      'Some of those who lose a job take informal work for less pay, more of them where more of all work is informal.',
+    lost: 'How many really do in each country. It was measured in Brazil, and we carry that over to the others.',
   },
   {
     simple: 'Who gets how much comes from household surveys, after taxes and benefits.',

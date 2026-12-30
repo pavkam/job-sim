@@ -1,6 +1,7 @@
 /** The sheet behind the list beside the world map: the countries in it, each with what its number was made from. */
 import { formatPeople, formatValue } from '../app/format';
 import { HARD_TO_RANK, metricInfo, type Explanation, type WorldRun } from '../contract';
+import { informalPart, jobsIn, type Jobs } from './jobsGone';
 import { sayValue } from '../provenance/words';
 import { inForm, LIST_FROM_WORKERS, type Form, type Steps, type WorldFact } from './facts';
 
@@ -27,7 +28,7 @@ export function behindList(shown: Shown): Explanation {
     fact.metric === 'resentment' ? sayValue(value, unit, 'resentment') : formatValue(value, unit);
   return {
     title: fact.listName,
-    what: `${fact.name}, in ${when}. Each country is counted in its own run inside this run of the whole world`,
+    what: `${fact.name}, in ${when}. ${fact.counted ? `${fact.counted} New jobs are taken off. ` : ''}Each country is counted in its own run inside this run of the whole world`,
     quality: 'simulated',
     steps: countries.map(iso3 => {
       const c = world.countries.indexOf(iso3);
@@ -37,10 +38,13 @@ export function behindList(shown: Shown): Explanation {
         const value = one?.value(world, c, entry);
         return one && value !== undefined ? [one.format(value)] : [];
       });
+      const note = fact.note?.(world, c, entry);
+      const jobs = fact.metric === 'employed' ? jobsIn(world, c, entry) : undefined;
       return {
-        text: `${nameOf(iso3)}: ${said.join(', ')}`,
-        formula:
-          fact.id === 'outOfWork' && value !== undefined
+        text: `${nameOf(iso3)}: ${said.join(', ')}${note ? `. ${note}` : ''}`,
+        formula: jobs
+          ? jobsWords(jobs)
+          : fact.id === 'outOfWork' && value !== undefined
             ? `${say(at(entry))} of the ${formatPeople(value / at(entry))} people who work or look for work`
             : `${name}: ${say(at(0))} at the start, ${say(at(entry))} now`,
       };
@@ -51,6 +55,14 @@ export function behindList(shown: Shown): Explanation {
     limits: `Countries with fewer than ${formatPeople(LIST_FROM_WORKERS)} working people are left out${fact.id === 'shareLost' ? ', because there a few lost jobs make a large share' : ''}. ${hardWords(nameOf)} For the records behind a country click it and choose “Watch this country”.`,
   };
 }
+
+/** The numbers that the jobs lost follow from: 604 million less 551 million. */
+const jobsWords = ({ start, working, informal }: Jobs) =>
+  `${formatPeople(start)} worked at the start. ${
+    informalPart({ start, working, informal }) !== undefined
+      ? `Now ${formatPeople(working - informal)} do, without the ${formatPeople(informal)} who turned to informal work`
+      : `Now ${formatPeople(working)} do`
+  }`;
 
 /** Why some countries are never in the list nor on the scale (lead, task 313). */
 export function hardWords(nameOf: (iso3: string) => string): string {
@@ -95,6 +107,6 @@ export function behindScale({
     facts: [],
     effects: [],
     causes: [],
-    limits: `${hardWords(nameOf)}${fact.metric === 'employed' ? ' In poorer countries many turn to informal work, which pays less. They don’t count as jobs lost.' : ''}`,
+    limits: `${hardWords(nameOf)}${fact.counted ? ` ${fact.counted}` : ''}`,
   };
 }

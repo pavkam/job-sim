@@ -3,7 +3,6 @@ import { contrastAt, type Contrast, type ContrastAt, type Run } from '../contrac
 import { windowSize } from '../app/bigScreen';
 import { InfoButton } from '../provenance/InfoButton';
 import { withArticle } from '../app/names';
-import { useCountry } from '../app/simulator';
 import { useSize } from '../curves/useSize';
 import { color } from '../design/tokens';
 import { ChangeBar, sayWhole } from '../design/values';
@@ -14,6 +13,7 @@ import {
   capitalFirst,
   sentence,
   harderMonth,
+  informalIn,
   jobsGoneAt,
   oneDecimalShare,
   smallerAt,
@@ -96,7 +96,7 @@ function Reasons({
   readonly at: ContrastAt;
   readonly harder: string;
   readonly from: string;
-  /** The poorer country where far fewer jobs are gone: it isn't spared (lead, task 179). */
+  /** The country where many more keep working, because of informal work: it isn't spared (lead, task 179). */
   readonly informal?: string | undefined;
   /** This country, whose GDP the sheet shows below. */
   readonly own: string;
@@ -107,12 +107,7 @@ function Reasons({
     <section className={styles.reasons} aria-label={title}>
       <h2>{title}</h2>
       {at.reasons.length === 0 ? (
-        informal && (
-          <p>
-            In {informal} many turn to informal work, which pays less. They don’t count as jobs
-            lost.
-          </p>
-        )
+        informal && <p>{informalReason(informal)}</p>
       ) : (
         <>
           <p>
@@ -139,12 +134,7 @@ function Reasons({
               ≈ rests on an estimate of ours in one of the two countries.
             </p>
           )}
-          {informal && (
-            <p>
-              Fewer jobs are gone in {informal}: many there turn to informal work, which pays less.
-              They don’t count as jobs lost.
-            </p>
-          )}
+          {informal && <p>{informalReason(informal)}</p>}
         </>
       )}
       <p className={styles.soft}>Below is the GDP of {ownSaid}.</p>
@@ -152,10 +142,13 @@ function Reasons({
   );
 }
 
+const informalReason = (where: string) =>
+  `In ${where} many who lose their job turn to informal work, which pays less. They count as working, though their job is gone.`;
+
 /** Without reasons the sheet only explains the jobs, and says so (UX, task 313). */
 const reasonsTitle = (at: ContrastAt, harder: string, informal: string | undefined) =>
   at.reasons.length === 0 && informal
-    ? `Why fewer jobs are gone in ${informal}`
+    ? `Why more people keep working in ${informal}`
     : `Why ${harder} is hit harder`;
 
 /** One country: its outline gets the height that its name, share and jobs leave, however many lines the name takes. */
@@ -229,14 +222,8 @@ export function TwoWhy({
   const words = twoWords(own, other, month, ownSaid, otherSaid);
   // The model's reading wins once it is there: it also says which is hit harder.
   const at = contrast && contrastAt(contrast, 'gdp', month);
-  // Far fewer jobs gone in a poorer country: many there turn to informal work, as the world map says.
-  const ownGone = jobsGoneAt(own, month);
-  const otherGone = jobsGoneAt(other, month);
-  const spared =
-    Math.abs(ownGone - otherGone) >= 3 ? (ownGone < otherGone ? own : other) : undefined;
-  const { value: sparedCountry } = useCountry(spared?.scenario.where ?? own.scenario.where);
-  const poorer = !(sparedCountry?.incomeLevel.toLowerCase().startsWith('high') ?? true);
-  const informal = spared && poorer ? (spared === own ? ownSaid : otherSaid) : undefined;
+  const turned = informalIn(own, other, month);
+  const informal = turned && (turned === own ? ownSaid : otherSaid);
   // Where the model calls them alike there is no reason to name, but the jobs still need theirs (tester, task 376).
   const behind = at && { ...at, reasons: at.harder ? at.reasons : [] };
   const harderSaid = at?.harder === 'other' ? otherSaid : ownSaid;

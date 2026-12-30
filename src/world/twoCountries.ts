@@ -10,6 +10,7 @@ import {
   type Run,
   type Series,
 } from '../contract';
+import { jobsOf, shareGone } from './jobsGone';
 
 const scaleArray = (values: Float64Array, factor: number) => values.map(value => value * factor);
 
@@ -73,14 +74,17 @@ export function scaledTo(own: Run, other: Run): Run {
 export const smallerAt = (run: Run, month: number) =>
   1 - (run.metrics.gdp.values[month] ?? run.metrics.gdp.baseline) / run.metrics.gdp.baseline;
 
-/** Jobs gone of 100 that there were at the start. */
-export const jobsGoneAt = (run: Run, month: number) => {
-  const start = startOf(run.metrics.employed.values);
-  return start > 0 ? ((start - (run.metrics.employed.values[month] ?? start)) / start) * 100 : 0;
-};
+/** Jobs gone of 100 that there were at the start, counted as on the world map: whoever does informal work since lost theirs too. */
+export const jobsGoneAt = (run: Run, month: number) => shareGone(jobsOf(run, month)) * 100;
 
-/** How many work, as a part of those who had work at the start: what is left beside jobsGoneAt. New jobs can bring it above 1. */
-export const stillWorkingAt = (run: Run, month: number) => 1 - jobsGoneAt(run, month) / 100;
+/**
+ * How many work, as a part of those who had work at the start. Informal work is work, so this and jobsGoneAt overlap by the
+ * people in it. New jobs can bring it above 1.
+ */
+export const stillWorkingAt = (run: Run, month: number) => {
+  const { start, working } = jobsOf(run, month);
+  return start > 0 ? working / start : 1;
+};
 
 /** The month the economy of a run is lowest, and how much smaller it is then. */
 function lowest(run: Run): { readonly month: number; readonly smaller: number } {
@@ -122,8 +126,8 @@ export interface TwoWords {
   readonly head: string;
   /** "But more people keep working in India." when the jobs say the opposite of the economy. */
   readonly but: string | undefined;
-  /** The country where at least 3 of 100 fewer jobs are gone, whatever the economies do. */
-  readonly fewerJobs?: string | undefined;
+  /** The country where more people keep working, by at least 3% of all, whatever the economies do. */
+  readonly moreWorkIn?: string | undefined;
 }
 
 /**
@@ -139,38 +143,47 @@ export function twoWords(
 ): TwoWords {
   const mine = smallerAt(own, month);
   const theirs = smallerAt(other, month);
+  const workHere = stillWorkingAt(own, month);
+  const workThere = stillWorkingAt(other, month);
   if (tenth(mine) === tenth(theirs)) {
     // Economies alike, jobs not: the jobs get their own sentence (UX, task 313: the United Kingdom beside DR Congo).
-    const jobsOwn = jobsGoneAt(own, month);
-    const jobsOther = jobsGoneAt(other, month);
-    if (Math.abs(jobsOwn - jobsOther) >= 3) {
-      const fewerJobs = jobsOwn < jobsOther ? ownName : otherName;
+    if (Math.abs(workHere - workThere) >= 0.03) {
+      const moreWorkIn = workHere > workThere ? ownName : otherName;
       return {
         harder: undefined,
         head: 'The economy shrinks about alike in both.',
-        but: `But more people keep working in ${fewerJobs}.`,
-        fewerJobs,
+        but: `But more people keep working in ${moreWorkIn}.`,
+        moreWorkIn,
       };
     }
     return { harder: undefined, head: 'The same curves hit both about alike.', but: undefined };
   }
   const ownHarder = mine > theirs;
   const harder = ownHarder ? ownName : otherName;
-  const jobsMine = jobsGoneAt(own, month);
-  const jobsTheirs = jobsGoneAt(other, month);
-  const fewerGone = ownHarder ? jobsMine < jobsTheirs : jobsTheirs < jobsMine;
-  const differs = Math.round(jobsMine) !== Math.round(jobsTheirs);
+  const moreWork = ownHarder ? workHere > workThere : workThere > workHere;
+  const differs = Math.round(workHere * 100) !== Math.round(workThere * 100);
   return {
     harder,
     head: `The same curves hit ${harder} harder`,
-    but: fewerGone && differs ? `But more people keep working in ${harder}.` : undefined,
-    fewerJobs:
-      Math.abs(jobsMine - jobsTheirs) >= 3
-        ? jobsMine < jobsTheirs
+    but: moreWork && differs ? `But more people keep working in ${harder}.` : undefined,
+    moreWorkIn:
+      Math.abs(workHere - workThere) >= 0.03
+        ? workHere > workThere
           ? ownName
           : otherName
         : undefined,
   };
+}
+
+/**
+ * The country whose informal work explains why more people keep working there: at least a third of the difference, which is at
+ * least 3% of all. Their jobs are gone, and still they work, so without a word the two numbers seem to disagree.
+ */
+export function informalIn(own: Run, other: Run, month: number): Run | undefined {
+  const gap = stillWorkingAt(own, month) - stillWorkingAt(other, month);
+  const more = gap > 0 ? own : other;
+  const { start, informal } = jobsOf(more, month);
+  return Math.abs(gap) >= 0.03 && informal / start >= Math.abs(gap) / 3 ? more : undefined;
 }
 
 export { cap as capitalFirst, tenth as oneDecimalShare };
@@ -182,8 +195,8 @@ export function sentence(words: TwoWords, at: ContrastAt | undefined): string {
   }
   if (!at.harder) {
     // The model calls the economies alike; what the jobs do follows here (UX, task 313).
-    return words.fewerJobs
-      ? `The economy shrinks about alike in both. But more people keep working in ${words.fewerJobs}.`
+    return words.moreWorkIn
+      ? `The economy shrinks about alike in both. But more people keep working in ${words.moreWorkIn}.`
       : 'The same curves hit both about alike.';
   }
   const [first] = at.reasons;
