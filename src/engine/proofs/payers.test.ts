@@ -124,6 +124,25 @@ describe('incomes with a payer', () => {
     }
   });
 
+  // Theory: theft is a payment that nobody agreed to: what is stolen, companies have less, and those who steal have it (H7). H16
+  // proves that the second half is in the books too. It was finding F12: the loss was in no book.
+  it('H7 what is stolen from shops and from insured homes, companies lose', async () => {
+    for (const where of PLACES) {
+      const run = await runWith(steady(where));
+      const stolen = (m: number): number =>
+        change(run, 'crimeCost', m) + change(run, 'insuranceLosses', m);
+      expect(stolen(30), where).toBeGreaterThan(0);
+      expect(
+        gapOver(run, stolen, m => -part(run, 'profits', 'theft', m)),
+        where,
+      ).toBeLessThan(1e-9);
+      // They live on it, so they use more than half of it and never more than all.
+      const used = part(run, 'consumption', 'theft', 30) / stolen(30);
+      expect(used, where).toBeGreaterThan(0.5);
+      expect(used, where).toBeLessThanOrEqual(1);
+    }
+  });
+
   // Theory: a tax on profits that is paid out alike to everyone is a transfer: companies pay exactly what households get (H2).
   it('H2 what everyone gets from a tax on profits, companies pay', async () => {
     let paid = 0;
@@ -212,8 +231,9 @@ describe('incomes with a payer', () => {
       what: 'disability benefits',
       node: 'ill',
       share: 'benefit_replacement',
-      facts: { disability_coverage: all, early_exit_disabled_share: all },
-      effects: { illness_after_job_loss: 1, disability_pay_share: 1 },
+      // Both ways to it: who leaves with the job, and who falls ill later.
+      facts: { disability_coverage: all },
+      effects: { disability_pay_share: 1 },
       places: ['DEU', 'BRA', 'USA'],
     },
   ] as const;
@@ -280,7 +300,6 @@ describe('incomes with a payer', () => {
 describe('incomes and payments with one side only', () => {
   const at = {
     interest: { paid: 0, spent: 0 },
-    crime: { lost: 0, profits: 0 },
     owners: { seen: 0, spent: 0 },
     ill: { spent: 0, spentWithNobodyIll: 0, paid: 0 },
     informal: [] as {
@@ -299,11 +318,6 @@ describe('incomes and payments with one side only', () => {
     const dearDebt = await runWith(usa, { facts: { interest_rate_debt: v => 2 * v } });
     at.interest.paid = moved(plain, dearDebt, 'interestCost', 48);
     at.interest.spent = moved(plain, dearDebt, 'consumption', 48);
-
-    // Month 1, before anyone has reacted to it.
-    const theft = await runWith(usa, { facts: { business_crime_cost: v => 2 * v } });
-    at.crime.lost = moved(plain, theft, 'crimeCost', 1);
-    at.crime.profits = moved(plain, theft, 'profits', 1);
 
     const effects = await library.effects();
     const share = (id: string): number => effects.find(effect => effect.id === id)!.default;
@@ -379,7 +393,6 @@ describe('incomes and payments with one side only', () => {
   // A test marked as failing also fails when the amounts were never measured. This one makes sure that they were.
   it('H0 the payments looked at below are there', () => {
     expect(at.interest.paid).toBeGreaterThan(0);
-    expect(at.crime.lost).toBeGreaterThan(0);
     expect(at.owners.seen).toBeGreaterThan(0.01);
     expect(Number.isFinite(at.owners.spent)).toBe(true);
     // Where nobody is ill, a benefit that nobody gets moves nothing: so what moves in H8 is the spending of the ill.
@@ -416,13 +429,8 @@ describe('incomes and payments with one side only', () => {
     expect(at.interest.spent).toBeGreaterThan(0);
   });
 
-  // Theory: what is stolen from companies is gone from their profits. Finding F12: no book has less by it.
-  it.fails('H7 what companies lose to theft, their profits lose', () => {
-    expect(at.crime.profits / -at.crime.lost).toBeCloseTo(1, 6);
-  });
-
-  // Theory: a benefit that nobody gets changes nobody's spending. Finding F13: people too ill to work spend as if on benefits.
-  it.fails('H8 those too ill to work spend no benefit that nobody pays', () => {
+  // Theory: a benefit that nobody gets changes nobody's spending. It was finding F13: people too ill to work spent as if on benefits.
+  it('H8 those too ill to work spend no benefit that nobody pays', () => {
     expect(at.ill.spent).toBe(0);
   });
 });

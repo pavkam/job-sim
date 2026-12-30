@@ -26,6 +26,7 @@ $$
 - So 1.4% of those laid off fall too ill to work within four years, half of them in the first year.
 - `recovery_from_illness` of those too ill come back each month, and look for work like someone out of work for 12 months.
 - Each costs the state `illness_cost` times the average public health spending per person (see [The state](state.md)).
+- They get a disability benefit as far as it reaches in the country (`disability_coverage`: everyone in Germany and Brazil, 18 of 100 in India, 2 of 100 in Nigeria), whether they left with the job or fell ill later. The study counts people who go on this benefit, so where everyone has a right to it, all of them get it. The others live without income.
 
 **Why.** A study of mass layoffs in Hungary finds 1.5 times as many going on disability benefit within four years, half of it in the first year (Bíró and Elek, 2020); one of Norway finds 24% more, one of the United States twice as many among workers who didn't finish school. How fast people recover is our judgement.
 
@@ -76,9 +77,9 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
-| Too ill to work | 30,036 | 27,672 |
-| Away for crime | 798 | 1,403 |
-| Died earlier than they would have, in all | 1,662 | 5,525 |
+| Too ill to work | 30,018 | 27,641 |
+| Away for crime | 798 | 1,404 |
+| Died earlier than they would have, in all | 1,661 | 5,520 |
 <!-- /example -->
 
 ## What it leaves out

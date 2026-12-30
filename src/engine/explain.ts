@@ -151,6 +151,8 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
     'spending_share_by_band',
     'eating_out_cheap_share_by_band',
     ...WHO_RENTS,
+    'business_crime_cost',
+    'insured_theft_losses',
   ],
   investment: [
     'gdp',
@@ -171,7 +173,7 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
     'employment_by_sector',
     ...TRADE,
   ],
-  profits: ['gdp', 'labour_share'],
+  profits: ['gdp', 'labour_share', 'business_crime_cost', 'insured_theft_losses'],
   taxRevenue: ['gdp', 'tax_revenue', 'tax_by_type'],
   taxOnPay: ['gdp', 'tax_revenue', 'tax_by_type'],
   taxOnSpending: ['gdp', 'tax_revenue', 'tax_by_type'],

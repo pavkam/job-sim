@@ -86,12 +86,14 @@ describe('what people earn in a run', () => {
       const { run, simulation } = await ran(one.scenario);
       const { averagePay } = run.metrics;
       const died = run.people[nodeIndex('diedEarly')]!;
+      const isWork = (node: number): boolean => node < GROUP_IDS.length;
+      const halves = run.flows.filter(({ from, to }) => isWork(from) !== isWork(to)).length / 2;
       for (let m = 0; m <= run.months; m++) {
         const kinds = simulation.earnKinds(run, m);
         const working = GROUP_IDS.reduce((sum, _, g) => sum + run.people[g]![m]!, 0);
         const at = told(one, `month ${m}`);
-        // The run shows whole people, the kinds hold parts of them.
-        expect(Math.abs(countOf(kinds.working) - working), at).toBeLessThan(GROUP_IDS.length + 1);
+        // The run shows whole people, the kinds hold parts of them. Each route is off by half a person at most (ledger.ts).
+        expect(Math.abs(countOf(kinds.working) - working), at).toBeLessThanOrEqual(halves);
         expect(
           apart(paidOf(kinds.working) / countOf(kinds.working), averagePay.values[m]!),
           at,

@@ -309,6 +309,14 @@ export const CAUSES = {
       effects: ['mpc_dividends'],
     },
     {
+      id: 'theft',
+      up: 'More is stolen, and those who took it use most of it',
+      down: 'Less is stolen',
+      moves: 'same',
+      from: 'crimeCost',
+      effects: ['crime_property_unemployment', 'mpc_by_band'],
+    },
+    {
       id: 'homes',
       up: 'Homes are worth more, so their owners spend more',
       down: 'Homes are worth less, so their owners spend less',
@@ -564,6 +572,14 @@ export const CAUSES = {
       only: true,
       effects: ['policy_hiring_credit'],
     },
+    {
+      id: 'theft',
+      up: 'Less is stolen from companies',
+      down: 'More is stolen from companies',
+      moves: 'opposite',
+      from: 'crimeCost',
+      effects: ['crime_property_unemployment'],
+    },
   ],
   taxOnPay: [
     {
@@ -710,8 +726,8 @@ export const CAUSES = {
     },
     {
       id: 'disability',
-      up: 'Some who lost their job leave work as disabled and get a disability benefit',
-      down: 'Some who lost their job leave work as disabled and get a disability benefit',
+      up: 'Some who lost their job become too ill to work and get a disability benefit',
+      down: 'Some who lost their job become too ill to work and get a disability benefit',
       only: true,
       moves: 'same',
       from: 'unemploymentRate',

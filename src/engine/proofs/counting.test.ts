@@ -200,18 +200,23 @@ describe('people', () => {
 describe('money', () => {
   // Theory: what is produced is paid out as pay or kept as profit, so GDP by income equals GDP (C7). A subsidy is income
   // of companies that nobody produced, so it is taken out again: GDP = pay + profits - subsidies, as in the national accounts.
-  // The only subsidy is the state's help with pay when hiring is made cheaper (finding F2: the pages say pay + profits).
-  it('C7 GDP is pay plus profits less subsidies', () => {
+  // The only subsidy is the state's help with pay when hiring is made cheaper (finding F2: the pages say pay + profits). What is
+  // stolen from companies on top of the start was produced and is no profit: those who took it have it.
+  it('C7 GDP is pay plus profits less subsidies, plus what is stolen', () => {
     inEveryCase(({ run, one }) =>
       firstMonth(run, m => {
         const subsidy =
           one.scenario.policy === 'cheaperHiring'
             ? (run.metrics.profits.causes.find(cause => cause.id === 'policy')?.values[m] ?? 0)
             : 0;
-        const sum = at(run, 'labourIncome', m) + at(run, 'profits', m) - subsidy;
+        const stolen = (['crimeCost', 'insuranceLosses'] as const).reduce(
+          (sum, id) => sum + at(run, id, m) - run.metrics[id].baseline,
+          0,
+        );
+        const sum = at(run, 'labourIncome', m) + at(run, 'profits', m) - subsidy + stolen;
         return apart(sum, at(run, 'gdp', m)) < EXACT
           ? undefined
-          : `pay + profits - subsidies ${sum}, GDP ${at(run, 'gdp', m)}`;
+          : `pay + profits - subsidies + stolen ${sum}, GDP ${at(run, 'gdp', m)}`;
       }),
     );
   });

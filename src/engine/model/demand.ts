@@ -22,6 +22,8 @@ export interface DemandSetup {
   readonly gdp0: number;
   /** Part of what an answer pays to everyone that is spent. */
   readonly spentOfMore: number;
+  /** The same for people with the least income. */
+  readonly spentByPoorest: number;
   /** Part of the profits that belongs to owners abroad. */
   readonly ownedAbroad: number;
   readonly abroad: Abroad | undefined;
@@ -97,6 +99,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const byProfitsAbroad = (setup.abroad?.profitsReceived?.[month] ?? 0) * perDollar;
     // Interest is income from what someone owns, as dividends are, and is spent alike.
     const byInterest = now.interestHere * e.dividendsSpent;
+    const byTheft = now.stolen * setup.spentByPoorest;
     const byHomes = e.wealth * book.change('housePrices', month) * setup.start.consumption;
     const byPolicy = now.levy * setup.spentOfMore;
     // The same by who cuts it, for what each kind of business loses. Owners and everyone shared alike are buyers of their own.
@@ -124,6 +127,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byOwnersAbroad +
       byProfitsAbroad +
       byInterest +
+      byTheft +
       byHomes +
       byRents +
       byPolicy +
@@ -133,6 +137,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byDebts;
     byBuyer[EVERYONE] =
       -keptOfPay * (moved - extraWork) * (sumOf(setup.start.mpc) / GROUPS) +
+      byTheft +
       byHomes +
       now.rent.tenantsSpend +
       byPolicy +
@@ -186,6 +191,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byOwnersAbroad,
       byProfitsAbroad,
       byInterest,
+      byTheft,
       byHomes,
       byRents,
       byPolicy,

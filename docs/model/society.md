@@ -58,7 +58,7 @@ $$
 $$
 
 - $\theta$: rise in theft. $c_p$: `crime_property_unemployment` (our judgement). $c_v$: `crime_violent_unemployment`, from a study of EU countries that is barely significant (Stuckler and others, 2009). $w$: `violence_in_policing`, the weight of violence in what police and prisons cost, our rule, because budgets don't say.
-- What companies lose to crime and what insurers pay for theft rise by $\theta$ too.
+- What shops lose to theft (`business_crime_cost`) and what insurers pay for burgled homes and stolen cars (`insured_theft_losses`) rise by $\theta$ too. It is a payment that nobody agreed to: profits fall by it, and those who steal have it. They live on it, so they use as much of it as people with the least income use of a dollar (`mpc_by_band`). Companies lose exactly as much as thieves get, so nobody is better off as a whole. What thieves take from homes without insurance goes from one household to another and isn't in our data, and who steals isn't counted apart in the measure of inequality.
 
 ## Example
 

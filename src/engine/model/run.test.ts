@@ -135,7 +135,12 @@ describe.each([
       result.metrics[id].values[m]!;
     for (let m = 0; m <= result.months; m += 5) {
       const gdp = at('gdp', m);
-      expect((at('labourIncome', m) + at('profits', m)) / gdp).toBeCloseTo(1, 9);
+      // What is stolen on top of the start was made too, and those who took it have it.
+      const stolen = (['crimeCost', 'insuranceLosses'] as const).reduce(
+        (sum, id) => sum + at(id, m) - result.metrics[id].baseline,
+        0,
+      );
+      expect((at('labourIncome', m) + at('profits', m) + stolen) / gdp).toBeCloseTo(1, 9);
       const income =
         at('taxOnPay', m) +
         at('taxOnSpending', m) +

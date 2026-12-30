@@ -44,4 +44,4 @@ By holder (public_debt_held_by), as a transfer like benefits: never in GDP.
 - Households that save because they foresee higher taxes. When taxes do rise, their lasting income falls by itself.
 
 ## Order
-1 and 2 together. Then F14 (who teaches is paid, done), F13 and F12, all small. Then 3, then 4, which needs right taxes. Before each landing seven countries and the world are compared, before and after.
+1 and 2 together. Then F14 (who teaches is paid), F13 (the ill get the benefit that reaches them) and F12 (what is stolen has two sides), all three done. Then 3, then 4, which needs right taxes. Before each landing seven countries and the world are compared, before and after.

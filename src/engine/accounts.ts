@@ -33,11 +33,16 @@ export interface PayGoes {
   readonly ownersKeep: number;
   /** What the state pays companies on top, which no pay was lost for. Below zero, since it takes from the sum. */
   readonly subsidies: number;
+  /** Stolen from companies: those who took it have it. */
+  readonly stolen: number;
 }
+
+/** What companies have less because more is stolen than at the start. */
+const stolenFrom = (run: Run, month: number): number => -part(run, 'profits', 'theft', month);
 
 /** What is left of a change in profits for the owners, after the taxes on profits and on what companies sell. */
 export function leftForOwners(run: Run, month: number): number {
-  // Profits are GDP less pay, and GDP counts goods at what buyers pay for them. The tax in that price is never the owners'.
+  // Profits are GDP less pay and what is stolen, and GDP counts goods at what buyers pay for them. The tax in that price is never the owners'.
   return (
     change(run, 'profits', month) -
     change(run, 'taxOnProfits', month) -
@@ -62,6 +67,7 @@ export function wherePayGoes(run: Run, month: number, ownedAbroad: number): PayG
     ownersSpend: spent,
     ownersKeep: (1 - ownedAbroad) * owners - spent,
     subsidies: -part(run, 'profits', 'policy', month),
+    stolen: stolenFrom(run, month),
   };
 }
 
@@ -123,7 +129,8 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
     households:
       of('interestHere') +
       of('labourIncome') +
-      of('profits') -
+      of('profits') +
+      stolenFrom(run, month) -
       of('taxRevenue') +
       of('welfareCost') +
       levy -

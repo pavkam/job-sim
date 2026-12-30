@@ -124,7 +124,7 @@ $$
 
 The first part is what customers want less, the second what can't be made, the third what unrest destroys (see [Society](society.md)). What can't be made or is destroyed is missing for all buyers, in proportion to what they still want.
 
-**It adds up twice.** GDP = pay + profits − subsidies, and GDP = spending of households + investment + state + exports − imports. Profits are GDP minus labour income, so they include taxes on products and the wear of machines. The only subsidy is the answer that pays a part of new hires: what the state pays there is in the profits, so pay and profits then come to more than GDP by exactly its cost, and the (i) of profits shows it as a step of its own. The steps under GDP in the (i) follow the second sum, so spending and investment there are the numbers shown for themselves. Part of what people and companies buy comes from other countries. If they buy less, less is imported, and that part of the fall isn't GDP: it stands as a step of its own that pushes the other way. What people in informal work make is part of GDP too. Their customers pay for it instead of buying at companies ([Who pays informal work](work.md#who-pays-informal-work)), so companies then sell less than all of GDP.
+**It adds up twice.** GDP = pay + profits − subsidies + what is stolen on top of the start, and GDP = spending of households + investment + state + exports − imports. Profits are what is left of GDP after labour income and theft, so they include taxes on products and the wear of machines. The only subsidy is the answer that pays a part of new hires: what the state pays there is in the profits, so pay and profits then come to more than GDP by exactly its cost, and the (i) of profits shows it as a step of its own. The steps under GDP in the (i) follow the second sum, so spending and investment there are the numbers shown for themselves. Part of what people and companies buy comes from other countries. If they buy less, less is imported, and that part of the fall isn't GDP: it stands as a step of its own that pushes the other way. What people in informal work make is part of GDP too. Their customers pay for it instead of buying at companies ([Who pays informal work](work.md#who-pays-informal-work)), so companies then sell less than all of GDP.
 
 **Why.** Until 2026-12-30 investment followed GDP by a line drawn through 37 European countries (`investment_response_long` 1.06 to 1.34, `investment_response_wait` 0.49 to 1.72, and before that our judgement, `investment_response`). All three are evidence only now, and test the rule above. `credit_tightening` and `credit_threshold` are still our judgement, waiting for a study; they are among the effects that move results most (see [the range](ranges.md)). The rule for output was changed on 2026-12-29: before, a lost job took only its pay out of what could be produced, so companies without a single worker still made 45% of GDP. See [the decision](../decisions/output-kept.md).
 
@@ -136,13 +136,14 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
 | What can be made | −54.6 | −36.6 |
-| GDP | −149.9 (−0.49%) | −57.4 (−0.19%) |
-| of that: households buy less | −112.6 | −23.9 |
-| investment | −44.9 | −18.4 |
-| less imported | +18.6 | +1.9 |
-| Profits | +45.7 | +185.7 |
-| of that: pay saved | +195.9 | +245.1 |
-| sales lost | −150.2 | −59.3 |
+| GDP | −149.2 (−0.48%) | −57.5 (−0.19%) |
+| of that: households buy less | −112.0 | −23.9 |
+| investment | −44.7 | −18.5 |
+| less imported | +18.5 | +2.0 |
+| Profits | +45.5 | +185.2 |
+| of that: pay saved | +195.8 | +245.1 |
+| sales lost | −149.5 | −59.3 |
+| lost to theft | −0.9 | −0.5 |
 
 With 80% kept, companies can still make more than customers want, so GDP falls only by what they don't buy. Profits rise, because companies save more in pay than they lose in sales. Bad loans rise by 0.5 points, below the threshold of 1 point, so banks don't lend less.
 <!-- /example -->

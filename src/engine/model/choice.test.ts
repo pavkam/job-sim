@@ -107,7 +107,9 @@ describe('who pays the informal workers', () => {
       const { gdp, labourIncome, profits } = run.metrics;
       const all = gdp.values[m]! - gdp.baseline;
       const paid = labourIncome.values[m]! - labourIncome.baseline;
-      expect(paid + profits.values[m]! - profits.baseline).toBeCloseTo(all, -3);
+      // What is stolen on top of the start was made too, and those who took it have it.
+      const stolen = -partOf(run, 'profits', 'theft', m);
+      expect(paid + profits.values[m]! - profits.baseline + stolen).toBeCloseTo(all, -3);
     }
     expect(informalIncome.values[run.months]!).toBeGreaterThan(0);
     expect(informalIncome.baseline).toBe(0);

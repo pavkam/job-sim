@@ -139,7 +139,6 @@ export function beginLabour(input: LabourInput) {
   const crimeRate = (e.crime * fact('theft_rate')) / 100_000 / 12;
   const dropWith = (part: number): number =>
     clamp(e.dropNoIncome - e.dropPerPay * part, 0, e.dropNoIncome);
-  const dropBenefits = dropWith(replaced);
   /** Pay after tax. The published rates of benefits and support are shares of it. */
   const afterTax = income.map(own => own * (1 - start.taxOnPay));
   /**
@@ -342,7 +341,6 @@ export function beginLabour(input: LabourInput) {
     ledger.add(GROUP_IDS[g]!, 'ill', disabled);
     disabledEarly[g]! += disabled;
     dueIll[g]! -= disabled;
-    leftForGood.onDisability[g] = disabledEarly[g]! * disabilityReach;
     putOut(g, amount - retiring - disabled);
   }
 
@@ -904,7 +902,6 @@ export function beginLabour(input: LabourInput) {
       retiredEarly[g]! -= retiredOld;
       disabledEarly[g]! -= disabledOld;
       leftForGood.onPension[g] = retiredEarly[g]! * pensionReach;
-      leftForGood.onDisability[g] = disabledEarly[g]! * disabilityReach;
       away.leftWorkforce[g]! -= retiredOld;
       away.ill[g]! -= disabledOld;
       others[g * BINS]! += retiredOld + disabledOld;
@@ -941,6 +938,9 @@ export function beginLabour(input: LabourInput) {
     }
     for (let g = 0; g < GROUPS; g++) {
       const { onSavings, savingsGone, savingsGoneOnSupport, paused } = money[g]!;
+      // The study counted those who go on disability benefit, so all who are too ill get it, as far as it reaches in the country.
+      const onDisability = away.ill[g]! * disabilityReach;
+      leftForGood.onDisability[g] = onDisability;
       const lasting = Math.max(
         start.spending[g]! * e.dropNoIncome,
         Math.min(start.spending[g]!, afterTax[g]! * start.mpc[g]!),
@@ -955,10 +955,12 @@ export function beginLabour(input: LabourInput) {
         onSavings * start.spending[g]! * e.dropNoIncome +
         (savingsGone +
           Math.max(0, away.leftWorkforce[g]! - paused - leftForGood.onPension[g]!) +
+          away.ill[g]! -
+          onDisability +
           away.crime[g]!) *
           lasting +
         leftForGood.onPension[g]! * start.spending[g]! * dropWith(pensionRate) +
-        away.ill[g]! * start.spending[g]! * dropBenefits +
+        onDisability * start.spending[g]! * dropWith(disabilityRate) +
         away.diedEarly[g]! * start.spending[g]!;
     }
   }

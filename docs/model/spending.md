@@ -30,7 +30,8 @@ Each month the model adds up the drop in spending of everyone touched by the sho
 | No income, still living on savings | $c_g\,\delta_0$ | `onSavings` |
 | No income, savings gone | $\max\big(c_g\,\delta_0,\ \min(c_g,\ y^{\text{net}}_g\,\mu_g)\big)$ | `lasting` |
 | On support, savings gone | the larger of the support drop and $\text{lasting}\cdot(1 - \theta_S)$ | |
-| Too ill to work | as on benefits at today's rate, also when the answer "Longer, higher benefits" raises it for others | `dropBenefits` |
+| Too ill to work, with a disability benefit | as on benefits, at the rate of that benefit. It reaches `disability_coverage` of them and pays `disability_pay_share` of the unemployment benefit | `onDisability` |
+| Too ill to work, without one | as without income once savings are gone | `lasting` |
 | Paid longer by the answer "Longer, higher benefits" | $c_g\,(\delta_0 - \kappa\,\theta_F)$, $\theta_F$: `policy_benefit_floor` | `onLonger` |
 | Retired early, or in crime or prison | as with savings gone | |
 | Died early | all of $c_g$ | |
@@ -213,11 +214,11 @@ Household spending of the whole country, from the engine, in billions of dollars
 
 | Month | Out of work | Lower pay | Worry of those in work | Owners | Central bank | Rest | All, change |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 12 | −26.4 | −30.4 | −58.8 | +1.1 | +4.4 | −2.5 | −112.6 |
-| 24 | −32.3 | −67.1 | −8.0 | +5.0 | +31.1 | +0.0 | −71.4 |
-| 60 | −21.1 | −67.9 | −5.1 | +14.1 | +75.4 | −19.4 | −23.9 |
+| 12 | −26.4 | −30.3 | −58.8 | +1.1 | +4.3 | −1.8 | −112.0 |
+| 24 | −32.3 | −67.1 | −8.0 | +5.0 | +30.9 | +0.6 | −70.8 |
+| 60 | −21.1 | −67.9 | −5.1 | +14.1 | +75.0 | −18.9 | −23.9 |
 
-In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.1% less after five years, and companies have 104,683 fewer jobs because their sales fell.
+In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.1% less after five years, and companies have 104,946 fewer jobs because their sales fell.
 <!-- /example -->
 
 ## What it leaves out
@@ -227,7 +228,6 @@ In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of
 - **Who saves out of worry.** One study finds such savings only at middle and higher incomes, but the European surveys see people put off large purchases just as often at every income. So everyone in work saves the same part of their pay.
 - Couples aren't modelled, only the measured drop in spending, which includes a partner's pay. Who is hit twice is missing.
 - Goods that get cheaper than others. Prices move only as a whole ([Money](money.md)): when companies save pay, all prices fall a little and pay buys more. That one kind of goods gets cheaper and people buy more of it is left out: what nobody buys is simply not made.
-- People too ill to work spend like people on benefits, but the state doesn't pay them in the model. What they really get differs too much between countries.
 
 ## In the code
 

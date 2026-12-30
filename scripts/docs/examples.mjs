@@ -250,7 +250,7 @@ const examples = {
     const lasting = Math.max(spend * d0, Math.min(spend, net * start.mpc[g]));
     const part = (key, m) => cause('consumption', key, m);
     const NAMED = ['jobless', 'pay', 'worry', 'owners', 'rate'];
-    const rest = m => ['ownersAbroad', 'profitsAbroad', 'homes', 'rents', 'shortage', 'unrest', 'prices', 'debts', 'interest', 'policy'].reduce((sum, key) => sum + part(key, m), 0);
+    const rest = m => ['ownersAbroad', 'profitsAbroad', 'homes', 'rents', 'shortage', 'unrest', 'prices', 'debts', 'interest', 'theft', 'policy'].reduce((sum, key) => sum + part(key, m), 0);
     for (const m of [12, 24, END]) {
       const parts = NAMED.reduce((sum, key) => sum + part(key, m), rest(m));
       if (Math.abs(parts - change('consumption', m)) > 1e8) {
@@ -337,6 +337,7 @@ const examples = {
         r('Profits', m => bn(change('profits', m))),
         r('of that: pay saved', m => bn(cause('profits', 'pay', m))),
         r('sales lost', m => bn(cause('profits', 'sales', m))),
+        r('lost to theft', m => bn(cause('profits', 'theft', m))),
       ]),
       '',
       `With ${KEPT * 100}% kept, ${

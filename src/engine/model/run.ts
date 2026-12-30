@@ -9,6 +9,7 @@ import {
   nodeIndex,
   shareOut,
   yearCount,
+  BAND_IDS,
   type Country,
   type GroupId,
   type GroupSeries,
@@ -43,6 +44,7 @@ import { beginMoney, type BankAbroad, type MoneyTold } from './money';
 import { beginSociety, infantsAt, societyStart } from './society';
 import { beginState } from './state';
 import { beginStateDebt, HOLDERS_HERE, holdersOf } from './stateDebt';
+import { beginTheft } from './theft';
 import { splitOccupations } from './occupations';
 import { FIFTHS, NO_RENT, tenantsOf } from './tenants';
 import { prepare, type Start } from './start';
@@ -544,10 +546,16 @@ export function beginRun(
     buysTraining: scenario.policy === 'training',
     stateCut: probe?.stateCut ?? 0,
   });
+  const theft = beginTheft({
+    perWithout: e.theft,
+    fromCompanies0: base.crimeCost,
+    fromInsurers0: base.insuranceLosses,
+  });
   const demand = beginDemand(e, {
     start,
     gdp0,
     spentOfMore,
+    spentByPoorest: effects.ofBand('mpc_by_band', BAND_IDS[0]),
     ownedAbroad,
     abroad,
     sectorSales,
@@ -582,8 +590,7 @@ export function beginRun(
     support0,
     healthPerIll,
     policing,
-    crimeCost0: base.crimeCost,
-    insuranceLosses0: base.insuranceLosses,
+    theft,
     debt: stateDebt,
     bankMoved,
     expectedMoved,
@@ -623,6 +630,9 @@ export function beginRun(
     get payoutMoved() {
       return society.payoutMoved();
     },
+    get stolen() {
+      return theft.stolen();
+    },
     get interestHere() {
       const { toSpend, taxed } = stateDebt.interest(bankMoved());
       return toSpend - taxesAtWork.onInterest(taxed, start.labourIncome);
@@ -649,6 +659,7 @@ export function beginRun(
     moveDebts: (month, work) => finance.step(month, work, book),
     rescueBanks: month => rescue.step(month, book),
     moveSociety: (month, work) => {
+      theft.step(month, work.without, book);
       society.step(month, work, now, book);
       if (tenants && rents) {
         tenants.step(incomes.incomes(month), moneyLast?.priceLevel ?? 1);

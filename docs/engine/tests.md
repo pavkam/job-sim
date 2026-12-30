@@ -15,7 +15,7 @@ Nothing reads the clock or `Math.random`. A scenario with the same seed gives ex
 
 | Test | What it proves |
 | --- | --- |
-| Model | People are conserved in every month and place. Without a shock nothing moves. Fewer jobs never make debt, homes, inequality or unrest better. Pay and profits add up to GDP. Causes add up to the change. Taxes, support and the balance add up. Output kept at 100% leaves what can be produced unchanged while demand falls. A loss of 10% is more than ten times as bad as 1%. Same input, same run. Every effect that moves a run is named by a cause and in the pages of the model. |
+| Model | People are conserved in every month and place. Without a shock nothing moves. Fewer jobs never make debt, homes, inequality or unrest better. Pay, profits and what is stolen add up to GDP, less subsidies. Causes add up to the change. Taxes, support and the balance add up. Output kept at 100% leaves what can be produced unchanged while demand falls. A loss of 10% is more than ten times as bad as 1%. Same input, same run. Every effect that moves a run is named by a cause and in the pages of the model. |
 | Start | Nobody of a group is put into a kind of business where the survey found none of them. Farmers earn no more than farming makes. |
 | Policies | Each answer changes nothing as long as nobody loses a job, costs no more than its budget, loses nobody, and brings no more than its studies say. |
 | More work | New jobs alone harm nobody, and the claims of the pages about pay and crime with new jobs hold. |

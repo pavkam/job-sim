@@ -40,6 +40,8 @@ export interface Wanted {
   readonly byProfitsAbroad: number;
   /** What those who hold the state's debt here spend of the interest they get. */
   readonly byInterest: number;
+  /** What those who steal use of it. They live on it, so they use as much of it as people with the least income. */
+  readonly byTheft: number;
   readonly byHomes: number;
   /** What tenants spend more on other things because they pay less rent, less what their landlords cut. */
   readonly byRents: number;
@@ -132,8 +134,8 @@ export interface PeopleNow {
     readonly crime: Float64Array;
   };
   /**
-   * Who left work for good after a layoff and gets a pension or a disability benefit, by group, and what one of them gets a year,
-   * after tax. They are among away.leftWorkforce and away.ill, never on benefits.
+   * Who retired after a layoff and gets a pension, and who is too ill to work and gets a disability benefit, by group, and what one
+   * of them gets a year, after tax. They are among away.leftWorkforce and away.ill, never on benefits.
    */
   readonly leftForGood: {
     readonly onPension: Float64Array;
@@ -164,6 +166,8 @@ export interface PeopleNow {
   readonly interestHere: number;
   /** What a change in rents moves between tenants, landlords and the state. Written by tenants.ts. */
   readonly rent: Pick<RentNow, 'tenantsSpend' | 'landlordsCut' | 'taxLost'>;
+  /** What is stolen from companies more than at the start, dollars a year. Those who steal have it. Written by theft. */
+  readonly stolen: number;
   /** What those in work save more because they fear for their jobs, by group, dollars a year. Written by worry. */
   readonly savedOutOfWorry: Float64Array;
   /** Share less that each person in work gets done, for the same reason. Written by worry. */

@@ -74,10 +74,10 @@ $$
 
 up to one person of rounding per group and month. *Exception, by design:* when the state shares the work (`shortTime`), some of those jobs are kept on shorter hours, so then $L_{12k}$ is at most the right side.
 
-**C7. GDP by income.** What is produced is paid out as pay or kept as profit. A subsidy is income of companies that nobody produced, so it is taken out again, as in the national accounts (SNA 2008, GDP = compensation + operating surplus + taxes on products − subsidies):
+**C7. GDP by income.** What is produced is paid out as pay or kept as profit. A subsidy is income of companies that nobody produced, so it is taken out again, as in the national accounts (SNA 2008, GDP = compensation + operating surplus + taxes on products − subsidies). What is stolen from companies on top of the start, $K_m$, was produced and is nobody's pay or profit, so it is added (H7):
 
 $$
-Y_m = W_m + \Pi_m - S_m.
+Y_m = W_m + \Pi_m - S_m + K_m.
 $$
 
 **C8. GDP by spending.** $Y = C + I + G + X - M$. The parts of a change in GDP that the (i) shows as household spending and investment are the same numbers as those series:
@@ -343,7 +343,7 @@ Every payment has a payer and a receiver ([theory first](../decisions/theory-fir
 
 | Income of households | Payer | Has the payer that much less? |
 | --- | --- | --- |
-| pay from companies | companies | yes, by C7: profits are what is left of GDP after pay |
+| pay from companies | companies | yes, by C7: profits are what is left of GDP after pay and theft |
 | pay in a job from the state | the state | yes, the same month (H1) |
 | a share of the tax on profits | companies, through the state | yes, the same month (H2) |
 | unemployment benefits | the state | yes, the same month (H3) |
@@ -356,8 +356,8 @@ Every payment has a payer and a receiver ([theory first](../decisions/theory-fir
 | rent | tenants at market rents | yes, the same month (RE9): what tenants pay less, landlords and the state's tax on them lose. Landlords abroad and companies that own homes are not told apart |
 | interest on the state's debt | the state | yes, the same month (H6, H17b): banks, funds and others here, lenders abroad, and the state's own central bank |
 | interest between households and banks | those who owe | not in the engine: the bank's rate moves spending directly (`rate_on_gdp`), with no payer |
-| crime | those stolen from | **no** (H7, F12): the loss is shown and is in no book, and who lives from crime has no income |
-| what the ill live on | nobody | **no** (H8, F13): they spend as if on benefits |
+| what is stolen | companies: shops, and insurers for homes and cars | yes, the same month (H7): those who steal have it and use most of it |
+| what the ill live on | the state | yes, the same month (H12): a disability benefit, as far as it reaches. The others have no income (H8) |
 | training for the jobless | the state | yes, the same month (H9): schools make and sell it, and pay their teachers from it |
 
 **H1. A job from the state** costs the state what it adds to pay and, made at cost, to GDP: $X^{\text{policy}}_m = \Delta Y_m\big|_{\text{policy}}$.
@@ -378,7 +378,7 @@ Earnings are value added, not a price: the newcomer's work replaces the company'
 
 **H6. Interest has a receiver**: what the state pays more goes to those who hold its debt, at home and abroad. Those at home spend a part.
 
-**H7. Theft is a loss of its victims**: $\Delta\Pi_m\big|_{\text{crime}} = -\Delta(\text{cost of crime to companies})_m$.
+**H7. Theft is a loss of its victims**, and those who steal have it: with $K_m$ what companies lose to theft and insurers pay for it, against the start, $\Delta\Pi_m\big|_{\text{theft}} = -K_m$. So $\text{GDP}_m = W_m + \Pi_m - S_m + K_m$ (C7): what was stolen has been made, but nobody was paid for it.
 
 **H8. A benefit that nobody gets changes nobody's spending.**
 
@@ -388,20 +388,20 @@ Earnings are value added, not a price: the newcomer's work replaces the company'
 
 **H13. Shorter hours**: with $\bar w_m$ the average pay of all at work and $E_m$ the people at work, in the terms of labour income $W_m$, what they get and no employer pays is what the state pays: $\bar w_m E_m - W_m = X^{\text{policy}}_m$. People in informal work pay no tax, and average pay counts what they earn as the pay before tax that leaves as much. No employer and no state pays that tax, so it is taken out before the two are compared.
 
-**H14. Every dollar of lost pay is somewhere**, in every month. With $\Delta W$ the change of pay, $W^{\text{prices}}$ what cheaper goods make of it, $\Delta T^{\text{profit}}$ and $\Delta T^{\text{goods}}$ the taxes on profits and on what is bought, $f$ = `profit_owned_abroad` and $S$ what the state pays companies on top:
+**H14. Every dollar of lost pay is somewhere**, in every month. With $\Delta W$ the change of pay, $W^{\text{prices}}$ what cheaper goods make of it, $\Delta T^{\text{profit}}$ and $\Delta T^{\text{goods}}$ the taxes on profits and on what is bought, $f$ = `profit_owned_abroad` $S$ what the state pays companies on top, and $K$ what is stolen from companies on top of the start (H7):
 
 $$
-W^{\text{prices}} - \Delta W = W^{\text{prices}} - \Delta Y + \Delta T^{\text{profit}} + \Delta T^{\text{goods}} + f\,\Omega + (1 - f)\,\Omega - S, \qquad \Omega = \Delta\Pi - \Delta T^{\text{profit}} - \Delta T^{\text{goods}}
+W^{\text{prices}} - \Delta W = W^{\text{prices}} - \Delta Y + \Delta T^{\text{profit}} + \Delta T^{\text{goods}} + f\,\Omega + (1 - f)\,\Omega - S + K, \qquad \Omega = \Delta\Pi - \Delta T^{\text{profit}} - \Delta T^{\text{goods}}
 $$
 
-In words: lost pay comes back as cheaper goods, is no longer made, goes abroad for machines (the part of $-\Delta Y$ with the cause `machines`), to the state, to owners abroad, or to owners here, who spend it or keep it. Identity, from C7. GDP counts goods at what buyers pay, so profits here hold the tax in that price. It is never the owners', so it comes off. [accounts.ts](../../src/engine/accounts.ts) reads it off any run. Proofs in [accounts.test.ts](../../src/engine/proofs/accounts.test.ts).
+In words: lost pay comes back as cheaper goods, is no longer made, goes abroad for machines (the part of $-\Delta Y$ with the cause `machines`), to the state, to owners abroad, to owners here, who spend it or keep it, or to those who steal. Identity, from C7. GDP counts goods at what buyers pay, so profits here hold the tax in that price. It is never the owners', so it comes off. [accounts.ts](../../src/engine/accounts.ts) reads it off any run. Proofs in [accounts.test.ts](../../src/engine/proofs/accounts.test.ts).
 
 **H15. Without a shock nobody has more or less.** Identity.
 
 **H16. What everyone here lends is what is lent abroad**, but for the payments nobody gets. Households and companies together lend what they earn after taxes and payments from the state less what they buy, the state lends its balance:
 
 $$
-\big(\Delta W + \Delta\Pi - \Delta T + \Delta X^{\text{welfare}} + L - \Delta C - \Delta I\big) + \Delta B + N = \Delta(X - M)
+\big(\Delta W + \Delta\Pi + K - \Delta T + \Delta X^{\text{welfare}} + L - \Delta C - \Delta I\big) + \Delta B + N = \Delta(X - M)
 $$
 
 $L$: what a tax on profits pays to everyone. $N$: what the state pays that nobody in the run gets: care for the ill, police, and goods that it paid for and that could not be made or were destroyed. Identity: it joins C7, C8 and C11, so a payment with one side only shows here. In a run of the world, what owners get from abroad comes in on both sides; that part isn't built yet.
@@ -539,8 +539,8 @@ a one-factor Gaussian copula. Proofs in [ties.test.ts](../../src/engine/proofs/t
 | F9 | H4 | India, 3% of every group a year for three years, month 1: informal newcomers earned 11.4 million dollars a year and companies added only 0.01 million less in value | no buyer bought less | closed: buyers pay for it, C21 |
 | F10 | H5 | the United States, the same shock: half as much again of profits paid out moves the owners' part of inequality by 5% and their spending by 0.006% | 0.5 in [society.ts](../../src/engine/model/society.ts), 0.2 in [demand.ts](../../src/engine/model/demand.ts) | open |
 | F11 | H6 | the United States: twice the rate on the state's debt costs it 176 billion dollars a year more in month 48, and no income or spending moves | [state.ts](../../src/engine/model/state.ts) books the cost only | closed: those who hold the debt get it, to the dollar (H17b) |
-| F12 | H7 | the United States: twice the cost of crime to companies, and profits, GDP and taxes stay the same to the last digit. Insured losses likewise | shown by [state.ts](../../src/engine/model/state.ts), read by nothing | open |
-| F13 | H8 | India with nobody covered by unemployment or disability benefits: benefits 20 points higher raise household spending by 5 million dollars a year in month 1; without the ill by nothing | `away.ill` is spent for at the benefit rate in [labour.ts](../../src/engine/model/labour.ts), while [state.ts](../../src/engine/model/state.ts) pays only those with a disability benefit | open |
+| F12 | H7 | the United States: twice the cost of crime to companies, and profits, GDP and taxes stay the same to the last digit. Insured losses likewise | shown by [state.ts](../../src/engine/model/state.ts), read by nothing | closed: [theft.ts](../../src/engine/model/theft.ts) takes it from profits and gives it to those who steal |
+| F13 | H8 | India with nobody covered by unemployment or disability benefits: benefits 20 points higher raise household spending by 5 million dollars a year in month 1; without the ill by nothing | `away.ill` is spent for at the benefit rate in [labour.ts](../../src/engine/model/labour.ts), while [state.ts](../../src/engine/model/state.ts) pays only those with a disability benefit | closed: all who are too ill get that benefit as far as it reaches in the country, and the others spend as without income |
 | F14 | H9 | the United States, answer training: the state pays 215 billion dollars a year in month 30, nothing is made and nobody earns it | `policyCost` without the part in GDP that state jobs have | closed: schools make it and sell it to the state |
 | F15 | H10 | Germany, everybody without benefits on basic support, 3% of every group a year for three years: after six years the state pays for 746 people fewer than stand on support, 0.02% of them; without illness and crime for none | who comes back from illness or prison is moved to support at once in [labour.ts](../../src/engine/model/labour.ts) and counted for the state from the month after | open, small |
 | F16 | H17 | any run: the state pays more for care and for police when people are out of work (0.1% of GDP in the United States by 2045), and nobody earns it | [state.ts](../../src/engine/model/state.ts) books the cost only | open |

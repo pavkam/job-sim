@@ -5,6 +5,7 @@ import type { PeopleNow, Wanted, Work } from './month';
 import { sumOf } from './numbers';
 import type { Rules } from './rules';
 import type { Start } from './start';
+import type { Theft } from './theft';
 import type { StateDebt } from './stateDebt';
 import type { TaxesAtWork } from './taxation';
 
@@ -28,8 +29,7 @@ export interface StateSetup {
   readonly support0: number;
   readonly healthPerIll: number;
   readonly policing: number;
-  readonly crimeCost0: number;
-  readonly insuranceLosses0: number;
+  readonly theft: Theft;
   /** What the state owes, to whom and at what rate, and the rate on it at the start. */
   readonly debt: StateDebt;
   readonly rateOnDebt: number;
@@ -141,14 +141,14 @@ export function beginState(e: Rules, setup: StateSetup): State {
         (now.before.support - setup.support0) * setup.supportPay,
     });
     book.add('healthCost', month, { ill: sumOf(now.away.ill) * setup.healthPerIll });
-    const theft = Math.max(-1, e.theft * without);
     book.add('policingCost', month, {
       crime:
         setup.policing *
-        Math.max(-1, (1 - e.violenceWeight) * theft + e.violenceWeight * e.violence * without),
+        Math.max(
+          -1,
+          (1 - e.violenceWeight) * setup.theft.rise() + e.violenceWeight * e.violence * without,
+        ),
     });
-    book.add('crimeCost', month, { crime: setup.crimeCost0 * theft });
-    book.add('insuranceLosses', month, { crime: setup.insuranceLosses0 * theft });
     book.add('interestCost', month, {
       debt: book.change('debtOwed', month - 1) * setup.rateOnDebt,
       bank: interest.byBank,

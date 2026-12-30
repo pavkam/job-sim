@@ -265,6 +265,7 @@ export function beginOutput(setup: OutputSetup): Output {
       ownersAbroad: wanted.byOwnersAbroad,
       profitsAbroad: wanted.byProfitsAbroad,
       interest: wanted.byInterest,
+      theft: wanted.byTheft,
       homes: byHomes,
       rents: wanted.byRents,
       policy: byPolicy,
@@ -312,6 +313,7 @@ export function beginOutput(setup: OutputSetup): Output {
       sales: book.change('gdp', month) - madeForState - wanted.informalNet,
       pay: madeForState + wanted.informalNet - book.change('labourIncome', month),
       policy: setup.cheaperHiring ? now.paidOut : 0,
+      theft: -now.stolen,
     });
   }
 

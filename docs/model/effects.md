@@ -32,19 +32,19 @@ They are rows in `data/effects/model.csv` with a low and a high like all others 
 A few choices are only in the code and have no range, because they shape the calculation more than they claim something about the world: the chance of a job falls evenly over the first 8 months, at most 20% of a group's people out of work fall ill or die in one month, those who come back from illness or prison look for work like someone who has been out for 12 months, offices empty over about 12 months, a change in the central bank's rate is felt in full after 6 months, and jobs move from their first-year to their five-year response to lost sales in a straight line between months 12 and 60. See [the decision](../decisions/our-own-rules.md).
 
 <!-- example:effects -->
-Which effects matter most, ours or not, found by moving each from its low to its high for the United States, which loses 10% of its jobs in two years with output kept. GDP after five years is 5.7% lower with all defaults. Read the order, not the sizes:
+Which effects matter most, ours or not, found by moving each from its low to its high for the United States, which loses 10% of its jobs in two years with output kept. GDP after five years is 5.6% lower with all defaults. Read the order, not the sizes:
 
 | Effect | Ours | GDP lost at its low and high |
 | --- | --- | --- |
-| `rate_on_gdp` | no | 7.0% to 1.7% |
-| `capital_gap_months` | no | 1.6% to 5.6% |
+| `rate_on_gdp` | no | 6.9% to 1.6% |
+| `capital_gap_months` | no | 1.5% to 5.6% |
 | `credit_tightening` | yes | 4.1% to 7.6% |
 | `mortgage_arrears_without_work` | yes | 4.3% to 7.5% |
 | `phillips_slope` | no | 5.0% to 7.1% |
 | `labour_demand_elasticity` | no | 6.7% to 4.6% |
 | `wage_curve` | no | 5.1% to 7.1% |
-| `mpc_by_band` | no | 4.7% to 6.7% |
-| `jobs_per_output_years` | no | 5.2% to 7.2% |
+| `mpc_by_band` | no | 4.7% to 6.6% |
+| `jobs_per_output_years` | no | 5.2% to 7.1% |
 
 The chance of unrest is the least certain result. Each rule alone moves it, in the same run: `unrest_base` from 1.1% to 10.6%, `unrest_unemployment` from 2.6% to 8.1%, `labour_demand_elasticity` from 5.1% to 3.8%. Never show it without its range.
 <!-- /example -->

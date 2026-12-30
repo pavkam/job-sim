@@ -1095,6 +1095,14 @@ export const INDICATORS = [
     what: 'How long unemployment benefits last',
   },
   {
+    id: 'benefit_steps',
+    unit: 'share',
+    by: 'month',
+    topic: 'economy',
+    need: 'app',
+    what: 'Unemployment benefits as a share of earlier pay, from each month in which that share changes',
+  },
+  {
     id: 'assistance_replacement',
     unit: 'share',
     by: '',
@@ -2601,6 +2609,10 @@ const ANSWER_NAMES: Readonly<Record<string, string>> = {
   no_number: 'A rule without a number for debt or deficit as a share of GDP',
   unread: 'A rule whose number we have not read',
 };
+/** m1 to m61: the month without work from which something holds. */
+const MONTH_NAMES: Readonly<Record<string, string>> = Object.fromEntries(
+  Array.from({ length: 61 }, (_, i) => [`m${i + 1}`, `From month ${i + 1}`]),
+);
 const TENURE_NAMES: Readonly<Record<string, string>> = {
   y1: 'After 1 year in the job',
   y5: 'After 5 years in the job',
@@ -2640,6 +2652,7 @@ export const PART_NAMES: Readonly<Partial<Record<string, Readonly<Record<string,
   money_held_down_years: EDGE_NAMES,
   foreign_owned_in_currency: MONEY_NAMES,
   people_by_workplace_size: SIZE_NAMES,
+  benefit_steps: MONTH_NAMES,
   notice_months: TENURE_NAMES,
   severance_months: TENURE_NAMES,
   population_by_age: {
