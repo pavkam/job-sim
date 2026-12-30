@@ -12,6 +12,6 @@ Short records of choices that aren't obvious, each with why we made it, what els
 | [Unrest costs its expected damage, and the times shown are examples](expected-unrest.md) |
 | [Companies react to last month's sales](one-month-lag.md) |
 | [A lost job takes all that was made there, unless you keep it](output-kept.md) |
-| [No prices yet](no-prices.md) |
+| [Prices as a whole, not price by price](no-prices.md) |
 | [The band varies every effect on its own](independent-draws.md) |
 | [Rules without a study are rows like all others](our-own-rules.md) |

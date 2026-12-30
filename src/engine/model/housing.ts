@@ -21,22 +21,22 @@ export interface Housing {
 
 type Begin = (e: Rules, setup: HousingSetup) => Housing;
 
-/** Homes bought with loans from banks: prices follow joblessness, and loans go unpaid without work or when a home is worth less than its loan. */
+/** Homes bought with loans from banks: prices follow joblessness, and loans go unpaid where income is lost or a home is worth less than its loan. */
 function mortgageMarket(e: Rules, setup: HousingSetup): Housing {
   return {
-    step(month, { without }, book) {
+    step(month, { without, incomeLost }, book) {
       const homesBefore = book.change('housePrices', month - 1);
       const homes = homesBefore + (-e.homes * without - homesBefore) / e.homeMonths;
       book.add('housePrices', month, { jobless: Math.max(-0.95, homes) });
-      const missed = Math.max(-setup.mortgageDefaults0, e.arrears * without);
-      // So large a fall in what is theirs does as much as losing the job. It counts for all who lost their work, and of the others
+      const missed = Math.max(-setup.mortgageDefaults0, e.arrears * incomeLost);
+      // So large a fall in what is theirs does as much as losing the job. It counts for the income that is lost, and of the others
       // for those who would walk away: many where a bank can't ask for more than the home, few where they still owe the rest.
       // The loan stays as it was in money while the home is worth its price of the day, so falling prices sink a home under its
       // loan as a fall of its own price does.
       const prices = setup.priceLevel?.() ?? 1;
       const deepAtStart = Math.min(1, Math.max(0, -homes) / e.equity);
       const deep = Math.min(1, Math.max(0, 1 - (1 + homes) * prices) / e.equity);
-      const out = clamp(without, 0, 1);
+      const out = clamp(incomeLost, 0, 1);
       const sunk = (fell: number) =>
         e.arrears * fell * out + e.arrears * fell * e.walkAway * (1 - out);
       const bothTogether = e.arrears * deepAtStart * out;

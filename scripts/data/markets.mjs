@@ -36,11 +36,18 @@ for (const r of data[1] ?? []) {
 const HIGH = {
   HKG: 'Includes many companies from mainland China listed in Hong Kong',
   ZAF: 'Includes large companies listed in Johannesburg that earn most of their profit abroad',
-  IND: 'Far above the rest of the region; companies listed on both of India\'s main exchanges may be counted twice; not checked',
 };
 const facts = [];
 const checks = [];
+// India: the World Bank adds the National Stock Exchange and the BSE, which list mostly the same companies. NSE's own
+// ratio for the listed companies of India, Market Pulse January 2026 (press release of 1 January 2026), Table 1.2
+const NSE_IND = { v: 1.35, y: 2025 };
 for (const [iso3, { y, v }] of [...newest].sort()) {
+  if (iso3 === 'IND') {
+    facts.push({ iso3, indicator: 'stock_market_cap_share_gdp', category: '', value: NSE_IND.v, unit: 'share_of_gdp', year: NSE_IND.y, source_id: 'nse_market_pulse', locator: 'NSE, press release of 1 January 2026 (Market Pulse), Table 1.2: market cap to GDP ratio 135% on 31 December 2025 (three-month average market cap, nominal GDP of the last four quarters); Rs 474 lakh crore', quality: 'measured', method_id: '', note: 'Companies listed on the National Stock Exchange, where nearly all large Indian companies are listed. The World Bank figure adds the BSE, which lists mostly the same companies, and so counts them twice' });
+    checks.push({ iso3, indicator: 'stock_market_cap_share_gdp', category: '', check: 'second_source', second_source_id: 'wb_wdi_2', second_value: Number((v / 100).toPrecision(6)), difference_pct: Math.round((NSE_IND.v / (v / 100) - 1) * 1000) / 10, result: 'differs_explained', checked_by: 'researcher-1', checked_on: today, note: 'WDI ' + CODE + ' ' + y + ' is ' + Math.round(v) + '%, twice the NSE ratio: the World Federation of Exchanges counts both exchanges, NSE and BSE, which list mostly the same companies' });
+    continue;
+  }
   facts.push({ iso3, indicator: 'stock_market_cap_share_gdp', category: '', value: Number((v / 100).toPrecision(6)), unit: 'share_of_gdp', year: y, source_id: 'wb_wdi_2', locator: 'WDI ' + CODE + ' (World Federation of Exchanges), ' + y + ', divided by 100', quality: 'measured', method_id: '', note: [y < 2022 ? 'Newest year published is ' + y : '', HIGH[iso3] ?? ''].filter(Boolean).join('. ') });
   checks.push({ iso3, indicator: 'stock_market_cap_share_gdp', category: '', check: 'range', second_source_id: '', second_value: '', difference_pct: '', result: v >= 0 && v <= 2000 ? 'agrees' : 'differs_open', checked_by: 'researcher-1', checked_on: today, note: 'Between 0 and 20 times GDP; Hong Kong, where many companies from mainland China are listed, is the highest at about 14 times' });
   checks.push({ iso3, indicator: 'stock_market_cap_share_gdp', category: '', check: 'second_source', second_source_id: '', second_value: '', difference_pct: '', result: 'no_second_source', checked_by: 'researcher-1', checked_on: today, note: 'The exchanges themselves are the only publisher; no independent count was opened' });

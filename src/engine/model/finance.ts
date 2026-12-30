@@ -1,4 +1,4 @@
-/** Offices, loans and banks: how many loans go bad, from homes, from people without work and from empty offices. */
+/** Offices, loans and banks: how many loans go bad, from homes, from people who lost income and from empty offices. */
 import type { Book } from './book';
 import type { Work } from './month';
 import { clamp, sumOf } from './numbers';
@@ -25,7 +25,7 @@ export interface Finance {
 export function beginFinance(e: Rules, setup: FinanceSetup): Finance {
   const { jobs, jobs0, officeGroups, vacancy0, debts, allDebts } = setup;
   return {
-    step(month, { without }, book) {
+    step(month, { incomeLost }, book) {
       const desks = officeGroups.reduce((sum, g) => sum + jobs[g]!, 0);
       const desks0 = officeGroups.reduce((sum, g) => sum + jobs0[g]!, 0);
       const emptied = desks0 > 0 ? e.offices * (1 - desks / desks0) * (1 - vacancy0) : 0;
@@ -35,7 +35,7 @@ export function beginFinance(e: Rules, setup: FinanceSetup): Finance {
       });
       const failing = {
         homes: (book.change('mortgageDefaults', month) * debts.homes) / allDebts,
-        other: (e.loans * without * debts.other) / allDebts,
+        other: (e.loans * incomeLost * debts.other) / allDebts,
         offices: (e.officeLoans * book.change('officeVacancy', month) * debts.offices) / allDebts,
       };
       book.set(

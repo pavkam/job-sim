@@ -231,7 +231,8 @@ async function expectNoneWithout(
 }
 
 async function open(page: Page, address: string): Promise<void> {
-  test.setTimeout(240_000);
+  // A test that asked for more time keeps it.
+  test.setTimeout(Math.max(240_000, test.info().timeout));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(address);
 }

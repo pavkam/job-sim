@@ -2,9 +2,9 @@
 
 ## In plain words
 
-People who lose their job fall behind on their home loans and other loans. Fewer buyers and more forced sales make house prices fall, and a home worth less than its loan makes paying it back harder. Offices empty as office jobs go, and loans on them fail too. Banks lose part of every loan that fails, and once enough loans have gone bad, they lend less, so companies invest less (see [Companies](companies.md#investment)).
+People who lose their income fall behind on their home loans and other loans. Benefits, a pension or informal work leave them a part of it, and then fewer do. Fewer buyers and more forced sales make house prices fall, and a home worth less than its loan makes paying it back harder. Offices empty as office jobs go, and loans on them fail too. Banks lose part of every loan that fails, and once enough loans have gone bad, they lend less, so companies invest less (see [Companies](companies.md#investment)).
 
-All of this follows **without work**: the share of the starting workforce that has no job, wherever those people are now (see [Losing and finding work](work.md#who-is-where)).
+House prices follow **without work**: the share of the starting workforce that has no job, wherever those people are now (see [Losing and finding work](work.md#who-is-where)). Loans follow the **income that is lost**: the same people, each counted by the part of their pay after tax that nothing replaces.
 
 ## The rules
 
@@ -16,18 +16,29 @@ $$
 
 - $H$: change in house prices, as a share. $u$: share without work (`without`). $h$: `house_price_unemployment` × 100, the fall for each point without work. $T_H$: `house_price_adjust_months`.
 
-**Home loans.** Of the home loans of people without work, a share $a$ falls into serious arrears. A fall in house prices adds to that, for those without work and, less, for those with work:
+**Income lost.** A loan fails when income no longer covers it. So each of those who lost their place counts by what is missing of the pay they had:
+
+$$
+y = u - \frac{1}{W}\sum_i r_i
+$$
+
+- $r_i$: the part of the pay after tax that reaches person $i$: the rate of unemployment benefits, basic support, an early or a disability pension, and what a tax on profits pays to everyone. 0 without any income. $W$: the workforce at the start.
+- Informal work counts in $u$ already, by the pay it brings. People on shorter hours and in jobs from the state count as at work, so what they miss of their pay is taken off.
+- Money alone never makes more loans fail: with benefits 1.4 times as high, no country has a month with more bad loans in any of the three stories. The answer "Longer, higher benefits" does more than that. Fewer people then fall back on informal work, and where that pays more than the benefit, a few more loans fail.
+- Not counted yet: lower pay of those who kept their job or found a new one.
+
+**Home loans.** Of the home loans of people without income, a share $a$ falls into serious arrears. A fall in house prices adds to that, for those without income and, less, for the others:
 
 $$
 \delta = \min\Big(1, \frac{\max(0, -H)}{q}\Big), \qquad
-\Delta M = a\,u \;+\; a\,\delta\,u \;+\; a\,\delta\,\phi\,(1 - u)
+\Delta M = a\,y \;+\; a\,\delta\,y \;+\; a\,\delta\,\phi\,(1 - y)
 $$
 
 - $a$: `mortgage_arrears_without_work`. $q$: `mortgage_default_unemployment`, the fall in house prices that does as much as losing the job. $\delta$: how far of the way prices have fallen to that.
 - $\phi$: `price_fall_alone`, the share of borrowers with work who react to the fall as well. In the United States that is all of them, because in many states a bank can't ask for more than the home, so people can walk away. Everywhere else it is a tenth: borrowers there still owe the rest.
 - $\Delta M$: rise in the share of home loans in default.
 
-**Other loans** of households fail by `loan_default_unemployment` for each point without work.
+**Other loans** of households fail by `loan_default_unemployment` for each point of $y$.
 
 **Offices** empty as office, knowledge and executive jobs go, over about twelve months:
 
@@ -49,8 +60,8 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 | | Start | Month 12 | Month 60 |
 | --- | --- | --- | --- |
 | House prices | 100 | 99.5 | 99.0 |
-| Home loans in default | 0.63% | 1.02% | 1.47% |
-| Bad loans | 0.96% | 1.33% | 1.61% |
+| Home loans in default | 0.63% | 1.01% | 1.46% |
+| Bad loans | 0.96% | 1.31% | 1.60% |
 | Empty office space | 22.5% | 22.8% | 23.1% |
 
 Most of the rise in defaults comes from borrowers with work whose homes lost value, because in the United States the model lets them all walk away (`price_fall_alone` = 1).

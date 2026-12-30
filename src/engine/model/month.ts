@@ -7,6 +7,11 @@
 export interface Work {
   /** Share of the starting workforce that lost its place at work, wherever it is now. */
   readonly without: number;
+  /**
+   * The same people, each counted by the part of their pay after tax that nothing replaces: 1 without any income, 0.4 on benefits of
+   * 60%, and what is missing in informal work, on shorter hours or in a job from the state. Loans fail by this.
+   */
+  readonly incomeLost: number;
   readonly labourIncome: number;
   readonly jobsPart: number;
   readonly payGap: number;

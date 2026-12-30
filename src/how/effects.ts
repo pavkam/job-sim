@@ -224,6 +224,22 @@ const SAID: Readonly<Record<string, Said>> = {
     plain,
     "The study's large falls of income averaged #%. Beyond that we add no more deaths.",
   ],
+  bond_rate_policy_pass: [
+    percent,
+    'When the central bank keeps its rate higher, # of the rise reaches the rate on new long government debt, about half of it within a year.',
+  ],
+  bond_rate_per_debt: [
+    plain,
+    'Each point of public debt to GDP raises the rate on new long government debt by # of a point.',
+  ],
+  bond_rate_per_debt_high: [
+    plain,
+    'Another study finds # of a point for each point of debt when debt is near 141% of GDP.',
+  ],
+  bond_rate_debt_threshold: [
+    percent,
+    'Another study finds that more debt raises the rate only once debt is above # of GDP.',
+  ],
   fiscal_tax_share: [
     percent,
     'When a state saves, # of the saving comes from higher taxes and the rest from lower spending.',
@@ -512,7 +528,10 @@ const SAID: Readonly<Record<string, Said>> = {
   illness_cost: [times, 'Someone too ill to work costs the health system # the average.'],
   crime_property_unemployment: [percent, `${ONE_MORE} there is # more theft.`],
   crime_violent_unemployment: [percent, `${ONE_MORE} there are # more homicides.`],
-  mortgage_arrears_without_work: [percent, '# of the home loans of people without work fail.'],
+  mortgage_arrears_without_work: [
+    percent,
+    '# of the home loans of people without any income fail. Benefits of half the pay halve that.',
+  ],
   mortgage_default_unemployment: [
     percent,
     'A home that loses # of its worth to the owner leads to as many failed loans as a lost job.',
@@ -620,7 +639,10 @@ const SAID: Readonly<Record<string, Said>> = {
     percent,
     'Where borrowers still owe the rest, a home has to lose # to lead to as many failed loans as a lost job.',
   ],
-  loan_default_unemployment: [asPercent, `${ONE_MORE} # more of all other loans fail.`],
+  loan_default_unemployment: [
+    asPercent,
+    'For each 1% of the workforce left without any income, # more of all other loans fail.',
+  ],
   house_price_unemployment: [percent, `${ONE_MORE} homes lose # of their value.`],
   house_price_adjust_months: [months, 'House prices need about # to follow.'],
   investment_response_wait: [

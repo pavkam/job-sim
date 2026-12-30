@@ -24,15 +24,15 @@ The share of each is its part of all building in a year. In a slump the four mov
 | Europe, middle country 2023 | 0.22 | 0.16 | 0.39 | 0.16 |
 
 ## How each part moved in 2007-2012
-The slope is measured across European countries: the change in each part against the change in household income or GDP. The range is one standard error.
+The slope is measured across European countries: the change in each part against the change in household income or GDP. The range is two standard errors, like the 95% confidence intervals of the studies we cite.
 
 | Effect | Against | Default / low / high |
 | --- | --- | --- |
-| `construction_cut_homes_new` | real household income | 3.99 / 2.85 / 5.19 |
-| `construction_cut_homes_renovation` | real household income | 0.91 / 0.55 / 1.37 |
-| `construction_cut_business` | GDP | 2.26 / 1.58 / 2.95 |
-| `construction_cut_state`, first two years | GDP | 0.64 / 0.05 / 1.22 |
-| `construction_cut_state_late`, five years | GDP | 2.25 / 1.64 / 2.87 |
+| `construction_cut_homes_new` | real household income | 3.99 / 1.71 / 6.39 |
+| `construction_cut_homes_renovation` | real household income | 0.91 / 0.35 / 1.66 |
+| `construction_cut_business` | GDP | 2.26 / 0.89 / 3.64 |
+| `construction_cut_state`, first two years | GDP | 0.64 / -0.53 / 1.80 |
+| `construction_cut_state_late`, five years | GDP | 2.25 / 1.02 / 3.49 |
 
 - **Homes:** investment in dwellings fell 2.7% per 1% of household income, and about a third more in every country at once, as credit dried up. A slump that starts in the banks hits builders harder than the slope says.
 - **New homes against repairs:** improvements fell only 0.19 (US) and 0.26 (UK) times as much as new homes. The slope for homes is split by that.

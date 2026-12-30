@@ -1,0 +1,75 @@
+iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note,second_year
+DZA,debt_maturity,,source_reread,imf_fm_2025oct,5.9,3.5,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+AND,debt_maturity,,source_reread,imf_fm_2025oct,5.4,10.2,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+AGO,debt_maturity,,source_reread,imf_fm_2025oct,6.3,-10.0,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+ARG,debt_maturity,,source_reread,imf_fm_2025oct,4.9,16.7,differs_explained,researcher-2,2026-12-30,"The same table half a year earlier. More than 15% apart: the debt was issued or fell due in between, or the IMF revised the data. Not an independent source.",2025
+AUS,debt_maturity,,source_reread,imf_fm_2025oct,6.4,1.6,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+AUT,debt_maturity,,source_reread,imf_fm_2025oct,12,-3.2,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+BHR,debt_maturity,,source_reread,imf_fm_2025oct,4.8,-5.9,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+BLR,debt_maturity,,source_reread,imf_fm_2025oct,3.3,-17.5,differs_explained,researcher-2,2026-12-30,"The same table half a year earlier. More than 15% apart: the debt was issued or fell due in between, or the IMF revised the data. Not an independent source.",2025
+BEL,debt_maturity,,source_reread,imf_fm_2025oct,10.1,0.0,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+BRA,debt_maturity,,source_reread,imf_fm_2025oct,5.5,1.9,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+BGR,debt_maturity,,source_reread,imf_fm_2025oct,8.6,3.6,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+CAN,debt_maturity,,source_reread,imf_fm_2025oct,6.2,-3.1,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+CHL,debt_maturity,,source_reread,imf_fm_2025oct,7.9,2.6,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+CHN,debt_maturity,,source_reread,imf_fm_2025oct,6.3,-1.6,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+COL,debt_maturity,,source_reread,imf_fm_2025oct,10.3,0.0,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+HRV,debt_maturity,,source_reread,imf_fm_2025oct,5.2,6.1,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+CYP,debt_maturity,,source_reread,imf_fm_2025oct,5.7,-8.1,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+CZE,debt_maturity,,source_reread,imf_fm_2025oct,2.9,-9.4,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+DNK,debt_maturity,,source_reread,imf_fm_2025oct,9,-2.2,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+DOM,debt_maturity,,source_reread,imf_fm_2025oct,8.8,1.1,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+ECU,debt_maturity,,source_reread,imf_fm_2025oct,7.2,-4.0,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+EGY,debt_maturity,,source_reread,imf_fm_2025oct,3.6,0.0,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+EST,debt_maturity,,source_reread,imf_fm_2025oct,5.7,5.6,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+FIN,debt_maturity,,source_reread,imf_fm_2025oct,7.7,6.9,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+FRA,debt_maturity,,source_reread,imf_fm_2025oct,8.2,0.0,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+DEU,debt_maturity,,source_reread,imf_fm_2025oct,7.1,0.0,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+HUN,debt_maturity,,source_reread,imf_fm_2025oct,5.2,13.0,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+ISL,debt_maturity,,source_reread,imf_fm_2025oct,7.6,0.0,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+IND,debt_maturity,,source_reread,imf_fm_2025oct,12.1,-1.6,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+IDN,debt_maturity,,source_reread,imf_fm_2025oct,7.7,0.0,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+IRL,debt_maturity,,source_reread,imf_fm_2025oct,9.8,4.3,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+ISR,debt_maturity,,source_reread,imf_fm_2025oct,7.5,0.0,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+ITA,debt_maturity,,source_reread,imf_fm_2025oct,7,0.0,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+JPN,debt_maturity,,source_reread,imf_fm_2025oct,8.5,-1.2,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+KAZ,debt_maturity,,source_reread,imf_fm_2025oct,5.7,7.5,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+KOR,debt_maturity,,source_reread,imf_fm_2025oct,9.9,-1.0,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+KWT,debt_maturity,,source_reread,imf_fm_2025oct,1.3,-69.0,differs_explained,researcher-2,2026-12-30,"The same table half a year earlier. More than 15% apart: the debt was issued or fell due in between, or the IMF revised the data. Not an independent source.",2025
+LVA,debt_maturity,,source_reread,imf_fm_2025oct,6,-4.8,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+LTU,debt_maturity,,source_reread,imf_fm_2025oct,8.1,3.8,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+LUX,debt_maturity,,source_reread,imf_fm_2025oct,7.4,1.4,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+MYS,debt_maturity,,source_reread,imf_fm_2025oct,9.4,-2.1,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+MLT,debt_maturity,,source_reread,imf_fm_2025oct,6.6,4.8,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+MEX,debt_maturity,,source_reread,imf_fm_2025oct,7.9,-3.7,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+MAR,debt_maturity,,source_reread,imf_fm_2025oct,8,-2.4,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+NZL,debt_maturity,,source_reread,imf_fm_2025oct,7.4,2.8,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+NOR,debt_maturity,,source_reread,imf_fm_2025oct,5.7,-1.7,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+OMN,debt_maturity,,source_reread,imf_fm_2025oct,6,-1.6,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+PAK,debt_maturity,,source_reread,imf_fm_2025oct,5,2.0,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+PER,debt_maturity,,source_reread,imf_fm_2025oct,13,3.2,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+PHL,debt_maturity,,source_reread,imf_fm_2025oct,6.8,-1.4,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+POL,debt_maturity,,source_reread,imf_fm_2025oct,5.4,1.9,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+PRT,debt_maturity,,source_reread,imf_fm_2025oct,7.5,-2.6,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+QAT,debt_maturity,,source_reread,imf_fm_2025oct,8.1,3.8,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+ROU,debt_maturity,,source_reread,imf_fm_2025oct,6.3,-1.6,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+RUS,debt_maturity,,source_reread,imf_fm_2025oct,7.7,-3.7,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+SAU,debt_maturity,,source_reread,imf_fm_2025oct,8.9,3.5,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+SGP,debt_maturity,,source_reread,imf_fm_2025oct,3,-3.2,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+SVK,debt_maturity,,source_reread,imf_fm_2025oct,8.2,-4.7,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+SVN,debt_maturity,,source_reread,imf_fm_2025oct,9,-3.2,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+ZAF,debt_maturity,,source_reread,imf_fm_2025oct,10.6,0.0,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+ESP,debt_maturity,,source_reread,imf_fm_2025oct,7.6,0.0,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+SWE,debt_maturity,,source_reread,imf_fm_2025oct,2.6,-29.7,differs_explained,researcher-2,2026-12-30,"The same table half a year earlier. More than 15% apart: the debt was issued or fell due in between, or the IMF revised the data. Not an independent source.",2025
+CHE,debt_maturity,,source_reread,imf_fm_2025oct,4.9,-3.9,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+THA,debt_maturity,,source_reread,imf_fm_2025oct,8.4,0.0,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+NLD,debt_maturity,,source_reread,imf_fm_2025oct,8.5,-2.3,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+TUR,debt_maturity,,source_reread,imf_fm_2025oct,4.3,-2.3,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+UKR,debt_maturity,,source_reread,imf_fm_2025oct,7,14.8,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+ARE,debt_maturity,,source_reread,imf_fm_2025oct,2.2,-15.4,differs_explained,researcher-2,2026-12-30,"The same table half a year earlier. More than 15% apart: the debt was issued or fell due in between, or the IMF revised the data. Not an independent source.",2025
+GBR,debt_maturity,,source_reread,imf_fm_2025oct,13.6,2.3,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+USA,debt_maturity,,source_reread,imf_fm_2025oct,5.8,0.0,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+URY,debt_maturity,,source_reread,imf_fm_2025oct,7.9,1.3,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+VEN,debt_maturity,,source_reread,imf_fm_2025oct,7.9,8.2,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+VNM,debt_maturity,,source_reread,imf_fm_2025oct,8.7,11.5,agrees,researcher-2,2026-12-30,The same table half a year earlier. Within 15%.,2025
+WLD,debt_maturity,,second_source,,,,no_second_source,researcher-2,2026-12-30,Nothing to compare it with,

@@ -402,6 +402,14 @@ export const INDICATORS = [
     what: 'Average yearly interest the state pays on its debt',
   },
   {
+    id: 'debt_maturity',
+    unit: 'years',
+    by: '',
+    topic: 'economy',
+    need: 'engine',
+    what: "Average time until the state's debt falls due, in years: government securities, weighted by amount",
+  },
+  {
     id: 'inflation_expected',
     unit: 'share',
     by: '',

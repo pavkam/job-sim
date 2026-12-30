@@ -91,7 +91,6 @@ export const CONTRAST_WORDS: Readonly<Record<ContrastCause, Words>> = {
   benefits: {
     name: 'Benefits',
     facts: {
-      benefit_coverage: { less: 'fewer of those without work get unemployment benefits' },
       benefit_right_after_job_loss: {
         less: 'fewer of those who lose their job have a right to unemployment benefits',
       },

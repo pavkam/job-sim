@@ -774,8 +774,8 @@ export const CAUSES = {
   mortgageDefaults: [
     {
       id: 'jobless',
-      up: 'People without work miss payments',
-      down: 'More people have work and can pay',
+      up: 'People who lost their income miss payments',
+      down: 'More people have an income and can pay',
       moves: 'opposite',
       from: 'employed',
       effects: ['mortgage_arrears_without_work', 'mortgage_default_unemployment'],

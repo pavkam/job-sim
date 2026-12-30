@@ -1284,10 +1284,12 @@ export function beginLabour(input: LabourInput) {
         sumOf(hiredByState) -
         sumOf(informal) * (1 - informalLost())) /
       total;
+    const incomeLost = without - replacedNow(without * total) / total;
     /** Share by which pay fell, without the change that comes from which jobs remain. */
     const payLost = base.averagePay > 0 ? -(crowdEach + newEach) / base.averagePay : 0;
     return {
       without,
+      incomeLost,
       labourIncome: labourIncome + pricesGain,
       jobsPart,
       payGap,
@@ -1298,6 +1300,36 @@ export function beginLabour(input: LabourInput) {
       pricesGain,
     };
   }
+  /**
+   * How much of the pay they had reaches those who lost their place, in whole pays after tax: two people on benefits of 60% count 1.2.
+   * Less what those miss who count as at work, on shorter hours or in a job from the state.
+   */
+  function replacedNow(lost: number): number {
+    // Who was out of work before the shock and found one of the jobs counts as at work, so the money they no longer get counts too.
+    let pays =
+      (before.benefits - beforeAtStart.benefits) * fact('benefit_replacement') +
+      (before.support - beforeAtStart.support) * supportRate +
+      // What a tax on profits pays to everyone, they get too.
+      lost * Math.min(1, levy / total / averageAfterTax);
+    for (let g = 0; g < GROUPS; g++) {
+      const own = afterTax[g]!;
+      if (own <= 0) {
+        continue;
+      }
+      const fromState =
+        onBenefits[g]! * rate +
+        onLonger[g]! * e.benefitFloor +
+        onSupport[g]! * Math.min(1, supportPay / own) +
+        leftForGood.onPension[g]! * pensionRate +
+        leftForGood.onDisability[g]! * disabilityRate;
+      const missing =
+        onHours[g]! * (1 - Math.min(1, savedCost(g) / income[g]!)) +
+        hiredByState[g]! * (1 - Math.min(1, statePay / income[g]!));
+      pays += fromState - missing;
+    }
+    return pays;
+  }
+
   /** Fills jobs that came back, or that opened because pay fell. */
   function hire(h: number, count: number, pay: number): void {
     jobs[h]! += count;

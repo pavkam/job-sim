@@ -1,0 +1,11 @@
+method_id,title,explanation,formula,inputs
+m_debt_costs,What the state pays on new debt,"When the central bank keeps its rate a point higher, the rate on new 10-year government debt rises by less than a point: by about 0.44 in rich countries, half of it in the first year. We take this from two studies of rich countries that find much the same.
+
+More debt, a higher rate
+Each point of public debt to GDP raises that rate by less than a hundredth of a point in rich countries: 0.83 hundredths. It is about half as much in a country that lends more abroad than it borrows and borrows from its own savers, as Japan does, as in one that borrows abroad.
+
+At high debt
+An older study finds no effect below about 65% of GDP and a steeper one above it: at 141%, the highest it saw, about 2 hundredths of a point for each further point, and up to 4 in another of its samples.
+
+What it leaves out
+The studies are of rich countries. For poorer countries, and for those without a currency of their own, no study we opened gives a number, so these are only a starting point there. Old debt keeps its rate until it falls due.",bond_rate_change = bond_rate_policy_pass x short_rate_change + bond_rate_per_debt x public_debt_change,bond_rate_policy_pass|bond_rate_per_debt|bond_rate_per_debt_high

@@ -1,0 +1,21 @@
+# What the state pays on its debt
+
+Three numbers for the interest on public debt: how much of a lasting change of the central bank's rate reaches the rate on new long government debt, how much that rate rises with debt, and how long the debt runs before it falls due. Made by `scripts/data/debt_costs.mjs` and `scripts/data/debt_maturity.mjs`. Every quote and table value is checked in the text of the paper by the script.
+
+## The short rate and the long rate (`bond_rate_policy_pass`)
+Davis and Derr (Dallas Fed WP 2614, 2026) estimate the 10-year rate of 19 OECD countries, 1988-2024, year by year, on the 3-month government rate (0.225, s.e. 0.017) and on its own value a year before (0.487, s.e. 0.024). A lasting point on the short rate therefore moves the 10-year rate by 0.225 / (1 - 0.487) = 0.44 in the long run, two standard errors 0.36 to 0.52 (delta method; the covariance of the two is not published, so it is left out). About half comes in the first year. Ardagna, Caselli and Lane (ECB WP 411, 2004; 16 OECD countries, 1960-2002) find 0.39 and 0.45 in their two samples. The range, 0.33 to 0.52, spans both studies. The short rate stands in for the central bank's rate.
+
+For poorer countries no study we opened gives a number. Ito and Tran (RIETI 19-E-012) find the link weaker where capital flows in freely, so it may be lower there. The world row has the same values, confidence low.
+
+## More debt, a higher rate (`bond_rate_per_debt`)
+The same panel: 0.424 basis points (s.e. 0.090) per point of expected gross debt to GDP, 0.83 in the long run, two standard errors 0.47 to 1.19. By external position (Table 3), the effect runs from 0.73 for a net creditor borrowing from its own savers to 1.22 for a net debtor borrowing abroad. That is why Japan, the most indebted rich country but a net creditor, pays little: the paper names it. Studies of the United States alone find 2 to 4 basis points (Laubach; Gamber and Seliski; Neveu and Schafer; Plante et al.; Ehrlich et al. 5.6), as Davis and Derr report them. Those studies read debt expected five years ahead, and often the forward rate, not the 10-year rate the state pays. The high end, 0.03, is our judgement: wider than two standard errors so as to hold the US studies and the high-debt study below.
+
+## At high debt (`bond_rate_per_debt_high`, `bond_rate_debt_threshold`)
+Ardagna, Caselli and Lane find more debt raises the rate only above 65.4% of GDP (62.5% in their other sample), and steeply near the top of what they saw, 141%: 94 basis points for 26 points of debt, 0.036 a point. Their sample runs from 12% to 141% of GDP. The model does not read either number for now; they are kept as what another study finds. Beyond 141% nobody we read saw anything, and Japan sits far above it at low rates.
+
+Without a currency of one's own (euro members, pegs, debt in dollars) no study we opened gives a number. The effect is probably larger there, but that is not measured here.
+
+## How long the debt runs (`debt_maturity`)
+IMF Fiscal Monitor, April 2026, Tables A23 and A24: the average term to maturity of government securities in 2026, weighted by amount, for 73 countries (36 advanced, 37 emerging and middle-income). Examples: US 5.8 years, Germany 7.1, Japan 8.6, UK 13.3, Brazil 5.4, India 12.3. Re-read against the October 2025 edition: 68 within 15%, 5 further apart, from debt issued or repaid in between. That is not an independent source. The OECD and the national debt offices refused our downloads. The world, 7.1 years, is the GDP-weighted mean of the 73, covering 95% of world GDP. Other countries get the median of the same region and income level, marked estimated.
+
+What it can't say: only securities are counted, not loans. Low-income countries are not in the IMF tables. Their debt is mostly long concessional loans, so the median of richer neighbours probably makes it fall due too soon there. One year's average also hides how much falls due in each year.

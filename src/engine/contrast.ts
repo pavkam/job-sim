@@ -115,8 +115,8 @@ export const OF_NO_GROUP: Partial<Record<IndicatorId, string>> = {
 
 /** The facts that can be said as the reason, where a group has more than its main ones: at most those that contrastAt has words for. */
 const SAID: Partial<Record<ContrastCause, readonly IndicatorId[]>> = {
+  // Not benefit_coverage: it counts who was out of work before, and with the right after a job loss known it says nothing about the loss.
   benefits: [
-    'benefit_coverage',
     'benefit_right_after_job_loss',
     'benefit_replacement',
     'benefit_months',

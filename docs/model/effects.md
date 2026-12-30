@@ -21,21 +21,21 @@ They are rows in `data/effects/model.csv` with a low and a high like all others 
 A few choices are only in the code and have no range, because they shape the calculation more than they claim something about the world: the chance of a job falls evenly over the first 8 months, at most 20% of a group's people out of work fall ill or die in one month, those who come back from illness or prison look for work like someone who has been out for 12 months, offices empty over about 12 months, a change in the central bank's rate is felt in full after 6 months, and jobs move from their first-year to their five-year response to lost sales in a straight line between months 12 and 60. See [the decision](../decisions/our-own-rules.md).
 
 <!-- example:effects -->
-Which effects matter most, ours or not, found by moving each from its low to its high for the United States, which loses 10% of its jobs in two years with output kept. GDP after five years is 7.2% lower with all defaults. Read the order, not the sizes:
+Which effects matter most, ours or not, found by moving each from its low to its high for the United States, which loses 10% of its jobs in two years with output kept. GDP after five years is 7.3% lower with all defaults. Read the order, not the sizes:
 
 | Effect | Ours | GDP lost at its low and high |
 | --- | --- | --- |
-| `credit_tightening` | yes | 4.8% to 10.0% |
-| `rate_on_gdp` | no | 8.4% to 3.3% |
-| `mortgage_arrears_without_work` | yes | 5.2% to 9.8% |
-| `jobs_per_output_years` | no | 6.7% to 9.5% |
-| `house_price_unemployment` | yes | 6.1% to 8.6% |
-| `investment_response` | yes | 6.5% to 8.8% |
-| `phillips_slope` | no | 6.5% to 8.8% |
-| `labour_demand_elasticity` | no | 8.3% to 6.1% |
-| `price_fall_alone` | no | 5.0% to 7.2% |
+| `rate_on_gdp` | no | 8.6% to 3.1% |
+| `credit_tightening` | yes | 4.8% to 10.1% |
+| `mortgage_arrears_without_work` | yes | 5.2% to 10.0% |
+| `jobs_per_output_years` | no | 6.7% to 10.0% |
+| `house_price_unemployment` | yes | 6.1% to 8.7% |
+| `labour_demand_elasticity` | no | 8.7% to 6.1% |
+| `phillips_slope` | no | 6.6% to 9.0% |
+| `price_fall_alone` | no | 4.9% to 7.3% |
+| `mpc_by_band` | no | 6.2% to 8.4% |
 
-The chance of unrest is the least certain result. Each rule alone moves it, in the same run: `unrest_base` from 1.2% to 11.3%, `unrest_unemployment` from 2.6% to 9.1%, `jobs_per_output_years` from 4.4% to 5.9%. Never show it without its range.
+The chance of unrest is the least certain result. Each rule alone moves it, in the same run: `unrest_base` from 1.2% to 11.4%, `unrest_unemployment` from 2.6% to 9.2%, `jobs_per_output_years` from 4.4% to 6.2%. Never show it without its range.
 <!-- /example -->
 
 How the band of 200 runs varies all effects at once is on [Less sure: the range](ranges.md).
