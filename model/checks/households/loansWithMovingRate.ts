@@ -1,4 +1,5 @@
 import { check, type Check } from '../../kit/check';
+import * as from from '../../sources';
 
 export const loansWithMovingRate: readonly Check[] = [
   check(
@@ -27,4 +28,19 @@ export const loansWithMovingRate: readonly Check[] = [
     PRT: [65.6],
     SVN: ['20.0'],
   }),
+  check(
+    'total',
+    'agrees',
+    'researcher-1',
+    '2026-12-30',
+    'All loans of people that the part was taken from, in trillions of reais, against the monthly note of the central bank. The file has every lender that reports single loans, and its publisher says that it can differ from the note',
+    from.bcbCreditNote202610,
+  ).with(['value', 'off', 'compared'], { BRA: [4.7, 2.5, 4.82] }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-30',
+    'The part of purchases by card that costs no interest isn’t published, so the part that really pays a moving rate is lower. No other publisher has it',
+  ).of({ TUR: 'whole' }),
 ];

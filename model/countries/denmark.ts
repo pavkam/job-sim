@@ -584,6 +584,16 @@ export const denmark = countryModel({
     profitTax: by.companies.profitTax.of(0.22, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.24408, 2025),
     debtService: by.companies.debtService.of(0.416, 2026),
+    businessesClose: table.companies.businessesClose.DNK,
+    businessesOpen: table.companies.businessesOpen.DNK,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.DNK,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.DNK,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.DNK,
+    employersClose: table.companies.employersClose.DNK,
+    employersOpen: table.companies.employersOpen.DNK,
+    employersLeftAfter1: table.companies.employersLeftAfter1.DNK,
+    employersLeftAfter3: table.companies.employersLeftAfter3.DNK,
+    employersLeftAfter5: table.companies.employersLeftAfter5.DNK,
   },
 
   farms: {

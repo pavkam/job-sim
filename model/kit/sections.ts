@@ -413,6 +413,8 @@ export interface Companies {
   readonly bankLoans: Known<'of GDP'>;
   /** Part of all that companies owe to banks whose rate moves with the central bank’s, or that runs for up to a year. */
   readonly bankLoansWithMovingRate?: Known<'share'>;
+  /** Part of the loans of companies with a rate that stays which gets a new rate within a year. */
+  readonly bankLoansSetAnew?: Known<'share'>;
   /** What companies pay a year on new bank loans. */
   readonly loanRate: Known<'share'>;
   /** Cash and deposits of companies outside finance, as a share of GDP. */
@@ -447,6 +449,30 @@ export interface Companies {
   readonly lossesCount?: Known<'share'>;
   /** For how many years a company may set an old loss against later profit, where there is an end. Not read yet. */
   readonly lossesLast?: Known<'years'>;
+  /** Businesses of this kind that close for good in a normal year, people who work alone included, as a year's share of all that were active in that year. Sold, merged or split up is not closed. Not read yet. */
+  readonly businessesClose?: Known<'share', Partial<By<Industry>>>;
+  /** Businesses of this kind that open in a normal year, people who work alone included, as a year's share of all that were active in that year. Not read yet. */
+  readonly businessesOpen?: Known<'share', Partial<By<Industry>>>;
+  /** Of new businesses of this kind, people who work alone included, those still open one year later. Not read yet. */
+  readonly businessesLeftAfter1?: Known<'share', Partial<By<Industry>>>;
+  /** Of new businesses of this kind, people who work alone included, those still open three years later. Not read yet. */
+  readonly businessesLeftAfter3?: Known<'share', Partial<By<Industry>>>;
+  /** Of new businesses of this kind, people who work alone included, those still open five years later. Not read yet. */
+  readonly businessesLeftAfter5?: Known<'share', Partial<By<Industry>>>;
+  /** Businesses with employees of this kind that close or let the last employee go in a normal year, as a year's share of all that were active in that year. Sold, merged or split up is not closed. Not read yet. */
+  readonly employersClose?: Known<'share', Partial<By<Industry>>>;
+  /** Businesses of this kind that take on their first employee in a normal year, as a year's share of all that were active in that year. Not read yet. */
+  readonly employersOpen?: Known<'share', Partial<By<Industry>>>;
+  /** Of businesses of this kind with a first employee, those that still have one a year later. Not read yet. */
+  readonly employersLeftAfter1?: Known<'share', Partial<By<Industry>>>;
+  /** Of businesses of this kind with a first employee, those that still have one three years later. Not read yet. */
+  readonly employersLeftAfter3?: Known<'share', Partial<By<Industry>>>;
+  /** Of businesses of this kind with a first employee, those that still have one five years later. Not read yet. */
+  readonly employersLeftAfter5?: Known<'share', Partial<By<Industry>>>;
+  /** Single shops, offices and factories of this kind that close in a normal year, also when the company goes on, as a year's share of all that were active in that year. Not read yet. */
+  readonly placesClose?: Known<'share', Partial<By<Industry>>>;
+  /** Single shops, offices and factories of this kind that open in a normal year, also of a company that is there already, as a year's share of all that were active in that year. Not read yet. */
+  readonly placesOpen?: Known<'share', Partial<By<Industry>>>;
 }
 
 export interface Banks {

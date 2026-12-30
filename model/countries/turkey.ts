@@ -587,6 +587,8 @@ export const turkey = countryModel({
   companies: {
     debt: by.companies.debt.of(0.3837, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansWithMovingRate: estimatedBy(method.loansMovingRateRule),
+    bankLoansSetAnew: estimatedBy(method.loansSetAnewDue),
     loanRate: estimatedBy(method.banksFill),
     cash: by.companies.cash.oecdFinBs.of(0.1334, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0066, 2023, {
@@ -623,6 +625,16 @@ export const turkey = countryModel({
         2026,
       ),
     ),
+    businessesClose: table.companies.businessesClose.TUR,
+    businessesOpen: table.companies.businessesOpen.TUR,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.TUR,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.TUR,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.TUR,
+    employersClose: table.companies.employersClose.TUR,
+    employersOpen: table.companies.employersOpen.TUR,
+    employersLeftAfter1: table.companies.employersLeftAfter1.TUR,
+    employersLeftAfter3: table.companies.employersLeftAfter3.TUR,
+    employersLeftAfter5: table.companies.employersLeftAfter5.TUR,
   },
 
   farms: {
@@ -684,6 +696,8 @@ export const turkey = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.096402 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 12.8% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
+    loansWithMovingRate: estimatedBy(method.loansMovingRateRule),
+    loansSetAnew: estimatedBy(method.loansSetAnewDue),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

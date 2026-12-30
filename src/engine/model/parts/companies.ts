@@ -7,8 +7,10 @@ import { machineCostOf } from '../machines';
 import type { MoneyNow, PeopleNow, Wanted, Work } from '../month';
 import { clamp } from '../numbers';
 import { beginOutput } from '../output';
+import { beginOwnersSpending } from '../ownersSpending';
 import { paidBefore } from '../paidBefore';
 import { tierSalesOf, tiersOf } from '../tiers';
+import { beginWorkersSpending } from '../workersSpending';
 import type { Households } from './households';
 import type { Prices } from './money';
 import type { Setting } from './setting';
@@ -40,6 +42,7 @@ export function beginCompanies(
     kept,
     missing,
     stateCut,
+    spentOfLasting,
     book,
   } = setting;
   const { shock, lostToSales, filled, filledPay, sales, jobSales, statePay } = labour;
@@ -109,6 +112,18 @@ export function beginCompanies(
     capitalToGdp: fact('business_capital_to_gdp'),
     stateInvests: fact('state_investment_share_gdp'),
     stateItself: taxonomy.sectors.findIndex(({ id }) => id === 'public_admin'),
+    ...(spentOfLasting && {
+      workersSpending: beginWorkersSpending({
+        learnMonths: fact('slump_months'),
+        ofLasting: spentOfLasting.workers,
+        ofPassing: start.mpc,
+      }),
+      ownersSpending: beginOwnersSpending({
+        learnMonths: fact('slump_months'),
+        ofLasting: spentOfLasting.owners,
+        abroad: ownedAbroad,
+      }),
+    }),
     ...(probe?.newRules?.endedBenefits && {
       paidBefore: ({ before }: PeopleNow) =>
         paidBefore(before, {

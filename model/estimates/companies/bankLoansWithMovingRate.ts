@@ -1,5 +1,5 @@
 /** Part of all that companies owe to banks whose rate moves with the central bank’s, or that runs for up to a year. */
-import { noneKnown } from '../../kit/number';
+import { estimated, noneKnown, share } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import * as method from '../../methods';
 import * as from from '../../sources';
@@ -50,4 +50,13 @@ export const bankLoansWithMovingRate = {
     at: 'BSI.Q.NL.N.A.A20.KF, KKF, HL and HHL.1.U2.2240.EUR.E, with loans made for up to a year (F) and all loans (A), 2025-Q4 to 2026-Q3',
     note: 'Loans of companies from banks, mean of four quarters, from 49.4% to 52.2%',
   }),
+  TUR: estimated(
+    share(0.271),
+    method.loansMovingRateRule,
+    from.tcmbFsr20262.at(
+      'Finansal İstikrar Raporu 2026-II, p. 63: 46.9% of loans in lira have a fixed rate, September 2026; p. 19, table III.2.1: banks here lent companies 35.7% of all they owe in lira and 34.2% in foreign money, August 2026',
+      2026,
+      'The part with a fixed rate is for people and companies together. 48.9% of what companies owe to banks here is in foreign money, which doesn’t follow the bank here',
+    ),
+  ),
 } satisfies ByCountry;

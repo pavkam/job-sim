@@ -14,6 +14,8 @@ export interface Work {
   readonly payGap: number;
   /** The same by group, the parts of payGap. Labour's own array, read only. */
   readonly payGapBy: Float64Array;
+  /** What people at work have less than at their group's usual pay after tax, by group, dollars a year. Labour's own array, read only. */
+  readonly shortBy: Float64Array;
   /** What everyone at work would have after tax at usual pay, by the group they came from, and by the group they work in. */
   readonly stillAtWork: number;
   readonly atUsualPay: number;

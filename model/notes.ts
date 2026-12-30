@@ -148,6 +148,50 @@ export const budgetRuleState6 =
 export const budgetRuleYears =
   'Four years and three more, for a country that commits to reforms and investment';
 export const budgetRuleYears2 = 'Years to bring debt onto a path down';
+export const businessesAliveAfter1 =
+  'All businesses, people who work alone too. Those that opened in 2018, counted in 2019';
+export const businessesAliveAfter12 =
+  'All businesses, people who work alone too. Those that opened in 2021, counted in 2022';
+export const businessesAliveAfter3 =
+  'All businesses, people who work alone too. Those that opened in 2016, counted in 2019';
+export const businessesAliveAfter32 =
+  'All businesses, people who work alone too. Those that opened in 2021, counted in 2024';
+export const businessesAliveAfter5 =
+  'All businesses, people who work alone too. Those that opened in 2014, counted in 2019';
+export const businessesClosing =
+  'All businesses, people who work alone too. Mean of 2022, 2023, years without a slump';
+export const businessesClosing2 =
+  'All businesses, people who work alone too. Mean of 2022, 2023, years without a slump. Marked by Eurostat: a break in the series';
+export const businessesClosing3 =
+  'All businesses, people who work alone too. Mean of 2022, 2023, years without a slump. Marked by Eurostat: provisional';
+export const businessesClosing4 =
+  'All businesses, people who work alone too. Mean of 2022, years without a slump';
+export const businessesOpening =
+  'All businesses, people who work alone too. Mean of 2022, 2023, years without a slump';
+export const businessesOpening2 =
+  'All businesses, people who work alone too. Mean of 2022, 2023, years without a slump. Marked by Eurostat: a break in the series';
+export const businessesOpening3 =
+  'All businesses, people who work alone too. Mean of 2022, years without a slump';
+export const employersAliveAfter1 =
+  'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Those that opened in 2018, counted in 2019';
+export const employersAliveAfter12 =
+  'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Those that opened in 2021, counted in 2022';
+export const employersAliveAfter3 =
+  'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Those that opened in 2016, counted in 2019';
+export const employersAliveAfter32 =
+  'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Those that opened in 2021, counted in 2024';
+export const employersAliveAfter5 =
+  'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Those that opened in 2014, counted in 2019';
+export const employersClosing =
+  'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Mean of 2022, 2023, years without a slump';
+export const employersClosing2 =
+  'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Mean of 2022, 2023, years without a slump. Marked by Eurostat: a break in the series';
+export const employersClosing3 =
+  'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Mean of 2022, 2023, years without a slump. Marked by Eurostat: provisional';
+export const employersOpening =
+  'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Mean of 2022, 2023, years without a slump';
+export const employersOpening2 =
+  'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Mean of 2022, 2023, years without a slump. Marked by Eurostat: a break in the series';
 export const newCapitalTax =
   'Worked out for a real return of 3% after tax, with some of the money borrowed. For other returns it is an approximation. Limits on taking off interest are not in it';
 export const profitTaxRate = 'The state with its regions and towns. Small businesses can pay less';

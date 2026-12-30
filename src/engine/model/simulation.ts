@@ -73,6 +73,11 @@ export interface NewRules {
   readonly rate?: 'comes back' | 'stays';
   /** Whom the bank counts as idle: all of them, and not only those for whom machines stand ready. */
   readonly bankCounts?: 'all idle';
+  /**
+   * What people do with a dollar that lasts: as with all their income today, workers and owners alike, or less of it, and the richest
+   * least (parts/ends.ts). Until they take it for lasting, workers go by what is measured for a passing one, and owners save it.
+   */
+  readonly lasting?: 'alike' | 'pile up';
   /** Who was on benefits before the shock and finds work no longer spends them (paidBefore.ts). */
   readonly endedBenefits?: 'not spent';
 }

@@ -88,7 +88,7 @@ Tried apart from the engine, for one kind of business with **invented numbers** 
 | --- | --- |
 | Rent, and what goes to other businesses | On main (`sector_inputs`); pay by kind in `labour_kind_pay` |
 | Length of leases | 38 countries on the unfinished branch, weak: two law firms' guides |
-| Places closing and opening in a normal year | Missing |
+| Places closing and opening in a normal year | [Found](business_lives.md): companies in 36 countries, places only in the USA |
 | People in a place, by kind | Three sizes for all kinds together (`people_by_workplace_size`), by kind missing |
 | Smallest staff $\varphi$ | Missing. Child care by law, others hard |
 | Reserves in months of costs | Missing. Only the cash of all companies together (`company_cash`) |

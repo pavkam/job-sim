@@ -661,6 +661,16 @@ export const brazil = countryModel({
         'All loans of banks to legal persons, also under rules on what they are for, so a few that work in finance are among them',
       ),
     ),
+    bankLoansWithMovingRate: measured(
+      share(0.267),
+      from.bcbScrData.at(
+        'scrdata_202610.csv, cliente PJ, indexador Flutuantes over all, carteira_ativa',
+        2026,
+        'Loans of companies tied to the rate of the central bank or to the rate between banks for a day. Another 20.2% is tied to other rates, such as those of the state bank for development or rates abroad. The file doesn’t say which',
+      ),
+      method.loansMovingRateContract,
+    ),
+    bankLoansSetAnew: estimatedBy(method.loansSetAnewDue),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.4533, 2025, {
       note: note.lendingRateCompanies2,
     }),
@@ -780,6 +790,16 @@ export const brazil = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.3635 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 31.0% of what banks lent to people (1,475,985 of 4,756,827 million reais, Banco Central do Brasil), 2026-11',
     }),
+    loansWithMovingRate: measured(
+      share(0.0177),
+      from.bcbScrData.at(
+        'scrdata_202610.csv, cliente PF, indexador Flutuantes over all, carteira_ativa',
+        2026,
+        'Loans of people tied to the rate of the central bank or to the rate between banks for a day. Another 30.4% is tied to other rates, almost all of them home loans. By law their rate moves by much less than the bank’s',
+      ),
+      method.loansMovingRateContract,
+    ),
+    loansSetAnew: estimatedBy(method.loansSetAnewDue),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

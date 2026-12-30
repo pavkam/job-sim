@@ -1,5 +1,5 @@
 /** Part of all that households owe to banks whose rate moves with the central bank’s, or that runs for up to a year. */
-import { noneKnown } from '../../kit/number';
+import { estimated, noneKnown, share } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import * as method from '../../methods';
 import * as from from '../../sources';
@@ -86,4 +86,13 @@ export const loansWithMovingRate = {
     at: 'BSI.Q.SI.N.A.A20.KF, KKF, HL and HHL.1.U2.2250.EUR.E, with loans made for up to a year (F) and all loans (A), 2025-Q4 to 2026-Q3',
     note: 'Loans of people from banks, mean of four quarters, from 17.3% to 20.2%',
   }),
+  TUR: estimated(
+    share(0.642),
+    method.loansMovingRateRule,
+    from.tcmbFsr20262.at(
+      'Finansal İstikrar Raporu 2026-II, p. 9, table III.1.1: cards 47.0%, overdrafts 13.2%, all from banks and finance companies 93.8% of what households owe, September 2026; p. 30 on their rates',
+      2026,
+      'Cards and overdrafts, whose highest rate moves with the bank’s by rule. Loans for homes, cars and other needs count as fixed',
+    ),
+  ),
 } satisfies ByCountry;

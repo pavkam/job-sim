@@ -593,6 +593,14 @@ export const ireland = countryModel({
     borrowed: by.companies.borrowed.of(0.226, 2025),
     profitTax: by.companies.profitTax.of(0.125, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.13206, 2025),
+    businessesClose: table.companies.businessesClose.IRL,
+    businessesOpen: table.companies.businessesOpen.IRL,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.IRL,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.IRL,
+    employersClose: table.companies.employersClose.IRL,
+    employersOpen: table.companies.employersOpen.IRL,
+    employersLeftAfter1: table.companies.employersLeftAfter1.IRL,
+    employersLeftAfter3: table.companies.employersLeftAfter3.IRL,
   },
 
   farms: {

@@ -526,6 +526,16 @@ export const croatia = countryModel({
     borrowed: by.companies.borrowed.of(0.281, 2025),
     profitTax: by.companies.profitTax.of(0.18, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.06933, 2025),
+    businessesClose: table.companies.businessesClose.HRV,
+    businessesOpen: table.companies.businessesOpen.HRV,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.HRV,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.HRV,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.HRV,
+    employersClose: table.companies.employersClose.HRV,
+    employersOpen: table.companies.employersOpen.HRV,
+    employersLeftAfter1: table.companies.employersLeftAfter1.HRV,
+    employersLeftAfter3: table.companies.employersLeftAfter3.HRV,
+    employersLeftAfter5: table.companies.employersLeftAfter5.HRV,
   },
 
   farms: {

@@ -1,5 +1,5 @@
 /** Whose numbers the countries give here, where they stand, and what holds for all of them. */
-import { noneKnown } from '../kit/number';
+import { noneKnown, words } from '../kit/number';
 import { measures, models } from '../kit/series';
 import * as method from '../methods';
 import * as note from '../notes';
@@ -117,4 +117,79 @@ export const bankLoans = measures(
   from.ecbBsiCompanies,
   'ECB BSI.M.AT.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December {year}, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
   { error: noneKnown, note: note.bankLoansCompanies3, method: method.bankLoansCompaniesEcb },
+);
+export const employersLeftAfter5 = measures(
+  'share',
+  from.eurostatBd9fhSzClR2,
+  words(
+    'bd_9fh_sz_cl_r2, ',
+    {
+      admin_support: 'N,',
+      banking: 'K64_X_K642 + K66,',
+      construction: 'F,',
+      food_service: 'I56,',
+      info_comms: 'J,',
+      legal_account: 'M69,',
+      mfg_food: 'C10-C12,',
+      prof_other: 'M70 + M71 + M72 + M73 + M74 + M75,',
+      real_estate: 'L,',
+      retail: 'G45 + G47,',
+      transport: 'H49 + H50 + H51,',
+      wholesale: 'G46,',
+    },
+    ' BE, opened 2014, counted {year}',
+  ),
+  {
+    error: noneKnown,
+    note: 'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Those that opened in 2014, counted in {year}',
+    method: method.businessSurvival,
+  },
+);
+export const businessesLeftAfter5 = measures(
+  'share',
+  from.eurostatBd9bdSzClR2,
+  words(
+    'bd_9bd_sz_cl_r2, ',
+    {
+      admin_support: 'N,',
+      construction: 'F,',
+      food_service: 'I56,',
+      hotels: 'I55,',
+      info_comms: 'J,',
+      legal_account: 'M69,',
+      prof_other: 'M70 + M71 + M72 + M73 + M74 + M75,',
+      real_estate: 'L,',
+      retail: 'G45 + G47,',
+      wholesale: 'G46,',
+    },
+    ' IS, opened 2014, counted {year}',
+  ),
+  {
+    error: noneKnown,
+    note: 'All businesses, people who work alone too. Those that opened in 2014, counted in {year}',
+    method: method.businessSurvival,
+  },
+);
+export const employersLeftAfter3 = measures(
+  'share',
+  from.eurostatBdSalge1Size,
+  words(
+    'bd_salge1_size, ',
+    {
+      admin_support: 'N,',
+      construction: 'F,',
+      food_service: 'I56,',
+      info_comms: 'J,',
+      prof_other: 'M70 + M71 + M72 + M73 + M74 + M75,',
+      real_estate: 'L,',
+      retail: 'G45 + G47,',
+      wholesale: 'G46,',
+    },
+    ' LU, opened 2021, counted {year}',
+  ),
+  {
+    error: noneKnown,
+    note: 'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Those that opened in 2021, counted in {year}',
+    method: method.businessSurvival,
+  },
 );

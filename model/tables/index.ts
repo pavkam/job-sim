@@ -2,6 +2,7 @@
 export * as abroad from './abroad';
 export * as baskets from './baskets';
 export * as cohorts from './cohorts';
+export * as companies from './companies';
 export * as households from './households';
 export * as industries from './industries';
 export * as jobLoss from './jobLoss';

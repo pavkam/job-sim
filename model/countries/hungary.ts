@@ -624,6 +624,16 @@ export const hungary = countryModel({
     borrowed: by.companies.borrowed.of(0.175, 2025),
     profitTax: by.companies.profitTax.of(0.09, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.18984, 2025),
+    businessesClose: table.companies.businessesClose.HUN,
+    businessesOpen: table.companies.businessesOpen.HUN,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.HUN,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.HUN,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.HUN,
+    employersClose: table.companies.employersClose.HUN,
+    employersOpen: table.companies.employersOpen.HUN,
+    employersLeftAfter1: table.companies.employersLeftAfter1.HUN,
+    employersLeftAfter3: table.companies.employersLeftAfter3.HUN,
+    employersLeftAfter5: table.companies.employersLeftAfter5.HUN,
   },
 
   farms: {

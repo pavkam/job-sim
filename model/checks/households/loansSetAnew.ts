@@ -36,4 +36,18 @@ export const loansSetAnew: readonly Check[] = [
     'The second value counts only loans that end or get a new rate by their old contract. It leaves out what is paid back in instalments or early and lent again, so it should be lower. Here it is higher, so the true part is at least that',
     from.ecbBsiResets,
   ).with(['value', 'off'], { IRL: [0.252, -2] }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-30',
+    'It can’t be less than what is due within a year, 31.1%, and not more than four times what is due within 90 days, 40.8%. No other publisher has it',
+  ).of({ BRA: 'whole' }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-30',
+    'If all were repaid at once at their end it would be 69.8%, and at most 100.0%. No other publisher has it',
+  ).of({ TUR: 'whole' }),
 ];

@@ -591,6 +591,38 @@ export const belgium = countryModel({
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.1905, 2025),
     debtService: by.companies.debtService.of(0.342, 2026),
+    businessesClose: table.companies.businessesClose.BEL,
+    businessesOpen: table.companies.businessesOpen.BEL,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.BEL,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.BEL,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.BEL,
+    employersClose: table.companies.employersClose.BEL,
+    employersOpen: table.companies.employersOpen.BEL,
+    employersLeftAfter1: table.companies.employersLeftAfter1.BEL,
+    employersLeftAfter3: table.companies.employersLeftAfter3.BEL,
+    employersLeftAfter5: by.companies.employersLeftAfter5.of(
+      {
+        admin_support: 0.5573,
+        banking: 0.6149,
+        construction: 0.5182,
+        food_service: 0.4038,
+        info_comms: 0.5462,
+        legal_account: 0.7352,
+        mfg_food: 0.6789,
+        prof_other: 0.5978,
+        real_estate: 0.6121,
+        retail: 0.5091,
+        transport: 0.5094,
+        wholesale: 0.5058,
+      },
+      2019,
+      {
+        note: words(
+          'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Those that opened in 2014, counted in ',
+          { rest: '2019', banking: '2019. Marked by Eurostat: estimated by the statistics office' },
+        ),
+      },
+    ),
   },
 
   farms: {

@@ -539,6 +539,16 @@ export const portugal = countryModel({
     profitTax: by.companies.profitTax.of(0.295, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.15399, 2025),
     debtService: by.companies.debtService.of(0.353, 2026),
+    businessesClose: table.companies.businessesClose.PRT,
+    businessesOpen: table.companies.businessesOpen.PRT,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.PRT,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.PRT,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.PRT,
+    employersClose: table.companies.employersClose.PRT,
+    employersOpen: table.companies.employersOpen.PRT,
+    employersLeftAfter1: table.companies.employersLeftAfter1.PRT,
+    employersLeftAfter3: table.companies.employersLeftAfter3.PRT,
+    employersLeftAfter5: table.companies.employersLeftAfter5.PRT,
   },
 
   farms: {

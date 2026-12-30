@@ -604,6 +604,16 @@ export const sweden = countryModel({
         'Limits when the owner changes',
       ),
     ),
+    businessesClose: table.companies.businessesClose.SWE,
+    businessesOpen: table.companies.businessesOpen.SWE,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.SWE,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.SWE,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.SWE,
+    employersClose: table.companies.employersClose.SWE,
+    employersOpen: table.companies.employersOpen.SWE,
+    employersLeftAfter1: table.companies.employersLeftAfter1.SWE,
+    employersLeftAfter3: table.companies.employersLeftAfter3.SWE,
+    employersLeftAfter5: table.companies.employersLeftAfter5.SWE,
   },
 
   farms: {

@@ -7,6 +7,7 @@
  */
 import {
   emptyScenario,
+  factOf,
   GROUP_IDS,
   POLICIES,
   PRESET_IDS,
@@ -16,14 +17,18 @@ import {
   type Country,
   type GroupId,
   type GroupShock,
+  type IndicatorId,
+  type MetricId,
   type Run,
   type Scenario,
 } from '../../contract';
 import { countryIn, CRISES, followDemand, History, withKindsOf, type Crisis } from '../compare';
 import { openLibrary, type Load } from '../data/library';
 import type { PackedEffect, PackedKind } from '../files';
+import { ofLastingDollar } from '../model/parts/ends';
 import { simulate } from '../model/run';
 import type { NewRules } from '../model/simulation';
+import { incomeHere, spentOfIncome } from '../model/spentOfIncome';
 import { random } from '../random';
 import { TAXONOMY } from '../taxonomy';
 
@@ -80,11 +85,42 @@ export function openProofs(load: Load) {
 }
 
 const EVERY_NEW_RULE: NewRules = { bankCounts: 'all idle', endedBenefits: 'not spent' };
-/** All new rules together, at both ends of what theory leaves open in them. */
+/**
+ * All new rules together, at both ends of what theory leaves open in them. Where people pile up money the rate has to stay low, so those
+ * two ends go together (docs/model/expected-path.md).
+ */
 export const NEW_RULES: readonly NewRules[] = [
-  { ...EVERY_NEW_RULE, rate: 'comes back' },
-  { ...EVERY_NEW_RULE, rate: 'stays' },
+  { ...EVERY_NEW_RULE, rate: 'comes back', lasting: 'alike' },
+  { ...EVERY_NEW_RULE, rate: 'stays', lasting: 'pile up' },
 ];
+
+/** Of a dollar a year that lasts, what workers and owners here spend, from the books of a run at its start and the facts. */
+export function spentOfLasting(run: Run, country: Country, end: NonNullable<NewRules['lasting']>) {
+  const at = (id: MetricId): number => run.metrics[id].baseline;
+  // A fact that nobody publishes for a place counts as none, as in the engine.
+  const of = (id: IndicatorId, ...category: readonly string[]): number =>
+    at('gdp') * (factOf(country, id, ...category)?.value ?? 0);
+  const share = (id: IndicatorId): number => factOf(country, id)?.value ?? 0;
+  const here = 1 - share('profit_owned_abroad');
+  const income = incomeHere({
+    pay: at('labourIncome'),
+    taxes:
+      at('taxOnPay') +
+      here * (at('taxOnProfits') + at('taxOnSpending')) +
+      of('tax_by_type', 'property') +
+      of('tax_by_type', 'other'),
+    fromState: at('welfareCost') + at('interestHere'),
+    profits: here * at('profits'),
+    fromAbroad:
+      of('remittances_in_share_gdp') -
+      of('remittances_out_share_gdp') +
+      of('profit_received_abroad'),
+    wear:
+      of('business_capital_to_gdp') * share('depreciation_rate') +
+      of('dwellings_stock') * share('dwellings_wear'),
+  });
+  return ofLastingDollar(end, spentOfIncome(at('consumption'), income));
+}
 
 export interface CrisisRun {
   readonly crisis: Crisis;

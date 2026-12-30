@@ -1971,6 +1971,46 @@ export const bisLbs = source({
   licence:
     'Terms of permitted use of BIS statistics (https://data.bis.org/help/legal): free to use with the BIS named, no extra charge for it in a commercial work',
 });
+export const eurostatBdSize = source({
+  id: 'eurostat_bd_size',
+  title: 'Business demography by size class and activity, from 2021 on',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/bd_size/default/table',
+  read: '2026-12-30',
+  licence: 'CC BY 4.0',
+});
+export const eurostatBd9bdSzClR2 = source({
+  id: 'eurostat_bd_9bd_sz_cl_r2',
+  title: 'Business demography by size class and activity, 2004 to 2020',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/bd_9bd_sz_cl_r2/default/table',
+  read: '2026-12-30',
+  licence: 'CC BY 4.0',
+});
+export const eurostatBdSalge1Size = source({
+  id: 'eurostat_bd_salge1_size',
+  title: 'Employer business demography by size class and activity, from 2021 on',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/bd_salge1_size/default/table',
+  read: '2026-12-30',
+  licence: 'CC BY 4.0',
+});
+export const eurostatBd9fhSzClR2 = source({
+  id: 'eurostat_bd_9fh_sz_cl_r2',
+  title: 'Employer business demography by size class and activity, 2004 to 2020',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/bd_9fh_sz_cl_r2/default/table',
+  read: '2026-12-30',
+  licence: 'CC BY 4.0',
+});
+export const censusBds = source({
+  id: 'census_bds',
+  title: 'Business Dynamics Statistics 2023',
+  publisher: 'U.S. Census Bureau',
+  url: 'https://www.census.gov/programs-surveys/bds.html',
+  read: '2026-12-30',
+  licence: 'Public domain (US government)',
+});
 export const oecdEffectiveTax = source({
   id: 'oecd_effective_tax',
   title: 'Corporate tax statistics: effective tax rates',
@@ -3931,6 +3971,32 @@ export const ecbMirSigned = source({
   url: 'https://data.ecb.europa.eu/data/datasets/MIR',
   read: '2026-12-30',
   licence: 'ECB reuse: free with the source named',
+});
+export const bcbScrData = source({
+  id: 'bcb_scr_data',
+  title: 'SCR.data: loans in the credit register of Brazil, October 2026',
+  publisher: 'Banco Central do Brasil, SCR.data',
+  url: 'https://dadosabertos.bcb.gov.br/dataset/scr_data',
+  read: '2026-12-30',
+  licence:
+    'Open Database License (ODbL) 1.0. For Brazil alone: no figure for another country is made from it',
+});
+export const bcbCreditNote202610 = source({
+  id: 'bcb_credit_note_2026_10',
+  title: 'Note to the press on money and credit, 27 November 2026',
+  publisher: 'Banco Central do Brasil',
+  url: 'https://www.bcb.gov.br/content/estatisticas/hist_estatisticasmonetariascredito/202611_Texto_de_estatisticas_monetarias_e_de_credito.pdf',
+  read: '2026-12-30',
+  licence: 'quoted for a single figure; the central bank keeps all rights',
+});
+export const tcmbFsr20262 = source({
+  id: 'tcmb_fsr_2026_2',
+  title: 'Report on financial stability (Finansal İstikrar Raporu) 2026-II',
+  publisher: 'Central Bank of the Republic of Türkiye',
+  url: 'https://www.tcmb.gov.tr/wps/wcm/connect/98a5dec3-9498-47ef-89b4-0fa2bb4235c2/Tam+Metin.pdf?MOD=AJPERES',
+  read: '2026-12-30',
+  licence:
+    'quoted for single figures with the source named, as its terms allow; not for business use',
 });
 export const oecdTiva2026 = source({
   id: 'oecd_tiva_2026',

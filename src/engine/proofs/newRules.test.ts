@@ -5,13 +5,21 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { emptyScenario, factOf, METRICS, yearCount, type Run, type Scenario } from '../../contract';
+import {
+  emptyScenario,
+  factOf,
+  METRICS,
+  yearCount,
+  type MetricId,
+  type Run,
+  type Scenario,
+} from '../../contract';
 import { leftForOwners, lendingOf, wherePayGoes, type BoughtAtStart } from '../accounts';
 import { holds } from '../model/centralBank';
 import { definitionOf } from '../model/define';
 import { beginRun } from '../model/run';
 import { TAXONOMY } from '../taxonomy';
-import { apart, byGroup, NEW_RULES, openProofs, told } from './cases';
+import { apart, byGroup, NEW_RULES, openProofs, spentOfLasting, told } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { library, places, drawCases, runOf } = openProofs(path =>
@@ -104,60 +112,102 @@ describe.each(NEW_RULES)('the new rules, the rate $rate', newRules => {
   });
 
   describe('a dollar that moves from pay to profits', () => {
-    /** By country and month: what owners here have more after tax, what people have less, and what each of them does with a dollar of it. */
-    const at = new Map<string, { gains: number; owners: number; workers: number }[]>();
+    interface Side {
+      /** What they have more or less, what of that they take for lasting, and what they spend more or less. Parts of GDP. */
+      readonly moved: number;
+      readonly lasting: number;
+      readonly spent: number;
+    }
+    interface Seen {
+      /** Of a lasting dollar, what they spend in this country. */
+      readonly part: { readonly workers: number; readonly owners: number };
+      readonly owners: readonly Side[];
+      /** What people lost and what they cut, above zero. */
+      readonly people: readonly Side[];
+    }
+    const lookAt = async (where: string): Promise<Seen> => {
+      const run = await runOf(aiStory(where), undefined, newRules);
+      const country = await library.country(where);
+      const abroad = factOf(country, 'profit_owned_abroad')!.value;
+      const learn = Math.max(1, factOf(country, 'slump_months')!.value);
+      const gdp = run.metrics.gdp.baseline;
+      const change = (id: MetricId, m: number): number =>
+        run.metrics[id].values[m]! - run.metrics[id].baseline;
+      const by = (causes: readonly string[], m: number): number =>
+        run.metrics.consumption.causes
+          .filter(({ id }) => causes.includes(id))
+          .reduce((sum, { values }) => sum + values[m]!, 0);
+      const side = (moved: (m: number) => number, spent: (m: number) => number): Side[] => {
+        let lasting = 0;
+        return Array.from({ length: run.months }, (_, k) => {
+          const now = moved(k + 1) / gdp;
+          lasting += (now - lasting) / learn;
+          return { moved: now, lasting, spent: spent(k + 1) / gdp };
+        });
+      };
+      return {
+        part: spentOfLasting(run, country, newRules.lasting!),
+        owners: side(
+          m => (1 - abroad) * leftForOwners(run, m),
+          m => wherePayGoes(run, m, abroad).ownersSpend,
+        ),
+        // What the same pay buys more isn't counted, neither as had nor as spent.
+        people: side(
+          m => change('taxOnPay', m) - change('labourIncome', m) - change('welfareCost', m),
+          m => -by(['jobless', 'pay'], m),
+        ),
+      };
+    };
+    const at = new Map<string, Seen>();
     beforeAll(async () => {
-      for (const where of ['USA', 'DEU', 'JPN', 'BRA', 'IND', 'FRA', 'ZAF', 'POL']) {
-        const run = await runOf(aiStory(where), undefined, newRules);
-        const abroad = factOf(await library.country(where), 'profit_owned_abroad')!.value;
-        const change = (id: 'labourIncome' | 'taxOnPay' | 'welfareCost', m: number): number =>
-          run.metrics[id].values[m]! - run.metrics[id].baseline;
-        const cut = (m: number): number =>
-          run.metrics.consumption.causes
-            .filter(({ id }) => id === 'jobless' || id === 'pay')
-            .reduce((sum, { values }) => sum + values[m]!, 0);
-        at.set(
-          where,
-          Array.from({ length: run.months }, (_, k) => {
-            const gains = (1 - abroad) * leftForOwners(run, k + 1);
-            const loses =
-              change('labourIncome', k + 1) -
-              change('taxOnPay', k + 1) +
-              change('welfareCost', k + 1);
-            return {
-              gains: gains / run.metrics.gdp.baseline,
-              owners: wherePayGoes(run, k + 1, abroad).ownersSpend / gains,
-              workers: cut(k + 1) / loses,
-            };
-          }),
-        );
+      for (const where of ['USA', 'DEU', 'JPN', 'BRA', 'IND', 'FRA', 'POL', 'AUS', 'GBR']) {
+        at.set(where, await lookAt(where));
       }
     });
+    /** A tenth of a percent of GDP: people and taxes are counted in the month, spending reads the month before. */
+    const ROOM = 0.001;
+    const cutsTooLittle = ({ part, people }: Seen): number =>
+      people.findIndex(
+        ({ moved, lasting, spent }) => spent < part.workers * Math.min(moved, lasting) - ROOM,
+      );
 
     it('is there to be looked at: owners gain more than 1% of GDP, for ten years and more', () => {
-      for (const [where, months] of at) {
-        expect(Math.min(...months.slice(120).map(({ gains }) => gains)), where).toBeGreaterThan(
+      for (const [where, { owners }] of at) {
+        expect(Math.min(...owners.slice(120).map(({ moved }) => moved)), where).toBeGreaterThan(
           0.01,
         );
       }
     });
 
-    // Theory: of a dollar that lasts, owners spend all if they are like everybody else, and about 0.35 if they are as the richest 1% in
-    // the United States (docs/model/workplaces.md, rule 2). A little less than that here, since the last of it has only just come.
-    // Finding F10: today it is less than a tenth.
-    it.fails('H20 of a profit that has lasted, owners spend at least a third', () => {
-      const least = Math.min(...[...at.values()].map(months => months.at(-1)!.owners));
-      expect(least).toBeGreaterThan(0.33);
+    // Theory: of a dollar that lasts, owners spend what people here spend of all their income if they are like everybody else, and less
+    // if they are as the richest in the United States (docs/model/workplaces.md, rule 2). A little less here, since the last of it has
+    // only just come. Finding F10: today it is less than a tenth.
+    it('H20 of a profit that has lasted, owners spend their part', () => {
+      for (const [where, { part, owners }] of at) {
+        const { moved, spent } = owners.at(-1)!;
+        expect(spent / moved, where).toBeGreaterThan(0.9 * part.owners);
+      }
     });
 
-    // Theory: at no end do owners spend more of a dollar than those who lost it did, and never sooner. Learning at two paces would.
-    it('H21 never raises spending, in any month', () => {
-      for (const [where, months] of at) {
-        const first = months.findIndex(
-          ({ gains, owners, workers }) => gains > 0.001 && owners > workers,
+    // Theory: on their own path, owners never spend more than their part of what has lasted, and people never cut less than theirs, as
+    // long as the loss doesn't shrink. With owners' part no larger than workers', no dollar that moves raises spending (LI3).
+    it('H21 owners never spend more than their part of what has lasted', () => {
+      for (const [where, { part, owners }] of at) {
+        const first = owners.findIndex(
+          ({ lasting, spent }) => spent > part.owners * Math.max(0, lasting) + ROOM,
         );
         expect(first, where).toBe(-1);
+        expect(part.owners, where).toBeLessThanOrEqual(part.workers);
       }
+    });
+    it('H21 people never cut less than their part of what they lost for good', () => {
+      for (const [where, seen] of at) {
+        expect(cutsTooLittle(seen), where).toBe(-1);
+      }
+    });
+    // Finding F24: 13 countries at one end, Egypt alone at the other.
+    it.fails('H21 the same in Egypt', async () => {
+      expect(cutsTooLittle(await lookAt('EGY'))).toBe(-1);
     });
   });
 

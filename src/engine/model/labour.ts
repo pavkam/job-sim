@@ -62,6 +62,8 @@ export interface LabourInput {
   readonly pricesFell?: () => number;
   /** How fast prices usually rise here, a share a year, and pay with them. */
   readonly usualRise: number;
+  /** Of a lasting dollar, what people spend. Without it, as much as of one that may pass. */
+  readonly ofLasting?: number | undefined;
 }
 
 export function beginLabour(input: LabourInput) {
@@ -206,6 +208,10 @@ export function beginLabour(input: LabourInput) {
     clamp(d - benefitMonths - savingsMonths, 0, 1),
   );
   const brokeOthers = Float64Array.from({ length: BINS }, (_, d) => clamp(d - savingsMonths, 0, 1));
+  /** The same for those still on benefits: savings only have to cover what is missing, so they last longer. */
+  const brokeOnBenefits = Float64Array.from({ length: BINS }, (_, d) =>
+    replaced < 1 ? clamp(d - savingsMonths / (1 - replaced), 0, 1) : 0,
+  );
 
   // People, in fractions
   const jobs = jobs0.slice();
@@ -471,6 +477,8 @@ export function beginLabour(input: LabourInput) {
     onSavings: 0,
     savingsGone: 0,
     savingsGoneOnSupport: 0,
+    /** Part of those on benefits who have no savings left. */
+    brokeOnBenefits: 0,
     paused: 0,
     unpaid: 0,
     broke: 0,
@@ -801,6 +809,7 @@ export function beginLabour(input: LabourInput) {
       let onSavings = 0;
       let savingsGone = 0;
       let savingsGoneOnSupport = 0;
+      let savingsGoneOnBenefits = 0;
       for (let d = 0; d < BINS; d++) {
         const at = g * BINS + d;
         const c = covered[at]!;
@@ -878,6 +887,7 @@ export function beginLabour(input: LabourInput) {
             longOut[month]! += c2 + o2;
           }
           onBenefits[g]! += c2 * paid[next]!;
+          savingsGoneOnBenefits += c2 * paid[next]! * brokeOnBenefits[next]!;
           const unpaid = c2 * (1 - paid[next]!) + o2;
           money[g]!.unpaid += unpaid;
           onSupport[g]! += unpaid * supported;
@@ -930,7 +940,13 @@ export function beginLabour(input: LabourInput) {
         ledger.add(place, 'benefits', back * reached);
         ledger.add(place, 'noIncome', back * (1 - reached));
       }
-      Object.assign(money[g]!, { onSavings, savingsGone, savingsGoneOnSupport, paused });
+      Object.assign(money[g]!, {
+        onSavings,
+        savingsGone,
+        savingsGoneOnSupport,
+        brokeOnBenefits: onBenefits[g]! > 0 ? savingsGoneOnBenefits / onBenefits[g]! : 0,
+        paused,
+      });
     }
     lookAgain();
     if (scenario.policy === 'benefits' && sumOf(shock) > 0) {
@@ -952,7 +968,7 @@ export function beginLabour(input: LabourInput) {
       leftForGood.onDisability[g] = onDisability;
       const lasting = Math.max(
         start.spending[g]! * e.dropNoIncome,
-        Math.min(start.spending[g]!, afterTax[g]! * start.mpc[g]!),
+        Math.min(start.spending[g]!, afterTax[g]! * (input.ofLasting ?? start.mpc[g]!)),
       );
       const supportPart = afterTax[g]! > 0 ? Math.min(1, supportPay / afterTax[g]!) : 0;
       const onSupportLost = start.spending[g]! * dropWith(supportPart);
@@ -971,6 +987,15 @@ export function beginLabour(input: LabourInput) {
         leftForGood.onPension[g]! * start.spending[g]! * dropWith(pensionRate) +
         onDisability * start.spending[g]! * dropWith(disabilityRate) +
         away.diedEarly[g]! * start.spending[g]!;
+      if (input.ofLasting !== undefined) {
+        // Savings pay for a while for what is missing. Without them, and with a pension for good, people live on what comes in.
+        const cutMore = (part: number): number =>
+          Math.max(0, lasting * (1 - Math.min(1, part)) - start.spending[g]! * dropWith(part));
+        spendingLost[g]! +=
+          onBenefits[g]! * money[g]!.brokeOnBenefits * cutMore(rate) +
+          leftForGood.onPension[g]! * cutMore(pensionRate) +
+          onDisability * cutMore(disabilityRate);
+      }
     }
   }
 
@@ -1233,6 +1258,8 @@ export function beginLabour(input: LabourInput) {
 
   /** Spending lost to lower pay, by group: the parts of payGap. */
   const payGapBy = zeros();
+  /** What people at work have less after tax than at usual pay, by group. */
+  const shortBy = zeros();
   /** Part of what people at work earn that is left after tax, by group. */
   const keptPart = Float64Array.from(kept0);
 
@@ -1347,6 +1374,7 @@ export function beginLabour(input: LabourInput) {
       const gap = short * start.mpc[h]!;
       payGap += gap;
       payGapBy[h] = gap;
+      shortBy[h] = short;
       atUsualPay += all * afterTax[h]!;
       atWork[h] = jobs[h]! + informal[h]! + onHours[h]!;
       let pool = 0;
@@ -1422,6 +1450,7 @@ export function beginLabour(input: LabourInput) {
       taxOnPay: taxed + taxedMore + taxedByState,
       payGap,
       payGapBy,
+      shortBy,
       stillAtWork,
       atUsualPay,
       payLost,

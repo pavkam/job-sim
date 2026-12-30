@@ -1,9 +1,10 @@
 /** What a country's money and people come to before anything happens: the value that every series starts from, and what they share. */
-import type { Country, IndicatorId, MetricId } from '../../contract';
+import { factOf, type Country, type IndicatorId, type MetricId } from '../../contract';
 import type { Effects } from './effects';
 import { clamp, sumOf } from './numbers';
 import type { Rules } from './rules';
 import { societyStart } from './society';
+import { incomeHere, spentOfIncome } from './spentOfIncome';
 import type { Start } from './start';
 import { HOLDERS_HERE, holdersOf } from './stateDebt';
 
@@ -97,7 +98,36 @@ export function valuesAtStart(
     unrestCost: unrest0 * e.unrestDamage * gdp0,
     infantDeaths: 0,
   };
+  /**
+   * Of what people here have after taxes and wear, the part they spend. Asked for under the new rules only, so that a run of today
+   * names no fact that it doesn't use.
+   */
+  const partSpent = (): number => {
+    // A few small countries publish no wear or no money sent home. Then it counts as none.
+    const known = (indicator: IndicatorId): number => factOf(country, indicator)?.value ?? 0;
+    const income = incomeHere({
+      pay: start.labourIncome,
+      taxes:
+        taxOnPay +
+        (1 - ownedAbroad) * (taxes.profit + taxOnSpending) +
+        taxes.property +
+        taxes.other,
+      fromState: base.welfareCost + base.interestHere,
+      profits: (1 - ownedAbroad) * profits0,
+      fromAbroad:
+        gdp0 *
+        (known('remittances_in_share_gdp') -
+          known('remittances_out_share_gdp') +
+          known('profit_received_abroad')),
+      wear:
+        gdp0 *
+        (known('depreciation_rate') * known('business_capital_to_gdp') +
+          known('dwellings_wear') * known('dwellings_stock')),
+    });
+    return spentOfIncome(start.consumption, income);
+  };
   return {
+    partSpent,
     profits0,
     ownedAbroad,
     ownedHere,

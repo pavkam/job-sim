@@ -551,6 +551,16 @@ export const lithuania = countryModel({
     borrowed: by.companies.borrowed.of(0.285, 2025),
     profitTax: by.companies.profitTax.of(0.17, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.0783, 2025),
+    businessesClose: table.companies.businessesClose.LTU,
+    businessesOpen: table.companies.businessesOpen.LTU,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.LTU,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.LTU,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.LTU,
+    employersClose: table.companies.employersClose.LTU,
+    employersOpen: table.companies.employersOpen.LTU,
+    employersLeftAfter1: table.companies.employersLeftAfter1.LTU,
+    employersLeftAfter3: table.companies.employersLeftAfter3.LTU,
+    employersLeftAfter5: table.companies.employersLeftAfter5.LTU,
   },
 
   farms: {

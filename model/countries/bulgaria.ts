@@ -560,6 +560,16 @@ export const bulgaria = countryModel({
     borrowed: by.companies.borrowed.of(0.373, 2025),
     profitTax: by.companies.profitTax.of(0.1, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.04437, 2025),
+    businessesClose: table.companies.businessesClose.BGR,
+    businessesOpen: table.companies.businessesOpen.BGR,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.BGR,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.BGR,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.BGR,
+    employersClose: table.companies.employersClose.BGR,
+    employersOpen: table.companies.employersOpen.BGR,
+    employersLeftAfter1: table.companies.employersLeftAfter1.BGR,
+    employersLeftAfter3: table.companies.employersLeftAfter3.BGR,
+    employersLeftAfter5: table.companies.employersLeftAfter5.BGR,
   },
 
   farms: {

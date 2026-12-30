@@ -639,6 +639,13 @@ export const usa = countryModel({
       share(0.8),
       from.companyLossesUsa.at('"80 percent of the excess"', 2026, 'For losses since 2018'),
     ),
+    employersClose: table.companies.employersClose.USA,
+    employersOpen: table.companies.employersOpen.USA,
+    employersLeftAfter1: table.companies.employersLeftAfter1.USA,
+    employersLeftAfter3: table.companies.employersLeftAfter3.USA,
+    employersLeftAfter5: table.companies.employersLeftAfter5.USA,
+    placesClose: table.companies.placesClose.USA,
+    placesOpen: table.companies.placesOpen.USA,
   },
 
   farms: {

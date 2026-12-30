@@ -679,6 +679,16 @@ export const poland = countryModel({
         'The limit is on the loss, not on the profit: at most half of a loss in one year, or once up to 5 million zloty',
       ),
     ),
+    businessesClose: table.companies.businessesClose.POL,
+    businessesOpen: table.companies.businessesOpen.POL,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.POL,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.POL,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.POL,
+    employersClose: table.companies.employersClose.POL,
+    employersOpen: table.companies.employersOpen.POL,
+    employersLeftAfter1: table.companies.employersLeftAfter1.POL,
+    employersLeftAfter3: table.companies.employersLeftAfter3.POL,
+    employersLeftAfter5: table.companies.employersLeftAfter5.POL,
   },
 
   farms: {

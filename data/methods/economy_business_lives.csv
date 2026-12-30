@@ -1,0 +1,11 @@
+method_id,title,explanation,formula,inputs
+m_business_turnover,How many businesses open and close in a normal year,"Of 100 businesses that were open at some time in the year, how many opened in it and how many closed for good.
+
+A business that was sold, merged or split up has not closed, and one that rests for less than two years hasn't either. The number has no reasons: an owner who retires is in it, as is one who ran out of money.
+
+We take the mean of years without a slump. So this is what goes on all the time, and what a slump adds comes on top. In a kind of business made of several branches we add up the branches first. Where a statistics office keeps one branch secret, we take the whole section less its other branches, and else leave the number out. Fewer than 100 businesses are left out too.","closed (or opened) in the year / all active in the year, mean of the years",
+m_business_survival,How many new businesses are still there,"Of 100 businesses that opened in one year, how many are still open one, three or five years later.
+
+The years after one, three and five can come from businesses that opened in different years. The note of each number says which. So don't take one from the other to learn how many close in between.
+
+Most that go do so without any debt left unpaid. Going isn't the same as bankruptcy.",still open after so many years / opened in the first year,

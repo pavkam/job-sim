@@ -627,6 +627,16 @@ export const switzerland = countryModel({
     }),
     profitTax: by.companies.profitTax.of(0.19472, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.14568, 2025),
+    businessesClose: table.companies.businessesClose.CHE,
+    businessesOpen: table.companies.businessesOpen.CHE,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.CHE,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.CHE,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.CHE,
+    employersClose: table.companies.employersClose.CHE,
+    employersOpen: table.companies.employersOpen.CHE,
+    employersLeftAfter1: table.companies.employersLeftAfter1.CHE,
+    employersLeftAfter3: table.companies.employersLeftAfter3.CHE,
+    employersLeftAfter5: table.companies.employersLeftAfter5.CHE,
   },
 
   farms: {

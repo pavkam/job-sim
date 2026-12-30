@@ -697,6 +697,16 @@ export const germany = countryModel({
         'The first million euros of profit in full. For the tax on companies. The local trade tax stops at 60%',
       ),
     ),
+    businessesClose: table.companies.businessesClose.DEU,
+    businessesOpen: table.companies.businessesOpen.DEU,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.DEU,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.DEU,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.DEU,
+    employersClose: table.companies.employersClose.DEU,
+    employersOpen: table.companies.employersOpen.DEU,
+    employersLeftAfter1: table.companies.employersLeftAfter1.DEU,
+    employersLeftAfter3: table.companies.employersLeftAfter3.DEU,
+    employersLeftAfter5: table.companies.employersLeftAfter5.DEU,
   },
 
   farms: {

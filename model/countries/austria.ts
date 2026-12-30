@@ -498,6 +498,16 @@ export const austria = countryModel({
     borrowed: by.companies.borrowed.of(0.423, 2025),
     profitTax: by.companies.profitTax.of(0.23, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.20775, 2025),
+    businessesClose: table.companies.businessesClose.AUT,
+    businessesOpen: table.companies.businessesOpen.AUT,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.AUT,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.AUT,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.AUT,
+    employersClose: table.companies.employersClose.AUT,
+    employersOpen: table.companies.employersOpen.AUT,
+    employersLeftAfter1: table.companies.employersLeftAfter1.AUT,
+    employersLeftAfter3: table.companies.employersLeftAfter3.AUT,
+    employersLeftAfter5: table.companies.employersLeftAfter5.AUT,
   },
 
   farms: {

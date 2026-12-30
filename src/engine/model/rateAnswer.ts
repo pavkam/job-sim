@@ -30,10 +30,11 @@ export interface RateAnswer {
   /** The change of the rate that a gap of today calls for. Of all sizes it leaves the smallest gaps, squared and added up. */
   readonly closes: (gap: number) => number;
   /**
-   * Months until most of the largest effect is there, 1 - 1/e of it. Undefined where the rate can't help, and where the effect still
-   * grows in the last month: then nobody knows how large it gets.
+   * Months until most of the largest effect is there, 1 - 1/e of it. Undefined where the rate can't help. Where the effect still grows
+   * in the last month, nobody knows how large it gets: then all the months that were asked for, and `atLeast` says that it takes so
+   * long or longer.
    */
-  readonly within: number | undefined;
+  readonly within: { readonly months: number; readonly atLeast: boolean } | undefined;
 }
 
 export function askRate({ fades, months, higher, run }: RateQuestion): RateAnswer {
@@ -47,13 +48,14 @@ export function askRate({ fades, months, higher, run }: RateQuestion): RateAnswe
   // A higher rate makes a slump, taken over all the months ahead. Where it makes none, or a boom, a lower one closes nothing.
   const helps = together < 0;
   const most = Math.min(...perRate);
-  const peaks = helps && perRate.indexOf(most) < last;
+  const grows = perRate.indexOf(most) === last;
+  const mostThere = perRate.findIndex(gap => gap <= (1 - 1 / Math.E) * most) + 1;
   return {
     helps,
     // Beyond what was asked, the effect fades with the rate.
     after: month => (month <= last ? perRate[month]! : perRate[last]! * left(month - last)),
     closes: gap => (helps ? (-gap * together) / squares : 0),
-    within: peaks ? perRate.findIndex(gap => gap <= (1 - 1 / Math.E) * most) + 1 : undefined,
+    within: helps ? { months: grows ? months : mostThere, atLeast: grows } : undefined,
   };
 }
 

@@ -1,9 +1,10 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import * as note from '../notes';
 import * as by from '../series';
+import * as from from '../sources';
 import * as table from '../tables';
 import { normalTaxation } from '../taxation/normal';
 import { worldSupply } from '../work/supply';
@@ -618,6 +619,201 @@ export const luxembourg = countryModel({
     borrowed: by.companies.borrowed.of(0.583, 2025),
     profitTax: by.companies.profitTax.of(0.2387, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.19737, 2025),
+    businessesClose: table.companies.businessesClose.LUX,
+    businessesOpen: table.companies.businessesOpen.LUX,
+    businessesLeftAfter1: joined(
+      measured(
+        share({
+          admin_support: 0.9194,
+          construction: 0.9026,
+          education: 0.8571,
+          food_service: 0.956,
+          health: 0.942,
+          info_comms: 0.9107,
+          personal_household: 0.9247,
+          prof_other: 0.8829,
+          real_estate: 0.8215,
+          retail: 0.8549,
+          wholesale: 0.8841,
+        }),
+        from.eurostatBdSize.at(
+          words(
+            'bd_size, ',
+            {
+              admin_support: 'N,',
+              construction: 'F,',
+              education: 'P85,',
+              food_service: 'I56,',
+              health: 'Q86,',
+              info_comms: 'J,',
+              personal_household: 'S95 + S96,',
+              prof_other: 'M70 + M71 + M72 + M73 + M74 + M75,',
+              real_estate: 'L,',
+              retail: 'G45 + G47,',
+              wholesale: 'G46,',
+            },
+            ' LU, opened 2021, counted 2022',
+          ),
+          2022,
+          note.businessesAliveAfter12,
+        ),
+        method.businessSurvival,
+      ),
+      measured(
+        share({ banking: 0.7315 }),
+        from.eurostatBd9bdSzClR2.at(
+          'bd_9bd_sz_cl_r2, K64_X_K642 + K66, LU, opened 2018, counted 2019',
+          2019,
+          note.businessesAliveAfter1,
+        ),
+        method.businessSurvival,
+      ),
+    ),
+    businessesLeftAfter3: measured(
+      share({
+        admin_support: 0.7796,
+        construction: 0.7262,
+        education: 0.6571,
+        food_service: 0.7296,
+        health: 0.8188,
+        info_comms: 0.7024,
+        personal_household: 0.726,
+        prof_other: 0.7101,
+        real_estate: 0.6657,
+        retail: 0.6517,
+        wholesale: 0.7039,
+      }),
+      from.eurostatBdSize.at(
+        words(
+          'bd_size, ',
+          {
+            admin_support: 'N,',
+            construction: 'F,',
+            education: 'P85,',
+            food_service: 'I56,',
+            health: 'Q86,',
+            info_comms: 'J,',
+            personal_household: 'S95 + S96,',
+            prof_other: 'M70 + M71 + M72 + M73 + M74 + M75,',
+            real_estate: 'L,',
+            retail: 'G45 + G47,',
+            wholesale: 'G46,',
+          },
+          ' LU, opened 2021, counted 2024',
+        ),
+        2024,
+        note.businessesAliveAfter32,
+      ),
+      method.businessSurvival,
+    ),
+    businessesLeftAfter5: by.companies.businessesLeftAfter5.of(
+      {
+        admin_support: 0.5159,
+        banking: 0.709,
+        construction: 0.5657,
+        food_service: 0.5112,
+        health: 0.6346,
+        info_comms: 0.5754,
+        prof_other: 0.5516,
+        real_estate: 0.6198,
+        retail: 0.4619,
+        wholesale: 0.489,
+      },
+      2019,
+      {
+        at: words(
+          'bd_9bd_sz_cl_r2, ',
+          {
+            admin_support: 'N,',
+            banking: 'K64_X_K642 + K66,',
+            construction: 'F,',
+            food_service: 'I56,',
+            health: 'Q86,',
+            info_comms: 'J,',
+            prof_other: 'M70 + M71 + M72 + M73 + M74 + M75,',
+            real_estate: 'L,',
+            retail: 'G45 + G47,',
+            wholesale: 'G46,',
+          },
+          ' LU, opened 2014, counted 2019',
+        ),
+      },
+    ),
+    employersClose: table.companies.employersClose.LUX,
+    employersOpen: table.companies.employersOpen.LUX,
+    employersLeftAfter1: measured(
+      share({
+        admin_support: 0.9153,
+        construction: 0.9369,
+        food_service: 0.9557,
+        info_comms: 0.9176,
+        prof_other: 0.8903,
+        real_estate: 0.8707,
+        retail: 0.9029,
+        wholesale: 0.8958,
+      }),
+      from.eurostatBdSalge1Size.at(
+        words(
+          'bd_salge1_size, ',
+          {
+            admin_support: 'N,',
+            construction: 'F,',
+            food_service: 'I56,',
+            info_comms: 'J,',
+            prof_other: 'M70 + M71 + M72 + M73 + M74 + M75,',
+            real_estate: 'L,',
+            retail: 'G45 + G47,',
+            wholesale: 'G46,',
+          },
+          ' LU, opened 2021, counted 2022',
+        ),
+        2022,
+        note.employersAliveAfter12,
+      ),
+      method.businessSurvival,
+    ),
+    employersLeftAfter3: by.companies.employersLeftAfter3.of(
+      {
+        admin_support: 0.7542,
+        construction: 0.6877,
+        food_service: 0.6709,
+        info_comms: 0.6412,
+        prof_other: 0.7085,
+        real_estate: 0.5986,
+        retail: 0.6456,
+        wholesale: 0.7153,
+      },
+      2024,
+    ),
+    employersLeftAfter5: by.companies.employersLeftAfter5.of(
+      {
+        admin_support: 0.5032,
+        construction: 0.532,
+        food_service: 0.5096,
+        info_comms: 0.526,
+        prof_other: 0.5427,
+        real_estate: 0.5407,
+        retail: 0.5081,
+        wholesale: 0.4777,
+      },
+      2019,
+      {
+        at: words(
+          'bd_9fh_sz_cl_r2, ',
+          {
+            admin_support: 'N,',
+            construction: 'F,',
+            food_service: 'I56,',
+            info_comms: 'J,',
+            prof_other: 'M70 + M71 + M72 + M73 + M74 + M75,',
+            real_estate: 'L,',
+            retail: 'G45 + G47,',
+            wholesale: 'G46,',
+          },
+          ' LU, opened 2014, counted 2019',
+        ),
+      },
+    ),
   },
 
   farms: {

@@ -604,6 +604,10 @@ export const unitedKingdom = countryModel({
         'The first 5 million pounds of profit in full',
       ),
     ),
+    businessesClose: table.companies.businessesClose.GBR,
+    businessesOpen: table.companies.businessesOpen.GBR,
+    employersClose: table.companies.employersClose.GBR,
+    employersOpen: table.companies.employersOpen.GBR,
   },
 
   farms: {

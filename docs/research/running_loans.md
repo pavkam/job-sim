@@ -1,6 +1,6 @@
 # How the bank's rate reaches loans that are running
 
-2026-12-30. Made by `scripts/data/running_loans.mjs` from the ECB. For part 1 of [the design of the rate](../model/rate.md). First the euro area; other countries follow.
+2026-12-30. For part 1 of [the design of the rate](../model/rate.md). The euro area comes from the ECB (`scripts/data/running_loans.mjs`), Brazil and Turkey each from their own central bank (`scripts/data/running_loans_single.mjs`). Other countries follow.
 
 ## What we have
 | Fact | For | Germany | France | Italy | Spain | Netherlands |
@@ -30,3 +30,26 @@ The same loans of one to two years push the figures of the other nine countries 
 - Loans for consumption count as fixed, which is a guess.
 - Households aren't split into home loans and others: the ECB publishes the first count only for all loans together.
 - Only banks. Bonds of companies aren't in it.
+
+## Brazil and Turkey
+| Fact | Brazil | Turkey |
+| --- | --- | --- |
+| `household_loans_moving_rate` | 1.8% | 64% |
+| `household_loans_set_anew` | 37% (31 to 41) | 81% (70 to 100) |
+| `company_loans_moving_rate` | 27% | 27% |
+| `company_loans_set_anew` | 66% (49 to 100) | 27% (at most 33) |
+
+**Brazil** has a register of every loan, with what its rate is tied to and when it is due. Only loans tied to CDI or Selic count as following.
+- Another 30% of what people owe is tied to a reference rate, the TR, almost all of it home loans. Its [formula is law](https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50511/Res_4624_v2_P.pdf) (Resolution 4,624, articles 5 and 6). It takes 93% of a market rate for one month and cuts it by a divisor that grows with the rate itself, so the TR moves by much less than the bank's rate.
+- For companies 20% is tied to other rates. The public file doesn't split them.
+- All loans of people add up to 4.82 trillion reais, against 4.7 in the monthly note of the central bank. For companies it is 2.98 against 2.7. That gap is open. At ordinary banks alone 28% of what companies owe follows, so the part hardly depends on it.
+- The licence is the ODbL. These figures stand for Brazil alone and must not go into a median or any figure for another country.
+
+**Turkey** is put together from single figures in one report.
+- People: cards and overdrafts are 64% of what they owe to banks and finance companies. A rule ties their highest rate to the bank's. Purchases by card that cost no interest are in it, and nobody publishes how many.
+- Companies: 53% of loans in lira don't have a fixed rate. The report gives this for people and companies together. Half of what companies owe to banks here is in foreign money, which doesn't follow the bank here.
+- Fixed loans in lira still run for 11.7 months on average. We take them to be repaid in equal parts.
+
+**Not the same as in the euro area.** Loans made for less than a year are in the part that follows there, and in the part set anew here.
+
+**Not found at an open place:** for both, for how many years a new rate is fixed, and which part of a move reaches savers.

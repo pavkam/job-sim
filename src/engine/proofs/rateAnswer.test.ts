@@ -92,7 +92,7 @@ describe('what the bank learns about its rate', () => {
   it('RA5 it learns the same from a small question as from a large one', () => {
     for (const { name, fades, gapsOf, answer, higher } of CASES) {
       const small = askRate({ fades, months: MONTHS, higher: higher / 10, run: gapsOf });
-      expect(small.within, name).toBe(answer.within);
+      expect(small.within, name).toEqual(answer.within);
       expect(small.closes(-0.05), name).toBeCloseTo(answer.closes(-0.05), 9);
     }
   });
@@ -109,7 +109,7 @@ describe('what the bank learns about its rate', () => {
     }
   });
 
-  it('RA7 it tells how long its rate takes only where the largest effect came before the last month', () => {
+  it('RA7 where the effect still grows in the last month, it says that its rate takes at least that long', () => {
     const fades = 20;
     const ask = (gap: (month: number) => number) =>
       askRate({
@@ -120,9 +120,12 @@ describe('what the bank learns about its rate', () => {
       });
     const grows = ask(month => -month);
     expect(grows.helps).toBe(true);
-    expect(grows.within).toBeUndefined();
+    expect(grows.within).toEqual({ months: MONTHS, atLeast: true });
     // Largest in the month of index 20, so 1 - 1/e of it is there in that of index 13, the 14th.
-    expect(ask(month => -Math.min(month, 40 - month)).within).toBe(14);
+    expect(ask(month => -Math.min(month, 40 - month)).within).toEqual({
+      months: 14,
+      atLeast: false,
+    });
   });
 });
 
@@ -174,7 +177,7 @@ describe('the question, asked of real countries at rest', () => {
         });
       const [up, small, down] = [ask(0.01), ask(0.001), ask(-0.01)];
       expect(up.closes(-0.01), where).toBeLessThan(0);
-      expect(up.within, where).toBeLessThan(MONTHS);
+      expect(up.within?.atLeast, where).toBe(false);
       expect(small.closes(-0.01) / up.closes(-0.01), where).toBeGreaterThan(0.9);
       expect(small.closes(-0.01) / up.closes(-0.01), where).toBeLessThan(1.1);
       expect(down.helps, where).toBe(false);

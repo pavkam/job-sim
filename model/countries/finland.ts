@@ -610,6 +610,16 @@ export const finland = countryModel({
     profitTax: by.companies.profitTax.of(0.2, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.23316, 2025),
     debtService: by.companies.debtService.of(0.416, 2026),
+    businessesClose: table.companies.businessesClose.FIN,
+    businessesOpen: table.companies.businessesOpen.FIN,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.FIN,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.FIN,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.FIN,
+    employersClose: table.companies.employersClose.FIN,
+    employersOpen: table.companies.employersOpen.FIN,
+    employersLeftAfter1: table.companies.employersLeftAfter1.FIN,
+    employersLeftAfter3: table.companies.employersLeftAfter3.FIN,
+    employersLeftAfter5: table.companies.employersLeftAfter5.FIN,
   },
 
   farms: {

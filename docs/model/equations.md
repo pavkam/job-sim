@@ -452,13 +452,13 @@ $L$: what a tax on profits pays to everyone. $N$: what the state pays that nobod
 
 **H19. Who finds work no longer spends the benefit that ended.** With $A_m \le 0$ what the state pays people who were out of work before the shock, against the start, and $c$ the part of a dollar that is spent, their benefits move spending by $c\,A_m$. The state's books and spending read one function ([paidBefore.ts](../../src/engine/model/paidBefore.ts)). Identity for the payment, evidence for $c$ (`mpc_by_band`). Red today (F23), holds under [the new rules](#the-switch-of-the-new-rules).
 
-**H20. Of a profit that has lasted, owners spend at least a third.** With $\Omega$ from H14 and $f$ = `profit_owned_abroad`, their spending over $(1-f)\,\Omega$ goes to an end between 0.35 and 1 ([rule 2](workplaces.md#rule-2-every-dollar-of-profit-goes-to-somebody)). Evidence for 0.35, theory for 1. Red (F10): after 20 years it is 0.08 in the United States, Germany, Japan and Brazil and less in India. The cause: `profit_payout_households` × `mpc_dividends`.
+**H20. Of a profit that has lasted, owners spend their part.** With $\Omega$ from H14 and $f$ = `profit_owned_abroad`, their spending over $(1-f)\,\Omega$ goes to the $a$ of owners ([what lasts in an income](#what-lasts-in-an-income)). Theory for the upper end, evidence for the lower. Today, without the switch, it is 0.08 after 20 years in the United States, Germany, Japan and Brazil and less in India (F10). The cause: `profit_payout_households` × `mpc_dividends`. Holds under [the new rules](#the-switch-of-the-new-rules).
 
-**H21. A dollar that moves from pay to profits never raises spending**, in any month: the part that owners spend of what they gain is at most the part that those who lost pay or work cut of what they lost. Consequence of owners who are at least as patient as workers and learn no faster. Green today, and meant for the rule behind H20: with two paces of learning it would turn red.
+**H21. A dollar that moves from pay to profits never raises spending.** For the dollar itself that is LI3. In a whole run pay and profits don't move by the same amount in the same month, so each side is held against its own path: owners never spend more than their $a$ of what has lasted of their gain, and people never cut less than theirs of what has lasted of their loss, while the loss doesn't shrink. What lower prices give people is counted on neither side. Theory, with room of 0.1% of GDP for a month's delay. Holds under the new rules, but for F24.
 
 ### What lasts in an income
 
-Behind the switch only, and not tied in yet (tasks 1132 to 1134). With $x_m$ what somebody earns in month $m$ against the start, $\ell_m$ the part of it that they take for lasting, $\tau$ the months in which slumps faded in the country (`slump_months`, at least 1), $a$ what is spent of a dollar that lasts and $b \le a$ of one that may pass ([lastingIncome.ts](../../src/engine/model/lastingIncome.ts)):
+Behind the switch only (`lasting`, tasks 1132 to 1134). With $x_m$ what somebody earns in month $m$ against the start, $\ell_m$ the part of it that they take for lasting, $\tau$ the months in which slumps faded in the country (`slump_months`, at least 1), $a$ what is spent of a dollar that lasts and $b \le a$ of one that may pass ([lastingIncome.ts](../../src/engine/model/lastingIncome.ts)):
 
 $$
 \ell_m = \ell_{m-1} + \frac{x_m - \ell_{m-1}}{\tau}, \qquad \Delta C_m = a\,\ell_m + b\,(x_m - \ell_m)
@@ -470,6 +470,20 @@ That people learn at a steady pace is judgement, $\tau$ comes from the country, 
 - **LI2**: a change that stays is spent as one that lasts in the end, more of it each month and never more than $a$. After $\tau$ months at least $1 - 1/e$ of it counts as lasting.
 - **LI3**: with one $\tau$, and owners whose $a$ and $b$ are no larger than those of workers, what goes from pay to profits never raises what both spend together, as long as it goes that way. When the money comes back to workers, owners go on for a while as if it had lasted, so nothing is claimed for that time.
 - **LI4**: with two paces it does raise it, for years. That is why there is one. For the same reason it has to read profits as they are, not the slow average of today (`profit_payout_months`).
+
+**How much of a lasting dollar.** With $C$ what households here buy at the start and $Y$ what people here have to live on ([spentOfIncome.ts](../../src/engine/model/spentOfIncome.ts)):
+
+$$
+A = \min\Big(1, \frac{C}{Y}\Big), \qquad Y = \text{pay} + \text{from the state} + (1-f)\,\text{profits} + \text{from abroad} - \text{taxes} - \text{wear}
+$$
+
+At one end everybody spends $a = A$: who keeps wealth in step with income in a growing economy spends of a lasting dollar the same part as of all income today, and the rest is what keeps the wealth in step. All of it, $a = 1$, would be right only without growth. At the other end workers spend $0.7\,A$, since 1% more income for life brings 0.7% more spending, and owners $0.7\,A \cdot 0.50/0.91$, as the richest 1% against the middle ([what was read](../research/owners_and_machines.md)). Of a dollar that may pass workers spend `mpc_by_band`, never more than of one that lasts, and owners nothing.
+
+From abroad come money that families send home, less what is sent away, and profits. Wear is that of companies' and the state's capital and of homes, at today's prices (`business_capital_to_gdp` × `depreciation_rate`, `dwellings_stock` × `dwellings_wear`). The state's belongs in it: GDP counts it as work of the state, and nobody receives it. In about 20 of 180 countries $C > Y$: people there live on help, loans or savings, which can't last, so $A = 1$. The three proofs in [spentOfIncome.test.ts](../../src/engine/proofs/spentOfIncome.test.ts): **SI1**, in a closed country $Y$ is what is made less wear and less what the state keeps for its work. **SI2**, $0 < A \le 1$. **SI3**, in every country owners' part is at most that of workers, at both ends.
+
+*How it came about:* the design first had $a = 1$ at the upper end. In the story "AI stops improving" 11 countries then lost more than 30% of GDP. That is when we looked at the theory again. The reason above holds without those runs.
+
+**Who has no work.** Who gets a pension or disability pay for good, and who is on benefits with no savings left, cuts at least $a$ of what is missing. On benefits savings last $s/(1-r)$ months, with $s$ = `savings_months` and $r$ the part of pay that the benefit replaces, since they only have to cover what is missing. Today their spending stays where a study saw it in the first months, for good, as if savings never ran out. In "AI stops improving" that was up to 1.6% of GDP in Australia at the upper end and 0.7% at the lower, spent and paid for by nobody.
 
 ## The central bank
 
@@ -531,7 +545,7 @@ $$
 U = \delta + (1 + m)\,\max(0,\ a), \qquad a = \frac1P + (1 - b)\,(\Delta\bar\imath - \Delta\bar\pi) + b\left(\frac{(1 - t)\,\Delta\bar\imath}{1 - d\lambda} - \Delta\bar\pi\right), \qquad u = \frac{U}{U_0}
 $$
 
-$\Delta\bar\imath$ and $\Delta\bar\pi$ are how far the means of the bank's rate and of inflation, expected over the next $1/\delta$ years, have moved from the start. $a$ is what owners and lenders ask after tax, and $U_0$ is $U$ with $a = 1/P$. $m$ and $t$ are two numbers, since the law lets companies take off more or less than what wears out, but all of the interest. $m$ is taken to be the same whatever is asked, a simplification, and limits on taking off interest are left out. The $m$ that is published was worked out with some loans in it, so $1 + m$ makes what loans save in tax a little too small when the rate moves. A new loan moves by $1/(1 - d\lambda)$, as under [loans that are running](#loans-that-are-running). Three simplifications: $1/P$ is what owners ask, taken here for owners and lenders together. The price of a machine against other goods stands still. And $\Delta\bar\pi$ is an input that nothing gives yet: the path that everybody expects has no path of prices, so until it has one expected inflation stands still.
+$\Delta\bar\imath$ and $\Delta\bar\pi$ are how far the means of the bank's rate and of inflation, expected over the next $1/\delta$ years, have moved from the start. $a$ is what owners and lenders ask after tax, and $U_0$ is $U$ with $a = 1/P$. $m$ and $t$ are two numbers, since the law lets companies take off more or less than what wears out, but all of the interest. $m$ is taken to be the same whatever is asked, a simplification, and limits on taking off interest are left out. The $m$ that is published was worked out with some loans in it, so $1 + m$ makes what loans save in tax a little too small when the rate moves. A new loan moves by $1/(1 - d\lambda)$, as under [loans that are running](#loans-that-are-running). Three simplifications: $1/P$ is what owners ask, taken here for owners and lenders together. The price of a machine against other goods stands still. $\Delta\bar\imath$ and $\Delta\bar\pi$ come from [the path of prices](#how-fast-everybody-expects-prices-to-rise), both in what money buys. Then the change without tax is exact. What interest saves in tax is taken on the change of the rate alone, a little off where prices rise fast.
 
 New places take the cheapest mix. With $\alpha$ the pay share, $w$ pay, $\sigma$ how easily machines replace people and $S$ what is to be sold, all but $\alpha$ and $\sigma$ against the start:
 
@@ -553,6 +567,37 @@ That $\sigma$ is the same at every mix is judgement. Work that machines do alone
 - **UC11. For $\sigma \to 1$ the mix goes by two powers**, $N = S(w/u)^{-(1-\alpha)}$ and $K = S(w/u)^{\alpha}$. Identity.
 - **UC12. Where the law takes off just what wears out, $1 + m = 1/(1 - t)$**: the state gets $t$ of the profit and owners the rest. Identity.
 
+### How fast everybody expects prices to rise
+
+The [way back that everybody expects](expected-path.md), for prices. A pure part, not tied into a run yet ([pricePath.ts](../../src/engine/model/pricePath.ts)). Proofs in [pricePath.test.ts](../../src/engine/proofs/pricePath.test.ts), for 200 drawn countries. Inflation this month lies from its path without the shock by what people expect anyway, $e$, the push of unsold goods, $g$, and the push of costs, pay and imports, $k$. For $s$ months from now, with $a$ = `inflation_anchoring`, $\tau$ = `slump_months` and $T_k$ the months in which costs reach the shops (24, as in the run):
+
+$$
+\hat\pi_s = \hat e_s + g\,e^{-s/\tau} + k\,e^{-s/T_k}, \qquad \hat e_{s+1} = \hat e_s + \frac{(1 - a)\,\hat\pi_s - \hat e_s}{12}, \qquad \hat e_0 = e
+$$
+
+At the other end, where the gap is taken to stay, $g$ stays too. The push of costs still ends: once a new level is reached, it moves no more. No number here is new.
+
+What money buys: with $q_s$ how fast prices rise without the shock, $\bar\imath_s$ the rate that the bank would have then, and $\Delta\hat\imath_s$ how far its rate is expected to lie from that, never below the floor,
+
+$$
+\Delta r_s = \frac{1 + \bar\imath_s + \Delta\hat\imath_s}{1 + q_s + \hat\pi_s} - \frac{1 + \bar\imath_s}{1 + q_s} = \underbrace{\frac{\Delta\hat\imath_s}{1 + q_s + \hat\pi_s}}_{\text{the rate}} - \underbrace{\frac{(1 + \bar\imath_s)\,\hat\pi_s}{(1 + q_s + \hat\pi_s)(1 + q_s)}}_{\text{inflation}}
+$$
+
+The two parts, as means over the years that somebody looks ahead, are what [the cost of capital](#what-capital-costs) and [owners](#what-owners-spend-when-the-rate-moves) take in. It is set against the same month without the shock, since prices that calm down by themselves are no news, nor is the rate that comes down with them. But as that rate comes down, there is less room above the floor.
+
+**A fault of today's run that this shows:** it takes inflation off the rate as a difference. In Turkey, with a rate of 36% and prices that rise by 27% a year, a cut of 10 points is 7.9 points of what money buys, not 10. Where prices rise by 2% the two are nearly the same, 9.8.
+
+- **PP1. Without a shock nothing moves**, however fast prices rise and calm down. Identity.
+- **PP2. Where all pushes end**, all the inflation to come adds up to $\big(12\,e + g/(1 - e^{-1/\tau}) + k/(1 - e^{-1/T_k})\big)/a$. Identity.
+- **PP3. Where the gap stays**, inflation ends at $g/a$. Identity.
+- **PP4. The rate less inflation is the change of the real rate, month by month.** Identity.
+- **PP5. A rate that rises with prices moves nothing.** From theory (Fisher).
+- **PP6. Nobody expects a rate below the floor**, also once the usual rate has come down. Identity.
+- **PP7. The more people trust the bank, the less a push moves what they expect.** Consequence of $a$.
+- **PP8. The path begins with the inflation of this month**, to the last bit. Identity.
+- **PP9. The gap fades at one pace** in the path of the rate, of prices and in what [the bank asks](#what-a-bank-learns-about-its-rate). Whoever picks an end picks it for the rate and prices together (`WAYS`).
+- **PP10. Where nobody trusts the bank and the gap stays**, $a = 0$, inflation moves on by $g/12$ a month and has no end. The mean over the years of a loan or a machine is still a number, and that is what is taken.
+
 ### What a bank learns about its rate
 
 How a central bank knows what its rate does in its country, without a number that somebody gives it ([the design](rate.md#what-the-bank-believes)). A pure part, not tied into a run yet ([rateAnswer.ts](../../src/engine/model/rateAnswer.ts)). Proofs in [rateAnswer.test.ts](../../src/engine/proofs/rateAnswer.test.ts), for 200 drawn countries and six real ones. Before the run the country at rest gets a rate that is higher by $a$ and comes back as the country's slumps did, $a\,g_s$ with $g_s = e^{-s/\tau}$ and $\tau$ = `slump_months`, and everybody knows that path. With $y_s$ the gap that follows, $h_s = y_s / a$ is the answer to a point after $s$ months, for $H$ months. After those it fades with $g$.
@@ -573,7 +618,7 @@ $w(y)$ is the change of the rate that a gap $y$ calls for: the gap is expected t
 - **RA4. Asked again each month, the bank keeps to its plan** as long as the gap fades as it expected. So it doesn't answer its own help, and it goes further only where the slump turns out deeper or longer.
 - **RA5. A small question gives the same answer as a large one**, where effects add up. In the real countries a tenth of a point calls for the same rate as a whole one, within 10%.
 - **RA6. Where a lower rate does nothing, or makes a slump worse, the bank says that it can't help** and leaves its rate at the start. It never goes to its floor for nothing.
-- **RA7. How long an answer takes is told only where the largest effect came before the last month.** Otherwise nobody knows how large it gets.
+- **RA7. Where the effect still grows in the last month, an answer takes at least $H$ months**, and the result says "at least": nobody knows how large it gets.
 - **RA8. In six real countries at rest a higher rate costs work and a lower one brings none.** Consequence of companies that make what is asked up to what they can (M1).
 
 ### Places to work
@@ -629,7 +674,7 @@ New places, owners who spend, the rate through what is owed and a state that ans
 - **L1** in every country: without a shock nothing moves.
 - **H16 and H17b**: what the state pays less in interest, its lenders get less, to the dollar.
 - **A bank that never moves gives today's run**, to the last bit, in the United States, Brazil, India and Poland, each alone with its own money. What the bank sees and what people expect of it reach a country through its rate and nothing else. Only those two rules are on there.
-- **H19 to H21**: benefits that end, and what owners spend. H20 is red until rule 2 is built (863).
+- **H19 to H21**: benefits that end, and what owners and workers spend of what lasts. Under the new rules, F24 apart.
 - **A cut of the bank reaches the state as its loans come due**, never all of it at once. With $D_0$ the debt of the start and $\Delta i$ the largest cut, after a year $\Delta\text{interest} > \tfrac12\,D_0\,\Delta i$ in the United States, Germany, Japan and Brazil. Consequence of loans that run for years.
 
 ## The builder and the run
@@ -819,6 +864,7 @@ a one-factor Gaussian copula. Proofs in [ties.test.ts](../../src/engine/proofs/t
 | F9 | H4 | India, 3% of every group a year for three years, month 1: informal newcomers earned 11.4 million dollars a year and companies added only 0.01 million less in value | no buyer bought less | closed: buyers pay for it, C21 |
 | F10 | H5 | the United States, the same shock: half as much again of profits paid out moves the owners' part of inequality by 5% and their spending by 0.006% | 0.5 in [society.ts](../../src/engine/model/society.ts), 0.2 in [demand.ts](../../src/engine/model/demand.ts) | open |
 | F23 | H19 | Germany, 3% of every group a year for three years, as many new jobs at the same pay: in month 1 the state pays 2.1 billion dollars a year less to people who found work, in year 3 0.6% of GDP, and spending doesn't notice. With 4% a year for five years it pays 1.9% of GDP less in France after 18 years, and GDP comes out 1.0 points too high there, 0.7 in Spain, 0.3 in Germany and 0.1 in the United States | `byPay` in [demand.ts](../../src/engine/model/demand.ts) counts the new pay and not the old benefit | built behind the switch (task 1102) |
+| F24 | H21 | "AI stops improving", under the new rules: people cut less than their part of what they lost for good, in 13 of 180 countries at the upper end (Colombia and Lesotho by 0.7% of GDP, Kenya, Egypt and South Africa by 0.6), in Egypt alone at the lower (0.2) | `lasting` in [labour.ts](../../src/engine/model/labour.ts): nobody can cut more than they spent, and some groups there spend less than their part of their pay. Without that cap Lesotho, Namibia and South Africa hold, Kenya comes to 0.2 and Colombia to 0.5. In Egypt nothing changes: not traced yet | open |
 | F11 | H6 | the United States: twice the rate on the state's debt costs it 176 billion dollars a year more in month 48, and no income or spending moves | [state.ts](../../src/engine/model/state.ts) books the cost only | closed: those who hold the debt get it, to the dollar (H17b) |
 | F12 | H7 | the United States: twice the cost of crime to companies, and profits, GDP and taxes stay the same to the last digit. Insured losses likewise | shown by [state.ts](../../src/engine/model/state.ts), read by nothing | closed: [theft.ts](../../src/engine/model/theft.ts) takes it from profits and gives it to those who steal |
 | F13 | H8 | India with nobody covered by unemployment or disability benefits: benefits 20 points higher raise household spending by 5 million dollars a year in month 1; without the ill by nothing | `away.ill` is spent for at the benefit rate in [labour.ts](../../src/engine/model/labour.ts), while [state.ts](../../src/engine/model/state.ts) pays only those with a disability benefit | closed: all who are too ill get that benefit as far as it reaches in the country, and the others spend as without income |

@@ -572,6 +572,16 @@ export const france = countryModel({
         'The first million euros of profit in full',
       ),
     ),
+    businessesClose: table.companies.businessesClose.FRA,
+    businessesOpen: table.companies.businessesOpen.FRA,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.FRA,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.FRA,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.FRA,
+    employersClose: table.companies.employersClose.FRA,
+    employersOpen: table.companies.employersOpen.FRA,
+    employersLeftAfter1: table.companies.employersLeftAfter1.FRA,
+    employersLeftAfter3: table.companies.employersLeftAfter3.FRA,
+    employersLeftAfter5: table.companies.employersLeftAfter5.FRA,
   },
 
   farms: {

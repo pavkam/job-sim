@@ -13,6 +13,8 @@ import {
   type Work,
 } from './month';
 import { sumOf } from './numbers';
+import type { WorkersSpending } from './workersSpending';
+import type { OwnersSpending } from './ownersSpending';
 import type { Rules } from './rules';
 import type { Start } from './start';
 
@@ -46,6 +48,10 @@ export interface DemandSetup {
    * pay and no longer the benefit. Without it they spend as if they had both.
    */
   readonly paidBefore?: (now: PeopleNow) => number;
+  /** What owners spend of a change in profits. Without it, a fixed part of what dividends were measured to be. */
+  readonly ownersSpending?: OwnersSpending;
+  /** What people at work spend of a change in their pay. Without it, the same part whether it lasts or not. */
+  readonly workersSpending?: WorkersSpending;
 }
 
 export interface Demand {
@@ -88,10 +94,12 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
    * investment that was asked for.
    */
   const asked = { capital: invested, atUsualRate: invested, all: setup.start.investment };
+  /** What companies got delivered last month for their capital, beyond the start, US dollars a year. */
+  let investedMore = 0;
 
   function askFor(
     month: number,
-    { payGap, payGapBy, stillAtWork, atUsualPay, pricesGainKept, informalNet }: Work,
+    { payGap, payGapBy, shortBy, stillAtWork, atUsualPay, pricesGainKept, informalNet }: Work,
     badLoans: number,
     money: MoneyNow,
     now: PeopleNow,
@@ -102,15 +110,37 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const moved = Math.max(0, stillAtWork - atUsualPay);
     const extraWork = Math.max(0, atUsualPay - stillAtWork);
     const perPay = sumOf(setup.start.mpc) / GROUPS;
+    const benefitsBefore = setup.paidBefore?.(now);
+    const byWorkers = setup.workersSpending?.({
+      shortBy,
+      byWhere: extraWork - moved + (benefitsBefore ?? 0),
+      byPrices: pricesGainKept,
+    });
+    const movedPay = -(moved - extraWork) * perPay;
+    const byWhere =
+      byWorkers?.byWhere ??
+      (benefitsBefore === undefined ? movedPay : movedPay + benefitsBefore * perPay);
     const fromPay = -(payGap + (moved - extraWork) * perPay);
-    const byBenefitsBefore = setup.paidBefore && setup.paidBefore(now) * perPay;
-    const byPay = byBenefitsBefore === undefined ? fromPay : fromPay + byBenefitsBefore;
+    const byPay = byWorkers
+      ? sumOf(byWorkers.byGroup) + byWorkers.byWhere
+      : benefitsBefore === undefined
+        ? fromPay
+        : fromPay + benefitsBefore * perPay;
     // Of a dollar more profit, households get a part as dividends and spend a part of that. What belongs to owners abroad isn't
     // spent here, and what comes from companies abroad is.
     const perDollar = e.dividends * e.dividendsSpent * e.perOwnedHere;
-    const byOwners = now.payoutMoved * perDollar;
-    const byOwnersAbroad = -setup.ownedAbroad * byOwners;
-    const byProfitsAbroad = (setup.abroad?.profitsReceived?.[month] ?? 0) * perDollar;
+    const fromAbroad = setup.abroad?.profitsReceived?.[month] ?? 0;
+    const byThem = setup.ownersSpending?.({
+      afterTax:
+        book.change('profits', month - 1) -
+        book.change('taxOnProfits', month - 1) -
+        book.change('taxOnSpending', month - 1),
+      invested: investedMore,
+      fromAbroad,
+    });
+    const byOwners = byThem?.owners ?? now.payoutMoved * perDollar;
+    const byOwnersAbroad = byThem?.ownersAbroad ?? -setup.ownedAbroad * byOwners;
+    const byProfitsAbroad = byThem?.profitsAbroad ?? fromAbroad * perDollar;
     // Interest is income from what someone owns, as dividends are, and is spent alike.
     const byInterest = now.interestHere * e.dividendsSpent;
     const byTheft = now.stolen * setup.spentByPoorest;
@@ -118,7 +148,8 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const byPolicy = now.levy * setup.spentOfMore;
     // The same by who cuts it, for what each kind of business loses. Owners and everyone shared alike are buyers of their own.
     for (let g = 0; g < GROUPS; g++) {
-      byBuyer[g] = -now.spendingLost[g]! - payGapBy[g]! - now.savedOutOfWorry[g]!;
+      const cut = byWorkers ? -byWorkers.byGroup[g]! : payGapBy[g]!;
+      byBuyer[g] = -now.spendingLost[g]! - cut - now.savedOutOfWorry[g]!;
     }
     // Rent only changes hands. It is no part of what companies sell less, see buyersOf in start.ts.
     // The prices behind byPrices are those of everything but rent (kindPrices.ts), so tenants get this gain once.
@@ -129,7 +160,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const byRate = money.spendingPush;
     const byWorry = -sumOf(now.savedOutOfWorry);
     // Pay that buys more is spent as pay is.
-    const byPrices = pricesGainKept * (sumOf(setup.start.mpc) / GROUPS);
+    const byPrices = byWorkers?.byPrices ?? pricesGainKept * perPay;
     // Debts are owed in money. When prices are lower than people expected when they borrowed, those who owe pay more of what they
     // have and cut more than those owed to them spend more: Auclert's measure of the whole, per share of the price level.
     const byDebts = e.fisher * money.pricesAgainstLoans * setup.start.consumption;
@@ -148,21 +179,14 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byWorry +
       byPrices +
       byDebts;
-    const movedPay = -(moved - extraWork) * perPay;
     byBuyer[EVERYONE] =
-      (byBenefitsBefore === undefined ? movedPay : movedPay + byBenefitsBefore) +
-      byTheft +
-      byHomes +
-      now.rent.tenantsSpend +
-      byPolicy +
-      byRate +
-      byPrices +
-      byDebts;
+      byWhere + byTheft + byHomes + now.rent.tenantsSpend + byPolicy + byRate + byPrices + byDebts;
     // Of what was asked for last month, all buyers got the same part. That part went into the capital.
     if (month > 1 && asked.all > 0) {
       const delivered = Math.max(0, setup.start.investment + book.change('investment', month - 1));
       const part = invested > 0 ? delivered / asked.all / invested : 0;
       capital.build(asked.capital * part, asked.atUsualRate * part);
+      investedMore = (asked.capital * part - 1) * invested;
     }
     // Each kind of business goes by what it sells itself: it replaces what wears out and closes the gap to what it needs.
     for (let s = 0; s < sectors.count; s++) {

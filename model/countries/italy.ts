@@ -548,6 +548,16 @@ export const italy = countryModel({
         'Losses of the first three years of a company have a rule of their own',
       ),
     ),
+    businessesClose: table.companies.businessesClose.ITA,
+    businessesOpen: table.companies.businessesOpen.ITA,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.ITA,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.ITA,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.ITA,
+    employersClose: table.companies.employersClose.ITA,
+    employersOpen: table.companies.employersOpen.ITA,
+    employersLeftAfter1: table.companies.employersLeftAfter1.ITA,
+    employersLeftAfter3: table.companies.employersLeftAfter3.ITA,
+    employersLeftAfter5: table.companies.employersLeftAfter5.ITA,
   },
 
   farms: {

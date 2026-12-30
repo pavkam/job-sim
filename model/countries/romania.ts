@@ -727,6 +727,16 @@ export const romania = countryModel({
       years(5),
       from.companyLossesRou.at('"în următorii 5 ani consecutivi"', 2024, 'For losses since 2024'),
     ),
+    businessesClose: table.companies.businessesClose.ROU,
+    businessesOpen: table.companies.businessesOpen.ROU,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.ROU,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.ROU,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.ROU,
+    employersClose: table.companies.employersClose.ROU,
+    employersOpen: table.companies.employersOpen.ROU,
+    employersLeftAfter1: table.companies.employersLeftAfter1.ROU,
+    employersLeftAfter3: table.companies.employersLeftAfter3.ROU,
+    employersLeftAfter5: table.companies.employersLeftAfter5.ROU,
   },
 
   farms: {

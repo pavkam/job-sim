@@ -540,6 +540,16 @@ export const latvia = countryModel({
     borrowed: by.companies.borrowed.of(0.284, 2025),
     profitTax: by.companies.profitTax.of(0.2, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0, 2025),
+    businessesClose: table.companies.businessesClose.LVA,
+    businessesOpen: table.companies.businessesOpen.LVA,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.LVA,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.LVA,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.LVA,
+    employersClose: table.companies.employersClose.LVA,
+    employersOpen: table.companies.employersOpen.LVA,
+    employersLeftAfter1: table.companies.employersLeftAfter1.LVA,
+    employersLeftAfter3: table.companies.employersLeftAfter3.LVA,
+    employersLeftAfter5: table.companies.employersLeftAfter5.LVA,
   },
 
   farms: {

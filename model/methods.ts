@@ -1184,6 +1184,39 @@ export const bankLoansRest: Method = {
     ],
   },
 };
+export const businessTurnover: Method = {
+  id: 'm_business_turnover',
+  title: 'How many businesses open and close in a normal year',
+  explanation:
+    "Of 100 businesses that were open at some time in the year, how many opened in it and how many closed for good.\n\nA business that was sold, merged or split up has not closed, and one that rests for less than two years hasn't either. The number has no reasons: an owner who retires is in it, as is one who ran out of money.\n\nWe take the mean of years without a slump. So this is what goes on all the time, and what a slump adds comes on top. In a kind of business made of several branches we add up the branches first. Where a statistics office keeps one branch secret, we take the whole section less its other branches, and else leave the number out. Fewer than 100 businesses are left out too.",
+  formula: 'closed (or opened) in the year / all active in the year, mean of the years',
+  inputs: [],
+  maths: {
+    tex: String.raw`c = \dfrac{1}{T}\sum_t \dfrac{D_t}{N_t}`,
+    where: [
+      'c: share that closes in a year [businesses_closing]',
+      'D_t: businesses that closed (or opened) in year t',
+      'N_t: businesses active in year t',
+      'T: number of years',
+    ],
+  },
+};
+export const businessSurvival: Method = {
+  id: 'm_business_survival',
+  title: 'How many new businesses are still there',
+  explanation:
+    "Of 100 businesses that opened in one year, how many are still open one, three or five years later.\n\nThe years after one, three and five can come from businesses that opened in different years. The note of each number says which. So don't take one from the other to learn how many close in between.\n\nMost that go do so without any debt left unpaid. Going isn't the same as bankruptcy.",
+  formula: 'still open after so many years / opened in the first year',
+  inputs: [],
+  maths: {
+    tex: String.raw`s_k = \dfrac{L_k}{B}`,
+    where: [
+      's_k: share still open after k years [businesses_alive_after_1]',
+      'L_k: of these, still open k years later',
+      'B: businesses that opened in the first year',
+    ],
+  },
+};
 export const capitalBorrowed: Method = {
   id: 'm_capital_borrowed',
   title: 'Which part of companies is paid for with loans',
@@ -2223,6 +2256,63 @@ export const loansSetAnew: Method = {
       'm: part of new home loans whose rate moves [home_loans_moving_rate]',
       'L: all loans',
       "f: part that follows the bank's rate [household_loans_moving_rate]",
+    ],
+  },
+};
+export const loansMovingRateContract: Method = {
+  id: 'm_loans_moving_rate_contract',
+  title: 'Which part of running loans follows the bank’s rate, by contract',
+  explanation:
+    'The central bank keeps a register of single loans, which says for each what its rate is tied to. We add up the loans that are tied to the rate of the central bank, or to the rate between banks for a day, which stays next to it. We divide them by all loans.\n\nLoans tied to another rate aren’t counted. Loans made for less than a year aren’t added either, unlike in the euro area: the register shows when a loan is due but not for how long it was made. They are in the part that gets a new rate soon.',
+  formula: 'follow = loans tied to the bank’s rate / all loans',
+  inputs: ['household_loans_moving_rate', 'company_loans_moving_rate'],
+  maths: {
+    tex: String.raw`f = \dfrac{B}{L}`,
+    where: [
+      "f: part of running loans that follows the bank's rate",
+      "B: loans tied to the bank's rate or to the rate between banks for a day",
+      'L: all loans',
+    ],
+  },
+};
+export const loansMovingRateRule: Method = {
+  id: 'm_loans_moving_rate_rule',
+  title: 'Which part of running loans follows the bank’s rate, put together from a report',
+  explanation:
+    'The central bank doesn’t publish this part for people and for companies. We put it together from single figures in its report.\n\nPeople: the highest rate on cards and overdrafts is set by a rule that moves with the bank’s rate, and the report says that their rates follow it. So we count both as following, and all other loans as fixed.\n\nCompanies: the report says which part of all loans in lira has a fixed rate. We take the same part for companies. Their loans in foreign money follow rates abroad, so they count among the loans that don’t follow.',
+  formula:
+    'people = (cards + overdrafts) / all loans; companies = (1 - fixed part) x loans in lira / all loans',
+  inputs: ['household_loans_moving_rate', 'company_loans_moving_rate'],
+  maths: {
+    tex: String.raw`f_p = \dfrac{C + O}{L_p}, \quad f_c = (1 - x)\,\dfrac{L_{own}}{L_c}`,
+    where: [
+      'f_p: part for people',
+      'C: cards',
+      'O: overdrafts',
+      'L_p: all that people owe to banks',
+      'f_c: part for companies',
+      'x: part of loans in lira with a fixed rate',
+      'L_own: loans of companies in lira',
+      'L_c: all that companies owe to banks here',
+    ],
+  },
+};
+export const loansSetAnewDue: Method = {
+  id: 'm_loans_set_anew_due',
+  title: 'Which part of the other loans gets a new rate in a year, by when they are due',
+  explanation:
+    'A loan that is paid back is mostly replaced by a new one at the rate of the day. So what comes due tells how fast new rates reach what is owed. We calculate which part of today’s loans is left after a year, and then the equal part that has to get a new rate each month to leave just that. Twelve of these are the yearly part.\n\nWhere a register shows how much is due within a year, we take that. Where only the average time that is left is known, we take the loans to be repaid in equal parts. Such a loan has a third of its whole time left on average.\n\nThis is a guess of ours, since nobody publishes what is really lent again.',
+  formula:
+    'set anew = 12 x (1 - left^(1/12)); left = 1 - due within a year / owed, or (1 - 12 / (3 x months left))^2',
+  inputs: ['household_loans_set_anew', 'company_loans_set_anew'],
+  maths: {
+    tex: String.raw`a = 12\,\bigl(1 - r^{1/12}\bigr), \quad r = 1 - \dfrac{D}{R} \ \text{or}\ \Bigl(1 - \dfrac{12}{3m}\Bigr)^{2}`,
+    where: [
+      'a: part of the other loans that gets a new rate in a year',
+      "r: part of today's loans that is left after a year",
+      'D: due within a year',
+      "R: loans that don't follow the bank",
+      'm: months that fixed loans still run on average',
     ],
   },
 };

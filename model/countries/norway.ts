@@ -633,6 +633,16 @@ export const norway = countryModel({
     profitTax: by.companies.profitTax.of(0.22, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.23208, 2025),
     debtService: by.companies.debtService.of(0.364, 2026),
+    businessesClose: table.companies.businessesClose.NOR,
+    businessesOpen: table.companies.businessesOpen.NOR,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.NOR,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.NOR,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.NOR,
+    employersClose: table.companies.employersClose.NOR,
+    employersOpen: table.companies.employersOpen.NOR,
+    employersLeftAfter1: table.companies.employersLeftAfter1.NOR,
+    employersLeftAfter3: table.companies.employersLeftAfter3.NOR,
+    employersLeftAfter5: table.companies.employersLeftAfter5.NOR,
   },
 
   farms: {

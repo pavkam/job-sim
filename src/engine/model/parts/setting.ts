@@ -16,6 +16,7 @@ import { sumOf } from '../numbers';
 import { readRules } from '../rules';
 import type { Abroad, Probe } from '../simulation';
 import type { Start } from '../start';
+import { ofLastingDollar } from './ends';
 
 export interface Given {
   readonly country: Country;
@@ -69,6 +70,9 @@ export function settingOf(given: Given) {
   const kept = start.gdp / (start.gdp + Math.max(0, start.imports));
   const missing = probe?.missing;
   const stateCut = (month: number): number => (probe?.stateCut ?? 0) - (missing?.state[month] ?? 0);
+  const lasting = probe?.newRules?.lasting;
+  /** Of a dollar that lasts, what people spend. Under the new rules only. */
+  const spentOfLasting = lasting && ofLastingDollar(lasting, atStart.partSpent());
   const alone = probe?.alone ?? (probe?.stateCut !== undefined || missing !== undefined);
 
   return {
@@ -92,6 +96,8 @@ export function settingOf(given: Given) {
     kept,
     missing,
     stateCut,
+    spentOfLasting,
+    ofLasting: spentOfLasting?.workers,
     alone,
   };
 }

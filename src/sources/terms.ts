@@ -250,6 +250,17 @@ export const TERMS: readonly Terms[] = [
     note: 'This app is free and earns nothing. The shares by country in data/facts/economy_invoicing.csv stay under this licence.',
   },
   {
+    id: 'bcb-scr',
+    name: 'SCR.data of the central bank of Brazil',
+    publisher: /^Banco Central do Brasil, SCR\.data/,
+    licence: 'Open Database License (ODbL) 1.0',
+    url: 'https://opendatacommons.org/licenses/odbl/1-0/',
+    asks: 'Anyone may use the numbers, also for money. Who shows results made from them has to name the database and its licence. Who passes on the database, or one made from it, has to do so under the same licence.',
+    credit:
+      'Contains information from SCR.data of the Banco Central do Brasil (dadosabertos.bcb.gov.br/dataset/scr_data), which is made available here under the Open Database License (ODbL).',
+    note: 'We added up one month into four parts, for Brazil alone. The database itself isn’t in this app, and no figure for another country is made from it.',
+  },
+  {
     id: 'us',
     name: 'Offices of the United States',
     publisher: /^U\.S\./,

@@ -25,7 +25,7 @@ import { simulate } from '../model/run';
 import { prepare } from '../model/start';
 import { TAXONOMY } from '../taxonomy';
 import type { NewRules } from '../model/simulation';
-import { apart, byGroup, NEW_RULES, openProofs } from './cases';
+import { apart, byGroup, NEW_RULES, openProofs, spentOfLasting } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { library } = openProofs(path =>
@@ -256,6 +256,7 @@ describe('incomes with a payer', () => {
   // Theory: who is on benefits and finds work no longer gets them. The state saves what they lose, and with c spent of every dollar
   // spending is lower by c times that (H19). As many jobs come as go here. Half as many on benefits at the start changes nothing
   // but this payment in the first month, since who loses a job has a right of their own (benefit_right_after_job_loss).
+  // Under the new rules a part of that is taken for lasting in the first month already, and of it people spend what they do for good.
   const endsWithWork = async (newRules?: NewRules): Promise<void> => {
     const c = 0.5;
     const swap = (where: string): Scenario => {
@@ -277,7 +278,15 @@ describe('incomes with a payer', () => {
       if (!(kept > 1e6)) {
         throw new Error(`Nobody on benefits found work in ${where}, so this shows nothing`);
       }
-      expect(partMoved(all, half, 'consumption', 'pay', 1) / kept, where).toBeCloseTo(c, 5);
+      const country = await library.country(where);
+      const learned = 1 / Math.max(1, factOf(country, 'slump_months')!.value);
+      const forGood = newRules?.lasting
+        ? Math.max(c, spentOfLasting(all, country, newRules.lasting).workers)
+        : c;
+      expect(partMoved(all, half, 'consumption', 'pay', 1) / kept, where).toBeCloseTo(
+        c + learned * (forGood - c),
+        5,
+      );
     }
   };
   // Finding F23. An error thrown above would pass here too, so the same payment is looked at under the new rules, where it must hold.

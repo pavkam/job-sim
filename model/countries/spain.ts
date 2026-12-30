@@ -630,6 +630,16 @@ export const spain = countryModel({
         'With sales of 20 million euros or more it is 50%, with 60 million or more 25% (Ley 27/2014, additional provision 15)',
       ),
     ),
+    businessesClose: table.companies.businessesClose.ESP,
+    businessesOpen: table.companies.businessesOpen.ESP,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.ESP,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.ESP,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.ESP,
+    employersClose: table.companies.employersClose.ESP,
+    employersOpen: table.companies.employersOpen.ESP,
+    employersLeftAfter1: table.companies.employersLeftAfter1.ESP,
+    employersLeftAfter3: table.companies.employersLeftAfter3.ESP,
+    employersLeftAfter5: table.companies.employersLeftAfter5.ESP,
   },
 
   farms: {

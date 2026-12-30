@@ -1,0 +1,14 @@
+method_id,title,explanation,formula,inputs
+m_loans_moving_rate_contract,"Which part of running loans follows the bank’s rate, by contract","The central bank keeps a register of single loans, which says for each what its rate is tied to. We add up the loans that are tied to the rate of the central bank, or to the rate between banks for a day, which stays next to it. We divide them by all loans.
+
+Loans tied to another rate aren’t counted. Loans made for less than a year aren’t added either, unlike in the euro area: the register shows when a loan is due but not for how long it was made. They are in the part that gets a new rate soon.",follow = loans tied to the bank’s rate / all loans,household_loans_moving_rate|company_loans_moving_rate
+m_loans_moving_rate_rule,"Which part of running loans follows the bank’s rate, put together from a report","The central bank doesn’t publish this part for people and for companies. We put it together from single figures in its report.
+
+People: the highest rate on cards and overdrafts is set by a rule that moves with the bank’s rate, and the report says that their rates follow it. So we count both as following, and all other loans as fixed.
+
+Companies: the report says which part of all loans in lira has a fixed rate. We take the same part for companies. Their loans in foreign money follow rates abroad, so they count among the loans that don’t follow.",people = (cards + overdrafts) / all loans; companies = (1 - fixed part) x loans in lira / all loans,household_loans_moving_rate|company_loans_moving_rate
+m_loans_set_anew_due,"Which part of the other loans gets a new rate in a year, by when they are due","A loan that is paid back is mostly replaced by a new one at the rate of the day. So what comes due tells how fast new rates reach what is owed. We calculate which part of today’s loans is left after a year, and then the equal part that has to get a new rate each month to leave just that. Twelve of these are the yearly part.
+
+Where a register shows how much is due within a year, we take that. Where only the average time that is left is known, we take the loans to be repaid in equal parts. Such a loan has a third of its whole time left on average.
+
+This is a guess of ours, since nobody publishes what is really lent again.","set anew = 12 x (1 - left^(1/12)); left = 1 - due within a year / owed, or (1 - 12 / (3 x months left))^2",household_loans_set_anew|company_loans_set_anew

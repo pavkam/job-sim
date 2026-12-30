@@ -567,6 +567,16 @@ export const slovakia = countryModel({
     borrowed: by.companies.borrowed.of(0.454, 2025),
     profitTax: by.companies.profitTax.of(0.24, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.14868, 2025),
+    businessesClose: table.companies.businessesClose.SVK,
+    businessesOpen: table.companies.businessesOpen.SVK,
+    businessesLeftAfter1: table.companies.businessesLeftAfter1.SVK,
+    businessesLeftAfter3: table.companies.businessesLeftAfter3.SVK,
+    businessesLeftAfter5: table.companies.businessesLeftAfter5.SVK,
+    employersClose: table.companies.employersClose.SVK,
+    employersOpen: table.companies.employersOpen.SVK,
+    employersLeftAfter1: table.companies.employersLeftAfter1.SVK,
+    employersLeftAfter3: table.companies.employersLeftAfter3.SVK,
+    employersLeftAfter5: table.companies.employersLeftAfter5.SVK,
   },
 
   farms: {

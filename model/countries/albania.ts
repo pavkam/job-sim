@@ -563,6 +563,7 @@ export const albania = countryModel({
     capital: estimatedBy(method.capitalFill),
     profitTax: by.companies.profitTax.of(0.15, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.15549, 2025),
+    businessesOpen: table.companies.businessesOpen.ALB,
   },
 
   farms: {

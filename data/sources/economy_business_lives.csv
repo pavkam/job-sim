@@ -1,0 +1,6 @@
+source_id,title,publisher,url,accessed,licence
+eurostat_bd_size,"Business demography by size class and activity, from 2021 on",Eurostat,https://ec.europa.eu/eurostat/databrowser/view/bd_size/default/table,2026-12-30,CC BY 4.0
+eurostat_bd_9bd_sz_cl_r2,"Business demography by size class and activity, 2004 to 2020",Eurostat,https://ec.europa.eu/eurostat/databrowser/view/bd_9bd_sz_cl_r2/default/table,2026-12-30,CC BY 4.0
+eurostat_bd_salge1_size,"Employer business demography by size class and activity, from 2021 on",Eurostat,https://ec.europa.eu/eurostat/databrowser/view/bd_salge1_size/default/table,2026-12-30,CC BY 4.0
+eurostat_bd_9fh_sz_cl_r2,"Employer business demography by size class and activity, 2004 to 2020",Eurostat,https://ec.europa.eu/eurostat/databrowser/view/bd_9fh_sz_cl_r2/default/table,2026-12-30,CC BY 4.0
+census_bds,Business Dynamics Statistics 2023,U.S. Census Bureau,https://www.census.gov/programs-surveys/bds.html,2026-12-30,Public domain (US government)
