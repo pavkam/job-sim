@@ -24,6 +24,10 @@ export const hungary = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(76.724, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(50.5, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(28.8, 2026, {
+      note: note.yearsLeftAtMiddleAge4,
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(16.45, 2021),
     beliefs: by.population.beliefs.of(

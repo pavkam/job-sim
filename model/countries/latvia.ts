@@ -24,6 +24,10 @@ export const latvia = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(76.429, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(51.7, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(28.1, 2026, {
+      note: 'At the age of 51.7, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(15.21, 2021),
     beliefs: by.population.beliefs.of({ christian: 0.764, other: 0.236 }, 2017, {

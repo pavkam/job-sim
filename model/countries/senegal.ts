@@ -28,6 +28,10 @@ export const senegal = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0251, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.0325, 2024),
     yearsOfLife: by.population.yearsOfLife.of(68.924, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(33.9, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(39.8, 2026, {
+      note: note.yearsLeftAtMiddleAge2,
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(6.76, 2021),
     beliefs: by.population.beliefs.of({ christian: 0.027, muslim: 0.972 }, 2019, {

@@ -24,6 +24,10 @@ export const portugal = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(82.383, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(53.3, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(31.3, 2026, {
+      note: 'At the age of 53.3, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(11.52, 2021),
     beliefs: by.population.beliefs.of(

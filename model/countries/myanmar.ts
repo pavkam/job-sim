@@ -25,6 +25,10 @@ export const myanmar = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(67.095, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(40.9, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(32.4, 2026, {
+      note: 'At the age of 40.9, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(2.89, 2021),
     beliefs: by.population.beliefs.of(

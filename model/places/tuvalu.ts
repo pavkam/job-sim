@@ -24,6 +24,10 @@ export const tuvalu = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(67.259, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(40.1, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(32, 2026, {
+      note: 'At the age of 40.1, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
       { christian: 0.942, unaffiliated: 0.004, other: 0.054 },

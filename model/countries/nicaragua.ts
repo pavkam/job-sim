@@ -30,6 +30,10 @@ export const nicaragua = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0084, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.0104, 2024),
     yearsOfLife: by.population.yearsOfLife.of(75.1, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(37.6, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(40.3, 2026, {
+      note: 'At the age of 37.6, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.24, 2021),
     beliefs: by.population.beliefs.of(

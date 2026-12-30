@@ -24,6 +24,10 @@ export const palau = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(69.383, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(47, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(27.4, 2026, {
+      note: 'At the age of 47.0, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of({ christian: 0.778, muslim: 0.049, other: 0.174 }, 2020, {
       at: 'The World Factbook, edition of January 2026, australia-oceania/ps, People and Society: Religions',

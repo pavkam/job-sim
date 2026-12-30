@@ -28,6 +28,10 @@ export const brazil = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0108, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.0136, 2024),
     yearsOfLife: by.population.yearsOfLife.of(76.023, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(43.7, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(36, 2026, {
+      note: 'At the age of 43.7, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.59, 2021),
     beliefs: by.population.beliefs.of(
@@ -813,6 +817,7 @@ export const brazil = countryModel({
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    holds: estimatedBy(method.wealthMoreGuess),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentShare),
     homes: estimatedBy(method.tenantsFilled),

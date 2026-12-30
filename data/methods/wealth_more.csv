@@ -1,0 +1,7 @@
+method_id,title,explanation,formula,inputs
+m_wealth_more,"What households own by kind, outside the European Union","We add up six kinds of things that all households of a country own, and give each as a part of the six together. Listed shares with investment funds; other companies; homes with their land; bank deposits and cash; bonds; life insurance and pensions. Debts are not taken off. Everything is from the balance sheets that countries report to the OECD, of the same year.",part = what is owned of this kind / all six kinds,wealth_by_asset
+m_wealth_more_guess,"What households own by kind, where the worth of homes is a guess","Money, bonds, shares and pensions are published. For what homes and their land are worth the OECD has no figure. We take it from similar countries, as years of what a country makes. Tried on 28 countries as if we didn't know them, half are off by less than 33% and nine in ten by less than 88%.
+
+The range in each note is for homes worth 1.2 and 3.7 years of what a country makes. Eight in ten countries lie between the two. All other parts move with it, because they are parts of the same whole.
+
+Where a country gives only all shares together, we take 14% of them as listed, the middle of the countries that say.",homes = GDP x median(homes / GDP of similar countries); part = what is owned of this kind / all six kinds,wealth_by_asset

@@ -4,6 +4,7 @@ import type { Abroad, Missing } from './simulation';
 import type { Book } from './book';
 import { beginCapital } from './capital';
 import type { CapitalPerPlace } from './capitalPerPlace';
+import type { LoansHere } from './loansHere';
 import {
   BUYERS,
   EVERYONE,
@@ -58,6 +59,11 @@ export interface DemandSetup {
   readonly ownersSpending?: OwnersSpending;
   /** What people at work spend of a change in their pay. Without it, the same part whether it lasts or not. */
   readonly workersSpending?: WorkersSpending;
+  /**
+   * What people spend more this month because loans that they already have cost less, dollars a year. With it the bank's rate moves what
+   * people spend through this alone. Without it, by what money.ts adds.
+   */
+  readonly byLoans?: LoansHere['spend'];
 }
 
 export interface Demand {
@@ -164,7 +170,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     byBuyer[OWNERS] =
       byOwners + byOwnersAbroad + byProfitsAbroad + byInterest - now.rent.landlordsCut;
     // The rate comes last, so that the sum of today's terms keeps its order.
-    const byRate = money.spendingPush;
+    const byRate = setup.byLoans?.(month, money) ?? money.spendingPush;
     const byWorry = -sumOf(now.savedOutOfWorry);
     // Pay that buys more is spent as pay is.
     const byPrices = byWorkers?.byPrices ?? pricesGainKept * perPay;

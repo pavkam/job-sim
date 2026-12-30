@@ -23,6 +23,10 @@ export const palestine = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(69.213, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(34.8, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(44.3, 2026, {
+      note: 'At the age of 34.8, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(0.65, 2021),
     beliefs: by.population.beliefs.of(

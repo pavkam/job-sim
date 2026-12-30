@@ -26,6 +26,10 @@ export const belize = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(73.739, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(37.2, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(38.8, 2026, {
+      note: 'At the age of 37.2, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.18, 2021),
     beliefs: by.population.beliefs.of(

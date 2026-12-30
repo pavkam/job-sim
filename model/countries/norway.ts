@@ -24,6 +24,10 @@ export const norway = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(83.161, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(48.6, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(36.2, 2026, {
+      note: 'At the age of 48.6, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(13.19, 2021),
     beliefs: by.population.beliefs.of({ christian: 0.744, muslim: 0.031, other: 0.225 }, 2021, {

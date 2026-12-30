@@ -24,6 +24,10 @@ export const france = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(82.98, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(51.4, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(34, 2026, {
+      note: 'At the age of 51.4, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(16.58, 2021),
     beliefs: by.population.beliefs.of(

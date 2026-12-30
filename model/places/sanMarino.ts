@@ -24,6 +24,10 @@ export const sanMarino = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(85.817, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(54.3, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(32.7, 2026, {
+      note: 'At the age of 54.3, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     cameFrom: by.population.cameFrom.of(
       {

@@ -10,6 +10,15 @@ export const guernsey = placeOnMap({
   region: 'Europe and Central Asia',
   incomeLevel: 'High income',
 
+  // Who lives there
+
+  population: {
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(52.2, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(32.9, 2026, {
+      note: 'At the age of 52.2, if people of each age go on dying as often as now',
+    }),
+  },
+
   // Who loses a job, and who leaves work
 
   leavingWork: {

@@ -25,6 +25,10 @@ export const somalia = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(58.967, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(32.3, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(38.3, 2026, {
+      note: 'At the age of 32.3, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.96, 2021),
     beliefs: by.population.beliefs.of({ muslim: 0.999, other: 0.001 }, 2020, {

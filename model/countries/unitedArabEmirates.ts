@@ -26,6 +26,10 @@ export const unitedArabEmirates = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(83.069, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(35.6, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(48.6, 2026, {
+      note: 'At the age of 35.6, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(1.71, 2021),
     beliefs: by.population.beliefs.of(

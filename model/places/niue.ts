@@ -13,6 +13,10 @@ export const niue = placeOnMap({
   // Who lives there
 
   population: {
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(48.7, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(26.5, 2026, {
+      note: 'At the age of 48.7, if people of each age go on dying as often as now',
+    }),
     beliefs: by.population.beliefs.of(
       { christian: 0.125, unaffiliated: 0.037, other: 0.837 },
       2017,

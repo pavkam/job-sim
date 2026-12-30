@@ -1,5 +1,6 @@
 /** What all parts of a run read and none of them changes: the country at its start, the rules, and the series that they write to. */
 import {
+  BAND_IDS,
   factOf,
   GROUP_IDS,
   yearCount,
@@ -18,6 +19,7 @@ import type { Abroad, Probe } from '../simulation';
 import type { Start } from '../start';
 import { beginOwnersSpending } from '../ownersSpending';
 import { ofLastingDollar } from './ends';
+import { beginLoansHere } from '../loansHere';
 
 export interface Given {
   readonly country: Country;
@@ -82,6 +84,17 @@ export function settingOf(given: Given) {
       ofLasting: spentOfLasting.owners,
       abroad: atStart.ownedAbroad,
     });
+  /** Under the new rules only: the loans that people and companies already have. */
+  const loansHere = probe?.newRules?.interest
+    ? beginLoansHere({
+        country,
+        from: scenario.from,
+        months,
+        gdp0,
+        usualRise,
+        spentByShort: effects.ofBand('mpc_by_band', BAND_IDS[0]),
+      })
+    : undefined;
   const alone = probe?.alone ?? (probe?.stateCut !== undefined || missing !== undefined);
 
   return {
@@ -107,6 +120,7 @@ export function settingOf(given: Given) {
     stateCut,
     spentOfLasting,
     ownersSpending,
+    loansHere,
     ofLasting: spentOfLasting?.workers,
     alone,
   };

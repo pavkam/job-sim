@@ -25,6 +25,10 @@ export const mauritania = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(68.713, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(33.7, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(39.6, 2026, {
+      note: 'At the age of 33.7, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(2.71, 2021),
     beliefs: by.population.beliefs.of({ muslim: 1 }, 2026, {

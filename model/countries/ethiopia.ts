@@ -29,6 +29,8 @@ export const ethiopia = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0291, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.0396, 2024),
     yearsOfLife: by.population.yearsOfLife.of(67.603, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(33.1, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(40.9, 2026),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(6.07, 2021),
     beliefs: by.population.beliefs.of({ christian: 0.673, muslim: 0.313, other: 0.014 }, 2016, {

@@ -29,6 +29,10 @@ export const rwanda = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0262, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.0323, 2024),
     yearsOfLife: by.population.yearsOfLife.of(68.017, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(34.7, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(38.1, 2026, {
+      note: 'At the age of 34.7, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.68, 2021),
     beliefs: by.population.beliefs.of(

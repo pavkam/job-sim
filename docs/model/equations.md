@@ -521,7 +521,7 @@ That a gap closes as past slumps did is judgement. The rest follows from the ban
 
 ### Loans that are running
 
-What a move of the bank's rate does to loans that people and companies already have, and to money in banks ([the design](rate.md)). A pure part, not tied into a run yet ([runningLoans.ts](../../src/engine/model/runningLoans.ts)). Proofs in [runningLoans.test.ts](../../src/engine/proofs/runningLoans.test.ts), for 200 drawn countries and stories. For each kind of loan $k$: $D_k$ what is owed, $\phi_k$ the part whose contract follows the bank, $q_k$ the part of the others whose rate is set anew each month, for $n_k$ years, and $d_k\lambda_k$ what is lost in a year. $\Delta i_m$ is how far the bank's rate stands from its start, and $\Delta\bar\imath_m(n)$ how far its mean over the next $n$ years does, as everybody expects it. The mean rate of the loans that don't follow has moved by $z_k$, and borrowers pay more by $\Delta X_k$ dollars a year:
+What a move of the bank's rate does to loans that people and companies already have, and to money in banks ([the design](rate.md)). A pure part ([runningLoans.ts](../../src/engine/model/runningLoans.ts)), in runs behind [the switch](#the-switch-of-the-new-rules) only. Proofs in [runningLoans.test.ts](../../src/engine/proofs/runningLoans.test.ts), for 200 drawn countries and stories. For each kind of loan $k$: $D_k$ what is owed, $\phi_k$ the part whose contract follows the bank, $q_k$ the part of the others whose rate is set anew each month, for $n_k$ years, and $d_k\lambda_k$ what is lost in a year. $\Delta i_m$ is how far the bank's rate stands from its start, and $\Delta\bar\imath_m(n)$ how far its mean over the next $n$ years does, as everybody expects it. The mean rate of the loans that don't follow has moved by $z_k$, and borrowers pay more by $\Delta X_k$ dollars a year:
 
 $$
 \Delta X_{k,m} = D_{k,m}\,\big(\phi_k\,\Delta i_m + (1 - \phi_k)\,z_{k,m}\big), \qquad z_{k,m} = z_{k,m-1} + a_{k,m}\left(\frac{\Delta\bar\imath_m(n_k)}{1 - d_k\lambda_k} - z_{k,m-1}\right)
@@ -538,6 +538,28 @@ What borrowers pay more, funds here and lenders abroad get on their part of the 
 - **RL5. A new loan brings back what the bank paid for it and its costs, after what fails**: $(1 - d\lambda)(1 + L) = 1 + f + k$. So with free money it still costs at least $k$. Identity.
 - **RL6. No saver loses more than the bank paid them**: nobody pays to have money at the bank. Judgement: some banks did charge companies.
 - **RL7. What savers don't lose at that floor, the owners of the banks lose**, in the same month, and RL1 still holds. Identity.
+
+**In a run**, behind the switch ([loansHere.ts](../../src/engine/model/loansHere.ts)): home loans, other loans of people, and bank loans of companies. $\phi$ is `household_loans_moving_rate` or `company_loans_moving_rate`. With $Q$ the part of the others that gets a new rate in a year (`household_loans_set_anew`, `company_loans_set_anew`), $q = Q/12$ and $n = 1/Q$, since a part $1/n$ of loans whose rate is set for $n$ years comes due each year. Where home loans have figures of their own, the other loans have the rest. As much is owed as at the start, after inflation, so where prices rise some of it is always new. What people spend more is
+
+$$
+\Delta C_m = -c \sum_k s_k\,\Delta X_{k,m}
+$$
+
+with $s_k$ the part of these loans owed by people who are short of money (`short_of_money_owe_home_loans`, `short_of_money_owe_other_loans`) and $c$ what the poorest tenth spends of a dollar (`mpc_by_band`, 0.7), so that a dollar counts alike in the same hands wherever it comes from. The other end is $c = 1$. The half of `rate_on_gdp` that moved spending is out there.
+
+- **Nobody else answers yet.** Owners and savers with something put aside answer to the rate itself, by [another rule](#what-owners-spend-when-the-rate-moves) that isn't in a run. Until it is, borrowers who are short spend more and nobody who gets less spends less. That leans one way. Who lives on interest is left out by both.
+- The lenders are banks here and their savers, funds, and lenders abroad. They stand together, since nobody splits them by country: what people owe is counted for every lender, and in the United States much of the home loans belongs to investors. A part of this interest does cross the border and isn't in the country's account with others yet.
+- Bonds of companies are left out: nobody says how fast they get a new rate. Loans in foreign money (`loans_in_foreign_currency_by_borrower`) are left out too, since the bank here never sets their rate: $D$ is what is owed in home money, and $\phi$ is counted over that. Where nobody knows how much that is, all counts as home money. For Turkey $Q$ of companies still has these loans below the line, so there too little moves. It moves no spending.
+- Where it isn't known how fast the other loans get a new rate, only those that follow the bank count. That is the least that moves. Where neither is known, nothing moves and the old line doesn't come back. So far there are figures for 22 countries.
+- In the euro area $Q$ is what was signed in a year over what is owed, so growth of all loans is in it and it is somewhat too high. In Brazil and Turkey it comes from when running loans fall due, and it isn't.
+- **RL8. What borrowers pay more is what lenders get more**, in every month, with the lender's side counted loan by loan from the month each was signed. Six real countries, a point of rate held for good. Identity.
+- **RL9. Only people who are short of money spend less**, by between the least and the most $c\,s_k$ of what people pay more. From theory: who has something put aside doesn't live from month to month.
+- **RL10. Where nobody knows which loans follow the bank, the rate moves no spending.** Identity.
+- **RL11. Where nobody knows how fast the others get a new rate, less moves than with that figure.** Consequence.
+- **RL12. No country owes more than its facts say, and all parts lie between 0 and 1.** All countries. Identity.
+- **RL13. However long a move lasts, no loan in foreign money takes the rate of the bank here.** All countries with the figures. Identity.
+
+Proofs in [loansHere.test.ts](../../src/engine/proofs/loansHere.test.ts).
 
 ### What capital costs
 
@@ -580,7 +602,7 @@ That $\sigma$ is the same at every mix is judgement. Work that machines do alone
 - **CP1. A higher rate lowers investment, and more so where people expect it to stay.** Six real countries at rest. Consequence of building for the life of a machine.
 - **CP2. Where one of the four facts is missing, the rate moves no investment.** Identity.
 - **CP3. A bank that never moves, and prices that nobody expects to move, give the run without this rule**, to the last bit, with 4% of jobs lost a year for five years. Identity. A bank that never moves isn't enough: where prices are expected to fall, capital gets dearer all the same.
-- **CP4. Without a path of the rate the run stops with an error**, and no force goes missing without a word.
+- **CP4. Without a path of the rate the run stops with an error**, and no force goes missing without a word. The same for loans.
 
 Proofs in [capitalPerPlace.test.ts](../../src/engine/proofs/capitalPerPlace.test.ts).
 
@@ -711,7 +733,7 @@ $A_j$ is what they own of each thing at the start: money at the bank has $n = 0$
 
 ### The switch of the new rules
 
-New places, owners who spend, the rate through what is owed and a state that answers go live together, after a table of all countries. Until then they stand, each with its own name so that it can also run alone (what capital costs only together with the path of the rate), behind one switch (`NewRules` in [simulation.ts](../../src/engine/model/simulation.ts)), read only where the parts are put together. Off, a run is today's to the last bit (`golden.test.ts`, before against after). On, [newRules.test.ts](../../src/engine/proofs/newRules.test.ts) asks at both ends of what theory leaves open:
+New places, owners who spend, the rate through what is owed and a state that answers go live together, after a table of all countries. Until then they stand, each with its own name so that it can also run alone (what capital and loans cost only together with the path of the rate), behind one switch (`NewRules` in [simulation.ts](../../src/engine/model/simulation.ts)), read only where the parts are put together. Off, a run is today's to the last bit (`golden.test.ts`, before against after). On, [newRules.test.ts](../../src/engine/proofs/newRules.test.ts) asks at both ends of what theory leaves open:
 
 - **L1** in every country: without a shock nothing moves.
 - **H16 and H17b**: what the state pays less in interest, its lenders get less, to the dollar.

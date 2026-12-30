@@ -65,7 +65,7 @@ export interface Missing {
  * The set of new rules that waits for its table of all countries: the path of the rate that everybody expects, owners who spend, new
  * places, the bank's rate through what is owed, a state that answers (docs/model/map.md). One switch for all, never shown in the app.
  * Only the files that put the parts together (parts/, atStart.ts) read it and choose. What theory leaves open has two ends here, and no
- * middle. Each rule can be on alone, to see what it does by itself, but `investment` needs `rate`. What isn't named is today's rule. Switch and old rules go once the
+ * middle. Each rule can be on alone, to see what it does by itself, but `investment` and `interest` need `rate`. What isn't named is today's rule. Switch and old rules go once the
  * set is live.
  */
 export interface NewRules {
@@ -80,6 +80,11 @@ export interface NewRules {
   readonly lasting?: 'alike' | 'pile up';
   /** How the bank's rate reaches what companies invest: through what capital costs (capitalPerPlace.ts). Only with `rate`, whose path it reads. */
   readonly investment?: 'by what capital costs';
+  /**
+   * How the bank's rate reaches what people spend: through the interest on loans that they already have (loansHere.ts). Only with
+   * `rate`, whose path it reads. What owners spend when the rate moves isn't in it: until that has its rule, they don't answer at all.
+   */
+  readonly interest?: 'from who pays to who gets it';
   /** Who was on benefits before the shock and finds work no longer spends them (paidBefore.ts). */
   readonly endedBenefits?: 'not spent';
 }

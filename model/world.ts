@@ -119,6 +119,24 @@ export const wholeWorld: World = {
         note.lifeExpectancy,
       ),
     ),
+    middleAgeOfAdults: modelled(
+      years(42.3),
+      from.unWpp2024Ages.at(
+        'World Population Prospects 2024, medium variant, 2026, both sexes: PopulationByAge5GroupSex',
+        2026,
+        note.adultMiddleAge,
+      ),
+      method.lifeYears,
+    ),
+    yearsLeftAtMiddleAge: modelled(
+      years(36.8),
+      from.unWpp2024Ages.at(
+        'World Population Prospects 2024, medium variant, 2026, both sexes: life expectancy at exact age, between the two nearest fifth birthdays',
+        2026,
+        'At the age of 42.3, if people of each age go on dying as often as now',
+      ),
+      method.lifeYears,
+    ),
     deathsOfWorkingAge: estimated(
       per100k(346.3),
       method.workingAgeDeathsFromAdultMortality,

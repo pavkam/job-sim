@@ -28,6 +28,10 @@ export const chad = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0504, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.0618, 2024),
     yearsOfLife: by.population.yearsOfLife.of(55.238, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(32.3, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(35.7, 2026, {
+      note: 'At the age of 32.3, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(5.21, 2021),
     beliefs: by.population.beliefs.of(

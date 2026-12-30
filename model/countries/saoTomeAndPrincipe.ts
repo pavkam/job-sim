@@ -26,6 +26,10 @@ export const saoTomeAndPrincipe = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(69.905, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(35, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(38, 2026, {
+      note: 'At the age of 35.0, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(0.86, 2021),
     beliefs: by.population.beliefs.of(

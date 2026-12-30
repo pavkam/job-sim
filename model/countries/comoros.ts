@@ -30,6 +30,10 @@ export const comoros = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0318, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.038, 2024),
     yearsOfLife: by.population.yearsOfLife.of(67.023, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(36.1, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(36.4, 2026, {
+      note: 'At the age of 36.1, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(6, 2021),
     beliefs: by.population.beliefs.of({ christian: 0.006, muslim: 0.981, other: 0.014 }, 2020, {

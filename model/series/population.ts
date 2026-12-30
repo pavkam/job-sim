@@ -18,6 +18,18 @@ export const netMigration = models(
   'World Bank SM.POP.NETM over SP.POP.TOTL, mean of 2015-{year} (10 years)',
   { error: noneKnown, note: note.netMigrationRate, method: method.netMigrationRate },
 );
+export const middleAgeOfAdults = models(
+  'years',
+  from.unWpp2024Ages,
+  'World Population Prospects 2024, medium variant, {year}, both sexes: PopulationByAge5GroupSex',
+  { error: noneKnown, note: note.adultMiddleAge, method: method.lifeYears },
+);
+export const yearsLeftAtMiddleAge = models(
+  'years',
+  from.unWpp2024Ages,
+  'World Population Prospects 2024, medium variant, {year}, both sexes: life expectancy at exact age, between the two nearest fifth birthdays',
+  { error: noneKnown, note: note.yearsLeftAtMiddleAge, method: method.lifeYears },
+);
 export const yearsOfLife = models(
   'years',
   from.wbWdiLifeExpectancy,

@@ -26,6 +26,10 @@ export const taiwan = countryModel({
         'Taiwan is not covered by the World Bank',
       ),
     ),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(50.5, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(32.7, 2026, {
+      note: note.yearsLeftAtMiddleAge4,
+    }),
     deathsOfWorkingAge: estimatedBy(method.taiwanFromPeers),
     beliefs: by.population.beliefs.of(
       { christian: 0.039, unaffiliated: 0.182, buddhist: 0.353, other: 0.432 },

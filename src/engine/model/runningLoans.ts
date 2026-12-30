@@ -2,7 +2,7 @@
  * What a move of the central bank's rate does to loans that people and companies already have, and to their money in banks. A loan
  * keeps its rate until it is set anew, or follows the bank's at once if the contract says so. What borrowers pay less, somebody gets
  * less: funds and lenders abroad on what they lent, savers by what their bank pays them less, and the banks here the rest. All in
- * dollars a year against the start, so nothing moves while the bank stands still. Not tied into the run yet. See docs/model/rate.md,
+ * dollars a year against the start, so nothing moves while the bank stands still. In a run: loansHere.ts. See docs/model/rate.md,
  * part 1. The debt of the state has a book of its own (stateDebt.ts).
  */
 
@@ -56,6 +56,8 @@ export interface LoansMonth {
 /** What the move of the rate changes, dollars a year. Below 0 is less than at the start's rates. */
 export interface InterestMoved {
   readonly paid: Readonly<Record<Borrower, number>>;
+  /** The same by kind of loan, in the order of the start. */
+  readonly byKind: readonly number[];
   readonly got: {
     readonly savers: Readonly<Record<Saver, number>>;
     readonly funds: number;
@@ -105,7 +107,7 @@ export function beginRunningLoans(
       const paid = { households: 0, companies: 0 };
       const savers = { households: 0, companies: 0, abroad: 0 };
       let [funds, lendersAbroad, banks] = [0, 0, 0];
-      books.forEach((book, k) => {
+      const byKind = books.map((book, k) => {
         const { kind } = book;
         const isSet = owed[k]! * (1 - kind.follows);
         const kept = book.isSet * weighsMore * (1 - kind.setAnew);
@@ -121,6 +123,7 @@ export function beginRunningLoans(
         funds += more * kind.byFunds;
         lendersAbroad += more * kind.fromAbroad;
         banks += more * (1 - kind.byFunds - kind.fromAbroad);
+        return more;
       });
       savings.forEach((one, k) => {
         // Nobody pays to have money at the bank: the rate of savers stops at zero.
@@ -128,7 +131,7 @@ export function beginRunningLoans(
         savers[one.of] += more;
         banks -= more;
       });
-      return { paid, got: { savers, funds, lendersAbroad, banks } };
+      return { paid, byKind, got: { savers, funds, lendersAbroad, banks } };
     },
   };
 }

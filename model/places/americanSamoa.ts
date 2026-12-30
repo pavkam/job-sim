@@ -20,6 +20,10 @@ export const americanSamoa = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(72.992, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(44.1, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(31.9, 2026, {
+      note: 'At the age of 44.1, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
       { christian: 0.983, unaffiliated: 0.005, other: 0.005 },

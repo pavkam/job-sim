@@ -28,6 +28,10 @@ export const gabon = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0227, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.0291, 2024),
     yearsOfLife: by.population.yearsOfLife.of(68.511, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(36.8, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(36.7, 2026, {
+      note: note.yearsLeftAtMiddleAge3,
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.3, 2021),
     beliefs: by.population.beliefs.of(

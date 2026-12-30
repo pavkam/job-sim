@@ -28,6 +28,10 @@ export const mexico = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0108, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.0133, 2024),
     yearsOfLife: by.population.yearsOfLife.of(75.264, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(40.5, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(38.2, 2026, {
+      note: 'At the age of 40.5, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(6.95, 2021),
     beliefs: by.population.beliefs.of({ christian: 0.864, unaffiliated: 0.106 }, 2020, {
@@ -757,6 +761,26 @@ export const mexico = countryModel({
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    holds: measured(
+      share({
+        equity_listed: 0.1059,
+        business_unlisted: 0.01018,
+        housing: 0.6519,
+        deposits: 0.07567,
+        bonds: 0.0001466,
+        pensions: 0.1562,
+      }),
+      from.oecdHouseholdSheets.at(
+        'DSD_NASEC20@DF_T710R_A, MEX, S1M, assets, 2025; homes: DSD_NASEC10@DF_TABLE9B, N111N and N211N, 2025',
+        2025,
+        {
+          equity_listed: 'Investment funds are counted here although some hold bonds',
+          housing: 'With all land of households, also a little that is not under homes',
+          rest: '',
+        },
+      ),
+      method.wealthMore,
+    ),
     rent: by.households.rent.oecdRentsPaid.of(0.0275, 2025, {
       at: 'Actual rentals for housing (CP041, COICOP 1999), over final consumption of households and those that serve them (P3, S1M), current prices, 2025',
     }),

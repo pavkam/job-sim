@@ -21,6 +21,10 @@ export const britishVirginIslands = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(77.431, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(44.7, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(34.9, 2026, {
+      note: 'At the age of 44.7, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
       { christian: 0.816, unaffiliated: 0.079, hindu: 0.019, other: 0.086 },

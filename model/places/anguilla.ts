@@ -14,6 +14,10 @@ export const anguilla = placeOnMap({
   // Who lives there
 
   population: {
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(46.5, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(34.8, 2026, {
+      note: 'At the age of 46.5, if people of each age go on dying as often as now',
+    }),
     beliefs: by.population.beliefs.of(
       { christian: 0.92, unaffiliated: 0.045, other: 0.035 },
       2011,

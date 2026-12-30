@@ -29,6 +29,10 @@ export const thailand = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0069, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.0086, 2024),
     yearsOfLife: by.population.yearsOfLife.of(76.564, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(48, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(33.4, 2026, {
+      note: 'At the age of 48.0, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(16.59, 2021),
     beliefs: by.population.beliefs.of(

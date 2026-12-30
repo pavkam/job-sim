@@ -28,6 +28,10 @@ export const turkey = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0074, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.0087, 2024),
     yearsOfLife: by.population.yearsOfLife.of(77.421, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(43.4, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(36.5, 2026, {
+      note: 'At the age of 43.4, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(2.69, 2021),
     beliefs: by.population.beliefs.of({ muslim: 0.998, other: 0.002 }, 2026, {
@@ -717,6 +721,7 @@ export const turkey = countryModel({
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.251, 2025),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    holds: estimatedBy(method.wealthMoreGuess),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: by.households.rentByIncome.of(
       { q1: 0.086, q2: 0.059, q3: 0.053, q4: 0.041, q5: 0.033 },

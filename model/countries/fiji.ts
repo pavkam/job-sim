@@ -25,6 +25,10 @@ export const fiji = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(67.463, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(39.8, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(30.8, 2026, {
+      note: 'At the age of 39.8, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.27, 2021),
     beliefs: by.population.beliefs.of(

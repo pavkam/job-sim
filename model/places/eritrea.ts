@@ -24,6 +24,8 @@ export const eritrea = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(68.893, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(33.1, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(41.3, 2026),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(13.23, 2021),
     cameFrom: table.population.cameFrom.ERI,

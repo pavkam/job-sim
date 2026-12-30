@@ -26,6 +26,10 @@ export const centralAfricanRepublic = placeOnMap({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0523, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.0649, 2024),
     yearsOfLife: by.population.yearsOfLife.of(57.671, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(29.5, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(37.6, 2026, {
+      note: 'At the age of 29.5, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(9.19, 2021),
     beliefs: by.population.beliefs.of(

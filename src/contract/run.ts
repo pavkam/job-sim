@@ -201,6 +201,18 @@ export interface RunEarn {
   readonly belowPovertyLine?: Series;
 }
 
+/**
+ * What a move of the bank's rate changes in the interest on loans that were there already, by month, dollars a year against the rates
+ * of the start: below 0 is less. What is paid and what is got add up to the same in every month. The lenders are banks here and their
+ * savers, funds, and lenders abroad. They stand together, since nobody splits them by country. A part of it does cross the border and
+ * isn't in the country's account with others yet.
+ */
+export interface RunInterest {
+  /** Absent for whom nobody knows which loans follow the bank's rate. */
+  readonly paid: { readonly households?: Float64Array; readonly companies?: Float64Array };
+  readonly got: { readonly lenders: Float64Array };
+}
+
 export interface Run {
   readonly scenario: Scenario;
   readonly months: number;
@@ -219,6 +231,8 @@ export interface Run {
    * abroad and don't get paid out. Absent in a run of today's rules.
    */
   readonly giniAll?: Series;
+  /** Interest on running loans, from who pays it to who gets it. Absent in a run of today's rules. */
+  readonly interestMoved?: RunInterest;
   /** What tenants pay, where it is known who rents. */
   readonly rents?: RunRents;
   /**

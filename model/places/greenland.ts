@@ -21,6 +21,10 @@ export const greenland = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(70.273, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(44.8, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(30.7, 2026, {
+      note: 'At the age of 44.8, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     cameFrom: table.population.cameFrom.GRL,
     netMigration: by.population.netMigration.of(-0.00571, 2024),

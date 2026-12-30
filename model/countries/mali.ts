@@ -28,6 +28,10 @@ export const mali = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0433, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.0516, 2024),
     yearsOfLife: by.population.yearsOfLife.of(60.675, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(32.4, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(38.2, 2026, {
+      note: 'At the age of 32.4, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.16, 2021),
     beliefs: by.population.beliefs.of(

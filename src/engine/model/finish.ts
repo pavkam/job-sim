@@ -123,6 +123,14 @@ export function finishRun(
     ) as Record<GroupId, GroupSeries>,
     fifths: incomes.fifths.map(cut),
     ...(society.giniAll && { giniAll: cutSeries(society.giniAll) }),
+    ...(setting.loansHere && {
+      interestMoved: {
+        paid: Object.fromEntries(
+          Object.entries(setting.loansHere.interest.paid).map(([id, values]) => [id, cut(values)]),
+        ),
+        got: { lenders: cut(setting.loansHere.interest.got.lenders) },
+      },
+    }),
     ...(rents && {
       rents: {
         fifths: rents.fifths.map(cut),

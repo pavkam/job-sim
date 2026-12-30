@@ -60,6 +60,10 @@ export interface Population {
   readonly boysLostInFirstYear?: Known<'share'>;
   /** Years a newborn can expect to live. */
   readonly yearsOfLife?: Known<'years'>;
+  /** The age that half of all adults are younger than. */
+  readonly middleAgeOfAdults?: Known<'years'>;
+  /** Years that somebody of that age still has to live. */
+  readonly yearsLeftAtMiddleAge?: Known<'years'>;
   /** Deaths in a year among people aged 15 to 64. */
   readonly deathsOfWorkingAge: Known<'per 100,000'>;
   /** Suicides in a year. */

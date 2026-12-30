@@ -13,6 +13,10 @@ export const montserrat = placeOnMap({
   // Who lives there
 
   population: {
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(50.6, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(28.2, 2026, {
+      note: 'At the age of 50.6, if people of each age go on dying as often as now',
+    }),
     beliefs: by.population.beliefs.of(
       { christian: 0.838, muslim: 0.004, unaffiliated: 0.079, hindu: 0.012, other: 0.065 },
       2018,

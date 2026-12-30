@@ -28,6 +28,8 @@ export const burkinaFaso = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0392, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.0479, 2024),
     yearsOfLife: by.population.yearsOfLife.of(61.292, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(33.1, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(37.5, 2026),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.5, 2021),
     beliefs: by.population.beliefs.of(

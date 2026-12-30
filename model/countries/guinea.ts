@@ -29,6 +29,8 @@ export const guinea = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0532, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.066, 2024),
     yearsOfLife: by.population.yearsOfLife.of(60.904, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(33.1, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(38.5, 2026),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.82, 2021),
     beliefs: by.population.beliefs.of(

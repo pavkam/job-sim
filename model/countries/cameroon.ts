@@ -29,6 +29,10 @@ export const cameroon = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0358, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.0446, 2024),
     yearsOfLife: by.population.yearsOfLife.of(63.968, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(33.8, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(37.7, 2026, {
+      note: 'At the age of 33.8, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.5, 2021),
     beliefs: by.population.beliefs.of(

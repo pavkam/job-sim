@@ -1,4 +1,5 @@
 export { eatOutCheaply } from './eatOutCheaply';
+export { holds } from './holds';
 export { homeLoansSetAnew } from './homeLoansSetAnew';
 export { homes } from './homes';
 export { income } from './income';

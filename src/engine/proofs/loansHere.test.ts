@@ -1,0 +1,173 @@
+/** Interest on loans that are running, in whole runs of real countries. Equations: docs/model/equations.md. */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { emptyScenario, factOf, type Country, type IndicatorId, type Run } from '../../contract';
+import { calmingOf } from '../model/calming';
+import { loansOf } from '../model/loansHere';
+import type { NewRules } from '../model/simulation';
+import { openProofs } from './cases';
+
+const ROOT = join(import.meta.dirname, '../../..');
+const { library, places, runOf, heldAt } = openProofs(path =>
+  Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown),
+);
+const RULES: NewRules = { rate: 'stays', interest: 'from who pays to who gets it' };
+const COUNTRIES = ['BRA', 'TUR', 'USA', 'DEU', 'FIN', 'ESP'];
+const POINT = 0.01;
+
+const paidIn = ({ interestMoved }: Run, month: number): number =>
+  (interestMoved!.paid.households?.[month] ?? 0) + (interestMoved!.paid.companies?.[month] ?? 0);
+const spentByRate = ({ metrics: { consumption } }: Run, month: number): number =>
+  consumption.causes.find(({ id }) => id === 'rate')!.values[month]!;
+const without = (country: Country, ...missing: readonly IndicatorId[]): Country => ({
+  ...country,
+  facts: Object.fromEntries(
+    Object.entries(country.facts).filter(([key]) => !missing.some(id => id === key)),
+  ),
+});
+
+/**
+ * The books of a lender of all of it, kept loan by loan: what each month signed, at which rate, and what is still owed of it. A
+ * rate that is held a point higher for good is a point higher on every new loan.
+ */
+function booksOfLender(country: Country, run: Run): number[] {
+  const usual = calmingOf(country, run.scenario.from);
+  const level = run.money!.priceLevel.values;
+  const rises =
+    factOf(country, 'inflation_expected')?.value ?? factOf(country, 'inflation_target')?.value ?? 0;
+  const books = loansOf(country, run.metrics.gdp.baseline).map(({ kind }) => ({
+    kind,
+    /** Owed on loans of the start, and by month since. */
+    signed: [kind.owed0 * (1 - kind.follows)],
+  }));
+  return Array.from({ length: run.months }, (_, k) => {
+    const month = k + 1;
+    const dearer =
+      ((1 + (usual?.inflation(month) ?? rises)) ** (1 / 12) * level[month]!) / level[k]!;
+    return books.reduce((sum, { kind, signed }) => {
+      signed.forEach((owed, s) => (signed[s] = (owed / dearer) * (1 - kind.setAnew)));
+      const left = signed.reduce((all, owed) => all + owed, 0);
+      signed.push(kind.owed0 * (1 - kind.follows) - left);
+      const ofNew = signed.slice(1).reduce((all, owed) => all + owed, 0);
+      return sum + POINT * (kind.owed0 * kind.follows + ofNew);
+    }, 0);
+  });
+}
+
+describe('interest on running loans in a run', () => {
+  it('RL8 what borrowers pay more is what lenders get more, counted loan by loan from the side of the lender', async () => {
+    for (const where of COUNTRIES) {
+      const country = await library.country(where);
+      const run = await heldAt(country, POINT, RULES);
+      const gdp = run.metrics.gdp.baseline;
+      booksOfLender(country, run).forEach((gets, k) => {
+        const [paid, got] = [paidIn(run, k + 1), run.interestMoved!.got.lenders[k + 1]!];
+        expect(got / gdp, `${where} month ${k + 1}`).toBeCloseTo(gets / gdp, 12);
+        expect(paid / gdp, `${where} month ${k + 1}`).toBeCloseTo(got / gdp, 14);
+      });
+      expect(paidIn(run, 1), where).toBeGreaterThan(0);
+    }
+  });
+
+  // Theory: who has something put aside answers to the rate itself, and nobody twice. So only the others cut, by what they pay more.
+  it('RL9 only people who are short of money spend less, and none of them more than what they pay', async () => {
+    const effects = await library.effects();
+    const spends = effects.find(({ id, appliesTo }) => id === 'mpc_by_band' && appliesTo === 'd1')!;
+    for (const where of COUNTRIES) {
+      const country = await library.country(where);
+      const run = await heldAt(country, POINT, RULES);
+      const owedBy = (
+        ['short_of_money_owe_home_loans', 'short_of_money_owe_other_loans'] as const
+      ).map(id => factOf(country, id)!.value);
+      for (let month = 1; month <= run.months; month++) {
+        const part = -spentByRate(run, month) / run.interestMoved!.paid.households![month]!;
+        expect(part, `${where} month ${month}`).toBeGreaterThanOrEqual(
+          spends.default * Math.min(...owedBy) - 1e-12,
+        );
+        expect(part, `${where} month ${month}`).toBeLessThanOrEqual(
+          spends.default * Math.max(...owedBy) + 1e-12,
+        );
+      }
+    }
+  });
+
+  it('RL10 where nobody knows which loans follow the bank, the rate moves no spending, and no old rule steps in', async () => {
+    const country = without(
+      await library.country('BRA'),
+      'household_loans_moving_rate',
+      'company_loans_moving_rate',
+    );
+    const run = await heldAt(country, POINT, RULES);
+    expect(run.interestMoved!.paid).toEqual({});
+    for (let month = 1; month <= run.months; month++) {
+      expect(Math.abs(spentByRate(run, month)), `month ${month}`).toBe(0);
+    }
+  });
+
+  it('RL11 where nobody knows how fast the others get a new rate, only loans that follow the bank count, which is less', async () => {
+    const country = await library.country('BRA');
+    const all = await heldAt(country, POINT, RULES);
+    const less = await heldAt(without(country, 'household_loans_set_anew'), POINT, RULES);
+    for (let month = 1; month <= all.months; month++) {
+      const [few, many] = [less, all].map(run => run.interestMoved!.paid.households![month]!);
+      expect(few, `month ${month}`).toBeGreaterThan(0);
+      expect(few, `month ${month}`).toBeLessThan(many!);
+    }
+  });
+
+  it('RL12 no country owes more on its kinds of loans than its facts say, and no part lies outside 0 to 1', async () => {
+    for (const where of await places()) {
+      const country = await library.country(where);
+      for (const { kind, byShort } of loansOf(country, 1)) {
+        for (const part of [kind.follows, kind.setAnew, byShort]) {
+          expect(part, where).toBeGreaterThanOrEqual(0);
+          expect(part, where).toBeLessThanOrEqual(1);
+        }
+      }
+      const owed = loansOf(country, 1).reduce((sum, { kind }) => sum + kind.owed0, 0);
+      const most = (['mortgage_debt', 'consumer_debt', 'bank_loans_companies'] as const).reduce(
+        (sum, id) => sum + (factOf(country, id)?.value ?? 0),
+        0,
+      );
+      expect(owed, where).toBeLessThanOrEqual(most + 1e-12);
+    }
+  });
+
+  // The bank here sets no rate in the money of others, now or when such a loan is renewed.
+  it('RL13 however long it lasts, no loan in foreign money takes the rate of the bank here', async () => {
+    const asked = { households: 0, companies: 0 };
+    for (const where of await places()) {
+      const country = await library.country(where);
+      for (const owedBy of ['households', 'companies'] as const) {
+        const foreign = factOf(country, 'loans_in_foreign_currency_by_borrower', owedBy)?.value;
+        const kinds = loansOf(country, 1)
+          .map(({ kind }) => kind)
+          .filter(kind => kind.owedBy === owedBy);
+        if (foreign === undefined || kinds.length === 0) {
+          continue;
+        }
+        const ids =
+          owedBy === 'households'
+            ? (['mortgage_debt', 'consumer_debt'] as const)
+            : (['bank_loans_companies'] as const);
+        const owed = ids.reduce((sum, id) => sum + factOf(country, id)!.value, 0);
+        const moves = kinds.reduce((sum, { owed0 }) => sum + owed0, 0);
+        const follows = kinds.reduce((sum, kind) => sum + kind.owed0 * kind.follows, 0);
+        expect(moves, `${where} ${owedBy}`).toBeLessThanOrEqual(
+          Math.max(owed * (1 - foreign), follows) + 1e-12,
+        );
+        asked[owedBy]++;
+      }
+    }
+    expect(asked.households).toBeGreaterThan(10);
+    expect(asked.companies).toBeGreaterThan(5);
+  });
+
+  it('CP4 without a path of the rate nobody can say what a new loan costs, so the run stops', async () => {
+    const { interest } = RULES;
+    await expect(
+      runOf(emptyScenario('USA', 2027, 2028), undefined, { ...(interest && { interest }) }),
+    ).rejects.toThrow('rate');
+  });
+});

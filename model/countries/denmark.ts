@@ -25,6 +25,10 @@ export const denmark = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(82.254, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(50.5, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(33.1, 2026, {
+      note: note.yearsLeftAtMiddleAge4,
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(10.46, 2021),
     beliefs: by.population.beliefs.of({ christian: 0.714, muslim: 0.043, other: 0.243 }, 2024, {

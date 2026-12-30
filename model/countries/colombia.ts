@@ -29,6 +29,10 @@ export const colombia = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0093, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.0116, 2024),
     yearsOfLife: by.population.yearsOfLife.of(77.913, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(41.7, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(39.4, 2026, {
+      note: 'At the age of 41.7, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.96, 2021),
     beliefs: by.population.beliefs.of(

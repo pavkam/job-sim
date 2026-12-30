@@ -22,6 +22,10 @@ export const southSudan = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(57.738, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(33.9, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(36, 2026, {
+      note: note.yearsLeftAtMiddleAge2,
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.89, 2021),
     beliefs: by.population.beliefs.of(

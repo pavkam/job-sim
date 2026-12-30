@@ -6921,6 +6921,22 @@ export const sverke2019 = source({
   read: '2026-12-29',
   licence: 'CC BY 4.0',
 });
+export const unWpp2024Ages = source({
+  id: 'un_wpp_2024_ages',
+  title: 'World Population Prospects 2024: people by age, and life expectancy at each age',
+  publisher: 'United Nations Department of Economic and Social Affairs Population Division',
+  url: 'https://population.un.org/wpp/downloads',
+  read: '2026-12-30',
+  licence: 'CC BY 3.0 IGO',
+});
+export const eurostatLifeByAge = source({
+  id: 'eurostat_life_by_age',
+  title: 'Life expectancy by age and sex',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec',
+  read: '2026-12-30',
+  licence: 'Eurostat reuse policy: free with the source named',
+});
 export const eurostatFigaroIi = source({
   id: 'eurostat_figaro_ii',
   title:
@@ -8903,6 +8919,23 @@ export const slacalek2009 = source({
   url: 'https://doi.org/10.2202/1935-1690.1555',
   read: '2026-12-29',
   licence: 'Abstract read through OpenAlex',
+});
+export const oecdHouseholdSheets = source({
+  id: 'oecd_household_sheets',
+  title:
+    'Balance sheets of households: what they hold in money, bonds, shares and pensions, and in homes and land',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/',
+  read: '2026-12-30',
+  licence: 'OECD terms: free to use with attribution',
+});
+export const wbGdpNational = source({
+  id: 'wb_gdp_national',
+  title: 'GDP in the money of each country',
+  publisher: 'World Bank',
+  url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CN',
+  read: '2026-12-30',
+  licence: 'CC BY 4.0',
 });
 export const wbElectricity = source({
   id: 'wb_electricity',

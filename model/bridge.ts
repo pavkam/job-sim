@@ -40,6 +40,8 @@ export const SECTIONS = {
     girlsLostInFirstYear: 'infant_mortality_girls',
     boysLostInFirstYear: 'infant_mortality_boys',
     yearsOfLife: 'life_expectancy',
+    middleAgeOfAdults: 'adult_middle_age',
+    yearsLeftAtMiddleAge: 'years_left_at_middle_age',
     deathsOfWorkingAge: 'working_age_death_rate',
     suicides: 'suicide_rate',
     beliefs: 'religion',

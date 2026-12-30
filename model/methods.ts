@@ -4494,6 +4494,23 @@ export const worryMean12m: Method = {
     where: ['w: worry about jobs', 'b_t: the balance of answers in month t of the last 12'],
   },
 };
+export const lifeYears: Method = {
+  id: 'm_life_years',
+  title: 'How far ahead adults can plan',
+  explanation:
+    'First the age in the middle: half of all people of 18 and more are younger, half are older. The United Nations count people in groups of five years. Within a group we take them to be spread evenly.\n\nThen how many years somebody of that age still has to live, from the same edition. It has a figure for each fifth birthday, and we go in a straight line between two of them.\n\nIt says how long people would live if those of each age went on dying as often as in this year. Where health gets better they live longer. Both are estimates of the United Nations for 2026, made in 2024.',
+  formula: 'years left = life expectancy at the middle age of adults',
+  inputs: ['adult_middle_age', 'years_left_at_middle_age'],
+  maths: {
+    tex: String.raw`y = e(a), \quad \int_{18}^{a} P = \tfrac{1}{2} \int_{18}^{\infty} P`,
+    where: [
+      'y: years still to live [years_left_at_middle_age]',
+      'e: life expectancy at an age',
+      'a: the age in the middle of all adults [adult_middle_age]',
+      'P: people of each age',
+    ],
+  },
+};
 export const machineImportShare: Method = {
   id: 'm_machine_import_share',
   title: 'Share of machines and software bought from abroad',
@@ -5453,6 +5470,42 @@ export const equityShareByBand: Method = {
     where: [
       'e_b: share of families in band b who own shares',
       'w_i: the survey weight of family i',
+    ],
+  },
+};
+export const wealthMore: Method = {
+  id: 'm_wealth_more',
+  title: 'What households own by kind, outside the European Union',
+  explanation:
+    'We add up six kinds of things that all households of a country own, and give each as a part of the six together. Listed shares with investment funds; other companies; homes with their land; bank deposits and cash; bonds; life insurance and pensions. Debts are not taken off. Everything is from the balance sheets that countries report to the OECD, of the same year.',
+  formula: 'part = what is owned of this kind / all six kinds',
+  inputs: ['wealth_by_asset'],
+  maths: {
+    tex: String.raw`w_i = \frac{A_i}{\sum_j A_j}`,
+    where: [
+      'w: part of what households own [wealth_by_asset]',
+      'A: what all households hold of one kind',
+      'i: the kind',
+      'j: all six kinds',
+    ],
+  },
+};
+export const wealthMoreGuess: Method = {
+  id: 'm_wealth_more_guess',
+  title: 'What households own by kind, where the worth of homes is a guess',
+  explanation:
+    "Money, bonds, shares and pensions are published. For what homes and their land are worth the OECD has no figure. We take it from similar countries, as years of what a country makes. Tried on 28 countries as if we didn't know them, half are off by less than 33% and nine in ten by less than 88%.\n\nThe range in each note is for homes worth 1.2 and 3.7 years of what a country makes. Eight in ten countries lie between the two. All other parts move with it, because they are parts of the same whole.\n\nWhere a country gives only all shares together, we take 14% of them as listed, the middle of the countries that say.",
+  formula:
+    'homes = GDP x median(homes / GDP of similar countries); part = what is owned of this kind / all six kinds',
+  inputs: ['wealth_by_asset'],
+  maths: {
+    tex: String.raw`w_i = \frac{A_i}{\sum_j A_j}, \quad A_{homes} = Y \cdot \operatorname{median}_k \frac{H_k}{Y_k}`,
+    where: [
+      'w: part of what households own [wealth_by_asset]',
+      'A: what all households hold of one kind',
+      'Y: what the country makes in a year',
+      'H: homes with land in a country that counts them',
+      'k: similar countries',
     ],
   },
 };

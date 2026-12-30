@@ -43,6 +43,22 @@ export const POPULATION = [
     what: 'Years a newborn can expect to live',
   },
   {
+    id: 'adult_middle_age',
+    unit: 'years',
+    by: '',
+    topic: 'society',
+    need: 'app',
+    what: 'The age that half of all adults are younger than',
+  },
+  {
+    id: 'years_left_at_middle_age',
+    unit: 'years',
+    by: '',
+    topic: 'society',
+    need: 'app',
+    what: 'Years that somebody at the middle age of all adults still has to live',
+  },
+  {
     id: 'religion',
     unit: 'share',
     by: 'religion',

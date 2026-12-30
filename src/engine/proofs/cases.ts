@@ -25,8 +25,10 @@ import {
 import { countryIn, CRISES, followDemand, History, withKindsOf, type Crisis } from '../compare';
 import { openLibrary, type Load } from '../data/library';
 import type { PackedEffect, PackedKind } from '../files';
+import { holds } from '../model/centralBank';
+import { definitionOf } from '../model/define';
 import { ofLastingDollar } from '../model/parts/ends';
-import { simulate } from '../model/run';
+import { beginRun, simulate } from '../model/run';
 import type { NewRules } from '../model/simulation';
 import { incomeHere, spentOfIncome } from '../model/spentOfIncome';
 import { random } from '../random';
@@ -81,12 +83,36 @@ export function openProofs(load: Load) {
         newRules && { newRules },
       );
     },
+    /** The country at rest under the new rules, with a bank that holds its rate this far from the start. */
+    heldAt: async (
+      country: Country,
+      above: number,
+      newRules: NewRules,
+      years = 6,
+    ): Promise<Run> => {
+      const own = definitionOf(country);
+      const currency = { ...own.money.currency, bank: holds(above) };
+      const run = beginRun(
+        country,
+        emptyScenario(country.iso3, 2027, 2026 + years),
+        await (effects ??= library.effects()),
+        TAXONOMY,
+        undefined,
+        { alone: true, newRules },
+        { ...own, money: { ...own.money, currency } },
+      );
+      for (let month = 1; month <= years * 12; month++) {
+        run.step(month);
+      }
+      return run.finish();
+    },
   };
 }
 
 const EVERY_NEW_RULE: NewRules = {
   bankCounts: 'all idle',
   investment: 'by what capital costs',
+  interest: 'from who pays to who gets it',
   endedBenefits: 'not spent',
 };
 /**

@@ -20,6 +20,10 @@ export const caymanIslands = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(80.54, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(45.2, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(37.7, 2026, {
+      note: 'At the age of 45.2, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
       { christian: 0.753, unaffiliated: 0.167, hindu: 0.017, other: 0.062 },

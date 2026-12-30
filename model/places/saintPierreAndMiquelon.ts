@@ -14,6 +14,10 @@ export const saintPierreAndMiquelon = placeOnMap({
   // Who lives there
 
   population: {
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(53.8, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(26.2, 2026, {
+      note: 'At the age of 53.8, if people of each age go on dying as often as now',
+    }),
     beliefs: by.population.beliefs.of({ christian: 0.99, other: 0.01 }, 2026, {
       at: 'The World Factbook, edition of January 2026, north-america/sb, People and Society: Religions',
       note: 'The Factbook lists: Roman Catholic 99%, other 1%. We add up the groups it names into seven. The Factbook gives no year for these shares; 2026 is the year of its last edition.',

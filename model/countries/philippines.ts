@@ -29,6 +29,10 @@ export const philippines = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0192, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.024, 2024),
     yearsOfLife: by.population.yearsOfLife.of(69.946, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(37.5, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(36.3, 2026, {
+      note: 'At the age of 37.5, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(3.49, 2021),
     beliefs: by.population.beliefs.of({ christian: 0.827, muslim: 0.064, other: 0.108 }, 2020, {

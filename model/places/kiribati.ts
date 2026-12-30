@@ -24,6 +24,10 @@ export const kiribati = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(66.6, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(36.8, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(36.2, 2026, {
+      note: note.yearsLeftAtMiddleAge3,
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(17.47, 2021),
     beliefs: by.population.beliefs.of({ christian: 0.962, other: 0.038 }, 2020, {

@@ -22,6 +22,10 @@ export const saintKittsAndNevis = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(72.281, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(44.3, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(31.5, 2026, {
+      note: 'At the age of 44.3, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     cameFrom: table.population.cameFrom.KNA,
     netMigration: by.population.netMigration.of(-0.00279, 2024),

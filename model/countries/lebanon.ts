@@ -26,6 +26,10 @@ export const lebanon = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(77.945, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(42.6, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(37.9, 2026, {
+      note: 'At the age of 42.6, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(0.7, 2021),
     beliefs: by.population.beliefs.of({ christian: 0.324, muslim: 0.678, other: 0.045 }, 2020, {

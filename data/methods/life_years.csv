@@ -1,0 +1,6 @@
+method_id,title,explanation,formula,inputs
+m_life_years,How far ahead adults can plan,"First the age in the middle: half of all people of 18 and more are younger, half are older. The United Nations count people in groups of five years. Within a group we take them to be spread evenly.
+
+Then how many years somebody of that age still has to live, from the same edition. It has a figure for each fifth birthday, and we go in a straight line between two of them.
+
+It says how long people would live if those of each age went on dying as often as in this year. Where health gets better they live longer. Both are estimates of the United Nations for 2026, made in 2024.",years left = life expectancy at the middle age of adults,adult_middle_age|years_left_at_middle_age

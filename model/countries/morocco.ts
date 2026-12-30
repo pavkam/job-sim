@@ -29,6 +29,10 @@ export const morocco = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0131, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.0162, 2024),
     yearsOfLife: by.population.yearsOfLife.of(75.493, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(41.3, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(36.9, 2026, {
+      note: 'At the age of 41.3, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(2.91, 2021),
     beliefs: by.population.beliefs.of({ muslim: 0.99, jewish: 0.03, other: 0.01 }, 2020, {

@@ -26,6 +26,10 @@ export const bhutan = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(73.262, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(38.2, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(38.2, 2026, {
+      note: 'At the age of 38.2, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.9, 2021),
     beliefs: by.population.beliefs.of({ buddhist: 0.753, hindu: 0.221, other: 0.026 }, 2005, {

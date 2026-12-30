@@ -29,6 +29,10 @@ export const peru = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0098, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.012, 2024),
     yearsOfLife: by.population.yearsOfLife.of(77.941, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(40.8, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(40.2, 2026, {
+      note: 'At the age of 40.8, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(1.54, 2021),
     beliefs: by.population.beliefs.of(

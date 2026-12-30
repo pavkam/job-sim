@@ -24,6 +24,10 @@ export const marshallIslands = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(67.075, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(40.8, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(31.5, 2026, {
+      note: 'At the age of 40.8, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
       { christian: 0.956, unaffiliated: 0.011, other: 0.033 },

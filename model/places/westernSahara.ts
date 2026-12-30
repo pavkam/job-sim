@@ -13,6 +13,10 @@ export const westernSahara = placeOnMap({
   // Who lives there
 
   population: {
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(41.4, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(34, 2026, {
+      note: 'At the age of 41.4, if people of each age go on dying as often as now',
+    }),
     cameFrom: by.population.cameFrom.of(
       { SEN: 0.3374, GNB: 0.1939, GIN: 0.1841, MRT: 0.1043, MLI: 0.0718, FRA: 0.0515, DZA: 0.0147 },
       2024,

@@ -24,6 +24,10 @@ export const nauru = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(62.279, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(36.8, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(31.8, 2026, {
+      note: note.yearsLeftAtMiddleAge3,
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
       { christian: 0.943, unaffiliated: 0.013, other: 0.045 },

@@ -26,6 +26,10 @@ export const saudiArabia = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(78.982, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(36.8, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(44.2, 2026, {
+      note: note.yearsLeftAtMiddleAge3,
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(0.95, 2021),
     beliefs: by.population.beliefs.of({ muslim: 0.875 }, 2020, {

@@ -24,6 +24,10 @@ export const netherlands = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(81.966, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(50.3, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(33.5, 2026, {
+      note: 'At the age of 50.3, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(11.5, 2021),
     beliefs: by.population.beliefs.of(

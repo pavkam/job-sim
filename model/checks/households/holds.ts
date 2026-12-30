@@ -86,4 +86,13 @@ export const holds: readonly Check[] = [
   )
     .own()
     .with(['value', 'off'], { USA: { pensions: [0.16751, -21.3] } }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-30',
+    'The six parts add up to one. No second publisher read',
+  )
+    .own()
+    .of({ 'BRA MEX TUR': every(6) }),
 ];

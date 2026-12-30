@@ -1825,6 +1825,17 @@ export const peopleByWorkplaceSize3 =
   'Everyone who works in a company, by the size of the whole company. Without farms and the state';
 export const peopleByWorkplaceSize4 =
   'The survey has places with 1 to 4, 5 to 49 and 50 or more. We split the middle one as in the middle country of 77';
+export const adultMiddleAge = 'Half of all people of 18 and more are younger';
+export const adultMiddleAge2 = 'The United Nations have no figure for this place';
+export const yearsLeftAtMiddleAge =
+  'At the age of 33.1, if people of each age go on dying as often as now';
+export const yearsLeftAtMiddleAge2 =
+  'At the age of 33.9, if people of each age go on dying as often as now';
+export const yearsLeftAtMiddleAge3 =
+  'At the age of 36.8, if people of each age go on dying as often as now';
+export const yearsLeftAtMiddleAge4 =
+  'At the age of 50.5, if people of each age go on dying as often as now';
+export const yearsLeftAtMiddleAge5 = 'The United Nations have no figure for this place';
 export const stockMarketCapShareGdp = 'Newest year published is 2018';
 export const governmentBondYield10y =
   "Yearly average of the market yield on the state's bonds of about 10 years, the rate it would pay on new long-term debt";

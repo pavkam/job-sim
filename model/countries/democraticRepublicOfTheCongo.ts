@@ -25,6 +25,8 @@ export const democraticRepublicOfTheCongo = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(62.074, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(33.1, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(38.4, 2026),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.77, 2021),
     beliefs: by.population.beliefs.of(

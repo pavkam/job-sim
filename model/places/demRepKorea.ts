@@ -21,6 +21,10 @@ export const demRepKorea = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(73.743, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(46.3, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(31.7, 2026, {
+      note: 'At the age of 46.3, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(9.31, 2021),
     cameFrom: table.population.cameFrom.PRK,

@@ -13,6 +13,10 @@ export const falklandIslandsMalvinas = placeOnMap({
   // Who lives there
 
   population: {
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(49.7, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(31.9, 2026, {
+      note: 'At the age of 49.7, if people of each age go on dying as often as now',
+    }),
     beliefs: by.population.beliefs.of(
       { christian: 0.571, unaffiliated: 0.354, other: 0.076 },
       2016,

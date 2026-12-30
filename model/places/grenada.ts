@@ -22,6 +22,10 @@ export const grenada = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(75.367, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(42.4, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(36, 2026, {
+      note: 'At the age of 42.4, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(1.3, 2021),
     beliefs: by.population.beliefs.of(

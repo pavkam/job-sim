@@ -1,0 +1,19 @@
+iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
+BRA,wealth_by_asset,equity_listed,range,,,,no_second_source,researcher-1,2026-12-30,The six parts add up to one. No second publisher read
+BRA,wealth_by_asset,business_unlisted,range,,,,no_second_source,researcher-1,2026-12-30,The six parts add up to one. No second publisher read
+BRA,wealth_by_asset,housing,range,,,,no_second_source,researcher-1,2026-12-30,The six parts add up to one. No second publisher read
+BRA,wealth_by_asset,deposits,range,,,,no_second_source,researcher-1,2026-12-30,The six parts add up to one. No second publisher read
+BRA,wealth_by_asset,bonds,range,,,,no_second_source,researcher-1,2026-12-30,The six parts add up to one. No second publisher read
+BRA,wealth_by_asset,pensions,range,,,,no_second_source,researcher-1,2026-12-30,The six parts add up to one. No second publisher read
+MEX,wealth_by_asset,equity_listed,range,,,,no_second_source,researcher-1,2026-12-30,The six parts add up to one. No second publisher read
+MEX,wealth_by_asset,business_unlisted,range,,,,no_second_source,researcher-1,2026-12-30,The six parts add up to one. No second publisher read
+MEX,wealth_by_asset,housing,range,,,,no_second_source,researcher-1,2026-12-30,The six parts add up to one. No second publisher read
+MEX,wealth_by_asset,deposits,range,,,,no_second_source,researcher-1,2026-12-30,The six parts add up to one. No second publisher read
+MEX,wealth_by_asset,bonds,range,,,,no_second_source,researcher-1,2026-12-30,The six parts add up to one. No second publisher read
+MEX,wealth_by_asset,pensions,range,,,,no_second_source,researcher-1,2026-12-30,The six parts add up to one. No second publisher read
+TUR,wealth_by_asset,equity_listed,range,,,,no_second_source,researcher-1,2026-12-30,The six parts add up to one. No second publisher read
+TUR,wealth_by_asset,business_unlisted,range,,,,no_second_source,researcher-1,2026-12-30,The six parts add up to one. No second publisher read
+TUR,wealth_by_asset,housing,range,,,,no_second_source,researcher-1,2026-12-30,The six parts add up to one. No second publisher read
+TUR,wealth_by_asset,deposits,range,,,,no_second_source,researcher-1,2026-12-30,The six parts add up to one. No second publisher read
+TUR,wealth_by_asset,bonds,range,,,,no_second_source,researcher-1,2026-12-30,The six parts add up to one. No second publisher read
+TUR,wealth_by_asset,pensions,range,,,,no_second_source,researcher-1,2026-12-30,The six parts add up to one. No second publisher read

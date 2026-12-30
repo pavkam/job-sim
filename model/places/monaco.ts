@@ -19,6 +19,10 @@ export const monaco = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(86.497, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(60.9, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(27.3, 2026, {
+      note: 'At the age of 60.9, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of({ christian: 0.9, other: 0.1 }, 2026, {
       at: 'The World Factbook, edition of January 2026, europe/mn, People and Society: Religions',

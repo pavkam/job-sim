@@ -25,6 +25,10 @@ export const israel = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(83.198, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(43.2, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(40.7, 2026, {
+      note: 'At the age of 43.2, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.37, 2021),
     beliefs: by.population.beliefs.of(

@@ -8,6 +8,15 @@ export const vatican = placeOnMap({
   name: 'Vatican',
   code: 'VAT',
 
+  // Who lives there
+
+  population: {
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(61.3, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(24.3, 2026, {
+      note: 'At the age of 61.3, if people of each age go on dying as often as now',
+    }),
+  },
+
   // Trade, and what is owned abroad
 
   links: {

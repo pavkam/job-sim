@@ -22,6 +22,10 @@ export const equatorialGuinea = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(63.906, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(36.9, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(34.9, 2026, {
+      note: 'At the age of 36.9, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.03, 2021),
     beliefs: by.population.beliefs.of({ christian: 0.93, muslim: 0.02, other: 0.05 }, 2015, {

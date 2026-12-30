@@ -29,6 +29,10 @@ export const egypt = countryModel({
     girlsLostInFirstYear: by.population.girlsLostInFirstYear.of(0.0192, 2024),
     boysLostInFirstYear: by.population.boysLostInFirstYear.of(0.0223, 2024),
     yearsOfLife: by.population.yearsOfLife.of(71.806, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(38.2, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(36.1, 2026, {
+      note: 'At the age of 38.2, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(0.63, 2021),
     beliefs: by.population.beliefs.of({ christian: 0.1, muslim: 0.9 }, 2026, {

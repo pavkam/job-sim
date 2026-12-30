@@ -24,6 +24,10 @@ export const kosovo = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(78.222, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(42.7, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(37.3, 2026, {
+      note: 'At the age of 42.7, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
       { christian: 0.037, muslim: 0.956, unaffiliated: 0.001, other: 0.007 },

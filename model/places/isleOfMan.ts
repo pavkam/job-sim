@@ -19,6 +19,10 @@ export const isleOfMan = placeOnMap({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(81.091, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(53.7, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(30.8, 2026, {
+      note: 'At the age of 53.7, if people of each age go on dying as often as now',
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
       {

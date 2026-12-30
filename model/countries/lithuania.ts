@@ -23,6 +23,10 @@ export const lithuania = countryModel({
       2025,
     ),
     yearsOfLife: by.population.yearsOfLife.of(77.195, 2024),
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(50.5, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(29.1, 2026, {
+      note: note.yearsLeftAtMiddleAge4,
+    }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(22.12, 2021),
     beliefs: by.population.beliefs.of(

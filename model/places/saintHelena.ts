@@ -13,6 +13,10 @@ export const saintHelena = placeOnMap({
   // Who lives there
 
   population: {
+    middleAgeOfAdults: by.population.middleAgeOfAdults.of(57.1, 2026),
+    yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(23.5, 2026, {
+      note: 'At the age of 57.1, if people of each age go on dying as often as now',
+    }),
     beliefs: by.population.beliefs.of(
       { christian: 0.784, unaffiliated: 0.09, other: 0.125 },
       2021,

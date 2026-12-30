@@ -6,34 +6,17 @@ import { emptyScenario, METRICS, type Country, type Run, type Scenario } from '.
 import { holds } from '../model/centralBank';
 import { definitionOf } from '../model/define';
 import { beginRun } from '../model/run';
-import type { NewRules } from '../model/simulation';
 import { TAXONOMY } from '../taxonomy';
 import { byGroup, openProofs } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
-const { library, runOf } = openProofs(path =>
+const proofs = openProofs(path =>
   Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown),
 );
+const { library, runOf } = proofs;
 const YEARS = 6;
-/** The country at rest, with a bank that holds its rate this far from the start. */
-async function heldAt(country: Country, above: number, rate: 'comes back' | 'stays'): Promise<Run> {
-  const own = definitionOf(country);
-  const currency = { ...own.money.currency, bank: holds(above) };
-  const newRules: NewRules = { rate, investment: 'by what capital costs' };
-  const run = beginRun(
-    country,
-    emptyScenario(country.iso3, 2027, 2026 + YEARS),
-    await library.effects(),
-    TAXONOMY,
-    undefined,
-    { alone: true, newRules },
-    { ...own, money: { ...own.money, currency } },
-  );
-  for (let month = 1; month <= YEARS * 12; month++) {
-    run.step(month);
-  }
-  return run.finish();
-}
+const heldAt = (country: Country, above: number, rate: 'comes back' | 'stays'): Promise<Run> =>
+  proofs.heldAt(country, above, { rate, investment: 'by what capital costs' }, YEARS);
 /** What the rate adds to investment in this month, as a share of all investment at the start. */
 const byRate = ({ metrics: { investment } }: Run, month: number): number =>
   investment.causes.find(({ id }) => id === 'rate')!.values[month]! / investment.baseline;
