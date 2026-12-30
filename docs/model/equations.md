@@ -121,6 +121,8 @@ The rule for $r_{\text{new}}$ is a judgement (see [The state](state.md)); that i
 
 **C18. Investment's waiting part ends**: with sales held at $x$ for good, $\bar x_t \to x$ and $p^{\text{sales}}_t \to \varepsilon_I\,x$, so only the cut for good stays; at the start $p^{\text{sales}}_t = (\varepsilon_I + \omega_I)\,x$ less the part of $x$ already averaged in. With no shock $x_t = \bar x_t = 0$ and nothing moves. Follows from the slow average with $T_I \ge 1$. Open: a proof in src/engine/proofs.
 
+**C19. Tiers only move people, never sales**: for every kind with tiers $B + H = S$ in every month, $0 \le B \le S$, and with $r = 1$ the jobs follow $S$ as without tiers; with no shock $B = b_0 S$ and nothing moves. GDP is the same with or without tiers, up to what fewer jobs there do afterwards. Identity of the method ([Cheap and dear places](spending.md#cheap-and-dear-places)). Open: a proof in src/engine/proofs.
+
 ## Limits
 
 What the model must give at its edges, where the answer is known without any effect.

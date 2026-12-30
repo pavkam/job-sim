@@ -148,7 +148,7 @@ $$
 
 *Example*, the US, professionals lose 6% of their jobs a year for five years, sales in 2031 against the start, with every buyer alike before → by income now: paid care −2.0% → −7.9%, hotels −5.0% → −5.3%, health −2.2% → −4.6%, shops −7.0% → −4.5%, personal services −6.5% → −4.6%. Germany: hotels −5.1% → −8.4%, restaurants −6.0% → −7.3%. GDP in the US −4.43% → −4.79%, because businesses with more jobs per sale lose more.
 
-*What it leaves out:* a professional's dollar in a restaurant with table service makes about half as many more jobs as one in a cheap place (research's price tiers), but both are one kind of business, so the split changes the jobs there only once tiers are read. Savings and debts are still those of the group, not of each household.
+*What it leaves out:* Savings and debts are still those of the group, not of each household.
 
 A value of 1 is a kind of business that households hardly buy from directly. Its sales follow the businesses it supplies.
 
@@ -165,6 +165,26 @@ flowchart LR
   R --> O[Owners spend a part]
   O --> C
 ```
+
+
+### Cheap and dear places
+
+Restaurants and shops have cheap places and dear ones, and a dollar at the dear ones pays more people: 1.52 times as many in restaurants, 1.61 in shops (`tier_jobs_ratio_food_service`, `tier_jobs_ratio_retail`; Jaimovich, Rebelo and Wong, Table 1). At the start the cheap places make 52% of restaurants' sales and 31% of shops' (`tier_basic_share_food_service`, `tier_basic_share_retail`). Two things move sales between them, while all sales of the kind move as above:
+
+- **Who cuts.** A buyer's lost dollar at restaurants falls on cheap and dear places as its budget has them (`eating_out_cheap_share_by_band`, cut by `spending_cut_eat_out_cheap_*` and `spending_cut_eat_out_full_*`), against the average household. Shops have no such budget yet: there every buyer cuts both alike.
+- **Trading down.** For each 1% that households spend less than at the start (and back for each 1% more), 0.553 points of restaurants' sales and 0.366 points of shops' move to the cheap places (`trading_down_food_service`, `trading_down_retail`; the same study, 2007 against 2012).
+
+$$
+B = b_0 + h^{B} + (\Delta S - h)\,b_0 + d\,u\,S, \qquad H = S - B, \qquad
+S^{\text{jobs}} = \frac{B + r H}{b_0 + r(1 - b_0)}
+$$
+
+- $S = 1 + \Delta S$: all sales of the kind against the start; $h$ the part of $\Delta S$ that households' cuts make, $h^B$ the part of it at cheap places; $u$ per cent that households spend less than at the start; $d$ trading down per point; $r$ the ratio of people per dollar.
+- Jobs there follow $S^{\text{jobs}}$ instead of $S$: the same sales keep fewer people when they move to cheap places. GDP still follows $S$.
+
+*Example*, the US, professionals lose 6% of their jobs a year for five years, 2031: restaurants sell 7.0% less, the cheap ones 1.4% and those with table service 13.0%, and 4.2% fewer people work there (3.5% if both kinds lost alike). Germany: 8.3% less, cheap 2.0%, table service 15.1%, people 4.9% fewer (4.1%). GDP doesn't change; all jobs fall 0.1 point more.
+
+*What it leaves out:* the study measured the US; we use its numbers everywhere. Prices don't differ by tier in the model, only people per dollar.
 
 ## Example
 

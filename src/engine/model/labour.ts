@@ -263,6 +263,8 @@ export function beginLabour(input: LabourInput) {
   /** The same if everyone competed for every kind of work. Only to tell the reasons apart. */
   let wageOverall = 1;
   const sales = new Float64Array(sectors.count).fill(1);
+  /** Sales weighted by the people each dollar pays, written by output: the jobs follow these. Sales where there are no tiers. */
+  const jobSales = new Float64Array(sectors.count).fill(1);
   /** Months that the sales of each kind of business have been below the start, and the jobs that follow 1% of them now. */
   const monthsDown = new Float64Array(sectors.count);
   const followSales = new Float64Array(sectors.count);
@@ -506,13 +508,13 @@ export function beginLabour(input: LabourInput) {
     }
 
     for (let s = 0; s < sectors.count; s++) {
-      monthsDown[s] = sales[s]! < 1 ? monthsDown[s]! + 1 : 0;
+      monthsDown[s] = jobSales[s]! < 1 ? monthsDown[s]! + 1 : 0;
       followSales[s] = input.jobsPerSales(s, monthsDown[s]!);
     }
     for (let g = 0; g < GROUPS; g++) {
       let demand = 0;
       for (let s = 0; s < sectors.count; s++) {
-        demand += sectors.jobs[s * GROUPS + g]! * followSales[s]! * (sales[s]! - 1);
+        demand += sectors.jobs[s * GROUPS + g]! * followSales[s]! * (jobSales[s]! - 1);
       }
       const remaining = Math.max(0, jobs[g]! + lostToSales[g]! - gainedByPay[g]! - placed[g]!);
       const perJob = jobs0[g]! > 0 ? remaining / jobs0[g]! : 0;
@@ -1337,6 +1339,7 @@ export function beginLabour(input: LabourInput) {
     atWork,
     filledPay,
     sales,
+    jobSales,
     ledger,
     savedCost,
     stillLooking,

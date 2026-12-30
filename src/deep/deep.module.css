@@ -110,8 +110,8 @@
     white-space: normal;
   }
 
-  /* The short lines under the four facts go; their (i) still says what each one means. */
-  .closer .chartCompact p > span {
+  /* The short lines under the four facts go; their (i) still says what each one means. A caution stays. */
+  .closer .chartCompact p > span:not([data-caution]) {
     display: none;
   }
 

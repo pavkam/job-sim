@@ -4,6 +4,7 @@ import type { Industry, Made, SectorWork } from './industries';
 import { BUYERS, type PeopleNow, type Wanted } from './month';
 import { sumOf } from './numbers';
 import type { Start } from './start';
+import { basicPartOf, splitTiers, type Tier } from './tiers';
 
 const GROUPS = 8;
 
@@ -22,6 +23,13 @@ export interface OutputSetup {
   /** Written here: sales of each sector against the start, and what each sector makes by month. */
   readonly sales: Float64Array;
   readonly sectorSales: readonly Float64Array[];
+  /** Cheap and dear places where they are known. Written here: their sales by month, each against its own at the start. */
+  readonly tiers: readonly Tier[];
+  readonly tierSales: readonly { readonly basic: Float64Array; readonly higher: Float64Array }[];
+  /** Written here: sales weighted by the people each dollar pays, what the jobs follow; sales where there are no tiers. */
+  readonly jobSales: Float64Array;
+  /** The same by month for what each sector makes. */
+  readonly sectorJobSales: readonly Float64Array[];
   readonly outputKept: number;
   /** By group and year: of the pay of the work machines took over, what the machines cost a year, AI and robots. */
   readonly machineCost: readonly Float64Array[];
@@ -45,6 +53,8 @@ export function beginOutput(setup: OutputSetup): Output {
   const at: SectorWork = { work: 0, missing: 0, extra: 0, grown: 0, lessDone: 0 };
   const made: Made = { output: 1, less: 0, more: 0, growth: 0, undone: 0 };
   const state = { madeForState: 0, savedPay: 0, machines: 0 };
+  /** For each kind of business, its place in setup.tiers, where it has tiers. */
+  const tierAt = new Map(setup.tiers.map(({ sector }, t) => [sector, t]));
 
   function step(month: number, wanted: Wanted, now: PeopleNow, book: Book): void {
     const { byJobless, byPay, byHomes, byPolicy, byRate, wantedSpending } = wanted;
@@ -74,6 +84,9 @@ export function beginOutput(setup: OutputSetup): Output {
     let capacityUndone = 0;
     let shortage = 0;
     at.lessDone = now.lessDone;
+    // How many per cent households want to spend less than at the start: buyers move to cheap places as they do.
+    const below =
+      setup.start.consumption > 0 ? (-100 * wanted.wantedSpending) / setup.start.consumption : 0;
     for (let s = 0; s < setup.sectors.count; s++) {
       // Each buyer cuts its own way: extras first.
       let bought = 0;
@@ -91,6 +104,23 @@ export function beginOutput(setup: OutputSetup): Output {
           : 0) -
         lostAbroad * setup.sectors.byExports[s]!;
       setup.sales[s] = Math.max(0, 1 + move);
+      const t = tierAt.get(s) ?? -1;
+      const tier = setup.tiers[t];
+      if (tier) {
+        let basicOfHomes = 0;
+        for (let b = 0; b < BUYERS; b++) {
+          const part = wanted.byBuyer[b]! * setup.start.byBuyer[b]![s]!;
+          basicOfHomes +=
+            part *
+            (tier.byBudget ? basicPartOf(tier.basic0, setup.start.eatingOutTilt[b]!) : tier.basic0);
+        }
+        const split = splitTiers(tier, move, bought, basicOfHomes, below);
+        setup.jobSales[s] = split.forJobs;
+        setup.tierSales[t]!.basic[month] = split.basic / tier.basic0;
+        setup.tierSales[t]!.higher[month] = split.higher / (1 - tier.basic0);
+      } else {
+        setup.jobSales[s] = setup.sales[s]!;
+      }
       let work = 0;
       let missing = 0;
       let extra = 0;
@@ -126,6 +156,8 @@ export function beginOutput(setup: OutputSetup): Output {
       capacityGrown += setup.sectors.valueAdded[s]! * growth;
       capacityUndone += setup.sectors.valueAdded[s]! * undone;
       setup.sectorSales[s]![month] = output[s]!;
+      setup.sectorJobSales[s]![month] =
+        setup.sales[s]! > 0 ? (output[s]! * setup.jobSales[s]!) / setup.sales[s]! : output[s]!;
     }
     book.add('capacity', month, {
       lost: -capacityLost * setup.gdp0,

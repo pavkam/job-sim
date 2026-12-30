@@ -43,6 +43,7 @@ import { beginState } from './state';
 import { splitOccupations } from './occupations';
 import { prepare, type Start } from './start';
 import { beginRescue } from './rescue';
+import { tiersOf } from './tiers';
 import { beginWorry } from './worry';
 import type { Pace } from '../pace';
 
@@ -283,6 +284,17 @@ export function beginRun(
   const sectorSales = Array.from({ length: sectors.count }, () =>
     new Float64Array(months + 1).fill(1),
   );
+  const sectorJobSales = Array.from({ length: sectors.count }, () =>
+    new Float64Array(months + 1).fill(1),
+  );
+  const tiers = tiersOf(
+    taxonomy.sectors.map(({ id }) => id),
+    effects,
+  );
+  const tierSales = tiers.map(() => ({
+    basic: new Float64Array(months + 1).fill(1),
+    higher: new Float64Array(months + 1).fill(1),
+  }));
 
   const jobsPerSales = jobsPerSalesOf(
     e,
@@ -331,6 +343,7 @@ export function beginRun(
     atWork,
     filledPay,
     sales,
+    jobSales,
     ledger,
     savedCost,
     stillLooking,
@@ -452,6 +465,10 @@ export function beginRun(
     lostToSales,
     sales,
     sectorSales,
+    tiers,
+    tierSales,
+    jobSales,
+    sectorJobSales,
     outputKept: scenario.outputKept,
     machineCost: machineCostOf(
       scenario,
@@ -567,7 +584,7 @@ export function beginRun(
     const inSectors = sectorSales.map(() => new Float64Array(entries));
     const monthsDown = new Float64Array(sectors.count);
     for (let m = 0; m < entries; m++) {
-      const weights = sectorSales.map((values, s) => {
+      const weights = sectorJobSales.map((values, s) => {
         monthsDown[s] = values[m]! < 1 ? monthsDown[s]! + 1 : 0;
         let there = 0;
         for (let g = 0; g < GROUPS; g++) {
@@ -613,11 +630,16 @@ export function beginRun(
       longOut: cut(longOut),
       informal,
       occupations: splitOccupations(country, taxonomy, people, scenario),
-      sectors: taxonomy.sectors.map(({ id }, s) => ({
-        id,
-        sales: cut(sectorSales[s]!),
-        people: inSectors[s]!,
-      })),
+      sectors: taxonomy.sectors.map(({ id }, s) => {
+        const t = tiers.findIndex(({ sector }) => sector === s);
+        const tier = tierSales[t];
+        return {
+          id,
+          sales: cut(sectorSales[s]!),
+          ...(tier && { tiers: { basic: cut(tier.basic), higher: cut(tier.higher) } }),
+          people: inSectors[s]!,
+        };
+      }),
       ...(beyond && { beyond }),
       ...(beyondAll.length > 0 && { beyondAll }),
       ...(beyondStudies.length > 0 && { beyondStudies }),

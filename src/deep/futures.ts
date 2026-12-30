@@ -5,6 +5,8 @@ import { nodeIndex } from '../contract';
 import type { MetricId, NodeId, Run, SimulatedFigure } from '../contract';
 import { sayPercent, sayWhole } from '../design/values';
 import { informalPart, jobsOf, shareGone } from '../world/jobsGone';
+import { sayChance } from '../design/values';
+import { NOT_LIKELY, reasonsAt } from '../stage/beyond';
 import { changeWords, MOST_TIMES, timesWords, unrestWords } from '../stage/words';
 
 export interface FutureRow {
@@ -79,7 +81,10 @@ export const FUTURE_ROWS: readonly FutureRow[] = [
     id: 'unrestChance',
     name: 'Unrest within a year',
     figure: { of: 'metric', id: 'unrestChance' },
-    words: unrestWords,
+    words: (run, entry) =>
+      reasonsAt(run, entry).length > 0
+        ? `${sayChance(run.metrics.unrestChance.values[entry]!)}, ${NOT_LIKELY}`
+        : unrestWords(run, entry),
     values: run => [run.unrestRange.low, run.unrestRange.high],
     start: () => 0,
     more: false,

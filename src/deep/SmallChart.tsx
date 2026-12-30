@@ -23,6 +23,8 @@ interface Props {
   readonly picture?: (value: number) => ReactNode;
   /** Null for places that start empty, where a change against zero means nothing. */
   readonly change?: ((value: number) => string) | null;
+  /** What must be read with the value, in place of `change`. A low screen hides that line, but never this. */
+  readonly caution?: string | undefined;
   /** Smaller, for four charts in one column. */
   readonly compact?: boolean;
 }
@@ -39,6 +41,7 @@ export function SmallChart({
   baseline,
   words,
   change,
+  caution,
   picture,
   compact = false,
 }: Props) {
@@ -53,8 +56,12 @@ export function SmallChart({
           {picture && <span className={styles.picture}>{picture(value)}</span>}
           {words(value)}
         </strong>
-        {change !== null && (
-          <span>{change ? change(value) : changeInWords(figure, value, baseline, words)}</span>
+        {caution !== undefined ? (
+          <span data-caution="true">{caution}</span>
+        ) : (
+          change !== null && (
+            <span>{change ? change(value) : changeInWords(figure, value, baseline, words)}</span>
+          )
         )}
       </p>
       <ChartLines values={values} baseline={baseline} clock={clock} />

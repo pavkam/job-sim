@@ -1,5 +1,6 @@
 import type { MetricId, PlaceId } from '../../contract';
 import { SPENDING_KINDS } from '../spendingKinds';
+import { TIER_EFFECTS } from './tiers';
 
 /** What households cut first, for each kind of spending, in the lower and the upper half of incomes. */
 const SPENDING_CUTS = [...SPENDING_KINDS.keys()].flatMap(kind => [
@@ -75,6 +76,7 @@ export const CAUSES = {
         'jobs_per_output_years_building',
         'jobs_adjust_months',
         ...SPENDING_CUTS,
+        ...TIER_EFFECTS,
       ],
     },
     {

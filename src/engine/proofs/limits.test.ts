@@ -226,13 +226,10 @@ describe('a small shock', () => {
         'publicDebt',
       ] as const) {
         for (const m of [12, 36, 60]) {
-          // Where the change passes through 0 near this month, as Nigeria's debt does, the ratio of two numbers near 0 says
-          // nothing about a kink: such a month is left out.
-          const around = Math.max(
-            Math.abs(change(e2!, id, m - 6)),
-            Math.abs(change(e2!, id, m + 6)),
-          );
-          if (Math.abs(change(e2!, id, m)) < 0.05 * around) {
+          // Where the change passes through 0 near this month, as Nigeria's debt and budget do, its first-order term vanishes and
+          // the ratio of two numbers near 0 says nothing about a kink: a month whose change has another sign 6 months before than
+          // 6 months after is left out, and only such a month.
+          if (Math.sign(change(e2!, id, m - 6)) !== Math.sign(change(e2!, id, m + 6))) {
             continue;
           }
           const small = change(e2!, id, m) / change(e1!, id, m);

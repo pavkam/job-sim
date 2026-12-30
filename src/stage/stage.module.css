@@ -1269,3 +1269,10 @@
   display: inline;
   margin: 0;
 }
+
+/* The narrowest phones have no room behind the change. The (i) says the Gini. */
+@media (max-width: 359px) {
+  .behind {
+    display: none;
+  }
+}

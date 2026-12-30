@@ -24,7 +24,12 @@ test('what the engine reads is found in its code', () => {
   const read = effectsRead('.');
   // Fewer would mean that the engine reads them in another way than effectsRead looks for.
   expect(read.ids.filter(id => ids.has(id)).length).toBeGreaterThan(90);
-  expect(read.starts).toEqual(['spending_cut_']);
+  expect(read.starts).toEqual([
+    'spending_cut_',
+    'tier_basic_share_',
+    'tier_jobs_ratio_',
+    'trading_down_',
+  ]);
 });
 
 test('the picture of the model shows only effects that every run uses', () => {

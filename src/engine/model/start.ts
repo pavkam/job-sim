@@ -44,6 +44,12 @@ export interface Start {
    * most (spending_elasticity_*), and each row moves GDP as much as before: only who loses the sales changes.
    */
   readonly byBuyer: readonly Float64Array[];
+  /**
+   * By buyer as in byBuyer: how much more its lost dollar at restaurants falls on the cheap places than on those with table
+   * service, against the average household (1 = alike). Above 1 a buyer gives up mostly cheap meals out, below 1 mostly the
+   * dearer ones.
+   */
+  readonly eatingOutTilt: readonly number[];
 }
 
 export interface SectorStart {
@@ -198,7 +204,7 @@ export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy):
     imports,
     taxes,
     sectors,
-    byBuyer: buyersOf(country, taxonomy, effects, sectors, gdp, groupBands),
+    ...buyersOf(country, taxonomy, effects, sectors, gdp, groupBands),
   };
 }
 
@@ -219,7 +225,7 @@ function buyersOf(
   sectors: SectorStart,
   gdp: number,
   groupBands: readonly string[],
-): readonly Float64Array[] {
+): { byBuyer: readonly Float64Array[]; eatingOutTilt: readonly number[] } {
   const ids = kinds.map(({ id }) => id);
   const bands: readonly string[] = BAND_IDS.filter(id => id !== 'top1');
   /** The tenth's budget in the kinds of the cuts, adding up to 1. Undefined where none is known. */
@@ -299,12 +305,19 @@ function buyersOf(
     // Per dollar a year, not per share of GDP: a row times what a buyer spends less gives the change in sales.
     return sectors.passOn(first, 1).map(value => value / gdp);
   };
+  /** Cheap over table service in a buyer's lost dollar, each against the average budget. */
+  const tiltOf = (dollar: ReadonlyMap<string, number> | undefined): number => {
+    const part = (kind: string, of: ReadonlyMap<string, number> | undefined) => of?.get(kind) ?? 0;
+    const cheap = part('eat_out_cheap', everyoneBudget);
+    const full = part('eat_out_full', everyoneBudget);
+    const own = part('eat_out_full', dollar);
+    return cheap > 0 && full > 0 && own > 0
+      ? part('eat_out_cheap', dollar) / cheap / (own / full)
+      : 1;
+  };
   const top = bands.at(-1)!;
-  return [
-    ...groupBands.map(band => rowOf(lost.get(band))),
-    rowOf(lost.get(top)),
-    rowOf(mixOf(lost)),
-  ];
+  const dollars = [...groupBands.map(band => lost.get(band)), lost.get(top), mixOf(lost)];
+  return { byBuyer: dollars.map(rowOf), eatingOutTilt: dollars.map(tiltOf) };
 }
 
 /**

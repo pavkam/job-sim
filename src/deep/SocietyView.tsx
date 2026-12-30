@@ -218,10 +218,9 @@ export function SocietyView({ run, clock, entry }: Props) {
               )}
               words={sayChance}
               change={() =>
-                reasonsAt(run, entry).length > 0
-                  ? NOT_LIKELY
-                  : sayRange(run.unrestRange.low[entry] ?? 0, run.unrestRange.high[entry] ?? 0)
+                sayRange(run.unrestRange.low[entry] ?? 0, run.unrestRange.high[entry] ?? 0)
               }
+              caution={reasonsAt(run, entry).length > 0 ? NOT_LIKELY : undefined}
             />
             <SmallChart
               compact
