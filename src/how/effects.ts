@@ -129,6 +129,46 @@ const SAID: Readonly<Record<string, Said>> = {
     points,
     'When oil, gas or ores get 1% cheaper, what the state earns from them falls by # percent.',
   ],
+  early_retirement_y15_44: [
+    percent,
+    'Of people who lose a job when under 45, # are retired one to three years later (US survey).',
+  ],
+  disabled_after_job_loss_y15_44: [
+    percent,
+    'Of people who lose a job when under 45, # are too ill or disabled to work one to three years later (US survey).',
+  ],
+  early_retirement_y45_54: [
+    percent,
+    'Of people who lose a job when 45 to 54, # are retired one to three years later (US survey).',
+  ],
+  disabled_after_job_loss_y45_54: [
+    percent,
+    'Of people who lose a job when 45 to 54, # are too ill or disabled to work one to three years later (US survey).',
+  ],
+  early_retirement_y55_59: [
+    percent,
+    'Of people who lose a job when 55 to 59, # are retired one to three years later (US survey).',
+  ],
+  disabled_after_job_loss_y55_59: [
+    percent,
+    'Of people who lose a job when 55 to 59, # are too ill or disabled to work one to three years later (US survey).',
+  ],
+  early_retirement_y60_64: [
+    percent,
+    'Of people who lose a job when 60 to 64, # are retired one to three years later (US survey).',
+  ],
+  disabled_after_job_loss_y60_64: [
+    percent,
+    'Of people who lose a job when 60 to 64, # are too ill or disabled to work one to three years later (US survey).',
+  ],
+  early_retirement_y65: [
+    percent,
+    'Of people who lose a job when 65 or older, # are retired one to three years later (US survey).',
+  ],
+  disabled_after_job_loss_y65: [
+    percent,
+    'Of people who lose a job when 65 or older, # are too ill or disabled to work one to three years later (US survey).',
+  ],
   fiscal_tax_share: [
     percent,
     'When a state saves, # of the saving comes from higher taxes and the rest from lower spending.',

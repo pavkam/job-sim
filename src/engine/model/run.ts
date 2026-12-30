@@ -78,7 +78,7 @@ export function simulate(
   const months = yearCount(scenario) * 12;
   for (let month = 1; month <= months; month++) {
     simulation.step(month);
-    if (month % 12 === 0) {
+    if (month % 3 === 0) {
       report?.({ part: month / months, doing: 'months', done: month, of: months });
     }
   }

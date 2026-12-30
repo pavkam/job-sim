@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   emptyScenario,
@@ -10,8 +11,10 @@ import {
   type Scenario,
 } from '../contract';
 import { createSimulator } from './client';
+import { openLibrary } from './data/library';
 import { EXAMPLE_EFFECTS, exampleCountry, exampleHost, examplePort } from './example';
 import { EVIDENCE_ONLY } from './model/effects';
+import { readMoneyRules } from './model/money';
 import { simulate } from './model/run';
 import { beginRange, differencesFrom, positionsOf, strengthAt } from './range';
 import { TAXONOMY } from './taxonomy';
@@ -44,6 +47,16 @@ function rangesOf(scenario: Scenario): Ranges {
   }
 }
 
+/** What the rules of money read. The example country's money stands still, so they are checked with real countries below. */
+const READ_BY_MONEY = new Set<string>();
+readMoneyRules({
+  of: id => (READ_BY_MONEY.add(id), 1),
+  maybe: id => (READ_BY_MONEY.add(id), 1),
+  range: id => (READ_BY_MONEY.add(id), { low: 1, default: 1, high: 1 }),
+  ofBand: id => (READ_BY_MONEY.add(id), 1),
+  lag: id => (READ_BY_MONEY.add(id), 0),
+});
+
 it('leaves out exactly the effects that no run reads', () => {
   const scenario = losing(0.05);
   // Without a row that it reads, the model says so. This one may be missing.
@@ -59,9 +72,40 @@ it('leaves out exactly the effects that no run reads', () => {
     }
   };
   const ids = new Set(EXAMPLE_EFFECTS.filter(({ form }) => form !== 'note').map(({ id }) => id));
-  expect([...ids].filter(id => !reads(id) && !EVIDENCE_ONLY.includes(id))).toEqual([]);
+  expect(
+    [...ids].filter(id => !reads(id) && !EVIDENCE_ONLY.includes(id) && !READ_BY_MONEY.has(id)),
+  ).toEqual([]);
   expect(EVIDENCE_ONLY.filter(id => ids.has(id) && reads(id))).toEqual([]);
 });
+
+it('leaves out no effect that moves a run of a real country, whose money may react', async () => {
+  // `npm test` writes the data first.
+  const library = openLibrary(path =>
+    Promise.resolve(JSON.parse(readFileSync(`public/data/${path}`, 'utf8')) as unknown),
+  );
+  const records = await library.effects();
+  const moving: string[] = [];
+  for (const iso3 of ['USA', 'BRA', 'DEU', 'THA', 'NGA']) {
+    const place = await library.country(iso3);
+    const scenario = losing(0.05, iso3);
+    const { gdp, unemploymentRate } = simulate(place, scenario, records, TAXONOMY).metrics;
+    for (const id of EVIDENCE_ONLY.filter(one => !moving.includes(one))) {
+      const stronger = records.map(one =>
+        one.id === id ? { ...one, default: one.default === 0 ? 0.1 : one.default * 1.5 } : one,
+      );
+      const other = simulate(place, scenario, stronger, TAXONOMY).metrics;
+      const differs = (a: Float64Array, b: Float64Array) =>
+        a.some((value, m) => Math.abs(value - b[m]!) > 1e-9 * Math.max(1, Math.abs(value)));
+      if (
+        differs(gdp.values, other.gdp.values) ||
+        differs(unemploymentRate.values, other.unemploymentRate.values)
+      ) {
+        moving.push(id);
+      }
+    }
+  }
+  expect(moving, 'these move runs, so their ranges count').toEqual([]);
+}, 120_000);
 
 describe('drawing a strength', () => {
   const effect = { low: -0.07, default: -0.1, high: -0.2 };

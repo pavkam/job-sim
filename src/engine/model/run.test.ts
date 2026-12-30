@@ -773,7 +773,7 @@ describe('the way to the worker', () => {
     expect(await again).toBe('the run');
   });
 
-  it('tells how far a run of one country is, a year at a time', async () => {
+  it('tells how far a run of one country is, every three months', async () => {
     const heard: Progress[] = [];
     await exampleHost().run(shocked({ lost: 0.03 }), progress => heard.push(progress));
     expect(heard.map(({ doing }) => doing)).toEqual(heard.map(() => 'months'));
