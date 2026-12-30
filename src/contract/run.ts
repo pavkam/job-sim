@@ -176,7 +176,7 @@ export interface RunMoney {
   readonly worth: Float64Array;
   /**
    * What each line of the things households buy costs, read like `priceLevel`, which is their sum by what households spend on them.
-   * Absent where nobody publishes which business buys from which. `homes` is absent as long as rents aren't in the run.
+   * Absent where nobody publishes which business buys from which. `homes` is absent where nobody knows what tenants pay.
    */
   readonly kinds?: Readonly<Record<Exclude<KindLine, 'homes'>, Series>> & {
     readonly homes?: Series;

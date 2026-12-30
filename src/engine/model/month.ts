@@ -88,9 +88,9 @@ export interface Wanted {
  * stays at its start, so nothing here moves.
  */
 export interface MoneyNow {
-  /** Rise of prices over a year. */
+  /** Rise of all prices over a year, rents among them. */
   readonly inflation: number;
-  /** Prices against the start, which is 1. */
+  /** Prices of everything but rent against the start, which is 1. What tenants pay is measured in them. */
   readonly priceLevel: number;
   /** The central bank's rate, a share a year. Where its level isn't known, only its change against the start means something. */
   readonly policyRate: number;
@@ -103,7 +103,7 @@ export interface MoneyNow {
   readonly investmentPush: number;
   /** What households pay against the start for the same goods, from costs alone: what they buy from abroad doesn't get cheaper. */
   readonly costLevel: number;
-  /** Prices against those that people reckoned with when they took the loans that they still owe: 0 where all came as expected. */
+  /** Prices, without rents, against those that people reckoned with when they took the loans that they still owe: 0 where all came as expected. */
   readonly pricesAgainstLoans: number;
   /** What the country's money is worth against all others, 1 at the start (worth.ts). */
   readonly value: number;

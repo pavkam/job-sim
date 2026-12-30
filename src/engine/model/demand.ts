@@ -114,7 +114,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byBuyer[g] = -now.spendingLost[g]! - keptOfPay * payGapBy[g]! - now.savedOutOfWorry[g]!;
     }
     // Rent only changes hands. It is no part of what companies sell less, see buyersOf in start.ts.
-    // Once the level of prices is the sum of its parts and holds rent, tenants must not get this gain through byPrices too.
+    // The prices behind byPrices are those of everything but rent (kindPrices.ts), so tenants get this gain once.
     const byRents = now.rent.tenantsSpend - now.rent.landlordsCut;
     byBuyer[OWNERS] =
       byOwners + byOwnersAbroad + byProfitsAbroad + byInterest - now.rent.landlordsCut;

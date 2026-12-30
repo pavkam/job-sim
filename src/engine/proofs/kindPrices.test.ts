@@ -5,11 +5,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { causesAt, emptyScenario, yearCount, type Run } from '../../contract';
+import { causesAt, emptyScenario, factOf, yearCount, type Run, type Series } from '../../contract';
 import { explainRun } from '../explain';
 import { readEffects } from '../model/effects';
 import { beginKindPrices, budgetsOf, KIND_LINES, type Basket } from '../model/kindPrices';
 import { prepare } from '../model/start';
+import { tenantsOf } from '../model/tenants';
 import { TAXONOMY } from '../taxonomy';
 import { byGroup, openProofs } from './cases';
 
@@ -23,7 +24,9 @@ const PLACES = ['USA', 'DEU', 'JPN', 'GRC', 'IND', 'BRA', 'NOR'];
 async function budgetsIn(where: string) {
   const country = await library.country(where);
   const start = prepare(country, readEffects(await library.effects(), country), TAXONOMY);
-  const budgets = budgetsOf(country, start, TAXONOMY, 0.2);
+  const effects = readEffects(await library.effects(), country);
+  const pay = tenantsOf(country, start, effects)?.pay;
+  const budgets = budgetsOf(country, start, TAXONOMY, 0.2, pay);
   if (budgets === undefined) {
     throw new Error(`${where} has no budgets`);
   }
@@ -42,6 +45,9 @@ function runIn(where: string, lost: number): Promise<Run> {
   });
 }
 
+/** What tenants pay more, as a part of the price level or of a line. */
+const rentsIn = ({ causes }: Series) => causes.find(({ id }) => id === 'rents')?.values;
+
 /** What a basket costs by the end, when each kind of business saves this much a year for each dollar it sells. */
 function costs(basket: Basket, saved: ArrayLike<number>): number {
   return 1 - basket.byCost.reduce((sum, part, s) => sum + part * saved[s]!, 0);
@@ -55,7 +61,8 @@ describe('what things cost', () => {
       const [quiet, run] = [await runIn(where, 0), await runIn(where, 0.02)];
       const { kinds, priceLevel, costLevel } = run.money!;
       for (let m = 0; m <= run.months; m += 7) {
-        const alike = priceLevel.values[m]! / costLevel[m]!;
+        const alike = (priceLevel.values[m]! - (rentsIn(priceLevel)?.[m] ?? 0)) / costLevel[m]!;
+        // Rents aren't made, so they move on their own (K9).
         for (const line of [kinds!.necessities, kinds!.goods, kinds!.services]) {
           const causes = line.causes.reduce((sum, { values }) => sum + values[m]!, 0);
           expect(causes, where).toBeCloseTo(line.values[m]! - 1, 9);
@@ -95,9 +102,30 @@ describe('what things cost', () => {
     expect(told.what).toContain('more than at the start');
     expect(told.causes).toEqual(causesAt(services, 60));
     expect(told.facts.some(({ key }) => key.startsWith('spending_share_by_band'))).toBe(true);
+    // Rents stand in the level and in the homes line, with the records they come from and the effect behind them.
+    for (const id of ['priceLevel', 'homes'] as const) {
+      const why = explainRun(
+        country,
+        run,
+        { kind: 'simulated', scenario: run.scenario, month: 60, figure: { of: 'money', id } },
+        effects,
+        { records, library: all },
+      );
+      expect(why.causes?.some(({ cause }) => cause.id === 'rents')).toBe(true);
+      for (const fact of ['actual_rent_share', 'home_tenure_by_income', 'rent_running_rule']) {
+        expect(
+          why.facts.some(({ key }) => key.startsWith(fact)),
+          `${id}, ${fact}`,
+        ).toBe(true);
+      }
+      expect(why.effects.some(({ id: effect }) => effect === 'rent_new_contract_income')).toBe(
+        true,
+      );
+    }
   });
 
-  // Theory: accounting. The four lines are all that households buy, and so are the baskets of the five fifths (K3).
+  // Theory: accounting. The four lines and the rent that nobody pays at the market, which moves as the whole does, are all that
+  // households buy, and so are the baskets of the five fifths (K3).
   it('K3 all lines and all fifths together are the whole basket, for any saving anywhere', async () => {
     for (const where of PLACES) {
       const { budgets } = await budgetsIn(where);
@@ -106,7 +134,8 @@ describe('what things cost', () => {
         const whole = costs(budgets.all, saved);
         const sumOver = (baskets: readonly Basket[]): number =>
           baskets.reduce((sum, basket) => sum + basket.weight * costs(basket, saved), 0);
-        expect(sumOver(KIND_LINES.map(id => budgets.lines[id])), where).toBeCloseTo(whole, 12);
+        const lines = sumOver(KIND_LINES.map(id => budgets.lines[id])) + budgets.unpaid * whole;
+        expect(lines, where).toBeCloseTo(whole, 12);
         expect(sumOver(budgets.fifths), where).toBeCloseTo(whole, 12);
         // K4: what one kind of business saves makes nothing dearer.
         for (const id of KIND_LINES) {
@@ -117,7 +146,8 @@ describe('what things cost', () => {
   });
 
   // Theory: accounting, held against every country, because poor data shows here first. Households, other countries and other
-  // businesses together buy at most what a business sells, so no more of its sales than all can be behind what households buy (K6).
+  // businesses together buy at most what a business sells, so no more of its sales than all can be behind what households buy (K6). Rent
+  // buys nothing that is made: it stands in the basket as a dollar of all the rest, so it is taken out first.
   // And what is made here for a dollar of anything is at most a dollar (K7).
   it('K6 households buy no more than is sold, K7 and a dollar holds at most a dollar made here', async () => {
     let checked = 0;
@@ -132,7 +162,7 @@ describe('what things cost', () => {
       const { sales, valueAdded } = start.sectors;
       budgets.all.byCost.forEach((part, s) => {
         const said = `${where}, ${TAXONOMY.sectors[s]!.id}`;
-        expect(part * start.consumption, said).toBeLessThanOrEqual(
+        expect(part * (1 - budgets.rent) * start.consumption, said).toBeLessThanOrEqual(
           sales[s]! * start.gdp * (1 + 1e-9),
         );
       });
@@ -165,7 +195,7 @@ describe('what things cost', () => {
       fallen += (0.85 * (machines + pay) - fallen) / 24;
       level[m] = 1 - fallen + budgets.all.abroad * 0.01 * m;
     }
-    const still = ['slack', 'pay', 'expectations', 'costs', 'imports'].map(id => ({
+    const still = ['slack', 'pay', 'expectations', 'costs', 'imports', 'rents'].map(id => ({
       id,
       up: '',
       down: '',
@@ -175,10 +205,55 @@ describe('what things cost', () => {
     const lines = prices.finish({ values: level, baseline: 1, causes: still }, level);
     for (let m = 0; m <= 24; m++) {
       const sum = KIND_LINES.reduce(
-        (all, id) => all + budgets.lines[id].weight * lines[id].values[m]!,
+        (all, id) => all + budgets.lines[id].weight * lines[id]!.values[m]!,
         0,
       );
-      expect(sum).toBeCloseTo(level[m]!, 12);
+      expect(sum + budgets.unpaid * level[m]!).toBeCloseTo(level[m]!, 12);
     }
   });
+
+  // Theory: accounting. What tenants pay is a part of what households spend, so the price of all they buy moves by what tenants save
+  // and by no other rent (K8): P_m = p_m (1 - H_(m-1) / C0), p the price of everything else and H what all tenants save after
+  // inflation. All of it is in the homes line, and the four lines add up to the price level in whole runs too (K9).
+  it('K8 rents move the price level by what tenants save, K9 and all of that stands in the homes line, which holds what is paid', async () => {
+    let moved = 0;
+    for (const where of PLACES) {
+      const { budgets } = await budgetsIn(where);
+      const run = await runIn(where, 0.02);
+      const { priceLevel, kinds } = run.money!;
+      const byRents = rentsIn(priceLevel)!;
+      for (let m = 1; m <= run.months; m++) {
+        const rest = priceLevel.values[m]! - byRents[m]!;
+        const saved = run.rents!.saved[m - 1]! / budgets.spending;
+        expect(priceLevel.values[m]!, `${where}, month ${m}`).toBeCloseTo(rest * (1 - saved), 12);
+        moved = Math.max(moved, Math.abs(byRents[m]!));
+        const lines = { ...kinds!, homes: kinds!.homes! };
+        const sum = KIND_LINES.reduce(
+          (all, id) => all + budgets.lines[id].weight * lines[id].values[m]!,
+          0,
+        );
+        expect(sum + budgets.unpaid * rest, `${where}, month ${m}`).toBeCloseTo(
+          priceLevel.values[m]!,
+          9,
+        );
+        const causes = lines.homes.causes.reduce((all, { values }) => all + values[m]!, 0);
+        expect(causes, where).toBeCloseTo(lines.homes.values[m]! - 1, 9);
+      }
+    }
+    expect(moved).toBeGreaterThan(0.001);
+  });
+
+  // Theory: a tenant's rent is one of the things that households spend on. So nobody's rents are more than all rents and what owners
+  // would pay themselves, in any country (K10).
+  it('K10 tenants pay no more than all homes are worth in the budgets', async () => {
+    for (const where of await places()) {
+      const country = await library.country(where);
+      const start = prepare(country, readEffects(await library.effects(), country), TAXONOMY);
+      const budgets = budgetsOf(country, start, TAXONOMY, 0.2);
+      const paid = (factOf(country, 'actual_rent_share')?.value ?? 0) * start.consumption;
+      if (budgets !== undefined) {
+        expect(paid, where).toBeLessThanOrEqual(budgets.rent * budgets.spending);
+      }
+    }
+  }, 60_000);
 });

@@ -26,16 +26,20 @@ async function againstLoans(run: Run): Promise<number[]> {
   const of = (id: string): number => effects.find(one => one.id === id)!.default;
   const repaid = 1 / (12 * of('household_loan_years'));
   const ignored = of('inflation_anchoring');
-  const prices = run.money!.priceLevel.values;
+  const { values: prices, causes } = run.money!.priceLevel;
+  // Loans weigh by what everything but rent costs. People expect what they see, rents among it.
+  const rents = causes.find(({ id }) => id === 'rents')?.values;
+  const rest = prices.map((value, m) => value - (rents?.[m] ?? 0));
   let [expected, reckoned, away] = [0, 0, 0];
   /** Inflation of a month, as a change since the start: a year at the pace of that month. */
-  const inflation = (m: number): number => (m < 1 ? 0 : (prices[m]! / prices[m - 1]!) ** 12 - 1);
+  const inflation = (m: number, of = prices): number =>
+    m < 1 ? 0 : (of[m]! / of[m - 1]!) ** 12 - 1;
   return Array.from(prices, (_, m) => {
     if (m === 0) {
       return 0;
     }
     expected += ((1 - ignored) * inflation(m - 1) - expected) / 12;
-    away = (away + Math.log((1 + inflation(m)) / (1 + reckoned)) / 12) * (1 - repaid);
+    away = (away + Math.log((1 + inflation(m, rest)) / (1 + reckoned)) / 12) * (1 - repaid);
     reckoned += repaid * (expected - reckoned);
     return Math.exp(away) - 1;
   });

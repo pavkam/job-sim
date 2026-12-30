@@ -174,11 +174,14 @@ describe('the claims', () => {
     const [largest] = causesAt(run.metrics.gdp, MONTHS).toSorted((a, b) => a.amount - b.amount);
     expect(largest!.cause.id).toBe('abroad');
     // "Pay and prices fall in the United States, by more than in Mexico. So American goods win customers." Not by a cheaper dollar:
-    // in the end both moneys are worth about what they were.
+    // in the end it is worth more than at the start, as the money of a country does whose prices fall, and American goods are cheaper all
+    // the same when both are paid in one money.
     const usa = await host.runInWorld(scenario, 'USA');
     const cheaper = ({ money }: typeof usa) => 1 - money!.homePrice[MONTHS]!;
     expect(cheaper(usa)).toBeGreaterThan(2 * cheaper(run));
-    expect(Math.abs(usa.money!.worth[MONTHS]! - run.money!.worth[MONTHS]!)).toBeLessThan(0.01);
+    expect(usa.money!.worth[MONTHS]).toBeGreaterThanOrEqual(1);
+    const inOneMoney = ({ money }: typeof usa) => money!.homePrice[MONTHS]! * money!.worth[MONTHS]!;
+    expect(inOneMoney(usa)).toBeLessThan(0.98 * inOneMoney(run));
     const won = causesAt(usa.metrics.gdp, MONTHS).find(({ cause }) => cause.id === 'abroad');
     expect(won!.amount).toBeGreaterThan(0);
   });

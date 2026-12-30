@@ -525,7 +525,7 @@ export function beginRun(
   const alone = probe?.alone ?? probe?.stateCut !== undefined;
   // Where FIGARO has no table, the share of all goods used that is made abroad stands in, as for machines.
   const madeAbroad = clamp(factOf(country, 'consumption_import_share')?.value ?? 1 - kept, 0, 1);
-  const budgets = budgetsOf(country, start, taxonomy, madeAbroad);
+  const budgets = budgetsOf(country, start, taxonomy, madeAbroad, tenants?.pay);
   const kindPrices =
     budgets &&
     beginKindPrices(budgets, {
@@ -602,6 +602,9 @@ export function beginRun(
       inPrices: paySaved => kindPrices.save(production.savedBy(), paySaved / start.labourIncome),
     }),
     madeAtHome: 1 - (budgets?.all.abroad ?? madeAbroad),
+    ...(tenants && {
+      savedOnRent: () => tenants.now().saved / (budgets?.spending ?? start.consumption),
+    }),
     ...(probe?.pricesTimes !== undefined && { pricesTimes: probe.pricesTimes }),
   });
   const housing = beginHousing(definition.housing, e, {
@@ -962,7 +965,6 @@ export function beginRun(
       );
     }
     const all = currency.finish?.();
-    // The homes line waits for the rents.
     const kinds = all && kindPrices?.finish(all.priceLevel, all.costLevel);
     const money = all && {
       ...all,
@@ -976,6 +978,7 @@ export function beginRun(
           necessities: cutSeries(kinds.necessities),
           goods: cutSeries(kinds.goods),
           services: cutSeries(kinds.services),
+          ...(kinds.homes && { homes: cutSeries(kinds.homes) }),
         },
       }),
     };

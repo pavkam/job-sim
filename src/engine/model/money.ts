@@ -116,6 +116,11 @@ export interface MoneySetup {
   readonly worth?: (month: number) => number;
   /** How much more it buys abroad against what is made here, once `worth` was asked. Its worth where nobody tells. */
   readonly buysAbroad?: () => number;
+  /**
+   * What tenants pay less, after inflation, as of last month: a share of all that households spend. Undefined where nobody knows what
+   * they pay.
+   */
+  readonly savedOnRent?: () => number;
   /** For proofs only: every price this much of what it is, from the start, and nothing else. Nothing real may change by it. */
   readonly pricesTimes?: number;
 }
@@ -219,6 +224,11 @@ const PRICE_CAUSES = {
     down: 'The country’s money is worth more, so what comes from abroad costs less',
     effects: ['cost_price_pass_through', 'trade_price_years'],
   },
+  rents: {
+    up: 'Rents rise more, or fall less, than other prices',
+    down: 'Tenants can pay less, so new leases cost less',
+    effects: ['rent_new_contract_income'],
+  },
 } as const;
 
 /** Prices stand still and the rate stays at its start. The same answer every month, so it costs nothing. */
@@ -270,7 +280,10 @@ function moving(
     /** How far prices, as a logarithm, have moved away from what those loans reckoned with. */
     unexpected: 0,
     felt: 0,
+    /** Of everything but rent. */
     priceLevel: 1,
+    /** All prices against those without rent. */
+    withRents: 1,
     cheaper: 0,
     /** How much dearer what is bought abroad is by now in the shops, because the money is worth less. */
     dearer: 0,
@@ -321,6 +334,7 @@ function moving(
     pay: line(),
     costs: line(),
     imports: line(),
+    rents: line(),
   };
   const sums = { slack: 0, expectations: 0, pay: 0, costs: 0, imports: 0 };
   let told = QUIET;
@@ -383,22 +397,28 @@ function moving(
     const imports = (costLevel / costsNow) ** 12 - 1;
     /** What is made here alone costs this much of the start to make. */
     const homeCost = levelAt(at.cheaper + at.cheaperByPay);
-    at.inflation = at.expected + pushed + byPay + costs + imports;
+    /** The rise of everything but rent. */
+    const inflation = at.expected + pushed + byPay + costs + imports;
     const before = at.priceLevel;
-    at.priceLevel *= (1 + at.inflation) ** (1 / 12);
+    at.priceLevel *= (1 + inflation) ** (1 / 12);
+    // What people and the bank see holds the rents too. Those of this month come after prices, so it is last month's.
+    const withRents = Math.max(0.01, 1 - (setup.savedOnRent?.() ?? 0));
+    at.inflation = (1 + inflation) * (withRents / at.withRents) ** 12 - 1;
+    at.withRents = withRents;
     // A loan is owed in money, and its rate already holds the inflation that people expected that day. So it only weighs more or less
     // by what nobody expected. Each month a part of all loans is repaid, and new ones are made at the prices and hopes of the day.
-    at.unexpected += Math.log((1 + at.inflation) / (1 + at.inLoans)) / 12;
+    // Rents are left out: what a tenant saves on one is counted as such, and an owner's pay isn't lower for it.
+    at.unexpected += Math.log((1 + inflation) / (1 + at.inLoans)) / 12;
     at.unexpected *= 1 - e.loansRepaid;
     at.inLoans += e.loansRepaid * (at.expected - at.inLoans);
     // This month's rise of prices, shared between its two parts by their parts of inflation.
-    if (at.inflation !== 0) {
+    if (inflation !== 0) {
       const rise = at.priceLevel - before;
-      sums.slack += (rise * pushed) / at.inflation;
-      sums.expectations += (rise * at.expected) / at.inflation;
-      sums.pay += (rise * byPay) / at.inflation;
-      sums.costs += (rise * costs) / at.inflation;
-      sums.imports += (rise * imports) / at.inflation;
+      sums.slack += (rise * pushed) / inflation;
+      sums.expectations += (rise * at.expected) / inflation;
+      sums.pay += (rise * byPay) / inflation;
+      sums.costs += (rise * costs) / inflation;
+      sums.imports += (rise * imports) / inflation;
     }
     const { together, anchor } = setup.abroad?.() ?? {};
     rate0 = known ?? anchor?.rate ?? 0;
@@ -421,7 +441,7 @@ function moving(
     const policyRate = Math.max(e.floor, wished);
     if (month <= months) {
       rates[month] = policyRate;
-      prices[month] = at.priceLevel * (setup.pricesTimes ?? 1);
+      prices[month] = at.priceLevel * withRents * (setup.pricesTimes ?? 1);
       parts.prices[month] = forPrices;
       parts.sales[month] = forGap;
       // What the floor adds: the rest, so that the parts add up to the rate's change.
@@ -432,6 +452,7 @@ function moving(
       parts.pay[month] = sums.pay;
       parts.costs[month] = sums.costs;
       parts.imports[month] = sums.imports;
+      parts.rents[month] = at.priceLevel * (withRents - 1) * (setup.pricesTimes ?? 1);
       costLevels[month] = costLevel;
       homePrices[month] = (at.priceLevel * homeCost) / costLevel;
       worth[month] = value;
@@ -552,6 +573,7 @@ function moving(
           cause('expectations', PRICE_CAUSES.expectations, parts.expectations),
           cause('costs', PRICE_CAUSES.costs, parts.costs),
           cause('imports', PRICE_CAUSES.imports, parts.imports),
+          ...(setup.savedOnRent ? [cause('rents', PRICE_CAUSES.rents, parts.rents)] : []),
         ],
       },
     };

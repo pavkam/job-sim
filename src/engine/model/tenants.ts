@@ -5,6 +5,7 @@
  */
 import { factOf, type Country } from '../../contract';
 import type { Effects } from './effects';
+import { sumOf } from './numbers';
 import { beginRents, settle, type LeaseRule, type Settled } from './rents';
 import type { Start } from './start';
 
@@ -49,6 +50,8 @@ export const NO_RENT: RentNow = {
 };
 
 export interface Tenants {
+  /** What they all pay to landlords who follow the market, dollars a year at the start. */
+  readonly pay: number;
   /** `incomes`: what each fifth has after tax and inflation, against the start. `priceLevel`: prices against those without a shock. */
   step(incomes: ArrayLike<number>, priceLevel: number): void;
   now(): RentNow;
@@ -68,6 +71,7 @@ export function beginTenants(setup: TenantsSetup): Tenants {
     landlordsCut: 0,
   };
   return {
+    pay: sumOf(paid),
     step(incomes, priceLevel) {
       // The homes stay, so a new lease brings what those who live there can pay: their income, in money.
       for (let q = 0; q < fresh.length; q++) {

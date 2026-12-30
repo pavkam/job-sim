@@ -47,7 +47,26 @@ Households' budgets give four lines: necessities (food at home, power, water), h
 - **What a line costs less** is what its makers save per dollar they sell: fewer people, less what the machines cost, and lower pay for those who stay. Of that `cost_price_pass_through` reaches the shops over two years.
 - **The price level is the sum of the lines**, by what households spend on each. Nothing is scaled afterwards, so a line never gets dearer because another gets cheaper. What companies save on exports or on machines they sell to each other is in no household's prices.
 - **Unsold goods and what people expect** move all lines alike. *Not yet:* each kind of business by its own unsold goods.
-- **Homes** are in the level by what they cost to run, and the line isn't shown: a rent follows what tenants can pay and the law. It waits for the rents.
+- **Rent isn't made.** The homes stand there, so what a property company saves with fewer people goes to its owner and to no price. A rent follows what tenants can pay and the law ([Rents](equations.md#rents)). So the engine reckons in the prices of everything but rent, $p$, and what tenants pay less in them, $H$, is counted as theirs. An owner pays no rent, so a lower price of all the rest is all that owners notice.
+- **The price level that people and the central bank see holds the rents:** $P_m = p_m\,(1 - H_{m-1}/C_0)$, $C_0$ what households spend at the start. Rents are worked out after prices, so it is last month's. In the graph all of it stands in the homes line, which holds what is really paid: rents at the market, and repairs.
+- **What owners would pay themselves is in the level but in no line.** Nobody pays it, so it moves as all the rest does, as do rents that are set by law. The European Union leaves it out of its price index for the same reason: that holds what households spend "in monetary transactions" ([Regulation (EU) 2016/792](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0792), articles 2(20) and 3(3)), and Eurostat names imputed rentals as left out ([HICP methodology](https://ec.europa.eu/eurostat/statistics-explained/index.php/HICP_methodology)). Before, the engine counted it at what it costs to run a property company. That hardly moves and had held the level up.
+- **Who reads which:** what pay buys, trade, the state's debt and the loans of households go by $p$, since a rent that falls makes no loan heavier for who doesn't pay it. The bank, a union's bank and what people expect go by $P$.
+- *Known miss:* the United States count it by the rents of the market: "owners' equivalent rent" is 26.2% of their index, what tenants pay 7.8% (December 2025, [Bureau of Labor Statistics](https://www.bls.gov/cpi/factsheets/owners-equivalent-rent-and-rent.htm)). So where rents fall more than other prices, their published index would fall more than ours, and their bank sees more of it.
+- Where nobody knows who rents or for how much, the level has no cause "rents" and the graph no homes line.
+
+What it does, after ten years, with 4% of all jobs lost to AI in each of the first five and the output kept. Percent against no shock (30 December 2026):
+
+| | Prices, before | without rent | and with what tenants pay | Goods | Homes | GDP, before | after |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| United States | −11.9 | −13.3 | −13.8 | −11.2 | −20.8 | −8.1 | −7.9 |
+| Germany | −9.4 | −10.8 | −11.1 | −8.9 | −13.6 | −5.3 | −5.1 |
+| Japan | −13.0 | −14.8 | −15.2 | −12.4 | −17.8 | −7.5 | −7.2 |
+| India | −13.7 | −15.1 | −15.3 | −13.8 | −22.8 | −8.9 | −8.3 |
+| Brazil | −6.5 | −8.3 | −8.5 | −6.7 | −3.2 | −0.9 | −1.0 |
+| Switzerland | −9.4 | −10.9 | −11.6 | −6.1 | −17.5 | −7.8 | −7.6 |
+
+- Pay buys more of what is really paid for, so households spend a little more. What tenants pay less adds nothing to GDP here: it was in the run before, and only the level didn't show it.
+- Homes fall most, because a new rent follows the income of who lives there one to one (`rent_new_contract_income`, 0.32 to 1.5). Not in Brazil: tenants pay only 2% of what households spend there, so repairs are most of the line, and they hardly get cheaper.
 
 ### Debts that weigh more
 

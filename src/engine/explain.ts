@@ -690,6 +690,7 @@ export function explainRun(
           ...(isPrices ? USUAL_PRICES : []),
           // The level is the sum of the lines where they are known.
           ...(isPrices && run.money?.kinds !== undefined ? [...WHAT_PEOPLE_BUY, ...TRADE] : []),
+          ...(isPrices && causes.some(({ cause }) => cause.id === 'rents') ? WHO_RENTS : []),
         ]),
       ].flatMap(id => recordsOf(country, id, sources)),
     ],
@@ -992,7 +993,11 @@ function pick(run: Run, figure: SimulatedFigure, isWorld: boolean): Picked {
         const title = PRICE_LINES[figure.id];
         return of(
           title,
-          `${title}. With 100 for what they would cost in the same month without the job losses: 89 means 11% lower than without the shock. Each follows the pay in it, that of all suppliers included.`,
+          `${title}. With 100 for what they would cost in the same month without the job losses: 89 means 11% lower than without the shock. ${
+            figure.id === 'homes'
+              ? 'It is what tenants pay their landlords at the market, and repairs. Rents follow what tenants can pay and what the law allows. What owners would pay themselves isn’t in it, because nobody pays it.'
+              : 'Each follows the pay in it, that of all suppliers included.'
+          }`,
           'index',
           'unemploymentRate',
           run.money?.kinds?.[figure.id]?.values,
