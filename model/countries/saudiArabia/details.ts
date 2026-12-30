@@ -530,6 +530,63 @@ export const households = {
       note.eatingOutCheapShareByBand,
     ),
   ),
+  rent: estimated(
+    share(0.0722),
+    method.actualRentTotal,
+    from.ourFill.at(
+      'Rent by fifth of income, all fifths together 8.8% of spending, times 0.82',
+      2024,
+    ),
+  ),
+  rentByIncome: estimated(
+    share({ q1: 0.2209, q2: 0.1257, q3: 0.0935, q4: 0.0594, q5: 0.0326 }),
+    method.actualRentFilled,
+    from.ourFill.at(
+      {
+        q1: 'Filled: 66.4% tenants in this fifth, times 33.3% of spending',
+        q2: 'Filled: 55.4% tenants in this fifth, times 22.7% of spending',
+        q3: 'Filled: 45.9% tenants in this fifth, times 20.4% of spending',
+        q4: 'Filled: 35.9% tenants in this fifth, times 16.5% of spending',
+        q5: 'Filled: 27.2% tenants in this fifth, times 12.0% of spending',
+      },
+      2010,
+    ),
+  ),
+  homes: estimated(
+    share({
+      q1: { rent_market: 0.664 },
+      q2: { rent_market: 0.5537 },
+      q3: { rent_market: 0.4592 },
+      q4: { rent_market: 0.3594 },
+      q5: { rent_market: 0.272 },
+    }),
+    method.tenantsFilled,
+    from.ourFill.at(
+      {
+        'q1.rent_market':
+          'Filled: 46.2% of all households, from the census of 2010, times 1.44 in this fifth',
+        'q2.rent_market':
+          'Filled: 46.2% of all households, from the census of 2010, times 1.20 in this fifth',
+        'q3.rent_market':
+          'Filled: 46.2% of all households, from the census of 2010, times 0.99 in this fifth',
+        'q4.rent_market':
+          'Filled: 46.2% of all households, from the census of 2010, times 0.78 in this fifth',
+        'q5.rent_market':
+          'Filled: 46.2% of all households, from the census of 2010, times 0.59 in this fifth',
+      },
+      2010,
+    ),
+  ),
+  tenantsMove: estimated(
+    share(0.1211),
+    method.tenantsMovedFilled,
+    from.ourFill.at('Filled: the middle of 32 countries', 2024),
+  ),
+  runningRents: estimated(
+    share({ prices: 1 }),
+    method.rentRuleFilled,
+    from.ourFill.at('Filled: the most usual rule among 30 countries', 2024),
+  ),
   povertyLine: modelled(
     dollarsAYear(5823),
     from.wbPipLine.at(

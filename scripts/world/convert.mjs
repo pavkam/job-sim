@@ -114,6 +114,9 @@ const AXIS = {
   holder: 'Holder',
   claim: 'Claim',
   good: 'Good',
+  fifth: 'Fifth',
+  home_tenure: 'HomeTenure',
+  rent_rule: 'RentRule',
 };
 const order = ['groups', 'occupations', 'sectors', 'spending_kinds'].flatMap(f =>
   parseCsv(readFileSync(`data/taxonomy/${f}.csv`, 'utf8')).map(one => Object.values(one)[0]),

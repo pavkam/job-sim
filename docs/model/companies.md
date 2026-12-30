@@ -135,14 +135,14 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
-| What can be made | −54.5 | −36.6 |
-| GDP | −149.8 (−0.49%) | −57.5 (−0.19%) |
-| of that: households buy less | −113.1 | −24.4 |
-| investment | −44.2 | −18.2 |
-| less imported | +18.6 | +2.1 |
-| Profits | +45.0 | +185.9 |
-| of that: pay saved | +195.1 | +245.2 |
-| sales lost | −150.1 | −59.4 |
+| What can be made | −54.6 | −36.6 |
+| GDP | −149.9 (−0.49%) | −57.4 (−0.19%) |
+| of that: households buy less | −112.6 | −23.9 |
+| investment | −44.9 | −18.4 |
+| less imported | +18.6 | +1.9 |
+| Profits | +45.7 | +185.7 |
+| of that: pay saved | +195.9 | +245.1 |
+| sales lost | −150.2 | −59.3 |
 
 With 80% kept, companies can still make more than customers want, so GDP falls only by what they don't buy. Profits rise, because companies save more in pay than they lose in sales. Bad loans rise by 0.5 points, below the threshold of 1 point, so banks don't lend less.
 <!-- /example -->
@@ -150,7 +150,6 @@ With 80% kept, companies can still make more than customers want, so GDP falls o
 ## What it leaves out
 
 - One firm for each kind of business: who goes bankrupt, and what happens in one town or region.
-- Rent that owners are counted as paying themselves is cut like other spending, so real estate takes a part of the loss that other businesses, with far more jobs, should feel. Leaving out 70% of it everywhere (our assumption), with 20% of all jobs lost over ten years, GDP falls by 0.11 points more in the United States and by 0.1 or less in Germany, Spain, India and Brazil, but the jobs lost as a result of others are 5 to 9% more.
 - Sales are estimated as value added / (1 − inputs), which is a little too low for factories that buy much abroad.
 - Prices of single goods: prices move only as a whole ([Money](money.md)). They fall when companies save pay, but not more where more is saved, so buyers don't turn to what got cheapest.
 - Loans to companies, except those on offices.

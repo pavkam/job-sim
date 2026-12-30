@@ -20,6 +20,9 @@ import type {
   CurrencyCode,
   Claim,
   Cohort,
+  Fifth,
+  HomeTenure,
+  RentRule,
 } from './names';
 
 export interface Population {
@@ -195,6 +198,22 @@ export interface Households {
   readonly rentAdvance?: Known<'months'>;
   /** Share of residents who live in public flats. */
   readonly publicHousing?: Known<'share'>;
+  /** Rent paid to landlords, as a share of all that households spend, both as the national accounts count them. */
+  readonly rent: Known<'share'>;
+  /** The same for each fifth of incomes, as surveys of budgets count it. It says how the rent falls on them. */
+  readonly rentByIncome: Known<'share', By<Fifth>>;
+  /** Who owns the home they live in, and who rents it at the market price or below, by fifth of incomes. */
+  readonly homes: Known<'share', By<Fifth, Partial<By<HomeTenure>>>>;
+  /** Share of tenants who moved into their home within a year. */
+  readonly tenantsMove: Known<'share'>;
+  /** What happens to the rent of a tenant who stays: the share of leases under each rule. */
+  readonly runningRents: Known<'share', Partial<By<RentRule>>>;
+  /** Usual shortest length of a contract, where contracts end. */
+  readonly rentContract?: Known<'months'>;
+  /** How many months of new and changed rents make up the usual rent of an area, where the law reads it. */
+  readonly localRentsOver?: Known<'months'>;
+  /** Most that the rent of a tenant who stays may rise within three years, by law. */
+  readonly mostRentRise?: Known<'share'>;
   /** Societal poverty line of the World Bank for one person, in market dollars. */
   readonly povertyLine?: Known<'dollars a year'>;
   /** Share of people who live below that line. */

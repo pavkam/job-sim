@@ -651,6 +651,65 @@ export const households = {
       note.eatingOutCheapShareByBand,
     ),
   ),
+  rent: estimated(
+    share(0.0201),
+    method.actualRentTotal,
+    from.ourFill.at(
+      'Rent by fifth of income, all fifths together 2.5% of spending, times 0.82',
+      2024,
+    ),
+  ),
+  rentByIncome: estimated(
+    share({ q1: 0.046, q2: 0.0391, q3: 0.0279, q4: 0.0249, q5: 0.0175 }),
+    method.actualRentShare,
+    from.ibgePof.at(
+      {
+        q1: 'IBGE POF 2017-2018, tables 6715 and 6977: seven classes of family income weighted to fifth 1 of families by their number: rent paid in money (2.1.2.1.1), over consumption spending (2.1)',
+        q2: 'IBGE POF 2017-2018, tables 6715 and 6977: seven classes of family income weighted to fifth 2 of families by their number: rent paid in money (2.1.2.1.1), over consumption spending (2.1)',
+        q3: 'IBGE POF 2017-2018, tables 6715 and 6977: seven classes of family income weighted to fifth 3 of families by their number: rent paid in money (2.1.2.1.1), over consumption spending (2.1)',
+        q4: 'IBGE POF 2017-2018, tables 6715 and 6977: seven classes of family income weighted to fifth 4 of families by their number: rent paid in money (2.1.2.1.1), over consumption spending (2.1)',
+        q5: 'IBGE POF 2017-2018, tables 6715 and 6977: seven classes of family income weighted to fifth 5 of families by their number: rent paid in money (2.1.2.1.1), over consumption spending (2.1)',
+      },
+      2018,
+      'The survey shows classes of income, not fifths. Families within a class are taken as alike.',
+    ),
+  ),
+  homes: estimated(
+    share({
+      q1: { rent_market: 0.2563 },
+      q2: { rent_market: 0.2257 },
+      q3: { rent_market: 0.2431 },
+      q4: { rent_market: 0.2386 },
+      q5: { rent_market: 0.2263 },
+    }),
+    method.tenantsFilled,
+    from.ourFill.at(
+      {
+        'q1.rent_market':
+          'Filled: 23.8% of all households, from a survey of 2025, times 1.08 in this fifth',
+        'q3.rent_market':
+          'Filled: 23.8% of all households, from a survey of 2025, times 1.02 in this fifth',
+        'q4.rent_market':
+          'Filled: 23.8% of all households, from a survey of 2025, times 1.00 in this fifth',
+        rest: 'Filled: 23.8% of all households, from a survey of 2025, times 0.95 in this fifth',
+      },
+      2025,
+    ),
+  ),
+  tenantsMove: estimated(
+    share(0.1211),
+    method.tenantsMovedFilled,
+    from.ourFill.at('Filled: the middle of 32 countries', 2024),
+  ),
+  runningRents: estimated(
+    share({ prices: 1 }),
+    method.rentRunningRule,
+    from.oecdPh61.at(
+      'PH6.1, table PH6.1.1, Brazil, remark',
+      2023,
+      'The OECD: "Rent increases are tied to the IGP-M index".',
+    ),
+  ),
   povertyLine: modelled(
     dollarsAYear(1990),
     from.wbPipLine.at(

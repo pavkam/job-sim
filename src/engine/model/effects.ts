@@ -17,6 +17,11 @@ export const EVIDENCE_ONLY: readonly string[] = [
     `spending_elasticity_${id}_rich`,
     `spending_elasticity_${id}_poorer`,
   ]),
+  // How households of different means split their spending. Homes don't become fewer in a slump, so a fall in income makes them
+  // cheaper instead (rent_new_contract_income), as fast as the leases of the country let it. These are held against that.
+  'spending_cut_rent_lower',
+  'spending_cut_rent_upper',
+  'rent_average_follows_new',
   // A check on cost_price_pass_through, not a force of its own (data/effects/costs_technology.csv).
   'cost_disease_relative_price',
   // How banks answer a gap by rule of thumb (the Fed's balanced approach). The bank here works the rate out from rate_on_gdp; this

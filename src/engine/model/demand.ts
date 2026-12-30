@@ -104,7 +104,11 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     for (let g = 0; g < GROUPS; g++) {
       byBuyer[g] = -now.spendingLost[g]! - keptOfPay * payGapBy[g]! - now.savedOutOfWorry[g]!;
     }
-    byBuyer[OWNERS] = byOwners + byOwnersAbroad + byProfitsAbroad + byInterest;
+    // Rent only changes hands. It is no part of what companies sell less, see buyersOf in start.ts.
+    // Once the level of prices is the sum of its parts and holds rent, tenants must not get this gain through byPrices too.
+    const byRents = now.rent.tenantsSpend - now.rent.landlordsCut;
+    byBuyer[OWNERS] =
+      byOwners + byOwnersAbroad + byProfitsAbroad + byInterest - now.rent.landlordsCut;
     // The rate comes last, so that the sum of today's terms keeps its order.
     const byRate = money.spendingPush;
     const byWorry = -sumOf(now.savedOutOfWorry);
@@ -121,6 +125,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byProfitsAbroad +
       byInterest +
       byHomes +
+      byRents +
       byPolicy +
       byRate +
       byWorry +
@@ -129,6 +134,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     byBuyer[EVERYONE] =
       -keptOfPay * (moved - extraWork) * (sumOf(setup.start.mpc) / GROUPS) +
       byHomes +
+      now.rent.tenantsSpend +
       byPolicy +
       byRate +
       byPrices +
@@ -181,6 +187,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byProfitsAbroad,
       byInterest,
       byHomes,
+      byRents,
       byPolicy,
       byRate,
       byWorry,

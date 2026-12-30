@@ -77,6 +77,18 @@ const WHO_BUYS: readonly IndicatorId[] = [
   'eating_out_cheap_share_by_band',
   'income_share_by_band',
 ];
+/** Who pays rent, how much of their budget it is, and how fast it follows what people can pay. */
+const WHO_RENTS: readonly IndicatorId[] = [
+  'consumption_share_by_band',
+  'actual_rent_share',
+  'actual_rent_share_by_income',
+  'home_tenure_by_income',
+  'tenants_moved_share',
+  'rent_running_rule',
+  'rent_contract_months',
+  'rent_level_months',
+  'rent_rise_cap_3y',
+];
 /** Who buys what from whom, the largest tables last. */
 const TRADE: readonly IndicatorId[] = [
   'sector_value_added',
@@ -138,6 +150,7 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
     'profit_owned_abroad',
     'spending_share_by_band',
     'eating_out_cheap_share_by_band',
+    ...WHO_RENTS,
   ],
   investment: [
     'gdp',
@@ -163,7 +176,14 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
   taxOnPay: ['gdp', 'tax_revenue', 'tax_by_type'],
   taxOnSpending: ['gdp', 'tax_revenue', 'tax_by_type'],
   taxOnProfits: ['gdp', 'tax_revenue', 'tax_by_type'],
-  otherStateIncome: ['gdp', 'government_spending', 'government_balance', 'tax_by_type'],
+  otherStateIncome: [
+    'gdp',
+    'government_spending',
+    'government_balance',
+    'tax_by_type',
+    'household_consumption',
+    ...WHO_RENTS,
+  ],
   welfareCost: [
     'gdp',
     'welfare_spending',

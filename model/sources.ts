@@ -330,6 +330,40 @@ export const scf2022 = source({
   url: 'https://www.federalreserve.gov/econres/files/scfp2022excel.zip',
   read: '2026-12-29',
 });
+export const caldara2019 = source({
+  title:
+    'Oil price elasticities and oil price fluctuations. D. Caldara, M. Cavallo and M. Iacoviello, Journal of Monetary Economics 103 (2019)',
+  publisher: 'Elsevier; copy of an author',
+  url: 'https://www.matteoiacoviello.com/research_files/CCI.pdf',
+  read: '2026-12-30',
+});
+export const baumeisterHamilton2019 = source({
+  title:
+    'Structural Interpretation of Vector Autoregressions with Incomplete Identification: Revisiting the Role of Oil Supply and Demand Shocks. C. Baumeister and J. D. Hamilton, American Economic Review 109 (2019)',
+  publisher: 'American Economic Association; copy of an author',
+  url: 'https://econweb.ucsd.edu/~jhamilto/bh2.pdf',
+  read: '2026-12-30',
+});
+export const fallySayre2018 = source({
+  title:
+    'Commodity Trade Matters. T. Fally and J. E. Sayre, as chapter 2 of the thesis of J. E. Sayre, with its survey of price elasticities',
+  publisher: 'University of California, Berkeley',
+  url: 'https://escholarship.org/content/qt5tg3j2fn/qt5tg3j2fn.pdf',
+  read: '2026-12-30',
+});
+export const boer2021 = source({
+  title: 'Energy Transition Metals. L. Boer, A. Pescatori and M. Stuermer, working paper (2021)',
+  publisher: 'Munich Personal RePEc Archive',
+  url: 'https://mpra.ub.uni-muenchen.de/110364/1/MPRA_paper_110364.pdf',
+  read: '2026-12-30',
+});
+export const berry2012 = source({
+  title:
+    'Identifying Agricultural Demand and Supply Elasticities: Implications for Food Price Volatility. S. T. Berry, M. J. Roberts and W. Schlenker, conference paper (2012)',
+  publisher: 'National Bureau of Economic Research',
+  url: 'https://conference.nber.org/conf_papers/f63751.pdf',
+  read: '2026-12-30',
+});
 export const wbPinkSheet = source({
   title:
     'Commodity Price Data (The Pink Sheet), annual indices in real 2010 US dollars, CMO-Historical-Data-Annual',
@@ -363,6 +397,114 @@ export const wbWdiRents = source({
   publisher: 'World Bank',
   url: 'https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS',
   read: '2026-12-29',
+});
+export const companyLossesUsa = source({
+  title: '26 U.S. Code 172, net operating loss deduction',
+  publisher: 'Legal Information Institute, Cornell Law School',
+  url: 'https://www.law.cornell.edu/uscode/text/26/172',
+  read: '2026-12-30',
+});
+export const companyLossesDeu = source({
+  title: 'Einkommensteuergesetz, § 10d Verlustabzug',
+  publisher: 'Federal Ministry of Justice, Germany',
+  url: 'https://www.gesetze-im-internet.de/estg/__10d.html',
+  read: '2026-12-30',
+});
+export const companyLossesGbr = source({
+  title: 'Corporation Tax: calculating and claiming a loss',
+  publisher: 'HM Revenue and Customs',
+  url: 'https://www.gov.uk/guidance/corporation-tax-calculating-and-claiming-a-loss',
+  read: '2026-12-30',
+});
+export const companyLossesFra = source({
+  title: 'Bulletin officiel des finances publiques, report en avant des déficits',
+  publisher: 'Direction générale des Finances publiques',
+  url: 'https://bofip.impots.gouv.fr/bofip/2103-PGP.html',
+  read: '2026-12-30',
+});
+export const companyLossesIta = source({
+  title: 'Circolare 53/E of 6 December 2011 on the carrying forward of losses',
+  publisher: 'Agenzia delle Entrate',
+  url: 'https://www.agenziaentrate.gov.it/portale/documents/20143/299711/Circolare+53+del+06+12+2011_Cir53e+del+6+12+11.pdf/59b7f541-ec2a-cd71-22da-65994321e32c',
+  read: '2026-12-30',
+});
+export const companyLossesEsp = source({
+  title: 'Offsetting negative tax bases',
+  publisher: 'Agencia Tributaria',
+  url: 'https://sede.agenciatributaria.gob.es/Sede/en_gb/impuesto-sobre-sociedades/que-base-imponible-se-determina-sociedades/compensacion-bases-imponibles-negativas.html',
+  read: '2026-12-30',
+});
+export const companyLossesNld = source({
+  title: 'Verrekenen van verliezen, vennootschapsbelasting',
+  publisher: 'Belastingdienst',
+  url: 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/vennootschapsbelasting/verrekenen_van_verliezen',
+  read: '2026-12-30',
+});
+export const companyLossesPol = source({
+  title: 'Corporate income tax act, article 7',
+  publisher: 'LexLege, text of the act',
+  url: 'https://lexlege.pl/ustawa-o-podatku-dochodowym-od-osob-prawnych/art-7/',
+  read: '2026-12-30',
+});
+export const companyLossesRou = source({
+  title: 'Emergency ordinance 115/2023, article 31 of the tax code',
+  publisher: 'Agenția Națională de Administrare Fiscală',
+  url: 'https://static.anaf.ro/static/10/Anaf/legislatie/OUG_115_2023.pdf',
+  read: '2026-12-30',
+});
+export const companyLossesSwe = source({
+  title: 'Underskott i aktiebolag',
+  publisher: 'Skatteverket',
+  url: 'https://www.skatteverket.se/underskottaktiebolag',
+  read: '2026-12-30',
+});
+export const companyLossesTur = source({
+  title: 'Corporate tax law 5520, article 9',
+  publisher: 'Mevzuat Bilgi Sistemi, Republic of Türkiye',
+  url: 'https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5520.pdf',
+  read: '2026-12-30',
+});
+export const companyLossesChn = source({
+  title: 'Enterprise income tax law, article 18, as amended on 29 December 2018',
+  publisher: 'State Taxation Administration, China',
+  url: 'https://fgk.chinatax.gov.cn/eng/c102962/c102967/c102997/c103003/c5245840/content.html',
+  read: '2026-12-30',
+});
+export const companyLossesJpn = source({
+  title: 'Tax answer 5762, carrying losses forward',
+  publisher: 'National Tax Agency, Japan',
+  url: 'https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5762.htm',
+  read: '2026-12-30',
+});
+export const companyLossesKor = source({
+  title: 'Corporate tax act, article 13',
+  publisher: 'Korea Legislation Research Institute',
+  url: 'https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=69803',
+  read: '2026-12-30',
+});
+export const companyLossesBra = source({
+  title: 'Questions and answers for companies, chapter 10, edition of 2020',
+  publisher: 'Receita Federal',
+  url: 'https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/declaracoes-e-demonstrativos/ecf/perguntas-e-respostas-pessoa-juridica-2020-arquivos/capitulo-x-compensacao-de-prejuizos-2020.pdf',
+  read: '2026-12-30',
+});
+export const companyLossesZaf = source({
+  title: 'Binding general ruling 73 on assessed losses',
+  publisher: 'South African Revenue Service',
+  url: 'https://www.sars.gov.za/legal-intr-r-bgr-73-meaning-of-taxable-income-for-purposes-of-setting-off-the-balance-of-an-assessed-loss-by-a-company',
+  read: '2026-12-30',
+});
+export const companyLossesPhl = source({
+  title: 'Tax reform act of 1997, section 34(D)(3)',
+  publisher: 'The Lawphil Project',
+  url: 'https://lawphil.net/statutes/repacts/ra1997/ra_8424_1997.html',
+  read: '2026-12-30',
+});
+export const companyLossesTable = source({
+  title: 'International Tax Competitiveness Index 2026, source data',
+  publisher: 'Tax Foundation',
+  url: 'https://raw.githubusercontent.com/TaxFoundation/international-tax-competitiveness-index/master/source_data/index_data_2026.csv',
+  read: '2026-12-30',
 });
 export const figaro = source({
   title:
@@ -2033,6 +2175,69 @@ export const eurostatInvoicing = source({
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ext_lt_invcur/default/table',
   read: '2026-12-30',
 });
+export const cepiiBaci = source({
+  title: 'BACI: trade in goods between countries by product, version of January 2026',
+  publisher: 'CEPII',
+  url: 'https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37',
+  read: '2026-12-30',
+});
+export const oecdTiva2026Mining = source({
+  title:
+    'Trade in Value Added (TiVA) 2026 edition: value added of mining of energy products and of other mining',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TIVA_MAINLV%40DF_MAINLV&df[ag]=OECD.STI.PIE',
+  read: '2026-12-30',
+});
+export const eitiSummary = source({
+  title: 'Summary data of country reports: government revenues from oil, gas and mining',
+  publisher: 'Extractive Industries Transparency Initiative',
+  url: 'https://eiti.org/open-data',
+  read: '2026-12-30',
+});
+export const imfMcdreo = source({
+  title: 'Regional Economic Outlook, Middle East and Central Asia',
+  publisher: 'International Monetary Fund',
+  url: 'https://data.imf.org/',
+  read: '2026-12-30',
+});
+export const norwayPetroleumRevenue = source({
+  title:
+    'The government’s revenues from petroleum, and macroeconomic indicators for the petroleum sector',
+  publisher: 'Norwegian Ministry of Energy and Norwegian Offshore Directorate',
+  url: 'https://www.norskpetroleum.no/en/economy/governments-revenues/',
+  read: '2026-12-30',
+});
+export const dipresIfp2024q4 = source({
+  title: 'Report on public finances, fourth quarter of 2024 (in Spanish)',
+  publisher: 'Budget Office of Chile',
+  url: 'https://www.dipres.gob.cl/598/articles-360447_Informe_PDF.pdf',
+  read: '2026-12-30',
+});
+export const canadaEnergyFacts = source({
+  title: 'Energy Fact Book 2025-2026, section 1',
+  publisher: 'Natural Resources Canada',
+  url: 'https://energy-information.canada.ca/sites/default/files/2025-11/energy-fact-book-2025-2026-section-1.pdf',
+  read: '2026-12-30',
+});
+export const australiaMiningTaxes = source({
+  title: 'Royalty and company tax payments of the minerals sector, July 2026',
+  publisher: 'EY for the Minerals Council of Australia',
+  url: 'https://minerals.org.au/wp-content/uploads/2026/07/260716-EY-MCA-Royalty-and-Company-Tax-Payments-Report.pdf',
+  read: '2026-12-30',
+});
+export const usaMiningRevenue = source({
+  title:
+    'Revenue from energy production on federal lands and waters, and severance taxes of the states',
+  publisher: 'U.S. Department of the Interior and U.S. Census Bureau',
+  url: 'https://www.doi.gov/pressreleases/interior-announces-1461-billion-fiscal-year-2025-energy-revenue',
+  read: '2026-12-30',
+});
+export const tassMinfin2025 = source({
+  title: 'Oil and gas revenues of the Russian budget in 2025, as the Ministry of Finance gave them',
+  publisher: 'TASS',
+  url: 'https://tass.com/economy/2073257',
+  read: '2026-12-30',
+});
 export const imfAr2026 = source({
   title:
     'IMF Annual Report 2026, Appendix II.9: De Facto Classification of Exchange Rate Arrangements, as of April 30, 2026, and Monetary Policy Frameworks (from the AREAER database; preliminary, by its note 1)',
@@ -2119,6 +2324,25 @@ export const cbNbuUkraine = source({
   url: 'https://bank.gov.ua/en/monetary/stages/archive-rish',
   read: '2026-12-29',
 });
+export const undataCensusHomes = source({
+  title: 'Households in housing units by type of housing unit, tenure and urban or rural area',
+  publisher: 'United Nations Statistics Division, as reported by each country',
+  url: 'https://data.un.org/Data.aspx?d=POP&f=tableCode%3a304',
+  read: '2026-12-30',
+});
+export const ibgePnadHomes = source({
+  title: 'Homes and the people in them, by who owns the home, continuous household survey',
+  publisher: 'Brazilian Institute of Geography and Statistics (IBGE)',
+  url: 'https://sidra.ibge.gov.br/tabela/6821',
+  read: '2026-12-30',
+});
+export const nss76Delhi = source({
+  title:
+    'Drinking Water, Sanitation, Hygiene and Housing Condition in Delhi, based on the 76th round of the National Sample Survey',
+  publisher: 'Government of Delhi, Directorate of Economics and Statistics',
+  url: 'https://des.delhi.gov.in/sites/default/files/survey_on_drinking_water_sanititation_hygiene_and_housing_condition.pdf',
+  read: '2026-12-30',
+});
 export const iwIndexLeases2025 = source({
   title: 'Index leases stay rare, except in new buildings and big cities (in German)',
   publisher: 'German Economic Institute (IW)',
@@ -2129,6 +2353,24 @@ export const deCivilCodeRent = source({
   title: 'German Civil Code, raising the rent up to what is usual in the area (in German)',
   publisher: 'Federal Ministry of Justice',
   url: 'https://www.gesetze-im-internet.de/bgb/__558.html',
+  read: '2026-12-30',
+});
+export const oecdRentsPaid = source({
+  title: 'National accounts: household consumption by purpose, and final consumption expenditure',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/?tm=household%20consumption%20by%20purpose',
+  read: '2026-12-30',
+});
+export const eurostatRentsPaid = source({
+  title: 'Final consumption of households by purpose, and GDP and its main parts',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table',
+  read: '2026-12-30',
+});
+export const beaNipaRents = source({
+  title: 'National income and product accounts: personal consumption by type of product',
+  publisher: 'U.S. Bureau of Economic Analysis',
+  url: 'https://apps.bea.gov/national/Release/TXT/NipaDataA.txt',
   read: '2026-12-30',
 });
 export const oecdHm13 = source({
@@ -2296,6 +2538,20 @@ export const wbManf = source({
   url: 'https://data.worldbank.org/indicator/NV.IND.MANF.ZS',
   read: '2026-12-30',
 });
+export const undataAccounts = source({
+  title:
+    'National Accounts Official Country Data, Table 2.4: value added by industries at current prices',
+  publisher: 'United Nations Statistics Division, as reported by each country',
+  url: 'https://data.un.org/Data.aspx?d=SNA&f=group_code%3a204',
+  read: '2026-12-30',
+});
+export const unAmaBranches = source({
+  title:
+    'National Accounts Main Aggregates: value added by economic activity at current prices in US dollars, all countries',
+  publisher: 'United Nations Statistics Division',
+  url: 'https://unstats.un.org/unsd/snaama/Downloads',
+  read: '2026-12-30',
+});
 export const eurostatDebtCurrency = source({
   title: 'Government debt by currency of issue',
   publisher: 'Eurostat',
@@ -2410,6 +2666,20 @@ export const dgbasCpi202512 = source({
   title: 'The Price Indices for December 2025, press release',
   publisher: 'Directorate-General of Budget, Accounting and Statistics, Taiwan',
   url: 'https://eng.stat.gov.tw/News_Content.aspx?n=2329&s=235729',
+  read: '2026-12-30',
+});
+export const wbWorldPriceGoods = source({
+  title:
+    'World Development Indicators: fuel, ores and metals, and food as shares of trade in goods, and all trade in dollars',
+  publisher: 'World Bank',
+  url: 'https://databank.worldbank.org/source/world-development-indicators',
+  read: '2026-12-30',
+});
+export const wbTradeAccounts = source({
+  title:
+    'World Development Indicators: exports and imports of goods and services, national accounts',
+  publisher: 'World Bank',
+  url: 'https://databank.worldbank.org/source/world-development-indicators',
   read: '2026-12-30',
 });
 export const sullivanVonwachter2009 = source({
@@ -2974,6 +3244,54 @@ export const fdicBankfindSummary = source({
   url: 'https://banks.data.fdic.gov/api/summary',
   read: '2026-12-29',
 });
+export const iloFarmStatus = source({
+  title: 'Employment by sex, status in employment and economic activity',
+  publisher: 'ILO',
+  url: 'https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_STE_ECO_NB_A',
+  read: '2026-12-30',
+});
+export const mospiPlfs2025 = source({
+  title: 'Periodic Labour Force Survey, Annual Report 2025',
+  publisher: 'National Statistics Office, India',
+  url: 'https://mospi.gov.in/uploads/publications_reports/publications_reports1780040415321_0624fb13-fb47-40bc-b470-7c7e9635c3ef_PLFS_2025_F_REV_29052026.pdf',
+  read: '2026-12-30',
+});
+export const eurostatFarmEmployees = source({
+  title: 'Employees and all people at work by industry, from the labour force survey',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/lfsa_eegan2/default/table',
+  read: '2026-12-30',
+});
+export const faoRulis = source({
+  title: 'Rural Livelihoods Information System',
+  publisher: 'FAO',
+  url: 'https://www.fao.org/faostat/en/#data/RLIS',
+  read: '2026-12-30',
+});
+export const faoFarmCapital = source({
+  title: 'Capital stock of agriculture, forestry and fishing, and people who work there',
+  publisher: 'FAO',
+  url: 'https://www.fao.org/faostat/en/#data/CS',
+  read: '2026-12-30',
+});
+export const eurostatFarmForm = source({
+  title: 'Farm indicators by legal status of the holding',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/ef_m_farmleg/default/table',
+  read: '2026-12-30',
+});
+export const ibgeFamilyFarms = source({
+  title: 'Farm census 2017: family farming (Censo Agropecuário 2017, Agricultura familiar)',
+  publisher: 'IBGE',
+  url: 'https://biblioteca.ibge.gov.br/visualizacao/periodicos/3096/agro_2017_agricultura_familiar.pdf',
+  read: '2026-12-30',
+});
+export const usdaFarms2026 = source({
+  title: "America's Farms and Ranches at a Glance: 2026 Edition",
+  publisher: 'U.S. Department of Agriculture, Economic Research Service',
+  url: 'https://ageconsearch.umn.edu/record/419027',
+  read: '2026-12-30',
+});
 export const checheritaZdarek2017 = source({
   title:
     'Fiscal reaction function and fiscal fatigue: evidence for the euro area. C. Checherita-Westphal and V. Zdarek, ECB Working Paper 2036 (2017)',
@@ -3095,6 +3413,32 @@ export const ciccarelli2010 = source({
   url: 'https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp1228.pdf',
   read: '2026-12-29',
 });
+export const iloHouseholdPeople = source({
+  title: 'Population ages 25 to 54 by household type',
+  publisher: 'ILO',
+  url: 'https://rplumber.ilo.org/data/indicator/?id=GED_TWAP_HHT_NB_A',
+  read: '2026-12-30',
+});
+export const iloHouseholdWork = source({
+  title:
+    'Employment-to-population ratio for persons ages 25 to 54 by sex, household type and presence of children',
+  publisher: 'ILO',
+  url: 'https://rplumber.ilo.org/data/indicator/?id=GED_PEPR_SEX_HHT_CHL_RT_A',
+  read: '2026-12-30',
+});
+export const wbMigrantsOfAll = source({
+  title: 'International migrant stock, share of the population',
+  publisher: 'World Bank',
+  url: 'https://data.worldbank.org/indicator/SM.POP.TOTL.ZS',
+  read: '2026-12-30',
+});
+export const eurostatCouples = source({
+  title:
+    'Private households by household composition, number of children and labour status within households',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/lfst_hhnhwhtc/default/table',
+  read: '2026-12-30',
+});
 export const delve2019 = source({
   title:
     'State of the Artisanal and Small-Scale Mining Sector 2019, from Delve (country profiles of Ghana, Mongolia and others)',
@@ -3187,6 +3531,121 @@ export const whoGhoImr = source({
   title: 'Global Health Observatory: infant mortality rate by sex',
   publisher: 'World Health Organization',
   url: 'https://www.who.int/data/gho',
+  read: '2026-12-30',
+});
+export const aimTable = source({
+  title: 'Monetary policy frameworks by country and year, 1974 to 2023',
+  publisher: 'Heriot-Watt University',
+  url: 'https://monetaryframeworks.org/wp-content/uploads/2025/01/globalclassification_update_2024_1.xlsx',
+  read: '2026-12-30',
+});
+export const aimOecca = source({
+  title:
+    'Monetary policy frameworks, notes on single countries: other Europe, Caucasus and Central Asia',
+  publisher: 'Heriot-Watt University',
+  url: 'https://monetaryframeworks.org/wp-content/uploads/2022/11/individual-country-details-oecca-nov-2022.pdf',
+  read: '2026-12-30',
+});
+export const aimHandbook = source({
+  title: 'State of the art of inflation targeting, handbook 29',
+  publisher: 'Bank of England',
+  url: 'https://www.bankofengland.co.uk/-/media/boe/files/ccbs/resources/state-of-the-art-inflation-targeting',
+  read: '2026-12-30',
+});
+export const aimEuro = source({
+  title: 'Our money: the euro and the countries that use it',
+  publisher: 'European Central Bank',
+  url: 'https://www.ecb.europa.eu/euro/intro/html/index.en.html',
+  read: '2026-12-30',
+});
+export const aimSnb = source({
+  title: 'Monetary policy strategy',
+  publisher: 'Swiss National Bank',
+  url: 'https://www.snb.ch/en/the-snb/mandates-goals/monetary-policy/strategy',
+  read: '2026-12-30',
+});
+export const aimCostaRica = source({
+  title: 'Banco Central anuncia que adoptará esquema flexible de metas de inflación',
+  publisher: 'El Financiero',
+  url: 'https://www.elfinancierocr.com/finanzas/banco-central-anuncia-que-adoptara-esquema/MFGOC7TENVBP5AAVFXXAYRBR2A/story/',
+  read: '2026-12-30',
+});
+export const aimDominican = source({
+  title: 'Implementación del esquema de metas de inflación',
+  publisher: 'El Dinero',
+  url: 'https://eldinero.com.do/95980/bc-implementacion-del-esquema-de-metas-de-inflacion-ha-contribuido-a-mantener-estabilidad-macroeconomica/',
+  read: '2026-12-30',
+});
+export const aimEcb = source({
+  title: 'A stability-oriented monetary policy strategy for the ESCB',
+  publisher: 'European Central Bank',
+  url: 'https://www.ecb.europa.eu/press/pr/date/1998/html/pr981013_1.en.html',
+  read: '2026-12-30',
+});
+export const aimNbg = source({
+  title: 'Inflation targeting',
+  publisher: 'National Bank of Georgia',
+  url: 'https://nbg.gov.ge/en/page/inflation-targeting',
+  read: '2026-12-30',
+});
+export const aimRbi = source({
+  title: 'Annual Report, monetary policy operations',
+  publisher: 'Reserve Bank of India',
+  url: 'https://rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1176',
+  read: '2026-12-30',
+});
+export const aimJamaica = source({
+  title: 'Report to the Minister of Finance on the breach of the inflation target, August 2018',
+  publisher: 'Bank of Jamaica',
+  url: 'https://www.mof.gov.jm/wp-content/uploads/report-to-hmfps-breach-of-inflation-070818.pdf',
+  read: '2026-12-30',
+});
+export const aimBoj = source({
+  title: 'Speech of 6 February 2013 on the price stability target',
+  publisher: 'Bank of Japan',
+  url: 'https://www.boj.or.jp/en/about/press/koen_2013/ko130206a.htm',
+  read: '2026-12-30',
+});
+export const aimNbk = source({
+  title: 'Inflation report, third quarter of 2015',
+  publisher: 'National Bank of Kazakhstan',
+  url: 'https://nationalbank.kz/file/download/12461',
+  read: '2026-12-30',
+});
+export const aimCbsl = source({
+  title: "Speech of the governor on Sri Lanka's economy, October 2024",
+  publisher: 'Bank for International Settlements',
+  url: 'https://bis.org/review/r241009b.htm',
+  read: '2026-12-30',
+});
+export const aimMongolbank = source({
+  title: 'Monetary policy guidelines for 2008',
+  publisher: 'Bank of Mongolia',
+  url: 'https://www.mongolbank.mn/documents/moneypolicy/monetarypolicy_guidelines2008e.pdf',
+  read: '2026-12-30',
+});
+export const aimCbr = source({
+  title: 'Speech of the governor on the draft guidelines, 25 September 2014',
+  publisher: 'Bank of Russia',
+  url: 'https://www.cbr.ru/eng/press/event/?id=6559',
+  read: '2026-12-30',
+});
+export const aimNbu = source({
+  title: 'Monetary policy strategy for 2016 to 2020',
+  publisher: 'National Bank of Ukraine',
+  url: 'https://bank.gov.ua/admin_uploads/article/Strategy_v11_17_08_2015_ENG.pdf',
+  read: '2026-12-30',
+});
+export const aimFed = source({
+  title: 'Timeline of the statement on longer-run goals',
+  publisher: 'Federal Reserve',
+  url: 'https://www.federalreserve.gov/monetarypolicy/timeline-statement-on-longer-run-goals-and-monetary-policy-strategy.htm',
+  read: '2026-12-30',
+});
+export const aimUzbekistan = source({
+  title: 'Central Bank of Uzbekistan to move to inflation targeting',
+  publisher: 'Kun.uz',
+  url: 'https://kun.uz/en/news/2019/11/20/central-bank-of-uzbekistan-to-move-to-inflation-targeting-from-january-1-2020',
   read: '2026-12-30',
 });
 export const dixCarneiroKovak2019 = source({
@@ -3352,6 +3811,12 @@ export const witsComtrade = source({
   publisher: 'World Bank, World Integrated Trade Solution',
   url: 'https://wits.worldbank.org/API/V1/SDMX/V21/datasource/tradestats-trade/reporter/DEU/year/2022/partner/all/product/Total/indicator/XPRT-TRD-VL',
   read: '2026-12-29',
+});
+export const eurostatCo3 = source({
+  title: 'Final consumption expenditure of households by consumption purpose, national accounts',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table',
+  read: '2026-12-30',
 });
 export const imfAipi = source({
   title: 'AI Preparedness Index (AI hub)',
@@ -4567,6 +5032,54 @@ export const wbUem = source({
   url: 'https://api.worldbank.org/v2/country/BRA/indicator/SL.UEM.TOTL.ZS',
   read: '2026-12-29',
 });
+export const imfInterventions = source({
+  title: 'Foreign exchange intervention, published and estimated (Adler, Chang, Mano and Shao)',
+  publisher: 'International Monetary Fund',
+  url: 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,WPFXI/',
+  read: '2026-12-30',
+});
+export const snbWords = source({
+  title: 'Press releases of 12 March 2009 and 6 September 2011',
+  publisher: 'Swiss National Bank',
+  url: 'https://www.snb.ch/public/asset/en/www-snb-ch/publications/communication/press-releases/2011/pre_20110906/publications0_en/pre_20110906.en.pdf',
+  read: '2026-12-30',
+});
+export const snbPurchases = source({
+  title: 'Foreign exchange transactions by quarter',
+  publisher: 'Swiss National Bank',
+  url: 'https://data.snb.ch/en/topics/snb/cube/snbfxtr',
+  read: '2026-12-30',
+});
+export const cnbWords = source({
+  title: 'What was the exchange rate commitment?',
+  publisher: 'Czech National Bank',
+  url: 'https://www.cnb.cz/en/faq/What-was-the-exchange-rate-commitment',
+  read: '2026-12-30',
+});
+export const boiWords = source({
+  title: 'The Committee declares in advance a plan to purchase $30 billion over 2021',
+  publisher: 'Bank of Israel',
+  url: 'https://boi.org.il/en/communication-and-publications/press-releases/the-committee-declares-in-advance-a-plan-to-purchase-30-billion-over-2021/',
+  read: '2026-12-30',
+});
+export const bojWords = source({
+  title: 'Semiannual Report on Currency and Monetary Control, December 2010',
+  publisher: 'Bank of Japan',
+  url: 'https://www.boj.or.jp/en/mopo/diet/d_report/hanki10b.htm',
+  read: '2026-12-30',
+});
+export const mofOperations = source({
+  title: 'Foreign Exchange Intervention Operations, day by day',
+  publisher: 'Ministry of Finance, Japan',
+  url: 'https://www.mof.go.jp/english/policy/international_policy/reference/feio/index.html',
+  read: '2026-12-30',
+});
+export const ecbInterventions = source({
+  title: 'Foreign exchange interventions',
+  publisher: 'European Central Bank',
+  url: 'https://www.ecb.europa.eu/stats/balance_of_payments_and_external/international_reserves/fx_interventions/html/index.en.html',
+  read: '2026-12-30',
+});
 export const ilostatAgeCitizenship = source({
   title: 'Employment by sex, age and citizenship (EMP_TEMP_SEX_AGE_CCT_NB_A)',
   publisher: 'International Labour Organization, ILOSTAT',
@@ -4744,6 +5257,80 @@ export const matousekHavranekIrsova = source({
   url: 'https://econpapers.repec.org/RePEc:cpr:ceprdp:15688',
   read: '2026-12-30',
 });
+export const seatPriceClaude = source({
+  title: 'Price page, Team plan',
+  publisher: 'Anthropic',
+  url: 'https://claude.com/pricing',
+  read: '2026-12-30',
+});
+export const seatPriceMicrosoft = source({
+  title: 'Price page, Microsoft 365 Copilot Business',
+  publisher: 'Microsoft',
+  url: 'https://www.microsoft.com/en-us/microsoft-365-copilot/pricing',
+  read: '2026-12-30',
+});
+export const seatPriceGithub = source({
+  title: 'Plans for GitHub Copilot',
+  publisher: 'GitHub',
+  url: 'https://docs.github.com/en/copilot/get-started/plans',
+  read: '2026-12-30',
+});
+export const seatPriceMistral = source({
+  title: 'Price page, Team plan',
+  publisher: 'Mistral AI',
+  url: 'https://mistral.ai/pricing',
+  read: '2026-12-30',
+});
+export const brynjolfsson2005Remarks = source({
+  title: 'Remarks in Measuring Capital in the New Economy. E. Brynjolfsson and others (2005)',
+  publisher: 'National Bureau of Economic Research',
+  url: 'https://www.nber.org/chapters/c10629.pdf',
+  read: '2026-12-30',
+});
+export const brynjolfssonYang1999 = source({
+  title:
+    'The intangible costs and benefits of computer investments. E. Brynjolfsson and S. Yang (1999)',
+  publisher: 'MIT Sloan School (copy at Unicamp)',
+  url: 'https://www.ic.unicamp.br/~wainer/cursos/impactos2002/itq99-12-25.pdf',
+  read: '2026-12-30',
+});
+export const fornino2020 = source({
+  title:
+    'Paper on robots and workers with Figure 1, the total cost of a welding robot system, from Sirkin and others (2015). M. Fornino',
+  publisher: 'Collegio Carlo Alberto',
+  url: 'https://carloalberto.org/wp-content/uploads/2021/01/JMP_Fornino.pdf',
+  read: '2026-12-30',
+});
+export const ifrMethods2026 = source({
+  title: 'World Robotics 2026, sources and methods, industrial robots',
+  publisher: 'International Federation of Robotics',
+  url: 'https://ifr.org/img/worldrobotics/Sources___Methods_WR_2026_-_Industrial_Robots.pdf',
+  read: '2026-12-30',
+});
+export const graetzMichaels2015 = source({
+  title: 'Robots at work. G. Graetz and G. Michaels, CEP Discussion Paper 1335 (2015)',
+  publisher: 'Centre for Economic Performance, LSE',
+  url: 'https://cep.lse.ac.uk/pubs/download/dp1335.pdf',
+  read: '2026-12-30',
+});
+export const aiPriceFall2025 = source({
+  title: 'Paper on the falling price of using language models, arXiv 2511.23455 (2025)',
+  publisher: 'arXiv',
+  url: 'https://arxiv.org/pdf/2511.23455v1',
+  read: '2026-12-30',
+});
+export const seatPrice2024 = source({
+  title: 'Introducing ChatGPT Team, 10 January 2024',
+  publisher: 'OpenAI',
+  url: 'https://openai.com/blog/introducing-chatgpt-team',
+  read: '2026-12-30',
+});
+export const epochPriceFall = source({
+  title: 'How fast the price of using language models fell',
+  publisher: 'Epoch AI',
+  url: 'https://epoch.ai/data-insights/llm-inference-price-trends',
+  read: '2026-12-30',
+});
 export const eurostatMinimumWageNotes = source({
   title: 'Minimum wages: reference metadata',
   publisher: 'Eurostat',
@@ -4823,6 +5410,13 @@ export const eurostatNasa = source({
   publisher: 'Eurostat',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nasa_10_nf_tr/default/table',
   read: '2026-12-29',
+});
+export const hahnKuersteinerPanel = source({
+  title:
+    'Hahn and Kuersteiner (2002), Asymptotically Unbiased Inference for a Dynamic Panel Model with Fixed Effects When Both n and T Are Large, Econometrica 70(4)',
+  publisher: 'Econometric Society',
+  url: 'https://www.econ.umd.edu/sites/www.econ.umd.edu/files/pubs/NTpanel.pdf',
+  read: '2026-12-30',
 });
 export const pwt1001 = source({
   title: 'Penn World Table 10.01, share of labour compensation in GDP (labsh)',

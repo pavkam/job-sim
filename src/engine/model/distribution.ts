@@ -45,11 +45,16 @@ export class Distribution {
   private readonly published: readonly number[];
   private readonly people = new Float64Array(KINDS);
   private readonly income = new Float64Array(KINDS);
+  /** What all people together have after tax, at the start and now, dollars a year in the model's own figures. */
+  private readonly total0: number;
+  private total: number;
 
   constructor(country: Country, months: number, start: Fixed) {
     this.start = start;
     this.gini0 = this.measure(start, start.pay, start.payout);
     this.fifths0 = this.shares();
+    this.total0 = this.sum();
+    this.total = this.total0;
     const tenth = (k: number): number =>
       factOf(country, 'income_share_by_band', `d${k}`)?.value ?? 0.1;
     // Published shares are rounded and seldom add up to exactly 1: they are read as parts of their sum, from the start on.
@@ -75,6 +80,7 @@ export class Distribution {
     const alike = now.forEveryone ?? 0;
     const paid = alike > 0 ? this.measure(now, now.pay, now.payout, alike) - gini0 : all;
     const byPaid = alike > 0 ? this.movedShares() : byAll;
+    this.total = this.sum();
     // Households share what one of them loses at work. Published figures see only a part of what owners get from profits.
     const shares = this.published.map((share, k) =>
       Math.max(
@@ -95,6 +101,19 @@ export class Distribution {
       policy: paid - all,
     };
     return { ...parts, total: parts.jobless + parts.pay + parts.owners + parts.policy };
+  }
+
+  /** What each fifth has after tax this month against the start: its share of a total that moved too. */
+  incomes(month: number): number[] {
+    const all = this.total0 > 0 ? this.total / this.total0 : 1;
+    return this.fifths.map((share, k) =>
+      this.published[k]! > 0 ? (all * share[month]!) / this.published[k]! : 1,
+    );
+  }
+
+  /** Income of all people last measured. */
+  private sum(): number {
+    return this.people.reduce((all, count, k) => all + count * this.income[k]!, 0);
   }
 
   /** By what factor the share of each fifth moved. One that had nothing in the model from the start doesn't move. */

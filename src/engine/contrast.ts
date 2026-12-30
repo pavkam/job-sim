@@ -94,6 +94,16 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     'eating_out_cheap_share_by_band',
     'income_share_by_band',
     'gini',
+    // Who rents, and how fast a rent follows what people can pay.
+    'consumption_share_by_band',
+    'actual_rent_share',
+    'actual_rent_share_by_income',
+    'home_tenure_by_income',
+    'tenants_moved_share',
+    'rent_running_rule',
+    'rent_contract_months',
+    'rent_level_months',
+    'rent_rise_cap_3y',
   ],
   // Pay as surveys find it is a part of labour income, and says what people's time is worth to them against what they are offered.
   pay: ['labour_share', 'average_pay', 'profit_owned_abroad', 'profit_received_abroad'],

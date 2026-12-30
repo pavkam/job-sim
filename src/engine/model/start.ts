@@ -8,7 +8,7 @@ import {
   type IndicatorId,
   type Taxonomy,
 } from '../../contract';
-import { SPENDING_KINDS } from '../spendingKinds';
+import { RENT, SPENDING_KINDS } from '../spendingKinds';
 import type { Effects } from './effects';
 import { clamp } from './numbers';
 
@@ -108,7 +108,6 @@ export interface Oversold {
 }
 
 const GROUPS = GROUP_IDS.length;
-
 export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy): Start {
   const maybe = (indicator: IndicatorId, ...category: string[]): number | undefined =>
     factOf(country, indicator, ...category)?.value;
@@ -253,15 +252,21 @@ function buyersOf(
     const spent = [...budget.values()].reduce((a, b) => a + b, 0);
     return spent > 0 ? new Map([...budget].map(([kind, part]) => [kind, part / spent])) : undefined;
   };
-  /** Where a lost dollar of the tenth goes, by kind of spending, adding up to 1. */
+  /**
+   * Where a lost dollar of the tenth goes, by kind of spending, adding up to 1. None of it is rent: the homes stay and people go on
+   * living in them, so less income makes homes cheaper (tenants.ts) and no landlord sells less. The whole dollar falls on the rest.
+   */
   const lostDollar = (band: string, budget: ReadonlyMap<string, number>): Map<string, number> => {
     const half = bands.indexOf(band) < bands.length / 2 ? 'lower' : 'upper';
+    const rest = new Map([...budget].filter(([kind]) => kind !== RENT));
     const cut = new Map(
-      [...budget].map(([kind, part]) => [kind, part * effects.of(`spending_cut_${kind}_${half}`)]),
+      [...rest].map(([kind, part]) => [kind, part * effects.of(`spending_cut_${kind}_${half}`)]),
     );
     const all = [...cut.values()].reduce((a, b) => a + b, 0);
+    const left = [...rest.values()].reduce((a, b) => a + b, 0);
     // Should the cuts of a draw add up to nothing, the dollar is lost as it was spent.
-    return all > 0 ? new Map([...cut].map(([kind, part]) => [kind, part / all])) : new Map(budget);
+    const [of, sum] = all > 0 ? [cut, all] : [rest, left];
+    return new Map([...of].map(([kind, part]) => [kind, sum > 0 ? part / sum : 0]));
   };
   /** Dollars by kind of business. */
   const bySector = (parts: ReadonlyMap<string, number>): Float64Array => {

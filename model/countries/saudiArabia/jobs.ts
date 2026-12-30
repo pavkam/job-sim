@@ -363,13 +363,13 @@ export const jobs: Jobs = {
   gdpShare: estimated(
     list('share', {
       farming: 0.014895,
-      factory: 0.086291,
-      trades: 0.095535,
+      factory: 0.111513,
+      trades: 0.083262,
       services: 0.043906,
-      care: 0.116582,
-      office: 0.055832,
-      knowledge: 0.470714,
-      executive: 0.116244,
+      care: 0.116446,
+      office: 0.05334,
+      knowledge: 0.462255,
+      executive: 0.114384,
     }),
     method.gdpShareByGroup,
     from.teamLabourGroups.at(

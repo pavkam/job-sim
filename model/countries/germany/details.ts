@@ -652,6 +652,134 @@ export const households = {
     ),
     method.wealthByAsset,
   ),
+  rent: measured(
+    share(0.0692),
+    from.oecdRentsPaid.at(
+      'Actual rentals for housing (CP041, COICOP 2018), over final consumption of households and those that serve them (P3, S1M), current prices, 2025',
+      2025,
+      note.actualRentShare,
+    ),
+    method.actualRentAccounts,
+  ),
+  rentByIncome: measured(
+    share({ q1: 0.227, q2: 0.154, q3: 0.098, q4: 0.065, q5: 0.031 }),
+    from.eurostatHbs.at(
+      {
+        q1: 'Eurostat hbs_str_t223, 2020, fifth 1 of equivalised income: actual rentals for housing (CP041), per mille of the spending of this fifth',
+        q2: 'Eurostat hbs_str_t223, 2020, fifth 2 of equivalised income: actual rentals for housing (CP041), per mille of the spending of this fifth',
+        q3: 'Eurostat hbs_str_t223, 2020, fifth 3 of equivalised income: actual rentals for housing (CP041), per mille of the spending of this fifth',
+        q4: 'Eurostat hbs_str_t223, 2020, fifth 4 of equivalised income: actual rentals for housing (CP041), per mille of the spending of this fifth',
+        q5: 'Eurostat hbs_str_t223, 2020, fifth 5 of equivalised income: actual rentals for housing (CP041), per mille of the spending of this fifth',
+      },
+      2020,
+    ),
+    method.actualRentShare,
+  ),
+  homes: measured(
+    share({
+      q1: {
+        own_outright: 0.1731,
+        own_mortgage: 0.05113,
+        rent_market: 0.6385,
+        rent_reduced: 0.07973,
+        other: 0.05751,
+      },
+      q2: {
+        own_outright: 0.2334,
+        own_mortgage: 0.1112,
+        rent_market: 0.5806,
+        rent_reduced: 0.03536,
+        other: 0.03946,
+      },
+      q3: {
+        own_outright: 0.2568,
+        own_mortgage: 0.1823,
+        rent_market: 0.5061,
+        rent_reduced: 0.02237,
+        other: 0.03243,
+      },
+      q4: {
+        own_outright: 0.2687,
+        own_mortgage: 0.2513,
+        rent_market: 0.4451,
+        rent_reduced: 0.01153,
+        other: 0.02334,
+      },
+      q5: {
+        own_outright: 0.313,
+        own_mortgage: 0.302,
+        rent_market: 0.361,
+        rent_reduced: 0.005964,
+        other: 0.01812,
+      },
+    }),
+    from.oecdHm13.at(
+      {
+        'q2.own_outright': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 2 of 5',
+        'q2.own_mortgage': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 2 of 5',
+        'q2.rent_market': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 2 of 5',
+        'q2.rent_reduced': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 2 of 5',
+        'q2.other': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 2 of 5',
+        'q3.own_outright': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 3 of 5',
+        'q3.own_mortgage': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 3 of 5',
+        'q3.rent_market': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 3 of 5',
+        'q3.rent_reduced': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 3 of 5',
+        'q3.other': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 3 of 5',
+        'q4.own_outright': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 4 of 5',
+        'q4.own_mortgage': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 4 of 5',
+        'q4.rent_market': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 4 of 5',
+        'q4.rent_reduced': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 4 of 5',
+        'q4.other': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 4 of 5',
+        'q5.own_outright': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 5 of 5',
+        'q5.own_mortgage': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 5 of 5',
+        'q5.rent_market': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 5 of 5',
+        'q5.rent_reduced': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 5 of 5',
+        'q5.other': 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 5 of 5',
+        rest: 'HM1.3, sheet HM1.3.A4, Germany, 2024, fifth 1 of 5',
+      },
+      2024,
+      note.homeTenureByIncome,
+    ),
+  ),
+  tenantsMove: estimated(
+    share(0.08425),
+    method.tenantsMoved,
+    from.eurostatIlcHcmp05.at(
+      'ilc_hcmp05, DE, 2012, RENT_MKT, all areas: 35.6% moved within five years',
+      2012,
+      'Tenants at market rents. Old: Europe asked this only in 2012. 35.6% had moved in within five years.',
+    ),
+  ),
+  runningRents: measured(
+    share({ prices: 0.026, steps: 0.03, local_level: 0.92, other: 0.024 }),
+    from.iwIndexLeases2025.at(
+      'IW short report 51/2025, page 2, survey of 5,149 tenants in 2024',
+      2024,
+      {
+        prices: 'Leases tied to the consumer price index.',
+        steps: 'Leases with fixed steps.',
+        local_level:
+          'Open-ended leases. The rent may be raised up to what is usual for similar homes in the area. The law gives no right to a cut.',
+        other: 'Leases for a fixed time, other kinds, or no answer.',
+      },
+    ),
+  ),
+  localRentsOver: measured(
+    months(72),
+    from.deCivilCodeRent.at(
+      'Civil Code, section 558, paragraph 2',
+      2026,
+      'The usual rent of an area is made of rents agreed or changed in the last six years.',
+    ),
+  ),
+  mostRentRise: measured(
+    share(0.2),
+    from.deCivilCodeRent.at(
+      'Civil Code, section 558, paragraph 3',
+      2026,
+      '15% where homes are short and the state has named the area.',
+    ),
+  ),
   povertyLine: modelled(
     dollarsAYear(12_140),
     from.wbPipLine.at(

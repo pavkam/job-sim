@@ -20,3 +20,11 @@ function readKinds(): ReadonlyMap<string, readonly KindPart[]> {
 
 /** Eating out is one kind in the budgets and two in the cuts: cheap places and those with table service. */
 export const SPENDING_KINDS: ReadonlyMap<string, readonly KindPart[]> = readKinds();
+
+/** The kind of spending that buys no work: a home is there whoever pays for it, and whatever they pay. */
+export const RENT = 'rent';
+
+/** The kinds that people cut when they have less. Less rent for the same home is a lower price, see model/tenants.ts. */
+export const CUT_KINDS: readonly string[] = [...SPENDING_KINDS.keys()].filter(
+  kind => kind !== RENT,
+);

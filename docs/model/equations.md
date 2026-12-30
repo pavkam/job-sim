@@ -118,7 +118,7 @@ $r$ is the rate in money, and inflation takes its part from the debt (C12), not 
 
 **C16. Taxes are part of the state's income**: $T^0 \le R^0$, so that the state's other income is not below zero.
 
-**C17. Who cuts decides only which businesses lose, never how much**: for every buyer the shares $c_{b,k}$ of a lost dollar add up to 1, and its row of lost sales, passed on to suppliers, moves GDP by the part of a dollar made at home, the same for every buyer and every draw of the cuts. So household spending, investment and GDP of a run are the same whichever tenth a group buys as, up to what the different jobs per sale of each kind of business do afterwards. Identity of the method ([What is cut first](spending.md#what-is-cut-first)).
+**C17. Who cuts decides only which businesses lose, never how much**: for every buyer the shares $c_{b,k}$ of a lost dollar add up to 1, and its row of lost sales, passed on to suppliers, moves GDP by the part of a dollar made at home, the same for every buyer and every draw of the cuts. Rent is no part of it: the homes stay, so less spent on them is a lower rent (RE9) and nobody sells less. So household spending, investment and GDP of a run are the same whichever tenth a group buys as, up to what the different jobs per sale of each kind of business do afterwards. Identity of the method ([What is cut first](spending.md#what-is-cut-first)).
 
 **C18. Capital settles at what sales need**: with sales held at $S$ for good and nothing in the way of investment, $S^e \to S$, $K \to S$ and $I \to S$, all against the start, so companies end with as much less capital and investment as they sell less. With no shock $S = S^e = K = I = 1$ and nothing moves. The parts of the kinds add up to the capital of all companies in every month, and the state's own capital is not among them ([Companies](companies.md#investment)). Follows from the two averages with $T_e, T_K \ge 1$. Proof in src/engine/model/capital.test.ts. *Known miss:* it settles without waves only where companies are slow enough. After a cut of 1% or 5% of GDP, GDP falls a second time by more than 0.15 of the cut in 139 of 180 places with $T_K = 11$, the low end, and in one with the default of 37, since companies here take today's sales for good.
 
@@ -255,6 +255,48 @@ Cheaper goods and the price level ([Prices, the central bank and interest rates]
 
 **D4p. Lower prices never make fewer home loans fail**: equity counts at $(1 + h_m)\,P_m - 1$, so the part of mortgage defaults due to prices is 0 while prices haven't moved and never below 0 while $P_m < 1$. Identity.
 
+## Rents
+
+What tenants pay, lease by lease ([Spending](spending.md#rents)). Proofs in [rents.test.ts](../../src/engine/proofs/rents.test.ts) and, for the money, [tenants.test.ts](../../src/engine/proofs/tenants.test.ts).
+
+The homes of a country hardly change within a run. So what people can pay decides the rent of a home that is let anew, and not how many homes there are:
+
+$$
+n_{q,m} = \Big(\frac{y_{q,m}}{y_{q,0}}\Big)^{\eta}\,p_m
+$$
+
+- $n_q$: the rent of a new lease in fifth $q$ of incomes, in money, against the same month without a shock. $y_q$: what the fifth has after tax and inflation. $p$: prices against those without a shock. $\eta$: `rent_new_contract_income`, evidence with a wide range (1, from 0.32 to 1.5).
+
+A running lease follows its rule (`rent_running_rule`), and each year `tenants_moved_share` of the tenants move and get a new one. With $s$ the share of tenants who stay in a month and $\bar R$ the average rent in money, usual price rises included:
+
+| Rule | The rent of who stays |
+| --- | --- |
+| prices | rises as prices do: $\bar R_m = s\,\bar R_{m-1}\,P_m / P_{m-1} + (1 - s)\,N_m$ |
+| steps | rises as agreed before, by the usual rise of prices |
+| end of the contract | is the rent of a new lease each time the contract ends (`rent_contract_months`) |
+| the landlord asks | once a year, and never falls |
+| local level | may rise to the average of the rents that were agreed or changed in `rent_level_months`, if it stood still for 15 months, by at most `rent_rise_cap_3y` in three years. It never falls |
+
+$R_{q,m}$ below is the average rent of the fifth against the same leases without a shock. Accounting; that a rule which allows a rise is used in full is a judgement, and so is that all fifths move as often.
+
+**RE1. Without a shock no rent moves**: $R_{q,m} = 1$. **RE2. Money is only a measure**: new rents times two, all rents times two. Identities.
+
+**RE3. The average rent in money is never above the dearest new rent so far, nor below the cheapest.** Not so for $R$ itself: each lease rises in a month of its own, so the shocked leases and those without a shock fall out of step, and $R$ passes its new rent by up to 0.13%. Bound.
+
+**RE4, RE5. The ends**: where nobody moves, rents tied to prices are the price level; where all move each month, every rent is that of a new lease. **RE6. Where the contract ends after a year**, no rent is outside the new ones of the last twelve months. **RE7. Where landlords may only raise**, rents fall more slowly than where contracts end. **RE8. Each fifth goes by its own income.**
+
+**RE9. What tenants save, landlords and the state lose**, to the dollar, whichever way rents go:
+
+$$
+H_m = \sum_q H^0_q\,\Big(1 - \frac{R_{q,m}}{p_m}\Big) = (1 - t)\,H_m + t\,H_m
+$$
+
+$H^0_q$: what the fifth pays its landlords at the start. $t$: the tax on income over all pay. Tenants spend `mpc_by_band` of what they save, landlords cut `mpc_dividends` of what they lose after tax. Identity; that all landlords live here and get the rent as persons do is a judgement, because no source says for most countries who they are.
+
+**RE10.** With incomes and prices in money times two, no rent moves after inflation where leases follow prices. **RE11.** Spending and the state's taxes hold this money and no other. **RE12.** Nobody saves more than the rent that the country pays, in any country. That rent is `actual_rent_share` of all household spending, both as the national accounts count them. Budget surveys count less spending, so they only split it: each fifth has a part as large as `actual_rent_share_by_income` of what it spends (`consumption_share_by_band`). Of that, $H^0_q$ is the part of its tenants who pay a market rent (`home_tenure_by_income`), counted by homes. Reduced rents don't move with the market.
+
+*Smallest case.* A tenant pays 1,000 dollars a month, a tenth of the tenants move in a year, leases follow prices, and incomes fall by 10% at once and stay there, with prices as they were. New leases cost 900. After a year the average rent is 990, after ten years 935. The tenants have 65 dollars a month more for other things, the landlords 65 less, of which the state bears its tax. No home is empty and nobody works less for it.
+
 ## What people earn
 
 What the graph "What people earn in a year" draws (`run.earn`). It only reads what the labour market came to and moves nothing. Code in [earnings.ts](../../src/engine/model/earnings.ts), proofs in [earn.test.ts](../../src/engine/proofs/earn.test.ts).
@@ -311,6 +353,7 @@ Every payment has a payer and a receiver ([theory first](../decisions/theory-fir
 | informal work | its buyers | yes (H4, H4b, C21) |
 | dividends | companies, out of profits after tax, over `profit_payout_months` | in part: two sizes of one payment (H5, F10) |
 | dividends from abroad | companies abroad | in a run of the world; in a run of one country nobody |
+| rent | tenants at market rents | yes, the same month (RE9): what tenants pay less, landlords and the state's tax on them lose. Landlords abroad and companies that own homes are not told apart |
 | interest on the state's debt | the state | yes, the same month (H6, H17b): banks, funds and others here, lenders abroad, and the state's own central bank |
 | interest between households and banks | those who owe | not in the engine: the bank's rate moves spending directly (`rate_on_gdp`), with no payer |
 | crime | those stolen from | **no** (H7, F12): the loss is shown and is in no book, and who lives from crime has no income |
@@ -329,7 +372,7 @@ $$
 E_m = V_m + B_m \quad \text{for all } m.
 $$
 
-Earnings are value added, not a price: the newcomer's work replaces the company's work, and the materials and the imports in them are bought as before. So on impact GDP by income (C7) has $\Delta Y = (E - V) - B = 0$, $\Delta W = E - V$ and $\Delta\Pi = -(E - V)$. Tested in the first month with anyone in informal work, with $V = 0$ and nobody spending more (H4), and in every month of drawn cases with crowding on: $E$ adds up from what labour income gains, $B$, and $V$, and $V$ is one amount times how far informal pay has fallen (H4b, [informal.test.ts](../../src/engine/proofs/informal.test.ts)).
+Earnings are value added, not a price: the newcomer's work replaces the company's work, and the materials and the imports in them are bought as before. So on impact GDP by income (C7) has $\Delta Y = (E - V) - B = 0$ (where companies couldn't make all that was asked for, newcomers make a part of what was missing, and GDP rises by that), $\Delta W = E - V$ and $\Delta\Pi = -(E - V)$. Tested in the first month with anyone in informal work, with $V = 0$ and nobody spending more (H4), and in every month of drawn cases with crowding on: $E$ adds up from what labour income gains, $B$, and $V$, and $V$ is one amount times how far informal pay has fallen (H4b, [informal.test.ts](../../src/engine/proofs/informal.test.ts)).
 
 **H5. Dividends are one amount**: who gets half as much again spends half as much again of it. The share in who has how much (`profit_payout`) and the share in what is spent (`profit_payout_households`) are two numbers for the same payment.
 
@@ -503,6 +546,7 @@ a one-factor Gaussian copula. Proofs in [ties.test.ts](../../src/engine/proofs/t
 | F16 | H17 | any run: the state pays more for care and for police when people are out of work (0.1% of GDP in the United States by 2045), and nobody earns it | [state.ts](../../src/engine/model/state.ts) books the cost only | open |
 | F17 | H17 | Brazil, office work done by AI, year 17: the state pays 0.13% of GDP a year for goods that could not be made or were destroyed, and nobody gets it; at most 0.06% in the other runs looked at | [output.ts](../../src/engine/model/output.ts) takes what is missing out of GDP for every buyer, [state.ts](../../src/engine/model/state.ts) goes on paying for all it ordered | open, small |
 | F18 | H9 | the United States, 3% of every group a year for three years, answer training: in month 36 the state buys 0.71% of GDP from schools, and 0.35% goes missing for all buyers together, while millions look for work | a kind of business that sells more than at the start hires 0.36% more people for 1% more sales ([rules.ts](../../src/engine/model/rules.ts), measured where sales fell), but makes only as much more as it has people ([output.ts](../../src/engine/model/output.ts)). And people are counted by group: schools that hire whom hospitals let go gain nobody | open |
+| F19 | RE9 | the United States, office work done by AI: property companies let people go, and by 2045 real estate makes 3.3% less, 0.43% of GDP. Most of real estate is homes, and a home is there without them. The part that is offices may really stand empty | in [industries.ts](../../src/engine/model/industries.ts) every kind of business makes less with fewer people, also what homes give | open, at most 5% of the fall of GDP |
 
 ## The scenario builder
 

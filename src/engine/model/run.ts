@@ -44,6 +44,7 @@ import { beginSociety, infantsAt, societyStart } from './society';
 import { beginState } from './state';
 import { beginStateDebt, HOLDERS_HERE, holdersOf } from './stateDebt';
 import { splitOccupations } from './occupations';
+import { FIFTHS, NO_RENT, tenantsOf } from './tenants';
 import { prepare, type Start } from './start';
 import { beginRescue } from './rescue';
 import { tierSalesOf, tierSeries, tiersOf } from './tiers';
@@ -462,6 +463,13 @@ export function beginRun(
     informal,
     informalEarned,
   });
+  const tenants = tenantsOf(country, start, effects);
+  const rents = tenants && {
+    fifths: FIFTHS.map(() => new Float64Array(months + 1).fill(1)),
+    saved: new Float64Array(months + 1),
+    landlordsLose: new Float64Array(months + 1),
+    taxLost: new Float64Array(months + 1),
+  };
   const worry = beginWorry(effects, {
     groupPay,
     payPart: start.payPart,
@@ -619,6 +627,9 @@ export function beginRun(
       const { toSpend, taxed } = stateDebt.interest(bankMoved());
       return toSpend - taxesAtWork.onInterest(taxed, start.labourIncome);
     },
+    get rent() {
+      return tenants?.now() ?? NO_RENT;
+    },
     savedOutOfWorry: worry.saved,
     get lessDone() {
       return worry.lessDone();
@@ -639,6 +650,14 @@ export function beginRun(
     rescueBanks: month => rescue.step(month, book),
     moveSociety: (month, work) => {
       society.step(month, work, now, book);
+      if (tenants && rents) {
+        tenants.step(incomes.incomes(month), moneyLast?.priceLevel ?? 1);
+        const rent = tenants.now();
+        rents.fifths.forEach((values, q) => (values[month] = rent.rents[q]!));
+        rents.saved[month] = rent.saved;
+        rents.landlordsLose[month] = rent.landlordsLose;
+        rents.taxLost[month] = rent.taxLost;
+      }
       earnings.record(month, now);
     },
     moveMoney: (month, work) => (moneyLast = currency.step(month, work, book)),
@@ -711,6 +730,14 @@ export function beginRun(
         ]),
       ) as Record<GroupId, GroupSeries>,
       fifths: incomes.fifths.map(cut),
+      ...(rents && {
+        rents: {
+          fifths: rents.fifths.map(cut),
+          saved: cut(rents.saved),
+          landlordsLose: cut(rents.landlordsLose),
+          taxLost: cut(rents.taxLost),
+        },
+      }),
       unrest: society.unrest
         .filter(({ from }) => from <= until)
         .map(({ from, to }) => ({ from, to: Math.min(to, until) })),

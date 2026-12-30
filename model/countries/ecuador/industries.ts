@@ -1,5 +1,5 @@
 /** Written by scripts/world/convert.mjs. */
-import { estimated } from '../../kit/number';
+import { estimated, joined, measured } from '../../kit/number';
 import { list } from '../../kit/table';
 import * as method from '../../methods';
 import * as note from '../../notes';
@@ -8,46 +8,132 @@ import type { Industries } from '../../kit/sections';
 import { worldSupply } from '../../work/supply';
 
 export const industries: Industries = {
-  valueAdded: estimated(
-    list('of GDP', {
-      agri: 0.094482,
-      mining: 0.013646,
-      utilities: 0.017226,
-      mfg_food: 0.054114,
-      mfg_light: 0.052376,
-      mfg_process: 0.017783,
-      mfg_metal: 0.019751,
-      mfg_elec_veh: 0.0019898,
-      construction: 0.073072,
-      wholesale: 0.017285,
-      retail: 0.14608,
-      transport: 0.044027,
-      logistics: 0.014104,
-      hotels: 0.0035881,
-      food_service: 0.061848,
-      info_comms: 0.015516,
-      banking: 0.015351,
-      insurance: 0.0032372,
-      real_estate: 0.038961,
-      legal_account: 0.011802,
-      prof_other: 0.013378,
-      admin_support: 0.045704,
-      public_admin: 0.029053,
-      education: 0.034918,
-      health: 0.019227,
-      social_care: 0.0028079,
-      arts_sport: 0.0039737,
-      personal_household: 0.033902,
-    }),
-    method.sectorEstimate,
-    from.ourFill.at(
-      'Estimated: World Bank value added of agriculture, industry and services (NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.SRV.TOTL.ZS) split by employment (ILO) times the median relative productivity of the OECD countries',
-      2025,
-      {
-        real_estate:
-          'Estimated from three broad shares, employment by kind of business and OECD relative productivity. Includes imputed rent: the rent owners are taken to pay themselves for their own homes is counted as output of real estate (see CSO Ireland, National Accounts Explained: Imputed Rent, https://www.cso.ie/en/interactivezone/statisticsexplained/nationalaccountsexplained/imputedrent/). Scaled with the other kinds of business so that all of them add up to 0.90 of GDP, the median of the countries with their own figures',
-        rest: 'Estimated from three broad shares, employment by kind of business and OECD relative productivity. Scaled with the other kinds of business so that all of them add up to 0.90 of GDP, the median of the countries with their own figures',
-      },
+  valueAdded: joined(
+    measured(
+      list('of GDP', {
+        agri: 0.09703,
+        mining: 0.067673,
+        utilities: 0.015852,
+        construction: 0.040816,
+        info_comms: 0.019664,
+        real_estate: 0.062927,
+        public_admin: 0.067151,
+        education: 0.046538,
+      }),
+      from.undataAccounts.at(
+        {
+          agri: 'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 A over B.1*g, 2025',
+          mining:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 B over B.1*g, 2025',
+          utilities:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 D+E over B.1*g, 2025',
+          construction:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 F over B.1*g, 2025',
+          info_comms:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 J over B.1*g, 2025',
+          real_estate:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 L over B.1*g, 2025',
+          public_admin:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 O over B.1*g, 2025',
+          education:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 P over B.1*g, 2025',
+        },
+        2025,
+      ),
+    ),
+    estimated(
+      list('of GDP', {
+        mfg_food: 0.051611,
+        mfg_light: 0.034561,
+        mfg_process: 0.025521,
+        mfg_metal: 0.018553,
+        mfg_elec_veh: 0.0021136,
+        wholesale: 0.037606,
+        retail: 0.10912,
+        hotels: 0.0012665,
+        food_service: 0.011859,
+        transport: 0.03033,
+        logistics: 0.012212,
+        banking: 0.042406,
+        insurance: 0.00652,
+        legal_account: 0.0065303,
+        prof_other: 0.020282,
+        admin_support: 0.042107,
+        health: 0.034674,
+        social_care: 0.0028665,
+        arts_sport: 0.0023458,
+        personal_household: 0.013319,
+      }),
+      method.sectorAccounts,
+      from.undataAccounts.at(
+        {
+          wholesale:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 G over B.1*g, 2025',
+          retail:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 G over B.1*g, 2025',
+          hotels:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 I over B.1*g, 2025',
+          food_service:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 I over B.1*g, 2025',
+          transport:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 H over B.1*g, 2025',
+          logistics:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 H over B.1*g, 2025',
+          banking:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 K over B.1*g, 2025',
+          insurance:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 K over B.1*g, 2025',
+          legal_account:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 M+N over B.1*g, 2025',
+          prof_other:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 M+N over B.1*g, 2025',
+          admin_support:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 M+N over B.1*g, 2025',
+          health:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 Q over B.1*g, 2025',
+          social_care:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 Q over B.1*g, 2025',
+          arts_sport:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 R+S+T over B.1*g, 2025',
+          personal_household:
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 R+S+T over B.1*g, 2025',
+          rest: 'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 C over B.1*g, 2025',
+        },
+        2025,
+        {
+          wholesale:
+            'The country reports trade as 14.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          retail:
+            'The country reports trade as 14.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          hotels:
+            'The country reports hotels and restaurants as 1.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          food_service:
+            'The country reports hotels and restaurants as 1.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          transport:
+            'The country reports transport and storage as 4.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          logistics:
+            'The country reports transport and storage as 4.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          banking:
+            'The country reports finance and insurance as 4.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          insurance:
+            'The country reports finance and insurance as 4.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          legal_account:
+            'The country reports professional services, support services as 6.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          prof_other:
+            'The country reports professional services, support services as 6.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          admin_support:
+            'The country reports professional services, support services as 6.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          health:
+            'The country reports health and social work as 3.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          social_care:
+            'The country reports health and social work as 3.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          arts_sport:
+            'The country reports other services as 1.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          personal_household:
+            'The country reports other services as 1.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          rest: 'The country reports manufacturing as 13.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        },
+      ),
     ),
   ),
   workers: estimated(
@@ -122,42 +208,52 @@ export const industries: Industries = {
     method.fillMedian,
     from.ourFill.at('Median of 8 countries: Upper-middle income', 2020, note.sectorHouseholdShare),
   ),
-  soldAbroad: estimated(
-    list('share', {
-      agri: 0.17615,
-      mining: 0.54929,
-      mfg_food: 0.18665,
-      mfg_light: 0.1186,
-      mfg_process: 0.18129,
-      mfg_metal: 0.35497,
-      mfg_elec_veh: 0.17781,
-      utilities: 0.010245,
-      construction: 0.00012488,
-      wholesale: 0.10889,
-      retail: 0.10889,
-      transport: 0.076209,
-      logistics: 0.12293,
-      hotels: 0.031984,
-      food_service: 0.031984,
-      info_comms: 0.039883,
-      banking: 0.011929,
-      insurance: 0.011929,
-      real_estate: 0.00645,
-      legal_account: 0.062235,
-      prof_other: 0.062235,
-      admin_support: 0.062235,
-      public_admin: 0.0000047124,
-      education: 0.0024997,
-      health: 0.00094608,
-      social_care: 0.00094608,
-      arts_sport: 0.052358,
-      personal_household: 0.0050098,
-    }),
-    method.fillMedian,
-    from.ourFill.at(
-      'Median of 5 countries: Americas, Upper-middle income',
-      2022,
-      note.sectorExportShare,
+  soldAbroad: joined(
+    estimated(
+      list('share', { mining: 0.95 }),
+      method.miningExportShare,
+      from.cepiiBaci.at(
+        'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 14.8% of GDP; sales of mining: 9.5% of GDP',
+        2024,
+        'Trade records show 1.55 times what mining sells here, so it stands at the most, 95%.',
+      ),
+    ),
+    estimated(
+      list('share', {
+        agri: 0.17615,
+        mfg_food: 0.18665,
+        mfg_light: 0.1186,
+        mfg_process: 0.18129,
+        mfg_metal: 0.35497,
+        mfg_elec_veh: 0.17781,
+        utilities: 0.010245,
+        construction: 0.00012488,
+        wholesale: 0.10889,
+        retail: 0.10889,
+        transport: 0.076209,
+        logistics: 0.12293,
+        hotels: 0.031984,
+        food_service: 0.031984,
+        info_comms: 0.039883,
+        banking: 0.011929,
+        insurance: 0.011929,
+        real_estate: 0.00645,
+        legal_account: 0.062235,
+        prof_other: 0.062235,
+        admin_support: 0.062235,
+        public_admin: 0.0000047124,
+        education: 0.0024997,
+        health: 0.00094608,
+        social_care: 0.00094608,
+        arts_sport: 0.052358,
+        personal_household: 0.0050098,
+      }),
+      method.fillMedian,
+      from.ourFill.at(
+        'Median of 5 countries: Americas, Upper-middle income',
+        2022,
+        note.sectorExportShare,
+      ),
     ),
   ),
   groups: estimated(

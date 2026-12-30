@@ -57,7 +57,7 @@ export const industries: Industries = {
       from.oecdSupplyUse.at(
         'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A B C17 C13 C16 C20 C33 C11 C23 C27 C25 C19 C12 C29 C22 C18 C15 C21 C26 C24 C30 C10 C28 C14 C31_32 D E F G H I55 I56 J61 J58 J59_60 J62_63 K L M N O P Q R S T, over GDP from DF_TABLE1_OUTPUT',
         2021,
-        note.sectorValueAdded6,
+        note.sectorValueAdded3,
       ),
     ),
   ),

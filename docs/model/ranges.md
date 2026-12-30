@@ -39,12 +39,12 @@ The 200 positions of an effect are spread evenly: one in each two-hundredth of t
 ## Example
 
 <!-- example:ranges -->
-The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years. From the engine, with 111 effects that moved a line when varied:
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years. From the engine, with 110 effects that moved a line when varied:
 
 | | Main run | Band |
 | --- | --- | --- |
 | GDP, change | −0.19% | −0.26% to −0.17% |
-| Household spending, change | −0.12% | −0.22% to −0.09% |
+| Household spending, change | −0.11% | −0.22% to −0.08% |
 | Unemployment rate | 4.71% | 4.60% to 4.85% |
 | Chance of unrest within a year | 2.1% | 0.5% to 5.5%, its three rules at their ends |
 

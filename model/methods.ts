@@ -56,6 +56,11 @@ export const commodityPriceIncome: Method = {
   explanation:
     'When the world makes less than it would have, oil, gas and coal get cheaper by about 8 times as much in percent, ores and metals by about 5 times and food by about 1.5 times. A country gains or loses that change in price on what it sells abroad less what it buys, at the amounts it still trades. What it sells less is already counted with its exports, so only the price is added here.\n\nThe state\nWhere the state lives from oil, gas or mining, its income from them falls at least as much as the price.',
 };
+export const lossLawSilent: Method = {
+  title: 'What the law leaves unsaid',
+  explanation:
+    'The law names a number of years but no share of the profit, or it carries a loss on to later years without naming a last one. We read that as no limit. It is our reading of the text, not a sentence in it.',
+};
 export const companyDebtFill: Method = {
   title: 'Company debt for countries without a figure',
   explanation:
@@ -416,6 +421,11 @@ export const debtHoldersHome: Method = {
   explanation:
     'The central bank lists who holds the bonds of the state. It says little about loans from abroad. So we took the part owed abroad from the statistics of external debt, and divided the rest as the bonds held at home are divided.',
 };
+export const debtHoldersWorld: Method = {
+  title: 'To whom the states of the world owe their debt',
+  explanation:
+    'Nobody publishes this for the whole world, so we took the mean of all countries. A state that owes more counts for more: the weight of a country is the debt of its state in dollars. So the United States, Japan and China decide most of it.',
+};
 export const debtHoldersFill: Method = {
   title: 'To whom the state owes its debt, where nobody publishes it',
   explanation:
@@ -440,6 +450,11 @@ export const foreignIncome: Method = {
   title: 'What a country earns and pays on it',
   explanation:
     'Interest, dividends and profits that came in from abroad in the year, or went out, by the kind of holding that earned them, divided by GDP. Profits that a company keeps count as paid to its owner and invested again. Set against what is owned, it gives the return.',
+};
+export const foreignReckoned: Method = {
+  title: 'What Kuwait owns abroad, with its state fund',
+  explanation:
+    'Kuwait tells the IMF what it earns abroad, with the income of its state fund, the Kuwait Investment Authority. What the fund owns is not in what the country reports, since the law forbids to say how much it has. So in the books the country would earn more on its shares in a year than they are worth.\n\nWe turn it round. We take what Kuwait earned on shares and on bonds and divide it by the return that the middle one of all other places earned on the same kind. Loans, reserves and stakes in companies stay as published.\n\nThe result is about a fifth above the published property and the size of the fund taken together. The U.S. State Department gives that size only as "more than 1 trillion dollars", early in the year. If the fund earns more than the middle place on what it owns, our number is too high.',
 };
 export const homeWorth: Method = {
   title: 'Rent, tax and upkeep beside what homes are worth',
@@ -496,6 +511,46 @@ export const billedChina: Method = {
   explanation:
     'The money on the bill decides who feels a change of the exchange rate. When a country sells in dollars and its own money falls, each sale brings in more of its own money, while buyers abroad see the same price. What it buys in dollars gets dearer at home at once.\n\nChina does not publish the money on its bills, only the money in which trade in goods is paid: 27.2% in yuan in 2024, exports and imports together, says its central bank. Paid and billed are nearly the same thing, but not always. The rest is split among dollars, euros and others as in similar countries. China is never used to fill the gaps of others.',
 };
+export const miningExportShare: Method = {
+  title: 'What part of oil, gas and ores goes abroad',
+  explanation:
+    'Trade records list every product that a country sells abroad. We add up what comes straight out of the ground: coal, crude oil, gas, ores, stone, salt, gold and rough gems. Then we divide by all that mining sells, at home and abroad. It is never more than 95%, as some is always used at home.\n\nWhat is not in it\nRefined fuel and smelted metal. Refineries and smelters make them, which are other kinds of business.\n\nHow far off it can be\nWe tried it on the 18 countries with much mining that the OECD follows: the middle one is 14 points off.',
+};
+export const miningExportShareFill: Method = {
+  title: 'What part of oil, gas and ores goes abroad, where trade records hide it',
+  explanation:
+    'Some countries sell oil that shows in no trade record, for example under sanctions. Where the records show less than half of the exports that the national accounts have, we don’t use them. This is then a guess from the eight countries in which oil, gas, coal and ores earn the nearest to the same share of GDP: the middle value of what mining sells abroad there. In countries that we know, the middle one is 19 points off.',
+};
+export const miningFuelShare: Method = {
+  title: 'How much of mining is oil, gas and coal',
+  explanation:
+    'The OECD has two groups of mines: those for oil, gas and coal, and those for ores, stone, sand and salt. We divide what the first adds to the economy by what both add.',
+};
+export const miningFuelShareRents: Method = {
+  title: 'How much of mining is oil, gas and coal, where the OECD has no table',
+  explanation:
+    'The World Bank says what oil, gas, coal and ores each earn above what it costs to get them out. We take the part of the first three. It leaves out stone and sand, so it is a little high for oil countries. In the 79 countries with both figures the middle difference is 13 points. Where nothing of all this is found, what mining there is digs stone or sand, and the share is zero.',
+};
+export const miningStateShare: Method = {
+  title: 'What the state gets of what mines and wells make',
+  explanation:
+    'We take what the state got from oil, gas and mining in a year: taxes, fees, its own share of the oil and dividends of its companies. We divide that by all that mining made in the same year, which is wages and profits together. Where there are several years we take the middle of the newest five, as taxes are often paid a year late.\n\nWhat it can’t say\nWhen the price falls, the state may lose more than this share, since taxes on profits fall faster than sales.',
+};
+export const miningStateShareImf: Method = {
+  title: 'What the state gets of what oil and gas make',
+  explanation:
+    'The IMF gives two balances of the state for countries that live from oil: one with the oil money and one without it. What lies between them is the oil money. The balance without oil is given as a share of the economy without oil, so we first turn it into a share of the whole. Then we divide by what mining made in the same year, and take the middle of the newest five years.',
+};
+export const miningStateShareFill: Method = {
+  title: 'What the state gets of what mines and wells make, where nobody says it',
+  explanation:
+    'A guess: the middle of the countries that we know, where mining is at least 1% of GDP. Where oil, gas and coal earn at least 5% of GDP, the state gets 64% of what is made (27 countries), elsewhere 22% (35 countries). States that live from oil often own the wells.\n\nHow far off it can be\nIn the countries that we know, the middle error of this guess is 12 points.',
+};
+export const policyRateAbroad: Method = {
+  title: 'What the other central banks ask',
+  explanation:
+    'The mean of the rates that all other central banks set. A money counts for more if the countries that pay with it buy and sell more abroad.\n\nWho counts as one\nCountries that share a money, use the money of another or hold theirs to it count with the bank that sets its rate. So all of the euro area is one, and Saudi Arabia counts with the US dollar. The own money of a place is left out with everybody on it.\n\nWhat it leaves out\nPlaces whose rate we don’t know. They make up 5.1% of all trade.',
+};
 export const policyRateCurrency: Method = {
   title: "The rate where people use another country's money",
   explanation:
@@ -511,10 +566,40 @@ export const anchorCurrency: Method = {
   explanation:
     "The International Monetary Fund's table says that the money of some places is held to another currency, but not to which one. We divided the price of a dollar in the one money by its price in the other, month by month. Where this number stays the same, the one follows the other.",
 };
+export const tenantsFilled: Method = {
+  title: 'Tenants by fifth of income, filled',
+  explanation:
+    'For this country nobody publishes how many households rent in each fifth of income. We begin with the share of all households that rent. It comes from the last census that the country reported to the UN, for Brazil and India from surveys of their own. Where there is none, we take the middle census of countries at the same level of income.\n\nWho rents\nIn rich countries the poor rent more often than the rich. In poorer ones this hardly differs, since tenants there live mostly in cities, where people earn more. So a rich country gets the pattern of the middle one of 37 rich countries, and a poorer one that of Colombia, Mexico, Turkey. Three countries are few, so take the split between the fifths as rough.',
+};
+export const actualRentFilled: Method = {
+  title: 'Rent that tenants pay, filled',
+  explanation:
+    'No survey that we know shows this for the country. The more households rent, the more of all spending is rent. So we take the share of tenants in each fifth, times what rent takes for each tenant in the middle one of 30 countries that publish both. We tried it on those 30, each time without the country itself: the middle error is 0.8 points of spending. Nearly all of them are rich, so elsewhere it can be further off.',
+};
+export const tenantsMovedFilled: Method = {
+  title: 'Tenants who move in a year, filled',
+  explanation:
+    'Nobody publishes it for this country, so it gets the middle value of the 32 countries that do. Nearly all of them are in Europe.',
+};
+export const rentRuleFilled: Method = {
+  title: 'What happens to a running rent, filled',
+  explanation:
+    'We found no source that says what happens to the rent of tenants who stay in this country. We let it follow prices, as most countries with a known rule do.',
+};
 export const rentRunningRule: Method = {
   title: 'What happens to the rent of a tenant who stays',
   explanation:
     'We read what the ministries told the OECD, or what the European Central Bank wrote, and put each country under the one rule that its words name for most leases. The number 1 stands for that rule. It is our reading, not a count of leases: other kinds of lease exist beside it. Where the source names no rule and leases run for a fixed time, we take it that the rent is set anew when the lease ends. Countries on which the sources are silent are left out.',
+};
+export const actualRentAccounts: Method = {
+  title: 'What tenants pay, of all that households spend',
+  explanation:
+    'The rents that tenants really paid in a year, divided by all that households spent. Both come from the national accounts. These accounts also count a rent for people who live in their own home, as if they paid it to themselves. That one is left out, since no money moves.',
+};
+export const actualRentTotal: Method = {
+  title: 'What tenants pay, where the national accounts don’t tell it apart',
+  explanation:
+    'Household surveys, or our estimate from the number of tenants, say what each fifth of households spends on rent. We put the five together, each with its part of all spending. National accounts count more spending than surveys do, so the same rent is a smaller part of it. In 33 countries that have both, the share in the accounts is 0.82 times that in the survey (middle country), so we multiply by that.\n\nHow far off it can be\nIn those countries the middle error is 0.7 points of spending. In 9 countries whose accounts tell the rents but where we have no survey, it is 0.5 points.',
 };
 export const tenantsMoved: Method = {
   title: 'Tenants who move in a year',
@@ -546,6 +631,16 @@ export const timSplit: Method = {
   explanation:
     'Where the OECD keeps kinds of business together, we split the group with the shares its parts had in the figures we built from ILO surveys.',
 };
+export const sectorAccounts: Method = {
+  title: 'Kinds of business inside a section of the country’s own accounts',
+  explanation:
+    'The country reports its value added by section, such as trade, finance or manufacturing. A section can hold more than one of our kinds of business: trade holds wholesale and shops, finance holds banks and insurers. The section keeps the size that the country reports.\n\nInside a section\nThe kinds of business share it by how many people work in each, times what a worker in that kind adds in the countries that tell them apart (the middle country). Where we have no count of the workers, the usual size of each kind counts instead.\n\nWhere a country gives only one sum for mining, electricity and water, mining is told by what oil, gas, coal and ores earn there, as the World Bank estimates it.',
+};
+export const sectorUn: Method = {
+  title: 'Kinds of business from the seven branches of the UN',
+  explanation:
+    'This country does not report its sections. The UN publishes for every country how much farming, mining with electricity and water, manufacturing, building, trade with hotels and restaurants, transport with communication, and all other services add to GDP. Each branch keeps that size.\n\nInside a branch\nThe kinds of business share the branch by how many people work in each, times what a worker in that kind adds in the countries that tell them apart (the middle country). Where we have no count of the workers, the usual size of each kind counts instead.\n\nMining, electricity and water\nAn oil well adds a lot with few workers, so workers say little here. The World Bank estimates what oil, gas, coal and ores earn above their cost. Utilities take what this many workers usually add there. What is left of the branch is mining where the ground earns 1% of GDP or more, and power from rivers and the like where it earns less.\n\nWhat it can’t say\nSplits inside a branch are a reasoned guess. We tried it on the 78 countries that report each section themselves. The middle one is 0.5 points of GDP off in mining, 1.6 in banks and insurers and 2.4 in real estate. A place that lives from banks is further off.',
+};
 export const stateDebtCurrency: Method = {
   title: 'In which money the state owes its debt',
   explanation:
@@ -576,10 +671,35 @@ export const monetaryRegimeTaiwan: Method = {
   explanation:
     'The IMF sorts the money policy of its members into kinds, and Taiwan is not a member. Its central bank sets its own policy rate: in December 2026 it raised it by 0.125 points, and it says it does so to keep prices and the financial system stable and, within that, to help the economy grow. That is the kind the IMF calls a central bank that sets its own rate, so we give Taiwan that kind. It has no published inflation target.',
 };
+export const worldPriceShare: Method = {
+  title: 'Trade in goods with one world price',
+  explanation:
+    'Oil, copper or wheat cost about the same wherever they are sold. A country that sells them can’t ask for more, and its own costs don’t change the price. So we need to know how much of its trade is in such goods.\n\nWhat counts\nFuel is coal, oil, gas and electricity. Metals are ores, scrap, raw minerals and metals other than steel. Gold is not in it, so the figure is too low for countries that sell much gold, such as Mali or Ghana. Food also holds drinks, tobacco and oil seeds, and food that a factory has worked on, so a part of it does have a price of its own.\n\nHow it is worked out\nThe World Bank gives each group as a share of all goods traded. We multiply by trade in goods and divide by trade in goods and services. We take the mean of the last three years with figures, as prices jump from year to year. Where a country lives from oil and its latest records leave it out, we take the last years that show it.',
+};
+export const worldPriceShareFill: Method = {
+  title: 'Trade in goods with one world price, where no figure is known',
+  explanation:
+    'This is a guess. The country reports no such figures, so it takes the middle value of similar countries that do: the same region and level of income, else the same level of income, else levels next to it, else all. Where oil, gas and coal earn at least 5% of GDP, exports follow countries where they earn between half and twice as much. A country that lives from one ore can be far from the middle.',
+};
 export const effectTies: Method = {
   title: 'Effects that are likely wrong together',
   explanation:
     'Each effect has a range: a low and a high. When the model tries many settings, it usually picks each effect on its own. But some effects come from the same study, the same crises or the same channel. If one of them is too high, the others are probably off in the same way, or the opposite way. So we tie them into groups.\n\nHow a group works\nEach group has one common cause. Each effect in it leans on that cause by its rho, a share between 0 and 1. Its direction says whether it moves towards its high or towards its low when the cause is up. Two effects in a group move together by the product of their rhos.\n\nWhere the numbers come from\nOne group follows from a formula. A few come from the same estimate. The rest are our judgement, because studies rarely publish how their estimates move together.',
+};
+export const farmStatus: Method = {
+  title: 'Who works on the farms',
+  explanation:
+    "Of all who work on farms, in forests and in fishing, the shares who are hired, who hire others, who work on their own, and who help their family without pay.\n\nWho does the work tells two kinds of farm apart. A farm with hired hands pays wages and can lay people off. A farm household works with its own hands, and nobody there loses a job.\n\nWhere a survey couldn't tell the status of more than one worker in twenty, we take the latest one that could. Where there is none, those people are spread like the rest and the shares are marked as estimated.\n\nIndia\nThe labour office of the UN counts India's day labourers among those who work for themselves. We take India's own table, which has them apart. It puts employers and people on their own together, so we take the employers from the labour office.",
+};
+export const farmFamily: Method = {
+  title: 'What family farms grow',
+  explanation:
+    "How much of the value of all farm output comes from farms that belong to people and families, not to companies.\n\nEvery country draws this line in its own way. In Europe we take all farms but those of companies. In the USA it is all but the farms where no family owns most of the business. In Brazil the law decides, and only small farms count. So the numbers can't be compared between these three.\n\nNo rule of the simulation reads this number. It is here to check the shares of who does the work.",
+};
+export const farmCapital: Method = {
+  title: 'Capital behind each farm worker',
+  explanation:
+    "The FAO adds up what farms, forestry and fishing have put into machines, buildings, herds and planted trees, and takes off the wear. We divide it by the people who work there.\n\nThe land itself isn't in it. For most countries the FAO estimates the capital from what was invested over the years.",
 };
 export const fiscalReaction: Method = {
   title: 'How the state reacts to its own debt',
@@ -605,6 +725,21 @@ export const debtAbroadShare: Method = {
   title: "Share of the state's debt held abroad",
   explanation:
     "We divide the debt the state owes to creditors abroad by all its gross debt, abroad and at home. From the World Bank we take general government, or central government where that is all there is, in the newest quarter that has both parts. For EU countries the World Bank lacks, we take Eurostat's debt held by the rest of the world over debt held by everyone.",
+};
+export const householdKind: Method = {
+  title: 'In which kind of household people live',
+  explanation:
+    'Of all people aged 25 to 54, the shares who live alone, with a partner, with a partner and children, alone with children, or in a wider household, for example with parents or grown-up brothers and sisters.\n\nWe leave out surveys that show almost nobody alone or in a couple, since they did not ask who belongs to whom.',
+};
+export const otherEarner: Method = {
+  title: 'Does somebody else at home earn?',
+  explanation:
+    'Of all who work, how many live with another person who works. When one of them loses the job, the household still has a wage.\n\nWe know how many women and how many men in each kind of household work, but not who lives with whom. So we take it that the one has nothing to do with the other. In a wider household we count one more grown-up. Who lives alone, or alone with children, has nobody else.\n\nThe number is rather too low, for two reasons: those who work often live with others who work, and a wider household can have more than two grown-ups.\n\nThe test\nFor couples with children Eurostat counts in how many one or both work. In 27 countries our guess is 1.6 points too low in the middle case, and at most 12 points.',
+};
+export const otherEarnerFilled: Method = {
+  title: 'Does somebody else at home earn? Filled',
+  explanation:
+    'For this country we found no survey. We take the middle one of the places of the same income level in the same part of the world, or of the same income level anywhere where there are fewer than five.\n\nPlaces where more than half of the workers come from abroad, or of all people where nobody counts the workers, stay empty, such as Qatar and the Emirates: most of these workers live without their family.',
 };
 export const infantDeathsIncome: Method = {
   title: 'More babies die when income falls below its trend',
@@ -769,6 +904,11 @@ export const healthPayRelation: Method = {
   title: 'Pay of doctors and nurses where the OECD has no figure',
   explanation:
     'In the countries where the OECD publishes pay for doctors or nurses, we divide it by the pay of all health professionals (the occupation they belong to). The median of this relation over countries of the same income level (or all, if fewer than three) is applied to the health professionals pay of the country. It assumes doctors and nurses stand to their group in the same way in countries of similar income.',
+};
+export const actualRentShare: Method = {
+  title: 'Rent that tenants really pay',
+  explanation:
+    'Statisticians count a rent for people who live in their own home too, because they save it. Nobody pays that rent, so no landlord loses it. This is only the rent that tenants pay to somebody, divided by all that the households of this fifth spend, tenants and owners together.\n\nWhere it comes from\nThe household budget surveys: Eurostat for Europe, the Consumer Expenditure Survey in the US, the family surveys of Japan and Brazil.',
 };
 export const aiPreparednessFill: Method = {
   title: 'AI preparedness from similar countries',
@@ -1000,6 +1140,11 @@ export const netMigrationRate: Method = {
   explanation:
     'The UN estimates for each country how many more people arrive than leave in a year (World Population Prospects, as the World Bank publishes it). Single years swing with wars and crises, so we take the mean of 2015 to 2024 over the mean population. It is a net figure: a country where many come and many go shows little.',
 };
+export const migrantsHome: Method = {
+  title: 'What people from abroad would have at home',
+  explanation:
+    'When people who came from abroad lose their job, they can stay and look for another or go home. For that we need to know what waits for them there.\n\nWe take the average pay and the share without a job in each country they were born in, and weigh them by how many come from there. Pay is counted twice: in dollars, and by what it buys at the prices there, in dollars as they buy in the USA. For the choice to go home the second one counts.\n\nWhat we fill\nFor about 45 countries, among them Syria, Eritrea and South Sudan, we have no pay or no share without a job. Their pay is what the country makes a head, times the middle ratio of pay to that in the countries of the same income level. The share without a job is the middle one of the same level.\n\nWhat it can not say\nMany did not come for the pay. In Turkey, Lebanon, Jordan and Uganda most people from abroad fled a war, and do not go back because a job is lost.\n\nBorn abroad is not the same as foreign. In Romania many of them are children of Romanians who came back from Italy or Spain, so the number there is high.\n\nIn poor countries few are counted as without a job, since nobody can afford it. The chance of a job looks better there than it is.',
+};
 export const inflationExpected: Method = {
   title: 'Inflation expected over the next six years',
   explanation:
@@ -1014,6 +1159,16 @@ export const unionGdpWeight: Method = {
   title: "A member's weight in its currency union",
   explanation:
     "A currency union has one central bank, which sets one rate for all its members. It looks at all of them together, so when only one member is hit, the rate moves by that member's weight. We take the weight as the member's GDP over the GDP of all members, in US dollars of the same year, from the World Bank.",
+};
+export const moneyHeldDown: Method = {
+  title: 'Did the central bank keep its money from rising?',
+  explanation:
+    "A central bank can print its own money without end. So when its rate can hardly fall any further, it can still sell its money and buy that of others, and keep its own from rising. Some banks did, most didn't.\n\nWe say yes where the bank or the state itself said that it bought to stop the rise, and its own rate was at most half a percent all that time. We say no where the rate was that low for a year or longer and the bank bought less than one percent of GDP a year. Both limits are ours.\n\nWhere a bank bought more than that and we couldn't read why, or where the rate never was that low, there is no answer. Countries that tie their money to another, such as Denmark and Hong Kong, aren't here: they buy and sell to keep the tie.",
+};
+export const moneyHeldDownBought: Method = {
+  title: 'How much it bought a year',
+  explanation:
+    "The foreign money that the central bank bought in the months in which it held its own money down, less what it sold, as a share of the country's GDP, for a year.\n\nMost countries publish it. For Switzerland we take the estimate of the IMF, which reads it from the reserves without the gains and losses in value.",
 };
 export const jobTiedStay: Method = {
   title: 'Who may stay only because of the job',

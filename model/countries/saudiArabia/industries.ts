@@ -37,8 +37,6 @@ export const industries: Industries = {
     ),
     estimated(
       list('of GDP', {
-        mining: 0.10988,
-        utilities: 0.10467,
         mfg_food: 0.030402,
         mfg_light: 0.035051,
         mfg_process: 0.026987,
@@ -65,10 +63,6 @@ export const industries: Industries = {
       method.sectorSplit,
       from.oecdNamain10.at(
         {
-          mining:
-            'OECD DF_TABLE1_OUTPUT (T0101), value added of ISIC group BDE, current prices, divided by GDP',
-          utilities:
-            'OECD DF_TABLE1_OUTPUT (T0101), value added of ISIC group BDE, current prices, divided by GDP',
           mfg_food:
             'OECD DF_TABLE1_OUTPUT (T0101), value added of ISIC group C, current prices, divided by GDP',
           mfg_light:
@@ -104,7 +98,16 @@ export const industries: Industries = {
           rest: 'OECD DF_TABLE1_OUTPUT (T0101), value added of ISIC group GTI, current prices, divided by GDP',
         },
         2024,
-        note.sectorValueAdded4,
+        'Group value added is measured; the split between the kinds of business inside the group follows employment',
+      ),
+    ),
+    estimated(
+      list('of GDP', { mining: 0.20068, utilities: 0.013873 }),
+      method.sectorUn,
+      from.unAmaBranches.at(
+        'Value added by economic activity at current prices, US dollars: ISIC rev. 3 C-E less D, over GDP, 2024',
+        2024,
+        'Mining and utilities together are 21.5% of GDP. What the ground earns is 22.8% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 1.6%. The branch is too small for both, so each was cut to 88%.',
       ),
     ),
   ),

@@ -31,6 +31,7 @@ import costsCsv from '../../data/effects/costs_technology.csv?raw';
 import automationCsv from '../../data/effects/automation_cost.csv?raw';
 import debtServiceCsv from '../../data/effects/debt_service.csv?raw';
 import earlyExitCsv from '../../data/effects/early_exit.csv?raw';
+import rentsCsv from '../../data/effects/economy_rents.csv?raw';
 import { parseCsv } from './csv';
 import { withExampleFacts } from './exampleFacts';
 import {
@@ -76,6 +77,7 @@ const sourced = [
   ...parseCsv(labourCapitalCsv),
   ...parseCsv(labourLongrunCsv),
   ...parseCsv(earlyExitCsv),
+  ...parseCsv(rentsCsv),
   ...parseCsv(spendingTiersCsv),
 ].map(toEffect);
 export const EXAMPLE_EFFECTS: readonly PackedEffect[] = [

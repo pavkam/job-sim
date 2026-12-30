@@ -522,8 +522,28 @@ export const CLAIMS = [
   'derivatives',
 ] as const;
 export type Claim = (typeof CLAIMS)[number];
-export const GOODS = ['oil', 'gold', 'cocoa'] as const;
+export const GOODS = ['oil', 'gold', 'cocoa', 'fuel', 'metals', 'food'] as const;
 export type Good = (typeof GOODS)[number];
+export const FIFTHS = ['q1', 'q2', 'q3', 'q4', 'q5'] as const;
+export type Fifth = (typeof FIFTHS)[number];
+export const HOME_TENURES = [
+  'other',
+  'rent_market',
+  'own_outright',
+  'own_mortgage',
+  'rent_reduced',
+] as const;
+export type HomeTenure = (typeof HOME_TENURES)[number];
+export const RENT_RULES = [
+  'other',
+  'prices',
+  'steps',
+  'local_level',
+  'landlord',
+  'costs',
+  'contract_end',
+] as const;
+export type RentRule = (typeof RENT_RULES)[number];
 export type AnyName =
   | Group
   | Occupation
@@ -543,6 +563,9 @@ export type AnyName =
   | Cohort
   | Holder
   | Claim
-  | Good;
+  | Good
+  | Fifth
+  | HomeTenure
+  | RentRule;
 /** A table has a cell for every name of its axis. */
 export type By<K extends string, V = number> = Readonly<Record<K, V>>;

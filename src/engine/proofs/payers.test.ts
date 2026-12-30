@@ -84,6 +84,9 @@ const part = (run: Run, id: MetricId, cause: string, m: number): number =>
 /** By how much more a series changed in the second run than in the first. */
 const moved = (before: Run, after: Run, id: MetricId, m: number): number =>
   change(after, id, m) - change(before, id, m);
+/** The same for one cause of it. */
+const partMoved = (before: Run, after: Run, id: MetricId, cause: string, m: number): number =>
+  part(after, id, cause, m) - part(before, id, cause, m);
 /** The largest relative gap between two lines over all months. */
 const gapOver = (run: Run, a: (m: number) => number, b: (m: number) => number): number =>
   Math.max(...Array.from({ length: run.months }, (_, k) => apart(a(k + 1), b(k + 1))));
@@ -333,7 +336,13 @@ describe('incomes and payments with one side only', () => {
 
     // Two gaps of informal pay differ in the first month by what newcomers earn, and by nothing else: nobody spends more out of
     // it (mpc 0), nobody there earns less by it (crowding 0), and with time worth nothing as many take the work at either pay.
-    const still = { mpc_by_band: 0, informal_pay_crowding: 0, nonwork_time_value: 0 };
+    // Nor does what they earn move their rent, which would move what landlords spend.
+    const still = {
+      mpc_by_band: 0,
+      informal_pay_crowding: 0,
+      nonwork_time_value: 0,
+      rent_new_contract_income: 0,
+    };
     for (const where of ['IND', 'MEX', 'BRA']) {
       const country = await library.country(where);
       const fact = (id: Parameters<typeof factOf>[1], category?: string): number =>
@@ -352,12 +361,17 @@ describe('incomes and payments with one side only', () => {
         ) * run.metrics.gdp.baseline;
       // Earnings are value added: the newcomer's work replaces the company's, and the materials and imports are bought as before.
       const earned = moved(little, much, 'labourIncome', m);
+      // Where companies couldn't make all that was asked for, a part of what newcomers make was missing before. It is added.
+      const filled =
+        partMoved(little, much, 'consumption', 'shortage', m) +
+        partMoved(little, much, 'investment', 'shortage', m) +
+        partMoved(little, much, 'gdp', 'missing', m);
       at.informal.push({
         where,
         earned,
         sold: made(much) - made(little),
-        expected: -earned,
-        grown: moved(little, much, 'gdp', m),
+        expected: filled - earned,
+        grown: moved(little, much, 'gdp', m) - filled,
       });
     }
   });
@@ -380,7 +394,7 @@ describe('incomes and payments with one side only', () => {
   });
 
   // Theory: what those who fall back on informal work earn, their buyers pay, and spend that much less at companies: X = L + S,
-  // here with L = 0. GDP stays: the work only moves.
+  // here with L = 0. GDP stays, because the work only moves, but for what companies couldn't deliver and newcomers now make.
   it('H4 what informal work earns, companies no longer add', () => {
     for (const { where, earned, sold, expected, grown } of at.informal) {
       expect(sold / expected, where).toBeGreaterThan(0.98);

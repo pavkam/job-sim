@@ -266,6 +266,7 @@ export function beginOutput(setup: OutputSetup): Output {
       profitsAbroad: wanted.byProfitsAbroad,
       interest: wanted.byInterest,
       homes: byHomes,
+      rents: wanted.byRents,
       policy: byPolicy,
       rate: byRate,
       worry: wanted.byWorry,

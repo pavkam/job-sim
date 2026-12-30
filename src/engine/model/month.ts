@@ -2,6 +2,7 @@
  * The month: what each stage hands to the next, and the order in which they run. The order matters to the last bit, so stages
  * don't sort themselves. See docs/ARCHITECTURE.md.
  */
+import type { RentNow } from './tenants';
 
 /** What a month at work and out of work comes to, for the parts of the model that follow. */
 export interface Work {
@@ -40,6 +41,8 @@ export interface Wanted {
   /** What those who hold the state's debt here spend of the interest they get. */
   readonly byInterest: number;
   readonly byHomes: number;
+  /** What tenants spend more on other things because they pay less rent, less what their landlords cut. */
+  readonly byRents: number;
   readonly wantedSpending: number;
   readonly bySales: number;
   readonly byBanks: number;
@@ -159,6 +162,8 @@ export interface PeopleNow {
   readonly payoutMoved: number;
   /** What those who hold the state's debt here have more to spend from its interest, after tax, dollars a year. Written by that debt. */
   readonly interestHere: number;
+  /** What a change in rents moves between tenants, landlords and the state. Written by tenants.ts. */
+  readonly rent: Pick<RentNow, 'tenantsSpend' | 'landlordsCut' | 'taxLost'>;
   /** What those in work save more because they fear for their jobs, by group, dollars a year. Written by worry. */
   readonly savedOutOfWorry: Float64Array;
   /** Share less that each person in work gets done, for the same reason. Written by worry. */

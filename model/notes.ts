@@ -453,6 +453,7 @@ export const benefitRightAfterJobLoss2 =
   'Tested where it is measured, the formula runs 14% (USA) and 21% (Germany) high';
 export const benefitRightAfterJobLoss3 =
   'The duration of benefits is itself estimated. Tested where it is measured, the formula runs 14% (USA) and 21% (Germany) high';
+export const inflationTargetSince = 'The aim of the euro area holds here since then';
 export const inflationExpectedByYear = "The IMF's own projection, October 2026";
 export const inflationTarget = 'The target of the euro area (HICP), which this country shares';
 export const exportsBilledIn = 'Trade in goods.';
@@ -511,47 +512,75 @@ export const policyRate5 =
   'The rate at which the central bank lends to banks. The IMF has no other rate of this bank.';
 export const policySteers = 'Table, note 2: no stated anchor, it watches various indicators';
 export const policySteers2 = 'The table calls it a monetary aggregate target';
+export const sectorExportShare =
+  'This country, or this kind of business in it, is not in the OECD TiVA tables';
+export const sectorExportShare2 =
+  'TiVA does not split this group: the kinds of business in it share one figure';
+export const miningFuelShare = 'What mining there is digs stone, sand or salt.';
 export const monetaryRegime = "Preliminary, by the table's note 1";
+export const moneyHeldDown =
+  'The euro. In 2011 the European Central Bank bought euros for yen, for 700 million euros. Its rate was near zero from 2013 to 2022';
+export const policyRateAbroad =
+  'This place is counted with the money of USA, so nobody on that money is in the mean.';
+export const policyRateAbroad2 =
+  'This place is counted with the money of the euro area, so nobody on that money is in the mean.';
 export const anchorCurrency =
   'In 34 months one unit of the anchor cost 1 of its own money, never more than 0.00% away from that.';
-export const homeTenureShare = 'Share of households.';
-export const homeTenureShare2 =
+export const homeTenureShare = 'Reduced rents are not told apart.';
+export const homeTenureShare2 = 'Share of households.';
+export const homeTenureShare3 =
   'Share of households. Tenants who pay a reduced rent are in it too, as this country does not tell them apart.';
+export const actualRentShareByIncome =
+  'Cut to all that this fifth spends on rent, with the rent that owners save.';
+export const actualRentShare =
+  'Rents at the market price and reduced ones. Rents that owners would pay to themselves are left out.';
 export const homeTenureByIncome =
   'Share of the households in this fifth of income, the first being the poorest.';
 export const homeTenureByIncome2 =
   'Share of the households in this fifth of income, the first being the poorest. Tenants who pay a reduced rent are in it too, as this country does not tell them apart.';
 export const rentContractMonths = 'In the words of the OECD: "12 months".';
 export const rentContractMonths2 = 'In the words of the OECD: "3 years".';
-export const sectorExportShare =
-  'This country, or this kind of business in it, is not in the OECD TiVA tables';
-export const sectorExportShare2 =
-  'TiVA does not split this group: the kinds of business in it share one figure';
 export const sectorValueAdded =
-  'Estimated from three broad shares, employment by kind of business and OECD relative productivity. Includes imputed rent: the rent owners are taken to pay themselves for their own homes is counted as output of real estate (see CSO Ireland, National Accounts Explained: Imputed Rent, https://www.cso.ie/en/interactivezone/statisticsexplained/nationalaccountsexplained/imputedrent/). Scaled with the other kinds of business so that all of them add up to 0.90 of GDP, the median of the countries with their own figures';
-export const sectorValueAdded2 =
-  'Estimated from three broad shares, employment by kind of business and OECD relative productivity. Scaled with the other kinds of business so that all of them add up to 0.90 of GDP, the median of the countries with their own figures';
-export const sectorValueAdded3 =
   'Eurostat publishes this kind of business together with another (hotels with restaurants, law with head offices and consulting): the group is split by employment';
-export const sectorValueAdded4 =
-  'Group value added is measured; the split between the kinds of business inside the group follows employment';
-export const sectorValueAdded5 =
+export const sectorValueAdded2 =
   'Includes imputed rent: the rent owners are taken to pay themselves for their own homes is counted as output of real estate (see CSO Ireland, National Accounts Explained: Imputed Rent, https://www.cso.ie/en/interactivezone/statisticsexplained/nationalaccountsexplained/imputedrent/)';
-export const sectorValueAdded6 =
+export const sectorValueAdded3 =
   'The OECD publishes a group that holds this and another kind of business: the group is split by employment';
+export const sectorValueAdded4 =
+  'The UN takes over what the country reports and estimates what is missing.';
+export const sectorValueAdded5 =
+  'The country reports finance and insurance as 5.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
+export const sectorValueAdded6 =
+  'The country reports health and social work as 2.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
 export const sectorValueAdded7 =
-  'The source shows no value added for this kind of business, which cannot be true for a whole economy. Scaled with the other kinds of business so that all of them add up to 0.90 of GDP, the median of the countries with their own figures';
+  'The country reports hotels and restaurants as 1.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
 export const sectorValueAdded8 =
-  'TiVA gives G as one group; split by the number of people who work in each part.';
+  'The country reports hotels and restaurants as 1.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
 export const sectorValueAdded9 =
-  'TiVA gives I as one group; split by the number of people who work in each part.';
+  'The country reports hotels and restaurants as 2.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
 export const sectorValueAdded10 =
-  'TiVA gives K as one group; split by the number of people who work in each part.';
+  'The country reports other services as 0.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
 export const sectorValueAdded11 =
-  'TiVA gives M as one group; split by the number of people who work in each part.';
+  'The country reports other services as 1.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
 export const sectorValueAdded12 =
-  'TiVA gives Q as one group; split by the number of people who work in each part.';
+  'The country reports other services as 1.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
 export const sectorValueAdded13 =
+  'The country reports other services as 2.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
+export const sectorValueAdded14 =
+  'The country reports professional services as 0.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
+export const sectorValueAdded15 =
+  'The source shows no value added for this kind of business, which cannot be true for a whole economy. Scaled with the other kinds of business so that all of them add up to 0.90 of GDP, the median of the countries with their own figures';
+export const sectorValueAdded16 =
+  'TiVA gives G as one group; split by the number of people who work in each part.';
+export const sectorValueAdded17 =
+  'TiVA gives I as one group; split by the number of people who work in each part.';
+export const sectorValueAdded18 =
+  'TiVA gives K as one group; split by the number of people who work in each part.';
+export const sectorValueAdded19 =
+  'TiVA gives M as one group; split by the number of people who work in each part.';
+export const sectorValueAdded20 =
+  'TiVA gives Q as one group; split by the number of people who work in each part.';
+export const sectorValueAdded21 =
   'TiVA tables are OECD estimates that bring national accounts and trade together.';
 export const employmentBySector =
   'ILO modelled employment by ISIC section, split into kinds of business with the survey of this country.';
@@ -614,6 +643,9 @@ export const stateForeignAssetsShareGdp =
 export const stateForeignAssetsShareGdp2 =
   'End of 2025. loans and deposits 0.0, bonds 0.0, shares 0.0 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.';
 export const exportsTo = "Goods only. Divided by the exporter's GDP of 2025 in US dollars";
+export const worldPriceShareExports = 'No figure for this country was found.';
+export const worldPriceShareImports = 'No figure for this country was found.';
+export const worldPriceShareImports2 = 'Old: the country has not reported its trade since 2018.';
 export const publicDebtHeldAbroad =
   "Share of the state's gross debt owed to people, banks, funds and governments abroad";
 export const publicDebtHeldAbroad2 =
@@ -756,6 +788,21 @@ export const payShareByGroup =
   'Share of all pay earned by the workers of this group (employees and an equal pay ratio for the self-employed).';
 export const gdpShareByGroup =
   'Share of value added that comes from the workers of this group, profits counted in proportion to pay.';
+export const farmWorkersByStatus = '1% had no clear status and are spread like the rest';
+export const farmWorkersByStatus2 =
+  'Employers are not told apart and stand among those on their own';
+export const farmWorkersByStatus3 =
+  'The newer survey of 2022 has too many people without a clear status, or is of another kind';
+export const farmWorkersByStatus4 =
+  'The newer survey of 2023 has too many people without a clear status, or is of another kind';
+export const farmWorkersByStatus5 =
+  'The newer survey of 2025 has too many people without a clear status, or is of another kind';
+export const farmEatenShare =
+  'The average over farm households, where a small farm counts as much as a large one. Of the whole harvest of the country a smaller part is eaten at home';
+export const farmCapitalPerWorker =
+  'Machines, buildings, herds and planted trees, without the land. The FAO marks the figure for the capital as unclear';
+export const farmFamilyOutputShare =
+  'Farms of one person and of people together, by legal form, without companies. A family that made its farm a company is not in it';
 export const payByOccupation =
   'No OECD figure for this country: pay of the occupation relative to its group in countries that have one, applied to the pay of the group here.';
 export const payByOccupation2 =
@@ -886,6 +933,24 @@ export const payByOccupation64 =
   "The country's pay for the group trades (0.91 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation65 =
   "The country's pay for the group trades (0.96 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+export const householdKind = 'People aged 25 to 54, at work or not';
+export const atWorkByHouseholdKind = 'Aged 25 to 54';
+export const otherEarnerShare =
+  'Filled. The middle one of 11 places of the same income level in Americas. No rule reads it yet';
+export const otherEarnerShare2 =
+  'Filled. The middle one of 15 places of the same income level in Americas. No rule reads it yet';
+export const otherEarnerShare3 =
+  'Filled. The middle one of 16 places of the same income level in Africa. No rule reads it yet';
+export const otherEarnerShare4 =
+  'Filled. The middle one of 19 places of the same income level in Africa. No rule reads it yet';
+export const otherEarnerShare5 =
+  'Filled. The middle one of 25 places of the same income level in Europe and Central Asia. No rule reads it yet';
+export const otherEarnerShare6 =
+  'Filled. The middle one of 41 places of the same income level. No rule reads it yet';
+export const otherEarnerShare7 =
+  'Filled. The middle one of 8 places of the same income level in Europe and Central Asia. No rule reads it yet';
+export const otherEarnerShare8 =
+  'For the household budget. No rule reads it yet. Rather too low: those who work often live with others who work';
 export const incomeSourceByGroup =
   "Sources of income of the income band whose level equals the group's pay (0.42 times the average). Band figures: estimated for this country.";
 export const incomeSourceByGroup2 =

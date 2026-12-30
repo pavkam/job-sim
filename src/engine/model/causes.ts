@@ -1,9 +1,9 @@
 import type { MetricId, PlaceId } from '../../contract';
-import { SPENDING_KINDS } from '../spendingKinds';
+import { CUT_KINDS } from '../spendingKinds';
 import { TIER_EFFECTS } from './tiers';
 
 /** What households cut first, for each kind of spending, in the lower and the upper half of incomes. */
-const SPENDING_CUTS = [...SPENDING_KINDS.keys()].flatMap(kind => [
+const SPENDING_CUTS = CUT_KINDS.flatMap(kind => [
   `spending_cut_${kind}_lower`,
   `spending_cut_${kind}_upper`,
 ]);
@@ -317,6 +317,12 @@ export const CAUSES = {
       effects: ['wealth_effect_housing'],
     },
     {
+      id: 'rents',
+      up: 'Tenants pay less rent and spend more on other things than their landlords cut',
+      down: 'Landlords get less rent and cut more than their tenants spend on other things',
+      effects: ['rent_new_contract_income', 'mpc_by_band', 'mpc_dividends'],
+    },
+    {
       id: 'worry',
       up: 'People who have work save more, because they fear for their jobs',
       down: 'People who have work save more, because they fear for their jobs',
@@ -626,6 +632,12 @@ export const CAUSES = {
       up: 'The central bank earns more and hands it to the state',
       down: 'The central bank earns less for the state',
     },
+    {
+      id: 'rents',
+      up: 'More tax comes from landlords, because rents rise',
+      down: 'Less tax comes from landlords, because rents fall',
+      effects: ['rent_new_contract_income'],
+    },
   ],
   taxRevenue: [
     {
@@ -662,6 +674,12 @@ export const CAUSES = {
       down: 'Less tax comes from interest on the state’s debt',
       moves: 'same',
       from: 'interestHere',
+    },
+    {
+      id: 'rents',
+      up: 'More tax comes from landlords, because rents rise',
+      down: 'Less tax comes from landlords, because rents fall',
+      effects: ['rent_new_contract_income'],
     },
   ],
   welfareCost: [

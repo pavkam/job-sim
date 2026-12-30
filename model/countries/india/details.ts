@@ -574,6 +574,60 @@ export const households = {
       note.eatingOutCheapShareByBand,
     ),
   ),
+  rent: estimated(
+    share(0.0197),
+    method.actualRentTotal,
+    from.ourFill.at(
+      'Rent by fifth of income, all fifths together 2.4% of spending, times 0.82',
+      2024,
+    ),
+  ),
+  rentByIncome: estimated(
+    share({ q1: 0.0469, q2: 0.0282, q3: 0.0272, q4: 0.0217, q5: 0.0149 }),
+    method.actualRentFilled,
+    from.ourFill.at(
+      {
+        q1: 'Filled: 14.1% tenants in this fifth, times 33.3% of spending',
+        q2: 'Filled: 12.4% tenants in this fifth, times 22.7% of spending',
+        q3: 'Filled: 13.4% tenants in this fifth, times 20.4% of spending',
+        q4: 'Filled: 13.1% tenants in this fifth, times 16.5% of spending',
+        q5: 'Filled: 12.5% tenants in this fifth, times 12.0% of spending',
+      },
+      2018,
+    ),
+  ),
+  homes: estimated(
+    share({
+      q1: { rent_market: 0.1411 },
+      q2: { rent_market: 0.1242 },
+      q3: { rent_market: 0.1338 },
+      q4: { rent_market: 0.1313 },
+      q5: { rent_market: 0.1245 },
+    }),
+    method.tenantsFilled,
+    from.ourFill.at(
+      {
+        'q1.rent_market':
+          'Filled: 13.1% of all households, from a survey of 2018, times 1.08 in this fifth',
+        'q3.rent_market':
+          'Filled: 13.1% of all households, from a survey of 2018, times 1.02 in this fifth',
+        'q4.rent_market':
+          'Filled: 13.1% of all households, from a survey of 2018, times 1.00 in this fifth',
+        rest: 'Filled: 13.1% of all households, from a survey of 2018, times 0.95 in this fifth',
+      },
+      2018,
+    ),
+  ),
+  tenantsMove: estimated(
+    share(0.1211),
+    method.tenantsMovedFilled,
+    from.ourFill.at('Filled: the middle of 32 countries', 2024),
+  ),
+  runningRents: estimated(
+    share({ prices: 1 }),
+    method.rentRuleFilled,
+    from.ourFill.at('Filled: the most usual rule among 30 countries', 2024),
+  ),
   povertyLine: modelled(
     dollarsAYear(434.6),
     from.wbPipLine.at(

@@ -19,6 +19,7 @@ $$
 - **Taxes on spending** follow household spending. Customs follow what is imported, and never fall by more than there was.
 - **Taxes on profits** follow profits, and never fall below zero.
 - **Taxes on property** follow house prices.
+- **Tax on rents** follows what landlords get, at the rate of income tax on average ([Spending](spending.md#rents)).
 
 **Why.** `tax_elasticity` = 1.85 comes from a study of Spain that finds it in line with the OECD average (Balladares and Garcia-Miralles); 1, a flat tax, is the low end. That taxes on spending move one for one with spending is our assumption.
 
@@ -87,21 +88,22 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
-| Tax on pay | −71.5 | −101.3 |
-| Tax on profits | +2.4 | +9.8 |
+| Tax on pay | −71.8 | −101.2 |
+| Tax on profits | +2.4 | +9.7 |
 | Tax on property | −4.5 | −7.5 |
-| Tax on spending | −7.0 | −1.5 |
+| Tax on rents | −0.5 | −0.8 |
+| Tax on spending | −6.9 | −1.4 |
 | Tax on the interest it pays | +0.3 | +3.1 |
 | Benefits and support | +10.1 | +5.4 |
 | Health care | +0.7 | +0.7 |
 | Police and prisons | +3.2 | +2.0 |
-| Interest | +2.2 | +23.8 |
-| of that: to lenders here | +1.5 | +16.4 |
+| Interest | +2.2 | +24.0 |
+| of that: to lenders here | +1.5 | +16.6 |
 | of that: to lenders abroad | +0.7 | +7.4 |
-| Balance, change | −96 | −129 |
-| Debt, points of GDP | +0.88 | +2.80 |
+| Balance, change | −97 | −130 |
+| Debt, points of GDP | +0.88 | +2.81 |
 
-Lower pay costs the state more than the benefits it pays. Profits change by +186 billion, and the tax on them by +9.8 billion.
+Lower pay costs the state more than the benefits it pays. Profits change by +186 billion, and the tax on them by +9.7 billion.
 <!-- /example -->
 
 ## What it leaves out

@@ -36,15 +36,15 @@ Which effects matter most, ours or not, found by moving each from its low to its
 
 | Effect | Ours | GDP lost at its low and high |
 | --- | --- | --- |
-| `rate_on_gdp` | no | 7.1% to 1.7% |
-| `capital_gap_months` | no | 1.5% to 5.7% |
-| `credit_tightening` | yes | 4.2% to 7.7% |
-| `mortgage_arrears_without_work` | yes | 4.4% to 7.6% |
-| `labour_demand_elasticity` | no | 6.8% to 4.7% |
-| `mpc_by_band` | no | 4.8% to 6.8% |
-| `phillips_slope` | no | 5.1% to 7.2% |
-| `wage_curve` | no | 5.2% to 7.2% |
-| `jobs_per_output_years` | no | 5.3% to 7.3% |
+| `rate_on_gdp` | no | 7.0% to 1.7% |
+| `capital_gap_months` | no | 1.6% to 5.6% |
+| `credit_tightening` | yes | 4.1% to 7.6% |
+| `mortgage_arrears_without_work` | yes | 4.3% to 7.5% |
+| `phillips_slope` | no | 5.0% to 7.1% |
+| `labour_demand_elasticity` | no | 6.7% to 4.6% |
+| `wage_curve` | no | 5.1% to 7.1% |
+| `mpc_by_band` | no | 4.7% to 6.7% |
+| `jobs_per_output_years` | no | 5.2% to 7.2% |
 
 The chance of unrest is the least certain result. Each rule alone moves it, in the same run: `unrest_base` from 1.1% to 10.6%, `unrest_unemployment` from 2.6% to 8.1%, `labour_demand_elasticity` from 5.1% to 3.8%. Never show it without its range.
 <!-- /example -->

@@ -135,6 +135,17 @@ export interface BeyondStudy {
 /** How a country's money is run. A country whose money the model keeps still has none. */
 export type MoneyRegime = 'target' | 'union' | 'peg' | 'basket' | 'dollarised';
 
+/** Rents at market prices, by month. In dollars a year at prices of the start, against the start. */
+export interface RunRents {
+  /** Average rent of the tenants in each fifth of incomes, the poorest first, against the start and after inflation. */
+  readonly fifths: readonly Float64Array[];
+  /** What all tenants pay less, below 0 where they pay more. It is what the next two add up to. */
+  readonly saved: Float64Array;
+  /** What landlords have less after tax, and what the state gets less in tax on it. */
+  readonly landlordsLose: Float64Array;
+  readonly taxLost: Float64Array;
+}
+
 export interface RunMoney {
   readonly regime: MoneyRegime;
   /** Who sets the rate, in plain words: "the European Central Bank". Absent where nobody at home or abroad sets it, as when dollarised. */
@@ -182,6 +193,8 @@ export interface Run {
   readonly groups: Readonly<Record<GroupId, GroupSeries>>;
   /** Share of all income that goes to each fifth of the people, poorest first. Adds up to 1. */
   readonly fifths: readonly Float64Array[];
+  /** What tenants pay, where it is known who rents. */
+  readonly rents?: RunRents;
   /**
    * Times of serious unrest in this one run, drawn with the seed from the chance in `metrics.unrestChance`.
    * From entry `from` up to and including entry `to`. An example of what may happen: the money series use the expected damage.

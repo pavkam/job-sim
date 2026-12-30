@@ -765,6 +765,98 @@ export const households = {
     ),
     method.equityShareByBand,
   ),
+  rent: measured(
+    share(0.037),
+    from.beaNipaRents.at(
+      'Table 2.4.5U: rental of tenant-occupied nonfarm housing (DTENRC) over personal consumption expenditures (DPCERC), 2025',
+      2025,
+      note.actualRentShare,
+    ),
+    method.actualRentAccounts,
+  ),
+  rentByIncome: measured(
+    share({ q1: 0.1701, q2: 0.1295, q3: 0.1067, q4: 0.0697, q5: 0.036 }),
+    from.blsApiCe.at(
+      {
+        q1: 'BLS CE 2023 annual means, series CXU<item>LB0102M (fifth 1 of income before taxes): rented dwellings, over average annual expenditures less personal insurance, pensions and cash contributions',
+        q2: 'BLS CE 2023 annual means, series CXU<item>LB0103M (fifth 2 of income before taxes): rented dwellings, over average annual expenditures less personal insurance, pensions and cash contributions',
+        q3: 'BLS CE 2023 annual means, series CXU<item>LB0104M (fifth 3 of income before taxes): rented dwellings, over average annual expenditures less personal insurance, pensions and cash contributions',
+        q4: 'BLS CE 2023 annual means, series CXU<item>LB0105M (fifth 4 of income before taxes): rented dwellings, over average annual expenditures less personal insurance, pensions and cash contributions',
+        q5: 'BLS CE 2023 annual means, series CXU<item>LB0106M (fifth 5 of income before taxes): rented dwellings, over average annual expenditures less personal insurance, pensions and cash contributions',
+      },
+      2023,
+    ),
+    method.actualRentShare,
+  ),
+  homes: measured(
+    share({
+      q1: { own_outright: 0.27, own_mortgage: 0.1797, rent_market: 0.5166, other: 0.0337 },
+      q2: { own_outright: 0.289, own_mortgage: 0.3055, rent_market: 0.3867, other: 0.01869 },
+      q3: { own_outright: 0.261, own_mortgage: 0.4172, rent_market: 0.3091, other: 0.01276 },
+      q4: { own_outright: 0.2373, own_mortgage: 0.5151, rent_market: 0.2391, other: 0.008415 },
+      q5: { own_outright: 0.2402, own_mortgage: 0.5777, rent_market: 0.1767, other: 0.005387 },
+    }),
+    from.oecdHm13.at(
+      {
+        'q2.own_outright': 'HM1.3, sheet HM1.3.A4, United States, 2023, fifth 2 of 5',
+        'q2.own_mortgage': 'HM1.3, sheet HM1.3.A4, United States, 2023, fifth 2 of 5',
+        'q2.rent_market': 'HM1.3, sheet HM1.3.A4, United States, 2023, fifth 2 of 5',
+        'q2.other': 'HM1.3, sheet HM1.3.A4, United States, 2023, fifth 2 of 5',
+        'q3.own_outright': 'HM1.3, sheet HM1.3.A4, United States, 2023, fifth 3 of 5',
+        'q3.own_mortgage': 'HM1.3, sheet HM1.3.A4, United States, 2023, fifth 3 of 5',
+        'q3.rent_market': 'HM1.3, sheet HM1.3.A4, United States, 2023, fifth 3 of 5',
+        'q3.other': 'HM1.3, sheet HM1.3.A4, United States, 2023, fifth 3 of 5',
+        'q4.own_outright': 'HM1.3, sheet HM1.3.A4, United States, 2023, fifth 4 of 5',
+        'q4.own_mortgage': 'HM1.3, sheet HM1.3.A4, United States, 2023, fifth 4 of 5',
+        'q4.rent_market': 'HM1.3, sheet HM1.3.A4, United States, 2023, fifth 4 of 5',
+        'q4.other': 'HM1.3, sheet HM1.3.A4, United States, 2023, fifth 4 of 5',
+        'q5.own_outright': 'HM1.3, sheet HM1.3.A4, United States, 2023, fifth 5 of 5',
+        'q5.own_mortgage': 'HM1.3, sheet HM1.3.A4, United States, 2023, fifth 5 of 5',
+        'q5.rent_market': 'HM1.3, sheet HM1.3.A4, United States, 2023, fifth 5 of 5',
+        'q5.other': 'HM1.3, sheet HM1.3.A4, United States, 2023, fifth 5 of 5',
+        rest: 'HM1.3, sheet HM1.3.A4, United States, 2023, fifth 1 of 5',
+      },
+      2023,
+      {
+        'q1.rent_market':
+          'Share of the households in this fifth of income, the first being the poorest. Tenants who pay a reduced rent are in it too, as this country does not tell them apart.',
+        'q2.rent_market':
+          'Share of the households in this fifth of income, the first being the poorest. Tenants who pay a reduced rent are in it too, as this country does not tell them apart.',
+        'q3.rent_market':
+          'Share of the households in this fifth of income, the first being the poorest. Tenants who pay a reduced rent are in it too, as this country does not tell them apart.',
+        'q4.rent_market':
+          'Share of the households in this fifth of income, the first being the poorest. Tenants who pay a reduced rent are in it too, as this country does not tell them apart.',
+        'q5.rent_market':
+          'Share of the households in this fifth of income, the first being the poorest. Tenants who pay a reduced rent are in it too, as this country does not tell them apart.',
+        rest: 'Share of the households in this fifth of income, the first being the poorest.',
+      },
+    ),
+  ),
+  tenantsMove: measured(
+    share(0.1617),
+    from.usCensusMobility.at(
+      'Table A-4, 2023, in renter-occupied units: total movers 16337 of 101024 thousand',
+      2023,
+      'People living in rented homes, at market or reduced rents, who lived somewhere else a year before.',
+    ),
+  ),
+  runningRents: estimated(
+    share({ contract_end: 1 }),
+    method.rentRunningRule,
+    from.oecdPh61.at(
+      'PH6.1, table PH6.1.2, United States, typical minimum duration',
+      2023,
+      'No rule for the rent within a lease is named, and a lease typically runs 12 months. So we take the rent as set anew at its end.',
+    ),
+  ),
+  rentContract: measured(
+    months(12),
+    from.oecdPh61.at(
+      'PH6.1, table PH6.1.2, United States, typical minimum duration',
+      2023,
+      note.rentContractMonths,
+    ),
+  ),
   povertyLine: modelled(
     dollarsAYear(16_460),
     from.wbPipLine.at(

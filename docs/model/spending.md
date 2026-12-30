@@ -120,7 +120,7 @@ Less spending reaches businesses through two tables of each country. Households 
 
 ### What is cut first
 
-When households spend less, they don't cut everything alike. Restaurants, hotels, clothes and cars lose more than food, energy or the doctor. The model keeps what households spend less by who cuts it: each of the 8 groups, owners, and what everyone shares alike (lower pay of people who moved to other work, home prices, the chosen answer, the central bank's rate). Each buyer cuts as households of its income do. A group buys as the tenth of incomes its pay belongs to, owners as the top tenth, and what everyone shares as all tenths together, by their income. A lost dollar of buyer $b$ falls on each kind of spending $k$ (food at home, cheap places to eat, restaurants with table service, travel, leisure, paid care, housing, energy, home repairs, everyday goods, goods that can wait, everything else) by its share of the tenth's budget and by how strongly it moves with a household's own spending:
+When households spend less, they don't cut everything alike. Restaurants, hotels, clothes and cars lose more than food, energy or the doctor. The model keeps what households spend less by who cuts it: each of the 8 groups, owners, and what everyone shares alike (lower pay of people who moved to other work, home prices, the chosen answer, the central bank's rate). Each buyer cuts as households of its income do. A group buys as the tenth of incomes its pay belongs to, owners as the top tenth, and what everyone shares as all tenths together, by their income. A lost dollar of buyer $b$ falls on each kind of spending $k$ (food at home, cheap places to eat, restaurants with table service, travel, leisure, paid care, energy, home repairs, everyday goods, goods that can wait, everything else) by its share of the tenth's budget and by how strongly it moves with a household's own spending:
 
 $$
 c_{b,k} = \frac{w_{b,k}\,\varepsilon_{k,h(b)}}{\sum_j w_{b,j}\,\varepsilon_{j,h(b)}}, \qquad d_{b,s} = h_s\,\frac{\sum_k c_{b,k}\,m_{k,s}}{B_s}
@@ -137,13 +137,13 @@ $$
 | Travel and holidays | `spending_cut_travel_lower` 1.8 (1 to 3.04) | `spending_cut_travel_upper` 2.65 (1.8 to 3.16) |
 | Leisure and culture | `spending_cut_leisure_lower` 1 (0.41 to 1.89) | `spending_cut_leisure_upper` 1.68 (1 to 2.68) |
 | Paid care | `spending_cut_care_lower` 1.98 (1 to 2.36) | `spending_cut_care_upper` 2.42 (0.42 to 4.76) |
-| Rent | `spending_cut_rent_lower` 0.41 (-0.54 to 0.72) | `spending_cut_rent_upper` 0.37 (-0.47 to 0.67) |
 | Energy | `spending_cut_energy_lower` 0.23 (-0.16 to 0.58) | `spending_cut_energy_upper` 0.13 (-0.24 to 0.36) |
 | Home repairs | `spending_cut_home_repair_lower` 1.61 (0.58 to 2.7) | `spending_cut_home_repair_upper` 1.35 (0.17 to 2.75) |
 | Everyday goods | `spending_cut_goods_everyday_lower` 1.21 (0.82 to 1.48) | `spending_cut_goods_everyday_upper` 1.09 (0.8 to 1.35) |
 | Goods that last (furniture, appliances, cars) | `spending_cut_goods_durable_lower` 2.52 (1.55 to 3.14) | `spending_cut_goods_durable_upper` 2.38 (1.56 to 3.24) |
 | Everything else | `spending_cut_other_lower` 1.55 (1.21 to 2.07) | `spending_cut_other_upper` 1.18 (0.94 to 1.47) |
 
+- **Rent is not among them.** The homes stay and people go on living in them, so less income makes homes cheaper and no landlord sells less. See [Rents](#rents).
 - $m_{k,s}$: the share of kind $k$ that goes to kind of business $s$ (data/taxonomy/spending_kinds.csv). The input-output table says how much households buy from each kind of business at home, imports already out ($h_s$); the budgets only say how a buyer's dollar differs from the average household's there, $B_s = \sum_k \bar w_k m_{k,s}$.
 - The $c_{b,k}$ add up to 1, so what a buyer stops buying adds up to the same as before. Each row is then passed on to the suppliers and scaled so that GDP moves by the part of a dollar that is made at home: GDP moves as much as without the rule; only which businesses lose the sales changes.
 
@@ -167,6 +167,18 @@ flowchart LR
   O --> C
 ```
 
+
+### Rents
+
+A country has about as many homes at the end of a run as at its start. When people have less, they can't pay the old rents, and a home that is let anew goes for less. When they have more, it goes for more. A new rent moves with the income of its fifth, in full at the default (`rent_new_contract_income`, 1, from 0.32 to 1.5).
+
+Most tenants don't move, so their rent follows the rule of their lease. That is a fact of each country (`rent_running_rule`): it rises with prices, in steps agreed before, up to what is usual in the area, or it is set anew when the contract ends. In the United States most contracts end after a year, so the average rent is soon close to a new one. In Germany about one tenant in twelve moves in a year, and the rent of the others may rise to the local level but doesn't fall. In normal years they lag 7.5% behind new rents there. When prices rise by 0.75% a year instead of 2.3%, only 2.5%. So in a slump the average rent falls about 5 points less than a new one, also after 18 years, when four in five have moved.
+
+What tenants pay at the start is in the national accounts (`actual_rent_share`): 3.7% of all household spending in the United States, 6.9% in Germany. Surveys of budgets say how it falls on the fifths of incomes (`actual_rent_share_by_income`). Homes let below the market, such as those of the city, keep their rent. What tenants save they can spend on something else (`mpc_by_band`). Their landlords have as much less, pay less tax on it and spend less (`mpc_dividends`). So the money changes hands, and no home and no job goes with it. The rule, its proofs and a small example are in [Equations](equations.md#rents).
+
+**Is there a floor?** Nobody lets a home for less than it costs to run. Upkeep and property tax (`home_upkeep_share`, `home_tax_share` over `home_rent_yield`) take 23% of the rent in the United States, 18% in Germany and at most a third in the other countries with a figure, but for Poland, where the sources disagree. The lowest rent of a fifth in our futures is 64% of the rent today, so no average comes near the floor, and the model has none. Single cheap homes may, and would then stand empty. We don't know how many.
+
+*What it leaves out:* who the landlords are. All of them count as persons who live in the country and spend what they get as they spend dividends. In the United States persons own 38% of the rented homes, partnerships and limited companies 40%. In Germany persons and owners' communities own 64%. These are shares of homes, not of rent, and none says how much goes abroad. For most countries, also for Brazil and India, we found no source. Owners who live in their own home pay nobody, so nothing changes for them. Homes that are built or not built because rents move are not counted either, nor does the price level know of rents yet.
 
 ### Cheap and dear places
 
@@ -201,11 +213,11 @@ Household spending of the whole country, from the engine, in billions of dollars
 
 | Month | Out of work | Lower pay | Worry of those in work | Owners | Central bank | Rest | All, change |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 12 | −26.3 | −30.2 | −58.6 | +1.1 | +4.4 | −3.4 | −113.1 |
-| 24 | −32.1 | −66.8 | −7.9 | +4.9 | +31.1 | −2.5 | −73.2 |
-| 60 | −21.2 | −67.9 | −5.1 | +14.1 | +76.0 | −20.4 | −24.4 |
+| 12 | −26.4 | −30.4 | −58.8 | +1.1 | +4.4 | −2.5 | −112.6 |
+| 24 | −32.3 | −67.1 | −8.0 | +5.0 | +31.1 | +0.0 | −71.4 |
+| 60 | −21.1 | −67.9 | −5.1 | +14.1 | +75.4 | −19.4 | −23.9 |
 
-In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.1% less after five years, and companies have 106,311 fewer jobs because their sales fell.
+In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.1% less after five years, and companies have 104,683 fewer jobs because their sales fell.
 <!-- /example -->
 
 ## What it leaves out
@@ -214,7 +226,6 @@ In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of
 - **Less worry than before the shock.** When unemployment falls below its start, people might save less than they did. The model leaves that out, because the crises that we have measured say nothing about it.
 - **Who saves out of worry.** One study finds such savings only at middle and higher incomes, but the European surveys see people put off large purchases just as often at every income. So everyone in work saves the same part of their pay.
 - Couples aren't modelled, only the measured drop in spending, which includes a partner's pay. Who is hit twice is missing.
-- Rent that owners are counted as paying themselves is cut like other spending, so real estate takes a part of the loss that shops should feel. The total doesn't depend on this, but jobs lost as a result of others are shown 5 to 9% too low.
 - Goods that get cheaper than others. Prices move only as a whole ([Money](money.md)): when companies save pay, all prices fall a little and pay buys more. That one kind of goods gets cheaper and people buy more of it is left out: what nobody buys is simply not made.
 - People too ill to work spend like people on benefits, but the state doesn't pay them in the model. What they really get differs too much between countries.
 

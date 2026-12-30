@@ -104,7 +104,7 @@ export const industries: Industries = {
           rest: 'Eurostat nama_10_a64 (B1G, current prices) over nama_10_gdp (B1GQ): NACE I',
         },
         2024,
-        note.sectorValueAdded3,
+        note.sectorValueAdded,
       ),
     ),
   ),

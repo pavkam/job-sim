@@ -1003,7 +1003,7 @@ export const INDICATORS = [
     // A part of the kind rent, which also holds what owners save by living in their own home. Only this is money that a landlord loses.
     by: 'fifth',
     topic: 'economy',
-    need: 'app',
+    need: 'engine',
     what: 'Share of the spending of this fifth of incomes that is rent paid to a landlord, all households counted, owners too',
   },
   {
@@ -1908,7 +1908,7 @@ export const INDICATORS = [
     unit: 'share',
     by: 'fifth|home_tenure',
     topic: 'economy',
-    need: 'app',
+    need: 'engine',
     what: 'The same shares among the households of each fifth of income, q1 being the poorest',
   },
   {
@@ -1917,7 +1917,7 @@ export const INDICATORS = [
     // How often a rent is set anew where the law or custom keeps it steady for those who stay.
     by: '',
     topic: 'economy',
-    need: 'app',
+    need: 'engine',
     what: 'Share of tenants who moved into their home within a year',
   },
   {
@@ -1943,7 +1943,7 @@ export const INDICATORS = [
     // prices, steps, local_level, contract_end, landlord, costs and other. 1 where the source names one rule for most leases. No row where the source is silent.
     by: 'rent_rule',
     topic: 'economy',
-    need: 'app',
+    need: 'engine',
     what: 'What happens to the rent of a tenant who stays: the share of leases under each rule',
   },
   {

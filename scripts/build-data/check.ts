@@ -55,6 +55,10 @@ const NOT_OF_THE_WORLD: readonly string[] = [
   'assistance_replacement',
   'assistance_coverage',
   'actual_rent_share',
+  'actual_rent_share_by_income',
+  'home_tenure_by_income',
+  'tenants_moved_share',
+  'rent_running_rule',
 ];
 
 export const factId = ({ cells }: Row): string =>

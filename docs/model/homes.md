@@ -72,7 +72,7 @@ Most of the rise in defaults comes from borrowers with work whose homes lost val
 - How much of their homes people own, which isn't known for most countries.
 - Loans to companies, except those on offices, and a bank crash like 2008. What the state pays when too many loans fail is in [The state](state.md#rescuing-banks).
 - Homes worth less don't make their owners spend less yet. The study is there (`wealth_effect_housing`, see [Spending](spending.md)), but it counts per dollar of housing wealth, and that figure for each country isn't in the data yet.
-- Rent, and housing that works differently, such as public flats paid from a savings fund. See [What comes next](next.md).
+- Prices of homes don't follow rents yet, although a home is worth what its rent is. What tenants pay is in [Spending](spending.md#rents). Housing that works differently is missing, such as public flats paid from a savings fund. See [What comes next](next.md).
 
 ## In the code
 

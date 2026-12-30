@@ -106,10 +106,12 @@ export function beginState(e: Rules, setup: StateSetup): State {
     const homesTax = setup.taxes.onHomes(book.change('housePrices', month));
     // The central bank belongs to the state: what it earns on the state's debt, less what it pays banks, comes back.
     const fromCentralBank = byHolder.central_bank - onReserves;
+    const rentsTax = -now.rent.taxLost;
     book.add('otherStateIncome', month, {
       homes: homesTax,
       interest: taxOnInterest,
       centralBank: fromCentralBank,
+      rents: rentsTax,
     });
     book.add('taxRevenue', month, {
       pay: book.change('taxOnPay', month),
@@ -117,6 +119,7 @@ export function beginState(e: Rules, setup: StateSetup): State {
       profits: book.change('taxOnProfits', month),
       property: homesTax,
       interest: taxOnInterest,
+      rents: rentsTax,
     });
     let benefits = 0;
     for (let g = 0; g < GROUPS; g++) {

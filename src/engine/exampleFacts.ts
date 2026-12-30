@@ -164,5 +164,17 @@ export function withExampleFacts(
   set('business_capital_to_gdp', between(1.5, 2.5));
   set('state_investment_share_gdp', between(0.03, 0.05));
   sectors.forEach(id => set('capital_per_value_added', between(1, 4), id));
+  // Tenants without draws: fewer among the rich. Half of the leases follow prices, half end after a year.
+  ['q1', 'q2', 'q3', 'q4', 'q5'].forEach((fifth, k) =>
+    set('home_tenure_by_income', 0.5 - 0.08 * k, fifth, 'rent_market'),
+  );
+  ['q1', 'q2', 'q3', 'q4', 'q5'].forEach((fifth, k) =>
+    set('actual_rent_share_by_income', 0.15 - 0.03 * k, fifth),
+  );
+  set('actual_rent_share', 0.05);
+  set('tenants_moved_share', 0.12);
+  set('rent_running_rule', 0.5, 'prices');
+  set('rent_running_rule', 0.5, 'contract_end');
+  set('rent_contract_months', 12);
   return facts;
 }

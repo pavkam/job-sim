@@ -4,7 +4,7 @@
  * (trading_down_*), and fewer still when those who cut give up mostly the dearer meals out (Start.eatingOutTilt).
  */
 import { GROUP_IDS, type Cause, type GroupId, type Series } from '../../contract';
-import { SPENDING_KINDS } from '../spendingKinds';
+import { RENT, SPENDING_KINDS } from '../spendingKinds';
 import type { Effects } from './effects';
 import { BUYERS, EVERYONE, OWNERS } from './month';
 import { clamp } from './numbers';
@@ -109,7 +109,7 @@ const WHO: Readonly<Record<GroupId, string>> = {
 /** What households cut first, of the kinds of spending that reach this kind of business. */
 const cutsAt = (id: string): string[] =>
   [...SPENDING_KINDS]
-    .filter(([, parts]) => parts.some(({ sector }) => sector === id))
+    .filter(([kind, parts]) => kind !== RENT && parts.some(({ sector }) => sector === id))
     .flatMap(([kind]) => [`spending_cut_${kind}_lower`, `spending_cut_${kind}_upper`]);
 
 /** The sales of one tier with their causes, which add up to its change. */
