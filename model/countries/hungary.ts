@@ -626,6 +626,9 @@ export const hungary = countryModel({
     pricePerProfit: by.companies.pricePerProfit.of(9.17, 2026, {
       note: 'Median of the trailing price-to-earnings ratios of 42 listed companies; a median of companies, not the price of the whole market over its profits',
     }),
+    safeReturn: estimatedBy(method.safeReturn),
+    ownersAskForRisk: by.companies.ownersAskForRisk.of(0.0669, 2026),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: by.companies.capital.eurostatNfaIndustry.of(3.2644, 2023, {
@@ -697,6 +700,8 @@ export const hungary = countryModel({
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.305, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.014, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),

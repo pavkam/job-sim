@@ -22,6 +22,8 @@ export const southGeorgiaAndTheIslands = placeOnMap({
   // What the country makes
 
   companies: {
+    safeReturn: estimatedBy(method.safeReturn),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
@@ -30,5 +32,7 @@ export const southGeorgiaAndTheIslands = placeOnMap({
   households: {
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
   },
 });

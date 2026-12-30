@@ -2183,6 +2183,56 @@ export const miningStateShareFill: Method = {
     ],
   },
 };
+export const safeReturn: Method = {
+  id: 'm_safe_return',
+  title: 'What a safe loan pays after inflation',
+  explanation:
+    'What a bond of the United States for ten years pays above rising prices, less a little because even that state might not pay. We take it on the day of the table with the risks.\n\nIt is the same for every country. That assumes two things: owners can take their money elsewhere, and moneys keep their worth once prices are taken into account. The risk of a country is counted once, in what owners and lenders ask on top.',
+  formula: 'safe return = real yield of the bond - extra rate for the risk of the United States',
+  inputs: ['safe_return'],
+  maths: {
+    tex: String.raw`r = y - s_{\text{US}}`,
+    where: [
+      'r: safe return after inflation [safe_return]',
+      'y: what the bond of the United States for ten years pays above rising prices',
+      's: what is asked because the United States might not pay',
+    ],
+  },
+};
+export const ownersAskRisk: Method = {
+  id: 'm_owners_ask_risk',
+  title: 'What owners ask for the risk',
+  explanation:
+    'Who owns a part of a company can lose it, so owners ask for more than a safe loan pays. Aswath Damodaran works out how much. For the largest companies of the United States he takes the price of their shares and the money they are expected to pay out, and looks for the return at which the two fit.\n\nFor another country he adds what lenders ask because its state might not pay, times about one and a half, because shares swing more than bonds. It comes from the rating of the state’s debt, so it says more about the country than about its companies.\n\nIt counts for the part of a company that its owners paid for. For the part that is borrowed there is what lenders ask.',
+  formula:
+    'premium = premium of the safest countries + extra rate of the state x how much more shares swing than bonds',
+  inputs: ['owners_ask_for_risk'],
+  maths: {
+    tex: String.raw`o = p + k \, s`,
+    where: [
+      'o: what owners ask on top of a safe return [owners_ask_for_risk]',
+      'p: what they ask in the safest countries',
+      'k: how much more shares swing than bonds, about 1.5',
+      's: what lenders ask because the state might not pay',
+    ],
+  },
+};
+export const lendersAskRisk: Method = {
+  id: 'm_lenders_ask_risk',
+  title: 'What lenders ask a company for the risk',
+  explanation:
+    'Two parts. The first is what lenders ask because the state of the country might not pay, from the rating of its debt. The second is what they ask of a company in the middle, with the rating Baa2 or BBB, on top of that. It is measured on bonds of companies in the United States, and we take it for every country.\n\nThe rate that companies pay at their bank isn’t used, because in many countries it is published only together with loans to people, or only for the best customers.',
+  formula: 'risk = extra rate of the state + extra rate of a company rated Baa2/BBB',
+  inputs: ['lenders_ask_for_risk'],
+  maths: {
+    tex: String.raw`l = s + c`,
+    where: [
+      'l: what lenders ask a company on top of a safe return [lenders_ask_for_risk]',
+      's: what they ask because the state might not pay',
+      'c: what they ask on top of a company with the rating Baa2 or BBB',
+    ],
+  },
+};
 export const policyRateAbroad: Method = {
   id: 'm_policy_rate_abroad',
   title: 'What the other central banks ask',
@@ -2570,13 +2620,15 @@ export const shortOfMoney: Method = {
   id: 'm_short_of_money',
   title: 'Who is short of money, counted in a survey',
   explanation:
-    "A household is short of money when all it has in cash, in the bank, in shares and in bonds is less than one month of its own income before tax. Savings for a pension don't count, because one can't get at them at once. We count these households in the raw answers of a survey, each with its weight, and add up what they owe.\n\nThe poverty line would be another measure. Fewer people have less than a month at the poverty line. In the United States they owe only about 12 to 14% of home loans. That is the least it can be, because who lacks a month at the poverty line nearly always lacks a month of their own income too.",
+    "A household is short of money when all it has in cash, in the bank, in shares and in bonds is less than one month of its own income before tax. Savings for a pension don't count, because one can't get at them at once. We count these households in the raw answers of a survey, each with its weight, and add up what they owe.\n\nFor the United States we add up income and spending in the same way.\n\nOne answer in that survey is a warning, and a test for our engine. Asked what they would do with money that comes once and unexpectedly, those short of money would spend 24% of it, the others 21%. Theory says that who is short spends nearly all. No number of ours is made from this.\n\nThe poverty line would be another measure. Fewer people have less than a month at the poverty line. In the United States in 2022 they owed only about 12 to 14% of home loans. That is the least it can be, because who lacks a month at the poverty line nearly always lacks a month of their own income too.",
   formula:
-    'share = weight of households with money < income / 12, over the weight of all; the same with what they owe',
+    'share = weight of households with money < income / 12, over the weight of all; the same with what they owe, get and spend',
   inputs: [
     'households_short_of_money',
     'short_of_money_owe_home_loans',
     'short_of_money_owe_other_loans',
+    'short_of_money_part_of_income',
+    'short_of_money_part_of_spending',
   ],
   maths: {
     tex: String.raw`s = \dfrac{\sum_i w_i \, [M_i < Y_i / 12]}{\sum_i w_i}`,
@@ -2592,7 +2644,7 @@ export const shortOfMoneyLink: Method = {
   id: 'm_short_of_money_link',
   title: 'Who is short of money, from what is published',
   explanation:
-    "The OECD counts people with less than three months at the poverty line in cash, deposits, shares and bonds. In the United States 46% are below that and 41% below a month of their own income. We take the same distance for the other countries of the OECD. One country to learn this from is thin, so the range is wide: from those who can't pay a month of basics up to the number of the OECD itself.\n\nWhere only Eurostat has asked, who can't pay a month of basics from their own money, we add the usual distance between the two. Tried on 23 countries as if we didn't know them, half are off by less than 7 points and nine in ten by less than 22.\n\nElsewhere we go by income per person: the poorer a country, the more people are short of money. Tried on 32 countries, half are off by less than 7 points and nine in ten by less than 30. Nearly all of these are rich countries, so for poor ones it is a rough guess.",
+    "The OECD counts people with less than three months at the poverty line in cash, deposits, shares and bonds. In the United States in 2022 46% were below that and 41% below a month of their own income. We take the same distance for the other countries of the OECD. One country to learn this from is thin, so the range is wide: from those who can't pay a month of basics up to the number of the OECD itself.\n\nWhere only Eurostat has asked, who can't pay a month of basics from their own money, we add the usual distance between the two. Tried on 23 countries as if we didn't know them, half are off by less than 7 points and nine in ten by less than 22.\n\nElsewhere we go by income per person: the poorer a country, the more people are short of money. Tried on 32 countries, half are off by less than 7 points and nine in ten by less than 30. Nearly all of these are rich countries, so for poor ones it is a rough guess.",
   formula:
     'scale(share) = scale(published share) + usual distance, on the scale of the normal curve',
   inputs: ['households_short_of_money', 'cannot_pay_a_month_of_basics'],
@@ -2608,20 +2660,22 @@ export const shortOfMoneyLink: Method = {
 };
 export const shortOfMoneyLoans: Method = {
   id: 'm_short_of_money_loans',
-  title: 'Which part of loans those short of money owe',
+  title: 'Which part of loans, income and spending is theirs',
   explanation:
-    'People who are short of money owe a bit less than their share of households. In the United States they are 41% of households and owe 24% of home loans and 38% of other loans. In Mexico they are 85% and owe 79% and 76%. For other countries we take the middle of the two distances, and the two themselves as the range. We found no other country that publishes it.',
+    'People who are short of money owe a bit less than their share of households. In the United States they are 44% of households and owe 28% of home loans and 42% of other loans. In Mexico they are 85% and owe 79% and 76%. For other countries we take the middle of the two distances, and the two themselves as the range. We found no other country that publishes it.\n\nThey also earn and spend less than their share: 24% of income and 32% of spending in the United States, and 83% of income in Mexico, where nearly everyone is short of money. The survey of Mexico has no spending. Who is short of money puts less aside, so we take the middle between their part of income and of households. The other countries are again between the two.',
   formula:
-    'scale(part of loans) = scale(share of households) - distance, on the scale of the normal curve',
+    'scale(their part) = scale(share of households) - distance, on the scale of the normal curve',
   inputs: [
     'households_short_of_money',
     'short_of_money_owe_home_loans',
     'short_of_money_owe_other_loans',
+    'short_of_money_part_of_income',
+    'short_of_money_part_of_spending',
   ],
   maths: {
     tex: String.raw`\ell = \Phi(\Phi^{-1}(s) - g)`,
     where: [
-      'ℓ: part of the loans they owe [short_of_money_owe_home_loans]',
+      'ℓ: part of the loans, of income or of spending that is theirs [short_of_money_owe_home_loans]',
       's: households short of money [households_short_of_money]',
       'g: the distance in the surveys of two countries',
       'Φ: the normal curve',

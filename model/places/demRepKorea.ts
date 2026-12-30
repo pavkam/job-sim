@@ -112,6 +112,11 @@ export const demRepKorea = placeOnMap({
   },
 
   companies: {
+    safeReturn: estimatedBy(method.safeReturn),
+    ownersAskForRisk: by.companies.ownersAskForRisk.of(0.198, 2026, {
+      at: 'Damodaran, Country Default Spreads and Risk Premiums, January 5, 2026, column Equity Risk Premium, row Korea, D.P.R.',
+    }),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
@@ -120,6 +125,8 @@ export const demRepKorea = placeOnMap({
   households: {
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     electricity: by.households.electricity.of(0.614, 2024),
   },
 });

@@ -50,6 +50,18 @@ export function rulesOf(url) {
   return seen.get(origin);
 }
 
+/** The address that a kept copy was made from, or null when this isn't an address of a copy. */
+export function originalOf(url) {
+  const { host, pathname, search } = new URL(url);
+  const kept = /(^|\.)archive\.org$/.test(host) && /^\/web\/(?:[^/]+\/)?((?:https?:\/|[\w-]+\.)[^]*)$/.exec(pathname + search);
+  const inside = kept?.[1] ?? /^\/.*?(https?:\/[^]*)$/.exec(pathname + search)?.[1];
+  if (!inside) {
+    return null;
+  }
+  const address = /^https?:\//.test(inside) ? inside.replace(/^(https?:)\/+/, '$1//') : 'https://' + inside;
+  return URL.canParse(address) ? address : null;
+}
+
 /** Why an address is closed to programs, or null when it is open. */
 export function verdict(url, { status, text }) {
   const { protocol, host, pathname, search } = new URL(url);
@@ -88,6 +100,11 @@ const told = new Set();
 /** Throws when an address is closed. Else says once for each site what we know of its terms. */
 function check(url) {
   const { host } = new URL(url);
+  // A copy elsewhere is open only where the site that it was made from is open too.
+  const original = originalOf(url);
+  if (original) {
+    check(original);
+  }
   const why = verdict(url, rulesOf(url));
   if (why) {
     console.error(host + ': REFUSED, ' + why);
@@ -190,9 +207,11 @@ export async function fetchOpen(address, init = {}) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [a, b] = process.argv.slice(2);
   if (a === '--rules' && b) {
-    const rules = rulesOf(b);
-    console.log(rules.text.slice(0, 20000));
-    console.log('---\nrobots.txt answers ' + rules.status + '. Verdict: ' + (verdict(b, rules) ?? 'open') + '\nTerms on record: ' + (termsOf(new URL(b).host).join(' | ') || 'none, read them first'));
+    for (const url of [b, originalOf(b)].filter(Boolean)) {
+      const rules = rulesOf(url);
+      console.log(rules.text.slice(0, 20000));
+      console.log('---\n' + new URL(url).host + ': robots.txt answers ' + rules.status + '. Verdict: ' + (verdict(url, rules) ?? 'open') + '\nTerms on record: ' + (termsOf(new URL(url).host).join(' | ') || 'none, read them first'));
+    }
   } else if (a && b) {
     try {
       curl(['-sS', '-L', '--fail', '-m', '300', '-o', b, a]);

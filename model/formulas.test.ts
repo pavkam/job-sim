@@ -1,14 +1,10 @@
-import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { readTable } from './data.ts';
-import { mathOf, wordsOf } from './formulas.ts';
+import { mathOf, wordsOf } from '../scripts/build-data/formulas';
+import { tablesOfModel } from './rows';
 
-const root = join(import.meta.dirname, '../../data');
-const allMethods = readTable(root, 'methods');
-const formulas = new Map(
-  readTable(root, 'formulas').map(({ cells }) => [cells.method_id ?? '', cells]),
-);
+const tables = tablesOfModel();
+const allMethods = tables.methods;
+const formulas = new Map(tables.formulas.map(({ cells }) => [cells.method_id ?? '', cells]));
 const tex = new Map([...formulas].map(([id, cells]) => [id, cells.formula_tex ?? '']));
 
 /** Names in a plain formula such as benefit_coverage, but not subscripts such as value_i or sum_c. */
@@ -20,14 +16,13 @@ const namesOf = (formula: string) =>
 describe('formulas as maths', () => {
   const methods = allMethods.filter(({ cells }) => (cells.formula ?? '') !== '');
 
-  it('are read from every file of data/methods', () => {
+  it('are many', () => {
     expect(methods.length).toBeGreaterThan(100);
-    expect(readdirSync(join(root, 'methods')).length).toBeGreaterThan(10);
   });
 
   // A merge that keeps both sides once put 133 old copies back beside the rewritten ones, and the last one won.
   it.each(['methods', 'formulas'] as const)('stand only once in %s', table => {
-    const ids = readTable(root, table).map(({ cells }) => cells.method_id);
+    const ids = tables[table].map(({ cells }) => cells.method_id);
     expect(ids.filter((id, at) => ids.indexOf(id) !== at)).toEqual([]);
   });
 
@@ -61,10 +56,5 @@ describe('formulas as maths', () => {
       }
     }
     expect(wrong).toEqual([]);
-  });
-
-  it('keep their file in the agreed columns', () => {
-    const header = readFileSync(join(root, 'formulas/methods.csv'), 'utf8').split('\n')[0];
-    expect(header).toBe('method_id,formula_tex,where,numbers_tex,values');
   });
 });

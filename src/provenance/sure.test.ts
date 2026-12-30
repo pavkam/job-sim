@@ -1,5 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
+import { EFFECTS } from '../../model/effects';
 import type { SeriesRange } from '../contract';
 import { DEPENDS_ON } from '../how/depends';
 import { sureOf, type Place } from './sure';
@@ -71,11 +71,6 @@ test('sorts the two ends of a driver by size and leaves out what does nothing in
 });
 
 test('every effect has a short name', () => {
-  const folder = 'data/effects';
-  const ids = readdirSync(folder)
-    .filter(name => name.endsWith('.csv'))
-    .flatMap(name => readFileSync(`${folder}/${name}`, 'utf8').split('\n').slice(1))
-    .map(line => /^[a-z0-9_]+(?=,)/.exec(line)?.[0])
-    .filter(id => id !== undefined);
+  const ids = EFFECTS.map(({ id }) => id);
   expect(ids.filter(id => DEPENDS_ON[id] === undefined)).toEqual([]);
 });

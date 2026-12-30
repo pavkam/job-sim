@@ -198,6 +198,8 @@ export const eritrea = placeOnMap({
   },
 
   companies: {
+    safeReturn: estimatedBy(method.safeReturn),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
@@ -210,6 +212,8 @@ export const eritrea = placeOnMap({
   households: {
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     online: by.households.online.of(0.1435, 2020),
     electricity: by.households.electricity.of(0.553, 2024),
   },

@@ -583,6 +583,9 @@ export const denmark = countryModel({
     pricePerProfit: by.companies.pricePerProfit.of(19.47, 2026, {
       note: 'Median of the trailing price-to-earnings ratios of 134 listed companies; a median of companies, not the price of the whole market over its profits',
     }),
+    safeReturn: estimatedBy(method.safeReturn),
+    ownersAskForRisk: by.companies.ownersAskForRisk.of(0.0423, 2026),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.8178, 2023),
@@ -650,6 +653,8 @@ export const denmark = countryModel({
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.201, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.013, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),

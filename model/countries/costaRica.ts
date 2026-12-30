@@ -554,6 +554,9 @@ export const costaRica = countryModel({
     machinesFromAbroad: estimatedBy(method.machineImportFill),
     marketValue: by.companies.marketValue.of(0.0314369, 2022),
     pricePerProfit: estimatedBy(method.fillMedian),
+    safeReturn: estimatedBy(method.safeReturn),
+    ownersAskForRisk: by.companies.ownersAskForRisk.of(0.0813, 2026),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
@@ -660,6 +663,8 @@ export const costaRica = countryModel({
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: by.households.rent.oecdRentsPaid.of(0.0283, 2021, {

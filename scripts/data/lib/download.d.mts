@@ -4,6 +4,7 @@ export interface Rules {
   text: string;
 }
 export function rulesOf(url: string): Rules;
+export function originalOf(url: string): string | null;
 export function verdict(url: string, rules: Rules): string | null;
 export function termsOf(host: string): string[];
 export function split(args: string[]): { url: string; follow: boolean; rest: string[] };

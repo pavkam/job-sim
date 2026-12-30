@@ -18,6 +18,8 @@ $$
 
 So when $f$ falls by a point, a new loan gets cheaper by a little more than a point, but $k$ and the losses stay. **With the bank at 0, a loan still costs what banks add.**
 
+**Left out while this part runs without part 4: everybody who gets less.** Savers who live on interest, and owners of banks and of bonds, have less after a cut and their spending doesn't move yet. Those who pay less and are short of money spend more at once. So alone it leans to the good side of a cut, and to the bad side of a rise. In the tables it is named so, until part 4 gives the answer of all who own something.
+
 **2. The state's debt.** The path of the state's interest is [879's](expected-path.md). This rule says who gets less: banks, funds, owners abroad and the central bank, each by what they hold (`public_debt_held_by`). Today the engine leaves that out, because `rate_on_gdp` was measured with it.
 
 **3. New places and machines.** The rate moves the cost of capital $u$ in rule 1 of [new workplaces](workplaces.md), and nothing else moves investment. What counts is the real rate that is expected over the life of the machine, one over the wear of the capital of companies (which fact that is stays open: `depreciation_rate` counts homes too), by [the path that everybody expects](expected-path.md) (973). A cut that is expected to last three years moves that mean by about a seventh of the cut. For the borrowed part it is the cost of new loans. The level at the start is what buyers of companies ask for, $1/P$ (`equity_price_per_profit`), and wear. It is not `lending_rate_companies`: that differs from country to country in what it measures, and for Turkey it would make capital cost less than nothing.

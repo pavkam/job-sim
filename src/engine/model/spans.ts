@@ -1,28 +1,12 @@
 /**
- * What the studies behind single effects saw of their inputs, read from data/spans when the engine is built: unemployment between
- * 3.4% and 10.8%, say. A run that takes an input further outside than it was at the start leaves what the study measured.
+ * What the studies behind single effects saw of their inputs, from model/effects/spans.ts: unemployment between 3.4% and
+ * 10.8%, say. A run that takes an input further outside than it was at the start leaves what the study measured.
  */
-import labourSpendingCsv from '../../../data/spans/labour_spending.csv?raw';
-import labourWorryCsv from '../../../data/spans/labour_worry.csv?raw';
-import literatureCsv from '../../../data/spans/literature.csv?raw';
+import { spans as FOUND } from '../../../model/effects/spans';
+import type { StudySpan } from '../../../model/kit/effect';
 import type { BeyondStudy, Run } from '../../contract';
-import { parseCsv } from '../csv';
 
-/** Every file in data/spans, by name. A test holds that none is left out. */
-export const SPAN_FILES: Readonly<Record<string, string>> = {
-  'labour_spending.csv': labourSpendingCsv,
-  'labour_worry.csv': labourWorryCsv,
-  'literature.csv': literatureCsv,
-};
-
-export interface Span {
-  readonly effect: string;
-  readonly input: string;
-  readonly low?: number;
-  readonly high?: number;
-  /** Where the study saw it, in the words of data/spans. */
-  readonly note: string;
-}
+export type Span = Pick<StudySpan, 'effect' | 'input' | 'low' | 'high' | 'note'>;
 
 type Pieces = Pick<Run, 'metrics'>;
 
@@ -66,25 +50,10 @@ export const NOT_READ: Readonly<Record<string, string>> = {
   benefit_replacement: 'No span is stated.',
 };
 
-export function spansOf(files: readonly string[]): Span[] {
-  return files.flatMap(text =>
-    parseCsv(text).flatMap(({ effect_id = '', input = '', low = '', high = '', note = '' }) =>
-      low === '' && high === ''
-        ? []
-        : [
-            {
-              effect: effect_id,
-              input,
-              ...(low !== '' && { low: Number(low) }),
-              ...(high !== '' && { high: Number(high) }),
-              note,
-            },
-          ],
-    ),
-  );
-}
-
-export const SPANS: readonly Span[] = spansOf(Object.values(SPAN_FILES));
+/** Those whose study says how far its input went. */
+export const SPANS: readonly Span[] = FOUND.filter(
+  ({ low, high }) => low !== undefined || high !== undefined,
+);
 
 /** How far a value lies outside a span, 0 inside it. */
 const outside = ({ low, high }: Span, value: number): number =>

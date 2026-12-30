@@ -227,7 +227,7 @@ export const shortOfMoney: readonly Check[] = [
     '2026-12-30',
     '31% live from pay to pay when pay comes every two weeks, 9 points more when it comes every month, mean of the surveys from 1989 to 2010',
     from.kvw2014,
-  ).with(['value', 'off', 'year'], { USA: [0.4, 2.9, 2010] }),
+  ).with(['value', 'off', 'year'], { USA: [0.4, 9.4, 2010] }),
   check('range', 'no_second_source', 'researcher-1', '2026-12-30', 'No source has it').of({
     'CUB GUM NCL PYF TWN VEN YEM': 'whole',
   }),

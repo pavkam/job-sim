@@ -1,28 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { emptyScenario, GROUP_IDS } from '../../contract';
 import { exampleCountry, exampleRun } from '../example';
-import { beyondSpans, INPUTS, NOT_READ, SPAN_FILES, SPANS, spansOf } from './spans';
-
-const onDisk = Object.keys(
-  import.meta.glob<string>('../../../data/spans/*.csv', {
-    query: '?raw',
-    import: 'default',
-    eager: true,
-  }),
-).map(path => path.split('/').at(-1)!);
+import { beyondSpans, INPUTS, NOT_READ, SPANS } from './spans';
 
 describe('the spans of the studies', () => {
-  it('are read from every file in data/spans', () => {
-    expect(Object.keys(SPAN_FILES).sort()).toEqual([...onDisk].sort());
-  });
-
-  it('leave out rows that state no span, and keep each end that is stated', () => {
+  it('leave out studies that state no span', () => {
     expect(SPANS.every(({ low, high }) => low !== undefined || high !== undefined)).toBe(true);
-    expect(
-      spansOf([
-        'effect_id,input,low,high,unit,source_ids,locator,note\nx,unemployment_rate,,0.1,share,s,l,n',
-      ]),
-    ).toEqual([{ effect: 'x', input: 'unemployment_rate', high: 0.1, note: 'n' }]);
   });
 
   it('are each checked against the run, or say why not', () => {

@@ -68,7 +68,7 @@ export const TERMS: readonly Terms[] = [
     asks: 'Their data may be taken out, copied, changed and passed on for any purpose, also for money, when the OECD is named. Whoever passes them on has to ask the same of others. Numbers that the OECD took from others can have limits of their own.',
     credit: 'OECD (year), name of the data set, its address (accessed on the day)',
     changed: CHANGED,
-    note: 'Their page refuses programs, so we read the copy that the Internet Archive kept on 24 December 2026.',
+    note: 'Their page refuses programs. We read these terms in a copy that the Internet Archive kept on 24 December 2026. We no longer read such copies, so a person still has to compare them with the page itself.',
   },
   {
     id: 'eurostat',

@@ -314,6 +314,8 @@ export const nauru = placeOnMap({
       at: 'IMF BOP, credit (CD_T): D_F5_D4S (direct investment income on equity, with reinvested earnings), 2021, 2022, 2023, over World Bank NY.GDP.MKTP.CD of the same years',
       note: note.profitReceivedAbroad,
     }),
+    safeReturn: estimatedBy(method.safeReturn),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
@@ -398,6 +400,8 @@ export const nauru = placeOnMap({
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     povertyLine: by.households.povertyLine.of(1905, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 4.936 international dollars of 2021 a day',
       note: '4.94 a day in international dollars of 2021. The newest survey is of 2012, and the World Bank carries it on to 2025. What one person lives on, after taxes and help from the state; pay is before tax, and one pay often feeds a family.',

@@ -236,6 +236,15 @@ export const payTaxes = models(
   ),
   { error: noneKnown, note: note.taxShareByBand, method: method.quintileToDecile },
 );
+export const loansGrew = measures(
+  'share',
+  from.ecbBsiGrowth,
+  'BSI.M.AT.N.A.A20T.A.I.U2.2250.Z01.A, {year}-10',
+  {
+    error: noneKnown,
+    note: 'Loans of people from banks in the twelve months to {year}-10, with loans that banks have sold. What they wrote off doesn’t count as paid back',
+  },
+);
 export const mortgagesUnpaid = measures(
   'share',
   from.ebaRiskDashboard,

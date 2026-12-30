@@ -191,6 +191,8 @@ export const kosovo = placeOnMap({
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0665, 2018),
+    safeReturn: estimatedBy(method.safeReturn),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
@@ -245,6 +247,8 @@ export const kosovo = placeOnMap({
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     rent: by.households.rent.eurostatRentsPaid.of(0.0059, 2017),
     rentByIncome: by.households.rentByIncome.of(

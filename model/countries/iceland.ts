@@ -638,6 +638,9 @@ export const iceland = countryModel({
     pricePerProfit: by.companies.pricePerProfit.of(17.88, 2026, {
       note: 'Median of the trailing price-to-earnings ratios of 22 listed companies; a median of companies, not the price of the whole market over its profits',
     }),
+    safeReturn: estimatedBy(method.safeReturn),
+    ownersAskForRisk: by.companies.ownersAskForRisk.of(0.0514, 2026),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.7478, 2023),
@@ -737,6 +740,8 @@ export const iceland = countryModel({
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.009, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: by.households.rent.oecdRentsPaid.of(0.0585, 2025, {

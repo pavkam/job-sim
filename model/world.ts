@@ -1230,6 +1230,33 @@ export const wholeWorld: World = {
         2025,
       ),
     ),
+    safeReturn: estimated(
+      share(0.0168),
+      method.safeReturn,
+      from.usRealBond.at(
+        'Ten-year real yield of 01/05/2026, 1.9%, less 0.2% for the risk of the United States',
+        2026,
+        note.safeReturn,
+      ),
+    ),
+    ownersAskForRisk: estimated(
+      share(0.0813),
+      method.fillMedian,
+      from.damodaranCountryRisk.at(
+        'Median of 173 countries: all countries',
+        2026,
+        note.ownersAskForRisk,
+      ),
+    ),
+    lendersAskForRisk: estimated(
+      share(0.0367),
+      method.lendersAskRisk,
+      from.damodaranCountryRisk.at(
+        'Median of 173 countries: all countries, 2.6%, plus 1.1% for a company rated Baa2/BBB',
+        2026,
+        note.lendersAskForRisk,
+      ),
+    ),
     lostToCrime: estimated(
       ofGdp(0.0000636382),
       method.worldWeightedMean,
@@ -1392,7 +1419,7 @@ export const wholeWorld: World = {
       ),
     ),
     shortOfMoney: estimated(
-      share(0.638),
+      share(0.637),
       method.shortOfMoneyLink,
       from.wbGdpPersonPpp.at(
         'World Bank NY.GDP.PCAP.PP.CD, WLD, on the line through 32 countries',
@@ -1401,21 +1428,39 @@ export const wholeWorld: World = {
       ),
     ),
     shortOfMoneyOweHomeLoans: estimated(
-      share(0.5),
+      share(0.512),
       method.shortOfMoneyLoans,
       from.wbGdpPersonPpp.at(
         'households_short_of_money of WLD (64%), less the gap for home loans in the United States and Mexico',
         2025,
-        'A guess. Between 45% and 55% if the share of households is right',
+        'A guess. Between 48% and 55% if the share of households is right',
       ),
     ),
     shortOfMoneyOweOtherLoans: estimated(
-      share(0.559),
+      share(0.562),
       method.shortOfMoneyLoans,
       from.wbGdpPersonPpp.at(
         'households_short_of_money of WLD (64%), less the gap for other loans in the United States and Mexico',
         2025,
-        'A guess. Between 51% and 61% if the share of households is right',
+        'A guess. Between 51% and 62% if the share of households is right',
+      ),
+    ),
+    shortOfMoneyIncome: estimated(
+      share(0.514),
+      method.shortOfMoneyLoans,
+      from.wbGdpPersonPpp.at(
+        'households_short_of_money of WLD (64%), less the gap for income in the United States and Mexico',
+        2025,
+        'A guess. Between 42% and 61% if the share of households is right',
+      ),
+    ),
+    shortOfMoneySpending: estimated(
+      share(0.569),
+      method.shortOfMoneyLoans,
+      from.wbGdpPersonPpp.at(
+        'households_short_of_money of WLD (64%), less the gap for spending in the United States and Mexico',
+        2025,
+        'A guess. Between 51% and 62% if the share of households is right',
       ),
     ),
     mortgagesUnpaid: estimated(

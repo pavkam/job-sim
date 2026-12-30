@@ -319,6 +319,8 @@ export const dominica = placeOnMap({
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0577, 2025),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.0012, 2023),
+    safeReturn: estimatedBy(method.safeReturn),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
@@ -329,6 +331,8 @@ export const dominica = placeOnMap({
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     povertyLine: by.households.povertyLine.of(1770, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 6.897 international dollars of 2021 a day',

@@ -261,6 +261,8 @@ export const faeroeIslands = placeOnMap({
 
   companies: {
     profitsFromAbroad: estimatedBy(method.profitReceivedAbroadIncome),
+    safeReturn: estimatedBy(method.safeReturn),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     profitTax: by.companies.profitTax.of(0.18, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
@@ -271,6 +273,8 @@ export const faeroeIslands = placeOnMap({
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     povertyLine: estimatedBy(method.povertyLineGdp),
     belowPovertyLine: by.households.belowPovertyLine.of(0.1318, 2025, {
       note: note.belowPovertyLine10,

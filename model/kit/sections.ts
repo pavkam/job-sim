@@ -242,6 +242,8 @@ export interface Households {
   readonly loansWithMovingRate?: Known<'share'>;
   /** Part of the loans of households with a rate that stays which gets a new rate within a year. */
   readonly loansSetAnew?: Known<'share'>;
+  /** How much more people owe to banks than a year before. */
+  readonly loansGrew?: Known<'share'>;
   /** Part of all home loans owed whose rate can move at once. */
   readonly homeLoansWithMovingRate?: Known<'share'>;
   /** Part of the home loans with a rate that stays which gets a new rate within a year. */
@@ -252,6 +254,10 @@ export interface Households {
   readonly shortOfMoneyOweHomeLoans?: Known<'share'>;
   /** Part of all other loans to households that they owe. */
   readonly shortOfMoneyOweOtherLoans?: Known<'share'>;
+  /** Part of all income of households that goes to those short of money. */
+  readonly shortOfMoneyIncome?: Known<'share'>;
+  /** Part of all spending of households that is done by those short of money. */
+  readonly shortOfMoneySpending?: Known<'share'>;
   /** People whose household could not pay a bill of about a month at the poverty line from its own money. */
   readonly cannotPayAMonthOfBasics?: Known<'share'>;
   /** Share of mortgages in serious arrears. */
@@ -443,6 +449,12 @@ export interface Companies {
   readonly marketValue?: Known<'of GDP'>;
   /** How many years of profits a listed company costs: share price over profit per share. */
   readonly pricePerProfit?: Known<'ratio'>;
+  /** What a safe loan for ten years pays a year above rising prices, the same everywhere. */
+  readonly safeReturn?: Known<'share'>;
+  /** What owners of companies ask a year on top of a safe return. */
+  readonly ownersAskForRisk?: Known<'share'>;
+  /** What lenders ask a company in the middle a year on top of a safe return. */
+  readonly lendersAskForRisk?: Known<'share'>;
   /** What theft and other crime costs companies. */
   readonly lostToCrime: Known<'of GDP'>;
   /** What insurers pay for theft. */

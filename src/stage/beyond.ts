@@ -18,13 +18,16 @@ const FIGURES: Readonly<
   gdp: { name: 'GDP', real: limit => `it fell by ${sayPercent(limit)}` },
   consumption: { name: 'Household spending', real: limit => `it fell by ${sayPercent(limit)}` },
   pay: { name: 'What pay buys', real: limit => `it fell by ${sayPercent(limit)}` },
-  prices: { name: 'Prices', real: limit => `they moved by ${sayPercent(limit)} in a year` },
+  prices: {
+    name: 'Prices',
+    real: limit => `how much they rise in a year changed by ${points(limit)}`,
+  },
   badLoans: { name: 'Bad loans', real: limit => `they rose by ${points(limit)}` },
   publicDebt: { name: 'State debt', real: limit => `it grew by ${sayPercent(limit)} of GDP` },
 };
 
 /** Figures for which too few crises have records, so nothing warns of them. A test holds this against the engine's own list. */
-export const NO_LIMIT_YET: readonly BeyondWhy[] = ['pay', 'prices', 'badLoans'];
+export const NO_LIMIT_YET: readonly BeyondWhy[] = ['pay', 'badLoans'];
 
 const list = new Intl.ListFormat('en', { type: 'conjunction' });
 /** "What pay buys, prices, and bad loans" */

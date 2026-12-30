@@ -7,12 +7,12 @@
 // divided by the change in the total (log changes). Slumps with a fall of less than 5% are left out as too noisy.
 // The United States: 2007 to 2009 against the 2004-2007 trend, as its total barely fell.
 // Writes data/effects/spending.csv, data/methods/spending.csv and data/sources/spending.csv.
-// Run: node scripts/data/spending_effects.mjs   (RESUME=1 to use the saved downloads). Needs pdftotext.
+// Run: node scripts/data/spending_effects.mjs   (RESUME=1 to use the saved downloads).
 // Downloads are data: they are parsed, never executed.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { pdfText } from './lib/pdf.mjs';
 
 const RAW = 'data/raw/spending';
 const READ = '2026-12-29';
@@ -55,8 +55,7 @@ const r2 = x => Math.round(x * 100) / 100;
 const known = x => x !== null && x !== undefined;
 
 // 1. USDA ERS TB-1971: Table 1a (budget shares) and Table 3b (income elasticities), low, middle and high income.
-const tb = execFileSync('pdftotext', ['-layout', '-q', RAW + '/tb1971.pdf', '-'], { maxBuffer: 1 << 28 })
-  .toString('utf8')
+const tb = pdfText(RAW + '/tb1971.pdf', true)
   .replace(/\s+/g, ' ');
 const TB_ROWS = {
   food: 'Food and nonalcoholic beverages',

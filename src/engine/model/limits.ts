@@ -1,13 +1,22 @@
 /**
- * How far each figure moved in the real crises that we compare the model with, read from their records in data/episodes when the
- * engine is built. Beyond the largest of these moves nothing behind the model was ever measured.
+ * How far each figure moved in the real crises that we compare the model with, from their records in model/past. Beyond the largest of
+ * these moves nothing behind the model was ever measured.
  */
-import economyCsv from '../../../data/episodes/economy.csv?raw';
-import labourCsv from '../../../data/episodes/labour.csv?raw';
-import crisesCsv from '../../../data/episodes/labour_crises.csv?raw';
+import type { Then } from '../../../model/kit/past';
+import * as averagePay from '../../../model/past/averagePay';
+import * as badLoans from '../../../model/past/badLoans';
+import * as employment from '../../../model/past/employment';
+import * as gdp from '../../../model/past/gdp';
+import * as householdConsumption from '../../../model/past/householdConsumption';
+import * as inflation from '../../../model/past/inflation';
+import * as publicDebt from '../../../model/past/publicDebt';
+import * as unemploymentRate from '../../../model/past/unemploymentRate';
+import * as workforce from '../../../model/past/workforce';
 import type { BeyondMeasure, BeyondWhy, IndicatorId } from '../../contract';
 import { CRISES, CRISIS_NAMES, type Crisis } from '../crises';
-import { parseCsv } from '../csv';
+
+/** What happened in past crises, by indicator. */
+export type Past = Readonly<Partial<Record<IndicatorId, readonly Then[]>>>;
 
 /** The records of one year of a crisis, by indicator. */
 type Year = (indicator: IndicatorId) => number | undefined;
@@ -118,10 +127,7 @@ export interface Limit {
  * The largest move of each figure over the crises and their years, from the records given. A figure gets a limit only where every
  * crisis has records of it: the largest move of some crises alone would be smaller than what was seen, and so no limit at all.
  */
-export function limitsOf(
-  records: readonly Readonly<Record<string, string>>[],
-  crises: readonly Crisis[] = CRISES,
-): Limit[] {
+export function limitsOf(records: Past, crises: readonly Crisis[] = CRISES): Limit[] {
   return LIMIT_RULES.flatMap(rule => {
     const { best, without } = largestMove(rule, records, crises);
     return best === undefined || without.length > 0 ? [] : [best];
@@ -130,7 +136,7 @@ export function limitsOf(
 
 /** For each figure without a limit, the crises that have no records of it. */
 export function missingOf(
-  records: readonly Readonly<Record<string, string>>[],
+  records: Past,
   crises: readonly Crisis[] = CRISES,
 ): { readonly why: BeyondWhy; readonly without: readonly string[] }[] {
   return LIMIT_RULES.flatMap(rule => {
@@ -141,20 +147,13 @@ export function missingOf(
 
 function largestMove(
   { why, measure, moved }: LimitRule,
-  records: readonly Readonly<Record<string, string>>[],
+  records: Past,
   crises: readonly Crisis[],
 ): { best: Limit | undefined; without: string[] } {
-  const value = new Map<string, number>();
-  for (const { iso3 = '', indicator = '', year = '', value: text = '' } of records) {
-    const key = `${iso3}|${indicator}|${year}`;
-    if (!value.has(key) && text !== '') {
-      value.set(key, Number(text));
-    }
-  }
   const yearOf =
     (iso3: string, year: number): Year =>
     indicator =>
-      value.get(`${iso3}|${indicator}|${year}`);
+      records[indicator]?.find(one => one.country === iso3 && one.year === year)?.value;
   let best: Limit | undefined;
   const without: string[] = [];
   for (const crisis of crises) {
@@ -185,19 +184,18 @@ function largestMove(
   return { best, without };
 }
 
-/** The limits of the records that ship with the engine. */
-const RECORDS = [...parseCsv(labourCsv), ...parseCsv(crisesCsv), ...parseCsv(economyCsv)];
-
-/** One record of the real crises in data/episodes. Throws when there is none, so a rule never runs on a number that isn't there. */
-export function episodeRecord(iso3: string, indicator: IndicatorId, year: number): number {
-  const found = RECORDS.find(
-    one => one.iso3 === iso3 && one.indicator === indicator && one.year === String(year),
-  );
-  if (found?.value === undefined || found.value === '') {
-    throw new Error(`No ${indicator} for ${iso3} in ${year} in data/episodes`);
-  }
-  return Number(found.value);
-}
+/** The records that the limits are read from. */
+export const RECORDS: Past = {
+  average_pay: averagePay.numbers,
+  bad_loans: badLoans.numbers,
+  employment: employment.numbers,
+  gdp: gdp.numbers,
+  household_consumption: householdConsumption.numbers,
+  inflation: inflation.numbers,
+  public_debt: publicDebt.numbers,
+  unemployment_rate: unemploymentRate.numbers,
+  workforce: workforce.numbers,
+};
 export const LIMITS: readonly Limit[] = limitsOf(RECORDS);
 
 /** The figures that have no limit yet, and the crises whose records they wait for. */

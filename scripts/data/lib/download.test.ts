@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { split, verdict } from './download.mjs';
+import { originalOf, split, verdict } from './download.mjs';
 import { closedBy, fits, pause } from './robots.mjs';
 
 /** The rules that the door was built for: a site that opens single files below a closed folder, and one that closes its PDFs. */
@@ -55,6 +55,23 @@ test('without rules a site is open, with rules that we cannot read it is closed'
   }
   expect(verdict('https://lovdata.no/a', { status: 404, text: '' })).toMatch(/turns programs away/);
   expect(verdict('file:///etc/hosts', { status: 404, text: '' })).toBe('only web addresses');
+});
+
+test('a copy that an archive kept is judged by the site it was made from', () => {
+  const page = 'https://www.example.org/a/b.xlsx?x=1';
+  for (const stamp of ['2025id_/', '20261224000000/', '2025*/', '']) {
+    expect(originalOf('https://web.archive.org/web/' + stamp + page), stamp).toBe(page);
+  }
+  expect(originalOf('https://web.archive.org/web/2025/www.example.org/a')).toBe('https://www.example.org/a');
+  expect(originalOf('https://web.archive.org/web/2025/https:/www.example.org/a')).toBe('https://www.example.org/a');
+  expect(originalOf('https://reader.example.com/https://www.example.org/a')).toBe('https://www.example.org/a');
+  expect(originalOf('https://archive.org/download/some-item/file.csv')).toBeNull();
+  expect(originalOf('https://www.example.org/web/2025/file.csv')).toBeNull();
+});
+
+test('no script names a copy in the Internet Archive', () => {
+  const files = readdirSync('scripts', { recursive: true, encoding: 'utf8' }).filter((f) => /\.(m?js|ts|py|sh)$/.test(f) && !/lib\/download\.(mjs|test\.ts)$/.test(f));
+  expect(files.filter((f) => readFileSync('scripts/' + f, 'utf8').includes('web.archive.org'))).toEqual([]);
 });
 
 test('the arguments of curl: an address in a header is not the one to read, and -L is ours', () => {

@@ -330,6 +330,8 @@ export const sanMarino = placeOnMap({
   companies: {
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0462, 2025),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.0192, 2023),
+    safeReturn: estimatedBy(method.safeReturn),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     profitTax: by.companies.profitTax.of(0.18, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
@@ -340,6 +342,8 @@ export const sanMarino = placeOnMap({
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     online: by.households.online.of(0.9735, 2024),
     electricity: by.households.electricity.of(1, 2024),

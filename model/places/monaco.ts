@@ -106,6 +106,8 @@ export const monaco = placeOnMap({
   },
 
   companies: {
+    safeReturn: estimatedBy(method.safeReturn),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
@@ -115,6 +117,8 @@ export const monaco = placeOnMap({
   households: {
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),

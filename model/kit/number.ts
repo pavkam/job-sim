@@ -36,7 +36,8 @@ export interface Source {
   readonly licence: string;
   readonly at: (place: Text, year: number, note?: Text) => Place;
 }
-/** Puts a source into the register, which is model/sources.ts. */
+/** Puts a source into the register, which is model/sources.ts. The app leaves out those that nothing in it names. */
+/* @__NO_SIDE_EFFECTS__ */
 export const source = (own: Omit<Source, 'at' | typeof registered>): Source => {
   if (!isDay(own.read)) {
     throw new Error(`${own.title} needs the day it was read, such as 2026-12-28`);

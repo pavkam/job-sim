@@ -3,11 +3,11 @@
 // (US 2007 and 2012: sales, jobs per million dollars of sales and market share by price tier) and Tables 5-6 (NPD
 // restaurant data), and OECD annual national accounts Table 5 for how far US spending fell below its 2004-2007 trend by 2012.
 // Writes data/effects/spending_tiers.csv and data/sources/spending_tiers.csv. RESUME=1 uses the saved downloads.
-// Needs pdftotext. Downloads are data: they are parsed, never executed.
-import { execFileSync } from 'node:child_process';
+// Downloads are data: they are parsed, never executed.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { pdfText } from './lib/pdf.mjs';
 
 const RAW = 'data/raw/spending';
 const READ = '2026-12-29';
@@ -23,8 +23,7 @@ for (const [name, url] of Object.entries(FILES)) {
     curl(['-s', '-f', '-L', '-m', '300', '-A', UA, '-o', RAW + '/' + name, url]);
   }
 }
-const text = execFileSync('pdftotext', ['-layout', '-q', RAW + '/jrw_trading_down.pdf', '-'], { maxBuffer: 1 << 28 })
-  .toString('utf8')
+const text = pdfText(RAW + '/jrw_trading_down.pdf', true)
   .replace(/\s+/g, ' ');
 const has = pattern => {
   const m = pattern.exec(text);
@@ -54,7 +53,7 @@ if (y2007['Food services and drinking places'].jobs[0] !== 15.6 || y2012['Grocer
   throw new Error('Jaimovich, Rebelo and Wong: not the tables read on 2026-12-29');
 }
 // Of the employment effect of trading down, the part that was not trend (PDF p. 11): 1.99 of 3 points.
-const [, cyc, all] = has(/the part of trading down associated with cyclical factors is: \[(\d) − \(3\.39 − 2\.38\)\] = (1\.99)/).map(Number);
+const [, cyc, all] = has(/the part of trading down associated with cyclical factors is: \[(\d) ?− ?\(3\.39 ?− ?2\.38\)\] = (1\.99)/).map(Number);
 const cyclical = all / cyc;
 // NPD: quick-service share of restaurant spending, 2007 and 2012 (Table 6, in the text).
 const [, npd07, npd12] = has(/market share of quick-service restaurants rose from (\d+\.\d) percent to (\d+(?:\.\d)?) percent/).map(Number);

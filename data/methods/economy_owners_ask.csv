@@ -1,0 +1,12 @@
+method_id,title,explanation,formula,inputs
+m_safe_return,What a safe loan pays after inflation,"What a bond of the United States for ten years pays above rising prices, less a little because even that state might not pay. We take it on the day of the table with the risks.
+
+It is the same for every country. That assumes two things: owners can take their money elsewhere, and moneys keep their worth once prices are taken into account. The risk of a country is counted once, in what owners and lenders ask on top.",safe return = real yield of the bond - extra rate for the risk of the United States,safe_return
+m_owners_ask_risk,What owners ask for the risk,"Who owns a part of a company can lose it, so owners ask for more than a safe loan pays. Aswath Damodaran works out how much. For the largest companies of the United States he takes the price of their shares and the money they are expected to pay out, and looks for the return at which the two fit.
+
+For another country he adds what lenders ask because its state might not pay, times about one and a half, because shares swing more than bonds. It comes from the rating of the state’s debt, so it says more about the country than about its companies.
+
+It counts for the part of a company that its owners paid for. For the part that is borrowed there is what lenders ask.",premium = premium of the safest countries + extra rate of the state x how much more shares swing than bonds,owners_ask_for_risk
+m_lenders_ask_risk,What lenders ask a company for the risk,"Two parts. The first is what lenders ask because the state of the country might not pay, from the rating of its debt. The second is what they ask of a company in the middle, with the rating Baa2 or BBB, on top of that. It is measured on bonds of companies in the United States, and we take it for every country.
+
+The rate that companies pay at their bank isn’t used, because in many countries it is published only together with loans to people, or only for the best customers.",risk = extra rate of the state + extra rate of a company rated Baa2/BBB,lenders_ask_for_risk

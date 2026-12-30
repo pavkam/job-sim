@@ -18,8 +18,9 @@ const UA = 'Mozilla/5.0 (X11; Linux x86_64) research-data-reader';
 const URLS = {
   gdd: 'https://api.imf.org/external/sdmx/2.1/data/IMF.FAD,GDD/*.F3T4_S11_POGDP_PT.A?startPeriod=2015',
   bis: 'https://data.bis.org/static/bulk/WS_TC_csv_flat.zip',
-  // imf.org refuses programs, so the Internet Archive copy of the IMF working paper is read.
-  lv: 'https://web.archive.org/web/2025id_/https://www.imf.org/-/media/Files/Publications/WP/2018/wp18206.ashx',
+  // Not fetched: imf.org refuses programs. A person saves the working paper from
+  // https://www.imf.org/-/media/Files/Publications/WP/2018/wp18206.ashx to data/raw/banks/laeven_valencia_2018.pdf.
+  lv: undefined,
   npl: 'https://api.worldbank.org/v2/country/all/indicator/FB.AST.NPER.ZS?format=json&per_page=20000&date=1995:2025',
   gdp: 'https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD?format=json&per_page=20000&date=1995:2025',
   credit: 'https://api.worldbank.org/v2/country/all/indicator/FS.AST.PRVT.GD.ZS?format=json&per_page=20000&date=2015:2025',
@@ -34,7 +35,11 @@ const FILES = {
 };
 mkdirSync(RAW, { recursive: true });
 for (const [name, [url, extra]] of Object.entries(FILES)) {
-  if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
+  if (url === undefined) {
+    if (!existsSync(RAW + '/' + name)) {
+      throw new Error('Save ' + RAW + '/' + name + ' by hand first: see the note at its name.');
+    }
+  } else if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
     curl(['-s', '-f', '-L', '-m', '300', '-A', UA, ...extra, '-o', RAW + '/' + name, url]);
   }
 }

@@ -37,7 +37,7 @@ Open the app, see the world. Pick a country (or the whole world), see its econom
 - [x] Religion and social ties, if the evidence supports it, else said plainly (shown as a table, not simulated: the evidence is thin, and How it works says so)
 - [x] Grouped tables: occupations, income bands, share of GDP, consumption, investment, income sources (nine tables, each with sources and CSV)
 - [x] An (i) on every number, chart and table: records used, source, year, quality, second check, and how it was calculated. Estimates marked in place (scan for numbers without an (i) finds none)
-- [x] Every record has provenance and was checked twice. Every effect with its range (all 170,858 numbers have a second reader, about 1% only by total or range. 45 of 113 effects are our own judgement and marked so. See `docs/LATER.md`)
+- [ ] Every record has provenance and was checked twice. Every effect with its range (provenance: all. Second reader: 188,223 of 321,809 numbers, open again since many were added. 45 of 113 effects are our own judgement and marked so. See `docs/LATER.md`)
 - [x] Looks checked in screenshots and videos: no flicker, no jumps, sensible motion (Chromium, Firefox and WebKit, 390 to 2560 wide)
 
 ## Order

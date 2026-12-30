@@ -57,9 +57,9 @@ So bad loans are a result. In 874 the spread is set so that today's bad loans co
 
 The width $\sigma$ of $z$ is the one at which as many places close for money in a normal year as really do. Then three things that nobody put in can be held against facts: how many places lose money in a normal year, what a new place costs to set up, and how many loans go bad.
 
-**It hangs on $a$, a little.** Why owners in the United States stopped was asked twice, and they could name several reasons. Research's estimate from that is that 45% of closures are for money, from 21 to 64%, with large differences by kind: two thirds in restaurants, a quarter in health and care. It isn't a measurement, and its record isn't on main yet. In the trial $\sigma$ is then 0.10, from 0.08 to 0.12, and 10% fewer customers shut 0.1% of the places in the first month, from none to 0.3%. After a year the three are close: 6.8 to 7.6%.
+**It hangs on $a$, a little.** Why owners in the United States stopped was asked twice, and they could name several reasons. [Research's estimate](../research/closing_reasons.md) from that is that 45% of closures are for money, from 21 to 64%, with large differences by kind: two thirds in restaurants, a quarter in health and care. It isn't a measurement. In the trial $\sigma$ is then 0.10, from 0.08 to 0.12, and 10% fewer customers shut 0.1% of the places in the first month, from none to 0.3%. After a year the three are close: 6.8 to 7.6%.
 
-**It hangs on $R$ in the first half year.** Research takes about a month of all costs for an ordinary small company, from half a month to two. This record is on its way too. That is 0.11 of a year's $s + r$ in the trial, from 0.055 to 0.22. With 10% fewer customers 6.5% of the places are shut or gone after six months, from 4.7 to 8%. After two years it is 7.3 to 8.4%.
+**It hangs on $R$ in the first half year.** [Research takes](../research/keeping_open.md) about a month of all costs for an ordinary small company, from half a month to two. That is 0.11 of a year's $s + r$ in the trial, from 0.055 to 0.22. With 10% fewer customers 6.5% of the places are shut or gone after six months, from 4.7 to 8%. After two years it is 7.3 to 8.4%.
 
 ## What the trial shows
 
@@ -140,4 +140,4 @@ No run of this exists in the engine. Past crises then test it, and nothing is ch
 
 ## Facts it needs
 
-On main or on the way: rent and goods bought by kind, pay by kind, leases in 38 countries. Asked of research (1151): the smallest staff $\varphi$, reserves in months of costs, places closing and opening in a normal year. **Why places close** ($a$) and how long their money lasts ($R$) are estimates, by kind to come. As tests: how many new ones are left after one and five years, and how many loans go bad. A number that no source gives is our assumption, with a range and marked: $\delta$ is 0.2, from 0.1 to 0.3.
+On main or on the way: rent and goods bought by kind, pay by kind, leases in 38 countries. Places closing and opening in a normal year, why they close ($a$, from `closings_for_money`) and how long their money lasts ($R$, from `cash_months`) are there by kind, from the United States, so for others they are estimates. The smallest staff $\varphi$ is our assumption: 0.4 of the staff, from 0.15 to 0.65 ([what was read](../research/keeping_open.md)). As tests: how many new ones are left after one and five years, and how many loans go bad. A number that no source gives is our assumption, with a range and marked: $\delta$ is 0.2, from 0.1 to 0.3.

@@ -236,6 +236,11 @@ export const curacao = placeOnMap({
 
   companies: {
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.0168, 2023),
+    safeReturn: estimatedBy(method.safeReturn),
+    ownersAskForRisk: by.companies.ownersAskForRisk.of(0.0708, 2026, {
+      at: 'Damodaran, Country Default Spreads and Risk Premiums, January 5, 2026, column Equity Risk Premium, row Curacao',
+    }),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     profitTax: by.companies.profitTax.of(0.15, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.20991, 2025),
   },
@@ -246,6 +251,8 @@ export const curacao = placeOnMap({
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     povertyLine: estimatedBy(method.povertyLineGdp),
     belowPovertyLine: by.households.belowPovertyLine.of(0.2215, 2025, {

@@ -3,44 +3,29 @@
  * survey or in the method: Bhutan's survey of 2025 had nearly everybody in the armed forces, and Korea's few managers made
  * a quarter of its GDP. These rules do.
  */
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { GROUP_IDS } from '../../src/contract';
-import { parseCsv } from '../../src/engine/csv';
+import { GROUP_IDS } from '../src/contract';
+import { tablesOfModel } from './rows';
 
 /** Country, then group, then the share. */
 type Shares = Map<string, Map<string, number>>;
 
-function sharesOf(file: string, ...indicators: string[]): Shares[] {
-  const found = new Map(indicators.map(id => [id, new Map() as Shares]));
-  for (const { iso3, indicator, category, value } of parseCsv(
-    readFileSync(join('data/facts', file), 'utf8'),
-  )) {
-    const shares = found.get(indicator ?? '');
-    if (!shares || !iso3 || iso3 === 'WLD') {
-      continue;
+const { facts } = tablesOfModel();
+function sharesOf(id: string): Shares {
+  const found: Shares = new Map();
+  for (const { cells } of facts) {
+    const { iso3 = '', indicator, category = '', value } = cells;
+    if (indicator === id && iso3 !== 'WLD') {
+      found.set(iso3, (found.get(iso3) ?? new Map<string, number>()).set(category, Number(value)));
     }
-    const own = shares.get(iso3) ?? new Map<string, number>();
-    own.set(category ?? '', Number(value));
-    shares.set(iso3, own);
   }
-  return [...found.values()];
+  return found;
 }
 
-const [workers, places] = sharesOf('labour.csv', 'employment_by_group', 'group_by_sector') as [
-  Shares,
-  Shares,
-];
-const [makes] = sharesOf('labour_contribution.csv', 'gdp_share_by_group') as [Shares];
-// Value added by kind of business: from the OECD trade tables or the branches of the UN where they replace our estimates, else ours.
-const [adds] = sharesOf('economy_sectors.csv', 'sector_value_added') as [Shares];
-for (const name of ['economy_sectors_tiva.csv', 'economy_sectors_un.csv']) {
-  const [better] = sharesOf(name, 'sector_value_added') as [Shares];
-  for (const [iso3, own] of better) {
-    adds.set(iso3, new Map([...(adds.get(iso3) ?? []), ...own]));
-  }
-}
+const workers = sharesOf('employment_by_group');
+const places = sharesOf('group_by_sector');
+const makes = sharesOf('gdp_share_by_group');
+const adds = sharesOf('sector_value_added');
 
 const POOR =
   'Most people work on farms that add little, so the few with another trade or a profession make many times their share.';

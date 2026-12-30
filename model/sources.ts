@@ -3684,6 +3684,32 @@ export const ecbBulgariaEuro = source({
   licence:
     'ECB disclaimer and copyright (https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html): free use of the information when it appears accurately and the ECB is cited',
 });
+export const damodaranCountryRisk = source({
+  id: 'damodaran_country_risk',
+  title: 'Country Default Spreads and Risk Premiums, January 2026',
+  publisher: 'Aswath Damodaran (NYU Stern School of Business)',
+  url: 'https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html',
+  read: '2026-12-30',
+  licence:
+    'quoted for figures; free to pass on: his usage rules (datahistory.html#rules) say he wants the data widely used, with an acknowledgement welcome but not required',
+});
+export const damodaranRatings = source({
+  id: 'damodaran_ratings',
+  title: 'Ratings, Interest Coverage Ratios and Default Spread, January 2026',
+  publisher: 'Aswath Damodaran (NYU Stern School of Business)',
+  url: 'https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html',
+  read: '2026-12-30',
+  licence:
+    'quoted for figures; free to pass on: his usage rules (datahistory.html#rules) say he wants the data widely used, with an acknowledgement welcome but not required',
+});
+export const usRealBond = source({
+  id: 'us_real_bond',
+  title: 'Daily par real yields of US government bonds that move with prices, 2026',
+  publisher: 'U.S. Department of the Treasury',
+  url: 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026',
+  read: '2026-12-30',
+  licence: 'Public domain (work of the US government)',
+});
 export const policyRates = source({
   id: 'bis_cbpol',
   title: 'Central bank policy rates (WS_CBPOL)',
@@ -4024,6 +4050,14 @@ export const ecbBsiResets = source({
   read: '2026-12-30',
   licence: 'ECB reuse: free with the source named',
 });
+export const ecbBsiGrowth = source({
+  id: 'ecb_bsi_growth',
+  title: 'Balance sheet items of banks: yearly growth of adjusted loans to households',
+  publisher: 'European Central Bank',
+  url: 'https://data.ecb.europa.eu/data/datasets/BSI',
+  read: '2026-12-30',
+  licence: 'ECB reuse: free with the source named',
+});
 export const ecbMirSigned = source({
   id: 'ecb_mir_signed',
   title: 'Interest rate statistics of banks: volume of new loans to households',
@@ -4141,6 +4175,14 @@ export const unAmaBranches = source({
   url: 'https://data.un.org/Data.aspx?d=SNAAMA&f=grID%3a201',
   read: '2026-12-30',
   licence: 'UNdata terms of use: may be copied and distributed with UNdata named as the source',
+});
+export const fedScf2025 = source({
+  id: 'fed_scf_2025',
+  title: 'Survey of Consumer Finances 2025, summary extract of the public data',
+  publisher: 'Board of Governors of the Federal Reserve System',
+  url: 'https://www.federalreserve.gov/econres/scfindex.htm',
+  read: '2026-12-30',
+  licence: 'Public domain (US government work)',
 });
 export const inegiEnfih = source({
   id: 'inegi_enfih',

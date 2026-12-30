@@ -139,6 +139,14 @@ export const HOUSEHOLDS = [
     what: 'Part of the home loans with a rate that stays which gets a new rate within a year',
   },
   {
+    id: 'household_loans_growth',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'How much more people owe to banks than a year before',
+  },
+  {
     id: 'household_loans_set_anew',
     unit: 'share',
     by: '',
@@ -169,6 +177,22 @@ export const HOUSEHOLDS = [
     topic: 'economy',
     need: 'app',
     what: 'Part of all other loans to households that is owed by households short of money',
+  },
+  {
+    id: 'short_of_money_part_of_income',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Part of all income of households that goes to those short of money',
+  },
+  {
+    id: 'short_of_money_part_of_spending',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Part of all spending of households that is done by those short of money',
   },
   {
     id: 'cannot_pay_a_month_of_basics',

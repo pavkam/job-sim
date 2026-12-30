@@ -178,6 +178,8 @@ export const greenland = placeOnMap({
   },
 
   companies: {
+    safeReturn: estimatedBy(method.safeReturn),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     profitTax: by.companies.profitTax.of(0.265, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
@@ -188,6 +190,8 @@ export const greenland = placeOnMap({
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     online: by.households.online.of(0.6948, 2017),
     electricity: by.households.electricity.of(1, 2024),
   },

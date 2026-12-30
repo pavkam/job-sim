@@ -624,6 +624,9 @@ export const switzerland = countryModel({
     pricePerProfit: by.companies.pricePerProfit.of(23.2, 2026, {
       note: 'Median of the trailing price-to-earnings ratios of 211 listed companies; a median of companies, not the price of the whole market over its profits',
     }),
+    safeReturn: estimatedBy(method.safeReturn),
+    ownersAskForRisk: by.companies.ownersAskForRisk.of(0.0423, 2026),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: estimatedBy(method.capitalFill),
@@ -690,6 +693,8 @@ export const switzerland = countryModel({
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.2, 2024),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),

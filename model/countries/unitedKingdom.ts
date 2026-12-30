@@ -592,6 +592,9 @@ export const unitedKingdom = countryModel({
     pricePerProfit: by.companies.pricePerProfit.of(18.07, 2026, {
       note: 'Median of the trailing price-to-earnings ratios of 831 listed companies; a median of companies, not the price of the whole market over its profits',
     }),
+    safeReturn: estimatedBy(method.safeReturn),
+    ownersAskForRisk: by.companies.ownersAskForRisk.of(0.0501, 2026),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: by.companies.capital.oecdFixedAssets.of(1.1186, 2023),
@@ -729,6 +732,8 @@ export const unitedKingdom = countryModel({
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: measured(
       share({

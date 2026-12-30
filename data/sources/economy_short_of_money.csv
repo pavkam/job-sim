@@ -1,4 +1,5 @@
 source_id,title,publisher,url,accessed,licence
+fed_scf_2025,"Survey of Consumer Finances 2025, summary extract of the public data",Board of Governors of the Federal Reserve System,https://www.federalreserve.gov/econres/scfindex.htm,2026-12-30,Public domain (US government work)
 inegi_enfih,"Encuesta Nacional sobre las Finanzas de los Hogares 2019 (household finances), open data",INEGI,https://www.inegi.org.mx/programas/enfih/2019/,2026-12-30,"Términos de Libre Uso de la Información del INEGI: free reuse, also for money, with the source named"
 eurostat_silc_bill,Inability to face unexpected financial expenses,Eurostat,https://ec.europa.eu/eurostat/databrowser/view/ilc_mdes04,2026-12-30,Eurostat reuse policy: free with the source named
 wb_gdp_person_ppp,GDP per person in prices that compare what money buys,World Bank,https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD,2026-12-30,CC BY 4.0

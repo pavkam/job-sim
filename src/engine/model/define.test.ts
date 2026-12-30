@@ -1,17 +1,9 @@
-import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import * as sources from '../../../model/sources';
 import { exampleCountry } from '../example';
 import { definitionOf, fromFacts, writtenDefinitions, type CountryDefinition } from './define';
 
-const SOURCES = join(import.meta.dirname, '../../../data/sources');
-const sourceIds = new Set(
-  readdirSync(SOURCES)
-    .filter(name => name.endsWith('.csv'))
-    .flatMap(name => readFileSync(join(SOURCES, name), 'utf8').split('\n').slice(1))
-    .map(line => line.split(',')[0]!)
-    .filter(id => id !== ''),
-);
+const sourceIds = new Set(Object.values(sources).map(({ id }) => id));
 
 describe('definitions of countries', () => {
   it('take their money from the monetary_regime fact, and keep none where a fact it needs is missing', () => {

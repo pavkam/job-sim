@@ -9,41 +9,35 @@ import {
   type Run,
   type Scenario,
 } from '../contract';
-import effectsCsv from '../../data/effects/effects.csv?raw';
-import modelCsv from '../../data/effects/model.csv?raw';
-import moneyCsv from '../../data/effects/money.csv?raw';
-import bankRescuesCsv from '../../data/effects/bank_rescues.csv?raw';
-import labourSpendingCsv from '../../data/effects/labour_spending.csv?raw';
-import labourWorryCsv from '../../data/effects/labour_worry.csv?raw';
-import spendingCsv from '../../data/effects/spending.csv?raw';
-import informalCsv from '../../data/effects/informal_absorption.csv?raw';
-import profitsAbroadCsv from '../../data/effects/profits_abroad.csv?raw';
-import profitsReceivedCsv from '../../data/effects/profits_received.csv?raw';
-import informalPayCsv from '../../data/effects/informal_pay.csv?raw';
-import nonworkCsv from '../../data/effects/nonwork.csv?raw';
-import labourBuysCsv from '../../data/effects/labour_buys.csv?raw';
-import labourCapitalCsv from '../../data/effects/labour_capital.csv?raw';
-import labourLongrunCsv from '../../data/effects/labour_longrun.csv?raw';
-import spendingTiersCsv from '../../data/effects/spending_tiers.csv?raw';
-import infantDeathsCsv from '../../data/effects/infant_deaths.csv?raw';
-import labourBuildingCsv from '../../data/effects/labour_building.csv?raw';
-import costsCsv from '../../data/effects/costs_technology.csv?raw';
-import automationCsv from '../../data/effects/automation_cost.csv?raw';
-import debtServiceCsv from '../../data/effects/debt_service.csv?raw';
-import earlyExitCsv from '../../data/effects/early_exit.csv?raw';
-import tradePricesCsv from '../../data/effects/trade_prices.csv?raw';
-import rateGapCsv from '../../data/effects/rate_gap.csv?raw';
-import debtAbroadCsv from '../../data/effects/debt_abroad.csv?raw';
-import rentsCsv from '../../data/effects/economy_rents.csv?raw';
-import { parseCsv } from './csv';
+import { automationCost } from '../../model/effects/automationCost';
+import { bankRescues } from '../../model/effects/bankRescues';
+import { costsTechnology } from '../../model/effects/costsTechnology';
+import { debtAbroad } from '../../model/effects/debtAbroad';
+import { debtService } from '../../model/effects/debtService';
+import { earlyExit } from '../../model/effects/earlyExit';
+import { economyRents } from '../../model/effects/economyRents';
+import { effects } from '../../model/effects/effects';
+import { infantDeaths } from '../../model/effects/infantDeaths';
+import { informalAbsorption } from '../../model/effects/informalAbsorption';
+import { informalPay } from '../../model/effects/informalPay';
+import { labourBuilding } from '../../model/effects/labourBuilding';
+import { labourBuys } from '../../model/effects/labourBuys';
+import { labourCapital } from '../../model/effects/labourCapital';
+import { labourLongrun } from '../../model/effects/labourLongrun';
+import { labourSpending } from '../../model/effects/labourSpending';
+import { labourWorry } from '../../model/effects/labourWorry';
+import { model } from '../../model/effects/model';
+import { money } from '../../model/effects/money';
+import { nonwork } from '../../model/effects/nonwork';
+import { profitsAbroad } from '../../model/effects/profitsAbroad';
+import { profitsReceived } from '../../model/effects/profitsReceived';
+import { rateGap } from '../../model/effects/rateGap';
+import { spending } from '../../model/effects/spending';
+import { spendingTiers } from '../../model/effects/spendingTiers';
+import { tradePrices } from '../../model/effects/tradePrices';
+import { packed } from '../../model/kit/effect';
 import { withExampleFacts } from './exampleFacts';
-import {
-  ALL_COUNTRIES,
-  toEffect,
-  type PackedCountry,
-  type PackedEffect,
-  type PackedFact,
-} from './files';
+import { ALL_COUNTRIES, type PackedCountry, type PackedEffect, type PackedFact } from './files';
 import type { Port, PortEvents } from './client';
 import { createHost, type Host } from './host';
 import type { Response } from './messages';
@@ -61,38 +55,36 @@ const NAMES: Readonly<Record<string, string>> = {
 
 /** As the build does it: a sourced effect replaces our own rule with the same ID. */
 const sourced = [
-  ...parseCsv(effectsCsv),
-  ...parseCsv(moneyCsv),
-  ...parseCsv(spendingCsv),
-  ...parseCsv(labourSpendingCsv),
-  ...parseCsv(labourWorryCsv),
-  ...parseCsv(bankRescuesCsv),
-  ...parseCsv(informalCsv),
-  ...parseCsv(profitsAbroadCsv),
-  ...parseCsv(profitsReceivedCsv),
-  ...parseCsv(informalPayCsv),
-  ...parseCsv(nonworkCsv),
-  ...parseCsv(labourBuysCsv),
-  ...parseCsv(infantDeathsCsv),
-  ...parseCsv(labourBuildingCsv),
-  ...parseCsv(costsCsv),
-  ...parseCsv(automationCsv),
-  ...parseCsv(debtServiceCsv),
-  ...parseCsv(tradePricesCsv),
-  ...parseCsv(rateGapCsv),
-  ...parseCsv(debtAbroadCsv),
-  ...parseCsv(labourCapitalCsv),
-  ...parseCsv(labourLongrunCsv),
-  ...parseCsv(earlyExitCsv),
-  ...parseCsv(rentsCsv),
-  ...parseCsv(spendingTiersCsv),
-].map(toEffect);
+  ...effects,
+  ...money,
+  ...bankRescues,
+  ...labourSpending,
+  ...labourWorry,
+  ...spending,
+  ...informalAbsorption,
+  ...profitsAbroad,
+  ...profitsReceived,
+  ...informalPay,
+  ...nonwork,
+  ...labourBuys,
+  ...labourCapital,
+  ...labourLongrun,
+  ...spendingTiers,
+  ...infantDeaths,
+  ...labourBuilding,
+  ...costsTechnology,
+  ...automationCost,
+  ...debtService,
+  ...earlyExit,
+  ...tradePrices,
+  ...rateGap,
+  ...debtAbroad,
+  ...economyRents,
+];
 export const EXAMPLE_EFFECTS: readonly PackedEffect[] = [
   ...sourced,
-  ...parseCsv(modelCsv)
-    .map(toEffect)
-    .filter(own => !sourced.some(({ id }) => id === own.id)),
-];
+  ...model.filter(own => !sourced.some(({ id }) => id === own.id)),
+].map(packed);
 
 export function exampleCountry(
   iso3: string,

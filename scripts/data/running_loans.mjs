@@ -64,6 +64,12 @@ const signed = {};
 for (const { key, at, value } of ecb('signed.csv', 'MIR/M.' + AREAS + '.B.A2B+A2C+A2D.A.B.A.2250.EUR.N?startPeriod=' + start + '-09')) {
   ((signed[key[2]] ??= {})[key[4]] ??= []).push([at, value]);
 }
+/** By how much what people owe grew in twelve months, by month: the ECB's adjusted loans count those that banks have sold too. */
+const growth = {};
+for (const { key, at, value } of ecb('growth.csv', 'BSI/M.' + AREAS + '.N.A.A20T.A.I.U2.2250.Z01.A?startPeriod=' + start + '-09')) {
+  (growth[key[2]] ??= new Map()).set(at, value / 100);
+}
+const lastMonth = (list) => list?.map(([at]) => at).sort().at(-1);
 const moving = new Map(readTable('data/facts/economy_bank_currency.csv', (l) => l.includes('home_loans_moving_rate')).map((r) => [r.iso3, Number(r.value)]));
 const yearOf = (list) => (list !== undefined && list.length >= 9 ? mean(list.sort().slice(-12).map(([, v]) => v)) * 12 : undefined);
 
@@ -83,6 +89,15 @@ for (const [area, iso3] of Object.entries(EURO)) {
         note: 'It can’t be more than all that ends or gets a new rate within 12 months, ' + percent(f.most) + '. No other publisher has it for loans that are running',
       });
     }
+  }
+  const month = lastMonth(signed[area]?.A2C) ?? [...growth[area].keys()].sort().at(-1);
+  const grew = growth[area].get(month);
+  if (grew !== undefined) {
+    add(iso3, 'household_loans_growth', grew, month.slice(0, 4), 'ecb_bsi_growth', 'BSI.M.' + area + '.N.A.A20T.A.I.U2.2250.Z01.A, ' + month, 'measured', '', 'Loans of people from banks in the twelve months to ' + month + ', with loans that banks have sold. What they wrote off doesn’t count as paid back', {
+      check: 'range',
+      result: 'no_second_source',
+      note: 'The same twelve months as the loans signed in household_loans_set_anew. No other publisher read',
+    });
   }
   const f = following.get(area + '2250');
   const [homes, use, other] = ['A2C', 'A2B', 'A2D'].map((item) => yearOf(signed[area]?.[item]));
@@ -108,6 +123,7 @@ writeTable('data/checks/' + OUT, ['iso3', 'indicator', 'category', 'check', 'sec
 const licence = 'ECB reuse: free with the source named';
 writeTable('data/sources/' + OUT, ['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'], [
   { source_id: 'ecb_bsi_resets', title: 'Balance sheet items of banks: loans by the time they still run and by when their rate is set anew', publisher: 'European Central Bank', url: 'https://data.ecb.europa.eu/data/datasets/BSI', accessed: today, licence },
+  { source_id: 'ecb_bsi_growth', title: 'Balance sheet items of banks: yearly growth of adjusted loans to households', publisher: 'European Central Bank', url: 'https://data.ecb.europa.eu/data/datasets/BSI', accessed: today, licence },
   { source_id: 'ecb_mir_signed', title: 'Interest rate statistics of banks: volume of new loans to households', publisher: 'European Central Bank', url: 'https://data.ecb.europa.eu/data/datasets/MIR', accessed: today, licence },
 ]);
 writeTable('data/methods/' + OUT, ['method_id', 'title', 'explanation', 'formula', 'inputs'], [

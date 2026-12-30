@@ -1,0 +1,712 @@
+iso3,indicator,category,check,second_source_id,second_value,compared_value,difference_pct,result,checked_by,checked_on,note
+ABW,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ABW,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+ABW,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+AFG,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+AFG,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+AFG,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+AGO,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+AGO,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+AGO,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+AIA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+AIA,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+AIA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+ALA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ALA,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+ALA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+ALB,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ALB,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+ALB,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+AND,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+AND,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+AND,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+ARE,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ARE,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0710,0.0655,-7.8,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+ARE,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+ARG,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ARG,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0716,0.156,118.2,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+ARG,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+ARM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ARM,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+ARM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+ASM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ASM,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+ASM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+ATF,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ATF,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+ATF,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+ATG,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ATG,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+ATG,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+AUS,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+AUS,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0464,0.0591,27.5,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+AUS,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+AUT,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+AUT,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0598,0.0627,4.8,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+AUT,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.0118,0.0302,156.5,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+AZE,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+AZE,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+AZE,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+BDI,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BDI,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+BDI,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+BEL,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BEL,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0599,0.0669,11.7,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+BEL,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.0126,0.0330,162.0,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+BEN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BEN,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+BEN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+BFA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BFA,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+BFA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+BGD,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BGD,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0424,0.130,207.5,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+BGD,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+BGR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BGR,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+BGR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+BHR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BHR,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0939,0.130,38.8,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+BHR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+BHS,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BHS,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+BHS,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+BIH,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BIH,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+BIH,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+BLM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BLM,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+BLM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+BLR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BLR,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+BLR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+BLZ,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BLZ,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+BLZ,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+BMU,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BMU,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0684,0.0701,2.6,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+BMU,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+BOL,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BOL,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+BOL,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+BRA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BRA,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0987,0.0915,-7.3,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+BRA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+BRB,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BRB,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+BRB,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+BRN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BRN,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+BRN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+BTN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BTN,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+BTN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+BWA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+BWA,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+BWA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+CAF,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+CAF,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+CAF,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+CAN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+CAN,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0590,0.0591,0.2,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+CAN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+CHE,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+CHE,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0431,0.0591,37.1,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+CHE,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+CHL,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+CHL,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0711,0.0701,-1.4,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+CHL,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+CHN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+CHN,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0246,0.0682,177.7,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+CHN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+CIV,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+CIV,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0845,0.0981,16.1,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+CIV,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+CMR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+CMR,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+CMR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+COD,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+COD,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+COD,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+COG,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+COG,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+COG,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+COK,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+COK,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+COK,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+COL,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+COL,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0919,0.0876,-4.7,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+COL,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+COM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+COM,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+COM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+CPV,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+CPV,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+CPV,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+CRI,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+CRI,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+CRI,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+CUB,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+CUB,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+CUB,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+CUW,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+CUW,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+CUW,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+CYM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+CYM,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0541,0.0669,23.7,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+CYM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+CYP,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+CYP,owners_ask_for_risk,,second_source,damodaran_country_averages,0.108,0.0746,-31.1,differs_open,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+CYP,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.0186,0.0381,105.3,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+CZE,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+CZE,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0411,0.0669,62.7,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+CZE,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+DEU,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+DEU,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0503,0.0591,17.5,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+DEU,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.0149,0.0279,87.7,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+DJI,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+DJI,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+DJI,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+DMA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+DMA,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+DMA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+DNK,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+DNK,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0514,0.0591,15.1,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+DNK,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+DOM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+DOM,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+DOM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+DZA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+DZA,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+DZA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+ECU,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ECU,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+ECU,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+EGY,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+EGY,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0803,0.156,94.5,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+EGY,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+ERI,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ERI,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+ERI,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+ESH,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ESH,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+ESH,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+ESP,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ESP,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0587,0.0746,27.1,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+ESP,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.00964,0.0381,295.2,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+EST,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+EST,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0674,0.0682,1.1,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+EST,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.0225,0.0339,51.0,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+ETH,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ETH,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+ETH,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+FIN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+FIN,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0495,0.0627,26.7,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+FIN,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.0173,0.0302,74.6,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+FJI,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+FJI,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+FJI,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+FLK,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+FLK,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+FLK,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+FRA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+FRA,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0608,0.0669,10.0,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+FRA,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.0154,0.0330,114.4,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+FRO,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+FRO,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+FRO,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+FSM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+FSM,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+FSM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+GAB,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+GAB,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+GAB,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+GBR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+GBR,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0553,0.0669,20.9,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+GBR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+GEO,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+GEO,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+GEO,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+GGY,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+GGY,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+GGY,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+GHA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+GHA,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0670,0.156,133.1,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+GHA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+GIN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+GIN,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+GIN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+GMB,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+GMB,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+GMB,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+GNB,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+GNB,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+GNB,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+GNQ,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+GNQ,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+GNQ,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+GRC,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+GRC,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0773,0.0876,13.3,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+GRC,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.0142,0.0466,229.1,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+GRD,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+GRD,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+GRD,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+GRL,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+GRL,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+GRL,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+GTM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+GTM,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+GTM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+GUM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+GUM,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+GUM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+GUY,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+GUY,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+GUY,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+HKG,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+HKG,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0906,0.0669,-26.1,differs_open,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+HKG,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+HMD,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+HMD,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+HMD,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+HND,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+HND,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+HND,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+HRV,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+HRV,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0561,0.0746,32.9,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+HRV,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.00585,0.0381,550.9,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+HTI,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+HTI,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+HTI,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+HUN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+HUN,owners_ask_for_risk,,second_source,damodaran_country_averages,0.109,0.0837,-23.2,differs_open,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+HUN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+IDN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+IDN,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0550,0.0837,52.3,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+IDN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+IMN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+IMN,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0653,0.0669,2.4,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+IMN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+IND,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+IND,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0403,0.0876,117.3,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+IND,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+IOT,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+IOT,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+IOT,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+IRL,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+IRL,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0433,0.0669,54.5,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+IRL,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.0238,0.0330,38.8,agrees,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+IRN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+IRN,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+IRN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+IRQ,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+IRQ,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+IRQ,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+ISL,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ISL,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0559,0.0682,21.9,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+ISL,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+ISR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ISR,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0547,0.0798,45.9,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+ISR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+ITA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ITA,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0561,0.0837,49.2,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+ITA,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.0134,0.0441,228.2,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+JAM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+JAM,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0588,0.106,79.9,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+JAM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+JEY,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+JEY,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+JEY,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+JOR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+JOR,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0696,0.106,51.8,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+JOR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+JPN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+JPN,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0720,0.0682,-5.3,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+JPN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+KAZ,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+KAZ,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0829,0.0798,-3.7,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+KAZ,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+KEN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+KEN,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0849,0.156,84.0,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+KEN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+KGZ,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+KGZ,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+KGZ,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+KHM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+KHM,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+KHM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+KIR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+KIR,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+KIR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+KNA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+KNA,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+KNA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+KOR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+KOR,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0793,0.0655,-17.4,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+KOR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+KWT,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+KWT,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0623,0.0682,9.5,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+KWT,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+LAO,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+LAO,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+LAO,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+LBN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+LBN,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+LBN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+LBR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+LBR,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+LBR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+LBY,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+LBY,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+LBY,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+LCA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+LCA,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+LCA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+LIE,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+LIE,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+LIE,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+LKA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+LKA,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0716,0.214,199.4,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+LKA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+LSO,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+LSO,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+LSO,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+LTU,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+LTU,owners_ask_for_risk,,second_source,damodaran_country_averages,0.127,0.0701,-44.7,differs_open,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+LTU,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.0149,0.0351,135.4,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+LUX,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+LUX,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0851,0.0591,-30.6,differs_open,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+LUX,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.00980,0.0279,184.7,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+LVA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+LVA,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+LVA,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.0187,0.0381,103.2,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+MAC,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MAC,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0697,0.0669,-4.1,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+MAC,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+MAF,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MAF,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+MAF,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+MAR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MAR,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0408,0.0915,124.4,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+MAR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+MCO,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MCO,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+MCO,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+MDA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MDA,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+MDA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+MDG,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MDG,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+MDG,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+MDV,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MDV,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+MDV,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+MEX,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MEX,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0866,0.0837,-3.3,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+MEX,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+MHL,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MHL,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+MHL,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+MKD,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MKD,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+MKD,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+MLI,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MLI,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+MLI,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+MLT,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MLT,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0677,0.0701,3.6,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+MLT,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.0224,0.0351,56.5,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+MMR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MMR,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+MMR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+MNE,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MNE,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+MNE,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+MNG,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MNG,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+MNG,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+MNP,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MNP,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+MNP,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+MOZ,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MOZ,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+MOZ,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+MRT,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MRT,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+MRT,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+MSR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MSR,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+MSR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+MUS,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MUS,owners_ask_for_risk,,second_source,damodaran_country_averages,0.142,0.0876,-38.5,differs_open,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+MUS,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+MWI,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MWI,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+MWI,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+MYS,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+MYS,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0689,0.0746,8.3,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+MYS,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+NAM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+NAM,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+NAM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+NCL,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+NCL,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+NCL,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+NER,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+NER,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+NER,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+NFK,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+NFK,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+NFK,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+NGA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+NGA,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0795,0.143,80.1,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+NGA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+NIC,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+NIC,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+NIC,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+NIU,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+NIU,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+NIU,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+NLD,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+NLD,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0584,0.0591,1.2,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+NLD,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.00769,0.0279,262.6,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+NOR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+NOR,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0609,0.0591,-3.0,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+NOR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+NPL,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+NPL,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+NPL,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+NRU,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+NRU,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+NRU,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+NZL,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+NZL,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0543,0.0591,8.7,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+NZL,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+OMN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+OMN,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0900,0.0876,-2.7,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+OMN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+PAK,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+PAK,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0776,0.156,101.2,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+PAK,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+PAN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+PAN,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+PAN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+PCN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+PCN,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+PCN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+PER,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+PER,owners_ask_for_risk,,second_source,damodaran_country_averages,0.103,0.0798,-22.6,differs_open,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+PER,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+PHL,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+PHL,owners_ask_for_risk,,second_source,damodaran_country_averages,0.117,0.0837,-28.6,differs_open,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+PHL,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+PLW,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+PLW,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+PLW,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+PNG,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+PNG,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+PNG,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+POL,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+POL,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0793,0.0701,-11.6,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+POL,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+PRI,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+PRI,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+PRI,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+PRK,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+PRK,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+PRK,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+PRT,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+PRT,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0779,0.0746,-4.2,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+PRT,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.0151,0.0381,151.6,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+PRY,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+PRY,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+PRY,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+PSE,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+PSE,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+PSE,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+PYF,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+PYF,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+PYF,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+QAT,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+QAT,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0759,0.0655,-13.7,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+QAT,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+ROU,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ROU,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0859,0.0876,2.0,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+ROU,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+RUS,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+RUS,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+RUS,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+RWA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+RWA,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+RWA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+SAU,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SAU,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0554,0.0669,20.8,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+SAU,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+SDN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SDN,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+SDN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+SEN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SEN,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+SEN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+SGP,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SGP,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0679,0.0591,-13.0,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+SGP,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+SGS,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SGS,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+SGS,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+SHN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SHN,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+SHN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+SLB,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SLB,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+SLB,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+SLE,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SLE,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+SLE,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+SLV,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SLV,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+SLV,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+SMR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SMR,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+SMR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+SOM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SOM,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+SOM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+SPM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SPM,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+SPM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+SRB,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SRB,owners_ask_for_risk,,second_source,damodaran_country_averages,0.113,0.0981,-13.5,differs_open,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+SRB,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+SSD,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SSD,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+SSD,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+STP,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+STP,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+STP,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+SUR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SUR,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+SUR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+SVK,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SVK,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+SVK,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.0154,0.0381,146.8,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+SVN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SVN,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0737,0.0746,1.2,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+SVN,lenders_ask_for_risk,,second_source,ecb_mir_companies,0.0148,0.0381,157.0,differs_open,researcher-1,2026-12-30,"With the safe return, against what companies paid on new loans in 2025 less the inflation expected for the next six years. Ours is higher in all 20 countries of the euro area that we could test. The safe return is an American one for ten years, and we have not shown that this is the whole reason"
+SWE,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SWE,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0435,0.0591,35.9,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+SWE,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+SWZ,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SWZ,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+SWZ,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+SXM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SXM,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+SXM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+SYC,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SYC,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+SYC,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+SYR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+SYR,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+SYR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+TCA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+TCA,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+TCA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+TCD,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+TCD,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+TCD,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+TGO,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+TGO,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+TGO,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+THA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+THA,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0843,0.0798,-5.4,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+THA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+TJK,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+TJK,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+TJK,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+TKM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+TKM,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+TKM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+TLS,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+TLS,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+TLS,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+TON,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+TON,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+TON,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+TTO,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+TTO,owners_ask_for_risk,,second_source,damodaran_country_averages,0.121,0.0981,-18.7,differs_open,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+TTO,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+TUN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+TUN,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0833,0.156,87.4,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+TUN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+TUR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+TUR,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0483,0.106,119.0,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+TUR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+TUV,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+TUV,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+TUV,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+TWN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+TWN,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0483,0.0669,38.4,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+TWN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+TZA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+TZA,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+TZA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+UGA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+UGA,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+UGA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+UKR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+UKR,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+UKR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+URY,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+URY,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+URY,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+USA,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+USA,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0442,0.0614,38.8,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+USA,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+UZB,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+UZB,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+UZB,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+VAT,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+VAT,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+VAT,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+VCT,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+VCT,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+VCT,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+VEN,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+VEN,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+VEN,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+VGB,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+VGB,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+VGB,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+VIR,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+VIR,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+VIR,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+VNM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+VNM,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0881,0.0981,11.3,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+VNM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+VUT,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+VUT,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+VUT,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+WLF,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+WLF,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+WLF,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+WSM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+WSM,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+WSM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+XKX,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+XKX,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+XKX,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"
+YEM,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+YEM,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+YEM,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+ZAF,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ZAF,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0983,0.0981,-0.2,agrees,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+ZAF,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+ZMB,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ZMB,owners_ask_for_risk,,second_source,damodaran_country_averages,0.0817,0.176,115.1,differs_explained,researcher-1,2026-12-30,"With the safe return, against last year’s profit over the price of the shares, the middle one of all listed companies. That is lower where buyers expect profits to grow"
+ZMB,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+ZWE,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+ZWE,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,Nobody else publishes it openly for so many countries
+ZWE,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,No rate on loans to companies alone that we could hold it against
+WLD,safe_return,,range,,,,,no_second_source,researcher-1,2026-12-30,"On 12/30/2026 the bond paid 2.9%. We keep the day of the table with the risks, since the two belong together"
+WLD,owners_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8"
+WLD,lenders_ask_for_risk,,range,,,,,no_second_source,researcher-1,2026-12-30,"Tried on 173 countries as if we did not know them: half are off by less than 1.2 points, nine in ten by less than 3.8"

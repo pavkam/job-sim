@@ -619,6 +619,9 @@ export const usa = countryModel({
     pricePerProfit: by.companies.pricePerProfit.of(22.61, 2026, {
       note: 'Median of the trailing price-to-earnings ratios of 4770 listed companies; a median of companies, not the price of the whole market over its profits',
     }),
+    safeReturn: estimatedBy(method.safeReturn),
+    ownersAskForRisk: by.companies.ownersAskForRisk.of(0.0446, 2026),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: by.companies.capital.oecdFixedAssets.of(1.988, 2023),
@@ -937,29 +940,47 @@ export const usa = countryModel({
     ),
     homeLoansSetAnew: estimatedBy(method.runningLoansUsa),
     shortOfMoney: measured(
-      share(0.412),
-      from.fedScf2022.at(
-        'SCFP2022.csv, weight WGT, LIQ + CDS + SAVBND + STOCKS + BOND + NMMF below INCOME / 12',
-        2022,
-        'Counted by us over the 22,975 rows of the survey. Pension savings are left out',
+      share(0.437),
+      from.fedScf2025.at(
+        'SCFP2025.csv, weight WGT, LIQ + CDS + SAVBND + STOCKS + BOND + NMMF below INCOME / 12',
+        2025,
+        'Counted by us over the 21,800 rows of the survey. Pension savings are left out',
       ),
       method.shortOfMoney,
     ),
     shortOfMoneyOweHomeLoans: measured(
-      share(0.242),
-      from.fedScf2022.at(
-        'SCFP2022.csv, weight WGT, LIQ + CDS + SAVBND + STOCKS + BOND + NMMF below INCOME / 12',
-        2022,
-        'Counted by us. They are 41% of households',
+      share(0.284),
+      from.fedScf2025.at(
+        'SCFP2025.csv, weight WGT, LIQ + CDS + SAVBND + STOCKS + BOND + NMMF below INCOME / 12',
+        2025,
+        'Counted by us. They are 44% of households',
       ),
       method.shortOfMoney,
     ),
     shortOfMoneyOweOtherLoans: measured(
-      share(0.382),
-      from.fedScf2022.at(
-        'SCFP2022.csv, weight WGT, LIQ + CDS + SAVBND + STOCKS + BOND + NMMF below INCOME / 12',
-        2022,
-        'Counted by us. They are 41% of households',
+      share(0.415),
+      from.fedScf2025.at(
+        'SCFP2025.csv, weight WGT, LIQ + CDS + SAVBND + STOCKS + BOND + NMMF below INCOME / 12',
+        2025,
+        'Counted by us. They are 44% of households',
+      ),
+      method.shortOfMoney,
+    ),
+    shortOfMoneyIncome: measured(
+      share(0.236),
+      from.fedScf2025.at(
+        'SCFP2025.csv, weight WGT, LIQ + CDS + SAVBND + STOCKS + BOND + NMMF below INCOME / 12',
+        2025,
+        'Counted by us. They are 44% of households',
+      ),
+      method.shortOfMoney,
+    ),
+    shortOfMoneySpending: measured(
+      share(0.318),
+      from.fedScf2025.at(
+        'SCFP2025.csv, weight WGT, LIQ + CDS + SAVBND + STOCKS + BOND + NMMF below INCOME / 12; TOTSPENDNH + 12 x (RENT + MORTPAY)',
+        2025,
+        'Counted by us, with rent and what is paid on home loans. Without homes it is 29%',
       ),
       method.shortOfMoney,
     ),

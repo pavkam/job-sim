@@ -14,7 +14,7 @@ In Finland, Estonia, Latvia, Lithuania and Malta more than 80% of what people ow
 ## How
 Banks report which loans end or get a new rate within 12 months (`D12`) and within 24 (`D24`). A loan that follows the bank is in both. Of loans with a rate for years, about twice as many come due in two years as in one. So `2 D12 - D24` leaves the loans that follow. Loans made for up to a year are added.
 
-What is set anew comes from what people signed in twelve months at a rate that stays, over what they owe at such rates.
+What is set anew comes from what people signed in twelve months at a rate that stays, over what they owe at such rates. So loans that are new on top are in it too. `household_loans_growth` says by how much all that people owe grew in the same twelve months: 1.9% in Germany, 10% in Portugal, 21% in Bulgaria. It is for all loans, also those that follow the bank.
 
 ## Where the sum fails
 `D24` can't be smaller than `D12` or more than twice as large if loans come due evenly. Where that happens in any of the four quarters we give no figure.

@@ -55,6 +55,12 @@ export const machinesFromAbroad = measures(
     method: method.machineImportShare,
   },
 );
+export const ownersAskForRisk = models(
+  'share',
+  from.damodaranCountryRisk,
+  'Damodaran, Country Default Spreads and Risk Premiums, January 5, {year}, column Equity Risk Premium, row {country}',
+  { error: noneKnown, note: note.ownersAskForRisk2, method: method.ownersAskRisk },
+);
 export const loanRate = {
   wbLendingRate: measures(
     'share',

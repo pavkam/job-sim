@@ -19,14 +19,12 @@ import { TAXONOMY } from '../src/engine/taxonomy';
 import { runWorld, scenarioIn } from '../src/engine/world';
 import { EFFECTS as FOUND } from './effects';
 import type { Country } from './kit/country';
+import { packed } from './kit/effect';
 import type { Code } from './kit/names';
 import { forEngine } from './pack';
 
 /** The behaviour numbers, each with its range, as the engine reads them: with the IDs of their sources. */
-export const EFFECTS: readonly PackedEffect[] = FOUND.map(({ sources, ...own }) => ({
-  ...own,
-  sources: sources.map(({ id }) => id),
-}));
+export const EFFECTS: readonly PackedEffect[] = FOUND.map(packed);
 
 const WHY = { judgement: 'The country brings its own rule, see its file in model/countries' };
 

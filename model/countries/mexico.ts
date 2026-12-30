@@ -605,6 +605,9 @@ export const mexico = countryModel({
     pricePerProfit: by.companies.pricePerProfit.of(11.55, 2026, {
       note: 'Median of the trailing price-to-earnings ratios of 91 listed companies; a median of companies, not the price of the whole market over its profits',
     }),
+    safeReturn: estimatedBy(method.safeReturn),
+    ownersAskForRisk: by.companies.ownersAskForRisk.of(0.0669, 2026),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
@@ -742,6 +745,16 @@ export const mexico = countryModel({
       ),
       method.shortOfMoney,
     ),
+    shortOfMoneyIncome: measured(
+      share(0.83),
+      from.inegiEnfih.at(
+        'ENFIH 2019, tconcentradora, weight FAC_HOG, V_CTACHQS + V_NOMPEN + V_CTAGOB + V_PRVINVR + V_OTROAF below ING_TOTAL / 12',
+        2019,
+        'Counted by us. They are 85% of households',
+      ),
+      method.shortOfMoney,
+    ),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: by.households.rent.oecdRentsPaid.of(0.0275, 2025, {

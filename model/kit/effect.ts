@@ -19,6 +19,12 @@ export const effect = (own: Effect): Effect => {
   return own;
 };
 
+/** As the engine reads it, with the IDs of its sources. */
+export const packed = ({ sources, ...own }: Effect): PackedEffect => ({
+  ...own,
+  sources: sources.map(({ id }) => id),
+});
+
 /** Effects with a share of their uncertainty in common. */
 export interface Tie extends Omit<PackedTie, 'sources' | 'effect' | 'direction'> {
   readonly sources: readonly Source[];

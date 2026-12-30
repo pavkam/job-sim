@@ -98,6 +98,9 @@ export const isleOfMan = placeOnMap({
     pricePerProfit: by.companies.pricePerProfit.of(15.31, 2026, {
       note: 'Median of the trailing price-to-earnings ratios of 10 listed companies; a median of companies, not the price of the whole market over its profits',
     }),
+    safeReturn: estimatedBy(method.safeReturn),
+    ownersAskForRisk: by.companies.ownersAskForRisk.of(0.0501, 2026),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     profitTax: by.companies.profitTax.of(0, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0, 2025),
   },
@@ -107,6 +110,8 @@ export const isleOfMan = placeOnMap({
   households: {
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     electricity: by.households.electricity.of(1, 2024),
   },
 

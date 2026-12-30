@@ -285,6 +285,8 @@ export const palau = placeOnMap({
 
   companies: {
     profitsFromAbroad: estimatedBy(method.profitReceivedAbroadIncome),
+    safeReturn: estimatedBy(method.safeReturn),
+    lendersAskForRisk: estimatedBy(method.lendersAskRisk),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
@@ -305,6 +307,8 @@ export const palau = placeOnMap({
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     povertyLine: by.households.povertyLine.of(3403, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 7.949 international dollars of 2021 a day',
       note: '7.95 a day in international dollars of 2021. There is no household survey of this country: the World Bank predicts how its people live from GDP per person, child mortality, life expectancy and how many live in the countryside, so this is rough. What one person lives on, after taxes and help from the state; pay is before tax, and one pay often feeds a family.',

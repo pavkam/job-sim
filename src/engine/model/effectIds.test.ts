@@ -1,15 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import { EFFECTS } from '../../../model/effects';
 import { CAUSES, type CauseInfo } from './causes';
 
-/** Every effect in data/effects, whatever the country. */
-const inData = new Set(
-  readdirSync('data/effects')
-    .filter(name => name.endsWith('.csv'))
-    .flatMap(name => readFileSync(`data/effects/${name}`, 'utf8').split('\n').slice(1))
-    .map(line => line.split(',')[0]!)
-    .filter(id => id !== ''),
-);
+/** Every effect in model/effects, whatever the country. */
+const known = new Set(EFFECTS.map(({ id }) => id));
 
 /** The ids that the engine's code reads by name, as in effects.of('…'); ids put together from parts are checked as they run. */
 function namedInCode(): string[] {
@@ -25,15 +20,15 @@ function namedInCode(): string[] {
   );
 }
 
-it('reads no effect by an id that data/effects lacks', () => {
+it('reads no effect by an id that model/effects lacks', () => {
   const ids = namedInCode();
   expect(ids.length).toBeGreaterThan(50);
-  expect([...new Set(ids)].filter(id => !inData.has(id))).toEqual([]);
+  expect([...new Set(ids)].filter(id => !known.has(id))).toEqual([]);
 });
 
-it('names no effect in a cause that data/effects lacks', () => {
+it('names no effect in a cause that model/effects lacks', () => {
   const named = Object.values<readonly CauseInfo[]>(CAUSES).flatMap(causes =>
     causes.flatMap(({ effects }) => effects ?? []),
   );
-  expect([...new Set(named)].filter(id => !inData.has(id))).toEqual([]);
+  expect([...new Set(named)].filter(id => !known.has(id))).toEqual([]);
 });

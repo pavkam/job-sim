@@ -2,7 +2,7 @@
 // all households. Value = share of the band's spending that goes to the sector / the same share for all households.
 // Reads (downloads unless RESUME=1) into data/raw/spending:
 //   Eurostat hbs_str_t223 (structure of spending by income fifth and COICOP, per mille) and hbs_str_t211 (all households);
-//   BLS Consumer Expenditure Surveys 2023, Table 1110, deciles of income before taxes (Internet Archive copy: bls.gov refuses scripts).
+//   BLS Consumer Expenditure Surveys 2023, Table 1110, deciles of income before taxes (bls.gov refuses programs: a person saves the file).
 // Countries without a survey get the median of the measured countries of their income level, marked estimated.
 // Writes data/facts/countries_spending_bands.csv, data/methods/countries_spending_bands.csv, data/sources/countries_spending_bands.csv.
 // Needs unzip for the BLS workbook. Downloads are data: they are parsed, never executed.
@@ -18,11 +18,16 @@ const CE_URL = 'https://www.bls.gov/cex/tables/calendar-year/mean-item-share-ave
 const FILES = {
   'hbs_str_t223.json': 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hbs_str_t223?format=JSON&lang=EN',
   'hbs_str_t211.json': 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hbs_str_t211?format=JSON&lang=EN',
-  'ce_deciles_2023.xlsx': 'https://web.archive.org/web/2025id_/' + CE_URL,
+  // Not fetched: bls.gov refuses programs. A person saves it from CE_URL to data/raw/spending/ce_deciles_2023.xlsx.
+  'ce_deciles_2023.xlsx': undefined,
 };
 mkdirSync(RAW, { recursive: true });
 for (const [name, url] of Object.entries(FILES)) {
-  if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
+  if (url === undefined) {
+    if (!existsSync(RAW + '/' + name)) {
+      throw new Error('Save ' + RAW + '/' + name + ' by hand first: see the note at its name.');
+    }
+  } else if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
     curl(['-s', '-f', '-L', '-m', '300', '-A', UA, '-o', RAW + '/' + name, url]);
   }
 }

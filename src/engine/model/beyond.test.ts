@@ -1,25 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import crises from '../../../data/episodes/labour_crises.csv?raw';
-import economy from '../../../data/episodes/economy.csv?raw';
-import labour from '../../../data/episodes/labour.csv?raw';
 import modelMd from '../../../docs/MODEL.md?raw';
+import { PAST } from '../../../model/past';
 import { emptyScenario, GROUP_IDS, type BeyondWhy } from '../../contract';
 import { CRISES } from '../crises';
-import { parseCsv } from '../csv';
 import { exampleCountry, exampleRun } from '../example';
 import { beyondLimits } from './beyond';
-import { LIMITS, limitsOf, MISSING_LIMITS } from './limits';
+import { LIMITS, limitsOf, MISSING_LIMITS, RECORDS } from './limits';
 
-const records = [...parseCsv(labour), ...parseCsv(crises), ...parseCsv(economy)];
-
-const record = (iso3: string, indicator: string, year: number): number => {
-  const found = records.find(
-    one => one.iso3 === iso3 && one.indicator === indicator && one.year === String(year),
-  );
+const record = (iso3: string, indicator: keyof typeof PAST, year: number): number => {
+  const found = PAST[indicator]?.numbers.find(one => one.country === iso3 && one.year === year);
   if (found === undefined) {
     throw new Error(`No ${indicator} for ${iso3} in ${year}`);
   }
-  return Number(found.value);
+  return found.value;
 };
 
 /** Each figure's move from year a to year b, written out once more from the records. */
@@ -80,7 +73,7 @@ describe('the limits of the model', () => {
   it('stand in docs/MODEL.md as they are', () => {
     for (const { why, limit, measure, measuredIn } of LIMITS) {
       const shown =
-        measure === 'rise' ? `${(100 * limit).toFixed(1)} points` : `${(100 * limit).toFixed(1)}%`;
+        measure === 'fall' ? `${(100 * limit).toFixed(1)}%` : `${(100 * limit).toFixed(1)} points`;
       expect(modelMd, why).toContain(`| ${shown} | ${measuredIn} |`);
     }
   });
@@ -92,8 +85,10 @@ describe('the limits of the model', () => {
   });
 
   it('are left out where no crisis has the records, rather than guessed', () => {
-    expect(limitsOf([])).toEqual([]);
-    const withoutGreece = records.filter(({ iso3 }) => iso3 !== 'GRC');
+    expect(limitsOf({})).toEqual([]);
+    const withoutGreece = Object.fromEntries(
+      Object.entries(RECORDS).map(([id, own]) => [id, own.filter(one => one.country !== 'GRC')]),
+    );
     expect(limitsOf(withoutGreece)).toEqual([]);
   });
 });

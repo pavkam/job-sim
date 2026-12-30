@@ -14,19 +14,23 @@ const RAW = 'data/raw/buys';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const ME = 'researcher-1';
 const today = new Date().toISOString().slice(0, 10);
-const ARCHIVE = 'https://web.archive.org/web/2025id_/';
+// Not fetched: bls.gov refuses programs. A person saves the three files of BLS_CX and CE_2023 to data/raw/buys, under the names below.
 const BLS_CX = 'https://download.bls.gov/pub/time.series/cx/';
 const ONS_WB1 =
   'https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/datasets/familyspendingworkbook1detailedexpenditureandtrends/';
 const FILES = {
-  'cx/cx.data.1.AllData': ARCHIVE + BLS_CX + 'cx.data.1.AllData',
-  'cx/cx.series': ARCHIVE + BLS_CX + 'cx.series',
+  'cx/cx.data.1.AllData': undefined,
+  'cx/cx.series': undefined,
   'ons_wb1_fye2025.xlsx': ONS_WB1 + 'fye2025/workbook1detailedexpenditureandtrends.xlsx',
   'ons_wb1_fye2024.xlsx': ONS_WB1 + 'fye2024/workbook1detailedexpenditureandtrends.xlsx',
 };
 mkdirSync(RAW + '/cx', { recursive: true });
 for (const [name, url] of Object.entries(FILES)) {
-  if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
+  if (url === undefined) {
+    if (!existsSync(RAW + '/' + name)) {
+      throw new Error('Save ' + RAW + '/' + name + ' by hand first: see the note at its name.');
+    }
+  } else if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
     curl(['-s', '-f', '-L', '-m', '3600', '-A', UA, '-o', RAW + '/' + name, url]);
   }
 }
@@ -212,10 +216,14 @@ const MORE = {
   'hbs_exp_t133_all.json': EUROSTAT + 'hbs_exp_t133?format=JSON&lang=EN',
   'nama_cp00.json': EUROSTAT + 'nama_10_co3_p3?format=JSON&unit=CLV10_MEUR&coicop=TOTAL&sinceTimePeriod=2004&untilTimePeriod=2021&lang=EN',
   'nama_pop.json': EUROSTAT + 'nama_10_pe?format=JSON&unit=THS_PER&na_item=POP_NC&sinceTimePeriod=2004&untilTimePeriod=2021&lang=EN',
-  'ce_quintiles_2023.xlsx': ARCHIVE + CE_2023,
+  'ce_quintiles_2023.xlsx': undefined,
 };
 for (const [name, url] of Object.entries(MORE)) {
-  if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
+  if (url === undefined) {
+    if (!existsSync(RAW + '/' + name)) {
+      throw new Error('Save ' + RAW + '/' + name + ' by hand first: see the note at its name.');
+    }
+  } else if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
     curl(['-s', '-f', '-L', '-m', '600', '-A', UA, '-o', RAW + '/' + name, url]);
   }
 }

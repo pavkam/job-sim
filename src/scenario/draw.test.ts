@@ -1,8 +1,8 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
+import { EFFECTS } from '../../model/effects';
+import { tablesOfModel } from '../../model/rows';
 import { effectiveShares, GROUP_IDS, type Country } from '../contract';
 import { scenarioFor } from '../curves/useScenario';
-import { parseCsv } from '../engine/csv';
 import { TAXONOMY } from '../engine/taxonomy';
 import { decode, encode, sameSetup } from '../share/code';
 import { DIALS } from './dials';
@@ -32,17 +32,18 @@ import {
 import { FIRST_READY, READY, readyOf } from './ready';
 import { workOf } from './workOf';
 
-const published = (file: string) =>
-  parseCsv(readFileSync(`data/facts/${file}.csv`, 'utf8')).map(
-    ({ indicator, category, value }) =>
-      [`${indicator!}:${category!}`, { value: Number(value) }] as const,
-  );
+const { facts } = tablesOfModel();
+const published = (id: string) =>
+  facts
+    .filter(({ cells }) => cells.indicator === id)
+    .map(({ cells }) => [`${id}:${cells.category!}`, { value: Number(cells.value) }] as const);
+const effectOf = (id: string) => EFFECTS.find(one => one.id === id)!;
 /** All occupations with their published scores and shares, as many people in each. */
 const work: readonly Work[] = workOf(
   {
     facts: Object.fromEntries([
-      ...published('labour_exposure'),
-      ...published('labour_robots'),
+      ...published('automation_exposure'),
+      ...published('robot_exposure'),
       ...TAXONOMY.occupations.map(
         ({ id }) => [`employment_by_occupation:${id}`, { value: 1 }] as const,
       ),
@@ -118,21 +119,15 @@ describe('the curves', () => {
     const fastest = yearly.indexOf(Math.max(...yearly));
     expect(fastest).toBeGreaterThan(3);
     expect(yearly.at(-1)!).toBeLessThan(yearly[fastest]! / 2);
-    const today = parseCsv(readFileSync('data/effects/labour_uptake.csv', 'utf8')).find(
-      row => row.effect_id === 'ai_use_firms_start',
-    );
-    expect(Number(today?.default)).toBe(AI_START);
+    expect(effectOf('ai_use_firms_start').default).toBe(AI_START);
   });
 
   test('a country that is less ready for AI begins with less and is later at every point, at the speed of the US', () => {
-    const effect = parseCsv(readFileSync('data/effects/labour_ai_countries.csv', 'utf8')).find(
-      row => row.effect_id === 'ai_start_per_preparedness',
-    );
-    expect(Number(effect?.default)).toBe(START_PER_READINESS);
+    expect(effectOf('ai_start_per_preparedness').default).toBe(START_PER_READINESS);
     const index = new Map(
-      parseCsv(readFileSync('data/facts/labour_ai_countries.csv', 'utf8'))
-        .filter(row => row.indicator === 'ai_preparedness')
-        .map(row => [row.iso3, Number(row.value)]),
+      facts
+        .filter(({ cells }) => cells.indicator === 'ai_preparedness')
+        .map(({ cells }) => [cells.iso3, Number(cells.value)]),
     );
     expect(index.get('USA')).toBe(US_READINESS);
     expect(startAt(US_READINESS)).toBe(AI_START);
@@ -162,10 +157,8 @@ describe('the curves', () => {
 
   test('the ready-made speeds lie where past technologies were', () => {
     const range = (id: string) => {
-      const row = parseCsv(readFileSync('data/effects/labour_uptake.csv', 'utf8')).find(
-        one => one.effect_id === id,
-      )!;
-      return [Number(row.low), Number(row.high)] as const;
+      const { low, high } = effectOf(id);
+      return [low, high] as const;
     };
     /** From 10% to 50%, as the records count, with the same rate. */
     const counted = (years: number, start: number) =>
@@ -183,39 +176,36 @@ describe('the curves', () => {
   });
 
   test('AI gets better as measured, the story with robots at the slowest that was measured, and the dial reaches both ends', () => {
-    const rows = parseCsv(readFileSync('data/effects/labour_builder.csv', 'utf8'));
-    const [growth, costs] = ['ai_ability_growth', 'jobs_per_time_saved'].map(id =>
-      rows.find(row => row.effect_id === id),
-    );
+    const growth = effectOf('ai_ability_growth');
+    const costs = effectOf('jobs_per_time_saved');
     const dial = DIALS.find(({ id }) => id === 'growth')!;
-    expect(Math.abs(Number(growth?.default) - MEASURED_GROWTH)).toBeLessThanOrEqual(dial.by / 2);
-    expect(Number(growth?.low)).toBe(SLOWEST_GROWTH);
+    expect(Math.abs(growth.default - MEASURED_GROWTH)).toBeLessThanOrEqual(dial.by / 2);
+    expect(growth.low).toBe(SLOWEST_GROWTH);
     expect(dial.tick).toBe(MEASURED_GROWTH);
     expect(READY.map(({ answers }) => answers.growth)).toEqual([
       MEASURED_GROWTH,
       0.1,
       SLOWEST_GROWTH,
     ]);
-    expect(READY.every(({ answers }) => answers.costsJobs === Number(costs?.default))).toBe(true);
+    expect(READY.every(({ answers }) => answers.costsJobs === costs.default)).toBe(true);
   });
 
   test('new work comes as measured, with robots less of it but inside the ranges, and each dial has a mark there', () => {
-    const rows = parseCsv(readFileSync('data/effects/labour_builder.csv', 'utf8'));
     const measured = {
       share: 'new_work_per_job_lost',
       later: 'new_work_years_later',
       pay: 'new_work_pay',
     } as const;
     for (const [id, effect] of Object.entries(measured) as [keyof typeof measured, string][]) {
-      const row = rows.find(({ effect_id }) => effect_id === effect)!;
+      const row = effectOf(effect);
       const dial = DIALS.find(one => one.id === id)!;
-      expect(MEASURED_NEW_WORK[id]).toBe(Number(row.default));
-      expect(dial.tick).toBe(Number(row.default));
+      expect(MEASURED_NEW_WORK[id]).toBe(row.default);
+      expect(dial.tick).toBe(row.default);
       expect(dial.meaning(dial.tick!, AI_START)).toMatch(/^As /);
-      expect(NEW_WORK_BESIDE_ROBOTS[id]).toBeGreaterThanOrEqual(Number(row.low));
-      expect(NEW_WORK_BESIDE_ROBOTS[id]).toBeLessThanOrEqual(Number(row.high));
-      expect(dial.min).toBeLessThanOrEqual(Number(row.low));
-      expect(dial.max).toBeGreaterThanOrEqual(Number(row.high));
+      expect(NEW_WORK_BESIDE_ROBOTS[id]).toBeGreaterThanOrEqual(row.low);
+      expect(NEW_WORK_BESIDE_ROBOTS[id]).toBeLessThanOrEqual(row.high);
+      expect(dial.min).toBeLessThanOrEqual(row.low);
+      expect(dial.max).toBeGreaterThanOrEqual(row.high);
     }
     for (const { answers } of READY) {
       expect(answers.newWork).toBe(answers.robots ? NEW_WORK_BESIDE_ROBOTS : MEASURED_NEW_WORK);

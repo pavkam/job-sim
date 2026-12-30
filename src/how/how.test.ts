@@ -1,5 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
+import { EFFECTS } from '../../model/effects';
 import type { ComparedFigure, CrisisComparison, EffectRecord } from '../contract';
 import { behindEffect, groupEffects, isOurs, sayEffect } from './effects';
 import {
@@ -16,14 +16,7 @@ import {
 } from './compared';
 import { BOXES, LINKS, LOOP, SENTENCES } from './model';
 
-const FOLDER = 'data/effects';
-const ids = new Set(
-  readdirSync(FOLDER)
-    .filter(name => name.endsWith('.csv'))
-    .flatMap(name => readFileSync(`${FOLDER}/${name}`, 'utf8').split('\n').slice(1))
-    .map(line => /^[a-z0-9_]+(?=,)/.exec(line)?.[0])
-    .filter(id => id !== undefined),
-);
+const ids = new Set(EFFECTS.map(({ id }) => id));
 
 const effect = (over: Partial<EffectRecord>): EffectRecord => ({
   id: 'consumption_drop_no_income',
