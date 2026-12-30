@@ -9,6 +9,7 @@ import { SAME_MONTH, useArrival } from '../share/arrival';
 import { CopyLink } from '../share/CopyLink';
 import { QuestionBars } from '../lessons/QuestionBars';
 import { ComparedWith } from '../stage/ComparedWith';
+import { useComparing } from '../stage/comparing';
 import { hasRoom, WELCOME } from '../stage/welcome';
 import { BackToApp } from './BackToApp';
 import { CountrySearch } from './CountrySearch';
@@ -119,6 +120,7 @@ export function TopBar() {
         isWorld={world !== null}
         isAbroad={isAbroad}
         hasWayAbroad={isPhone && step === 'watch' && iso3 !== WORLD}
+        canCompare={isPhone && step === 'watch' && !isAbroad}
       />
     </header>
   );
@@ -130,20 +132,27 @@ function More({
   isWorld,
   isAbroad,
   hasWayAbroad,
+  canCompare,
 }: {
   readonly iso3: string | undefined;
   readonly isWorld: boolean;
   readonly isAbroad: boolean;
   readonly hasWayAbroad: boolean;
+  /** On a phone, where the bar has no room for it. */
+  readonly canCompare: boolean;
 }) {
   const moreRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useOpen(moreRef);
+  const menuRef = useRef<HTMLButtonElement>(null);
+  const openList = useComparing(state => state.openFrom);
   const id = useId();
   return (
     <nav ref={moreRef} className={styles.right} aria-label="More">
       <button
+        ref={menuRef}
         type="button"
         className={styles.menu}
+        data-more
         aria-label="Menu"
         aria-expanded={open}
         aria-controls={id}
@@ -154,6 +163,19 @@ function More({
         </svg>
       </button>
       <div id={id} className={styles.links} data-open={open}>
+        {canCompare && (
+          <button
+            type="button"
+            className={styles.link}
+            onClick={() => {
+              setOpen(false);
+              openList(menuRef.current);
+            }}
+          >
+            <MenuIcon name="compare" />
+            Compare with
+          </button>
+        )}
         {hasWayAbroad && iso3 && <WayAbroad iso3={iso3} />}
         {isWorld && hasRoom() && (
           <Link to={WELCOME} className={styles.link}>

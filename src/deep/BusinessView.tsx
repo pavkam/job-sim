@@ -1,9 +1,13 @@
-import { useMemo, useState } from 'react';
+import { use, useMemo, useState } from 'react';
 import { formatMoney } from '../app/format';
+import { withArticle } from '../app/names';
 import type { Run } from '../contract';
 import { ChangeBar, sayPercent } from '../design/values';
+import { useAsked } from '../stage/asked';
 import { Explain } from '../stage/Explain';
+import { PlaceContext } from '../stage/place';
 import { usePhone, useTablet } from '../world/usePhone';
+import { oversoldWords } from '../world/whyGone';
 import styles from './deep.module.css';
 import {
   businessRows,
@@ -43,6 +47,10 @@ export function BusinessView({ run, entry }: Props) {
   const { name: what, figure } = SHOWN.find(({ of }) => of === shown)!;
   const rank = new Map(order.map((id, k) => [id, k]));
   const rows = businessRows(phone || tablet, order.length);
+  const { inWorld } = useAsked(run);
+  const place = use(PlaceContext);
+  // Only inside a world run do other countries buy less.
+  const oversold = inWorld === undefined ? undefined : oversoldWords(run, withArticle(place));
   const theft = run.metrics.crimeCost;
   const theftNow = theft.values[entry] ?? 0;
   return (
@@ -93,6 +101,7 @@ export function BusinessView({ run, entry }: Props) {
           })}
         </ol>
       </div>
+      {oversold && <p className={styles.theft}>{oversold}</p>}
       <p className={styles.theft}>
         Theft and other crime cost companies <strong>{formatMoney(theftNow)}</strong> a year
         {theftNow > theft.baseline * 1.0005 &&

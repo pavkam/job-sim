@@ -229,11 +229,24 @@ section[data-narrow='true'] .which {
   border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
 }
 
-/* The bar has no room for it on a phone. */
+/* The bar of a phone has no room for the chip. There the menu opens the list, over the whole width. */
 @media (max-width: 640px) {
-  .root,
+  .root {
+    display: contents;
+  }
+
+  .chip,
+  .clear,
   section[aria-label='The money'] .which {
     display: none;
+  }
+
+  .list {
+    position: fixed;
+    top: var(--bar-height);
+    right: var(--space-1);
+    left: var(--space-1);
+    width: auto;
   }
 }
 

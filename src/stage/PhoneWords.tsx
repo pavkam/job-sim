@@ -61,7 +61,7 @@ interface TouchProps {
 }
 
 /** There is no room for small (i), so the number itself opens where it comes from. */
-function Touch({ run, entry, figure, name, box, className, children }: TouchProps) {
+export function Touch({ run, entry, figure, name, box, className, children }: TouchProps) {
   const open = useSheet();
   const inPlace = usePlaceIn();
   const asked = useAsked(run);

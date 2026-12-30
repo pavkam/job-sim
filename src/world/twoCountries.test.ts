@@ -8,6 +8,7 @@ import {
   informalIn,
   jobsGoneAt,
   scaledTo,
+  sizeWords,
   smallerAt,
   stillWorkingAt,
   twoWords,
@@ -153,4 +154,14 @@ test('the sentence takes its reason from the model, never from us', () => {
   expect(sentence(words, { own: -0.01, other: -0.01, gap: 0, reasons: [] })).toBe(
     'The same curves hit both about alike.',
   );
+});
+
+test('an economy that grew is larger, never "-1.3% smaller"', () => {
+  const [falls, more, grows] = [0.042, 0.039, -0.013].map(smaller =>
+    shaped(runOf('USA'), smaller, 0),
+  );
+  expect(sizeWords(falls!, 12)).toBe('4.2% smaller');
+  expect(sizeWords(grows!, 12)).toBe('1.3% larger');
+  expect(sizeWords(more!, 12, falls)).toBe('3.9%');
+  expect(sizeWords(grows!, 12, falls)).toBe('1.3% larger');
 });

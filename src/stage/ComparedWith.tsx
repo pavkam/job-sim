@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useLocation, useMatch } from 'react-router';
 import { CountrySearch } from '../app/CountrySearch';
 import { useCountries } from '../app/simulator';
@@ -8,6 +8,7 @@ import { CountryCurve } from '../curves/CountryCurve';
 import { choices, isDrawn, sameFuture, spokenName } from '../curves/futures';
 import type { Future } from '../curves/futures';
 import { useScenario } from '../curves/useScenario';
+import { useComparing } from './comparing';
 import { useReady } from '../scenario/useReady';
 import { useKept } from '../share/kept';
 import styles from './compared.module.css';
@@ -55,31 +56,44 @@ function Chip({ iso3 }: { readonly iso3: Iso3 }) {
     () => choices(compared, { kept, iso3 }, ready),
     [compared, kept, iso3, ready],
   );
-  const [open, setOpen] = useState(false);
+  const { open, opener, openFrom, close } = useComparing();
   const rootRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const chipRef = useRef<HTMLButtonElement>(null);
+  /** The × needs no list, and what it ended may have come by itself. */
+  const goBack = useCallback(() => {
+    (open ? opener : chipRef.current)?.focus();
+    close();
+  }, [open, close, opener]);
+  // The next screen starts without it.
+  useEffect(() => close, [close]);
+  // Opened from the menu of a phone it stands elsewhere, so the keyboard goes along.
+  useEffect(() => {
+    if (open && !rootRef.current?.contains(opener)) {
+      listRef.current?.querySelector('button')?.focus();
+    }
+  }, [open, opener]);
 
   useEffect(() => {
     if (!open) {
       return;
     }
-    const close = (event: Event) => {
+    const onEvent = (event: Event) => {
       if (event instanceof KeyboardEvent) {
         if (event.key === 'Escape') {
-          setOpen(false);
-          buttonRef.current?.focus();
+          goBack();
         }
       } else if (event.target instanceof Node && !rootRef.current?.contains(event.target)) {
-        setOpen(false);
+        close();
       }
     };
-    document.addEventListener('pointerdown', close);
-    document.addEventListener('keydown', close);
+    document.addEventListener('pointerdown', onEvent);
+    document.addEventListener('keydown', onEvent);
     return () => {
-      document.removeEventListener('pointerdown', close);
-      document.removeEventListener('keydown', close);
+      document.removeEventListener('pointerdown', onEvent);
+      document.removeEventListener('keydown', onEvent);
     };
-  }, [open]);
+  }, [open, close, goBack]);
 
   const choose = (next: Future | null) => {
     // With an answer on, the × takes the answer back, and a comparison chosen before returns.
@@ -90,24 +104,22 @@ function Chip({ iso3 }: { readonly iso3: Iso3 }) {
     } else {
       compareWith(next);
     }
-    setOpen(false);
-    buttonRef.current?.focus();
+    goBack();
   };
 
   const chooseCountry = (next: Iso3) => {
     standBeside(next);
-    setOpen(false);
-    buttonRef.current?.focus();
+    goBack();
   };
 
   return (
     <div ref={rootRef} className={styles.root} data-on={isOn}>
       <button
-        ref={buttonRef}
+        ref={chipRef}
         type="button"
         className={styles.chip}
         aria-expanded={open}
-        onClick={() => setOpen(!open)}
+        onClick={event => (open ? close() : openFrom(event.currentTarget))}
       >
         {beside ? (
           <>
@@ -141,7 +153,7 @@ function Chip({ iso3 }: { readonly iso3: Iso3 }) {
         </button>
       )}
       {open && (
-        <ul className={styles.list} aria-label="Other futures">
+        <ul ref={listRef} className={styles.list} aria-label="Other futures">
           {offered.length > 0 && near.length > 0 && (
             <li>
               <h3>Another scenario, same country</h3>

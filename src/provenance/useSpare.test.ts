@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from 'vitest';
-import { emptyScenario, GROUP_IDS, type Scenario } from '../contract';
+import { emptyScenario, GROUP_IDS, type Scenario, type Simulator } from '../contract';
 import { createHost } from '../engine/host';
 import { hasSpare } from './useSpare';
 
@@ -40,3 +40,24 @@ test('the output kept hardly matters only where a little more or less changes no
   expect(await hasSpare(host, lostAtOnce('USA', 0.1, 0), 60)).toBe(false);
   expect(await hasSpare(host, lostAtOnce('USA', 0, 0.8), 60)).toBe(false);
 }, 60_000);
+
+test('two causes that make up for each other are no spare room', async () => {
+  /** The GDP falls from 100 to 90 whatever is kept. `moves` is how far each cause moves with it, one up and one down. */
+  const simulator = (moves: number) =>
+    ({
+      explain: ({ scenario, figure }: { scenario: Scenario; figure: { id: string } }) => {
+        const shift = (scenario.outputKept - 1) * moves;
+        return Promise.resolve({
+          value: figure.id === 'capacity' ? 99 : 90,
+          steps: [{ text: '', value: 100 }],
+          causes: [
+            { cause: { id: 'made' }, amount: -5 + shift },
+            { cause: { id: 'homes' }, amount: -5 - shift },
+          ],
+        });
+      },
+    }) as unknown as Simulator;
+  const scenario = { ...emptyScenario('USA', 2027, 2036), outputKept: 1 };
+  expect(await hasSpare(simulator(0), scenario, 60)).toBe(true);
+  expect(await hasSpare(simulator(10), scenario, 60)).toBe(false);
+});

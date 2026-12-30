@@ -5,6 +5,7 @@ import { formatCount, formatMoney, formatPeople } from '../app/format';
 import { GROUP_IDS, GROUP_NAMES, NODE_COUNT, nodeIndex, PLACE_IDS, WORLD } from '../contract';
 import type { GroupId, MetricId, PlaceId, Run } from '../contract';
 import { taxonomyOf, useLoaded, useSimulator } from '../app/simulator';
+import { useScenario } from '../curves/useScenario';
 import { useSize } from '../curves/useSize';
 import { CloserLook } from '../deep/CloserLook';
 import { usePanel } from '../policies/panel';
@@ -37,6 +38,7 @@ import { Occupations } from './Occupations';
 import type { Team } from './open';
 import { isPhone } from './phone';
 import { PhoneBand } from './PhoneBand';
+import { PhonePair } from './PhonePair';
 import { PhoneWords } from './PhoneWords';
 import { InOther } from './InOther';
 import { inOther, useOther, type OtherFuture } from './other';
@@ -658,6 +660,10 @@ function PeopleStage({
     [],
   );
   const { layout, peoplePerFigure } = cast;
+  // Only for a comparison that someone asked for: whoever changes the curves and watches again wants to see the people. With
+  // an answer they walk to their new places, and its list has the numbers.
+  const isAsked = useScenario(state => state.compared.picked) || other?.iso3 !== undefined;
+  const inColumns = layout.phone && other !== null && isAsked && run.scenario.policy === undefined;
   // The plate of an opened group is wider than the others.
   const rows = closed.layout.plates[0]!;
   const places = layout.plates[GROUP_IDS.length]!;
@@ -673,7 +679,7 @@ function PeopleStage({
       data-moving={moving}
       aria-label="The people"
     >
-      {[...GROUP_IDS, ...PLACE_IDS].map((id, node) => (
+      {(inColumns ? [] : [...GROUP_IDS, ...PLACE_IDS]).map((id, node) => (
         <Plate
           key={id}
           node={id}
@@ -724,8 +730,10 @@ function PeopleStage({
           <AbroadButton iso3={run.scenario.where} clock={clock} />
         </div>
       )}
-      <StageCanvas cast={cast} run={run} clock={clock} onUnits={keepUnits} />
-      {layout.phone ? (
+      {!inColumns && <StageCanvas cast={cast} run={run} clock={clock} onUnits={keepUnits} />}
+      {inColumns ? (
+        <PhonePair run={run} other={other} clock={clock} height={room} />
+      ) : layout.phone ? (
         <PhoneWords run={run} clock={clock} cast={cast} />
       ) : (
         <Counters
@@ -747,7 +755,7 @@ function PeopleStage({
           opened={layout.opened}
         />
       )}
-      <OtherEdges run={run} cast={cast} clock={clock} teams={teams} />
+      {!inColumns && <OtherEdges run={run} cast={cast} clock={clock} teams={teams} />}
       {!layout.narrow && !tour && (
         <div className={styles.middle} style={place(layout.middle)}>
           <Today run={run} clock={clock} />

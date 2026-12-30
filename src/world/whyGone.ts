@@ -123,7 +123,7 @@ export function abroadWords(why: WhyGone, month: number, form: Form): string | u
   if (abroad < gone * LEAST_PART) {
     return 'Hardly any of them because other countries buy less';
   }
-  const mark = why.estimated ? '≈ ' : '';
+  const mark = why.estimated || why.run.exportsOversold ? '≈ ' : '';
   // New jobs have made up for more of the losses than are left: "3 of these 2" would be nonsense.
   if (abroad > gone) {
     return `Other countries buy less, which cost ${mark}${form === 'number' ? `${formatPeople(abroad)} jobs` : `${formatPercent(abroad / jobs.start)} of jobs`}. New jobs made up for part of it`;
@@ -177,6 +177,17 @@ export function stepsOf(why: WhyGone, month: number): ExplanationStep[] {
   ];
 }
 
+/**
+ * Said where our sources don't fit each other: the kinds of business in the data are too small for what the country sells abroad.
+ * The jobs lost abroad are right in all, and some of them stand under the wrong kind of business.
+ */
+export function oversoldWords({ exportsOversold }: Run, name: string): string | undefined {
+  return (
+    exportsOversold &&
+    `Our sources disagree about ${name}: the companies in our data are too small to make ${formatPercent(exportsOversold.share)} of what it sells abroad. The jobs lost with those sales are counted, but mostly under shops instead of under the companies that sell abroad.`
+  );
+}
+
 /** What the (i) on a country's card asks for: the records on what it sells abroad. */
 export const askAbroad = (iso3: Iso3): Question => ({ kind: 'facts', iso3, keys: ['exports'] });
 
@@ -214,6 +225,7 @@ export async function behindGone(
     simulator.explain({ kind: 'facts', iso3, keys: soldAbroad(country) }),
   ]);
   const both = [all, knockOn];
+  const oversold = oversoldWords(why.run, name);
   return {
     title: `Jobs gone in ${name}`,
     what: `Why jobs are gone in ${name}, in ${when}: jobs lost, minus new jobs. People who lost theirs and now do informal work count too. To find the part from other countries, ${name} runs twice: once in this world, and once alone while the others buy as much as at the start. The difference is what the others cost it`,
@@ -230,7 +242,7 @@ export async function behindGone(
       ).values(),
     ],
     causes: [],
-    limits: `${
+    limits: `${oversold ? `${oversold} ` : ''}${
       why.estimated
         ? `Part of what we know about ${name}’s sales abroad, or about who makes them, is our own estimate, so the part from other countries is less sure than the rest. `
         : ''

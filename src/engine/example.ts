@@ -128,6 +128,7 @@ export function exampleHost(): Host {
     const files: Readonly<Record<string, () => unknown>> = {
       'countries.json': () => Object.keys(NAMES).map(pack),
       'effects.json': () => EXAMPLE_EFFECTS,
+      'ties.json': () => [],
       'library.json': () => ({ sources: {}, methods: {} }),
       [`country/${iso3}.json`]: () => pack(iso3).facts,
       [ALL_COUNTRIES]: () =>

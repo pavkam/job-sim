@@ -19,7 +19,7 @@ $$
 
 The 200 positions of an effect are spread evenly: one in each two-hundredth of the way from 0 to 1, at a random point inside it, in random order (`positionsOf`). So every run gets a different mix of strong and weak effects, but over all runs each effect covers its whole range evenly. The random order depends only on the country and the effect, never on the curves you draw. So the band doesn't flicker while you drag a curve.
 
-- Effects vary independently of each other. Rows of one effect for several income tenths, such as the share of a lost dollar that people no longer spend (`mpc_by_band`), move together.
+- Effects measured in the same crises or working through the same channel are likely wrong together, so they are varied together: 17 groups in data/ties, each member with how strongly it follows its group, our judgement with the reason given. The position of a member is $\Phi(d\,\ell\,\Phi^{-1}(v) + \sqrt{1-\ell^2}\,\Phi^{-1}(q))$, with $v$ the group's position, $\ell$ its loading and $d = \pm 1$ its direction in the group, so each effect still covers its whole range evenly (proofs T1 to T4 in [equations](equations.md)). Effects in no group vary independently. Rows of one effect for several income tenths, such as the share of a lost dollar that people no longer spend (`mpc_by_band`), move together.
 - Effects that are only shown as evidence, and those whose low and high are equal, stay fixed.
 
 **The band.** In each month the 200 results are sorted. The band runs from the 11th to the 190th, so 180 of 200 lie inside, as many above as below. Where the main run, with every effect at its default, would fall outside, the band is widened to include it.
@@ -32,7 +32,7 @@ The 200 positions of an effect are spread evenly: one in each two-hundredth of t
 
 **Unrest** has a range of its own: the chance with each of its three rules at the end that makes unrest least likely, and at the end that makes it most likely.
 
-**Why this way.** A triangular distribution needs nothing but the three numbers each effect has, and keeps most runs near the best guess. Spreading the positions evenly makes 200 runs enough for a steady band; drawn at random, the ends of the band would wander from one country to the next. Treating effects as independent is a simplification: studies rarely say how their errors move together.
+**Why this way.** A triangular distribution needs nothing but the three numbers each effect has, and keeps most runs near the best guess. Spreading the positions evenly makes 200 runs enough for a steady band; drawn at random, the ends of the band would wander from one country to the next. Studies rarely say how their errors move together, so how strongly a group is tied is our judgement. With the ties as set, bands of GDP and jobs in 2045 change by less than a fifth (USA, Germany, India and Brazil, three stories each); tying every effect toward harm would make them about twice as wide, but nobody measured that.
 
 ## Example
 
@@ -53,7 +53,7 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 ## What it leaves out
 
-- How effects move together. If two effects were really strong together, the band would be wider.
+- How effects move together beyond the groups we set. If effects outside a group were really strong together, the band would be wider.
 - Doubt about the facts of a country. They are taken as exact, also those that are estimated.
 - The world as a whole has no band: 200 runs of all countries would take minutes.
 - What the model leaves out entirely.

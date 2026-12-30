@@ -16,6 +16,7 @@ import type {
   PackedRecord,
 } from '../files';
 import { ALL_COUNTRIES } from '../files';
+import type { PackedTie } from '../ties';
 
 /** Gets a file below public/data. */
 export type Load = (path: string) => Promise<unknown>;
@@ -27,6 +28,8 @@ export interface Library {
   /** Every country that can run, without WORLD, in the order of the list. One file, because one of 180 that fails ends a world run. */
   all(): Promise<readonly Country[]>;
   effects(): Promise<readonly PackedEffect[]>;
+  /** Groups of effects that are likely wrong together, for the ranges. */
+  ties(): Promise<readonly PackedTie[]>;
   episodes(): Promise<readonly PackedEpisode[]>;
   records(iso3: string): Promise<Readonly<Record<FactKey, PackedRecord>>>;
   sources(): Promise<LibraryFile>;
@@ -75,6 +78,7 @@ export function openLibrary(load: Load): Library {
         .map(one => toCountry(one, withShared(files[one.iso3]!, files[WORLD]!)));
     },
     effects: () => get('effects.json'),
+    ties: () => get('ties.json'),
     episodes: () => get('episodes.json'),
     records: async iso3 => {
       const [own, world] = await Promise.all([

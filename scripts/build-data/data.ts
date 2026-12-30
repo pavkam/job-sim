@@ -101,6 +101,18 @@ export const TABLES = {
     'confidence',
     'note',
   ],
+  ties: [
+    'tie_id',
+    'effect_id',
+    'applies_to',
+    'direction',
+    'rho',
+    'rho_low',
+    'rho_high',
+    'basis',
+    'reason',
+    'source_ids',
+  ],
 } as const;
 export type TableId = keyof typeof TABLES;
 /** Columns that a file may leave out. */
@@ -190,6 +202,7 @@ export function readData(root: string): Data {
       checks: read('checks'),
       episode_checks: read('episode_checks', 'episodes/checks'),
       effects: kept,
+      ties: read('ties'),
     },
     groups,
     occupations,

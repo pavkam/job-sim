@@ -106,7 +106,7 @@ export function informalSentence(run: Run, question: Question): string | undefin
     run.scenario.where === WORLD || question.inWorld !== undefined
       ? ''
       : ' The world map counts the same way, but there other countries lose jobs too and buy less from this one.';
-  return `Informal work counts as work here: ${formatPeople(jobs.informal)} of these people lost their job and now live from informal work, which pays less. Their jobs are gone all the same, so ${formatPercent(shareGone(jobs), 1)} of jobs are lost.${alone}`;
+  return `Informal work counts as work here: ${formatPeople(jobs.informal)} of these people lost their job and now live from informal work, which pays less. Their jobs are gone all the same, so ${formatPercent(shareGone(jobs), 1)} of jobs are gone.${alone}`;
 }
 
 export function useInformal(question: Question): string | undefined {

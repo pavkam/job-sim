@@ -9,7 +9,15 @@ import {
 } from '../contract';
 import { exampleHost } from '../engine/example';
 import { jobsGone, jobsIn, jobsOf } from './jobsGone';
-import { abroadWords, behindGone, goneAbroad, stepsOf, whyGoneIn, type WhyGone } from './whyGone';
+import {
+  abroadWords,
+  behindGone,
+  goneAbroad,
+  oversoldWords,
+  stepsOf,
+  whyGoneIn,
+  type WhyGone,
+} from './whyGone';
 
 const simulator = exampleHost() as unknown as Simulator;
 const MONTH = 100;
@@ -93,4 +101,14 @@ test('the hint claims nothing where the others are no reason, and no nonsense wh
   expect(abroadWords(lost(10, 30), 1, 'share')).toBe(
     'Other countries buy less, which cost 3% of jobs. New jobs made up for part of it',
   );
+});
+
+test('where the sources do not fit each other, the part from abroad is only roughly known, and the reason is said', () => {
+  const why = lost(164, 32);
+  expect(oversoldWords(why.run, 'Taiwan')).toBeUndefined();
+  const run = { ...why.run, exportsOversold: { share: 0.04, sectors: ['electronics'] } };
+  expect(abroadWords({ ...why, run }, 1, 'share')).toBe(
+    '≈ 3 of these 16 because other countries buy less',
+  );
+  expect(oversoldWords(run, 'Taiwan')).toContain('too small to make 4% of what it sells abroad');
 });

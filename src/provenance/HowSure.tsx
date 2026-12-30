@@ -73,6 +73,9 @@ export function HowSure({ question, ranges, sure, failed, wanted, settled }: Pro
         </p>
       )}
       <p className={styles.soft}>
+        Causes that were measured together are varied together. How strongly is our judgement.
+      </p>
+      <p className={styles.soft}>
         What the model leaves out isn’t in this range. In real crises it was sometimes far off:{' '}
         <Link to="/how-it-works" state={{ to: 'crises' }}>
           see three of them

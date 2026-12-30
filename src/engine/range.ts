@@ -18,6 +18,7 @@ import {
 import type { PackedEffect } from './files';
 import { EVIDENCE_ONLY, markBorrowed } from './model/effects';
 import { hash, random } from './random';
+import { tiePositions, type Tie } from './ties';
 
 export const DRAWS = 200;
 const SHARE = 0.9;
@@ -68,7 +69,12 @@ interface Draws {
   readonly records: (k: number) => PackedEffect[];
 }
 
-function drawsOf(country: Country, records: readonly PackedEffect[], count: number): Draws {
+function drawsOf(
+  country: Country,
+  records: readonly PackedEffect[],
+  count: number,
+  ties: readonly Tie[] = [],
+): Draws {
   // The same ends as the (i) shows. All rows of an effect, one for each income band, move together.
   const known = records.map(record => markBorrowed(record, country));
   const varied = [
@@ -81,7 +87,12 @@ function drawsOf(country: Country, records: readonly PackedEffect[], count: numb
         .map(({ id }) => id),
     ),
   ];
-  const positions = new Map(varied.map(id => [id, positionsOf(country.iso3, id, count)]));
+  const positions = tiePositions(
+    country.iso3,
+    new Map(varied.map(id => [id, positionsOf(country.iso3, id, count)])),
+    ties,
+    count,
+  );
   return {
     known,
     varied,
@@ -120,8 +131,9 @@ export function differencesFrom(
   other: Scenario,
   records: readonly PackedEffect[],
   simulate: Simulate,
+  ties: readonly Tie[] = [],
 ): (scenario: Scenario) => DifferenceWork {
-  const draws = drawsOf(country, records, DIFFERENCE_DRAWS);
+  const draws = drawsOf(country, records, DIFFERENCE_DRAWS, ties);
   // The first is the main run, then one for each draw.
   const rowsOf = (k: number): readonly PackedEffect[] => (k === 0 ? records : draws.records(k - 1));
   const others: Float32Array[][] = [];
@@ -185,8 +197,9 @@ export function beginRange(
   scenario: Scenario,
   records: readonly PackedEffect[],
   simulate: (records: readonly PackedEffect[]) => Run,
+  ties: readonly Tie[] = [],
 ): RangeWork {
-  const { known, varied, records: recordsOf } = drawsOf(country, records, DRAWS);
+  const { known, varied, records: recordsOf } = drawsOf(country, records, DRAWS, ties);
   const main = seriesOf(simulate(records));
   const entries = main[0]!.length;
   const drawn = main.map(() => new Float32Array(entries * DRAWS));

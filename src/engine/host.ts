@@ -21,6 +21,7 @@ import { explainFacts, explainRun, withSources, type Sources } from './explain';
 import { beginRun, simulate, simulatePaced } from './model/run';
 import { beginRange, differencesFrom, type DifferenceWork, type RangeWork } from './range';
 import { TAXONOMY } from './taxonomy';
+import { tiesFrom } from './ties';
 import { paceFor, type Pace } from './pace';
 import { runWorldPaced, scenarioIn, type LinkedWorld, type Report } from './world';
 
@@ -131,18 +132,31 @@ export function createHost(load: Load): Host {
     return simulatePaced(country, scenario, effects, TAXONOMY, report, pace);
   }, 2);
   const ranged = keepLast(async (scenario: Scenario): Promise<RangeWork> => {
-    const [country, effects] = await Promise.all([
+    const [country, effects, ties] = await Promise.all([
       library.country(scenario.where),
       library.effects(),
+      library.ties(),
     ]);
-    return beginRange(country, scenario, effects, records =>
-      simulate(country, scenario, records, TAXONOMY),
+    return beginRange(
+      country,
+      scenario,
+      effects,
+      records => simulate(country, scenario, records, TAXONOMY),
+      tiesFrom(ties),
     );
   });
   const compared = keepLast(async (other: Scenario) => {
-    const [country, effects] = await Promise.all([library.country(other.where), library.effects()]);
-    const begin = differencesFrom(country, other, effects, (scenario, records) =>
-      simulate(country, scenario, records, TAXONOMY),
+    const [country, effects, ties] = await Promise.all([
+      library.country(other.where),
+      library.effects(),
+      library.ties(),
+    ]);
+    const begin = differencesFrom(
+      country,
+      other,
+      effects,
+      (scenario, records) => simulate(country, scenario, records, TAXONOMY),
+      tiesFrom(ties),
     );
     const works = new Map<string, DifferenceWork>();
     return (scenario: Scenario): DifferenceWork => {

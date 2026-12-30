@@ -25,7 +25,7 @@ export interface SeriesRange {
 
 /**
  * How it is made: the same scenario is run `draws` times. Each time every effect gets a strength between its low and its high,
- * mostly near our best guess, independent of the others. In each month, `share` of these runs lie between `low` and `high`,
+ * mostly near our best guess; effects in one group of data/ties move together, the others independently. In each month, `share` of these runs lie between `low` and `high`,
  * as many above as below.
  *
  * What it isn't: a probability that reality ends up there. Many of the ends are our own judgement, facts are taken as exact,

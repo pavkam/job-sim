@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import type { ReactElement, ReactNode } from 'react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router';
@@ -12,6 +12,7 @@ import { scenarioFor, useScenario } from '../curves/useScenario';
 import { exampleCountry, exampleHost } from '../engine/example';
 import { StageClock } from './clock';
 import { ComparedWith } from './ComparedWith';
+import { useComparing } from './comparing';
 import { MoneyChart } from './MoneyChart';
 import { OtherContext } from './other';
 import { roughChange, roughMoney } from './rough';
@@ -275,6 +276,23 @@ test('the menu offers to stop only while something is compared, and never "Nothi
   const offered = await menu(/Compared with/);
   expect(offered.at(-1)).toBe('Stop comparing');
   expect(offered).not.toContain('Nothing');
+});
+
+test('opened from the menu of a phone, the list takes the focus and gives it back', async () => {
+  useScenario.getState().watch();
+  show(
+    <MemoryRouter initialEntries={['/country/USA/watch']}>
+      <button type="button">Menu</button>
+      <ComparedWith />
+    </MemoryRouter>,
+  );
+  const opener = screen.getByRole('button', { name: 'Menu' });
+  act(() => useComparing.getState().openFrom(opener));
+  const list = screen.getByRole('list', { name: 'Other futures' });
+  expect(list.contains(document.activeElement)).toBe(true);
+  await userEvent.keyboard('{Escape}');
+  expect(screen.queryByRole('list', { name: 'Other futures' })).toBeNull();
+  expect(document.activeElement).toBe(opener);
 });
 
 test('an answer is only named where it is in force: not over the world, and again back in the country', () => {

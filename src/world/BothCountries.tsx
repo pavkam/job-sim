@@ -16,6 +16,7 @@ import {
   informalIn,
   jobsGoneAt,
   oneDecimalShare,
+  sizeWords,
   smallerAt,
   twoWords,
 } from './twoCountries';
@@ -182,7 +183,7 @@ function OneCountry({
       <p className={styles.name} title={name}>
         {name}
       </p>
-      <p className={styles.smaller}>{oneDecimalShare(smallerAt(run, month))}% smaller</p>
+      <p className={styles.smaller}>{sizeWords(run, month)}</p>
       <ChangeBar now={1 - smallerAt(run, month)} start={1} />
       {hasJobs && (
         <p className={styles.jobs}>{sayWhole(jobsGoneAt(run, month) / 100)} of jobs gone</p>

@@ -85,7 +85,7 @@ test('Working people says that informal work counts, and how many jobs are gone 
   const ask = (figure: SimulatedFigure, where = 'USA') =>
     ({ kind: 'simulated', scenario: { ...run.scenario, where }, month: 0, figure }) as const;
   const employed = ask({ of: 'metric', id: 'employed' });
-  expect(informalSentence(turned(0.06), employed)).toContain('so 6% of jobs are lost.');
+  expect(informalSentence(turned(0.06), employed)).toContain('so 6% of jobs are gone.');
   // On the map the others buy less too, so the number there is a little higher.
   expect(informalSentence(turned(0.06), employed)).toContain('The world map counts the same way');
   const world = { ...turned(0.06), scenario: { ...run.scenario, where: WORLD } };

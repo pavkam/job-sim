@@ -48,6 +48,7 @@ function dataWith(tables: Partial<Data['tables']>): Data {
       checks: [],
       episode_checks: [],
       effects: [],
+      ties: [],
       ...tables,
     },
     groups: [],

@@ -20,3 +20,5 @@ For proofs (the lead, 2026-12-30). Every effect is drawn within its range on its
 - The team's own rules in `model.csv`: no shared evidence.
 - Policy settings without a range.
 - `informal_absorption_share`: weakly tied to crowding through the same coefficient, but it can't sit in two groups.
+
+**How much it changes.** With these groups the 90% bands of GDP and jobs in 2045 move by −15% to +18% of their width (USA, Germany, India and Brazil, three stories). An upper bound, every effect tied toward harm, makes them about twice as wide; nobody measured such a tie, so we don't use it.

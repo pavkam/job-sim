@@ -4,7 +4,7 @@ import { useCountry, useLoaded, useSimulator } from '../app/simulator';
 import { withArticle } from '../app/names';
 import { windowSize } from '../app/bigScreen';
 import { BothCountries, TwoWhy } from '../world/BothCountries';
-import { harderMonth, oneDecimalShare, smallerAt } from '../world/twoCountries';
+import { harderMonth, sizeWords } from '../world/twoCountries';
 import styles from './stage.module.css';
 import { dateWords } from './words';
 import type { StageClock } from './clock';
@@ -36,12 +36,11 @@ export function PairLine({
   );
   const { month: at } = harderMonth(run, other.run);
   const { month, year } = dateWords(run, at);
-  const smaller = (of: Run) => `${oneDecimalShare(smallerAt(of, at))}%`;
   return (
     <div className={styles.caption}>
       {small
-        ? `${month.slice(0, 3)} ${year}: economy ${smaller(run)} smaller, ${withArticle(other.name)} ${smaller(other.run)}.`
-        : `In ${month} ${year} the economy is ${smaller(run)} smaller, in ${withArticle(other.name)} ${smaller(other.run)}.`}{' '}
+        ? `${month.slice(0, 3)} ${year}: economy ${sizeWords(run, at)}, ${withArticle(other.name)} ${sizeWords(other.run, at, run)}.`
+        : `In ${month} ${year} the economy is ${sizeWords(run, at)}, in ${withArticle(other.name)} ${sizeWords(other.run, at, run)}.`}{' '}
       <TwoWhy
         own={run}
         other={other.run}

@@ -1,0 +1,101 @@
+/* Two runs on a phone, their numbers in two columns (DESIGN.md, "Two countries"). */
+.pair {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-rows: 24px auto minmax(0, 1fr) 44px;
+  padding: 0 var(--space-2);
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+}
+
+.head,
+.rows button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.5rem 5.5rem;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.head {
+  min-height: 44px;
+  border-bottom: 1.5px solid var(--ink);
+  line-height: 16px;
+}
+
+.head > :not(button),
+.rows button > :not(:first-child) {
+  text-align: right;
+}
+
+.head > :not(button) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.head button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+.head b,
+.rows b {
+  font-weight: var(--weight-strong);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  /* A shade at the lower edge while there is more below. At the end the ground, which scrolls along, covers it. */
+  background:
+    linear-gradient(to top, var(--ground) 40%, transparent) bottom / 100% 40px no-repeat local,
+    linear-gradient(to top, color-mix(in srgb, var(--ink) 16%, transparent), transparent) bottom /
+      100% 18px no-repeat scroll;
+  list-style: none;
+}
+
+.rows li + li {
+  border-top: 1px solid var(--line);
+}
+
+.rows button {
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rows small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.rows .part {
+  padding: 12px 0 4px;
+  color: var(--ink-soft);
+}
+
+.said {
+  min-height: 0;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}

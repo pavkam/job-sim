@@ -16,6 +16,7 @@ import type {
 } from '../../src/engine/files.ts';
 import type { FormulaPart, MethodRecord, NumberSource } from '../../src/contract/provenance.ts';
 import { ALL_COUNTRIES, listOf, toEffect } from '../../src/engine/files.ts';
+import type { PackedTie } from '../../src/engine/ties.ts';
 import { checkIds, episodeId, factId, placeOf, rowsBy, wholeId } from './check.ts';
 import type { Coverage } from './coverage.ts';
 import { isOwnCheck } from './entered.ts';
@@ -231,6 +232,41 @@ export function writeApp(data: Data, coverage: Coverage, folder: string, root: s
     'effects.json',
     data.tables.effects.map(({ cells }) => toEffect(cells)),
   );
+  save(
+    'ties.json',
+    data.tables.ties.map(({ cells }) => toTie(cells, data.tables.effects)),
+  );
+}
+
+/** Reads a row of data/ties. A tie of an effect that doesn't exist, or a loading outside its own range, stops the build. */
+function toTie(cells: Readonly<Record<string, string>>, effects: readonly Row[]): PackedTie {
+  const effect = text(cells, 'effect_id');
+  if (!effects.some(row => row.cells.effect_id === effect)) {
+    throw new Error(`data/ties: no effect ${effect}`);
+  }
+  const [loading, low, high] = ['rho', 'rho_low', 'rho_high'].map(column =>
+    Number(text(cells, column)),
+  );
+  const direction = Number(text(cells, 'direction'));
+  if (
+    !(direction === 1 || direction === -1) ||
+    !(0 <= low! && low! <= loading! && loading! <= high! && high! <= 1)
+  ) {
+    throw new Error(
+      `data/ties: ${effect} needs direction 1 or -1 and 0 <= rho_low <= rho <= rho_high <= 1`,
+    );
+  }
+  return {
+    tie: text(cells, 'tie_id'),
+    effect,
+    direction,
+    loading: loading!,
+    low: low!,
+    high: high!,
+    basis: text(cells, 'basis'),
+    reason: text(cells, 'reason'),
+    sources: listOf(text(cells, 'source_ids')),
+  };
 }
 
 const NUMBERS = [

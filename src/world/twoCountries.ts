@@ -86,6 +86,17 @@ export const stillWorkingAt = (run: Run, month: number) => {
   return start > 0 ? working / start : 1;
 };
 
+/** "4.2% smaller", and "1.3% larger" where the economy grew. After a number that shares the direction, only "3.9%". */
+export function sizeWords(run: Run, month: number, after?: Run): string {
+  const smaller = smallerAt(run, month);
+  const isLarger = (share: number) => Number(tenth(share)) < 0;
+  const amount = `${tenth(Math.abs(smaller))}%`;
+  if (after && isLarger(smallerAt(after, month)) === isLarger(smaller)) {
+    return amount;
+  }
+  return `${amount} ${isLarger(smaller) ? 'larger' : 'smaller'}`;
+}
+
 /** The month the economy of a run is lowest, and how much smaller it is then. */
 function lowest(run: Run): { readonly month: number; readonly smaller: number } {
   let month = 0;

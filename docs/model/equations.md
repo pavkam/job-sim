@@ -274,6 +274,24 @@ What follows a loss of jobs ([Homes, loans and banks](homes.md), [Health and cri
 
 **D2. Nobody who died comes back**: the people in the place of early deaths never fall from one month to the next. Identity.
 
+## Ranges
+
+The band around a line is the spread of 200 runs, each with every effect drawn between its low and its high ([Ranges](ranges.md)). Effects measured in the same crises or working through the same channel are likely wrong together, so they are drawn together (data/ties, by research). With $u_i$ an effect's own evenly spread position, $v_g$ its group's, $\ell_i$ its loading and $d_i = \pm 1$ its direction in the group, the position used is
+
+$$
+p_i = \Phi\big(d_i\,\ell_i\,\Phi^{-1}(v_g) + \sqrt{1 - \ell_i^2}\;\Phi^{-1}(u_i)\big),
+$$
+
+a one-factor Gaussian copula. Proofs in [ties.test.ts](../../src/engine/proofs/ties.test.ts):
+
+**T1. An effect in no group draws as before, to the bit**, and so does one with loading 0. The middle line uses the best guesses and no draw, so it never moves. Identity.
+
+**T2. Each tied effect keeps its own spread**: $p_i$ is uniform on 0 to 1, so the strength keeps its low, best guess and high. Identity.
+
+**T3. Members move together as their loadings say**: the normal scores of two members correlate by $d_i d_j \ell_i \ell_j$, and with nothing outside the group. Identity; the loadings themselves are judgement, almost all of them.
+
+**T4. The same country and ties give the same draws.** Identity.
+
 ## Open findings
 
 | | Rule | Smallest case | Where | Status |

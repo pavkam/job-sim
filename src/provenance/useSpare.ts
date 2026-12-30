@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useLoaded, useSimulator } from '../app/simulator';
-import { WORLD, type MetricId, type Scenario, type Simulator } from '../contract';
+import { WORLD, type Explanation, type MetricId, type Scenario, type Simulator } from '../contract';
 import type { Simulated } from './chain';
 import { baselineOf } from './words';
 
@@ -28,6 +28,9 @@ export function useSpare({ figure, scenario, month, inWorld }: Simulated): boole
   );
   return useLoaded(promise).value ?? false;
 }
+
+const amountOf = ({ causes }: Explanation, id: string) =>
+  causes.find(({ cause }) => cause.id === id)?.amount ?? 0;
 
 export async function hasSpare(
   simulator: Pick<Simulator, 'explain'>,
@@ -57,6 +60,12 @@ export async function hasSpare(
   return (
     change > baseline * 0.001 &&
     (capacity.value ?? 0) > value &&
+    // Each cause has to stay, not only their sum: where two of them make up for each other, spare room is not the reason.
+    [more, less].every(other =>
+      [...new Set([...gdp.causes, ...other.causes].map(({ cause }) => cause.id))].every(
+        id => Math.abs(amountOf(other, id) - amountOf(gdp, id)) <= change * HARDLY,
+      ),
+    ) &&
     [more, less].every(other => Math.abs((other.value ?? 0) - value) <= change * HARDLY)
   );
 }
