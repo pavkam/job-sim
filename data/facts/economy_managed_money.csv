@@ -1,0 +1,584 @@
+iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note
+ABW,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Aruba, row ""Conventional peg"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+AFG,currency_arrangement,crawl_like,1,share,2021,imf_ar_2026,"Appendix II.9, pp. 19-23: Afghanistan, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1. The IMF classified it as of April 2021"
+AGO,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Angola, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+ALB,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Albania, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+AND,currency_arrangement,foreign,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Andorra, row ""No separate legal tender"", column ""Exchange rate anchor, euro""",measured,m_managed_money,"Preliminary, by the table's note 1"
+ARE,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: United Arab Emirates, row ""Conventional peg"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+ARG,currency_arrangement,managed,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Argentina, row ""Other managed arrangement"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+ARM,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Armenia, row ""Stabilized arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+ATG,currency_arrangement,board,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Antigua and Barbuda, row ""Currency board"", column ""Exchange rate anchor, US dollar"", ECCU",measured,m_managed_money,"Preliminary, by the table's note 1"
+AUS,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Australia, row ""Free floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+AUT,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Austria, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+AZE,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Azerbaijan, row ""Stabilized arrangement"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+BDI,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Burundi, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+BEL,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Belgium, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+BEN,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Benin, row ""Conventional peg"", column ""Exchange rate anchor, euro"", WAEMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+BFA,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Burkina Faso, row ""Conventional peg"", column ""Exchange rate anchor, euro"", WAEMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+BGD,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Bangladesh, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+BHR,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Bahrain, row ""Conventional peg"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+BHS,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: The Bahamas, row ""Conventional peg"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+BIH,currency_arrangement,board,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Bosnia and Herzegovina, row ""Currency board"", column ""Exchange rate anchor, euro""",measured,m_managed_money,"Preliminary, by the table's note 1"
+BLR,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Belarus, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+BLZ,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Belize, row ""Conventional peg"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+BOL,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Bolivia, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+BRA,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Brazil, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+BRB,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Barbados, row ""Conventional peg"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+BRN,currency_arrangement,board,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Brunei Darussalam, row ""Currency board"", column ""Exchange rate anchor, other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+BTN,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Bhutan, row ""Conventional peg"", column ""Exchange rate anchor, other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+BWA,currency_arrangement,crawling,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Botswana, row ""Crawling peg"", column ""Exchange rate anchor, composite""",measured,m_managed_money,"Preliminary, by the table's note 1"
+CAF,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Central Afircan Rep., row ""Conventional peg"", column ""Exchange rate anchor, euro"", CEMAC",measured,m_managed_money,"Preliminary, by the table's note 1"
+CAN,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Canada, row ""Free floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+CHE,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Switzerland, row ""Floating"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+CHL,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Chile, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+CHN,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: China, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+CIV,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Côte d’Ivoire, row ""Conventional peg"", column ""Exchange rate anchor, euro"", WAEMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+CMR,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Cameroon, row ""Conventional peg"", column ""Exchange rate anchor, euro"", CEMAC",measured,m_managed_money,"Preliminary, by the table's note 1"
+COD,currency_arrangement,managed,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Democratic Rep. of the Congo, row ""Other managed arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+COG,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Rep. of Congo, row ""Conventional peg"", column ""Exchange rate anchor, euro"", CEMAC",measured,m_managed_money,"Preliminary, by the table's note 1"
+COL,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Colombia, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+COM,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Comoros, row ""Conventional peg"", column ""Exchange rate anchor, euro""",measured,m_managed_money,"Preliminary, by the table's note 1"
+CPV,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Cabo Verde, row ""Conventional peg"", column ""Exchange rate anchor, euro""",measured,m_managed_money,"Preliminary, by the table's note 1"
+CRI,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Costa Rica, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+CUW,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Curaçao and Saint Maarten, row ""Conventional peg"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+CYP,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Cyprus, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+CZE,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Czech Republic, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+DEU,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Germany, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+DJI,currency_arrangement,board,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Djibouti, row ""Currency board"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+DMA,currency_arrangement,board,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Dominica, row ""Currency board"", column ""Exchange rate anchor, US dollar"", ECCU",measured,m_managed_money,"Preliminary, by the table's note 1"
+DNK,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Denmark, row ""Conventional peg"", column ""Exchange rate anchor, euro""",measured,m_managed_money,"Preliminary, by the table's note 1"
+DOM,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Dominican Republic, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+DZA,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Algeria, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+ECU,currency_arrangement,foreign,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Ecuador, row ""No separate legal tender"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+EGY,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Egypt, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+ERI,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Eritrea, row ""Conventional peg"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+ESP,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Spain, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+EST,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Estonia, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+ETH,currency_arrangement,managed,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Ethiopia, row ""Other managed arrangement"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+FIN,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Finland, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+FJI,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Fiji, row ""Conventional peg"", column ""Exchange rate anchor, composite""",measured,m_managed_money,"Preliminary, by the table's note 1"
+FRA,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: France, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+FSM,currency_arrangement,foreign,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Micronesia, row ""No separate legal tender"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+GAB,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Gabon, row ""Conventional peg"", column ""Exchange rate anchor, euro"", CEMAC",measured,m_managed_money,"Preliminary, by the table's note 1"
+GBR,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: United Kingdom, row ""Free floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+GEO,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Georgia, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+GHA,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Ghana, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+GIN,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Guinea, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+GMB,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: The Gambia, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+GNB,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Guinea-Bissau, row ""Conventional peg"", column ""Exchange rate anchor, euro"", WAEMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+GNQ,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Equatorial Guinea, row ""Conventional peg"", column ""Exchange rate anchor, euro"", CEMAC",measured,m_managed_money,"Preliminary, by the table's note 1"
+GRC,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Greece, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+GRD,currency_arrangement,board,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Grenada, row ""Currency board"", column ""Exchange rate anchor, US dollar"", ECCU",measured,m_managed_money,"Preliminary, by the table's note 1"
+GTM,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Guatemala, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+GUY,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Guyana, row ""Stabilized arrangement"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+HKG,currency_arrangement,board,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Hong Kong SAR, row ""Currency board"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+HND,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Honduras, row ""Crawl-like arrangement"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+HRV,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Croatia, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+HTI,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Haiti, row ""Stabilized arrangement"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+HUN,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Hungary, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+IDN,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Indonesia, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+IND,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: India, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+IRL,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Ireland, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+IRN,currency_arrangement,managed,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Iran, row ""Other managed arrangement"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+IRQ,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Iraq, row ""Conventional peg"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+ISL,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Iceland, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+ISR,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Israel, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+ITA,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Italy, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+JAM,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Jamaica, row ""Stabilized arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+JOR,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Jordan, row ""Conventional peg"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+JPN,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Japan, row ""Free floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+KAZ,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Kazakhstan, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+KEN,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Kenya, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+KGZ,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Kyrgyz Rep, row ""Crawl-like arrangement"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+KHM,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Cambodia, row ""Stabilized arrangement"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+KIR,currency_arrangement,foreign,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Kiribati, row ""No separate legal tender"", column ""Exchange rate anchor, other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+KNA,currency_arrangement,board,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: St. Kitts and Nevis, row ""Currency board"", column ""Exchange rate anchor, US dollar"", ECCU",measured,m_managed_money,"Preliminary, by the table's note 1"
+KOR,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Korea, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+KWT,currency_arrangement,managed,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Kuwait, row ""Other managed arrangement"", column ""Exchange rate anchor, composite""",measured,m_managed_money,"Preliminary, by the table's note 1"
+LAO,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Lao P.D.R., row ""Crawl-like arrangement"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+LBN,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Lebanon, row ""Stabilized arrangement"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+LBR,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Liberia, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+LBY,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Libya, row ""Conventional peg"", column ""Exchange rate anchor, composite""",measured,m_managed_money,"Preliminary, by the table's note 1"
+LCA,currency_arrangement,board,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: St. Lucia, row ""Currency board"", column ""Exchange rate anchor, US dollar"", ECCU",measured,m_managed_money,"Preliminary, by the table's note 1"
+LIE,currency_arrangement,foreign,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Liechtenstein, row ""No separate legal tender"", column ""Exchange rate anchor, other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+LKA,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Sri Lanka, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+LSO,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Lesotho, row ""Conventional peg"", column ""Exchange rate anchor, other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+LTU,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Lithuania, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+LUX,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Luxembourg, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+LVA,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Latvia, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+MAC,currency_arrangement,board,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Macao SAR, row ""Currency board"", column ""Exchange rate anchor, other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+MAR,currency_arrangement,band,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Morocco, row ""Pegged exchange rate within horizontal bands"", column ""Exchange rate anchor, composite""",measured,m_managed_money,"Preliminary, by the table's note 1"
+MDA,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Moldova, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+MDG,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Madagascar, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+MDV,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Maldives, row ""Stabilized arrangement"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+MEX,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Mexico, row ""Free floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+MHL,currency_arrangement,foreign,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Marshall Islands, row ""No separate legal tender"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+MKD,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: North Macedonia, row ""Stabilized arrangement"", column ""Exchange rate anchor, euro""",measured,m_managed_money,"Preliminary, by the table's note 1"
+MLI,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Mali, row ""Conventional peg"", column ""Exchange rate anchor, euro"", WAEMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+MLT,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Malta, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+MMR,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Myanmar, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+MNE,currency_arrangement,foreign,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Montenegro, row ""No separate legal tender"", column ""Exchange rate anchor, euro""",measured,m_managed_money,"Preliminary, by the table's note 1"
+MNG,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Mongolia, row ""Stabilized arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+MOZ,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Mozambique, row ""Stabilized arrangement"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+MRT,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Mauritania, row ""Stabilized arrangement"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+MUS,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Mauritius, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+MWI,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Malawi, row ""Stabilized arrangement"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+MYS,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Malaysia, row ""Floating"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+NAM,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Namibia, row ""Conventional peg"", column ""Exchange rate anchor, other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+NER,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Niger, row ""Conventional peg"", column ""Exchange rate anchor, euro"", WAEMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+NGA,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Nigeria, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+NIC,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Nicaragua, row ""Stabilized arrangement"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+NLD,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: The Netherlands, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+NOR,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Norway, row ""Free floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+NPL,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Nepal, row ""Conventional peg"", column ""Exchange rate anchor, other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+NRU,currency_arrangement,foreign,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Nauru, row ""No separate legal tender"", column ""Exchange rate anchor, other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+NZL,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: New Zealand, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+OMN,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Oman, row ""Conventional peg"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+PAK,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Pakistan, row ""Crawl-like arrangement"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+PAN,currency_arrangement,foreign,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Panama, row ""No separate legal tender"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+PER,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Peru, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+PHL,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Philippines, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+PLW,currency_arrangement,foreign,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Palau, row ""No separate legal tender"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+PNG,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Papua New Guinea, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+POL,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Poland, row ""Free floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+PRT,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Portugal, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+PRY,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Paraguay, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+QAT,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Qatar, row ""Conventional peg"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+ROU,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Romania, row ""Stabilized arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+RUS,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Russia, row ""Free floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+RWA,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Rwanda, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+SAU,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Saudi Arabia, row ""Conventional peg"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+SDN,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Sudan, row ""Stabilized arrangement"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+SEN,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Senegal, row ""Conventional peg"", column ""Exchange rate anchor, euro"", WAEMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+SGP,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Singapore, row ""Crawl-like arrangement"", column ""Exchange rate anchor, composite""",measured,m_managed_money,"Preliminary, by the table's note 1"
+SLB,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Solomon Islands, row ""Crawl-like arrangement"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+SLE,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Sierra Leone, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+SLV,currency_arrangement,foreign,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: El Salvador, row ""No separate legal tender"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+SMR,currency_arrangement,foreign,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: San Marino, row ""No separate legal tender"", column ""Exchange rate anchor, euro""",measured,m_managed_money,"Preliminary, by the table's note 1"
+SOM,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Somalia, row ""Free floating"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+SRB,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Serbia, row ""Stabilized arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+SSD,currency_arrangement,managed,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: South Sudan, row ""Other managed arrangement"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+STP,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: São Tomé and Príncipe, row ""Conventional peg"", column ""Exchange rate anchor, euro""",measured,m_managed_money,"Preliminary, by the table's note 1"
+SUR,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Suriname, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+SVK,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Slovak Rep., row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+SVN,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Slovenia, row ""Free floating"", column ""Other"", EMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+SWE,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Sweden, row ""Free floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+SWZ,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Eswatini, row ""Conventional peg"", column ""Exchange rate anchor, other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+SXM,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Curaçao and Saint Maarten, row ""Conventional peg"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+SYC,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Seychelles, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+SYR,currency_arrangement,managed,1,share,2017,imf_ar_2026,"Appendix II.9, pp. 19-23: Syria, row ""Other managed arrangement"", column ""Exchange rate anchor, composite""",measured,m_managed_money,"Preliminary, by the table's note 1. The IMF classified it as of April 2017"
+TCD,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Chad, row ""Conventional peg"", column ""Exchange rate anchor, euro"", CEMAC",measured,m_managed_money,"Preliminary, by the table's note 1"
+TGO,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Togo, row ""Conventional peg"", column ""Exchange rate anchor, euro"", WAEMU",measured,m_managed_money,"Preliminary, by the table's note 1"
+THA,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Thailand, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+TJK,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Tajikistan, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+TKM,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Turkmenistan, row ""Conventional peg"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+TLS,currency_arrangement,foreign,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Timor-Leste, row ""No separate legal tender"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+TON,currency_arrangement,managed,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Tonga, row ""Other managed arrangement"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+TTO,currency_arrangement,stabilised,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Trinidad and Tobago, row ""Stabilized arrangement"", column ""Exchange rate anchor, US dollar""",measured,m_managed_money,"Preliminary, by the table's note 1"
+TUN,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Tunisia, row ""Crawl-like arrangement"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+TUR,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Türkiye, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+TUV,currency_arrangement,foreign,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Tuvalu, row ""No separate legal tender"", column ""Exchange rate anchor, other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+TZA,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Tanzania, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+UGA,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Uganda, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+UKR,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Ukraine, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+URY,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Uruguay, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+USA,currency_arrangement,free,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: United States, row ""Free floating"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+UZB,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Uzbekistan, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+VCT,currency_arrangement,board,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: St. Vincent and the Grenadines, row ""Currency board"", column ""Exchange rate anchor, US dollar"", ECCU",measured,m_managed_money,"Preliminary, by the table's note 1"
+VEN,currency_arrangement,managed,1,share,2021,imf_ar_2026,"Appendix II.9, pp. 19-23: Venezuela, row ""Other managed arrangement"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1. The IMF classified it as of April 2021"
+VNM,currency_arrangement,crawl_like,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Vietnam, row ""Crawl-like arrangement"", column ""Exchange rate anchor, composite""",measured,m_managed_money,"Preliminary, by the table's note 1"
+VUT,currency_arrangement,managed,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Vanuatu, row ""Other managed arrangement"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+WSM,currency_arrangement,peg,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Samoa, row ""Conventional peg"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+XKX,currency_arrangement,foreign,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Kosovo, row ""No separate legal tender"", column ""Exchange rate anchor, euro""",measured,m_managed_money,"Preliminary, by the table's note 1"
+YEM,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Yemen, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+ZAF,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: South Africa, row ""Floating"", column ""Inflation-targeting framework""",measured,m_managed_money,"Preliminary, by the table's note 1"
+ZMB,currency_arrangement,floating,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Zambia, row ""Floating"", column ""Other""",measured,m_managed_money,"Preliminary, by the table's note 1"
+ZWE,currency_arrangement,managed,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Zimbabwe, row ""Other managed arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,"Preliminary, by the table's note 1"
+ABW,inflation_this_year,,0.01782,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.3%
+AFG,inflation_this_year,,0.03593,share,2025,imf_weo_2026_prices,"WEO PCPIPCH, 2025",modelled,,From December to December: 7.6%
+AGO,inflation_this_year,,0.10561,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 9.3%
+ALB,inflation_this_year,,0.03174,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.6%
+AND,inflation_this_year,,0.04048,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.8%
+ARE,inflation_this_year,,0.045,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.5%
+ARG,inflation_this_year,,0.32497,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 29.5%
+ARM,inflation_this_year,,0.04583,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.8%
+ATG,inflation_this_year,,0.03623,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.5%
+AUS,inflation_this_year,,0.03862,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.8%
+AUT,inflation_this_year,,0.03104,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.5%
+AZE,inflation_this_year,,0.058,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 6.0%
+BDI,inflation_this_year,,0.10501,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 12.6%
+BEL,inflation_this_year,,0.03787,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.4%
+BEN,inflation_this_year,,0.00788,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.6%
+BFA,inflation_this_year,,0.021,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.7%
+BGD,inflation_this_year,,0.0868,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 9.2%
+BGR,inflation_this_year,,0.04909,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 6.5%
+BHR,inflation_this_year,,0.022,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.2%
+BHS,inflation_this_year,,0.03754,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.2%
+BIH,inflation_this_year,,0.05026,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.0%
+BLR,inflation_this_year,,0.05091,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.2%
+BLZ,inflation_this_year,,0.03482,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.5%
+BOL,inflation_this_year,,0.12698,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 14.2%
+BRA,inflation_this_year,,0.04359,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.8%
+BRB,inflation_this_year,,0.02567,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.7%
+BRN,inflation_this_year,,0.008,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 0.8%
+BTN,inflation_this_year,,0.05628,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 7.8%
+BWA,inflation_this_year,,0.07185,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 10.5%
+CAF,inflation_this_year,,0.035,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.4%
+CAN,inflation_this_year,,0.02836,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.2%
+CHE,inflation_this_year,,0.00662,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 1.2%
+CHL,inflation_this_year,,0.03707,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.2%
+CHN,inflation_this_year,,0.01028,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 1.3%
+CIV,inflation_this_year,,0.022,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.3%
+CMR,inflation_this_year,,0.034,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.2%
+COD,inflation_this_year,,0.04251,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 8.7%
+COG,inflation_this_year,,0.04,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.3%
+COL,inflation_this_year,,0.05998,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 6.7%
+COM,inflation_this_year,,0.0395,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 7.4%
+CPV,inflation_this_year,,0.012,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.9%
+CRI,inflation_this_year,,-0.00779,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 0.7%
+CYP,inflation_this_year,,0.0369,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.0%
+CZE,inflation_this_year,,0.02059,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.6%
+DEU,inflation_this_year,,0.02715,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.0%
+DJI,inflation_this_year,,0.02324,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.4%
+DMA,inflation_this_year,,0.027,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.1%
+DNK,inflation_this_year,,0.0175,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.5%
+DOM,inflation_this_year,,0.05122,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.9%
+DZA,inflation_this_year,,0.06177,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.8%
+ECU,inflation_this_year,,0.02015,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.8%
+EGY,inflation_this_year,,0.13276,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 14.3%
+ESP,inflation_this_year,,0.03689,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.9%
+EST,inflation_this_year,,0.02993,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.2%
+ETH,inflation_this_year,,0.11707,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 13.9%
+FIN,inflation_this_year,,0.02353,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.5%
+FJI,inflation_this_year,,0.042,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.8%
+FRA,inflation_this_year,,0.02409,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.4%
+FSM,inflation_this_year,,0.03185,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.2%
+GAB,inflation_this_year,,0.00825,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 1.3%
+GBR,inflation_this_year,,0.03255,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.8%
+GEO,inflation_this_year,,0.05372,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.5%
+GHA,inflation_this_year,,0.0481,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 7.0%
+GIN,inflation_this_year,,0.06333,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 6.9%
+GMB,inflation_this_year,,0.07002,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 6.0%
+GNB,inflation_this_year,,0.025,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.5%
+GNQ,inflation_this_year,,0.03304,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.2%
+GRC,inflation_this_year,,0.0418,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.8%
+GRD,inflation_this_year,,0.01741,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.0%
+GTM,inflation_this_year,,0.03035,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.4%
+GUY,inflation_this_year,,0.04065,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.7%
+HKG,inflation_this_year,,0.019,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 1.5%
+HND,inflation_this_year,,0.056,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 6.7%
+HRV,inflation_this_year,,0.0449,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.3%
+HTI,inflation_this_year,,0.21525,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 16.0%
+HUN,inflation_this_year,,0.0185,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.3%
+IDN,inflation_this_year,,0.0332,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.2%
+IND,inflation_this_year,,0.04969,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.7%
+IRL,inflation_this_year,,0.03415,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.8%
+IRN,inflation_this_year,,0.78588,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 58.8%
+IRQ,inflation_this_year,,0.035,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.0%
+ISL,inflation_this_year,,0.056,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.8%
+ISR,inflation_this_year,,0.01804,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 1.8%
+ITA,inflation_this_year,,0.03299,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.1%
+JAM,inflation_this_year,,0.05948,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.4%
+JOR,inflation_this_year,,0.02454,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.4%
+JPN,inflation_this_year,,0.01955,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.8%
+KAZ,inflation_this_year,,0.10316,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 9.4%
+KEN,inflation_this_year,,0.05964,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 6.7%
+KGZ,inflation_this_year,,0.12662,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 15.0%
+KHM,inflation_this_year,,0.05559,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.8%
+KIR,inflation_this_year,,0.04513,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.1%
+KNA,inflation_this_year,,0.03627,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.6%
+KOR,inflation_this_year,,0.02726,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.8%
+KWT,inflation_this_year,,0.02226,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.3%
+LAO,inflation_this_year,,0.09209,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 12.7%
+LBN,inflation_this_year,,0.14598,share,2025,imf_weo_2026_prices,"WEO PCPIPCH, 2025",modelled,,From December to December: 12.2%
+LBR,inflation_this_year,,0.0588,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 6.9%
+LBY,inflation_this_year,,0.14082,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 21.1%
+LCA,inflation_this_year,,0.02898,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.8%
+LIE,inflation_this_year,,0.00662,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 1.2%
+LKA,inflation_this_year,,0.05273,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 6.5%
+LSO,inflation_this_year,,0.0462,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.5%
+LTU,inflation_this_year,,0.05394,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 7.7%
+LUX,inflation_this_year,,0.03012,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 1.4%
+LVA,inflation_this_year,,0.03558,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.7%
+MAC,inflation_this_year,,0.01831,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 1.8%
+MAR,inflation_this_year,,0.00902,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.1%
+MDA,inflation_this_year,,0.07361,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 9.3%
+MDG,inflation_this_year,,0.08425,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 9.3%
+MDV,inflation_this_year,,0.03998,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.0%
+MEX,inflation_this_year,,0.03844,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.6%
+MHL,inflation_this_year,,0.08625,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 12.2%
+MKD,inflation_this_year,,0.04,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.9%
+MLI,inflation_this_year,,0.03,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.2%
+MLT,inflation_this_year,,0.02384,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.4%
+MMR,inflation_this_year,,0.2,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 20.0%
+MNE,inflation_this_year,,0.03478,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.8%
+MNG,inflation_this_year,,0.11047,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 13.0%
+MOZ,inflation_this_year,,0.05617,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 8.0%
+MRT,inflation_this_year,,0.08,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 9.0%
+MUS,inflation_this_year,,0.04657,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 6.4%
+MWI,inflation_this_year,,0.21938,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 22.9%
+MYS,inflation_this_year,,0.02206,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.6%
+NAM,inflation_this_year,,0.04117,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.0%
+NER,inflation_this_year,,-0.01894,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 8.9%
+NGA,inflation_this_year,,0.15574,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 15.4%
+NIC,inflation_this_year,,0.035,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.0%
+NLD,inflation_this_year,,0.02948,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.9%
+NOR,inflation_this_year,,0.032,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.1%
+NPL,inflation_this_year,,0.03102,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.1%
+NRU,inflation_this_year,,0.0566,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.6%
+NZL,inflation_this_year,,0.04077,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.8%
+OMN,inflation_this_year,,0.032,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.2%
+PAK,inflation_this_year,,0.07054,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 11.1%
+PAN,inflation_this_year,,0.01847,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.5%
+PER,inflation_this_year,,0.03832,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.4%
+PHL,inflation_this_year,,0.05648,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 6.7%
+PLW,inflation_this_year,,0.01696,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.3%
+PNG,inflation_this_year,,0.048,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 6.3%
+POL,inflation_this_year,,0.03247,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.1%
+PRI,inflation_this_year,,0.03082,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.4%
+PRT,inflation_this_year,,0.032,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 6.4%
+PRY,inflation_this_year,,0.03109,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.1%
+QAT,inflation_this_year,,0.03564,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.6%
+ROU,inflation_this_year,,0.08167,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.6%
+RUS,inflation_this_year,,0.06066,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 6.4%
+RWA,inflation_this_year,,0.123,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 12.0%
+SAU,inflation_this_year,,0.01913,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 1.9%
+SDN,inflation_this_year,,0.413,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 43.5%
+SEN,inflation_this_year,,0.01441,share,2025,imf_weo_2026_prices,"WEO PCPIPCH, 2025",modelled,,From December to December: 2.8%
+SGP,inflation_this_year,,0.02317,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.6%
+SLB,inflation_this_year,,0.05149,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 6.1%
+SLE,inflation_this_year,,0.13808,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 19.0%
+SLV,inflation_this_year,,0.027,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.0%
+SMR,inflation_this_year,,0.028,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.8%
+SOM,inflation_this_year,,0.0625,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.8%
+SRB,inflation_this_year,,0.03055,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.0%
+SSD,inflation_this_year,,0.2758,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 42.8%
+STP,inflation_this_year,,0.11007,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 11.7%
+SUR,inflation_this_year,,0.10539,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 12.4%
+SVK,inflation_this_year,,0.03644,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.6%
+SVN,inflation_this_year,,0.03534,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.9%
+SWE,inflation_this_year,,0.011,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 1.7%
+SWZ,inflation_this_year,,0.02878,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.2%
+SYC,inflation_this_year,,0.00902,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.4%
+TCD,inflation_this_year,,-0.00682,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.7%
+TGO,inflation_this_year,,0.0106,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 1.4%
+THA,inflation_this_year,,0.02127,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.0%
+TJK,inflation_this_year,,0.041,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.7%
+TKM,inflation_this_year,,0.05552,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 6.9%
+TLS,inflation_this_year,,0.021,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 2.6%
+TON,inflation_this_year,,0.03828,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 7.1%
+TTO,inflation_this_year,,0.00789,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 1.2%
+TUN,inflation_this_year,,0.0547,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 6.0%
+TUR,inflation_this_year,,0.31185,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 29.9%
+TUV,inflation_this_year,,0.04251,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.3%
+TWN,inflation_this_year,,0.02014,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 1.8%
+TZA,inflation_this_year,,0.03971,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.6%
+UGA,inflation_this_year,,0.04173,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.9%
+UKR,inflation_this_year,,0.08853,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 10.5%
+URY,inflation_this_year,,0.04044,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.5%
+USA,inflation_this_year,,0.03648,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 3.9%
+UZB,inflation_this_year,,0.06858,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 6.9%
+VCT,inflation_this_year,,0.02705,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.0%
+VEN,inflation_this_year,,4.67858,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 336.7%
+VNM,inflation_this_year,,0.04721,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.3%
+VUT,inflation_this_year,,0.02763,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.2%
+WSM,inflation_this_year,,0.014,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.8%
+YEM,inflation_this_year,,0.05,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,
+ZAF,inflation_this_year,,0.04402,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 5.4%
+ZMB,inflation_this_year,,0.08,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 7.8%
+ZWE,inflation_this_year,,0.04018,share,2026,imf_weo_2026_prices,"WEO PCPIPCH, 2026",modelled,,From December to December: 4.4%
+AGO,loan_rate_follows,,0.362,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M10",estimated,m_loan_rate_follows,"Against the central bank's rate, 142 pairs of months, correlation 0.27"
+AIA,loan_rate_follows,,0.115,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against its discount rate, 141 pairs of months, correlation 0.07"
+ALB,loan_rate_follows,,0.393,ratio,2025,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2025-M09",estimated,m_loan_rate_follows,"Against the central bank's rate, 129 pairs of months, correlation 0.27"
+ARG,loan_rate_follows,,0.96,ratio,2025,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2025-M06",estimated,m_loan_rate_follows,"Against the central bank's rate, 126 pairs of months, correlation 0.96"
+ARM,loan_rate_follows,,0.165,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against the central bank's rate, 141 pairs of months, correlation 0.23"
+ATG,loan_rate_follows,,0.184,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against its discount rate, 141 pairs of months, correlation 0.60"
+AUS,loan_rate_follows,,0.705,ratio,2019,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2019-M11",estimated,m_loan_rate_follows,"Against the central bank's rate, 59 pairs of months, correlation 0.92"
+AZE,loan_rate_follows,,0,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M10",estimated,m_loan_rate_follows,"Against the central bank's rate, 142 pairs of months, correlation -0.26. Loans moved the other way (-0.10), so we take 0"
+BLR,loan_rate_follows,,0.582,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against the central bank's rate, 141 pairs of months, correlation 0.84"
+BOL,loan_rate_follows,,0.298,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M11",estimated,m_loan_rate_follows,"Against its discount rate, 143 pairs of months, correlation 0.57"
+BRA,loan_rate_follows,,1.637,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M05",estimated,m_loan_rate_follows,"Against the central bank's rate, 137 pairs of months, correlation 0.83"
+BRB,loan_rate_follows,,0,ratio,2023,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2023-M02",estimated,m_loan_rate_follows,"Against its discount rate, 98 pairs of months, correlation 0.00"
+BWA,loan_rate_follows,,0.363,ratio,2025,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2025-M09",estimated,m_loan_rate_follows,"Against its discount rate, 129 pairs of months, correlation 0.36"
+CHE,loan_rate_follows,,0.095,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against the central bank's rate, 141 pairs of months, correlation 0.70"
+CHL,loan_rate_follows,,1.753,ratio,2018,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2018-M12",estimated,m_loan_rate_follows,"Against the central bank's rate, 48 pairs of months, correlation 0.78"
+COD,loan_rate_follows,,0.022,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M06",estimated,m_loan_rate_follows,"Against the central bank's rate, 138 pairs of months, correlation 0.09"
+COL,loan_rate_follows,,1.115,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M05",estimated,m_loan_rate_follows,"Against the central bank's rate, 137 pairs of months, correlation 0.95"
+COM,loan_rate_follows,,0.476,ratio,2022,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2022-M12",estimated,m_loan_rate_follows,"Against its discount rate, 96 pairs of months, correlation 0.18"
+CPV,loan_rate_follows,,0.206,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against the central bank's rate, 141 pairs of months, correlation 0.24"
+CRI,loan_rate_follows,,0.567,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M11",estimated,m_loan_rate_follows,"Against the central bank's rate, 143 pairs of months, correlation 0.74"
+CZE,loan_rate_follows,,0.171,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M01",estimated,m_loan_rate_follows,"Against the central bank's rate, 133 pairs of months, correlation 0.78"
+DMA,loan_rate_follows,,0.167,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against its discount rate, 141 pairs of months, correlation 0.53"
+DOM,loan_rate_follows,,0.703,ratio,2025,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2025-M10",estimated,m_loan_rate_follows,"Against the central bank's rate, 130 pairs of months, correlation 0.59"
+EGY,loan_rate_follows,,0.808,ratio,2025,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M11 to 2025-M08",estimated,m_loan_rate_follows,"Against the central bank's rate, 109 pairs of months, correlation 0.95"
+GEO,loan_rate_follows,,0.549,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M08",estimated,m_loan_rate_follows,"Against the central bank's rate, 138 pairs of months, correlation 0.60"
+GMB,loan_rate_follows,,0.41,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against the central bank's rate, 105 pairs of months, correlation 0.35"
+GRD,loan_rate_follows,,0.159,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against its discount rate, 141 pairs of months, correlation 0.55"
+GTM,loan_rate_follows,,0.052,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M11",estimated,m_loan_rate_follows,"Against the central bank's rate, 143 pairs of months, correlation 0.16"
+HKG,loan_rate_follows,,0.156,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M05",estimated,m_loan_rate_follows,"Against the central bank's rate, 137 pairs of months, correlation 0.76"
+HND,loan_rate_follows,,0.756,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against the central bank's rate, 141 pairs of months, correlation 0.63"
+HUN,loan_rate_follows,,1.102,ratio,2025,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2025-M12",estimated,m_loan_rate_follows,"Against the central bank's rate, 132 pairs of months, correlation 0.97"
+IDN,loan_rate_follows,,0.306,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M10",estimated,m_loan_rate_follows,"Against the central bank's rate, 142 pairs of months, correlation 0.66"
+ISL,loan_rate_follows,,0.824,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M05",estimated,m_loan_rate_follows,"Against the central bank's rate, 137 pairs of months, correlation 0.95"
+ISR,loan_rate_follows,,0.947,ratio,2022,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2022-M03",estimated,m_loan_rate_follows,"Against the central bank's rate, 87 pairs of months, correlation 0.89"
+JAM,loan_rate_follows,,0.224,ratio,2022,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2022-M12",estimated,m_loan_rate_follows,"Against the central bank's rate, 82 pairs of months, correlation 0.42"
+JOR,loan_rate_follows,,0.443,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against the central bank's rate, 141 pairs of months, correlation 0.86"
+KEN,loan_rate_follows,,0.643,ratio,2025,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2025-M09",estimated,m_loan_rate_follows,"Against the central bank's rate, 129 pairs of months, correlation 0.64"
+KGZ,loan_rate_follows,,0.307,ratio,2024,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2024-M11",estimated,m_loan_rate_follows,"Against the central bank's rate, 119 pairs of months, correlation 0.35"
+KNA,loan_rate_follows,,0.206,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against its discount rate, 141 pairs of months, correlation 0.71"
+KOR,loan_rate_follows,,0.821,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M05",estimated,m_loan_rate_follows,"Against the central bank's rate, 137 pairs of months, correlation 0.95"
+KWT,loan_rate_follows,,0.521,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against its discount rate, 141 pairs of months, correlation 0.92"
+LCA,loan_rate_follows,,0.122,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against its discount rate, 141 pairs of months, correlation 0.55"
+LKA,loan_rate_follows,,0.515,ratio,2020,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2020-M05",estimated,m_loan_rate_follows,"Against its discount rate, 65 pairs of months, correlation 0.22"
+LSO,loan_rate_follows,,0.828,ratio,2025,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2025-M05",estimated,m_loan_rate_follows,"Against its discount rate, 123 pairs of months, correlation 0.90"
+MDA,loan_rate_follows,,0.3,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M10",estimated,m_loan_rate_follows,"Against the central bank's rate, 140 pairs of months, correlation 0.82"
+MDV,loan_rate_follows,,0.073,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M10",estimated,m_loan_rate_follows,"Against its discount rate, 142 pairs of months, correlation 0.10"
+MEX,loan_rate_follows,,0.959,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M05",estimated,m_loan_rate_follows,"Against the central bank's rate, 137 pairs of months, correlation 0.99"
+MKD,loan_rate_follows,,0.275,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M10",estimated,m_loan_rate_follows,"Against its discount rate, 142 pairs of months, correlation 0.75"
+MMR,loan_rate_follows,,0.495,ratio,2021,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2021-M05",estimated,m_loan_rate_follows,"Against its discount rate, 77 pairs of months, correlation 0.98"
+MNG,loan_rate_follows,,0.154,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against the central bank's rate, 141 pairs of months, correlation 0.42"
+MSR,loan_rate_follows,,0.071,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against its discount rate, 141 pairs of months, correlation 0.34"
+MUS,loan_rate_follows,,0.923,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M10",estimated,m_loan_rate_follows,"Against the central bank's rate, 142 pairs of months, correlation 0.94"
+MWI,loan_rate_follows,,1.055,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2015-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against its discount rate, 129 pairs of months, correlation 0.84"
+NGA,loan_rate_follows,,0.396,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M04",estimated,m_loan_rate_follows,"Against the central bank's rate, 136 pairs of months, correlation 0.70"
+NOR,loan_rate_follows,,0.859,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M05",estimated,m_loan_rate_follows,"Against the central bank's rate, 137 pairs of months, correlation 0.96"
+PAK,loan_rate_follows,,0.689,ratio,2021,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2021-M12",estimated,m_loan_rate_follows,"Against its discount rate, 84 pairs of months, correlation 0.92"
+PER,loan_rate_follows,,0.522,ratio,2023,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2023-M04",estimated,m_loan_rate_follows,"Against the central bank's rate, 100 pairs of months, correlation 0.68"
+PHL,loan_rate_follows,,0.504,ratio,2019,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2019-M12",estimated,m_loan_rate_follows,"Against the central bank's rate, 60 pairs of months, correlation 0.72"
+PNG,loan_rate_follows,,0.216,ratio,2025,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2025-M03",estimated,m_loan_rate_follows,"Against the central bank's rate, 119 pairs of months, correlation 0.35"
+PRY,loan_rate_follows,,0.668,ratio,2021,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2021-M11",estimated,m_loan_rate_follows,"Against the central bank's rate, 83 pairs of months, correlation 0.62"
+QAT,loan_rate_follows,,0.698,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M10",estimated,m_loan_rate_follows,"Against the central bank's rate, 142 pairs of months, correlation 0.87"
+ROU,loan_rate_follows,,0.794,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M03",estimated,m_loan_rate_follows,"Against the central bank's rate, 135 pairs of months, correlation 0.91"
+RUS,loan_rate_follows,,0.772,ratio,2024,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2024-M05",estimated,m_loan_rate_follows,"Against the central bank's rate, 113 pairs of months, correlation 0.94"
+RWA,loan_rate_follows,,0.035,ratio,2025,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2025-M08",estimated,m_loan_rate_follows,"Against its discount rate, 128 pairs of months, correlation 0.07"
+SLE,loan_rate_follows,,0.118,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M04",estimated,m_loan_rate_follows,"Against the central bank's rate, 136 pairs of months, correlation 0.26"
+STP,loan_rate_follows,,0.074,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M07",estimated,m_loan_rate_follows,"Against the central bank's rate, 98 pairs of months, correlation 0.05"
+SWZ,loan_rate_follows,,0.999,ratio,2025,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2025-M09",estimated,m_loan_rate_follows,"Against its discount rate, 129 pairs of months, correlation 1.00"
+THA,loan_rate_follows,,0.618,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M05",estimated,m_loan_rate_follows,"Against the central bank's rate, 137 pairs of months, correlation 0.75"
+TJK,loan_rate_follows,,0.625,ratio,2020,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2020-M06",estimated,m_loan_rate_follows,"Against the central bank's rate, 66 pairs of months, correlation 0.40"
+TTO,loan_rate_follows,,1.392,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against the central bank's rate, 141 pairs of months, correlation 0.62"
+TZA,loan_rate_follows,,0,ratio,2021,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2021-M02",estimated,m_loan_rate_follows,"Against its discount rate, 74 pairs of months, correlation -0.54. Loans moved the other way (-0.19), so we take 0"
+URY,loan_rate_follows,,0.245,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M10",estimated,m_loan_rate_follows,"Against its discount rate, 142 pairs of months, correlation 0.44"
+USA,loan_rate_follows,,0.982,ratio,2021,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2021-M08",estimated,m_loan_rate_follows,"Against the central bank's rate, 80 pairs of months, correlation 0.99"
+UZB,loan_rate_follows,,0.926,ratio,2025,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2025-M08",estimated,m_loan_rate_follows,"Against the central bank's rate, 128 pairs of months, correlation 0.68"
+VCT,loan_rate_follows,,0.095,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against its discount rate, 141 pairs of months, correlation 0.44"
+VUT,loan_rate_follows,,0.054,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09",estimated,m_loan_rate_follows,"Against its discount rate, 141 pairs of months, correlation 0.09"
+ZAF,loan_rate_follows,,1,ratio,2026,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M05",estimated,m_loan_rate_follows,"Against the central bank's rate, 137 pairs of months, correlation 1.00"
+ZMB,loan_rate_follows,,0.373,ratio,2021,imf_mfs_ir_loans,"IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2021-M06",estimated,m_loan_rate_follows,"Against its discount rate, 78 pairs of months, correlation 0.74"
+AFG,managed_against,USD,1,share,2021,imf_ar_2026,"Appendix II.9, pp. 19-23: Afghanistan, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,Marked by note 5 of the table. The IMF classified it as of April 2021
+AGO,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Angola, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,Marked by note 5 of the table
+ALB,managed_against,EUR,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Albania, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,Marked by note 6 of the table
+ARG,managed_against,none,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Argentina, row ""Other managed arrangement"", column ""Other""",measured,m_managed_money,The table marks no currency that it follows
+ARM,managed_against,EUR,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Armenia, row ""Stabilized arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,Marked by note 6 of the table
+AZE,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Azerbaijan, row ""Stabilized arrangement"", column ""Other""",measured,m_managed_money,Marked by note 5 of the table
+BDI,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Burundi, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,Marked by note 5 of the table
+BGD,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Bangladesh, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,Marked by note 5 of the table
+BLR,managed_against,none,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Belarus, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,The table marks no currency that it follows
+BOL,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Bolivia, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,Marked by note 5 of the table
+CHN,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: China, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,Marked by note 5 of the table
+COD,managed_against,none,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Democratic Rep. of the Congo, row ""Other managed arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,The table marks no currency that it follows
+CRI,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Costa Rica, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,Marked by note 5 of the table
+DOM,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Dominican Republic, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,Marked by note 5 of the table
+DZA,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Algeria, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,Marked by note 5 of the table
+ETH,managed_against,none,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Ethiopia, row ""Other managed arrangement"", column ""Other""",measured,m_managed_money,The table marks no currency that it follows
+GHA,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Ghana, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,Marked by note 5 of the table
+GIN,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Guinea, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,Marked by note 5 of the table
+GMB,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: The Gambia, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,Marked by note 5 of the table
+GTM,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Guatemala, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,Marked by note 5 of the table
+HTI,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Haiti, row ""Stabilized arrangement"", column ""Other""",measured,m_managed_money,Marked by note 5 of the table
+IND,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: India, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,Marked by note 5 of the table
+JAM,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Jamaica, row ""Stabilized arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,Marked by note 5 of the table
+KEN,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Kenya, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,Marked by note 5 of the table
+KGZ,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Kyrgyz Rep, row ""Crawl-like arrangement"", column ""Other""",measured,m_managed_money,Marked by note 5 of the table
+LAO,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Lao P.D.R., row ""Crawl-like arrangement"", column ""Other""",measured,m_managed_money,Marked by note 5 of the table
+LBR,managed_against,none,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Liberia, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,The table marks no currency that it follows
+LKA,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Sri Lanka, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,Marked by note 5 of the table
+MDG,managed_against,none,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Madagascar, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,The table marks no currency that it follows
+MMR,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Myanmar, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,Marked by note 5 of the table
+MNG,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Mongolia, row ""Stabilized arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,Marked by note 5 of the table
+MOZ,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Mozambique, row ""Stabilized arrangement"", column ""Other""",measured,m_managed_money,Marked by note 5 of the table
+MRT,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Mauritania, row ""Stabilized arrangement"", column ""Other""",measured,m_managed_money,Marked by note 5 of the table
+MWI,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Malawi, row ""Stabilized arrangement"", column ""Other""",measured,m_managed_money,Marked by note 5 of the table
+NGA,managed_against,none,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Nigeria, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,The table marks no currency that it follows
+PAK,managed_against,none,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Pakistan, row ""Crawl-like arrangement"", column ""Other""",measured,m_managed_money,The table marks no currency that it follows
+PNG,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Papua New Guinea, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,Marked by note 5 of the table
+ROU,managed_against,EUR,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Romania, row ""Stabilized arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,Marked by note 6 of the table
+RWA,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Rwanda, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,Marked by note 5 of the table
+SDN,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Sudan, row ""Stabilized arrangement"", column ""Other""",measured,m_managed_money,Marked by note 5 of the table
+SLB,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Solomon Islands, row ""Crawl-like arrangement"", column ""Other""",measured,m_managed_money,Marked by note 5 of the table
+SLE,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Sierra Leone, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,Marked by note 5 of the table
+SOM,managed_against,none,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Somalia, row ""Free floating"", column ""Other""",measured,m_managed_money,The table marks no currency that it follows
+SRB,managed_against,EUR,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Serbia, row ""Stabilized arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,Marked by note 6 of the table
+SSD,managed_against,none,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: South Sudan, row ""Other managed arrangement"", column ""Other""",measured,m_managed_money,The table marks no currency that it follows
+SUR,managed_against,none,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Suriname, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,The table marks no currency that it follows
+SYC,managed_against,none,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Seychelles, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,The table marks no currency that it follows
+TJK,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Tajikistan, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,Marked by note 5 of the table
+TON,managed_against,none,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Tonga, row ""Other managed arrangement"", column ""Other""",measured,m_managed_money,The table marks no currency that it follows
+TUN,managed_against,EUR,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Tunisia, row ""Crawl-like arrangement"", column ""Other""",measured,m_managed_money,Marked by note 6 of the table
+TUR,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Türkiye, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,Marked by note 5 of the table
+UZB,managed_against,USD,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Uzbekistan, row ""Crawl-like arrangement"", column ""Inflation-targeting framework""",measured,m_managed_money,Marked by note 5 of the table
+VEN,managed_against,none,1,share,2021,imf_ar_2026,"Appendix II.9, pp. 19-23: Venezuela, row ""Other managed arrangement"", column ""Other""",measured,m_managed_money,The table marks no currency that it follows. The IMF classified it as of April 2021
+VUT,managed_against,none,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Vanuatu, row ""Other managed arrangement"", column ""Other""",measured,m_managed_money,The table marks no currency that it follows
+WSM,managed_against,composite,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Samoa, row ""Conventional peg"", column ""Monetary aggregate target""",measured,m_managed_money,Marked by note 4 of the table
+YEM,managed_against,none,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Yemen, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,The table marks no currency that it follows
+ZWE,managed_against,none,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Zimbabwe, row ""Other managed arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,The table marks no currency that it follows
+BDI,policy_rate,,0.1,share,2026,cb_rate_bdi,"""Taux Directeur 10.00%""",measured,,In force since 26 February 2026
+BGD,policy_rate,,0.095,share,2026,cb_rate_bgd,"""Policy Rate (Repo Rate) 9.50%""",measured,,"The repo rate. The IMF files the Bank Rate instead, 4% for years, which steers nothing"
+BOL,policy_rate,,0.14,share,2026,imf_mfs_ir_loans,"IMF MFS_IR, DISR_RT_PT_A_PT, monthly, 2026-M11",measured,,The rate at which the central bank lends to banks (discount rate): the IMF has no other for this country
+COD,policy_rate,,0.125,share,2026,cb_rate_cod,"""Taux directeur 12,50 %""",measured,,Key rate
+DZA,policy_rate,,0.025,share,2026,cb_rate_dza,"""refinancement est fixé à 2,50%""",measured,,Instruction 02-2026 of 7 January 2026. We found no later one
+ETH,policy_rate,,0.16,share,2026,cb_rate_eth,"""NBE POLICY RATE (NBR) 16%""",measured,,Raised from 15% in July 2026
+GIN,policy_rate,,0.095,share,2026,cb_rate_gin,"""9,50% Taux directeur""",measured,,Key rate
+KGZ,policy_rate,,0.12,share,2026,cb_rate_kgz,"""Policy rate next decision will be made on January 25, 2027 12.00%""",measured,,Policy rate
+LAO,policy_rate,,0.06,share,2026,cb_rate_lao,"""04/12/2026 -- 6 %""",measured,,"Rate for a week, since 4 December 2026. It was 9.5% in June 2025"
+MMR,policy_rate,,0.09,share,2026,cb_rate_mmr,"""Central Bank Rate 9 %""",measured,,"The page has no date for the rate, and other numbers on it are old"
+MOZ,policy_rate,,0.0925,share,2026,cb_rate_moz,"""MIMO POLICY RATE UNCHANGED AT 9.25%""",measured,,MIMO rate
+MWI,policy_rate,,0.24,share,2026,imf_mfs_ir_loans,"IMF MFS_IR, DISR_RT_PT_A_PT, monthly, 2026-M09",measured,,The rate at which the central bank lends to banks (discount rate): the IMF has no other for this country
+PAK,policy_rate,,0.12,share,2026,cb_rate_pak,"""keep the policy rate unchanged at 12.0 percent""",measured,,Press release of 14 December 2026
+RWA,policy_rate,,0.0875,share,2025,imf_mfs_ir_loans,"IMF MFS_IR, DISR_RT_PT_A_PT, monthly, 2025-M09",measured,,The rate at which the central bank lends to banks (discount rate): the IMF has no other for this country
+SLB,policy_rate,,0.015,share,2026,cb_rate_slb,"""Policy Rate 1.5% September 2026""",measured,,Rate of September 2026
+TJK,policy_rate,,0.07,share,2026,cb_rate_tjk,"""Refinancing rate 7.00%""",measured,,Refinancing rate
+TUN,policy_rate,,0.07,share,2026,cb_rate_tun,"""Key interest rate on 29/12/2026: 7.00000 %""",measured,,Key rate
+VUT,policy_rate,,0.0275,share,2026,imf_mfs_ir_loans,"IMF MFS_IR, DISR_RT_PT_A_PT, monthly, 2026-M09",measured,,The rate at which the central bank lends to banks (discount rate): the IMF has no other for this country
+AFG,policy_steers,money,1,share,2021,imf_ar_2026,"Appendix II.9, pp. 19-23: Afghanistan, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target. The IMF classified it as of April 2021
+AGO,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Angola, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+ARG,policy_steers,indicators,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Argentina, row ""Other managed arrangement"", column ""Other""",measured,m_managed_money,"Table, note 2: no stated anchor, it watches various indicators"
+AZE,policy_steers,indicators,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Azerbaijan, row ""Stabilized arrangement"", column ""Other""",measured,m_managed_money,"Table, note 2: no stated anchor, it watches various indicators"
+BDI,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Burundi, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+BGD,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Bangladesh, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+BLR,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Belarus, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+BOL,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Bolivia, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+CHN,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: China, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+COD,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Democratic Rep. of the Congo, row ""Other managed arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+DZA,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Algeria, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+ETH,policy_steers,indicators,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Ethiopia, row ""Other managed arrangement"", column ""Other""",measured,m_managed_money,"Table, note 2: no stated anchor, it watches various indicators"
+GIN,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Guinea, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+GMB,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: The Gambia, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+HTI,policy_steers,indicators,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Haiti, row ""Stabilized arrangement"", column ""Other""",measured,m_managed_money,"Table, note 2: no stated anchor, it watches various indicators"
+KGZ,policy_steers,indicators,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Kyrgyz Rep, row ""Crawl-like arrangement"", column ""Other""",measured,m_managed_money,"Table, note 2: no stated anchor, it watches various indicators"
+LAO,policy_steers,indicators,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Lao P.D.R., row ""Crawl-like arrangement"", column ""Other""",measured,m_managed_money,"Table, note 2: no stated anchor, it watches various indicators"
+LBR,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Liberia, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+MDG,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Madagascar, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+MMR,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Myanmar, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+MOZ,policy_steers,indicators,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Mozambique, row ""Stabilized arrangement"", column ""Other""",measured,m_managed_money,"Table, note 2: no stated anchor, it watches various indicators"
+MRT,policy_steers,indicators,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Mauritania, row ""Stabilized arrangement"", column ""Other""",measured,m_managed_money,"Table, note 2: no stated anchor, it watches various indicators"
+MWI,policy_steers,indicators,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Malawi, row ""Stabilized arrangement"", column ""Other""",measured,m_managed_money,"Table, note 2: no stated anchor, it watches various indicators"
+NGA,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Nigeria, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+PAK,policy_steers,indicators,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Pakistan, row ""Crawl-like arrangement"", column ""Other""",measured,m_managed_money,"Table, note 2: no stated anchor, it watches various indicators"
+PNG,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Papua New Guinea, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+RWA,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Rwanda, row ""Crawl-like arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+SDN,policy_steers,indicators,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Sudan, row ""Stabilized arrangement"", column ""Other""",measured,m_managed_money,"Table, note 2: no stated anchor, it watches various indicators"
+SLB,policy_steers,indicators,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Solomon Islands, row ""Crawl-like arrangement"", column ""Other""",measured,m_managed_money,"Table, note 2: no stated anchor, it watches various indicators"
+SLE,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Sierra Leone, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+SOM,policy_steers,nothing,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Somalia, row ""Free floating"", column ""Other""",measured,m_managed_money,"Table, note 11: no framework for monetary policy"
+SSD,policy_steers,indicators,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: South Sudan, row ""Other managed arrangement"", column ""Other""",measured,m_managed_money,"Table, note 2: no stated anchor, it watches various indicators"
+SUR,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Suriname, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+SYC,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Seychelles, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+TJK,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Tajikistan, row ""Stabilized arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+TON,policy_steers,indicators,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Tonga, row ""Other managed arrangement"", column ""Other""",measured,m_managed_money,"Table, note 2: no stated anchor, it watches various indicators"
+TUN,policy_steers,indicators,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Tunisia, row ""Crawl-like arrangement"", column ""Other""",measured,m_managed_money,"Table, note 2: no stated anchor, it watches various indicators"
+VEN,policy_steers,indicators,1,share,2021,imf_ar_2026,"Appendix II.9, pp. 19-23: Venezuela, row ""Other managed arrangement"", column ""Other""",measured,m_managed_money,"Table, note 2: no stated anchor, it watches various indicators. The IMF classified it as of April 2021"
+VUT,policy_steers,indicators,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Vanuatu, row ""Other managed arrangement"", column ""Other""",measured,m_managed_money,"Table, note 2: no stated anchor, it watches various indicators"
+WSM,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Samoa, row ""Conventional peg"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+YEM,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Yemen, row ""Floating"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target
+ZWE,policy_steers,money,1,share,2026,imf_ar_2026,"Appendix II.9, pp. 19-23: Zimbabwe, row ""Other managed arrangement"", column ""Monetary aggregate target""",measured,m_managed_money,The table calls it a monetary aggregate target

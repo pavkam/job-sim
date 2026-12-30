@@ -65,7 +65,7 @@ const KEPT = 0.45;
 /** Where hardly anything changes, it looks like hardly anything. */
 const LEAST = 0.04;
 
-type Reach = readonly [low: number, high: number];
+export type Reach = readonly [low: number, high: number];
 
 const reachOf = (all: readonly Float64Array[]): Reach => {
   let low = 0;
@@ -78,6 +78,13 @@ const reachOf = (all: readonly Float64Array[]): Reach => {
   }
   return [low, high];
 };
+
+/** All of the lines and nought. A change is given at least so much room that hardly any looks like hardly any. */
+export function leastReach(lines: readonly Float64Array[], least = LEAST): Reach {
+  const [low, high] = reachOf(lines);
+  const missing = Math.max(0, least - (high - low)) / 2;
+  return [low - missing, high + missing];
+}
 
 /**
  * From where to where the graph reaches. Nought is always in it. Debt is what builds up over many years and the others are what
@@ -96,10 +103,7 @@ export function reachTogether(
   if (inWhat === 'money' || isDebtAsked) {
     return reachOf([...debts, ...others]);
   }
-  let [low, high] = reachOf(others);
-  const missing = Math.max(0, LEAST - (high - low)) / 2;
-  low -= missing;
-  high += missing;
+  const [low, high] = leastReach(others);
   const all = reachOf(debts);
   const below = Math.max(0, low - all[0]);
   const above = Math.max(0, all[1] - high);

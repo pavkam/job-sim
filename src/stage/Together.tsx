@@ -1,17 +1,14 @@
-import { line as linePath } from 'd3-shape';
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type PointerEvent } from 'react';
-import { pointIn } from '../app/bigScreen';
+import { useId, useMemo, useState } from 'react';
 import { withArticle } from '../app/names';
 import { WORLD } from '../contract';
 import type { Ranges, Run, SimulatedFigure } from '../contract';
-import { useGlide } from '../curves/useGlide';
-import { useSize } from '../curves/useSize';
 import { SignSwitch } from '../design/SignSwitch';
 import { useSheet } from '../provenance/openSheet';
 import { AboutSign } from './AboutSign';
 import { useAsked } from './asked';
 import type { StageClock } from './clock';
 import { Explain } from './Explain';
+import { LineGraph } from './LineGraph';
 import { RoughSign } from './MoneyChart';
 import { useOther, whereWords, type OtherFuture } from './other';
 import { usePlaceIn } from './place';
@@ -23,7 +20,6 @@ import {
   drawnAs,
   reachTogether,
   seriesFor,
-  standApart,
   TOGETHER,
   togetherChange,
   togetherRange,
@@ -41,8 +37,8 @@ interface Props {
   readonly run: Run;
   readonly clock: StageClock;
   readonly ranges?: Ranges | undefined;
-  /** On a tablet the rows stand closer. On a phone each says one thing, the change or the amount, so that the lines keep room. */
-  readonly size?: 'wide' | 'tablet' | 'phone';
+  /** On a tablet the rows stand closer. On a phone and beside a second graph each says one thing, the change or the amount, so that the lines keep room. */
+  readonly size?: 'wide' | 'tablet' | 'compact' | 'phone';
 }
 
 const SIGNS = [
@@ -50,11 +46,9 @@ const SIGNS = [
   { id: 'money', sign: '$', inWords: 'All in dollars' },
 ] as const;
 
-/** Room above and below the lines, for their width and the dot. */
-const PAD = 7;
-const ROWS = { wide: 26, tablet: 24, phone: 24 };
+const ROWS = { wide: 26, tablet: 24, compact: 24, phone: 24 };
 /** From the end of a line to its name. */
-const REACHES = { wide: 20, tablet: 14, phone: 10 };
+const REACHES = { wide: 20, tablet: 14, compact: 10, phone: 10 };
 
 /** GDP, tax income, welfare costs and state debt in one graph, because each moves the others. */
 export function Together({ run, clock, ranges, size: room = 'wide' }: Props) {
@@ -66,105 +60,36 @@ export function Together({ run, clock, ranges, size: room = 'wide' }: Props) {
   const inWhat = isPair ? 'change' : chosen;
   const asked = useAsked(run);
   const [front, setFront] = useState<TogetherId | null>(null);
-  const [boxRef, size] = useSize<HTMLDivElement>();
-  const width = size?.width ?? 0;
-  const height = size?.height ?? 0;
-  const { months } = clock;
-  const clipId = useId();
-  const boxId = useId();
-
-  const lines = useMemo(() => linesIn(run, inWhat), [run, inWhat]);
+  const nameId = useId();
+  const own = useMemo(() => linesIn(run, inWhat), [run, inWhat]);
   const theirs = useMemo(() => other && linesIn(other.run, inWhat), [other, inWhat]);
+  const lines = useMemo(
+    () => TOGETHER.map(id => ({ id, values: own[id], theirs: theirs?.[id] })),
+    [own, theirs],
+  );
   const isDebtAsked = front === 'publicDebt';
   const reach = useMemo(
-    () => reachTogether(theirs ? [lines, theirs] : [lines], inWhat, isDebtAsked),
-    [lines, theirs, inWhat, isDebtAsked],
+    () => reachTogether(theirs ? [own, theirs] : [own], inWhat, isDebtAsked),
+    [own, theirs, inWhat, isDebtAsked],
   );
-  const [low = 0, high = 0] = useGlide(reach, false);
-  const y = useCallback(
-    (value: number) =>
-      PAD + (1 - (value - low) / Math.max(1e-12, high - low)) * Math.max(0, height - 2 * PAD),
-    [low, high, height],
-  );
-  const x = useCallback((month: number) => (month / months) * width, [months, width]);
-
-  const [paths, theirPaths] = useMemo(() => {
-    const path = linePath<number>(
-      (_, k) => x(k),
-      value => y(value),
-    );
-    const all = (of: Lines) => TOGETHER.map(id => path(Array.from(of[id])) ?? '');
-    return [all(lines), theirs && all(theirs)];
-  }, [lines, theirs, x, y]);
-  const last = lines.gdp.length - 1;
-  const names = useMemo(
-    () =>
-      standApart(
-        TOGETHER.map(id => Math.min(height, Math.max(0, y(lines[id][last]!)))),
-        row,
-        height,
-      ),
-    [lines, last, y, height, row],
-  );
-  /** Where the debt leaves the graph. */
-  const gone = useMemo(() => {
-    const k = lines.publicDebt.findIndex(value => y(value) < 0 || y(value) > height);
-    return k > 0 ? { x: x(k), isUp: y(lines.publicDebt[k]!) < 0 } : undefined;
-  }, [lines, x, y, height]);
   const band = useMemo(() => {
     const range = front && ranges && rangeOf(ranges, seriesFor(front, inWhat));
     if (!range) {
       return undefined;
     }
     const as = drawnAs(run, front, inWhat);
-    const edge = linePath<number>(
-      (_, k) => x(k),
-      value => y(as(value)),
-    );
-    const back = linePath<number>(
-      (_, k) => x(range.low.length - 1 - k),
-      value => y(as(value)),
-    );
-    const there = edge(Array.from(range.high));
-    const andBack = back(Array.from(range.low).reverse());
-    return there && andBack && `${there}L${andBack.slice(1)}Z`;
-  }, [front, ranges, run, inWhat, x, y]);
-
-  const playedRef = useRef<SVGRectElement>(null);
-  const headRef = useRef<SVGGElement>(null);
-  useEffect(() => {
-    const move = () => {
-      const time = clock.now();
-      const k = Math.max(0, Math.min(last - 1, Math.floor(time)));
-      playedRef.current?.setAttribute('width', String(x(time)));
-      headRef.current?.setAttribute('transform', `translate(${x(time)} 0)`);
-      headRef.current?.querySelectorAll('circle').forEach((dot, at) => {
-        const line = lines[TOGETHER[at]!];
-        const cy = y(line[k]! + (line[k + 1]! - line[k]!) * (time - k));
-        dot.setAttribute('cy', String(cy));
-        // A line that has left the graph has no dot in it.
-        dot.style.visibility = cy < 0 || cy > height ? 'hidden' : '';
-      });
-    };
-    move();
-    return clock.subscribe(move);
-  }, [clock, lines, last, x, y, height]);
-
-  const seek = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.buttons === 1) {
-      clock.seek(Math.round((pointIn(event.currentTarget, event).x / Math.max(1, width)) * months));
-    }
-  };
+    return { low: Array.from(range.low, as), high: Array.from(range.high, as) };
+  }, [front, ranges, run, inWhat]);
   const isWorld = asked.inWorld === WORLD;
   return (
     <section
       className={styles.together}
       data-compared={other !== null}
       data-size={room}
-      aria-labelledby={`${clipId}name`}
+      aria-labelledby={nameId}
     >
       <header>
-        <h3 id={`${clipId}name`}>
+        <h3 id={nameId}>
           {isWorld ? 'The economy and the states of the world' : 'The economy and the state'}
           <span className={styles.which}>
             {front && ranges ? (
@@ -188,84 +113,38 @@ export function Together({ run, clock, ranges, size: room = 'wide' }: Props) {
           <SignSwitch label="Show the lines in" signs={SIGNS} chosen={inWhat} onChoose={choose} />
         )}
       </header>
-      <div className={styles.body}>
-        <div
-          ref={boxRef}
-          className={styles.lines}
-          onPointerDown={event => {
-            event.currentTarget.setPointerCapture(event.pointerId);
-            seek(event);
-          }}
-          onPointerMove={seek}
-        >
-          {size && (
-            <svg width={width + far} height={height} aria-hidden="true">
-              <clipPath id={boxId}>
-                <rect width={width} height={height} />
-              </clipPath>
-              <clipPath id={clipId}>
-                <rect ref={playedRef} width={0} height={height} />
-              </clipPath>
-              <g clipPath={`url(#${boxId})`}>
-                {band && <path className={styles.band} d={band} />}
-                <line className={styles.start} x1={0} x2={width} y1={y(0)} y2={y(0)} />
-                {TOGETHER.map((id, at) => (
-                  <g key={id} data-line={id} data-behind={front !== null && front !== id}>
-                    {theirPaths && <path className={styles.theirs} d={theirPaths[at]} />}
-                    <path className={styles.ahead} d={paths[at]} />
-                    <path className={styles.played} d={paths[at]} clipPath={`url(#${clipId})`} />
-                  </g>
-                ))}
-              </g>
-              {gone && (
-                <path
-                  className={styles.gone}
-                  data-line="publicDebt"
-                  d={gone.isUp ? 'M-5 7 0 0 5 7' : 'M-5-7 0 0 5-7'}
-                  transform={`translate(${gone.x} ${gone.isUp ? 0 : height})`}
-                />
-              )}
-              {TOGETHER.map((id, at) => {
-                const end = Math.min(height - 1, Math.max(1, y(lines[id][last]!)));
-                return (
-                  <g key={id} data-line={id} data-behind={front !== null && front !== id}>
-                    <path
-                      className={styles.leader}
-                      d={`M${x(last)} ${end}L${width + far} ${names[at]}`}
-                    />
-                  </g>
-                );
-              })}
-              <g ref={headRef}>
-                <line className={styles.head} y1={0} y2={height} />
-                {TOGETHER.map(id => (
-                  <circle
-                    key={id}
-                    data-line={id}
-                    data-behind={front !== null && front !== id}
-                    r={4}
-                  />
-                ))}
-              </g>
-            </svg>
-          )}
-        </div>
-        <ul className={styles.names} onPointerLeave={() => setFront(null)}>
-          {TOGETHER.map((id, at) => (
+      <LineGraph
+        lines={lines}
+        reach={reach}
+        start={0}
+        band={band}
+        clock={clock}
+        front={front}
+        onLeave={() => setFront(null)}
+        row={row}
+        far={far}
+        names={tops =>
+          TOGETHER.map((id, at) => (
             <Name
               key={id}
               id={id}
               run={run}
               clock={clock}
-              top={(names[at] ?? 0) - row / 2}
+              top={(tops[at] ?? 0) - row / 2}
               row={row}
-              says={room !== 'phone' ? 'both' : inWhat === 'money' ? 'amount' : 'change'}
+              says={
+                room === 'wide' || room === 'tablet'
+                  ? 'both'
+                  : inWhat === 'money'
+                    ? 'amount'
+                    : 'change'
+              }
               isBehind={front !== null && front !== id}
               onFront={setFront}
             />
-          ))}
-        </ul>
-      </div>
+          ))
+        }
+      />
     </section>
   );
 }

@@ -55,6 +55,8 @@ export default defineConfig({
     passWithNoTests: true,
     // A test that hangs still fails, but one on a busy computer gets its time.
     testTimeout: 30_000,
+    // Several people test on one computer, so a run takes a quarter of its cores. heavy.sh gives more to those that queue.
+    ...(process.env.CI ? {} : { maxWorkers: '25%' }),
     projects: [
       // Logic runs in plain Node, so the engine can't lean on a browser by accident.
       {

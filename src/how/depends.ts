@@ -59,6 +59,7 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   infant_deaths_plain_share: "How far the study's numbers hold where fewer babies die",
   infant_deaths_largest_fall: 'How far a fall of income is carried',
   bond_rate_policy_pass: "How much of the central bank's rate reaches the state's long rate",
+  agreement_use: 'How many goods use the lower customs of an agreement',
   bond_rate_per_debt: "How much more debt raises the state's long rate",
   bond_extra_currency_union: 'How much more debt costs a state that shares its money',
   bond_extra_foreign_money: 'How much more debt in foreign money costs a state',
@@ -136,6 +137,8 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   fiscal_multiplier: 'How much public spending adds to the economy',
   house_price_adjust_months: 'How fast house prices follow',
   construction_homes_wait_months: 'How long households put off building homes',
+  sales_expected_months: 'How long until companies expect what they now sell to last',
+  capital_gap_months: 'How long companies take to bring machines and buildings in line with sales',
   investment_response_long:
     'How much less companies invest for good when the economy stays smaller',
   investment_response_wait:
@@ -278,6 +281,8 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   wealth_effect_housing: 'How much less people spend when their homes lose value',
   wealth_effect_stocks: 'How much less people spend when their shares lose value',
   owners_patience: 'How much people value today over next year',
+  trade_price_years: 'How far buyers move to the cheaper country in the end',
+  trade_price_first_year: 'How far buyers move to the cheaper country within a year',
   equity_flow_multiplier: 'How far share prices move when shares are bought or sold',
   sovereign_bond_flow_price: 'How far bond prices move when funds must sell',
   forced_selling: 'When funds must sell at a bad moment',

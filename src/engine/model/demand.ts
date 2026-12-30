@@ -1,6 +1,7 @@
 /** What households, companies and other countries want to buy, compared with the start, by reason. */
 import type { Abroad } from './run';
 import type { Book } from './book';
+import { beginCapital } from './capital';
 import {
   BUYERS,
   EVERYONE,
@@ -24,6 +25,15 @@ export interface DemandSetup {
   /** Part of the profits that belongs to owners abroad. */
   readonly ownedAbroad: number;
   readonly abroad: Abroad | undefined;
+  /** What each kind of business makes by month against the start, read only: capital follows it. */
+  readonly sectorSales: readonly Float64Array[];
+  /** Capital of each kind at the start as years of what it adds, and of all together as years of GDP. */
+  readonly capitalPerValueAdded: ArrayLike<number>;
+  readonly capitalToGdp: number;
+  /** The kind of business that is the state itself: its capital follows its budget. */
+  readonly stateItself: number;
+  /** What the state invests a year, buildings and machines, as a share of GDP. */
+  readonly stateInvests: number;
 }
 
 export interface Demand {
@@ -41,14 +51,28 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
   const byBuyer = new Float64Array(BUYERS);
   const building = new Float64Array(4);
   const { sectors, gdp } = setup.start;
-  // Investment of businesses, and what households build and repair, US dollars a year at the start.
-  const invested = sectors.invested * gdp;
+  // All investment but homes and what the state builds, US dollars a year at the start.
+  const allInvested = sectors.invested * gdp;
+  // The state buys its machines, software and arms by its budget too, so only the rest is what companies invest.
+  const ofState = Math.max(0, setup.stateInvests - sectors.building[3]!) * gdp;
+  const invested = Math.max(0, allInvested - ofState);
+  // What households build and repair.
   const homesNew0 = sectors.building[0]! * gdp;
   const homesRepair0 = sectors.building[1]! * gdp;
   // Households follow what they earn after some months.
   const homes = { push: 0, average: 0 };
-  /** What companies sell against the start, as a log, slowly averaged: below it, they wait to invest. */
-  const sold = { average: 0, informally: 0 };
+  const capital = beginCapital({
+    valueAdded: sectors.valueAdded,
+    perValueAdded: setup.capitalPerValueAdded,
+    toGdp: setup.capitalToGdp,
+    state: setup.stateItself,
+    invested: invested / gdp,
+    expectMonths: e.salesExpectedMonths,
+    gapMonths: e.capitalGapMonths,
+  });
+  const made = new Float64Array(sectors.count);
+  /** Last month, in US dollars a year: what was asked for to go into the capital, and all investment that was asked for. */
+  const asked = { capital: invested, all: setup.start.investment };
 
   function askFor(
     month: number,
@@ -106,18 +130,20 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byRate +
       byPrices +
       byDebts;
-    // Companies go by what they sell themselves.
-    const slump = (book.change('gdp', month - 1) - now.madeForState - sold.informally) / setup.gdp0;
-    sold.informally = informalNet;
-    // Each further point takes a share of the investment that is left, so it never falls to nothing. In step with sales for good,
-    // and more for as long as they stand below their own slow average: who waits invests later.
-    const sales = Math.log(Math.max(0.01, 1 + slump));
-    sold.average += (sales - sold.average) / e.investmentWaitMonths;
-    const pushBySales = e.investment * sales + e.investmentWait * (sales - sold.average);
+    // Of what was asked for last month, all buyers got the same part. That part went into the capital.
+    if (month > 1 && asked.all > 0) {
+      const delivered = Math.max(0, setup.start.investment + book.change('investment', month - 1));
+      capital.build(invested > 0 ? (asked.capital * delivered) / asked.all / invested : 0);
+    }
+    // Each kind of business goes by what it sells itself: it replaces what wears out and closes the gap to what it needs.
+    for (let s = 0; s < sectors.count; s++) {
+      made[s] = setup.sectorSales[s]![month - 1]!;
+    }
+    const bySales = (capital.want(made) - 1) * invested;
+    // Banks and taxes take a share of what companies still want to invest, so it never falls below nothing.
     const pushByBanks = -e.credit * 100 * Math.max(0, badLoans - e.creditFrom);
-    const push = pushBySales + pushByBanks + now.taxPush;
-    const perPush = push === 0 ? 0 : (invested * Math.expm1(push)) / push;
-    const bySales = pushBySales * perPush;
+    const push = pushByBanks + now.taxPush;
+    const perPush = push === 0 ? 0 : ((invested + bySales) * Math.expm1(push)) / push;
     const byTax = now.taxPush * perPush;
     // Households build and repair by what they earn, against the start. Banks lend as little for new homes as for businesses.
     const earned =
@@ -134,14 +160,14 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const byBanksHomes = pushByBanks * perPushNew;
     const byHomesRepair = homesRepair0 * Math.expm1(e.homesRepair * homes.push);
     const byBanks = pushByBanks * perPush + byBanksHomes;
-    const businessMove =
-      invested > 0
-        ? (bySales + byTax + pushByBanks * perPush + money.investmentPush) / invested
-        : 0;
+    const businesses = bySales + byTax + pushByBanks * perPush + money.investmentPush;
+    const businessMove = allInvested > 0 ? businesses / allInvested : 0;
     building[0] = byHomesNew + byBanksHomes;
     building[1] = byHomesRepair;
     building[2] = businessMove * sectors.building[2]! * gdp;
     building[3] = 0;
+    asked.capital = Math.max(0, invested + businesses);
+    asked.all = setup.start.investment + businesses + byHomesNew + byBanksHomes + byHomesRepair;
     const lostAbroad = setup.abroad?.exportsLost[month] ?? 0;
 
     return {

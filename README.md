@@ -11,7 +11,7 @@
 
 It is made for teaching: someone who never studied economics should understand it within a minute.
 
-> **A simulation, not a forecast.** It shows how things hang together, not what will happen. Compared with seven real crises, <!-- n:crises-fit -->1 of 46 numbers fit, and 1 of those was used to set the model<!-- /n -->. A number fits when the real one lies between two runs of the model, one in which a lost job takes its output with it and one in which it doesn't. *How it works* in the app says what fits, what doesn't and what is our own judgement.
+> **A simulation, not a forecast.** It shows how things hang together, not what will happen. Compared with seven real crises, <!-- n:crises-fit -->4 of 46 numbers fit, and 2 of those were used to set the model<!-- /n -->. A number fits when the real one lies between two runs of the model, one in which a lost job takes its output with it and one in which it doesn't. *How it works* in the app says what fits, what doesn't and what is our own judgement.
 
 ## What you can do
 

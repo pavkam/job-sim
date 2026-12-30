@@ -93,6 +93,8 @@ export function formatValue(value: number, unit: Unit): string {
     case 'months':
     case 'years':
       return `${plainNumber(value)} ${Math.abs(value) === 1 ? unit.slice(0, -1) : unit}`;
+    case 'calendar_year':
+      return String(value);
     case 'per_100k':
       return `${plainNumber(value)} in 100,000`;
     case 'per_million':

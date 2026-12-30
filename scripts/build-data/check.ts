@@ -25,6 +25,8 @@ const FREE_SHARES = [
   'trend_growth_prices',
   'inflation',
   'inflation_expected',
+  'inflation_this_year',
+  'inflation_expected_by_year',
   'saving_rate_by_band',
   'public_debt',
   'exports',

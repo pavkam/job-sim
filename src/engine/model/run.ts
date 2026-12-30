@@ -221,10 +221,10 @@ export function beginRun(
     );
   }
   const { effects, start } = preparedFor(country, records, taxonomy);
-  const fact = (indicator: IndicatorId): number => {
-    const found = factOf(country, indicator);
+  const fact = (indicator: IndicatorId, ...category: readonly string[]): number => {
+    const found = factOf(country, indicator, ...category);
     if (found === undefined) {
-      throw new Error(`${country.iso3} has no ${indicator}`);
+      throw new Error(`${country.iso3} has no ${[indicator, ...category].join(' ')}`);
     }
     return found.value;
   };
@@ -536,7 +536,18 @@ export function beginRun(
     cheaperHiring: scenario.policy === 'cheaperHiring',
     stateCut: probe?.stateCut ?? 0,
   });
-  const demand = beginDemand(e, { start, gdp0, spentOfMore, ownedAbroad, abroad });
+  const demand = beginDemand(e, {
+    start,
+    gdp0,
+    spentOfMore,
+    ownedAbroad,
+    abroad,
+    sectorSales,
+    capitalPerValueAdded: taxonomy.sectors.map(({ id }) => fact('capital_per_value_added', id)),
+    capitalToGdp: fact('business_capital_to_gdp'),
+    stateInvests: fact('state_investment_share_gdp'),
+    stateItself: taxonomy.sectors.findIndex(({ id }) => id === 'public_admin'),
+  });
   const state = beginState(e, {
     start,
     taxes: definition.taxation.rule({ brings: taxes, onIncome: e.incomeTax }),
@@ -591,9 +602,6 @@ export function beginRun(
     savedOutOfWorry: worry.saved,
     get lessDone() {
       return worry.lessDone();
-    },
-    get madeForState() {
-      return production.madeForState();
     },
   };
   const stages: Stages = {

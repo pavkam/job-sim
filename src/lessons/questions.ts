@@ -116,7 +116,7 @@ export const QUESTIONS: readonly LessonQuestion[] = [
     figure: { of: 'metric', id: 'gdp' },
     scale: 0.1,
     why: () =>
-      'People who lose their pay buy less. So others sell less, earn less, and buy less too. Companies that sell less build less, households build fewer homes, and banks lend less to both. Each round is smaller than the one before. The central bank then makes borrowing cheaper. That brings much of the spending back within a few years, but companies go on building less.',
+      'People who lose their pay buy less. So others sell less, earn less, and buy less too. Companies that sell less build less, households build fewer homes, and banks lend less to both. Each round is smaller than the one before. The central bank then makes borrowing cheaper. That brings much of the spending back within a few years, and much of the building. But banks go on lending less, and fewer homes are built.',
     term: 'the multiplier',
     termIs: 'Economists call this',
   },

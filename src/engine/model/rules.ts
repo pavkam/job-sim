@@ -49,9 +49,8 @@ export function readRules(effects: Effects) {
     // Off until the data has housing wealth as a share of GDP: wealth_effect_housing is per dollar of it.
     wealth: 0,
     fisher: effects.of('fisher_consumption_elasticity'),
-    investment: effects.of('investment_response_long'),
-    investmentWait: effects.of('investment_response_wait'),
-    investmentWaitMonths: Math.max(1, effects.lag('investment_response_wait')),
+    salesExpectedMonths: Math.max(1, effects.of('sales_expected_months')),
+    capitalGapMonths: Math.max(1, effects.of('capital_gap_months')),
     /** How much less builders build for households, per log point less that households earn, and how many months that takes. */
     homesNew: effects.of('construction_cut_homes_new'),
     homesRepair: effects.of('construction_cut_homes_renovation'),

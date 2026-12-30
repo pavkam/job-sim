@@ -100,6 +100,46 @@ export const consumptionShareByBand2 =
   "The fifth's share of all household consumption, divided over its two tenths in proportion to their income";
 export const consumptionShareByBand3 =
   'The survey measures consumption, so this is the share of household spending of each tenth, ranked by spending';
+export const foreignAssetsShareGdp =
+  'A financial centre: much of this belongs to companies and funds that only pass money through.';
+export const foreignAssetsShareGdp2 =
+  'Gold included. The IMF has no foreign position for this country';
+export const loansInForeignCurrencyByBorrower =
+  "Every currency but the country's own, the euro included";
+export const loansInForeignCurrencyByBorrower2 = 'Every currency but the euro';
+export const loansInForeignCurrencyByBorrower3 =
+  'The share in all loans of the banks, those to people and abroad included. We use it for companies';
+export const shortDebtAbroadShareGdp =
+  'Debt that was made for a year or less. Long debt that ends within the year comes on top, so this is the least';
+export const bankLoansTo =
+  'What banks in this country, also branches of foreign banks, lent to or keep with anyone there.';
+export const owesBanksAbroad =
+  'Loans and deposits that banks in 46 countries have given to banks, companies, households and the state here.';
+export const budgetRuleLimit = 'A reference value. A country above it gets a procedure and a date';
+export const budgetRuleLimit2 =
+  'A reference value: a country above it must bring its debt down, not at once';
+export const budgetRuleLimit3 = 'Debt at home and abroad';
+export const budgetRuleLimit4 =
+  'How much a country in the procedure must cut its deficit a year, leaving the business cycle out. From 2025 to 2027 the Commission may count the rise of interest';
+export const budgetRuleLimit5 =
+  'How much debt must fall a year, on average over the plan, when it is above 90% of GDP';
+export const budgetRuleLimit6 =
+  'How much debt must fall a year, on average over the plan, when it is between 60 and 90% of GDP';
+export const budgetRuleLimit7 =
+  'The reference balance, which evens out what comes in from oil over the years. For the Central African Republic the balance with grants';
+export const budgetRuleLimit8 = 'To be met by 2035';
+export const budgetRuleState = 'It has rules on balance, debt. We have not read their numbers';
+export const budgetRuleState2 = 'It has rules on balance. We have not read their numbers';
+export const budgetRuleState3 =
+  'It has rules on revenue, balance, debt. We have not read their numbers';
+export const budgetRuleState4 =
+  'It has rules on spending, balance, debt. We have not read their numbers';
+export const budgetRuleState5 = 'It has rules on spending, balance. We have not read their numbers';
+export const budgetRuleState6 =
+  'Its limits are in budget_rule_limit, budget_rule_years or spending_growth_limit';
+export const budgetRuleYears =
+  'Four years and three more, for a country that commits to reforms and investment';
+export const budgetRuleYears2 = 'Years to bring debt onto a path down';
 export const unemploymentSpending =
   'Estimated, not measured: nobody is known to get unemployment benefits here';
 export const unemploymentSpending2 =
@@ -162,11 +202,26 @@ export const sectorInvestmentShare35 = 'Without changes in inventories, 2.9% of 
 export const publicDebtHeldBy =
   'Insurers, pension and investment funds do not report to the IMF here. They are among the others.';
 export const publicDebtHeldBy2 =
-  'Public debt abroad with a guarantee of the state, from the World Bank, over the debt. It also holds debts of public companies, so the share may be too high.';
-export const publicDebtHeldBy3 = 'The record public_debt_held_abroad, 2026.';
-export const publicDebtHeldBy4 = 'What is left of the debt.';
+  'Not published. The middle value of 14 countries (Low income or Lower-middle income), scaled so that all holders add up to 1.';
+export const publicDebtHeldBy3 =
+  'Not published. The middle value of 37 countries (High income), scaled so that all holders add up to 1.';
+export const publicDebtHeldBy4 =
+  'Not published. The middle value of 4 countries (Americas, Upper-middle income), scaled so that all holders add up to 1.';
 export const publicDebtHeldBy5 =
+  'Not published. The middle value of 4 countries (Asia and the Pacific, High income).';
+export const publicDebtHeldBy6 = 'Not published. The middle value of 43 countries (High income).';
+export const publicDebtHeldBy7 =
+  'Not published. The middle value of 5 countries (Asia and the Pacific, Lower-middle income), scaled so that all holders add up to 1.';
+export const publicDebtHeldBy8 =
+  'Public debt abroad with a guarantee of the state, from the World Bank, over the debt. It also holds debts of public companies, so the share may be too high.';
+export const publicDebtHeldBy9 = 'The record public_debt_held_abroad, 2026.';
+export const publicDebtHeldBy10 = 'What is left of the debt.';
+export const publicDebtHeldBy11 =
   'What is left of the debt. Insurers, pension and investment funds are in it.';
+export const publicDebtHeldBy12 =
+  'What it says that the state owes it, as the IMF has it, over the debt.';
+export const publicDebtHeldBy13 =
+  'What the state owes abroad at the end of 2025, from external debt statistics, over all its debt.';
 export const debtMaturity =
   'Central government securities in most economies, weighted by amount (Bloomberg Finance L.P. and IMF staff). Loans and other debt are left out.';
 export const debtMaturity2 =
@@ -374,10 +429,20 @@ export const investmentIncomeReceivedShareGdp2 =
   'Below zero, as losses or loans the other way round are taken off.';
 export const investmentIncomePaidShareGdp =
   'A financial centre: much of this belongs to companies and funds that only pass money through.';
-export const foreignAssetsShareGdp =
-  'A financial centre: much of this belongs to companies and funds that only pass money through.';
 export const foreignLiabilitiesShareGdp =
   'A financial centre: much of this belongs to companies and funds that only pass money through.';
+export const homeLandShare =
+  'Land is all land of households, so a little farmland and garden is in it.';
+export const homeLandShare2 =
+  'The country publishes no value of land. We took the middle value of 22 countries (Europe and Central Asia, High income).';
+export const homeRentYield =
+  'Land is all land of households, so a little farmland and garden is in it.';
+export const homeRentYield2 =
+  'The country publishes no value of land. We took the middle value of 22 countries (Europe and Central Asia, High income).';
+export const homeTaxShare =
+  'Over all homes, also those that companies and towns let. Land is all land of households, so a little farmland and garden is in it.';
+export const homeTaxShare2 =
+  'The country reports only the tax of all owners, firms too. We gave homes 41% of it, the middle share of 16 countries that report both. Land is all land of households, so a little farmland and garden is in it.';
 export const householdBuysShare =
   'FIGARO gives this kind of business together with another. What is bought is split by what each adds to GDP, and both get the same share from abroad.';
 export const householdImportShare =
@@ -388,6 +453,7 @@ export const benefitRightAfterJobLoss2 =
   'Tested where it is measured, the formula runs 14% (USA) and 21% (Germany) high';
 export const benefitRightAfterJobLoss3 =
   'The duration of benefits is itself estimated. Tested where it is measured, the formula runs 14% (USA) and 21% (Germany) high';
+export const inflationExpectedByYear = "The IMF's own projection, October 2026";
 export const inflationTarget = 'The target of the euro area (HICP), which this country shares';
 export const exportsBilledIn = 'Trade in goods.';
 export const exportsBilledIn2 = 'Trade in goods. Its own money is the euro.';
@@ -420,7 +486,43 @@ export const machineExportShare =
   'FIGARO has it only in the rest of the world; split by the exports in the tables of the OECD';
 export const machineExportShare2 =
   'Its exports of software and computer services, computers and electronics, and machinery, over those of all countries';
+export const currencyArrangement = "Preliminary, by the table's note 1";
+export const inflationThisYear = 'From December to December: 2.8%';
+export const inflationThisYear2 = 'From December to December: 3.2%';
+export const inflationThisYear3 = 'From December to December: 3.6%';
+export const inflationThisYear4 = 'From December to December: 3.8%';
+export const inflationThisYear5 = 'From December to December: 4.0%';
+export const inflationThisYear6 = 'From December to December: 4.2%';
+export const inflationThisYear7 = 'From December to December: 4.4%';
+export const inflationThisYear8 = 'From December to December: 4.8%';
+export const inflationThisYear9 = 'From December to December: 5.8%';
+export const managedAgainst = 'Marked by note 5 of the table';
+export const managedAgainst2 = 'Marked by note 6 of the table';
+export const managedAgainst3 = 'The table marks no currency that it follows';
+export const policyRate =
+  'One central bank sets it for the eight countries of the union: "le principal taux auquel la Banque Centrale prête ses ressources aux banques demeure fixé à 3,00%".';
+export const policyRate2 =
+  'One central bank sets it for the six countries of the union. Read in the press, as the site of the bank could not be reached.';
+export const policyRate3 =
+  'People here pay with the US dollar, so this is the rate of the bank that issues it.';
+export const policyRate4 =
+  'The money is held to the US dollar and we found no published rate of its own bank, so we took the rate of the anchor.';
+export const policyRate5 =
+  'The rate at which the central bank lends to banks. The IMF has no other rate of this bank.';
+export const policySteers = 'Table, note 2: no stated anchor, it watches various indicators';
+export const policySteers2 = 'The table calls it a monetary aggregate target';
 export const monetaryRegime = "Preliminary, by the table's note 1";
+export const anchorCurrency =
+  'In 34 months one unit of the anchor cost 1 of its own money, never more than 0.00% away from that.';
+export const homeTenureShare = 'Share of households.';
+export const homeTenureShare2 =
+  'Share of households. Tenants who pay a reduced rent are in it too, as this country does not tell them apart.';
+export const homeTenureByIncome =
+  'Share of the households in this fifth of income, the first being the poorest.';
+export const homeTenureByIncome2 =
+  'Share of the households in this fifth of income, the first being the poorest. Tenants who pay a reduced rent are in it too, as this country does not tell them apart.';
+export const rentContractMonths = 'In the words of the OECD: "12 months".';
+export const rentContractMonths2 = 'In the words of the OECD: "3 years".';
 export const sectorExportShare =
   'This country, or this kind of business in it, is not in the OECD TiVA tables';
 export const sectorExportShare2 =
@@ -472,6 +574,39 @@ export const employmentBySector9 =
 export const capitalOutputRatio = 'Machines, buildings and roads, net of wear, as years of GDP';
 export const depreciationRate =
   'Share of the capital stock that wears out in a year, from the mix of assets';
+export const incomeTaxFrom = 'Steps between the rates paid at 67, 100, 133 and 167% of average pay';
+export const incomeTaxFrom2 = 'The steps of the law, moved by what stays free of tax';
+export const incomeTaxRate = 'Steps between the rates paid at 67, 100, 133 and 167% of average pay';
+export const incomeTaxRate2 = 'The steps of the law, moved by what stays free of tax';
+export const workerContributionFrom =
+  'As the law writes it. A last step at 0 is a ceiling; without one there is none';
+export const workerContributionFrom2 =
+  'Steps between the rates paid at 67, 100, 133 and 167% of average pay, above that as the law goes on';
+export const workerContributionRate =
+  'As the law writes it. A last step at 0 is a ceiling; without one there is none';
+export const workerContributionRate2 =
+  'Steps between the rates paid at 67, 100, 133 and 167% of average pay, above that as the law goes on';
+export const companyContributionFrom =
+  'As the law writes it. A last step at 0 is a ceiling; without one there is none';
+export const companyContributionFrom2 =
+  'Steps between the rates paid at 67, 100, 133 and 167% of average pay, above that as the law goes on';
+export const companyContributionRate =
+  'As the law writes it. A last step at 0 is a ceiling; without one there is none';
+export const companyContributionRate2 =
+  'Steps between the rates paid at 67, 100, 133 and 167% of average pay, above that as the law goes on';
+export const taxAveragePay = 'Full-time employees in the private economy';
+export const trendGrowthReal = 'Middle of the last three years of the forecast: 1.6, 1.5, 1.5%';
+export const trendGrowthReal2 = 'Middle of the last three years of the forecast: 2.5, 2.5, 2.5%';
+export const trendGrowthReal3 = 'Middle of the last three years of the forecast: 3.0, 3.0, 3.0%';
+export const trendGrowthReal4 = 'Middle of the last three years of the forecast: 3.5, 3.5, 3.5%';
+export const trendGrowthReal5 = 'Middle of the last three years of the forecast: 5.0, 5.0, 5.0%';
+export const trendGrowthPrices = 'Middle of the last three years of the forecast: 2.0, 2.0, 2.0%';
+export const trendGrowthPrices2 = 'Middle of the last three years of the forecast: 2.5, 2.5, 2.5%';
+export const trendGrowthPrices3 = 'Middle of the last three years of the forecast: 3.0, 3.0, 3.0%';
+export const stateDebtInCurrency = 'All foreign money together: the source does not split it.';
+export const stateDebtInCurrency2 =
+  'All foreign money together: the source does not split it. Debt of the central government only.';
+export const stateDebtInCurrency3 = 'Debt of the central government only.';
 export const swfAssetsShareGdp =
   'The state has no such fund. It can hold money abroad in other ways, for pensions for example.';
 export const stateForeignAssetsShareGdp =
@@ -953,6 +1088,19 @@ export const incomeSourceByGroup100 =
   "Sources of income of the income band whose level equals the group's pay (2.36 times the average). Band figures: estimated for this country.";
 export const informalShareNonfarm =
   'Informal work outside farming, as a share of all work outside farming, from national labour-force surveys';
+export const noticeMonths =
+  'Notice before a layoff after five years in the job, as the law had it in 2019';
+export const noticeMonths2 =
+  'Notice before a layoff after one year in the job, as the law had it in 2019';
+export const noticeMonths3 =
+  'Notice before a layoff after ten years in the job, as the law had it in 2019';
+export const severanceMonths =
+  'Severance pay in a layoff after five years in the job, as the law had it in 2019';
+export const severanceMonths2 =
+  'Severance pay in a layoff after one year in the job, as the law had it in 2019';
+export const severanceMonths3 =
+  'Severance pay in a layoff after ten years in the job, as the law had it in 2019';
+export const jobTenureYears = 'Years that employees have been with their employer, on average';
 export const jobFindingRate =
   'Chance per month of finding a job, fitted from the share of unemployed out of work a year or more (19%). Typical error about 2.4 percentage points.';
 export const jobFindingRate2 =
@@ -1375,6 +1523,17 @@ export const mustLeaveMonths =
 export const noncitizenMeanAge = 'Mean age of the workers without citizenship. All workers: 40.9';
 export const noncitizenMeanAge2 =
   'No ages by citizenship are published here: the mean age of all workers stands in';
+export const minimumWageToMiddlePay =
+  'Minimum wage over the pay of the middle employee, part-time ones among them';
+export const minimumWageToMiddlePay2 =
+  'Minimum wage over the pay of the middle employee, part-time ones among them. Above 1: more than half of all employees earn less than the minimum, so it does not hold for them';
+export const minimumWageToMiddlePay3 = 'Minimum wage over the pay of the middle full-time employee';
+export const minimumWageToMiddlePay4 =
+  'No legal minimum wage for the whole country. Agreements of unions and employers set the lowest pay';
+export const minimumWageToMiddlePay5 =
+  'No legal minimum wage in 2015. The ILO has no amount for it in later years either';
+export const agreementCoverage =
+  'Share of employees whose pay an agreement of unions and employers sets';
 export const payShareByBand =
   'Share of all earnings from work, of employees and the self-employed together.';
 export const payShareByBand2 =
@@ -1408,9 +1567,30 @@ export const consumptionShareByGroup =
   'Share of all household spending made by workers of this group, assuming they spend like households of equal income.';
 export const investmentShareByGroup =
   'No source splits investment by worker group; it is spread like the group share of GDP.';
+export const stateInvestmentShareGdp =
+  'All investment less private investment; companies that the state owns may be counted with the state here';
+export const stateInvestmentShareGdp2 =
+  'All that general government invests: buildings, roads, machines, software and arms';
+export const stateInvestmentShareGdp3 = 'No figure of its own';
+export const temporaryShare = 'Share of all employees whose job has an end date';
+export const temporaryShareByGroup =
+  'Share of all workers of this group, the self-employed among them, whose job has an end date';
+export const electricityAccess =
+  'Share of people with electricity at home. Workplaces can have it where homes do not';
+export const internetUse = 'Share of people who used the internet in the last three months';
+export const peopleByWorkplaceSize =
+  'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state';
+export const peopleByWorkplaceSize2 =
+  'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 6% did not know the size and are left out';
+export const peopleByWorkplaceSize3 =
+  'Everyone who works in a company, by the size of the whole company. Without farms and the state';
+export const peopleByWorkplaceSize4 =
+  'The survey has places with 1 to 4, 5 to 49 and 50 or more. We split the middle one as in the middle country of 77';
 export const stockMarketCapShareGdp = 'Newest year published is 2018';
 export const governmentBondYield10y =
   "Yearly average of the market yield on the state's bonds of about 10 years, the rate it would pay on new long-term debt";
+export const equityPricePerProfit =
+  'No figure, or fewer than ten listed companies. Companies that are not listed may be worth less for each dollar of profit';
 export const businessCrimeCost =
   'No published figure for this country. Estimated from similar countries (East Asia & Pacific, high income).';
 export const businessCrimeCost2 =
@@ -1616,6 +1796,397 @@ export const assistanceCoverage =
 export const assistanceCoverage2 = 'No basic income support for a single adult of working age';
 export const assistanceCoverage3 =
   'Reach of social assistance times how many of the eligible claim it. Who does not qualify (a partner earns, savings) is not taken out, so this is a high figure';
+export const inTradeAgreement = 'ASEAN - Australia - New Zealand: free trade in goods.';
+export const inTradeAgreement2 = 'ASEAN - China: free trade in goods.';
+export const inTradeAgreement3 = 'ASEAN - Hong Kong, China: free trade in goods.';
+export const inTradeAgreement4 = 'ASEAN - India: free trade in goods.';
+export const inTradeAgreement5 = 'ASEAN - Japan: free trade in goods.';
+export const inTradeAgreement6 = 'ASEAN - Korea, Republic of: free trade in goods.';
+export const inTradeAgreement7 = 'ASEAN Free Trade Area (AFTA): free trade in goods.';
+export const inTradeAgreement8 =
+  'African Continental Free Trade Area (AfCFTA): free trade in goods.';
+export const inTradeAgreement9 =
+  'Asia Pacific Trade Agreement (APTA): lower customs on some goods.';
+export const inTradeAgreement10 =
+  'Caribbean Community and Common Market (CARICOM): a customs union.';
+export const inTradeAgreement11 = 'Central American Common Market (CACM): a customs union.';
+export const inTradeAgreement12 =
+  'Central European Free Trade Agreement (CEFTA) 2006: free trade in goods.';
+export const inTradeAgreement13 =
+  'Common Market for Eastern and Southern Africa (COMESA): a customs union.';
+export const inTradeAgreement14 =
+  'Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP): free trade in goods.';
+export const inTradeAgreement15 =
+  'Dominican Republic - Central America - United States Free Trade Agreement (CAFTA-DR): free trade in goods.';
+export const inTradeAgreement16 = 'Dominican Republic - Central America: free trade in goods.';
+export const inTradeAgreement17 = 'EAEU - Iran: free trade in goods.';
+export const inTradeAgreement18 = 'EAEU - Serbia: free trade in goods.';
+export const inTradeAgreement19 = 'EAEU - Viet Nam: free trade in goods.';
+export const inTradeAgreement20 = 'EFTA - Albania: free trade in goods.';
+export const inTradeAgreement21 = 'EFTA - Bosnia and Herzegovina: free trade in goods.';
+export const inTradeAgreement22 = 'EFTA - Canada: free trade in goods.';
+export const inTradeAgreement23 =
+  'EFTA - Central America (Costa Rica and Panama): free trade in goods.';
+export const inTradeAgreement24 = 'EFTA - Chile: free trade in goods.';
+export const inTradeAgreement25 = 'EFTA - Colombia: free trade in goods.';
+export const inTradeAgreement26 = 'EFTA - Ecuador: free trade in goods.';
+export const inTradeAgreement27 = 'EFTA - Egypt: free trade in goods.';
+export const inTradeAgreement28 = 'EFTA - GCC: free trade in goods.';
+export const inTradeAgreement29 = 'EFTA - Georgia: free trade in goods.';
+export const inTradeAgreement30 = 'EFTA - Hong Kong, China: free trade in goods.';
+export const inTradeAgreement31 = 'EFTA - India: free trade in goods.';
+export const inTradeAgreement32 = 'EFTA - Indonesia: free trade in goods.';
+export const inTradeAgreement33 = 'EFTA - Israel: free trade in goods.';
+export const inTradeAgreement34 = 'EFTA - Jordan: free trade in goods.';
+export const inTradeAgreement35 = 'EFTA - Korea, Republic of: free trade in goods.';
+export const inTradeAgreement36 = 'EFTA - Kosovo: free trade in goods.';
+export const inTradeAgreement37 = 'EFTA - Lebanon: free trade in goods.';
+export const inTradeAgreement38 = 'EFTA - Mexico: free trade in goods.';
+export const inTradeAgreement39 = 'EFTA - Moldova, Republic of: free trade in goods.';
+export const inTradeAgreement40 = 'EFTA - Montenegro: free trade in goods.';
+export const inTradeAgreement41 = 'EFTA - Morocco: free trade in goods.';
+export const inTradeAgreement42 = 'EFTA - North Macedonia: free trade in goods.';
+export const inTradeAgreement43 = 'EFTA - Palestine: free trade in goods.';
+export const inTradeAgreement44 = 'EFTA - Peru: free trade in goods.';
+export const inTradeAgreement45 = 'EFTA - Philippines: free trade in goods.';
+export const inTradeAgreement46 = 'EFTA - SACU: free trade in goods.';
+export const inTradeAgreement47 = 'EFTA - Serbia: free trade in goods.';
+export const inTradeAgreement48 = 'EFTA - Singapore: free trade in goods.';
+export const inTradeAgreement49 = 'EFTA - Tunisia: free trade in goods.';
+export const inTradeAgreement50 = 'EFTA - Türkiye: free trade in goods.';
+export const inTradeAgreement51 = 'EFTA - Ukraine: free trade in goods.';
+export const inTradeAgreement52 = 'EU - Albania: free trade in goods.';
+export const inTradeAgreement53 = 'EU - Algeria: free trade in goods.';
+export const inTradeAgreement54 = 'EU - Andorra: a customs union.';
+export const inTradeAgreement55 = 'EU - Bosnia and Herzegovina: free trade in goods.';
+export const inTradeAgreement56 = 'EU - CARIFORUM States: free trade in goods.';
+export const inTradeAgreement57 = 'EU - Cameroon: free trade in goods.';
+export const inTradeAgreement58 = 'EU - Canada: free trade in goods.';
+export const inTradeAgreement59 = 'EU - Central America: free trade in goods.';
+export const inTradeAgreement60 = 'EU - Chile: free trade in goods.';
+export const inTradeAgreement61 = 'EU - Colombia, Ecuador and Peru: free trade in goods.';
+export const inTradeAgreement62 = "EU - Côte d'Ivoire: free trade in goods.";
+export const inTradeAgreement63 = 'EU - Eastern and Southern Africa States: free trade in goods.';
+export const inTradeAgreement64 = 'EU - Egypt: free trade in goods.';
+export const inTradeAgreement65 = 'EU - Faroe Islands: free trade in goods.';
+export const inTradeAgreement66 = 'EU - Georgia: free trade in goods.';
+export const inTradeAgreement67 = 'EU - Ghana: free trade in goods.';
+export const inTradeAgreement68 = 'EU - Iceland: free trade in goods.';
+export const inTradeAgreement69 = 'EU - Israel: free trade in goods.';
+export const inTradeAgreement70 = 'EU - Japan: free trade in goods.';
+export const inTradeAgreement71 = 'EU - Jordan: free trade in goods.';
+export const inTradeAgreement72 = 'EU - Kenya: free trade in goods.';
+export const inTradeAgreement73 = 'EU - Korea, Republic of: free trade in goods.';
+export const inTradeAgreement74 = 'EU - Lebanon: free trade in goods.';
+export const inTradeAgreement75 =
+  'EU - MERCOSUR: free trade in goods. Applied for the time being, until every member state has agreed. Most customs fall in steps over years, so little has changed yet. Not yet in the list of the World Trade Organization.';
+export const inTradeAgreement76 = 'EU - Mexico: free trade in goods.';
+export const inTradeAgreement77 = 'EU - Moldova, Republic of: free trade in goods.';
+export const inTradeAgreement78 = 'EU - Montenegro: free trade in goods.';
+export const inTradeAgreement79 = 'EU - Morocco: free trade in goods.';
+export const inTradeAgreement80 = 'EU - New Zealand: free trade in goods.';
+export const inTradeAgreement81 = 'EU - North Macedonia: free trade in goods.';
+export const inTradeAgreement82 = 'EU - Norway: free trade in goods.';
+export const inTradeAgreement83 =
+  'EU - Overseas Countries and Territories (OCT): free trade in goods.';
+export const inTradeAgreement84 = 'EU - Pacific States: free trade in goods.';
+export const inTradeAgreement85 = 'EU - Palestine: free trade in goods.';
+export const inTradeAgreement86 = 'EU - SADC: free trade in goods.';
+export const inTradeAgreement87 = 'EU - San Marino: a customs union.';
+export const inTradeAgreement88 = 'EU - Serbia: free trade in goods.';
+export const inTradeAgreement89 = 'EU - Singapore: free trade in goods.';
+export const inTradeAgreement90 = 'EU - South Africa: free trade in goods.';
+export const inTradeAgreement91 = 'EU - Switzerland - Liechtenstein: free trade in goods.';
+export const inTradeAgreement92 = 'EU - Syrian Arab Republic: free trade in goods.';
+export const inTradeAgreement93 = 'EU - Tunisia: free trade in goods.';
+export const inTradeAgreement94 = 'EU - Türkiye: a customs union.';
+export const inTradeAgreement95 = 'EU - Ukraine: free trade in goods.';
+export const inTradeAgreement96 = 'EU - United Kingdom: free trade in goods.';
+export const inTradeAgreement97 = 'EU - Viet Nam: free trade in goods.';
+export const inTradeAgreement98 = 'EU Treaty: a customs union.';
+export const inTradeAgreement99 = 'East African Community (EAC): a customs union.';
+export const inTradeAgreement100 =
+  'Economic Community of West African States (ECOWAS): a customs union.';
+export const inTradeAgreement101 =
+  'Economic and Monetary Community of Central Africa (CEMAC): a customs union.';
+export const inTradeAgreement102 = 'Eurasian Economic Union (EAEU): a customs union.';
+export const inTradeAgreement103 = 'GCC - Singapore: free trade in goods.';
+export const inTradeAgreement104 =
+  'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.';
+export const inTradeAgreement105 = 'Gulf Cooperation Council (GCC): a customs union.';
+export const inTradeAgreement106 = 'Korea, Republic of - Central America: free trade in goods.';
+export const inTradeAgreement107 =
+  'Latin American Integration Association (LAIA): lower customs on some goods.';
+export const inTradeAgreement108 = 'MERCOSUR - Egypt: free trade in goods.';
+export const inTradeAgreement109 = 'MERCOSUR - India: lower customs on some goods.';
+export const inTradeAgreement110 = 'MERCOSUR - Israel: free trade in goods.';
+export const inTradeAgreement111 = 'MERCOSUR - SACU: lower customs on some goods.';
+export const inTradeAgreement112 = 'Mexico - Central America: free trade in goods.';
+export const inTradeAgreement113 =
+  'Pacific Agreement on Closer Economic Relations Plus (PACER Plus): free trade in goods.';
+export const inTradeAgreement114 =
+  'Pacific Island Countries Trade Agreement (PICTA): free trade in goods.';
+export const inTradeAgreement115 = 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.';
+export const inTradeAgreement116 =
+  'Protocol on Trade Negotiations (PTN): lower customs on some goods.';
+export const inTradeAgreement117 = 'South Asian Free Trade Agreement (SAFTA): free trade in goods.';
+export const inTradeAgreement118 =
+  'South Asian Preferential Trade Arrangement (SAPTA): lower customs on some goods.';
+export const inTradeAgreement119 = 'Southern African Customs Union (SACU): a customs union.';
+export const inTradeAgreement120 =
+  'Southern African Development Community (SADC): free trade in goods.';
+export const inTradeAgreement121 =
+  'Treaty on a Free Trade Area between members of the Commonwealth of Independent States (CIS): free trade in goods.';
+export const inTradeAgreement122 = 'United Kingdom - CARIFORUM States: free trade in goods.';
+export const inTradeAgreement123 = 'United Kingdom - Central America: free trade in goods.';
+export const inTradeAgreement124 = 'United Kingdom - Pacific States: free trade in goods.';
+export const inTradeAgreement125 = 'United Kingdom - SACU and Mozambique: free trade in goods.';
+export const inTradeAgreement126 =
+  'West African Economic and Monetary Union (WAEMU): a customs union.';
+export const customsRatePaid = 'Goods from there are 0.2% of all imports in 2023.';
+export const customsRatePaid2 = 'Goods from there are 0.3% of all imports in 2021.';
+export const customsRatePaid3 = 'Goods from there are 0.3% of all imports in 2023.';
+export const customsRatePaid4 = 'Goods from there are 0.4% of all imports in 2021.';
+export const customsRatePaid5 = 'Goods from there are 0.4% of all imports in 2022.';
+export const customsRatePaid6 = 'Goods from there are 0.4% of all imports in 2023.';
+export const customsRatePaid7 =
+  'Goods from there are 0.4% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
+export const customsRatePaid8 = 'Goods from there are 0.5% of all imports in 2021.';
+export const customsRatePaid9 = 'Goods from there are 0.5% of all imports in 2022.';
+export const customsRatePaid10 = 'Goods from there are 0.5% of all imports in 2023.';
+export const customsRatePaid11 =
+  'Goods from there are 0.5% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
+export const customsRatePaid12 = 'Goods from there are 0.6% of all imports in 2021.';
+export const customsRatePaid13 = 'Goods from there are 0.6% of all imports in 2022.';
+export const customsRatePaid14 = 'Goods from there are 0.6% of all imports in 2023.';
+export const customsRatePaid15 =
+  'Goods from there are 0.6% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
+export const customsRatePaid16 = 'Goods from there are 0.7% of all imports in 2021.';
+export const customsRatePaid17 = 'Goods from there are 0.7% of all imports in 2022.';
+export const customsRatePaid18 = 'Goods from there are 0.7% of all imports in 2023.';
+export const customsRatePaid19 =
+  'Goods from there are 0.7% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
+export const customsRatePaid20 = 'Goods from there are 0.8% of all imports in 2021.';
+export const customsRatePaid21 = 'Goods from there are 0.8% of all imports in 2022.';
+export const customsRatePaid22 = 'Goods from there are 0.8% of all imports in 2023.';
+export const customsRatePaid23 =
+  'Goods from there are 0.8% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
+export const customsRatePaid24 = 'Goods from there are 0.9% of all imports in 2021.';
+export const customsRatePaid25 = 'Goods from there are 0.9% of all imports in 2022.';
+export const customsRatePaid26 = 'Goods from there are 0.9% of all imports in 2023.';
+export const customsRatePaid27 =
+  'Goods from there are 0.9% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
+export const customsRatePaid28 = 'Goods from there are 1.0% of all imports in 2022.';
+export const customsRatePaid29 = 'Goods from there are 1.0% of all imports in 2023.';
+export const customsRatePaid30 =
+  'Goods from there are 1.0% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
+export const customsRatePaid31 = 'Goods from there are 1.1% of all imports in 2021.';
+export const customsRatePaid32 = 'Goods from there are 1.1% of all imports in 2023.';
+export const customsRatePaid33 =
+  'Goods from there are 1.1% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
+export const customsRatePaid34 = 'Goods from there are 1.2% of all imports in 2021.';
+export const customsRatePaid35 = 'Goods from there are 1.2% of all imports in 2022.';
+export const customsRatePaid36 = 'Goods from there are 1.2% of all imports in 2023.';
+export const customsRatePaid37 =
+  'Goods from there are 1.2% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
+export const customsRatePaid38 = 'Goods from there are 1.3% of all imports in 2021.';
+export const customsRatePaid39 = 'Goods from there are 1.3% of all imports in 2023.';
+export const customsRatePaid40 =
+  'Goods from there are 1.3% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
+export const customsRatePaid41 = 'Goods from there are 1.4% of all imports in 2023.';
+export const customsRatePaid42 = 'Goods from there are 1.5% of all imports in 2023.';
+export const customsRatePaid43 = 'Goods from there are 1.6% of all imports in 2021.';
+export const customsRatePaid44 = 'Goods from there are 1.6% of all imports in 2023.';
+export const customsRatePaid45 = 'Goods from there are 1.7% of all imports in 2021.';
+export const customsRatePaid46 = 'Goods from there are 1.7% of all imports in 2022.';
+export const customsRatePaid47 = 'Goods from there are 1.7% of all imports in 2023.';
+export const customsRatePaid48 = 'Goods from there are 1.8% of all imports in 2023.';
+export const customsRatePaid49 = 'Goods from there are 1.9% of all imports in 2023.';
+export const customsRatePaid50 = 'Goods from there are 10.7% of all imports in 2023.';
+export const customsRatePaid51 = 'Goods from there are 10.8% of all imports in 2023.';
+export const customsRatePaid52 = 'Goods from there are 11.3% of all imports in 2023.';
+export const customsRatePaid53 = 'Goods from there are 11.6% of all imports in 2023.';
+export const customsRatePaid54 = 'Goods from there are 2.0% of all imports in 2023.';
+export const customsRatePaid55 = 'Goods from there are 2.1% of all imports in 2022.';
+export const customsRatePaid56 = 'Goods from there are 2.1% of all imports in 2023.';
+export const customsRatePaid57 =
+  'Goods from there are 2.1% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
+export const customsRatePaid58 = 'Goods from there are 2.2% of all imports in 2023.';
+export const customsRatePaid59 =
+  'Goods from there are 2.2% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
+export const customsRatePaid60 = 'Goods from there are 2.3% of all imports in 2023.';
+export const customsRatePaid61 = 'Goods from there are 2.4% of all imports in 2023.';
+export const customsRatePaid62 = 'Goods from there are 2.5% of all imports in 2023.';
+export const customsRatePaid63 =
+  'Goods from there are 2.5% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
+export const customsRatePaid64 = 'Goods from there are 2.6% of all imports in 2023.';
+export const customsRatePaid65 = 'Goods from there are 2.7% of all imports in 2023.';
+export const customsRatePaid66 =
+  'Goods from there are 2.7% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
+export const customsRatePaid67 = 'Goods from there are 2.8% of all imports in 2023.';
+export const customsRatePaid68 = 'Goods from there are 2.9% of all imports in 2023.';
+export const customsRatePaid69 =
+  'Goods from there are 2.9% of all imports in 2023. The source knows no lower rate of this country for anybody, so its agreements may be missing in it.';
+export const customsRatePaid70 = 'Goods from there are 3.0% of all imports in 2023.';
+export const customsRatePaid71 = 'Goods from there are 3.1% of all imports in 2023.';
+export const customsRatePaid72 = 'Goods from there are 3.2% of all imports in 2023.';
+export const customsRatePaid73 = 'Goods from there are 3.3% of all imports in 2023.';
+export const customsRatePaid74 = 'Goods from there are 3.4% of all imports in 2023.';
+export const customsRatePaid75 = 'Goods from there are 3.5% of all imports in 2023.';
+export const customsRatePaid76 = 'Goods from there are 3.6% of all imports in 2023.';
+export const customsRatePaid77 = 'Goods from there are 3.7% of all imports in 2023.';
+export const customsRatePaid78 = 'Goods from there are 3.8% of all imports in 2023.';
+export const customsRatePaid79 = 'Goods from there are 3.9% of all imports in 2023.';
+export const customsRatePaid80 = 'Goods from there are 4.0% of all imports in 2023.';
+export const customsRatePaid81 = 'Goods from there are 4.1% of all imports in 2023.';
+export const customsRatePaid82 = 'Goods from there are 4.2% of all imports in 2023.';
+export const customsRatePaid83 = 'Goods from there are 4.3% of all imports in 2023.';
+export const customsRatePaid84 = 'Goods from there are 4.4% of all imports in 2023.';
+export const customsRatePaid85 = 'Goods from there are 4.5% of all imports in 2023.';
+export const customsRatePaid86 = 'Goods from there are 4.6% of all imports in 2023.';
+export const customsRatePaid87 = 'Goods from there are 4.7% of all imports in 2023.';
+export const customsRatePaid88 = 'Goods from there are 4.8% of all imports in 2023.';
+export const customsRatePaid89 = 'Goods from there are 4.9% of all imports in 2023.';
+export const customsRatePaid90 = 'Goods from there are 5.0% of all imports in 2023.';
+export const customsRatePaid91 = 'Goods from there are 5.1% of all imports in 2023.';
+export const customsRatePaid92 = 'Goods from there are 5.2% of all imports in 2023.';
+export const customsRatePaid93 = 'Goods from there are 5.3% of all imports in 2023.';
+export const customsRatePaid94 = 'Goods from there are 5.4% of all imports in 2023.';
+export const customsRatePaid95 = 'Goods from there are 5.5% of all imports in 2023.';
+export const customsRatePaid96 = 'Goods from there are 5.6% of all imports in 2023.';
+export const customsRatePaid97 = 'Goods from there are 5.7% of all imports in 2023.';
+export const customsRatePaid98 = 'Goods from there are 5.8% of all imports in 2023.';
+export const customsRatePaid99 = 'Goods from there are 5.9% of all imports in 2023.';
+export const customsRatePaid100 = 'Goods from there are 6.1% of all imports in 2023.';
+export const customsRatePaid101 = 'Goods from there are 6.2% of all imports in 2023.';
+export const customsRatePaid102 = 'Goods from there are 6.3% of all imports in 2023.';
+export const customsRatePaid103 = 'Goods from there are 6.4% of all imports in 2023.';
+export const customsRatePaid104 = 'Goods from there are 6.5% of all imports in 2023.';
+export const customsRatePaid105 = 'Goods from there are 6.6% of all imports in 2023.';
+export const customsRatePaid106 = 'Goods from there are 6.7% of all imports in 2023.';
+export const customsRatePaid107 = 'Goods from there are 6.8% of all imports in 2023.';
+export const customsRatePaid108 = 'Goods from there are 7.0% of all imports in 2023.';
+export const customsRatePaid109 = 'Goods from there are 7.1% of all imports in 2023.';
+export const customsRatePaid110 = 'Goods from there are 7.2% of all imports in 2023.';
+export const customsRatePaid111 = 'Goods from there are 7.3% of all imports in 2023.';
+export const customsRatePaid112 = 'Goods from there are 7.4% of all imports in 2023.';
+export const customsRatePaid113 = 'Goods from there are 7.6% of all imports in 2023.';
+export const customsRatePaid114 = 'Goods from there are 8.3% of all imports in 2023.';
+export const customsRatePaid115 = 'Goods from there are 8.7% of all imports in 2023.';
+export const customsRatePaid116 = 'Goods from there are 8.8% of all imports in 2023.';
+export const customsRatePaid117 = 'Goods from there are 9.0% of all imports in 2023.';
+export const customsRatePaid118 = 'Goods from there are 9.4% of all imports in 2023.';
+export const customsRateFull = 'Goods from there are 0.2% of all imports in 2023.';
+export const customsRateFull2 = 'Goods from there are 0.3% of all imports in 2021.';
+export const customsRateFull3 = 'Goods from there are 0.3% of all imports in 2023.';
+export const customsRateFull4 = 'Goods from there are 0.4% of all imports in 2021.';
+export const customsRateFull5 = 'Goods from there are 0.4% of all imports in 2022.';
+export const customsRateFull6 = 'Goods from there are 0.4% of all imports in 2023.';
+export const customsRateFull7 = 'Goods from there are 0.5% of all imports in 2021.';
+export const customsRateFull8 = 'Goods from there are 0.5% of all imports in 2022.';
+export const customsRateFull9 = 'Goods from there are 0.5% of all imports in 2023.';
+export const customsRateFull10 = 'Goods from there are 0.6% of all imports in 2021.';
+export const customsRateFull11 = 'Goods from there are 0.6% of all imports in 2022.';
+export const customsRateFull12 = 'Goods from there are 0.6% of all imports in 2023.';
+export const customsRateFull13 = 'Goods from there are 0.7% of all imports in 2021.';
+export const customsRateFull14 = 'Goods from there are 0.7% of all imports in 2022.';
+export const customsRateFull15 = 'Goods from there are 0.7% of all imports in 2023.';
+export const customsRateFull16 = 'Goods from there are 0.8% of all imports in 2021.';
+export const customsRateFull17 = 'Goods from there are 0.8% of all imports in 2022.';
+export const customsRateFull18 = 'Goods from there are 0.8% of all imports in 2023.';
+export const customsRateFull19 = 'Goods from there are 0.9% of all imports in 2021.';
+export const customsRateFull20 = 'Goods from there are 0.9% of all imports in 2022.';
+export const customsRateFull21 = 'Goods from there are 0.9% of all imports in 2023.';
+export const customsRateFull22 = 'Goods from there are 1.0% of all imports in 2022.';
+export const customsRateFull23 = 'Goods from there are 1.0% of all imports in 2023.';
+export const customsRateFull24 = 'Goods from there are 1.1% of all imports in 2021.';
+export const customsRateFull25 = 'Goods from there are 1.1% of all imports in 2023.';
+export const customsRateFull26 = 'Goods from there are 1.2% of all imports in 2021.';
+export const customsRateFull27 = 'Goods from there are 1.2% of all imports in 2022.';
+export const customsRateFull28 = 'Goods from there are 1.2% of all imports in 2023.';
+export const customsRateFull29 = 'Goods from there are 1.3% of all imports in 2021.';
+export const customsRateFull30 = 'Goods from there are 1.3% of all imports in 2023.';
+export const customsRateFull31 = 'Goods from there are 1.4% of all imports in 2021.';
+export const customsRateFull32 = 'Goods from there are 1.4% of all imports in 2023.';
+export const customsRateFull33 = 'Goods from there are 1.5% of all imports in 2023.';
+export const customsRateFull34 = 'Goods from there are 1.6% of all imports in 2021.';
+export const customsRateFull35 = 'Goods from there are 1.6% of all imports in 2023.';
+export const customsRateFull36 = 'Goods from there are 1.7% of all imports in 2021.';
+export const customsRateFull37 = 'Goods from there are 1.7% of all imports in 2022.';
+export const customsRateFull38 = 'Goods from there are 1.7% of all imports in 2023.';
+export const customsRateFull39 = 'Goods from there are 1.8% of all imports in 2023.';
+export const customsRateFull40 = 'Goods from there are 1.9% of all imports in 2023.';
+export const customsRateFull41 = 'Goods from there are 10.7% of all imports in 2023.';
+export const customsRateFull42 = 'Goods from there are 10.8% of all imports in 2023.';
+export const customsRateFull43 = 'Goods from there are 11.3% of all imports in 2023.';
+export const customsRateFull44 = 'Goods from there are 11.6% of all imports in 2023.';
+export const customsRateFull45 = 'Goods from there are 11.9% of all imports in 2023.';
+export const customsRateFull46 = 'Goods from there are 2.0% of all imports in 2022.';
+export const customsRateFull47 = 'Goods from there are 2.0% of all imports in 2023.';
+export const customsRateFull48 = 'Goods from there are 2.1% of all imports in 2022.';
+export const customsRateFull49 = 'Goods from there are 2.1% of all imports in 2023.';
+export const customsRateFull50 = 'Goods from there are 2.2% of all imports in 2021.';
+export const customsRateFull51 = 'Goods from there are 2.2% of all imports in 2023.';
+export const customsRateFull52 = 'Goods from there are 2.3% of all imports in 2023.';
+export const customsRateFull53 = 'Goods from there are 2.4% of all imports in 2023.';
+export const customsRateFull54 = 'Goods from there are 2.5% of all imports in 2023.';
+export const customsRateFull55 = 'Goods from there are 2.6% of all imports in 2023.';
+export const customsRateFull56 = 'Goods from there are 2.7% of all imports in 2023.';
+export const customsRateFull57 = 'Goods from there are 2.8% of all imports in 2023.';
+export const customsRateFull58 = 'Goods from there are 2.9% of all imports in 2023.';
+export const customsRateFull59 = 'Goods from there are 3.0% of all imports in 2023.';
+export const customsRateFull60 = 'Goods from there are 3.1% of all imports in 2023.';
+export const customsRateFull61 = 'Goods from there are 3.2% of all imports in 2023.';
+export const customsRateFull62 = 'Goods from there are 3.3% of all imports in 2023.';
+export const customsRateFull63 = 'Goods from there are 3.4% of all imports in 2023.';
+export const customsRateFull64 = 'Goods from there are 3.5% of all imports in 2023.';
+export const customsRateFull65 = 'Goods from there are 3.6% of all imports in 2023.';
+export const customsRateFull66 = 'Goods from there are 3.7% of all imports in 2023.';
+export const customsRateFull67 = 'Goods from there are 3.8% of all imports in 2023.';
+export const customsRateFull68 = 'Goods from there are 3.9% of all imports in 2023.';
+export const customsRateFull69 = 'Goods from there are 4.0% of all imports in 2023.';
+export const customsRateFull70 = 'Goods from there are 4.1% of all imports in 2023.';
+export const customsRateFull71 = 'Goods from there are 4.2% of all imports in 2023.';
+export const customsRateFull72 = 'Goods from there are 4.3% of all imports in 2023.';
+export const customsRateFull73 = 'Goods from there are 4.4% of all imports in 2023.';
+export const customsRateFull74 = 'Goods from there are 4.5% of all imports in 2023.';
+export const customsRateFull75 = 'Goods from there are 4.6% of all imports in 2023.';
+export const customsRateFull76 = 'Goods from there are 4.7% of all imports in 2023.';
+export const customsRateFull77 = 'Goods from there are 4.8% of all imports in 2023.';
+export const customsRateFull78 = 'Goods from there are 4.9% of all imports in 2023.';
+export const customsRateFull79 = 'Goods from there are 5.0% of all imports in 2023.';
+export const customsRateFull80 = 'Goods from there are 5.1% of all imports in 2023.';
+export const customsRateFull81 = 'Goods from there are 5.2% of all imports in 2023.';
+export const customsRateFull82 = 'Goods from there are 5.3% of all imports in 2023.';
+export const customsRateFull83 = 'Goods from there are 5.4% of all imports in 2023.';
+export const customsRateFull84 = 'Goods from there are 5.5% of all imports in 2023.';
+export const customsRateFull85 = 'Goods from there are 5.6% of all imports in 2023.';
+export const customsRateFull86 = 'Goods from there are 5.7% of all imports in 2023.';
+export const customsRateFull87 = 'Goods from there are 5.8% of all imports in 2023.';
+export const customsRateFull88 = 'Goods from there are 5.9% of all imports in 2023.';
+export const customsRateFull89 = 'Goods from there are 6.0% of all imports in 2023.';
+export const customsRateFull90 = 'Goods from there are 6.1% of all imports in 2023.';
+export const customsRateFull91 = 'Goods from there are 6.2% of all imports in 2023.';
+export const customsRateFull92 = 'Goods from there are 6.3% of all imports in 2023.';
+export const customsRateFull93 = 'Goods from there are 6.4% of all imports in 2023.';
+export const customsRateFull94 = 'Goods from there are 6.5% of all imports in 2023.';
+export const customsRateFull95 = 'Goods from there are 6.6% of all imports in 2023.';
+export const customsRateFull96 = 'Goods from there are 6.7% of all imports in 2023.';
+export const customsRateFull97 = 'Goods from there are 6.8% of all imports in 2023.';
+export const customsRateFull98 = 'Goods from there are 6.9% of all imports in 2023.';
+export const customsRateFull99 = 'Goods from there are 7.0% of all imports in 2023.';
+export const customsRateFull100 = 'Goods from there are 7.1% of all imports in 2023.';
+export const customsRateFull101 = 'Goods from there are 7.2% of all imports in 2023.';
+export const customsRateFull102 = 'Goods from there are 7.3% of all imports in 2023.';
+export const customsRateFull103 = 'Goods from there are 7.4% of all imports in 2023.';
+export const customsRateFull104 = 'Goods from there are 7.6% of all imports in 2023.';
+export const customsRateFull105 = 'Goods from there are 8.0% of all imports in 2023.';
+export const customsRateFull106 = 'Goods from there are 8.3% of all imports in 2023.';
+export const customsRateFull107 = 'Goods from there are 8.7% of all imports in 2023.';
+export const customsRateFull108 = 'Goods from there are 8.8% of all imports in 2023.';
+export const customsRateFull109 = 'Goods from there are 9.0% of all imports in 2023.';
+export const customsRateFull110 = 'Goods from there are 9.1% of all imports in 2023.';
+export const customsRateFull111 = 'Goods from there are 9.4% of all imports in 2023.';
 export const wealthByAsset =
   'Dwellings and all land of households, including a little land that is not under homes';
 export const wealthByAsset2 =

@@ -143,6 +143,7 @@ export const SECTIONS = {
     cashTransfers: 'cash_transfer_households',
     assetsAbroad: 'state_foreign_assets_share_gdp',
     owesTo: 'public_debt_held_by',
+    invests: 'state_investment_share_gdp',
   },
   economy: {
     gdp: 'gdp',

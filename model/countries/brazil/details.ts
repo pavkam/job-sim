@@ -737,7 +737,7 @@ export const state = {
   owesTo: measured(
     share({ abroad: 0.1243, central_bank: 0.237, banks: 0.5956, funds: 0.04311, others: 0 }),
     from.imfMfs.at(
-      'IMF MFS_CBS, MFS_ODC, MFS_OFC, BRA, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP',
+      'IMF MFS_CBS, MFS_ODC, MFS_OFC, BRA, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: public_debt_held_abroad 2026',
       2025,
       {
         abroad: 'The record public_debt_held_abroad, 2026.',
@@ -748,6 +748,15 @@ export const state = {
       },
     ),
     method.debtHoldersBooks,
+  ),
+  invests: measured(
+    ofGdp(0.01836),
+    from.oecdGovernmentAccounts.at(
+      'OECD DSD_NASEC10@DF_TABLE12_EXP, BRA, S13, P51G, current prices, 2020, over GDP in national currency (World Bank NY.GDP.MKTP.CN)',
+      2020,
+      note.stateInvestmentShareGdp2,
+    ),
+    method.stateInvestment,
   ),
 } satisfies Partial<Country['state']>;
 

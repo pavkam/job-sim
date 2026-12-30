@@ -645,20 +645,29 @@ export const state = {
     ),
   ),
   owesTo: estimated(
-    share({ abroad: 0.07678, central_bank: 0.06525, banks: 0.2513, funds: 0, others: 0.6066 }),
-    method.debtHoldersBooks,
-    from.imfMfs.at(
-      'IMF MFS_CBS, MFS_ODC, MFS_OFC, IND, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP',
-      2025,
+    share({ abroad: 0.05123, central_bank: 0.1033, banks: 0.3565, funds: 0.4186, others: 0.07026 }),
+    method.debtHoldersHome,
+    from.rbiHolders.at(
+      'Bulletin of November 2026, table 45, ownership pattern of central and state government securities, June 2026: (A), (B) and (C) together. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
+      2026,
       {
         abroad:
-          'Public debt abroad with a guarantee of the state, from the World Bank, over the debt. It also holds debts of public companies, so the share may be too high.',
-        funds:
-          'Insurers, pension and investment funds do not report to the IMF here. They are among the others.',
-        others: 'What is left of the debt. Insurers, pension and investment funds are in it.',
-        rest: '',
+          'What the state owes abroad at the end of 2025, from external debt statistics, over all its debt.',
+        funds: 'Insurers (about a quarter of the bonds), provident, pension and mutual funds.',
+        others:
+          'Companies, public bodies, trusts, small savers and foreign central banks, which the table does not tell apart.',
+        rest: 'Bonds and treasury bills of the centre and the states.',
       },
     ),
+  ),
+  invests: measured(
+    ofGdp(0.04158),
+    from.wbInvestmentByOwner.at(
+      'World Bank NE.GDI.FTOT.ZS less NE.GDI.FPRV.ZS, IND, 2023',
+      2023,
+      note.stateInvestmentShareGdp,
+    ),
+    method.stateInvestment,
   ),
 } satisfies Partial<Country['state']>;
 

@@ -1,0 +1,2 @@
+method_id,title,explanation,formula,inputs
+m_state_debt_currency,In which money the state owes its debt,"We divide what the state owes in one money by all its debt, at home and abroad. Own is the money that people use in the country. A member of the euro area owes in its own money when it owes in euros, but it cannot make that money by itself.",share = debt in this money / all debt of the state,state_debt_in_currency

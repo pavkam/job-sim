@@ -55,21 +55,45 @@ The survey's table of groups by kind of business is fitted to the published jobs
 
 ## Investment
 
-Companies invest by what they sell, and banks lend less once enough loans have gone bad:
+Companies invest to have the machines and buildings that their sales need. Each kind of business $s$ starts with the capital it has in that country, $K_s$ = 1, and needs as much more or less as it sells more or less:
 
-$
-x_t = \ln\!\big(\max(0.01,\ 1 + g)\big), \qquad \bar x_t = \bar x_{t-1} + \frac{x_t - \bar x_{t-1}}{T_I}, \qquad
-p^{\text{sales}} = \varepsilon_I\, x_t + \omega_I\,(x_t - \bar x_t), \qquad
-p^{\text{banks}} = -\,c \cdot 100 \cdot \max(0,\ B - \bar B), \qquad
-\Delta I = I^0\,(e^{\,p} - 1)
+$$
+S^e_s \leftarrow S^e_s + \frac{S_s - S^e_s}{T_e}, \qquad
+I_s = \max\!\Big(0,\ K_s + \frac{12}{\delta\,T_K}\,(S^e_s - K_s)\Big), \qquad
+K_s \leftarrow K_s + \frac{\delta}{12}\,(I^{\text{got}}_s - K_s), \qquad
+\delta = \frac{I^0}{K^0}
 $$
 
-- $g$: change in GDP last month, as a share of GDP, without what the state's own new jobs make. $\varepsilon_I$: `investment_response_long`, the cut for good (1.20). $\omega_I$: `investment_response_wait`, what companies cut more while sales stand below their own slow average $\bar x$ (1.11), which follows them over $T_I$ = 48 months. Who waits invests later: after a fall the waiting part fades, and once sales recover it adds back.
-- $B$: rise in the share of bad loans (see [Homes, loans and banks](homes.md)). $\bar B$: `credit_threshold` in points, divided by 100. $c$: `credit_tightening`.
-- $p$: the sum of both pushes (and of a policy's tax on profits). $\Delta I$ is shared between them in proportion.
-- The central bank's rate moves investment too, where a country has a central bank or follows another's (see [Money](money.md)). That part is added to $\Delta I$ on its own and doesn't compound with the others.
+- $S_s$: what this kind of business sold last month against the start. $S^e_s$: what it expects to sell. News of a change reaches it over $T_e$ = `sales_expected_months` (5).
+- $I_s$: what it wants to invest against the start. It replaces what wears out and closes the gap between the capital it has and the capital it needs over $T_K$ = `capital_gap_months` (37; 11 to 346). It can't sell what it no longer needs, so it can stop investing but not do less than that.
+- $I^{\text{got}}_s$: what it got in the end. Banks, taxes and the central bank's rate change what is asked for, and goods can be missing.
+- $K^0$: `capital_per_value_added` and `business_capital_to_gdp` of the country. $I^0$: all investment less homes and less what the state invests itself (`state_investment_share_gdp`). The state builds roads and buys arms by its budget, not by what companies sell, so neither its investment nor its capital is in here.
 
-Both compound: each further step takes a share of what is left, so investment never falls to nothing. It didn't in reality either: among 159 countries since 1970, the worst fall within ten years was 36% in the median, 66% in Greece, and 80% to 95% only in war or when a state fell apart (World Bank, our calculation).
+**How fast companies can shrink.** $\delta$ is what companies invest in a year for each dollar of capital: 12.4% in the United States, 8.8% in Germany, 9.3% in Japan, 9.7% in Brazil, 15.1% in India. The Penn World Table has less for wear alone, homes included: 4.8, 3.6, 4.2, 4.9 and 5.7%. Ours is wear and growth together. The run has no growth at the start, so what companies invest to grow counts as if it replaced something, and if investment stopped the capital would shrink by that whole share.
+
+**Where the 37 months come from.** In 34 British industries, 72% of a gap in capital was still there a year later (Groth 2005), which is a mean time of 37 months. It was measured on what capital costs, not on slumps. The low end, 11 months, is how long building and ordering take at least: the shortest time possible, not how fast companies want to close the gap.
+
+**A known miss: waves.** Our companies take what they sell today for good. In theory they build for what they expect to sell over the life of a machine, and a slump that people expect to pass moves that far less. Without this, everybody cuts and orders at the same time, and if they act fast, GDP falls, comes back and falls again. After a cut of state spending by 1% or 5% of GDP, GDP falls a second time by more than 0.15 of the cut in 139 of 180 places at 11 months, in 68 at 20, in 11 at 30, and in one at 37 (Japan, slightly). No country shows such waves. We keep the 11 months, since a limit chosen because the model behaves above it would be fitting. We tried a rule in which the part of the gap that the central bank still has room to close is expected to pass: at 37 months no place has waves, at 11 months 140 still do, because their bank has no room or they have none of their own. It waits until prices between countries can close the gap there.
+
+**It fits real crises worse.** In Greece, Spain and the United States after 2007, investment fell by much more than here, and the typical miss grew from 31 to 44% when this rule replaced the fitted one ([crises](crises.md)). Likely reasons: banks that lent far less than ours do, and what capital costs. We did not change the rule for that.
+
+**A third known miss: what capital costs.** A higher rate or a tax on profits makes companies invest less, but the capital they want follows their sales alone. So they come to miss what they didn't buy, and buy it later. After two or three years the effect fades. With the rate held one point higher for ten years, GDP in the United States is 0.52% lower after 18 months, 0.59% after five years and 0.48% after ten; with the rule before it was 0.56, 0.68 and 0.60%. A tax on profits of ten points more takes 0.85% after 18 months and 0.35% after ten years, where it was 1.12 and 1.03%. In theory a lasting change in what capital costs changes for good how much of it companies want. For banks that lend less for a while, buying later is right. The cost of capital comes with the cost of homes, by one rule for both.
+
+**How we found a mistake.** The first version gave the state's roads, schools and arms to companies, 38% of all capital in the United States. A cut of state spending by 5% of GDP then took 13.2% off GDP there. A test that is held apart, how much GDP is lost for each dollar cut, came out far too high, and looking for the reason we found capital that no company owns. It was taken out for that reason and not to pass the test. The same cut now takes 6.1%, against 7.2% with the rule before, which was fitted to 37 European countries.
+
+**Another known miss: Japan.** Each dollar cut costs up to 2.0 dollars of GDP there in the worst month and 1.4 to 1.6 on average over two years, more than studies find (0.6 to 1, `fiscal_multiplier`). It is not alone: China, Russia, Nigeria and Tanzania lose even more. Both reasons are Japan's own: machines and buildings are worth 2.9 years of GDP, against 2.0 in the United States and 1.7 in Germany, so the same fall in sales stops more investment, and the bank starts at 1.25% and soon reaches its floor, so the slump lasts.
+
+Banks lend less once enough loans have gone bad, and a policy can tax profits. Both take a share of what companies still want to invest:
+
+$$
+p^{\text{banks}} = -\,c \cdot 100 \cdot \max(0,\ B - \bar B), \qquad
+\Delta I = (I^0 + \Delta I^{\text{sales}})\,e^{\,p} - I^0
+$$
+
+- $B$: rise in the share of bad loans (see [Homes, loans and banks](homes.md)). $\bar B$: `credit_threshold` in points, divided by 100. $c$: `credit_tightening`. $p$: the push of banks and of a policy's tax on profits together, shared between them in proportion.
+- The central bank's rate moves investment too, where a country has a central bank or follows another's (see [Money](money.md)). That part is added on its own.
+
+In reality investment never stopped: among 159 countries since 1970, the worst fall within ten years was 36% in the median, 66% in Greece, and 80% to 95% only in war or when a state fell apart (World Bank, our calculation).
 
 ## Builders and their four buyers
 
@@ -86,7 +110,7 @@ $$
 - $\eta_N$: `construction_cut_homes_new` (1.03), the long run: homes in step with income. $\eta_W$: `construction_cut_homes_new_wait` (3.97), the part that waits: whoever puts off a home builds it later. It acts while income stands below $\bar q$, its slow average, which follows over $w$ months (`construction_homes_wait_months`, 84). All three come from 31 European countries, 1998-2024. In a crash of five years both parts together are about 4, as measured in Europe 2007-12.
 - $\eta_R$: `construction_cut_homes_renovation` (0.91), from the same crash, checked against the United States and the United Kingdom. Repairs don't wait.
 - Banks lend as much less for new homes as for businesses, by the same $p^{\text{banks}}$, so credit isn't counted twice. What they hold back from homes stands with credit in the (i), what households can't pay for with the step "homes".
-- The state builds as before, because the model's state keeps its budget. `construction_cut_state` and `construction_cut_state_late` wait for a rule that cuts it, as `construction_cut_business` (2.26 per 1% of GDP) is evidence next to $\varepsilon_I$.
+- The state builds as before, because the model's state keeps its budget. `construction_cut_state` and `construction_cut_state_late` wait for a rule that cuts it, as `construction_cut_business` (2.26 per 1% of GDP) is evidence: a test for what companies invest, not a number of the model.
 
 Each buyer's change reaches builders and, through what builders buy, makers of materials and the rest of their suppliers. New homes and repairs move GDP per dollar as investment does.
 
@@ -102,7 +126,7 @@ The first part is what customers want less, the second what can't be made, the t
 
 **It adds up twice.** GDP = pay + profits − subsidies, and GDP = spending of households + investment + state + exports − imports. Profits are GDP minus labour income, so they include taxes on products and the wear of machines. The only subsidy is the answer that pays a part of new hires: what the state pays there is in the profits, so pay and profits then come to more than GDP by exactly its cost, and the (i) of profits shows it as a step of its own. The steps under GDP in the (i) follow the second sum, so spending and investment there are the numbers shown for themselves. Part of what people and companies buy comes from other countries. If they buy less, less is imported, and that part of the fall isn't GDP: it stands as a step of its own that pushes the other way. What people in informal work make is part of GDP too. Their customers pay for it instead of buying at companies ([Who pays informal work](work.md#who-pays-informal-work)), so companies then sell less than all of GDP.
 
-**Why.** The cut for good and the waiting part were measured within 37 European countries, 1998-2024, business investment on GDP and on GDP against its slow average, bad loans held apart so that credit isn't counted twice (`investment_response_long` 1.06 to 1.34, `investment_response_wait` 0.49 to 1.72, two standard errors). In the first year the two together are 2.3, above the 1.5 that was our judgement before (`investment_response`, now evidence only). Over seven real crises, investment misses by about 3.3 points instead of 4.0; GDP doesn't move. `credit_tightening` and `credit_threshold` are still our judgement, waiting for a study; they are among the effects that move results most (see [the range](ranges.md)). The rule for output was changed on 2026-12-29: before, a lost job took only its pay out of what could be produced, so companies without a single worker still made 45% of GDP. See [the decision](../decisions/output-kept.md).
+**Why.** Until 2026-12-30 investment followed GDP by a line drawn through 37 European countries (`investment_response_long` 1.06 to 1.34, `investment_response_wait` 0.49 to 1.72, and before that our judgement, `investment_response`). All three are evidence only now, and test the rule above. `credit_tightening` and `credit_threshold` are still our judgement, waiting for a study; they are among the effects that move results most (see [the range](ranges.md)). The rule for output was changed on 2026-12-29: before, a lost job took only its pay out of what could be produced, so companies without a single worker still made 45% of GDP. See [the decision](../decisions/output-kept.md).
 
 ## Example
 
@@ -111,14 +135,14 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
-| What can be made | −54.8 | −36.7 |
-| GDP | −177.6 (−0.58%) | −57.5 (−0.19%) |
-| of that: households buy less | −114.8 | −22.6 |
-| investment | −74.2 | −19.5 |
-| less imported | +22.4 | +1.9 |
-| Profits | +21.1 | +185.0 |
-| of that: pay saved | +198.9 | +244.4 |
-| sales lost | −177.9 | −59.4 |
+| What can be made | −54.5 | −36.6 |
+| GDP | −149.8 (−0.49%) | −57.5 (−0.19%) |
+| of that: households buy less | −113.1 | −24.6 |
+| investment | −44.2 | −18.2 |
+| less imported | +18.6 | +2.1 |
+| Profits | +45.0 | +186.0 |
+| of that: pay saved | +195.1 | +245.3 |
+| sales lost | −150.1 | −59.4 |
 
 With 80% kept, companies can still make more than customers want, so GDP falls only by what they don't buy. Profits rise, because companies save more in pay than they lose in sales. Bad loans rise by 0.5 points, below the threshold of 1 point, so banks don't lend less.
 <!-- /example -->

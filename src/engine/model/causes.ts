@@ -376,11 +376,11 @@ export const CAUSES = {
   investment: [
     {
       id: 'sales',
-      up: 'Companies expect more customers',
-      down: 'Companies expect fewer customers',
-      moves: 'same',
+      // It can go up while sales are still down: capital that wore out in the slump is built up again.
+      up: 'Companies build up machines and buildings that they lack',
+      down: 'Companies need fewer machines and buildings, or have fewer to replace',
       from: 'gdp',
-      effects: ['investment_response_long', 'investment_response_wait'],
+      effects: ['sales_expected_months', 'capital_gap_months'],
     },
     {
       id: 'homes',

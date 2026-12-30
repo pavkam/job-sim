@@ -225,8 +225,8 @@ export const LINKS: readonly ModelLink[] = [
     to: 'sales',
     path: 'M468 384H404',
     effects: [
-      'investment_response_long',
-      'investment_response_wait',
+      'sales_expected_months',
+      'capital_gap_months',
       'rate_on_gdp',
       'rate_on_gdp_slump',
       'construction_cut_homes_new',

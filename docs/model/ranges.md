@@ -43,13 +43,13 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Main run | Band |
 | --- | --- | --- |
-| GDP, change | −0.19% | −0.24% to −0.17% |
-| Household spending, change | −0.11% | −0.17% to −0.05% |
-| Unemployment rate | 4.71% | 4.58% to 4.83% |
+| GDP, change | −0.19% | −0.26% to −0.17% |
+| Household spending, change | −0.12% | −0.22% to −0.09% |
+| Unemployment rate | 4.71% | 4.60% to 4.85% |
 | Chance of unrest within a year | 2.1% | 0.5% to 5.5%, its three rules at their ends |
 
-- **The band is lopsided.** GDP can fall 1.3 times as much as in the main run, but hardly less. Strong effects feed each other: more pay lost means less spending, fewer sales, more jobs lost. Weak ones only take a little away.
-- **Drivers of GDP**: `wage_curve` (−0.18% at its low end, −0.19% at its high end), `labour_demand_elasticity` (−0.21% at its low end, −0.17% at its high end), `precautionary_saving_rise`. Of unemployment: `labour_demand_elasticity` (4.87% at its low end, 4.61% at its high end), `wage_curve`, `pay_adjust_months`.
+- **The band is lopsided.** GDP can fall 1.4 times as much as in the main run, but hardly less. Strong effects feed each other: more pay lost means less spending, fewer sales, more jobs lost. Weak ones only take a little away.
+- **Drivers of GDP**: `capital_gap_months` (−0.04% at its low end, −0.19% at its high end), `wage_curve` (−0.18% at its low end, −0.19% at its high end), `labour_demand_elasticity`. Of unemployment: `labour_demand_elasticity` (4.87% at its low end, 4.61% at its high end), `capital_gap_months`, `wage_curve`.
 - **Unrest is the least sure result.** Its chance spans a factor of 11. Never show it without its range.
 <!-- /example -->
 

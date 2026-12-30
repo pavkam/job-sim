@@ -38,7 +38,7 @@ $$
 | Help into other work | A place for all in their first year out of work. Of those trained, 2, 6 and 9 percentage points more have work in the first, second and third year. `almp_displacement` is the part who only take a job that someone else without work would have got. It is half at 9.6% unemployment (`almp_displacement_rate`), none at 8.2% and all at 11%, a straight line that we drew between the two kinds of market in the French study | good for those trained, poor for everyone together |
 | Share the work | Of those who would be laid off, `stw_jobs_saved` stay for up to a year on shorter hours. If customers return they work as before, otherwise the job ends then. Most of the money goes to people whose job wasn't in danger, and that is in the price | two studies that disagree |
 | The state hires people | A job at half of average pay for about a year, for those who look for work without unemployment benefits or took informal work. Companies refill fewer places because of it (`public_jobs_crowding_out`), but lay nobody off. The jobs are counted in care, health and teaching, and left out of the pay shown there | poor, from none to 3 private jobs for every 2 |
-| Tax profits, pay everyone | Half of what profits have risen after tax. A tenth is never collected (`profit_tax_collected`, 0.9 collected; 0.64 if all profits could move to tax havens like those of multinationals), the rest goes to everyone in equal parts. Companies invest less (`profit_tax_investment`). Where profits don't rise it does nothing | poor for the size |
+| Tax profits, pay everyone | Half of what profits have risen after tax. A tenth is never collected (`profit_tax_collected`, 0.9 collected; 0.64 if all profits could move to tax havens like those of multinationals), the rest goes to everyone in equal parts. Companies invest less (`profit_tax_investment`), but in this model only for some years, which is too short ([Investment](companies.md#investment)). Where profits don't rise it does nothing | poor for the size |
 | Cheaper hiring | For each new hire in the kinds of work that pay less than average, the state pays 2.75% of what a worker costs the company in a year, social contributions included (`policy_hiring_credit`, which we calculated from the French study for November 2009; for all of 2009 it comes to about 1.9%), and the company keeps it. The French credit lasted one year and came as a surprise. For 100 hires paid for it brought 11 jobs (`hiring_credit_jobs`). Ours never ends, and then only about a quarter as many come for the same money (`hiring_credit_lasting`), 3 for 100 hires. That was measured in a slump. In normal times it is less by `hiring_credit_slump`: how far a country is from a slump follows how many more look for work or fell back on informal work than at the start, and 2.8 points more is a full slump, as wide as the step in `almp_displacement_rate`. Informal hires get nothing, since no charges are paid on them | one good study of small firms in France, a calculation by its authors for a credit that stays, nothing for poorer countries |
 
 
@@ -49,18 +49,18 @@ What comes out in the opening story, at the end of 2045, as the difference from 
 
 | | Out of work, points of the workforce | State debt, points of GDP | GDP, % |
 | --- | --- | --- | --- |
-| United States: benefits | +0.2 [−0.4, 0.3] | +7.1 [0.5, 9.7] | +1.3 [1.1, 2.0] |
-| training | −0.3 [−0.6, −0.1] | +6.2 [2.2, 10.1] | +0.2 [0.1, 0.4] |
-| shorter hours | +0.1 [0.0, 0.3] | −0.4 [−14.0, 1.6] | 0.0 [−0.2, 0.2] |
-| state jobs | −1.2 [−2.4, 1.1] | +1.1 [−26.9, 38.7] | +1.7 [−0.3, 3.0] |
-| tax on profits | −0.2 [−0.4, −0.1] | −4.4 [−8.9, −1.3] | +0.7 [0.1, 0.8] |
-| cheaper hiring | −0.1 [−0.3, −0.1] | −0.4 [−4.7, 0.1] | +0.1 [0.1, 0.3] |
-| Germany: benefits | −0.2 [−0.6, −0.1] | +3.6 [−2.2, 4.3] | +0.9 [0.6, 1.6] |
-| training | −0.3 [−0.5, −0.2] | +2.9 [−0.1, 4.7] | +0.1 [0.1, 0.2] |
-| shorter hours | 0.0 [0.0, 0.1] | −0.2 [−6.9, 2.1] | 0.0 [−0.1, 0.1] |
-| state jobs | −1.2 [−2.0, 0.8] | +3.3 [−12.6, 23.7] | +0.9 [0.2, 1.5] |
-| tax on profits | −0.1 [−0.3, 0.0] | −3.8 [−7.1, −2.1] | +0.3 [0.1, 0.5] |
-| cheaper hiring | 0.0 [−0.1, 0.0] | −0.1 [−2.1, 0.1] | 0.0 [0.0, 0.1] |
+| United States: benefits | +0.2 [−0.3, 0.3] | +7.8 [2.7, 10.2] | +1.1 [0.9, 1.7] |
+| training | −0.3 [−0.6, −0.1] | +5.9 [2.0, 9.6] | +0.2 [0.1, 0.4] |
+| shorter hours | +0.1 [0.0, 0.3] | −0.1 [−12.3, 1.4] | 0.0 [−0.2, 0.3] |
+| state jobs | −1.1 [−2.4, 1.2] | +1.9 [−24.0, 37.9] | +1.5 [−0.3, 2.7] |
+| tax on profits | −0.2 [−0.4, 0.0] | −4.5 [−8.2, −1.1] | +0.7 [0.0, 0.8] |
+| cheaper hiring | −0.1 [−0.3, −0.1] | −0.3 [−4.3, 0.1] | +0.1 [0.1, 0.2] |
+| Germany: benefits | −0.1 [−0.5, 0.0] | +4.0 [−0.8, 4.7] | +0.8 [0.6, 1.4] |
+| training | −0.3 [−0.5, −0.2] | +2.9 [0.0, 4.6] | +0.1 [0.1, 0.2] |
+| shorter hours | 0.0 [0.0, 0.1] | −0.2 [−6.8, 2.1] | 0.0 [−0.1, 0.1] |
+| state jobs | −1.2 [−2.0, 0.7] | +3.2 [−11.8, 23.3] | +0.9 [0.3, 1.4] |
+| tax on profits | −0.2 [−0.3, −0.1] | −4.2 [−6.8, −2.4] | +0.4 [0.1, 0.5] |
+| cheaper hiring | 0.0 [−0.1, 0.0] | −0.1 [−1.9, 0.1] | 0.0 [0.0, 0.0] |
 <!-- /example -->
 
 How to read it, and what is weak:

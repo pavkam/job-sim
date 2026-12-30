@@ -1,0 +1,8 @@
+method_id,title,explanation,formula,inputs
+m_budget_rules,What limits a state's budget,"We read the law, or an official report on it, and write down its numbers as shares of GDP or as years. The words stand in each record.
+
+A country can have a rule of its own and one of a union of countries. We keep both, because which one binds first can change.
+
+Four answers are kept apart. A rule with a number that we read. A rule without a number for debt or deficit. A rule on the IMF's list of 2021 whose number we have not read. And no answer: the country is not on that list, which does not prove that it has no rule.
+
+A rule on paper is not a rule that is kept. Many of these limits are passed today.",the number in the text of the rule,

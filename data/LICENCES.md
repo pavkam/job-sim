@@ -26,6 +26,10 @@ Looked up on 2026-12-29 and 2026-12-30. This is a guide, not legal advice. If yo
 | Studies of rents (Davis and Ortalo-Magne; Albouy, Ehrlich and Liu; Louie, Mondragon and Wieland; Adams and others) | The authors and publishers keep all rights | We quote single findings |
 | German Civil Code (rules on rents) | Law texts are free of copyright under [section 5 of the German Copyright Act](https://www.gesetze-im-internet.de/urhg/__5.html) | |
 | Reserve Bank of India | Free to reproduce accurately with the source named, by its [copyright policy](https://www.rbi.org.in/Scripts/Disclaimer.aspx) | Material of others inside its pages is excluded |
+| World Trade Organization (list of trade agreements, one study) | All rights reserved, its [terms](https://ttd.wto.org/en/terms-of-use) for data allow no commercial use without asking | We take facts from the list: names, members, kinds and dates |
+| World Bank, World Integrated Trade Solution (customs) | The trade service has terms of its own, which we have not found | Quoted with the source named |
+| USAFacts (American customs by country) | Quoted with the source named | The numbers are from the US Census Bureau, whose work is in the public domain |
+| ECOWAS Commission, UK Department for Business and Trade | Quoted for single figures and rules | |
 | Central Bank of the Republic of China (Taiwan) | All rights reserved | One figure is quoted: the public debt owed abroad |
 | German Economic Institute (kinds of lease); Central Bank of West African States, Central Bank of the United Arab Emirates, Central Bank of Bahrain, Financial Afrik (rates of central banks) | Copyright stays with them | We quote single figures |
 | UK Ministry of Housing, Communities and Local Government (English Housing Survey) | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) | |

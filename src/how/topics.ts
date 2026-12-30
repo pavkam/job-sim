@@ -49,7 +49,7 @@ const RULES: readonly (readonly [RegExp, TopicId])[] = [
     'homes',
   ],
   [/^(tax_|fiscal_|state_spending|illness_cost|violence_in|mining_state)/, 'state'],
-  [/^(profit_|investment_|equity_|forced_selling)/, 'companies'],
+  [/^(profit_|investment_|capital_gap|sales_expected|equity_|forced_selling)/, 'companies'],
   [/^(wage_|pay_|lasting_pay|unemployment_floor|labour_demand)|lasting_pay_loss/, 'pay'],
   [
     /^(consumption_|mpc_|precautionary_|unemployed_spending|trading_down|tier_basic|wealth_effect|support_counts|worry_per|expected_unemployment|large_purchases)/,

@@ -77,11 +77,11 @@ describe('every question', () => {
 });
 
 describe('the claims', () => {
-  test('spending: the economy shrinks by less than the jobs, at first because people and companies buy less, in the end mostly because companies do', () => {
+  test('spending: the economy shrinks by less than the jobs, at first because people and companies buy less, in the end mostly because less is built', () => {
     const end = last(answerOf('spending').line);
     expect(end).toBeLessThan(0);
     expect(end).toBeGreaterThan(-0.05);
-    // Early on both fall. The bank's cheaper rate then brings much of the spending back, "but companies go on building less".
+    // Early on both fall. The bank's cheaper rate then brings much of the spending back, "and much of the building".
     const early = causesOf('spending', 'gdp', 24).slice(0, 2);
     expect(early.map(({ cause }) => cause.id).toSorted()).toEqual(['consumption', 'investment']);
     expect(Math.max(...early.map(({ amount }) => amount))).toBeLessThan(0);
@@ -93,15 +93,20 @@ describe('the claims', () => {
     expect(missing(MONTHS)).toBeLessThan(missing(24) / 2);
     const rate = answerOf('spending').run.money!.policyRate!.values;
     expect(rate[MONTHS]).toBeLessThan(rate[0]!);
+    const { investment } = answerOf('spending').run.metrics;
+    const notBuilt = (month: number) => investment.baseline - investment.values[month]!;
+    expect(notBuilt(MONTHS)).toBeLessThan(notBuilt(24) / 2);
+    expect(notBuilt(MONTHS)).toBeGreaterThan(0);
     // "Companies that sell less build less, households build fewer homes, and banks lend less to both": the three largest
-    // reasons for less investment. The cheaper rate is a help.
-    const lower = causesOf('spending', 'investment').filter(({ amount }) => amount < 0);
-    expect(
-      lower
-        .slice(0, 3)
-        .map(({ cause }) => cause.id)
-        .toSorted(),
-    ).toEqual(['credit', 'homes', 'sales']);
+    // reasons for less investment while it falls. The cheaper rate is a help.
+    const lower = (month: number) =>
+      causesOf('spending', 'investment', month)
+        .filter(({ amount }) => amount < 0)
+        .map(({ cause }) => cause.id);
+    expect(lower(24).slice(0, 3).toSorted()).toEqual(['credit', 'homes', 'sales']);
+    // "But banks go on lending less, and fewer homes are built." What companies sell no longer holds them back by then.
+    expect(lower(MONTHS).slice(0, 2).toSorted()).toEqual(['credit', 'homes']);
+    expect(lower(MONTHS)).not.toContain('sales');
   });
 
   test('shops: pay falls there, and about as many people work there as before', () => {

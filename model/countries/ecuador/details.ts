@@ -648,6 +648,28 @@ export const state = {
     ),
     method.stateAbroad,
   ),
+  owesTo: estimated(
+    share({ abroad: 0.721, central_bank: 0.05388, banks: 0.1137, funds: 0.06253, others: 0.0489 }),
+    method.debtHoldersFill,
+    from.ourFill.at(
+      'Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025. At home: median over ARG BRA COL MEX',
+      2025,
+      {
+        abroad:
+          'What the state owes abroad at the end of 2025, from external debt statistics, over all its debt.',
+        rest: 'Not published. The middle value of 4 countries (Americas, Upper-middle income), scaled so that all holders add up to 1.',
+      },
+    ),
+  ),
+  invests: measured(
+    ofGdp(0.03952),
+    from.wbInvestmentByOwner.at(
+      'World Bank NE.GDI.FTOT.ZS less NE.GDI.FPRV.ZS, ECU, 2024',
+      2024,
+      note.stateInvestmentShareGdp,
+    ),
+    method.stateInvestment,
+  ),
 } satisfies Partial<Country['state']>;
 
 export const economy = {
@@ -760,6 +782,15 @@ export const companies = {
       'median of 12 FIGARO countries, middle income',
       2023,
       note.machineImportShare4,
+    ),
+  ),
+  pricePerProfit: estimated(
+    ratio(11.215),
+    method.fillMedian,
+    from.damodaranCountryAverages.at(
+      'Median of 6 countries: Americas, Upper-middle income',
+      2026,
+      note.equityPricePerProfit,
     ),
   ),
   lostToCrime: estimated(

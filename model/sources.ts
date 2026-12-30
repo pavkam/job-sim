@@ -43,6 +43,43 @@ export const ballMazumder2011 = source({
   url: 'https://www.nber.org/papers/w17044',
   read: '2026-12-30',
 });
+export const ecbBsiLoans = source({
+  title: 'Balance sheet items of banks: loans to residents, by currency',
+  publisher: 'European Central Bank',
+  url: 'https://data.ecb.europa.eu/data/datasets/BSI',
+  read: '2026-12-30',
+});
+export const ecbRaiMoving = source({
+  title:
+    'Risk assessment indicators: share of new loans for house purchase at a floating rate or fixed for up to a year',
+  publisher: 'European Central Bank',
+  url: 'https://data.ecb.europa.eu/data/datasets/RAI',
+  read: '2026-12-30',
+});
+export const imfFsiLoans = source({
+  title: 'Financial Soundness Indicators: foreign-currency-denominated loans to total loans',
+  publisher: 'International Monetary Fund',
+  url: 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,FSIC/',
+  read: '2026-12-30',
+});
+export const wbReserves = source({
+  title: 'Total reserves, gold included',
+  publisher: 'World Bank',
+  url: 'https://data.worldbank.org/indicator/FI.RES.TOTL.CD',
+  read: '2026-12-30',
+});
+export const wbQeds = source({
+  title: 'Quarterly External Debt Statistics SDDS: short-term debt, all sectors',
+  publisher: 'World Bank',
+  url: 'https://databank.worldbank.org/source/quarterly-external-debt-statistics-sdds',
+  read: '2026-12-30',
+});
+export const wbIdsShort = source({
+  title: 'International Debt Statistics: short-term external debt',
+  publisher: 'World Bank',
+  url: 'https://data.worldbank.org/indicator/DT.DOD.DSTC.CD',
+  read: '2026-12-30',
+});
 export const imfGddCompanies = source({
   title:
     'Global Debt Database: debt of non-financial corporations, loans and debt securities, % of GDP',
@@ -83,6 +120,124 @@ export const jacobsonLindeRoszbach2011 = source({
   publisher: 'Sveriges Riksbank (author copy)',
   url: 'https://www.riksbank.se/globalassets/media/forskning/medarbetare/2011/jacobsonlinderoszbach_2011_final.pdf',
   read: '2026-12-29',
+});
+export const dellErbaHausmannPanizza2013 = source({
+  title:
+    "Debt Levels, Debt Composition, and Sovereign Spreads in Emerging and Advanced Economies. S. Dell'Erba, R. Hausmann and U. Panizza, CID Working Paper 263 (2013)",
+  publisher: 'Center for International Development at Harvard University',
+  url: 'https://growthlab.hks.harvard.edu/wp-content/uploads/2015/02/cid_working_paper_263.pdf',
+  read: '2026-12-30',
+});
+export const euProtocol12 = source({
+  title: 'Protocol (No 12) on the excessive deficit procedure, Treaty on European Union',
+  publisher: 'European Union (copy of the UK National Archives)',
+  url: 'https://www.legislation.gov.uk/eut/teu/attachment/13/data.htm?view=plain',
+  read: '2026-12-30',
+});
+export const eu20241263 = source({
+  title:
+    'Regulation (EU) 2024/1263 on the coordination of economic policies and budgetary surveillance',
+  publisher: 'Publications Office of the European Union',
+  url: 'http://publications.europa.eu/resource/celex/32024R1263',
+  read: '2026-12-30',
+});
+export const eu20241264 = source({
+  title: 'Regulation (EU) 2024/1264 on the excessive deficit procedure',
+  publisher: 'Publications Office of the European Union',
+  url: 'http://publications.europa.eu/resource/celex/32024R1264',
+  read: '2026-12-30',
+});
+export const rouLaw692010 = source({
+  title:
+    'Legea responsabilității fiscal-bugetare nr. 69/2010, republished in Monitorul Oficial 330/2015',
+  publisher: 'Parliament of Romania (copy of legeaz.net)',
+  url: 'https://legeaz.net/monitorul-oficial-330-2015/legeaa-69-2010-responsabilitatii-fiscal-bugetare',
+  read: '2026-12-30',
+});
+export const rouCeilings2026 = source({
+  title: 'Expunere de motive: Legea plafoanelor 2026',
+  publisher: 'Government of Romania, on the site of the Senate',
+  url: 'https://www.senat.ro/PAGINI/Buget/2026%5CLege%20plafoane%202026%5C/Expunere%20de%20motive%20.pdf',
+  read: '2026-12-30',
+});
+export const deuBasicLaw = source({
+  title: 'Grundgesetz, Artikel 109 und 115',
+  publisher: 'Bundesministerium der Justiz',
+  url: 'https://www.gesetze-im-internet.de/gg/art_109.html',
+  read: '2026-12-30',
+});
+export const deuBasicLaw115 = source({
+  title: 'Grundgesetz, Artikel 115',
+  publisher: 'Bundesministerium der Justiz',
+  url: 'https://www.gesetze-im-internet.de/gg/art_115.html',
+  read: '2026-12-30',
+});
+export const norInnst418 = source({
+  title: 'Innst. 418 S (2025–2026): Statens pensjonsfond 2026',
+  publisher: 'Stortinget, Finanskomiteen',
+  url: 'https://stortinget.no/globalassets/pdf/innstillinger/stortinget/2025-2026/inns-202526-418s.pdf',
+  read: '2026-12-30',
+});
+export const sweFramework = source({
+  title: 'The fiscal policy framework, Skr. 2025/26:76',
+  publisher: 'Government of Sweden',
+  url: 'https://www.government.se/contentassets/afd79a1ff8954c78b7681f6a8fa6c8e1/the-fiscal-policy-framework-skr.-20252676.pdf',
+  read: '2026-12-30',
+});
+export const gbrCharter = source({
+  title: 'Charter for Budget Responsibility, February 2026',
+  publisher: 'HM Treasury',
+  url: 'https://assets.publishing.service.gov.uk/media/699c2194d2b9c6ec5b6fbb7d/260220_-_Updated_Charter_-_February_2026.pdf',
+  read: '2026-12-30',
+});
+export const braLcp200 = source({
+  title: 'Lei Complementar 200/2023: regime fiscal sustentável',
+  publisher: 'Presidência da República do Brasil',
+  url: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp200.htm',
+  read: '2026-12-30',
+});
+export const indFrbm2026 = source({
+  title:
+    'Statements of fiscal policy as required under the Fiscal Responsibility and Budget Management Act, 2003',
+  publisher: 'Ministry of Finance, Government of India',
+  url: 'https://www.indiabudget.gov.in/doc/frbm1.pdf',
+  read: '2026-12-30',
+});
+export const ngaFra2007 = source({
+  title: 'Fiscal Responsibility Act, 2007',
+  publisher: 'National Assembly of Nigeria (copy of the Natural Resource Governance Institute)',
+  url: 'https://s3.amazonaws.com/rgi-documents/5ebfe9fed1a293a5261b0d44dff4c46d1a359aa4.pdf',
+  read: '2026-12-30',
+});
+export const kenSenate2025 = source({
+  title: 'Report on the 2025 Medium Term Debt Management Strategy',
+  publisher: 'Parliament of Kenya, Senate, Committee on Finance and Budget',
+  url: 'https://www.parliament.go.ke/sites/default/files/2025-03/Standing%20Committee%20on%20Finance%20and%20Budget%20Report%20on%20the%202025%20Medium%20Term%20Debt%20Management%20Strategy.pdf',
+  read: '2026-12-30',
+});
+export const cemac2024 = source({
+  title: 'Rapport de Surveillance Multilatérale 2024 et Perspectives 2025 et 2026',
+  publisher: 'Commission de la CEMAC',
+  url: 'https://cemac.int/wp-content/uploads/2025/12/Rapport-de-Surveillance-Multilaterale-2024-et-Perspectives-2025-et-2026.pdf',
+  read: '2026-12-30',
+});
+export const eccb2026 = source({
+  title: 'Economic and Financial Review, June 2026: Antigua and Barbuda',
+  publisher: 'Eastern Caribbean Central Bank',
+  url: 'https://cdn.eccb-centralbank.org/documents/2026-09-02-17-49-15-New-ECCU-EFR-June-2026-Antigua-and-Barbuda-2.PDF',
+  read: '2026-12-30',
+});
+export const usaDebtLimit = source({
+  title: 'The Debt Limit, CRS In Focus IF10292',
+  publisher: 'Congressional Research Service',
+  url: 'https://www.congress.gov/crs_external_products/IF/PDF/IF10292/IF10292.21.pdf',
+  read: '2026-12-30',
+});
+export const imfFiscalRulesWb = source({
+  title: "Fiscal Rules during Global Crises: copy of the IMF's Fiscal Rules Dataset 1985-2021",
+  publisher: 'World Bank, Reproducible Research Repository',
+  url: 'https://reproducibility.worldbank.org/catalog/111',
+  read: '2026-12-30',
 });
 export const baxa2013 = source({
   title:
@@ -605,6 +760,49 @@ export const kawaiTakayasu2000 = source({
   url: 'https://aric.adb.org/pdf/aem/external/financial_market/Thailand/thai_bank.pdf',
   read: '2026-12-29',
 });
+export const imfIipSplit = source({
+  title: 'International Investment Position, by kind, with loans apart in direct investment',
+  publisher: 'International Monetary Fund',
+  url: 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IIP/',
+  read: '2026-12-30',
+});
+export const imfIipccSides = source({
+  title: 'Currency Composition of the International Investment Position: debt owed and owned',
+  publisher: 'International Monetary Fund',
+  url: 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IIPCC/',
+  read: '2026-12-30',
+});
+export const imfPipCurrency = source({
+  title: 'Portfolio Investment Positions by Counterpart Economy, by currency and by country',
+  publisher: 'International Monetary Fund',
+  url: 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,PIP/',
+  read: '2026-12-30',
+});
+export const imfDipStakes = source({
+  title: 'Direct Investment Positions by Counterpart Economy, stakes abroad',
+  publisher: 'International Monetary Fund',
+  url: 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,DIP/',
+  read: '2026-12-30',
+});
+export const imfCoferMix = source({
+  title: 'Currency Composition of Official Foreign Exchange Reserves',
+  publisher: 'International Monetary Fund',
+  url: 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,COFER/',
+  read: '2026-12-30',
+});
+export const wbQedsCurrency = source({
+  title: 'Quarterly External Debt Statistics SDDS: debt in domestic and in foreign currency',
+  publisher: 'World Bank',
+  url: 'https://databank.worldbank.org/source/quarterly-external-debt-statistics-sdds',
+  read: '2026-12-30',
+});
+export const bls2015 = source({
+  title:
+    'International Currency Exposures, Valuation Effects and the Global Financial Crisis: data for 117 countries',
+  publisher: 'Benetrix, Lane and Shambaugh',
+  url: 'https://agustinbenetrix.org/data/',
+  read: '2026-12-30',
+});
 export const davisDerr2026 = source({
   title:
     'The interest rate effects of government debt and deficits: does domestic borrowing have a different impact than foreign borrowing? J. S. Davis and L. Derr, Working Paper 2614 (2026, revised)',
@@ -990,6 +1188,12 @@ export const mofTwTax = source({
   publisher: 'Ministry of Finance, Taiwan',
   url: 'https://web02.mof.gov.tw/njswww/webMain.aspx?k=defjspf2',
   read: '2026-12-29',
+});
+export const bisLbs = source({
+  title: 'Locational banking statistics',
+  publisher: 'Bank for International Settlements',
+  url: 'https://data.bis.org/topics/LBS',
+  read: '2026-12-30',
 });
 export const eurostatNaioEu27 = source({
   title:
@@ -1425,7 +1629,7 @@ export const eurostatIlcLvho02 = source({
   title: 'Distribution of population by tenure status, type of household and income group',
   publisher: 'Eurostat',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho02/default/table',
-  read: '2026-12-29',
+  read: '2026-12-30',
 });
 export const usTicHolders = source({
   title:
@@ -1451,6 +1655,24 @@ export const ukDmoHolders = source({
   title: 'Quarterly Review, July to September 2026, holders of government bonds',
   publisher: 'United Kingdom Debt Management Office',
   url: 'https://www.dmo.gov.uk/media/rtfb2i0z/jul-sep26.pdf',
+  read: '2026-12-30',
+});
+export const rbiHolders = source({
+  title: 'Bulletin of November 2026, ownership pattern of central and state government securities',
+  publisher: 'Reserve Bank of India',
+  url: 'https://rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24642',
+  read: '2026-12-30',
+});
+export const wbQedsState = source({
+  title: 'Quarterly External Debt Statistics, what states owe abroad',
+  publisher: 'World Bank',
+  url: 'https://databank.worldbank.org/source/quarterly-external-debt-statistics-sdds',
+  read: '2026-12-30',
+});
+export const twCbcExternalDebt = source({
+  title: 'External debt by year',
+  publisher: 'Central Bank of the Republic of China (Taiwan)',
+  url: 'https://www.cbc.gov.tw/public/data/economic/statistics/bop/english/hist_eDebt1.pdf',
   read: '2026-12-30',
 });
 export const usFedZ1 = source({
@@ -1495,6 +1717,48 @@ export const beaGuamGdp = source({
   publisher: 'U.S. Bureau of Economic Analysis',
   url: 'https://www.bea.gov/sites/default/files/2024-04/gugdp0424.pdf',
   read: '2026-12-29',
+});
+export const oecdBalanceSheets = source({
+  title: 'Annual national accounts, balance sheets for non-financial assets',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/vis?df[id]=DSD_NASEC10%40DF_TABLE9B&df[ag]=OECD.SDD.NAD',
+  read: '2026-12-30',
+});
+export const oecdHouseholdSpending = source({
+  title: 'Annual national accounts, final consumption of households by purpose',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/vis?df[id]=DSD_NAMAIN10%40DF_TABLE5A_T501&df[ag]=OECD.SDD.NAD',
+  read: '2026-12-30',
+});
+export const oecdRevenueHomes = source({
+  title: 'Global Revenue Statistics, recurrent taxes on immovable property',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/vis?df[id]=DSD_REV_COMP_GLOBAL%40DF_RSGLOBAL&df[ag]=OECD.CTP.TPS',
+  read: '2026-12-30',
+});
+export const eurostatUseHomes = source({
+  title: "Use table at purchasers' prices, building work bought by owners of homes",
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table',
+  read: '2026-12-30',
+});
+export const ecbDwaHomes = source({
+  title: 'Distributional wealth accounts, housing wealth of households',
+  publisher: 'European Central Bank',
+  url: 'https://data.ecb.europa.eu/data/datasets/dwa/data-information',
+  read: '2026-12-30',
+});
+export const fedZ1Homes = source({
+  title: 'Financial Accounts of the United States, balance sheet of households, real estate',
+  publisher: 'Board of Governors of the Federal Reserve System',
+  url: 'https://www.federalreserve.gov/releases/z1/',
+  read: '2026-12-30',
+});
+export const beaHousingSector = source({
+  title: 'National Income and Product Accounts, housing sector output and value added',
+  publisher: 'U.S. Bureau of Economic Analysis',
+  url: 'https://apps.bea.gov/iTable/?reqid=19&step=2&isuri=1&categories=survey',
+  read: '2026-12-30',
 });
 export const oecdEo120 = source({
   title:
@@ -1795,6 +2059,36 @@ export const policyRates = source({
   url: 'https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip',
   read: '2026-12-29',
 });
+export const bceaoRate2026 = source({
+  title: 'Monetary policy committee, press release of 2 December 2026 (in French)',
+  publisher: 'Central Bank of West African States',
+  url: 'https://www.bceao.int/sites/default/files/2026-12/Communiqu%C3%A9%20de%20Presse%20du%20CPM%20du%202%20d%C3%A9cembre%202026.pdf',
+  read: '2026-12-30',
+});
+export const financialAfrikBeac = source({
+  title: 'The central bank of Central African states keeps its main rate at 4.5% (in French)',
+  publisher: 'Financial Afrik',
+  url: 'https://www.financialafrik.com/2026/12/15/cemac-la-beac-maintient-son-taux-directeur-a-45/',
+  read: '2026-12-30',
+});
+export const cbuaeRate2026 = source({
+  title: 'The central bank raises the base rate by a quarter point, 9 December 2026',
+  publisher: 'Central Bank of the United Arab Emirates',
+  url: 'https://centralbank.ae/media/nkrfmpuc/cbuae-raises-the-base-rate-by-25-basis-points-en.pdf',
+  read: '2026-12-30',
+});
+export const cbbRate2026 = source({
+  title: 'The central bank raises the overnight deposit rate by a quarter point (press release)',
+  publisher: 'Central Bank of Bahrain, through Zawya',
+  url: 'https://www.zawya.com/en/press-release/cbb-raises-overnight-deposit-interest-rate-by-25-basis-points-2901019',
+  read: '2026-12-30',
+});
+export const imfErAnchor = source({
+  title: 'Exchange rates against the US dollar, monthly averages',
+  publisher: 'International Monetary Fund',
+  url: 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,ER/',
+  read: '2026-12-30',
+});
 export const imfMfsIrMonthly = source({
   title: 'Monetary and Financial Statistics, interest rates: monetary policy-related rate, monthly',
   publisher: 'International Monetary Fund',
@@ -1824,6 +2118,90 @@ export const cbNbuUkraine = source({
   publisher: 'National Bank of Ukraine',
   url: 'https://bank.gov.ua/en/monetary/stages/archive-rish',
   read: '2026-12-29',
+});
+export const iwIndexLeases2025 = source({
+  title: 'Index leases stay rare, except in new buildings and big cities (in German)',
+  publisher: 'German Economic Institute (IW)',
+  url: 'https://www.iwkoeln.de/fileadmin/user_upload/Studien/Kurzberichte/PDF/2025/IW-Kurzbericht_2025-Indexmieten.pdf',
+  read: '2026-12-30',
+});
+export const deCivilCodeRent = source({
+  title: 'German Civil Code, raising the rent up to what is usual in the area (in German)',
+  publisher: 'Federal Ministry of Justice',
+  url: 'https://www.gesetze-im-internet.de/bgb/__558.html',
+  read: '2026-12-30',
+});
+export const oecdHm13 = source({
+  title: 'Affordable Housing Database, housing tenures',
+  publisher: 'OECD',
+  url: 'https://webfs.oecd.org/Els-com/Affordable_Housing_Database/HM1-3-Housing-tenures.xlsx',
+  read: '2026-12-30',
+});
+export const oecdPh61 = source({
+  title: 'Affordable Housing Database, rental regulation',
+  publisher: 'OECD',
+  url: 'https://webfs.oecd.org/Els-com/Affordable_Housing_Database/PH6-1-Rental-regulation.xlsx',
+  read: '2026-12-30',
+});
+export const eurostatIlcHcmp05 = source({
+  title:
+    'Share of population having moved to other dwelling within the last five year period by tenure status and degree of urbanisation',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_hcmp05/default/table',
+  read: '2026-12-30',
+});
+export const eurostatHicpRents = source({
+  title: 'Harmonised index of consumer prices, annual data, rents and all items',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table',
+  read: '2026-12-30',
+});
+export const usCensusMobility = source({
+  title: 'Annual Geographic Mobility by Tenure, 1988 to 2023',
+  publisher: 'U.S. Census Bureau',
+  url: 'https://www2.census.gov/programs-surveys/demo/tables/geographic-mobility/time-series/historic/hst_mig_a_4.xlsx',
+  read: '2026-12-30',
+});
+export const ukEhs2025 = source({
+  title:
+    'English Housing Survey 2025 to 2026, headline findings, housing history and future housing',
+  publisher: 'Ministry of Housing, Communities and Local Government',
+  url: 'https://www.gov.uk/government/statistics/chapters-for-english-housing-survey-2025-to-2026-headline-findings-on-demographics-and-household-resilience/chapter-3-housing-history-and-future-housing',
+  read: '2026-12-30',
+});
+export const davisOrtaloMagne2011 = source({
+  title:
+    'Household Expenditures, Wages, Rents. M. A. Davis and F. Ortalo-Magne, Review of Economic Dynamics 14 (2011), abstract',
+  publisher: 'Elsevier for the Society for Economic Dynamics',
+  url: 'https://ideas.repec.org/a/red/issued/09-92.html',
+  read: '2026-12-30',
+});
+export const albouy2016 = source({
+  title:
+    'Housing Demand, Cost-of-Living Inequality, and the Affordability Crisis. D. Albouy, G. Ehrlich and Y. Liu, working paper (2016)',
+  publisher: 'National Bureau of Economic Research',
+  url: 'https://www.nber.org/papers/w22816.pdf',
+  read: '2026-12-30',
+});
+export const louie2025 = source({
+  title:
+    'Supply Constraints Do Not Explain House Price and Quantity Growth Across U.S. Cities. S. Louie, J. Mondragon and J. Wieland, working paper (2025)',
+  publisher: 'Federal Reserve Bank of San Francisco',
+  url: 'https://www.frbsf.org/wp-content/uploads/wp2025-06.pdf',
+  read: '2026-12-30',
+});
+export const adams2023 = source({
+  title:
+    'Disentangling Rent Index Differences: Data, Methods, and Scope. B. Adams, L. Loewenstein, H. Montag and R. Verbrugge, working paper (2023)',
+  publisher: 'Federal Reserve Bank of Cleveland',
+  url: 'https://www.clevelandfed.org/-/media/project/clevelandfedtenant/clevelandfedsite/publications/working-papers/2023/wp2238r.pdf',
+  read: '2026-12-30',
+});
+export const ecbRents2019 = source({
+  title: 'Economic Bulletin 4/2019, box on rents in the euro area',
+  publisher: 'European Central Bank',
+  url: 'https://www.ecb.europa.eu/pub/economic-bulletin/focus/2019/html/ecb.ebbox201904_05~79baf840ca.en.html',
+  read: '2026-12-30',
 });
 export const eurostatCofog = source({
   title: 'General government expenditure by function (COFOG) (gov_10a_exp)',
@@ -1916,6 +2294,18 @@ export const wbManf = source({
   title: 'Manufacturing, value added (% of GDP), NV.IND.MANF.ZS',
   publisher: 'World Bank, World Development Indicators',
   url: 'https://data.worldbank.org/indicator/NV.IND.MANF.ZS',
+  read: '2026-12-30',
+});
+export const eurostatDebtCurrency = source({
+  title: 'Government debt by currency of issue',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_dcur/default/table',
+  read: '2026-12-30',
+});
+export const wbPublicDebtCurrency = source({
+  title: 'Quarterly Public Sector Debt, by currency',
+  publisher: 'World Bank',
+  url: 'https://databank.worldbank.org/source/quarterly-public-sector-debt',
   read: '2026-12-30',
 });
 export const nbimFund = source({
@@ -2611,6 +3001,13 @@ export const eurostatGov10aMain = source({
   url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table',
   read: '2026-12-29',
 });
+export const imfWeoFiscal = source({
+  title:
+    'World Economic Outlook, structural balance, balance and balance before interest of the state',
+  publisher: 'International Monetary Fund',
+  url: 'https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/',
+  read: '2026-12-30',
+});
 export const imfBopRemittances = source({
   title:
     'Balance of Payments (dataflow IMF.STA:BOP), D752_S1W personal transfers and D1 compensation of employees, credit CD_T and debit DB_T, US dollars, annual',
@@ -2853,6 +3250,18 @@ export const badaouiStroblWalsh2007 = source({
     'Is there an informal employment wage penalty? Evidence from South Africa. E. Badaoui, E. Strobl and F. Walsh, IZA Discussion Paper 3151 (2007)',
   publisher: 'IZA Institute of Labor Economics',
   url: 'https://docs.iza.org/dp3151.pdf',
+  read: '2026-12-30',
+});
+export const wbEmployingWorkers = source({
+  title: 'Employing Workers, panel of the regulations of employment 2003 to 2019',
+  publisher: 'World Bank',
+  url: 'https://www.worldbank.org/content/dam/misc/employing-workers/EW04-20_Panel_Dataset_Regulations-of-Employment_2003-2019.xlsx',
+  read: '2026-12-30',
+});
+export const oecdJobTenure = source({
+  title: 'Employment by job tenure intervals: average job tenure',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TENURE%40DF_TENURE_AVE&df[ag]=OECD.ELS.SAE',
   read: '2026-12-30',
 });
 export const ilostatIsco08Titles = source({
@@ -3250,6 +3659,47 @@ export const oecdFixedAssets = source({
   url: 'https://data-explorer.oecd.org/',
   read: '2026-12-30',
 });
+export const coibionGorodnichenkoExpectations = source({
+  title:
+    'Coibion and Gorodnichenko: Information Rigidity and the Expectations Formation Process, a simple framework and new facts (Working Paper 102)',
+  publisher: 'College of William and Mary',
+  url: 'http://economics.wm.edu/wp/cwm_wp102.pdf',
+  read: '2026-12-30',
+});
+export const grothCapitalAdjustment = source({
+  title: 'Groth: Estimating UK capital adjustment costs (Working Paper 258, 2005)',
+  publisher: 'Bank of England',
+  url: 'https://www.bankofengland.co.uk/-/media/boe/files/working-paper/2005/estimating-uk-capital-adjustment-costs.pdf',
+  read: '2026-12-30',
+});
+export const summersQInvestment = source({
+  title:
+    'Summers: Taxation and Corporate Investment, a q-Theory Approach (Brookings Papers on Economic Activity 1:1981)',
+  publisher: 'Brookings Institution',
+  url: 'https://www.brookings.edu/wp-content/uploads/1981/01/1981a_bpea_summers_bosworth_tobin_white.pdf',
+  read: '2026-12-30',
+});
+export const censusBuildingTimes = source({
+  title:
+    'Construction length of time statistics: Table 4, percent of value put in place each month from start to completion, private nonresidential projects completed in 2024-2025',
+  publisher: 'US Census Bureau',
+  url: 'https://www.census.gov/construction/c30/pdf/t425.pdf',
+  read: '2026-12-30',
+});
+export const montgomeryBuildingPlans = source({
+  title:
+    'Montgomery: Austrian persistence? Capital-based business cycle theory and the dynamics of investment spending (Review of Austrian Economics 19, 2006)',
+  publisher: 'Springer, copy at George Mason University',
+  url: 'https://departments.gmu.edu/rae/archives/VOL19_1_2006/2-Montgomery.pdf',
+  read: '2026-12-30',
+});
+export const meierOrderTimes = source({
+  title:
+    'Meier: Supply Chain Disruptions, Time to Build, and the Business Cycle (CRC TR 224 Discussion Paper 160, March 2020)',
+  publisher: 'Universities of Bonn and Mannheim',
+  url: 'https://www.wiwi.uni-bonn.de/bgsepapers/boncrc/CRCTR224_2020_160.pdf',
+  read: '2026-12-30',
+});
 export const eurostatVaIndustry = source({
   title:
     'National accounts aggregates by industry, up to NACE A*64 (nama_10_a64): gross value added',
@@ -3425,6 +3875,19 @@ export const eurostatLfsaUrgan = source({
   url: 'https://ec.europa.eu/eurostat/databrowser/view/lfsa_urgan/default/table',
   read: '2026-12-29',
 });
+export const oecdGovernmentAccounts = source({
+  title: 'Annual government expenditure by transaction (Table 12)',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/',
+  read: '2026-12-30',
+});
+export const wbInvestmentByOwner = source({
+  title:
+    'World Development Indicators: gross fixed capital formation, all and private sector (% of GDP)',
+  publisher: 'World Bank',
+  url: 'https://data.worldbank.org/indicator/NE.GDI.FPRV.ZS',
+  read: '2026-12-30',
+});
 export const owidUsTechAdoption = source({
   title:
     'Share of United States households using specific technologies (Comin and Hobijn 2004 and others)',
@@ -3511,6 +3974,109 @@ export const oecdTivaExports = source({
     'Trade in Value Added (TiVA) 2026 edition, principal indicators, levels: gross exports by industry (EXGR)',
   publisher: 'OECD',
   url: 'https://data-explorer.oecd.org/',
+  read: '2026-12-30',
+});
+export const imfMfsIrLoans = source({
+  title:
+    "Monetary and Financial Statistics, interest rates: the central bank's rate, the discount rate and the rate on loans, monthly",
+  publisher: 'International Monetary Fund',
+  url: 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,MFS_IR/',
+  read: '2026-12-30',
+});
+export const imfErMonthly = source({
+  title: 'Exchange rates, monthly averages',
+  publisher: 'International Monetary Fund',
+  url: 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,ER/',
+  read: '2026-12-30',
+});
+export const imfWeo2026Prices = source({
+  title: 'World Economic Outlook: consumer prices',
+  publisher: 'International Monetary Fund',
+  url: 'https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/',
+  read: '2026-12-30',
+});
+export const cbRatePak = source({
+  title: 'State Bank of Pakistan: its own rate',
+  publisher: 'State Bank of Pakistan',
+  url: 'https://www.sbp.org.pk/assets/documents/press-release/PR-14-December-2026.pdf',
+  read: '2026-12-30',
+});
+export const cbRateEth = source({
+  title: 'National Bank of Ethiopia: its own rate',
+  publisher: 'National Bank of Ethiopia',
+  url: 'https://nbe.gov.et/',
+  read: '2026-12-30',
+});
+export const cbRateBgd = source({
+  title: 'Bangladesh Bank: its own rate',
+  publisher: 'Bangladesh Bank',
+  url: 'https://www.bb.org.bd/en/index.php',
+  read: '2026-12-30',
+});
+export const cbRateDza = source({
+  title: "Banque d'Algérie: its own rate",
+  publisher: "Banque d'Algérie",
+  url: 'https://www.bank-of-algeria.dz/stoodroa/2026/01/Instruction-02-26-Fr-1.pdf',
+  read: '2026-12-30',
+});
+export const cbRateTun = source({
+  title: 'Banque Centrale de Tunisie: its own rate',
+  publisher: 'Banque Centrale de Tunisie',
+  url: 'https://www.bct.gov.tn/bct/siteprod/index.jsp?la=AN',
+  read: '2026-12-30',
+});
+export const cbRateMoz = source({
+  title: 'Banco de Moçambique: its own rate',
+  publisher: 'Banco de Moçambique',
+  url: 'https://www.bancomoc.mz/en/',
+  read: '2026-12-30',
+});
+export const cbRateTjk = source({
+  title: 'National Bank of Tajikistan: its own rate',
+  publisher: 'National Bank of Tajikistan',
+  url: 'https://nbt.tj/en/',
+  read: '2026-12-30',
+});
+export const cbRateKgz = source({
+  title: 'National Bank of the Kyrgyz Republic: its own rate',
+  publisher: 'National Bank of the Kyrgyz Republic',
+  url: 'https://www.nbkr.kg/index.jsp?lang=ENG',
+  read: '2026-12-30',
+});
+export const cbRateBdi = source({
+  title: 'Banque de la République du Burundi: its own rate',
+  publisher: 'Banque de la République du Burundi',
+  url: 'https://www.brb.bi/',
+  read: '2026-12-30',
+});
+export const cbRateMmr = source({
+  title: 'Central Bank of Myanmar: its own rate',
+  publisher: 'Central Bank of Myanmar',
+  url: 'https://www.cbm.gov.mm/',
+  read: '2026-12-30',
+});
+export const cbRateLao = source({
+  title: 'Bank of the Lao PDR: its own rate',
+  publisher: 'Bank of the Lao PDR',
+  url: 'https://www.bol.gov.la/en/interestRate',
+  read: '2026-12-30',
+});
+export const cbRateGin = source({
+  title: 'Banque Centrale de la République de Guinée: its own rate',
+  publisher: 'Banque Centrale de la République de Guinée',
+  url: 'https://www.bcrg-guinee.org/',
+  read: '2026-12-30',
+});
+export const cbRateCod = source({
+  title: 'Banque Centrale du Congo: its own rate',
+  publisher: 'Banque Centrale du Congo',
+  url: 'https://www.bcc.cd/',
+  read: '2026-12-30',
+});
+export const cbRateSlb = source({
+  title: 'Central Bank of Solomon Islands: its own rate',
+  publisher: 'Central Bank of Solomon Islands',
+  url: 'https://www.cbsi.com.sb/',
   read: '2026-12-30',
 });
 export const gabaixKoijen2021 = source({
@@ -4157,6 +4723,63 @@ export const hallMilgrom2008 = source({
   url: 'https://web.stanford.edu/~milgrom/WorkingPapers/hm%20bargaining.pdf',
   read: '2026-12-30',
 });
+export const smetsWouters2003 = source({
+  title:
+    'Smets and Wouters: An estimated stochastic dynamic general equilibrium model of the euro area (Working Paper 171, 2002)',
+  publisher: 'European Central Bank',
+  url: 'https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp171.pdf',
+  read: '2026-12-30',
+});
+export const smetsWouters2007 = source({
+  title:
+    'Smets and Wouters: Shocks and frictions in US business cycles, a Bayesian DSGE approach (Working Paper 722, 2007)',
+  publisher: 'European Central Bank',
+  url: 'https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp722.pdf',
+  read: '2026-12-30',
+});
+export const matousekHavranekIrsova = source({
+  title:
+    'Matousek, Havranek and Irsova: Individual Discount Rates, a Meta-Analysis of Experimental Evidence (CEPR Discussion Paper 15688, abstract)',
+  publisher: 'Centre for Economic Policy Research',
+  url: 'https://econpapers.repec.org/RePEc:cpr:ceprdp:15688',
+  read: '2026-12-30',
+});
+export const eurostatMinimumWageNotes = source({
+  title: 'Minimum wages: reference metadata',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/cache/metadata/en/earn_minw_esms.htm',
+  read: '2026-12-30',
+});
+export const iloMinimumWageGuide = source({
+  title: 'Minimum Wage Policy Guide, chapter 1.2: how many countries have a minimum wage?',
+  publisher: 'International Labour Organization',
+  url: 'https://www.ilo.org/resource/12-how-many-countries-have-minimum-wage',
+  read: '2026-12-30',
+});
+export const oecdMinimumWage = source({
+  title: 'Minimum relative to average wages of full-time workers',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40MIN2AVE&df[ag]=OECD.ELS.SAE',
+  read: '2026-12-30',
+});
+export const ilostatMinimumWage = source({
+  title: 'Monthly minimum wage, and median monthly earnings of employees',
+  publisher: 'International Labour Organization, ILOSTAT',
+  url: 'https://ilostat.ilo.org/data/',
+  read: '2026-12-30',
+});
+export const oecdAgreements = source({
+  title: 'Collective bargaining coverage',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TUD_CBC%40DF_CBC&df[ag]=OECD.ELS.SAE',
+  read: '2026-12-30',
+});
+export const ilostatAgreements = source({
+  title: 'Collective bargaining coverage rate',
+  publisher: 'International Labour Organization, ILOSTAT',
+  url: 'https://ilostat.ilo.org/data/',
+  read: '2026-12-30',
+});
 export const wbWdiCrises = source({
   title:
     'World Development Indicators: unemployment, national estimate, and consumer price inflation',
@@ -4466,6 +5089,46 @@ export const jaimovichRebeloWong2018 = source({
   url: 'https://www.kellogg.northwestern.edu/faculty/rebelo/htm/Trading.pdf',
   read: '2026-12-29',
 });
+export const oecdTaxSteps = source({
+  title: 'Personal income tax and social security contributions: rates and thresholds',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TAX_PIT%40DF_PIT_CENT&df[ag]=OECD.CTP.TPS',
+  read: '2026-12-30',
+});
+export const oecdTaxPaid = source({
+  title:
+    'Personal income tax and social security contributions: average rates on gross wage earnings',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TAX_PIT%40DF_PIT_AV&df[ag]=OECD.CTP.TPS',
+  read: '2026-12-30',
+});
+export const imfWeoTrend = source({
+  title: 'World Economic Outlook, growth of real GDP and GDP deflator',
+  publisher: 'International Monetary Fund',
+  url: 'https://api.imf.org/external/sdmx/2.1/dataflow/IMF.RES/WEO',
+  read: '2026-12-30',
+});
+export const deGrauweJi2013 = source({
+  title:
+    'Self-fulfilling crises in the Eurozone: an empirical test. P. De Grauwe and Y. Ji, Journal of International Money and Finance 34 (2013)',
+  publisher: 'Elsevier; copy of the London School of Economics',
+  url: 'https://eprints.lse.ac.uk/49648/1/__lse.ac.uk_storage_LIBRARY_Secondary_libfile_shared_repository_Content_De%20Grauwe,%20P_Self-fulfilling%20crises_De%20Grauwe_Self-fulfilling%20crises_2014.pdf',
+  read: '2026-12-30',
+});
+export const pamies2021 = source({
+  title:
+    'Revisiting the link between government debt and sovereign interest rates in the euro area. S. Pamies, N. Carnot and A. Patarau, Quarterly Report on the Euro Area (2021)',
+  publisher: 'European Commission',
+  url: 'https://economy-finance.ec.europa.eu/system/files/2022-01/ip168_en_chapter_iv.pdf',
+  read: '2026-12-30',
+});
+export const plante2025 = source({
+  title:
+    'Revisiting the Interest Rate Effects of Federal Debt. M. D. Plante, A. W. Richter and S. Zubairy, working paper (2025)',
+  publisher: 'Federal Reserve Bank of Dallas',
+  url: 'https://www.dallasfed.org/~/media/documents/research/papers/2025/wp2513r1.pdf',
+  read: '2026-12-30',
+});
 export const oecdTaxbenNrr = source({
   title: 'Net replacement rates in unemployment (TaxBEN, DF_NRR)',
   publisher: 'OECD',
@@ -4485,6 +5148,31 @@ export const dreesRsa2022 = source({
   publisher: 'DREES',
   url: 'https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2022-03/DD94.pdf',
   read: '2026-12-29',
+});
+export const eurostatTemporary = source({
+  title:
+    'Temporary employees, employees and all workers by occupation (lfsa_etgais, lfsa_eegais, lfsa_egais)',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/lfsa_etgais/default/table',
+  read: '2026-12-30',
+});
+export const ilostatContracts = source({
+  title: 'Employees by branch and type of job contract',
+  publisher: 'International Labour Organization, ILOSTAT',
+  url: 'https://ilostat.ilo.org/data/',
+  read: '2026-12-30',
+});
+export const ilostatTemporary = source({
+  title: 'Share of temporary employees',
+  publisher: 'International Labour Organization, ILOSTAT',
+  url: 'https://ilostat.ilo.org/data/',
+  read: '2026-12-30',
+});
+export const oecdTemporary = source({
+  title: 'Employment by permanency of the job: incidence',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TEMP%40DF_TEMP_I&df[ag]=OECD.ELS.SAE',
+  read: '2026-12-30',
 });
 export const imfBopTravel = source({
   title:
@@ -4560,6 +5248,62 @@ export const rbfQrMar2026 = source({
   url: 'https://www.rbf.gov.fj/wp-content/uploads/2026/06/March-2026-QR-final-Merge-280526-FINAL.pdf',
   read: '2026-12-29',
 });
+export const wtoRta = source({
+  title: 'Regional Trade Agreements Database, export of all agreements',
+  publisher: 'World Trade Organization',
+  url: 'https://rtais.wto.org/UI/ExportAllRTAList.aspx',
+  read: '2026-12-30',
+});
+export const ecowasWithdrawal = source({
+  title: 'Press statement on the withdrawal of Burkina Faso, Mali and Niger, 29 January 2025',
+  publisher: 'ECOWAS Commission',
+  url: 'https://www.ecowas.int/wp-content/uploads/2025/01/FINAL_Press-Statement-_-ECOWAS-_-Withdrawal-BURKINA_MALI_NIGER.pdf',
+  read: '2026-12-30',
+});
+export const wtoPreferenceUse = source({
+  title: 'Over 80 per cent of global merchandise trade is on most-favoured-nation basis',
+  publisher: 'World Trade Organization',
+  url: 'https://www.wto.org/english/blogs_e/data_blog_e/blog_dta_21jan25_e.htm',
+  read: '2026-12-30',
+});
+export const ukPreferenceUse = source({
+  title: 'Preference utilisation of UK trade in goods, 2024',
+  publisher: 'UK Department for Business and Trade',
+  url: 'https://www.gov.uk/government/statistics/preference-utilisation-of-uk-trade-in-goods-2024/preference-utilisation-of-uk-goods-in-2024',
+  read: '2026-12-30',
+});
+export const ecMercosurInterim = source({
+  title: 'Provisional application of the EU-Mercosur agreement',
+  publisher: 'European Commission',
+  url: 'https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/mercosur/eu-mercosur-agreement/factsheet-provisional-application-eu-mercosur-agreement-how-export-agricultural-goods_en',
+  read: '2026-12-30',
+});
+export const witsCustoms = source({
+  title: 'TradeStats: customs rates applied and most favoured nation, and imports, by partner',
+  publisher: 'World Bank, World Integrated Trade Solution',
+  url: 'https://wits.worldbank.org/',
+  read: '2026-12-30',
+});
+export const usafactsCustoms = source({
+  title: 'What is the average US tariff rate? By country, from the US Census Bureau',
+  publisher: 'USAFacts',
+  url: 'https://usafacts.org/answers/what-is-the-average-us-tariff-rate-overall/country/united-states/',
+  read: '2026-12-30',
+});
+export const bajzikArmington = source({
+  title:
+    'Bajzik, Havranek, Irsova and Schwarz: The Elasticity of Substitution between Domestic and Foreign Goods, a Quantitative Survey (Working Paper 12/2019)',
+  publisher: 'Czech National Bank',
+  url: 'https://www.cnb.cz/export/sites/cnb/en/economic-research/.galleries/research_publications/cnb_wp/cnbwp_2019_12.pdf',
+  read: '2026-12-30',
+});
+export const boehmTradeElasticities = source({
+  title:
+    'Boehm, Levchenko and Pandalai-Nayar: The Long and Short (Run) of Trade Elasticities (American Economic Review 113(4), 2023), abstract',
+  publisher: 'American Economic Association',
+  url: 'https://www.aeaweb.org/articles?id=10.1257/aer.20210225',
+  read: '2026-12-30',
+});
 export const eurostatHouseholdBalanceSheets = source({
   title:
     'Financial balance sheets (nasa_10_f_bs) and balance sheets for non-financial assets (nama_10_nfa_bs), households and non-profit institutions serving households (S14_S15)',
@@ -4606,4 +5350,40 @@ export const slacalek2009 = source({
   publisher: 'Jiří Slačálek',
   url: 'https://doi.org/10.2202/1935-1690.1555',
   read: '2026-12-29',
+});
+export const wbElectricity = source({
+  title: 'Access to electricity',
+  publisher: 'World Bank',
+  url: 'https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS',
+  read: '2026-12-30',
+});
+export const wbInternet = source({
+  title: 'Individuals using the internet',
+  publisher: 'World Bank',
+  url: 'https://data.worldbank.org/indicator/IT.NET.USER.ZS',
+  read: '2026-12-30',
+});
+export const eurostatCompanySize = source({
+  title: 'Enterprise statistics by size class and industry, from 2021 on',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
+  read: '2026-12-30',
+});
+export const oecdCompanySize = source({
+  title: 'Structural business statistics by size class and economic activity',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/vis?df[id]=DSD_SDBSBSC_ISIC4%40DF_SDBS_ISIC4&df[ag]=OECD.SDD.TPS',
+  read: '2026-12-30',
+});
+export const censusSusb = source({
+  title: 'Statistics of U.S. Businesses 2022, detailed employment sizes',
+  publisher: 'U.S. Census Bureau',
+  url: 'https://www.census.gov/data/tables/2022/econ/susb/2022-susb-annual.html',
+  read: '2026-12-30',
+});
+export const iloWorkplaceSize = source({
+  title: 'Employment by sex, economic activity and establishment size',
+  publisher: 'ILO',
+  url: 'https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_EST_NB_A',
+  read: '2026-12-30',
 });

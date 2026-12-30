@@ -1,0 +1,7 @@
+source_id,title,publisher,url,accessed,licence
+ecb_bsi_loans,"Balance sheet items of banks: loans to residents, by currency",European Central Bank,https://data.ecb.europa.eu/data/datasets/BSI,2026-12-30,ECB terms: free use with attribution
+ecb_rai_moving,Risk assessment indicators: share of new loans for house purchase at a floating rate or fixed for up to a year,European Central Bank,https://data.ecb.europa.eu/data/datasets/RAI,2026-12-30,ECB terms: free use with attribution
+imf_fsi_loans,Financial Soundness Indicators: foreign-currency-denominated loans to total loans,International Monetary Fund,"https://api.imf.org/external/sdmx/2.1/data/IMF.STA,FSIC/",2026-12-30,IMF data terms: free to use with attribution
+wb_reserves,"Total reserves, gold included",World Bank,https://data.worldbank.org/indicator/FI.RES.TOTL.CD,2026-12-30,CC BY 4.0
+wb_qeds,"Quarterly External Debt Statistics SDDS: short-term debt, all sectors",World Bank,https://databank.worldbank.org/source/quarterly-external-debt-statistics-sdds,2026-12-30,CC BY 4.0
+wb_ids_short,International Debt Statistics: short-term external debt,World Bank,https://data.worldbank.org/indicator/DT.DOD.DSTC.CD,2026-12-30,CC BY 4.0

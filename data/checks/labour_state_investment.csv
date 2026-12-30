@@ -1,0 +1,455 @@
+iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
+AFG,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+AFG,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+AGO,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+AGO,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+AUS,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+AUS,state_investment_share_gdp,,second_source,wb_investment_by_owner,0.04009,-2.8,agrees,researcher-1,2026-12-30,"All investment less private investment, 2025"
+AUT,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+AUT,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+BEL,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+BEL,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+BEN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+BEN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+BFA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+BFA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+BGD,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+BGD,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+BGR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+BGR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+BHR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+BHR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+BRA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+BRA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+BRN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+BRN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+BTN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+BTN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+CAF,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+CAF,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+CAN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+CAN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+CHE,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+CHE,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+CHL,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+CHL,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+CHN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+CHN,state_investment_share_gdp,,second_source,wb_investment_by_owner,0.07287,4.5,agrees,researcher-1,2026-12-30,"All investment less private investment, 2024"
+CIV,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+CIV,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+CMR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+CMR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+COD,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+COD,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+COG,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+COG,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+COL,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+COL,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+CRI,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+CRI,state_investment_share_gdp,,second_source,wb_investment_by_owner,0.02329,43.8,differs_explained,researcher-1,2026-12-30,"All investment less private investment, 2025: some offices count companies that the state owns as public"
+CUW,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+CUW,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+CZE,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+CZE,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+DEU,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+DEU,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+DJI,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+DJI,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+DNK,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+DNK,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+DOM,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+DOM,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+ECU,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ECU,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+EGY,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+EGY,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+ESP,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ESP,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+EST,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+EST,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+ETH,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ETH,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+FIN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+FIN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+FRA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+FRA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+GAB,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+GAB,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+GBR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+GBR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+GMB,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+GMB,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+GNB,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+GNB,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+GNQ,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+GNQ,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+GRC,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+GRC,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+GTM,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+GTM,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+HKG,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+HKG,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+HND,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+HND,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+HRV,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+HRV,state_investment_share_gdp,,second_source,wb_investment_by_owner,0.06024,0.0,agrees,researcher-1,2026-12-30,"All investment less private investment, 2025"
+HTI,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+HTI,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+HUN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+HUN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+IDN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+IDN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+IND,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+IND,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+IRL,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+IRL,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+ISL,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ISL,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+ISR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ISR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+ITA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ITA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+JPN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+JPN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+KOR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+KOR,state_investment_share_gdp,,second_source,wb_investment_by_owner,0.045,1.6,agrees,researcher-1,2026-12-30,"All investment less private investment, 2025"
+LAO,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+LAO,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+LBN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+LBN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+LBY,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+LBY,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+LTU,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+LTU,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+LUX,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+LUX,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+LVA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+LVA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+MAC,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MAC,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+MDG,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MDG,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+MEX,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MEX,state_investment_share_gdp,,second_source,wb_investment_by_owner,0.03037,67.8,differs_explained,researcher-1,2026-12-30,"All investment less private investment, 2025: some offices count companies that the state owns as public"
+MKD,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MKD,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+MLI,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MLI,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+MRT,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MRT,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+MUS,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MUS,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+MYS,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MYS,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+NAM,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+NAM,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+NER,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+NER,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+NIC,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+NIC,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+NLD,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+NLD,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+NOR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+NOR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+NPL,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+NPL,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+NZL,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+NZL,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+PAK,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+PAK,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+PAN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+PAN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+POL,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+POL,state_investment_share_gdp,,second_source,wb_investment_by_owner,0.04869,-6.6,agrees,researcher-1,2026-12-30,"All investment less private investment, 2024"
+PRI,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+PRI,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+PRT,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+PRT,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+PYF,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+PYF,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+ROU,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ROU,state_investment_share_gdp,,second_source,wb_investment_by_owner,0.05831,-3.6,agrees,researcher-1,2026-12-30,"All investment less private investment, 2025"
+RUS,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+RUS,state_investment_share_gdp,,second_source,wb_investment_by_owner,0.03037,-32.7,differs_explained,researcher-1,2026-12-30,"All investment less private investment, 2021: some offices count companies that the state owns as public"
+SAU,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SAU,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+SEN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SEN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+SGP,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SGP,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+SLE,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SLE,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+SLV,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SLV,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+SRB,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SRB,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+SVK,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SVK,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+SVN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SVN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+SWE,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SWE,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+SYC,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SYC,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+SYR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SYR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+TCD,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+TCD,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+TGO,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+TGO,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+THA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+THA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+TKM,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+TKM,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+TLS,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+TLS,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+UGA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+UGA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+URY,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+URY,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+USA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+USA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,The World Bank has no private investment for it
+XKX,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+XKX,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+YEM,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+YEM,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+ZAF,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ZAF,state_investment_share_gdp,,second_source,wb_investment_by_owner,0.02412,4.9,agrees,researcher-1,2026-12-30,"All investment less private investment, 2025"
+ZWE,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ZWE,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Not in the OECD table of government accounts
+ABW,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ABW,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+AIA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+AIA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+ALB,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ALB,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+AND,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+AND,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+ARE,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ARE,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+ARG,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ARG,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+ARM,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ARM,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+ASM,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ASM,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+ATG,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ATG,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+AZE,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+AZE,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+BDI,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+BDI,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+BHS,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+BHS,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+BIH,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+BIH,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+BLR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+BLR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+BLZ,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+BLZ,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+BMU,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+BMU,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+BOL,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+BOL,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+BRB,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+BRB,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+BWA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+BWA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+COK,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+COK,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+COM,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+COM,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+CPV,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+CPV,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+CUB,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+CUB,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+CYM,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+CYM,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+CYP,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+CYP,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+DMA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+DMA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+DZA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+DZA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+ERI,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ERI,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+ESH,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ESH,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+FJI,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+FJI,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+FLK,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+FLK,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+FRO,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+FRO,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+FSM,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+FSM,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+GEO,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+GEO,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+GGY,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+GGY,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+GHA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+GHA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+GIN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+GIN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+GRD,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+GRD,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+GRL,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+GRL,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+GUM,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+GUM,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+GUY,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+GUY,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+IMN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+IMN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+IRN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+IRN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+IRQ,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+IRQ,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+JAM,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+JAM,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+JEY,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+JEY,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+JOR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+JOR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+KAZ,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+KAZ,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+KEN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+KEN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+KGZ,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+KGZ,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+KHM,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+KHM,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+KIR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+KIR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+KNA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+KNA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+KWT,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+KWT,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+LBR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+LBR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+LCA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+LCA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+LIE,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+LIE,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+LKA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+LKA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+LSO,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+LSO,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+MAR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MAR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+MCO,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MCO,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+MDA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MDA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+MDV,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MDV,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+MHL,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MHL,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+MLT,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MLT,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+MMR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MMR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+MNE,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MNE,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+MNG,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MNG,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+MNP,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MNP,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+MOZ,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MOZ,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+MSR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MSR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+MWI,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+MWI,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+NCL,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+NCL,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+NFK,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+NFK,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+NGA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+NGA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+NIU,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+NIU,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+NRU,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+NRU,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+OMN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+OMN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+PER,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+PER,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+PHL,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+PHL,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+PLW,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+PLW,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+PNG,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+PNG,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+PRK,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+PRK,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+PRY,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+PRY,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+PSE,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+PSE,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+QAT,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+QAT,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+RWA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+RWA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+SDN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SDN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+SHN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SHN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+SLB,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SLB,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+SMR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SMR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+SOM,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SOM,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+SPM,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SPM,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+SSD,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SSD,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+STP,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+STP,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+SUR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SUR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+SWZ,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+SWZ,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+TCA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+TCA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+TJK,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+TJK,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+TON,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+TON,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+TTO,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+TTO,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+TUN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+TUN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+TUR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+TUR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+TUV,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+TUV,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+TWN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+TWN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+TZA,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+TZA,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+UKR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+UKR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+UZB,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+UZB,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+VCT,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+VCT,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+VEN,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+VEN,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+VGB,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+VGB,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+VIR,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+VIR,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+VNM,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+VNM,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+VUT,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+VUT,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+WLF,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+WLF,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+WSM,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+WSM,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+ZMB,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+ZMB,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median
+WLD,state_investment_share_gdp,,range,,,,agrees,researcher-1,2026-12-30,Between 0 and 20% of GDP
+WLD,state_investment_share_gdp,,second_source,,,,no_second_source,researcher-1,2026-12-30,Estimated by m_fill_median

@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario, type Country, type Run, type Scenario } from '../../contract';
+import { readEffects } from '../model/effects';
 import { beginRun, simulate, type Probe } from '../model/run';
+import { prepare } from '../model/start';
 import { TAXONOMY } from '../taxonomy';
 import { openProofs, told } from './cases';
 
@@ -113,16 +115,45 @@ describe('the way back from a lasting fall of demand', () => {
   }, 60_000);
 
   // Theory: nobody works in two places. With less demand alone nobody new comes, so whoever is hired beyond the start left a place
-  // that stands empty, and together they can't make more than everybody made at the start. Finding of the architect, 2026-12-30:
-  // Brazil's companies could make 0.08% more than at the start while fewer people worked.
-  it('M5 a fall of demand alone never raises what companies can make', async () => {
-    for (const where of [...OWN, ...BOUND]) {
+  // that stands empty. What someone makes goes by the place, as their pay does, so people who move to better paid work can make more
+  // together than before, but only by that. Finding of the architect, 2026-12-30: Brazil's companies could make 0.08% more than at
+  // the start while fewer people worked, each counted twice. Until capital followed sales this said that the value never rises; that
+  // failed where nobody was counted twice (USA 0.0004%, United Kingdom 0.04%, Australia 0.03%), so it asks for both parts now.
+  it('M5 a fall of demand alone counts nobody twice in what companies can make, and only better paid places add to it', async () => {
+    const effects = await library.effects();
+    for (const where of [...OWN, ...BOUND, 'GBR', 'AUS']) {
+      const country = await library.country(where);
+      const { sectors, income } = prepare(country, readEffects(effects, country), TAXONOMY);
+      const groups = income.length;
+      /** What all places of a group make at the start, as a share of GDP: in each kind of business by their part of its pay. */
+      const made = new Float64Array(groups);
+      for (let s = 0; s < sectors.count; s++) {
+        const pay = income.map((own, g) => own * sectors.jobs[s * groups + g]!);
+        const all = pay.reduce((sum, own) => sum + own, 0);
+        pay.forEach((own, g) => (made[g]! += all > 0 ? (sectors.valueAdded[s]! * own) / all : 0));
+      }
       for (const stateCut of [0.01, 0.05]) {
-        const { values, baseline } = (await lastingCut(where, { stateCut })).cut.metrics.capacity;
-        const most = Math.max(...values);
-        expect(most, `${where}, ${100 * stateCut}% less: ${most / baseline}`).toBeLessThanOrEqual(
-          baseline * (1 + 1e-12),
-        );
+        const { people, months, metrics } = (await lastingCut(where, { stateCut })).cut;
+        const { baseline, values, causes } = metrics.capacity;
+        const worry = causes.find(({ id }) => id === 'worry')!.values;
+        for (let m = 1; m <= months; m++) {
+          let [hired, empty, more, less] = [0, 0, 0, 0];
+          made.forEach((value, g) => {
+            const jobs0 = people[g]![0]!;
+            const change = people[g]![m]! - jobs0;
+            const share = jobs0 > 0 ? (value * change) / jobs0 : 0;
+            hired += Math.max(0, change);
+            empty += Math.max(0, -change);
+            more += Math.max(0, share);
+            less += Math.max(0, -share);
+          });
+          const at = `${where}, ${100 * stateCut}% less, month ${m}`;
+          expect(hired, at).toBeLessThanOrEqual(empty + 1);
+          // Whoever was hired takes what an average empty place makes with them.
+          const byMoving = empty > 0 ? more - (less * Math.min(hired, empty)) / empty : 0;
+          const rise = (values[m]! - baseline - worry[m]!) / baseline;
+          expect(rise, at).toBeLessThanOrEqual(Math.max(0, byMoving) + 1e-6);
+        }
       }
     }
   }, 60_000);

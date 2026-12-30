@@ -1,0 +1,3 @@
+source_id,title,publisher,url,accessed,licence
+eurostat_debt_currency,Government debt by currency of issue,Eurostat,https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_dcur/default/table,2026-12-30,CC BY 4.0
+wb_public_debt_currency,"Quarterly Public Sector Debt, by currency",World Bank,https://databank.worldbank.org/source/quarterly-public-sector-debt,2026-12-30,CC BY 4.0

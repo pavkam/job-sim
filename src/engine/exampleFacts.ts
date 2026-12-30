@@ -161,5 +161,8 @@ export function withExampleFacts(
   set('pension_replacement', between(0.3, 0.7));
   set('early_exit_retire_years', between(1, 4));
   set('early_exit_disabled_years', between(12, 22));
+  set('business_capital_to_gdp', between(1.5, 2.5));
+  set('state_investment_share_gdp', between(0.03, 0.05));
+  sectors.forEach(id => set('capital_per_value_added', between(1, 4), id));
   return facts;
 }

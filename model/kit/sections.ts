@@ -248,6 +248,8 @@ export interface State {
   readonly assetsAbroad?: Known<'of GDP'>;
   /** To whom the state owes its debt: abroad, the central bank, banks, funds and others. They add up to 1. */
   readonly owesTo?: Known<'share', Partial<By<Holder>>>;
+  /** What the state spends on roads, schools, other buildings and machines. */
+  readonly invests: Known<'of GDP'>;
 }
 
 export interface Economy {

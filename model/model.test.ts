@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { emptyScenario, GROUP_IDS, type Run, type Scenario } from '../src/contract';
+import { emptyScenario, GROUP_IDS, type Fact, type Quality, type Scenario } from '../src/contract';
 import { parseCsv } from '../src/engine/csv';
 import { openLibrary } from '../src/engine/data/library';
 import { ownCurrency } from '../src/engine/model/currency';
@@ -16,7 +16,7 @@ import { usa } from './countries/usa';
 import type { Country } from './kit/country';
 import type { Code } from './kit/names';
 import { factsOf, forEngine } from './pack';
-import { simulation } from './simulation';
+import { EFFECTS, simulation } from './simulation';
 
 const COUNTRIES: readonly Country[] = [brazil, ecuador, germany, india, saudiArabia, usa];
 /** Facts still land in the tables every day, so the two are compared when asked, and on the day of the switch. */
@@ -87,17 +87,46 @@ describe('the countries of model/', () => {
 
   it.runIf(COMPARE)('run to the same result as the tables, to the last bit', async () => {
     const effects = await library.effects();
-    // Ecuador uses the dollar, and the tables have no rate for it, so its line of the rate starts at 0 there.
-    const told = (run: Run, rateKnown: boolean) =>
-      JSON.stringify(rateKnown ? run : { ...run, money: { ...run.money, policyRate: undefined } });
     for (const country of COUNTRIES) {
       const scenario = lost(country.code, 0.02);
       const own = simulation({ countries: [country], scenario }).get(country.code)!;
       const place = await library.country(country.code);
       const tables = simulate(place, scenario, effects, TAXONOMY);
-      const known = 'policy_rate' in place.facts;
-      expect(told(own, known), country.name).toBe(told(tables, known));
+      expect(JSON.stringify(own), country.name).toBe(JSON.stringify(tables));
     }
+  });
+
+  it('have every fact that the engine asks for', () => {
+    const rows = read('facts');
+    const missing = new Set<string>();
+    for (const country of COUNTRIES) {
+      const own = forEngine(country);
+      const lent: Record<string, Fact> = {};
+      for (const { iso3, indicator, category, value, year, quality } of rows) {
+        if (iso3 === country.code) {
+          const key = category === '' ? indicator! : `${indicator!}:${category!}`;
+          lent[key] = { value: Number(value), year: Number(year), quality: quality as Quality };
+        }
+      }
+      // What is missing is lent from the tables, so that one run finds all of it.
+      const look = (key: string | symbol): Fact | undefined => {
+        const known = own.facts[key as string];
+        if (known === undefined && typeof key === 'string' && lent[key] !== undefined) {
+          missing.add(`${country.code} ${key.split(':')[0]!}`);
+          return lent[key];
+        }
+        return known;
+      };
+      const facts = new Proxy(own.facts, {
+        get: (_, key) => look(key),
+        has: (_, key) => look(key) !== undefined,
+      });
+      simulate({ ...own, facts }, lost(country.code, 0.02), EFFECTS, TAXONOMY);
+    }
+    expect(
+      [...missing],
+      `model/ lacks facts that the engine reads. Give each a place in model/bridge.ts and model/kit/sections.ts, then run: node scripts/world/convert.mjs ${COUNTRIES.map(({ code }) => code).join(' ')}`,
+    ).toEqual([]);
   });
 
   it('bring their own rule: with money of its own, Germany would get its whole gap answered', () => {
@@ -123,7 +152,7 @@ describe('the countries of model/', () => {
       expect(decidedBy).toBe('the US Federal Reserve');
       expect(regime).not.toBe('target');
     }
-    // Who uses the dollar has the rate of the dollar. The tables know no rate for Ecuador.
+    // Who uses the dollar has the rate of the dollar.
     expect(foreign.policyRate!.values[0]).toBe(usa.currency.bank.rate!.value);
   });
 

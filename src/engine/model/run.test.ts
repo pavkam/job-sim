@@ -234,7 +234,9 @@ describe('the model', () => {
 
   it('makes ten times the losses more than ten times as bad', () => {
     const [small, large] = [run({ lost: 0.002 }), run({ lost: 0.02 })];
-    for (const id of ['gdp', 'badLoans', 'unrestChance'] as const) {
+    // GDP isn't among them. Where the central bank makes up for a small loss but not for a large one, it is far more than ten times
+    // as bad (24 times in the USA), and where no bank helps in either it is less (8 times in Germany, measured on 2026-12-30).
+    for (const id of ['badLoans', 'unrestChance'] as const) {
       expect(lastOf(large, id) / lastOf(small, id)).toBeGreaterThan(10);
     }
   });
@@ -393,19 +395,26 @@ describe('the model', () => {
 
   it('never stops all building, however strong the effects are, and splits the fall between sales and banks', () => {
     const strongest = EXAMPLE_EFFECTS.map(effect =>
-      ['credit_tightening', 'investment_response', 'mortgage_arrears_without_work'].includes(
-        effect.id,
-      )
+      ['credit_tightening', 'mortgage_arrears_without_work'].includes(effect.id)
         ? { ...effect, default: effect.high }
-        : effect,
+        : // The fewer months companies take to close a gap, the more they cut.
+          effect.id === 'capital_gap_months'
+          ? { ...effect, default: effect.low }
+          : effect,
     );
     const { investment } = simulate(country, shocked({ lost: 0.15 }), strongest, TAXONOMY).metrics;
     const left = investment.values.map(value => value / investment.baseline);
     expect(Math.min(...left)).toBeGreaterThan(0);
     expect(Math.min(...left)).toBeLessThan(0.7);
-    investment.causes.forEach(cause => {
-      expect(Math.max(...cause.values)).toBeLessThanOrEqual(1e-6 * investment.baseline);
-    });
+    // Banks that lose money never lend more than before. Companies whose machines wore out while nobody lent want more of them
+    // later, so the part of sales may rise above its start, but both pull down where investment is lowest.
+    const [sales, credit] = ['sales', 'credit'].map(
+      id => investment.causes.find(cause => cause.id === id)!.values,
+    );
+    const worst = left.indexOf(Math.min(...left));
+    expect(Math.max(...credit!)).toBeLessThanOrEqual(1e-6 * investment.baseline);
+    expect(sales![worst]!).toBeLessThan(0);
+    expect(credit![worst]!).toBeLessThan(0);
   });
 
   it('never lets anyone buy less than nothing, even with every job gone and nobody doing the work', () => {

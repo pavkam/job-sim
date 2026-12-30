@@ -866,6 +866,15 @@ export const state = {
     ),
     method.debtHolders,
   ),
+  invests: measured(
+    ofGdp(0.03259),
+    from.oecdGovernmentAccounts.at(
+      'OECD DSD_NASEC10@DF_TABLE12_EXP, USA, S13, P51G, current prices, 2025, over GDP in national currency (World Bank NY.GDP.MKTP.CN)',
+      2025,
+      note.stateInvestmentShareGdp2,
+    ),
+    method.stateInvestment,
+  ),
 } satisfies Partial<Country['state']>;
 
 export const economy = {

@@ -27,6 +27,22 @@
   --own: var(--debt);
 }
 
+.together [data-line='topTenthPay'] {
+  --own: var(--tax);
+}
+
+.together [data-line='averagePay'] {
+  --own: var(--gdp);
+}
+
+.together [data-line='medianPay'] {
+  --own: var(--welfare);
+}
+
+.together [data-line='povertyLine'] {
+  --own: var(--debt);
+}
+
 .together header {
   display: flex;
   gap: var(--space-2);
@@ -169,7 +185,7 @@
   min-width: 0;
 }
 
-.names li > button {
+.names li button[title] {
   padding: 0;
   border: 0;
   background: none;
@@ -185,7 +201,7 @@
   font-weight: var(--weight-strong);
 }
 
-.names li > button:hover strong {
+.names li button[title]:hover strong {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -221,6 +237,32 @@
   stroke-width: 1.5;
 }
 
+/* What people earn: a shorter row, and in the row of the poverty line two numbers. */
+.together[data-graph='earned'] .body {
+  gap: 20px;
+}
+
+.together[data-graph='earned'] .names {
+  width: 20.75rem;
+}
+
+.together[data-graph='earned'] .names li {
+  grid-template-columns: 14px 7.75rem minmax(0, 1fr);
+}
+
+.says {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--on-deep-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.says > span {
+  display: flex;
+  align-items: center;
+}
+
 .hidden {
   position: absolute;
   overflow: hidden;
@@ -239,6 +281,31 @@
 
 .together[data-size='tablet'] .names li {
   grid-template-columns: 14px 7.25rem minmax(0, 1fr);
+}
+
+.together[data-size='compact'] .which {
+  display: none;
+}
+
+.together[data-size='compact'] .body {
+  gap: 12px;
+}
+
+.together[data-size='compact'] .names {
+  width: 14rem;
+}
+
+.together[data-size='compact'] .names li {
+  grid-template-columns: 10px 7.25rem minmax(0, 1fr);
+  gap: 6px;
+}
+
+.together[data-graph='earned'][data-size='compact'] .names {
+  width: 15.75rem;
+}
+
+.together[data-graph='earned'][data-size='compact'] .names li {
+  grid-template-columns: 10px 7.5rem minmax(0, 1fr);
 }
 
 /* The first number to swipe to. The next one looks in at the edge. */
@@ -271,7 +338,7 @@
 }
 
 /* The whole row opens the reason. */
-.together[data-size='phone'] .names li > button::after {
+.together[data-size='phone'] .names li button[title]::after {
   position: absolute;
   inset: 0;
   content: '';
@@ -286,4 +353,12 @@
   position: absolute;
   inset: -10px 0;
   content: '';
+}
+
+.together[data-graph='earned'][data-size='phone'] .names {
+  width: 13.75rem;
+}
+
+.together[data-graph='earned'][data-size='phone'] .names li {
+  grid-template-columns: 10px 5.75rem minmax(0, 1fr);
 }

@@ -1,0 +1,7 @@
+source_id,title,publisher,url,accessed,licence
+wb_electricity,Access to electricity,World Bank,https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS,2026-12-30,CC BY 4.0
+wb_internet,Individuals using the internet,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-30,CC BY 4.0
+eurostat_company_size,"Enterprise statistics by size class and industry, from 2021 on",Eurostat,https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table,2026-12-30,CC BY 4.0
+oecd_company_size,Structural business statistics by size class and economic activity,OECD,https://data-explorer.oecd.org/vis?df[id]=DSD_SDBSBSC_ISIC4%40DF_SDBS_ISIC4&df[ag]=OECD.SDD.TPS,2026-12-30,CC BY 4.0
+census_susb,"Statistics of U.S. Businesses 2022, detailed employment sizes",U.S. Census Bureau,https://www.census.gov/data/tables/2022/econ/susb/2022-susb-annual.html,2026-12-30,Public domain (US government)
+ilo_workplace_size,"Employment by sex, economic activity and establishment size",ILO,https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_EST_NB_A,2026-12-30,CC BY 4.0

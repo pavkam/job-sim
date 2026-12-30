@@ -47,8 +47,6 @@ export interface OutputSetup {
 
 export interface Output {
   step(month: number, wanted: Wanted, now: PeopleNow, book: Book): void;
-  /** What the state made last month with the people it hired. */
-  madeForState(): number;
   /** Pay that companies saved last month on what they still made, less what the machines cost them, dollars a year. */
   savedPay(): number;
 }
@@ -79,7 +77,7 @@ export function beginOutput(setup: OutputSetup): Output {
   const output = new Float64Array(setup.sectors.count).fill(1);
   const at: SectorWork = { work: 0, missing: 0, extra: 0, grown: 0, lessDone: 0 };
   const made: Made = { output: 1, less: 0, more: 0, growth: 0, undone: 0 };
-  const state = { madeForState: 0, savedPay: 0, machines: 0 };
+  const state = { savedPay: 0, machines: 0 };
   /** For each kind of business, its place in setup.tiers, where it has tiers. */
   const tierAt = new Map(setup.tiers.map(({ sector }, t) => [sector, t]));
 
@@ -294,7 +292,8 @@ export function beginOutput(setup: OutputSetup): Output {
         -notDelivered *
         (setup.start.state - setup.stateCut * setup.gdp0 + setup.start.exports * (1 - lostAbroad)),
     };
-    state.madeForState = sumOf(now.hiredByState) * setup.statePay;
+    // What the state makes with the people it hired.
+    const madeForState = sumOf(now.hiredByState) * setup.statePay;
     book.add('gdp', month, {
       ...byBuyer,
       imports:
@@ -303,15 +302,15 @@ export function beginOutput(setup: OutputSetup): Output {
         missingGoods -
         damage -
         sumOf(Object.values(byBuyer)),
-      policy: state.madeForState,
+      policy: madeForState,
       machines: -setup.machinesImported * machines,
     });
     book.add('profits', month, {
-      sales: book.change('gdp', month) - state.madeForState - wanted.informalNet,
-      pay: state.madeForState + wanted.informalNet - book.change('labourIncome', month),
+      sales: book.change('gdp', month) - madeForState - wanted.informalNet,
+      pay: madeForState + wanted.informalNet - book.change('labourIncome', month),
       policy: setup.cheaperHiring ? now.paidOut : 0,
     });
   }
 
-  return { step, madeForState: () => state.madeForState, savedPay: () => state.savedPay };
+  return { step, savedPay: () => state.savedPay };
 }

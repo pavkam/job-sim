@@ -1,0 +1,13 @@
+method_id,title,explanation,formula,inputs
+m_currency_shares,Which money it is owed and owned in,"What a country owes or owns abroad comes in kinds: whole companies, shares, bonds, loans and deposits, reserves. The IMF has the amount of each. We give each kind its currencies and add them up.
+
+Shares and companies that foreigners own count as the country's own money, since they are priced in it. When that money falls, the foreign owner loses and not the country. For bonds and loans we take the IMF's table by currency.",sum of (amount of each kind x its share in the currency) / sum of the amounts,foreign_debt_in_currency|state_foreign_debt_in_currency
+m_currency_shares_filled,"Which money it is owed and owned in, filled where nobody tells","The same sum over the kinds. Where a country doesn't tell the IMF its currencies, we take the next best source, and the note of each record names it.
+
+What it owes
+
+The World Bank has for 45 countries how much of the debt abroad is in the country's own money. For the rest we take the middle of countries with similar income. The part in foreign money is split as the debt abroad of the state is, else as in a table of 117 countries for 2012.
+
+What it owns
+
+Shares and bonds go by the IMF's table by currency, or by the money of the country where they are. Companies go by the money of the country where they are. Loans and deposits go by the table for 2012, or by the middle of countries with similar income. Reserves get the world's mix, because most central banks keep theirs secret. Gold counts as other.",sum of (amount of each kind x its share in the currency) / sum of the amounts,foreign_debt_in_currency|state_foreign_debt_in_currency

@@ -199,9 +199,9 @@ const SAID: Readonly<Record<string, string>> = {
   implies: '⇒',
 };
 
-/** Marks for the eye alone: the size of brackets, dashes above a letter and the kind of letter. */
+/** Marks for the eye alone: the size of brackets and the kind of letter. */
 const MARKS = new Set(
-  'left right big Big bigl bigr Bigl Bigr bar overline hat tilde mathrm mathbf mathcal mathit displaystyle limits underbrace'.split(
+  'left right big Big bigl bigr Bigl Bigr mathrm mathbf mathcal mathit displaystyle limits underbrace'.split(
     ' ',
   ),
 );
@@ -228,6 +228,9 @@ const SPOKEN: readonly (readonly [RegExp, string | ((...parts: string[]) => stri
   [/\\sum_(\\?[a-zA-Z])/g, 'sum over $1 of '],
   [/\\lim_\{([^}]*)\}/g, 'limit as $1 of '],
   [/\\([{}])/g, (_, brace) => (brace === '{' ? '(' : ')')],
+  // Y-bar is another number than Y: without the bar Y / Y would be 1.
+  [/\\(bar|hat|tilde)\s*\{([^{}]*)\}/g, '$2-$1'],
+  [/\\(bar|hat|tilde)\s*(\\[a-zA-Z]+|[a-zA-Z])/g, '$2-$1'],
   [/\\q?quad(?![a-zA-Z])/g, ';'],
   [/\\(le|leq)(?![a-zA-Z])/g, '≤'],
   [/\\(ge|geq)(?![a-zA-Z])/g, '≥'],

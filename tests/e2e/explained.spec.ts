@@ -304,6 +304,21 @@ for (const { name, address } of STATES) {
   });
 }
 
+// From 744 to 1279 wide the bottom of Watch has a form of its own.
+for (const { width, height } of [
+  { width: 768, height: 1024 },
+  { width: 1024, height: 768 },
+]) {
+  test(`Watch on a tablet ${width} wide, a country: every (i) explains the number beside it`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await watch(page, link('PRT', 'watch'));
+    await expectNoneWithout(page, `tablet ${width}`);
+    await check(page, `tablet ${width}`, 6);
+  });
+}
+
 test('the tables: no number without an (i)', async ({ page }) => {
   await open(page, '/#/tables');
   await page.getByRole('table').first().waitFor({ timeout: 30_000 });

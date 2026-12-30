@@ -121,7 +121,7 @@ The rule for $r_{\text{new}}$ is a judgement (see [The state](state.md)); that i
 
 **C17. Who cuts decides only which businesses lose, never how much**: for every buyer the shares $c_{b,k}$ of a lost dollar add up to 1, and its row of lost sales, passed on to suppliers, moves GDP by the part of a dollar made at home, the same for every buyer and every draw of the cuts. So household spending, investment and GDP of a run are the same whichever tenth a group buys as, up to what the different jobs per sale of each kind of business do afterwards. Identity of the method ([What is cut first](spending.md#what-is-cut-first)).
 
-**C18. Investment's waiting part ends**: with sales held at $x$ for good, $\bar x_t \to x$ and $p^{\text{sales}}_t \to \varepsilon_I\,x$, so only the cut for good stays; at the start $p^{\text{sales}}_t = (\varepsilon_I + \omega_I)\,x$ less the part of $x$ already averaged in. With no shock $x_t = \bar x_t = 0$ and nothing moves. Follows from the slow average with $T_I \ge 1$. Open: a proof in src/engine/proofs.
+**C18. Capital settles at what sales need**: with sales held at $S$ for good and nothing in the way of investment, $S^e \to S$, $K \to S$ and $I \to S$, all against the start, so companies end with as much less capital and investment as they sell less. With no shock $S = S^e = K = I = 1$ and nothing moves. The parts of the kinds add up to the capital of all companies in every month, and the state's own capital is not among them ([Companies](companies.md#investment)). Follows from the two averages with $T_e, T_K \ge 1$. Proof in src/engine/model/capital.test.ts. *Known miss:* it settles without waves only where companies are slow enough. After a cut of 1% or 5% of GDP, GDP falls a second time by more than 0.15 of the cut in 139 of 180 places with $T_K = 11$, the low end, and in one with the default of 37, since companies here take today's sales for good.
 
 **C19. Tiers only move people, never sales**: for every kind with tiers $B + H = S$ in every month, $0 \le B \le S$, and with $r = 1$ the jobs follow $S$ as without tiers; with no shock $B = b_0 S$ and nothing moves. GDP is the same with or without tiers, up to what fewer jobs there do afterwards. Identity of the method ([Cheap and dear places](spending.md#cheap-and-dear-places)). Open: a proof in src/engine/proofs.
 
@@ -181,7 +181,7 @@ $
 
 Identity: output is the smaller of what is asked and what can be made ([Companies](companies.md)). So under that answer GDP can stand above "what companies can produce", by the state's output; the (i) of that chart should say so.
 
-**M2. Investment never falls to nothing, sales never below zero**: $I_m > 0$, $S_{s,m} \ge 0$. Identity of the compounding rule $\Delta I = I^0(e^{p} - 1)$.
+**M2. Investment and sales never fall below zero**: $I_m \ge 0$, $S_{s,m} \ge 0$. Identity of the rule: each kind wants to invest $\max(0, \cdot)$, and banks and taxes take a share of that, $e^{p} > 0$. Companies may stop investing altogether for a time, homes and the state go on. Before capital followed sales this said that investment never falls to nothing.
 
 **M3. More jobs lost never raise GDP while output kept is at most 1.** For a loss $\lambda s$ with $\lambda \in \{\tfrac12, 1, \tfrac32\}$, no new jobs and no answer:
 
@@ -195,7 +195,13 @@ Not an identity: a lost job takes what it made (for $k < 1$) and the pay its peo
 
 **M4. The loop settles.** Each round of the loop passes on a share below 1 of the round before, because people spend only part of a lost dollar, part of it is imported and part taxed. So after a shock that ends, every flow converges: in the last of 15 years a series moves by at most 2% of its largest change, or by less than it did five years before. Stocks are not asked to settle: debt keeps the sum of what flowed, and the balance includes interest on it, so the primary balance $B_m + (X^{\text{interest}}_m - X^{\text{interest},0})$ is checked instead. Where people find work slowly, pay and spending still creep a decade on: in South Africa, with twice the output kept, GDP moves by 0.0004% of the start a year after 14 years, down from 0.0015% after 9.
 
-**M5. A fall of demand alone never raises what companies can make**: with $\Delta G < 0$ and no shock, $\bar O_m \le \bar O^0$. Nobody works in two places: who is hired beyond the start left a place that stands empty ([Companies](companies.md#what-companies-can-make)). Proof in [wayback.test.ts](../../src/engine/proofs/wayback.test.ts), for a cut of 1% and of 5% of GDP in seven countries.
+**M5. A fall of demand alone counts nobody twice in what companies can make**: with $\Delta G < 0$ and no shock, in every month (1) the people hired beyond the start in some groups are never more than the places that stand empty in the others, and (2) what companies can make rises by no more than those moves explain,
+
+$$
+\bar O_m - \bar O^0 \le \max(0, \sum_{g:\,n_g > 0} v_g\,n_g - \bar v^{\text{empty}} \sum_{g:\,n_g > 0} n_g)
+$$
+
+with $n_g$ the change in jobs of group $g$, $v_g$ what a place of that group makes, and $\bar v^{\text{empty}}$ what the average empty place makes. Nobody works in two places: who is hired beyond the start left a place that stands empty ([Companies](companies.md#what-companies-can-make)). What someone makes goes by the place, as their pay does, so people who move to better paid work make more. Until 2026-12-30 M5 said that what companies can make never rises at all. That failed once capital followed sales, with nobody counted twice: by 0.0004% in the United States after a cut of 1%, and after 30 years by 0.04% in the United Kingdom, with 2,516 fewer people at work, and by 0.03% in Australia. Proof in [wayback.test.ts](../../src/engine/proofs/wayback.test.ts), for a cut of 1% and of 5% of GDP in nine countries.
 
 ## Work and pay
 

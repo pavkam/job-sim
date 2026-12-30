@@ -30,8 +30,10 @@ describe('the model as equations', () => {
     expect(spokenOf(String.raw`u_m = \frac{U_m}{E_m + U_m}`)).toBe('u_m = (U_m) / (E_m + U_m)');
     expect(spokenOf(String.raw`E_m = \sum_g P_{g,m}`)).toBe('E_m = sum over g of P_g,m');
     expect(spokenOf(String.raw`i_m = \max(\bar\imath,\ i_0)`)).toBe(
-      'i_m = the largest of (i, i_0)',
+      'i_m = the largest of (i-bar, i_0)',
     );
     expect(spokenOf(String.raw`\frac{\ln \frac{x}{\mu_i}}{\sigma}`)).toBe('(ln (x) / (μ_i)) / (σ)');
+    // Another number than the bare letter: Y / Y would be 1.
+    expect(spokenOf(String.raw`Y/\bar Y - 1, \hat{p}_m`)).toBe('Y/Y-bar - 1, p-hat_m');
   });
 });

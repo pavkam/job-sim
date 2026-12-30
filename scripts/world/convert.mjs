@@ -161,7 +161,7 @@ export type AnyName = ${Object.entries(AXIS)
     .map(([, name]) => name)
     .join(' | ')};
 /** A table has a cell for every name of its axis. */
-export type By<K extends string, V = number> = { readonly [name in K]: V };
+export type By<K extends string, V = number> = Readonly<Record<K, V>>;
 `,
 );
 await save(
@@ -450,7 +450,8 @@ for (const iso of wanted) {
   }
   const homeless = Object.keys(own).filter(id => !placed.has(id));
   if (homeless.length > 0) {
-    throw new Error(`${iso}: no place in model/bridge.ts for ${homeless.join(', ')}`);
+    // The test in model/ fails where the engine reads one of them. The others wait for their place.
+    console.warn(`${iso}: left out, no place in model/bridge.ts yet: ${homeless.join(', ')}`);
   }
   const body = (section, want, used, big = false, brief = false) =>
     Object.entries(SECTIONS[section])

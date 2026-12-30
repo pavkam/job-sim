@@ -455,7 +455,21 @@ export const BELIEFS = [
   'jewish',
 ] as const;
 export type Belief = (typeof BELIEFS)[number];
-export const CURRENCY_CODES = ['other', 'own', 'USD', 'EUR', 'JPY', 'GBP', 'CNY'] as const;
+export const CURRENCY_CODES = [
+  'other',
+  'own',
+  'USD',
+  'EUR',
+  'ZAR',
+  'INR',
+  'SGD',
+  'HKD',
+  'AUD',
+  'CHF',
+  'JPY',
+  'GBP',
+  'CNY',
+] as const;
 export type CurrencyCode = (typeof CURRENCY_CODES)[number];
 export const ASSETS = [
   'equity_listed',
@@ -499,12 +513,12 @@ export type Cohort = (typeof COHORTS)[number];
 export const HOLDERS = ['abroad', 'central_bank', 'banks', 'funds', 'others'] as const;
 export type Holder = (typeof HOLDERS)[number];
 export const CLAIMS = [
+  'reserves',
   'all',
   'direct',
   'shares',
   'bonds',
   'loans',
-  'reserves',
   'derivatives',
 ] as const;
 export type Claim = (typeof CLAIMS)[number];

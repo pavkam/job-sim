@@ -159,8 +159,6 @@ export interface PeopleNow {
   readonly savedOutOfWorry: Float64Array;
   /** Share less that each person in work gets done, for the same reason. Written by worry. */
   readonly lessDone: number;
-  /** What the state made last month with the people it hired. Written by output. */
-  readonly madeForState: number;
 }
 
 /** The stages of one month, as the run of a country implements them. */

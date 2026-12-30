@@ -80,11 +80,11 @@ From the engine: The United States, 10% of office jobs drawn as lost in 2027, sp
 | Month | Office pay a year | Average pay a year | Of that, crowding |
 | --- | --- | --- | --- |
 | 0 | $53,080 | $75,280 | 0 |
-| 12 | $51,420 | $75,060 | −$492 |
-| 24 | $50,760 | $74,600 | −$948 |
-| 60 | $51,620 | $74,600 | −$834 |
+| 12 | $51,420 | $75,070 | −$486 |
+| 24 | $50,770 | $74,620 | −$932 |
+| 60 | $51,620 | $74,600 | −$840 |
 
-Office pay falls by 3.1% in the first year and 4.4% by the second. Average pay falls by 0.9% in five years: crowding lowers it by $834, while the mix of jobs left raises it by $166, because the office jobs that went paid less than the average.
+Office pay falls by 3.1% in the first year and 4.4% by the second. Average pay falls by 0.9% in five years: crowding lowers it by $840, while the mix of jobs left raises it by $166, because the office jobs that went paid less than the average.
 <!-- /example -->
 
 ## What it leaves out

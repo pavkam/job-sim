@@ -224,6 +224,10 @@ const SAID: Readonly<Record<string, Said>> = {
     plain,
     "The study's large falls of income averaged #%. Beyond that we add no more deaths.",
   ],
+  agreement_use: [
+    percent,
+    'Of the goods that could come in at the lower customs of an agreement, # do. For the rest the papers are too much trouble.',
+  ],
   state_rate_debt_own_money: [
     plain,
     'For each further percent of GDP that a state owes in money of its own, lenders ask # points more interest for ten years.',
@@ -682,6 +686,14 @@ const SAID: Readonly<Record<string, Said>> = {
   ],
   house_price_unemployment: [percent, `${ONE_MORE} homes lose # of their value.`],
   house_price_adjust_months: [months, 'House prices need about # to follow.'],
+  sales_expected_months: [
+    months,
+    'Companies need about # until they count on a change in their sales.',
+  ],
+  capital_gap_months: [
+    months,
+    'Where companies have more or fewer machines and buildings than their sales need, most of the gap is closed after about #.',
+  ],
   investment_response_wait: [
     value => percent(value / 100),
     'While the economy stands 1% below what companies had come to expect, they put off # more of their investment; that part comes back as their expectation catches up.',
@@ -827,6 +839,14 @@ const SAID: Readonly<Record<string, Said>> = {
     'When shares lose $1 of value, their owners spend # less each year.',
   ],
   owners_patience: [percent, 'People value next year # less than this one.'],
+  trade_price_years: [
+    asPercent,
+    'When the goods of one country get 1% cheaper than those of another, buyers take # more of them in the end.',
+  ],
+  trade_price_first_year: [
+    asPercent,
+    'When the goods of one country get 1% cheaper than those of another, buyers take # more of them within a year.',
+  ],
   equity_flow_multiplier: [asPercent, 'When 1% of all shares are sold, share prices fall by #.'],
   sovereign_bond_flow_price: [
     asPercent,

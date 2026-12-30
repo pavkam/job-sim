@@ -1,0 +1,18 @@
+method_id,title,explanation,formula,inputs
+m_loans_foreign_money,Loans in foreign money,"Loans of banks to borrowers in the country, in any money but its own, over all their loans to the same borrowers.
+
+When the currency falls, these debts grow in the borrower's own money while the income stays as it is.",loans in foreign money / all loans,
+m_loans_foreign_money_filled,"Loans in foreign money, filled in for companies","For countries outside the ECB's statistics nobody publishes who borrowed. The IMF has the share of foreign money in all loans of the banks. We take it for companies, since in the 28 countries where we know who borrowed, people have at most 6% of their loans in foreign money.
+
+The true share of companies can be higher: in Romania and Poland it is, because loans to people are in the IMF's number and are almost all in the country's own money.
+
+The IMF's share counts loans to borrowers abroad too. So we leave out a country whose lending abroad is more than twice its loans in foreign money: there the number tells us about foreigners. We also leave out countries that use another country's money, those that report exactly 0, and those whose lending abroad we don't know.
+
+For people we fill in nothing.","the share of all loans, where lending abroad is at most twice the loans in foreign money",foreign_assets_share_gdp
+m_home_loans_moving,New home loans whose rate moves,"Of the home loans made in the last twelve months, the share whose rate can change within a year. We take the mean of the months.
+
+It says how fast a rise of the rate reaches those who bought a home lately. Loans made earlier can have other terms.",mean of the last 12 months,
+m_reserves_wb,The central bank's reserves,"Foreign money and gold that the central bank holds, over GDP of the same year. Taken from the World Bank where the IMF has no list of what a country owns abroad.",reserves / GDP,gdp
+m_short_debt_abroad,Debt abroad that falls due within a year,"What the state, banks and companies owe abroad and must pay back within a year, over GDP. If lenders abroad stop renewing it, this is what the country must find in foreign money.
+
+It counts debt that was made for a year or less. Longer debt that happens to end this year isn't in it. Where a country reports nothing there is no number, which doesn't mean that it owes nothing.",short-term debt abroad / GDP,gdp

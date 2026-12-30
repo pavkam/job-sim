@@ -43,8 +43,11 @@ export const EVIDENCE_ONLY: readonly string[] = [
   'precautionary_saving',
   // Our old rule for jobs that follow sales, replaced by jobs_per_output_*. It leaves data/effects/model.csv.
   'jobs_per_sales',
-  // Our judgement of investment's cut, before it was measured as a cut for good and a waiting part.
+  // How much investment fell with GDP: our judgement, then measured in Europe as a cut for good and a waiting part. The run builds
+  // up capital instead, and these are what its investment is held against.
   'investment_response',
+  'investment_response_long',
+  'investment_response_wait',
   // How builders lost businesses and the state in real slumps. Businesses build by the model's investment, and the state keeps its
   // budget, so its cuts wait for a rule that cuts it.
   'construction_cut_business',

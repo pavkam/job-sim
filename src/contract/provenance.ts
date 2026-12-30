@@ -155,6 +155,8 @@ export type Unit =
   | 'index'
   | 'months'
   | 'years'
+  /** A year of the calendar, such as the one in which an agreement began. */
+  | 'calendar_year'
   | 'per_100k'
   | 'per_million'
   | 'per_year'

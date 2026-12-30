@@ -32,7 +32,7 @@ export function scaledTo(own: Run, other: Run): Run {
       const factor =
         unit === 'people'
           ? people
-          : unit !== 'usd_per_year'
+          : unit !== 'usd_per_year' && unit !== 'usd'
             ? 1
             : // What is nothing at the start, such as the cost of an answer, follows the size of the economy.
               series.baseline !== 0

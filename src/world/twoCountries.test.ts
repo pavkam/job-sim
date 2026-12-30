@@ -29,6 +29,8 @@ test('the other country is scaled to this one: amounts change, shares stay', () 
   const scaled = scaledTo(own, other);
   expect(scaled.metrics.gdp.baseline).toBeCloseTo(own.metrics.gdp.baseline, 0);
   expect(scaled.metrics.employed.values[0]).toBeCloseTo(own.metrics.employed.values[0]!, 0);
+  // What a state owes is an amount too, though not one of a year.
+  expect(scaled.metrics.debtOwed.baseline).toBeCloseTo(own.metrics.debtOwed.baseline, 0);
   for (const m of [0, 40, other.months]) {
     expect(smallerAt(scaled, m)).toBeCloseTo(smallerAt(other, m), 9);
     expect(jobsGoneAt(scaled, m)).toBeCloseTo(jobsGoneAt(other, m), 9);

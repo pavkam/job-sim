@@ -610,6 +610,29 @@ export const state = {
     ),
     method.oilShareRevenue,
   ),
+  owesTo: estimated(
+    share({ abroad: 0.3456, central_bank: 0.1014, banks: 0.4139, funds: 0.09484, others: 0.04424 }),
+    method.debtHoldersFill,
+    from.ourFill.at(
+      'Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025. At home: IMF MFS for banks, else median over BEL BGR CZE DNK DEU EST IRL GRC ESP FRA HRV ITA CYP LVA LTU HUN MLT NLD AUT POL PRT ROU SVN SVK FIN SWE NOR GBR USA AUS BHS CHL CRI JPN NZL TTO URY',
+      2025,
+      {
+        abroad:
+          'What the state owes abroad at the end of 2025, from external debt statistics, over all its debt.',
+        banks: 'What it says that the state owes it, as the IMF has it, over the debt.',
+        rest: 'Not published. The middle value of 37 countries (High income), scaled so that all holders add up to 1.',
+      },
+    ),
+  ),
+  invests: measured(
+    ofGdp(0.03255),
+    from.wbInvestmentByOwner.at(
+      'World Bank NE.GDI.FTOT.ZS less NE.GDI.FPRV.ZS, SAU, 2025',
+      2025,
+      note.stateInvestmentShareGdp,
+    ),
+    method.stateInvestment,
+  ),
 } satisfies Partial<Country['state']>;
 
 export const economy = {

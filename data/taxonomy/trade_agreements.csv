@@ -1,0 +1,391 @@
+agreement_id,name,kind,since,members,source_id
+rta_1022,EFTA - MERCOSUR,free_trade,2026-10-01,4,wto_rta
+rta_605,EU - CARIFORUM States,free_trade,2008-12-29,41,wto_rta
+rta_683,Pacific Agreement on Closer Economic Relations Plus (PACER Plus),free_trade,2020-12-13,10,wto_rta
+rta_1044,Pacific Alliance - Singapore,free_trade,2025-05-03,3,wto_rta
+rta_45,Southern African Development Community (SADC),free_trade,2000-09-01,16,wto_rta
+rta_1086,African Continental Free Trade Area (AfCFTA),free_trade,2019-05-30,48,wto_rta
+rta_583,Agadir Agreement,free_trade,2007-03-27,4,wto_rta
+rta_127,Andean Community (CAN),customs_union,1988-05-25,4,wto_rta
+rta_661,Argentina - Mexico,partial,1987-01-01,2,wto_rta
+rta_50,Armenia - Kazakhstan,free_trade,2002-01-03,2,wto_rta
+rta_49,"Armenia - Moldova, Republic of",free_trade,1995-12-21,2,wto_rta
+rta_47,Armenia - Turkmenistan,free_trade,1996-07-07,2,wto_rta
+rta_51,Armenia - Ukraine,free_trade,1996-12-18,2,wto_rta
+rta_437,ASEAN - Australia - New Zealand,free_trade,2010-01-01,12,wto_rta
+rta_42,ASEAN - China,free_trade,2005-01-01,11,wto_rta
+rta_994,"ASEAN - Hong Kong, China",free_trade,2019-06-11,11,wto_rta
+rta_438,ASEAN - India,free_trade,2010-01-01,11,wto_rta
+rta_176,ASEAN - Japan,free_trade,2008-12-01,11,wto_rta
+rta_169,"ASEAN - Korea, Republic of",free_trade,2010-01-01,11,wto_rta
+rta_1170,ASEAN Free Trade Area (AFTA),free_trade,2010-05-17,10,wto_rta
+rta_140,Asia Pacific Trade Agreement (APTA),partial,1976-06-17,6,wto_rta
+rta_157,Australia - Chile,free_trade,2009-03-06,2,wto_rta
+rta_156,Australia - China,free_trade,2015-12-20,2,wto_rta
+rta_134,Australia - New Zealand Closer Economic Relations Trade Agreement (ANZCERTA),free_trade,1983-01-01,2,wto_rta
+rta_139,Australia - Papua New Guinea (PATCRA),free_trade,1977-02-01,2,wto_rta
+rta_1276,Australia - United Arab Emirates,free_trade,2025-10-01,2,wto_rta
+rta_663,Brazil - Mexico,partial,2003-05-02,2,wto_rta
+rta_567,Brunei Darussalam - Japan,free_trade,2008-07-31,2,wto_rta
+rta_110,Canada - Chile,free_trade,1997-07-05,2,wto_rta
+rta_162,Canada - Colombia,free_trade,2011-08-15,2,wto_rta
+rta_66,Canada - Costa Rica,free_trade,2002-11-01,2,wto_rta
+rta_911,Canada - Honduras,free_trade,2014-10-01,2,wto_rta
+rta_1153,Canada - Indonesia,free_trade,2026-12-01,2,wto_rta
+rta_113,Canada - Israel,free_trade,1997-01-01,2,wto_rta
+rta_568,Canada - Jordan,free_trade,2012-10-01,2,wto_rta
+rta_168,"Canada - Korea, Republic of",free_trade,2015-01-01,2,wto_rta
+rta_608,Canada - Panama,free_trade,2013-04-01,2,wto_rta
+rta_672,Canada - Peru,free_trade,2009-08-01,2,wto_rta
+rta_1270,Canada - Ukraine,free_trade,2024-07-01,2,wto_rta
+rta_141,Caribbean Community and Common Market (CARICOM),customs_union,1973-08-01,15,wto_rta
+rta_151,Central American Common Market (CACM),customs_union,1961-06-04,6,wto_rta
+rta_4,Central European Free Trade Agreement (CEFTA) 2006,free_trade,2007-05-01,7,wto_rta
+rta_8,Chile - China,free_trade,2006-10-01,2,wto_rta
+rta_509,Chile - Colombia,free_trade,2009-05-08,2,wto_rta
+rta_74,Chile - Costa Rica (Chile - Central America),free_trade,2002-02-15,2,wto_rta
+rta_55,Chile - El Salvador (Chile - Central America),free_trade,2002-06-01,2,wto_rta
+rta_510,Chile - Guatemala (Chile - Central America),free_trade,2010-03-23,2,wto_rta
+rta_511,Chile - Honduras (Chile - Central America),free_trade,2008-07-19,2,wto_rta
+rta_625,Chile - India,partial,2007-08-17,2,wto_rta
+rta_906,Chile - Indonesia,free_trade,2019-08-10,2,wto_rta
+rta_3,Chile - Japan,free_trade,2007-09-03,2,wto_rta
+rta_453,Chile - Malaysia,free_trade,2012-02-25,2,wto_rta
+rta_80,Chile - Mexico,free_trade,1999-08-01,2,wto_rta
+rta_646,Chile - Nicaragua (Chile - Central America),free_trade,2012-10-19,2,wto_rta
+rta_684,Chile - Thailand,free_trade,2015-11-05,2,wto_rta
+rta_685,Chile - Viet Nam,free_trade,2014-01-01,2,wto_rta
+rta_1092,China - Cambodia,free_trade,2022-01-01,2,wto_rta
+rta_1365,China - Congo,free_trade,2026-04-01,2,wto_rta
+rta_677,China - Costa Rica,free_trade,2011-08-01,2,wto_rta
+rta_1213,China - Ecuador,free_trade,2024-05-01,2,wto_rta
+rta_991,China - Georgia,free_trade,2018-01-01,2,wto_rta
+rta_57,"China - Hong Kong, China",free_trade,2003-06-29,2,wto_rta
+rta_697,"China - Korea, Republic of",free_trade,2015-12-20,2,wto_rta
+rta_56,"China - Macao, China",free_trade,2003-10-17,2,wto_rta
+rta_990,China - Maldives,free_trade,2025-01-01,2,wto_rta
+rta_1034,China - Mauritius,free_trade,2021-01-01,2,wto_rta
+rta_664,China - New Zealand,free_trade,2008-10-01,2,wto_rta
+rta_1209,China - Nicaragua,free_trade,2024-01-01,2,wto_rta
+rta_1232,China - Serbia,free_trade,2024-07-01,2,wto_rta
+rta_496,China - Singapore,free_trade,2009-01-01,2,wto_rta
+rta_649,Colombia - Mexico,free_trade,1995-01-01,2,wto_rta
+rta_755,"Colombia - Northern Triangle (El Salvador, Guatemala, Honduras)",free_trade,2009-11-12,4,wto_rta
+rta_121,Common Market for Eastern and Southern Africa (COMESA),customs_union,1994-12-08,18,wto_rta
+rta_99,Commonwealth of Independent States (CIS),free_trade,1994-12-30,4,wto_rta
+rta_640,Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP),free_trade,2018-12-30,12,wto_rta
+rta_839,Costa Rica - Colombia,free_trade,2016-08-01,2,wto_rta
+rta_741,Costa Rica - Peru,free_trade,2013-06-01,2,wto_rta
+rta_678,Costa Rica - Singapore,free_trade,2013-07-01,2,wto_rta
+rta_764,Dominican Republic - Central America,free_trade,2001-10-04,6,wto_rta
+rta_27,Dominican Republic - Central America - United States Free Trade Agreement (CAFTA-DR),free_trade,2006-03-01,7,wto_rta
+rta_1316,EAEU - Iran,free_trade,2025-05-15,6,wto_rta
+rta_1149,EAEU - Serbia,free_trade,2021-07-10,6,wto_rta
+rta_973,EAEU - Viet Nam,free_trade,2016-10-05,6,wto_rta
+rta_94,East African Community (EAC),customs_union,2000-07-07,5,wto_rta
+rta_95,Economic and Monetary Community of Central Africa (CEMAC),customs_union,1999-06-24,6,wto_rta
+rta_36,Economic Community of West African States (ECOWAS),customs_union,1995-08-23,15,wto_rta
+rta_128,Economic Cooperation Organization (ECO),partial,1992-02-17,3,wto_rta
+rta_775,Ecuador - Mexico,partial,1983-05-01,2,wto_rta
+rta_600,EFTA - Albania,free_trade,2010-11-01,5,wto_rta
+rta_740,EFTA - Bosnia and Herzegovina,free_trade,2015-01-01,5,wto_rta
+rta_159,EFTA - Canada,free_trade,2009-07-01,5,wto_rta
+rta_766,EFTA - Central America (Costa Rica and Panama),free_trade,2014-08-19,6,wto_rta
+rta_43,EFTA - Chile,free_trade,2004-12-01,5,wto_rta
+rta_177,EFTA - Colombia,free_trade,2011-07-01,5,wto_rta
+rta_971,EFTA - Ecuador,free_trade,2020-11-01,5,wto_rta
+rta_5,EFTA - Egypt,free_trade,2007-08-01,5,wto_rta
+rta_462,EFTA - GCC,free_trade,2014-07-01,10,wto_rta
+rta_953,EFTA - Georgia,free_trade,2017-09-01,5,wto_rta
+rta_689,"EFTA - Hong Kong, China",free_trade,2012-10-01,5,wto_rta
+rta_598,EFTA - India,free_trade,2025-10-01,5,wto_rta
+rta_601,EFTA - Indonesia,free_trade,2021-11-01,5,wto_rta
+rta_125,EFTA - Israel,free_trade,1993-01-01,5,wto_rta
+rta_75,EFTA - Jordan,free_trade,2002-09-01,5,wto_rta
+rta_21,"EFTA - Korea, Republic of",free_trade,2006-09-01,5,wto_rta
+rta_1056,EFTA - Kosovo,free_trade,2026-09-01,5,wto_rta
+rta_15,EFTA - Lebanon,free_trade,2007-01-01,5,wto_rta
+rta_79,EFTA - Mexico,free_trade,2001-07-01,5,wto_rta
+rta_1154,"EFTA - Moldova, Republic of",free_trade,2024-09-01,5,wto_rta
+rta_765,EFTA - Montenegro,free_trade,2012-09-01,5,wto_rta
+rta_96,EFTA - Morocco,free_trade,1999-12-01,5,wto_rta
+rta_88,EFTA - North Macedonia,free_trade,2002-05-01,5,wto_rta
+rta_101,EFTA - Palestine,free_trade,1999-07-01,5,wto_rta
+rta_178,EFTA - Peru,free_trade,2011-07-01,5,wto_rta
+rta_954,EFTA - Philippines,free_trade,2018-06-01,5,wto_rta
+rta_621,EFTA - SACU,free_trade,2008-05-01,9,wto_rta
+rta_603,EFTA - Serbia,free_trade,2010-10-01,5,wto_rta
+rta_65,EFTA - Singapore,free_trade,2003-01-01,5,wto_rta
+rta_37,EFTA - Tunisia,free_trade,2005-06-01,5,wto_rta
+rta_1176,EFTA - Türkiye,free_trade,2021-10-01,5,wto_rta
+rta_604,EFTA - Ukraine,free_trade,2012-06-01,5,wto_rta
+rta_2,Egypt - Türkiye,free_trade,2007-03-01,2,wto_rta
+rta_881,El Salvador - Cuba,partial,2012-08-01,2,wto_rta
+rta_1048,El Salvador - Ecuador,partial,2017-11-16,2,wto_rta
+rta_12,EU - Albania,free_trade,2006-12-01,28,wto_rta
+rta_18,EU - Algeria,free_trade,2005-09-01,28,wto_rta
+rta_109,EU - Andorra,customs_union,1991-07-01,28,wto_rta
+rta_564,EU - Bosnia and Herzegovina,free_trade,2008-07-01,28,wto_rta
+rta_680,EU - Cameroon,free_trade,2014-08-04,28,wto_rta
+rta_619,EU - Canada,free_trade,2017-09-21,28,wto_rta
+rta_676,EU - Central America,free_trade,2013-08-01,33,wto_rta
+rta_1285,EU - Chile,free_trade,2025-02-01,28,wto_rta
+rta_692,"EU - Colombia, Ecuador and Peru",free_trade,2013-03-01,30,wto_rta
+rta_623,EU - Côte d'Ivoire,free_trade,2016-09-03,28,wto_rta
+rta_469,EU - Eastern and Southern Africa States,free_trade,2012-05-14,32,wto_rta
+rta_44,EU - Egypt,free_trade,2004-06-01,28,wto_rta
+rta_112,EU - Faroe Islands,free_trade,1997-01-01,28,wto_rta
+rta_848,EU - Georgia,free_trade,2014-09-01,28,wto_rta
+rta_1002,EU - Ghana,free_trade,2016-12-15,28,wto_rta
+rta_143,EU - Iceland,free_trade,1973-04-01,28,wto_rta
+rta_93,EU - Israel,free_trade,2000-06-01,28,wto_rta
+rta_836,EU - Japan,free_trade,2019-02-01,28,wto_rta
+rta_68,EU - Jordan,free_trade,2002-05-01,28,wto_rta
+rta_1220,EU - Kenya,free_trade,2024-07-01,28,wto_rta
+rta_167,"EU - Korea, Republic of",free_trade,2011-07-01,28,wto_rta
+rta_63,EU - Lebanon,free_trade,2003-03-01,28,wto_rta
+rta_73,EU - Mexico,free_trade,2000-07-01,28,wto_rta
+rta_850,"EU - Moldova, Republic of",free_trade,2014-09-01,28,wto_rta
+rta_154,EU - Montenegro,free_trade,2008-01-01,28,wto_rta
+rta_92,EU - Morocco,free_trade,2000-03-01,28,wto_rta
+rta_995,EU - New Zealand,free_trade,2024-05-01,28,wto_rta
+rta_77,EU - North Macedonia,free_trade,2001-06-01,28,wto_rta
+rta_142,EU - Norway,free_trade,1973-07-01,28,wto_rta
+rta_148,EU - Overseas Countries and Territories (OCT),free_trade,1971-01-01,39,wto_rta
+rta_759,EU - Pacific States,free_trade,2009-12-20,31,wto_rta
+rta_111,EU - Palestine,free_trade,1997-07-01,28,wto_rta
+rta_897,EU - SADC,free_trade,2016-10-10,33,wto_rta
+rta_386,EU - San Marino,customs_union,2002-04-01,28,wto_rta
+rta_712,EU - Serbia,free_trade,2010-02-01,28,wto_rta
+rta_847,EU - Singapore,free_trade,2019-11-21,28,wto_rta
+rta_91,EU - South Africa,free_trade,2000-01-01,28,wto_rta
+rta_144,EU - Switzerland - Liechtenstein,free_trade,1973-01-01,29,wto_rta
+rta_138,EU - Syrian Arab Republic,free_trade,1977-07-01,28,wto_rta
+rta_107,EU - Tunisia,free_trade,1998-03-01,28,wto_rta
+rta_118,EU - Türkiye,customs_union,1996-01-01,28,wto_rta
+rta_681,EU - Ukraine,free_trade,2014-04-23,28,wto_rta
+rta_1137,EU - United Kingdom,free_trade,2021-01-01,28,wto_rta
+rta_872,EU - Viet Nam,free_trade,2020-08-01,28,wto_rta
+rta_120,EU Treaty,customs_union,1958-01-01,27,wto_rta
+rta_909,Eurasian Economic Union (EAEU),customs_union,2015-01-01,5,wto_rta
+rta_152,European Free Trade Association (EFTA),free_trade,1960-05-03,4,wto_rta
+rta_115,Faroe Islands - Norway,free_trade,1993-07-01,2,wto_rta
+rta_116,Faroe Islands - Switzerland - Liechtenstein,free_trade,1995-03-01,3,wto_rta
+rta_921,GCC - Singapore,free_trade,2013-09-01,7,wto_rta
+rta_82,Georgia - Armenia,free_trade,1998-11-11,2,wto_rta
+rta_83,Georgia - Azerbaijan,free_trade,1996-07-10,2,wto_rta
+rta_84,Georgia - Kazakhstan,free_trade,1999-07-16,2,wto_rta
+rta_85,Georgia - Russian Federation,free_trade,1994-05-10,2,wto_rta
+rta_86,Georgia - Turkmenistan,free_trade,2000-01-01,2,wto_rta
+rta_87,Georgia - Ukraine,free_trade,1996-06-04,2,wto_rta
+rta_146,Global System of Trade Preferences among Developing Countries (GSTP),partial,1989-04-19,42,wto_rta
+rta_620,GUAM,free_trade,2003-12-10,4,wto_rta
+rta_424,Guatemala - Chinese Taipei,free_trade,2006-07-01,2,wto_rta
+rta_17,Gulf Cooperation Council (GCC),customs_union,2003-01-01,6,wto_rta
+rta_1030,"Hong Kong, China - Australia",free_trade,2020-01-17,2,wto_rta
+rta_746,"Hong Kong, China - Chile",free_trade,2014-10-09,2,wto_rta
+rta_992,"Hong Kong, China - Georgia",free_trade,2019-02-13,2,wto_rta
+rta_1029,"Hong Kong, China - Macao, China",free_trade,2017-10-27,2,wto_rta
+rta_488,"Hong Kong, China - New Zealand",free_trade,2011-01-01,2,wto_rta
+rta_1216,"Hong Kong, China - Peru",free_trade,2026-09-01,2,wto_rta
+rta_454,Iceland - China,free_trade,2014-07-01,2,wto_rta
+rta_566,Iceland - Faroe Islands,free_trade,2006-11-01,2,wto_rta
+rta_389,India - Afghanistan,partial,2003-05-13,2,wto_rta
+rta_536,India - Australia,free_trade,2022-12-29,2,wto_rta
+rta_562,India - Bhutan,partial,2006-07-29,2,wto_rta
+rta_173,India - Japan,free_trade,2011-08-01,2,wto_rta
+rta_544,India - Malaysia,free_trade,2011-07-01,2,wto_rta
+rta_517,India - Mauritius,free_trade,2021-04-01,2,wto_rta
+rta_392,India - Nepal,partial,2009-10-27,2,wto_rta
+rta_732,India - New Zealand,free_trade,2026-10-20,2,wto_rta
+rta_10,India - Singapore,free_trade,2005-08-01,2,wto_rta
+rta_72,India - Sri Lanka,free_trade,2000-03-01,2,wto_rta
+rta_873,India - Thailand,partial,2004-09-01,2,wto_rta
+rta_1198,India - United Arab Emirates,free_trade,2022-05-01,2,wto_rta
+rta_546,Indonesia - Australia,free_trade,2020-07-05,2,wto_rta
+rta_899,"Indonesia - Korea, Republic of",free_trade,2023-01-01,2,wto_rta
+rta_952,Indonesia - Pakistan,partial,2013-09-01,2,wto_rta
+rta_844,Israel - Colombia,free_trade,2020-08-11,2,wto_rta
+rta_81,Israel - Mexico,free_trade,2000-07-01,2,wto_rta
+rta_997,Israel - Viet Nam,free_trade,2024-11-17,2,wto_rta
+rta_175,Japan - Australia,free_trade,2015-01-15,2,wto_rta
+rta_172,Japan - Indonesia,free_trade,2008-07-01,2,wto_rta
+rta_22,Japan - Malaysia,free_trade,2006-07-13,2,wto_rta
+rta_38,Japan - Mexico,free_trade,2005-04-01,2,wto_rta
+rta_835,Japan - Mongolia,free_trade,2016-06-07,2,wto_rta
+rta_760,Japan - Peru,free_trade,2012-03-01,2,wto_rta
+rta_622,Japan - Philippines,free_trade,2008-12-11,2,wto_rta
+rta_70,Japan - Singapore,free_trade,2002-11-30,2,wto_rta
+rta_179,Japan - Switzerland,free_trade,2009-09-01,2,wto_rta
+rta_1,Japan - Thailand,free_trade,2007-11-01,2,wto_rta
+rta_170,Japan - Viet Nam,free_trade,2009-10-01,2,wto_rta
+rta_23,Jordan - Singapore,free_trade,2005-08-22,2,wto_rta
+rta_1071,Kazakhstan - Azerbaijan,free_trade,1999-07-20,2,wto_rta
+rta_1248,Kazakhstan - Serbia,free_trade,2012-01-10,2,wto_rta
+rta_1249,Kazakhstan - Uzbekistan,free_trade,1998-05-16,2,wto_rta
+rta_537,"Korea, Republic of - Australia",free_trade,2014-12-12,2,wto_rta
+rta_1168,"Korea, Republic of - Cambodia",free_trade,2022-12-01,2,wto_rta
+rta_901,"Korea, Republic of - Central America",free_trade,2019-10-01,6,wto_rta
+rta_53,"Korea, Republic of - Chile",free_trade,2004-04-01,2,wto_rta
+rta_695,"Korea, Republic of - Colombia",free_trade,2016-07-15,2,wto_rta
+rta_715,"Korea, Republic of - India",free_trade,2010-01-01,2,wto_rta
+rta_701,"Korea, Republic of - Israel",free_trade,2022-12-01,2,wto_rta
+rta_643,"Korea, Republic of - New Zealand",free_trade,2015-12-20,2,wto_rta
+rta_28,"Korea, Republic of - Singapore",free_trade,2006-03-02,2,wto_rta
+rta_699,"Korea, Republic of - Türkiye",free_trade,2013-05-01,2,wto_rta
+rta_183,"Korea, Republic of - United States",free_trade,2012-03-15,2,wto_rta
+rta_709,"Korea, Republic of - Viet Nam",free_trade,2015-12-20,2,wto_rta
+rta_90,Kyrgyz Republic - Armenia,free_trade,1995-10-27,2,wto_rta
+rta_1072,Kyrgyz Republic - Azerbaijan,free_trade,2006-03-28,2,wto_rta
+rta_100,Kyrgyz Republic - Kazakhstan,free_trade,1995-11-11,2,wto_rta
+rta_102,"Kyrgyz Republic - Moldova, Republic of",free_trade,1996-11-21,2,wto_rta
+rta_104,Kyrgyz Republic - Ukraine,free_trade,1998-01-19,2,wto_rta
+rta_105,Kyrgyz Republic - Uzbekistan,free_trade,1998-03-20,2,wto_rta
+rta_131,Lao People's Democratic Republic - Thailand,partial,1991-06-20,2,wto_rta
+rta_135,Latin American Integration Association (LAIA),partial,1981-03-18,12,wto_rta
+rta_186,Malaysia - Australia,free_trade,2013-01-01,2,wto_rta
+rta_638,Mauritius - Pakistan,partial,2007-11-30,2,wto_rta
+rta_98,Melanesian Spearhead Group (MSG),partial,1994-01-01,4,wto_rta
+rta_722,MERCOSUR - Egypt,free_trade,2017-09-01,5,wto_rta
+rta_520,MERCOSUR - India,partial,2009-06-01,5,wto_rta
+rta_521,MERCOSUR - Israel,free_trade,2009-12-23,5,wto_rta
+rta_752,MERCOSUR - SACU,partial,2016-04-01,9,wto_rta
+rta_773,"Mexico - Bolivia, Plurinational State of",partial,2010-06-07,2,wto_rta
+rta_863,Mexico - Central America,free_trade,2012-09-01,6,wto_rta
+rta_659,Mexico - Cuba,partial,2001-02-28,2,wto_rta
+rta_779,Mexico - Panama,free_trade,2015-07-01,2,wto_rta
+rta_777,Mexico - Paraguay,partial,1984-01-01,2,wto_rta
+rta_651,Mexico - Uruguay,free_trade,2004-07-15,2,wto_rta
+rta_1339,"Moldova, Republic of - Azerbaijan",free_trade,1996-04-16,2,wto_rta
+rta_665,Morocco - United Arab Emirates,free_trade,2003-07-09,2,wto_rta
+rta_1151,Mozambique - Indonesia,free_trade,2022-06-06,2,wto_rta
+rta_413,Namibia - Zimbabwe,free_trade,1993-04-30,2,wto_rta
+rta_874,New Zealand - Chinese Taipei,free_trade,2013-12-01,2,wto_rta
+rta_489,New Zealand - Malaysia,free_trade,2010-08-01,2,wto_rta
+rta_78,New Zealand - Singapore,free_trade,2001-01-01,2,wto_rta
+rta_1252,New Zealand - United Arab Emirates,free_trade,2025-08-28,2,wto_rta
+rta_889,Pacific Alliance,free_trade,2016-05-01,4,wto_rta
+rta_582,Pacific Island Countries Trade Agreement (PICTA),free_trade,2003-04-13,12,wto_rta
+rta_153,Pakistan - China,free_trade,2007-07-01,2,wto_rta
+rta_187,Pakistan - Malaysia,free_trade,2008-01-01,2,wto_rta
+rta_561,Pakistan - Sri Lanka,free_trade,2005-06-12,2,wto_rta
+rta_189,Panama - Chile,free_trade,2008-03-07,2,wto_rta
+rta_425,Panama - Chinese Taipei,free_trade,2004-01-01,2,wto_rta
+rta_414,Panama - Costa Rica (Panama - Central America),free_trade,2008-11-23,2,wto_rta
+rta_385,Panama - Dominican Republic,partial,1987-06-08,2,wto_rta
+rta_39,Panama - El Salvador (Panama - Central America),free_trade,2003-04-11,2,wto_rta
+rta_415,Panama - Guatemala (Panama - Central America),free_trade,2009-06-20,2,wto_rta
+rta_416,Panama - Honduras (Panama - Central America),free_trade,2009-01-09,2,wto_rta
+rta_417,Panama - Nicaragua (Panama - Central America),free_trade,2009-11-21,2,wto_rta
+rta_742,Panama - Peru,free_trade,2012-05-01,2,wto_rta
+rta_11,Panama - Singapore,free_trade,2006-07-24,2,wto_rta
+rta_16,Pan-Arab Free Trade Area (PAFTA),free_trade,1998-01-01,16,wto_rta
+rta_1032,Peru - Australia,free_trade,2020-02-11,2,wto_rta
+rta_514,Peru - Chile,free_trade,2009-03-01,2,wto_rta
+rta_666,Peru - China,free_trade,2010-03-01,2,wto_rta
+rta_1390,Peru - Guatemala,free_trade,2026-07-01,2,wto_rta
+rta_749,Peru - Honduras,free_trade,2017-01-01,2,wto_rta
+rta_645,"Peru - Korea, Republic of",free_trade,2011-08-01,2,wto_rta
+rta_662,Peru - Mexico,free_trade,2012-02-01,2,wto_rta
+rta_495,Peru - Singapore,free_trade,2009-08-01,2,wto_rta
+rta_147,Protocol on Trade Negotiations (PTN),partial,1973-02-11,15,wto_rta
+rta_830,Russian Federation - Azerbaijan,free_trade,1993-02-17,2,wto_rta
+rta_858,Russian Federation - Serbia,free_trade,2006-06-03,2,wto_rta
+rta_862,Russian Federation - Turkmenistan,free_trade,1993-04-06,2,wto_rta
+rta_861,Russian Federation - Uzbekistan,free_trade,1993-03-25,2,wto_rta
+rta_60,Singapore - Australia,free_trade,2003-07-28,2,wto_rta
+rta_890,Singapore - Chinese Taipei,free_trade,2014-04-19,2,wto_rta
+rta_188,South Asian Free Trade Agreement (SAFTA),free_trade,2006-01-01,8,wto_rta
+rta_124,South Asian Preferential Trade Arrangement (SAPTA),partial,1995-12-07,7,wto_rta
+rta_7,Southern African Customs Union (SACU),customs_union,2004-07-15,5,wto_rta
+rta_130,Southern Common Market (MERCOSUR),customs_union,1991-11-29,4,wto_rta
+rta_635,Switzerland - China,free_trade,2014-07-01,2,wto_rta
+rta_40,Thailand - Australia,free_trade,2005-01-01,2,wto_rta
+rta_31,Thailand - New Zealand,free_trade,2005-07-01,2,wto_rta
+rta_9,Trans-Pacific Strategic Economic Partnership,free_trade,2006-05-28,4,wto_rta
+rta_762,Treaty on a Free Trade Area between members of the Commonwealth of Independent States (CIS),free_trade,2012-09-20,8,wto_rta
+rta_560,Türkiye - Albania,free_trade,2008-05-01,2,wto_rta
+rta_1177,Türkiye - Bosnia and Herzegovina,free_trade,2021-08-01,2,wto_rta
+rta_539,Türkiye - Chile,free_trade,2011-03-01,2,wto_rta
+rta_501,Türkiye - Faroe Islands,free_trade,2017-10-01,2,wto_rta
+rta_636,Türkiye - Georgia,free_trade,2008-11-01,2,wto_rta
+rta_108,Türkiye - Israel,free_trade,1997-05-01,2,wto_rta
+rta_930,Türkiye - Kosovo,free_trade,2019-09-01,2,wto_rta
+rta_823,Türkiye - Malaysia,free_trade,2015-08-01,2,wto_rta
+rta_806,Türkiye - Mauritius,free_trade,2013-06-01,2,wto_rta
+rta_931,"Türkiye - Moldova, Republic of",free_trade,2016-11-01,2,wto_rta
+rta_708,Türkiye - Montenegro,free_trade,2010-03-01,2,wto_rta
+rta_29,Türkiye - Morocco,free_trade,2006-01-01,2,wto_rta
+rta_89,Türkiye - North Macedonia,free_trade,2000-09-01,2,wto_rta
+rta_34,Türkiye - Palestine,free_trade,2005-06-01,2,wto_rta
+rta_627,Türkiye - Serbia,free_trade,2010-09-01,2,wto_rta
+rta_935,Türkiye - Singapore,free_trade,2017-10-01,2,wto_rta
+rta_13,Türkiye - Syrian Arab Republic,free_trade,2007-01-01,2,wto_rta
+rta_35,Türkiye - Tunisia,free_trade,2005-07-01,2,wto_rta
+rta_1241,Türkiye - United Arab Emirates,free_trade,2023-09-01,2,wto_rta
+rta_1175,"Türkiye - Venezuela, Bolivarian Republic of",free_trade,2020-08-21,2,wto_rta
+rta_570,Ukraine - Azerbaijan,free_trade,1996-09-02,2,wto_rta
+rta_571,Ukraine - Belarus,free_trade,2006-11-11,2,wto_rta
+rta_1147,Ukraine - Israel,free_trade,2021-01-01,2,wto_rta
+rta_572,Ukraine - Kazakhstan,free_trade,1998-10-19,2,wto_rta
+rta_574,"Ukraine - Moldova, Republic of",free_trade,2005-05-19,2,wto_rta
+rta_868,Ukraine - Montenegro,free_trade,2013-01-01,2,wto_rta
+rta_573,Ukraine - North Macedonia,free_trade,2001-07-05,2,wto_rta
+rta_576,Ukraine - Tajikistan,free_trade,2002-07-11,2,wto_rta
+rta_886,Ukraine - Türkiye,free_trade,2026-10-01,2,wto_rta
+rta_577,Ukraine - Turkmenistan,free_trade,1995-11-04,2,wto_rta
+rta_1251,Ukraine - United Arab Emirates,free_trade,2026-07-01,2,wto_rta
+rta_578,Ukraine - Uzbekistan,free_trade,1996-01-01,2,wto_rta
+rta_1229,United Arab Emirates - Indonesia,free_trade,2023-09-01,2,wto_rta
+rta_1118,United Kingdom - Albania,free_trade,2021-05-03,2,wto_rta
+rta_1152,United Kingdom - Australia,free_trade,2023-05-31,2,wto_rta
+rta_1121,United Kingdom - Cameroon,free_trade,2021-01-01,2,wto_rta
+rta_1133,United Kingdom - Canada,free_trade,2021-01-01,2,wto_rta
+rta_1097,United Kingdom - CARIFORUM States,free_trade,2021-01-01,16,wto_rta
+rta_1098,United Kingdom - Central America,free_trade,2021-01-01,7,wto_rta
+rta_1099,United Kingdom - Chile,free_trade,2021-01-01,2,wto_rta
+rta_1096,"United Kingdom - Colombia, Ecuador and Peru",free_trade,2021-01-01,4,wto_rta
+rta_1100,United Kingdom - Côte d'Ivoire,free_trade,2021-01-01,2,wto_rta
+rta_1101,United Kingdom - Eastern and Southern Africa States,free_trade,2021-01-01,4,wto_rta
+rta_1122,United Kingdom - Egypt,free_trade,2021-01-01,2,wto_rta
+rta_1102,United Kingdom - Faroe Islands,free_trade,2021-01-01,2,wto_rta
+rta_1103,United Kingdom - Georgia,free_trade,2021-01-01,2,wto_rta
+rta_1123,United Kingdom - Ghana,free_trade,2021-03-05,2,wto_rta
+rta_1173,"United Kingdom - Iceland, Liechtenstein and Norway",free_trade,2021-12-01,4,wto_rta
+rta_1395,United Kingdom - India,free_trade,2026-07-15,2,wto_rta
+rta_1105,United Kingdom - Israel,free_trade,2021-01-01,2,wto_rta
+rta_1091,United Kingdom - Japan,free_trade,2021-01-01,2,wto_rta
+rta_1106,United Kingdom - Jordan,free_trade,2021-05-01,2,wto_rta
+rta_1134,United Kingdom - Kenya,free_trade,2021-01-01,2,wto_rta
+rta_1113,"United Kingdom - Korea, Republic of",free_trade,2021-01-01,2,wto_rta
+rta_1107,United Kingdom - Kosovo,free_trade,2021-01-01,2,wto_rta
+rta_1108,United Kingdom - Lebanon,free_trade,2021-01-01,2,wto_rta
+rta_1124,United Kingdom - Mexico,free_trade,2021-06-01,2,wto_rta
+rta_1125,"United Kingdom - Moldova, Republic of",free_trade,2021-01-01,2,wto_rta
+rta_1110,United Kingdom - Morocco,free_trade,2021-01-01,2,wto_rta
+rta_1161,United Kingdom - New Zealand,free_trade,2023-05-31,2,wto_rta
+rta_1126,United Kingdom - North Macedonia,free_trade,2021-01-01,2,wto_rta
+rta_1111,United Kingdom - Pacific States,free_trade,2021-01-01,5,wto_rta
+rta_1112,United Kingdom - Palestine,free_trade,2021-01-01,2,wto_rta
+rta_1114,United Kingdom - SACU and Mozambique,free_trade,2021-01-01,7,wto_rta
+rta_1127,United Kingdom - Serbia,free_trade,2021-05-20,2,wto_rta
+rta_1128,United Kingdom - Singapore,free_trade,2021-01-01,2,wto_rta
+rta_1115,United Kingdom - Switzerland - Liechtenstein,free_trade,2021-01-01,3,wto_rta
+rta_1116,United Kingdom - Tunisia,free_trade,2021-01-01,2,wto_rta
+rta_1129,United Kingdom - Türkiye,free_trade,2021-01-01,2,wto_rta
+rta_1117,United Kingdom - Ukraine,free_trade,2021-01-01,2,wto_rta
+rta_1130,United Kingdom - Viet Nam,free_trade,2021-01-01,2,wto_rta
+rta_41,United States - Australia,free_trade,2005-01-01,2,wto_rta
+rta_19,United States - Bahrain,free_trade,2006-08-01,2,wto_rta
+rta_59,United States - Chile,free_trade,2004-01-01,2,wto_rta
+rta_530,United States - Colombia,free_trade,2012-05-15,2,wto_rta
+rta_133,United States - Israel,free_trade,1985-08-19,2,wto_rta
+rta_71,United States - Jordan,free_trade,2001-12-17,2,wto_rta
+rta_30,United States - Morocco,free_trade,2006-01-01,2,wto_rta
+rta_182,United States - Oman,free_trade,2009-01-01,2,wto_rta
+rta_181,United States - Panama,free_trade,2012-10-31,2,wto_rta
+rta_180,United States - Peru,free_trade,2009-02-01,2,wto_rta
+rta_58,United States - Singapore,free_trade,2004-01-01,2,wto_rta
+rta_1087,United States-Mexico-Canada Agreement (USMCA/CUSMA/T-MEC),free_trade,2020-07-01,3,wto_rta
+rta_97,West African Economic and Monetary Union (WAEMU),customs_union,2000-01-01,8,wto_rta
+eu_mercosur,EU - MERCOSUR (interim agreement),free_trade,2026-05-01,31,ec_mercosur_interim

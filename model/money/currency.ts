@@ -5,7 +5,7 @@
 import * as engine from '../../src/engine/model/currency';
 import type { Code } from '../kit/names';
 import { measured, share, type Known, type Place } from '../kit/number';
-import { monetaryRegime } from '../methods';
+import { monetaryRegime, policyRateCurrency } from '../methods';
 
 export interface CentralBank {
   readonly name: string;
@@ -113,6 +113,19 @@ export const peggedCurrency = (own: {
   facts: () => factsOf(`peg|${codeOf(own.to)}|none`, own.seen, own.bank),
 });
 
+/** The rate of the money that people pay with here, as a fact of this country. */
+const lentBy = ({ name }: Currency, rate: Known<'share'>): Known<'share'> => ({
+  ...rate,
+  parts: rate.parts.map(part => ({
+    ...part,
+    from: {
+      ...part.from,
+      note: `People here pay with ${the(name)}, so this is the rate of the bank that issues it.`,
+    },
+    method: policyRateCurrency,
+  })),
+});
+
 /** Another country's money, used here as if it were one's own. Its rate comes along, and its bank doesn't look at this country. */
 export const foreignMoney = (money: Currency, seen: Place): Currency => ({
   ...money,
@@ -126,5 +139,9 @@ export const foreignMoney = (money: Currency, seen: Place): Currency => ({
       },
       { follows: codeOf(money) },
     ),
-  facts: () => factsOf(`dollarised|${codeOf(money)}|none`, seen, { name: money.bank.name }),
+  facts: () =>
+    factsOf(`dollarised|${codeOf(money)}|none`, seen, {
+      name: money.bank.name,
+      ...(money.bank.rate && { rate: lentBy(money, money.bank.rate) }),
+    }),
 });

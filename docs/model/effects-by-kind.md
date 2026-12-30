@@ -40,7 +40,6 @@ Kinds: **a** accounting or a rule written down (law, a central bank's rule); **b
 | rate_rule_output_gap | 1.0 | 0.1 | a | the bank's rule |
 | pay_adjust_months / jobs_adjust_months | 0.2 / 0.2 | 0.9 / 0.2 | c (ours) | speeds |
 | informal_pay_crowding | 0.6 | 0.3 | c | |
-| investment_response_wait / _long | 0.6 / 0.5 | 0.2 / 0.2 | **d** | accelerator fitted on Eurostat |
 | spending_cut_* (24) | 0.6 at most | 0.2 | c | budgets by tenth are country facts (b); the elasticities are pooled |
 | jobs_per_output_first_year | 0.5 | 0.2 | **d** | |
 | construction_cut_homes_* (4) | 0.5 at most | 0.2 | **d** | building fitted to income |
@@ -63,9 +62,11 @@ Below these, nothing moves GDP or jobs by more than 0.2 points, tiers, health, u
 | 5. house_price_unemployment | Price = rent ÷ (rate − growth + upkeep) (user cost): prices follow rents, which follow incomes, and the long rate. | government_bond_yield_10y, rent share of budgets, home_ownership_rate | **bond yield and ownership held, unread**; rents in budgets (read) |
 | 6. phillips_slope + phillips_kink | Prices follow unit labour costs: pay (wage_curve, c) over output per worker, times a markup; cost_price_pass_through and inflation_anchoring stay as c. The kink goes: downward rigidity is already in the wage curve's floor. | labour_share, import share of consumption | read |
 | 7. precautionary_saving_rise_later | Buffer stock: households rebuild liquid savings towards a target number of months of income, the target rising with the chance of losing a job. | liquid_savings_months by group, job_finding_rate, unemployment_rate | **liquid savings held, unread**; the others read |
-| 8. investment_response_wait / _long | Capital stock: K* = v × expected sales, I = δK + (K* − K)/T. Expectations' speed and T are c. Today's 1.20 / 1.11 become tests. | capital_output_ratio (v), depreciation_rate (δ), sector_investment_share | **all three held, unread** |
+| 8. investment_response_wait / _long | **Done.** Capital of each kind of business follows the sales it expects, and what it invests closes the gap. The old numbers are tests. | capital_per_value_added, business_capital_to_gdp, state_investment_share_gdp | **read** |
 | 9. construction_cut_homes_* | Stock of dwellings: new building = δ_H·H + (H* − H)/T_H, H* from households and incomes . | dwellings stock and its wear | **to read** (Eurostat N111N, BEA) |
 | 10. office_loan_default_vacancy, office_vacancy_jobs | Folded into 4 (company debt service against rents). | as 4 | as 4 |
+
+Done: what companies invest followed GDP by `investment_response_long` and `investment_response_wait`, a line drawn through 37 European countries. It follows now from the capital that sales need ([Investment](companies.md#investment)), with two behaviour numbers (c): `sales_expected_months` and `capital_gap_months`.
 
 Done: how many take informal work was `informal_absorption_share`, 0.4 in every country, the largest effect of all (7.8 points of GDP, 11.9 of jobs). It is a test now. Who takes informal work follows from the country's own informal share, how fast people find work, its benefits and what informal work still pays ([People take what leaves them more](work.md#people-take-what-leaves-them-more)). One behaviour number is left, `nonwork_time_value` (c).
 
@@ -92,7 +93,7 @@ Kind c that ought to be b, by influence: **mpc_by_band** (from liquid_savings_mo
 ## Order of the work
 1. Done: informal work from the country's own informal share and what it still earns when many crowd in; who takes it follows from what else they have (benefit, informal work, a job from the state).
 2. Household cash flow (rows 4 and 7, and spending from savings instead of one share spent by tenth).
-3. One capital stock: investment and capacity (rows 8, then 1), capacity bound by the workforce.
+3. One capital stock: investment (row 8, done), then what companies can make bound by people and by capital, then jobs (row 1).
 4. Banks by capital (row 2) and company failures, with the rescues.
 5. Wealth and profits, then the rate through its channels (row 3) and prices from unit labour costs (row 6).
 6. Homes (rows 5 and 9).

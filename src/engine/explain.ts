@@ -129,7 +129,14 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
     'spending_share_by_band',
     'eating_out_cheap_share_by_band',
   ],
-  investment: ['gdp', 'investment', 'construction_share_by_buyer'],
+  investment: [
+    'gdp',
+    'investment',
+    'construction_share_by_buyer',
+    'business_capital_to_gdp',
+    'state_investment_share_gdp',
+    'capital_per_value_added',
+  ],
   capacity: ['gdp', 'employment_by_group', 'pay_by_group', 'employment_by_sector'],
   gdp: [
     'gdp',

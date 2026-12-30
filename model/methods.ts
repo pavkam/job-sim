@@ -1,6 +1,36 @@
 /** How numbers of ours were made, once each. */
 import type { Method } from './kit/number';
 
+export const loansForeignMoney: Method = {
+  title: 'Loans in foreign money',
+  explanation:
+    "Loans of banks to borrowers in the country, in any money but its own, over all their loans to the same borrowers.\n\nWhen the currency falls, these debts grow in the borrower's own money while the income stays as it is.",
+};
+export const loansForeignMoneyFilled: Method = {
+  title: 'Loans in foreign money, filled in for companies',
+  explanation:
+    "For countries outside the ECB's statistics nobody publishes who borrowed. The IMF has the share of foreign money in all loans of the banks. We take it for companies, since in the 28 countries where we know who borrowed, people have at most 6% of their loans in foreign money.\n\nThe true share of companies can be higher: in Romania and Poland it is, because loans to people are in the IMF's number and are almost all in the country's own money.\n\nThe IMF's share counts loans to borrowers abroad too. So we leave out a country whose lending abroad is more than twice its loans in foreign money: there the number tells us about foreigners. We also leave out countries that use another country's money, those that report exactly 0, and those whose lending abroad we don't know.\n\nFor people we fill in nothing.",
+};
+export const homeLoansMoving: Method = {
+  title: 'New home loans whose rate moves',
+  explanation:
+    'Of the home loans made in the last twelve months, the share whose rate can change within a year. We take the mean of the months.\n\nIt says how fast a rise of the rate reaches those who bought a home lately. Loans made earlier can have other terms.',
+};
+export const reservesWb: Method = {
+  title: "The central bank's reserves",
+  explanation:
+    'Foreign money and gold that the central bank holds, over GDP of the same year. Taken from the World Bank where the IMF has no list of what a country owns abroad.',
+};
+export const shortDebtAbroad: Method = {
+  title: 'Debt abroad that falls due within a year',
+  explanation:
+    "What the state, banks and companies owe abroad and must pay back within a year, over GDP. If lenders abroad stop renewing it, this is what the country must find in foreign money.\n\nIt counts debt that was made for a year or less. Longer debt that happens to end this year isn't in it. Where a country reports nothing there is no number, which doesn't mean that it owes nothing.",
+};
+export const budgetRules: Method = {
+  title: "What limits a state's budget",
+  explanation:
+    "We read the law, or an official report on it, and write down its numbers as shares of GDP or as years. The words stand in each record.\n\nA country can have a rule of its own and one of a union of countries. We keep both, because which one binds first can change.\n\nFour answers are kept apart. A rule with a number that we read. A rule without a number for debt or deficit. A rule on the IMF's list of 2021 whose number we have not read. And no answer: the country is not on that list, which does not prove that it has no rule.\n\nA rule on paper is not a rule that is kept. Many of these limits are passed today.",
+};
 export const cohortDisplacedPerYear: Method = {
   title: 'How often a cohort loses jobs in layoffs, against all workers',
   explanation:
@@ -130,6 +160,16 @@ export const policyRateYearEnd: Method = {
   title: 'Policy rate at the end of the year',
   explanation:
     'The European Central Bank publishes its rate only on the days it changes. We take the rate in force on 31 December: the minimum bid rate before October 2008 and the fixed rate after.',
+};
+export const currencyShares: Method = {
+  title: 'Which money it is owed and owned in',
+  explanation:
+    "What a country owes or owns abroad comes in kinds: whole companies, shares, bonds, loans and deposits, reserves. The IMF has the amount of each. We give each kind its currencies and add them up.\n\nShares and companies that foreigners own count as the country's own money, since they are priced in it. When that money falls, the foreign owner loses and not the country. For bonds and loans we take the IMF's table by currency.",
+};
+export const currencySharesFilled: Method = {
+  title: 'Which money it is owed and owned in, filled where nobody tells',
+  explanation:
+    "The same sum over the kinds. Where a country doesn't tell the IMF its currencies, we take the next best source, and the note of each record names it.\n\nWhat it owes\n\nThe World Bank has for 45 countries how much of the debt abroad is in the country's own money. For the rest we take the middle of countries with similar income. The part in foreign money is split as the debt abroad of the state is, else as in a table of 117 countries for 2012.\n\nWhat it owns\n\nShares and bonds go by the IMF's table by currency, or by the money of the country where they are. Companies go by the money of the country where they are. Loans and deposits go by the table for 2012, or by the middle of countries with similar income. Reserves get the world's mix, because most central banks keep theirs secret. Gold counts as other.",
 };
 export const debtCosts: Method = {
   title: 'What the state pays on new debt',
@@ -261,6 +301,21 @@ export const taiwanSpending: Method = {
   explanation:
     'The IMF counts the budgets of Taiwan’s government at all levels but leaves out its social insurances (health, pensions, work accidents, unemployment). For other countries they are included, and Taiwan’s taxes include what people and companies pay into them. So we add these contributions to the spending and take it that the insurances pay out as much as they collect. In truth they may save a part or spend more.',
 };
+export const bankLoansOther: Method = {
+  title: 'Bank loans to all other countries',
+  explanation:
+    "Loans to a country that are worth less than 0.1% of the lender's GDP are not shown on their own. This line is all loans abroad less those shown. It also holds what the lender's central bank keeps secret, because a single bank could be recognised.",
+};
+export const bankLoansSplit: Method = {
+  title: 'Bank loans by country, where only loans and bonds together are published',
+  explanation:
+    'For this lender the figure by country counts loans and bonds together. Loans alone are published only for all countries at once. We take the share of loans in that total and apply it to every country. A country whose bonds are popular gets too much, and one that borrows only from banks too little.',
+};
+export const bankLoansRest: Method = {
+  title: 'Bank loans of Japan and Saudi Arabia',
+  explanation:
+    'These two publish what their banks have abroad only with loans and bonds together. The source also gives the loans of all lenders at once. We take off the loans of every lender that publishes them. The rest belongs to these two, and we share it by all that their banks have abroad.\n\nThen each country gets the same share of it as of loans and bonds together. The total should be close. The split by country is rough, because banks in Japan hold many bonds of some countries and few of others.',
+};
 export const consumptionImportFigaro: Method = {
   title: 'How much of what households buy comes from abroad',
   explanation:
@@ -354,7 +409,17 @@ export const debtHolders: Method = {
 export const debtHoldersBooks: Method = {
   title: 'To whom the state owes its debt, from the books of the banks',
   explanation:
-    'Where no table lists the holders, we ask the holders. The central bank, the banks and other finance report to the IMF what the state owes them. We divide each by the gross debt of the state. The part abroad comes from another record, and what is then left belongs to others: households, companies and public bodies.\n\nThe pieces come from different tables, and banks count at market value while the debt is counted at its nominal value. So the parts can be a few points off. Where they add up to more than 1.1, we leave the country out.',
+    'Where no table lists the holders, we ask the holders. The central bank, the banks and other finance report to the IMF what the state owes them. We divide each by the gross debt of the state. The part abroad comes from another table, on public debt or on debt owed abroad, and what is then left belongs to others: households, companies and public bodies.\n\nThe pieces come from different tables, and banks count at market value while the debt is counted at its nominal value. So the parts can be a few points off. Where they add up to more than 1.1, we leave the country out.',
+};
+export const debtHoldersHome: Method = {
+  title: 'To whom the state owes its debt, bonds at home and debt abroad',
+  explanation:
+    'The central bank lists who holds the bonds of the state. It says little about loans from abroad. So we took the part owed abroad from the statistics of external debt, and divided the rest as the bonds held at home are divided.',
+};
+export const debtHoldersFill: Method = {
+  title: 'To whom the state owes its debt, where nobody publishes it',
+  explanation:
+    'This is a guess. We kept what is known: the part abroad, and what the central bank or the banks report to the IMF. For the rest we took the middle value of similar countries that publish it, and scaled it so that all holders add up to 1.\n\nSimilar means the same region and the same level of income, else the same level of income alone, else all. Countries that are themselves filled this way are never used. States differ much in this: a single country can be far from the middle.',
 };
 export const companiesOther: Method = {
   title: 'Companies owned in all other countries',
@@ -375,6 +440,31 @@ export const foreignIncome: Method = {
   title: 'What a country earns and pays on it',
   explanation:
     'Interest, dividends and profits that came in from abroad in the year, or went out, by the kind of holding that earned them, divided by GDP. Profits that a company keeps count as paid to its owner and invested again. Set against what is owned, it gives the return.',
+};
+export const homeWorth: Method = {
+  title: 'Rent, tax and upkeep beside what homes are worth',
+  explanation:
+    'What homes are worth is taken from the national accounts: the homes themselves after wear, for the whole country, and the land under them. Few countries publish the land under homes alone, so we used all land of households beside the homes of households, and gave the same proportion to homes that companies and towns own. Rents are those that tenants pay and those that owners would pay for their own home, as statistics offices reckon them. So this is what a home earns in a year, before costs, not what a buyer pays today for a home that is let.',
+};
+export const homeLandMedian: Method = {
+  title: 'Land under homes where nobody publishes it',
+  explanation:
+    'The country publishes what its homes are worth, but not the land. We took the middle value of similar countries that publish both. Land prices differ much from one country to the next, so this is rough.',
+};
+export const homeTaxSplit: Method = {
+  title: 'Tax on homes where only the tax of all owners is known',
+  explanation:
+    'What homes are worth is taken from the national accounts: the homes themselves after wear, for the whole country, and the land under them. Few countries publish the land under homes alone, so we used all land of households beside the homes of households, and gave the same proportion to homes that companies and towns own. The country reports the yearly tax on land and buildings for all owners together, firms too. We gave homes the middle share of the countries that report both.',
+};
+export const homeUpkeep: Method = {
+  title: 'What the upkeep of homes costs',
+  explanation:
+    'What homes are worth is taken from the national accounts: the homes themselves after wear, for the whole country, and the land under them. Few countries publish the land under homes alone, so we used all land of households beside the homes of households, and gave the same proportion to homes that companies and towns own. Upkeep is what people pay for repairs of the home they live in, and what owners who let or live in homes buy from builders. Offices and shops that are let are in the second part too, so it is a little high. Big works that make a home last longer are not here: statistics count them as new building.',
+};
+export const homeUpkeepMedian: Method = {
+  title: 'What the upkeep of homes costs, partly guessed',
+  explanation:
+    'What people pay for repairs of the home they live in is published. What owners buy from builders is not for this country, so we took the middle value of similar countries that publish it, as a share of what homes are worth.',
 };
 export const householdBuys: Method = {
   title: 'From whom households buy',
@@ -406,6 +496,36 @@ export const billedChina: Method = {
   explanation:
     'The money on the bill decides who feels a change of the exchange rate. When a country sells in dollars and its own money falls, each sale brings in more of its own money, while buyers abroad see the same price. What it buys in dollars gets dearer at home at once.\n\nChina does not publish the money on its bills, only the money in which trade in goods is paid: 27.2% in yuan in 2024, exports and imports together, says its central bank. Paid and billed are nearly the same thing, but not always. The rest is split among dollars, euros and others as in similar countries. China is never used to fill the gaps of others.',
 };
+export const policyRateCurrency: Method = {
+  title: "The rate where people use another country's money",
+  explanation:
+    'Some places have no money of their own and use the dollar, the euro or another currency. Their interest rate is set by the central bank that issues that money. So we give them the same rate, from the same source. It is not a guess.',
+};
+export const policyRateAnchor: Method = {
+  title: 'The rate where the money is held to another one',
+  explanation:
+    'A bank that holds its money to another at a fixed price has to pay about the interest that the other pays. Else people would move their money out. Where we found no published rate of the bank itself, we took the rate of the money it follows. The true rate is often somewhat higher, as lenders want to be paid for the risk that the fixed price ends.',
+};
+export const anchorCurrency: Method = {
+  title: 'Whose money it follows',
+  explanation:
+    "The International Monetary Fund's table says that the money of some places is held to another currency, but not to which one. We divided the price of a dollar in the one money by its price in the other, month by month. Where this number stays the same, the one follows the other.",
+};
+export const rentRunningRule: Method = {
+  title: 'What happens to the rent of a tenant who stays',
+  explanation:
+    'We read what the ministries told the OECD, or what the European Central Bank wrote, and put each country under the one rule that its words name for most leases. The number 1 stands for that rule. It is our reading, not a count of leases: other kinds of lease exist beside it. Where the source names no rule and leases run for a fixed time, we take it that the rent is set anew when the lease ends. Countries on which the sources are silent are left out.',
+};
+export const tenantsMoved: Method = {
+  title: 'Tenants who move in a year',
+  explanation:
+    'Europe asked once, in 2012, who had moved within five years. We ask which share a year gives that share after five years, if every year is alike. Some people move twice in five years and count once, so the true share is a little higher.',
+};
+export const realRent: Method = {
+  title: 'Rents compared with all prices',
+  explanation:
+    'The index of rents over the index of all consumer prices, with 2008 as 100. It shows what the average tenant pays, also in old contracts, so it moves later and less than the rent of a home that is let today.',
+};
 export const tivaShare: Method = {
   title: 'Kinds of business from the OECD trade tables',
   explanation:
@@ -425,6 +545,11 @@ export const timSplit: Method = {
   title: 'Jobs inside an OECD group',
   explanation:
     'Where the OECD keeps kinds of business together, we split the group with the shares its parts had in the figures we built from ILO surveys.',
+};
+export const stateDebtCurrency: Method = {
+  title: 'In which money the state owes its debt',
+  explanation:
+    'We divide what the state owes in one money by all its debt, at home and abroad. Own is the money that people use in the country. A member of the euro area owes in its own money when it owes in euros, but it cannot make that money by itself.',
 };
 export const swfShareGdp: Method = {
   title: 'How large the fund is next to the economy',
@@ -485,6 +610,11 @@ export const infantDeathsIncome: Method = {
   title: 'More babies die when income falls below its trend',
   explanation:
     "In 59 poorer countries, when GDP per head fell below its trend, more babies died in their first year, and girls far more than boys. We take the number of girls and of boys born in a year from the birth rate, the population and how many boys are born for each girl. For each 1% that GDP per head is below its trend, the study found 0.55 more deaths of every 1,000 girls and 0.21 more of every 1,000 boys.\n\nWhere fewer babies die than in the study\nThe surveys of the study were taken when about 8 of every 100 babies died before their first birthday. Today far fewer die in most of these countries. So we take the study's numbers in proportion: times the deaths of today over those of the study, never more than the study's numbers. The high end of the range keeps the study's numbers as they are.\n\nNo further than the study saw\nThe study's large falls of income averaged 5.9%. Beyond that we add no more deaths, which probably counts too few where income falls much further.\n\nWhat this is and is not\nIt is a link measured in surveys of mothers, not a trial, and it is for these 59 countries only. Births and deaths of babies are kept as they are today, although both are falling in most of these countries. Richer countries are left out: the study says nothing about them.",
+};
+export const weeksToMonths: Method = {
+  title: 'From weeks to months',
+  explanation:
+    'The World Bank gives weeks of pay. A year has 52 weeks and 12 months, so a month is 52 / 12 weeks.\n\nWhat the table asks\nEvery country gets the same question, so that the answers can be compared: a cashier of 19 years in a food shop with 60 workers, in the largest city, who loses the job because the company needs fewer people. The answers come from local lawyers and officials.\n\nWhat it leaves out\nThe rules are those of 2019, the last year of this series. The numbers are the least that the law or a general agreement asks for. Many companies pay more, and people without a contract get nothing. In Bolivia, Oman, Tonga and Venezuela the law did not allow layoffs because a company needs fewer people, so they have no number here.',
 };
 export const unemploymentFromModelled: Method = {
   title: 'Unemployment rate from the two ILO modelled series',
@@ -800,6 +930,11 @@ export const jobsWorkplaceSplit: Method = {
   explanation:
     'Where the count of jobs keeps kinds of business together, for example all factories in Singapore, we split the group as the survey does among the people who live there. In Singapore the foreign domestic workers, who work for households, are counted with households.',
 };
+export const stateInvestment: Method = {
+  title: 'What the state invests',
+  explanation:
+    'What general government invests in a year, from its own accounts, divided by the GDP of the same year. Where a country has no such accounts, it is all investment less what private owners invest.\n\nWhat the model does with it\nThe state builds and buys by its budget, not by what it sells. So the model takes the machines, software and arms of the state out of the investment that follows the sales of companies. Its buildings were apart already.',
+};
 export const worryMean12m: Method = {
   title: 'Worry about jobs over the last year',
   explanation:
@@ -824,6 +959,16 @@ export const machineImportFill: Method = {
   title: 'Machines from abroad where FIGARO has no table',
   explanation:
     'FIGARO covers 49 countries. For the others we take the middle value of the high-income FIGARO countries for a high-income country. FIGARO has one lower-middle-income country (India) and no low-income one, so all countries that are not high income get the middle value of the 12 middle-income FIGARO countries. Small countries buy more from abroad than large ones, so for a small poor country this is probably too low. It is a guess, marked as one.',
+};
+export const managedMoney: Method = {
+  title: 'What a central bank steers',
+  explanation:
+    "The IMF looks at how each currency really moved, not at what the law says, and sorts countries by it. We take its table as it is.\n\nStabilised: the currency stayed within a narrow band for at least six months. Crawl-like: it followed a trend within a narrow band. Managed: neither, though the central bank acts. Floating: the market sets it, and the central bank steps in now and then.\n\nA note behind a country's name says which currency it follows in fact.",
+};
+export const loanRateFollows: Method = {
+  title: 'How far loans follow the central bank',
+  explanation:
+    "We take the rate on loans and the central bank's rate of each month since 2014, and how much each changed over twelve months. The number says how many points the rate on loans moved for each point of the central bank.\n\nAt 1 banks pass everything on. Near 0 the central bank's rate changes little for people who borrow.\n\nIt is what happened, not a law of nature. Where loans follow after more than a year it comes out too low. Only countries whose central bank's rate moved by at least 2 points in that time have it.",
 };
 export const yieldFromQuarters: Method = {
   title: 'Yearly bond yield from the quarters published',
@@ -889,6 +1034,11 @@ export const noncitizenAge: Method = {
   title: 'How old workers from abroad are',
   explanation:
     'Surveys give the ages of workers without citizenship in four wide bands. Within each band we take the mean age of all workers of the country, from bands of five years. Workers over 64 count as 68. Where no survey asks for citizenship, the mean age of all workers stands in.',
+};
+export const minimumToMiddle: Method = {
+  title: 'The minimum wage against the pay in the middle',
+  explanation:
+    'The OECD publishes this for its members and some more, over the pay of full-time employees. Elsewhere we divide two tables of the ILO for the same year and the same money: the legal minimum for a month over the pay for a month of the employee in the middle.\n\nWhat to keep in mind\nThe ILO counts part-time employees too, so its middle pay is lower and the ratio higher than the one of the OECD would be. Many of these countries have several minimum wages, by region or kind of work, and the ILO gives one.\n\nWhat we left out\nCountries whose two amounts are in different money, whose minimum holds for some branches only, or whose ratio changed by more than a half from one survey to the next: 17 countries.',
 };
 export const capitalOutputRatio: Method = {
   title: 'How many years of output the capital stock is worth',
@@ -980,6 +1130,31 @@ export const spendingBySector: Method = {
   explanation:
     'Households do not cut everything equally when they have less. We first find, for about twenty kinds of spending (food for home, restaurants, cars, rent, health and so on), how much each fell for each 1% fall of total household spending in real slumps: ten in Europe (EE 2007-2010 -18%, IE 2007-2012 -6.7%, EL 2008-2013 -24.5%, ES 2007-2013 -11.6%, IT 2007-2013 -7.4%, CY 2008-2013 -9.6%, LV 2007-2009 -21.4%, LT 2008-2010 -18.8%, PT 2010-2013 -8.7%, SI 2011-2013 -5.5%, RO 2008-2010 -11%, HR 2008-2014 -13.6%, HU 2006-2013 -9.9%, RS 2008-2014 -7.6%) and the United States in 2007-2009, measured against its trend of 2004-2007. For rich countries we take the middle of the European slumps and the US; for poorer ones the middle of four eastern European slumps (for the large kinds of spending only: food, alcohol and tobacco, clothes, furniture and appliances, health, cars, phone, education; for the others the rich figure stands in) together with a USDA comparison across 176 countries (2017 prices). Hotels leave out Europe, and restaurants the eastern slumps, where spending by foreign visitors held the figures up. The range for poorer countries reaches the rich figure, because a comparison across countries cannot show how a slump differs from slow growth. Then each of our kinds of business gets the mix of spending it sells to households: restaurants get restaurant spending, shops a share of all goods in proportion to what households spend on them (USDA budget shares), and so on. Where households buy hardly anything directly (mining, wholesale aside, law firms, government) the number is 1. The engine rescales the numbers so that total spending stays what it is, so only the differences matter. The mixes are our judgement; the slump figures are measured.',
 };
+export const taxStepsLaw: Method = {
+  title: 'The steps of income tax, as the law writes them',
+  explanation:
+    'The law says from which income on which share is taxed. We divide those limits by average pay, so that countries can be compared, and add the usual local income tax where there is one.\n\nWhat stays free of tax depends on allowances and credits that every country writes in its own way. We put them into one amount, chosen so that a person with average pay pays exactly what the OECD publishes. As a test we compare the tax at 67, 133 and 167% of average pay: where one is more than 1.5% of pay off, we use another way.\n\nWhat to keep in mind\nThe steps hold for a person without a partner or children, who earns only pay. They are the rules of 2025. Average pay is the one of the OECD: full-time employees in the private economy.',
+};
+export const taxStepsPaid: Method = {
+  title: 'Steps from what people really pay',
+  explanation:
+    'In some countries credits shrink as pay rises, or some pay is taxed at a lower rate. Then the bare steps of the law give a wrong tax.\n\nThe OECD publishes what is paid at 67, 100, 133 and 167% of average pay. Between two of these levels we take one rate: what is paid more, over what is earned more. Below the lowest level we take one rate, from the amount that the law leaves free. Nothing published tests that part. Above the highest level the steps of the law go on, moved by what was paid beside them, such as a regional tax.\n\nWhat to keep in mind\nThe steps hold for a person without a partner or children, who earns only pay. They are the rules of 2025. Average pay is the one of the OECD: full-time employees in the private economy.',
+};
+export const contributionSteps: Method = {
+  title: 'Social contributions and their ceiling',
+  explanation:
+    'The law says which share of pay goes to pensions, health and unemployment insurance, and often up to which pay. We divide the limits by average pay. A last step with the rate 0 is the ceiling: no more is paid on pay above it.\n\nThe table gives some limits for a week, a month or a year without saying so. We take the one that gives back the rates that the OECD publishes at four levels of pay, to within 0.3% of pay. Where the table leaves out a small part, we raise or lower all rates by the same factor, by a tenth at most, and the record says so.\n\nWhat to keep in mind\nThe steps hold for a person without a partner or children, who earns only pay. They are the rules of 2025. Average pay is the one of the OECD: full-time employees in the private economy.',
+};
+export const taxAveragePay: Method = {
+  title: 'The average pay behind the tax steps',
+  explanation:
+    'The limits of the tax steps are multiples of this pay. It is what the OECD counts as the pay of an average worker: full-time, in the private economy. We turn it into dollars at the average market rate of the year.\n\nIt is not the average pay of all employees, which counts part-time work and the state too. To use the steps for somebody, divide their pay by this one.',
+};
+export const trendGrowth: Method = {
+  title: 'How fast an economy grows in a normal year',
+  explanation:
+    'The IMF forecasts each economy five years ahead. By then a slump or a boom of today has passed, so the last years show what it holds for normal. We take the middle one of the last three years, since a new gas field or mine can lift a single year.\n\nPrices are those of everything the country makes. Growth with prices is both together.\n\nWhat to keep in mind\nThis is a forecast of the IMF, made without a large shock from AI.',
+};
 export const assistancePoorestPeers: Method = {
   title: 'Basic income support outside the OECD model',
   explanation:
@@ -1000,10 +1175,45 @@ export const assistanceCoverage: Method = {
   explanation:
     'The ILO reports how many vulnerable people social assistance reaches. We multiply by the share of eligible people who claim it, 66% in France, the best measured case we read. Those who do not qualify because a partner earns or they have savings are not taken out, so the figure is on the high side. For the countries where the ILO has no figure (26 of them) we take the middle reach of the countries that have a scheme.',
 };
+export const temporaryByGroup: Method = {
+  title: 'Jobs with an end date, by kind of work, Europe',
+  explanation:
+    'Eurostat counts employees with an end date in nine large occupation groups. We divide them by all workers there, the self-employed among them, and put the occupations together to our groups, weighted by how many people of each work in the country.\n\nSmall numbers\nWhere Eurostat hides a number because too few people were asked, we take what is left of the total and spread it over the hidden occupations.',
+};
+export const temporaryByBranch: Method = {
+  title: 'Jobs with an end date, by kind of work, outside Europe',
+  explanation:
+    'The ILO has them by branch, not by occupation. A group gets the shares of the branches in which its people work. Then we add what occupations change within a branch, as seen in 13 European countries that have both tables: a manager in a hotel has an end date less often than a waiter. One common factor makes all groups together give back the share of all employees. At last we multiply by the share of employees among the workers of the group.\n\nWhich total\nWhere the OECD has the country, its share of all employees is used: it asks for contracts with an end date. The ILO takes what each survey calls temporary, which in Australia and Japan is far more.\n\nHow good it is\nWe worked out each of those European countries from the others. The groups were 5.5 points off, against 6.1 when everybody is treated alike.',
+};
+export const temporaryFill: Method = {
+  title: 'Jobs with an end date, by kind of work, where only one number is known',
+  explanation:
+    'For these countries only the share of all employees is published. We spread it over the groups as in the middle one of 82 countries outside Europe with branches, and one common factor makes the groups give back the share of all employees.',
+};
 export const travelShareGdp: Method = {
   title: 'Travel spending as a share of GDP',
   explanation:
     "The IMF balance of payments counts, in US dollars, what visitors from abroad spend in a country on lodging, food, local transport, shopping and the like (travel credit), and what the country's own people spend when they travel abroad (travel debit). Fares for flights and ships to and from the country are not included: they are counted as transport. We divide by the country's GDP in US dollars of the same year from the World Bank and take the newest year that both publish. Travel credit includes students and patients from abroad and the purchases of short-term foreign workers, so it is a little more than tourism alone.",
+};
+export const customsOther: Method = {
+  title: 'Customs on goods from all other partners',
+  explanation:
+    'The partners that make up 95% of what a country buys abroad have a row each. This is the rest: the average of their rates, each counted by how much is bought from it.',
+};
+export const customsUsa: Method = {
+  title: 'American customs today',
+  explanation:
+    'The United States raised its customs in 2025 and changed them several times since. Tables of rates are too old for that. So we take the customs that were counted at the border in one month and divide them by what the goods were worth.',
+};
+export const customsUnion: Method = {
+  title: 'No customs inside a customs union',
+  explanation:
+    'Members of a customs union take no customs from each other. We set 0 where the source has nothing or lacks the agreements of this country, and only for a union that works: at least four of five of its members take less than a fifth of the full rate from each other. Where a union is one mostly on paper, the rate that is really taken stays.\n\nWhich agreement counts between two countries? The deepest one that both are in: a customs union before free trade before a partial agreement. Germany and France share many agreements, for example the one of the European Union with Japan, but between them the union counts.',
+};
+export const customsFullEu: Method = {
+  title: 'What members of the European Union would take from each other without the union',
+  explanation:
+    'Nobody publishes this, since no customs are taken there. We used the average of the full rates that this member takes on goods from outside the union, each counted by how much is bought. Goods from other members are different goods, for example more cars and food, so the true rate could be higher.',
 };
 export const wealthByAsset: Method = {
   title: 'What households own by kind of asset',
@@ -1014,6 +1224,16 @@ export const equityShareByBand: Method = {
   title: 'Share of households that own shares in each tenth of income',
   explanation:
     "From the Survey of Consumer Finances 2022, families are ranked by their usual income and cut into ten groups of equal weight. In each group we count the families that own any shares, directly, in funds, or in retirement and managed accounts (the survey's own flag HEQUITY), using the survey weights. The survey file holds each family five times, as five imputations; counting all five with their weights gives the survey's own estimate, and a share does not depend on how the weights are scaled.",
+};
+export const workplaceSize: Method = {
+  title: 'How many people work together',
+  explanation:
+    "Of all who work outside farming and the state, the shares in places with 1 to 9, 10 to 49, and 50 or more people.\n\nA machine or a program has a price to set up that hardly depends on how many use it. Spread over many people it is cheap, for a shop with two it isn't. So the size decides who buys first.\n\nIn Europe, the USA and a few more countries the size is that of the whole company. Elsewhere workers were asked for the size of the place where they work, so a branch of a large company can count as small.",
+};
+export const workplaceSizeSplit: Method = {
+  title: 'How many people work together, with one band split',
+  explanation:
+    'Some surveys only tell places with 1 to 4, 5 to 49, and 50 or more people. We divide the band from 5 to 49 at ten people, as it is in the middle one of the countries that tell both parts: 40% of it goes to the small places.',
 };
 export const taiwanFromPeers: Method = {
   title: 'Taiwan from similar economies',

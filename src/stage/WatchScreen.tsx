@@ -25,6 +25,7 @@ import { useSheet, useSheetState } from '../provenance/openSheet';
 import { Caption } from './Caption';
 import { StageClock } from './clock';
 import { CountryGround } from './CountryGround';
+import { Earned } from './Earned';
 import { Explain } from './Explain';
 import { FigureIcon } from './FigureIcon';
 import { gridOf } from './grid';
@@ -107,6 +108,11 @@ interface Props {
 const ROOM_FOR_TOGETHER = 1024;
 /** Beside another run each row says also how far it went there. */
 const ROOM_BESIDE = 1440;
+
+/** What people earn stands beside it, both with one number a row, and from the wider ones first the left and then both with two. */
+const ROOM_FOR_EARNED = { compact: 744, mixed: 1280, wide: 1360 };
+const sizeBeside = (width: number) =>
+  width >= ROOM_FOR_EARNED.wide ? 'wide' : width >= ROOM_FOR_EARNED.mixed ? 'mixed' : 'compact';
 
 const CHARTS: readonly MetricId[] = [
   'gdp',
@@ -296,6 +302,9 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
       : narrow
         ? !other && lined
         : !low && width >= (other ? ROOM_BESIDE : ROOM_FOR_TOGETHER));
+  const isEarned =
+    isTogether && !other && run.earn !== undefined && (phone || width >= ROOM_FOR_EARNED.compact);
+  const sizes = sizeBeside(width);
   const sinceLine = run.money === undefined ? 0 : SINCE_LINE;
   const hasInformal = useMemo(() => showsInformal(run), [run]);
   const band = phone
@@ -348,7 +357,9 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
     !narrow && !low && !tour && !other && shock === null && !asked.inWorld && isWhole(run);
   const ranges = useRanges(run, wantsRanges);
   const charts = CHARTS.filter(
-    id => !isTogether || !(TOGETHER as readonly MetricId[]).includes(id),
+    id =>
+      !(isTogether && (TOGETHER as readonly MetricId[]).includes(id)) &&
+      !(isEarned && id === 'averagePay'),
   ).map(id => <MoneyChart key={id} id={id} run={run} clock={clock} ranges={ranges} />);
   return (
     <Speaking
@@ -390,6 +401,7 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
             onCloser={toggleCloser}
           >
             {isTogether && <Together run={run} clock={clock} size="phone" />}
+            {isEarned && <Earned run={run} clock={clock} size="phone" />}
             {charts}
           </PhoneBand>
         ) : (
@@ -442,13 +454,22 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
             <div
               className={styles.charts}
               data-together={isTogether && (other ? 'compared' : 'alone')}
+              data-earned={isEarned && sizes}
             >
               {isTogether && (
                 <Together
                   run={run}
                   clock={clock}
                   ranges={ranges}
-                  size={narrow ? 'tablet' : 'wide'}
+                  size={isEarned && sizes === 'compact' ? 'compact' : narrow ? 'tablet' : 'wide'}
+                />
+              )}
+              {isEarned && (
+                <Earned
+                  run={run}
+                  clock={clock}
+                  ranges={ranges}
+                  size={sizes === 'wide' ? 'wide' : 'compact'}
                 />
               )}
               {charts}

@@ -1036,6 +1036,19 @@
   grid-template-columns: minmax(0, 3.3fr) repeat(3, minmax(0, 1fr));
 }
 
+.charts[data-earned='mixed'] {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) repeat(2, 160px);
+}
+
+.charts[data-earned='compact'] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) repeat(2, 150px);
+  gap: var(--space-2);
+}
+
+.charts[data-earned='wide'] {
+  grid-template-columns: minmax(0, 3.6fr) minmax(0, 3.3fr) repeat(2, minmax(160px, 1fr));
+}
+
 .charts[data-together='compared'] {
   grid-template-columns: minmax(0, 4.2fr) repeat(3, minmax(0, 1fr));
 }
@@ -1106,6 +1119,20 @@
 
 .band[data-upright='true'] .charts[data-together='alone'] > :first-child {
   grid-column: 1 / -1;
+}
+
+/* Two graphs share a row, and below them two numbers. Not held upright, all four stand beside each other. */
+.band[data-narrow='true'] .charts[data-earned='compact'] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) repeat(2, auto);
+  gap: 8px 20px;
+}
+
+.band[data-upright='true'] .charts[data-earned='compact'] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+}
+
+.band[data-upright='true'] .charts[data-earned='compact'] > :first-child {
+  grid-column: auto;
 }
 
 .band[data-lined='false'] :is(.lines, .behind),

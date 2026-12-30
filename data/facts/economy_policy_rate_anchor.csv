@@ -1,18 +1,15 @@
 iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note
 AGO,policy_rate,,0.1475,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M10",measured,,
 AZE,policy_rate,,0.065,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M10",measured,,
-BGD,policy_rate,,0.04,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M09",measured,,
 BHS,policy_rate,,0.04,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M08",measured,,
 BLR,policy_rate,,0.0925,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M09",measured,,
 BLZ,policy_rate,,0.11,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M09",measured,,
-COD,policy_rate,,0.135,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M06",measured,,
 CPV,policy_rate,,0.025,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M09",measured,,
 FJI,policy_rate,,0.0025,share,2024,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2024-M12",measured,,Old: the newest month the IMF has.
 GMB,policy_rate,,0.14,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M09",measured,,
 GUY,policy_rate,,0.05,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M03",measured,,
 HND,policy_rate,,0.06,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M09",measured,,
 JOR,policy_rate,,0.0575,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M09",measured,,
-KGZ,policy_rate,,0.09,share,2024,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2024-M11",measured,,Old: the newest month the IMF has.
 NGA,policy_rate,,0.27,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M04",measured,,
 NPL,policy_rate,,0.0575,share,2026,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2026-M10",measured,,
 PNG,policy_rate,,0.04,share,2025,imf_mfs_ir_monthly,"IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, 2025-M03",measured,,
