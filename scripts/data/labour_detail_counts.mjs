@@ -47,7 +47,7 @@ for (const r of facts) {
 }
 for (const { iso3: iso, category: id, value: v } of facts) {
   const est = usEst(iso, id);
-  if (est) { const d = (est / v - 1) * 100; stats[id === 'doctors' ? 'doctors' : id === 'nurses' ? 'nurses' : 'primary_teach'].push(d); checks.push([iso, 'employment_by_occupation', id, 'second_source', 'team_labour_groups', +est.toFixed(6), d.toFixed(1), Math.abs(d) <= 25 ? 'agrees' : 'differs_explained', 'job-shock-research', '2026-12-29', 'Second value is what the US split of the parent occupation would have given; the published count is used instead. Difference shows how far the US split is off here.'].map(quote).join(',')); }
+  if (est) { const d = (est / v - 1) * 100; stats[id === 'doctors' ? 'doctors' : id === 'nurses' ? 'nurses' : 'primary_teach'].push(d); checks.push([iso, 'employment_by_occupation', id, 'second_source', 'team_labour_groups', +est.toFixed(6), d.toFixed(1), Math.abs(d) <= 25 ? 'agrees' : 'differs_explained', 'researcher-1', '2026-12-29', 'Second value is what the US split of the parent occupation would have given; the published count is used instead. Difference shows how far the US split is off here.'].map(quote).join(',')); }
 }
 const med = (a) => { const s = a.map(Math.abs).sort((x, y) => x - y); return s.length ? s[s.length >> 1] : NaN; };
 const within = (a, p) => a.filter((x) => Math.abs(x) <= p).length;

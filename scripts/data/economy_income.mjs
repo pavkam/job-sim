@@ -34,7 +34,7 @@ for (const l of lines.slice(1)) {
 }
 const facts = [];
 const checks = [];
-const chk = (iso, ind, cat, check, res, note, sv = '', diff = '') => checks.push([iso, ind, cat, check, '', sv, diff, res, 'job-shock-research-2', today, note].map(q).join(','));
+const chk = (iso, ind, cat, check, res, note, sv = '', diff = '') => checks.push([iso, ind, cat, check, '', sv, diff, res, 'researcher-2', today, note].map(q).join(','));
 const QS = [1, 2, 3, 4, 5];
 const seenInc = new Set();
 const seenTax = new Set();

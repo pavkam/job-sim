@@ -18,7 +18,7 @@ const rows = facts.map((fact) => {
   return {
     iso3: fact.iso3, indicator: fact.indicator, category: '', check: 'source_reread', second_source_id: 'oecd_socx',
     second_value: second ?? '', difference_pct: second === null ? '' : diffPct(Number(fact.value), second).toFixed(3),
-    result: ok ? 'agrees' : 'differs_open', checked_by: 'job-shock-dev-3', checked_on: TODAY,
+    result: ok ? 'agrees' : 'differs_open', checked_by: 'developer-3', checked_on: TODAY,
     note: second === null ? 'Not found at the source on reading again' : (ok ? '' : 'ours ' + fact.value + ', read again ') + 'DF_SOCX_AGG ES10 TP71 % of GDP ' + fact.year + ' (' + hits.map((h) => h.SPENDING_TYPE + ' ' + h.UNIT_MEASURE + ' ' + h.OBS_VALUE).join('; ') + ')',
   };
 });

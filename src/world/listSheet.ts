@@ -28,7 +28,7 @@ export function behindList(shown: Shown): Explanation {
     fact.metric === 'resentment' ? sayValue(value, unit, 'resentment') : formatValue(value, unit);
   return {
     title: fact.listName,
-    what: `${fact.name}, in ${when}. ${fact.counted ? `${fact.counted} New jobs are taken off. ` : ''}Each country is counted in its own run inside this run of the whole world`,
+    what: `${fact.name}, in ${when}. ${fact.counted ? `${fact.counted} ` : ''}Each country is counted in its own run inside this run of the whole world`,
     quality: 'simulated',
     steps: countries.map(iso3 => {
       const c = world.countries.indexOf(iso3);
@@ -52,11 +52,11 @@ export function behindList(shown: Shown): Explanation {
     facts: [],
     effects: [],
     causes: [],
-    limits: `Countries with fewer than ${formatPeople(LIST_FROM_WORKERS)} working people are left out${fact.id === 'shareLost' ? ', because there a few lost jobs make a large share' : ''}. ${hardWords(nameOf)} For the records behind a country click it and choose “Watch this country”.`,
+    limits: `Countries with fewer than ${formatPeople(LIST_FROM_WORKERS)} working people are left out${fact.id === 'shareGone' ? ', because there a few lost jobs make a large share' : ''}. ${hardWords(nameOf)} For the records behind a country click it and choose “Watch this country”.`,
   };
 }
 
-/** The numbers that the jobs lost follow from: 604 million less 551 million. */
+/** The numbers that the jobs gone follow from: 604 million less 551 million. */
 const jobsWords = ({ start, working, informal }: Jobs) =>
   `${formatPeople(start)} worked at the start. ${
     informalPart({ start, working, informal }) !== undefined

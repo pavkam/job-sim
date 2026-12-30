@@ -54,7 +54,7 @@ for (const f of facts) {
     second_value: e,
     difference_pct: d.toFixed(3),
     result,
-    checked_by: 'job-shock-review',
+    checked_by: 'reviewer-1',
     checked_on: '2026-12-29',
     note:
       'Eurostat une_ltu_a, long-term unemployment as a percentage of unemployment, age 15 to 74, both sexes, ' +

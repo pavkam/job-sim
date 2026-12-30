@@ -57,7 +57,7 @@ const items = facts.map((fact) => {
   }
   return { fact, second: read(fact.iso3, fact.indicator, fact.year, EVERY) };
 });
-const rows = summarise(items, { source: 'oecd_nrr', by: 'job-shock-dev-3', what: 'DF_NRR S_C0 AW100, social assistance, no housing benefit' });
+const rows = summarise(items, { source: 'oecd_nrr', by: 'developer-3', what: 'DF_NRR S_C0 AW100, social assistance, no housing benefit' });
 writeChecks('data/checks/again_dev3_oecd_nrr.csv', rows);
 const off = rows.filter((r) => r.result !== 'agrees');
 console.log(JSON.stringify({ facts: facts.length, rows: rows.length, explained: off.filter((r) => r.result === 'differs_explained').length, open: off.filter((r) => r.result === 'differs_open').map((r) => r.iso3 + ' ' + r.indicator) }, null, 1));

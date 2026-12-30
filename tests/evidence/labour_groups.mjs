@@ -86,7 +86,7 @@ for (const [iso, rows] of Object.entries(byIso)) {
     second_value: '',
     difference_pct: mx.toFixed(3),
     result: mx < 0.3 ? 'agrees' : sameMajors ? 'differs_open' : 'differs_explained',
-    checked_by: 'job-shock-review',
+    checked_by: 'reviewer-1',
     checked_on: new Date().toISOString().slice(0, 10),
     note:
       'Recomputed from a fresh read of the survey ' +

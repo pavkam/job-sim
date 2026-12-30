@@ -87,7 +87,7 @@ for (const [k, o] of [...best].sort()) {
     const m = MAP.find(x => x.code === code);
     const est = o.actual && o.y > o.actual;
     facts.push([iso, m.ind, '', String(+(o.v / 100).toPrecision(8)), 'share_of_gdp', String(o.y), 'imf_weo', 'WEO ' + code + ': ' + m.what, est ? 'modelled' : 'measured', '', est ? 'IMF staff estimate: after the latest year the country reported' : ''].map(q).join(','));
-    checks.push([iso, m.ind, '', 'source_reread', 'imf_weo', '', '', 'no_second_source', 'job-shock-research-2', today, 'Only the IMF series was read; World Bank central government debt covers few countries'].map(q).join(','));
+    checks.push([iso, m.ind, '', 'source_reread', 'imf_weo', '', '', 'no_second_source', 'researcher-2', today, 'Only the IMF series was read; World Bank central government debt covers few countries'].map(q).join(','));
 }
 writeFileSync('data/facts/economy_imf.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
 writeFileSync('data/checks/economy_imf.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.join('\n') + '\n');

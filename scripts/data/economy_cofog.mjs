@@ -78,8 +78,8 @@ for (const [iso, o] of [...socx].sort()) {
   }
   best.delete(iso + '|GF1050_T');
   facts.push([iso, 'unemployment_spending', '', +(o.v / 100).toPrecision(6), 'share_of_gdp', o.y, 'oecd_socx', 'OECD Social Expenditure (DF_SOCX_AGG), public (ES10), all types of spending, TP71 Unemployment, % of GDP', 'measured', '', (imf ? 'The IMF reports 0 for ' + imf.y : 'The IMF has no figure for this country') + (iso === 'KOR' ? '. 2022 is far above the years before the pandemic (0.42% in 2019), so it is probably not typical.' : '')].map(q).join(','));
-  checks.push([iso, 'unemployment_spending', '', 'range', '', '', '', o.v < 40 ? 'agrees' : 'differs_open', 'job-shock-dev-2', today, 'Between 0 and 40% of GDP'].map(q).join(','));
-  checks.push([iso, 'unemployment_spending', '', 'second_source', '', '', '', 'no_second_source', 'job-shock-dev-2', today, imf ? 'The IMF reports 0, which can’t be all, as the OECD lists spending' : 'The IMF has no figure'].map(q).join(','));
+  checks.push([iso, 'unemployment_spending', '', 'range', '', '', '', o.v < 40 ? 'agrees' : 'differs_open', 'developer-2', today, 'Between 0 and 40% of GDP'].map(q).join(','));
+  checks.push([iso, 'unemployment_spending', '', 'second_source', '', '', '', 'no_second_source', 'developer-2', today, imf ? 'The IMF reports 0, which can’t be all, as the OECD lists spending' : 'The IMF has no figure'].map(q).join(','));
 }
 for (const [k, o] of [...best].sort()) {
   const [iso = '', code = ''] = k.split('|');
@@ -88,8 +88,8 @@ for (const [k, o] of [...best].sort()) {
     continue;
   }
   facts.push([iso, m[1], '', +(o.v / 100).toPrecision(6), 'share_of_gdp', o.y, 'imf_gfs_cofog', 'IMF GFS_COFOG, ' + code + ' (' + m[2] + '), sector S13 general government, % of GDP', 'measured', '', m[1] === 'unemployment_spending' && o.v === 0 && covered.get(iso) > 0 ? 'The country itself reports 0 to the IMF, although ' + Math.max(1, Math.round(covered.get(iso) * 100)) + '% of the unemployed get benefits there. The money is probably booked under another heading, so read this as not shown separately' : ''].map(q).join(','));
-  checks.push([iso, m[1], '', 'range', '', '', '', o.v >= 0 && o.v < 40 ? 'agrees' : 'differs_open', 'job-shock-research-2', today, 'Between 0 and 40% of GDP'].map(q).join(','));
-  checks.push([iso, m[1], '', 'second_source', '', '', '', 'no_second_source', 'job-shock-research-2', today, 'Only the IMF GFS series was read'].map(q).join(','));
+  checks.push([iso, m[1], '', 'range', '', '', '', o.v >= 0 && o.v < 40 ? 'agrees' : 'differs_open', 'researcher-2', today, 'Between 0 and 40% of GDP'].map(q).join(','));
+  checks.push([iso, m[1], '', 'second_source', '', '', '', 'no_second_source', 'researcher-2', today, 'Only the IMF GFS series was read'].map(q).join(','));
 }
 // Health: the World Bank series (wider coverage) is the fact; the IMF COFOG series is its second source, same year.
 const wbHealth = readFileSync('data/facts/economy.csv', 'utf8').split('\n').filter((l) => l.includes(',health_spending,'));
@@ -99,14 +99,14 @@ for (const l of wbHealth) {
   const [iso = '', , , val = '', , year = ''] = l.split(',');
   const s = byYear.get(iso + '|GF07_T|' + year);
   if (s === undefined) {
-    checks.push([iso, 'health_spending', '', 'second_source', 'imf_gfs_cofog', '', '', 'no_second_source', 'job-shock-research-2', today, 'IMF COFOG has no health value for this country and year'].map(q).join(','));
+    checks.push([iso, 'health_spending', '', 'second_source', 'imf_gfs_cofog', '', '', 'no_second_source', 'researcher-2', today, 'IMF COFOG has no health value for this country and year'].map(q).join(','));
     continue;
   }
   const d = s / 100 - Number(val);
   const ok = Math.abs(d) <= 0.01;
   hAgree += ok ? 1 : 0;
   hDiff += ok ? 0 : 1;
-  checks.push([iso, 'health_spending', '', 'second_source', 'imf_gfs_cofog', +(s / 100).toPrecision(6), (d * 100).toFixed(2), ok ? 'agrees' : 'differs_open', 'job-shock-research-2', today,
+  checks.push([iso, 'health_spending', '', 'second_source', 'imf_gfs_cofog', +(s / 100).toPrecision(6), (d * 100).toFixed(2), ok ? 'agrees' : 'differs_open', 'researcher-2', today,
     'Difference in percentage points of GDP; agrees within 1. World Bank (WHO health accounts) counts government and compulsory insurance, IMF counts general government functions'].map(q).join(','));
 }
 console.log('health second source', hAgree, 'agree', hDiff, 'differ');

@@ -13,7 +13,7 @@ import readline from 'node:readline';
 import { parseLine, quote } from './lib/csv.mjs';
 
 const READ = '2026-12-29';
-const WHO = 'job-shock-research-2';
+const WHO = 'researcher-2';
 const UA = 'Mozilla/5.0 (data research)';
 const RAW = 'data/raw/retire/';
 mkdirSync(RAW, { recursive: true });

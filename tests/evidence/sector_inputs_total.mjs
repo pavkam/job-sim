@@ -31,7 +31,7 @@ for (const iso of [...new Set(facts.map(f => f.iso3))]) {
     second_value: 1,
     difference_pct: (worst - 1).toFixed(3),
     result: over.length === 0 ? 'agrees' : 'differs_open',
-    checked_by: 'job-shock-review',
+    checked_by: 'reviewer-1',
     checked_on: today,
     note:
       over.length === 0

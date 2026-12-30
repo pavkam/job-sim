@@ -79,24 +79,24 @@ const outOfWork = (world: WorldRun, c: number, m: number) => {
 const inColumn = (value: number) => `${(value * 100).toFixed(1)}%`;
 
 /** Without those in informal work poorer countries would look spared, and nobody would believe the list. */
-const JOBS_LOST = {
+const JOBS_GONE = {
   metric: 'employed',
-  counted: 'New jobs are taken off. People who lost their job and now do informal work count too.',
+  counted: 'Jobs lost, minus new jobs. People who lost theirs and now do informal work count too.',
   note: (world, c, m) => informalWords(jobsIn(world, c, m)),
 } satisfies Partial<WorldFact>;
 
 /**
- * The map opens on jobs lost since the start, not on the unemployment rate, which falls when people give up looking
+ * The map opens on jobs gone since the start, not on the unemployment rate, which falls when people give up looking
  * (DESIGN.md, The whole world, month by month).
  */
 export const WORLD_FACTS: readonly WorldFact[] = [
   {
-    id: 'shareLost',
-    name: 'Share of jobs lost',
-    listName: 'Largest share of jobs lost',
+    id: 'shareGone',
+    name: 'Share of jobs gone',
+    listName: 'Largest share of jobs gone',
     sign: '%',
     inWords: 'Share of all jobs',
-    ...JOBS_LOST,
+    ...JOBS_GONE,
     value: (world, c, m) => {
       const jobs = jobsIn(world, c, m);
       return jobs && jobs.start > 0 ? Math.max(0, shareGone(jobs)) : undefined;
@@ -105,12 +105,12 @@ export const WORLD_FACTS: readonly WorldFact[] = [
     inList: inColumn,
     roundSteps: true,
     number: {
-      id: 'jobsLost',
-      name: 'Number of jobs lost',
-      listName: 'Most jobs lost',
+      id: 'jobsGone',
+      name: 'Number of jobs gone',
+      listName: 'Most jobs gone',
       sign: 'Number',
       inWords: 'Number of jobs',
-      ...JOBS_LOST,
+      ...JOBS_GONE,
       value: (world, c, m) => {
         const jobs = jobsIn(world, c, m);
         return jobs && Math.max(0, jobsGone(jobs));
@@ -246,7 +246,7 @@ export interface Steps {
  * country's own highest value in the run, so that countries can still be told apart when the shock is at its worst.
  */
 /**
- * Equal round steps from zero for the share of jobs lost: the step is the largest of 1, 2, 3, 4 or 5 x 10^k
+ * Equal round steps from zero for the share of jobs gone: the step is the largest of 1, 2, 3, 4 or 5 x 10^k
  * with 4 x step below the highest value of a country with at least a million workers. The data has two humps, poorer
  * countries near 1%, richer ones at 12 to 15%, so a fifth of the countries in each colour paints the rich alike.
  */

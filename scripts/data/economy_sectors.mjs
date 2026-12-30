@@ -151,7 +151,7 @@ console.log('broad shares from the UN for', nUn, 'places');
 
 const facts = [];
 const checks = [];
-const chk = (iso, s, check, res, note) => checks.push([iso, 'sector_value_added', s, check, '', '', '', res, 'job-shock-research-2', today, note].map(q).join(','));
+const chk = (iso, s, check, res, note) => checks.push([iso, 'sector_value_added', s, check, '', '', '', res, 'researcher-2', today, note].map(q).join(','));
 const SOURCE = 'oecd_namain10';
 const IMPUTED = 'Includes imputed rent: the rent owners are taken to pay themselves for their own homes is counted as output of real estate (see CSO Ireland, National Accounts Explained: Imputed Rent, https://www.cso.ie/en/interactivezone/statisticsexplained/nationalaccountsexplained/imputedrent/)';
 const emit = (iso, shares, y, source, loc, groupQuality, methodOf, note) => {
@@ -166,7 +166,7 @@ const emit = (iso, shares, y, source, loc, groupQuality, methodOf, note) => {
     chk(iso, s, 'second_source', 'no_second_source', 'Only one publisher series was used');
   }
   for (const s of Object.keys(shares)) {
-    checks.push([iso, 'sector_value_added', s, 'total', '', +tot.toFixed(4), ((tot - 1) * 100).toFixed(2), tot > 0.8 && tot < 1.05 ? 'differs_explained' : 'differs_open', 'job-shock-research-2', today, 'The 28 sectors add up to ' + tot.toFixed(2) + ' of GDP: the rest is taxes less subsidies on products, which belong to no sector'].map(q).join(','));
+    checks.push([iso, 'sector_value_added', s, 'total', '', +tot.toFixed(4), ((tot - 1) * 100).toFixed(2), tot > 0.8 && tot < 1.05 ? 'differs_explained' : 'differs_open', 'researcher-2', today, 'The 28 sectors add up to ' + tot.toFixed(2) + ' of GDP: the rest is taxes less subsidies on products, which belong to no sector'].map(q).join(','));
   }
 };
 const splitInGroup = (iso, g, groupShare) => {
@@ -373,7 +373,7 @@ for (const iso of [...keep].sort()) {
     }
     const tot = Object.values(e.shares).reduce((p, c) => p + c, 0);
     for (const s of Object.keys(e.shares)) {
-      checks.push([iso, 'sector_value_added', s, 'total', '', +tot.toFixed(4), ((tot - 1) * 100).toFixed(2), tot > 0.8 && tot < 1.05 ? 'differs_explained' : 'differs_open', 'job-shock-research-2', today, 'The 28 sectors add up to ' + tot.toFixed(2) + ' of GDP: the rest is taxes less subsidies on products, which belong to no sector'].map(q).join(','));
+      checks.push([iso, 'sector_value_added', s, 'total', '', +tot.toFixed(4), ((tot - 1) * 100).toFixed(2), tot > 0.8 && tot < 1.05 ? 'differs_explained' : 'differs_open', 'researcher-2', today, 'The 28 sectors add up to ' + tot.toFixed(2) + ' of GDP: the rest is taxes less subsidies on products, which belong to no sector'].map(q).join(','));
     }
     nE++;
     continue;
@@ -388,7 +388,7 @@ for (const iso of [...keep].sort()) {
     }
     const tot = Object.values(u.shares).reduce((p, c) => p + c, 0);
     for (const s of Object.keys(u.shares)) {
-      checks.push([iso, 'sector_value_added', s, 'total', '', +tot.toFixed(4), ((tot - 1) * 100).toFixed(2), tot > 0.8 && tot < 1.05 ? 'differs_explained' : 'differs_open', 'job-shock-research-2', today, 'The 28 sectors add up to ' + tot.toFixed(2) + ' of GDP: the rest is taxes less subsidies on products, which belong to no sector'].map(q).join(','));
+      checks.push([iso, 'sector_value_added', s, 'total', '', +tot.toFixed(4), ((tot - 1) * 100).toFixed(2), tot > 0.8 && tot < 1.05 ? 'differs_explained' : 'differs_open', 'researcher-2', today, 'The 28 sectors add up to ' + tot.toFixed(2) + ' of GDP: the rest is taxes less subsidies on products, which belong to no sector'].map(q).join(','));
     }
     nE++;
     continue;

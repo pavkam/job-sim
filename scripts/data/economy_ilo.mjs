@@ -67,7 +67,7 @@ const keep = new Set(JSON.parse(readFileSync('data/raw/economy/countries_kept.js
 const facts = [];
 const checks = [];
 const CH = 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note';
-const chk = (iso, ind, check, result, note) => [iso, ind, '', check, '', '', '', result, 'job-shock-research-2', today, note].map(q).join(',');
+const chk = (iso, ind, check, result, note) => [iso, ind, '', check, '', '', '', result, 'researcher-2', today, note].map(q).join(',');
 
 // 1. labour income share, % of GDP, ILO modelled estimates; newest year up to 2025
 const best = new Map();
@@ -184,7 +184,7 @@ for (const [iso, o] of [...best2].sort()) {
     facts.push([iso, 'benefit_coverage', '', share, 'share', ins.year, ins.source, ins.locator + '; over ' + Math.round(unemployed) + ' unemployed (ILO modelled labour force x unemployment rate, 2025)', 'measured', 'm_benefit_insurance_only',
       'Insurance only. ILO figure ' + (o.v / 100).toFixed(4) + ' (' + o.y + ') also counts means-tested support; insurance ratio ' + share + '. ' + ins.what + '. Benefit recipients are counted by the agency, the unemployed by survey: they are not quite the same people'].map(q).join(','));
     checks.push(chk(iso, 'benefit_coverage', 'range', share >= 0 && share <= 1 ? 'agrees' : 'differs_open', 'Share between 0 and 1'));
-    checks.push([iso, 'benefit_coverage', '', 'second_source', 'ilo_siq', (o.v / 100).toFixed(4), (100 * (o.v / 100 - share) / share).toFixed(2), 'differs_explained', 'job-shock-research-2', today, 'ILO counts means-tested support too (UN SDG metadata 1.3.1a: recipients of unemployment cash benefits, contributory or not, over the unemployed)'].map(q).join(','));
+    checks.push([iso, 'benefit_coverage', '', 'second_source', 'ilo_siq', (o.v / 100).toFixed(4), (100 * (o.v / 100 - share) / share).toFixed(2), 'differs_explained', 'researcher-2', today, 'ILO counts means-tested support too (UN SDG metadata 1.3.1a: recipients of unemployment cash benefits, contributory or not, over the unemployed)'].map(q).join(','));
     continue;
   }
   facts.push([iso, 'benefit_coverage', '', +(o.v / 100).toFixed(6), 'share', o.y, 'ilo_siq', 'ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE, sex=SEX_T', 'measured', '',

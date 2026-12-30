@@ -215,8 +215,8 @@ export async function behindGone(
   ]);
   const both = [all, knockOn];
   return {
-    title: `Jobs lost in ${name}`,
-    what: `Why jobs are gone in ${name}, in ${when}. People who lost their job and now do informal work count as jobs lost. To find the part from other countries, ${name} runs twice: once in this world, and once alone while the others buy as much as at the start. The difference is what the others cost it`,
+    title: `Jobs gone in ${name}`,
+    what: `Why jobs are gone in ${name}, in ${when}: jobs lost, minus new jobs. People who lost theirs and now do informal work count too. To find the part from other countries, ${name} runs twice: once in this world, and once alone while the others buy as much as at the start. The difference is what the others cost it`,
     quality: 'simulated',
     steps: stepsOf(why, month),
     facts: [

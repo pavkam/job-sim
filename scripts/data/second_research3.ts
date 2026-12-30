@@ -6,7 +6,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/research3';
 const today = new Date().toISOString().slice(0, 10);
-const CHECKER = 'job-shock-research-3';
+const CHECKER = 'researcher-3';
 
 function parseCsvLine(line: string): string[] {
   const out: string[] = [];

@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
 
 const READ = '2026-12-29';
-const WHO = 'job-shock-research-2';
+const WHO = 'researcher-2';
 const UA = 'Mozilla/5.0 (data research)';
 const RAW = 'data/raw/commodities/';
 mkdirSync(RAW, { recursive: true });

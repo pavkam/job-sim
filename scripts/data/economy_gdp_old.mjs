@@ -7,7 +7,7 @@ import { parseLine, quote } from './lib/csv.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const DAY = '2026-12-29';
-const WHO = 'job-shock-dev-2';
+const WHO = 'developer-2';
 const OLDEST = 2022;
 const FACTS = 'data/facts/economy.csv';
 

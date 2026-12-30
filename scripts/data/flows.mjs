@@ -11,7 +11,7 @@ import { toCsv, parseLine } from './lib/csv.mjs';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/flows';
 const today = new Date().toISOString().slice(0, 10);
-const ME = 'job-shock-research';
+const ME = 'researcher-1';
 mkdirSync(RAW, { recursive: true });
 
 function fetchTo(file, url, accept) {

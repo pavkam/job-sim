@@ -78,13 +78,13 @@ const add = (code, entry) => {
       const diff = 100 * (w.value - share) / share;
       const close = Math.abs(w.value - share) <= 0.03 || Math.abs(diff) <= 10;
       checks.push([code, p, '', 'second_source', 'wb_wdi_2', String(+w.value.toPrecision(6)), diff.toFixed(2),
-        close ? 'agrees' : w.year !== year ? 'differs_explained' : 'differs_open', 'job-shock-research-3', today,
+        close ? 'agrees' : w.year !== year ? 'differs_explained' : 'differs_open', 'researcher-3', today,
         'World Bank ' + WDI[p] + ', ' + w.year + (w.year !== year ? ': a different year' : '') + (close ? '' : '. More than 3 points and 10% apart')].map(q).join(','));
     } else {
-      checks.push([code, p, '', 'second_source', '', '', '', 'no_second_source', 'job-shock-research-3', today, 'The World Bank has no value for this part'].map(q).join(','));
+      checks.push([code, p, '', 'second_source', '', '', '', 'no_second_source', 'researcher-3', today, 'The World Bank has no value for this part'].map(q).join(','));
     }
   }
-  checks.push([code, 'household_consumption', '', 'total', '', String(+sum.toFixed(4)), (100 * (sum - 1)).toFixed(2), Math.abs(sum - 1) < 0.1 ? 'agrees' : 'differs_explained', 'job-shock-research-3', today,
+  checks.push([code, 'household_consumption', '', 'total', '', String(+sum.toFixed(4)), (100 * (sum - 1)).toFixed(2), Math.abs(sum - 1) < 0.1 ? 'agrees' : 'differs_explained', 'researcher-3', today,
     'Household and government consumption, investment and exports less imports, ' + year + '; changes in inventories are left out'].map(q).join(','));
 };
 // The World Bank's parts are good enough when all five are there, from one year, no more than 10 years old.

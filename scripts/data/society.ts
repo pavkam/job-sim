@@ -6,7 +6,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 const UA = 'Mozilla/5.0 (compatible; research-client/1.0)';
 const RAW = 'data/raw/society';
 const today = new Date().toISOString().slice(0, 10);
-const CHECKER = 'job-shock-research-3';
+const CHECKER = 'researcher-3';
 
 type Row = Record<string, string | number>;
 interface Fact {

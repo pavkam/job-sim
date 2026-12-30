@@ -41,7 +41,7 @@ for (const f of readCsv('data/facts/economy_ilo.csv')) {
     second_value: theirs,
     difference_pct: diff,
     result,
-    checked_by: 'job-shock-review',
+    checked_by: 'reviewer-1',
     checked_on: today,
     note,
   });
@@ -55,7 +55,7 @@ for (const f of readCsv('data/facts/economy_ilo.csv')) {
     second_value: '',
     difference_pct: '',
     result: mine >= lim[0] && mine <= lim[1] ? 'agrees' : 'differs_open',
-    checked_by: 'job-shock-review',
+    checked_by: 'reviewer-1',
     checked_on: today,
     note: 'Percent between ' + lim.join(' and ') + '.',
   });

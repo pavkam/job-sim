@@ -39,7 +39,7 @@ if (existsSync('data/raw/ilo_wp140.txt')) {
   writeFileSync('.tmp/exposure_reread.txt', `${rows.length} rows of Table A1, ${ok} reproduced by the task-level scores (mean within 0.005 and same gradient). Not: ${bad.join(' ') || 'none'}\n`);
 }
 writeFileSync('data/facts/labour_exposure.csv', F_HEAD.join(',') + '\n' + facts.map((r) => F_HEAD.map((h) => quote(r[h])).join(',')).join('\n') + '\n');
-writeFileSync('data/checks/labour_exposure.csv', ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'].join(',') + '\n' + checks.map((r) => ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result'].map((h) => quote(r[h])).concat(['job-shock-research', '2026-12-29', quote(r.note)]).join(',')).join('\n') + '\n');
+writeFileSync('data/checks/labour_exposure.csv', ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'].join(',') + '\n' + checks.map((r) => ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result'].map((h) => quote(r[h])).concat(['researcher-1', '2026-12-29', quote(r.note)]).join(',')).join('\n') + '\n');
 
 // group ratios with world employment weights (for the stories)
 const w = readTable('data/facts/labour.csv').filter((r) => r.iso3 === 'WLD' && r.indicator === 'employment_by_occupation');

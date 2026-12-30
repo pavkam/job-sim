@@ -75,19 +75,19 @@ for (const [iso, r] of [...best].sort()) {
     for (let i = 1; i <= 10; i++) {
       facts.push([iso, 'consumption_share_by_band', 'd' + i, +r['decile' + i].toFixed(6), 'share', y, 'wb_pip', loc + '; decile' + i + ' of consumption', 'measured', '', 'The survey measures consumption, so this is the share of household spending of each tenth, ranked by spending' + old].map(q).join(','));
     }
-    checks.push([iso, 'consumption_share_by_band', 'd1', 'second_source', '', '', '', 'no_second_source', 'job-shock-research-2', today, 'Only the PIP survey was read'].map(q).join(','));
+    checks.push([iso, 'consumption_share_by_band', 'd1', 'second_source', '', '', '', 'no_second_source', 'researcher-2', today, 'Only the PIP survey was read'].map(q).join(','));
   }
   facts.push([iso, 'gini', '', +r.gini.toFixed(6), 'share', y, 'wb_pip', loc + '; gini', 'measured', '', note].map(q).join(','));
-  checks.push([iso, 'income_share_by_band', 'd10', 'total', '', +sum.toFixed(5), ((sum - 1) * 100).toFixed(3), Math.abs(sum - 1) < 0.005 ? 'agrees' : 'differs_open', 'job-shock-research-2', today, 'The ten shares add up to 1'].map(q).join(','));
+  checks.push([iso, 'income_share_by_band', 'd10', 'total', '', +sum.toFixed(5), ((sum - 1) * 100).toFixed(3), Math.abs(sum - 1) < 0.005 ? 'agrees' : 'differs_open', 'researcher-2', today, 'The ten shares add up to 1'].map(q).join(','));
   const w = wdi.get(iso + '|' + y);
   if (w === undefined) {
-    checks.push([iso, 'gini', '', 'second_source', 'wb_wdi_2', '', '', 'no_second_source', 'job-shock-research-2', today, 'WDI SI.POV.GINI has no value for this country and year'].map(q).join(','));
+    checks.push([iso, 'gini', '', 'second_source', 'wb_wdi_2', '', '', 'no_second_source', 'researcher-2', today, 'WDI SI.POV.GINI has no value for this country and year'].map(q).join(','));
   } else {
     const d = w - r.gini;
-    checks.push([iso, 'gini', '', 'second_source', 'wb_wdi_2', +w.toFixed(6), (d * 100).toFixed(3), Math.abs(d) < 0.005 ? 'agrees' : 'differs_open', 'job-shock-research-2', today,
+    checks.push([iso, 'gini', '', 'second_source', 'wb_wdi_2', +w.toFixed(6), (d * 100).toFixed(3), Math.abs(d) < 0.005 ? 'agrees' : 'differs_open', 'researcher-2', today,
       'WDI SI.POV.GINI is published from the same platform, so this is a re-read of the same survey, not an independent source'].map(q).join(','));
   }
-  checks.push([iso, 'income_share_by_band', 'd1', 'range', '', '', '', r.decile1 >= 0 && r.decile10 <= 0.7 && r.decile1 <= r.decile10 ? 'agrees' : 'differs_open', 'job-shock-research-2', today, 'Poorest tenth between 0 and richest tenth; richest tenth at most 0.7'].map(q).join(','));
+  checks.push([iso, 'income_share_by_band', 'd1', 'range', '', '', '', r.decile1 >= 0 && r.decile10 <= 0.7 && r.decile1 <= r.decile10 ? 'agrees' : 'differs_open', 'researcher-2', today, 'Poorest tenth between 0 and richest tenth; richest tenth at most 0.7'].map(q).join(','));
 }
 writeFileSync('data/facts/economy_pip.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
 writeFileSync('data/checks/economy_pip.csv', H + '\n' + checks.join('\n') + '\n');

@@ -76,7 +76,7 @@ if (existsSync('data/checks/countries_figaro.csv')) {
 const facts = [];
 const checks = [];
 const jumps = [];
-const CHECKED = ['job-shock-research-3', READ];
+const CHECKED = ['researcher-3', READ];
 const sig = x => Number(x.toPrecision(4));
 for (const [iso3, iso2] of Object.entries(COUNTRIES)) {
   const { year, j } = table(iso2);

@@ -151,7 +151,7 @@ const worldKinds = m => {
 
 const rows = [];
 const checks = [];
-const CHECKED = ['job-shock-research-3', READ];
+const CHECKED = ['researcher-3', READ];
 const r6 = x => Number(x.toPrecision(6));
 const summary = [];
 for (const iso of Object.keys(world).sort()) {

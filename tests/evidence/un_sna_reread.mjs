@@ -187,7 +187,7 @@ for (const r of rows) {
       r.theirs.toFixed(6),
       rel.toFixed(3),
       result,
-      'job-shock-review',
+      'reviewer-1',
       '2026-12-29',
       '"' + note + '"',
     ].join(','),

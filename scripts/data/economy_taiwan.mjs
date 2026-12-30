@@ -26,8 +26,8 @@ for (const l of lines.slice(1)) {
     continue;
   }
   facts.push(['TWN', ind, '', Number(c[ix('OBS_VALUE')]), unit, c[ix('TIME_PERIOD')], 'imf_weo', loc + '. Taiwan Province of China in IMF tables', 'measured', '', 'Taiwan is not covered by the World Bank'].map(q).join(','));
-  checks.push(['TWN', ind, '', 'range', '', '', '', Number(c[ix('OBS_VALUE')]) > 0 ? 'agrees' : 'differs_open', 'job-shock-research-2', today, 'Positive and of the right size (Taiwan: about 23 million people, GDP below 1 trillion dollars)'].map(q).join(','));
-  checks.push(['TWN', ind, '', 'second_source', '', '', '', 'no_second_source', 'job-shock-research-2', today, 'Only the IMF series was read; the statistics office of Taiwan (DGBAS) publishes tables in formats we did not open'].map(q).join(','));
+  checks.push(['TWN', ind, '', 'range', '', '', '', Number(c[ix('OBS_VALUE')]) > 0 ? 'agrees' : 'differs_open', 'researcher-2', today, 'Positive and of the right size (Taiwan: about 23 million people, GDP below 1 trillion dollars)'].map(q).join(','));
+  checks.push(['TWN', ind, '', 'second_source', '', '', '', 'no_second_source', 'researcher-2', today, 'Only the IMF series was read; the statistics office of Taiwan (DGBAS) publishes tables in formats we did not open'].map(q).join(','));
 }
 
 // --- Taiwan's own figures. Both offices answer in SDMX-JSON; the ministry's descriptions break the format, so they are cut out. ---
@@ -61,8 +61,8 @@ const fixed = get(DGBAS, 'A018401010/1.1.1.A&startTime=' + YEAR + '&endTime=' + 
 const investment = Object.values(Object.values(fixed.series)[0].observations)[0][0];
 const add = (ind, category, value, source, locator, quality, method, note, second) => {
   facts.push(['TWN', ind, category, +value.toPrecision(6), 'share_of_gdp', YEAR, source, locator, quality, method, note].map(q).join(','));
-  checks.push(['TWN', ind, category, 'range', '', '', '', value >= 0 && value < 1 ? 'agrees' : 'differs_open', 'job-shock-dev-2', today, 'Between 0 and 100% of GDP'].map(q).join(','));
-  checks.push(['TWN', ind, category, 'second_source', '', '', '', 'no_second_source', 'job-shock-dev-2', today, second].map(q).join(','));
+  checks.push(['TWN', ind, category, 'range', '', '', '', value >= 0 && value < 1 ? 'agrees' : 'differs_open', 'developer-2', today, 'Between 0 and 100% of GDP'].map(q).join(','));
+  checks.push(['TWN', ind, category, 'second_source', '', '', '', 'no_second_source', 'developer-2', today, second].map(q).join(','));
 };
 const table = 'DGBAS National Statistics Database, table A018102030 (GDP by expenditure, seasonally adjusted, current prices, million Taiwan dollars), four quarters of ' + YEAR + ' added up: item ';
 const whole = 'The parts add up to GDP, and that GDP is within 0.5% of the IMF’s in Taiwan dollars';
@@ -106,8 +106,8 @@ const share = (code) => imf.get(code) / 100;
 add('government_spending', '', share('GGX_NGDP') + tax['2000'], 'imf_weo', 'WEO GGX_NGDP (' + imf.get('GGX_NGDP').toFixed(2) + '% of GDP) plus social contributions (Ministry of Finance table i0804, class 2000), ' + YEAR, 'estimated', 'm_taiwan_spending', 'The IMF’s figure leaves out the social insurances. We take it that they pay out what they collect', 'Nobody publishes both together');
 add('public_debt', '', share('GGXWDG_NGDP'), 'imf_weo', 'WEO GGXWDG_NGDP: General government gross debt, % of GDP', 'measured', '', '', 'Only the IMF series was read');
 facts.push(['TWN', 'government_balance', '', share('GGXCNL_NGDP').toPrecision(6), 'share_of_gdp', YEAR, 'imf_weo', 'WEO GGXCNL_NGDP: General government net lending/borrowing, % of GDP', 'measured', '', 'Without the social insurances'].map(q).join(','));
-checks.push(['TWN', 'government_balance', '', 'range', '', '', '', Math.abs(share('GGXCNL_NGDP')) < 0.3 ? 'agrees' : 'differs_open', 'job-shock-dev-2', today, 'Between -30% and 30% of GDP'].map(q).join(','));
-checks.push(['TWN', 'government_balance', '', 'second_source', '', '', '', 'no_second_source', 'job-shock-dev-2', today, 'Only the IMF series was read'].map(q).join(','));
+checks.push(['TWN', 'government_balance', '', 'range', '', '', '', Math.abs(share('GGXCNL_NGDP')) < 0.3 ? 'agrees' : 'differs_open', 'developer-2', today, 'Between -30% and 30% of GDP'].map(q).join(','));
+checks.push(['TWN', 'government_balance', '', 'second_source', '', '', '', 'no_second_source', 'developer-2', today, 'Only the IMF series was read'].map(q).join(','));
 writeFileSync('data/facts/economy_taiwan.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
 writeFileSync('data/checks/economy_taiwan.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.join('\n') + '\n');
 console.log('taiwan facts', facts.length);

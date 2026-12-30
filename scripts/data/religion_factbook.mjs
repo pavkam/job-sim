@@ -12,7 +12,7 @@ const UA = 'Mozilla/5.0 (X11; Linux x86_64) research-data-reader';
 const COMMIT = '144d6977b2';
 const RAW = 'data/raw/factbook';
 const TODAY = '2026-12-29';
-const CHECKER = 'job-shock-research-3';
+const CHECKER = 'researcher-3';
 const SOURCE = 'cia_factbook_2026';
 const METHOD = 'm_religion_factbook_groups';
 

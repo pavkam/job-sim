@@ -38,7 +38,7 @@ for (const [indicator, [id, start, unit]] of Object.entries(TABLES)) {
     const by = [fact.iso3, indicator, fact.category].join('/');
     if (again !== undefined && !seen.has(by) && !seen.has([fact.iso3, indicator, ''].join('/'))) {
       rows.push([fact.iso3, indicator, fact.category, 'source_reread', fact.source_id, Number(again.toPrecision(8)), Number(percent.toFixed(2)), good ? 'agrees' : 'differs_open',
-        'job-shock-model', '2026-12-29', `Read again at ILOSTAT in table ${id} for ${fact.year}.`].join(','));
+        'model-architect-1', '2026-12-29', `Read again at ILOSTAT in table ${id} for ${fact.year}.`].join(','));
     }
   }
   console.log(indicator, own.length, 'numbers,', off, 'differ');

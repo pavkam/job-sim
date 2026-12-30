@@ -53,6 +53,7 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   infant_deaths_income_girls: 'How many more baby girls die when income falls',
   infant_deaths_income_boys: 'How many more baby boys die when income falls',
   fiscal_tax_share: 'How much of the saving comes from taxes',
+  informal_pay_gap: 'How much less informal work pays the same person',
   informal_pay_crowding: 'How much informal pay falls when more people need informal work',
   cost_price_pass_through: 'How much of a saving in costs reaches prices',
   cost_disease_relative_price: 'How prices follow productivity between kinds of business',

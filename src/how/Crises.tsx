@@ -48,10 +48,10 @@ export function Crises({ crises }: { readonly crises: readonly CrisisComparison[
                   {crisis.name}
                   <small>
                     {crisis.from} to {crisis.to}, {Math.round(Math.abs(crisis.jobs) * 100)}% of jobs
-                    lost
+                    gone
                     <InfoButton
                       question={{ kind: 'facts', iso3: crisis.iso3, keys: [] }}
-                      name={`Jobs lost, ${crisis.name}`}
+                      name={`Jobs gone, ${crisis.name}`}
                       known={() => behindJobs(crisis)}
                     />
                   </small>

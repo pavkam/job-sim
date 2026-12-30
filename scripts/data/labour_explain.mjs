@@ -20,7 +20,7 @@ for (const c of rows('data/checks/labour_review_wdi.csv')) {
   const note = d <= b
     ? 'The World Bank copy of the ILO model was taken on 17 January 2026, ours is the November 2026 edition: the ILO revises its estimates with each edition. Difference ' + c[6] + ' ' + UNIT[c[1] ?? ''] + ', within the ' + b + ' we accept for a revision. ' + (c[1] === 'workforce' ? 'The World Bank labour force also uses its own population base.' : '')
     : 'Difference ' + c[6] + ' ' + UNIT[c[1] ?? ''] + ' is larger than a revision of the ILO model usually explains (bound ' + b + '): not resolved';
-  out.push([c[0], c[1], c[2], 'second_source', c[4], c[5], c[6], d <= b ? 'differs_explained' : 'differs_open', 'job-shock-research-2', today, note.trim()].map(q).join(','));
+  out.push([c[0], c[1], c[2], 'second_source', c[4], c[5], c[6], d <= b ? 'differs_explained' : 'differs_open', 'researcher-2', today, note.trim()].map(q).join(','));
 }
 writeFileSync('data/checks/labour_explained.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + out.join('\n') + '\n');
 console.log('rows', out.length, 'explained', out.filter((r) => r.includes('differs_explained')).length);

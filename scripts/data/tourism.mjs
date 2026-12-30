@@ -90,7 +90,7 @@ for (const [iso, entries] of [...imf].sort()) {
     // Range check
     checks.push({
       iso3: iso, indicator: ind.id, category: '', check: 'range', second_source_id: '', second_value: '', difference_pct: '',
-      result: share >= 0 && share <= 1.5 ? 'agrees' : 'differs_open', checked_by: 'job-shock-research', checked_on: today,
+      result: share >= 0 && share <= 1.5 ? 'agrees' : 'differs_open', checked_by: 'researcher-1', checked_on: today,
       note: 'Plausible range 0 to 1.5 of GDP: no country takes in more from visitors than 1.5 times what it produces',
     });
     // Second source: WDI (UN Tourism), newest year that both have
@@ -99,7 +99,7 @@ for (const [iso, entries] of [...imf].sort()) {
     if (common.length === 0) {
       checks.push({
         iso3: iso, indicator: ind.id, category: '', check: 'second_source', second_source_id: 'wb_wdi_2', second_value: '', difference_pct: '',
-        result: 'no_second_source', checked_by: 'job-shock-research', checked_on: today,
+        result: 'no_second_source', checked_by: 'researcher-1', checked_on: today,
         note: 'WDI ' + ind.wb + ' has no year in common with the IMF series',
       });
       continue;
@@ -111,7 +111,7 @@ for (const [iso, entries] of [...imf].sort()) {
     checks.push({
       iso3: iso, indicator: ind.id, category: '', check: 'second_source', second_source_id: 'wb_wdi_2',
       second_value: round(b / (gdp.get(iso)?.get(yy) ?? NaN)), difference_pct: Number(diff.toFixed(2)),
-      result: Math.abs(diff) <= 5 ? 'agrees' : 'differs_open', checked_by: 'job-shock-research', checked_on: today,
+      result: Math.abs(diff) <= 5 ? 'agrees' : 'differs_open', checked_by: 'researcher-1', checked_on: today,
       note: 'Same flow in ' + yy + ' (the newest year both publish' + (yy === y ? ', the year of the fact' : '; the fact is of ' + y) + '): IMF ' + Math.round(a / 1e6) + ' against WDI ' + ind.wb + ' ' + Math.round(b / 1e6) + ' million USD' + (Math.abs(diff) <= 5 ? '' : '. UN Tourism takes these from the same national balances of payments, so a gap most likely means a revision since it copied them; not confirmed'),
     });
   }

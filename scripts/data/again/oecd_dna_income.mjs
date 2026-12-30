@@ -49,7 +49,7 @@ const items = facts.map(fact => {
 });
 const rows = summarise(items, {
   source: 'oecd_dna',
-  by: 'job-shock-dev',
+  by: 'developer-1',
   what: 'OECD DNA D1, B3G, B2G or B2A3G, D4 and D62 by fifth, national currency',
 });
 writeChecks('data/checks/again_dev_oecd_dna_income.csv', rows);

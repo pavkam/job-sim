@@ -12,7 +12,7 @@ for (const r of facts) {
 }
 const HEAD = ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'];
 const out = [];
-const add = (iso3, indicator, check, result, second_value, difference_pct, note) => out.push({ iso3, indicator, category: '', check, second_source_id: '', second_value, difference_pct, result, checked_by: 'job-shock-research', checked_on: '2026-12-28', note });
+const add = (iso3, indicator, check, result, second_value, difference_pct, note) => out.push({ iso3, indicator, category: '', check, second_source_id: '', second_value, difference_pct, result, checked_by: 'researcher-1', checked_on: '2026-12-28', note });
 for (const [k, rows] of byKey) {
   const [iso, ind] = k.split('|');
   const vals = rows.map((r) => +r.value);

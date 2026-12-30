@@ -86,8 +86,8 @@ for (const iso of exporters) {
   for (const [p, v] of top) {
     const share = v / g;
     facts.push([iso, 'exports_to', p, +share.toPrecision(5), 'share_of_gdp', r.y, src, kind === 'direct' ? 'IMF IMTS XG_FOB_USD ' + r.y + ', exporter ' + iso + ', counterpart ' + p + '; GDP ' + base.year + ' (' + (base.imf ? 'WEO NGDPD' : 'NY.GDP.MKTP.CD') + ')' : 'IMF IMTS MG_CIF_USD reported by ' + p + ' as imports from ' + iso + ' (mirror), ' + r.y + '; GDP ' + base.year + ' (' + (base.imf ? 'WEO NGDPD' : 'NY.GDP.MKTP.CD') + ')', kind === 'direct' ? 'measured' : 'estimated', kind === 'direct' ? '' : 'm_trade_mirror', kind === 'direct' ? 'Goods only. Divided by the exporter\'s GDP of ' + base.year + ' in US dollars' + (base.year === r.y ? '' : ', the newest there is') : 'The exporter does not report: taken from what the partner reports importing. Goods only. Divided by the exporter\'s GDP of ' + base.year + (base.year === r.y ? '' : ', the newest there is')].map(q).join(','));
-    checks.push([iso, 'exports_to', p, 'range', '', '', '', share >= 0 && share < 2 ? 'agrees' : 'differs_open', 'job-shock-research-2', today, 'Between 0 and 200% of GDP'].map(q).join(','));
-    checks.push([iso, 'exports_to', p, 'second_source', '', '', '', 'no_second_source', 'job-shock-research-2', today, kind === 'direct' ? 'Exporter report only (the importer mirror differs by freight and timing)' : 'Mirror data only'].map(q).join(','));
+    checks.push([iso, 'exports_to', p, 'range', '', '', '', share >= 0 && share < 2 ? 'agrees' : 'differs_open', 'researcher-2', today, 'Between 0 and 200% of GDP'].map(q).join(','));
+    checks.push([iso, 'exports_to', p, 'second_source', '', '', '', 'no_second_source', 'researcher-2', today, kind === 'direct' ? 'Exporter report only (the importer mirror differs by freight and timing)' : 'Mirror data only'].map(q).join(','));
   }
 }
 writeFileSync('data/facts/economy_trade.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');

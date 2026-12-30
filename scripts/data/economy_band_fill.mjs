@@ -37,7 +37,7 @@ for (const f of ['economy_pip.csv', 'economy_filled.csv']) {
 const med = (a) => median(a) ?? 0;
 const facts = [];
 const checks = [];
-const chk = (iso, ind, cat, check, res, note, sv = '', diff = '') => checks.push([iso, ind, cat, check, '', sv, diff, res, 'job-shock-research-2', today, note].map(q).join(','));
+const chk = (iso, ind, cat, check, res, note, sv = '', diff = '') => checks.push([iso, ind, cat, check, '', sv, diff, res, 'researcher-2', today, note].map(q).join(','));
 // the shared four steps (lib/fill.mjs) over countries with a measured figure; entries are [iso, figures of that country]
 const pick = (entries, iso) => {
   const r = donors(iso, new Map(entries.map(([c]) => [c, 0])), meta);

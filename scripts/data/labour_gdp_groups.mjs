@@ -59,6 +59,6 @@ for (const ind of ['pay_share_by_group', 'gdp_share_by_group']) {
 }
 writeFileSync('data/facts/labour_contribution.csv', HEAD.join(',') + '\n' + out.map((r) => HEAD.map((h) => quote(r[h])).join(',')).join('\n') + '\n');
 const CH = ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'];
-writeFileSync('data/checks/labour_contribution.csv', CH.join(',') + '\n' + chk.map((c) => [c.iso3, c.indicator, '', c.check, '', c.second_value, c.diff, c.result, 'job-shock-research', '2026-12-29', quote(c.note)].map(quote).join(',')).join('\n') + '\n');
+writeFileSync('data/checks/labour_contribution.csv', CH.join(',') + '\n' + chk.map((c) => [c.iso3, c.indicator, '', c.check, '', c.second_value, c.diff, c.result, 'researcher-1', '2026-12-29', quote(c.note)].map(quote).join(',')).join('\n') + '\n');
 const us = out.filter((r) => r.iso3 === 'USA'); const g = (i, c) => us.find((r) => r.indicator === i && r.category === c)?.value;
 console.warn('countries with GDP split', nG, '| USA employment vs pay vs GDP: ' + GROUPS.map((x) => x + ' ' + (empG.get('USA|' + x) * 100).toFixed(0) + '/' + (g('pay_share_by_group', x) * 100).toFixed(0) + '/' + (g('gdp_share_by_group', x) * 100).toFixed(0)).join(', '));

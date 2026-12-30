@@ -10,7 +10,7 @@ import { parseLine, quote } from './lib/csv.mjs';
 
 const UA = 'Mozilla/5.0 (data research)';
 const RAW = 'data/raw/crises/';
-const WHO = 'job-shock-research-2';
+const WHO = 'researcher-2';
 const READ = '2026-12-30';
 mkdirSync(RAW, { recursive: true });
 const fetchTo = (file, url) => {

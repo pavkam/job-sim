@@ -70,7 +70,7 @@ export async function getJson(url, tries = 4) {
 }
 // Data360 WDI series for one country: {year: value}
 export async function wdi(indicator, iso3) {
-  const cache = '/tmp/job-shock-review-wdi';
+  const cache = '/tmp/evidence-wdi';
   mkdirSync(cache, { recursive: true });
   const f = cache + '/' + indicator + '_' + iso3 + '.json';
   if (existsSync(f)) {

@@ -473,7 +473,7 @@ function writeChecks(skipped) {
     const own = new Set(list.map(({ fact }) => fact.category));
     const others = [...known.get(indicator).get(iso3).keys()].filter(category => !own.has(category));
     const add = (category, value, difference, result, note) =>
-      rows.push([iso3, indicator, category, 'recalculated', '', value, difference, result, 'job-shock-model', '2026-12-29', note].map(String).map(quote).join(','));
+      rows.push([iso3, indicator, category, 'recalculated', '', value, difference, result, 'model-architect-1', '2026-12-29', note].map(String).map(quote).join(','));
     if (good.every(Boolean) && others.every(category => reread.has(`${place}/${category}`))) {
       const rest = others.length > 0 ? ` The other ${others.length} have a check of their own.` : '';
       add('', '', '', 'agrees', `${list.length} numbers worked out again from the words of the method and what it starts from, with a script of its own. All agree within half a percent or rounding.${rest}`);

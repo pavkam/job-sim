@@ -32,7 +32,7 @@ const items = facts.map(fact => {
   return { fact, second };
 });
 
-const rows = summarise(items, { source: 'oecd_tiva', by: 'job-shock-dev-3', what: 'EXGR/PROD, partner World, ' + YEAR + ', ' + edition });
+const rows = summarise(items, { source: 'oecd_tiva', by: 'developer-3', what: 'EXGR/PROD, partner World, ' + YEAR + ', ' + edition });
 writeChecks('data/checks/again_dev3_oecd_tiva.csv', rows);
 const off = rows.filter(r => r.result !== 'agrees');
 console.log(JSON.stringify({ facts: facts.length, edition, rows: rows.length, notAgreeing: off.length, sample: off.slice(0, 8) }, null, 1));

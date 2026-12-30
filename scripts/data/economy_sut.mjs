@@ -114,7 +114,7 @@ const mustFit = (what, value, whole, slack) => {
 const isos = [...new Set([...va.keys()].map((k) => k.split('|')[0] ?? ''))].filter((i) => keep.has(i) && !eu.has(i)).sort();
 const facts = [];
 const checks = [];
-const chk = (iso, ind, cat, check, res, note) => checks.push([iso, ind, cat, check, '', '', '', res, 'job-shock-research-2', today, note].map(q).join(','));
+const chk = (iso, ind, cat, check, res, note) => checks.push([iso, ind, cat, check, '', '', '', res, 'researcher-2', today, note].map(q).join(','));
 const overlap = (code, s) => {
   const d = codeDivs(code);
   const o = d.filter((x) => (SECTOR_DIVS[s] ?? []).includes(x));

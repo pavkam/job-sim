@@ -93,7 +93,7 @@ for (const line of bisCsv.split('\n')) {
 }
 const facts = [];
 const checks = [];
-const CHECKED = ['job-shock-research-3', READ];
+const CHECKED = ['researcher-3', READ];
 const measured = [...gdd.entries()];
 const byLevel = {};
 const shareByLevel = {};

@@ -80,7 +80,7 @@ for (const f of facts) {
     second_value: theirs,
     difference_pct: diff,
     result,
-    checked_by: 'job-shock-review',
+    checked_by: 'reviewer-1',
     checked_on: today,
     note,
   });

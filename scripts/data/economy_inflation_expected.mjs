@@ -117,7 +117,7 @@ for (const iso of [...byPlace.keys()].sort()) {
   );
   const inRange = value > -0.05 && value < 0.5;
   checks.push(
-    [iso, 'inflation_expected', '', 'range', '', '', '', inRange ? 'no_second_source' : 'differs_open', 'job-shock-architect-2', today, inRange ? 'Between -5% and 50% a year. Central banks and Consensus publish expectations for few countries; not compared yet' : 'Outside -5% to 50% a year'].map(q).join(','),
+    [iso, 'inflation_expected', '', 'range', '', '', '', inRange ? 'no_second_source' : 'differs_open', 'model-architect-2', today, inRange ? 'Between -5% and 50% a year. Central banks and Consensus publish expectations for few countries; not compared yet' : 'Outside -5% to 50% a year'].map(q).join(','),
   );
 }
 writeFileSync('data/facts/economy_inflation_expected.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');

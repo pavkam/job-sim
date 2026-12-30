@@ -13,7 +13,7 @@ const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const HF = 'https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/robot_exposure/';
 const CROSSWALK = 'https://esco.ec.europa.eu/system/files/2023-08/ONET_%28Occupations%29_0_updated.csv';
 const ESCO = 'https://ec.europa.eu/esco/api/resource/occupation?language=en&uri=';
-const ME = 'job-shock-research';
+const ME = 'researcher-1';
 const today = new Date().toISOString().slice(0, 10);
 
 async function download(name, url) {

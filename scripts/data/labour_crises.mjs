@@ -9,7 +9,7 @@ import { toCsv, parseLine } from './lib/csv.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/crises';
-const ME = 'job-shock-research';
+const ME = 'researcher-1';
 const today = new Date().toISOString().slice(0, 10);
 mkdirSync(RAW, { recursive: true });
 export const SPAN = { DEU: [2007, 2011], BRA: [2013, 2018], THA: [1996, 2000], NGA: [2014, 2018], SAU: [2014, 2018] };

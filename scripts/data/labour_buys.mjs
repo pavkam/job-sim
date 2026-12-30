@@ -11,7 +11,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 
 const RAW = 'data/raw/buys';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
-const ME = 'job-shock-research';
+const ME = 'researcher-1';
 const today = new Date().toISOString().slice(0, 10);
 const ARCHIVE = 'https://web.archive.org/web/2025id_/';
 const BLS_CX = 'https://download.bls.gov/pub/time.series/cx/';

@@ -18,8 +18,8 @@ const pass = []; const rows = []; const res = { agrees: 0, differs_explained: 0,
 for (const c of ours) {
   const f = facts.filter((r) => r.iso3 === c.iso3); const d10 = f.find((r) => r.category === 'd10'); if (!d10) { continue; }
   const measured = d10.quality === 'measured'; const a2 = a2of.get(c.iso3); const ys = years.get(a2);
-  if (!ys) { res.none++; rows.push([c.iso3, 'income_share_by_band', '', 'second_source', '', '', '', 'no_second_source', 'job-shock-research', '2026-12-29', 'WID has no income distribution for this country.']); continue; }
-  const y = ys.reduce((b, v) => (Math.abs(v - +d10.year) < Math.abs(b - +d10.year) ? v : b)); if (Math.abs(y - +d10.year) > 5) { res.none++; rows.push([c.iso3, 'income_share_by_band', '', 'second_source', '', '', '', 'no_second_source', 'job-shock-research', '2026-12-29', 'WID has no figure within five years of ours (' + y + ' against ' + d10.year + ').']); continue; }
+  if (!ys) { res.none++; rows.push([c.iso3, 'income_share_by_band', '', 'second_source', '', '', '', 'no_second_source', 'researcher-1', '2026-12-29', 'WID has no income distribution for this country.']); continue; }
+  const y = ys.reduce((b, v) => (Math.abs(v - +d10.year) < Math.abs(b - +d10.year) ? v : b)); if (Math.abs(y - +d10.year) > 5) { res.none++; rows.push([c.iso3, 'income_share_by_band', '', 'second_source', '', '', '', 'no_second_source', 'researcher-1', '2026-12-29', 'WID has no figure within five years of ours (' + y + ' against ' + d10.year + ').']); continue; }
   const w = byA2.get(a2 + '|' + y); const top = w.get('p90p100') ?? NaN; const bottomHalf = ['p0p10', 'p10p20', 'p20p30', 'p30p40', 'p40p50'].reduce((a, p) => a + (w.get(p) ?? NaN), 0);
   if (!Number.isFinite(top)) { res.none++; continue; }
   const oursTop = +d10.value; const oursBottom = f.filter((r) => ['d1', 'd2', 'd3', 'd4', 'd5'].includes(r.category)).reduce((a, r) => a + +r.value, 0);
@@ -37,7 +37,7 @@ for (const p of pass) {
   else if (Math.abs(rel) <= 0.25) { result = 'differs_explained'; why = `Different concept: ${p.kind === 'consumption' ? 'our survey measures household spending, which is more equal than income' : p.kind === 'income' ? 'our survey measures disposable income and misses the richest households' : 'our figure is the median of surveyed countries'}, WID is pre-tax national income corrected with tax data. Every country differs, the typical gap for this kind is ${((1 - medianRatio[p.kind]) * 100).toFixed(0)}% and this country is within a quarter of it.`; }
   else { result = 'differs_open'; why = `Gap of ${p.diff.toFixed(0)}% is more than a quarter away from the typical gap of this kind (${((1 - medianRatio[p.kind]) * 100).toFixed(0)}%); WID is a modelled mix of survey, tax and national accounts and for this country it lies far above the national survey, which our figure follows. Which is closer to the truth cannot be decided here, so the difference stays open and our measured survey value is kept.`; }
   res[result]++;
-  rows.push([p.iso3, 'income_share_by_band', '', 'second_source', 'wid', +p.top.toFixed(4), p.diff.toFixed(1), result, 'job-shock-research', '2026-12-29', gap + ' ' + why]);
+  rows.push([p.iso3, 'income_share_by_band', '', 'second_source', 'wid', +p.top.toFixed(4), p.diff.toFixed(1), result, 'researcher-1', '2026-12-29', gap + ' ' + why]);
 }
 writeFileSync('data/checks/review_c_income_shares_wid.csv', CH.join(',') + '\n' + rows.map((r) => r.map(quote).join(',')).join('\n') + '\n');
 console.warn('countries matched', a2of.size, 'of', ours.length, JSON.stringify(res));

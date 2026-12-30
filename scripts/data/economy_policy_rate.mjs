@@ -81,7 +81,7 @@ const add = (iso3, o, how) => {
   const year = o.period.slice(0, 4);
   facts.push([iso3, 'policy_rate', '', String(+(o.value / 100).toPrecision(6)), 'share', year, 'bis_cbpol', 'BIS WS_CBPOL, monthly, end of period, ' + o.period + ', ' + how, 'measured', '', ''].map(q).join(','));
   const inRange = o.value > -1 && o.value < 100;
-  checks.push([iso3, 'policy_rate', '', 'range', '', '', '', inRange ? 'no_second_source' : 'differs_open', 'job-shock-architect-2', today, inRange ? 'Between -1% and 100% a year; compared with no second source yet' : 'Outside -1% to 100% a year'].map(q).join(','));
+  checks.push([iso3, 'policy_rate', '', 'range', '', '', '', inRange ? 'no_second_source' : 'differs_open', 'model-architect-2', today, inRange ? 'Between -1% and 100% a year; compared with no second source yet' : 'Outside -1% to 100% a year'].map(q).join(','));
 };
 for (const [area, o] of [...latest].sort()) {
   if (area === 'XM') {

@@ -311,9 +311,9 @@ writeFileSync('data/facts/countries_spending_bands.csv', [header, ...rows.map(r 
 // Own check rows: every ratio in range, and for measured countries a note that no second publisher was compared yet.
 const checkRows = [];
 for (const r of rows) {
-  checkRows.push([r[0], r[1], r[2], 'range', '', '', '', 'agrees', 'job-shock-research-3', READ, 'Between 0 and 10; the spending shares behind each band add up to 1 (checked by scripts/data/spending_bands.mjs)']);
+  checkRows.push([r[0], r[1], r[2], 'range', '', '', '', 'agrees', 'researcher-3', READ, 'Between 0 and 10; the spending shares behind each band add up to 1 (checked by scripts/data/spending_bands.mjs)']);
   if (r[8] === 'measured') {
-    checkRows.push([r[0], r[1], r[2], 'second_source', '', '', '', 'no_second_source', 'job-shock-research-3', READ, 'Only one survey by income band was read for this country']);
+    checkRows.push([r[0], r[1], r[2], 'second_source', '', '', '', 'no_second_source', 'researcher-3', READ, 'Only one survey by income band was read for this country']);
   }
 }
 writeFileSync('data/checks/countries_spending_bands.csv', ['iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note', ...checkRows.map(r => r.map(quote).join(','))].join('\n') + '\n');

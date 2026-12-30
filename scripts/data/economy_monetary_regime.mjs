@@ -278,17 +278,17 @@ for (const [cell, names] of CELLS) {
       const since = SINCE[iso3];
       if (since === undefined) {
         facts.push([iso3, 'monetary_regime', category, '1', 'share', '2026', 'imf_ar_2026', locator, 'measured', 'm_monetary_regime', 'Preliminary, by the table\'s note 1'].map(q).join(','));
-        checks.push([iso3, 'monetary_regime', '', 'total', '', '', '', 'agrees', 'job-shock-architect-2', today, 'Every row and column of the table adds up to its printed count'].map(q).join(','));
+        checks.push([iso3, 'monetary_regime', '', 'total', '', '', '', 'agrees', 'model-architect-2', today, 'Every row and column of the table adds up to its printed count'].map(q).join(','));
         const code = irr.get(iso3);
         if (code === undefined) {
-          checks.push([iso3, 'monetary_regime', '', 'second_source', '', '', '', 'no_second_source', 'job-shock-architect-2', today, 'Not in IRR'].map(q).join(','));
+          checks.push([iso3, 'monetary_regime', '', 'second_source', '', '', '', 'no_second_source', 'model-architect-2', today, 'Not in IRR'].map(q).join(','));
         } else {
           const [result, note] = againstIrr(category.split('|')[0], name, code);
-          checks.push([iso3, 'monetary_regime', '', 'second_source', 'irr_era_2026', code, '', result, 'job-shock-architect-2', today, note].map(q).join(','));
+          checks.push([iso3, 'monetary_regime', '', 'second_source', 'irr_era_2026', code, '', result, 'model-architect-2', today, note].map(q).join(','));
         }
       } else {
         facts.push([iso3, 'monetary_regime', since.category, '1', 'share', since.year, since.source, since.locator, 'measured', 'm_monetary_regime', `The IMF's table of April 2026 still has ${category}`].map(q).join(','));
-        checks.push([iso3, 'monetary_regime', '', 'second_source', 'imf_ar_2026', category, '', 'differs_explained', 'job-shock-architect-2', today, `The IMF's preliminary table of 30 April 2026 (${locator}) still has the currency board of before 1 January 2026`].map(q).join(','));
+        checks.push([iso3, 'monetary_regime', '', 'second_source', 'imf_ar_2026', category, '', 'differs_explained', 'model-architect-2', today, `The IMF's preliminary table of 30 April 2026 (${locator}) still has the currency board of before 1 January 2026`].map(q).join(','));
       }
     }
   }
@@ -309,7 +309,7 @@ for (const [union, isos] of Object.entries(members)) {
   for (const iso3 of known) {
     const { value, year } = gdp.get(iso3);
     facts.push([iso3, 'union_gdp_weight', '', String(+(value / total).toPrecision(6)), 'share', year, 'wb_wdi_2', `NY.GDP.MKTP.CD of the ${known.length} members of ${union} with a GDP: ${known.join(' ')}`, 'estimated', 'm_union_gdp_weight', missing.length > 0 ? `Without ${missing.join(', ')}, which have no GDP` : ''].map(q).join(','));
-    checks.push([iso3, 'union_gdp_weight', '', 'total', '', '', '', 'agrees', 'job-shock-architect-2', today, `The weights of the members of ${union} add up to 1`].map(q).join(','));
+    checks.push([iso3, 'union_gdp_weight', '', 'total', '', '', '', 'agrees', 'model-architect-2', today, `The weights of the members of ${union} add up to 1`].map(q).join(','));
   }
 }
 if (problems.length > 0) {

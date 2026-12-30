@@ -89,7 +89,7 @@ export function WorldStage({ world, run, clock, children }: Props) {
   };
   const noteOn = (iso3: string) => fact.note?.(world, indexOf(iso3), entry);
   // With a shock in one country the sentence beside the map says it for all others: it comes from there.
-  const asksWhy = topic.id === 'shareLost' && !shock;
+  const asksWhy = topic.id === 'shareGone' && !shock;
   const pointedAt = hovered && indexOf(hovered.iso3) >= 0 ? hovered.iso3 : undefined;
   const whyPointed = useWhyGone(world, asksWhy ? pointedAt : undefined);
   const whyPicked = useWhyGone(world, asksWhy ? (picked ?? undefined) : undefined);
@@ -227,7 +227,7 @@ export function WorldStage({ world, run, clock, children }: Props) {
                     {' '}
                     <InfoButton
                       beside
-                      name={`Jobs lost in ${nameOf(picked)}, ${month} ${year}`}
+                      name={`Jobs gone in ${nameOf(picked)}, ${month} ${year}`}
                       question={askAbroad(picked)}
                       derive={() =>
                         behindGone(simulator, world, {

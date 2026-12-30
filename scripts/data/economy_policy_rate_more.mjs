@@ -43,7 +43,7 @@ const checks = [];
 const add = (iso3, percent, period, source, locator, note) => {
   facts.push([iso3, 'policy_rate', '', String(+(percent / 100).toPrecision(6)), 'share', period.slice(0, 4), source, locator, 'measured', '', note].map(q).join(','));
   const ok = percent > -1 && percent < 100;
-  checks.push([iso3, 'policy_rate', '', 'range', '', '', '', ok ? 'no_second_source' : 'differs_open', 'job-shock-research-2', today, ok ? 'Between -1% and 100% a year; no second source read yet' : 'Outside -1% to 100% a year'].map(q).join(','));
+  checks.push([iso3, 'policy_rate', '', 'range', '', '', '', ok ? 'no_second_source' : 'differs_open', 'researcher-2', today, ok ? 'Between -1% and 100% a year; no second source read yet' : 'Outside -1% to 100% a year'].map(q).join(','));
 };
 
 // IMF MFS_IR: CSV with COUNTRY, INDICATOR, TIME_PERIOD (2026-M09), OBS_VALUE.

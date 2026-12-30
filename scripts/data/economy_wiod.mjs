@@ -75,7 +75,7 @@ for (const f of ['economy_sector_households.csv', 'economy_sut.csv']) {
 const keep = new Set(readFileSync('data/taxonomy/countries.csv', 'utf8').split('\n').slice(1).filter(Boolean).map((l) => l.split(',')[0] ?? ''));
 const facts = [];
 const checks = [];
-const chk = (iso, ind, cat, check, res, note) => checks.push([iso, ind, cat, check, '', '', '', res, 'job-shock-research-2', today, note].map(q).join(','));
+const chk = (iso, ind, cat, check, res, note) => checks.push([iso, ind, cat, check, '', '', '', res, 'researcher-2', today, note].map(q).join(','));
 const done = [];
 // Countries that Eurostat's FIGARO tables of 2024 cover take their figures from there (scripts/data/figaro.mjs); only Taiwan keeps WIOD 2014.
 const FIGARO = new Set(['BGR', 'BRA', 'CHE', 'CHN', 'IDN', 'IND', 'IRL', 'JPN', 'KOR', 'MEX', 'NOR', 'ROU', 'RUS']);

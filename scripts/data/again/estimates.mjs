@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { agrees, countries, facts, median, parse, sum } from './read.mjs';
 
 const RAW = 'data/raw/again';
-const WHO = 'job-shock-dev-2';
+const WHO = 'developer-2';
 const DAY = '2026-12-29';
 const WORLD = 'WLD';
 const FILL = 'm_fill_median';

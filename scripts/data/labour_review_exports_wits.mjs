@@ -18,7 +18,7 @@ const tvOf = (a, b, keys) => { const sa = keys.reduce((x, p) => x + a.get(p), 0)
 const CH = ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'];
 const rows = []; const res = { agrees: 0, differs_explained: 0, differs_open: 0, none: 0 };
 for (const [iso, list] of [...ours].sort()) {
-  const none = (why) => { res.none++; rows.push([iso, 'exports_to', '', 'second_source', '', '', '', 'no_second_source', 'job-shock-research', '2026-12-29', why]); };
+  const none = (why) => { res.none++; rows.push([iso, 'exports_to', '', 'second_source', '', '', '', 'no_second_source', 'researcher-1', '2026-12-29', why]); };
   const w22 = load(iso, 2022); const w23 = load(iso, 2023); const w = w23 ?? w22; const wy = w23 ? 2023 : 2022;
   if (!w) { none('WITS has no exports by partner for this country in 2022 or 2023.'); continue; }
   const mine = new Map(list.map((r) => [r.category, +r.value])); const common = [...mine.keys()].filter((p) => w.has(p));
@@ -32,7 +32,7 @@ for (const [iso, list] of [...ours].sort()) {
   else if (drift !== null && tv <= drift + 0.05) { result = 'differs_explained'; why = `WITS's own partner shares moved by ${(drift * 100).toFixed(1)}% between 2022 and 2023, and ours are from ${list[0].year}, so a difference of ${(tv * 100).toFixed(1)}% is within that movement (plus 5 points for the sources).`; }
   else { result = 'differs_open'; why = `Larger than WITS's own year to year movement (${drift === null ? 'not measurable' : (drift * 100).toFixed(1) + '%'}); no reason found.`; }
   res[result]++;
-  rows.push([iso, 'exports_to', '', 'second_source', 'wits_comtrade', +(w.get(topW) / common.reduce((a, p) => a + w.get(p), 0)).toFixed(4), (tv * 100).toFixed(1), result, 'job-shock-research', '2026-12-29', `${common.length} partners in common. Share of exports to the common partners that sits with a different partner: ${(tv * 100).toFixed(1)}% (WITS ${wy}). Top partner ours ${topO} (${(mine.get(topO) / common.reduce((a, p) => a + mine.get(p), 0) * 100).toFixed(0)}%), WITS ${topW}. ${why}`]);
+  rows.push([iso, 'exports_to', '', 'second_source', 'wits_comtrade', +(w.get(topW) / common.reduce((a, p) => a + w.get(p), 0)).toFixed(4), (tv * 100).toFixed(1), result, 'researcher-1', '2026-12-29', `${common.length} partners in common. Share of exports to the common partners that sits with a different partner: ${(tv * 100).toFixed(1)}% (WITS ${wy}). Top partner ours ${topO} (${(mine.get(topO) / common.reduce((a, p) => a + mine.get(p), 0) * 100).toFixed(0)}%), WITS ${topW}. ${why}`]);
 }
 writeFileSync('data/checks/review_c_exports_wits.csv', CH.join(',') + '\n' + rows.map((r) => r.map(quote).join(',')).join('\n') + '\n');
 console.warn(JSON.stringify(res));

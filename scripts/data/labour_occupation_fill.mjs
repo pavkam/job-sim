@@ -44,5 +44,5 @@ for (const iso of isos) {
 const bad = facts.filter((f) => f.indicator === 'pay_by_occupation' && !(f.value > 0.1 && f.value < 20)); if (bad.length) { console.warn('out of range', bad.length, bad.slice(0, 3).map((b) => b.iso3 + b.category + b.value).join(' ')); }
 writeFileSync('data/facts/labour_occupation_fill.csv', FH.join(',') + '\n' + facts.map((r) => FH.map((h) => quote(r[h])).join(',')).join('\n') + '\n');
 const CH = ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'];
-writeFileSync('data/checks/labour_occupation_fill.csv', CH.join(',') + '\n' + checks.map((c) => [c.iso3, c.indicator, '', c.check, c.ssid, c.sv, c.d, c.result, 'job-shock-research', '2026-12-29', c.note].map(quote).join(',')).join('\n') + '\n');
+writeFileSync('data/checks/labour_occupation_fill.csv', CH.join(',') + '\n' + checks.map((c) => [c.iso3, c.indicator, '', c.check, c.ssid, c.sv, c.d, c.result, 'researcher-1', '2026-12-29', c.note].map(quote).join(',')).join('\n') + '\n');
 console.warn('countries', nPay, 'facts', facts.length);

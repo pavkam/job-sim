@@ -67,7 +67,7 @@ for (const l of lines.slice(1)) {
 const facts = [];
 const checks = [];
 const have = new Map(); // sector -> iso -> value
-const chk = (iso, s, check, res, note) => checks.push([iso, 'sector_export_share', s, check, '', '', '', res, 'job-shock-research-2', today, note].map(q).join(','));
+const chk = (iso, s, check, res, note) => checks.push([iso, 'sector_export_share', s, check, '', '', '', res, 'researcher-2', today, note].map(q).join(','));
 const isos = [...new Set([...v.keys()].map((k) => k.split('|')[0]))].filter((i) => keep.has(i)).sort();
 for (const iso of isos) {
   for (const y of [2024, 2023, 2022, 2021, 2020]) {

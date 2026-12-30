@@ -462,7 +462,7 @@ console.log('employment_by_occupation own', nOccOwn, 'cluster', nOccCl);
 const out = (path, head, rows) => writeFileSync(path, head.join(',') + '\n' + rows.map((r) => head.map((h) => quote(r[h])).join(',')).join('\n') + '\n');
 out('data/facts/labour.csv', F_HEAD, facts);
 out('data/facts/labour_source.csv', F_HEAD, sourceFacts);
-out('data/checks/labour_researcher.csv', ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'], checks.map((c) => ({ ...c, checked_by: 'job-shock-research', checked_on: ACCESSED })));
+out('data/checks/labour_researcher.csv', ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'], checks.map((c) => ({ ...c, checked_by: 'researcher-1', checked_on: ACCESSED })));
 const tally = {}; for (const c of checks) { const k = c.indicator + '/' + c.check + '/' + c.result; tally[k] = (tally[k] || 0) + 1; }
 console.log('facts', facts.length, 'source facts', sourceFacts.length, 'checks', checks.length); console.log(tally);
 const missing = [...areas].filter(([i]) => !isoList.includes(i)).map(([i, a]) => i + ' ' + a.name);

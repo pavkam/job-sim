@@ -68,7 +68,7 @@ const donors = [...share.values()].map((s) => s.v).sort((a, b) => a - b);
 const med = median(donors) ?? 0.7;
 const facts = [];
 const checks = [];
-const chk = (iso, ind, check, res, note, sv = '', diff = '') => checks.push([iso, ind, '', check, '', sv, diff, res, 'job-shock-research-2', today, note].map(q).join(','));
+const chk = (iso, ind, check, res, note, sv = '', diff = '') => checks.push([iso, ind, '', check, '', sv, diff, res, 'researcher-2', today, note].map(q).join(','));
 // The United States publishes its own split: the New York Fed's report on household debt from credit records.
 const nyfed = readFileSync('data/raw/countries/us_nyfed_hhdc_2025q4.txt', 'utf8').replace(/\s+/g, ' ');
 const nyNum = (re) => {

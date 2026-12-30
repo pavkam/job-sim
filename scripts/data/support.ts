@@ -5,7 +5,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/support';
 const today = new Date().toISOString().slice(0, 10);
-const CHECKER = 'job-shock-research-3';
+const CHECKER = 'researcher-3';
 // DREES, Les Dossiers 94 (2022), p. 24: 34% of eligible households do not claim the French RSA in a quarter.
 const TAKE_UP = 0.66;
 

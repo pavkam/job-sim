@@ -126,7 +126,7 @@ const rows = [...series.values()].flatMap(all => {
   return sorted.map((one, k) => {
     const [result, note] = check(one, sorted[k - 1]);
     const { iso3, indicator, category, year } = one;
-    return [iso3, indicator, category, year, 'range', '', '', '', result, 'job-shock-review-2', '2026-12-29', note]
+    return [iso3, indicator, category, year, 'range', '', '', '', result, 'reviewer-2', '2026-12-29', note]
       .map(quote)
       .join(',');
   });

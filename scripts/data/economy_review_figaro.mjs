@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
 
-const WHO = 'job-shock-research-2';
+const WHO = 'researcher-2';
 const READ = '2026-12-29';
 const dir = process.argv[2];
 if (!dir) {

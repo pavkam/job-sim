@@ -60,7 +60,7 @@ for (const l of readFileSync('data/facts/labour.csv', 'utf8').split('\n').slice(
   const pct = ind === 'employment' ? ((v - second) / second) * 100 : (v - second) * 100;
   const lim = ind === 'employment' ? 5 : 1.5;
   const unit = ind === 'employment' ? 'percent' : 'percentage points';
-  rows.push([c[0], ind, '', 'second_source', 'eurostat_lfs', +second.toPrecision(6), pct.toFixed(2), Math.abs(pct) <= lim ? 'agrees' : 'differs_open', 'job-shock-research-2', today, 'Eurostat ' + (ind === 'employment' ? 'lfsa_egan, aged 15 and over' : 'une_rt_a, aged 15-74') + ', same year ' + y + '. Difference in ' + unit + '. The ILO figure is a model, Eurostat is the national labour force survey harmonised by Eurostat'].map(q).join(','));
+  rows.push([c[0], ind, '', 'second_source', 'eurostat_lfs', +second.toPrecision(6), pct.toFixed(2), Math.abs(pct) <= lim ? 'agrees' : 'differs_open', 'researcher-2', today, 'Eurostat ' + (ind === 'employment' ? 'lfsa_egan, aged 15 and over' : 'une_rt_a, aged 15-74') + ', same year ' + y + '. Difference in ' + unit + '. The ILO figure is a model, Eurostat is the national labour force survey harmonised by Eurostat'].map(q).join(','));
 }
 writeFileSync('data/checks/labour_eurostat_second.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + rows.join('\n') + '\n');
 console.log('checks', rows.length, 'open', rows.filter((r) => r.includes('differs_open')).length);

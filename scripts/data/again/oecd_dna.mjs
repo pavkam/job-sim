@@ -47,7 +47,7 @@ const items = facts.map((fact) => {
   }
   return { fact, second };
 });
-const rows = summarise(items, { source: 'oecd_dna', by: 'job-shock-dev-3', what: 'OECD DNA B6G and P31DC by fifth, XDC' });
+const rows = summarise(items, { source: 'oecd_dna', by: 'developer-3', what: 'OECD DNA B6G and P31DC by fifth, XDC' });
 writeChecks('data/checks/again_dev3_oecd_dna.csv', rows);
 const off = rows.filter((r) => r.result !== 'agrees');
 console.log(JSON.stringify({ facts: facts.length, rows: rows.length, notAgreeing: off.length, sample: off.slice(0, 6) }, null, 1));

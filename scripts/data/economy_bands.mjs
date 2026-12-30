@@ -72,13 +72,13 @@ for (const [iso, y] of [...newest].sort()) {
       facts.push([iso, 'saving_rate_by_band', b, +rate.toFixed(4), 'share', y, 'oecd_dna', loc + g + '; 1 - consumption / disposable income', 'modelled', 'm_quintile_to_decile', 'The OECD gives fifths of the population: both tenths of a fifth get its rate. Negative means spending more than income, paid from savings or loans'].map(q).join(','));
       facts.push([iso, 'consumption_share_by_band', b, +share.toFixed(5), 'share', y, 'oecd_dna', loc + g + '; share of household consumption, divided over its two tenths by their income', 'modelled', 'm_quintile_to_decile', 'The fifth\'s share of all household consumption, divided over its two tenths in proportion to their income'].map(q).join(','));
     }
-    checks.push([iso, 'saving_rate_by_band', 'd' + (2 * i + 1), 'range', '', '', '', rate > -1.5 && rate < 0.8 ? 'agrees' : 'differs_open', 'job-shock-research-2', today, 'Between -150% and 80% of income'].map(q).join(','));
-    checks.push([iso, 'saving_rate_by_band', 'd' + (2 * i + 2), 'range', '', '', '', rate > -1.5 && rate < 0.8 ? 'agrees' : 'differs_open', 'job-shock-research-2', today, 'Between -150% and 80% of income'].map(q).join(','));
+    checks.push([iso, 'saving_rate_by_band', 'd' + (2 * i + 1), 'range', '', '', '', rate > -1.5 && rate < 0.8 ? 'agrees' : 'differs_open', 'researcher-2', today, 'Between -150% and 80% of income'].map(q).join(','));
+    checks.push([iso, 'saving_rate_by_band', 'd' + (2 * i + 2), 'range', '', '', '', rate > -1.5 && rate < 0.8 ? 'agrees' : 'differs_open', 'researcher-2', today, 'Between -150% and 80% of income'].map(q).join(','));
   });
   for (let b = 1; b <= 10; b++) {
-    checks.push([iso, 'saving_rate_by_band', 'd' + b, 'second_source', '', '', '', 'no_second_source', 'job-shock-research-2', today, 'Only the OECD series was read'].map(q).join(','));
-    checks.push([iso, 'consumption_share_by_band', 'd' + b, 'total', '', +shareSum.toFixed(4), ((shareSum - 1) * 100).toFixed(3), Math.abs(shareSum - 1) < 0.001 ? 'agrees' : 'differs_open', 'job-shock-research-2', today, 'The ten shares add up to 1'].map(q).join(','));
-    checks.push([iso, 'consumption_share_by_band', 'd' + b, 'second_source', '', '', '', 'no_second_source', 'job-shock-research-2', today, 'Only the OECD series was read'].map(q).join(','));
+    checks.push([iso, 'saving_rate_by_band', 'd' + b, 'second_source', '', '', '', 'no_second_source', 'researcher-2', today, 'Only the OECD series was read'].map(q).join(','));
+    checks.push([iso, 'consumption_share_by_band', 'd' + b, 'total', '', +shareSum.toFixed(4), ((shareSum - 1) * 100).toFixed(3), Math.abs(shareSum - 1) < 0.001 ? 'agrees' : 'differs_open', 'researcher-2', today, 'The ten shares add up to 1'].map(q).join(','));
+    checks.push([iso, 'consumption_share_by_band', 'd' + b, 'second_source', '', '', '', 'no_second_source', 'researcher-2', today, 'Only the OECD series was read'].map(q).join(','));
   }
 }
 writeFileSync('data/facts/economy_bands.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');

@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const today = new Date().toISOString().slice(0, 10);
-const CHECKER = 'job-shock-research-3';
+const CHECKER = 'researcher-3';
 const OUT = 'world';
 
 interface Fact { iso3: string; indicator: string; category: string; value: number; unit: string; year: string; source_id: string; locator: string; quality: string; method_id: string; note: string }

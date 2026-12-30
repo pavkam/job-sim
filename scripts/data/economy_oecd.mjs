@@ -51,10 +51,10 @@ for (const [iso, y] of [...newest].sort()) {
   const months = [...m.keys()].filter((d) => (m.get(d) ?? 0) >= 0.9 * first).reduce((a, b) => Math.max(a, b), 0);
   facts.push([iso, 'benefit_replacement', '', +first.toFixed(4), 'share', y, 'oecd_nrr', loc + ' 2 (else 1), net of tax, with social assistance', 'modelled', '', 'Calculated by the OECD tax-benefit model from the rules in force'].map(q).join(','));
   facts.push([iso, 'benefit_months', '', months, 'months', y, 'oecd_nrr', loc + 's 1 to 60; last month with a rate of at least 90% of the month-2 rate', 'modelled', 'm_benefit_months', 'Every month the OECD gives, from 1 to 60'].map(q).join(','));
-  checks.push([iso, 'benefit_replacement', '', 'range', '', '', '', first >= 0 && first <= 1.2 ? 'agrees' : 'differs_open', 'job-shock-research-2', today, 'Between 0 and 1.2'].map(q).join(','));
-  checks.push([iso, 'benefit_months', '', 'range', '', '', '', months >= 0 && months <= 60 ? 'agrees' : 'differs_open', 'job-shock-research-2', today, 'Between 0 and 60 months'].map(q).join(','));
+  checks.push([iso, 'benefit_replacement', '', 'range', '', '', '', first >= 0 && first <= 1.2 ? 'agrees' : 'differs_open', 'researcher-2', today, 'Between 0 and 1.2'].map(q).join(','));
+  checks.push([iso, 'benefit_months', '', 'range', '', '', '', months >= 0 && months <= 60 ? 'agrees' : 'differs_open', 'researcher-2', today, 'Between 0 and 60 months'].map(q).join(','));
   for (const ind of ['benefit_replacement', 'benefit_months']) {
-    checks.push([iso, ind, '', 'second_source', '', '', '', 'no_second_source', 'job-shock-research-2', today, 'Only the OECD tax-benefit model was read'].map(q).join(','));
+    checks.push([iso, ind, '', 'second_source', '', '', '', 'no_second_source', 'researcher-2', today, 'Only the OECD tax-benefit model was read'].map(q).join(','));
   }
 }
 writeFileSync('data/facts/economy_oecd.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');

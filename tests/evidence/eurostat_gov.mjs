@@ -68,7 +68,7 @@ for (const f of facts) {
     second_value: e,
     difference_pct: d.toFixed(3),
     result,
-    checked_by: 'job-shock-review',
+    checked_by: 'reviewer-1',
     checked_on: today,
     note:
       'Eurostat ' +

@@ -149,14 +149,14 @@ export function realBySeconds(
   });
 }
 
-/** For the sheet of the jobs lost in a crisis, which the model is given. */
+/** For the sheet of the jobs gone in a crisis, which the model is given. */
 export function behindJobs(crisis: CrisisComparison): Explanation {
   const { name, from, to, jobs, jobRecords } = crisis;
   const [second] = secondsOf(jobRecords, 'employment', from, to);
   const percent = (share: number) => `${(Math.abs(share) * 100).toFixed(1)}%`;
   return sheetOf(
-    `Jobs lost, ${name}`,
-    `In ${to}, ${Math.round(Math.abs(jobs) * 100)}% fewer people had work than in ${from}. The model was given this. It is not one of its results.${
+    `Jobs gone, ${name}`,
+    `Jobs lost, minus new jobs. In ${to}, ${Math.round(Math.abs(jobs) * 100)}% fewer people had work than in ${from}. The model was given this. It is not one of its results.${
       second
         ? ` By our record ${percent(jobs)} of the jobs went. ${named(second.who)} says ${percent(second.values[1]! / second.values[0]! - 1)}. The model was given ours.`
         : ''

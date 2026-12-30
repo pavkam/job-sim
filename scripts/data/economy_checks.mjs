@@ -89,18 +89,18 @@ async function main() {
     const count = {};
     for (const [iso = '', ind = '', cat = '', val = '', , year = ''] of facts) {
         const rg = rangeOf(ind, Number(val), cat);
-        out.push([iso, ind, cat, 'range', '', '', '', rg.ok ? 'agrees' : 'differs_open', 'job-shock-research-2', today, rg.note].map(q).join(','));
+        out.push([iso, ind, cat, 'range', '', '', '', rg.ok ? 'agrees' : 'differs_open', 'researcher-2', today, rg.note].map(q).join(','));
         const m = MAP[ind];
         if (!m) {
             if (ind === 'health_spending') {
                 continue; // its second source is in economy_cofog.mjs
             }
-            out.push([iso, ind, cat, 'second_source', '', '', '', 'no_second_source', 'job-shock-research-2', today, 'Only the World Bank series was read; no second publisher series was compared'].map(q).join(','));
+            out.push([iso, ind, cat, 'second_source', '', '', '', 'no_second_source', 'researcher-2', today, 'Only the World Bank series was read; no second publisher series was compared'].map(q).join(','));
             continue;
         }
         const s = imf.get(iso + '|' + m.imf + '|' + year);
         if (!s) {
-            out.push([iso, ind, cat, 'second_source', 'imf_weo', '', '', 'no_second_source', 'job-shock-research-2', today, 'IMF WEO has no value for this country and year'].map(q).join(','));
+            out.push([iso, ind, cat, 'second_source', 'imf_weo', '', '', 'no_second_source', 'researcher-2', today, 'IMF WEO has no value for this country and year'].map(q).join(','));
             count.none = (count.none ?? 0) + 1;
             continue;
         }
@@ -111,7 +111,7 @@ async function main() {
         diff = v === 0 ? 0 : (sv - v) / Math.abs(v) * 100;
         res = (m.tol < 0 ? Math.abs(sv - v) <= -m.tol : Math.abs(diff) <= m.tol) ? 'agrees' : 'differs_open';
         count[res] = (count[res] ?? 0) + 1;
-        out.push([iso, ind, cat, 'second_source', 'imf_weo', String(sv), diff.toFixed(2), res, 'job-shock-research-2', today,
+        out.push([iso, ind, cat, 'second_source', 'imf_weo', String(sv), diff.toFixed(2), res, 'researcher-2', today,
             m.tol < 0 ? 'gap of ' + (sv - v).toFixed(4) + ' in the share; agrees within ' + (-m.tol) : 'agrees within ' + m.tol + '%'].map(q).join(','));
     }
     const byIso = new Map();
@@ -122,12 +122,12 @@ async function main() {
     for (const [iso, d] of byIso) {
         if (d['population_by_age:0_14'] !== undefined && d['population_by_age:15_64'] !== undefined && d['population_by_age:65_plus'] !== undefined) {
             const s = d['population_by_age:0_14'] + d['population_by_age:15_64'] + d['population_by_age:65_plus'];
-            out.push([iso, 'population_by_age', '15_64', 'total', '', String(+s.toFixed(4)), ((s - 1) * 100).toFixed(2), Math.abs(s - 1) < 0.01 ? 'agrees' : 'differs_open', 'job-shock-research-2', today, 'The three age shares add up to 1'].map(q).join(','));
+            out.push([iso, 'population_by_age', '15_64', 'total', '', String(+s.toFixed(4)), ((s - 1) * 100).toFixed(2), Math.abs(s - 1) < 0.01 ? 'agrees' : 'differs_open', 'researcher-2', today, 'The three age shares add up to 1'].map(q).join(','));
         }
         const parts = ['household_consumption', 'government_consumption', 'investment', 'exports', 'imports'];
         if (parts.every(p => d[p] !== undefined)) {
             const s = d.household_consumption + d.government_consumption + d.investment + d.exports - d.imports;
-            out.push([iso, 'household_consumption', '', 'total', '', String(+s.toFixed(4)), ((s - 1) * 100).toFixed(2), Math.abs(s - 1) < 0.1 ? 'agrees' : Math.abs(s - 1) < 0.25 ? 'differs_explained' : 'differs_open', 'job-shock-research-2', today,
+            out.push([iso, 'household_consumption', '', 'total', '', String(+s.toFixed(4)), ((s - 1) * 100).toFixed(2), Math.abs(s - 1) < 0.1 ? 'agrees' : Math.abs(s - 1) < 0.25 ? 'differs_explained' : 'differs_open', 'researcher-2', today,
                 'Consumption + government + fixed investment + exports - imports should be near 1 of GDP; the gap is changes in stocks and a statistical discrepancy, which the World Bank does not list here'].map(q).join(','));
         }
     }

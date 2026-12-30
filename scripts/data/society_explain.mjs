@@ -9,7 +9,7 @@ const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""')
 const parse = (l) => [...l.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)].slice(0, 11).map((m) => (m[1] ?? '').replace(/^"|"$/g, '').replace(/""/g, '"'));
 const rows = (f) => readFileSync(f, 'utf8').split('\n').slice(1).filter(Boolean).map(parse);
 const out = [];
-const push = (c, res, note) => out.push([c[0], c[1], c[2], c[3], c[4], c[5], c[6], res, 'job-shock-research-2', today, note].map(q).join(','));
+const push = (c, res, note) => out.push([c[0], c[1], c[2], c[3], c[4], c[5], c[6], res, 'researcher-2', today, note].map(q).join(','));
 for (const f of ['society.csv', 'society_review.csv']) {
   for (const c of rows('data/checks/' + f)) {
     const d = Number(c[6]);

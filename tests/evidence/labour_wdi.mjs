@@ -34,7 +34,7 @@ function add(iso, ind, cat, mine, theirs, year, wbcode, note, rel = true, absTol
       second_value: '',
       difference_pct: '',
       result: 'no_second_source',
-      checked_by: 'job-shock-review',
+      checked_by: 'reviewer-1',
       checked_on: today,
       note: wbcode + ': no value for ' + year + ' in WDI.',
     });
@@ -51,7 +51,7 @@ function add(iso, ind, cat, mine, theirs, year, wbcode, note, rel = true, absTol
     second_value: theirs,
     difference_pct: d.toFixed(2),
     result: Math.abs(d) <= limit ? 'agrees' : 'differs_open',
-    checked_by: 'job-shock-review',
+    checked_by: 'reviewer-1',
     checked_on: today,
     note: wbcode + ' ' + year + '. ' + note,
   });

@@ -170,7 +170,7 @@ const unShare = (c, name, y) => {
 };
 
 const rows = [];
-// Review-2 read the same Eurostat tables for some years: those years are theirs, one row is enough.
+// Another reviewer read the same Eurostat tables for some years: those years are theirs, one row is enough.
 const covered = new Set(
   readCsv('data/episodes/checks/second.csv')
     .filter(r => r.check === 'second_source')
@@ -200,7 +200,7 @@ const add = (iso3, indicator, source, rowsOf, tolerance, what, explain) => {
         : Number((theirs / 100).toFixed(5)),
       difference_pct: d.toFixed(2),
       result: Math.abs(d) <= tolerance ? 'agrees' : reason ? 'differs_explained' : 'differs_open',
-      checked_by: 'job-shock-review',
+      checked_by: 'reviewer-1',
       checked_on: today,
       note:
         what +

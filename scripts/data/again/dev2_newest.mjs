@@ -7,7 +7,7 @@ import { readdirSync } from 'node:fs';
 import { agrees, diffPct, download, readCsv, TODAY, writeChecks } from './lib.mjs';
 import { donors, median } from '../lib/fill.mjs';
 
-const BY = 'job-shock-dev-3';
+const BY = 'developer-3';
 const rows = [];
 const add = (fact, check, source, second, explain) => {
   const ok = second !== null && agrees(fact.value, second);

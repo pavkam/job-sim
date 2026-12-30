@@ -73,7 +73,7 @@ for (const [iso, [year, only]] of Object.entries(WANT)) {
   const gva = raw.find((r) => r.REF_AREA === iso && r.TIME_PERIOD === year && r.ACTIVITY === '_T');
   for (const f of mine.filter((x) => !only || only.includes(x.category))) {
     const r = read.get(f.category);
-    const base = { iso3: iso, indicator: f.indicator, category: f.category, check: 'source_reread', second_source_id: 'oecd_nasu', checked_by: 'job-shock-dev-3', checked_on: TODAY };
+    const base = { iso3: iso, indicator: f.indicator, category: f.category, check: 'source_reread', second_source_id: 'oecd_nasu', checked_by: 'developer-3', checked_on: TODAY };
     if (!r) {
       rows.push({ ...base, second_value: '', difference_pct: '', result: 'no_second_source', note: 'Needs a split of a published section; not read again here' + (f.quality === 'estimated' ? ' (ours is ' + f.method_id + ')' : '') });
       continue;

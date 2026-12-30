@@ -82,7 +82,7 @@ await pool(facts, 8, async f => {
     second_value: g,
     difference_pct: d.toFixed(3),
     result,
-    checked_by: 'job-shock-review',
+    checked_by: 'reviewer-1',
     checked_on: '2026-12-29',
     note,
   });

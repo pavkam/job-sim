@@ -14,7 +14,7 @@ export interface Jobs {
   readonly informal: number;
 }
 
-/** Jobs lost less new jobs. Below zero there are more jobs than at the start. */
+/** Jobs lost, minus new jobs. In the app "jobs lost" is always before new jobs and "jobs gone" after them. Below zero there are more jobs than at the start. */
 export const jobsGone = ({ start, working, informal }: Jobs): number => start - working + informal;
 
 /** The same as a part of all who had work at the start. */

@@ -89,7 +89,7 @@ const facts = [];
 const checks = [];
 const src = 'oecd_rs_global';
 const loc = (c) => 'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13 general government, % of GDP, revenue code ' + c;
-const chk = (iso, ind, cat, check, sv, diff, res, note) => checks.push([iso, ind, cat, check, '', sv, diff, res, 'job-shock-research-2', today, note].map(q).join(','));
+const chk = (iso, ind, cat, check, sv, diff, res, note) => checks.push([iso, ind, cat, check, '', sv, diff, res, 'researcher-2', today, note].map(q).join(','));
 for (const [iso, y] of [...newest].sort()) {
   const m = by.get(iso + '|' + y);
   const g = (c) => m.get(c) ?? 0;

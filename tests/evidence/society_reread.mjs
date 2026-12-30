@@ -50,7 +50,7 @@ const push = (f, check, sid, theirs, note, tol, resultOverride) => {
     second_value: theirs ?? '',
     difference_pct: d === null ? '' : d.toFixed(3),
     result,
-    checked_by: 'job-shock-review',
+    checked_by: 'reviewer-1',
     checked_on: today,
     note,
   });

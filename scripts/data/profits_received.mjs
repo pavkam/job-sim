@@ -59,7 +59,7 @@ const r4 = (x) => Math.round(x * 10000) / 10000;
 
 const countries = readTable('data/taxonomy/countries.csv');
 const facts = []; const checks = []; const measured = new Map(); const fromIncome = []; const parts = [];
-const CHECK = { checked_by: 'job-shock-research-3', checked_on: READ };
+const CHECK = { checked_by: 'researcher-3', checked_on: READ };
 for (const c of countries) {
   if (c.iso3 === 'WLD') { continue; }
   const years = yearsOf(c.iso3, 'D_F5_D4S');

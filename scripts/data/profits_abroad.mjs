@@ -111,7 +111,7 @@ for (const file of readdirSync('data/facts').filter(f => f.endsWith('.csv'))) {
 
 const facts = [];
 const checks = [];
-const CHECKED = ['job-shock-research-3', READ];
+const CHECKED = ['researcher-3', READ];
 const measured = new Map();
 const payout = [];
 const equityPart = [];

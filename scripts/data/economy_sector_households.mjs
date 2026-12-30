@@ -56,7 +56,7 @@ const meta = new Map(readFileSync('data/taxonomy/countries.csv', 'utf8').split('
 const facts = [];
 const checks = [];
 const have = new Map(); // sector -> iso -> value
-const chk = (iso, s, check, res, note) => checks.push([iso, 'sector_household_share', s, check, '', '', '', res, 'job-shock-research-2', today, note].map(q).join(','));
+const chk = (iso, s, check, res, note) => checks.push([iso, 'sector_household_share', s, check, '', '', '', res, 'researcher-2', today, note].map(q).join(','));
 let nOwn = 0;
 for (const [g, iso] of Object.entries(GEO)) {
   if (!keep.has(iso)) {

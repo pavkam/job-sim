@@ -104,7 +104,7 @@ for (const [ind, spec] of WANT) {
       const v = none ? 0 : +median(r.d.map((x) => x.v)).toPrecision(6);
       present.get(ind + '|').set(iso, v);
       facts.push([iso, ind, '', v, spec.unit, '2025', 'ours_fill', none ? 'benefit_coverage is 0' : 'Median of ' + r.d.length + ' countries that pay unemployment benefits: ' + r.label, 'estimated', 'm_unemployment_spending', none ? 'Estimated, not measured: nobody is known to get unemployment benefits here' : 'Estimated, not measured; donors have values from different years, reference year 2025'].map(q).join(','));
-      checks.push([iso, ind, '', 'second_source', '', '', '', 'no_second_source', 'job-shock-dev-2', today, 'A guess from other countries: there is nothing to compare it with'].map(q).join(','));
+      checks.push([iso, ind, '', 'second_source', '', '', '', 'no_second_source', 'developer-2', today, 'A guess from other countries: there is nothing to compare it with'].map(q).join(','));
       counts[ind] = (counts[ind] ?? 0) + 1;
       continue;
     }
@@ -128,7 +128,7 @@ for (const [ind, spec] of WANT) {
       const r0 = ratio.get('income').r;
       for (const t of types) {
         facts.push([iso, ind, t, +(((ratio.get(t)?.v ?? 0) / tot) * total).toPrecision(6), spec.unit, '2025', 'ours_fill', 'Median share of the total tax in ' + r0.d.length + ' countries: ' + r0.label, 'estimated', 'm_fill_median', 'Estimated, not measured; scaled to the total tax of the country, which may itself be estimated'].map(q).join(','));
-        checks.push([iso, ind, t, 'second_source', '', '', '', 'no_second_source', 'job-shock-research-2', today, 'A guess from other countries: there is nothing to compare it with'].map(q).join(','));
+        checks.push([iso, ind, t, 'second_source', '', '', '', 'no_second_source', 'researcher-2', today, 'A guess from other countries: there is nothing to compare it with'].map(q).join(','));
       }
       counts[ind] = (counts[ind] ?? 0) + 1;
       continue;
@@ -148,7 +148,7 @@ for (const [ind, spec] of WANT) {
         facts.push([iso, ind, b, +(med[i].v / tot).toPrecision(6), spec.unit, '2025', 'ours_fill', 'Median of ' + r0.d.length + ' countries: ' + r0.label, 'estimated', 'm_fill_median', 'Estimated, not measured; donors have values from different years, reference year 2025'].map(q).join(','));
       });
       if (ind !== 'saving_rate_by_band') {
-        checks.push([iso, ind, 'd10', 'total', '', 1, 0, 'agrees', 'job-shock-research-2', today, 'The ten filled shares are rescaled to add up to 1'].map(q).join(','));
+        checks.push([iso, ind, 'd10', 'total', '', 1, 0, 'agrees', 'researcher-2', today, 'The ten filled shares are rescaled to add up to 1'].map(q).join(','));
       }
       counts[ind] = (counts[ind] ?? 0) + 1;
       continue;
@@ -164,7 +164,7 @@ for (const [ind, spec] of WANT) {
       const cat = key.split('|')[1];
       present.get(key).set(iso, +median(r.d.map((x) => x.v)).toPrecision(6)); // tax types scale to a filled total; never a donor
       facts.push([iso, ind, cat, +median(r.d.map((x) => x.v)).toPrecision(6), spec.unit, '2025', 'ours_fill', 'Median of ' + r.d.length + ' countries: ' + r.label, 'estimated', 'm_fill_median', 'Estimated, not measured; donors have values from different years, reference year 2025'].map(q).join(','));
-      checks.push([iso, ind, cat, 'second_source', '', '', '', 'no_second_source', 'job-shock-research-2', today, 'A guess from other countries: there is nothing to compare it with'].map(q).join(','));
+      checks.push([iso, ind, cat, 'second_source', '', '', '', 'no_second_source', 'researcher-2', today, 'A guess from other countries: there is nothing to compare it with'].map(q).join(','));
       counts[ind] = (counts[ind] ?? 0) + 1;
     }
   }
@@ -292,7 +292,7 @@ for (const [k, m] of filledNow) {
     continue;
   }
   facts.push(['WLD', ind, cat, +(s / w).toPrecision(6), spec.unit, '2025', 'ours_fill', (byWork ? 'Mean weighted by people at work of ' : 'Mean weighted by GDP of ') + m.size + ' countries covering ' + Math.round((w / total) * 100) + (byWork ? '% of the world workforce' : '% of world GDP') + ', filled countries counted; ' + Math.round((wOwn / total) * 100) + '% has a published figure', 'estimated', byWork ? 'm_world_workforce' : 'm_world_weighted', 'Calculated by us, not published for the world'].map(q).join(','));
-  checks.push(['WLD', ind, cat, 'second_source', '', '', '', 'no_second_source', 'job-shock-research-2', today, 'Nothing to compare it with'].map(q).join(','));
+  checks.push(['WLD', ind, cat, 'second_source', '', '', '', 'no_second_source', 'researcher-2', today, 'Nothing to compare it with'].map(q).join(','));
 }
 writeFileSync('data/facts/economy_filled.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
 writeFileSync('data/checks/economy_filled.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.join('\n') + '\n');

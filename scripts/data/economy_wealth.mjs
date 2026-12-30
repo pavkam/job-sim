@@ -27,7 +27,7 @@ for (const l of lines.slice(1)) {
 }
 const facts = [];
 const checks = [];
-const chk = (iso, cat, check, res, note, sv = '', diff = '') => checks.push([iso, 'wealth_share_by_band', cat, check, '', sv, diff, res, 'job-shock-research-2', today, note].map(q).join(','));
+const chk = (iso, cat, check, res, note, sv = '', diff = '') => checks.push([iso, 'wealth_share_by_band', cat, check, '', sv, diff, res, 'researcher-2', today, note].map(q).join(','));
 const best = new Map();
 for (const [k, m] of got) {
   const [iso = '', y = ''] = k.split('|');

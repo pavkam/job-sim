@@ -137,7 +137,9 @@ function Reasons({
           {informal && <p>{informalReason(informal)}</p>}
         </>
       )}
-      <p className={styles.soft}>Below is the GDP of {ownSaid}.</p>
+      <p className={styles.soft}>
+        Jobs gone: jobs lost, minus new jobs. Below is the GDP of {ownSaid}.
+      </p>
     </section>
   );
 }

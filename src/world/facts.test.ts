@@ -43,34 +43,34 @@ function tiny(): WorldRun {
   };
 }
 
-const shareLost = WORLD_FACTS.find(({ id }) => id === 'shareLost')!;
-const jobsLost = inForm(shareLost, 'number');
+const shareGone = WORLD_FACTS.find(({ id }) => id === 'shareGone')!;
+const jobsGone = inForm(shareGone, 'number');
 
-test("the map opens on jobs lost since the start, counted from each country's own start", () => {
-  expect(WORLD_FACTS[0]).toBe(shareLost);
-  expect(jobsLost.id).toBe('jobsLost');
+test("the map opens on jobs gone since the start, counted from each country's own start", () => {
+  expect(WORLD_FACTS[0]).toBe(shareGone);
+  expect(jobsGone.id).toBe('jobsGone');
   const world = tiny();
-  expect(jobsLost.value(world, 0, 2)).toBe(100);
-  expect(jobsLost.value(world, 1, 2)).toBe(0);
+  expect(jobsGone.value(world, 0, 2)).toBe(100);
+  expect(jobsGone.value(world, 1, 2)).toBe(0);
 });
 
 test('colour steps span the whole run, so the same colour means the same in every month', () => {
   const world = tiny();
-  const steps = stepsFor(world, jobsLost);
+  const steps = stepsFor(world, jobsGone);
   expect(steps.lowest).toBe(0);
   expect(steps.highest).toBe(100);
   expect(stepOf(0, steps)).toBe(0);
   expect(stepOf(100, steps)).toBe(4);
-  const start = paintsAt(world, jobsLost, steps, 0);
+  const start = paintsAt(world, jobsGone, steps, 0);
   expect(start.get('AAA')!.colour).toBe(start.get('BBB')!.colour);
-  const end = paintsAt(world, jobsLost, steps, 2);
+  const end = paintsAt(world, jobsGone, steps, 2);
   expect(end.get('AAA')!.colour).not.toBe(end.get('BBB')!.colour);
 });
 
 test('the list holds only large countries that lost something, most first', () => {
   const world = tiny();
-  expect(mostAt(world, jobsLost, 0)).toEqual([]);
-  expect(mostAt(world, jobsLost, 2)).toEqual([{ iso3: 'AAA', value: 100 }]);
+  expect(mostAt(world, jobsGone, 0)).toEqual([]);
+  expect(mostAt(world, jobsGone, 2)).toEqual([{ iso3: 'AAA', value: 100 }]);
 });
 
 test('colours fade through the colours between them', () => {
@@ -142,7 +142,7 @@ function many(countries: readonly { iso3: string; workers: number; lost: number 
   };
 }
 
-test('the share of jobs lost gets equal round steps from zero, set by the large countries', () => {
+test('the share of jobs gone gets equal round steps from zero, set by the large countries', () => {
   // UX's check on the six stories: 14.2% at most gives 3/6/9/12; 16.5% gives 4/8/12/16; 2.1% gives 0.5/1/1.5/2.
   expect(roundBreaks(0.142)).toEqual([0.03, 0.06, 0.09, 0.12]);
   expect(roundBreaks(0.165)).toEqual([0.04, 0.08, 0.12, 0.16]);
@@ -153,7 +153,7 @@ test('the share of jobs lost gets equal round steps from zero, set by the large 
     { iso3: 'USA', workers: 1.6e8, lost: 0.142 },
     { iso3: 'IND', workers: 4e8, lost: 0.01 },
   ]);
-  const steps = stepsFor(world, shareLost);
+  const steps = stepsFor(world, shareGone);
   expect(steps.breaks).toEqual([0.03, 0.06, 0.09, 0.12]);
   expect(steps.lowest).toBe(0);
 });
@@ -163,20 +163,20 @@ test('places whose rank hangs on which publisher we believe stay off the lists, 
     { iso3: 'TKM', workers: 3e6, lost: 0.2 },
     { iso3: 'DEU', workers: 4e7, lost: 0.05 },
   ]);
-  expect(mostAt(world, shareLost, 2).map(({ iso3 }) => iso3)).toEqual(['DEU']);
-  expect(paintsAt(world, shareLost, stepsFor(world, shareLost), 2).has('TKM')).toBe(true);
+  expect(mostAt(world, shareGone, 2).map(({ iso3 }) => iso3)).toEqual(['DEU']);
+  expect(paintsAt(world, shareGone, stepsFor(world, shareGone), 2).has('TKM')).toBe(true);
 });
 
-test('a large country leads the number of jobs lost, a small one the share, and a switch goes from one to the other', () => {
+test('a large country leads the number of jobs gone, a small one the share, and a switch goes from one to the other', () => {
   const world = many([
     { iso3: 'TWN', workers: 1.2e7, lost: 0.2 },
     { iso3: 'USA', workers: 1.6e8, lost: 0.15 },
   ]);
-  const names = (form: Form) => mostAt(world, inForm(shareLost, form), 2).map(({ iso3 }) => iso3);
+  const names = (form: Form) => mostAt(world, inForm(shareGone, form), 2).map(({ iso3 }) => iso3);
   expect(names('share')).toEqual(['TWN', 'USA']);
   expect(names('number')).toEqual(['USA', 'TWN']);
-  expect(shareLost.listName).toBe('Largest share of jobs lost');
-  expect(jobsLost.listName).toBe('Most jobs lost');
+  expect(shareGone.listName).toBe('Largest share of jobs gone');
+  expect(jobsGone.listName).toBe('Most jobs gone');
 });
 
 test('the order fits the numbers of the same month, also when one country overtakes another during the year', () => {
@@ -186,8 +186,8 @@ test('the order fits the numbers of the same month, also when one country overta
   ]);
   // Singapore was ahead a month before.
   world.series.employed[1] = 1e7 * (1 - 0.09);
-  expect(mostAt(world, shareLost, 1).map(({ iso3 }) => iso3)).toEqual(['SGP', 'TWN']);
-  expect(mostAt(world, shareLost, 2).map(({ iso3 }) => iso3)).toEqual(['TWN', 'SGP']);
+  expect(mostAt(world, shareGone, 1).map(({ iso3 }) => iso3)).toEqual(['SGP', 'TWN']);
+  expect(mostAt(world, shareGone, 2).map(({ iso3 }) => iso3)).toEqual(['TWN', 'SGP']);
 });
 
 test('people out of work follow from the rate, which is of everyone who works or looks for work', () => {
@@ -224,24 +224,24 @@ test('who fell back on informal work lost their job too: on the map, in the list
   ]);
   // Of the people of India who lost their job, as many do informal work now as are still without any.
   const turned = { ...world, informal: new Float32Array([0, 12e6, 24e6, 0, 0, 0]) };
-  expect(shareLost.value(turned, 0, 2)).toBeCloseTo(0.08, 6);
-  expect(shareLost.value(turned, 1, 2)).toBeCloseTo(0.14, 6);
-  expect(jobsLost.value(turned, 0, 2)! / 1e6).toBeCloseTo(48, 3);
+  expect(shareGone.value(turned, 0, 2)).toBeCloseTo(0.08, 6);
+  expect(shareGone.value(turned, 1, 2)).toBeCloseTo(0.14, 6);
+  expect(jobsGone.value(turned, 0, 2)! / 1e6).toBeCloseTo(48, 3);
   // By number India now stands before the United States.
-  expect(mostAt(turned, jobsLost, 2).map(({ iso3 }) => iso3)).toEqual(['IND', 'USA']);
-  expect(mostAt({ ...world, informal: new Float32Array(6) }, jobsLost, 2)[0]?.iso3).toBe('IND');
-  expect(shareLost.note!(turned, 0, 2)).toBe('Of these people, 50% now do informal work');
-  expect(shareLost.note!(turned, 1, 2)).toBeUndefined();
+  expect(mostAt(turned, jobsGone, 2).map(({ iso3 }) => iso3)).toEqual(['IND', 'USA']);
+  expect(mostAt({ ...world, informal: new Float32Array(6) }, jobsGone, 2)[0]?.iso3).toBe('IND');
+  expect(shareGone.note!(turned, 0, 2)).toBe('Of these people, 50% now do informal work');
+  expect(shareGone.note!(turned, 1, 2)).toBeUndefined();
   const { steps, what } = behindList({
     world: turned,
-    topic: shareLost,
+    topic: shareGone,
     form: 'number',
     countries: ['IND', 'USA'],
     entry: 2,
     when: 'March 2027',
     nameOf: iso3 => iso3,
   });
-  expect(what).toContain('New jobs are taken off');
+  expect(what).toContain('Jobs lost, minus new jobs.');
   expect(what).toContain('now do informal work count too');
   // What it says there leads to the number: 600 - 552 = 48.
   expect(steps[0]).toEqual({

@@ -14,7 +14,7 @@ import { parseLine } from './lib/csv.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const TODAY = '2026-12-29';
-const WHO = 'job-shock-dev-2';
+const WHO = 'developer-2';
 const quote = text => (/[",\n]/.test(String(text)) ? `"${String(text).replaceAll('"', '""')}"` : String(text));
 mkdirSync('data/raw/economy', { recursive: true });
 

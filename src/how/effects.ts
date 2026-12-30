@@ -210,6 +210,10 @@ const SAID: Readonly<Record<string, Said>> = {
     percent,
     'Some years after losing a formal job, # of people work informally; the others are out of work.',
   ],
+  informal_pay_gap: [
+    percent,
+    'The same person earns # less an hour in informal work than in a formal job.',
+  ],
   informal_pay_crowding: [
     value => percent(Math.abs(value) * 0.1),
     'When a tenth more people look for informal work, informal pay falls by # for some years.',

@@ -26,7 +26,7 @@ const add = (iso3, indicator, theirs, diff, result, note) => {
     second_value: theirs,
     difference_pct: diff,
     result,
-    checked_by: 'job-shock-review',
+    checked_by: 'reviewer-1',
     checked_on: '2026-12-29',
     note,
   });

@@ -1174,6 +1174,14 @@ export const INDICATORS = [
     what: 'Boys born for each girl born',
   },
   {
+    id: 'informal_share_nonfarm',
+    unit: 'share',
+    by: '',
+    topic: 'labour',
+    need: 'app',
+    what: 'Share of workers outside farming in informal work',
+  },
+  {
     id: 'fund_returns_share_revenue',
     unit: 'share',
     by: '',

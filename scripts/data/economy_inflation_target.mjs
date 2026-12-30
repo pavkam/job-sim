@@ -85,7 +85,7 @@ const missing = [];
 const add = (iso3, share, source, locator, method, note) => {
   facts.push([iso3, 'inflation_target', '', String(+share.toPrecision(4)), 'share', READ.slice(0, 4), source, locator, 'measured', method, note].map(q).join(','));
   const ok = share >= 0 && share <= 0.2;
-  checks.push([iso3, 'inflation_target', '', 'range', '', '', '', ok ? 'no_second_source' : 'differs_open', 'job-shock-research-2', READ, ok ? 'Between 0% and 20% a year; read on one page of the central bank, no second source read' : 'Outside 0% to 20% a year'].map(q).join(','));
+  checks.push([iso3, 'inflation_target', '', 'range', '', '', '', ok ? 'no_second_source' : 'differs_open', 'researcher-2', READ, ok ? 'Between 0% and 20% a year; read on one page of the central bank, no second source read' : 'Outside 0% to 20% a year'].map(q).join(','));
 };
 for (const [iso, c, lo, hi, , url, quote, note] of TARGETS) {
   const text = pageText(iso, url);

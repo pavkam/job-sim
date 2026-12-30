@@ -52,7 +52,7 @@ for (const f of facts) {
     second_value: w,
     difference_pct: d.toFixed(3),
     result,
-    checked_by: 'job-shock-review',
+    checked_by: 'reviewer-1',
     checked_on: '2026-12-29',
     note:
       'UN World Population Prospects 2024, medium variant, ' +

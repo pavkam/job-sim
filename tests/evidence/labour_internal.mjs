@@ -12,7 +12,7 @@ const orow = (iso3, indicator, category, check, second_value, difference_pct, re
     second_value,
     difference_pct,
     result,
-    checked_by: 'job-shock-review',
+    checked_by: 'reviewer-1',
     checked_on: today,
     note,
   });

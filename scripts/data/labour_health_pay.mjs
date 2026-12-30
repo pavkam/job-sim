@@ -41,7 +41,7 @@ for (const cat of ['doctors', 'nurses']) {
 // sensible average: doctors and nurses against the group's pay
 const tot = facts.length; let high = 0; for (const f of facts) { const p = parentPay.get(f.iso3); if (f.value > 6 * p || f.value < 0.15 * p) { high++; } }
 const isos = [...new Set(facts.map((f) => f.iso3))].sort();
-for (const iso of isos) { checks.push([iso, 'pay_by_occupation', '', 'range', '', '', '', facts.filter((f) => f.iso3 === iso).every((f) => f.value > 0.1 && f.value < 20) ? 'agrees' : 'differs_open', 'job-shock-research', '2026-12-29', 'Doctors and nurses pay between 0.1 and 20 times the average.']); }
+for (const iso of isos) { checks.push([iso, 'pay_by_occupation', '', 'range', '', '', '', facts.filter((f) => f.iso3 === iso).every((f) => f.value > 0.1 && f.value < 20) ? 'agrees' : 'differs_open', 'researcher-1', '2026-12-29', 'Doctors and nurses pay between 0.1 and 20 times the average.']); }
 writeFileSync('data/facts/labour_health_pay.csv', FH.join(',') + '\n' + facts.map((r) => FH.map((h) => quote(r[h])).join(',')).join('\n') + '\n');
 writeFileSync('data/checks/labour_health_pay.csv', ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'].join(',') + '\n' + checks.map((c) => c.map(quote).join(',')).join('\n') + '\n');
 const d = (i, c) => facts.find((f) => f.iso3 === i && f.category === c)?.value;

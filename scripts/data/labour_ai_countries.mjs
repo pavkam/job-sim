@@ -10,7 +10,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const RAW = 'data/raw/uptake';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
-const ME = 'job-shock-research';
+const ME = 'researcher-1';
 const today = new Date().toISOString().slice(0, 10);
 const IMF = 'https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/';
 
