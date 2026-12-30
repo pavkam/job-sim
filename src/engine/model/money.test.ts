@@ -25,6 +25,7 @@ const RULES: Record<string, number> = {
   qe_points: 1.2,
   rate_on_gdp_slump: 0.6,
   rate_unemployment_fade: 0.01,
+  bank_gap_unsure: 0.01,
   rate_on_gdp: -0.006,
   cost_price_pass_through: 0.85,
   household_loan_years: 18,
@@ -187,16 +188,17 @@ describe('money', () => {
     expect(now.policyRate).toBe(0);
     expect(run('target', 0.1, 120).policyRate).toBe(0);
     // It moves to the rate that closes the gap over the 18 months until its rate is felt in full: with 1% of the
-    // people out of work and 0.6% of GDP per point of rate, 1/0.6 points over 18 months. The first month in full, then by less,
-    // since a part of its help is on its way.
+    // people out of work and 0.6% of GDP per point of rate, 1/0.6 points over 18 months. In full once it hears of unsold goods, a
+    // month after the shock, then by less, since a part of its help is on its way.
     const money = begin(CURRENCIES.target, { ...setup, months: 12 });
     for (let m = 1; m <= 12; m++) {
       money.step(m, NOBODY_INFORMAL, bookWith(0.01));
     }
     const closing = money.finish!().policyRate!.causes.find(({ id }) => id === 'sales')!.values;
-    expect(closing[1]).toBeCloseTo(-0.01 / 0.6 / CLOSE_WITHIN, 10);
+    expect(closing[1]).toBe(0);
+    expect(closing[2]).toBeCloseTo(-0.01 / 0.6 / CLOSE_WITHIN, 10);
     expect(closing[12]! - closing[11]!).toBeLessThan(0);
-    expect(closing[12]! - closing[11]!).toBeGreaterThan(closing[1]!);
+    expect(closing[12]! - closing[11]!).toBeGreaterThan(closing[2]!);
     // Cheaper money pushes spending and investment up, by their shares.
     expect(now.spendingPush).toBeGreaterThan(0);
     expect(now.spendingPush / now.investmentPush).toBeCloseTo(3, 6);
@@ -275,6 +277,27 @@ describe('money', () => {
     }
     return gaps;
   };
+
+  it('cuts less for people the nearer goods are to sold out, without a jump on the way to a shortage', () => {
+    /** What the bank leans on with 5% of the people out of work beyond the usual and goods this far from what can be made. */
+    const leansOn = (unsold: number) => {
+      const money = beginMoney(CURRENCIES.target, { ...setup, gap: () => unsold });
+      money.step(1, NOBODY_INFORMAL, bookWith(0.05));
+      money.step(2, NOBODY_INFORMAL, bookWith(0.05));
+      return money.told().outputGap;
+    };
+    expect(leansOn(-0.03)).toBeCloseTo(-0.05, 12);
+    expect(leansOn(-0.01)).toBeCloseTo(-0.05, 12);
+    expect(leansOn(-0.005)).toBeCloseTo(-0.025, 12);
+    expect(leansOn(-1e-6)).toBeCloseTo(0, 5);
+    expect(leansOn(1e-6)).toBeCloseTo(0, 5);
+    expect(leansOn(0.02)).toBeCloseTo(0.02, 12);
+    // A small slump counts in full where as much is unsold as people are idle, however unsure the bank is.
+    const money = beginMoney(CURRENCIES.target, { ...setup, gap: () => -0.004 });
+    money.step(1, NOBODY_INFORMAL, bookWith(0.004));
+    money.step(2, NOBODY_INFORMAL, bookWith(0.004));
+    expect(money.told().outputGap).toBeCloseTo(-0.004, 12);
+  });
 
   it('closes a gap that would last, and hardly passes it on the way', () => {
     const gaps = lastingGap('target', 240);

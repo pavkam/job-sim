@@ -102,6 +102,7 @@ export const LINKS: readonly ModelLink[] = [
       'rate_floor',
       'qe_points',
       'rate_unemployment_fade',
+      'bank_gap_unsure',
       'rate_on_gdp',
       'rate_on_gdp_slump',
     ],
@@ -373,7 +374,7 @@ export const LIMITS: readonly { readonly simple: string; readonly lost: string }
   },
   {
     simple:
-      'Once goods are short, a central bank here looks only at that, and no longer at people out of work.',
+      'The nearer goods are to sold out, the less a central bank here cuts for people out of work. Once goods are short, it looks only at that.',
     lost: 'A steady course. Brazil, Colombia and some others go up and down in waves of about 1% that aren’t real.',
   },
   {

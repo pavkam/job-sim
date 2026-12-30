@@ -1,0 +1,39 @@
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li,
+.whole {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: var(--space-1) 0;
+  border-top: 1px solid var(--line);
+  column-gap: var(--space-2);
+}
+
+.steps li:last-child {
+  border-top-color: var(--ink);
+}
+
+.steps strong,
+.whole strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.formula,
+.numbers {
+  grid-column: 1 / -1;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}
+
+.numbers {
+  font-variant-numeric: tabular-nums;
+}
+
+.whole {
+  margin: var(--space-2) 0 0;
+}

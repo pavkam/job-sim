@@ -25,6 +25,8 @@ test('a number that begins with an estimate is marked, and one that only uses it
     // Both are average pay times a share of it.
     'medianPay',
     'topTenthPay',
+    // What people need is a part of all pay, and that part is said as average pay.
+    'povertyLine',
   ]);
   const line = {
     ...known,
@@ -45,7 +47,7 @@ test('the sheet behind a number names the records that decide about its sign', a
       month: 0,
       figure: isMetric(id) ? { of: 'metric', id } : { of: 'earn', id },
     });
-    const named = facts.map(({ indicator }) => indicator);
+    const named = facts.flatMap(({ indicator, key }) => [indicator, key]);
     expect(named, id).toEqual(expect.arrayContaining([...STARTS_FROM[id]!]));
   }
 });

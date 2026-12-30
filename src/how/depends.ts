@@ -306,6 +306,7 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   rate_on_gdp_slump: 'How much less the rate does in a slump',
   rate_unemployment_fade:
     'How far above what people expect inflation may stand before the bank stops cutting for the jobless',
+  bank_gap_unsure: 'How exactly a central bank knows how much stays unsold',
   rate_on_gdp: 'How much a higher interest rate holds back spending',
   wealth_effect_housing: 'How much less people spend when their homes lose value',
   wealth_effect_stocks: 'How much less people spend when their shares lose value',

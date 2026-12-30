@@ -59,9 +59,9 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Start | Month 12 | Month 60 |
 | --- | --- | --- | --- |
-| House prices | 100 | 99.5 | 99.3 |
-| Home loans in default | 0.63% | 0.98% | 1.15% |
-| Bad loans | 0.96% | 1.29% | 1.37% |
+| House prices | 100 | 99.5 | 99.2 |
+| Home loans in default | 0.63% | 0.98% | 1.27% |
+| Bad loans | 0.96% | 1.29% | 1.45% |
 | Empty office space | 22.5% | 22.8% | 23.1% |
 
 Most of the rise in defaults comes from borrowers with work whose homes lost value, because in the United States the model lets them all walk away (`price_fall_alone` = 1).

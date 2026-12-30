@@ -896,6 +896,10 @@ const SAID: Readonly<Record<string, Said>> = {
     value => points(value * 100),
     'Where inflation stands # above what people expect, the central bank cuts less for the jobless, and from twice that not at all.',
   ],
+  bank_gap_unsure: [
+    percent,
+    'A central bank may be wrong by # of GDP about how much stays unsold. The nearer goods are to sold out, the less it cuts for the jobless.',
+  ],
   rate_floor: [percent, 'The central bank sets its rate no lower than #.'],
   debt_abroad_premium: [
     points,

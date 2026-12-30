@@ -1,10 +1,10 @@
 /** Which numbers on Watch begin with an estimate of ours. They carry the ≈ where they stand, like every estimate in the app. */
-import type { Country, IndicatorId, MetricId, SimulatedFigure } from '../contract';
+import type { Country, FactKey, MetricId, SimulatedFigure } from '../contract';
 
 export type EarnId = Extract<SimulatedFigure, { of: 'earn' }>['id'];
 
 /** The records that a number starts from: before the first job is lost it is these, multiplied. */
-export const STARTS_FROM: Partial<Readonly<Record<MetricId | EarnId, readonly IndicatorId[]>>> = {
+export const STARTS_FROM: Partial<Readonly<Record<MetricId | EarnId, readonly FactKey[]>>> = {
   employed: ['workforce', 'unemployment_rate'],
   gdp: ['gdp'],
   consumption: ['gdp', 'household_consumption'],
@@ -17,7 +17,18 @@ export const STARTS_FROM: Partial<Readonly<Record<MetricId | EarnId, readonly In
   gini: ['income_share_by_band'],
   medianPay: ['average_pay', 'pay_spread_within'],
   topTenthPay: ['average_pay', 'pay_spread_within'],
-  povertyLine: ['poverty_line'],
+  // As src/engine/traced.ts works it out. Its (i) lists the same records.
+  povertyLine: [
+    'poverty_line',
+    'population',
+    'population_by_age:65_plus',
+    'pension_coverage',
+    'gdp',
+    'labour_share',
+    'tax_by_type:income',
+    'tax_by_type:social',
+    'average_pay',
+  ],
   belowPovertyLine: ['below_poverty_line'],
 };
 

@@ -41,6 +41,7 @@ import { PLACE_EFFECTS } from './model/causes';
 import { effectRows, markBorrowed } from './model/effects';
 import { movesAt } from './moves';
 import { TAXONOMY } from './taxonomy';
+import { tracePovertyLine } from './traced';
 
 const JOBS: readonly IndicatorId[] = ['workforce', 'unemployment_rate', 'employment_by_group'];
 /** What someone lives on when unemployment benefits have ended. */
@@ -303,6 +304,10 @@ const LINE_FACTS: readonly IndicatorId[] = [
   'employment_by_group',
   'population_by_age',
   'pension_coverage',
+  'gdp',
+  'labour_share',
+  'tax_by_type',
+  'average_pay',
 ];
 const EARN_FACTS: Readonly<Record<EarnId, readonly IndicatorId[]>> = {
   medianPay: ['pay_median', ...PAY_SPREAD],
@@ -593,6 +598,10 @@ export function explainRun(
   const { title, what, unit, values, metric } = pick(run, figure, country.iso3 === WORLD);
   const value = values[month] ?? 0;
   const before = values[0] ?? 0;
+  const worked =
+    figure.id === 'povertyLine'
+      ? tracePovertyLine(value, key => recordOf(country, key, sources))
+      : undefined;
   const own =
     figure.of === 'people' && !isGroup(figure.id)
       ? { facts: PLACE_FACTS[figure.id], effects: PLACE_EFFECTS[figure.id] }
@@ -671,9 +680,10 @@ export function explainRun(
       ...(figure.of === 'occupation' ? OCCUPATION_FACTS : []).flatMap(
         id => recordOf(country, factKey(id, figure.id), sources) ?? [],
       ),
+      ...(worked?.records ?? []),
       ...[
         ...new Set([
-          ...own.facts,
+          ...(worked === undefined ? own.facts : []),
           ...(tier === undefined ? [] : WHO_BUYS),
           ...(figure.of === 'earn' ? [] : FACTS[metric]),
           ...(hasArriving ? [ARRIVING] : []),
@@ -688,6 +698,7 @@ export function explainRun(
       .map(effect => markBorrowed(effect, country))
       .map(effect => withSources(effect, sources.library)),
     causes,
+    ...(worked && { traced: worked.traced }),
     ...(figure.of === 'metric' && {
       equations: (EQUATIONS_OF[figure.id] ?? []).flatMap(({ label, says }) => {
         const equation = sources.library.equations?.[label];

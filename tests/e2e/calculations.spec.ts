@@ -4,6 +4,31 @@ import { parseShown, watchProblems } from './helpers';
 const NUMBER = /^(?=.*\d)[+\u2212-]?\$?[\d,]+(?:\.\d+)?\s*(k|m|million|billion|trillion)?%?$/i;
 const signed = (line: string) => (/^[\u2212-]/.test(line.trim()) ? -1 : 1);
 
+type Range = readonly [least: number, most: number];
+
+/** All that a shown number can stand for: "39.2%" is 0.3915 to 0.3925. */
+function asRange(text: string): Range {
+  const { value, tolerance } = parseShown(text);
+  const part = text.trim().endsWith('%') ? 100 : 1;
+  return [(value - tolerance) / part, (value + tolerance) / part];
+}
+
+/** All that "342 million × 18.4% × 100%" can come to. A line has signs of one kind: × and ÷, or −. */
+function rangeOf(line: string): Range {
+  const [first, ...rest] = line.split(/ (?=[×÷−] )/);
+  return rest.reduce<Range>((all, next) => {
+    const [least, most] = asRange(next.slice(2));
+    switch (next[0]) {
+      case '×':
+        return [all[0] * least, all[1] * most];
+      case '÷':
+        return [all[0] / most, all[1] / least];
+      default:
+        return [all[0] - most, all[1] - least];
+    }
+  }, asRange(first!));
+}
+
 for (const iso of ['USA', 'DEU', 'IND', 'NGA', 'BRA']) {
   test(
     'watch ' + iso + ': every (i) calculation adds up to the number it explains',
@@ -55,7 +80,25 @@ for (const iso of ['USA', 'DEU', 'IND', 'NGA', 'BRA']) {
               'Effects behind it',
             ].includes(line),
         );
-        if (from >= 0 && end > from && lines.slice(from, end).some(line => line.includes('÷'))) {
+        if (lines.includes('All in one formula')) {
+          // Each step stands as its name, what comes out, the formula in words, and the same in numbers.
+          const calculations = lines.flatMap((line, i) =>
+            i > from && / [×÷−] /.test(line) && line.split(/ [×÷−] /).every(one => NUMBER.test(one))
+              ? [{ line, result: lines[i - 2]! }]
+              : [],
+          );
+          expect(calculations.length, name + ': its steps').toBeGreaterThan(2);
+          for (const { line, result } of calculations) {
+            const [least, most] = rangeOf(line);
+            const [from0, to0] = asRange(result);
+            expect(least <= to0 && most >= from0, name + ': ' + line + ' = ' + result).toBe(true);
+          }
+          checked++;
+        } else if (
+          from >= 0 &&
+          end > from &&
+          lines.slice(from, end).some(line => line.includes('÷'))
+        ) {
           // A ratio, as the highest fifth over the lowest: the two shares divide into the result.
           const shown = lines.slice(from, end);
           const shares = shown.filter(line => /^[\d.]+%$/.test(line)).map(line => parseFloat(line));

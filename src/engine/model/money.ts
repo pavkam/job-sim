@@ -141,6 +141,8 @@ export function readMoneyRules(effects: Effects) {
     onGdp: effects.of('rate_on_gdp'),
     inSlump: effects.of('rate_on_gdp_slump'),
     fade: effects.of('rate_unemployment_fade'),
+    /** How far off a bank's own reading of unsold goods may be, as a share of GDP. */
+    gapUnsure: Math.max(1e-6, effects.of('bank_gap_unsure')),
     passOn: effects.of('cost_price_pass_through'),
     /** Months of a gap between the rates of two banks that people reckon with, all added up while it fades. */
     gapLasts: effects.of('rate_gap_lasts_months'),
@@ -172,7 +174,13 @@ const RATE_CAUSES = {
   sales: {
     up: 'Companies sell more than they can make, so the central bank raises its rate',
     down: 'Companies sell less than they could make, so the central bank lowers its rate until they sell it',
-    effects: ['rate_on_gdp', 'rate_unemployment_fade', 'rate_on_gdp_slump', 'qe_points'],
+    effects: [
+      'rate_on_gdp',
+      'rate_unemployment_fade',
+      'bank_gap_unsure',
+      'rate_on_gdp_slump',
+      'qe_points',
+    ],
   },
   floor: {
     up: 'The rate cannot go lower than its floor',
@@ -322,11 +330,16 @@ function moving(
     // Two gaps. A company asks less for goods that it could really make and can't sell. A bank looks at what the country could make with
     // its people at work: who is out of work beyond the usual is idle however few machines are left, since machines can be bought and
     // a low rate is what gets them bought. Where more is asked for than can be made, cheaper money brings nobody work, only dearer
-    // goods, so then it raises. Fewer people out of work than usual let it take back its help, and no more than that: machines may make
-    // all that is asked for.
+    // goods, so then it raises. A bank knows only roughly how near to sold out companies are. Within what it can't tell, the nearer
+    // they are, the less it cuts for people, so it goes over from the one to the other and never jumps. Fewer people out of work than
+    // usual let it take back its help, and no more than that: machines may make all that is asked for.
     const outputGap = month > 1 ? (setup.gap?.() ?? 0) : 0;
     const short = Math.max(0, outputGap);
-    const forBank = short > 0 ? short : -gap / (1 - (setup.unemployment0 ?? 0));
+    const people = -gap / (1 - (setup.unemployment0 ?? 0));
+    // Never less than the unsold goods that it sees call for by themselves: a small slump is closed like a large one.
+    const notSold = Math.max(0, -outputGap);
+    const surelyUnsold = Math.min(1, notSold / Math.min(e.gapUnsure, Math.max(1e-9, -people)));
+    const forBank = short > 0 ? short : people * (people < 0 ? surelyUnsold : 1);
     // Expectations hold most of a change in inflation at the target, and follow the rest within about a year.
     at.expected += ((1 - e.anchoring) * at.inflation - at.expected) / 12;
     // Companies that make the same with fewer people pass a part of the pay they save on to their buyers, over some years. Where more

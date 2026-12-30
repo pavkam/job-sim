@@ -295,8 +295,10 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
   const hasPolicies = usePolicyHere(run);
   const isListOpen = usePanel(state => state.list);
   const bandPill = hasPolicies && narrow;
-  // The whole world has a menu of countries in its place, on the map and beside the people.
-  const bandMenu = narrow && run.scenario.where === WORLD;
+  const world = useWorldRun();
+  const shock = useShockFrom();
+  // The whole world has a menu of countries in its place, on the map and beside the people. With a shock in one country it has none.
+  const bandMenu = narrow && run.scenario.where === WORLD && shock === null;
   // In a low window the middle column has no room for the list either.
   const isSheet = narrow || low;
   const sheetList = hasPolicies && isListOpen && isSheet;
@@ -365,8 +367,6 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
       was = playing;
     });
   }, [clock, other, run]);
-  const world = useWorldRun();
-  const shock = useShockFrom();
   const [mode, setMode] = useState<WorldMode>('map');
   const asked = useAsked(run);
   // Not when only one country is hit: the simulator has ranges for a country alone and for the whole world.

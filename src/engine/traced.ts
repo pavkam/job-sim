@@ -1,0 +1,142 @@
+/**
+ * Numbers that are worked out before a run, made again from the records of a country with their sources, so that the (i) can show the
+ * formula, every step and the error as the number itself knows them.
+ */
+import type { FactKey, FactRecord, Traced, Unit } from '../contract';
+import { povertyLineAsPay } from '../../model/figures/povertyLine';
+import {
+  estimated,
+  measured,
+  modelled,
+  source,
+  type Known,
+  type Single,
+  type Unit as KitUnit,
+} from '../../model/kit/number';
+import { formulaOf, stepsOf, type Saying } from '../../model/kit/trace';
+
+/** Reads one record as a number with its source. */
+type Read = <U extends KitUnit>(key: FactKey, unit: U) => Known<U>;
+
+/** A country lacks a record, so nothing can be shown. */
+class Missing extends Error {}
+
+function reading(recordOf: (key: FactKey) => FactRecord | undefined, used: FactRecord[]): Read {
+  return (key, unit) => {
+    const record = recordOf(key);
+    if (record?.source === undefined) {
+      throw new Missing(key);
+    }
+    used.push(record);
+    const { title, publisher, url, accessed: read } = record.source;
+    const from = source({ title, publisher, url, read }).at(record.locator, record.year);
+    const is = { unit, value: record.value };
+    if (record.quality === 'estimated') {
+      const method = record.method ?? { title: 'Our estimate', explanation: record.note };
+      return estimated(is, method, from);
+    }
+    return (record.quality === 'measured' ? measured : modelled)(is, from);
+  };
+}
+
+const UNITS: Readonly<Partial<Record<KitUnit, Unit>>> = {
+  people: 'people',
+  'dollars a year': 'usd_per_year',
+  'dollars a year each': 'usd_per_year',
+  share: 'share',
+  'of GDP': 'share_of_gdp',
+  ratio: 'ratio',
+};
+interface Amount {
+  readonly value: number;
+  readonly unit: Unit;
+}
+const amount = ({ value, unit }: Single): Amount => {
+  const own = UNITS[unit];
+  if (own === undefined) {
+    throw new Error(`The app has no way to say ${unit}`);
+  }
+  return { value, unit: own };
+};
+
+/** The names that stand as ⟨name⟩ in a formula. */
+const namesIn = (text: string): string[] => [...text.matchAll(/⟨(.+?)⟩/g)].map(([, name]) => name!);
+
+function tracedFrom(result: Single): Traced {
+  const { atLeast, adds, notStated } = result.error();
+  const named = new Map<string, Amount>();
+  const twice = new Set<string>();
+  const keep = (name: string, one: Single): void => {
+    const known = named.get(name);
+    if (known !== undefined && known.value !== one.value) {
+      twice.add(name);
+    }
+    named.set(name, amount(one));
+  };
+  // The app writes the numbers, so a formula only says where each one goes.
+  const saying: Saying = (one, name) => {
+    keep(name, one);
+    return `⟨${name}⟩`;
+  };
+  const steps = stepsOf(result, saying).flatMap(({ name, of, formula, numbers }) => {
+    if (formula === undefined || numbers === undefined) {
+      return [];
+    }
+    keep(name, of);
+    return [{ name, formula, numbers }];
+  });
+  const whole = formulaOf(result, saying);
+  // A record also has a name of its own, which no formula uses.
+  const used = new Set([
+    ...steps.flatMap(({ name, numbers }) => [name, ...namesIn(numbers)]),
+    ...namesIn(whole.text),
+  ]);
+  const double = [...used].find(name => twice.has(name));
+  if (double !== undefined) {
+    throw new Error(`Two numbers of one formula are called "${double}"`);
+  }
+  return {
+    steps,
+    whole,
+    amounts: Object.fromEntries([...named].filter(([name]) => used.has(name))),
+    error: atLeast,
+    inputs: adds.length + notStated.length,
+    withoutError: notStated.length,
+  };
+}
+
+/** Closer than this it is the same number: the kinds of tax are published with six digits. */
+const SAME = 1e-4;
+
+/**
+ * The poverty line as pay before tax, with the records it was made of. Undefined where one is missing, or where the run has another
+ * number: it holds taxes and pensioners within limits, and an answer may change the taxes.
+ */
+export function tracePovertyLine(
+  inRun: number,
+  recordOf: (key: FactKey) => FactRecord | undefined,
+): { readonly traced: Traced; readonly records: readonly FactRecord[] } | undefined {
+  const records: FactRecord[] = [];
+  const read = reading(recordOf, records);
+  try {
+    const result = povertyLineAsPay({
+      everyone: read('population', 'people'),
+      old: read('population_by_age:65_plus', 'share'),
+      oldWithPension: read('pension_coverage', 'share'),
+      line: read('poverty_line', 'dollars a year each'),
+      gdp: read('gdp', 'dollars a year'),
+      pay: read('labour_share', 'of GDP'),
+      incomeTax: read('tax_by_type:income', 'of GDP'),
+      contributions: read('tax_by_type:social', 'of GDP'),
+      averagePay: read('average_pay', 'dollars a year each'),
+    });
+    return Math.abs(result.value / inRun - 1) < SAME
+      ? { traced: tracedFrom(result), records }
+      : undefined;
+  } catch (error) {
+    if (error instanceof Missing) {
+      return undefined;
+    }
+    throw error;
+  }
+}

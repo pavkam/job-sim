@@ -264,12 +264,8 @@ describe('the way back from a lasting fall of demand', () => {
       }
     }
     // Japan: its rate starts near 0 and is soon at its floor, so nothing stops prices that fall a little each year, and after 30 years
-    // its money rises too. Brazil: lenders spend the interest on a debt that grows by its own interest, and nobody pays for it until the
-    // state answers its debt.
-    expect(moving.map(one => one.split(':')[0])).toEqual([
-      'JPN, output kept 1',
-      'BRA, output kept 0',
-    ]);
+    // its money rises too.
+    expect(moving.map(one => one.split(':')[0])).toEqual(['JPN, output kept 1']);
     expect([...kinds].sort()).toEqual([
       'basket',
       'dollarised',

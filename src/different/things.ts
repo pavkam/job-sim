@@ -409,7 +409,8 @@ export const THINGS: readonly Thing[] = [
     isKnownFor: false,
     more: {
       say: percent('', ' of what its economy earns goes to those who work.'),
-      why: { text: 'So more is lost when jobs go.', then: 'lower', of: 'gdp' },
+      // Iceland's bank starts with a high rate, and cuts more the more is lost.
+      why: { text: 'So more is lost when jobs go.', then: 'lower', of: 'gdp', except: ['ISL'] },
     },
   },
 ];

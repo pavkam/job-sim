@@ -36,7 +36,7 @@ Which effects matter most, ours or not, found by moving each from its low to its
 
 | Effect | Ours | GDP lost at its low and high |
 | --- | --- | --- |
-| `rate_on_gdp` | no | 6.5% to 1.4% |
+| `rate_on_gdp` | no | 6.5% to 1.3% |
 | `capital_gap_months` | no | 1.2% to 5.1% |
 | `credit_tightening` | yes | 3.7% to 7.1% |
 | `mortgage_arrears_without_work` | yes | 3.9% to 7.0% |

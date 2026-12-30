@@ -13,6 +13,7 @@ import { Method } from './Method';
 import { richestWords } from './richest';
 import { roughChange, roughMoney } from '../stage/rough';
 import { useInformal, useRough, useStudies } from './studies';
+import { Traced } from './Traced';
 import {
   baselineOf,
   changeWords,
@@ -102,13 +103,16 @@ export function Origin({ question, what, explanation }: Props) {
       <p className={styles.soft}>
         {`${said}${/[.!?]$/.test(said) ? '' : '.'} `}
         {simulated &&
-          (facts.length > 0
-            ? 'This is a simulation built on the records below, not a forecast.'
-            : 'This is a simulation, not a forecast.')}
+          (explanation.traced
+            ? 'It is worked out from the records below and stands still in a run.'
+            : facts.length > 0
+              ? 'This is a simulation built on the records below, not a forecast.'
+              : 'This is a simulation, not a forecast.')}
       </p>
 
       {!simulated && steps.length > 0 && <Method steps={steps} />}
-      {simulated && steps.length > 0 && (
+      {explanation.traced && <Traced traced={explanation.traced} />}
+      {simulated && !explanation.traced && steps.length > 0 && (
         <section>
           <h3>How it was worked out</h3>
           <ol className={styles.steps}>

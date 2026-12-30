@@ -77,16 +77,20 @@ const row = (all: readonly Written[], sign: string): MathNode => [
 const between = (all: readonly Written[], sign: string): string =>
   all.map(({ text }) => text).join(` ${sign} `);
 
-/** Writes out one calculation. Numbers with a name of their own stand in it by that name, or by their value. */
-function written(one: Single, leaf: (one: Single) => Written, top = true): Written {
+/**
+ * Writes out one calculation. Numbers with a name of their own stand in it by that name, or by their value. With `whole` it goes on
+ * through all of them to the numbers that were given.
+ */
+function written(one: Single, leaf: (one: Single) => Written, whole = false, top = true): Written {
   const { how, of } = one.made;
-  if (how === 'given' || how === 'exact' || (how === 'named' && !top)) {
+  const goesOn = top || (whole && isWorkedOut(one));
+  if (how === 'given' || how === 'exact' || (how === 'named' && !goesOn)) {
     return leaf(one);
   }
   if (how === 'named') {
-    return written(of[0]!, leaf);
+    return written(of[0]!, leaf, whole);
   }
-  const inside = of.map(each => written(each, leaf, false));
+  const inside = of.map(each => written(each, leaf, whole, false));
   if (how === 'over') {
     const [a, b] = inside as [Written, Written];
     return {
@@ -101,19 +105,36 @@ function written(one: Single, leaf: (one: Single) => Written, top = true): Writt
   const parts = inside.map((each, k) => bracketed(each, how === 'minus' && k > 0 ? 2 : needs));
   return { text: between(parts, sign), math: row(parts, sign), holds };
 }
+/** Whether there is a calculation behind it, under whatever names. */
+const isWorkedOut = ({ made: { how, of } }: Single): boolean =>
+  how === 'named' ? isWorkedOut(of[0]!) : how !== 'given' && how !== 'exact';
 const byName = (one: Single): Written => ({
   text: nameOf(one),
   math: ['mtext', {}, nameOf(one)],
   holds: 3,
 });
-const byValue = (one: Single): Written => ({
-  text: say(one.value, one.unit),
-  math: ['mn', {}, say(one.value, one.unit)],
-  holds: 3,
-});
+/** How a number is written where it stands in a formula. */
+export type Saying = (one: Single, name: string) => string;
+const byValue =
+  (saying: Saying) =>
+  (one: Single): Written => {
+    const text = saying(one, nameOf(one));
+    return { text, math: ['mn', {}, text], holds: 3 };
+  };
+
+/** The whole calculation in one formula, from nothing but numbers that were given. */
+export function formulaOf(
+  result: Single,
+  saying: Saying,
+): { readonly text: string; readonly math: MathNode } {
+  const { text, math } = written(result, byValue(saying), true);
+  return { text, math };
+}
 
 export interface Step {
   readonly name: string;
+  /** The number itself. */
+  readonly of: Single;
   /** What stands behind it: somebody's publication, a guess of ours with its reason, a definition, or the steps before. */
   readonly kind: 'statistic' | 'assumption' | 'definition' | 'calculated';
   readonly value: string;
@@ -149,8 +170,14 @@ const inWords = ({ atLeast, notStated }: Uncertainty, unit: Single['unit']): str
   return known ? `at least ${known}, ${missing}` : `not stated: ${missing}`;
 };
 
-/** Every step from the numbers that were given to the result, each once and after what it needs. The result comes last. */
-export function stepsOf(result: Single): readonly Step[] {
+/**
+ * Every step from the numbers that were given to the result, each once and after what it needs. The result comes last. In the
+ * formula with numbers each stands as `saying` writes it.
+ */
+export function stepsOf(
+  result: Single,
+  saying: Saying = one => say(one.value, one.unit),
+): readonly Step[] {
   const seen = new Set<Single>();
   const steps: Step[] = [];
   const visit = (one: Single, shown: boolean): void => {
@@ -177,10 +204,11 @@ export function stepsOf(result: Single): readonly Step[] {
     }
     const { from, error } = one.parts[0] ?? {};
     const worksOut = given === undefined && one.made.how !== 'exact';
-    const [formula, numbers] = [written(one, byName), written(one, byValue)];
+    const [formula, numbers] = [written(one, byName), written(one, byValue(saying))];
     const said = given?.said;
     steps.push({
       name: nameOf(one),
+      of: one,
       kind: worksOut
         ? 'calculated'
         : given === undefined

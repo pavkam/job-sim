@@ -147,6 +147,28 @@ export interface ExplanationStep {
   readonly whole?: true;
 }
 
+/** How a number was worked out before a run, read back from the number itself. */
+export interface Traced {
+  /** What was worked out on the way, each after what it needs. The number itself is last. */
+  readonly steps: readonly {
+    /** What it is. It stands under this name in the formulas after it. */
+    readonly name: string;
+    /** "Everyone × share aged 65 and over" */
+    readonly formula: string;
+    /** The same with ⟨name⟩ where the amount of that name belongs. */
+    readonly numbers: string;
+  }[];
+  /** All of it in one formula, with ⟨name⟩ where a number belongs that it began with. */
+  readonly whole: { readonly text: string; readonly math: MathNode };
+  /** What was worked out and what it began with, by name. */
+  readonly amounts: Readonly<Record<string, { readonly value: number; readonly unit: Unit }>>;
+  /** One standard error, in the unit of the number, from all inputs that state theirs: about two times in three it is no further off. */
+  readonly error: number;
+  /** How many numbers it began with, and how many of them state no error. With any of those the true error is larger. */
+  readonly inputs: number;
+  readonly withoutError: number;
+}
+
 export interface Explanation {
   readonly title: string;
   /** What this number is, in plain words. */
@@ -168,4 +190,6 @@ export interface Explanation {
   readonly limits: string;
   /** The rules of the model that make this number what it is, as maths. */
   readonly equations?: readonly EquationRecord[];
+  /** For a number that was worked out before the run and stands still in it. */
+  readonly traced?: Traced;
 }

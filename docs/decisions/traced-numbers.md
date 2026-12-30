@@ -28,6 +28,7 @@ stepsOf(poor); // the formula, each step, each source
 - In the month loop of the engine numbers stay plain, because it works out millions of them. What goes in is to be traced: every fact, rule and figure worked out before a run.
 - **Lint keeps it so** in `model/` ([traced-numbers.js](../../scripts/lint/traced-numbers.js)): no bare number, no calculation past the methods, no cast into a number of the world. Sources stand only in [sources.ts](../../model/sources.ts), each with the day it was read. Exact numbers stand only in [definitions.ts](../../model/definitions.ts). A page of ours can't be the source of a published number, only of an estimate.
 - None of this proves that somebody opened the page and copied the right number. That stays the second check of every record (`data/checks/`).
+- The (i) of a number that is worked out before a run can show its steps and its error from the number itself. The poverty line does ([traced.ts](../../src/engine/traced.ts)): it is made again from the records, and a test holds it to the number of the run in every country.
 - The app can't show an assumption or a result of a calculation as a fact yet. Packing one fails with a message.
 
 **Also considered.** Only a total error on each number: then a number used twice counts twice. Ranges with a low and a high through every step: they grow far too wide, as if everything went wrong at once.

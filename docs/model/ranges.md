@@ -39,16 +39,17 @@ The 200 positions of an effect are spread evenly: one in each two-hundredth of t
 ## Example
 
 <!-- example:ranges -->
-The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years. From the engine, with 111 effects that moved a line when varied:
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept, after five years. From the engine, with 112 effects that moved a line when varied:
 
 | | Main run | Band |
 | --- | --- | --- |
-| GDP, change | −0.05% | −0.12% to 0.01% |
-| Household spending, change | 0.12% | 0.04% to 0.18% |
-| Unemployment rate | 4.62% | 4.51% to 4.69% |
-| Chance of unrest within a year | 2.1% | 0.5% to 5.4%, its three rules at their ends |
+| GDP, change | −0.17% | −0.22% to −0.16% |
+| Household spending, change | −0.11% | −0.17% to −0.07% |
+| Unemployment rate | 4.70% | 4.58% to 4.83% |
+| Chance of unrest within a year | 2.1% | 0.5% to 5.5%, its three rules at their ends |
 
-- **Drivers of GDP**: `capital_gap_months` (0.04% at its low end, −0.04% at its high end), `wage_curve` (−0.05% at its low end, −0.06% at its high end), `jobs_per_output_first_year`. Of unemployment: `labour_demand_elasticity` (4.72% at its low end, 4.55% at its high end), `wage_curve`, `jobs_per_output_first_year`.
+- **The band is lopsided.** GDP can fall 1.3 times as much as in the main run, but hardly less. Strong effects feed each other: more pay lost means less spending, fewer sales, more jobs lost. Weak ones only take a little away.
+- **Drivers of GDP**: `capital_gap_months` (−0.06% at its low end, −0.17% at its high end), `wage_curve` (−0.17% at its low end, −0.17% at its high end), `labour_demand_elasticity`. Of unemployment: `labour_demand_elasticity` (4.86% at its low end, 4.61% at its high end), `wage_curve`, `capital_gap_months`.
 - **Unrest is the least sure result.** Its chance spans a factor of 11. Never show it without its range.
 <!-- /example -->
 
