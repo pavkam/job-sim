@@ -67,7 +67,6 @@ export function readRules(effects: Effects) {
     homesWaitMonths: Math.max(1, effects.of('construction_homes_wait_months')),
     credit: effects.of('credit_tightening'),
     creditFrom: effects.of('credit_threshold') / 100,
-    incomeTax: effects.of('tax_elasticity'),
     arrears: effects.of('mortgage_arrears_without_work'),
     equity: effects.of('mortgage_default_unemployment'),
     policyBudget: effects.of('policy_budget'),

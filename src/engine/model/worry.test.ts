@@ -24,8 +24,7 @@ function worryOver(unemployment: readonly number[], effects = EXAMPLE_EFFECTS) {
   const worry = beginWorry(readEffects(effects, exampleCountry('USA')), {
     groupPay: Array.from({ length: GROUPS }, () => new Float64Array(months + 1).fill(PAY)),
     payPart: 1,
-    taxOnPay: TAX,
-    statePay: 0,
+    stateKept: 0,
     unemployment0: unemployment[0]!,
     months,
   });
@@ -33,6 +32,7 @@ function worryOver(unemployment: readonly number[], effects = EXAMPLE_EFFECTS) {
   /** As many at work in every group, and as many looking as this share of unemployment asks for. */
   const people = (share: number, informal = 0) => ({
     atWork: new Float64Array(GROUPS).fill(WORKERS),
+    keptPart: new Float64Array(GROUPS).fill(1 - TAX),
     hiredByState: nobody,
     stillLooking: nobody,
     informal: new Float64Array(GROUPS).fill(WORKERS * informal),

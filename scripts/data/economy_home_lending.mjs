@@ -17,6 +17,15 @@ const FILES = {
   nmdb: ['usa/new_nat.zip', 'https://www.fhfa.gov/document/d/nmdb/nmdb-new-mortgage-statistics-national-census-areas-annual.zip'],
   sales: ['estat/hsna.json', 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_hsna?lang=EN&unit=NR&purchase=TOTAL'],
   homes: ['estat/dw21.json', 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/cens_21dwop_r3?lang=EN&geoLevel=country&housing=DW&y_const=TOTAL'],
+  acpr: ['national/fra.pdf', 'https://acpr.banque-france.fr/system/files/2026-07/202607_AS183_Financement_habitat_2025.pdf'],
+  banca_italia: ['national/ita.html', 'https://www.bancaditalia.it/pubblicazioni/economie-regionali/2026/2026-0021/index.html'],
+  banco_portugal: ['national/prt.pdf', 'https://www.bportugal.pt/sites/default/files/documents/2025-05/acompanhamento_recomendacao_macroprudencial_2025_en.pdf'],
+  banka_slovenije: ['national/svn.html', 'https://www.bsi.si/en/media/posts/banka-slovenije-s-measures-mean-that-credit-standards-remain-adequate-despite-the-many-external-risks-and-shocks'],
+  latvijas_banka: ['national/lva.pdf', 'https://datnes.latvijasbanka.lv/fsp/FSP_2026_EN.pdf'],
+  suomen_pankki: ['national/fin.html', 'https://www.suomenpankki.fi/en/statistics/statistical-news/mfi-balance-sheet/2026/housing-loan-maturities-have-lengthened/'],
+  ine: ['national/esp.html', 'https://www.ine.es/dyngs/Prensa/H1225.htm'],
+  irl_means: ['national/irl_means.csv', 'https://opendata.centralbank.ie/dataset/19a3f8f6-d20d-421f-8818-591780225567/resource/27faa93b-5c22-49ab-886b-50a911139da8/download/meanloancharacteristics.csv'],
+  irl_loans: ['national/irl_loans.csv', 'https://opendata.centralbank.ie/dataset/19a3f8f6-d20d-421f-8818-591780225567/resource/0c86bb22-83c4-47ee-973e-07736b36a021/download/newmortgagelendingoverview.csv'],
   mlit: ['jpn/rep3.pdf', 'https://www.mlit.go.jp/report/press/content/002012180.pdf'],
   revenue: ['tax/rev.csv', 'https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_GLOBAL@DF_RSGLOBAL,/..S13.T_4100+T_4110+T_4120._T.XDC+PT_B1GQ.A?dimensionAtObservation=AllDimensions&startPeriod=2020&endPeriod=2025'],
   bea: ['usa/NipaDataA.txt', 'https://apps.bea.gov/national/Release/TXT/NipaDataA.txt'],
@@ -32,11 +41,11 @@ const path = (id) => {
   return at;
 };
 const text = {};
-for (const id of ['mlit']) {
+for (const id of ['mlit', 'acpr', 'banco_portugal', 'latvijas_banka']) {
   text[id] = pdfText(path(id));
 }
-for (const id of ['moj']) {
-  text[id] = readFileSync(path(id), 'utf8').replace(/\\u003c.*?\\u003e|<[^>]*>/g, ' ');
+for (const id of ['moj', 'banca_italia', 'banka_slovenije', 'suomen_pankki', 'ine']) {
+  text[id] = readFileSync(path(id), 'utf8').replace(/\\u003c.*?\\u003e|<[^>]*>/g, ' ').replaceAll('&ntilde;', 'ñ').replaceAll('&nbsp;', ' ');
 }
 const meta = new Map(readTable('data/taxonomy/countries.csv').map((c) => [c.iso3, { region: c.region, income: c.income_level }]));
 
@@ -60,6 +69,51 @@ quoteFrom(text.mlit, 'JPN', '分譲戸建住宅と分譲集合住宅取得世帯
 quoteFrom(text.mlit, 'JPN', '住宅ローンがある世帯の割合は、注文住宅取得世帯が 74.1%');
 quoteFrom(text.mlit, 'JPN', '34.4 35.7 34.2 32.4 29.0 28.5 7.8');
 put('JPN', 'home_loan_years', median([34.4, 34.2, 32.4, 29, 28.5]), 2025, 'mlit_housing_survey', 'Report for fiscal 2025, section 2.4.3 (4), length of loans', 'estimated', 'm_home_loan_middle', 'The middle one of five kinds of home, from 28.5 years for used flats to 34.4 for homes built to order.');
+
+// Home loans, read by hand from the central bank, supervisor or statistics office of each country: one or two figures each.
+// An array is a set of groups with their weights. [country, indicator, value, year, page, the words, note]
+const NATIONAL = [
+  ['FRA', 'home_loan_to_price', 0.799, 2025, 'acpr', 'LTV moyenne 77,7% 79,9%', ''],
+  ['FRA', 'home_loan_years', 22.41, 2025, 'acpr', 'Durée moyenne 22,25 ans 22,41 ans', ''],
+  ['ITA', 'home_loan_to_price', 0.7, 2025, 'banca_italia', 'prossimo al 70 per cento', 'The bank says close to 70%.'],
+  ['ITA', 'home_loan_years', 25, 2025, 'banca_italia', 'tornando su valori di poco inferiori ai 25 anni', 'The bank says a little less than 25 years.'],
+  ['PRT', 'home_loan_to_price', 0.69, 2024, 'banco_portugal', 'The weighted average LTV ratio stabilised at 69%', ''],
+  ['PRT', 'home_loan_years', 31, 2024, 'banco_portugal', 'the weighted average maturity of new credit for house purchase stood at 31 years', ''],
+  ['SVN', 'home_loan_to_price', 0.67, 2024, 'banka_slovenije', 'The average LTV on loans for primary properties stood at approximately 67%', 'Homes to live in, last quarter of 2024. For second homes it is 58%.'],
+  ['SVN', 'home_loan_years', 18, 2024, 'banka_slovenije', 'The average maturity of housing loans hovers around the 18-year mark', 'The bank says around 18 years.'],
+  ['LVA', 'home_loan_to_price', 0.799, 2025, 'latvijas_banka', 'In 2025, the average LTV value for new housing loans was 79.9%', ''],
+  ['LVA', 'home_loan_years', 21.9, 2025, 'latvijas_banka', 'In 2025, the average maturity of new housing loans was 21.9 years', ''],
+  ['FIN', 'home_loan_years', 23 + 4 / 12, 2026, 'suomen_pankki', 'for owner-occupied housing was 23 years and 4 months', 'February 2026, homes to live in.'],
+  ['ESP', 'home_loan_years', 25, 2025, 'ine', 'y el plazo medio de 25 años', 'December 2025, in whole years. In October it was 26.'],
+];
+const NATIONAL_SOURCES = {
+  acpr: ['acpr_home_loans_2025', 'Table of key figures'],
+  banca_italia: ['banca_italia_credit_2026', 'Summary of the page'],
+  banco_portugal: ['banco_portugal_loans_2025', 'Executive summary'],
+  banka_slovenije: ['banka_slovenije_loans_2025', 'Text of the page'],
+  latvijas_banka: ['latvijas_banka_stability_2026', 'Chapter 4'],
+  suomen_pankki: ['suomen_pankki_maturities_2026', 'Text of the release'],
+  ine: ['ine_mortgages_2025_12', 'Text of the press release'],
+};
+for (const [iso3, indicator, value, year, page, words, note] of NATIONAL) {
+  quoteFrom(text[page], iso3, words);
+  put(iso3, indicator, value, year, NATIONAL_SOURCES[page][0], NATIONAL_SOURCES[page][1] + ': "' + words + '"', 'measured', '', note);
+}
+// Ireland gives first buyers and those who buy again. We weigh them by their loans.
+const irish = (id, year, words, code) => {
+  const rows = readFileSync(path(id), 'utf8').split(/\r?\n/).map(parseLine).filter((r) => r[0] === year && r[1] === words && (code === undefined || r[2] === code));
+  if (rows.length !== 1) {
+    throw new Error('Ireland: ' + rows.length + ' rows of ' + words);
+  }
+  return Number(rows[0].at(-1));
+};
+const irishLoans = readFileSync(path('irl_loans'), 'utf8').split(/\r?\n/).map(parseLine).filter((r) => r[0] === '2025' && r[2] === 'Number of Loans');
+const loansOf = (kind) => Number(irishLoans.find((r) => r[1] === kind + ' Lending').at(-1));
+const [first, again] = [loansOf('FTB'), loansOf('SSB')];
+for (const [indicator, words, unit] of [['home_loan_to_price', 'Average Loan-to-Value', 100], ['home_loan_years', 'Average Loan Term', 1]]) {
+  const [a, b] = [irish('irl_means', '2025', words, 'FTB'), irish('irl_means', '2025', words, 'SSB')];
+  put('IRL', indicator, (first * a + again * b) / (first + again) / unit, 2025, 'central_bank_ireland_loans', 'New Mortgage Lending Statistics 2025, ' + words + ': first buyers ' + a + ' (' + first + ' loans), buying again ' + b + ' (' + again + ' loans)', 'measured', 'm_home_loan_groups', 'Loans for homes to let are not in it.');
+}
 
 // Homes sold in a year, over all homes at the census of 2021. Both from Eurostat.
 const ISO2 = { BE: 'BEL', BG: 'BGR', DK: 'DNK', IE: 'IRL', ES: 'ESP', FR: 'FRA', HR: 'HRV', CY: 'CYP', LV: 'LVA', LT: 'LTU', LU: 'LUX', HU: 'HUN', MT: 'MLT', NL: 'NLD', AT: 'AUT', PL: 'POL', PT: 'PRT', SI: 'SVN', FI: 'FIN', NO: 'NOR' };
@@ -141,10 +195,19 @@ out('sources', ['source_id', 'title', 'publisher', 'url', 'accessed', 'licence']
   S('fhfa_nmdb', 'National Mortgage Database, new residential mortgage statistics', 'U.S. Federal Housing Finance Agency', 'https://www.fhfa.gov/data/nmdb', 'Public domain (work of the US government)'),
   S('eurostat_house_sales', 'House sales, number and index, annual data (prc_hpi_hsna), and dwellings at the census of 2021 (cens_21dwop_r3)', 'Eurostat', 'https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_hsna/default/table', 'Eurostat copyright notice, free re-use with the source named'),
   S('mlit_housing_survey', 'Housing market trend survey, fiscal 2025 (in Japanese)', 'Ministry of Land, Infrastructure, Transport and Tourism, Japan', FILES.mlit[1], 'quoted for figures; Public Data License 1.0 of Japan, changed by us'),
+  S('acpr_home_loans_2025', 'Le financement de l’habitat en 2025, Analyses et synthèses 183 (in French)', 'Autorité de contrôle prudentiel et de résolution, France', FILES.acpr[1], 'quoted for two figures; the legal page of the site says nothing about reuse'),
+  S('banca_italia_credit_2026', 'La domanda e l’offerta di credito a livello territoriale, July 2026 (in Italian)', "Banca d'Italia", FILES.banca_italia[1], 'quoted for figures; free to use with the source named and changes said'),
+  S('banco_portugal_loans_2025', 'Macroprudential measures in Portugal, progress report, March 2025', 'Banco de Portugal', FILES.banco_portugal[1], 'quoted for two figures; the page with its terms does not open for programs, so we have not read them'),
+  S('banka_slovenije_loans_2025', 'Banka Slovenije’s measures mean that credit standards remain adequate', 'Banka Slovenije', FILES.banka_slovenije[1], 'quoted for figures; free to use with the source named and changes said'),
+  S('latvijas_banka_stability_2026', 'Financial Stability Report 2026', 'Latvijas Banka', FILES.latvijas_banka[1], 'quoted for figures; may be reproduced with the source named'),
+  S('suomen_pankki_maturities_2026', 'Housing loan maturities have lengthened, 27 March 2026', 'Bank of Finland', FILES.suomen_pankki[1], 'quoted for a single figure; limited use allowed with the source named'),
+  S('ine_mortgages_2025_12', 'Estadística de Hipotecas, December 2025 (in Spanish)', 'Instituto Nacional de Estadística, Spain', FILES.ine[1], 'quoted for a single figure; CC BY 4.0'),
+  S('central_bank_ireland_loans', 'New Mortgage Lending Statistics', 'Central Bank of Ireland', 'https://opendata.centralbank.ie/dataset/lti-ltv-distribution-share-of-loans', 'quoted for figures; CC BY 4.0, changed by us'),
   S('moj_possession_2026', 'Mortgage and landlord possession statistics, April to June 2026', 'Ministry of Justice, United Kingdom', FILES.moj[1], 'quoted for figures; Open Government Licence v3.0'),
 ]);
 out('methods', ['method_id', 'title', 'explanation', 'formula', 'inputs'], [
   { method_id: 'm_home_loan_middle', title: 'The middle of a published range', explanation: 'The source gives a range, or one number for each group of buyers or kind of home, and no average of all. We took the middle.', formula: 'value = middle of the published numbers', inputs: 'home_loan_to_price|home_loan_years|home_cash_share' },
+  { method_id: 'm_home_loan_groups', title: 'The average of two groups of buyers', explanation: 'The source gives one average for people who buy their first home and one for those who buy again. We weighed each by its number of loans.', formula: 'value = (loans of first buyers * their average + loans of others * their average) / all these loans', inputs: 'home_loan_to_price|home_loan_years' },
   { method_id: 'm_homes_sold', title: 'Homes sold in a year', explanation: 'Homes that were sold in the year over all homes of the country at the census of 2021, empty ones too. Most sellers buy another home, so far fewer homes come free for good.', formula: 'share = homes sold in the year / all homes', inputs: 'homes_sold_share' },
   { method_id: 'm_home_sale_months', title: 'How long a forced sale takes', explanation: 'The months from the start of the case until the bank has the home or its money. The case starts only after several missed payments, and how many is not in these numbers. So from the first missed payment it takes longer.', formula: 'months = days or weeks of the case / length of a month', inputs: 'home_sale_months' },
   { method_id: 'm_home_tax_gdp', title: 'Tax on homes where only the tax of all owners is known', explanation: 'The country reports the yearly tax on land and buildings for all owners together, firms too. We gave homes the middle share of the countries that report both.', formula: 'tax on homes = tax of all owners * median(tax of households / tax of all owners)', inputs: 'home_tax_gdp' },
@@ -152,6 +215,7 @@ out('methods', ['method_id', 'title', 'explanation', 'formula', 'inputs'], [
 ]);
 const TEX = [
   ['m_home_loan_middle', 'x = \\operatorname{median}_{k}(x_k)', 'x_k: the ends of the range, or the number of each group'],
+  ['m_home_loan_groups', 'x = \\dfrac{\\sum_k n_k\\, x_k}{\\sum_k n_k}', 'n_k: loans of the group | x_k: average of the group'],
   ['m_homes_sold', 's = \\dfrac{V}{H}', 'V: homes sold in the year | H: all homes'],
   ['m_home_sale_months', 'm = \\dfrac{12\\, d}{365.25}', 'd: days of the case'],
   ['m_home_tax_gdp', 't = T \\times \\operatorname{median}_{c}(T^{h}_c / T_c)', 'T: tax on land and buildings of all owners over GDP | T^h: the same of households | c: countries that report both'],

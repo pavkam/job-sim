@@ -33,7 +33,6 @@ import { INSET, LOOK, PHONE_INSET } from './look';
 import { useLowWindow, usePhone, useTablet } from './usePhone';
 import styles from './world.module.css';
 import { stepLabels } from './legend';
-import { tiedListWords, tiedWords, useTied } from './tied';
 import { abroadWords, askAbroad, behindGone, useWhyGone, type WhyGone } from './whyGone';
 import { behindList, behindScale, leftOutWords } from './listSheet';
 
@@ -109,13 +108,6 @@ export function WorldStage({ world, run, clock, children }: Props) {
   const shown = phone ? 5 : low ? (shock ? 3 : 4) : saysEnding ? 4 : 5;
   const most = mostAt(world, fact, entry, shown, shock);
   const { month, year } = dateWords(run, entry);
-  const isLoss = topic === facts[0];
-  // The whole run is asked for it, and only for what stands there.
-  const tied = useTied(
-    world,
-    isReady && isLoss ? (picked ? [picked] : most.map(({ iso3 }) => iso3)) : [],
-    entry,
-  );
   const nameOf = (iso3: string) => countries?.find(country => country.iso3 === iso3)?.name ?? iso3;
   const indexOf = (iso3: string) => world.countries.indexOf(iso3);
   /** Whether the shocked country has lost jobs by this month. */
@@ -224,22 +216,13 @@ export function WorldStage({ world, run, clock, children }: Props) {
                 <li className={styles.soft}>Nothing has moved yet.</li>
               )}
             </ol>
-            {/* A low window has room for one of the two, and the top of the page names the country already. */}
-            {shock && !(low && tied.length > 0) && (
+            {shock && (
               <p className={styles.because}>
                 {most.length > 0
                   ? `The jobs disappear only in ${withArticle(nameOf(shock))}. It buys less from the others, so they sell less.`
                   : reached(shock)
                     ? `${capital(withArticle(nameOf(shock)))} buys too little from the others for them to feel it.`
                     : 'Nothing has reached the others yet.'}
-              </p>
-            )}
-            {tied.length > 0 && (
-              <p className={styles.tied}>
-                {tiedListWords(
-                  tied.map(({ iso3, held }) => ({ name: withArticle(nameOf(iso3)), held })),
-                  most.length,
-                )}
               </p>
             )}
             <p className={styles.soft} hidden={most.length === 0}>
@@ -292,9 +275,6 @@ export function WorldStage({ world, run, clock, children }: Props) {
             </p>
             {noteOn(picked) && <p className={styles.cardNote}>{noteOn(picked)}.</p>}
             {abroadOn(whyPicked) && <p className={styles.cardNote}>{abroadOn(whyPicked)}.</p>}
-            {tied[0]?.iso3 === picked && (
-              <p className={styles.cardNote}>{tiedWords(tied[0].held)}</p>
-            )}
             <dl>
               {facts
                 .filter(other => other.id !== topic.id)

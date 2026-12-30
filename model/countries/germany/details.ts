@@ -1417,3 +1417,69 @@ export const crime = {
     ),
   ),
 } satisfies Partial<Country['crime']>;
+
+export const taxLaw = {
+  fullTimePay: estimated(
+    dollarsAYear(75_370),
+    method.taxAveragePay,
+    from.oecdTaxSteps.at(
+      'DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH, WGE 66700 / PA.NUS.FCRF 0.885, 2025',
+      2025,
+      note.taxAveragePay,
+    ),
+  ),
+  incomeTaxFrom: estimated(
+    ratio({ s1: 0, s2: 0.1813, s3: 0.67, s4: 1, s5: 1.33, s6: 4.1653 }),
+    method.taxStepsPaid,
+    from.oecdTaxSteps.at(
+      'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, DEU, 2025, over the average wage 66700',
+      2025,
+      note.incomeTaxFrom,
+    ),
+  ),
+  incomeTaxTakes: estimated(
+    share({ s1: 0, s2: 0.1726, s3: 0.2662, s4: 0.3597, s5: 0.4519, s6: 0.4835 }),
+    method.taxStepsPaid,
+    from.oecdTaxSteps.at(
+      'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, DEU, 2025, over the average wage 66700',
+      2025,
+      note.incomeTaxRate,
+    ),
+  ),
+  workerPaysFrom: measured(
+    ratio({ s1: 0, s2: 0.9918, s3: 1.4483 }),
+    from.oecdTaxSteps.at(
+      'DSD_TAX_SSC@DF_SSC_EMPLOYEE, DEU, 2025, over the average wage 66700',
+      2025,
+      'As the law writes it. A last step at 0 is a ceiling; without one there is none. Rates times 1.028, so that they give what the OECD publishes at average pay',
+    ),
+    method.contributionSteps,
+  ),
+  workerPays: measured(
+    share({ s1: 0.2155, s2: 0.109, s3: 0 }),
+    from.oecdTaxSteps.at(
+      'DSD_TAX_SSC@DF_SSC_EMPLOYEE, DEU, 2025, over the average wage 66700',
+      2025,
+      'As the law writes it. A last step at 0 is a ceiling; without one there is none. Rates times 1.028, so that they give what the OECD publishes at average pay',
+    ),
+    method.contributionSteps,
+  ),
+  companyPaysFrom: measured(
+    ratio({ s1: 0, s2: 0.9918, s3: 1.4483 }),
+    from.oecdTaxSteps.at(
+      'DSD_TAX_SSC@DF_SSC_EMPLOYER, DEU, 2025, over the average wage 66700',
+      2025,
+      note.companyContributionFrom,
+    ),
+    method.contributionSteps,
+  ),
+  companyPays: measured(
+    share({ s1: 0.2095, s2: 0.106, s3: 0 }),
+    from.oecdTaxSteps.at(
+      'DSD_TAX_SSC@DF_SSC_EMPLOYER, DEU, 2025, over the average wage 66700',
+      2025,
+      note.companyContributionRate,
+    ),
+    method.contributionSteps,
+  ),
+} satisfies Partial<Country['taxLaw']>;

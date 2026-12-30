@@ -2175,3 +2175,87 @@ export const cohorts = {
     ),
   ),
 } satisfies Partial<Country['cohorts']>;
+
+export const taxLaw = {
+  fullTimePay: estimated(
+    dollarsAYear(73_520),
+    method.taxAveragePay,
+    from.oecdTaxSteps.at(
+      'DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH, WGE 73520 / PA.NUS.FCRF 1, 2025',
+      2025,
+      note.taxAveragePay,
+    ),
+  ),
+  incomeTaxFrom: estimated(
+    ratio({
+      s1: 0,
+      s2: 0.1769,
+      s3: 0.3391,
+      s4: 0.8362,
+      s5: 1.5826,
+      s6: 2.8605,
+      s7: 3.5845,
+      s8: 8.6963,
+    }),
+    method.taxStepsLaw,
+    from.oecdTaxSteps.at(
+      'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, USA, 2025, over the average wage 73520',
+      2025,
+      note.incomeTaxFrom2,
+    ),
+  ),
+  incomeTaxTakes: estimated(
+    share({
+      s1: 0,
+      s2: 0.1665,
+      s3: 0.1865,
+      s4: 0.2865,
+      s5: 0.3065,
+      s6: 0.3865,
+      s7: 0.4165,
+      s8: 0.4365,
+    }),
+    method.taxStepsLaw,
+    from.oecdTaxSteps.at(
+      'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, USA, 2025, over the average wage 73520',
+      2025,
+      note.incomeTaxRate2,
+    ),
+  ),
+  workerPaysFrom: measured(
+    ratio({ s1: 0, s2: 2.3953 }),
+    from.oecdTaxSteps.at(
+      'DSD_TAX_SSC@DF_SSC_EMPLOYEE, USA, 2025, over the average wage 73520',
+      2025,
+      note.workerContributionFrom,
+    ),
+    method.contributionSteps,
+  ),
+  workerPays: measured(
+    share({ s1: 0.0765, s2: 0.0145 }),
+    from.oecdTaxSteps.at(
+      'DSD_TAX_SSC@DF_SSC_EMPLOYEE, USA, 2025, over the average wage 73520',
+      2025,
+      note.workerContributionRate,
+    ),
+    method.contributionSteps,
+  ),
+  companyPaysFrom: measured(
+    ratio({ s1: 0, s2: 1.1425, s3: 28.7432, s4: 32.6441 }),
+    from.oecdTaxSteps.at(
+      'DSD_TAX_SSC@DF_SSC_EMPLOYER, USA, 2025, over the average wage 73520',
+      2025,
+      note.companyContributionFrom,
+    ),
+    method.contributionSteps,
+  ),
+  companyPays: measured(
+    share({ s1: 0.0825, s2: 0.0765, s3: 0.0145, s4: 0.0235 }),
+    from.oecdTaxSteps.at(
+      'DSD_TAX_SSC@DF_SSC_EMPLOYER, USA, 2025, over the average wage 73520',
+      2025,
+      note.companyContributionRate,
+    ),
+    method.contributionSteps,
+  ),
+} satisfies Partial<Country['taxLaw']>;

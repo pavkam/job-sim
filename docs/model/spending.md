@@ -204,21 +204,21 @@ $$
 ## Example
 
 <!-- example:spending -->
-The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept. An office worker spends $49,550 a year at the start and earns $50,110 after tax.
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept. An office worker spends $51,510 a year at the start and earns $50,110 after tax.
 
-- Laid off without benefits, they spend 22% less: $10,900 a year.
-- With benefits that replace 38% of pay, the drop is $0.22 - 0.27 \times 0.38 = 0.117$: $5,817 a year.
-- After benefits (6 months) and savings (2 months) run out, it is $50,110 × 0.6 = $30,060 a year, 61% of what they spent.
+- Laid off without benefits, they spend 22% less: $11,330 a year.
+- With benefits that replace 38% of pay, the drop is $0.22 - 0.27 \times 0.38 = 0.117$: $6,047 a year.
+- After benefits (6 months) and savings (2 months) run out, it is $50,110 × 0.6 = $30,060 a year, 58% of what they spent.
 
 Household spending of the whole country, from the engine, in billions of dollars a year:
 
 | Month | Out of work | Lower pay | Worry of those in work | Owners | Central bank | Rest | All, change |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 12 | −26.4 | −29.6 | −58.8 | +1.1 | +3.6 | +1.0 | −109.2 |
-| 24 | −31.9 | −66.3 | −7.3 | +4.4 | +28.7 | +12.2 | −60.2 |
-| 60 | −20.7 | −65.7 | −5.7 | +9.5 | +48.7 | +11.9 | −21.9 |
+| 12 | −27.0 | −27.4 | −58.8 | +1.1 | +3.5 | +1.0 | −107.5 |
+| 24 | −32.0 | −60.9 | −7.0 | +4.6 | +28.1 | +12.0 | −55.1 |
+| 60 | −20.6 | −60.1 | −5.8 | +9.4 | +46.8 | +10.2 | −20.1 |
 
-In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.1% less after five years, and companies have 70,529 fewer jobs because their sales fell.
+In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.1% less after five years, and companies have 61,024 fewer jobs because their sales fell.
 <!-- /example -->
 
 ## What it leaves out

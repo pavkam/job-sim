@@ -16,24 +16,16 @@ import {
   type Taxonomy,
 } from '../../contract';
 import type { PeopleNow } from './month';
-import { clamp, sumOf } from './numbers';
+import { belowNormal, clamp, sumOf } from './numbers';
+import { takenOf } from './payTax';
 import type { Start } from './start';
 
 /** People who each get about the same: how many, and their average a year. */
 export interface Kind {
   readonly count: number;
   readonly pay: number;
-}
-
-/** Share of a normal curve below z (Abramowitz and Stegun 26.2.17, off by less than 1 in 10 million). */
-export function belowNormal(z: number): number {
-  const t = 1 / (1 + 0.2316419 * Math.abs(z));
-  const tail =
-    0.3989422804014327 *
-    Math.exp((-z * z) / 2) *
-    t *
-    (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
-  return z > 0 ? 1 - tail : tail;
+  /** The group whose tax they pay. */
+  readonly group?: number;
 }
 
 /** Part of the people who get less than `limit`. Each kind is spread around its own average, which the spread doesn't move. */
@@ -122,7 +114,7 @@ interface Month {
   /** Informal work by group, and jobs from the state. */
   readonly others: readonly Kind[];
   /** Out of work since the shock and what they get after tax, by the group whose pay it is a part of. */
-  readonly out: readonly (Kind & { readonly group?: number })[];
+  readonly out: readonly Kind[];
   /** What everyone gets alike. */
   readonly alike: number;
 }
@@ -162,9 +154,17 @@ export function beginEarnings(setup: EarningsSetup): Earnings {
   );
   const population = own('population');
   const perPay = (1 - start.taxOnPay) / start.payPart;
+  /** What people in each group have after tax for each dollar of pay, as at the start. */
+  const perPayOf = afterTax.map((own, g) =>
+    groupPay[g]![0]! > 0 ? own / groupPay[g]![0]! : perPay,
+  );
   const kept: Month[] = [
     {
-      inJobs: GROUP_IDS.map((_, g) => ({ count: start.jobs[g]!, pay: groupPay[g]![0]! })),
+      inJobs: GROUP_IDS.map((_, group) => ({
+        group,
+        count: start.jobs[group]!,
+        pay: groupPay[group]![0]!,
+      })),
       others: [],
       out: [],
       alike: 0,
@@ -180,10 +180,10 @@ export function beginEarnings(setup: EarningsSetup): Earnings {
       const earned = informalEarned[g]! * start.payPart * buysMore;
       const count = Math.max(0, now.atWork[g]! - informal[g]!);
       if (informal[g]! > 0) {
-        others.push({ count: informal[g]!, pay: earned / informal[g]! });
+        others.push({ group: g, count: informal[g]!, pay: earned / informal[g]! });
       }
       const rest = pay * now.atWork[g]! - earned;
-      return { count, pay: count > 1e-6 ? Math.max(0, rest / count) : 0 };
+      return { group: g, count, pay: count > 1e-6 ? Math.max(0, rest / count) : 0 };
     });
     const hired = sumOf(now.hiredByState);
     if (hired > 0) {
@@ -232,18 +232,20 @@ export function beginEarnings(setup: EarningsSetup): Earnings {
     occupations: readonly OccupationSeries[],
     g: number,
     month: number,
-    { count, pay }: Kind,
+    { count, pay, group }: Kind,
   ): Kind[] => {
+    const own = group === undefined ? {} : { group };
     const known = inside[g]!.filter(({ ratio }) => ratio !== undefined && ratio > 0);
     const people = known.map(({ k }) => occupations[k]!.people[month]!);
     const all = sumOf(people);
     const paid = sumOf(people.map((one, j) => one * known[j]!.ratio!));
     return all > 0 && paid > 0
       ? people.map((one, j) => ({
+          ...own,
           count: (count * one) / all,
           pay: (pay * known[j]!.ratio! * all) / paid,
         }))
-      : [{ count, pay }];
+      : [{ ...own, count, pay }];
   };
   const kinds = (occupations: readonly OccupationSeries[], month: number) => {
     const { inJobs, others, out } = kept[month]!;
@@ -277,7 +279,13 @@ export function beginEarnings(setup: EarningsSetup): Earnings {
     ];
     for (let m = 0; m < entries; m++) {
       const { working, out } = kinds(occupations, m);
-      const families = [...working.map(({ count, pay }) => ({ count, pay: pay * perPay })), ...out];
+      const families = [
+        ...working.map(({ count, pay, group }) => ({
+          count,
+          pay: pay * (group === undefined ? perPay : perPayOf[group]!),
+        })),
+        ...out,
+      ];
       middle[m] = payAt(working, spread, 0.5, middle[m - 1]);
       best[m] = payAt(working, spread, 0.9, best[m - 1]);
       poor[m] = partBelow(families, spread, needed - kept[m]!.alike);
@@ -294,7 +302,11 @@ export function beginEarnings(setup: EarningsSetup): Earnings {
     return {
       medianPay: moved(median * average, middle),
       topTenthPay: moved(topTenth * average, best),
-      povertyLine: still(needed / perPay, entries),
+      // Who needs just this much pays the tax of low pay, not that of the average.
+      povertyLine: still(
+        (needed * start.payPart) / (1 - (takenOf(start.payTax, needed) ?? start.taxOnPay)),
+        entries,
+      ),
       // Where even the start is far off, the way from pay to people is wrong for this country, and its moves would be too.
       ...(belowLine !== undefined &&
         Math.abs(startOff) <= MOST_OFF && {

@@ -21,7 +21,7 @@ export interface Equation {
   readonly where: readonly Symbol[];
 }
 
-const LABEL = /^\*\*([A-Z]+\d+)\.?\s*([^*]*)\*\*/;
+const LABEL = /^\*\*([A-Z]+\d+[a-z]?)\.?\s*([^*]*)\*\*/;
 
 /**
  * Each labelled rule with its first piece of maths: the block that follows it, or else the inline formula in its own paragraph.
@@ -86,12 +86,20 @@ const IN_WORDS: readonly { readonly name: string; readonly what: string }[] = [
   { name: 'u_h', what: 'the share out of work among those who look for jobs of kind h' },
   { name: 'u^0_h', what: 'the same share before the shock' },
   { name: String.raw`\beta`, what: 'how strongly pay answers' },
-  // W8: income tax follows jobs and pay per job, social contributions follow labour income.
+  // W8: tax by the steps of the law. W8b: income tax with an elasticity where nobody has read the law.
   { name: String.raw`T^{\text{pay}}_m`, what: 'taxes on pay in month m' },
-  { name: String.raw`T^{\text{income},0}`, what: 'income tax at the start' },
-  { name: String.raw`T^{\text{social},0}`, what: 'social contributions at the start' },
-  { name: 'j_m', what: 'labour income from the number of jobs alone, against the start' },
-  { name: 'w_m', what: 'labour income per job, against the start' },
+  { name: 'n_{g,m}', what: 'people of group g at work' },
+  { name: 'y_{g,m}', what: 'what work brings each of them in a year' },
+  { name: String.raw`\tau_g`, what: 'the tax that one of them pays' },
+  { name: 'c_T', what: 'what is collected of each dollar that the law asks' },
+  { name: 'F_T', what: 'pay of a full-time employee, in which the law’s steps are measured' },
+  { name: 'q_k', what: 'the rate of step k' },
+  { name: 'f_k', what: 'from which pay on step k holds, against that of a full-time employee' },
+  { name: String.raw`\lambda_T`, what: 'pay as a part of what work costs a company' },
+  { name: 'y^0_g', what: 'what work brought each of them before the shock' },
+  { name: 's_I', what: 'income tax as a part of all pay before the shock' },
+  { name: 's_S', what: 'social contributions as a part of all pay before the shock' },
+  { name: 'w_{g,m}', what: 'pay per person of group g, against the start' },
   { name: String.raw`\eta_T`, what: 'how strongly income tax answers pay' },
 ];
 

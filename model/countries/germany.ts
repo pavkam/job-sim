@@ -227,6 +227,8 @@ export const germany = euroCountry({
 
   crime: details.crime,
 
+  taxLaw: details.taxLaw,
+
   taxation: normalTaxation.adjusted({
     /** Most comes from pay, above all as contributions to social insurance. */
     brings: measured(

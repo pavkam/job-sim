@@ -546,6 +546,21 @@ export const RENT_RULES = [
 export type RentRule = (typeof RENT_RULES)[number];
 export const FORECAST_YEARS = ['2026', '2027', '2028', '2029', '2030', '2031'] as const;
 export type ForecastYear = (typeof FORECAST_YEARS)[number];
+export const TAX_STEPS = [
+  's1',
+  's2',
+  's3',
+  's4',
+  's5',
+  's6',
+  's7',
+  's8',
+  's9',
+  's10',
+  's11',
+  's12',
+] as const;
+export type TaxStep = (typeof TAX_STEPS)[number];
 export type AnyName =
   | Group
   | Occupation
@@ -569,6 +584,7 @@ export type AnyName =
   | Fifth
   | HomeTenure
   | RentRule
-  | ForecastYear;
+  | ForecastYear
+  | TaxStep;
 /** A table has a cell for every name of its axis. */
 export type By<K extends string, V = number> = Readonly<Record<K, V>>;

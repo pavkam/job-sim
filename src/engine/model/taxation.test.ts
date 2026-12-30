@@ -10,12 +10,12 @@ const brings = {
   trade: 5,
   other: 5,
 };
-const taxes = normalTaxation({ brings, onIncome: 1.5 });
+const taxes = normalTaxation({ brings, onPay: 150 });
 
 describe('normal taxation', () => {
   it('brings in the same while nothing moves', () => {
     expect([
-      taxes.onPay({ jobs: 1, pay: 1, income: 1 }),
+      taxes.onPay(150),
       taxes.onSpending(0, 1000),
       taxes.onImports(0),
       taxes.onProfits(0),
@@ -23,12 +23,8 @@ describe('normal taxation', () => {
     ]).toEqual([0, 0, 0, 0, 0]);
   });
 
-  it('loses in proportion to jobs, and more than in proportion to pay', () => {
-    expect(taxes.onPay({ jobs: 0.9, pay: 1, income: 0.9 })).toBeCloseTo(-10 - 6, 10);
-    expect(taxes.onPay({ jobs: 1, pay: 0.9, income: 0.9 })).toBeCloseTo(
-      100 * (0.9 ** 1.5 - 1) - 6,
-      10,
-    );
+  it('loses what people at work pay less', () => {
+    expect(taxes.onPay(130)).toBe(-20);
   });
 
   it('takes from spending, imports and homes by what they lose', () => {

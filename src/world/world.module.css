@@ -173,11 +173,6 @@
   font-size: var(--text-s);
 }
 
-.tied {
-  margin: var(--space-1) 0 0;
-  font-size: var(--text-s);
-}
-
 .card {
   padding: var(--space-2);
   border-radius: var(--radius);

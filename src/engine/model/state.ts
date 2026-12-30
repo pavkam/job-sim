@@ -65,7 +65,7 @@ export function beginState(e: Rules, setup: StateSetup): State {
 
   function step(
     month: number,
-    { without, labourIncome, jobsPart, informalNet }: Work,
+    { without, taxOnPay }: Work,
     {
       wantedSpending,
       bySales,
@@ -79,10 +79,6 @@ export function beginState(e: Rules, setup: StateSetup): State {
     now: PeopleNow,
     book: Book,
   ): void {
-    // Informal pay is paid in the hand, without income tax or social contributions.
-    const incomeMove = (labourIncome - informalNet) / setup.start.labourIncome;
-    const jobsMove = Math.max(0, 1 + jobsPart / setup.start.labourIncome);
-    const payMove = jobsMove > 0 ? Math.max(0, incomeMove / jobsMove) : 0;
     // What is sold abroad needs imported parts too, so losing those sales also lowers imports.
     const homes = built.byHomesNew + built.byHomesRepair;
     const wanted =
@@ -105,7 +101,7 @@ export function beginState(e: Rules, setup: StateSetup): State {
     const customsInstead =
       setup.taxes.onImports(imports - instead) - setup.taxes.onImports(imports);
     book.add('taxOnPay', month, {
-      pay: setup.taxes.onPay({ jobs: jobsMove, pay: payMove, income: incomeMove }),
+      pay: setup.taxes.onPay(taxOnPay),
     });
     book.add('taxOnSpending', month, {
       spending:

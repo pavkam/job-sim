@@ -133,11 +133,19 @@ describe('the claims', () => {
     expect(gaps[MONTHS]).toBeLessThan(gaps[24]!);
   });
 
-  test('benefits: spending still falls, and owners get less than half of the higher profits', () => {
+  test('benefits: spending falls at first and comes back with lower interest and prices, and owners get less than half of the higher profits', () => {
     const { run, line } = answerOf('benefits');
     const { consumption, profits } = run.metrics;
     const owners = causesAt(consumption, MONTHS).find(({ cause }) => cause.id === 'owners')!;
-    expect(last(line)).toBeLessThan(0);
+    const worst = Math.min(...line);
+    expect(worst).toBeLessThan(-0.02);
+    expect(line.indexOf(worst)).toBeLessThan(24);
+    expect(Math.abs(last(line))).toBeLessThan(0.01);
+    const parts = causesAt(consumption, MONTHS);
+    const [first, second] = parts
+      .filter(({ amount }) => amount > 0)
+      .toSorted((a, b) => b.amount - a.amount);
+    expect([first?.cause.id, second?.cause.id].toSorted()).toEqual(['prices', 'rate']);
     // What owners spend is what reaches them as dividends (profit_payout_households) times what they spend of it (mpc_dividends,
     // 0.35). That they get less than half rests on dividends against operating surplus in the national accounts.
     const received = owners.amount / 0.35;

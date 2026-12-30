@@ -25,6 +25,7 @@ import type { Start } from './start';
 const GROUPS = GROUP_IDS.length;
 /** Months out of work are counted up to this many. Whoever is out longer stays in the last bin. */
 const BINS = 61;
+const CARE = GROUP_IDS.indexOf('care');
 /** The studies saw benefits rise by far less than this factor. Beyond it we don't let the search slow further. */
 const MOST_HIGHER = 2;
 
@@ -143,7 +144,10 @@ export function beginLabour(input: LabourInput) {
   const dropWith = (part: number): number =>
     clamp(e.dropNoIncome - e.dropPerPay * part, 0, e.dropNoIncome);
   /** Pay after tax. The published rates of benefits and support are shares of it. */
-  const afterTax = income.map(own => own * (1 - start.taxOnPay));
+  const { afterTax, payTax } = start;
+  const owed0 = income.map((own, g) => payTax.owed(g, own));
+  /** Part of pay that is left after tax at the start, by group. */
+  const kept0 = afterTax.map((own, g) => (income[g]! > 0 ? own / income[g]! : 1));
   /**
    * Of those laid off, who retire and who leave work as disabled, from the age of this country's workers (early_exit_*). Each
    * person takes one route. Of them, those that the state's pensions and disability benefits reach get one, by group, a year.
@@ -456,6 +460,8 @@ export function beginLabour(input: LabourInput) {
   const hiredByState = zeros();
   const fromInformal = zeros();
   const statePay = e.publicPay * averagePay;
+  /** The same after tax. These jobs are counted in the group that cares and teaches. */
+  const stateKept = statePay - payTax.owed(CARE, statePay);
   /** What they make in a year, counted as what it costs, as GDP does. */
   /** Private jobs that they push out, and how many more this month. */
   let pushedOutByState = 0;
@@ -1026,7 +1032,7 @@ export function beginLabour(input: LabourInput) {
    * and teaches.
    */
   function hireForState(): void {
-    const offer = statePay * (1 - start.taxOnPay);
+    const offer = stateKept;
     const crowd = sumOf(informal);
     let waiting = 0;
     const willing = GROUP_IDS.map((_, g) => {
@@ -1227,6 +1233,8 @@ export function beginLabour(input: LabourInput) {
 
   /** Spending lost to lower pay, by group: the parts of payGap. */
   const payGapBy = zeros();
+  /** Part of what people at work earn that is left after tax, by group. */
+  const keptPart = Float64Array.from(kept0);
 
   /** Puts work and pay in figures. */
   function countWork(month: number): Work {
@@ -1286,12 +1294,21 @@ export function beginLabour(input: LabourInput) {
     let stillAtWork = 0;
     let atUsualPay = 0;
     let paidByState = 0;
+    let taxed = 0;
+    let taxedByState = 0;
     const groupPricesFell = input.pricesFell?.() ?? 0;
     for (let h = 0; h < GROUPS; h++) {
       const now = payMass[h]! * wage[h]!;
       const usual = jobs[h]! * income[h]!;
+      // At usual pay to the last digit, so that without a shock nothing moves.
+      const owed =
+        now === usual
+          ? jobs[h]! * owed0[h]!
+          : jobs[h]! > 0
+            ? jobs[h]! * payTax.owed(h, now / jobs[h]!)
+            : 0;
+      taxed += owed;
       const informalUsual = informal[h]! * income[h]!;
-      const informalLostNow = informalUsual * informalLost();
       const ownInformal = informal[h]! * informalInHand(h);
       // Those there before: the usual pay of the group holds theirs already, so they only lose what crowding takes.
       const thereBefore = jobs[h]! * informalThere[h]! * afterTax[h]! * informalToUsual;
@@ -1300,34 +1317,37 @@ export function beginLabour(input: LabourInput) {
       othersEarned += thereBefore;
       labourIncome += now + ownInformal - othersLose;
       // Pay is shown before tax. What someone has in the hand without paying any counts as the pay that leaves as much.
-      const asPay = (ownInformal - othersLose) / (1 - start.taxOnPay);
+      const asPay = (ownInformal - othersLose) / kept0[h]!;
       informalAsPay += asPay;
       informalShort += informalUsual - asPay;
-      ownShort += informalUsual - ownInformal / (1 - start.taxOnPay);
+      ownShort += informalUsual - ownInformal / kept0[h]!;
       // As pay before tax too, and without what those there before lose: that comes off the rest of the group.
-      informalEarned[h] = ownInformal / (1 - start.taxOnPay);
+      informalEarned[h] = ownInformal / kept0[h]!;
       const earned = now + asPay;
       jobsPart += (jobs[h]! - jobs0[h]!) * income[h]!;
       crowdPart += now - agreedPay[h]!;
       overallPart += payMass[h]! * (wageOverall - 1);
       newPart += agreedPay[h]! - usual;
-      const savedUsual = onHours[h]! * income[h]!;
-      const savedPay = onHours[h]! * Math.min(income[h]!, savedCost(h));
+      const savedEach = Math.min(income[h]!, savedCost(h));
+      const savedPay = onHours[h]! * savedEach;
+      const savedOwed = onHours[h]! * payTax.owed(h, savedEach);
       paidByState += savedPay;
-      const stateUsual = hiredByState[h]! * income[h]!;
-      const stateLost = stateUsual - hiredByState[h]! * statePay;
-      const gap =
-        (usual -
-          now +
-          informalLostNow +
-          othersLose / (1 - start.taxOnPay) +
-          savedUsual -
-          savedPay +
-          stateLost) *
-        start.mpc[h]!;
+      taxedByState += savedOwed;
+      const all = jobs[h]! + informal[h]! + onHours[h]! + hiredByState[h]!;
+      // What everyone here would have after tax at usual pay, less what they have. Each part is nothing at the start.
+      const short =
+        usual -
+        now -
+        (jobs[h]! * owed0[h]! - owed) +
+        (informal[h]! * afterTax[h]! - ownInformal) +
+        othersLose +
+        (onHours[h]! * afterTax[h]! - (savedPay - savedOwed)) +
+        hiredByState[h]! * (afterTax[h]! - stateKept);
+      const has = all * afterTax[h]! - hiredByState[h]! * stateKept - short;
+      const gap = short * start.mpc[h]!;
       payGap += gap;
       payGapBy[h] = gap;
-      atUsualPay += usual + informalUsual + savedUsual + stateUsual;
+      atUsualPay += all * afterTax[h]!;
       atWork[h] = jobs[h]! + informal[h]! + onHours[h]!;
       let pool = 0;
       for (let d = h * BINS; d < (h + 1) * BINS; d++) {
@@ -1336,7 +1356,8 @@ export function beginLabour(input: LabourInput) {
       stillLooking[h] = pool;
       const gone =
         away.leftWorkforce[h]! + away.ill[h]! + away.crime[h]! + away.diedEarly[h]! + pool;
-      stillAtWork += (jobs0[h]! - gone) * income[h]!;
+      stillAtWork += (jobs0[h]! - gone) * afterTax[h]!;
+      keptPart[h] = earned + savedPay > 0 ? has / (earned + savedPay) : kept0[h]!;
       const market =
         (atWork[h]! > 1e-6 ? (earned + savedPay) / atWork[h]! : income[h]! * wage[h]!) *
         start.payPart;
@@ -1346,10 +1367,13 @@ export function beginLabour(input: LabourInput) {
     const stateIncome = sumOf(hiredByState) * statePay;
     labourIncome += stateIncome;
     jobsPart += stateIncome;
+    taxed += sumOf(hiredByState) * (statePay - stateKept);
     // All pay here is what it buys, in prices of the start. Where companies sell for less what they make with fewer people, and pay
     // holds in money, it buys more by as much: a part of its own, which the wage curve doesn't set.
     const pricesFell = input.pricesFell?.() ?? 0;
     const pricesGain = labourIncome * pricesFell;
+    // The steps of the law hold in money too, so tax buys more by as much.
+    const taxedMore = taxed * pricesFell;
     const paidByBuyers = informalBooks(earnedInformally, othersEarned, left);
     book.add('informalIncome', month, {
       others: paidByBuyers.fromOthers,
@@ -1395,13 +1419,14 @@ export function beginLabour(input: LabourInput) {
       without,
       incomeLost,
       labourIncome: labourIncome + pricesGain,
-      jobsPart,
+      taxOnPay: taxed + taxedMore + taxedByState,
       payGap,
       payGapBy,
       stillAtWork,
       atUsualPay,
       payLost,
       pricesGain,
+      pricesGainKept: pricesGain - taxedMore,
       informalNet: paidByBuyers.fromCompanies,
       paySaved: -crowdPart,
     };
@@ -1492,6 +1517,8 @@ export function beginLabour(input: LabourInput) {
     onLonger,
     hiredByState,
     statePay,
+    stateKept,
+    keptPart,
     answer,
     loseJobs,
     fillOpenings,

@@ -9,14 +9,14 @@ type TaxId = (typeof TAX_IDS)[number];
 export interface TaxSetup {
   /** What each tax brings in at the start, dollars a year. */
   readonly brings: Readonly<Record<TaxId, number>>;
-  /** How far the tax on income moves with pay: above 1 where higher pay is taxed at a higher rate. */
-  readonly onIncome: number;
+  /** Income tax and contributions that people at work pay at the start, dollars a year. */
+  readonly onPay: number;
 }
 
 /** Changes since the start, dollars a year. What moves is a share of the start, but where it says otherwise. */
 export interface TaxesAtWork {
-  /** `jobs` and `pay` against the start, and `income`, which is both together. */
-  onPay(moved: { readonly jobs: number; readonly pay: number; readonly income: number }): number;
+  /** `paid` by everyone at work now, dollars a year. Each pays by the steps of the law (payTax.ts), and nobody on informal pay. */
+  onPay(paid: number): number;
   /** `change` of what households buy and what they bought at the start, dollars a year. */
   onSpending(change: number, start: number): number;
   onImports(change: number): number;
@@ -29,10 +29,8 @@ export interface TaxesAtWork {
 export type Taxation = (setup: TaxSetup) => TaxesAtWork;
 
 /** Taxes on pay, spending, imports, profits and homes, each taken from what it is named after. */
-export const normalTaxation: Taxation = ({ brings, onIncome }) => ({
-  // Fewer people at work pay less in proportion. Only lower pay also means a lower tax rate.
-  onPay: ({ jobs, pay, income }) =>
-    brings.income * (jobs * pay ** onIncome - 1) + brings.social * (income - 1),
+export const normalTaxation: Taxation = ({ brings, onPay }) => ({
+  onPay: paid => paid - onPay,
   onSpending: (change, start) => (brings.consumption * change) / start,
   // No more customs can be lost than there were.
   onImports: change => brings.trade * Math.max(-1, change),

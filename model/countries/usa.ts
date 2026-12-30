@@ -218,6 +218,8 @@ export const usa = countryModel({
 
   cohorts: details.cohorts,
 
+  taxLaw: details.taxLaw,
+
   taxation: normalTaxation.adjusted({
     /** Most comes from people's pay, little from what they buy. */
     brings: measured(

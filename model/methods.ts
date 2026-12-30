@@ -511,6 +511,36 @@ export const homeUpkeepMedian: Method = {
   explanation:
     'What people pay for repairs of the home they live in is published. What owners buy from builders is not for this country, so we took the middle value of similar countries that publish it, as a share of what homes are worth.',
 };
+export const homeLoanMiddle: Method = {
+  title: 'The middle of a published range',
+  explanation:
+    'The source gives a range, or one number for each group of buyers or kind of home, and no average of all. We took the middle.',
+};
+export const homesSold: Method = {
+  title: 'Homes sold in a year',
+  explanation:
+    'Homes that were sold in the year over all homes of the country at the census of 2021, empty ones too. Most sellers buy another home, so far fewer homes come free for good.',
+};
+export const homeSaleMonths: Method = {
+  title: 'How long a forced sale takes',
+  explanation:
+    'The months from the start of the case until the bank has the home or its money. The case starts only after several missed payments, and how many is not in these numbers. So from the first missed payment it takes longer.',
+};
+export const homeTaxGdp: Method = {
+  title: 'Tax on homes where only the tax of all owners is known',
+  explanation:
+    'The country reports the yearly tax on land and buildings for all owners together, firms too. We gave homes the middle share of the countries that report both.',
+};
+export const homeTaxRenewal: Method = {
+  title: 'How fast the taxed value follows the price',
+  explanation:
+    'Many countries tax a home by an old value in a register. If values are renewed every three years, a third of a change in price reaches the tax in an average year. If they are never renewed, or the tax goes by area or by consumer prices, nothing does: 0.',
+};
+export const homeLendingMedian: Method = {
+  title: 'Home loans and sales where nothing was found',
+  explanation:
+    'We took the middle value of similar countries: the same region and income level, or the same income level if fewer than four of those have a number. Laws and habits differ much between countries, so this is rough.',
+};
 export const householdBuys: Method = {
   title: 'From whom households buy',
   explanation:
@@ -1040,6 +1070,11 @@ export const capitalFill: Method = {
   explanation:
     'The median of the measured countries in Europe and the OECD, for each kind of business. It is not scaled by the Penn World Table: across the measured countries its capital per GDP, which holds homes and is in prices of 2021, does not follow the capital of businesses at replacement cost (the measured ratio of the two runs from 0.16 to 0.81).',
 };
+export const contractLength: Method = {
+  title: 'How long a job with an end date lasts',
+  explanation:
+    'Eurostat counts these jobs in groups, such as 6 to 11 months. We take the middle of each group. Less than a month counts as one month, and three years or more as four years.\n\nWhy not a plain average\nWe want to know how many of these jobs end in a month when nobody renews them. Of jobs that last two months, half end each month. Of jobs that last two years, one in 24 does. So we add up what ends in each group and turn it round. Short jobs count for more that way.\n\nWhat it can’t say\nMany people don’t know how long their job will last, in Spain about half, in Sweden and Norway a third. They are left out. Jobs that are renewed again and again count as short.',
+};
 export const crisisDemand: Method = {
   title: 'What was no longer bought in a crisis',
   explanation:
@@ -1128,6 +1163,21 @@ export const jobsWorkplaceSplit: Method = {
   title: 'Jobs where people work, split by the survey',
   explanation:
     'Where the count of jobs keeps kinds of business together, for example all factories in Singapore, we split the group as the survey does among the people who live there. In Singapore the foreign domestic workers, who work for households, are counted with households.',
+};
+export const shortTime: Method = {
+  title: 'Shorter hours instead of layoffs, by law',
+  explanation:
+    'In many countries a company with too little to do may cut hours and keep its staff. The state then pays a part of the hours that nobody works. We read in each law how long this may last, what people get for such an hour and what the company still pays, as shares of the pay for an hour of work.\n\nWhat the company pays\nTwo things, kept apart because different people receive them: its part of what people get, and the contributions that it owes to the social insurances for idle hours. What the state gives back is taken off.\n\nBefore or after tax\nSome laws count pay before tax and tax what people get. Others count what is left after tax and tax nothing. Either way people keep about that share of what they usually have in the hand, so the app takes it from pay after tax.\n\nWhat is left out\nCompanies often add something by agreement with their staff. That isn’t law, so it isn’t in here. Where the law pays as much as when somebody is out of work, we take the unemployment benefit of that country.',
+};
+export const lawNotRead: Method = {
+  title: 'Where we haven’t read the law on shorter hours',
+  explanation:
+    'We read the law, or a description of it, for 32 countries of Europe and seven others. For the rest we take it that a company can’t count on the state when it cuts hours. That is a guess: some of these countries may have such a law. In the simulation their companies then keep people only as long as that pays for the company itself.',
+};
+export const slumpMonths: Method = {
+  title: 'How long a slump lasts in this country',
+  explanation:
+    'We follow what the country made each year since 1961. A slump begins when it makes less than in its best year before, and ends when it makes as much again. We divide the years in slumps by the number of slumps. A slump that isn’t over counts with its years so far.\n\nWhat it is for\nA company with too little to do has to guess how long that will last. We take it that it knows the past of its own country, and nothing about the future.\n\nWhat it can’t say\nYears are coarse: a slump of three months counts as a year or not at all. Wars and the end of a state count like any other slump.',
 };
 export const stateInvestment: Method = {
   title: 'What the state invests',

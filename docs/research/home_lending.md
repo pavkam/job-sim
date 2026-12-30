@@ -4,22 +4,32 @@ Facts for the price of homes: who can still buy when pay falls, how many homes a
 
 | Fact | Own number for | What it is for |
 | --- | --- | --- |
-| `home_loan_to_price` | United States | The part of the price that a buyer has to bring |
-| `home_loan_years` | United States, Japan | How much loan a monthly payment carries at a given interest |
+| `home_loan_to_price` | 7 countries | The part of the price that a buyer has to bring |
+| `home_loan_years` | 10 | How much loan a monthly payment carries at a given interest |
 | `home_cash_share` | Japan | Buyers whom a bank can't stop |
-| `homes_sold_share` | 14 countries | How much a forced sale weighs in the market |
+| `homes_sold_share` | 14 | How much a forced sale weighs in the market |
 | `home_sale_months` | United Kingdom | When a loan that isn't paid brings a home to the market |
 | `home_tax_gdp` | 104, in 67 of them split by us | What the state takes from homes in a year |
 
-Homes sold are filled for the 33 countries where we know what homes earn and cost, with the middle value of similar countries, and marked as estimates. **The four facts on loans and forced sales have too few countries to guess from, so their gaps stay empty.**
+Length and homes sold are filled for the 33 countries where we know what homes earn and cost, with the middle value of similar countries, and marked as estimates. A guess needs at least ten countries with a number of their own. **Loan over price has seven, homes bought without a loan and the months of a forced sale one each, so their gaps stay empty.**
 
-## Why so little on loans
+## What banks really lend
 
-The two best collections may not be passed on. Hypostat, the yearly review of the European Mortgage Federation, reserves all rights. The European Central Bank lets anyone use its site, but not the papers that name their authors, and its survey of home loans is one of those. Three American sources, the National Association of Realtors, ATTOM and Redfin, reserve their rights too. We took no number from any of them and built no estimate on them. National central banks and statistics offices publish much of the same, each on its own terms. That is the next step.
+Each number is what its own central bank, supervisor or statistics office says of new loans: France, Ireland, Italy, Latvia, Portugal, Slovenia and the United States for the price, and Finland, Spain and Japan too for the length. They are averages of what is lent, not the most that a law allows. From 67% (Slovenia) to 81% (United States) of the price is lent, for 18 (Slovenia) to 32 years (Japan).
+
+**Germany, the United Kingdom, Spain, Greece and Japan have no number for the price**, and they matter most for the past crises that test the rule of homes.
+
+- The Bundesbank publishes how much is lent above 90% of the price, and the British supervisor how much is lent in each of four bands. Neither gives an average.
+- The Bank of Greece and the Bank of Lithuania refuse programs. A person would have to fetch their reports.
+- Norway's supervisor publishes a survey every year. We haven't read it yet.
+
+## Publishers we take nothing from
+
+Hypostat, the yearly review of the European Mortgage Federation, reserves all rights. The European Central Bank lets anyone use its site, but not the papers that name their authors, and its survey of home loans is one of those. The National Association of Realtors, ATTOM and Redfin in America, the Japan Housing Finance Agency and the central bank of Hungary reserve their rights too. We took no number from any of them and built no estimate on them.
 
 ## Homes sold
 
-Eurostat counts the homes sold in a year, and the census of 2021 counts all homes. Between 0.7% (Croatia) and 4.9% (Norway) are sold in a year. Germany, Spain, Italy and Greece don't report to that table.
+Eurostat counts the homes that households buy in a year, and the census of 2021 counts all homes. Between 0.7% (Croatia) and 4.9% (Norway) are sold in a year. Germany, Spain, Italy and Greece have no number in that table for recent years.
 
 ## Forced sales
 
@@ -29,10 +39,10 @@ In England and Wales the middle case takes 49 weeks from the claim to the day wh
 
 The OECD lists the tax of households alone for 36 countries. Elsewhere we gave homes 49% of the tax that all owners pay, the middle share of those 36.
 
-Whether that tax falls when prices do depends on how often taxed values are renewed. The OECD has a table of it for 2014 on its web pages, which refuse programs, so we don’t use it until a person has fetched it. The laws themselves are the better source.
+Whether that tax falls when prices do depends on how often taxed values are renewed. The OECD has a table of it for 2014 on its web pages, which refuse programs, so we don't use it until a person has fetched it. The laws themselves are the better source.
 
 ## What these numbers can't say
 
 - They are averages. A bank refuses the buyer at the edge, not the average one.
-- Homes that companies buy to let are not in Eurostat's count.
+- They are of 2024 to 2026. Before the crisis of 2008 banks lent more in some countries.
 - None of them has a second source yet.

@@ -19,10 +19,17 @@ describe('the model as equations', () => {
     }
   });
 
+  it('a rule with a letter in its label stands beside the one without, and never in its place', () => {
+    const page = '**X1. The first** $A_m = B_m$.\n\n**X1b. The second** $A_m = C_m$.';
+    expect(equationsOf(page).map(({ label, title }) => [label, title])).toEqual([
+      ['X1', 'The first'],
+      ['X1b', 'The second'],
+    ]);
+  });
+
   it('has every rule that the panel of a run names', () => {
-    const table = /const EQUATIONS_OF[^=]*=\s*\{([\s\S]*?)\n\};/.exec(explain)?.[1] ?? '';
-    const named = [...table.matchAll(/label: '([A-Z]+\d+)'/g)].map(([, label]) => label!);
-    expect(named.length).toBeGreaterThan(0);
+    const named = [...explain.matchAll(/label: '([A-Z]+\d+[a-z]?)'/g)].map(([, label]) => label!);
+    expect(named).toContain('W8b');
     expect(named.filter(label => !labels.has(label))).toEqual([]);
   });
 

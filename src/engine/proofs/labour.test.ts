@@ -8,23 +8,32 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   effectiveShares,
   emptyScenario,
+  factOf,
   GROUP_IDS,
   nodeIndex,
   POLICIES,
+  WORLD,
   type NodeId,
   type PolicyId,
   type Run,
   type Scenario,
 } from '../../contract';
+import { createHost } from '../host';
+import { readEffects } from '../model/effects';
 import { Ledger } from '../model/ledger';
+import { sumOf } from '../model/numbers';
+import type { PayTax } from '../model/payTax';
 import { simulate } from '../model/run';
+import { prepare } from '../model/start';
+import { random } from '../random';
 import { TAXONOMY } from '../taxonomy';
 import { byGroup, openProofs, told, withBankHeld, type Case } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
-const { drawCases, runOf, library } = openProofs(path =>
-  Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown),
-);
+const load = (path: string): Promise<unknown> =>
+  Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown);
+const { drawCases, runOf, library } = openProofs(load);
+const host = createHost(load);
 
 const SLACK = 1e-9;
 
@@ -41,6 +50,20 @@ function only(one: Case, which: 'lost' | 'created', kept = one.scenario.outputKe
         : { ...shock, lost: shock.lost.map(() => 0), pay: shock.pay.map(() => 1) };
     }),
   };
+}
+
+/** The largest part that is taken of one more dollar, up to 60 times the average. Undefined where nobody has read the law. */
+function highestRate({ ofOne }: PayTax, average: number): number | undefined {
+  if (ofOne === undefined) {
+    return undefined;
+  }
+  // Between two steps tax is a straight line, and in a cell this narrow there is seldom more than one step.
+  const cell = average / 200;
+  const rates = Array.from(
+    { length: 12_000 },
+    (_, k) => (ofOne((k + 1) * cell) - ofOne(k * cell)) / cell,
+  );
+  return Math.max(...rates);
 }
 
 const firstMonth = (run: Run, holds: (m: number) => boolean): number => {
@@ -292,28 +315,67 @@ describe('where people are counted', () => {
 });
 
 describe('taxes on pay', () => {
-  // Theory: income tax follows jobs one for one and pay per job with the elasticity eta_T >= 1 (tax_elasticity), and social
-  // contributions follow labour income one for one: T = T0 (s j w^eta + (1 - s) j w). With jobs and pay per job at most their
-  // start (a loss alone, W1), j w^eta lies between (j w)^eta and j w, so taxes on pay against their start lie between labour
-  // income against its start to the power eta and labour income against its start (W8). Informal pay is taxed by nobody, so it
-  // is left out of labour income here.
-  it('W8 after a loss, taxes on pay fall at least as labour income and at most as its power eta', async () => {
-    const eta = (await library.effects()).find(effect => effect.id === 'tax_elasticity')!.default;
+  // Theory: everyone pays by the steps of the law, tau(y), or where nobody has read them y s (y / y0)^(eta - 1) + y c, with eta >= 1
+  // (tax_elasticity). tau never falls with y and takes at most the highest rate r of one more dollar, so for people and pay at or
+  // below the start a group's tax lost lies between nothing and r times its labour income lost. Without steps the tax against its
+  // start lies between people times pay and people times pay to the power eta (W8).
+  it('W8 a group that loses people and pay pays less tax, by no more than the highest rate of what it lost', async () => {
+    const draw = random(1602);
+    let known = 0;
+    for (const { iso3 } of await host.countries()) {
+      const country = await library.country(iso3);
+      if (iso3 === WORLD || factOf(country, 'workforce') === undefined) {
+        continue;
+      }
+      const effects = readEffects(await library.effects(), country);
+      const eta = effects.of('tax_elasticity');
+      const { payTax, income, jobs, labourIncome } = prepare(country, effects, TAXONOMY);
+      const average = labourIncome / sumOf(jobs);
+      const highest = highestRate(payTax, average);
+      known += highest === undefined ? 0 : 1;
+      GROUP_IDS.forEach((group, g) => {
+        for (let k = 0; k < 6; k++) {
+          const [people, pay] = [draw(), draw()];
+          const own = income[g]!;
+          const before = payTax.owed(g, own);
+          const after = people * payTax.owed(g, own * pay);
+          const said = `${iso3} ${group}: ${people} of the people at ${pay} of the pay pay ${after / before}`;
+          expect(before - after, said).toBeGreaterThanOrEqual(-1e-9 * own);
+          if (highest === undefined) {
+            expect(after, said).toBeLessThanOrEqual(before * people * pay * (1 + 1e-9));
+            expect(after, said).toBeGreaterThanOrEqual(before * people * pay ** eta * (1 - 1e-9));
+          } else {
+            expect(highest, iso3).toBeLessThan(1);
+            const lost = own * (1 - people * pay);
+            expect(before - after, said).toBeLessThanOrEqual(highest * lost * (1 + 1e-9));
+          }
+        }
+      });
+    }
+    expect(known).toBeGreaterThan(35);
+  });
+
+  // For a whole country this doesn't follow from theory: people can move from a badly paid group to a better paid one, and then more
+  // tax could be paid while fewer have work. It holds in every drawn case. Informal pay is taxed by nobody, so it is left out.
+  it('W8 after a loss a country gets less tax on pay, and loses less of it than people lose pay', async () => {
     for (const one of await drawCases(24, 1601)) {
       const run = await runOf(only(one, 'lost', Math.min(1, one.scenario.outputKept)));
       const { taxOnPay, labourIncome } = run.metrics;
-      const m = firstMonth(run, k => {
-        const tax = taxOnPay.values[k]! / taxOnPay.baseline;
+      const lost = (k: number): readonly [number, number] => {
         const informal = labourIncome.causes.find(({ id }) => id === 'informal')!.values[k]!;
-        const income = (labourIncome.values[k]! - informal) / labourIncome.baseline;
-        return tax <= income + 1e-12 && tax >= income ** eta - 1e-12;
+        return [
+          taxOnPay.baseline - taxOnPay.values[k]!,
+          labourIncome.baseline - labourIncome.values[k]! + informal,
+        ];
+      };
+      const off = 1e-12 * labourIncome.baseline;
+      const m = firstMonth(run, k => {
+        const [tax, pay] = lost(k);
+        return tax >= -off && tax <= pay + off;
       });
       expect(
         m,
-        told(
-          one,
-          `month ${m}: taxes on pay ${taxOnPay.values[m]! / taxOnPay.baseline}, labour income ${labourIncome.values[m]! / labourIncome.baseline}, eta ${eta}`,
-        ),
+        told(one, `month ${m}: tax and labour income lost ${String(m < 0 ? '' : lost(m))}`),
       ).toBe(-1);
     }
   });

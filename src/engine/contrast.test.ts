@@ -18,7 +18,7 @@ import { toShocks } from '../curves/shape';
 import { STORIES } from '../curves/stories';
 import { scenarioFor } from '../curves/useScenario';
 import { readyIn } from '../scenario/useBuilder';
-import { FACTS, OF_NO_GROUP, withFactsOf, withLawOf } from './contrast';
+import { FACTS, IN_DOLLARS, OF_NO_GROUP, withFactsOf, withLawOf } from './contrast';
 import { openLibrary } from './data/library';
 import { createHost } from './host';
 import { simulate } from './model/run';
@@ -223,7 +223,7 @@ test('with all groups of the other at once a country does as the other does', as
     // What is left is OF_NO_GROUP, mostly theft, and how large the country is. With those too nothing is left, but for Germany: what
     // the United States own and owe in euros is then in Germany's own money.
     const isLeft = (key: string): boolean =>
-      key === 'average_pay' || Object.keys(OF_NO_GROUP).includes(key.split(':')[0]!);
+      [...IN_DOLLARS, ...Object.keys(OF_NO_GROUP)].includes(key.split(':')[0]!);
     const whole: Country = {
       ...all,
       facts: Object.fromEntries([

@@ -30,6 +30,8 @@ export interface Country {
   readonly baskets: part.Baskets;
   /** People at risk, as counted in a survey of those who lost their jobs. Only a few countries have one. */
   readonly cohorts?: part.Cohorts;
+  /** What the law takes of pay, step by step. Left out where nobody has read it yet. */
+  readonly taxLaw?: part.TaxLaw;
 }
 export const countryModel = (country: Country): Country => country;
 

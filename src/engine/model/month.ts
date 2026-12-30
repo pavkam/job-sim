@@ -14,15 +14,20 @@ export interface Work {
    */
   readonly incomeLost: number;
   readonly labourIncome: number;
-  readonly jobsPart: number;
+  /** Income tax and contributions that people at work pay out of their pay, dollars a year (payTax.ts). */
+  readonly taxOnPay: number;
+  /** What people cut because they are paid less, after tax. */
   readonly payGap: number;
   /** The same by group, the parts of payGap. Labour's own array, read only. */
   readonly payGapBy: Float64Array;
+  /** What everyone at work would have after tax at usual pay, by the group they came from, and by the group they work in. */
   readonly stillAtWork: number;
   readonly atUsualPay: number;
   readonly payLost: number;
   /** What the same pay buys more because prices fell, dollars a year. Part of labourIncome. */
   readonly pricesGain: number;
+  /** What of it is left after tax. */
+  readonly pricesGainKept: number;
   /** What buyers pay people who fell back on informal work and no longer spend at companies, dollars a year (informal.ts). */
   readonly informalNet: number;
   /** What companies pay less for the same work because more people look for it, dollars a year. */
@@ -174,6 +179,8 @@ export interface PeopleNow {
   readonly supportInLonger: number;
   /** What households of people out of work spend less than at the start, by group, dollars a year. */
   readonly spendingLost: Float64Array;
+  /** Part of what people at work earn that is left after tax, by group. Labour's own array, read only. */
+  readonly keptPart: Float64Array;
   /** Push on investment from the answer that taxes profits, in log points. */
   readonly taxPush: number;
   /** What owners have got so far of a change in profits after tax. Written by society. */

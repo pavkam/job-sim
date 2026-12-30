@@ -383,7 +383,7 @@ export const INDICATORS = [
     by: 'step',
     topic: 'economy',
     need: 'app',
-    what: 'From which pay on this step of income tax holds, over tax_average_pay',
+    what: 'From which pay on this step of income tax holds, against the average pay of a full-time employee',
   },
   {
     id: 'income_tax_rate',
@@ -399,7 +399,7 @@ export const INDICATORS = [
     by: 'step',
     topic: 'economy',
     need: 'app',
-    what: 'From which pay on this step of the contributions of the worker holds, over tax_average_pay',
+    what: 'From which pay on this step of the contributions of the worker holds, against the average pay of a full-time employee',
   },
   {
     id: 'worker_contribution_rate',
@@ -415,7 +415,7 @@ export const INDICATORS = [
     by: 'step',
     topic: 'economy',
     need: 'app',
-    what: 'From which pay on this step of the contributions of the company holds, over tax_average_pay',
+    what: 'From which pay on this step of the contributions of the company holds, against the average pay of a full-time employee',
   },
   {
     id: 'company_contribution_rate',

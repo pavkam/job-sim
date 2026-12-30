@@ -112,6 +112,12 @@ function tracedFrom(result: Single): Traced {
   };
 }
 
+/** What the law takes of one pay: our own number, and the records that it was worked out from. */
+export interface LawAtPay {
+  readonly part: FactRecord;
+  readonly behind: readonly FactRecord[];
+}
+
 /** Closer than this it is the same number: the kinds of tax are published with six digits. */
 const SAME = 1e-4;
 
@@ -122,9 +128,10 @@ const SAME = 1e-4;
 export function tracePovertyLine(
   inRun: number,
   recordOf: (key: FactKey) => FactRecord | undefined,
+  law?: LawAtPay,
 ): { readonly traced: Traced; readonly records: readonly FactRecord[] } | undefined {
   const records: FactRecord[] = [];
-  const read = reading(recordOf, records);
+  const read = reading(key => (key === law?.part.key ? law.part : recordOf(key)), records);
   try {
     const result = povertyLineAsPay({
       everyone: read('population', 'people'),
@@ -133,12 +140,16 @@ export function tracePovertyLine(
       line: read('poverty_line', 'dollars a year each'),
       gdp: read('gdp', 'dollars a year'),
       pay: read('labour_share', 'of GDP'),
-      incomeTax: read('tax_by_type:income', 'of GDP'),
-      contributions: read('tax_by_type:social', 'of GDP'),
+      taxes: law
+        ? { partOfThisPay: read(law.part.key, 'share') }
+        : {
+            incomeTax: read('tax_by_type:income', 'of GDP'),
+            contributions: read('tax_by_type:social', 'of GDP'),
+          },
       averagePay: read('average_pay', 'dollars a year each'),
     });
     return Math.abs(result.value / inRun - 1) < SAME
-      ? { traced: tracedFrom(result), records }
+      ? { traced: tracedFrom(result), records: [...records, ...(law?.behind ?? [])] }
       : undefined;
   } catch (error) {
     if (error instanceof Missing) {

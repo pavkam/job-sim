@@ -176,7 +176,7 @@ export const QUESTIONS: readonly LessonQuestion[] = [
     given: { name: 'without them', setup: losing(GROUP_IDS, 0.1, 0) },
     why: ({ line, given }) => {
       const gap = (line[MONTHS]! - given![MONTHS]!) * 100;
-      return `What counts is the gap between the two lines. Benefits replace a part of the lost pay, so people go on buying: at the end that saves ${gap.toFixed(1)}% of all spending. Spending still falls, though the companies make as much as before and pay fewer wages: most of the higher profits stay in the companies, and owners spend only a small part of what they get.`;
+      return `What counts is the gap between the two lines. Benefits replace a part of the lost pay, so people go on buying: at the end that saves ${gap.toFixed(1)}% of all spending. In the worst month spending still falls by ${(-Math.min(...line) * 100).toFixed(1)}%, though the companies make as much as before and pay fewer wages: most of the higher profits stay in the companies, and owners spend only a small part of what they get. Later lower interest and lower prices bring spending back to about where it was.`;
     },
     term: 'an automatic stabiliser',
     termIs: 'Economists call this',

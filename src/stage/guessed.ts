@@ -33,6 +33,10 @@ export const STARTS_FROM: Partial<Readonly<Record<MetricId | EarnId, readonly Fa
 };
 
 export function isGuessed({ facts }: Pick<Country, 'facts'>, id: MetricId | EarnId): boolean {
+  // What the law takes from so low a pay is worked out by us.
+  if (id === 'povertyLine' && facts['income_tax_from:s1'] !== undefined) {
+    return true;
+  }
   const from = STARTS_FROM[id] ?? [];
   return Object.entries(facts).some(
     ([key, fact]) =>

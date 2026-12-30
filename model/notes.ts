@@ -446,6 +446,16 @@ export const homeTaxShare =
   'Over all homes, also those that companies and towns let. Land is all land of households, so a little farmland and garden is in it.';
 export const homeTaxShare2 =
   'The country reports only the tax of all owners, firms too. We gave homes 41% of it, the middle share of 16 countries that report both. Land is all land of households, so a little farmland and garden is in it.';
+export const homesSoldShare =
+  'Nothing was found for this country. We took the middle value of 14 countries (Europe and Central Asia, High income).';
+export const homesSoldShare2 =
+  'Nothing was found for this country. We took the middle value of 14 countries (High income).';
+export const homesSoldShare3 = 'Only homes that households bought.';
+export const homeTaxGdp =
+  'The country reports only the tax of all owners, firms too. We gave homes 49% of it, the middle share of 36 countries that report both.';
+export const homeTaxRenewal =
+  'Nothing was found for this country. We took the middle value of 16 countries (Europe and Central Asia, High income).';
+export const homeTaxRenewal2 = 'The law may have changed since 2014.';
 export const householdBuysShare =
   'FIGARO gives this kind of business together with another. What is bought is split by what each adds to GDP, and both get the same share from abroad.';
 export const householdImportShare =
@@ -785,6 +795,8 @@ export const capitalPerValueAdded14 =
 export const capitalPerValueAdded15 =
   'Machines, buildings other than homes, roads and software, as years of what this kind of business adds; the ratio of NACE section Q, shared by the kinds of business in it';
 export const businessCapitalToGdp = 'All fixed capital but homes, as years of GDP';
+export const temporaryMonths =
+  'Months that a job with an end date lasts, from its first day to its last';
 export const payShareByGroup =
   'Share of all pay earned by the workers of this group (employees and an equal pay ratio for the self-employed).';
 export const gdpShareByGroup =
@@ -1651,6 +1663,11 @@ export const belowPovertyLine9 =
   'Share of all people whose household has less than the line for each of its members. The newest survey is of 2024, and the World Bank carries it on to 2025.';
 export const belowPovertyLine10 =
   'Share of all people whose household has less than the line for each of its members. There is no household survey of this country: the World Bank predicts how its people live from GDP per person, child mortality, life expectancy and how many live in the countryside, so this is rough.';
+export const shortTimeMonths = 'We haven’t read the law there';
+export const shortTimePay = 'As the unemployment benefit';
+export const shortTimeCompanyContributions = 'The source names no contributions for these hours';
+export const slumpMonths =
+  'Months until a country makes as much again as before a slump, on average over its own past';
 export const employmentByIsco = 'ILO publishes ISCO major groups 6 and 9 together.';
 export const consumptionShareByGroup =
   'Share of all household spending made by workers of this group, assuming they spend like households of equal income.';

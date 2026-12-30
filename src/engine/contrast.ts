@@ -31,6 +31,7 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     'employment_by_occupation',
     'pay_by_group',
     'pay_by_occupation',
+    'pay_spread_within',
     'automation_exposure',
     'robot_exposure',
     'group_by_sector',
@@ -69,6 +70,13 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
   taxes: [
     'tax_revenue',
     'tax_by_type',
+    'tax_average_pay',
+    'income_tax_from',
+    'income_tax_rate',
+    'worker_contribution_from',
+    'worker_contribution_rate',
+    'company_contribution_from',
+    'company_contribution_rate',
     'government_balance',
     'public_debt',
     'interest_rate_debt',
@@ -165,7 +173,6 @@ export const OF_NO_GROUP: Partial<Record<IndicatorId, string>> = {
   population: SIZE,
   pay_median: EARNINGS,
   pay_top_tenth_from: EARNINGS,
-  pay_spread_within: EARNINGS,
   poverty_line: EARNINGS,
   below_poverty_line: EARNINGS,
   population_by_age: EARNINGS,
@@ -222,6 +229,9 @@ const BY_MONEY: readonly IndicatorId[] = [
   'foreign_owned_in_currency',
   'foreign_owed_in_currency',
 ];
+/** Amounts of money. Lent to another country they count as the same part of what a worker makes there. */
+export const IN_DOLLARS: readonly IndicatorId[] = ['average_pay', 'tax_average_pay'];
+
 /** The moneys that these facts have a name for. All others are together. */
 const NAMED: readonly string[] = ['USD', 'EUR'];
 /**
@@ -263,7 +273,7 @@ export function withFactsOf(country: Country, giver: Country, cause: ContrastCau
     ]),
   };
   const missing = Math.min(importsOf(country), importsOf(giver)) - importsOf(mixed);
-  const { household_consumption: bought, average_pay: pay } = mixed.facts;
+  const { household_consumption: bought } = mixed.facts;
   const richer = perWorker(country) / perWorker(giver);
   return {
     ...mixed,
@@ -272,10 +282,15 @@ export function withFactsOf(country: Country, giver: Country, cause: ContrastCau
       ...(missing > 0 && bought
         ? { household_consumption: { ...bought, value: bought.value + missing } }
         : {}),
-      // An amount in dollars: it is borrowed as the same part of what a worker makes.
-      ...(isIn(cause, 'average_pay') && pay && Number.isFinite(richer)
-        ? { average_pay: { ...pay, value: pay.value * richer } }
-        : {}),
+      // Amounts in dollars: they are borrowed as the same part of what a worker makes.
+      ...Object.fromEntries(
+        IN_DOLLARS.flatMap(id => {
+          const own = mixed.facts[id];
+          return isIn(cause, id) && own && Number.isFinite(richer)
+            ? [[id, { ...own, value: own.value * richer }] as const]
+            : [];
+        }),
+      ),
     },
   };
 }

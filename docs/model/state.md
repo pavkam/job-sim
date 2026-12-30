@@ -6,22 +6,23 @@ When people lose their job, the state collects less tax and pays more: benefits,
 
 ## Taxes
 
-The taxes of each country are split by type, as the OECD and IMF publish them, and each type follows its own base:
+The taxes of each country are split by type, as the OECD and IMF publish them, and each type follows its own base.
 
-$$
-\Delta T^{\text{income}} = T^{\text{income}}_0\big(j\cdot w^{\,\eta_T} - 1\big), \qquad \Delta T^{\text{social}} = T^{\text{social}}_0\Big(\frac{Y_L}{Y_L^0} - 1\Big)
-$$
+**Taxes on pay** are what each person at work owes by the law of their country ([W8](equations.md)):
 
-- $j$: labour income from the number of jobs alone, compared with the start (`jobsMove`). $w$: labour income per job compared with the start (`payMove`).
-- $\eta_T$: `tax_elasticity`. Lower pay lowers income tax more than in proportion, because people pay a lower rate. Fewer people at work lower it only in proportion.
-- $Y_L$: labour income.
+- **Steps.** `income_tax_from`, `income_tax_rate` and the same for the contributions of the worker and of the company. A step takes its rate of what somebody earns above it. Steps are amounts of money, measured in the pay of a full-time employee (`tax_average_pay`). They are known for 39 countries, for one person without children.
+- **Pay** is labour income per person at work less what the company pays on top by its own steps, in dollars. We don't use `average_pay` here: it comes from surveys of different kinds and years. Two limits: insurance that companies pay for is in it, though it isn't taxed in the United States, and Luxembourg's workers from abroad aren't counted among those at work, so pay per person comes out 1.7 times that of a full-time employee.
+- **Nobody earns the average of their group.** Pay differs between the occupations of a group, and inside each it is spread like a lognormal curve (`pay_spread_within`), as for what people earn.
+- **What is collected.** Where the state collects less than the law asks of all pay, everyone pays less by the same part: people deduct costs, are taxed as couples, don't report all, or the data count only the central government. Where it collects more, everyone pays what the law asks, and the rest is tax on pensions, rents and shares. That rest stands still when pay falls. This is a simplification of ours.
+- **One sum for both sides.** What the state takes, people at work no longer have ([H18](equations.md)). The steps hold in money. Informal pay is taxed by nobody.
+- **Other countries**, until somebody reads their law: income tax follows the pay of each group with the elasticity `tax_elasticity` $\eta_T$, contributions one for one ([W8b](equations.md)).
 
 - **Taxes on spending** follow household spending. Customs follow what is imported, and never fall by more than there was.
 - **Taxes on profits** follow profits, and never fall below zero.
 - **Taxes on property** follow house prices.
 - **Tax on rents** follows what landlords get, at the rate of income tax on average ([Spending](spending.md#rents)).
 
-**Why.** `tax_elasticity` = 1.85 comes from a study of Spain that finds it in line with the OECD average (Balladares and Garcia-Miralles); 1, a flat tax, is the low end. That taxes on spending move one for one with spending is our assumption.
+**Why.** The law says what somebody pays, so where it is known no study has to. `tax_elasticity` = 1.85 comes from a study of Spain that finds it in line with the OECD average (Balladares and Garcia-Miralles); 1, a flat tax, is the low end. That taxes on spending move one for one with spending is our assumption.
 
 ## Spending
 
@@ -88,22 +89,22 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
-| Tax on pay | −68.3 | −66.8 |
-| Tax on profits | +2.2 | +6.0 |
-| Tax on property | −4.5 | −7.3 |
-| Tax on rents | −0.5 | −0.6 |
-| Tax on spending | −6.7 | −1.3 |
-| Tax on the interest it pays | +0.2 | +2.8 |
-| Benefits and support | +10.1 | +5.3 |
+| Tax on pay | −58.1 | −58.6 |
+| Tax on profits | +2.2 | +5.9 |
+| Tax on property | −4.5 | −7.2 |
+| Tax on rents | −0.5 | −0.5 |
+| Tax on spending | −6.6 | −1.2 |
+| Tax on the interest it pays | +0.2 | +2.6 |
+| Benefits and support | +10.3 | +5.3 |
 | Health care | +0.7 | +0.7 |
 | Police and prisons | +3.2 | +1.9 |
-| Interest | +1.8 | +21.7 |
-| of that: to lenders here | +1.3 | +15.0 |
-| of that: to lenders abroad | +0.6 | +6.7 |
-| Balance, change | −93 | −97 |
-| Debt, points of GDP | +0.83 | +2.54 |
+| Interest | +1.7 | +19.8 |
+| of that: to lenders here | +1.2 | +13.8 |
+| of that: to lenders abroad | +0.5 | +6.1 |
+| Balance, change | −83 | −87 |
+| Debt, points of GDP | +0.81 | +2.34 |
 
-Lower pay costs the state more than the benefits it pays. Profits change by +114 billion, and the tax on them by +6.0 billion.
+Lower pay costs the state more than the benefits it pays. Profits change by +113 billion, and the tax on them by +5.9 billion.
 <!-- /example -->
 
 ## What it leaves out
@@ -117,6 +118,7 @@ Lower pay costs the state more than the benefits it pays. Profits change by +114
 
 ## In the code
 
+- What someone at work pays: [`payTaxOf`](../../src/engine/model/payTax.ts).
 - Taxes by type at the start: [`prepare`](../../src/engine/model/start.ts).
 - How each tax moves with the economy: [`normalTaxation`](../../src/engine/model/taxation.ts), an object in the country's definition, so a country can bring its own.
 - Taxes, benefits, health, police, interest, balance and debt: [`beginState`](../../src/engine/model/state.ts).

@@ -24,6 +24,7 @@ import type {
   HomeTenure,
   RentRule,
   ForecastYear,
+  TaxStep,
 } from './names';
 
 export interface Population {
@@ -495,4 +496,22 @@ export interface Cohorts {
   readonly mortgages?: Known<'share', Partial<By<Cohort>>>;
   /** Share of people in this cohort who own shares, directly or through funds. */
   readonly ownShares?: Known<'share', Partial<By<Cohort>>>;
+}
+
+/** Each step takes its rate of what somebody earns above its beginning, for one person without children. */
+export interface TaxLaw {
+  /** Average pay of a full-time employee. The beginnings of the steps are measured in it. */
+  readonly fullTimePay: Known<'dollars a year'>;
+  /** From which pay on a step of income tax holds. */
+  readonly incomeTaxFrom: Known<'ratio', Partial<By<TaxStep>>>;
+  /** What income tax takes of each further unit of pay. */
+  readonly incomeTaxTakes: Known<'share', Partial<By<TaxStep>>>;
+  /** From which pay on a step of the worker's contributions holds. */
+  readonly workerPaysFrom: Known<'ratio', Partial<By<TaxStep>>>;
+  /** What the worker's contributions take of each further unit of pay. */
+  readonly workerPays: Known<'share', Partial<By<TaxStep>>>;
+  /** From which pay on a step of the company's contributions holds. */
+  readonly companyPaysFrom: Known<'ratio', Partial<By<TaxStep>>>;
+  /** What the company pays on top of each further unit of pay. */
+  readonly companyPays: Known<'share', Partial<By<TaxStep>>>;
 }

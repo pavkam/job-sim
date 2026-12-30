@@ -38,10 +38,11 @@ import {
 import { checksOf } from './checks';
 import type { LibraryFile, PackedEffect, PackedRecord } from './files';
 import { PLACE_EFFECTS } from './model/causes';
-import { effectRows, markBorrowed } from './model/effects';
+import { effectRows, markBorrowed, readEffects } from './model/effects';
+import { prepare } from './model/start';
 import { movesAt } from './moves';
 import { TAXONOMY } from './taxonomy';
-import { tracePovertyLine } from './traced';
+import { tracePovertyLine, type LawAtPay } from './traced';
 
 const JOBS: readonly IndicatorId[] = ['workforce', 'unemployment_rate', 'employment_by_group'];
 /** What someone lives on when unemployment benefits have ended. */
@@ -85,6 +86,21 @@ const WHAT_PEOPLE_BUY: readonly IndicatorId[] = [
   'consumption_share_by_band',
   'consumption_import_share',
 ];
+/** What people at work pay out of their pay: from which pay on, and how much of it. Only where somebody read the law. */
+const TAX_STEPS = [
+  ['income_tax_from', 'income_tax_rate'],
+  ['worker_contribution_from', 'worker_contribution_rate'],
+  ['company_contribution_from', 'company_contribution_rate'],
+] as const satisfies readonly (readonly [IndicatorId, IndicatorId])[];
+const TAX_LAW: readonly IndicatorId[] = ['tax_average_pay', ...TAX_STEPS.flat()];
+const TAX_BY_STEPS: MethodRecord = {
+  id: 'tax_by_steps',
+  title: 'Tax at this pay, by the steps of the law',
+  explanation:
+    'The law takes a part of each further dollar of pay, and from some pay on a larger or a smaller part.\n\nWe added up what income tax and the contributions of worker and company take from one person with just this pay.\n\nWhere a country collects less than its law asks of all pay, as people deduct costs, are taxed as couples or don’t report all, everyone here pays less by the same part.',
+  formula: '',
+  inputs: [...TAX_LAW, 'tax_by_type'],
+};
 /** Who pays rent, how much of their budget it is, and how fast it follows what people can pay. */
 const WHO_RENTS: readonly IndicatorId[] = [
   'consumption_share_by_band',
@@ -202,8 +218,16 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
     ...WORTH,
   ],
   profits: ['gdp', 'labour_share', 'business_crime_cost', 'insured_theft_losses'],
-  taxRevenue: ['gdp', 'tax_revenue', 'tax_by_type'],
-  taxOnPay: ['gdp', 'tax_revenue', 'tax_by_type'],
+  taxRevenue: ['gdp', 'tax_revenue', 'tax_by_type', ...TAX_LAW],
+  taxOnPay: [
+    'gdp',
+    'tax_revenue',
+    'tax_by_type',
+    ...TAX_LAW,
+    'pay_by_occupation',
+    'employment_by_occupation',
+    'pay_spread_within',
+  ],
   taxOnSpending: ['gdp', 'tax_revenue', 'tax_by_type'],
   taxOnProfits: ['gdp', 'tax_revenue', 'tax_by_type'],
   otherStateIncome: [
@@ -331,6 +355,15 @@ export const NAMED_FACTS: ReadonlySet<IndicatorId> = new Set([
 
 const OF_A_RUN =
   'This is a simulation, not a forecast. It compares the country with itself without the job losses and leaves out growth, new policies and everything the model doesn’t know. The effects behind it have wide ranges.';
+/** What to know about tax on pay where the steps of the law are known. */
+const OF_TAX_LAW =
+  'Everyone at work pays by the steps of the law for one person without children. The steps hold in money. Where the state collects less than the law asks of all pay, everyone pays less by the same part. Where it collects more, the rest is tax on pensions, rents and shares, and as a simplification of ours that rest stands still when pay falls. Insurance that companies pay for counts as pay here, also where it isn’t taxed, as in the United States.';
+/** Pay per person at work is GDP over the people who live and work here. */
+const WORKERS_FROM_ABROAD =
+  'Many who work in Luxembourg live abroad and aren’t counted among its workers, so pay per person looks higher than it is, and tax with it.';
+const ON_PAY: readonly string[] = ['taxOnPay', 'taxRevenue', 'otherStateIncome'];
+const hasTaxLaw = (country: Country): boolean =>
+  factOf(country, 'income_tax_from', 's1') !== undefined;
 const OF_THE_WORLD =
   'Some effects were studied only in richer countries. In poorer ones they may be weaker than the ranges here say, or not there at all. What companies pay for AI and robots bought abroad doesn’t yet arrive in the countries that make them, so the world loses it.';
 /** What someone may take for a mistake in one place. */
@@ -343,6 +376,8 @@ const FOLLOWS_LAYOFFS =
   'The studies followed people who were laid off, so here only an answer that prevents layoffs changes this number much. That doesn’t mean that the others save nobody.';
 const SPREAD_STAYS =
   'Pay is spread within each occupation as it was at the start: we don’t know whether AI widens that spread.';
+const LINE_BY_LAW =
+  'The published line is about what a person has after taxes. We turned it into pay before tax with what the law takes from just this pay. Families differ in size, here all are alike.';
 const OF_EARNINGS: Readonly<Record<EarnId, string>> = {
   medianPay: SPREAD_STAYS,
   topTenthPay: `Where this tenth begins today is our estimate from the middle and the average pay. ${SPREAD_STAYS}`,
@@ -372,6 +407,10 @@ function nameOf(part: string): string {
     return GROUP_NAMES[part];
   }
   const all = [...TAXONOMY.occupations, ...TAXONOMY.sectors];
+  const step = /^s(\d+)$/.exec(part)?.[1];
+  if (step !== undefined) {
+    return `step ${step}`;
+  }
   return BAND_NAMES[part] ?? all.find(({ id }) => id === part)?.name ?? part;
 }
 
@@ -532,6 +571,12 @@ function ofMoney({ money }: Run): string | undefined {
   return `The interest rate follows that of ${money.decidedBy ?? 'the currency it is tied to'}, which this country’s slump doesn’t move.${unknown} ${missing}`;
 }
 
+/** One of the two is shown: by the law where it is known. */
+const TAX_RULES = [
+  { label: 'W8', says: 'Everyone at work pays by the steps of the law' },
+  { label: 'W8b', says: 'Tax on pay follows the jobs and the pay per job' },
+];
+const otherTaxRule = (country: Country): string => (hasTaxLaw(country) ? 'W8b' : 'W8');
 /**
  * Rules of docs/model/equations.md, by their labels there, that say how a number moves, each with what it says in plain
  * words. Identities that only count (C3, C9) say nothing a reader doesn't know, so they stand on that page alone.
@@ -540,7 +585,8 @@ const EQUATIONS_OF: Partial<Record<MetricId, readonly { label: string; says: str
   averagePay: [
     { label: 'W1', says: 'Pay follows how many look for the same kind of work: the wage curve' },
   ],
-  taxRevenue: [{ label: 'W8', says: 'Tax on pay follows the jobs and the pay per job' }],
+  taxRevenue: TAX_RULES,
+  taxOnPay: TAX_RULES,
   debtOwed: [
     {
       label: 'C12',
@@ -597,6 +643,54 @@ const EFFECT_OF_SYMBOL: Readonly<Record<string, string>> = {
   η_T: 'tax_elasticity',
 };
 
+/**
+ * The part of just this pay that goes to income tax and contributions, by the steps of the law that somebody with this pay reaches,
+ * and those steps. Undefined where nobody has read the law.
+ */
+function lawAtLine(
+  country: Country,
+  line: number,
+  effects: readonly PackedEffect[],
+  sources: Sources,
+): LawAtPay | undefined {
+  const { payTax, payPart } = prepare(country, readEffects(effects, country), TAXONOMY);
+  const first = recordOf(country, factKey('income_tax_rate', 's1'), sources);
+  if (payTax.ofOne === undefined || payTax.inSteps === undefined || first === undefined) {
+    return undefined;
+  }
+  const income = line / payPart;
+  const reached = payTax.inSteps(income);
+  const steps = TAX_STEPS.flatMap(([from, rate]) =>
+    recordsOf(country, from, sources)
+      .filter(({ value }) => value <= reached)
+      .flatMap(record => [record, recordOf(country, factKey(rate, record.category), sources) ?? []])
+      .flat(),
+  );
+  const brought = ['tax_average_pay', 'tax_by_type:income', 'tax_by_type:social'].flatMap(
+    key => recordOf(country, key, sources) ?? [],
+  );
+  const { source, locator, year, iso3 } = first;
+  return {
+    part: {
+      iso3,
+      key: 'tax_at_this_pay',
+      indicator: 'tax_at_this_pay',
+      category: '',
+      label: 'Part of this pay that goes to income tax and social contributions',
+      unit: 'share',
+      value: payTax.ofOne(income) / income,
+      year,
+      quality: 'estimated',
+      ...(source && { source }),
+      locator,
+      method: TAX_BY_STEPS,
+      checks: [],
+      note: '',
+    },
+    behind: [...steps, ...brought],
+  };
+}
+
 /** −0.1 as "−0.10". */
 const sayEffect = (value: number) => value.toFixed(2).replace('-', '−');
 
@@ -612,7 +706,11 @@ export function explainRun(
   const before = values[0] ?? 0;
   const worked =
     figure.id === 'povertyLine'
-      ? tracePovertyLine(value, key => recordOf(country, key, sources))
+      ? tracePovertyLine(
+          value,
+          key => recordOf(country, key, sources),
+          lawAtLine(country, value, effects, sources),
+        )
       : undefined;
   const own =
     figure.of === 'people' && !isGroup(figure.id)
@@ -646,7 +744,8 @@ export function explainRun(
       // The line is a fact and stands still.
       ...(figure.id === 'povertyLine' ? [] : effectsBehind(run, metric, month)),
     ]),
-  ];
+    // Where the law is known nobody needs a study of how tax follows pay.
+  ].filter(id => !(id === 'tax_elasticity' && hasTaxLaw(country)));
   const hasArriving =
     figure.id === 'consumption' &&
     (country.iso3 === WORLD || causes.some(({ cause }) => cause.id === 'profitsAbroad'));
@@ -715,7 +814,7 @@ export function explainRun(
     ...(figure.of === 'metric' && {
       equations: (EQUATIONS_OF[figure.id] ?? []).flatMap(({ label, says }) => {
         const equation = sources.library.equations?.[label];
-        if (equation === undefined) {
+        if (equation === undefined || label === otherTaxRule(country)) {
           return [];
         }
         // An effect in the rule is said with its value for this country, never by its code.
@@ -732,7 +831,16 @@ export function explainRun(
     }),
     limits: [
       OF_A_PLACE[figure.id],
-      figure.of === 'earn' ? OF_EARNINGS[figure.id] : undefined,
+      figure.of === 'earn'
+        ? figure.id === 'povertyLine' &&
+          worked?.records.some(({ method }) => method === TAX_BY_STEPS)
+          ? LINE_BY_LAW
+          : OF_EARNINGS[figure.id]
+        : undefined,
+      hasTaxLaw(country) && ON_PAY.includes(figure.id) ? OF_TAX_LAW : undefined,
+      country.iso3 === 'LUX' && [...ON_PAY, 'povertyLine'].includes(figure.id)
+        ? WORKERS_FROM_ABROAD
+        : undefined,
       run.scenario.policy === undefined ? undefined : OF_AN_ANSWER[figure.id],
       figure.id === 'welfareCost' && nobodyPaid(run, month) ? NOBODY_PAID : undefined,
       country.iso3 === WORLD ? OF_THE_WORLD : undefined,

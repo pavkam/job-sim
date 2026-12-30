@@ -25,7 +25,8 @@ export type Section =
   | 'industries'
   | 'jobs'
   | 'baskets'
-  | 'cohorts';
+  | 'cohorts'
+  | 'taxLaw';
 
 export const SECTIONS = {
   population: {
@@ -269,6 +270,15 @@ export const SECTIONS = {
     savingsLast: 'liquid_savings_months',
     mortgages: 'mortgage_share',
     ownShares: 'equity_holding_share',
+  },
+  taxLaw: {
+    fullTimePay: 'tax_average_pay',
+    incomeTaxFrom: 'income_tax_from',
+    incomeTaxTakes: 'income_tax_rate',
+    workerPaysFrom: 'worker_contribution_from',
+    workerPays: 'worker_contribution_rate',
+    companyPaysFrom: 'company_contribution_from',
+    companyPays: 'company_contribution_rate',
   },
 } as const satisfies Bridge<Section>;
 

@@ -328,7 +328,12 @@ describe('the model', () => {
     );
     const effect = (id: string): number => EXAMPLE_EFFECTS.find(one => one.id === id)!.default;
     const { jobsLostShock, jobsLostKnockOn } = once.metrics;
-    const laidOff = jobsLostShock.values.at(-1)! + jobsLostKnockOn.values.at(-1)!;
+    // Jobs lost to lower sales are counted less those that came back. Whoever lost one was laid off all the same.
+    const lostToSales = jobsLostKnockOn.values.reduce(
+      (sum, now, m, all) => sum + Math.max(0, now - (all[m - 1] ?? 0)),
+      0,
+    );
+    const laidOff = jobsLostShock.values.at(-1)! + lostToSales;
     const usual = country.facts.working_age_death_rate!.value / 100_000;
     const longest =
       effect('mortality_after_job_loss') -

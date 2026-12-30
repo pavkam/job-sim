@@ -2240,6 +2240,37 @@ export const beaHousingSector = source({
   url: 'https://apps.bea.gov/iTable/?reqid=19&step=2&isuri=1&categories=survey',
   read: '2026-12-30',
 });
+export const fhfaNmdb = source({
+  title: 'National Mortgage Database, new residential mortgage statistics',
+  publisher: 'U.S. Federal Housing Finance Agency',
+  url: 'https://www.fhfa.gov/data/nmdb',
+  read: '2026-12-30',
+});
+export const eurostatHouseSales = source({
+  title:
+    'House sales, number and index, annual data (prc_hpi_hsna), and dwellings at the census of 2021 (cens_21dwop_r3)',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_hsna/default/table',
+  read: '2026-12-30',
+});
+export const mlitHousingSurvey = source({
+  title: 'Housing market trend survey, fiscal 2025 (in Japanese)',
+  publisher: 'Ministry of Land, Infrastructure, Transport and Tourism, Japan',
+  url: 'https://www.mlit.go.jp/report/press/content/002012180.pdf',
+  read: '2026-12-30',
+});
+export const mojPossession2026 = source({
+  title: 'Mortgage and landlord possession statistics, April to June 2026',
+  publisher: 'Ministry of Justice, United Kingdom',
+  url: 'https://www.gov.uk/government/statistics/mortgage-and-landlord-possession-statistics-april-to-june-2026/mortgage-and-landlord-possession-statistics-april-to-june-2026',
+  read: '2026-12-30',
+});
+export const oecdPropertyTaxValues2014 = source({
+  title: 'The recurrent tax on immovable property: coverage, assessment and valuation, 2014',
+  publisher: 'OECD',
+  url: 'https://oecd.org/content/dam/oecd/en/topics/policy-sub-issues/fiscal-federalism-network/coverage-assessment-and-valuation-oecd-countries-2014.pdf',
+  read: '2026-12-30',
+});
 export const oecdEo120 = source({
   title:
     'Economic Outlook No 120: headline inflation, and harmonised headline inflation for the euro area, projections 2026 and 2027',
@@ -4516,6 +4547,12 @@ export const eurostatVaIndustry = source({
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a64/default/table',
   read: '2026-12-30',
 });
+export const eurostatContractLength = source({
+  title: 'Temporary employees by duration of the employment contract',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/lfsa_etgadc/default/table',
+  read: '2026-12-30',
+});
 export const eurostatCrisisAccounts = source({
   title:
     'National accounts of the years of past crises: GDP and its parts, homes built, the state, and kinds of business',
@@ -4635,6 +4672,157 @@ export const eurostatNamaEmp = source({
   title: 'National accounts: employment by industry, up to 64 industries',
   publisher: 'Eurostat',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a64_e/default/table',
+  read: '2026-12-30',
+});
+export const missoc = source({
+  title: 'MISSOC comparative tables: social protection in 31 countries of Europe, 1 January 2026',
+  publisher: 'European Commission',
+  url: 'https://webgate.ec.europa.eu/circabc-ewpp/d/d/workspace/SpacesStore/3b1659f7-9cc6-4280-877e-c907b9058e35/file.bin',
+  read: '2026-12-30',
+});
+export const ecShortTime = source({
+  title:
+    'Short time working arrangements as response to cyclical fluctuations, Occasional Paper 64, 2010',
+  publisher: 'European Commission',
+  url: 'https://ec.europa.eu/economy_finance/publications/occasional_paper/2010/pdf/ocp64_en.pdf',
+  read: '2026-12-30',
+});
+export const lawDeuLength = source({
+  title: 'Social Code, Book III, section 104: how long the short-time allowance is paid',
+  publisher: 'Federal Ministry of Justice, Germany',
+  url: 'https://www.gesetze-im-internet.de/sgb_3/__104.html',
+  read: '2026-12-30',
+});
+export const lawDeuRate = source({
+  title: 'Social Code, Book III, section 105: how much the short-time allowance is',
+  publisher: 'Federal Ministry of Justice, Germany',
+  url: 'https://www.gesetze-im-internet.de/sgb_3/__105.html',
+  read: '2026-12-30',
+});
+export const lawDeuHealth = source({
+  title: 'Social Code, Book V, section 249: who pays the contributions',
+  publisher: 'Federal Ministry of Justice, Germany',
+  url: 'https://www.gesetze-im-internet.de/sgb_5/__249.html',
+  read: '2026-12-30',
+});
+export const lawDeuBase = source({
+  title: 'Social Code, Book V, section 232a: pay that contributions are taken from',
+  publisher: 'Federal Ministry of Justice, Germany',
+  url: 'https://www.gesetze-im-internet.de/sgb_5/__232a.html',
+  read: '2026-12-30',
+});
+export const lawSwe = source({
+  title: 'Act 2013:948 on support for short-time work',
+  publisher: 'Riksdag, Sweden',
+  url: 'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2013948-om-stod-vid-korttidsarbete_sfs-2013-948/',
+  read: '2026-12-30',
+});
+export const lawNor = source({
+  title: 'Laying off for a time, a guide for employers',
+  publisher: 'Norwegian Labour and Welfare Administration',
+  url: 'https://www.nav.no/arbeidsgiver/permittere',
+  read: '2026-12-30',
+});
+export const lawFin = source({
+  title: 'Lay-offs',
+  publisher: 'Occupational Safety and Health Administration, Finland',
+  url: 'https://www.tyosuojelu.fi/en/employment-relationship/lay-offs',
+  read: '2026-12-30',
+});
+export const lawChe = source({
+  title: 'Short-time working compensation',
+  publisher: 'State Secretariat for Economic Affairs, Switzerland',
+  url: 'https://www.arbeit.swiss/secoalv/en/home/menue/unternehmen/versicherungsleistungen/kurzarbeitsentschaedigung.html',
+  read: '2026-12-30',
+});
+export const lawCze = source({
+  title: 'Allowance in times of partial work',
+  publisher: 'Ministry of Labour and Social Affairs, Czechia',
+  url: 'https://ppropo.mpsv.cz/ix24prispevekvdobecastecneprace',
+  read: '2026-12-30',
+});
+export const lawSvk = source({
+  title: 'Changes from 1 March 2022: act 215/2021 on support in times of shortened work',
+  publisher: 'Ministry of Labour, Social Affairs and Family, Slovakia',
+  url: 'https://employment.gov.sk/sk/socialne-poistenie-dochodkovy-system/socialne-poistenie/legislativne-zmeny/zmeny-od-1-marca-2022.html',
+  read: '2026-12-30',
+});
+export const lawSvn = source({
+  title: 'Slovenia activates the short-time work scheme',
+  publisher: 'SIBIZ',
+  url: 'https://sibiz.eu/slovenia-activates-the-short-time-work-scheme-under-the-act-on-partial-reimbursement-of-salary-compensation-a-practical-overview-for-employers/',
+  read: '2026-12-30',
+});
+export const lawTur = source({
+  title: 'Unemployment Insurance Act 4447, additional article 2',
+  publisher: 'Presidency of the Republic, Türkiye',
+  url: 'https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4447.htm',
+  read: '2026-12-30',
+});
+export const lawBra = source({
+  title: 'Consolidation of Labour Laws, article 476-A',
+  publisher: 'Presidency of the Republic, Brazil',
+  url: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm',
+  read: '2026-12-30',
+});
+export const lawJpn = source({
+  title: 'Employment adjustment subsidy, leaflet of August 2026',
+  publisher: 'Toyama Labour Bureau, Japan',
+  url: 'https://jsite.mhlw.go.jp/toyama-roudoukyoku/content/contents/002797042.pdf',
+  read: '2026-12-30',
+});
+export const lawJpnRules = source({
+  title: 'Employment adjustment subsidy, rules of September 2026',
+  publisher: 'Ministry of Health, Labour and Welfare, Japan',
+  url: 'https://www.mhlw.go.jp/content/11600000/001748634.pdf',
+  read: '2026-12-30',
+});
+export const lawKor = source({
+  title: 'Employment retention subsidy, a guide of 2026',
+  publisher: 'Shiftee',
+  url: 'https://shiftee.io/ko/blog/article/employment-retention-subsidy-2026-guide',
+  read: '2026-12-30',
+});
+export const lawUsa = source({
+  title: 'United States Code, title 26, section 3306: short-time compensation program',
+  publisher: 'U.S. House of Representatives',
+  url: 'https://uscode.house.gov/us/usc/t26/s3306/',
+  read: '2026-12-30',
+});
+export const lawUsaWeeks = source({
+  title: 'The Fundamentals of Unemployment Compensation, 12 January 2026',
+  publisher: 'Congressional Research Service, United States',
+  url: 'https://www.everycrsreport.com/files/2026-01-12_IF10336_cb0307cc7c1abaf80919f10ff363a3e511ab0a29.pdf',
+  read: '2026-12-30',
+});
+export const fedShortTime = source({
+  title: 'Short-Time Compensation: An Alternative to Layoffs during COVID-19',
+  publisher: 'Federal Reserve Bank of Cleveland',
+  url: 'https://www.clevelandfed.org/ec202026',
+  read: '2026-12-30',
+});
+export const lawCan = source({
+  title: 'Employment Insurance Work-Sharing Program, fact sheet of March 2026',
+  publisher: 'Unifor',
+  url: 'https://www.unifor.org/sites/default/files/documents/EIFactSheet-WorkSharing2026-FINAL_EN.pdf',
+  read: '2026-12-30',
+});
+export const lawGbr = source({
+  title: 'Lay-offs and short-time working: guarantee pay',
+  publisher: 'Government of the United Kingdom',
+  url: 'https://www.gov.uk/lay-offs-short-timeworking/guarantee-pay',
+  read: '2026-12-30',
+});
+export const lawInd = source({
+  title: 'Industrial Relations Code, 2020, section 67',
+  publisher: 'Parliament of India, copy of PRS Legislative Research',
+  url: 'https://prsindia.org/files/bills_acts/bills_parliament/2020/Industrial%20Relations%20Code,%202020.pdf',
+  read: '2026-12-30',
+});
+export const wbGrowthHistory = source({
+  title: 'World Development Indicators: GDP growth since 1961',
+  publisher: 'World Bank',
+  url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG',
   read: '2026-12-30',
 });
 export const oecdIalfsUneM = source({

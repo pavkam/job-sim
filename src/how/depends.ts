@@ -271,7 +271,8 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   return_to_workforce: 'How many start looking for work again',
   suicide_unemployment: 'How many more people without work take their own life',
   suicide_unemployment_population: 'How many more take their own life when many are out of work',
-  tax_elasticity: 'How much less tax the state collects when people earn less',
+  tax_elasticity:
+    'How much less income tax comes in when people earn less, where we lack the tax law',
   unemployment_floor: 'How low unemployment must be before it stops lifting pay',
   unrest_base: 'How likely unrest was before',
   unrest_inequality: 'How much inequality adds to unrest',

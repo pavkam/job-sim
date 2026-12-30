@@ -31,7 +31,8 @@ export interface SocietySetup {
   /** Pay of each group, by month. */
   readonly groupPay: readonly Float64Array[];
   readonly afterTax: readonly number[];
-  readonly statePay: number;
+  /** Pay after tax of the people the state hired. */
+  readonly stateKept: number;
   readonly total: number;
   readonly months: number;
   readonly gdp0: number;
@@ -171,7 +172,7 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
       (1 - setup.owners.abroad) * (setup.profits0 - setup.profitTax + state.payoutMoved) +
       (setup.fromAbroad?.[month] ?? 0);
     for (let g = 0; g < GROUPS; g++) {
-      netPay[g] = (setup.groupPay[g]![month]! / setup.start.payPart) * (1 - setup.start.taxOnPay);
+      netPay[g] = (setup.groupPay[g]![month]! / setup.start.payPart) * now.keptPart[g]!;
     }
     // Those who left work for good with a pension or a disability benefit live on it, as others on benefits do.
     const { onPension, onDisability, pensionPay, disabilityPay } = now.leftForGood;
@@ -206,7 +207,7 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
       payout: e.payout * e.perOwnedHere * Math.max(0, payout),
       hiredByState: {
         count: sumOf(now.hiredByState),
-        pay: setup.statePay * (1 - setup.start.taxOnPay),
+        pay: setup.stateKept,
       },
       forEveryone: now.levy / setup.total,
     });

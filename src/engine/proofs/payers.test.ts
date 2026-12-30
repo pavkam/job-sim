@@ -20,7 +20,9 @@ import {
   type Run,
   type Scenario,
 } from '../../contract';
+import { readEffects } from '../model/effects';
 import { simulate } from '../model/run';
+import { prepare } from '../model/start';
 import { TAXONOMY } from '../taxonomy';
 import { apart, byGroup, openProofs } from './cases';
 
@@ -93,6 +95,12 @@ const gapOver = (run: Run, a: (m: number) => number, b: (m: number) => number): 
 
 const PLACES = ['USA', 'DEU', 'BRA', 'IND'];
 
+/** Every job pays the same, in all groups and in the occupations inside them: tax by steps would tell them apart. */
+const ALIKE: NonNullable<Changes['facts']> = Object.fromEntries([
+  ...GROUP_IDS.map(id => [`pay_by_group:${id}`, () => 1] as const),
+  ...TAXONOMY.occupations.map(({ id }) => [`pay_by_occupation:${id}`, () => 1] as const),
+]);
+
 describe('incomes with a payer', () => {
   // Theory: what the state pays for jobs of its own is the pay of those people and, at cost, what they make (H1).
   it('H1 a job from the state costs the state what it adds to pay and to GDP', async () => {
@@ -109,6 +117,57 @@ describe('incomes with a payer', () => {
         where,
       ).toBeLessThan(1e-9);
     }
+  });
+
+  // Theory: tax on pay is one payment: what people at work pay, they have less, and the state has it (H18). Where every job pays alike
+  // and everyone uses the same part c of a dollar, what they cut is c times what they miss: their number at the usual pay after
+  // tax, less all pay, plus the tax on it.
+  it('H18 what the state takes of pay, people at work no longer have', async () => {
+    const c = 0.5;
+    const alike = {
+      ...ALIKE,
+      'employment_by_sector:agri': () => 0,
+    };
+    for (const where of PLACES) {
+      const run = await runWith(steady(where), { facts: alike, effects: { mpc_by_band: c } });
+      const { labourIncome, taxOnPay, employed } = run.metrics;
+      const usual = (labourIncome.baseline - taxOnPay.baseline) / employed.baseline;
+      for (const m of [1, 12, 30, 72]) {
+        const cut = -part(run, 'consumption', 'pay', m) - part(run, 'consumption', 'prices', m);
+        const has = labourIncome.values[m]! - taxOnPay.values[m]!;
+        const missed = employed.values[m]! * usual - has;
+        expect(
+          Math.abs(cut / c - missed),
+          `${where}, month ${m}: ${cut / c}, ${missed}`,
+        ).toBeLessThan(usual * 2 * GROUP_IDS.length);
+      }
+    }
+  });
+
+  // Theory: at the start the same payment is what the data say (H18): added up over everyone at work it is what the state books, and
+  // never more than it collects. It is less only where the law asks less of pay, or where these taxes would take over 60% of it.
+  it('H18 at the start everyone’s tax adds up to what the state gets, in every country', async () => {
+    const records = await library.effects();
+    let byLaw = 0;
+    for (const { iso3 } of await library.all()) {
+      const country = await library.country(iso3);
+      const { jobs, income, payTax, taxes, labourIncome } = prepare(
+        country,
+        readEffects(records, country),
+        TAXONOMY,
+      );
+      const paid = income.reduce((sum, own, g) => sum + jobs[g]! * payTax.owed(g, own), 0);
+      expect(apart(paid, payTax.total), iso3).toBeLessThan(1e-9);
+      const collected = taxes.income + taxes.social;
+      expect(payTax.total, iso3).toBeLessThanOrEqual(collected * (1 + 1e-9));
+      const { collected: part } = payTax;
+      byLaw += part === undefined ? 0 : 1;
+      const lawAsksLess = part !== undefined && Math.max(part.income, part.social) === 1;
+      if (!lawAsksLess && collected < 0.6 * labourIncome) {
+        expect(apart(paid, collected), iso3).toBeLessThan(1e-9);
+      }
+    }
+    expect(byLaw).toBeGreaterThan(30);
   });
 
   // Theory: training that the state buys is made by schools and paid at cost, as H1 (H9). It was finding F14: nobody earned it.
@@ -162,7 +221,7 @@ describe('incomes with a payer', () => {
   // people are counted from the run, the amount from the facts (H3).
   it('H3 the state pays for benefits what the people on benefits get', async () => {
     const alike = {
-      ...Object.fromEntries(GROUP_IDS.map(id => [`pay_by_group:${id}`, () => 1])),
+      ...ALIKE,
       'employment_by_sector:agri': () => 0,
       assistance_coverage: () => 0,
       assistance_replacement: () => 0,
@@ -193,7 +252,8 @@ describe('incomes with a payer', () => {
   const none = (): number => 0;
   const all = (): number => 1;
   const oneWay = {
-    ...Object.fromEntries(GROUP_IDS.map(id => [`pay_by_group:${id}`, all])),
+    // Also inside the groups: tax rises with pay, so where some earn more than others not everybody keeps the same.
+    ...ALIKE,
     'employment_by_sector:agri': none,
     benefit_coverage: none,
     benefit_right_after_job_loss: none,

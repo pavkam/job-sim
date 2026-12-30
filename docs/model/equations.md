@@ -150,7 +150,7 @@ $$
 \lim_{\varepsilon \to 0} R(\varepsilon) = 2.
 $$
 
-A kink at the start would leave $R$ at a distance from 2. Curvature (the wage curve is a power, taxes on pay follow pay to the power `tax_elasticity`) makes $R(\varepsilon) - 2$ shrink in proportion to $\varepsilon$, so the proof asks that halving $\varepsilon$ nearly halves the distance, and reads the limit with that first-order term taken out (Richardson): $|2R(\varepsilon) - R(2\varepsilon) - 2| < 0.05$ at the finest step, $\varepsilon = 0.00025$. Where a change is a small difference of larger parts, $R$ itself is still far from 2 there although nothing has a kink: Nigeria's debt after five years, which rose and fell again, gives $R$ = 1.51, 1.78, 1.89, 1.95, 1.97 as $\varepsilon$ halves from 0.0005, and the extrapolated limit 2.05 at the finest step of the proof. A wider bar would let a kink through; a finer step only shows the limit closer. In Japan the curvature is the largest of the six countries tried: $R(0.001) = 1.95$ for GDP after three years.
+A kink at the start would leave $R$ at a distance from 2. Curvature (the wage curve is a power, taxes on pay follow the steps of the law, spread out by how pay differs) makes $R(\varepsilon) - 2$ shrink in proportion to $\varepsilon$, so the proof asks that halving $\varepsilon$ nearly halves the distance, and reads the limit with that first-order term taken out (Richardson): $|2R(\varepsilon) - R(2\varepsilon) - 2| < 0.05$ at the finest step, $\varepsilon = 0.00025$. Where a change is a small difference of larger parts, $R$ itself is still far from 2 there although nothing has a kink: Nigeria's debt after five years, which rose and fell again, gives $R$ = 1.51, 1.78, 1.89, 1.95, 1.97 as $\varepsilon$ halves from 0.0005, and the extrapolated limit 2.05 at the finest step of the proof. A wider bar would let a kink through; a finer step only shows the limit closer. In Japan the curvature is the largest of the six countries tried: $R(0.001) = 1.95$ for GDP after three years.
 
 ## Where the model ends
 
@@ -222,14 +222,21 @@ Direction and bounds of jobs, pay and benefits ([Losing and finding work](work.m
 
 **W7. Where crowding cuts informal pay more, fewer fall back on it**: for $\kappa_1 < \kappa_2 \le 0$, $I_m(\kappa_1) \le I_m(\kappa_2)$. The fall of pay is evidence (Dix-Carneiro and Kovak 2019); that it slows entry follows from C20.
 
-**W8. After a loss, taxes on pay fall at least as much as labour income and at most as much as its power $\eta_T$.** Income tax follows jobs one for one and pay per job with the elasticity $\eta_T \ge 1$ (`tax_elasticity`), social contributions follow labour income one for one ([The state](state.md#taxes)):
+**W8. Everyone at work pays tax on their pay by the steps of the law.** Each step takes its rate of what somebody earns above it ([The state](state.md#taxes)):
 
 $$
-T^{\text{pay}}_m = T^{\text{income},0}\, j_m\, w_m^{\,\eta_T} + T^{\text{social},0}\, j_m\, w_m, \qquad
-\Big(\frac{Y_{L,m}}{Y_L^0}\Big)^{\eta_T} \le \frac{T^{\text{pay}}_m}{T^{\text{pay},0}} \le \frac{Y_{L,m}}{Y_L^0} \quad \text{when } j_m, w_m \le 1,
-$
+T^{\text{pay}}_m = \sum_g n_{g,m}\, \tau_g(y_{g,m}), \qquad \tau_g(y_g) = c_T\, F_T \sum_k (q_k - q_{k-1}) \max\Big(0,\ \frac{\lambda_T\, y_g}{F_T} - f_k\Big)
+$$
 
-with $j$ labour income from the number of jobs alone and $w$ labour income per job, both against the start, so $j\,w = Y_L / Y_L^0$. The bounds follow from $j\,w^{\eta_T} \le j\,w$ and $j\,w^{\eta_T} \ge (j\,w)^{\eta_T}$ for $j, w \le 1$. Where people moved to better paid groups $j$ could pass 1 although fewer have work; with informal pay left out no drawn case does. Informal pay is taxed by nobody, so $Y_L$ is taken here without the part that companies lost to it, $N_m$ of C21. Evidence for $\eta_T$ (Balladares and Garcia-Miralles); the bounds are identities.
+The same for income tax and for contributions, each with its own steps and its own $c_T \le 1$. Inside a group the maximum is taken on average over its occupations and the spread of pay in them. $\tau_g$ never falls with pay and takes at most the highest rate $\bar q$ of one more dollar, so of a group whose people and pay are both at or below the start the state loses between nothing and $\bar q$ times the pay that the group loses. Identity, proved for every country and group. For a country as a whole it doesn't follow: people can move to better paid groups, and more tax could be paid while fewer have work. There it is checked on drawn cases, with $\bar q = 1$. Informal pay is taxed by nobody and left out.
+
+**W8b. Where nobody has read the law, income tax follows pay with an elasticity**, and contributions follow pay one for one:
+
+$$
+T^{\text{pay}}_m = \sum_g n_{g,m}\, y^0_g \big(s_I\, w_{g,m}^{\,\eta_T} + s_S\, w_{g,m}\big)
+$$
+
+With $\eta_T \ge 1$ (`tax_elasticity`), a group with people $n$ and pay $w$ against the start, both at most 1, pays between $n\,w^{\eta_T}$ and $n\,w$ of what it paid. Evidence for $\eta_T$ (Balladares and Garcia-Miralles); the bounds are identities.
 
 **W9. Falling back on informal work cuts pay by the gap between informal and formal pay once, and by the loss of a job once**: someone who falls back earns $(1 - p)\,\frac{1 - g}{1 - g s}\,k_m$ of the group's usual pay $W = s\,w_i + (1 - s)\,w_f$, which is $(1 - p)\,w_i\,k_m / W$. So with nobody fallen back the average pay is the same for every $s$; at $s = 0$ the cut is $1 - (1 - p)(1 - g)$; before crowding nobody who fell back earns more than $(1 - p)\,W$; and who is hired back from informal work takes $p$ once, on the new job. Tested ([informal.test.ts](../../src/engine/proofs/informal.test.ts)) in the first month anyone falls back, before anything else has reacted to $g$: two gaps take labour income in the ratio $g_1 (1 - g_2 s) / \big(g_2 (1 - g_1 s)\big)$, whatever $p$, crowding and their usual pay are, within 1%, for India, Mexico, Brazil, South Africa and Chile. A larger gap also makes fewer take it up, so the test has nobody on benefits and time worth nothing ($z = 0$): then everybody takes it. Identity; $g$ from Bargain and Kwenda (research-2), $p$ = `lasting_pay_loss`.
 
@@ -440,6 +447,8 @@ $L$: what a tax on profits pays to everyone. $N$: what the state pays that nobod
 **H17. Every payment of the state has a receiver**: $N = 0$, part by part. The goal, open (F16, F17).
 
 **H17b. The interest that the state pays, its lenders get**, to the dollar, in every month: $\Delta X^{\text{interest}} = \Delta(\text{here}) + \Delta(\text{abroad}) + \Delta(\text{central bank})$. Those here hold also what the central bank pays banks for the money it made to buy its part. Identity.
+
+**H18. What the state takes of pay, people at work no longer have**: $\Delta T^{\text{pay}}_m = \Delta Y_{L,m} - \Delta(\text{pay after tax})$, in every month, with one function for both sides. Identity ([payers.test.ts](../../src/engine/proofs/payers.test.ts)).
 
 ## The central bank
 

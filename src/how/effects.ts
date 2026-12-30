@@ -602,7 +602,10 @@ const SAID: Readonly<Record<string, Said>> = {
     asPercent,
     'If building firms make 1% less for years, they cut # of their jobs after five years.',
   ],
-  tax_elasticity: [asPercent, 'If people earn 1% less, the state collects # less tax on it.'],
+  tax_elasticity: [
+    asPercent,
+    'If people earn 1% less, the state collects # less income tax. Used only where we don’t have the steps of the tax law.',
+  ],
   illness_after_job_loss: [
     times,
     'Someone who loses a job is # as likely to become too ill to work.',

@@ -16,15 +16,17 @@ export interface WorrySetup {
   /** Pay of each group by month, as the run shows it, and what part of labour income it is. */
   readonly groupPay: readonly Float64Array[];
   readonly payPart: number;
-  readonly taxOnPay: number;
-  /** Pay of the people the state hired. */
-  readonly statePay: number;
+  /** Pay after tax of the people the state hired. */
+  readonly stateKept: number;
   /** Unemployment at the start, a share. */
   readonly unemployment0: number;
   readonly months: number;
 }
 
-type WhoWorks = Pick<PeopleNow, 'atWork' | 'hiredByState' | 'stillLooking' | 'informal' | 'before'>;
+type WhoWorks = Pick<
+  PeopleNow,
+  'atWork' | 'keptPart' | 'hiredByState' | 'stillLooking' | 'informal' | 'before'
+>;
 
 export interface Worry {
   step(month: number, now: WhoWorks, book: Book): void;
@@ -70,10 +72,8 @@ export function beginWorry(effects: Effects, setup: WorrySetup): Worry {
     // By the rise, not by the level: within a country, saving is no higher where unemployment has long been high.
     const part = clamp(savedPerRise * rise + savedLater * riseBefore, 0, mostSaved);
     for (let g = 0; g < GROUPS; g++) {
-      const pay =
-        (setup.groupPay[g]![month]! / setup.payPart) * now.atWork[g]! +
-        now.hiredByState[g]! * setup.statePay;
-      saved[g] = part * pay * (1 - setup.taxOnPay);
+      const pay = (setup.groupPay[g]![month]! / setup.payPart) * now.atWork[g]!;
+      saved[g] = part * (pay * now.keptPart[g]! + now.hiredByState[g]! * setup.stateKept);
     }
     state.lessDone = lessAtWorst * worry;
   }

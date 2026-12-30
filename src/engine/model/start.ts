@@ -12,6 +12,7 @@ import { RENT, SPENDING_KINDS } from '../spendingKinds';
 import type { Effects } from './effects';
 import { payOfKinds, payOfWorkers } from './kindPay';
 import { clamp } from './numbers';
+import { payTaxOf, type PayTax } from './payTax';
 
 /** Everything about a country that stays the same during a run. Money is a yearly rate in dollars. */
 export interface Start {
@@ -24,7 +25,10 @@ export interface Start {
   /** Pay before tax that people see, as a part of `income`. */
   readonly payPart: number;
   readonly labourIncome: number;
+  /** Part of all pay that goes to income tax and contributions, and what is left of one worker's income by group. */
   readonly taxOnPay: number;
+  readonly afterTax: readonly number[];
+  readonly payTax: PayTax;
   /** Household spending that rests on one worker's pay, by group. */
   readonly spending: readonly number[];
   /** Share of a lost dollar that is no longer spent, by group. */
@@ -155,7 +159,16 @@ export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy):
   const taxes = Object.fromEntries(
     TAX_IDS.map((id, k) => [id, typed > 0 ? (taxTotal * byType[k]!) / typed : taxTotal / 7]),
   ) as Start['taxes'];
-  const taxOnPay = Math.min(0.6, (taxes.income + taxes.social) / labourIncome);
+  const payTax = payTaxOf({
+    country,
+    taxonomy,
+    jobs,
+    income,
+    brings: taxes,
+    onIncome: effects.of('tax_elasticity'),
+  });
+  const taxOnPay = payTax.total / labourIncome;
+  const afterTax = income.map((own, g) => own - payTax.owed(g, own));
 
   const consumption = fact('household_consumption') * gdp;
   const investment = fact('investment') * gdp;
@@ -174,11 +187,8 @@ export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy):
     );
   const groupBands = ratio.map(own => bandOf(own / average));
   const mpc = groupBands.map(band => effects.ofBand('mpc_by_band', band));
-  const wanted = income.map(
-    (own, g) =>
-      own *
-      (1 - taxOnPay) *
-      (1 - Math.min(0.9, Math.max(0, fact('saving_rate_by_band', groupBands[g]!)))),
+  const wanted = afterTax.map(
+    (own, g) => own * (1 - Math.min(0.9, Math.max(0, fact('saving_rate_by_band', groupBands[g]!)))),
   );
   const allSpending = wanted.reduce((sum, one, g) => sum + one * jobs[g]!, 0);
   const fit = Math.min(1, consumption / allSpending);
@@ -208,6 +218,8 @@ export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy):
     payPart: fact('average_pay') / (labourIncome / working),
     labourIncome,
     taxOnPay,
+    afterTax,
+    payTax,
     spending,
     mpc,
     looks: whereTheyLook(jobs, ratio, effects),

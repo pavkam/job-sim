@@ -311,7 +311,7 @@ export function beginRun(
   const { taxes } = start;
   const debtInterest = share('public_debt') * fact('interest_rate_debt');
   const heldAtStart = holdersOf(country);
-  const taxOnPay = taxes.income + taxes.social;
+  const taxOnPay = start.payTax.total;
   const taxOnSpending = taxes.consumption + taxes.trade;
   const policing = share('police_spending') + share('prison_spending');
   const societyAt = societyStart(fact, effects);
@@ -454,6 +454,8 @@ export function beginRun(
     onLonger,
     hiredByState,
     statePay,
+    stateKept,
+    keptPart,
     answer,
     loseJobs,
     fillOpenings,
@@ -496,7 +498,7 @@ export function beginRun(
     incomes,
     groupPay,
     afterTax,
-    statePay,
+    stateKept,
     total,
     months,
     gdp0,
@@ -532,8 +534,7 @@ export function beginRun(
   const worry = beginWorry(effects, {
     groupPay,
     payPart: start.payPart,
-    taxOnPay: start.taxOnPay,
-    statePay,
+    stateKept,
     unemployment0: base.unemploymentRate,
     months,
   });
@@ -707,7 +708,7 @@ export function beginRun(
     stateInvests: fact('state_investment_share_gdp'),
     stateItself: taxonomy.sectors.findIndex(({ id }) => id === 'public_admin'),
   });
-  const taxesAtWork = definition.taxation.rule({ brings: taxes, onIncome: e.incomeTax });
+  const taxesAtWork = definition.taxation.rule({ brings: taxes, onPay: taxOnPay });
   const debtYears = factOf(country, 'debt_maturity')?.value ?? 1;
   const stateDebt = beginStateDebt({
     owed0: base.debtOwed,
@@ -874,6 +875,7 @@ export function beginRun(
       return labour.supportInLonger;
     },
     spendingLost,
+    keptPart,
     get taxPush() {
       return labour.taxPush;
     },

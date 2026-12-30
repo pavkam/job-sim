@@ -86,7 +86,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
 
   function askFor(
     month: number,
-    { payGap, payGapBy, stillAtWork, atUsualPay, pricesGain, informalNet }: Work,
+    { payGap, payGapBy, stillAtWork, atUsualPay, pricesGainKept, informalNet }: Work,
     badLoans: number,
     money: MoneyNow,
     now: PeopleNow,
@@ -96,9 +96,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     // People who found work in another group earn what that group pays.
     const moved = Math.max(0, stillAtWork - atUsualPay);
     const extraWork = Math.max(0, atUsualPay - stillAtWork);
-    const byPay =
-      -(1 - setup.start.taxOnPay) *
-      (payGap + (moved - extraWork) * (sumOf(setup.start.mpc) / GROUPS));
+    const byPay = -(payGap + (moved - extraWork) * (sumOf(setup.start.mpc) / GROUPS));
     // Of a dollar more profit, households get a part as dividends and spend a part of that. What belongs to owners abroad isn't
     // spent here, and what comes from companies abroad is.
     const perDollar = e.dividends * e.dividendsSpent * e.perOwnedHere;
@@ -111,9 +109,8 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const byHomes = e.wealth * book.change('housePrices', month) * setup.start.consumption;
     const byPolicy = now.levy * setup.spentOfMore;
     // The same by who cuts it, for what each kind of business loses. Owners and everyone shared alike are buyers of their own.
-    const keptOfPay = 1 - setup.start.taxOnPay;
     for (let g = 0; g < GROUPS; g++) {
-      byBuyer[g] = -now.spendingLost[g]! - keptOfPay * payGapBy[g]! - now.savedOutOfWorry[g]!;
+      byBuyer[g] = -now.spendingLost[g]! - payGapBy[g]! - now.savedOutOfWorry[g]!;
     }
     // Rent only changes hands. It is no part of what companies sell less, see buyersOf in start.ts.
     // The prices behind byPrices are those of everything but rent (kindPrices.ts), so tenants get this gain once.
@@ -124,7 +121,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const byRate = money.spendingPush;
     const byWorry = -sumOf(now.savedOutOfWorry);
     // Pay that buys more is spent as pay is.
-    const byPrices = (1 - setup.start.taxOnPay) * pricesGain * (sumOf(setup.start.mpc) / GROUPS);
+    const byPrices = pricesGainKept * (sumOf(setup.start.mpc) / GROUPS);
     // Debts are owed in money. When prices are lower than people expected when they borrowed, those who owe pay more of what they
     // have and cut more than those owed to them spend more: Auclert's measure of the whole, per share of the price level.
     const byDebts = e.fisher * money.pricesAgainstLoans * setup.start.consumption;
@@ -144,7 +141,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byPrices +
       byDebts;
     byBuyer[EVERYONE] =
-      -keptOfPay * (moved - extraWork) * (sumOf(setup.start.mpc) / GROUPS) +
+      -(moved - extraWork) * (sumOf(setup.start.mpc) / GROUPS) +
       byTheft +
       byHomes +
       now.rent.tenantsSpend +

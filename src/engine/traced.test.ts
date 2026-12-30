@@ -47,37 +47,54 @@ test('the formula of the poverty line gives the number of the run', async () => 
   expect(without).toBeLessThan(5);
 }, 120_000);
 
-test('every number in it stands below with its record, and none states an error', async () => {
-  const { traced, facts } = (await lineOf('USA')) as {
-    traced: Traced;
-    facts: readonly FactRecord[];
-  };
-  expect(traced.steps.map(({ name }) => name)).toEqual([
-    'People who live from a pension',
-    'People who live from pay',
-    'What they need in a year',
-    'Pay after tax, as a part of GDP',
-    'All pay after tax in a year',
-    'The part of all pay that they need',
-    'Poverty line, as pay before tax',
-  ]);
-  expect(traced.inputs).toBe(facts.length);
-  expect(traced.withoutError).toBe(traced.inputs);
-  const begun = Object.entries(traced.amounts).filter(
-    ([name]) => !traced.steps.some(step => step.name === name),
-  );
-  const sorted = (all: readonly { readonly value: number }[]) =>
-    all.map(({ value }) => value).sort((a, b) => a - b);
-  expect(sorted(begun.map(([, one]) => one))).toEqual(sorted(facts));
-  // The one formula has nothing in it but those.
-  const namesIn = (text: string) => [...text.matchAll(/⟨(.+?)⟩/g)].map(([, name]) => name!);
-  expect(new Set(namesIn(traced.whole.text))).toEqual(new Set(begun.map(([name]) => name)));
-  for (const { numbers, name } of traced.steps) {
-    for (const one of namesIn(numbers)) {
-      expect(traced.amounts[one], `${one} in ${name}`).toBeDefined();
+const byLaw = ['Taxes, if all pay paid this part', 'All pay less these taxes, as a part of GDP'];
+const byAverage = ['Pay after tax, as a part of GDP'];
+test.each([
+  ['USA', byLaw],
+  ['NGA', byAverage],
+])(
+  '%s: every number in it stands below with its record, and none states an error',
+  async (iso3, kept) => {
+    const { traced, facts: named } = (await lineOf(iso3)) as {
+      traced: Traced;
+      facts: readonly FactRecord[];
+    };
+    // What the law takes from this pay is one number of ours. The steps that it was worked out from stand below too.
+    const facts = named.filter(
+      ({ indicator, category }) =>
+        kept === byAverage ||
+        !(['tax_by_type', 'tax_average_pay'].includes(indicator) || /^s\d+$/.test(category)),
+    );
+    expect(named.length > facts.length).toBe(kept === byLaw);
+    expect(traced.steps.map(({ name }) => name)).toEqual([
+      'People who live from a pension',
+      'People who live from pay',
+      'What they need in a year',
+      ...kept,
+      'All pay after tax in a year',
+      'The part of all pay that they need',
+      'Poverty line, as pay before tax',
+    ]);
+    expect(traced.inputs).toBe(facts.length);
+    expect(traced.withoutError).toBe(traced.inputs);
+    const begun = Object.entries(traced.amounts).filter(
+      ([name]) => !traced.steps.some(step => step.name === name),
+    );
+    const sorted = (all: readonly { readonly value: number }[]) =>
+      all.map(({ value }) => value).sort((a, b) => a - b);
+    expect(sorted(begun.map(([, one]) => one))).toEqual(sorted(facts));
+    // The one formula has nothing in it but those.
+    const namesIn = (text: string) => [...text.matchAll(/⟨(.+?)⟩/g)].map(([, name]) => name!);
+    expect(new Set(namesIn(traced.whole.text))).toEqual(new Set(begun.map(([name]) => name)));
+    for (const { numbers, name } of traced.steps) {
+      // People read from left to right, so no line mixes × and ÷ with −.
+      expect(/ [×÷] /.test(numbers) && numbers.includes(' − '), `${name}: ${numbers}`).toBe(false);
+      for (const one of namesIn(numbers)) {
+        expect(traced.amounts[one], `${one} in ${name}`).toBeDefined();
+      }
     }
-  }
-});
+  },
+);
 
 test('an error that a publisher states goes through the formula, and the other numbers stay without one', async () => {
   const line = await lineOf('USA');
@@ -88,8 +105,10 @@ test('an error that a publisher states goes through the formula, and the other n
   const covers = 0.9;
   const [low, high] = [-1, 1].map(side => pay.value * (1 + side * 0.016449));
   const error = { low: low!, high: high!, covers, locator: 'Table 2' } as const;
-  const shown = tracePovertyLine(line!.value!, key =>
-    key === 'average_pay' ? { ...pay, error } : facts.get(key),
+  const shown = tracePovertyLine(
+    line!.value!,
+    key => (key === 'average_pay' ? { ...pay, error } : facts.get(key)),
+    { part: facts.get('tax_at_this_pay')!, behind: [] },
   );
   expect(shown!.traced.error / line!.value!).toBeCloseTo(0.01, 4);
   expect(shown!.traced.withoutError).toBe(shown!.traced.inputs - 1);
