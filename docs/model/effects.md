@@ -24,14 +24,14 @@ Which effects matter most, ours or not, found by moving each from its low to its
 
 | Effect | Ours | GDP lost at its low and high |
 | --- | --- | --- |
-| `credit_tightening` | yes | 2.7% to 7.6% |
-| `mortgage_arrears_without_work` | yes | 2.9% to 7.4% |
+| `credit_tightening` | yes | 2.7% to 7.5% |
+| `mortgage_arrears_without_work` | yes | 2.9% to 7.3% |
 | `rate_on_gdp` | no | 6.0% to 1.7% |
-| `house_price_unemployment` | yes | 3.1% to 6.9% |
-| `investment_response` | yes | 4.0% to 6.5% |
-| `mpc_by_band` | no | 3.5% to 5.9% |
-| `labour_demand_elasticity` | no | 5.7% to 3.6% |
-| `jobs_per_output_years` | no | 4.2% to 6.3% |
+| `house_price_unemployment` | yes | 3.1% to 6.8% |
+| `investment_response` | yes | 4.0% to 6.4% |
+| `mpc_by_band` | no | 3.5% to 5.8% |
+| `jobs_per_output_years` | no | 4.2% to 6.4% |
+| `labour_demand_elasticity` | no | 5.7% to 3.5% |
 | `price_fall_alone` | no | 2.8% to 4.6% |
 
 The chance of unrest is the least certain result. Each rule alone moves it, in the same run: `unrest_base` from 1.1% to 10.8%, `unrest_unemployment` from 2.6% to 8.3%, `labour_demand_elasticity` from 5.2% to 3.9%. Never show it without its range.

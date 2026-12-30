@@ -12,7 +12,7 @@ The third, extra saving by people who keep their job, was missing. This file giv
 - **Carroll, Dynan and Krane** (abstract): households with middle and higher incomes hold precautionary wealth; those with low permanent incomes don't.
 - **Basten, Fagereng and Telle** (abstract, Norway): households save more in the years before a job loss and use the savings after it.
 
-**Effect `precautionary_saving`:** 0.4 points of income per point of unemployment, low 0.2, high 0.6.
+**Effect `precautionary_saving`:** 0.20 points of income per point of unemployment, low 0.03, high 0.35. These are the coefficients of expected unemployment in the study's Table 3 (PDF p. 32): 0.20 in the baseline with wealth and credit, 0.03 with government saving beside it, 0.35 with a time trend. Unemployment alone gives 0.55, but it also carries lost wealth and credit, which the model has as causes of their own.
 
 **So that nothing is counted twice:**
 - It applies only to people still in work, at all levels of pay. People with low pay don't save more; they put off large purchases as much as the rest (see `worry.md`). What job losers cut is already in `consumption_drop_benefits` and `consumption_drop_no_income`.
@@ -35,7 +35,7 @@ The third, extra saving by people who keep their job, was missing. This file giv
 - Latvia and Lithuania start from a credit boom with saving near or below zero, so their 12-13 points are mostly the end of borrowing.
 - These rises also hold lost wealth and credit, so they are an upper end for fear of unemployment alone.
 
-**Rule for the engine (ours, built on these numbers):** extra saving = 0.4 × the rise in unemployment, at most `precautionary_saving_ceiling` 5 points of income (low 2, Greece; high 8, Ireland). That is reached at about 12 points more unemployment. The extra saving follows unemployment, not time, and goes when unemployment falls. The fall of saving in Greece comes from people who lost income spending all they had left. The model already makes that through its spending rules, so the rule should not fade by itself.
+**Rule for the engine (ours, built on these numbers):** extra saving of people in work = 0.20 × the rise in the unemployment they expect, at most `precautionary_saving_ceiling` 5 points of income (low 2, Greece; high 8, Ireland). The 0.20 is the study's baseline with wealth and credit held apart, because the model has falling home and share prices and tighter credit as causes of their own. The model drives it by the worry index (`worry.md`, `docs/model/spending.md`). The extra saving goes when worry falls. The fall of saving in Greece comes from people who lost income spending all they had left. The model already makes that through its spending rules, so the rule should not fade by itself.
 
 ## Jobs per lost sale, after one year and after five
 
@@ -103,6 +103,5 @@ On one run of ours we measured US household spending −10.4% with `profit_payou
 
 - Use the first-year and five-year rules over time, in place of one `jobs_per_sales`.
 - Use `profit_payout_households` and `mpc_dividends` in place of `profit_payout` and the top tenth's MPC.
-- Add `precautionary_saving` for people in work only, up to `precautionary_saving_ceiling`, driven by worry about jobs (`worry.md`).
 - Use the industry and building five-year values, and 0.49 for the other kinds.
 - Compare against the episodes before and after.

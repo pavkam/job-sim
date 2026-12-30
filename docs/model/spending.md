@@ -70,19 +70,19 @@ $$
 
 - $u$: unemployment, a share. Before the first month it stood at $u_0$. $E_g$: what everyone at work in group $g$ earns now, also in informal work, on shorter hours or in jobs from the state.
 - $\alpha$: `worry_per_unemployment_rise` (7.67), points of worry per point that unemployment rose within 12 months. $\beta$: `worry_per_unemployment_level` (0.70), per point of its level. Both were measured over 8,468 country months in 27 countries of the European Union ([worry.md](../research/worry.md)). The speed counts most, so worry rises first and fades about a year after unemployment stops rising.
-- $\sigma$: `precautionary_saving` (0.4), points of their pay after tax that people in work save more in a year in which unemployment rises by one point. That year brings $\alpha + \beta$ = 8.37 points of worry, hence the division. $\bar s$: `precautionary_saving_ceiling` (5 points), the middle of how far saving rose in Greece, Spain, Ireland and Portugal after 2007.
+- $\sigma$: `precautionary_saving` (0.20), points of their pay after tax that people in work save more in a year in which unemployment rises by one point. That year brings $\alpha + \beta$ = 8.37 points of worry, hence the division. $\bar s$: `precautionary_saving_ceiling` (5 points), the middle of how far saving rose in Greece, Spain, Ireland and Portugal after 2007.
 - **What it falls on.** It is part of what each group buys less, so it takes the same road as all of a group's cuts: first cars, furniture, clothes and restaurants, last food and energy.
-- **Example.** Unemployment rises by 10 points in a year: worry is 84%, and those in work save 4.0% of their pay. A year later, with unemployment as high as before, worry is at 7% and they save 0.3%.
+- **Example.** Unemployment rises by 10 points in a year: worry is 84%, and those in work save 2.0% of their pay. A year later, with unemployment as high as before, worry is at 7% and they save 0.2%.
 - **By worry, not by unemployment itself: our choice.** The study ([Carroll, Slacalek and Sommer](https://www.nber.org/papers/w26131)) ties saving to how high people expect unemployment to be, and in Spain and Ireland people still saved more than before in 2016. But by the level, people here would save as much in the eighteenth year of high unemployment as in the first. On 2026-12-30 we ran the seven real crises of [Real crises](crises.md) three ways. The average miss, in points of old GDP, over spending and GDP and with output lost and kept:
 
 | | Spending | GDP | Both |
 | --- | --- | --- | --- |
 | Nobody saves out of worry | 2.63 | 5.70 | 4.16 |
-| By the level of unemployment people expect | 2.58 | 5.37 | 3.98 |
-| By worry, as the model does | 2.55 | 5.55 | 4.05 |
+| By the level of unemployment people expect | 2.55 | 5.50 | 4.02 |
+| By worry, as the model does | 2.58 | 5.62 | 4.10 |
 
-  The last two are too close to tell apart, and nothing was fitted. By worry the model may let saving fade too fast.
-- **What they have put aside** lowers what they save later, by about 0.9 points for each year of income after tax ([the authors' copy of 1 May 2019](https://www.econ2.jhu.edu/people/ccarroll/papers/cssUSSaving.pdf), PDF p. 32, Table 3, baseline; this reading still has to be checked by a second person). We tried it on 2026-12-30: after 20 years it changes spending by at most 0.4 points if people save by the level, and by about 0.1 if they save by worry, so the model leaves it out.
+  By the level the model misses a little less, by 0.08 points, but these few crises can't settle it, and nothing was fitted. By worry the model may let saving fade too fast.
+- **What they have put aside** lowers what they save later, by about 0.9 points for each year of income after tax ([the authors' copy of 1 May 2019](https://www.econ2.jhu.edu/people/ccarroll/papers/cssUSSaving.pdf), PDF p. 32, Table 3, baseline). We tried it on 2026-12-30, with people saving twice as much out of worry as they do now: after 20 years it changes spending by at most 0.4 points if people save by the level, and by about 0.1 if they save by worry, so the model leaves it out.
 - **They also get a little less done:** `worry_output`, 1% less at the highest worry. Nobody has measured a size, so this is our own guess, from 0 to 2%. It lowers what companies can make ([Companies](companies.md)), and is felt only where they can't make all that is asked for.
 
 **Nothing is counted twice.** What moves the spending of people in work besides worry, and why it is another thing:
@@ -185,11 +185,11 @@ Household spending of the whole country, from the engine, in billions of dollars
 
 | Month | Out of work | Lower pay | Worry of those in work | Owners | Rest | All, change |
 | --- | --- | --- | --- | --- | --- | --- |
-| 12 | −28.0 | −29.8 | −34.7 | +2.0 | −1.7 | −90.0 |
-| 24 | −33.0 | −63.2 | 0.0 | +7.8 | −0.5 | −75.7 |
-| 60 | −27.4 | −67.3 | −1.8 | +15.4 | −2.4 | −60.3 |
+| 12 | −27.4 | −29.2 | −17.1 | +2.4 | −3.0 | −72.5 |
+| 24 | −32.4 | −61.7 | −0.1 | +8.2 | −0.5 | −75.1 |
+| 60 | −27.4 | −67.3 | −0.8 | +15.4 | −2.4 | −59.6 |
 
-In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.3% less after five years, and companies have 200,305 fewer jobs because their sales fell.
+In month 12 and in month 60 lower pay weighs most. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.3% less after five years, and companies have 200,381 fewer jobs because their sales fell.
 <!-- /example -->
 
 ## What it leaves out

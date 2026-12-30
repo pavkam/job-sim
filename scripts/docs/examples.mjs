@@ -270,7 +270,7 @@ const examples = {
       '',
       table(['Month', 'Out of work', 'Lower pay', 'Worry of those in work', 'Owners', 'Rest', 'All, change'], rows),
       '',
-      `In month 12 ${bigger(12)} weighs most, in month ${END} ${bigger(END)}. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend ${pct(-change('consumption', END) / baseline('consumption'))} less after five years, and companies have ${whole(value('jobsLostKnockOn', END))} fewer jobs because their sales fell.`,
+      `${bigger(12) === bigger(END) ? `In month 12 and in month ${END} ${bigger(END)} weighs most` : `In month 12 ${bigger(12)} weighs most, in month ${END} ${bigger(END)}`}. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend ${pct(-change('consumption', END) / baseline('consumption'))} less after five years, and companies have ${whole(value('jobsLostKnockOn', END))} fewer jobs because their sales fell.`,
     ].join('\n');
   },
 

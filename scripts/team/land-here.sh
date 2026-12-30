@@ -10,10 +10,8 @@ scripts/team/packages.sh
 scripts/team/check-landing.sh HEAD
 npx tsc -b
 # Data that lacks its formula, its source or its check turns main red for everyone.
-if ! git diff --quiet main HEAD -- data scripts/build-data; then
-  npm run --silent data
-  npx vitest run --project logic scripts/build-data
-fi
+npm run --silent data
+scripts/team/touched-tests.sh
 # Words that break the rules of the interface turn main red as well. It takes a second.
 npx vitest run --project logic src/design/values
 git -C "$main_tree" merge -q --ff-only "$(git rev-parse HEAD)"

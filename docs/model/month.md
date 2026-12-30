@@ -65,7 +65,7 @@ Every series, such as GDP or household spending, is kept as its starting value p
 ## Example
 
 <!-- example:month -->
-The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept. In the first month 117,081 office jobs end: 10% of 14,049,721, divided by 12. Nobody yet loses a job because of lower sales, because sales only fall at the end of the first month. By month 6 companies have cut 29,006 more jobs because customers spend less, by month 12 120,657, and by month 24 236,164. That slow build-up is the lag at work.
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept. In the first month 117,081 office jobs end: 10% of 14,049,721, divided by 12. Nobody yet loses a job because of lower sales, because sales only fall at the end of the first month. By month 6 companies have cut 21,864 more jobs because customers spend less, by month 12 94,568, and by month 24 211,446. That slow build-up is the lag at work.
 <!-- /example -->
 
 ## What it leaves out

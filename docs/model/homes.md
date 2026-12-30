@@ -49,7 +49,7 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 | | Start | Month 12 | Month 60 |
 | --- | --- | --- | --- |
 | House prices | 100 | 99.5 | 99.1 |
-| Home loans in default | 0.63% | 0.97% | 1.12% |
+| Home loans in default | 0.63% | 0.96% | 1.13% |
 | Bad loans | 0.96% | 1.29% | 1.38% |
 | Empty office space | 22.5% | 22.8% | 23.1% |
 

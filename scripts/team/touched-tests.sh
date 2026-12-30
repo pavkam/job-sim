@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs the tests that a landing can break, by what it changes against main. Used by land.sh and land-here.sh, in the tree that lands.
+set -eu
+touched() { ! git diff --quiet main HEAD -- "$@"; }
+if touched data scripts/build-data; then
+  npx vitest run --project logic scripts/build-data || { echo "A test of the data fails, see above. A new method needs its formula in data/formulas/methods.csv."; exit 1; }
+fi
+# A new number for an effect changes every run, so it can break the engine's tests as much as new code can. About 80 seconds.
+if touched src/engine src/contract src/scenario data/effects data/facts data/ties data/taxonomy; then
+  npx vitest run --project logic src/engine/model src/scenario || { echo "A test of the engine fails, see above. If the new number is right, mend the test in the same landing."; exit 1; }
+fi

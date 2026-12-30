@@ -35,8 +35,8 @@ People who keep their job also spend less when they fear for it. This file defin
 ## From worry to spending
 
 1. **Worry foretells unemployment.** One point of worry comes with 0.024 points more unemployment a year later (0.011 to 0.039 across countries).
-2. **The unemployment people expect** is therefore unemployment now + 0.024 × the change of worry. That is the measure on which Carroll, Slacalek and Sommer find 0.2-0.6 points more saving per point (`precautionary_saving`, at most `precautionary_saving_ceiling` 5 points).
-3. **Example:** if unemployment rises 10 points in a year, worry rises by about 84 (the balance can’t pass 100), people expect about 12 points, and extra saving reaches about 4.8 points of income, close to the ceiling. A year after the rise stops, worry falls by about 77 and the extra saving falls back to about 4 points. This is our arithmetic, not a run.
+2. **The unemployment people expect** is therefore about unemployment now + 0.024 × the change of worry. That is the measure on which Carroll, Slacalek and Sommer find 0.20 points more saving per point, with wealth and credit held apart (Table 3; 0.03 to 0.35 across their models). It is `precautionary_saving`, at most `precautionary_saving_ceiling` 5 points.
+3. **In the model,** people in work save by the worry index itself (`docs/model/spending.md`), so `expected_unemployment_per_worry` is evidence for the size of that rule, not a step of it. As a check: if unemployment rises 10 points in a year, people expect about 12 points, and 0.20 × 12 gives about 2.4 points more saving, half the ceiling. This is our arithmetic, not a run.
 4. **Nothing counted twice.** Worry acts only on people still in work. Job losers' cuts are in `consumption_drop_*`, and lost home values in `housing_wealth_effect`. In the model, worry is not a second cause besides unemployment: it is how unemployment reaches those in work.
 
 ## Do people with low pay cut back too?
