@@ -31,7 +31,7 @@ const divisionsOf = (code) => {
   return code.includes('-') ? Array.from({ length: n[1] - n[0] + 1 }, (_, i) => n[0] + i) : n;
 };
 const added = new Map();
-for (const f of ['economy_sectors_tiva', 'economy_sectors']) {
+for (const f of ['economy_sectors_tiva', 'economy_sectors_un', 'economy_sectors']) {
   if (existsSync('data/facts/' + f + '.csv')) {
     readTable('data/facts/' + f + '.csv').filter((r) => r.indicator === 'sector_value_added').forEach((r) => added.set(r.iso3 + '|' + r.category, Number(r.value)));
   }

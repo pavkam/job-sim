@@ -233,6 +233,23 @@ export const THINGS: readonly Thing[] = [
     less: { say: ofGdp('Its state owes only ') },
   },
   {
+    ...oneFact('public_debt_held_by:abroad'),
+    theme: 'lenders',
+    isRead: false,
+    isKnownFor: false,
+    fits: value => notAll(value) && value >= 0.005,
+    more: { say: percent('', ' of what its state owes is owed to lenders abroad.') },
+    less: { say: percent('Only ', ' of what its state owes is owed to lenders abroad.') },
+  },
+  {
+    // Debt that was made for a year or less. Long debt that ends within the year comes on top.
+    ...oneFact('short_debt_abroad_share_gdp'),
+    theme: 'debt abroad',
+    isRead: false,
+    isKnownFor: false,
+    more: { say: ofGdp('Within a year it must pay back debts abroad worth at least ') },
+  },
+  {
     ...oneFact('swf_assets_share_gdp'),
     theme: 'state fund',
     isRead: false,

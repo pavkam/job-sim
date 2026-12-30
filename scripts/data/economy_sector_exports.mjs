@@ -116,6 +116,9 @@ for (const iso of rest) {
     chk(iso, s, 'second_source', 'no_second_source', 'Estimated from other countries');
   }
 }
-writeFileSync('data/facts/economy_sector_exports.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
-writeFileSync('data/checks/economy_sector_exports.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.join('\n') + '\n');
+// What economy_mining_exports.mjs covers is left to it. Run that one again after this.
+const mines = new Set(existsSync('data/facts/economy_mining_exports.csv') ? readFileSync('data/facts/economy_mining_exports.csv', 'utf8').split('\n').slice(1).map((l) => l.split(',', 3).join(',')) : []);
+const isLeft = (line) => mines.has(line.split(',', 3).join(','));
+writeFileSync('data/facts/economy_sector_exports.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.filter((l) => !isLeft(l)).join('\n') + '\n');
+writeFileSync('data/checks/economy_sector_exports.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.filter((l) => !isLeft(l)).join('\n') + '\n');
 console.log('TiVA countries', isos.length, 'estimated countries', rest.length);

@@ -1,0 +1,11 @@
+method_id,title,explanation,formula,inputs
+m_sector_un,Kinds of business from the seven branches of the UN,"The UN publishes for every country how much farming, mining with electricity and water, manufacturing, building, trade with hotels and restaurants, transport with communication, and all other services add to GDP. Each branch keeps that size.
+
+Inside a branch
+The kinds of business share the branch by how many people work in each, times what a worker in that kind adds in the countries that tell them apart (the middle country). Where we have no count of the workers, the usual size of each kind counts instead.
+
+Mining, electricity and water
+An oil well adds a lot with few workers, so workers say little here. The World Bank estimates what oil, gas, coal and ores earn above their cost. Utilities take what this many workers usually add there. What is left of the branch is mining where the ground earns 1% of GDP or more, and power from rivers and the like where it earns less.
+
+What it can’t say
+Splits inside a branch are a reasoned guess. Compared with countries that have accounts of their own, the branches of the UN put 2% of the economy in another place (the middle country).","value added of a kind = branch / GDP * (workers of the kind * what one of them adds elsewhere) / the same summed over the branch; in mining, what the ground earns takes the place of the workers",employment_by_sector|sector_value_added|resource_rents_share_gdp

@@ -1,0 +1,101 @@
+iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
+ALB,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 35.0%, which is all fuel sold abroad, refined too, over the sales of mining."
+ALB,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+ARM,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+ARM,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+AZE,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 80.0%, which is all fuel sold abroad, refined too, over the sales of mining."
+AZE,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+BFA,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+BFA,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+BHR,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 99.9%, which is all fuel sold abroad, refined too, over the sales of mining."
+BHR,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+BOL,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+BOL,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+COG,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 79.6%, which is all fuel sold abroad, refined too, over the sales of mining."
+COG,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+CPV,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+CPV,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+DOM,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+DOM,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+DZA,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 92.3%, which is all fuel sold abroad, refined too, over the sales of mining."
+DZA,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+ECU,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 59.4%, which is all fuel sold abroad, refined too, over the sales of mining."
+ECU,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+ERI,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+ERI,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+GAB,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 44.1%, which is all fuel sold abroad, refined too, over the sales of mining."
+GAB,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+GHA,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+GHA,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+GIN,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+GIN,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+GNQ,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+GNQ,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+GUY,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+GUY,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+IRN,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 83.9%, which is all fuel sold abroad, refined too, over the sales of mining."
+IRN,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+IRQ,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 78.3%, which is all fuel sold abroad, refined too, over the sales of mining."
+IRQ,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+KGZ,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+KGZ,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+KWT,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 81.0%, which is all fuel sold abroad, refined too, over the sales of mining."
+KWT,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+LBR,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+LBR,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+LBY,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 69.3%, which is all fuel sold abroad, refined too, over the sales of mining."
+LBY,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+MLI,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+MLI,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+MNG,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+MNG,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+MOZ,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 103.2%, which is all fuel sold abroad, refined too, over the sales of mining."
+MOZ,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+MRT,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+MRT,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+NAM,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+NAM,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+NCL,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+NCL,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+NER,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+NER,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+OMN,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 80.5%, which is all fuel sold abroad, refined too, over the sales of mining."
+OMN,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+PAN,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+PAN,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+PNG,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+PNG,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+QAT,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 77.1%, which is all fuel sold abroad, refined too, over the sales of mining."
+QAT,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+SDN,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+SDN,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+SLB,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+SLB,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+SSD,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+SSD,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+SUR,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 40.7%, which is all fuel sold abroad, refined too, over the sales of mining."
+SUR,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+SYR,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+SYR,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+TCD,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+TCD,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+TGO,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+TGO,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+TJK,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+TJK,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+TKM,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+TKM,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+TLS,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 10.3%, which is all fuel sold abroad, refined too, over the sales of mining."
+TLS,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+TTO,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 107.4%, which is all fuel sold abroad, refined too, over the sales of mining."
+TTO,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+TZA,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+TZA,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+UZB,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+UZB,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+VEN,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 39.1%, which is all fuel sold abroad, refined too, over the sales of mining."
+VEN,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+YEM,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"At most 84.0%, which is all fuel sold abroad, refined too, over the sales of mining."
+YEM,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.
+ZWE,sector_export_share,mining,range,,,,agrees,researcher-3,2026-12-30,"Between 0 and 100%. Customs records do not tell what is mined from what smelters make, or leave out gold, so they give no upper limit here."
+ZWE,sector_export_share,mining,second_source,,,,no_second_source,researcher-3,2026-12-30,Estimated from other countries.

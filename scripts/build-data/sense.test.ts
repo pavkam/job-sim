@@ -33,11 +33,13 @@ const [workers, places] = sharesOf('labour.csv', 'employment_by_group', 'group_b
   Shares,
 ];
 const [makes] = sharesOf('labour_contribution.csv', 'gdp_share_by_group') as [Shares];
-// Value added by kind of business: from the OECD trade tables where they replace our estimates, else ours.
+// Value added by kind of business: from the OECD trade tables or the branches of the UN where they replace our estimates, else ours.
 const [adds] = sharesOf('economy_sectors.csv', 'sector_value_added') as [Shares];
-const [fromTiva] = sharesOf('economy_sectors_tiva.csv', 'sector_value_added') as [Shares];
-for (const [iso3, own] of fromTiva) {
-  adds.set(iso3, own);
+for (const name of ['economy_sectors_tiva.csv', 'economy_sectors_un.csv']) {
+  const [better] = sharesOf(name, 'sector_value_added') as [Shares];
+  for (const [iso3, own] of better) {
+    adds.set(iso3, new Map([...(adds.get(iso3) ?? []), ...own]));
+  }
 }
 
 const POOR =
@@ -46,22 +48,30 @@ const HELD =
   'Far more people call themselves farmers than work in farming. They get no more than farming adds, and the few others share the rest: a rough number.';
 const RENTS =
   'Oil, gas and ores add a large part of GDP with few workers: natural resource rents were 30% of GDP in Angola in 2021, 8.6% in Nigeria and 5.4% in Laos (World Bank).';
+const MINES =
+  'Mines and wells add a large part of GDP with few workers: 26% in DR Congo, 14% in Mozambique and 29% in Papua New Guinea (branches of the UN).';
 /** Shares of GDP that are far from the share of workers, and true as far as we can tell. */
 const FAR_APART: Readonly<
   Record<string, { readonly groups: readonly string[]; readonly why: string }>
 > = {
-  BDI: { groups: ['factory', 'office', 'knowledge', 'executive'], why: POOR },
-  BEN: { groups: ['executive'], why: POOR },
+  BDI: { groups: ['factory', 'care', 'office', 'knowledge', 'executive'], why: POOR },
+  BEN: { groups: ['knowledge', 'executive'], why: POOR },
   GIN: { groups: ['knowledge'], why: POOR },
   GNB: { groups: ['knowledge'], why: POOR },
   LSO: { groups: ['knowledge'], why: POOR },
-  MDG: { groups: ['office'], why: POOR },
-  MOZ: { groups: ['executive'], why: POOR },
+  MDG: { groups: ['office', 'knowledge', 'executive'], why: POOR },
+  MOZ: { groups: ['factory', 'office', 'knowledge', 'executive'], why: `${POOR} ${MINES}` },
   NER: { groups: ['knowledge', 'executive'], why: POOR },
-  RWA: { groups: ['executive'], why: POOR },
+  RWA: { groups: ['knowledge', 'executive'], why: POOR },
   SLE: { groups: ['executive'], why: POOR },
   UGA: { groups: ['knowledge', 'executive'], why: POOR },
-  COD: { groups: ['trades'], why: HELD },
+  COD: { groups: ['factory', 'trades'], why: `${HELD} ${MINES}` },
+  PNG: { groups: ['factory'], why: MINES },
+  BOL: {
+    groups: ['executive'],
+    why: 'Homes earn rent with hardly any workers, and nearly half of the few who work with them are managers. So they get much of that rent.',
+  },
+  MAC: { groups: ['farming'], why: 'Macao has no farms that the UN counts.' },
   LAO: { groups: ['factory', 'knowledge'], why: `${HELD} ${RENTS}` },
   AGO: { groups: ['factory', 'knowledge'], why: RENTS },
   NGA: { groups: ['knowledge'], why: RENTS },

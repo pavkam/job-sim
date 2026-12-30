@@ -1,0 +1,9 @@
+method_id,title,explanation,formula,inputs
+m_world_price_share,Trade in goods with one world price,"Oil, copper or wheat cost about the same wherever they are sold. A country that sells them can’t ask for more, and its own costs don’t change the price. So we need to know how much of its trade is in such goods.
+
+What counts
+Fuel is coal, oil, gas and electricity. Metals are ores, scrap, raw minerals and metals other than steel. Gold is not in it, so the figure is too low for countries that sell much gold, such as Mali or Ghana. Food also holds drinks, tobacco and oil seeds, and food that a factory has worked on, so a part of it does have a price of its own.
+
+How it is worked out
+The World Bank gives each group as a share of all goods traded. We multiply by trade in goods and divide by trade in goods and services. We take the mean of the last three years with figures, as prices jump from year to year. Where a country lives from oil and its latest records leave it out, we take the last years that show it.",share = group / goods traded * goods traded / goods and services traded,world_price_share_exports|world_price_share_imports
+m_world_price_share_fill,"Trade in goods with one world price, where no figure is known","This is a guess. The country reports no such figures, so it takes the middle value of similar countries that do: the same region and level of income, else the same level of income, else levels next to it, else all. Where oil, gas and coal earn at least 5% of GDP, exports follow countries where they earn between half and twice as much. A country that lives from one ore can be far from the middle.",share = median of similar countries,world_price_share_exports|world_price_share_imports

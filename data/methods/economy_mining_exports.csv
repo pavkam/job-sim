@@ -1,0 +1,8 @@
+method_id,title,explanation,formula,inputs
+m_mining_export_share,"What part of oil, gas and ores goes abroad","The OECD follows this trade for 80 places, and this country is not among them. So this is a guess from countries that are like it below the ground: the eight in which oil, gas, coal and ores earn the nearest to the same share of GDP. We take the middle value of what mining sells abroad there.
+
+Where it is mostly fuel
+Customs records show how much fuel the country sells abroad, refined fuel too. Mining can’t sell more than that, so the figure is cut to it where it is lower.
+
+How far off it can be
+We tried it on the 34 countries that the OECD does follow: the middle one is 13 points off.","share = min(median of the eight likes, exports of fuel / (value added of mining / (1 - what mining buys from others)))",sector_export_share|world_price_share_exports|exports|sector_value_added|sector_inputs

@@ -28,6 +28,7 @@ export const AMA_ITEMS = {
   'Gross Domestic Product (GDP)': 'gdp',
   'Agriculture, hunting, forestry, fishing (ISIC A-B)': 'va_agri',
   'Mining, Manufacturing, Utilities (ISIC C-E)': 'va_mining_mfg_utilities',
+  'Manufacturing (ISIC D)': 'va_manufacturing',
   'Construction (ISIC F)': 'va_construction',
   'Wholesale, retail trade, restaurants and hotels (ISIC G-H)': 'va_trade_hotels',
   'Transport, storage and communication (ISIC I)': 'va_transport_comms',
@@ -64,12 +65,13 @@ function table(path) {
   return out;
 }
 
-/** M49 codes to ISO alpha-3, from the UN's own list. Kosovo has no ISO code; the World Bank calls it XKX. */
+/** M49 codes to ISO alpha-3, from the UN's own list. Kosovo has no ISO code; the World Bank calls it XKX.
+ * Of Tanzania the UN gives the mainland and Zanzibar apart: the mainland, 97 of 100 people, stands for the whole, as at the World Bank. */
 function isoCodes() {
   const page = readFileSync(download('https://unstats.un.org/unsd/methodology/m49/overview/', 'm49_overview.html'), 'utf8');
   const start = page.indexOf('id = "downloadTableEN"');
   const english = page.slice(start, page.indexOf('</table>', start));
-  const iso = new Map([['412', 'XKX']]);
+  const iso = new Map([['412', 'XKX'], ['835', 'TZA']]);
   for (const tr of english.matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
     const cells = [...tr[1].matchAll(/<td>([\s\S]*?)<\/td>/g)].map(c => c[1].trim());
     if (/^\d{3}$/.test(cells[9] ?? '') && /^[A-Z]{3}$/.test(cells[11] ?? '')) {

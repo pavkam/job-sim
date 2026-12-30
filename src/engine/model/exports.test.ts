@@ -30,9 +30,10 @@ it('lets no kind of business lose more than all its sales abroad, keeps all expo
       expect(sectors.oversold.sectors.length).toBeGreaterThan(0);
     }
   }
-  // Brunei's mix of business is still our estimate from its jobs, too little for its exports. Taiwan's, from the
-  // OECD trade tables, and the US's, from its own accounts, fit.
-  expect(told).toContain('BRN');
+  // Goods from elsewhere pass through Hong Kong, so it sells more abroad than it makes. Taiwan's mix of business, from the
+  // OECD trade tables, the US's, from its own accounts, and Brunei's, from the UN's, fit.
+  expect(told).toContain('HKG');
+  expect(told).not.toContain('BRN');
   expect(told).not.toContain('TWN');
   expect(told).not.toContain('USA');
 }, 120_000);

@@ -1,0 +1,17 @@
+method_id,title,explanation,formula,inputs
+m_farm_status,Who works on the farms,"Of all who work on farms, in forests and in fishing, the shares who are hired, who hire others, who work on their own, and who help their family without pay.
+
+Who does the work tells two kinds of farm apart. A farm with hired hands pays wages and can lay people off. A farm household works with its own hands, and nobody there loses a job.
+
+Where a survey couldn't tell the status of more than one worker in twenty, we take the latest one that could. Where there is none, those people are spread like the rest and the shares are marked as estimated.
+
+India
+The labour office of the UN counts India's day labourers among those who work for themselves. We take India's own table, which has them apart. It puts employers and people on their own together, so we take the employers from the labour office.",people with this status / people whose status is known,
+m_farm_family,What family farms grow,"How much of the value of all farm output comes from farms that belong to people and families, not to companies.
+
+Every country draws this line in its own way. In Europe we take all farms but those of companies. In the USA it is all but the farms where no family owns most of the business. In Brazil the law decides, and only small farms count. So the numbers can't be compared between these three.
+
+No rule of the simulation reads this number. It is here to check the shares of who does the work.",1 - output of the other farms / all output,
+m_farm_capital,Capital behind each farm worker,"The FAO adds up what farms, forestry and fishing have put into machines, buildings, herds and planted trees, and takes off the wear. We divide it by the people who work there.
+
+The land itself isn't in it. For most countries the FAO estimates the capital from what was invested over the years.","net capital stock / people at work in farming, forestry and fishing",

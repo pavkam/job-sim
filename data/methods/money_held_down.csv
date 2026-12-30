@@ -1,0 +1,9 @@
+method_id,title,explanation,formula,inputs
+m_money_held_down,Did the central bank keep its money from rising?,"A central bank can print its own money without end. So when its rate can hardly fall any further, it can still sell its money and buy that of others, and keep its own from rising. Some banks did, most didn't.
+
+We say yes where the bank or the state itself said that it bought to stop the rise, and its own rate was at most half a percent all that time. We say no where the rate was that low for a year or longer and the bank bought less than one percent of GDP a year. Both limits are ours.
+
+Where a bank bought more than that and we couldn't read why, or where the rate never was that low, there is no answer. Countries that tie their money to another, such as Denmark and Hong Kong, aren't here: they buy and sell to keep the tie.",,
+m_money_held_down_bought,How much it bought a year,"The foreign money that the central bank bought in the months in which it held its own money down, less what it sold, as a share of the country's GDP, for a year.
+
+Most countries publish it. For Switzerland we take the estimate of the IMF, which reads it from the reserves without the gains and losses in value.",12 x sum of the monthly purchases / number of months,

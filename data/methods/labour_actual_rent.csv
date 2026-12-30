@@ -1,0 +1,5 @@
+method_id,title,explanation,formula,inputs
+m_actual_rent_share,Rent that tenants really pay,"Statisticians count a rent for people who live in their own home too, because they save it. Nobody pays that rent, so no landlord loses it. This is only the rent that tenants pay to somebody, divided by all that the households of this fifth spend, tenants and owners together.
+
+Where it comes from
+The household budget surveys: Eurostat for Europe, the Consumer Expenditure Survey in the US, the family surveys of Japan and Brazil.",share = rent paid by tenants of the fifth / all spending of the fifth,spending_share_by_band

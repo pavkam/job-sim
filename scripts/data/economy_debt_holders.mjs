@@ -10,6 +10,7 @@
 //   5. India: who holds its bonds, from the bulletin of its central bank, for the part that is owed at home.
 //   6. The rest of the places that can be simulated: what is known (abroad, central bank, banks), and the middle value of similar
 //      countries for what isn't (estimated).
+//   7. The world: the shares of all these places, each weighted by what its state owes (estimated).
 // Countries whose parts can't be right (a change of currency, claims that are not in the debt) are left out and listed.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
 import { execFileSync } from 'node:child_process';
@@ -353,6 +354,22 @@ for (const iso3 of [...owing].filter((c) => !done.has(c) && meta.has(c) && c !==
   filled += 1;
 }
 
+// 7. The world, each place weighted by what its state owes in dollars
+const all = readdirSync('data/facts').flatMap((f) => readTable('data/facts/' + f).filter((r) => (r.indicator === 'public_debt' || r.indicator === 'gdp') && r.category === ''));
+const size = (indicator) => new Map(all.filter((r) => r.indicator === indicator).map((r) => [r.iso3, Number(r.value)]));
+const ratio = size('public_debt');
+const gdp = size('gdp');
+const owed = (iso3) => (ratio.get(iso3) ?? 0) * (gdp.get(iso3) ?? 0);
+const total = [...done].reduce((a, c) => a + owed(c), 0);
+const every = [...ratio.keys()].filter((c) => c !== 'WLD' && meta.has(c)).reduce((a, c) => a + owed(c), 0);
+const world = Object.fromEntries(HOLDERS.map((h) => [h, facts.filter((f) => f.category === h).reduce((a, f) => a + owed(f.iso3) * f.value, 0) / total]));
+const published = facts.filter((f) => f.category === 'abroad' && f.quality === 'measured').reduce((a, f) => a + owed(f.iso3), 0) / total;
+put('WLD', world, { year: '2025', source: 'ours_fill', method: 'm_debt_holders_world', estimated: true, locator: 'Mean of ' + done.size + ' countries, weighted by public_debt x gdp; they owe ' + pct(total / every) + ' of what all states owe',
+  note: { all: pct(published) + ' of this debt is owed by countries that publish who holds it.', abroad: 'Owed to owners outside the country whose state owes it. ' + pct(published) + ' of this debt is owed by countries that publish who holds it.' } });
+for (const h of HOLDERS) {
+  check('WLD', h, { check: 'second_source', result: 'no_second_source', note: 'Our own mean. No publisher gives it for the whole world.' });
+}
+
 const out = (kind, head, rows) => writeFileSync('data/' + kind + '/economy_debt_holders.csv', toCsv(head, rows));
 out('facts', ['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source_id', 'locator', 'quality', 'method_id', 'note'], facts);
 out('checks', ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note', 'second_year'], checks);
@@ -369,9 +386,11 @@ out('methods', ['method_id', 'title', 'explanation', 'formula', 'inputs'], [
   { method_id: 'm_debt_holders', title: 'To whom the state owes its debt', explanation: 'One table of the statistical office, the debt office or the central bank lists who holds the debt of the state. We divide each holder by the whole, so the shares add up to 1.\n\nFunds are insurers, pension funds, investment funds and other finance. Others are households, companies and public bodies. In the euro area, what the European Central Bank itself holds counts as abroad.', formula: 'debt held by the group / all the debt in the table', inputs: 'public_debt_held_by' },
   { method_id: 'm_debt_holders_books', title: 'To whom the state owes its debt, from the books of the banks', explanation: 'Where no table lists the holders, we ask the holders. The central bank, the banks and other finance report to the IMF what the state owes them. We divide each by the gross debt of the state. The part abroad comes from another table, on public debt or on debt owed abroad, and what is then left belongs to others: households, companies and public bodies.\n\nThe pieces come from different tables, and banks count at market value while the debt is counted at its nominal value. So the parts can be a few points off. Where they add up to more than 1.1, we leave the country out.', formula: 'claims on the state / gross debt; others = 1 - abroad - central bank - banks - funds', inputs: 'public_debt_held_abroad' },
   { method_id: 'm_debt_holders_home', title: 'To whom the state owes its debt, bonds at home and debt abroad', explanation: 'The central bank lists who holds the bonds of the state. It says little about loans from abroad. So we took the part owed abroad from the statistics of external debt, and divided the rest as the bonds held at home are divided.', formula: 'holder = (1 - share abroad) * bonds of the holder / bonds held at home', inputs: 'public_debt_held_by' },
+  { method_id: 'm_debt_holders_world', title: 'To whom the states of the world owe their debt', explanation: 'Nobody publishes this for the whole world, so we took the mean of all countries. A state that owes more counts for more: the weight of a country is the debt of its state in dollars. So the United States, Japan and China decide most of it.', formula: 'share of a holder = sum(share_i * debt_i * GDP_i) / sum(debt_i * GDP_i)', inputs: 'public_debt_held_by|public_debt|gdp' },
   { method_id: 'm_debt_holders_fill', title: 'To whom the state owes its debt, where nobody publishes it', explanation: 'This is a guess. We kept what is known: the part abroad, and what the central bank or the banks report to the IMF. For the rest we took the middle value of similar countries that publish it, and scaled it so that all holders add up to 1.\n\nSimilar means the same region and the same level of income, else the same level of income alone, else all. Countries that are themselves filled this way are never used. States differ much in this: a single country can be far from the middle.', formula: 'holder = (1 - what is known) * median of similar countries / sum of these medians', inputs: 'public_debt_held_by|public_debt_held_abroad' },
 ]);
 const show = (iso3) => iso3 + ' ' + HOLDERS.map((h) => pct(facts.find((f) => f.iso3 === iso3 && f.category === h)?.value ?? NaN)).join('/');
 console.log(done.size, 'countries,', filled, 'filled from similar ones,', guessed, 'with an estimate of the part abroad;', checks.filter((c) => c.result === 'differs_open').length, 'open checks');
 console.log([...done].map(show).join(' | '));
+console.log('world', HOLDERS.map((h) => h + ' ' + pct(world[h])).join(', '), '| covers', pct(total / every), '| published', pct(published));
 console.log('left out:', left.join(', '), '| EU:', euLeft.join(' '));

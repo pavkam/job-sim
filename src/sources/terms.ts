@@ -49,6 +49,17 @@ export const TERMS: readonly Terms[] = [
     changed: `${CHANGED} This is an adaptation of a copyrighted work of the International Labour Organization (ILO). This adaptation has not been prepared, reviewed or endorsed by the ILO and should not be considered an official ILO adaptation. The ILO disclaims all responsibility for its content and accuracy. Responsibility rests solely with the author or authors of the adaptation.`,
   },
   {
+    id: 'fao',
+    name: 'Food and Agriculture Organization of the United Nations (FAO)',
+    publisher: /^FAO\b/,
+    licence: BY,
+    url: 'https://www.fao.org/contact-us/terms/db-terms-of-use/en/',
+    asks: `${ANY_USE} The numbers may not be used to promote a company or its products, nor in a way that suggests that the FAO endorses them.`,
+    credit:
+      'FAO. 2026. FAOSTAT: Rural Livelihoods Indicators; Capital Stock; Employment Indicators: Agriculture. Accessed on 30 December 2026. https://www.fao.org/faostat/. Licence: CC-BY-4.0.',
+    changed: CHANGED,
+  },
+  {
     id: 'oecd',
     name: 'OECD',
     publisher: /^OECD/,
@@ -197,7 +208,7 @@ export const TERMS: readonly Terms[] = [
     licence: 'Public domain',
     asks: 'Work of the government of the United States belongs to everyone.',
     credit:
-      'U.S. Bureau of Labor Statistics, U.S. Census Bureau, and The World Factbook of the U.S. Central Intelligence Agency',
+      'U.S. Bureau of Labor Statistics, U.S. Census Bureau, U.S. Department of Agriculture, and The World Factbook of the U.S. Central Intelligence Agency',
     note: 'The CIA ended the World Factbook on 4 February 2026. We read its last edition, of January 2026, from a copy that was made of it every week.',
   },
 ];

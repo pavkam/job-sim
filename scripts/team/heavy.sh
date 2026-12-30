@@ -31,4 +31,5 @@ place() {
 while [ "$(place)" -gt "$slots" ]; do sleep 1; done
 # Two commands at a time share the cores: tests take half of them each.
 export VITEST_MAX_WORKERS="${VITEST_MAX_WORKERS:-$([ "$cores" -ge 4 ] && echo $((cores / 2)) || echo 1)}"
-if [ "$line" = landing ]; then "$@"; else nice -n 10 "$@"; fi
+# What gets published has the right of way too, or its tests run out of time while everybody else works.
+case $line in landing | release) "$@" ;; *) nice -n 10 "$@" ;; esac

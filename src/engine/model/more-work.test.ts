@@ -1,4 +1,7 @@
-/** A crisis must not end with more work than before it, unless companies have more jobs. In every country and every ready-made scenario. */
+/**
+ * A crisis must not end with more work than before it, unless companies have more jobs. In every ready-made scenario, in 40 countries,
+ * or in every one with EVERY_COUNTRY=1, which takes some minutes.
+ */
 import { readFile } from 'node:fs/promises';
 import { expect, test } from 'vitest';
 import {
@@ -24,8 +27,20 @@ import { simulate } from './run';
 const load = async (path: string): Promise<unknown> =>
   JSON.parse(await readFile(`public/data/${path}`, 'utf8'));
 const library = openLibrary(load);
-/** All that can be simulated. The world is the sum of their runs, never a run of its own. */
-const places = async () => (await library.list()).filter(({ iso3 }) => iso3 !== WORLD);
+/** Ten countries from each quarter of the list by GDP for each person who works, from the fewest workers to the most. */
+const SOME = new Set(
+  [
+    'COM LSO SLE RWA YEM MWI CMR AGO COD IND',
+    'VUT DJI MRT LBN PNG SEN ECU UZB IRN IDN',
+    'TON BRB CYP BIH PAN SVK CUB KAZ ARG CHN',
+    'GUM ISL EST QAT DNK GRC CZE AUS KOR USA',
+  ].flatMap(line => line.split(' ')),
+);
+/** The world is the sum of the runs of its countries, never a run of its own. */
+const places = async () =>
+  (await library.list()).filter(
+    ({ iso3 }) => iso3 !== WORLD && (process.env.EVERY_COUNTRY === '1' || SOME.has(iso3)),
+  );
 
 const scenarioOf = (iso3: string, { draft }: (typeof STORIES)[number]): Scenario => ({
   ...emptyScenario(iso3, draft.from, draft.to),
@@ -140,7 +155,7 @@ test('the (i) says why welfare costs stay as they were while many are out of wor
   expect(await limitsOf('DEU')).not.toContain('That is no relief');
 });
 
-test('shorter hours put crime off with the layoffs, they don’t add to it, in every country', async () => {
+test('shorter hours put crime off with the layoffs, they don’t add to it, in any country', async () => {
   const effects = await library.effects();
   const story = STORIES.find(({ id }) => id === 'desk')!;
   const wrong: string[] = [];

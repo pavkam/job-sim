@@ -494,9 +494,9 @@ console.log('scaled to the median total', nScaled, 'rows, target', target.toFixe
 facts.length = 0;
 rowsParsed.forEach((r) => facts.push(r.map(q).join(',')));
 console.log('zero values replaced', nZero);
-// Countries that economy_sectors_tiva.mjs covers from the OECD trade tables are left to it.
-const tivaCovered = new Set(existsSync('data/facts/economy_sectors_tiva.csv') ? readFileSync('data/facts/economy_sectors_tiva.csv', 'utf8').split('\n').filter((l) => l.split(',')[1] === 'sector_value_added').map((l) => l.split(',')[0]) : []);
-const notCovered = (line) => !(line.split(',')[1] === 'sector_value_added' && tivaCovered.has(line.split(',')[0]));
+// What economy_sectors_tiva.mjs (OECD trade tables) and economy_sectors_un.mjs (branches of the UN) cover is left to them.
+const covered = new Set(['economy_sectors_tiva', 'economy_sectors_un'].flatMap((f) => (existsSync('data/facts/' + f + '.csv') ? readFileSync('data/facts/' + f + '.csv', 'utf8').split('\n').filter((l) => l.split(',')[1] === 'sector_value_added').map((l) => l.split(',', 3).join(',')) : [])));
+const notCovered = (line) => { const [iso3, indicator, category] = line.split(',', 3); return !covered.has([iso3, indicator, category || 'agri'].join(',')); };
 writeFileSync('data/facts/economy_sectors.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.filter(notCovered).join('\n') + '\n');
 writeFileSync('data/checks/economy_sectors.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.filter(notCovered).join('\n') + '\n');
 console.log('OECD countries', nO, 'estimated countries', nE);

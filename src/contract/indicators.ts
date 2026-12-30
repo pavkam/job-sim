@@ -530,6 +530,38 @@ export const INDICATORS = [
     what: 'People at work outside farming and the state, by how many work in the same company or place',
   },
   {
+    id: 'farm_workers_by_status',
+    unit: 'share',
+    by: 'status',
+    topic: 'labour',
+    need: 'app',
+    what: 'People at work on farms, in forests and in fishing, by whether they are hired, hire others, work on their own or help their family',
+  },
+  {
+    id: 'farm_eaten_share',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'How much of its crop a farm household uses itself: the average over households, not a part of the harvest',
+  },
+  {
+    id: 'farm_capital_per_worker',
+    unit: 'usd',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Machines, buildings, herds and planted trees behind each person who works in farming, forestry and fishing',
+  },
+  {
+    id: 'farm_family_output_share',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'How much of all farm output comes from farms of people and families. Every country draws the line in its own way',
+  },
+  {
     id: 'electricity_access',
     unit: 'share',
     by: '',
@@ -675,6 +707,30 @@ export const INDICATORS = [
     topic: 'economy',
     need: 'app',
     what: 'How freely the exchange rate moves, by what it really did: 1 for its kind',
+  },
+  {
+    id: 'money_held_down',
+    unit: 'share',
+    by: 'answer',
+    topic: 'economy',
+    need: 'app',
+    what: 'Whether the central bank kept its money from rising by buying foreign money while its own rate was near zero: 1 for the answer. No answer means that we could not tell',
+  },
+  {
+    id: 'money_held_down_years',
+    unit: 'calendar_year',
+    by: 'edge',
+    topic: 'economy',
+    need: 'app',
+    what: 'From which year to which year it did so',
+  },
+  {
+    id: 'money_held_down_bought',
+    unit: 'share_of_gdp',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'How much foreign money it bought in that time, for each year',
   },
   {
     id: 'managed_against',
@@ -875,6 +931,15 @@ export const INDICATORS = [
     topic: 'economy',
     need: 'engine',
     what: 'Share of this band’s spending that goes to one kind of spending: food for home, eating out, travel, leisure, paid care, housing, energy at home, home repairs, everyday goods, goods that can wait or everything else',
+  },
+  {
+    id: 'actual_rent_share_by_income',
+    unit: 'share',
+    // A part of the kind rent, which also holds what owners save by living in their own home. Only this is money that a landlord loses.
+    by: 'fifth',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of the spending of this fifth of incomes that is rent paid to a landlord, all households counted, owners too',
   },
   {
     id: 'construction_share_by_buyer',
@@ -1497,6 +1562,23 @@ export const INDICATORS = [
     what: 'Value of the shares of companies listed at home',
   },
   {
+    id: 'world_price_share_exports',
+    unit: 'share',
+    // fuel, metals (ores and metals other than steel, without gold) and food. Add them up for all of it.
+    by: 'good',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of everything sold abroad, services too, that is fuel, metal or food, which have one price in the whole world',
+  },
+  {
+    id: 'world_price_share_imports',
+    unit: 'share',
+    by: 'good',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of everything bought abroad, services too, that is fuel, metal or food, which have one price in the whole world',
+  },
+  {
     id: 'exports_billed_in',
     unit: 'share',
     // USD, EUR, own and other. No row for own where the dollar or the euro is the country's own money.
@@ -1544,7 +1626,7 @@ export const INDICATORS = [
     // All from one table where there is one, so abroad can differ from public_debt_held_abroad. Take this one where it is known.
     by: 'holder',
     topic: 'economy',
-    need: 'app',
+    need: 'engine',
     what: 'To whom the state owes its debt: abroad, the central bank, banks, funds and others. They add up to 1',
   },
   {
@@ -2367,6 +2449,14 @@ const RULE_NAMES: Readonly<Record<string, string>> = {
   plan: 'Length of the plan',
   plan_longest: 'Longest plan',
 };
+const FARM_WORKER_NAMES: Readonly<Record<string, string>> = {
+  employees: 'Hired',
+  employers: 'Employers',
+  alone: 'On their own',
+  helping: 'Helping their family',
+};
+const HELD_NAMES: Readonly<Record<string, string>> = { yes: 'It did', no: 'It did not' };
+const EDGE_NAMES: Readonly<Record<string, string>> = { from: 'From', to: 'To' };
 const MONEY_NAMES: Readonly<Record<string, string>> = {
   own: 'Its own money',
   USD: 'Dollars',
@@ -2422,6 +2512,9 @@ export const PART_NAMES: Readonly<Partial<Record<string, Readonly<Record<string,
   budget_rule_state: ANSWER_NAMES,
   loans_in_foreign_currency_by_borrower: BORROWER_NAMES,
   foreign_owed_in_currency: MONEY_NAMES,
+  money_held_down: HELD_NAMES,
+  farm_workers_by_status: FARM_WORKER_NAMES,
+  money_held_down_years: EDGE_NAMES,
   foreign_owned_in_currency: MONEY_NAMES,
   people_by_workplace_size: SIZE_NAMES,
   notice_months: TENURE_NAMES,
