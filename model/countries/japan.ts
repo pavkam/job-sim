@@ -345,6 +345,9 @@ export const japan = countryModel({
   },
 
   banks: {
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.342, 2025, {
+      note: 'Of companies’ money 30%, of people’s 35%',
+    }),
     capital: by.banks.capital.of(0.0407, 2022),
     capitalForRisk: by.banks.capitalForRisk.of(0.169, 2020),
     badLoans: by.banks.badLoans.of(0.01234010363, 2022),
@@ -605,7 +608,7 @@ export const japan = countryModel({
     capital: by.companies.capital.oecdFixedAssets.of(2.9267, 2023),
     borrowed: by.companies.borrowed.of(0.294, 2025, {
       at: 'DSD_NASEC20@DF_T720R_A, JPN, S11, liabilities F3, F4 and F5, 2025',
-      note: note.companyCapitalBorrowed2,
+      note: note.companyCapitalBorrowed3,
     }),
     profitTax: by.companies.profitTax.of(0.2974, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.29259, 2025),

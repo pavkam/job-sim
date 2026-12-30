@@ -115,6 +115,10 @@ export const bankLoansTo =
   'What banks in this country, also branches of foreign banks, lent to or keep with anyone there.';
 export const owesBanksAbroad =
   'Loans and deposits that banks in 46 countries have given to banks, companies, households and the state here.';
+export const timeSavingsRate =
+  'Money for a fixed time in most countries. Money in current accounts often gets less or nothing, so the mean of all accounts is lower';
+export const timeSavingsRate2 =
+  'The mean of all that people and companies have put away for a fixed time, also in older contracts';
 export const benefitReplacement =
   'Calculated by the OECD tax-benefit model from the rules in force';
 export const benefitReplacement2 =
@@ -192,11 +196,17 @@ export const employersOpening =
   'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Mean of 2022, 2023, years without a slump';
 export const employersOpening2 =
   'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Mean of 2022, 2023, years without a slump. Marked by Eurostat: a break in the series';
-export const newCapitalTax =
+export const newCapitalTax = 'From this country’s own rate in the law, 15%';
+export const newCapitalTax2 = 'From this country’s own rate in the law, 25%';
+export const newCapitalTax3 = 'From this country’s own rate in the law, 30%';
+export const newCapitalTax4 = 'The rate in the law is a guess too';
+export const newCapitalTax5 =
   'Worked out for a real return of 3% after tax, with some of the money borrowed. For other returns it is an approximation. Limits on taking off interest are not in it';
-export const profitTaxRate = 'The state with its regions and towns. Small businesses can pay less';
-export const companyCapitalBorrowed = 'Shares at the value of the day';
-export const companyCapitalBorrowed2 =
+export const profitTaxRate = 'The OECD has no rate for this country';
+export const profitTaxRate2 = 'The state with its regions and towns. Small businesses can pay less';
+export const companyCapitalBorrowed = 'No balance sheet of companies is published for this country';
+export const companyCapitalBorrowed2 = 'Shares at the value of the day';
+export const companyCapitalBorrowed3 =
   'Shares at the value of the day. With what companies owe and own among themselves';
 export const unemploymentSpending =
   'Estimated, not measured: nobody is known to get unemployment benefits here';

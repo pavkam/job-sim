@@ -591,6 +591,7 @@ export const singapore = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.17, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.13149, 2025),
   },

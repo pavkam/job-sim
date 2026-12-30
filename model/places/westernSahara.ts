@@ -34,4 +34,10 @@ export const westernSahara = placeOnMap({
       note: note.inTradeAgreement8,
     }),
   },
+
+  // What the country makes
+
+  companies: {
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+  },
 });

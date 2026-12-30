@@ -262,6 +262,7 @@ export const ukraine = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0995, 2025),
     capital: by.banks.capital.of(0.069, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.2198, 2020),
     badLoans: by.banks.badLoans.of(0.1392248511, 2025),
@@ -519,6 +520,7 @@ export const ukraine = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.18, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.11235, 2025),
   },

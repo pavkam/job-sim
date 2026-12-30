@@ -617,6 +617,7 @@ export const india = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.2517, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.23238, 2025),
   },

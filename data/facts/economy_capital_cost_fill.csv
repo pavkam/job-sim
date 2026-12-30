@@ -1,0 +1,420 @@
+iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note
+ABW,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+ABW,new_capital_tax,,0.168,ratio,2025,oecd_effective_tax,0.597 x 0.2200 / (1 - 0.2200); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 22%"
+AFG,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+AFG,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,Median of 4 countries: Low income,estimated,m_fill_median,The OECD has no rate for this country
+AFG,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+AGO,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+AIA,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+AIA,new_capital_tax,,0,ratio,2025,oecd_effective_tax,0.597 x 0.0000 / (1 - 0.0000); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 0%"
+ALA,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+ALA,profit_tax_rate,,0.24,share,2025,oecd_profit_tax_law,Median of 145 countries: all countries,estimated,m_fill_median,The OECD has no rate for this country
+ALA,new_capital_tax,,0.189,ratio,2025,oecd_effective_tax,0.597 x 0.2400 / (1 - 0.2400); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+ALB,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+AND,company_capital_borrowed,,0.324,share,2025,oecd_company_sheets,"Median of 30 countries: Europe and Central Asia, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+ARE,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+ARE,new_capital_tax,,0.0591,ratio,2025,oecd_effective_tax,0.597 x 0.0900 / (1 - 0.0900); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 9%"
+ARG,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+ARM,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+ASM,company_capital_borrowed,,0.283,share,2025,oecd_company_sheets,"Median of 4 countries: Asia and the Pacific, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+ASM,profit_tax_rate,,0.23,share,2025,oecd_profit_tax_law,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,The OECD has no rate for this country
+ASM,new_capital_tax,,0.178,ratio,2025,oecd_effective_tax,0.597 x 0.2300 / (1 - 0.2300); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+ATF,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+ATF,profit_tax_rate,,0.24,share,2025,oecd_profit_tax_law,Median of 145 countries: all countries,estimated,m_fill_median,The OECD has no rate for this country
+ATF,new_capital_tax,,0.189,ratio,2025,oecd_effective_tax,0.597 x 0.2400 / (1 - 0.2400); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+ATG,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+AZE,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+BDI,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+BDI,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,"Median of 4 countries: Africa, Low income",estimated,m_fill_median,The OECD has no rate for this country
+BDI,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+BEN,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+BFA,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+BFA,new_capital_tax,,0.227,ratio,2025,oecd_effective_tax,0.597 x 0.2750 / (1 - 0.2750); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 28%"
+BGD,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+BGD,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,Median of 23 countries: Lower-middle income,estimated,m_fill_median,The OECD has no rate for this country
+BGD,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+BHR,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+BHR,new_capital_tax,,0,ratio,2025,oecd_effective_tax,0.597 x 0.0000 / (1 - 0.0000); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 0%"
+BHS,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+BIH,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+BLM,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+BLM,profit_tax_rate,,0.24,share,2025,oecd_profit_tax_law,Median of 145 countries: all countries,estimated,m_fill_median,The OECD has no rate for this country
+BLM,new_capital_tax,,0.189,ratio,2025,oecd_effective_tax,0.597 x 0.2400 / (1 - 0.2400); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+BLR,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+BLR,profit_tax_rate,,0.15,share,2025,oecd_profit_tax_law,"Median of 12 countries: Europe and Central Asia, Upper-middle income",estimated,m_fill_median,The OECD has no rate for this country
+BLR,new_capital_tax,,0.105,ratio,2025,oecd_effective_tax,0.597 x 0.1500 / (1 - 0.1500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+BLZ,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+BLZ,new_capital_tax,,0,ratio,2025,oecd_effective_tax,0.597 x 0.0000 / (1 - 0.0000); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 0%"
+BMU,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+BMU,new_capital_tax,,0,ratio,2025,oecd_effective_tax,0.597 x 0.0000 / (1 - 0.0000); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 0%"
+BOL,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+BOL,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,Median of 23 countries: Lower-middle income,estimated,m_fill_median,The OECD has no rate for this country
+BRB,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+BRB,new_capital_tax,,0.0591,ratio,2025,oecd_effective_tax,0.597 x 0.0900 / (1 - 0.0900); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 9%"
+BRN,company_capital_borrowed,,0.283,share,2025,oecd_company_sheets,"Median of 4 countries: Asia and the Pacific, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+BRN,new_capital_tax,,0.136,ratio,2025,oecd_effective_tax,0.597 x 0.1850 / (1 - 0.1850); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 19%"
+BTN,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+BTN,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,Median of 23 countries: Lower-middle income,estimated,m_fill_median,The OECD has no rate for this country
+BTN,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+BWA,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+CAF,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+CAF,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,"Median of 4 countries: Africa, Low income",estimated,m_fill_median,The OECD has no rate for this country
+CAF,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+CHN,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+CIV,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+CIV,new_capital_tax,,0.199,ratio,2025,oecd_effective_tax,0.597 x 0.2500 / (1 - 0.2500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 25%"
+CMR,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+COD,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+COG,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+COG,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 28%"
+COK,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+COK,new_capital_tax,,0.149,ratio,2025,oecd_effective_tax,0.597 x 0.2000 / (1 - 0.2000); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 20%"
+COM,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+COM,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,"Median of 17 countries: Africa, Lower-middle income",estimated,m_fill_median,The OECD has no rate for this country
+COM,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+CPV,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+CPV,new_capital_tax,,0.153,ratio,2025,oecd_effective_tax,0.597 x 0.2040 / (1 - 0.2040); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 20%"
+CRI,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+CUB,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+CUB,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,"Median of 16 countries: Americas, Upper-middle income",estimated,m_fill_median,The OECD has no rate for this country
+CUB,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+CUW,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+CYM,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+CYP,company_capital_borrowed,,0.324,share,2025,oecd_company_sheets,"Median of 30 countries: Europe and Central Asia, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+CYP,profit_tax_rate,,0.21,share,2025,oecd_profit_tax_law,"Median of 39 countries: Europe and Central Asia, High income",estimated,m_fill_median,The OECD has no rate for this country
+DJI,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+DJI,new_capital_tax,,0.199,ratio,2025,oecd_effective_tax,0.597 x 0.2500 / (1 - 0.2500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 25%"
+DMA,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+DMA,new_capital_tax,,0.199,ratio,2025,oecd_effective_tax,0.597 x 0.2500 / (1 - 0.2500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 25%"
+DOM,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+DZA,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+DZA,profit_tax_rate,,0.22,share,2025,oecd_profit_tax_law,"Median of 5 countries: Africa, Upper-middle income",estimated,m_fill_median,The OECD has no rate for this country
+DZA,new_capital_tax,,0.168,ratio,2025,oecd_effective_tax,0.597 x 0.2200 / (1 - 0.2200); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+ECU,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+ECU,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,"Median of 16 countries: Americas, Upper-middle income",estimated,m_fill_median,The OECD has no rate for this country
+EGY,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+ERI,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+ERI,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,"Median of 4 countries: Africa, Low income",estimated,m_fill_median,The OECD has no rate for this country
+ERI,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+ESH,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+ESH,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,"Median of 17 countries: Africa, Lower-middle income",estimated,m_fill_median,The OECD has no rate for this country
+ESH,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+ETH,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+ETH,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,"Median of 4 countries: Africa, Low income",estimated,m_fill_median,The OECD has no rate for this country
+ETH,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+FJI,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+FJI,new_capital_tax,,0.199,ratio,2025,oecd_effective_tax,0.597 x 0.2500 / (1 - 0.2500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 25%"
+FLK,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+FLK,profit_tax_rate,,0.25,share,2025,oecd_profit_tax_law,"Median of 18 countries: Americas, High income",estimated,m_fill_median,The OECD has no rate for this country
+FLK,new_capital_tax,,0.199,ratio,2025,oecd_effective_tax,0.597 x 0.2500 / (1 - 0.2500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+FRO,company_capital_borrowed,,0.324,share,2025,oecd_company_sheets,"Median of 30 countries: Europe and Central Asia, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+FRO,new_capital_tax,,0.131,ratio,2025,oecd_effective_tax,0.597 x 0.1800 / (1 - 0.1800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 18%"
+FSM,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+FSM,profit_tax_rate,,0.245,share,2025,oecd_profit_tax_law,"Median of 12 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,The OECD has no rate for this country
+FSM,new_capital_tax,,0.194,ratio,2025,oecd_effective_tax,0.597 x 0.2450 / (1 - 0.2450); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+GAB,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+GAB,new_capital_tax,,0.256,ratio,2025,oecd_effective_tax,0.597 x 0.3000 / (1 - 0.3000); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 30%"
+GEO,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+GEO,new_capital_tax,,0.105,ratio,2025,oecd_effective_tax,0.597 x 0.1500 / (1 - 0.1500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 15%"
+GGY,company_capital_borrowed,,0.324,share,2025,oecd_company_sheets,"Median of 30 countries: Europe and Central Asia, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+GHA,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+GHA,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,"Median of 17 countries: Africa, Lower-middle income",estimated,m_fill_median,The OECD has no rate for this country
+GHA,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+GIN,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+GIN,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,"Median of 17 countries: Africa, Lower-middle income",estimated,m_fill_median,The OECD has no rate for this country
+GIN,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+GMB,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+GMB,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,"Median of 4 countries: Africa, Low income",estimated,m_fill_median,The OECD has no rate for this country
+GMB,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+GNB,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+GNB,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,"Median of 4 countries: Africa, Low income",estimated,m_fill_median,The OECD has no rate for this country
+GNB,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+GNQ,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+GNQ,profit_tax_rate,,0.22,share,2025,oecd_profit_tax_law,"Median of 5 countries: Africa, Upper-middle income",estimated,m_fill_median,The OECD has no rate for this country
+GNQ,new_capital_tax,,0.168,ratio,2025,oecd_effective_tax,0.597 x 0.2200 / (1 - 0.2200); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+GRD,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+GRD,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 28%"
+GRL,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+GRL,new_capital_tax,,0.215,ratio,2025,oecd_effective_tax,0.597 x 0.2650 / (1 - 0.2650); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 27%"
+GTM,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+GUM,company_capital_borrowed,,0.283,share,2025,oecd_company_sheets,"Median of 4 countries: Asia and the Pacific, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+GUM,profit_tax_rate,,0.23,share,2025,oecd_profit_tax_law,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,The OECD has no rate for this country
+GUM,new_capital_tax,,0.178,ratio,2025,oecd_effective_tax,0.597 x 0.2300 / (1 - 0.2300); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+GUY,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+GUY,profit_tax_rate,,0.25,share,2025,oecd_profit_tax_law,"Median of 18 countries: Americas, High income",estimated,m_fill_median,The OECD has no rate for this country
+GUY,new_capital_tax,,0.199,ratio,2025,oecd_effective_tax,0.597 x 0.2500 / (1 - 0.2500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+HKG,company_capital_borrowed,,0.283,share,2025,oecd_company_sheets,"Median of 4 countries: Asia and the Pacific, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+HMD,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+HMD,profit_tax_rate,,0.24,share,2025,oecd_profit_tax_law,Median of 145 countries: all countries,estimated,m_fill_median,The OECD has no rate for this country
+HMD,new_capital_tax,,0.189,ratio,2025,oecd_effective_tax,0.597 x 0.2400 / (1 - 0.2400); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+HND,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+HTI,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+HTI,new_capital_tax,,0.256,ratio,2025,oecd_effective_tax,0.597 x 0.3000 / (1 - 0.3000); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 30%"
+IMN,company_capital_borrowed,,0.324,share,2025,oecd_company_sheets,"Median of 30 countries: Europe and Central Asia, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+IND,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+IOT,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+IOT,profit_tax_rate,,0.24,share,2025,oecd_profit_tax_law,Median of 145 countries: all countries,estimated,m_fill_median,The OECD has no rate for this country
+IOT,new_capital_tax,,0.189,ratio,2025,oecd_effective_tax,0.597 x 0.2400 / (1 - 0.2400); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+IRN,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+IRN,profit_tax_rate,,0.245,share,2025,oecd_profit_tax_law,"Median of 12 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,The OECD has no rate for this country
+IRN,new_capital_tax,,0.194,ratio,2025,oecd_effective_tax,0.597 x 0.2450 / (1 - 0.2450); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+IRQ,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+IRQ,profit_tax_rate,,0.23,share,2025,oecd_profit_tax_law,Median of 46 countries: Upper-middle income,estimated,m_fill_median,The OECD has no rate for this country
+IRQ,new_capital_tax,,0.178,ratio,2025,oecd_effective_tax,0.597 x 0.2300 / (1 - 0.2300); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+JAM,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+JEY,company_capital_borrowed,,0.324,share,2025,oecd_company_sheets,"Median of 30 countries: Europe and Central Asia, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+JOR,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+JOR,new_capital_tax,,0.149,ratio,2025,oecd_effective_tax,0.597 x 0.2000 / (1 - 0.2000); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 20%"
+KAZ,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+KAZ,new_capital_tax,,0.149,ratio,2025,oecd_effective_tax,0.597 x 0.2000 / (1 - 0.2000); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 20%"
+KEN,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+KGZ,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+KGZ,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,Median of 23 countries: Lower-middle income,estimated,m_fill_median,The OECD has no rate for this country
+KGZ,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+KHM,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+KHM,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,Median of 23 countries: Lower-middle income,estimated,m_fill_median,The OECD has no rate for this country
+KHM,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+KIR,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+KIR,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,Median of 23 countries: Lower-middle income,estimated,m_fill_median,The OECD has no rate for this country
+KIR,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+KNA,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+KNA,new_capital_tax,,0.199,ratio,2025,oecd_effective_tax,0.597 x 0.2500 / (1 - 0.2500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 25%"
+KWT,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+KWT,new_capital_tax,,0.105,ratio,2025,oecd_effective_tax,0.597 x 0.1500 / (1 - 0.1500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 15%"
+LAO,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+LAO,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,Median of 23 countries: Lower-middle income,estimated,m_fill_median,The OECD has no rate for this country
+LAO,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+LBN,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+LBN,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,Median of 23 countries: Lower-middle income,estimated,m_fill_median,The OECD has no rate for this country
+LBN,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+LBR,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+LBY,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+LBY,profit_tax_rate,,0.22,share,2025,oecd_profit_tax_law,"Median of 5 countries: Africa, Upper-middle income",estimated,m_fill_median,The OECD has no rate for this country
+LBY,new_capital_tax,,0.168,ratio,2025,oecd_effective_tax,0.597 x 0.2200 / (1 - 0.2200); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+LCA,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+LCA,new_capital_tax,,0.256,ratio,2025,oecd_effective_tax,0.597 x 0.3000 / (1 - 0.3000); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 30%"
+LIE,company_capital_borrowed,,0.324,share,2025,oecd_company_sheets,"Median of 30 countries: Europe and Central Asia, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+LKA,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+LKA,new_capital_tax,,0.256,ratio,2025,oecd_effective_tax,0.597 x 0.3000 / (1 - 0.3000); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 30%"
+LSO,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+LSO,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,"Median of 17 countries: Africa, Lower-middle income",estimated,m_fill_median,The OECD has no rate for this country
+LSO,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+MAC,company_capital_borrowed,,0.283,share,2025,oecd_company_sheets,"Median of 4 countries: Asia and the Pacific, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+MAF,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+MAF,profit_tax_rate,,0.24,share,2025,oecd_profit_tax_law,Median of 145 countries: all countries,estimated,m_fill_median,The OECD has no rate for this country
+MAF,new_capital_tax,,0.189,ratio,2025,oecd_effective_tax,0.597 x 0.2400 / (1 - 0.2400); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+MAR,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+MAR,new_capital_tax,,0.322,ratio,2025,oecd_effective_tax,0.597 x 0.3500 / (1 - 0.3500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 35%"
+MCO,company_capital_borrowed,,0.324,share,2025,oecd_company_sheets,"Median of 30 countries: Europe and Central Asia, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+MCO,new_capital_tax,,0.199,ratio,2025,oecd_effective_tax,0.597 x 0.2500 / (1 - 0.2500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 25%"
+MDA,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+MDA,new_capital_tax,,0.0814,ratio,2025,oecd_effective_tax,0.597 x 0.1200 / (1 - 0.1200); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 12%"
+MDG,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+MDG,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,"Median of 4 countries: Africa, Low income",estimated,m_fill_median,The OECD has no rate for this country
+MDG,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+MDV,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+MDV,new_capital_tax,,0.105,ratio,2025,oecd_effective_tax,0.597 x 0.1500 / (1 - 0.1500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 15%"
+MHL,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+MHL,profit_tax_rate,,0.245,share,2025,oecd_profit_tax_law,"Median of 12 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,The OECD has no rate for this country
+MHL,new_capital_tax,,0.194,ratio,2025,oecd_effective_tax,0.597 x 0.2450 / (1 - 0.2450); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+MKD,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+MLI,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+MLI,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,"Median of 4 countries: Africa, Low income",estimated,m_fill_median,The OECD has no rate for this country
+MLI,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+MLT,company_capital_borrowed,,0.324,share,2025,oecd_company_sheets,"Median of 30 countries: Europe and Central Asia, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+MMR,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+MMR,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,Median of 23 countries: Lower-middle income,estimated,m_fill_median,The OECD has no rate for this country
+MMR,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+MNE,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+MNE,new_capital_tax,,0.105,ratio,2025,oecd_effective_tax,0.597 x 0.1500 / (1 - 0.1500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 15%"
+MNG,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+MNG,new_capital_tax,,0.199,ratio,2025,oecd_effective_tax,0.597 x 0.2500 / (1 - 0.2500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 25%"
+MNP,company_capital_borrowed,,0.283,share,2025,oecd_company_sheets,"Median of 4 countries: Asia and the Pacific, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+MNP,profit_tax_rate,,0.23,share,2025,oecd_profit_tax_law,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,The OECD has no rate for this country
+MNP,new_capital_tax,,0.178,ratio,2025,oecd_effective_tax,0.597 x 0.2300 / (1 - 0.2300); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+MOZ,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+MOZ,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,"Median of 4 countries: Africa, Low income",estimated,m_fill_median,The OECD has no rate for this country
+MOZ,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+MRT,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+MRT,new_capital_tax,,0.199,ratio,2025,oecd_effective_tax,0.597 x 0.2500 / (1 - 0.2500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 25%"
+MSR,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+MUS,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+MWI,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+MWI,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,"Median of 4 countries: Africa, Low income",estimated,m_fill_median,The OECD has no rate for this country
+MWI,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+MYS,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+NAM,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+NCL,company_capital_borrowed,,0.283,share,2025,oecd_company_sheets,"Median of 4 countries: Asia and the Pacific, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+NCL,profit_tax_rate,,0.23,share,2025,oecd_profit_tax_law,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,The OECD has no rate for this country
+NCL,new_capital_tax,,0.178,ratio,2025,oecd_effective_tax,0.597 x 0.2300 / (1 - 0.2300); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+NER,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+NER,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,"Median of 4 countries: Africa, Low income",estimated,m_fill_median,The OECD has no rate for this country
+NER,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+NFK,company_capital_borrowed,,0.283,share,2025,oecd_company_sheets,"Median of 4 countries: Asia and the Pacific, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+NFK,profit_tax_rate,,0.23,share,2025,oecd_profit_tax_law,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,The OECD has no rate for this country
+NFK,new_capital_tax,,0.178,ratio,2025,oecd_effective_tax,0.597 x 0.2300 / (1 - 0.2300); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+NGA,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+NIC,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+NIC,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,Median of 23 countries: Lower-middle income,estimated,m_fill_median,The OECD has no rate for this country
+NIU,company_capital_borrowed,,0.283,share,2025,oecd_company_sheets,"Median of 4 countries: Asia and the Pacific, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+NIU,profit_tax_rate,,0.23,share,2025,oecd_profit_tax_law,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,The OECD has no rate for this country
+NIU,new_capital_tax,,0.178,ratio,2025,oecd_effective_tax,0.597 x 0.2300 / (1 - 0.2300); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+NPL,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+NPL,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,Median of 23 countries: Lower-middle income,estimated,m_fill_median,The OECD has no rate for this country
+NPL,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+NRU,company_capital_borrowed,,0.283,share,2025,oecd_company_sheets,"Median of 4 countries: Asia and the Pacific, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+NRU,profit_tax_rate,,0.23,share,2025,oecd_profit_tax_law,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,The OECD has no rate for this country
+NRU,new_capital_tax,,0.178,ratio,2025,oecd_effective_tax,0.597 x 0.2300 / (1 - 0.2300); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+OMN,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+OMN,new_capital_tax,,0.105,ratio,2025,oecd_effective_tax,0.597 x 0.1500 / (1 - 0.1500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 15%"
+PAK,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+PAK,new_capital_tax,,0.244,ratio,2025,oecd_effective_tax,0.597 x 0.2900 / (1 - 0.2900); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 29%"
+PAN,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+PCN,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+PCN,profit_tax_rate,,0.24,share,2025,oecd_profit_tax_law,Median of 145 countries: all countries,estimated,m_fill_median,The OECD has no rate for this country
+PCN,new_capital_tax,,0.189,ratio,2025,oecd_effective_tax,0.597 x 0.2400 / (1 - 0.2400); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+PER,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+PHL,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+PHL,new_capital_tax,,0.199,ratio,2025,oecd_effective_tax,0.597 x 0.2500 / (1 - 0.2500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 25%"
+PLW,company_capital_borrowed,,0.283,share,2025,oecd_company_sheets,"Median of 4 countries: Asia and the Pacific, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+PLW,profit_tax_rate,,0.23,share,2025,oecd_profit_tax_law,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,The OECD has no rate for this country
+PLW,new_capital_tax,,0.178,ratio,2025,oecd_effective_tax,0.597 x 0.2300 / (1 - 0.2300); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+PNG,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+PRI,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+PRI,profit_tax_rate,,0.25,share,2025,oecd_profit_tax_law,"Median of 18 countries: Americas, High income",estimated,m_fill_median,The OECD has no rate for this country
+PRI,new_capital_tax,,0.199,ratio,2025,oecd_effective_tax,0.597 x 0.2500 / (1 - 0.2500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+PRK,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+PRK,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,Median of 4 countries: Low income,estimated,m_fill_median,The OECD has no rate for this country
+PRK,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+PRY,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+PSE,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+PSE,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,Median of 23 countries: Lower-middle income,estimated,m_fill_median,The OECD has no rate for this country
+PSE,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+PYF,company_capital_borrowed,,0.283,share,2025,oecd_company_sheets,"Median of 4 countries: Asia and the Pacific, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+PYF,profit_tax_rate,,0.23,share,2025,oecd_profit_tax_law,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,The OECD has no rate for this country
+PYF,new_capital_tax,,0.178,ratio,2025,oecd_effective_tax,0.597 x 0.2300 / (1 - 0.2300); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+QAT,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+RUS,company_capital_borrowed,,0.324,share,2025,oecd_company_sheets,"Median of 30 countries: Europe and Central Asia, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+RUS,profit_tax_rate,,0.21,share,2025,oecd_profit_tax_law,"Median of 39 countries: Europe and Central Asia, High income",estimated,m_fill_median,The OECD has no rate for this country
+RUS,new_capital_tax,,0.159,ratio,2025,oecd_effective_tax,0.597 x 0.2100 / (1 - 0.2100); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+RWA,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+RWA,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,"Median of 4 countries: Africa, Low income",estimated,m_fill_median,The OECD has no rate for this country
+RWA,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+SAU,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+SDN,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+SDN,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,"Median of 4 countries: Africa, Low income",estimated,m_fill_median,The OECD has no rate for this country
+SDN,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+SEN,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+SGP,company_capital_borrowed,,0.283,share,2025,oecd_company_sheets,"Median of 4 countries: Asia and the Pacific, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+SGS,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+SGS,profit_tax_rate,,0.24,share,2025,oecd_profit_tax_law,Median of 145 countries: all countries,estimated,m_fill_median,The OECD has no rate for this country
+SGS,new_capital_tax,,0.189,ratio,2025,oecd_effective_tax,0.597 x 0.2400 / (1 - 0.2400); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+SHN,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+SHN,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,"Median of 17 countries: Africa, Lower-middle income",estimated,m_fill_median,The OECD has no rate for this country
+SHN,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+SLB,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+SLB,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,Median of 23 countries: Lower-middle income,estimated,m_fill_median,The OECD has no rate for this country
+SLB,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+SLE,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+SLE,new_capital_tax,,0.199,ratio,2025,oecd_effective_tax,0.597 x 0.2500 / (1 - 0.2500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 25%"
+SLV,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+SLV,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,"Median of 16 countries: Americas, Upper-middle income",estimated,m_fill_median,The OECD has no rate for this country
+SMR,company_capital_borrowed,,0.324,share,2025,oecd_company_sheets,"Median of 30 countries: Europe and Central Asia, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+SMR,new_capital_tax,,0.131,ratio,2025,oecd_effective_tax,0.597 x 0.1800 / (1 - 0.1800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 18%"
+SOM,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+SOM,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,"Median of 4 countries: Africa, Low income",estimated,m_fill_median,The OECD has no rate for this country
+SOM,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+SPM,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+SPM,profit_tax_rate,,0.25,share,2025,oecd_profit_tax_law,"Median of 18 countries: Americas, High income",estimated,m_fill_median,The OECD has no rate for this country
+SPM,new_capital_tax,,0.199,ratio,2025,oecd_effective_tax,0.597 x 0.2500 / (1 - 0.2500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+SRB,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+SSD,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+SSD,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,"Median of 4 countries: Africa, Low income",estimated,m_fill_median,The OECD has no rate for this country
+SSD,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+STP,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+STP,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,"Median of 17 countries: Africa, Lower-middle income",estimated,m_fill_median,The OECD has no rate for this country
+STP,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+SUR,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+SUR,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,"Median of 16 countries: Americas, Upper-middle income",estimated,m_fill_median,The OECD has no rate for this country
+SUR,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+SWZ,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+SXM,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+SXM,profit_tax_rate,,0.24,share,2025,oecd_profit_tax_law,Median of 145 countries: all countries,estimated,m_fill_median,The OECD has no rate for this country
+SXM,new_capital_tax,,0.189,ratio,2025,oecd_effective_tax,0.597 x 0.2400 / (1 - 0.2400); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+SYC,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+SYR,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+SYR,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,Median of 4 countries: Low income,estimated,m_fill_median,The OECD has no rate for this country
+SYR,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+TCA,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+TCD,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+TCD,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,"Median of 4 countries: Africa, Low income",estimated,m_fill_median,The OECD has no rate for this country
+TCD,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+TGO,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+TGO,new_capital_tax,,0.221,ratio,2025,oecd_effective_tax,0.597 x 0.2700 / (1 - 0.2700); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 27%"
+THA,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+TJK,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+TJK,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,Median of 23 countries: Lower-middle income,estimated,m_fill_median,The OECD has no rate for this country
+TJK,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+TKM,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+TKM,profit_tax_rate,,0.15,share,2025,oecd_profit_tax_law,"Median of 12 countries: Europe and Central Asia, Upper-middle income",estimated,m_fill_median,The OECD has no rate for this country
+TKM,new_capital_tax,,0.105,ratio,2025,oecd_effective_tax,0.597 x 0.1500 / (1 - 0.1500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+TLS,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+TLS,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,Median of 23 countries: Lower-middle income,estimated,m_fill_median,The OECD has no rate for this country
+TLS,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+TON,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+TON,profit_tax_rate,,0.245,share,2025,oecd_profit_tax_law,"Median of 12 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,The OECD has no rate for this country
+TON,new_capital_tax,,0.194,ratio,2025,oecd_effective_tax,0.597 x 0.2450 / (1 - 0.2450); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+TTO,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+TTO,new_capital_tax,,0.256,ratio,2025,oecd_effective_tax,0.597 x 0.3000 / (1 - 0.3000); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 30%"
+TUN,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+TUV,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+TUV,profit_tax_rate,,0.245,share,2025,oecd_profit_tax_law,"Median of 12 countries: Asia and the Pacific, Upper-middle income",estimated,m_fill_median,The OECD has no rate for this country
+TUV,new_capital_tax,,0.194,ratio,2025,oecd_effective_tax,0.597 x 0.2450 / (1 - 0.2450); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+TWN,company_capital_borrowed,,0.283,share,2025,oecd_company_sheets,"Median of 4 countries: Asia and the Pacific, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+TWN,profit_tax_rate,,0.23,share,2025,oecd_profit_tax_law,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,The OECD has no rate for this country
+TWN,new_capital_tax,,0.178,ratio,2025,oecd_effective_tax,0.597 x 0.2300 / (1 - 0.2300); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+TZA,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+TZA,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,"Median of 17 countries: Africa, Lower-middle income",estimated,m_fill_median,The OECD has no rate for this country
+TZA,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+UGA,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+UGA,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,"Median of 4 countries: Africa, Low income",estimated,m_fill_median,The OECD has no rate for this country
+UGA,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+UKR,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+URY,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+UZB,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+UZB,new_capital_tax,,0.105,ratio,2025,oecd_effective_tax,0.597 x 0.1500 / (1 - 0.1500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 15%"
+VAT,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+VAT,profit_tax_rate,,0.24,share,2025,oecd_profit_tax_law,Median of 145 countries: all countries,estimated,m_fill_median,The OECD has no rate for this country
+VAT,new_capital_tax,,0.189,ratio,2025,oecd_effective_tax,0.597 x 0.2400 / (1 - 0.2400); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+VCT,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+VCT,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 28%"
+VEN,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+VEN,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,Median of 23 countries: Lower-middle income,estimated,m_fill_median,The OECD has no rate for this country
+VEN,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+VGB,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+VIR,company_capital_borrowed,,0.317,share,2025,oecd_company_sheets,Median of 37 countries: High income,estimated,m_fill_median,No balance sheet of companies is published for this country
+VIR,profit_tax_rate,,0.25,share,2025,oecd_profit_tax_law,"Median of 18 countries: Americas, High income",estimated,m_fill_median,The OECD has no rate for this country
+VIR,new_capital_tax,,0.199,ratio,2025,oecd_effective_tax,0.597 x 0.2500 / (1 - 0.2500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+VNM,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+VUT,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+VUT,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,Median of 23 countries: Lower-middle income,estimated,m_fill_median,The OECD has no rate for this country
+VUT,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+WLF,company_capital_borrowed,,0.283,share,2025,oecd_company_sheets,"Median of 4 countries: Asia and the Pacific, High income",estimated,m_fill_median,No balance sheet of companies is published for this country
+WLF,profit_tax_rate,,0.23,share,2025,oecd_profit_tax_law,"Median of 8 countries: Asia and the Pacific, High income",estimated,m_fill_median,The OECD has no rate for this country
+WLF,new_capital_tax,,0.178,ratio,2025,oecd_effective_tax,0.597 x 0.2300 / (1 - 0.2300); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+WSM,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+WSM,new_capital_tax,,0.221,ratio,2025,oecd_effective_tax,0.597 x 0.2700 / (1 - 0.2700); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,"From this country’s own rate in the law, 27%"
+XKX,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+XKX,profit_tax_rate,,0.15,share,2025,oecd_profit_tax_law,"Median of 12 countries: Europe and Central Asia, Upper-middle income",estimated,m_fill_median,The OECD has no rate for this country
+XKX,new_capital_tax,,0.105,ratio,2025,oecd_effective_tax,0.597 x 0.1500 / (1 - 0.1500); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+YEM,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+YEM,profit_tax_rate,,0.263,share,2025,oecd_profit_tax_law,Median of 4 countries: Low income,estimated,m_fill_median,The OECD has no rate for this country
+YEM,new_capital_tax,,0.213,ratio,2025,oecd_effective_tax,0.597 x 0.2625 / (1 - 0.2625); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+ZAF,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+ZMB,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+ZWE,company_capital_borrowed,,0.307,share,2025,oecd_company_sheets,Median of 5 countries: Low income or Lower-middle income or Upper-middle income,estimated,m_fill_median,No balance sheet of companies is published for this country
+ZWE,profit_tax_rate,,0.28,share,2025,oecd_profit_tax_law,"Median of 17 countries: Africa, Lower-middle income",estimated,m_fill_median,The OECD has no rate for this country
+ZWE,new_capital_tax,,0.232,ratio,2025,oecd_effective_tax,0.597 x 0.2800 / (1 - 0.2800); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too
+WLD,company_capital_borrowed,,0.313,share,2025,oecd_company_sheets,Median of 42 countries: all countries,estimated,m_fill_median,No balance sheet of companies is published for this country
+WLD,profit_tax_rate,,0.24,share,2025,oecd_profit_tax_law,Median of 145 countries: all countries,estimated,m_fill_median,The OECD has no rate for this country
+WLD,new_capital_tax,,0.189,ratio,2025,oecd_effective_tax,0.597 x 0.2400 / (1 - 0.2400); the first is the median of 93 countries,estimated,m_new_capital_tax_fill,The rate in the law is a guess too

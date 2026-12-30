@@ -1,0 +1,4 @@
+source_id,title,publisher,url,accessed,licence
+ecb_mir_savings,"Interest rate statistics of banks: what they pay on accounts, with the sums from their balance sheets",European Central Bank,https://data.ecb.europa.eu/data/datasets/MIR,2026-12-30,ECB reuse: free with the source named
+oecd_money_kept,"Financial balance sheets, not consolidated: money of people and companies in current accounts and in other accounts",OECD,https://data-explorer.oecd.org/,2026-12-30,OECD terms: free to use with the source named
+wb_deposit_rate,"Deposit interest rate, from the International Financial Statistics of the IMF",World Bank,https://data.worldbank.org/indicator/FR.INR.DPST,2026-12-30,"CC BY 4.0, as the licence field of this indicator says"

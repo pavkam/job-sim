@@ -386,6 +386,7 @@ export const usa = countryModel({
   },
 
   banks: {
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.607, 2025),
     capital: by.banks.capital.of(0.0917, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1628, 2020),
     badLoans: by.banks.badLoans.of(0.00960307384, 2025),
@@ -622,7 +623,7 @@ export const usa = countryModel({
     capital: by.companies.capital.oecdFixedAssets.of(1.988, 2023),
     borrowed: by.companies.borrowed.of(0.19, 2025, {
       at: 'DSD_NASEC20@DF_T720R_A, USA, S11, liabilities F3, F4 and F5, 2025',
-      note: note.companyCapitalBorrowed2,
+      note: note.companyCapitalBorrowed3,
     }),
     profitTax: by.companies.profitTax.of(0.25528, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.03663, 2025),

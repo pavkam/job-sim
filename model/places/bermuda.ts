@@ -267,6 +267,7 @@ export const bermuda = placeOnMap({
       note: 'Median of the trailing price-to-earnings ratios of 33 listed companies; a median of companies, not the price of the whole market over its profits',
     }),
     profitTax: by.companies.profitTax.of(0, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   // Households and homes

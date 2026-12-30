@@ -299,6 +299,7 @@ export const marshallIslands = placeOnMap({
       at: 'IMF BOP, credit (CD_T): D_F5_D4S (direct investment income on equity, with reinvested earnings), 2021, 2022, 2023, over World Bank NY.GDP.MKTP.CD of the same years',
       note: note.profitReceivedAbroad,
     }),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

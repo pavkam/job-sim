@@ -271,6 +271,7 @@ export const montenegro = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0027, 2025),
     capital: by.banks.capital.of(0.099, 2025),
     capitalForRisk: estimatedBy(method.banksFill),
     badLoans: by.banks.badLoans.of(0.03044853178, 2025),
@@ -574,7 +575,9 @@ export const montenegro = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.15, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

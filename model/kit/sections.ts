@@ -486,6 +486,16 @@ export interface Banks {
   readonly officeLoans: Known<'of GDP'>;
   /** Share of office space that stands empty. */
   readonly officesEmpty: Known<'share'>;
+  /** What banks pay a year on all the money that people and companies keep in them. */
+  readonly paysSavers?: Known<'share'>;
+  /** How many points the rate on all money in banks moves in a year for each point that the central bank moves its own. */
+  readonly paysSaversFollowsTheRate?: Known<'ratio'>;
+  /** What banks pay a year on money that is put away for a fixed time. */
+  readonly paysTimeSavers?: Known<'share'>;
+  /** How many points the rate on money put away for a fixed time moves in a year for each point that the central bank moves its own. */
+  readonly paysTimeSaversFollowsTheRate?: Known<'ratio'>;
+  /** Part of the bank money of people and companies that isn’t in accounts they can pay from at once. */
+  readonly moneyKeptForTime?: Known<'share'>;
   /** Loans to people and companies. */
   readonly credit?: Known<'of GDP'>;
   /** Loans and deposits that banks abroad have given to banks, companies, households and the state here, end of year. */

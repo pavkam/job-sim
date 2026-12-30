@@ -290,6 +290,8 @@ export const kuwait = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0262, 2025),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
     capital: by.banks.capital.of(0.1141, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.169, 2015),
     badLoans: by.banks.badLoans.of(0.01398099919, 2025),
@@ -509,7 +511,9 @@ export const kuwait = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.15, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

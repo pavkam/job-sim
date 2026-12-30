@@ -304,6 +304,13 @@ export const austria = countryModel({
   },
 
   banks: {
+    paysSavers: estimatedBy(method.bankSavingsEuro),
+    paysSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    paysTimeSavers: by.banks.paysTimeSavers.ecbMirSavings.of(0.0181, 2026),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.369, 2025, {
+      note: 'Of companies’ money 35%, of people’s 38%',
+    }),
     capital: by.banks.capital.of(0.0854, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.1916, 2020),
     badLoans: by.banks.badLoans.of(0.02933431486, 2024),

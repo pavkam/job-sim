@@ -127,6 +127,7 @@ export const aruba = placeOnMap({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.028, 2023),
     officeLoans: estimatedBy(method.officeLoansFromBankCredit),
     countryOwesBanksAbroad: by.banks.countryOwesBanksAbroad.of(379_300_000, 2025, {
       at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), all reporting countries (5A), counterparty AW',
@@ -311,6 +312,7 @@ export const aruba = placeOnMap({
       at: 'IMF BOP, credit (CD_T): D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, over World Bank NY.GDP.MKTP.CD of the same years',
     }),
     profitTax: by.companies.profitTax.of(0.22, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   // Households and homes

@@ -409,6 +409,15 @@ export const germany = countryModel({
   },
 
   banks: {
+    paysSavers: estimatedBy(method.bankSavingsEuro),
+    paysSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    paysTimeSavers: by.banks.paysTimeSavers.ecbMirSavings.of(0.0202, 2026, {
+      at: 'MIR.M.DE.B.L22.A.R.A.2240 and 2250.EUR.O, weighted by BSI.M.DE.N.A.L22.A.1.U2, 2026-10',
+    }),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.374, 2025, {
+      note: 'Of companies’ money 33%, of people’s 39%',
+    }),
     capital: by.banks.capital.of(0.0749, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1919, 2020),
     badLoans: by.banks.badLoans.of(0.01890579457, 2025),

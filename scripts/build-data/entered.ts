@@ -22,6 +22,9 @@ const WRITTEN_ANEW_BY: Readonly<Record<string, string>> = {
 
 /** Whether a check was done by a person who entered the record. Of a file nobody is named for, nothing better is claimed. */
 export function isOwnCheck(record: Row, check: Row): boolean {
+  if (check.cells.own !== undefined) {
+    return check.cells.own === 'yes';
+  }
   const [, file = '', topic = ''] = /^(?:facts|episodes)\/(([a-z]+)\w*)/.exec(record.at) ?? [];
   const who = ENTERED_BY[topic];
   const by = check.cells.checked_by;

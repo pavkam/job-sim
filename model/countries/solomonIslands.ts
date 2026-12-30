@@ -277,6 +277,7 @@ export const solomonIslands = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.00408, 2023),
     capital: by.banks.capital.of(0.1446, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.3263, 2020),
     badLoans: by.banks.badLoans.of(0.1155629771, 2024),
@@ -493,6 +494,9 @@ export const solomonIslands = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

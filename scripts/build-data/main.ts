@@ -1,5 +1,5 @@
 /**
- * Checks every record in data/ and builds what the app loads. Run: npm run data
+ * Checks every record in model/ and builds what the app loads. Run: npm run data
  * It does nothing when all it reads is as it was at the last good build, unless told to: npm run data -- --again
  * It stops at any record that breaks the data rules, and when a place that is simulated lacks a number.
  */
@@ -7,7 +7,8 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findProblems, oldIn, OLD_YEARS, placesThatRun, uncheckedIn } from './check.ts';
 import { coverageOf } from './coverage.ts';
-import { readData } from './data.ts';
+import { readLists } from './data.ts';
+import { loadTables } from './load.ts';
 import { alone, markOf } from './once.ts';
 import { writeApp, writeDatabase } from './output.ts';
 import { replace } from './swap.ts';
@@ -27,8 +28,8 @@ function lastWords(): string | undefined {
   return then === mark ? words.join('\n') : undefined;
 }
 
-function build(): void {
-  const data = readData(join(root, 'data'));
+async function build(): Promise<void> {
+  const data = { ...readLists(join(root, 'data')), tables: await loadTables(root) };
   const unchecked = uncheckedIn(data);
   const aged = oldIn(data, new Date().getFullYear());
   const problems = [
@@ -38,7 +39,7 @@ function build(): void {
     ...aged.problems,
   ];
   if (problems.length > 0) {
-    console.error(`${problems.length} problems in data/`);
+    console.error(`${problems.length} problems in model/`);
     problems.slice(0, 60).forEach(problem => console.error(`  ${problem}`));
     if (problems.length > 60) {
       console.error(`  and ${problems.length - 60} more`);
@@ -67,7 +68,7 @@ function build(): void {
 
 const words = lastWords();
 if (words === undefined) {
-  alone(build);
+  await alone(build);
 } else {
   console.log(`Nothing changed since the last build of the data.\n${words}`);
 }

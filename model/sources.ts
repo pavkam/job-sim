@@ -1971,6 +1971,32 @@ export const bisLbs = source({
   licence:
     'Terms of permitted use of BIS statistics (https://data.bis.org/help/legal): free to use with the BIS named, no extra charge for it in a commercial work',
 });
+export const ecbMirSavings = source({
+  id: 'ecb_mir_savings',
+  title:
+    'Interest rate statistics of banks: what they pay on accounts, with the sums from their balance sheets',
+  publisher: 'European Central Bank',
+  url: 'https://data.ecb.europa.eu/data/datasets/MIR',
+  read: '2026-12-30',
+  licence: 'ECB reuse: free with the source named',
+});
+export const oecdMoneyKept = source({
+  id: 'oecd_money_kept',
+  title:
+    'Financial balance sheets, not consolidated: money of people and companies in current accounts and in other accounts',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/',
+  read: '2026-12-30',
+  licence: 'OECD terms: free to use with the source named',
+});
+export const wbDepositRate = source({
+  id: 'wb_deposit_rate',
+  title: 'Deposit interest rate, from the International Financial Statistics of the IMF',
+  publisher: 'World Bank',
+  url: 'https://data.worldbank.org/indicator/FR.INR.DPST',
+  read: '2026-12-30',
+  licence: 'CC BY 4.0, as the licence field of this indicator says',
+});
 export const eurostatBdSize = source({
   id: 'eurostat_bd_size',
   title: 'Business demography by size class and activity, from 2021 on',

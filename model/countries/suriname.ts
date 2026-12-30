@@ -305,6 +305,7 @@ export const suriname = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0669, 2025),
     capital: estimatedBy(method.banksFill),
     capitalForRisk: estimatedBy(method.banksFill),
     badLoans: estimatedBy(method.fillMedian),
@@ -533,6 +534,9 @@ export const suriname = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

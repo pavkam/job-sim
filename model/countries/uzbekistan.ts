@@ -327,6 +327,7 @@ export const uzbekistan = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.181, 2024),
     capital: by.banks.capital.of(0.1334, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.1836, 2020),
     badLoans: by.banks.badLoans.of(0.03887917276, 2024),
@@ -613,7 +614,9 @@ export const uzbekistan = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.15, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

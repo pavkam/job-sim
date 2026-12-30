@@ -28,6 +28,10 @@ tester.run('bare-numbers', bareNumbers, {
     'const first = all[0]; const next = k + 1;',
     "import { check } from '../../kit/check'; const a = [check('range', 'agrees', who, day, 'Fits').with(['value', 'off'], { BRA: { d1: [0.31, -2.4] }, IND: [0.2, null] })];",
     "import { check, every } from '../../kit/check'; const a = check('range', 'agrees', who, day, 'Fits').own().of({ 'BRA IND': every(10) });",
+    "import { effect } from '../kit/effect'; const a = [effect({ id: 'cut', default: -0.75, low: -0.5, high: -2.5, sources: [from.fed] })];",
+    "import { tie } from '../kit/effect'; const a = tie({ loading: 0.5, members: [['cut', 'd2', -1]], sources: [from.fed] });",
+    "import { past } from '../kit/past'; const a = past('measured', from.fed, 'Table 3').of({ ESP: { 2009: 0.18 } });",
+    "import { past } from '../kit/past'; const a = past('measured', from.fed, 'Line {a}').with(['a'], { ESP: { '2009.y1': [0.18, 12] } });",
   ],
   invalid: [
     says('const poor = 0.78;', 'bare'),
@@ -71,6 +75,19 @@ tester.run('bare-numbers', bareNumbers, {
       'bare',
     ),
     says("import { every } from '../../kit/check'; const a = every(28);", 'bare'),
+    // A study and a past crisis name their sources. What is worked out there has none.
+    says("import { effect } from './mine'; const a = effect({ default: 0.5 });", 'bare'),
+    says(
+      "import { effect } from '../kit/effect'; const a = effect({ default: 0.5 * 3 });",
+      'bare',
+      'bare',
+    ),
+    says("import { effect } from '../kit/effect'; const a = effect(0.5);", 'bare'),
+    says(
+      "import { past } from './mine'; const a = past('measured', from.fed, 'x').of({ ESP: { y: 0.18 } });",
+      'bare',
+    ),
+    says("import { past } from '../kit/past'; const a = other.of({ ESP: { y: 0.18 } });", 'bare'),
     says('const a = share(0.5);', 'unmade'),
     says("const a = table('share', NAMES)({ agri: [0.5] });", 'unmade'),
     says('const a = known.multiply(share(0.5));', 'unmade'),

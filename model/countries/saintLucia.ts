@@ -278,6 +278,7 @@ export const saintLucia = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0118, 2025),
     capital: by.banks.capital.of(0.0958, 2025),
     capitalForRisk: estimatedBy(method.banksFill),
     badLoans: by.banks.badLoans.of(0.08511319, 2025),
@@ -473,7 +474,9 @@ export const saintLucia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.3, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

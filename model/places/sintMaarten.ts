@@ -169,6 +169,7 @@ export const sintMaarten = placeOnMap({
 
   companies: {
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.0036, 2023),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   // Households and homes

@@ -315,6 +315,15 @@ export const netherlands = countryModel({
   },
 
   banks: {
+    paysSavers: estimatedBy(method.bankSavingsEuro),
+    paysSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    paysTimeSavers: by.banks.paysTimeSavers.ecbMirSavings.of(0.0249, 2026, {
+      at: 'MIR.M.NL.B.L22.A.R.A.2240 and 2250.EUR.O, weighted by BSI.M.NL.N.A.L22.A.1.U2, 2026-10',
+    }),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.672, 2025, {
+      note: 'Of companies’ money 42%, of people’s 82%',
+    }),
     capital: by.banks.capital.of(0.0603, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.2277, 2020),
     badLoans: by.banks.badLoans.of(0.01440278663, 2025),

@@ -68,6 +68,10 @@ export const northernMarianaIslands = placeOnMap({
     slumpsLast: estimatedBy(method.slumpMonths),
   },
 
+  companies: {
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+  },
+
   // Households and homes
 
   households: {

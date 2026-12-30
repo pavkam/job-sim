@@ -295,6 +295,7 @@ export const qatar = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0468, 2025),
     capital: estimatedBy(method.banksFill),
     capitalForRisk: by.banks.capitalForRisk.of(0.156, 2015),
     badLoans: estimatedBy(method.fillMedian),
@@ -552,6 +553,7 @@ export const qatar = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.1, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.04461, 2025),
   },

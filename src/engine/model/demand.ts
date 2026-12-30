@@ -130,7 +130,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     // spent here, and what comes from companies abroad is.
     const perDollar = e.dividends * e.dividendsSpent * e.perOwnedHere;
     const fromAbroad = setup.abroad?.profitsReceived?.[month] ?? 0;
-    const byThem = setup.ownersSpending?.({
+    const byThem = setup.ownersSpending?.step({
       afterTax:
         book.change('profits', month - 1) -
         book.change('taxOnProfits', month - 1) -

@@ -1,6 +1,39 @@
 import { METRIC_IDS, type Cause, type MetricId, type Series } from '../../contract';
 import { CAUSES, type Amounts, type CauseInfo } from './causes';
 
+/** A series that hasn't moved yet, with the reasons it can move for. */
+export function seriesOf(baseline: number, causes: readonly CauseInfo[], months: number): Series {
+  return {
+    values: new Float64Array(months + 1).fill(baseline),
+    baseline,
+    causes: causes.map(({ id, up, down, from, moves, effects }): Cause => ({
+      id,
+      up,
+      down,
+      effects: effects ?? [],
+      values: new Float64Array(months + 1),
+      ...(from && { from }),
+      ...(moves && { moves }),
+    })),
+  };
+}
+
+/** Sets a value that isn't a plain sum. The change is shared out in proportion to the pushes, so the causes add up to it. */
+export function setSeries(
+  { values, causes, baseline }: Series,
+  month: number,
+  value: number,
+  pushes: Readonly<Record<string, number>>,
+): void {
+  const change = value - baseline;
+  const sum = causes.reduce((all, cause) => all + amountOf(pushes, cause), 0);
+  values[month] = value;
+  causes.forEach((cause, k) => {
+    cause.values[month] =
+      Math.abs(sum) > 1e-15 ? (change * amountOf(pushes, cause)) / sum : k === 0 ? change : 0;
+  });
+}
+
 /** Keeps every series with its causes. Whatever is written, the causes add up to the change. */
 export class Book {
   readonly series: Readonly<Record<MetricId, Series>>;
@@ -9,27 +42,7 @@ export class Book {
   constructor(base: Readonly<Record<MetricId, number>>, months: number) {
     this.base = base;
     this.series = Object.fromEntries(
-      METRIC_IDS.map(id => [
-        id,
-        {
-          values: new Float64Array(months + 1).fill(base[id]),
-          baseline: base[id],
-          causes: (CAUSES[id] as readonly CauseInfo[]).map(
-            ({ id: cause, up, down, from, moves, effects }): Cause => {
-              const values = new Float64Array(months + 1);
-              return {
-                id: cause,
-                up,
-                down,
-                effects: effects ?? [],
-                values,
-                ...(from && { from }),
-                ...(moves && { moves }),
-              };
-            },
-          ),
-        } satisfies Series,
-      ]),
+      METRIC_IDS.map(id => [id, seriesOf(base[id], CAUSES[id], months)]),
     ) as unknown as Record<MetricId, Series>;
   }
 
@@ -57,14 +70,7 @@ export class Book {
 
   /** A value that isn't a plain sum. The change is shared out in proportion to the pushes. */
   set<M extends MetricId>(id: M, month: number, value: number, pushes: Amounts<M>): void {
-    const { values, causes } = this.series[id];
-    const change = value - this.base[id];
-    const sum = causes.reduce((all, cause) => all + amountOf(pushes, cause), 0);
-    values[month] = value;
-    causes.forEach((cause, k) => {
-      cause.values[month] =
-        Math.abs(sum) > 1e-15 ? (change * amountOf(pushes, cause)) / sum : k === 0 ? change : 0;
-    });
+    setSeries(this.series[id], month, value, pushes);
   }
 }
 

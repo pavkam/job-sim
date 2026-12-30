@@ -334,6 +334,7 @@ export const azerbaijan = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0936, 2025),
     capital: by.banks.capital.of(0.0866, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1808, 2015),
     badLoans: by.banks.badLoans.of(0.01983202922, 2025),
@@ -551,6 +552,7 @@ export const azerbaijan = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.2, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.32934, 2025),
   },

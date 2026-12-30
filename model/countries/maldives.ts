@@ -255,6 +255,7 @@ export const maldives = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0355, 2025),
     capital: by.banks.capital.of(0.1742, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.4635, 2020),
     badLoans: by.banks.badLoans.of(0.05694488062, 2025),
@@ -457,7 +458,9 @@ export const maldives = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.15, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

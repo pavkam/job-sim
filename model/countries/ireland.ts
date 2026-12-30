@@ -318,6 +318,14 @@ export const ireland = countryModel({
   },
 
   banks: {
+    paysSavers: estimatedBy(method.bankSavingsEuro),
+    paysTimeSavers: by.banks.paysTimeSavers.ecbMirSavings.of(0.0219, 2026, {
+      at: 'MIR.M.IE.B.L22.A.R.A.2240 and 2250.EUR.O, weighted by BSI.M.IE.N.A.L22.A.1.U2, 2026-10',
+    }),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.294, 2025, {
+      note: 'Of companies’ money 37%, of people’s 25%',
+    }),
     capital: by.banks.capital.of(0.0951, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.2547, 2020),
     badLoans: by.banks.badLoans.of(0.0122765501, 2024),

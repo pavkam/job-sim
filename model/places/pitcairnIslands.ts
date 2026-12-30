@@ -1,5 +1,7 @@
 import { placeOnMap } from '../kit/country';
+import { estimatedBy } from '../kit/estimate';
 import { joined, words } from '../kit/number';
+import * as method from '../methods';
 import * as by from '../series';
 
 export const pitcairnIslands = placeOnMap({
@@ -36,5 +38,11 @@ export const pitcairnIslands = placeOnMap({
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart PCN, sum of 62 small pairs',
       }),
     ),
+  },
+
+  // What the country makes
+
+  companies: {
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 });

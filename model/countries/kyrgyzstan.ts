@@ -312,6 +312,7 @@ export const kyrgyzstan = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0167, 2024),
     capital: by.banks.capital.of(0.1436, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.224, 2015),
     badLoans: by.banks.badLoans.of(0.1005776914, 2025),
@@ -602,6 +603,9 @@ export const kyrgyzstan = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

@@ -259,6 +259,7 @@ export const samoa = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0158, 2025),
     capital: by.banks.capital.of(0.0981, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.2935, 2020),
     badLoans: by.banks.badLoans.of(0.0420226648, 2024),
@@ -478,7 +479,9 @@ export const samoa = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.27, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

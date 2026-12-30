@@ -337,6 +337,9 @@ export const denmark = countryModel({
   },
 
   banks: {
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.261, 2025, {
+      note: 'Of companies’ money 13%, of people’s 32%',
+    }),
     capital: by.banks.capital.of(0.0532, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.2329, 2020),
     badLoans: by.banks.badLoans.of(0.01471480359, 2025),

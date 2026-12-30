@@ -23,6 +23,24 @@ The published Gini of the country moves by $\Delta G$. The shares of the five fi
 
 **Why.** `household_sharing` and `profits_in_inequality` were chosen so that inequality comes close to what Greece and Spain showed after 2008: counting single workers and every dollar of profits, the model made Greece's inequality rise by 19 points. So those two crises prove nothing about this rule (see [Compared with real crises](crises.md)). `owners_share` is our rule: most profits reach few people everywhere, but we haven't opened a source for how few.
 
+### Two gaps, under the new rules
+
+Behind [the switch](equations.md#the-switch-of-the-new-rules) there are two numbers, since a company's profit makes its owners richer also when they don't get it paid out, and published figures of incomes see only what is paid out.
+
+1. **All income** (`giniAll`), with every dollar of profit after tax and wear, counted for who owns it. This is the gap that the app is to show first.
+2. **As published figures show it** (`metrics.gini`), with the part $p$ of that which is paid out:
+
+$$
+p = \min\Big(1,\ \frac{s}{1 - s} \cdot \frac{W}{H}\Big), \qquad s = \frac{\sum_t a_t\, k_t}{\sum_t a_t}
+$$
+
+- $a_t$: the part of all income that tenth $t$ of the households gets (`income_share_by_band`). $k_t$: the part of its income that comes from what it owns (`income_source_by_band`). So $s$ is the part of all income that is counted as from owning.
+- $W$: pay after tax and what the state pays people, dollars a year. $H$: what owners here have, as in [H5](equations.md).
+
+Resentment and the chance of unrest go by the second ([OS6](../../src/engine/proofs/ownersSpending.test.ts)), because their numbers were measured with published figures, and an effect mustn't be multiplied by something it was never measured with. The level of the first at the start is the published one plus the distance between the two in the model's own figures. Nobody publishes it. The part $p$ stays the same while a run goes on. `profits_in_inequality` isn't read: Greece and Spain, for which it was chosen, now test the rule. `household_sharing` was chosen with them too and is still read. That is open.
+
+**How sure this is.** For 17 countries $k_t$ is a publisher's own estimate (OECD), for 163 it is ours. So $p$ is an estimate, and the app has to say so when these numbers go live. In the United States the source counts what people earn in a business of their own with what they own, so its $p$ (0.61) is too high. The level of the first gap also hangs on `owners_share`, how few people own the companies, which is our judgement. Its change over the years says more than its height.
+
 ## Resentment
 
 Resentment $R$ is the share of people who don't trust the state. It starts at $d = 1 - \text{trust}$. Each reason turns a part of those who still trust it:

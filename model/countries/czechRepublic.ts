@@ -361,6 +361,11 @@ export const czechRepublic = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.016, 2025),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.232, 2025, {
+      note: 'Of companies’ money 27%, of people’s 22%',
+    }),
     capital: by.banks.capital.of(0.0589, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.2211, 2020),
     badLoans: by.banks.badLoans.of(0.01107366619, 2025),

@@ -213,6 +213,12 @@ export interface Run {
   readonly groups: Readonly<Record<GroupId, GroupSeries>>;
   /** Share of all income that goes to each fifth of the people, poorest first. Adds up to 1. */
   readonly fifths: readonly Float64Array[];
+  /**
+   * The gap between rich and poor with every dollar that owners here have. `metrics.gini` is the gap as published figures count it.
+   * The difference is the profits that nobody sees as income: what stays in companies here, and what owners here have in companies
+   * abroad and don't get paid out. Absent in a run of today's rules.
+   */
+  readonly giniAll?: Series;
   /** What tenants pay, where it is known who rents. */
   readonly rents?: RunRents;
   /**

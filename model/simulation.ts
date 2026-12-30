@@ -11,26 +11,22 @@ import {
   type Run,
   type Scenario,
 } from '../src/contract';
-import { parseCsv } from '../src/engine/csv';
-import { toEffect, type PackedEffect } from '../src/engine/files';
+import type { PackedEffect } from '../src/engine/files';
 import { withOwnRules } from '../src/engine/model/define';
 import { beginRun } from '../src/engine/model/run';
 import type { Abroad, Simulation } from '../src/engine/model/simulation';
 import { TAXONOMY } from '../src/engine/taxonomy';
 import { runWorld, scenarioIn } from '../src/engine/world';
+import { EFFECTS as FOUND } from './effects';
 import type { Country } from './kit/country';
 import type { Code } from './kit/names';
 import { forEngine } from './pack';
 
-const files = import.meta.glob<string>('../data/effects/*.csv', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
-/** The behaviour numbers, each with its range. They stay in data/ until the countries have moved. */
-export const EFFECTS: readonly PackedEffect[] = Object.keys(files)
-  .sort()
-  .flatMap(path => parseCsv(files[path]!).map(toEffect));
+/** The behaviour numbers, each with its range, as the engine reads them: with the IDs of their sources. */
+export const EFFECTS: readonly PackedEffect[] = FOUND.map(({ sources, ...own }) => ({
+  ...own,
+  sources: sources.map(({ id }) => id),
+}));
 
 const WHY = { judgement: 'The country brings its own rule, see its file in model/countries' };
 

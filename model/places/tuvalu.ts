@@ -294,6 +294,7 @@ export const tuvalu = placeOnMap({
 
   companies: {
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.1499, 2023),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

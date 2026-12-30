@@ -25,6 +25,16 @@ export const countryOwesBanksAbroad = measures(
   'WS_LBS_D_PUB, {year}-Q4, stocks, claims, loans and deposits (G), all reporting countries (5A), counterparty US',
   { error: noneKnown, note: note.owesBanksAbroad },
 );
+export const moneyKeptForTime = measures(
+  'share',
+  from.oecdMoneyKept,
+  'OECD DSD_NASEC20@DF_T720R_A, {code}, S11 and S1M, assets, F29 over F22 and F29, {year}',
+  {
+    error: noneKnown,
+    note: 'Of companies’ money 42%, of people’s 68%',
+    method: method.bankMoneyKept,
+  },
+);
 export const capitalForRisk = measures(
   'share',
   from.wbGfddCapital,
@@ -37,6 +47,20 @@ export const capital = measures(
   'World Bank FB.BNK.CAPA.ZS, {year} (from the IMF Financial Soundness Indicators)',
   { error: noneKnown, note: note.bankCapitalToAssets },
 );
+export const paysTimeSavers = {
+  wbDepositRate: measures(
+    'share',
+    from.wbDepositRate,
+    'World Bank WDI FR.INR.DPST, {code}, {year}',
+    { error: noneKnown, note: note.timeSavingsRate },
+  ),
+  ecbMirSavings: measures(
+    'share',
+    from.ecbMirSavings,
+    'MIR.M.AT.B.L22.A.R.A.2240 and 2250.EUR.O, weighted by BSI.M.AT.N.A.L22.A.1.U2, {year}-10',
+    { error: noneKnown, note: note.timeSavingsRate2, method: method.bankSavingsEuro },
+  ),
+};
 export const loansInForeignMoney = measures(
   'share',
   from.ecbBsiLoans,

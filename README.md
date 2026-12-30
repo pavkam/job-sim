@@ -96,8 +96,9 @@ About 170,000 numbers from the ILO, World Bank, OECD, IMF, Eurostat, the UN and 
 **Refresh it**
 
 1. The scripts in `scripts/data/` read the publishers' sites and write the CSV files. Each says at its top what it reads and how to run it. They need internet.
-2. `npm run data` checks every record and writes what the app loads (`public/data`) and a database for your own questions (`data/build/job-shock.sqlite`). A record without a source stops it, and the files from before stay.
-3. `npm start` shows the result.
+2. `node scripts/world/convert.mjs --anew all` writes them as typed objects into `model/`, which the app is built from.
+3. `npm run data` checks every record of `model/` and writes what the app loads (`public/data`) and a database for your own questions (`data/build/job-shock.sqlite`). A record without a source stops it, and the files from before stay.
+4. `npm start` shows the result.
 
 **Add or change a country's facts**
 
@@ -105,7 +106,7 @@ About 170,000 numbers from the ILO, World Bank, OECD, IMF, Eurostat, the UN and 
 2. Say how good it is: `measured` (published for that country), `modelled` (the publisher's own estimate) or `estimated` (ours). An estimate also names its method from `data/methods`, and the app marks it wherever it stands.
 3. A new source gets a row in `data/sources`: title, publisher, address, the day you read it and its licence.
 4. Look a second time, best in another source, and write what you found in `data/checks`, also when there is no second source.
-5. `npm run data` names every row in which something is missing or doesn't fit. All columns are listed in `AGENTS.md`, under *File formats*.
+5. `node scripts/world/convert.mjs --anew all` writes your change into `model/`. Then `npm run data` names every record in which something is missing or doesn't fit. All columns are listed in `AGENTS.md`, under *File formats*.
 
 A script in `scripts/data/` that writes the same file would overwrite a row changed by hand. Change it there too.
 

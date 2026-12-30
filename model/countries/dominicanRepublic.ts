@@ -293,6 +293,7 @@ export const dominicanRepublic = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0977, 2024),
     capital: by.banks.capital.of(0.0978, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1773, 2019),
     badLoans: by.banks.badLoans.of(0.01722323478, 2025),
@@ -550,6 +551,7 @@ export const dominicanRepublic = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.27, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.24153, 2025),
   },

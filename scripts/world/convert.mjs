@@ -9,6 +9,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import prettier from 'prettier';
 import { createServer } from 'vite';
 import { writeChecks } from './checks.mjs';
+import { writeEffects, writePast } from './studies.mjs';
 
 const asked = process.argv.slice(2);
 const anew = asked.includes('--anew');
@@ -20,6 +21,7 @@ const server = await createServer({
 const { parseCsv } = await server.ssrLoadModule('/src/engine/csv.ts');
 const { INDICATORS } = await server.ssrLoadModule('/src/contract/indicators.ts');
 const { SECTIONS, CHECKED } = await server.ssrLoadModule('/model/bridge.ts');
+const { listOf, toEffect } = await server.ssrLoadModule('/src/engine/files.ts');
 const { isOwnCheck } = await server.ssrLoadModule('/scripts/build-data/entered.ts');
 await server.close();
 const ind = Object.fromEntries(INDICATORS.map(one => [one.id, one]));
@@ -1158,3 +1160,7 @@ const unplaced = await writeChecks({
     iso === 'WLD' || inModel.has([iso, indicator, category].join('~')),
 });
 console.log(`${unplaced} checks are of numbers that stay out of model/`);
+await writeEffects({ parseCsv, listOf, toEffect, sourceName, save, q, camel });
+await writePast({
+  ...{ parseCsv, isOwnCheck, sourceName, methodName, INDICATORS, save, q, key, camel },
+});

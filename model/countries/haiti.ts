@@ -256,6 +256,7 @@ export const haiti = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0428, 2025),
     capital: estimatedBy(method.banksFill),
     capitalForRisk: estimatedBy(method.banksFill),
     badLoans: estimatedBy(method.fillMedian),
@@ -453,7 +454,9 @@ export const haiti = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.3, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

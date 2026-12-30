@@ -269,6 +269,7 @@ export const kingdomOfESwatini = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.039, 2024),
     capital: by.banks.capital.of(0.114, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1697, 2020),
     badLoans: by.banks.badLoans.of(0.06739109984, 2025),
@@ -552,6 +553,7 @@ export const kingdomOfESwatini = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.21369, 2025),
   },

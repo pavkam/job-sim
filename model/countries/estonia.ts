@@ -304,6 +304,15 @@ export const estonia = countryModel({
   },
 
   banks: {
+    paysSavers: estimatedBy(method.bankSavingsEuro),
+    paysSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    paysTimeSavers: by.banks.paysTimeSavers.ecbMirSavings.of(0.0239, 2026, {
+      at: 'MIR.M.EE.B.L22.A.R.A.2240 and 2250.EUR.O, weighted by BSI.M.EE.N.A.L22.A.1.U2, 2026-10',
+    }),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.357, 2025, {
+      note: 'Of companies’ money 36%, of people’s 36%',
+    }),
     capital: by.banks.capital.of(0.0852, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.2653, 2020),
     badLoans: by.banks.badLoans.of(0.01332300763, 2025),

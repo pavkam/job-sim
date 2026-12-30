@@ -194,6 +194,10 @@ export const syria = placeOnMap({
     soldAbroad: estimatedBy(method.miningExportShare),
   },
 
+  companies: {
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+  },
+
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
   },

@@ -331,6 +331,7 @@ export const kiribati = placeOnMap({
 
   companies: {
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.0177, 2023),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

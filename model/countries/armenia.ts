@@ -315,6 +315,7 @@ export const armenia = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0803, 2025),
     capital: by.banks.capital.of(0.1409, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.1693, 2020),
     badLoans: by.banks.badLoans.of(0.01125600074, 2024),
@@ -591,6 +592,7 @@ export const armenia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.18, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.18609, 2025),
   },

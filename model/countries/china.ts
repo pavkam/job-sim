@@ -297,6 +297,7 @@ export const china = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.015, 2024),
     capital: by.banks.capital.of(0.0775, 2021),
     capitalForRisk: by.banks.capitalForRisk.of(0.147, 2020),
     badLoans: by.banks.badLoans.of(0.01504552455, 2024),
@@ -541,6 +542,7 @@ export const china = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.15684, 2025),
     lossesEnd: measured(

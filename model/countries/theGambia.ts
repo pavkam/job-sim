@@ -262,6 +262,7 @@ export const theGambia = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.065, 2025),
     capital: by.banks.capital.of(0.1215, 2022),
     capitalForRisk: estimatedBy(method.banksFill),
     badLoans: by.banks.badLoans.of(0.04557737961, 2022),
@@ -489,6 +490,9 @@ export const theGambia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

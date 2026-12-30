@@ -258,6 +258,7 @@ export const lesotho = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0246, 2024),
     capital: by.banks.capital.of(0.1116, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.2295, 2020),
     badLoans: by.banks.badLoans.of(0.04268428854, 2024),
@@ -562,6 +563,9 @@ export const lesotho = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

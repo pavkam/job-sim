@@ -406,6 +406,11 @@ export const norway = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0321, 2025),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.173, 2025, {
+      note: 'Of companies’ money 17%, of people’s 17%',
+    }),
     capital: by.banks.capital.of(0.0777, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.248, 2020),
     badLoans: by.banks.badLoans.of(0.004488772979, 2025),

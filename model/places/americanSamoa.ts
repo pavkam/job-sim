@@ -111,6 +111,10 @@ export const americanSamoa = placeOnMap({
     slumpsLast: estimatedBy(method.slumpMonths),
   },
 
+  companies: {
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+  },
+
   // Crime
 
   crime: {

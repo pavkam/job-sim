@@ -254,6 +254,7 @@ export const saoTomeAndPrincipe = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0237, 2025),
     capital: by.banks.capital.of(0.1668, 2025),
     capitalForRisk: estimatedBy(method.banksFill),
     badLoans: by.banks.badLoans.of(0.04811824013, 2025),
@@ -489,6 +490,9 @@ export const saoTomeAndPrincipe = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

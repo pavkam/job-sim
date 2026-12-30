@@ -1252,6 +1252,29 @@ export const wholeWorld: World = {
         note.businessCapitalToGdp,
       ),
     ),
+    borrowed: estimated(
+      share(0.313),
+      method.fillMedian,
+      from.oecdCompanySheets.at(
+        'Median of 42 countries: all countries',
+        2025,
+        note.companyCapitalBorrowed,
+      ),
+    ),
+    profitTax: estimated(
+      share(0.24),
+      method.fillMedian,
+      from.oecdProfitTaxLaw.at('Median of 145 countries: all countries', 2025, note.profitTaxRate),
+    ),
+    newCapitalTax: estimated(
+      ratio(0.189),
+      method.newCapitalTaxFill,
+      from.oecdEffectiveTax.at(
+        '0.597 x 0.2400 / (1 - 0.2400); the first is the median of 93 countries',
+        2025,
+        note.newCapitalTax4,
+      ),
+    ),
   },
 
   // Households and homes

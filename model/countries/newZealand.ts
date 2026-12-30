@@ -317,6 +317,8 @@ export const newZealand = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0394, 2025),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
     capital: estimatedBy(method.banksFill),
     capitalForRisk: by.banks.capitalForRisk.of(0.135, 2015),
     badLoans: estimatedBy(method.fillMedian),
@@ -506,7 +508,7 @@ export const newZealand = countryModel({
     capital: estimatedBy(method.capitalFill),
     borrowed: by.companies.borrowed.of(0.257, 2024, {
       at: 'DSD_NASEC20@DF_T720R_A, NZL, S11, liabilities F3, F4 and F5, 2024',
-      note: note.companyCapitalBorrowed2,
+      note: note.companyCapitalBorrowed3,
     }),
     profitTax: by.companies.profitTax.of(0.28, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.28326, 2025),

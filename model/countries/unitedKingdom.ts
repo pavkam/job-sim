@@ -352,6 +352,9 @@ export const unitedKingdom = countryModel({
   },
 
   banks: {
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.0841, 2025, {
+      note: 'Of companies’ money 1%, of people’s 11%',
+    }),
     capital: by.banks.capital.of(0.0562, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.2157, 2020),
     badLoans: by.banks.badLoans.of(0.009475250115, 2025),

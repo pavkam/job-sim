@@ -111,6 +111,10 @@ export const demRepKorea = placeOnMap({
     ),
   },
 
+  companies: {
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+  },
+
   // Households and homes
 
   households: {

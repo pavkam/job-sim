@@ -303,6 +303,7 @@ export const democraticRepublicOfTheCongo = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0789, 2025),
     capital: by.banks.capital.of(0.0819, 2025),
     capitalForRisk: estimatedBy(method.banksFill),
     badLoans: by.banks.badLoans.of(0.04922803055, 2025),
@@ -483,6 +484,7 @@ export const democraticRepublicOfTheCongo = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.3, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.19773, 2025),
   },

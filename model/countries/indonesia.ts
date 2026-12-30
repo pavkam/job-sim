@@ -294,6 +294,8 @@ export const indonesia = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0541, 2025),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
     capital: by.banks.capital.of(0.1301, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.2381, 2020),
     badLoans: by.banks.badLoans.of(0.01915763315, 2025),

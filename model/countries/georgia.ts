@@ -302,6 +302,7 @@ export const georgia = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.106, 2025),
     capital: by.banks.capital.of(0.1519, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1759, 2020),
     badLoans: by.banks.badLoans.of(0.02542723828, 2025),
@@ -513,7 +514,9 @@ export const georgia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.15, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

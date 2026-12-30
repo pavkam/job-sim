@@ -379,6 +379,9 @@ export const israel = countryModel({
   },
 
   banks: {
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.674, 2025, {
+      note: 'Of companies’ money 65%, of people’s 70%',
+    }),
     capital: by.banks.capital.of(0.0731, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.1444, 2020),
     badLoans: by.banks.badLoans.of(0.007213499525, 2024),

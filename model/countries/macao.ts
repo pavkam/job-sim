@@ -255,6 +255,7 @@ export const macao = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.00322, 2025),
     capital: by.banks.capital.of(0.0374, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1455, 2020),
     badLoans: by.banks.badLoans.of(0.04434469591, 2025),
@@ -446,6 +447,7 @@ export const macao = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.12, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.07197, 2025),
   },

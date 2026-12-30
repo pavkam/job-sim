@@ -302,6 +302,11 @@ export const mexico = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0255, 2025),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.357, 2025, {
+      note: 'Of companies’ money 38%, of people’s 35%',
+    }),
     capital: by.banks.capital.of(0.105, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.177, 2020),
     badLoans: by.banks.badLoans.of(0.02170609515, 2025),

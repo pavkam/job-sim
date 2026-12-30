@@ -16,6 +16,7 @@ import { sumOf } from '../numbers';
 import { readRules } from '../rules';
 import type { Abroad, Probe } from '../simulation';
 import type { Start } from '../start';
+import { beginOwnersSpending } from '../ownersSpending';
 import { ofLastingDollar } from './ends';
 
 export interface Given {
@@ -73,6 +74,14 @@ export function settingOf(given: Given) {
   const lasting = probe?.newRules?.lasting;
   /** Of a dollar that lasts, what people spend. Under the new rules only. */
   const spentOfLasting = lasting && ofLastingDollar(lasting, atStart.partSpent());
+  /** One for spending and for the gap between rich and poor, so that both read one amount. */
+  const ownersSpending =
+    spentOfLasting &&
+    beginOwnersSpending({
+      learnMonths: fact('slump_months'),
+      ofLasting: spentOfLasting.owners,
+      abroad: atStart.ownedAbroad,
+    });
   const alone = probe?.alone ?? (probe?.stateCut !== undefined || missing !== undefined);
 
   return {
@@ -97,6 +106,7 @@ export function settingOf(given: Given) {
     missing,
     stateCut,
     spentOfLasting,
+    ownersSpending,
     ofLasting: spentOfLasting?.workers,
     alone,
   };

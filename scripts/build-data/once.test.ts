@@ -39,25 +39,25 @@ test('what the build makes and raw downloads do not change it', () => {
   expect(markOf(root, 2026)).toBe(before);
 });
 
-test('a build holds the lock while it runs and gives it back, also when it fails', () => {
+test('a build holds the lock while it runs and gives it back, also when it fails', async () => {
   const lock = join(root, 'lock');
-  alone(() => {
+  await alone(() => {
     expect(readFileSync(lock, 'utf8')).toBe(String(process.pid));
   }, lock);
   expect(existsSync(lock)).toBe(false);
-  expect(() => {
+  await expect(
     alone(() => {
       throw new Error('a bad record');
-    }, lock);
-  }).toThrow('a bad record');
+    }, lock),
+  ).rejects.toThrow('a bad record');
   expect(existsSync(lock)).toBe(false);
 });
 
-test('a lock that a dead build left behind stops nobody', () => {
+test('a lock that a dead build left behind stops nobody', async () => {
   const lock = join(root, 'lock');
   writeFileSync(lock, '999999999');
   let ran = false;
-  alone(() => {
+  await alone(() => {
     ran = true;
   }, lock);
   expect(ran).toBe(true);

@@ -304,6 +304,7 @@ export const madagascar = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.121, 2025),
     capital: by.banks.capital.of(0.0746, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.1343, 2019),
     badLoans: by.banks.badLoans.of(0.07627143324, 2024),
@@ -519,6 +520,9 @@ export const madagascar = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

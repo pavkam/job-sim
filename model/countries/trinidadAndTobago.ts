@@ -322,6 +322,7 @@ export const trinidadAndTobago = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.015, 2025),
     capital: by.banks.capital.of(0.1192, 2023),
     capitalForRisk: by.banks.capitalForRisk.of(0.1705, 2020),
     badLoans: by.banks.badLoans.of(0.02845205696, 2024),
@@ -578,7 +579,9 @@ export const trinidadAndTobago = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.3, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

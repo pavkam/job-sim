@@ -270,6 +270,7 @@ export const ecuador = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0529, 2025),
     capital: by.banks.capital.of(0.1085, 2020),
     capitalForRisk: by.banks.capitalForRisk.of(0.1667, 2019),
     badLoans: by.banks.badLoans.of(0.04451968646, 2025),
@@ -568,6 +569,8 @@ export const ecuador = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: by.companies.newCapitalTax.of(0.18597, 2025),
   },
 

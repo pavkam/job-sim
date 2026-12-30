@@ -296,6 +296,7 @@ export const botswana = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0235, 2024),
     capital: by.banks.capital.of(0.0948, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.2002, 2020),
     badLoans: by.banks.badLoans.of(0.0331703971, 2025),
@@ -588,6 +589,7 @@ export const botswana = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.22, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(1.07892, 2025),
   },

@@ -281,6 +281,7 @@ export const egypt = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.192, 2024),
     capital: estimatedBy(method.banksFill),
     capitalForRisk: by.banks.capitalForRisk.of(0.132, 2015),
     badLoans: estimatedBy(method.fillMedian),
@@ -562,6 +563,7 @@ export const egypt = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.225, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.1338, 2025),
   },

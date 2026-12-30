@@ -362,6 +362,11 @@ export const republicOfKorea = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0273, 2025),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.872, 2025, {
+      note: 'Of companies’ money 79%, of people’s 90%',
+    }),
     capital: by.banks.capital.of(0.0629, 2023),
     capitalForRisk: by.banks.capitalForRisk.of(0.1456, 2020),
     badLoans: by.banks.badLoans.of(0.002636760556, 2023),
@@ -630,7 +635,7 @@ export const republicOfKorea = countryModel({
     capital: by.companies.capital.oecdFixedAssets.of(2.8331, 2023),
     borrowed: by.companies.borrowed.of(0.387, 2025, {
       at: 'DSD_NASEC20@DF_T720R_A, KOR, S11, liabilities F3, F4 and F5, 2025',
-      note: note.companyCapitalBorrowed2,
+      note: note.companyCapitalBorrowed3,
     }),
     profitTax: by.companies.profitTax.of(0.275, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.21996, 2025),

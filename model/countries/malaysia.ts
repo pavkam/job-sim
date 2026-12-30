@@ -307,6 +307,8 @@ export const malaysia = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0242, 2025),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
     capital: by.banks.capital.of(0.0731, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1887, 2020),
     badLoans: by.banks.badLoans.of(0.01369709028, 2025),
@@ -520,6 +522,7 @@ export const malaysia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.24, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.26526, 2025),
   },

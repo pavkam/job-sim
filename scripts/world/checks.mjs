@@ -11,94 +11,27 @@ const LETTERS = 'abcdefghijklmnopqrstuvwxyz';
 /** A number inside words. The point or comma at the end of a sentence isn't part of it. */
 const NUMBER = /-?\d(?:[\d.,]*\d)?/g;
 
-/** `written` says which numbers model/ has: a check of another one has nothing to stand by. */
-export async function writeChecks({
-  parseCsv,
-  isOwnCheck,
-  CHECKED,
-  sourceName,
-  save,
-  q,
-  key,
-  written,
-}) {
-  const read = folder =>
-    readdirSync(`data/${folder}`)
-      .filter(name => name.endsWith('.csv'))
-      .sort()
-      .flatMap(name =>
-        parseCsv(readFileSync(`data/${folder}/${name}`, 'utf8')).map(cells => ({
-          at: `${folder}/${name}`,
-          cells,
-        })),
-      );
-  const cellOf = category => (category === '' ? 'whole' : category.replaceAll('|', '.'));
-  /** Each number with the file it came from, which says who entered it. */
-  const facts = {};
-  for (const row of read('facts')) {
-    const { iso3, indicator, category } = row.cells;
-    if (written(iso3, indicator, category)) {
-      ((facts[indicator] ??= {})[iso3] ??= {})[cellOf(category)] = row;
-    }
-  }
-  const byFact = {};
-  let left = 0;
-  for (const row of read('checks')) {
-    const { iso3, indicator, category } = row.cells;
-    const found = facts[indicator]?.[iso3];
-    const cell = cellOf(category);
-    const of = found?.[cell] ?? (cell === 'whole' ? found && Object.values(found)[0] : undefined);
-    if (of === undefined) {
-      left += 1;
-      continue;
-    }
-    const covered = cell === 'whole' ? Object.entries(found) : [[cell, of]];
-    const own = covered.map(([, one]) => isOwnCheck(one, row));
-    // Two people may have entered one table. Then a check of the whole is a second pair of eyes for some of its numbers only.
-    const all = own.every(one => one === own[0])
-      ? [[cell, own[0]]]
-      : covered.map(([name], k) => [name, own[k]]);
-    for (const [name, isOwn] of all) {
-      (byFact[indicator] ??= []).push({ ...row.cells, cell: name, own: isOwn });
-    }
-  }
+/** Rows of a folder of tables, each with the file it stands in. */
+export const rowsOf = (parseCsv, folder) =>
+  readdirSync(`data/${folder}`)
+    .filter(name => name.endsWith('.csv'))
+    .sort()
+    .flatMap(name =>
+      parseCsv(readFileSync(`data/${folder}/${name}`, 'utf8')).map(cells => ({
+        at: `${folder}/${name}`,
+        cells,
+      })),
+    );
+/** What a file imports of the checks, if it has any. */
+export const importsOf = lines => {
+  const uses = name => lines.some(line => new RegExp(`(?<![\\w'"])${name}`).test(line));
+  return `import { check${uses('every\\(') ? ', every' : ''}, type Check } from`;
+};
+export const usesSources = lines => lines.some(line => /(?<![\w'"])from\./.test(line));
 
-  rmSync('model/checks', { recursive: true, force: true });
-  const sections = [];
-  for (const [section, names] of Object.entries(CHECKED)) {
-    const own = [];
-    for (const [fact, indicator] of Object.entries(names)) {
-      const all = byFact[indicator];
-      if (all === undefined) {
-        continue;
-      }
-      own.push(fact);
-      const lines = groupsOf(all).map(group => textOf(group, facts[indicator]));
-      const uses = name => lines.some(line => new RegExp(`(?<![\\w'"])${name}`).test(line));
-      await save(
-        `model/checks/${section}/${fact}.ts`,
-        `import { check${uses('every\\(') ? ', every' : ''}, type Check } from '../../kit/check';\n${uses('from\\.') ? "import * as from from '../../sources';\n" : ''}\nexport const ${fact}: readonly Check[] = [\n${lines.join(',\n')}\n];\n`,
-      );
-    }
-    if (own.length > 0) {
-      sections.push(section);
-      await save(
-        `model/checks/${section}/index.ts`,
-        own
-          .sort()
-          .map(fact => `export { ${fact} } from './${fact}';`)
-          .join('\n'),
-      );
-    }
-  }
-  await save(
-    'model/checks/index.ts',
-    `/** Who looked at each number after it was entered, and what came out, by section and fact. */\n${sections
-      .sort()
-      .map(section => `export * as ${section} from './${section}';`)
-      .join('\n')}\n`,
-  );
-  return left;
+/** How checks are said in code. */
+export function checkWriter({ sourceName, q, key }) {
+  return { groupsOf, textOf };
 
   /** Checks that differ only in the place, the cell and the numbers. */
   function groupsOf(all) {
@@ -195,4 +128,84 @@ export async function writeChecks({
       })
       .join(', ')} })`;
   }
+}
+
+/** `written` says which numbers model/ has: a check of another one has nothing to stand by. */
+export async function writeChecks({
+  parseCsv,
+  isOwnCheck,
+  CHECKED,
+  sourceName,
+  save,
+  q,
+  key,
+  written,
+}) {
+  const { groupsOf, textOf } = checkWriter({ sourceName, q, key });
+  const cellOf = category => (category === '' ? 'whole' : category.replaceAll('|', '.'));
+  /** Each number with the file it came from, which says who entered it. */
+  const facts = {};
+  for (const row of rowsOf(parseCsv, 'facts')) {
+    const { iso3, indicator, category } = row.cells;
+    if (written(iso3, indicator, category)) {
+      ((facts[indicator] ??= {})[iso3] ??= {})[cellOf(category)] = row;
+    }
+  }
+  const byFact = {};
+  let left = 0;
+  for (const row of rowsOf(parseCsv, 'checks')) {
+    const { iso3, indicator, category } = row.cells;
+    const found = facts[indicator]?.[iso3];
+    const cell = cellOf(category);
+    const of = found?.[cell] ?? (cell === 'whole' ? found && Object.values(found)[0] : undefined);
+    if (of === undefined) {
+      left += 1;
+      continue;
+    }
+    const covered = cell === 'whole' ? Object.entries(found) : [[cell, of]];
+    const own = covered.map(([, one]) => isOwnCheck(one, row));
+    // Two people may have entered one table. Then a check of the whole is a second pair of eyes for some of its numbers only.
+    const all = own.every(one => one === own[0])
+      ? [[cell, own[0]]]
+      : covered.map(([name], k) => [name, own[k]]);
+    for (const [name, isOwn] of all) {
+      (byFact[indicator] ??= []).push({ ...row.cells, cell: name, own: isOwn });
+    }
+  }
+
+  rmSync('model/checks', { recursive: true, force: true });
+  const sections = [];
+  for (const [section, names] of Object.entries(CHECKED)) {
+    const own = [];
+    for (const [fact, indicator] of Object.entries(names)) {
+      const all = byFact[indicator];
+      if (all === undefined) {
+        continue;
+      }
+      own.push(fact);
+      const lines = groupsOf(all).map(group => textOf(group, facts[indicator]));
+      await save(
+        `model/checks/${section}/${fact}.ts`,
+        `${importsOf(lines)} '../../kit/check';\n${usesSources(lines) ? "import * as from from '../../sources';\n" : ''}\nexport const ${fact}: readonly Check[] = [\n${lines.join(',\n')}\n];\n`,
+      );
+    }
+    if (own.length > 0) {
+      sections.push(section);
+      await save(
+        `model/checks/${section}/index.ts`,
+        own
+          .sort()
+          .map(fact => `export { ${fact} } from './${fact}';`)
+          .join('\n'),
+      );
+    }
+  }
+  await save(
+    'model/checks/index.ts',
+    `/** Who looked at each number after it was entered, and what came out, by section and fact. */\n${sections
+      .sort()
+      .map(section => `export * as ${section} from './${section}';`)
+      .join('\n')}\n`,
+  );
+  return left;
 }

@@ -4,3 +4,6 @@ export { capitalForRisk } from './capitalForRisk';
 export { loansInForeignMoney } from './loansInForeignMoney';
 export { officeLoans } from './officeLoans';
 export { officesEmpty } from './officesEmpty';
+export { paysSavers } from './paysSavers';
+export { paysSaversFollowsTheRate } from './paysSaversFollowsTheRate';
+export { paysTimeSaversFollowsTheRate } from './paysTimeSaversFollowsTheRate';

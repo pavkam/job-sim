@@ -535,6 +535,23 @@ describe('incomes and payments with one side only', () => {
     expect(at.owners.spent).toBeLessThan(0.6);
   });
 
+  // Under the new rules neither of the two numbers for one payment is read: the gap and spending go by one amount (OS1).
+  it.each(NEW_RULES)('H5 with one amount for both, new rules, the rate $rate', async newRules => {
+    const usa = steady('USA');
+    const [plain, paidOut] = [
+      await runWith(usa, {}, newRules),
+      await runWith(
+        usa,
+        { effects: { profit_payout: 1, profit_payout_households: 1, profits_in_inequality: 1 } },
+        newRules,
+      ),
+    ];
+    for (const id of ['gini', 'consumption'] as const) {
+      expect(paidOut.metrics[id].values, id).toEqual(plain.metrics[id].values);
+      expect(Math.abs(part(plain, id, 'owners', 24)), id).toBeGreaterThan(0);
+    }
+  });
+
   // Theory: interest is paid to those who hold the debt. In the United States most of them live there and spend a part.
   it('H6 the interest that the state pays, someone gets', () => {
     expect(at.interest.spent).toBeGreaterThan(0);

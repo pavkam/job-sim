@@ -41,4 +41,10 @@ export const saintHelena = placeOnMap({
       }),
     ),
   },
+
+  // What the country makes
+
+  companies: {
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+  },
 });

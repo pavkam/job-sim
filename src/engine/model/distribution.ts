@@ -40,7 +40,8 @@ const KINDS = 2 * GROUPS + 5;
 export class Distribution {
   readonly fifths: readonly Float64Array[];
   private readonly start: Fixed;
-  private readonly gini0: number;
+  /** The gap at the start in the model's own figures. */
+  readonly gini0: number;
   private readonly fifths0: readonly number[];
   private readonly published: readonly number[];
   private readonly people = new Float64Array(KINDS);

@@ -5,6 +5,16 @@
  */
 import { beginLastingIncome } from './lastingIncome';
 
+/** What owners have of a change in profits, and what they spend of it. */
+export interface OwnersSpending {
+  step(now: ProfitsNow): OwnersSpend;
+  /**
+   * What owners here have more than at the start by the last step, dollars a year: from companies here and abroad, after tax and less
+   * what stays in the companies to build. The gap between rich and poor reads the same amount as spending.
+   */
+  have(): number;
+}
+
 export interface OwnersSetup {
   /** Months in which most of a change is taken for lasting: how long slumps lasted here. */
   readonly learnMonths: number;
@@ -35,17 +45,26 @@ export interface OwnersSpend {
 const keptToBuild = ({ afterTax, invested }: ProfitsNow): number =>
   Math.max(0, Math.min(afterTax, invested));
 
-export function beginOwnersSpending({ learnMonths, ofLasting, abroad }: OwnersSetup) {
+export function beginOwnersSpending({
+  learnMonths,
+  ofLasting,
+  abroad,
+}: OwnersSetup): OwnersSpending {
   const spends = { lasting: ofLasting, passing: 0 };
   const here = beginLastingIncome(learnMonths, spends);
   const elsewhere = beginLastingIncome(learnMonths, spends);
-  return (now: ProfitsNow): OwnersSpend => {
-    const owners = here.step(now.afterTax - keptToBuild(now));
-    return {
-      owners,
-      ownersAbroad: -abroad * owners,
-      profitsAbroad: elsewhere.step(now.fromAbroad),
-    };
+  let have = 0;
+  return {
+    have: () => have,
+    step(now) {
+      const theirs = now.afterTax - keptToBuild(now);
+      have = (1 - abroad) * theirs + now.fromAbroad;
+      const owners = here.step(theirs);
+      return {
+        owners,
+        ownersAbroad: -abroad * owners,
+        profitsAbroad: elsewhere.step(now.fromAbroad),
+      };
+    },
   };
 }
-export type OwnersSpending = ReturnType<typeof beginOwnersSpending>;

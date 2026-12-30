@@ -1,6 +1,7 @@
 export { bankLoans } from './bankLoans';
 export { bankLoansSetAnew } from './bankLoansSetAnew';
 export { bankLoansWithMovingRate } from './bankLoansWithMovingRate';
+export { borrowed } from './borrowed';
 export { capital } from './capital';
 export { cash } from './cash';
 export { debt } from './debt';
@@ -9,7 +10,9 @@ export { lossesCount } from './lossesCount';
 export { lossesEnd } from './lossesEnd';
 export { lostToCrime } from './lostToCrime';
 export { machinesFromAbroad } from './machinesFromAbroad';
+export { newCapitalTax } from './newCapitalTax';
 export { pricePerProfit } from './pricePerProfit';
+export { profitTax } from './profitTax';
 export { profitsFromAbroad } from './profitsFromAbroad';
 export { profitsOwnedAbroad } from './profitsOwnedAbroad';
 export { theftInsured } from './theftInsured';

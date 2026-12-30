@@ -296,6 +296,7 @@ export const moldova = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0476, 2025),
     capital: by.banks.capital.of(0.1164, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.2707, 2020),
     badLoans: by.banks.badLoans.of(0.04173789184, 2025),
@@ -620,7 +621,9 @@ export const moldova = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.12, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

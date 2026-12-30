@@ -179,6 +179,7 @@ export const greenland = placeOnMap({
 
   companies: {
     profitTax: by.companies.profitTax.of(0.265, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   // Households and homes

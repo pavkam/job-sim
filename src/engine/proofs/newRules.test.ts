@@ -5,21 +5,13 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import {
-  emptyScenario,
-  factOf,
-  METRICS,
-  yearCount,
-  type MetricId,
-  type Run,
-  type Scenario,
-} from '../../contract';
+import { emptyScenario, factOf, METRICS, yearCount, type MetricId, type Run } from '../../contract';
 import { leftForOwners, lendingOf, wherePayGoes, type BoughtAtStart } from '../accounts';
 import { holds } from '../model/centralBank';
 import { definitionOf } from '../model/define';
 import { beginRun } from '../model/run';
 import { TAXONOMY } from '../taxonomy';
-import { apart, byGroup, NEW_RULES, openProofs, spentOfLasting, told } from './cases';
+import { aiStory, apart, NEW_RULES, openProofs, spentOfLasting, told } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { library, places, drawCases, runOf } = openProofs(path =>
@@ -41,12 +33,6 @@ const firstMonth = (run: Run, isFine: (m: number) => boolean): number => {
     }
   }
   return -1;
-};
-/** 4% of all jobs lost in each of five years, and what they made still made. */
-const aiStory = (where: string): Scenario => {
-  const quiet = emptyScenario(where, 2027, 2046);
-  const lost = Array.from({ length: yearCount(quiet) }, (_, k) => (k < 5 ? 0.04 : 0));
-  return { ...quiet, outputKept: 1, groups: byGroup(id => ({ ...quiet.groups[id], lost })) };
 };
 
 describe.each(NEW_RULES)('the new rules, the rate $rate', newRules => {

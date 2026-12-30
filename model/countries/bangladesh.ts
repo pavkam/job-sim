@@ -275,6 +275,7 @@ export const bangladesh = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0935, 2025),
     capital: by.banks.capital.of(0.0229, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.1164, 2020),
     badLoans: by.banks.badLoans.of(0.1896078211, 2024),
@@ -510,6 +511,9 @@ export const bangladesh = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

@@ -276,6 +276,7 @@ export const cambodia = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0129, 2025),
     capital: by.banks.capital.of(0.1436, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.2266, 2020),
     badLoans: by.banks.badLoans.of(0.06563175848, 2024),
@@ -527,6 +528,9 @@ export const cambodia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

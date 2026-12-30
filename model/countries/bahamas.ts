@@ -273,6 +273,7 @@ export const bahamas = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.00591, 2025),
     capital: estimatedBy(method.banksFill),
     capitalForRisk: estimatedBy(method.banksFill),
     badLoans: estimatedBy(method.fillMedian),
@@ -528,6 +529,7 @@ export const bahamas = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0, 2025),
   },

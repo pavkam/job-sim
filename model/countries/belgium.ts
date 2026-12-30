@@ -321,6 +321,15 @@ export const belgium = countryModel({
   },
 
   banks: {
+    paysSavers: estimatedBy(method.bankSavingsEuro),
+    paysSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    paysTimeSavers: by.banks.paysTimeSavers.ecbMirSavings.of(0.0252, 2026, {
+      at: 'MIR.M.BE.B.L22.A.R.A.2240 and 2250.EUR.O, weighted by BSI.M.BE.N.A.L22.A.1.U2, 2026-10',
+    }),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.722, 2025, {
+      note: 'Of companies’ money 54%, of people’s 80%',
+    }),
     capital: by.banks.capital.of(0.0592, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.2034, 2020),
     badLoans: by.banks.badLoans.of(0.01995782901, 2025),

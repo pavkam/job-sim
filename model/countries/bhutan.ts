@@ -252,6 +252,7 @@ export const bhutan = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.045, 2025),
     capital: by.banks.capital.of(0.079, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.1515, 2019),
     badLoans: by.banks.badLoans.of(0.02222298926, 2024),
@@ -481,6 +482,9 @@ export const bhutan = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

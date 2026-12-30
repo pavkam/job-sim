@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { isRunning } from './swap.ts';
 
 /** Everything the build reads. The licences of the libraries follow from the lock file. */
-const READ = ['data', 'docs/model', 'package-lock.json', 'scripts/build-data', 'src'];
+const READ = ['data', 'docs/model', 'model', 'package-lock.json', 'scripts/build-data', 'src'];
 
 /** What the build makes itself, and raw downloads that it never opens. */
 const LEFT_OUT = /^(?:build|raw)(?:[/\\]|$)/;
@@ -53,7 +53,7 @@ function holderOf(lock: string): number | undefined {
 }
 
 /** Runs `work` when no other build runs on this computer: each needs most of a GB, and several at once stop a small one. */
-export function alone(work: () => void, lock = LOCK): void {
+export async function alone(work: () => void | Promise<void>, lock = LOCK): Promise<void> {
   const pause = new Int32Array(new SharedArrayBuffer(4));
   for (let waited = 0; !take(lock); waited += 1) {
     const holder = holderOf(lock);
@@ -73,7 +73,7 @@ export function alone(work: () => void, lock = LOCK): void {
   };
   process.once('exit', free);
   try {
-    work();
+    await work();
   } finally {
     free();
     process.off('exit', free);

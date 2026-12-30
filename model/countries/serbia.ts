@@ -506,6 +506,7 @@ export const serbia = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.15, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.13227, 2025),
     businessesClose: table.companies.businessesClose.SRB,

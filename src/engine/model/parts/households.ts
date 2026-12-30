@@ -30,6 +30,9 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
     profits0,
     ownedAbroad,
     ownedHere,
+    ownersHave,
+    paidOut,
+    ownersSpending,
     societyAt,
     base,
     taxes,
@@ -52,7 +55,12 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
   const benefitPay = afterTax.map(own => own * replaced);
   /** What someone gets who was on benefits before the shock. Today's rules hold for them, whatever the scenario says. */
   const benefitPayBefore = averageAfterTax * fact('benefit_replacement');
-  const incomes = new Distribution(country, months, {
+  /**
+   * Under the new rules there are two gaps: with every dollar that owners here have, and as published figures count it, with the part
+   * that is paid out. What was measured against published figures, such as unrest, goes by the second.
+   */
+  const theirs = ownersSpending && { atStart: ownersHave(), paidOut: paidOut() };
+  const atFirst = {
     jobs: jobs0,
     pay: Float64Array.from(afterTax),
     onBenefits: new Float64Array(jobs0.length),
@@ -63,11 +71,16 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
     supportPay,
     noIncome: start.noIncome - support0,
     sharing: effects.of('household_sharing'),
-    profitsSeen: effects.of('profits_in_inequality'),
+    profitsSeen: ownersSpending ? 1 : effects.of('profits_in_inequality'),
     // Where companies belong to owners abroad, fewer owners live here, each as rich as elsewhere.
     owners: effects.of('owners_share') * total * ownedHere,
-    payout: e.payout * ownedHere * Math.max(0, profits0 - taxes.profit),
-  });
+    payout: theirs
+      ? theirs.paidOut * theirs.atStart
+      : e.payout * ownedHere * Math.max(0, profits0 - taxes.profit),
+  };
+  const incomes = new Distribution(country, months, atFirst);
+  const allIncomes =
+    theirs && new Distribution(country, months, { ...atFirst, payout: theirs.atStart });
 
   const draw = random(hash(`${country.iso3} ${scenario.seed}`));
 
@@ -84,6 +97,14 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
     profitTax: taxes.profit,
     owners: { abroad: ownedAbroad, paidOut: e.paidAbroad },
     fromAbroad: abroad?.profitsReceived,
+    ...(theirs &&
+      allIncomes && {
+        owned: {
+          allIncomes,
+          paidOut: theirs.paidOut,
+          have: () => Math.max(0, theirs.atStart + (ownersSpending?.have() ?? 0)),
+        },
+      }),
     draw,
     infants: infantsAt(indicator => factOf(country, indicator)?.value, effects),
   });

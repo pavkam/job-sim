@@ -309,6 +309,7 @@ export const kenya = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.12, 2024),
     capital: by.banks.capital.of(0.1169, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.1915, 2020),
     badLoans: by.banks.badLoans.of(0.1357297613, 2024),
@@ -556,6 +557,7 @@ export const kenya = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.3, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.15954, 2025),
   },

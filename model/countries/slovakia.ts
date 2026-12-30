@@ -312,6 +312,15 @@ export const slovakia = countryModel({
   },
 
   banks: {
+    paysSavers: estimatedBy(method.bankSavingsEuro),
+    paysSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    paysTimeSavers: by.banks.paysTimeSavers.ecbMirSavings.of(0.0218, 2026, {
+      at: 'MIR.M.SK.B.L22.A.R.A.2240 and 2250.EUR.O, weighted by BSI.M.SK.N.A.L22.A.1.U2, 2026-10',
+    }),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.292, 2025, {
+      note: 'Of companies’ money 29%, of people’s 29%',
+    }),
     capital: by.banks.capital.of(0.0746, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1967, 2020),
     badLoans: by.banks.badLoans.of(0.01950304743, 2025),

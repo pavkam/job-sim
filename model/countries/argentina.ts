@@ -314,6 +314,8 @@ export const argentina = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.349, 2025),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
     capital: by.banks.capital.of(0.1971, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.2378, 2020),
     badLoans: by.banks.badLoans.of(0.0529307312, 2025),
@@ -577,6 +579,7 @@ export const argentina = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.35, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.26688, 2025),
   },

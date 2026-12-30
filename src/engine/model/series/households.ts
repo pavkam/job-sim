@@ -1,6 +1,6 @@
 /** What people spend, and how it is spread: what moves each series, which facts it starts from, and which studies it is only held against. */
 import { TAXONOMY } from '../../taxonomy';
-import type { Causes, Facts } from './cause';
+import type { CauseInfo, Causes, Facts } from './cause';
 import { SUPPORT, WHO_SAVES, WHO_RENTS } from './facts';
 
 export const HOUSEHOLDS_CAUSES = {
@@ -177,6 +177,18 @@ export const HOUSEHOLDS_CAUSES = {
     },
   ],
 } as const satisfies Causes;
+
+/** The gap with every dollar that owners have: the same reasons, but no part of profits is left out and none waits to be paid out. */
+export const GINI_ALL_CAUSES: readonly CauseInfo[] = HOUSEHOLDS_CAUSES.gini.map(cause =>
+  cause.id === 'owners'
+    ? {
+        ...cause,
+        up: 'Owners have more, paid out or kept in companies',
+        down: 'Owners have less, paid out or kept in companies',
+        effects: ['owners_share'],
+      }
+    : cause,
+);
 
 export const HOUSEHOLDS_FACTS = {
   consumption: [

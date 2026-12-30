@@ -283,6 +283,11 @@ export const malta = countryModel({
   },
 
   banks: {
+    paysSavers: estimatedBy(method.bankSavingsEuro),
+    paysTimeSavers: by.banks.paysTimeSavers.ecbMirSavings.of(0.0208, 2026, {
+      at: 'MIR.M.MT.B.L22.A.R.A.2240 and 2250.EUR.O, weighted by BSI.M.MT.N.A.L22.A.1.U2, 2026-10',
+    }),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
     capital: by.banks.capital.of(0.0802, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.2166, 2020),
     badLoans: by.banks.badLoans.of(0.0201161501, 2025),
@@ -568,6 +573,7 @@ export const malta = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.3824, 2023),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.35, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(-0.09747, 2025),
     businessesClose: table.companies.businessesClose.MLT,

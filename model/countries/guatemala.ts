@@ -284,6 +284,7 @@ export const guatemala = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0511, 2025),
     capital: by.banks.capital.of(0.0699, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1624, 2020),
     badLoans: by.banks.badLoans.of(0.0235050586, 2025),
@@ -572,6 +573,7 @@ export const guatemala = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.18888, 2025),
   },

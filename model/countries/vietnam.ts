@@ -294,6 +294,7 @@ export const vietnam = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0478, 2023),
     capital: by.banks.capital.of(0.0855, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.1179, 2019),
     badLoans: by.banks.badLoans.of(0.04848080567, 2024),
@@ -489,6 +490,7 @@ export const vietnam = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.2, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.09459, 2025),
   },

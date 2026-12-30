@@ -134,6 +134,7 @@ export const saintKittsAndNevis = placeOnMap({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0215, 2025),
     capital: by.banks.capital.of(0.1307, 2025),
     badLoans: by.banks.badLoans.of(0.15831821, 2025),
     officeLoans: estimatedBy(method.officeLoansFromBankCredit),
@@ -243,6 +244,7 @@ export const saintKittsAndNevis = placeOnMap({
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0652, 2025),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.0038, 2023),
     profitTax: by.companies.profitTax.of(0.25, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   // Households and homes

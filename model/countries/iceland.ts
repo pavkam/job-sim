@@ -642,7 +642,7 @@ export const iceland = countryModel({
     capital: by.companies.capital.eurostatNfaIndustry.of(1.7478, 2023),
     borrowed: by.companies.borrowed.of(0.55, 2025, {
       at: 'DSD_NASEC20@DF_T720R_A, ISL, S11, liabilities F3, F4 and F5, 2025',
-      note: note.companyCapitalBorrowed2,
+      note: note.companyCapitalBorrowed3,
     }),
     profitTax: by.companies.profitTax.of(0.2, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.14931, 2025),

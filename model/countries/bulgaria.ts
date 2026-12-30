@@ -297,6 +297,9 @@ export const bulgaria = countryModel({
   },
 
   banks: {
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.261, 2025, {
+      note: 'Of companies’ money 17%, of people’s 30%',
+    }),
     capital: by.banks.capital.of(0.1142, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.2274, 2020),
     badLoans: by.banks.badLoans.of(0.02823396455, 2025),

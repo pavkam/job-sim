@@ -262,6 +262,7 @@ export const faeroeIslands = placeOnMap({
   companies: {
     profitsFromAbroad: estimatedBy(method.profitReceivedAbroadIncome),
     profitTax: by.companies.profitTax.of(0.18, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   // Households and homes

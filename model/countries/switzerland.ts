@@ -385,6 +385,11 @@ export const switzerland = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.000826, 2025),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.491, 2025, {
+      note: 'Of companies’ money 40%, of people’s 53%',
+    }),
     capital: by.banks.capital.of(0.0756, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1969, 2020),
     badLoans: by.banks.badLoans.of(0.007744406254, 2025),
@@ -623,7 +628,7 @@ export const switzerland = countryModel({
     capital: estimatedBy(method.capitalFill),
     borrowed: by.companies.borrowed.of(0.339, 2025, {
       at: 'DSD_NASEC20@DF_T720R_A, CHE, S11, liabilities F3, F4 and F5, 2025',
-      note: note.companyCapitalBorrowed2,
+      note: note.companyCapitalBorrowed3,
     }),
     profitTax: by.companies.profitTax.of(0.19472, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.14568, 2025),

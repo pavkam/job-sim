@@ -272,6 +272,7 @@ export const sierraLeone = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0704, 2025),
     capital: estimatedBy(method.banksFill),
     capitalForRisk: by.banks.capitalForRisk.of(0.3398, 2015),
     badLoans: estimatedBy(method.fillMedian),
@@ -504,7 +505,9 @@ export const sierraLeone = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.25, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

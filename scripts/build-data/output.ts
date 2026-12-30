@@ -161,6 +161,15 @@ export function writeApp(data: Data, coverage: Coverage, folder: string, root: s
     save(`records/${iso3}.json`, records);
   }
 
+  // A place on the map of which nobody publishes anything still has a page.
+  for (const { cells } of data.countries) {
+    const iso3 = text(cells, 'iso3');
+    if (!packed.has(iso3)) {
+      save(`country/${iso3}.json`, {} satisfies CountryFile);
+      save(`records/${iso3}.json`, {});
+    }
+  }
+
   save('coverage.json', coverage);
   save('sources.json', sourcesOf(data, root));
   writeFileSync(join(folder, 'notices.txt'), noticesOf(root));

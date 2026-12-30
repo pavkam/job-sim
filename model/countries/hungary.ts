@@ -329,6 +329,11 @@ export const hungary = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0571, 2025),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.36, 2025, {
+      note: 'Of companies’ money 44%, of people’s 28%',
+    }),
     capital: by.banks.capital.of(0.0909, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1831, 2020),
     badLoans: by.banks.badLoans.of(0.02633902347, 2025),

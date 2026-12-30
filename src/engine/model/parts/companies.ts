@@ -7,7 +7,6 @@ import { machineCostOf } from '../machines';
 import type { MoneyNow, PeopleNow, Wanted, Work } from '../month';
 import { clamp } from '../numbers';
 import { beginOutput } from '../output';
-import { beginOwnersSpending } from '../ownersSpending';
 import { paidBefore } from '../paidBefore';
 import { tierSalesOf, tiersOf } from '../tiers';
 import { beginWorkersSpending } from '../workersSpending';
@@ -43,6 +42,7 @@ export function beginCompanies(
     missing,
     stateCut,
     spentOfLasting,
+    ownersSpending,
     book,
   } = setting;
   const { shock, lostToSales, filled, filledPay, sales, jobSales, statePay } = labour;
@@ -118,11 +118,7 @@ export function beginCompanies(
         ofLasting: spentOfLasting.workers,
         ofPassing: start.mpc,
       }),
-      ownersSpending: beginOwnersSpending({
-        learnMonths: fact('slump_months'),
-        ofLasting: spentOfLasting.owners,
-        abroad: ownedAbroad,
-      }),
+      ownersSpending,
     }),
     ...(probe?.newRules?.endedBenefits && {
       paidBefore: ({ before }: PeopleNow) =>

@@ -145,6 +145,41 @@ const isGivenToCheck = (node, scope) => {
     isCheck(outer.callee.object, scope)
   );
 };
+const KIT_PAST = /^(\.\.\/)+kit\/past$/;
+const KIT_EFFECT = /^(\.\.\/)+kit\/effect$/;
+/** What a study found, which of them are drawn together and what a study saw. Their types ask for the sources. */
+const STUDIES = new Set(['effect', 'tie', 'span']);
+/** The numbers of a study or a past crisis, given as they are. `past(…)` is told its source before its numbers. */
+const isGivenToStudy = (node, scope) => {
+  let [inner, outer] = [node, node.parent];
+  while (
+    ['ObjectExpression', 'Property', 'ArrayExpression'].includes(outer.type) ||
+    (outer.type === 'UnaryExpression' && outer.operator === '-')
+  ) {
+    [inner, outer] = [outer, outer.parent];
+  }
+  if (outer.type !== 'CallExpression') {
+    return false;
+  }
+  const { callee } = outer;
+  const position = outer.arguments.indexOf(inner);
+  if (callee.type === 'Identifier') {
+    return (
+      position === 0 &&
+      inner.type === 'ObjectExpression' &&
+      STUDIES.has(callee.name) &&
+      isFrom(callee.name, scope, KIT_EFFECT)
+    );
+  }
+  const made = callee.type === 'MemberExpression' ? callee.object : undefined;
+  return (
+    ((isMethod(outer, 'of') && position === 0) || (isMethod(outer, 'with') && position === 1)) &&
+    made?.type === 'CallExpression' &&
+    made.callee.type === 'Identifier' &&
+    made.callee.name === 'past' &&
+    isFrom('past', scope, KIT_PAST)
+  );
+};
 /** The calls around a node, from the inside out, each with the argument that the node stands in. */
 function* callsAround(node) {
   for (let [inner, outer] = [node, node.parent]; outer; [inner, outer] = [outer, outer.parent]) {
@@ -171,7 +206,7 @@ const bareNumbers = {
         return;
       }
       const scope = context.sourceCode.getScope(node);
-      if (isGivenToList(node, scope) || isGivenToCheck(node, scope)) {
+      if ([isGivenToList, isGivenToCheck, isGivenToStudy].some(given => given(node, scope))) {
         return;
       }
       for (const [call, position] of callsAround(node)) {

@@ -545,6 +545,8 @@ export const elSalvador = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: by.companies.newCapitalTax.of(0.1893, 2025),
   },
 

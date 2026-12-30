@@ -306,6 +306,8 @@ export const northMacedonia = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0272, 2025),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
     capital: by.banks.capital.of(0.1231, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.167, 2020),
     badLoans: by.banks.badLoans.of(0.01939870712, 2025),
@@ -608,6 +610,7 @@ export const northMacedonia = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.1, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.05922, 2025),
     businessesClose: table.companies.businessesClose.MKD,

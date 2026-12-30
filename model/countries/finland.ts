@@ -328,6 +328,15 @@ export const finland = countryModel({
   },
 
   banks: {
+    paysSavers: estimatedBy(method.bankSavingsEuro),
+    paysSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    paysTimeSavers: by.banks.paysTimeSavers.ecbMirSavings.of(0.024, 2026, {
+      at: 'MIR.M.FI.B.L22.A.R.A.2240 and 2250.EUR.O, weighted by BSI.M.FI.N.A.L22.A.1.U2, 2026-10',
+    }),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.282, 2025, {
+      note: 'Of companies’ money 8%, of people’s 38%',
+    }),
     capital: by.banks.capital.of(0.0634, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1998, 2020),
     badLoans: by.banks.badLoans.of(0.01413710173, 2025),

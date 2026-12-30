@@ -358,6 +358,9 @@ export const sweden = countryModel({
   },
 
   banks: {
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.0276, 2025, {
+      note: 'Of companies’ money 6%, of people’s 1%',
+    }),
     capital: by.banks.capital.of(0.0583, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.2349, 2020),
     badLoans: by.banks.badLoans.of(0.004255437906, 2025),

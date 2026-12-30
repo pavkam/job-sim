@@ -240,6 +240,7 @@ export const equatorialGuinea = placeOnMap({
   companies: {
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

@@ -73,4 +73,14 @@ export const borrowed: readonly Check[] = [
     IRL: [0.282, -19.8, 2024],
     ISL: [0.519, 6, 2023],
   }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-30',
+    'We guessed 42 known countries in the same way, each as if it weren’t known. Half of the guesses were off by less than 5 points, nine in ten by less than 14',
+  ).of({
+    'AFG AGO ALB ARE ARG ARM AZE BDI BEN BFA BGD BHR BHS BIH BLR BLZ BOL BRB BRN BTN BWA CHN CIV CMR COD COG COM CPV CRI CUB CYP DJI DOM DZA ECU EGY ETH FJI GAB GEO GHA GIN GMB GNB GTM GUM GUY HKG HND HTI IND IRN IRQ JAM JOR KAZ KEN KGZ KHM KWT LAO LBN LBR LBY LCA LKA LSO MAC MAR MDA MDG MDV MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NPL OMN PAK PAN PER PHL PNG PRI PRY PSE PYF QAT RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TWN TZA UGA UKR URY UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE WLD':
+      'whole',
+  }),
 ];

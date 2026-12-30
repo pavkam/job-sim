@@ -7,6 +7,12 @@ export const alandIslands = placeOnMap({
   name: 'Åland Islands',
   code: 'ALA',
 
+  // What the country makes
+
+  companies: {
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+  },
+
   // Households and homes
 
   households: {

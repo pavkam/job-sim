@@ -301,6 +301,7 @@ export const rwanda = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.103, 2024),
     capital: by.banks.capital.of(0.1238, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.2149, 2020),
     badLoans: by.banks.badLoans.of(0.0418430964, 2024),
@@ -517,6 +518,9 @@ export const rwanda = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

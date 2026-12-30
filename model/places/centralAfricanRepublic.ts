@@ -260,6 +260,7 @@ export const centralAfricanRepublic = placeOnMap({
   companies: {
     debt: by.companies.debt.of(0.1014, 2022),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

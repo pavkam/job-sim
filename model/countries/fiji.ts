@@ -269,6 +269,7 @@ export const fiji = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0171, 2024),
     capital: by.banks.capital.of(0.1078, 2021),
     capitalForRisk: by.banks.capitalForRisk.of(0.1914, 2020),
     badLoans: by.banks.badLoans.of(0.08484028661, 2021),
@@ -490,7 +491,9 @@ export const fiji = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.25, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

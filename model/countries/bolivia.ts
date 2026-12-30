@@ -280,6 +280,7 @@ export const bolivia = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0392, 2025),
     capital: by.banks.capital.of(0.0704, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.127, 2015),
     badLoans: by.banks.badLoans.of(0.03144234037, 2024),
@@ -552,6 +553,8 @@ export const bolivia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: by.companies.newCapitalTax.of(0.47889, 2025),
   },
 

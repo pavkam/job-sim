@@ -23,7 +23,7 @@ $$
 c = \big(\alpha\,w^{1-\sigma} + (1-\alpha)\,u^{1-\sigma}\big)^{\frac{1}{1-\sigma}}, \qquad N = S^e\,(1 - \kappa L)\,(c/w)^{\sigma}, \qquad K = S^e\,(c/u)^{\sigma}, \qquad \text{it pays if}\quad p \ge c
 $$
 
-Here $c$ is what the best mix costs. Near the start $N$ moves as $(w/u)^{-(1-\alpha)\sigma}$ and $K$ as $(w/u)^{\alpha\sigma}$. An earlier version used those two powers everywhere, and asked whether a place pays at the cost of the old mix, which is always too dear.
+Here $c$ is what the best mix costs. Near the start $N$ moves as $(w/u)^{-(1-\alpha)\sigma}$ and $K$ as $(w/u)^{\alpha\sigma}$. An earlier version used those two powers everywhere, and asked whether a place pays at the cost of the old mix, which is always too dear. When [places shut and close one by one](closing.md) (1156), $p \ge c$ goes too: it knows only an average place.
 
 - $\sigma$, how easily machines replace people, is the one number that theory leaves open: **0.5, from 0.3 to 0.9** ([what was read](../research/owners_and_machines.md)). In places that already stand it is about 0, so it acts only through new ones. $(1-\alpha)\sigma$ comes out at 0.11 to 0.41, inside the 0.07 to 0.45 that studies find for `labour_demand_elasticity`. That tests $\sigma$ and doesn't set it. Two studies are above 1 (1.25 between countries, 1.11 for factories in India), so a run with 1.2 is a test.
 - **Work that machines do cheaper** gets no new place for a person. The machine has one price, `automation_cost_share_ai`. Somebody builds it and is paid (1040 where that is abroad). Today no investment stands for it.

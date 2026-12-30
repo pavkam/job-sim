@@ -339,6 +339,8 @@ export const chile = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0607, 2024),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
     capital: by.banks.capital.of(0.0906, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1467, 2020),
     badLoans: by.banks.badLoans.of(0.02399903915, 2025),
@@ -547,7 +549,7 @@ export const chile = countryModel({
     capital: estimatedBy(method.capitalFill),
     borrowed: by.companies.borrowed.of(0.415, 2025, {
       at: 'DSD_NASEC20@DF_T720R_A, CHL, S11, liabilities F3, F4 and F5, 2025',
-      note: note.companyCapitalBorrowed2,
+      note: note.companyCapitalBorrowed3,
     }),
     profitTax: by.companies.profitTax.of(0.27, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.04509, 2025),

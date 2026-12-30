@@ -277,6 +277,7 @@ export const tonga = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0151, 2025),
     capital: by.banks.capital.of(0.1508, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.3054, 2020),
     badLoans: by.banks.badLoans.of(0.1347103545, 2025),
@@ -485,6 +486,9 @@ export const tonga = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

@@ -251,6 +251,11 @@ export const SECTIONS = {
     placesOpen: 'places_opening',
   },
   banks: {
+    paysSavers: 'bank_savings_rate',
+    paysSaversFollowsTheRate: 'bank_savings_rate_follows',
+    paysTimeSavers: 'time_savings_rate',
+    paysTimeSaversFollowsTheRate: 'time_savings_rate_follows',
+    moneyKeptForTime: 'bank_money_kept_for_time',
     capital: 'bank_capital_to_assets',
     capitalForRisk: 'bank_capital_to_risk_assets',
     badLoans: 'bad_loans',

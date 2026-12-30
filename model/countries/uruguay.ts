@@ -288,6 +288,7 @@ export const uruguay = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.073, 2025),
     capital: by.banks.capital.of(0.1046, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.1768, 2020),
     badLoans: by.banks.badLoans.of(0.01522543176, 2024),
@@ -556,6 +557,7 @@ export const uruguay = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.26607, 2025),
   },

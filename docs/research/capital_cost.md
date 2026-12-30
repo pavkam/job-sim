@@ -30,7 +30,20 @@ Loans and bonds over loans, bonds and the value of shares, at the end of 2025. T
 ## What the numbers can't say
 - Limits on taking off interest aren't in any of the three.
 - Small businesses often pay less than the rate in the law.
-- Countries without a figure stay without one, Russia among them.
+- Countries without a figure have a guess, see below, Russia among them.
+
+## The countries without a figure
+Made by `scripts/data/capital_cost_fill.mjs`, marked as estimated. For each way we guessed the known countries as if we didn't know them, and took the way that missed by less.
+
+| Fact | Guessed for | The way we took | Half miss by less than | The way we left |
+| --- | --- | --- | --- | --- |
+| `company_capital_borrowed` | 195 | median of similar countries | 5 points | the country's own company debt (IMF) with shares as in similar countries: 9 points |
+| `profit_tax_rate` | 92 | median of similar countries | 4 points | median of all: 5 points |
+| `new_capital_tax` | 132 | 0.60 x rate / (1 - rate), with the rate in the law of the country | 5 points | median of similar countries: 9 points |
+
+- **The third has a reason in theory.** If nothing of a machine's cost could be taken off, tax would add rate / (1 - rate). The 0.60 is the part of that which is left in the middle country, after what the law lets a company take off. In half of the countries it is between 0.40 and 0.78.
+- **The first rests on few poorer countries.** Only five of the 42 aren't rich: Brazil, Mexico, Colombia, Indonesia and Turkey. So India, China, South Africa and Nigeria all get 31%. That says "about a third" and no more.
+- One in ten guesses misses by 14 points or more for the first, 15 for the second and 19 for the third.
 
 ## Two numbers that theory leaves open
 `machines_replace_people` (0.5, from 0.3 to 0.9) and `spending_put_off` (0.35, from 0.1 to 0.8). What was read: [Machines for people, and what owners do with lasting profits](owners_and_machines.md).

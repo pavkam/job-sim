@@ -340,6 +340,8 @@ export const russianFederation = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.146, 2024),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
     capital: by.banks.capital.of(0.0808, 2023),
     capitalForRisk: by.banks.capitalForRisk.of(0.1247, 2020),
     badLoans: by.banks.badLoans.of(0.0450692607, 2023),
@@ -648,6 +650,9 @@ export const russianFederation = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

@@ -272,6 +272,7 @@ export const vanuatu = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.00308, 2025),
     capital: by.banks.capital.of(0.1026, 2017),
     capitalForRisk: by.banks.capitalForRisk.of(0.1869, 2018),
     badLoans: by.banks.badLoans.of(0.1504522644, 2017),
@@ -530,6 +531,9 @@ export const vanuatu = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

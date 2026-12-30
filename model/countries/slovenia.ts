@@ -333,6 +333,13 @@ export const slovenia = countryModel({
   },
 
   banks: {
+    paysSavers: estimatedBy(method.bankSavingsEuro),
+    paysTimeSavers: by.banks.paysTimeSavers.ecbMirSavings.of(0.0164, 2026, {
+      at: 'MIR.M.SI.B.L22.A.R.A.2240 and 2250.EUR.O, weighted by BSI.M.SI.N.A.L22.A.1.U2, 2026-10',
+    }),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.227, 2025, {
+      note: 'Of companies’ money 22%, of people’s 23%',
+    }),
     capital: by.banks.capital.of(0.1032, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1829, 2020),
     badLoans: by.banks.badLoans.of(0.02374931215, 2025),

@@ -379,6 +379,8 @@ export const brazil = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.077, 2024),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
     capital: by.banks.capital.of(0.0835, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1684, 2020),
     badLoans: by.banks.badLoans.of(0.03877550275, 2025),
@@ -692,7 +694,7 @@ export const brazil = countryModel({
     capital: estimatedBy(method.capitalFill),
     borrowed: by.companies.borrowed.of(0.265, 2025, {
       at: 'DSD_NASEC20@DF_T720R_Q, BRA, S11, liabilities F3, F4 and F5, 2025-Q4',
-      note: note.companyCapitalBorrowed2,
+      note: note.companyCapitalBorrowed3,
     }),
     profitTax: by.companies.profitTax.of(0.34, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.36639, 2025),

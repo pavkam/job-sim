@@ -1,0 +1,57 @@
+/** Homes built in a crisis year against the last year before, as a share of GDP then: what it was in past crises. */
+import { check, every, type Check } from '../kit/check';
+import { past, type Then } from '../kit/past';
+import * as method from '../methods';
+import * as from from '../sources';
+
+export const numbers: readonly Then[] = [
+  ...past('measured', from.eurostatCrisisAccounts, 'nama_10_an6, EL, N111G, {year} against 2008', {
+    note: 'Homes built new and repaired',
+    method: method.crisisDemand,
+  }).of({
+    GRC: { 2009: -0.01612, 2010: -0.032753, 2011: -0.039958, 2012: -0.055991, 2013: -0.064157 },
+  }),
+  ...past('measured', from.eurostatCrisisAccounts, 'nama_10_an6, ES, N111G, {year} against 2007', {
+    note: 'Homes built new and repaired',
+    method: method.crisisDemand,
+  }).of({
+    ESP: {
+      2008: -0.0096949,
+      2009: -0.030661,
+      2010: -0.041559,
+      2011: -0.050509,
+      2012: -0.054002,
+      2013: -0.058667,
+    },
+  }),
+  ...past('measured', from.eurostatCrisisAccounts, 'nama_10_an6, DE, N111G, {year} against 2008', {
+    note: 'Homes built new and repaired',
+    method: method.crisisDemand,
+  }).of({ DEU: { 2009: -0.0016064 } }),
+  ...past(
+    'measured',
+    from.oecdCrisisAccounts,
+    'OECD Table 1 by asset, N111G, {year} against 2007',
+    { note: 'Homes built new and repaired', method: method.crisisDemand },
+  ).of({ USA: { 2008: -0.011471, 2009: -0.019276 } }),
+  ...past(
+    'estimated',
+    from.oecdCrisisAccounts,
+    'OECD Table 1 by asset, N111G, {year} against 2014',
+    {
+      note: 'Homes built new and repaired. No prices of their own are published, so those of all investment stand in',
+      method: method.crisisDemand,
+    },
+  ).of({ BRA: { 2015: -0.0030333, 2016: -0.0064277 } }),
+];
+export const checks: readonly Check[] = [
+  check(
+    'range',
+    'agrees',
+    'researcher-1',
+    '2026-12-30',
+    'Less than a quarter of GDP; no second source for this year',
+  )
+    .own()
+    .of({ GRC: every(5), ESP: every(6), DEU: '2009', 'USA BRA': every(2) }),
+];

@@ -56,6 +56,12 @@ export const saintPierreAndMiquelon = placeOnMap({
     ),
   },
 
+  // What the country makes
+
+  companies: {
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+  },
+
   // Households and homes
 
   households: {

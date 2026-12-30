@@ -538,6 +538,7 @@ export const paraguay = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.1, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.06999, 2025),
   },

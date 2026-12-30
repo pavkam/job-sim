@@ -577,6 +577,7 @@ export const cameroon = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.33, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(1.84596, 2025),
   },

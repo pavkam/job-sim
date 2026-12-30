@@ -58,4 +58,10 @@ export const falklandIslandsMalvinas = placeOnMap({
       }),
     ),
   },
+
+  // What the country makes
+
+  companies: {
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+  },
 });

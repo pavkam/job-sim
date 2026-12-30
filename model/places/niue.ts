@@ -81,6 +81,10 @@ export const niue = placeOnMap({
 
   // What the country makes
 
+  companies: {
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+  },
+
   farms: {
     workers: by.farms.workers.of({ employees: 0.557, alone: 0.1646, helping: 0.2785 }, 2022, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, AA:1497, ECO_AGGREGATE_AGR, 2022',

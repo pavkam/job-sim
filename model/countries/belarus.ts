@@ -262,6 +262,7 @@ export const belarus = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0676, 2025),
     capital: by.banks.capital.of(0.1274, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1716, 2020),
     badLoans: by.banks.badLoans.of(0.02228932301, 2025),
@@ -551,6 +552,9 @@ export const belarus = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

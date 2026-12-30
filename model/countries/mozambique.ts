@@ -281,6 +281,7 @@ export const mozambique = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0577, 2025),
     capital: by.banks.capital.of(0.1288, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.171, 2015),
     badLoans: by.banks.badLoans.of(0.07471333655, 2025),
@@ -559,6 +560,9 @@ export const mozambique = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

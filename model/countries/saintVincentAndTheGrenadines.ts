@@ -239,6 +239,7 @@ export const saintVincentAndTheGrenadines = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0124, 2025),
     capital: by.banks.capital.of(0.0747, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1932, 2015),
     badLoans: by.banks.badLoans.of(0.04479416, 2025),
@@ -442,7 +443,9 @@ export const saintVincentAndTheGrenadines = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.28, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

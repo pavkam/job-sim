@@ -270,6 +270,10 @@ export const cyprus = countryModel({
   },
 
   banks: {
+    paysSavers: estimatedBy(method.bankSavingsEuro),
+    paysTimeSavers: by.banks.paysTimeSavers.ecbMirSavings.of(0.00997, 2026, {
+      at: 'MIR.M.CY.B.L22.A.R.A.2240 and 2250.EUR.O, weighted by BSI.M.CY.N.A.L22.A.1.U2, 2026-10',
+    }),
     capital: by.banks.capital.of(0.0954, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.2027, 2020),
     badLoans: by.banks.badLoans.of(0.02134939937, 2025),
@@ -505,6 +509,8 @@ export const cyprus = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.2403, 2023),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: by.companies.newCapitalTax.of(0.05916, 2025),
     businessesClose: table.companies.businessesClose.CYP,
     businessesOpen: table.companies.businessesOpen.CYP,

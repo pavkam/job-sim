@@ -303,6 +303,13 @@ export const croatia = countryModel({
   },
 
   banks: {
+    paysSavers: estimatedBy(method.bankSavingsEuro),
+    paysTimeSavers: by.banks.paysTimeSavers.ecbMirSavings.of(0.0163, 2026, {
+      at: 'MIR.M.HR.B.L22.A.R.A.2240 and 2250.EUR.O, weighted by BSI.M.HR.N.A.L22.A.1.U2, 2026-10',
+    }),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.314, 2025, {
+      note: 'Of companies’ money 33%, of people’s 31%',
+    }),
     capital: by.banks.capital.of(0.0864, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.2491, 2020),
     badLoans: by.banks.badLoans.of(0.02797547934, 2025),

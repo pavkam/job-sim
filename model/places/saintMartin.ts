@@ -33,6 +33,10 @@ export const saintMartin = placeOnMap({
     growth: by.economy.growth.of(0.04899999671, 2021),
   },
 
+  companies: {
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+  },
+
   // Households and homes
 
   households: {

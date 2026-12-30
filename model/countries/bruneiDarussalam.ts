@@ -271,6 +271,7 @@ export const bruneiDarussalam = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.00314, 2025),
     capital: by.banks.capital.of(0.0974, 2022),
     capitalForRisk: by.banks.capitalForRisk.of(0.2079, 2020),
     badLoans: by.banks.badLoans.of(0.02818753468, 2022),
@@ -526,7 +527,9 @@ export const bruneiDarussalam = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.185, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

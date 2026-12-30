@@ -122,6 +122,7 @@ export function finishRun(
       ]),
     ) as Record<GroupId, GroupSeries>,
     fifths: incomes.fifths.map(cut),
+    ...(society.giniAll && { giniAll: cutSeries(society.giniAll) }),
     ...(rents && {
       rents: {
         fifths: rents.fifths.map(cut),

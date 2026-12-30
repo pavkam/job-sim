@@ -1,7 +1,8 @@
 /** What a country's money and people come to before anything happens: the value that every series starts from, and what they share. */
-import { factOf, type Country, type IndicatorId, type MetricId } from '../../contract';
+import { BAND_IDS, factOf, type Country, type IndicatorId, type MetricId } from '../../contract';
 import type { Effects } from './effects';
 import { clamp, sumOf } from './numbers';
+import { paidOutToOwners } from './paidOutToOwners';
 import type { Rules } from './rules';
 import { societyStart } from './society';
 import { incomeHere, spentOfIncome } from './spentOfIncome';
@@ -98,13 +99,32 @@ export function valuesAtStart(
     unrestCost: unrest0 * e.unrestDamage * gdp0,
     infantDeaths: 0,
   };
+  // A few small countries publish no wear or no money sent home. Then it counts as none.
+  const known = (indicator: IndicatorId): number => factOf(country, indicator)?.value ?? 0;
+  const wearOfCompanies = (): number =>
+    gdp0 * known('depreciation_rate') * known('business_capital_to_gdp');
+  /** What owners here have after tax, less what their machines and buildings lose in a year. Under the new rules only, as below. */
+  const ownersHave = (): number =>
+    Math.max(
+      0,
+      (1 - ownedAbroad) * (profits0 - taxes.profit - taxOnSpending - wearOfCompanies()) +
+        gdp0 * known('profit_received_abroad'),
+    );
+  /** The part of it that is paid out to households, as published figures of incomes count it. */
+  const paidOut = (): number =>
+    paidOutToOwners(
+      BAND_IDS.filter(id => id !== 'top1').map(id => ({
+        share: factOf(country, 'income_share_by_band', id)?.value ?? 0,
+        fromOwning: factOf(country, 'income_source_by_band', `${id}|capital`)?.value ?? 0,
+      })),
+      start.labourIncome - taxOnPay + base.welfareCost,
+      ownersHave(),
+    );
   /**
    * Of what people here have after taxes and wear, the part they spend. Asked for under the new rules only, so that a run of today
    * names no fact that it doesn't use.
    */
   const partSpent = (): number => {
-    // A few small countries publish no wear or no money sent home. Then it counts as none.
-    const known = (indicator: IndicatorId): number => factOf(country, indicator)?.value ?? 0;
     const income = incomeHere({
       pay: start.labourIncome,
       taxes:
@@ -119,15 +139,14 @@ export function valuesAtStart(
         (known('remittances_in_share_gdp') -
           known('remittances_out_share_gdp') +
           known('profit_received_abroad')),
-      wear:
-        gdp0 *
-        (known('depreciation_rate') * known('business_capital_to_gdp') +
-          known('dwellings_wear') * known('dwellings_stock')),
+      wear: wearOfCompanies() + gdp0 * known('dwellings_wear') * known('dwellings_stock'),
     });
     return spentOfIncome(start.consumption, income);
   };
   return {
     partSpent,
+    ownersHave,
+    paidOut,
     profits0,
     ownedAbroad,
     ownedHere,

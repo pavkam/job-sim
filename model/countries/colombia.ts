@@ -329,6 +329,11 @@ export const colombia = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0896, 2025),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.238, 2025, {
+      note: 'Of companies’ money 2%, of people’s 40%',
+    }),
     capital: by.banks.capital.of(0.1014, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1994, 2020),
     badLoans: by.banks.badLoans.of(0.02964673835, 2025),

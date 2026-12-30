@@ -68,6 +68,10 @@ export const wallisAndFutunaIslands = placeOnMap({
 
   // What the country makes
 
+  companies: {
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+  },
+
   farms: {
     workers: by.farms.workers.of({ employees: 0.08966, alone: 0.9103 }, 2023, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, AA:12841, ECO_AGGREGATE_AGR, 2023',

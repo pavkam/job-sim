@@ -346,6 +346,7 @@ export const nigeria = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.113, 2025),
     capital: by.banks.capital.of(0.0455, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1505, 2020),
     badLoans: by.banks.badLoans.of(0.08121618063, 2025),
@@ -602,6 +603,7 @@ export const nigeria = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.3, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.11802, 2025),
   },

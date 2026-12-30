@@ -133,4 +133,14 @@ export const newCapitalTax: readonly Check[] = [
     ITA: [0.1236, -25, 2024, 0.09276],
     ESP: [0.21117, -14, 2024, 0.18171],
   }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-30',
+    'We guessed 100 known countries in the same way, each as if it weren’t known. Half of the guesses were off by less than 5 points, nine in ten by less than 19',
+  ).of({
+    'ABW AFG AIA ALA ARE ASM ATF BDI BFA BGD BHR BLM BLR BLZ BMU BRB BRN BTN CAF CIV COG COK COM CPV CUB DJI DMA DZA ERI ESH ETH FJI FLK FRO FSM GAB GEO GHA GIN GMB GNB GNQ GRD GRL GUM GUY HMD HTI IOT IRN IRQ JOR KAZ KGZ KHM KIR KNA KWT LAO LBN LBY LCA LKA LSO MAF MAR MCO MDA MDG MDV MHL MLI MMR MNE MNG MNP MOZ MRT MWI NCL NER NFK NIU NPL NRU OMN PAK PCN PHL PLW PRI PRK PSE PYF RUS RWA SDN SGS SHN SLB SLE SMR SOM SPM SSD STP SUR SXM SYR TCD TGO TJK TKM TLS TON TTO TUV TWN TZA UGA UZB VAT VCT VEN VIR VUT WLF WSM XKX YEM ZWE WLD':
+      'whole',
+  }),
 ];

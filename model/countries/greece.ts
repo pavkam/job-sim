@@ -324,6 +324,10 @@ export const greece = countryModel({
   },
 
   banks: {
+    paysSavers: estimatedBy(method.bankSavingsEuro),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.306, 2025, {
+      note: 'Of companies’ money 32%, of people’s 30%',
+    }),
     capital: by.banks.capital.of(0.0761, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1666, 2020),
     badLoans: by.banks.badLoans.of(0.02950955433, 2025),

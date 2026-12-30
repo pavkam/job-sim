@@ -27,19 +27,19 @@ export const newCapitalTax = models(
   'ratio',
   from.oecdEffectiveTax,
   'DSD_ETR@DF_ETR_BASELINE, {code}, EMTR, FIXED, COMPOSITE, {year}',
-  { error: noneKnown, note: note.newCapitalTax },
+  { error: noneKnown, note: note.newCapitalTax5 },
 );
 export const profitTax = measures(
   'share',
   from.oecdProfitTaxLaw,
   'DSD_TAX_CIT@DF_CIT, {code}, CIT_C, ST, {year}',
-  { error: noneKnown, note: note.profitTaxRate },
+  { error: noneKnown, note: note.profitTaxRate2 },
 );
 export const borrowed = measures(
   'share',
   from.oecdCompanySheets,
   'DSD_NASEC20@DF_T710R_A, {code}, S11, liabilities F3, F4 and F5, {year}',
-  { error: noneKnown, note: note.companyCapitalBorrowed, method: method.capitalBorrowed },
+  { error: noneKnown, note: note.companyCapitalBorrowed2, method: method.capitalBorrowed },
 );
 export const debtService = measures('share', from.bisDsr, 'WS_DSR; borrowers N; {year}-Q2', {
   error: noneKnown,

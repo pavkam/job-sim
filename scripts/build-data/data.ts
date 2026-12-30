@@ -169,16 +169,9 @@ export function readTable(
     .flatMap(name => readFile(root, `${folder}/${name}`, TABLES[table], problems));
 }
 
-export function readData(root: string): Data {
-  const problems: string[] = [];
-  const read = (table: TableId, folder?: string) => readTable(root, table, problems, folder);
-  const readTaxonomy = (name: string): Row[] =>
-    existsSync(join(root, 'taxonomy', `${name}.csv`))
-      ? readFile(root, `taxonomy/${name}.csv`, [], problems)
-      : [];
-  const first = (rows: readonly Row[]): Set<string> =>
-    new Set(rows.map(({ cells }) => Object.values(cells)[0] ?? ''));
-
+/** The old tables, which model/ was written from. Only the tests that hold the two to each other read them. */
+export function readTables(root: string): Data['tables'] {
+  const read = (table: TableId, folder?: string) => readTable(root, table, undefined, folder);
   // A rule of ours gives way as soon as there is a sourced effect with the same ID.
   const effects = read('effects');
   const sourced = new Set(
@@ -190,23 +183,35 @@ export function readData(root: string): Data {
     ({ at, cells }) => !at.startsWith(OWN_RULES) || !sourced.has(cells.effect_id),
   );
 
+  return {
+    facts: read('facts'),
+    episodes: read('episodes'),
+    sources: read('sources'),
+    methods: read('methods'),
+    formulas: read('formulas'),
+    checks: read('checks'),
+    episode_checks: read('episode_checks', 'episodes/checks'),
+    errors: read('errors'),
+    effects: kept,
+    ties: read('ties'),
+  };
+}
+
+/** The names of places, groups and kinds of work. */
+export function readLists(root: string): Omit<Data, 'tables'> {
+  const problems: string[] = [];
+  const readTaxonomy = (name: string): Row[] =>
+    existsSync(join(root, 'taxonomy', `${name}.csv`))
+      ? readFile(root, `taxonomy/${name}.csv`, [], problems)
+      : [];
+  const first = (rows: readonly Row[]): Set<string> =>
+    new Set(rows.map(({ cells }) => Object.values(cells)[0] ?? ''));
+
   const groups = readTaxonomy('groups');
   const occupations = readTaxonomy('occupations');
   const sectors = readTaxonomy('sectors');
   const countries = readTaxonomy('countries');
   return {
-    tables: {
-      facts: read('facts'),
-      episodes: read('episodes'),
-      sources: read('sources'),
-      methods: read('methods'),
-      formulas: read('formulas'),
-      checks: read('checks'),
-      episode_checks: read('episode_checks', 'episodes/checks'),
-      errors: read('errors'),
-      effects: kept,
-      ties: read('ties'),
-    },
     groups,
     occupations,
     sectors,

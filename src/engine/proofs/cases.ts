@@ -182,6 +182,13 @@ export function byGroup(shock: (id: GroupId) => GroupShock): Scenario['groups'] 
   ) as Scenario['groups'];
 }
 
+/** 4% of all jobs lost in each of five years, and what they made still made. */
+export function aiStory(where: string): Scenario {
+  const quiet = emptyScenario(where, 2027, 2046);
+  const lost = Array.from({ length: yearCount(quiet) }, (_, k) => (k < 5 ? 0.04 : 0));
+  return { ...quiet, outputKept: 1, groups: byGroup(id => ({ ...quiet.groups[id], lost })) };
+}
+
 /** What a failing proof prints: the seed and the whole scenario. */
 export function told(one: Case, what: string): string {
   return `${what}\n  seed ${one.seed}, run again with drawCase(${one.seed}, await places())\n  scenario ${JSON.stringify(one.scenario)}`;

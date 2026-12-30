@@ -192,6 +192,7 @@ export const kosovo = placeOnMap({
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0665, 2018),
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

@@ -1,10 +1,12 @@
 /** Inequality, resentment and unrest, and what owners get of a change in profits. */
-import type { Book } from './book';
+import type { Series } from '../../contract';
+import { seriesOf, setSeries, type Book } from './book';
 import type { Distribution } from './distribution';
 import type { Effects } from './effects';
 import type { PeopleNow, Work } from './month';
 import { clamp, sumOf } from './numbers';
 import type { Rules } from './rules';
+import { GINI_ALL_CAUSES } from './series/households';
 import type { Start } from './start';
 
 /** Chance of unrest from its starting chance and pushes in log odds. */
@@ -41,6 +43,15 @@ export interface SocietySetup {
   readonly owners: Owners;
   /** What owners here get from companies abroad, compared with the start, dollars a year. */
   readonly fromAbroad: ArrayLike<number> | undefined;
+  /** Under the new rules: what all owners here have, the amount that their spending goes by. Without it, a fixed part of profits. */
+  readonly owned?: {
+    /** What they have now, dollars a year. */
+    have(): number;
+    /** The part of it that is paid out to them, which published figures of incomes count. */
+    readonly paidOut: number;
+    /** Who has how much with every dollar of it counted. */
+    readonly allIncomes: Distribution;
+  };
   readonly draw: () => number;
   /** Babies born and the study's link to income, where the country was in it. */
   readonly infants: Infants | undefined;
@@ -107,6 +118,8 @@ export function infantsAt(
 }
 
 export interface Society {
+  /** The gap between rich and poor with every dollar that owners have. Under the new rules only. */
+  readonly giniAll: Series | undefined;
   /** What owners have got so far of a change in profits after tax. Demand reads it. */
   payoutMoved(): number;
   /** The part of it that left for owners abroad. */
@@ -162,6 +175,15 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
   };
   const netPay = new Float64Array(GROUPS);
   const state = { payoutMoved: 0 };
+  // Nobody publishes this gap. It lies above the published one by as much as the model's own two figures lie apart at the start.
+  const { owned: all } = setup;
+  const giniAll =
+    all &&
+    seriesOf(
+      clamp(gini0 + all.allIncomes.gini0 - setup.incomes.gini0, 0, 1),
+      GINI_ALL_CAUSES,
+      setup.months,
+    );
 
   function step(month: number, { without, payLost }: Work, now: PeopleNow, book: Book): void {
     const profitsBefore = book.change('profits', month - 1);
@@ -189,7 +211,9 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
         : 0,
     );
     const leftWithPay = sumOf(onPension) + sumOf(onDisability);
-    const spread = setup.incomes.at(month, {
+    const { owned } = setup;
+    const have = owned?.have() ?? 0;
+    const who = {
       jobs: now.atWork,
       pay: netPay,
       onBenefits: onAny,
@@ -204,13 +228,18 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
         sumOf(now.away.leftWorkforce) +
         sumOf(now.away.ill) +
         sumOf(now.away.crime),
-      payout: e.payout * e.perOwnedHere * Math.max(0, payout),
+      payout: owned ? owned.paidOut * have : e.payout * e.perOwnedHere * Math.max(0, payout),
       hiredByState: {
         count: sumOf(now.hiredByState),
         pay: setup.stateKept,
       },
       forEveryone: now.levy / setup.total,
-    });
+    };
+    const spread = setup.incomes.at(month, who);
+    if (owned && giniAll) {
+      const { total, ...parts } = owned.allIncomes.at(month, { ...who, payout: have });
+      setSeries(giniAll, month, clamp(giniAll.baseline + total, 0, 1), parts);
+    }
     book.set('gini', month, clamp(gini0 + spread.total, 0, 1), spread);
     const gap = book.change('gini', month);
     const anger = {
@@ -261,6 +290,7 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
   }
 
   return {
+    giniAll,
     payoutMoved: () => state.payoutMoved,
     profitsSent: () => setup.owners.abroad * setup.owners.paidOut * state.payoutMoved,
     step,

@@ -1,5 +1,7 @@
 import { placeOnMap } from '../kit/country';
+import { estimatedBy } from '../kit/estimate';
 import { joined } from '../kit/number';
+import * as method from '../methods';
 import * as by from '../series';
 
 export const southGeorgiaAndTheIslands = placeOnMap({
@@ -15,5 +17,11 @@ export const southGeorgiaAndTheIslands = placeOnMap({
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SGS, sum of 65 small pairs',
       }),
     ),
+  },
+
+  // What the country makes
+
+  companies: {
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 });

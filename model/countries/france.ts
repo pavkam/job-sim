@@ -333,6 +333,15 @@ export const france = countryModel({
   },
 
   banks: {
+    paysSavers: estimatedBy(method.bankSavingsEuro),
+    paysSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    paysTimeSavers: by.banks.paysTimeSavers.ecbMirSavings.of(0.0273, 2026, {
+      at: 'MIR.M.FR.B.L22.A.R.A.2240 and 2250.EUR.O, weighted by BSI.M.FR.N.A.L22.A.1.U2, 2026-10',
+    }),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.581, 2025, {
+      note: 'Of companies’ money 34%, of people’s 69%',
+    }),
     capital: by.banks.capital.of(0.0556, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.1987, 2020),
     badLoans: by.banks.badLoans.of(0.0208727389, 2024),

@@ -186,6 +186,7 @@ export const seychelles = placeOnMap({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0247, 2025),
     capital: by.banks.capital.of(0.0733, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1714, 2020),
     badLoans: by.banks.badLoans.of(0.04705259053, 2025),

@@ -351,6 +351,11 @@ export const turkey = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.576, 2025),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.552, 2025, {
+      note: 'Of companies’ money 55%, of people’s 55%',
+    }),
     capital: by.banks.capital.of(0.0667, 2024),
     capitalForRisk: by.banks.capitalForRisk.of(0.1874, 2020),
     badLoans: by.banks.badLoans.of(0.0165368192, 2024),

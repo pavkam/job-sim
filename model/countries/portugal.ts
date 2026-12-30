@@ -326,6 +326,13 @@ export const portugal = countryModel({
   },
 
   banks: {
+    paysSavers: estimatedBy(method.bankSavingsEuro),
+    paysTimeSavers: by.banks.paysTimeSavers.ecbMirSavings.of(0.0143, 2026, {
+      at: 'MIR.M.PT.B.L22.A.R.A.2240 and 2250.EUR.O, weighted by BSI.M.PT.N.A.L22.A.1.U2, 2026-10',
+    }),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.567, 2025, {
+      note: 'Of companies’ money 38%, of people’s 63%',
+    }),
     capital: by.banks.capital.of(0.0753, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1811, 2020),
     badLoans: by.banks.badLoans.of(0.02344119777, 2025),

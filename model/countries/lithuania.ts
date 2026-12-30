@@ -291,6 +291,15 @@ export const lithuania = countryModel({
   },
 
   banks: {
+    paysSavers: estimatedBy(method.bankSavingsEuro),
+    paysSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    paysTimeSavers: by.banks.paysTimeSavers.ecbMirSavings.of(0.0221, 2026, {
+      at: 'MIR.M.LT.B.L22.A.R.A.2240 and 2250.EUR.O, weighted by BSI.M.LT.N.A.L22.A.1.U2, 2026-10',
+    }),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.354, 2025, {
+      note: 'Of companies’ money 26%, of people’s 40%',
+    }),
     capital: by.banks.capital.of(0.0603, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.2218, 2020),
     badLoans: by.banks.badLoans.of(0.007935612081, 2025),

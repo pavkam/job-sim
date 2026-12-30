@@ -1,0 +1,6 @@
+method_id,title,explanation,formula,inputs
+m_new_capital_tax_fill,"What tax does to a new investment, from the rate in the law","If a company could take nothing of a new machine off its profit, tax would put a fixed part on top of what the machine has to earn: the tax rate over what is left after tax. In truth the law lets companies take off much of it, sooner or later. So only a part of that remains.
+
+We take this part from the countries that have both numbers, the middle one of them, and use it with the rate in the law of the country itself. Where that rate isn’t known either, it is the median of similar countries.
+
+Rules for taking off machines differ a lot, so this is a guess. We tried it on the countries where the true number is known. The check at each number says how far off it was.",tax on a new investment = p x rate / (1 - rate); p = median of the same over countries with both numbers,new_capital_tax|profit_tax_rate

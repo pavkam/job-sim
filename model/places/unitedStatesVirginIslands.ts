@@ -78,6 +78,10 @@ export const unitedStatesVirginIslands = placeOnMap({
     miningIsFuel: estimatedBy(method.miningFuelShareRents),
   },
 
+  companies: {
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+  },
+
   // Households and homes
 
   households: {

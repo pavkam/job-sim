@@ -1,0 +1,73 @@
+/** What studies found, or what we judge, each with its range. */
+import { effect, type Effect } from '../kit/effect';
+import * as from from '../sources';
+
+export const debtCosts: readonly Effect[] = [
+  effect({
+    id: 'bond_rate_policy_pass',
+    cause: 'short_rate',
+    outcome: 'bond_rate_new_long',
+    form: 'linear',
+    default: 0.4386,
+    low: 0.3338,
+    high: 0.5166,
+    unit: 'points of the rate on new 10-year government debt for each point of a lasting change in the short rate',
+    lagMonths: 12,
+    appliesTo: 'WLD',
+    locator:
+      'Davis and Derr 2026, Table 1 col. 1: 3-month rate 0.225 (s.e. 0.017), the 10-year rate a year before 0.487 (s.e. 0.024), long run 0.225 / (1 - 0.487); Ardagna, Caselli and Lane 2004, Table 3: INT3M 0.387 (col. 1, t 14.55) and 0.449 (col. 5)',
+    confidence: 'medium',
+    note: 'Long run of a lasting change in the short rate, in rich countries: 0.44 (19 OECD countries 1988-2024, two standard errors 0.36 to 0.52) and 0.39 (16 OECD countries 1960-2002, 0.33 to 0.44; 0.449 in their other sample); the range spans both studies. It comes about gradually: about half in the first year, and each year 0.49 of what is left remains. For poorer countries no study we opened gives a number; Ito and Tran find that "economies open to cross-border capital flows or with more developed financial markets tend to have a greater negative relationship between net capital inflows and interest rate pass-through", so it may be weaker there. The short rate stands in for the central bank rate.',
+    sources: [from.davisDerr2026, from.ardagnaCaselliLane2004, from.itoTran2019],
+  }),
+  effect({
+    id: 'bond_rate_per_debt',
+    cause: 'public_debt',
+    outcome: 'bond_rate_new_long',
+    form: 'linear',
+    default: 0.0083,
+    low: 0.0047,
+    high: 0.03,
+    unit: 'points of the rate on new 10-year government debt for each point of gross public debt to GDP',
+    lagMonths: 12,
+    appliesTo: 'WLD',
+    locator:
+      'Davis and Derr 2026, Table 1 col. 1: expected gross debt 0.424 basis points (s.e. 0.090), long run over 1 - 0.487; Table 3: 0.726 for a net creditor financing at home to 1.222 for a net debtor financing abroad',
+    confidence: 'medium',
+    note: 'Rich countries, 19 OECD countries 1988-2024, Japan among them; the paper gives no lowest and highest debt. By external position (Table 3): a net creditor that borrows at home 0.0073, a net debtor that borrows abroad 0.0122. "why countries like Japan maintain low interest rates despite extraordinarily high government debt levels". US-only studies find more, 0.02 to 0.04 a point: "Gamber and Seliski (2019), using data through 2017, estimate that a one percentage point increase in expected debt raises long-term rates by 2-3 basis points", but they read expected debt five years ahead and often forward rates, not the 10-year rate the state pays. Without a currency of its own: no study we opened gives a number.',
+    sources: [from.davisDerr2026],
+  }),
+  effect({
+    id: 'bond_rate_debt_threshold',
+    cause: 'public_debt',
+    outcome: 'bond_rate_new_long',
+    form: 'level',
+    default: 0.654,
+    low: 0.625,
+    high: 0.654,
+    unit: 'share of GDP: public debt above which more debt raises the 10-year rate',
+    lagMonths: 0,
+    appliesTo: 'WLD',
+    locator: 'Ardagna, Caselli and Lane 2004, Table 3 notes and section 3.2, columns 1 and 5',
+    confidence: 'low',
+    note: '"An increase in the public debt-to-GDP ratio has a negative effect on long-term interest rates if the ratio is below 62.5% for the specification in column 1 and below 65.4% for the one in column 5". Their sample of 16 OECD countries 1960-2002 runs from 12% to 141% of GDP. A record of where the studies disagree; the model does not read it for now. The default is the sample the authors trust more ("we tend to consider estimates from the latter sample more reliable because all variables included in the regression have the same order of integration"); the low is the other sample, not a statistical range.',
+    sources: [from.ardagnaCaselliLane2004],
+  }),
+  effect({
+    id: 'bond_rate_per_debt_high',
+    cause: 'public_debt',
+    outcome: 'bond_rate_new_long',
+    form: 'linear',
+    default: 0.036,
+    low: 0.02,
+    high: 0.038,
+    unit: 'points of the rate on new 10-year government debt for each point of public debt to GDP, near 141% of GDP',
+    lagMonths: 0,
+    appliesTo: 'WLD',
+    locator:
+      'Ardagna, Caselli and Lane 2004, section 3.2 (94 basis points for 26 points of debt at 141%) and Table 3: col. 5, GDEBT -0.017, GDEBT squared 0.013 (t 1.99); col. 1, GDEBT -0.030 (t -3.80), GDEBT squared 0.024 (t 5.62)',
+    confidence: 'low',
+    note: 'What another study finds at high debt, kept beside bond_rate_per_debt; the model does not read it for now. "a decrease of the 10-year government bonds rate by 73 basis points when government debt is at its minimum value in sample (i.e. GDEBT = 0.12) but with an increase by 94 basis points if the government debt is at its maximum value in sample (i.e. GDEBT = 1.41)": 94 for 26 points is 0.036 a point. Their slope is -0.017 + 0.026 x debt to GDP in the sample the authors trust more (0.02 a point at 141%, the low) and -0.030 + 0.048 x debt in the other (0.038 at 141%, the high). Beyond 141% the study saw nothing; Japan stands far above it at low rates (see bond_rate_per_debt).',
+    sources: [from.ardagnaCaselliLane2004],
+  }),
+];

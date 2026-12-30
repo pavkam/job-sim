@@ -283,6 +283,7 @@ export const liberia = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.038, 2025),
     capital: estimatedBy(method.banksFill),
     capitalForRisk: estimatedBy(method.banksFill),
     badLoans: estimatedBy(method.fillMedian),
@@ -479,6 +480,7 @@ export const liberia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.75528, 2025),
   },

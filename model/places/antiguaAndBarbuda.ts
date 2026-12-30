@@ -168,6 +168,7 @@ export const antiguaAndBarbuda = placeOnMap({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0133, 2025),
     capital: by.banks.capital.of(0.1278, 2025),
     badLoans: by.banks.badLoans.of(0.0335038, 2025),
     officeLoans: estimatedBy(method.officeLoansFromBankCredit),

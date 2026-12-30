@@ -157,6 +157,7 @@ export const southSudan = placeOnMap({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.000831, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.202, 2015),
     officeLoans: estimatedBy(method.officeLoansFromBankCredit),
     countryOwesBanksAbroad: by.banks.countryOwesBanksAbroad.of(271_800_000, 2025, {
@@ -247,6 +248,7 @@ export const southSudan = placeOnMap({
   companies: {
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.1429, 2025),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   // Households and homes

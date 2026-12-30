@@ -100,6 +100,7 @@ export const anguilla = placeOnMap({
 
   companies: {
     profitTax: by.companies.profitTax.of(0, 2026),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   // Households and homes

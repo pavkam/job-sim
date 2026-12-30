@@ -375,6 +375,11 @@ export const romania = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.0523, 2025),
+    paysTimeSaversFollowsTheRate: estimatedBy(method.bankSavingsFollow),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.459, 2025, {
+      note: 'Of companies’ money 37%, of people’s 51%',
+    }),
     capital: by.banks.capital.of(0.0857, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.2514, 2020),
     badLoans: by.banks.badLoans.of(0.03108954405, 2025),

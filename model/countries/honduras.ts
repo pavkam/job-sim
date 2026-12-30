@@ -283,6 +283,7 @@ export const honduras = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.124, 2025),
     capital: by.banks.capital.of(0.0603, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1453, 2020),
     badLoans: by.banks.badLoans.of(0.02665390695, 2025),
@@ -580,6 +581,7 @@ export const honduras = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.26607, 2025),
   },

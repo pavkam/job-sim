@@ -1184,6 +1184,56 @@ export const bankLoansRest: Method = {
     ],
   },
 };
+export const bankSavingsEuro: Method = {
+  id: 'm_bank_savings_euro',
+  title: 'What banks pay on all money that they keep',
+  explanation:
+    'Banks in the euro area report what they pay on three kinds of money: money that can be spent at any time, money put away for a fixed time, and savings accounts with notice. They also report how much people and companies have in each. We take the mean of the rates, weighted by these sums.\n\nFor money at any time and for savings accounts the rate is that of the newest month. For money put away for a fixed time it is the mean of all that is there, also of older contracts.',
+  formula: 'rate = sum(money x rate) / sum(money), over the three kinds, people and companies',
+  inputs: ['bank_savings_rate', 'time_savings_rate'],
+  maths: {
+    tex: String.raw`r = \dfrac{\sum_k M_k\, r_k}{\sum_k M_k}`,
+    where: [
+      'r: what banks pay a year on the money',
+      'k: each kind of account of people and of companies',
+      'M_k: money in it',
+      'r_k: rate on it',
+    ],
+  },
+};
+export const bankMoneyKept: Method = {
+  id: 'm_bank_money_kept',
+  title: 'Which part of bank money is put away for a time',
+  explanation:
+    'The balance sheets of people and companies list their money in accounts that they can pay from at once, and in all other accounts. We divide the second by both together. Notes and coins aren’t in it.\n\nWith the rate on money put away for a time it gives the least that all money together can earn, if current accounts got nothing. In the euro area, where the true mean is known, that least is mostly about half of it.',
+  formula: 'part = other accounts / (current accounts + other accounts)',
+  inputs: ['bank_money_kept_for_time'],
+  maths: {
+    tex: String.raw`p = \dfrac{F_{29}}{F_{22} + F_{29}}`,
+    where: [
+      'p: part of bank money put away for a time',
+      'F₂₂: money in accounts to pay from',
+      'F₂₉: money in all other accounts',
+    ],
+  },
+};
+export const bankSavingsFollow: Method = {
+  id: 'm_bank_savings_follow',
+  title: 'How far savers’ rates follow the central bank',
+  explanation:
+    'We compare how far the central bank moved its rate over a year with how far the rate for savers moved over the same year. The number says how many points savers get for each point of the central bank. At 1 they get all of it, at 0.2 a fifth.\n\nIt sums up what banks in this country did, not what a law makes them do. Where the two moved together only loosely, with a correlation below 0.6, we give no number.',
+  formula:
+    'follow = sum(change of the rate for savers x change of the bank’s rate) / sum(change of the bank’s rate squared)',
+  inputs: ['bank_savings_rate_follows', 'time_savings_rate_follows'],
+  maths: {
+    tex: String.raw`f = \dfrac{\sum_t \Delta s_t\, \Delta b_t}{\sum_t \Delta b_t^2}`,
+    where: [
+      'f: points that savers get for each point of the central bank',
+      'Δs_t: change of the rate for savers over a year',
+      "Δb_t: change of the central bank's rate over the same year",
+    ],
+  },
+};
 export const businessTurnover: Method = {
   id: 'm_business_turnover',
   title: 'How many businesses open and close in a normal year',
@@ -1231,6 +1281,24 @@ export const capitalBorrowed: Method = {
       'F: their loans',
       'B: their bonds',
       'S: what their shares are worth',
+    ],
+  },
+};
+export const newCapitalTaxFill: Method = {
+  id: 'm_new_capital_tax_fill',
+  title: 'What tax does to a new investment, from the rate in the law',
+  explanation:
+    'If a company could take nothing of a new machine off its profit, tax would put a fixed part on top of what the machine has to earn: the tax rate over what is left after tax. In truth the law lets companies take off much of it, sooner or later. So only a part of that remains.\n\nWe take this part from the countries that have both numbers, the middle one of them, and use it with the rate in the law of the country itself. Where that rate isn’t known either, it is the median of similar countries.\n\nRules for taking off machines differ a lot, so this is a guess. We tried it on the countries where the true number is known. The check at each number says how far off it was.',
+  formula:
+    'tax on a new investment = p x rate / (1 - rate); p = median of the same over countries with both numbers',
+  inputs: ['new_capital_tax', 'profit_tax_rate'],
+  maths: {
+    tex: String.raw`x = p\,\dfrac{\tau}{1 - \tau}, \quad p = \operatorname{median}_{c}\left(x_c \cdot \dfrac{1 - \tau_c}{\tau_c}\right)`,
+    where: [
+      'x: tax on a new investment [new_capital_tax]',
+      'τ: rate on profits in the law [profit_tax_rate]',
+      'p: part of the tax that is left after what may be taken off',
+      'c: countries that have both numbers',
     ],
   },
 };

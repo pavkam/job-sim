@@ -322,6 +322,7 @@ export const ghana = countryModel({
   },
 
   banks: {
+    paysTimeSavers: by.banks.paysTimeSavers.wbDepositRate.of(0.105, 2025),
     capital: by.banks.capital.of(0.066, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1983, 2020),
     badLoans: by.banks.badLoans.of(0.1891780995, 2025),
@@ -593,6 +594,9 @@ export const ghana = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

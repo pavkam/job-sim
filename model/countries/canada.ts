@@ -548,7 +548,7 @@ export const canada = countryModel({
     capital: by.companies.capital.oecdFixedAssets.of(1.1385, 2023),
     borrowed: by.companies.borrowed.of(0.327, 2025, {
       at: 'DSD_NASEC20@DF_T720R_A, CAN, S11, liabilities F3, F4 and F5, 2025',
-      note: note.companyCapitalBorrowed2,
+      note: note.companyCapitalBorrowed3,
     }),
     profitTax: by.companies.profitTax.of(0.26, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.1614, 2025),

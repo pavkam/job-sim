@@ -424,6 +424,9 @@ export const taiwan = countryModel({
     lostToCrime: estimatedBy(method.taiwanFromPeers),
     theftInsured: estimatedBy(method.taiwanFromPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: estimatedBy(method.fillMedian),
+    profitTax: estimatedBy(method.fillMedian),
+    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   // Households and homes
