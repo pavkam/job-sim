@@ -25,6 +25,12 @@ describe('formulas as maths', () => {
     expect(readdirSync(join(root, 'methods')).length).toBeGreaterThan(10);
   });
 
+  // A merge that keeps both sides once put 133 old copies back beside the rewritten ones, and the last one won.
+  it.each(['methods', 'formulas'] as const)('stand only once in %s', table => {
+    const ids = readTable(root, table).map(({ cells }) => cells.method_id);
+    expect(ids.filter((id, at) => ids.indexOf(id) !== at)).toEqual([]);
+  });
+
   it('exist for every method with a formula, and for no other', () => {
     const ids = new Set(allMethods.map(({ cells }) => cells.method_id));
     expect(

@@ -48,7 +48,7 @@ Every shown number, chart and table has a small (i). One click opens the same pa
 ## Git
 - Work in your own worktree and branch. Small commits, one concern each. You land your own work on `main`: rebase, quick checks, then fast-forward.
 - The main worktree stays on `main` and clean. Nobody edits there. Land with `scripts/team/land-here.sh`. It rebases, checks types and refuses a landing that would undo the work of others.
-- On another computer, land and fetch the newest main with `scripts/team/sync.sh`. The hub checks and builds it. Whole test projects run there too: `scripts/team/on-hub.sh npx vitest run --project logic src/engine`.
+- On another computer, land and fetch the newest main with `scripts/team/sync.sh`. The hub checks and builds it. Whole test projects and browser tests run elsewhere too, on the last commit of your branch, from any of our computers: `scripts/team/on-hub.sh npx playwright test --workers=2 --project=laptop tests/e2e/cards.spec.ts`.
 - `main` is public at https://github.com/pavkam/job-sim. Only the lead publishes, with `scripts/team/publish.sh`, after each fix that has landed and passes the checks. GitHub then checks it again and deploys it to https://pavkam.dev/job-sim/. So nothing private goes into a commit: no names of people or computers, no home folders, no keys.
 - `scripts/team` is for a team of agents that works without a remote. Others open a pull request, see `CONTRIBUTING.md`.
 - End commit messages with the attribution line your own session gives you.

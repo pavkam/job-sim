@@ -16,3 +16,13 @@ The United States: the BLS survey of 2023 gives the money each fifth spends. Eac
 
 Both tenths of a fifth take the fifth's value. Everything else is the rest of the spending, so the nine kinds add up to 1.",share = spending of the fifth on the groups of the kind / all spending of the fifth,spending_share_by_band
 m_spending_share_fill,"Shares of spending by kind, for countries without a survey","Where no survey by income fifth was read, each share is the median of the measured countries of the same income level. The nine medians are then scaled so that they add up to 1. Only European countries and the United States were measured. Lower-middle and low income countries take the upper-middle median (Montenegro, North Macedonia, Serbia, Türkiye and Kosovo), so they surely get too small a share for food. The world takes the median of all measured countries.",share = median over measured countries of the same income level / sum of the nine medians,spending_share_by_band
+m_spending_share_survey_estimate,"Shares of spending by kind, where a survey shows them only in part","Japan and Brazil publish what households spend by income group, but in coarser groups than Europe.
+
+Paid care
+Neither survey shows paid care apart. It takes the median of the measured countries of the same income level, and the rest of the spending is that much smaller.
+
+Brazil
+The survey gives seven classes of family income, not fifths. Each fifth of families takes the classes that fall in it, in order of income, weighted by their number of families. Families within a class are taken as alike, so the fifths are an estimate built from measured classes.
+
+Japan
+Leisure services include package tours and lodging, which are travel elsewhere. Owners count no housing cost, so the housing share is small.",share = (spending of the classes in the fifth on the kind) / (all their spending); care = median of the same income level,spending_share_by_band

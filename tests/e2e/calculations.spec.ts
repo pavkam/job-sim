@@ -48,7 +48,12 @@ for (const iso of ['USA', 'DEU', 'IND', 'NGA', 'BRA']) {
         if (from >= 0 && end > from) {
           const steps: { value: number; tolerance: number; label: string }[] = [];
           for (let i = from + 1; i < end - 1; i++) {
-            if (NUMBER.test(lines[i]!) && !NUMBER.test(lines[i + 1] ?? '')) {
+            // The formula under the last step is drawn in single characters, one to a line ("Z", "0", "="): no step has a label so short.
+            if (
+              NUMBER.test(lines[i]!) &&
+              !NUMBER.test(lines[i + 1] ?? '') &&
+              (lines[i + 1] ?? '').length > 3
+            ) {
               const shown = parseShown(lines[i]!);
               steps.push({
                 value: signed(lines[i]!) * shown.value,

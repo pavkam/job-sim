@@ -104,7 +104,7 @@ function xlsxSheet(file, title) {
   }
   let path = null;
   for (const m of read('xl/workbook.xml').matchAll(/<sheet [^>]*>/g)) {
-    if (m[0].match(/name="([^"]+)"/)[1] === title) {
+    if (path === null && (title === null || m[0].match(/name="([^"]+)"/)[1] === title)) {
       path = 'xl/' + rels[m[0].match(/r:id="([^"]+)"/)[1]].replace(/^\/?xl\//, '');
     }
   }
@@ -512,7 +512,139 @@ for (const [iso3, lvl] of levelOf) {
     }
   });
 }
-// Checks: the kinds of each band add up to 1, every share in range, and the UK against its own survey
+// ---------------------------------------------------------------------------------------------
+// Part 3: Japan (Family Income and Expenditure Survey, by yearly income fifth) and Brazil (POF 2017-2018, seven income classes)
+const JP_URL = 'https://www.stat.go.jp/data/nenkan/74nenkan/zuhyou/y742202000.xlsx';
+const IBGE = 'https://servicodados.ibge.gov.br/api/v3/agregados/';
+const POF = {
+  'pof_6715.json': IBGE + '6715/periodos/2018/variaveis/1201|1204?localidades=N1[all]&classificacao=339[all]|12190[all]',
+  'pof_6972.json': IBGE + '6972/periodos/2018/variaveis/1201|1204?localidades=N1[all]&classificacao=339[all]|12190[all]',
+  'pof_6977.json': IBGE + '6977/periodos/2018/variaveis/1211|1001211|170?localidades=N1[all]&classificacao=339[all]',
+};
+mkdirSync(RAW + '/jp', { recursive: true });
+mkdirSync(RAW + '/ibge', { recursive: true });
+for (const [name, url] of [['jp/y742202000.xlsx', JP_URL], ...Object.entries(POF).map(([n, u]) => ['ibge/' + n, u])]) {
+  if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
+    execFileSync('curl', ['-s', '-f', '-g', '-L', '-m', '300', '-A', UA, '-o', RAW + '/' + name, url]);
+  }
+}
+// Japan: yen a month per household, 2023, fifths I to V (columns F to J)
+const jpRows = xlsxSheet('jp/y742202000.xlsx', null);
+const jp = {};
+for (const r of jpRows) {
+  const label = String(r.C ?? '').replace(/\s+/g, ' ').trim();
+  if (label && ['F', 'G', 'H', 'I', 'J'].every((c) => Number.isFinite(Number(r[c])))) {
+    jp[label] ??= ['F', 'G', 'H', 'I', 'J'].map((c) => Number(r[c]));
+  }
+}
+const jpv = (label) => {
+  if (!jp[label]) {
+    throw new Error('Japan table: no row ' + label);
+  }
+  return jp[label];
+};
+const jpTotal = jpv('Consumption expenditures').map((v, k) => v - jpv('Money gifts')[k] - jpv('Remittance')[k]);
+const JP_KINDS = {
+  food_home: (k) => jpv('Food')[k] - jpv('Meals outside the home')[k],
+  eat_out: (k) => jpv('Meals outside the home')[k],
+  travel: (k) => jpv('Transportation and communication')[k] - jpv('Private transportation')[k] - jpv('Communication')[k],
+  leisure: (k) => jpv('Recreational services')[k],
+  rent: (k) => jpv('Rents for dwelling and land')[k],
+  energy: (k) => jpv('Fuel, light and water charges')[k] - jpv('Water and sewerage charges')[k],
+  goods: (k) => jpv('Furniture and household utensils')[k] + jpv('Clothing and footwear')[k] + jpv('Medicines')[k] + jpv('Culture and recreation')[k] - jpv('Recreational services')[k],
+};
+// Brazil: reais a month per family by income class, and families per class
+const pofTable = (name, variable) => {
+  const v = JSON.parse(readFileSync(RAW + '/ibge/' + name, 'utf8')).find((x) => x.id === variable);
+  const out = {};
+  for (const r of v.resultados) {
+    const cls = Object.fromEntries(r.classificacoes.map((c) => [c.id, Object.keys(c.categoria)[0]]));
+    if (cls['12190'] === undefined) {
+      out[cls['339']] = Number(r.series[0].serie['2018']);
+    } else {
+      (out[cls['12190']] ??= {})[cls['339']] = Number(r.series[0].serie['2018']);
+    }
+  }
+  return out;
+};
+const pofSpend = pofTable('pof_6715.json', '1201');
+const pofFood = pofTable('pof_6972.json', '1201');
+const pofFamilies = pofTable('pof_6977.json', '1211');
+const CLASSES = ['47558', '47559', '47560', '47561', '47562', '47563', '47564'];
+const families = CLASSES.map((c) => pofFamilies[c]);
+// Each fifth of families takes the classes that lie in it, in order of income; families within a class are taken as alike
+const allFamilies = families.reduce((a, b) => a + b, 0);
+const fifthWeights = [0, 1, 2, 3, 4].map((k) => {
+  const lo = (k * allFamilies) / 5;
+  const hi = ((k + 1) * allFamilies) / 5;
+  let start = 0;
+  return families.map((f) => {
+    const a = Math.max(lo, start);
+    const b = Math.min(hi, start + f);
+    start += f;
+    return Math.max(0, b - a);
+  });
+});
+const pofv = (item, c) => {
+  const v = pofSpend[item]?.[c];
+  if (!Number.isFinite(v)) {
+    throw new Error('POF table 6715: no value for item ' + item + ', class ' + c);
+  }
+  return v;
+};
+const foodOut = (c) => pofFood['103692'][c] / pofFood['103625'][c];
+const BR_KINDS = {
+  food_home: (c) => pofv('103539', c) * (1 - foodOut(c)),
+  eat_out: (c) => pofv('103539', c) * foodOut(c),
+  travel: (c) => pofv('8012', c) + pofv('103562', c),
+  leisure: (c) => pofv('8016', c),
+  rent: (c) => pofv('103541', c),
+  energy: (c) => pofv('8018', c) + pofv('8022', c),
+  goods: (c) => pofv('103554', c) + pofv('8026', c) + pofv('111442', c) + pofv('8025', c) + pofv('103566', c) + pofv('103575', c) + pofv('103598', c) + pofv('103593', c) + pofv('103594', c) + pofv('8015', c),
+};
+const brShares = {};
+fifthWeights.forEach((w, k) => {
+  const spend = (f) => CLASSES.reduce((s, c, i) => s + w[i] * f(c), 0);
+  const total = spend((c) => pofv('103538', c));
+  brShares[QU[k]] = Object.fromEntries(Object.entries(BR_KINDS).map(([kind, f]) => [kind, spend(f) / total]));
+});
+const jpShares = Object.fromEntries(QU.map((qu, k) => [qu, Object.fromEntries(Object.entries(JP_KINDS).map(([kind, f]) => [kind, f(k) / jpTotal[k]]))]));
+// Neither survey shows paid care apart: it takes the median of the measured countries of the same income level, out of the rest
+for (const [iso3, sh] of [['JPN', jpShares], ['BRA', brShares]]) {
+  const [, donors] = donorsFor(levelOf.get(iso3));
+  QU.forEach((qu, k) => {
+    sh[qu].care = median(donors.map((m) => m.shares[qu].care));
+    sh[qu].other = 1 - KINDS.filter((x) => x !== 'other').reduce((s, x) => s + sh[qu][x], 0);
+    if (sh[qu].other < 0) {
+      throw new Error(iso3 + ': kinds above the total in fifth ' + (k + 1));
+    }
+  });
+}
+const JP_WORDS = { food_home: 'food less meals outside the home', eat_out: 'meals outside the home', travel: 'transportation and communication less private transport and communication (fares)', leisure: 'recreational services (they include package tours and lodging)', care: 'not shown apart: the median of the measured high-income countries', rent: 'rents for dwelling and land (owners count nothing)', energy: 'fuel, light and water less water', goods: 'furniture and utensils, clothing and footwear, medicines, and culture and recreation less recreational services', other: 'the rest' };
+const BR_WORDS = { food_home: 'food (2.1.1) times the share eaten at home (table 6972)', eat_out: 'food (2.1.1) times the share eaten out (table 6972)', travel: 'occasional trips (2.1.4.6) and urban transport (2.1.4.1)', leisure: 'recreation and sports (2.1.8.4)', care: 'not shown apart: the median of the measured upper-middle income countries', rent: 'rent, paid or that owners save (2.1.2.1)', energy: 'electricity and household gas (2.1.2.3.1, 2.1.2.3.5)', goods: 'clothing, furniture, appliances, cleaning goods, vehicles, medicines, tobacco, toys, phones and books', other: 'the rest' };
+const SURVEY = {
+  JPN: { source: 'stat_japan_fies', year: 2023, sh: jpShares, where: (k, kind) => 'Japan Statistical Yearbook 2025, table 22-2 (Family Income and Expenditure Survey, two-or-more-person households, 2023), yearly income fifth ' + 'I II III IV V'.split(' ')[k] + ': ' + JP_WORDS[kind] + ', over consumption expenditures less money gifts and remittances' },
+  BRA: { source: 'ibge_pof', year: 2018, sh: brShares, where: (k, kind) => 'IBGE POF 2017-2018, tables 6715, 6972 and 6977: seven classes of family income weighted to fifth ' + (k + 1) + ' of families by their number: ' + BR_WORDS[kind] + ', over consumption spending (2.1)' },
+};
+for (const [iso3, s] of Object.entries(SURVEY)) {
+  // these replace the estimate made above
+  for (let i = shareFacts.length - 1; i >= 0; i--) {
+    if (shareFacts[i].startsWith(iso3 + ',' + SHARE + ',')) {
+      shareFacts.splice(i, 1);
+    }
+  }
+  QU.forEach((qu, k) => {
+    for (const band of FIFTHS[k]) {
+      for (const kind of KINDS) {
+        const quality = kind === 'care' || kind === 'other' || iso3 === 'BRA' ? 'estimated' : 'measured';
+        const method = quality === 'measured' ? 'm_spending_share_by_band' : 'm_spending_share_survey_estimate';
+        shareFacts.push([iso3, SHARE, band + '|' + kind, r3(s.sh[qu][kind]), 'share', s.year, s.source, q(s.where(k, kind)), quality, method, NOTE].join(','));
+      }
+    }
+  });
+}
+
+// Checks: the kinds of each band add up to 1, every share in range
 const sums = new Map();
 for (const f of shareFacts) {
   const [iso3, , cat, value] = f.split(',');
@@ -597,6 +729,8 @@ const sources = [
   ['bls_ce_quintiles_2023', 'Consumer Expenditure Surveys 2023, Table 1101: quintiles of income before taxes, annual expenditure means', 'U.S. Bureau of Labor Statistics', CE_2023, today, 'Public domain (U.S. federal government work); read from the Internet Archive copy because bls.gov refuses scripts'],
   ['ons_family_spending', 'Family spending in the UK, workbook 1: detailed expenditure and trends, financial years ending 2024 and 2025', 'Office for National Statistics', 'https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/datasets/familyspendingworkbook1detailedexpenditureandtrends', today, 'quoted for figures, under the Open Government Licence v3.0'],
   ['eurostat_hbs_levels', 'Household budget survey: mean consumption expenditure per adult equivalent by income quintile, in purchasing power standards (hbs_exp_t133)', 'Eurostat', 'https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t133/default/table', today, 'Eurostat reuse policy: free with attribution'],
+  ['stat_japan_fies', 'Japan Statistical Yearbook 2025, table 22-2: monthly disbursements per household by yearly income quintile group (two-or-more-person households), Family Income and Expenditure Survey', 'Statistics Bureau of Japan', JP_URL, today, 'quoted for figures, under the Government of Japan Standard Terms of Use'],
+  ['ibge_pof', 'Pesquisa de Orçamentos Familiares 2017-2018: tables 6715, 6972 and 6977 (spending and number of families by class of family income)', 'IBGE, Brazilian Institute of Geography and Statistics', 'https://sidra.ibge.gov.br/pesquisa/pof/tabelas', today, 'quoted for figures; IBGE allows reuse with the source named'],
   ['eurostat_nama_pe', 'Population and employment, national accounts (nama_10_pe)', 'Eurostat', 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_pe/default/table', today, 'Eurostat reuse policy: free with attribution'],
 ];
 writeFileSync('data/facts/labour_buys.csv', head + '\n' + [...facts, ...shareFacts].join('\n') + '\n');

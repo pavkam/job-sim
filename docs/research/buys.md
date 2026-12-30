@@ -42,7 +42,9 @@ Facts: `spending_share_by_band` (category `<band>|<kind>`) in the same files. Ef
 - **Measured:** 33 European countries (Eurostat household budget survey, newest of 2020, 2015 and 2010) and the US (BLS CE 2023, Table 1101).
 - **US housing:** owners count what they pay, not the rent they save, so the US housing share is lower than Europe's.
 - **Everyone else:** the median of the measured countries of the same income level, scaled to add up to 1, marked estimated. Poorer countries take the upper-middle median (Montenegro, North Macedonia, Serbia, Türkiye, Kosovo).
-- **Brazil, Japan and India** are next. Their surveys are read but not yet in.
+- **Japan** (Family Income and Expenditure Survey 2023, yearly income fifths, Statistical Yearbook table 22-2): coarser groups. Leisure services include package tours and lodging, owners count no housing cost, and paid care is not shown, so it takes the high-income median.
+- **Brazil** (POF 2017-2018, IBGE tables 6715, 6972, 6977): seven classes of family income, weighted into fifths by their number of families, so marked estimated. Food is split into home and out by table 6972; paid care takes the upper-middle median.
+- **India** keeps the estimate: the HCES 2023-24 report gives spending by class and item groups only for all households or by state, never both together. The split exists only in the unit-level data, which needs a sign-up.
 
 ## How each half cuts
 When a household's total spending is 1% lower, by how many percent each kind is lower. The value is measured between neighbouring fifths of the same country and year: median over 33 countries, with the middle half as the range. Lower is fifths 1 to 3, upper is 3 to 5.
