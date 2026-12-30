@@ -68,6 +68,7 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
     'employment_by_sector',
     'unemployment_rate',
     'informal_share',
+    'informal_share_nonfarm',
   ],
   labourIncome: [
     'gdp',

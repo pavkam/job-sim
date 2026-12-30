@@ -90,6 +90,8 @@ export function findProblems(data: Data): string[] {
 
   const sourceIds = unique(sources, 'source_id', say);
   const methodIds = unique(methods, 'method_id', say);
+  // The later of two rows would win unseen: a merge once brought all formulas of the day before back that way.
+  unique(data.tables.formulas, 'method_id', say);
   for (const row of sources) {
     for (const column of ['title', 'publisher', 'url', 'licence']) {
       if ((row.cells[column] ?? '') === '') {

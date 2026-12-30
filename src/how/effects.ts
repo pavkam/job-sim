@@ -210,6 +210,30 @@ const SAID: Readonly<Record<string, Said>> = {
     percent,
     'Some years after losing a formal job, # of people work informally; the others are out of work.',
   ],
+  automation_cost_share_robots: [
+    percent,
+    'A robot costs a company about # of the yearly pay of the work it takes over.',
+  ],
+  automation_cost_share_ai: [
+    percent,
+    'AI costs a company about # of the yearly pay of the work it takes over. This one is our estimate.',
+  ],
+  nairu_follow_speed: [
+    percent,
+    'While unemployment stays high, the level it settles back to closes # of the gap each year, so weak demand pushes prices down less and less.',
+  ],
+  fisher_consumption_elasticity: [
+    plain,
+    'When prices end up 1% lower than people expected, spending falls by about #%, because those who owe now owe more in real terms and they spend more of each dollar than those who are owed.',
+  ],
+  household_debt_payment_rate: [
+    percent,
+    'Households pay off about # of their debt each year, interest and principal together.',
+  ],
+  company_debt_payment_rate: [
+    percent,
+    'Companies pay off about # of their debt each year, interest and principal together.',
+  ],
   informal_pay_gap: [
     percent,
     'The same person earns # less an hour in informal work than in a formal job.',
@@ -298,7 +322,6 @@ const SAID: Readonly<Record<string, Said>> = {
     times,
     'People in this kind of work lose their job # as often as the average worker in the US.',
   ],
-  informal_pay_loss: [percent, 'Informal work pays # less than the job they had.'],
   informal_still_looking: [
     percent,
     '# of those who took informal work hold pay down like others who look. Nobody has measured it.',

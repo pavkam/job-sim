@@ -180,7 +180,7 @@ export const CAUSES = {
       from: 'jobsCreated',
       effects: [
         'lasting_pay_loss',
-        'informal_pay_loss',
+        'informal_pay_gap',
         'informal_pay_crowding',
         'informal_absorption_share',
       ],

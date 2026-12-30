@@ -1,15 +1,19 @@
 #!/bin/sh
 # Runs a heavy command on another computer, on the last commit of this branch, and shows the end of what it said. Nothing lands.
-# It goes to the computer for test runs where one is set, else to the hub. To set one, once for each clone:
+# Browser tests go to the computer for test runs where one is set, all else to the hub, which has more memory. To set one, once for
+# each clone:
 #   git config team.runner HOST && git config team.runnerRepo /path/to/its/clone && git config team.runnerPath /path/to/its/node/bin
 # Usage: scripts/team/on-hub.sh npx vitest run --project logic src/engine
 set -eu
-if host=$(git config team.runner); then
+case "$*" in *playwright*) host=$(git config team.runner || true) ;; *) host= ;; esac
+if [ -n "$host" ]; then
   repo=$(git config team.runnerRepo)
   # One at a time there. A command from afar reads no shell profile, so the way to its Node is said here.
   settings="HEAVY_SLOTS=1 PATH=$(git config team.runnerPath):/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 else
-  host=$(git config team.hub) && repo=$(git config team.hubRepo) || { echo "Say where the hub is first, see the top of sync.sh." >&2; exit 2; }
+  # On the hub itself nothing needs to travel.
+  host=$(git config team.hub) || exec scripts/team/heavy.sh "$@"
+  repo=$(git config team.hubRepo)
   settings=
 fi
 branch=$(git branch --show-current)

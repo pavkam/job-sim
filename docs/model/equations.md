@@ -199,6 +199,8 @@ Direction and bounds of jobs, pay and benefits ([Losing and finding work](work.m
 
 **W7. Where crowding cuts informal pay more, fewer fall back on it**: for $\kappa_1 < \kappa_2 \le 0$, $I_m(\kappa_1) \le I_m(\kappa_2)$. The fall of pay is evidence (Dix-Carneiro and Kovak 2019); that it slows entry is judgement.
 
+**W8. Falling back on informal work cuts pay by the gap between informal and formal pay once, and by the loss of a job once**: someone who falls back earns $(1 - p)\,\frac{1 - g}{1 - g s}\,k_m$ of the group's usual pay $W = s\,w_i + (1 - s)\,w_f$, which is $(1 - p)\,w_i\,k_m / W$. So with nobody fallen back the average pay is the same for every $s$; at $s = 0$ the cut is $1 - (1 - p)(1 - g)$; before crowding nobody who fell back earns more than $(1 - p)\,W$; and who is hired back from informal work takes $p$ once, on the new job. Identity; $g$ from Bargain and Kwenda (research-2), $p$ = `lasting_pay_loss`.
+
 **W8. After a loss, taxes on pay fall at least as much as labour income and at most as much as its power $\eta_T$.** Income tax follows jobs one for one and pay per job with the elasticity $\eta_T \ge 1$ (`tax_elasticity`), social contributions follow labour income one for one ([The state](state.md#taxes)):
 
 $$

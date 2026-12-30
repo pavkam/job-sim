@@ -249,7 +249,9 @@ const KIND_CODES = {
   care: ['CP124'],
   rent: ['CP041', 'CP042'],
   energy: ['CP045'],
-  goods: ['CP02', 'CP03', 'CP051', 'CP052', 'CP053', 'CP054', 'CP055', 'CP061', 'CP071', 'CP082', 'CP091', 'CP092', 'CP093', 'CP095', 'CP123'],
+  home_repair: ['CP043'],
+  goods_everyday: ['CP02', 'CP03', 'CP054', 'CP055', 'CP061', 'CP093', 'CP095'],
+  goods_durable: ['CP051', 'CP052', 'CP053', 'CP071', 'CP082', 'CP091', 'CP092', 'CP123'],
 };
 const KINDS = [...Object.keys(KIND_CODES), 'other'];
 /** Shares of a fifth's spending by kind, or null where a group is missing. */
@@ -347,7 +349,7 @@ if (Object.keys(measured).length < 30) {
   throw new Error('Eurostat: only ' + Object.keys(measured).length + ' countries with all kinds');
 }
 
-// Budget shares, United States: BLS CE 2023, Table 1101, annual means by fifth of income before taxes
+// United States: BLS CE 2023, Table 1101, read only to check the series below
 const ce = {};
 {
   const rows = xlsxSheet('ce_quintiles_2023.xlsx', 'Table 1101');
@@ -372,29 +374,144 @@ const ceSum = (items) =>
       return s + sign * v;
     }, 0),
   );
+
+// Budget shares, United States: BLS CE annual means by fifth of income before taxes, from the BLS public API (version 1, no key)
+const BLS_API = 'https://api.bls.gov/publicAPI/v1/timeseries/data/';
+const FIFTH_CODES = ['02', '03', '04', '05', '06'];
 const CE_KINDS = {
-  food_home: ['Food at home'],
-  eat_out: ['Food away from home'],
-  travel: ['Other lodging', 'Public and other transportation'],
-  leisure: ['Fees and admissions'],
-  care: ['Household operations', '-Other household expenses'],
-  rent: ['Owned dwellings', 'Rented dwellings'],
-  energy: ['Natural gas', 'Electricity', 'Fuel oil and other fuels'],
-  goods: ['Vehicle purchases (net outlay)', 'Apparel and services', 'Household furnishings and equipment', 'Housekeeping supplies', 'Alcoholic beverages', 'Tobacco products and smoking supplies', 'Reading', 'Drugs', 'Medical supplies', 'Pets, toys, hobbies, and playground equipment'],
+  food_home: ['FOODHOME'],
+  eat_out: ['FOODAWAY'],
+  travel: ['OTHLODGE', 'PUBTRANS'],
+  leisure: ['FEESADM'],
+  care: ['HHOPER', '-HHOTHXPN'],
+  rent: ['OWNDWELL', 'RNTDWELL', '-OWNREPSV', '-OWNREPSP'],
+  energy: ['NATRLGAS', 'ELECTRIC', 'OTHRFUEL'],
+  home_repair: ['OWNREPSV', 'OWNREPSP'],
+  goods_everyday: ['APPAREL', 'HKPGSUPP', 'ALCBEVG', 'TOBACCO', 'READING', 'DRUGS', 'MEDSUPPL', 'PETSPLAY'],
+  goods_durable: ['VEHPURCH', 'HHFURNSH'],
 };
-const ceTotal = ceSum(['Average annual expenditures', '-Personal insurance and pensions', '-Cash contributions']);
+const CE_TOTAL = ['TOTALEXP', '-INSPENSN', '-CASHCONT'];
+const CE_NAMES = {
+  TOTALEXP: 'average annual expenditures',
+  INSPENSN: 'personal insurance and pensions',
+  CASHCONT: 'cash contributions',
+  FOODHOME: 'food at home',
+  FOODAWAY: 'food away from home',
+  OTHLODGE: 'other lodging',
+  PUBTRANS: 'public and other transportation',
+  FEESADM: 'fees and admissions',
+  HHOPER: 'household operations',
+  HHOTHXPN: 'other household expenses',
+  OWNDWELL: 'owned dwellings',
+  RNTDWELL: 'rented dwellings',
+  OWNREPSV: 'maintenance and repair services of owned homes',
+  OWNREPSP: 'maintenance and repair commodities of owned homes',
+  NATRLGAS: 'natural gas',
+  ELECTRIC: 'electricity',
+  OTHRFUEL: 'fuel oil and other fuels',
+  APPAREL: 'apparel and services',
+  HKPGSUPP: 'housekeeping supplies',
+  ALCBEVG: 'alcoholic beverages',
+  TOBACCO: 'tobacco',
+  READING: 'reading',
+  DRUGS: 'drugs',
+  MEDSUPPL: 'medical supplies',
+  PETSPLAY: 'pets, toys, hobbies and playground equipment',
+  VEHPURCH: 'vehicle purchases (net outlay)',
+  HHFURNSH: 'household furnishings and equipment',
+};
+const ceSeriesIds = Object.keys(CE_NAMES).flatMap((it) => FIFTH_CODES.map((f) => 'CXU' + it + 'LB01' + f + 'M'));
+const blsPost = (name, ids, y0, y1) => {
+  if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
+    const body = JSON.stringify({ seriesid: ids, startyear: String(y0), endyear: String(y1) });
+    execFileSync('curl', ['-s', '-f', '-m', '120', '-A', UA, '-X', 'POST', '-H', 'Content-Type: application/json', '--data-binary', body, '-o', RAW + '/' + name, BLS_API]);
+  }
+  const j = JSON.parse(readFileSync(RAW + '/' + name, 'utf8'));
+  if (j.status !== 'REQUEST_SUCCEEDED') {
+    throw new Error('BLS API ' + name + ': ' + j.status + ' ' + j.message.join(' '));
+  }
+  return j.Results.series;
+};
+mkdirSync(RAW + '/cx/api', { recursive: true });
+const ceApi = {};
+for (const [span, y0, y1] of [
+  ['a', 2006, 2015],
+  ['b', 2016, 2025],
+]) {
+  for (let i = 0; i * 25 < ceSeriesIds.length; i++) {
+    for (const s of blsPost('cx/api/' + span + i + '.json', ceSeriesIds.slice(i * 25, i * 25 + 25), y0, y1)) {
+      for (const d of s.data) {
+        (ceApi[s.seriesID] ??= {})[d.year] = Number(d.value);
+      }
+    }
+  }
+}
+const cpiMonths = blsPost('cx/api/cpi.json', ['CUUR0000SA0'], 2006, 2015)[0].data;
+/** Consumer prices (CPI-U, all items, US city average), the mean of the twelve months of a year */
+const cpi = (y) => {
+  const m = cpiMonths.filter((d) => d.year === String(y) && /^M(0[1-9]|1[0-2])$/.test(d.period)).map((d) => Number(d.value));
+  if (m.length !== 12) {
+    throw new Error('BLS CPI-U: ' + m.length + ' months in ' + y);
+  }
+  return m.reduce((a, b) => a + b, 0) / 12;
+};
+const ceAt = (items, y) =>
+  FIFTH_CODES.map((f, k) =>
+    items.reduce((s, it) => {
+      const [code, sign] = it.startsWith('-') ? [it.slice(1), -1] : [it, 1];
+      const v = ceApi['CXU' + code + 'LB01' + f + 'M']?.[String(y)];
+      if (!Number.isFinite(v)) {
+        throw new Error('BLS CE ' + y + ': no mean for ' + code + ' in fifth ' + (k + 1));
+      }
+      return s + sign * v;
+    }, 0),
+  );
+const ceWords = (items) => items.map((it) => (it.startsWith('-') ? '- ' + CE_NAMES[it.slice(1)] : '+ ' + CE_NAMES[it])).join(' ').replace(/^\+ /, '');
+// The series and the published table must be the same numbers
+ceSum(['Average annual expenditures']).forEach((v, k) => {
+  const api = ceAt(['TOTALEXP'], 2023)[k];
+  if (Math.abs(api / v - 1) > 0.002) {
+    throw new Error('BLS CE 2023, fifth ' + (k + 1) + ': series ' + api + ' but Table 1101 ' + v);
+  }
+});
+const ceTotal = ceAt(CE_TOTAL, 2023);
 const usShares = {};
 QU.forEach((qu, k) => {
   const row = {};
   let sum = 0;
   for (const [kind, items] of Object.entries(CE_KINDS)) {
-    row[kind] = ceSum(items)[k] / ceTotal[k];
+    row[kind] = ceAt(items, 2023)[k] / ceTotal[k];
     sum += row[kind];
   }
   row.other = 1 - sum;
   usShares[qu] = row;
 });
 measured.USA = { shares: usShares, totals: ceTotal, us: true };
+
+// Third reading: the US in 2007-2010, in prices of 2007; home repairs are read only from 2010 on, so they stay with housing here
+const usSlump = (() => {
+  const real = cpi(2007) / cpi(2010);
+  const out = { real };
+  for (const [half, ks] of Object.entries({ lower: [0, 1], upper: [3, 4] })) {
+    const sum = (items, y) => ks.reduce((s, k) => s + ceAt(items, y)[k], 0) * (y === 2010 ? real : 1);
+    const fall = sum(CE_TOTAL, 2010) / sum(CE_TOTAL, 2007);
+    const row = { fall: fall - 1, home_repair: null };
+    let a = 0;
+    let b = 0;
+    for (const [kind, items] of Object.entries(CE_KINDS)) {
+      if (kind === 'home_repair') {
+        continue;
+      }
+      const its = kind === 'rent' ? ['OWNDWELL', 'RNTDWELL'] : items;
+      a += sum(its, 2007);
+      b += sum(its, 2010);
+      row[kind] = Math.log(sum(its, 2010) / sum(its, 2007)) / Math.log(fall);
+    }
+    row.other = Math.log((sum(CE_TOTAL, 2010) - b) / (sum(CE_TOTAL, 2007) - a)) / Math.log(fall);
+    out[half] = row;
+  }
+  return out;
+})();
 
 // How each kind moves with total spending, from one fifth to the next (lower half: fifths 1 to 3, upper: 3 to 5)
 const steps = (sh, totals, kind) =>
@@ -485,9 +602,9 @@ for (const [iso3, m] of Object.entries(measured)) {
     for (const band of FIFTHS[k]) {
       for (const kind of KINDS) {
         const loc = m.us
-          ? 'BLS CE 2023, Table 1101, fifth ' + (k + 1) + ' of income before taxes: ' + (kind === 'other' ? 'the rest' : CE_KINDS[kind].join(' + ').replaceAll('+ -', '- ')) + ', over average annual expenditures less personal insurance, pensions and cash contributions'
+          ? 'BLS CE 2023 annual means, series CXU<item>LB010' + (k + 2) + 'M (fifth ' + (k + 1) + ' of income before taxes): ' + (kind === 'other' ? 'the rest' : ceWords(CE_KINDS[kind])) + ', over average annual expenditures less personal insurance, pensions and cash contributions'
           : LOC_EU(m).replace('#', String(k + 1)) + ' (' + (kind === 'other' ? 'the rest' : KIND_CODES[kind].join(' + ')) + ')';
-        shareFacts.push([iso3, SHARE, band + '|' + kind, r3(m.shares[qu][kind]), 'share', m.us ? 2023 : m.time, m.us ? 'bls_ce_quintiles_2023' : 'eurostat_hbs', q(loc), 'measured', 'm_spending_share_by_band', NOTE].join(','));
+        shareFacts.push([iso3, SHARE, band + '|' + kind, r3(m.shares[qu][kind]), 'share', m.us ? 2023 : m.time, m.us ? 'bls_api_ce' : 'eurostat_hbs', q(loc), 'measured', 'm_spending_share_by_band', NOTE].join(','));
       }
     }
   });
@@ -551,7 +668,9 @@ const JP_KINDS = {
   leisure: (k) => jpv('Recreational services')[k],
   rent: (k) => jpv('Rents for dwelling and land')[k],
   energy: (k) => jpv('Fuel, light and water charges')[k] - jpv('Water and sewerage charges')[k],
-  goods: (k) => jpv('Furniture and household utensils')[k] + jpv('Clothing and footwear')[k] + jpv('Medicines')[k] + jpv('Culture and recreation')[k] - jpv('Recreational services')[k],
+  home_repair: (k) => jpv('Housing')[k] - jpv('Rents for dwelling and land')[k],
+  goods_everyday: (k) => jpv('Clothing and footwear')[k] + jpv('Medicines')[k] + jpv('Culture and recreation')[k] - jpv('Recreational services')[k],
+  goods_durable: (k) => jpv('Furniture and household utensils')[k],
 };
 // Brazil: reais a month per family by income class, and families per class
 const pofTable = (name, variable) => {
@@ -600,7 +719,9 @@ const BR_KINDS = {
   leisure: (c) => pofv('8016', c),
   rent: (c) => pofv('103541', c),
   energy: (c) => pofv('8018', c) + pofv('8022', c),
-  goods: (c) => pofv('103554', c) + pofv('8026', c) + pofv('111442', c) + pofv('8025', c) + pofv('103566', c) + pofv('103575', c) + pofv('103598', c) + pofv('103593', c) + pofv('103594', c) + pofv('8015', c),
+  home_repair: (c) => pofv('8024', c),
+  goods_everyday: (c) => pofv('103554', c) + pofv('8025', c) + pofv('103575', c) + pofv('103598', c) + pofv('103593', c) + pofv('8015', c),
+  goods_durable: (c) => pofv('8026', c) + pofv('111442', c) + pofv('103566', c) + pofv('103594', c),
 };
 const brShares = {};
 fifthWeights.forEach((w, k) => {
@@ -620,8 +741,8 @@ for (const [iso3, sh] of [['JPN', jpShares], ['BRA', brShares]]) {
     }
   });
 }
-const JP_WORDS = { food_home: 'food less meals outside the home', eat_out: 'meals outside the home', travel: 'transportation and communication less private transport and communication (fares)', leisure: 'recreational services (they include package tours and lodging)', care: 'not shown apart: the median of the measured high-income countries', rent: 'rents for dwelling and land (owners count nothing)', energy: 'fuel, light and water less water', goods: 'furniture and utensils, clothing and footwear, medicines, and culture and recreation less recreational services', other: 'the rest' };
-const BR_WORDS = { food_home: 'food (2.1.1) times the share eaten at home (table 6972)', eat_out: 'food (2.1.1) times the share eaten out (table 6972)', travel: 'occasional trips (2.1.4.6) and urban transport (2.1.4.1)', leisure: 'recreation and sports (2.1.8.4)', care: 'not shown apart: the median of the measured upper-middle income countries', rent: 'rent, paid or that owners save (2.1.2.1)', energy: 'electricity and household gas (2.1.2.3.1, 2.1.2.3.5)', goods: 'clothing, furniture, appliances, cleaning goods, vehicles, medicines, tobacco, toys, phones and books', other: 'the rest' };
+const JP_WORDS = { food_home: 'food less meals outside the home', eat_out: 'meals outside the home', travel: 'transportation and communication less private transport and communication (fares)', leisure: 'recreational services (they include package tours and lodging)', care: 'not shown apart: the median of the measured high-income countries', rent: 'rents for dwelling and land (owners count nothing)', energy: 'fuel, light and water less water', home_repair: 'housing less rents (repairs and upkeep)', goods_everyday: 'clothing and footwear, medicines, and culture and recreation less recreational services (this includes TVs, computers, toys and books)', goods_durable: 'furniture and household utensils (cars are not shown apart from their running costs and stay in the rest)', other: 'the rest' };
+const BR_WORDS = { food_home: 'food (2.1.1) times the share eaten at home (table 6972)', eat_out: 'food (2.1.1) times the share eaten out (table 6972)', travel: 'occasional trips (2.1.4.6) and urban transport (2.1.4.1)', leisure: 'recreation and sports (2.1.8.4)', care: 'not shown apart: the median of the measured upper-middle income countries', rent: 'rent, paid or that owners save (2.1.2.1)', energy: 'electricity and household gas (2.1.2.3.1, 2.1.2.3.5)', home_repair: 'upkeep of the home (2.1.2.4)', goods_everyday: 'clothing (2.1.3), cleaning goods, medicines, tobacco, toys and games, books and magazines', goods_durable: 'furniture and household articles, appliances, vehicles bought, phones and accessories', other: 'the rest' };
 const SURVEY = {
   JPN: { source: 'stat_japan_fies', year: 2023, sh: jpShares, where: (k, kind) => 'Japan Statistical Yearbook 2025, table 22-2 (Family Income and Expenditure Survey, two-or-more-person households, 2023), yearly income fifth ' + 'I II III IV V'.split(' ')[k] + ': ' + JP_WORDS[kind] + ', over consumption expenditures less money gifts and remittances' },
   BRA: { source: 'ibge_pof', year: 2018, sh: brShares, where: (k, kind) => 'IBGE POF 2017-2018, tables 6715, 6972 and 6977: seven classes of family income weighted to fifth ' + (k + 1) + ' of families by their number: ' + BR_WORDS[kind] + ', over consumption spending (2.1)' },
@@ -662,7 +783,7 @@ if (shareChecks.some((c) => c.includes('differs_open'))) {
 }
 
 // Effects: how each half cuts each kind when its own spending falls
-const WORDS = { food_home: 'food for home', eat_out_cheap: 'fast food, take-away and canteens', eat_out_full: 'restaurants with table service', travel: 'travel and holidays (fares, hotels, package holidays)', leisure: 'sport, culture and entertainment', care: 'paid care and help at home', rent: 'housing (rent, or the rent an owner saves)', energy: 'energy at home', goods: 'goods (clothes, furniture, appliances, cars, electronics, medicines)', other: 'everything else (health care, education, insurance, phones, personal care, car running costs)' };
+const WORDS = { food_home: 'food for home', eat_out_cheap: 'fast food, take-away and canteens', eat_out_full: 'restaurants with table service', travel: 'travel and holidays (fares, hotels, package holidays)', leisure: 'sport, culture and entertainment', care: 'paid care and help at home', rent: 'housing (rent, or the rent an owner saves)', energy: 'energy at home', home_repair: 'repairs and upkeep of the home (work and materials)', goods_everyday: 'everyday goods (clothes and shoes, medicines, drink and tobacco, cleaning goods, books, pets and garden)', goods_durable: 'goods that can wait (cars, furniture, appliances, electronics, jewellery, sports equipment)', other: 'everything else (health care, education, insurance, phones, personal care, car running costs)' };
 const r2 = (v) => Math.round(v * 100) / 100;
 const effects = [];
 for (const kind of Object.keys(WORDS)) {
@@ -672,19 +793,21 @@ for (const kind of Object.keys(WORDS)) {
     const base = split ? 'eat_out' : kind;
     const usGrad = gradient[base + '_' + half].us;
     const gr = greece[half][base];
+    const us2 = usSlump[half][base];
     const halfWords = half === 'lower' ? 'the poorer half (fifths 1 and 2 and half of 3)' : 'the richer half (half of fifth 3, fifths 4 and 5)';
     const locator =
       'Our calculation (scripts/data/labour_buys.mjs): Eurostat hbs_str_t223 and hbs_exp_t133, ' + g.n + ' steps between neighbouring fifths in ' + europe.length + ' countries, median and middle half. ' +
       (split ? 'Eating out as a whole ' + r2(gradient['eat_out_' + half].med) + ', times ' + r2(g.ratio) + ' for this part, from BLS CE series 190400/190500 (2022-2023) and ONS table 3.1E5 (2023-2025). ' : '') +
-      'Second readings: BLS CE 2023 Table 1101 ' + (Number.isFinite(usGrad) ? r2(usGrad) : 'not read') + '; Greece 2010-2015, ' + (half === 'lower' ? 'fifths 1-2' : 'fifths 4-5') + ' ' + (Number.isFinite(gr) ? r2(gr) : 'not read') + ' (their spending ' + Math.round(greece[half].fall * 100) + '%)';
+      'Second readings: BLS CE 2023 between fifths ' + (Number.isFinite(usGrad) ? r2(usGrad) : 'not read') + '; Greece 2010-2015, ' + (half === 'lower' ? 'fifths 1-2' : 'fifths 4-5') + ' ' + (Number.isFinite(gr) ? r2(gr) : 'not read') + ' (their spending ' + Math.round(greece[half].fall * 100) + '%); US 2007-2010 in prices of 2007 (CPI-U), ' + (half === 'lower' ? 'fifths 1-2' : 'fifths 4-5') + ' ' + (Number.isFinite(us2) ? r2(us2) : 'not read, home repairs are shown only from 2010') + ' (their spending ' + Math.round(usSlump[half].fall * 100) + '%)';
     const confidence = g.n >= 40 && Math.abs((usGrad ?? g.med) - g.med) < 0.6 ? 'medium' : 'low';
     const note =
       'When households in ' + halfWords + ' spend 1% less in all, they spend about ' + r2(g.med) + '% less on ' + WORDS[kind] + '. ' +
       'Measured as the difference between richer and poorer households at one time, not over a slump; in a short slump, eating out and travel fell less steeply in Greece. ' +
+      (Number.isFinite(us2) ? 'In the US from 2007 to 2010, when these fifths spent ' + Math.round(-usSlump[half].fall * 100) + '% less, it moved ' + r2(us2) + '% per 1%' + (us2 > g.hi ? ', more than here: in a slump this purchase is put off' : us2 < g.lo ? ', less than here' : '') + '. ' : '') +
       (kind === 'energy' ? 'In Greece energy rose while spending fell, through higher energy taxes. ' : '') +
       (half === 'upper' ? 'Greece: the richest fifth lost most also because taxes on it rose and because the households counted richest changed. ' : 'Greece: the poorest fifths spent only 4% less, too little to read a cut. ') +
       'Cuts of a household\'s own spending; spending_elasticity_<business>_<rich|poorer> says how a country\'s total moves by kind of business';
-    effects.push(['spending_cut_' + kind + '_' + half, 'household_spending_change', kind + '_spending', 'elasticity', r2(g.med), r2(g.lo), r2(g.hi), '% change in this kind of spending per 1% change in the household\'s total spending', 0, 'WLD', split ? 'eurostat_hbs|bls_ce_series|ons_family_spending' : 'eurostat_hbs|eurostat_hbs_levels|bls_ce_quintiles_2023|eurostat_co3_p3', locator, confidence, note]);
+    effects.push(['spending_cut_' + kind + '_' + half, 'household_spending_change', kind + '_spending', 'elasticity', r2(g.med), r2(g.lo), r2(g.hi), '% change in this kind of spending per 1% change in the household\'s total spending', 0, 'WLD', split ? 'eurostat_hbs|bls_ce_series|ons_family_spending' : 'eurostat_hbs|eurostat_hbs_levels|bls_api_ce|bls_cpi|eurostat_co3_p3', locator, confidence, note]);
   }
 }
 
@@ -726,6 +849,8 @@ const SPENDING_KINDS = 'kind,sector,share,coicop\n' + mapRows.join('\n') + '\n';
 
 const sources = [
   ['bls_ce_series', 'Consumer Expenditure Surveys, annual means by fifth of income before taxes (time series database)', 'U.S. Bureau of Labor Statistics', BLS_CX, today, 'Public domain (U.S. federal government work); read from the Internet Archive copy because bls.gov refuses scripts'],
+  ['bls_api_ce', 'Consumer Expenditure Surveys, annual means by fifth of income before taxes, series CXU<item>LB0102M to LB0106M, read through the BLS public data API (version 1)', 'U.S. Bureau of Labor Statistics', BLS_API, today, 'Public domain (U.S. federal government work)'],
+  ['bls_cpi', 'Consumer Price Index for all urban consumers (CPI-U), all items, US city average, series CUUR0000SA0, read through the BLS public data API (version 1)', 'U.S. Bureau of Labor Statistics', BLS_API, today, 'Public domain (U.S. federal government work)'],
   ['bls_ce_quintiles_2023', 'Consumer Expenditure Surveys 2023, Table 1101: quintiles of income before taxes, annual expenditure means', 'U.S. Bureau of Labor Statistics', CE_2023, today, 'Public domain (U.S. federal government work); read from the Internet Archive copy because bls.gov refuses scripts'],
   ['ons_family_spending', 'Family spending in the UK, workbook 1: detailed expenditure and trends, financial years ending 2024 and 2025', 'Office for National Statistics', 'https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/datasets/familyspendingworkbook1detailedexpenditureandtrends', today, 'quoted for figures, under the Open Government Licence v3.0'],
   ['eurostat_hbs_levels', 'Household budget survey: mean consumption expenditure per adult equivalent by income quintile, in purchasing power standards (hbs_exp_t133)', 'Eurostat', 'https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t133/default/table', today, 'Eurostat reuse policy: free with attribution'],

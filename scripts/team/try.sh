@@ -19,4 +19,6 @@ else
   npm ci --silent --no-audit --no-fund
 fi
 npm run --silent data >/dev/null
+# A port of its own, since browser tests of others may run beside this.
+export E2E_PORT="${E2E_PORT:-$((5200 + $$ % 700))}"
 "$@"

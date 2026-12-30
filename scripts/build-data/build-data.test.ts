@@ -140,6 +140,14 @@ describe('the data rules', () => {
     expect(cited({ title: 'Another' })).toHaveLength(1);
   });
 
+  it('refuse two formulas for one method', () => {
+    const formula = { method_id: 'm', formula_tex: 'a = b', where: '' };
+    const problemsWith = (...formulas: Record<string, string>[]) =>
+      findProblems(dataWith({ formulas: rows(...formulas) }));
+    expect(problemsWith(formula)).toEqual([]);
+    expect(problemsWith(formula, { ...formula, formula_tex: 'a = c' })).toHaveLength(1);
+  });
+
   it('refuse the same record twice, and parts that miss the whole', () => {
     expect(findProblems(dataWith({ facts: rows(fact, fact) }))).toHaveLength(1);
     const share = { indicator: 'employment_by_group', unit: 'share', value: '0.4' };

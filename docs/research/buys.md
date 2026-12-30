@@ -38,11 +38,11 @@ Of what one income tenth spends on eating out, the share that goes to cheap plac
 Facts: `spending_share_by_band` (category `<band>|<kind>`) in the same files. Effects: `spending_cut_<kind>_<lower|upper>` in `data/effects/labour_buys.csv`. Kinds onto our kinds of business: `data/taxonomy/spending_kinds.csv`, with shares adding up to 1 for each kind and the same weights as `spending_bands.mjs`.
 
 ## Shares
-- **Nine kinds:** food for home, eating out, travel and holidays, sport, culture and entertainment, paid care (home help, nurseries, care homes), housing, energy at home, goods, and everything else. Eating out is split further by `eating_out_cheap_share_by_band`.
-- **Measured:** 33 European countries (Eurostat household budget survey, newest of 2020, 2015 and 2010) and the US (BLS CE 2023, Table 1101).
+- **Eleven kinds:** food for home, eating out, travel and holidays, sport, culture and entertainment, paid care (home help, nurseries, care homes), housing, energy at home, repairs and upkeep of the home, everyday goods (clothes and shoes, medicines, drink and tobacco, cleaning goods, books), goods that can wait (cars, furniture, appliances, electronics, jewellery, sports equipment), and everything else. Eating out is split further by `eating_out_cheap_share_by_band`.
+- **Measured:** 33 European countries (Eurostat household budget survey, newest of 2020, 2015 and 2010) and the US (BLS CE 2023, its published series read through the BLS API, which needs no key; they equal Table 1101). US repairs count owners only.
 - **US housing:** owners count what they pay, not the rent they save, so the US housing share is lower than Europe's.
 - **Everyone else:** the median of the measured countries of the same income level, scaled to add up to 1, marked estimated. Poorer countries take the upper-middle median (Montenegro, North Macedonia, Serbia, Türkiye, Kosovo).
-- **Japan** (Family Income and Expenditure Survey 2023, yearly income fifths, Statistical Yearbook table 22-2): coarser groups. Leisure services include package tours and lodging, owners count no housing cost, and paid care is not shown, so it takes the high-income median.
+- **Japan** (Family Income and Expenditure Survey 2023, yearly income fifths, Statistical Yearbook table 22-2): coarser groups. Leisure services include package tours and lodging, owners count no housing cost, and paid care is not shown, so it takes the high-income median. Cars sit with their running costs, so goods that can wait are too small.
 - **Brazil** (POF 2017-2018, IBGE tables 6715, 6972, 6977): seven classes of family income, weighted into fifths by their number of families, so marked estimated. Food is split into home and out by table 6972; paid care takes the upper-middle median.
 - **India** keeps the estimate: the HCES 2023-24 report gives spending by class and item groups only for all households or by state, never both together. The split exists only in the unit-level data, which needs a sign-up.
 
@@ -59,19 +59,26 @@ When a household's total spending is 1% lower, by how many percent each kind is 
 | Paid care | 1.98 (1 to 2.36) | 2.42 (0.42 to 4.76) |
 | Housing | 0.41 (-0.54 to 0.72) | 0.37 (-0.47 to 0.67) |
 | Energy at home | 0.23 (-0.16 to 0.58) | 0.13 (-0.24 to 0.36) |
-| Goods | 1.41 (1.19 to 1.82) | 1.52 (1.24 to 1.83) |
+| Repairs and upkeep of the home | 1.61 (0.58 to 2.7) | 1.35 (0.17 to 2.75) |
+| Everyday goods | 1.21 (0.82 to 1.48) | 1.09 (0.8 to 1.35) |
+| Goods that can wait | 2.52 (1.55 to 3.14) | 2.38 (1.56 to 3.24) |
 | Everything else | 1.6 (1.22 to 2.02) | 1.24 (0.97 to 1.49) |
 
 - **Eating out split:** within eating out, cheap places move about 0.8 to 0.9 times as much as eating out as a whole, and table service 1.1 to 1.2 times (US series and UK table). So a richer household that cuts back cuts restaurants more than fast food.
 - **Second reading, the US 2023 table by fifth:**
-  - Goods (1.40 and 1.26) and energy (0.56 and 0.51) agree.
+  - Energy (0.56 and 0.51) agrees.
   - Food for home is a little higher (0.77 and 0.68).
   - Eating out is lower (1.23 and 1.29), travel lower (1.43 and 1.95), sport and culture higher (2.05 and 2.22).
 - **Second reading, Greece 2010-2015,** a real slump (spending per person -12%), upper two fifths, whose spending fell 18%:
-  - Goods 1.56 and housing 0.25 agree.
+  - Goods that can wait 2.32, everyday goods 1.10 and housing 0.25 agree.
   - Eating out 1.33 and travel 0.86 fell less steeply than the gradient between fifths, as short slumps usually do.
   - Food for home held (-0.14).
   - Energy rose despite the fall (-0.96) because energy taxes went up.
+- **Third reading, the US 2007-2010** in prices of 2007 (CPI-U), BLS series by fifth. Fifths 4-5 spent 9% less, fifths 1-2 5% less:
+  - Goods that can wait fell hardest: 2.83 for fifths 4-5, 6.1 for fifths 1-2 (new cars and furniture are put off).
+  - Everyday goods 1.2 for fifths 4-5; for fifths 1-2 they held (-0.31), as did food for home and energy.
+  - Housing 0.84 to 1.01 and the rest 0.39 to 0.68: rents and mortgage interest are not cut in three years.
+  - The fifths are not the same households in both years, and repairs are not shown before 2010.
 - **Greece cautions:** the richest fifth lost most also because taxes on it rose, and because the households counted richest after the slump are not the same ones. The poorer fifths spent only 4% less, too little to read.
 - **2020 is left out.** Restaurants and travel stopped then because they were closed, not because people had less.
 

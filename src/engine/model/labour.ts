@@ -109,9 +109,35 @@ export function beginLabour(input: LabourInput) {
    * of each falls by informal_pay_crowding per cent for each per cent more informal workers.
    */
   /** What crowding leaves of the pay in informal work: 1 at the start, 0 where it would feed nobody more. */
+  let crowdPool = 0;
+  let informalBefore = 0;
+  /** Those who fell back and still crowd: newcomers do, and over `informalCrowdingMonths` the customers adjust to them. */
+  const crowding = (): number => Math.max(0, crowdPool + sumOf(informal) - informalBefore);
+  const fade = e.informalCrowdingMonths > 0 ? 1 - 1 / e.informalCrowdingMonths : 1;
+  /**
+   * Those who fall back crowd informal work outside farming, where laid-off people go: ILO's informal share outside agriculture
+   * times the workers outside farming. Where it isn't published, farm work is taken as all informal and the rest is what is left.
+   */
+  const farmJobs = jobs0[GROUP_IDS.indexOf('farming')] ?? 0;
+  const nonFarmShare = factOf(country, 'informal_share_nonfarm')?.value;
+  const nonFarm =
+    nonFarmShare === undefined
+      ? Math.max(0, informal0 - farmJobs)
+      : clamp(nonFarmShare, 0, 1) * Math.max(0, working0 - farmJobs);
+  const crowdedBase = nonFarm > 0 ? nonFarm : informal0;
   const crowded = (): number =>
-    informal0 > 0 ? Math.max(0, 1 + (e.informalCrowding * sumOf(informal)) / informal0) : 0;
-  const informalLost = (): number => 1 - (1 - e.informalLoss) * crowded();
+    crowdedBase > 0 ? Math.max(0, 1 + (e.informalCrowding * crowding()) / crowdedBase) : 0;
+  /**
+   * What someone who fell back earns, as a share of the group's usual pay, before crowding. Two things: losing a job costs
+   * `lasting_pay_loss` whatever comes next, as for those hired again; and informal work pays the same person `informal_pay_gap`
+   * less than formal work. The group's usual pay already mixes both kinds: W = s w_i + (1 - s) w_f with w_i = (1 - g) w_f, so
+   * w_i / W = (1 - g) / (1 - g s). Where all work is formal it is 1 - g; where most is informal, as in India, the usual pay is
+   * mostly informal pay already, and the gap is not counted again on top of it. Who is hired back from there takes
+   * `lasting_pay_loss` on the new job instead, once.
+   */
+  const informalPaid =
+    ((1 - e.payLoss) * (1 - e.informalGap)) / (1 - e.informalGap * fact('informal_share'));
+  const informalLost = (): number => 1 - informalPaid * crowded();
   const crimeRate = (e.crime * fact('theft_rate')) / 100_000 / 12;
   const dropWith = (part: number): number =>
     clamp(e.dropNoIncome - e.dropPerPay * part, 0, e.dropNoIncome);
@@ -1162,6 +1188,8 @@ export function beginLabour(input: LabourInput) {
     jobsPart += stateIncome;
     book.add('labourIncome', month, { jobs: jobsPart, pay: crowdPart + newPart });
     informalOut[month] = sumOf(informal);
+    crowdPool = crowding() * fade;
+    informalBefore = sumOf(informal);
     const paidNow = sumOf(atWork) + sumOf(hiredByState);
     const average = paidNow > 0 ? (labourIncome + paidByState) / paidNow : 0;
     const crowdEach = paidNow > 0 ? (crowdPart / paidNow) * start.payPart : 0;

@@ -42,7 +42,9 @@ const CUT_ON: Readonly<Record<string, string>> = {
   care: 'paid care and help at home',
   rent: 'housing',
   energy: 'energy at home',
-  goods: 'goods such as clothes, furniture, cars and electronics',
+  home_repair: 'repairs and upkeep of the home',
+  goods_everyday: 'everyday goods such as clothes, medicines and cleaning goods',
+  goods_durable: 'goods that can wait, such as cars, furniture, appliances and electronics',
   other: 'everything else',
 };
 const HALVES = { lower: 'poorer', upper: 'richer' } as const;

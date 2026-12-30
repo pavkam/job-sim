@@ -477,7 +477,10 @@ describe('what an answer costs in the end', () => {
       const laidOff = metrics.jobsLostShock.values.at(-1)! + metrics.jobsLostKnockOn.values.at(-1)!;
       return people[NODE_IDS.indexOf('crime')]!.reduce((sum, count) => sum + count, 0) / laidOff;
     };
-    const lostPay = EXAMPLE_EFFECTS.find(({ id }) => id === 'informal_pay_loss')!.default;
+    const strength = (id: string) => EXAMPLE_EFFECTS.find(one => one.id === id)!.default;
+    const [jobLoss, gap] = [strength('lasting_pay_loss'), strength('informal_pay_gap')];
+    // The part of their pay that those who fell back lose, before crowding, where 90% of work is informal.
+    const lostPay = 1 - ((1 - jobLoss) * (1 - gap)) / (1 - gap * 0.9);
     expect(personYears(0.9)).toBeGreaterThan(0.9 * lostPay * personYears(0.1));
   });
 });
