@@ -1,6 +1,6 @@
 # The test bench
 
-Made by npm run bench on 2026-12-30, commit c6046724 ("Past crises by kind of business: under the counting rules, and why profits move"). The engine against what was measured, or against the range of studies. Nothing here passes or fails: a number moves with each change, and history.csv keeps every run. "fitted": one of our numbers was chosen with this in view, so that it fits proves little.
+Made by npm run bench on 2026-12-30, commit dacb48d2 ("wip"). The engine against what was measured, or against the range of studies. Nothing here passes or fails: a number moves with each change, and history.csv keeps every run. "fitted": one of our numbers was chosen with this in view, so that it fits proves little.
 
 | Bench | Case | Figure | Engine | Real | Studies | Distance | |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -146,6 +146,18 @@ Made by npm run bench on 2026-12-30, commit c6046724 ("Past crises by kind of bu
 | crises by lost jobs by kind of business | ESP 2007-2013 | jobs (change, average of the year) | -0.155 | -0.164 |  | 0.009 | fitted |
 | crises by lost jobs by kind of business | ESP 2007-2013 | pay (change, average of the year) | -0.204 | -0.104 |  | -0.100 |  |
 | crises by lost jobs by kind of business | ESP 2007-2013 | profits (change, average of the year) | -0.107 | -0.039 |  | -0.068 |  |
+| crises by missing demand | USA 2007-2009 | gdp (change, average of the year) | -0.020 | -0.025 |  | 0.004 |  |
+| crises by missing demand | USA 2007-2009 | jobs (change, average of the year) | -0.005 | -0.036 |  | 0.031 |  |
+| crises by missing demand | USA 2007-2009 | pay (change, average of the year) | -0.007 | -0.040 |  | 0.033 |  |
+| crises by missing demand | USA 2007-2009 | profits (change, average of the year) | -0.045 | -0.032 |  | -0.013 |  |
+| crises by lost jobs | USA 2007-2009 | gdp (change, average of the year) | -0.019 | -0.025 |  | 0.005 |  |
+| crises by lost jobs | USA 2007-2009 | jobs (change, average of the year) | -0.019 | -0.036 |  | 0.017 | fitted |
+| crises by lost jobs | USA 2007-2009 | pay (change, average of the year) | -0.028 | -0.040 |  | 0.012 |  |
+| crises by lost jobs | USA 2007-2009 | profits (change, average of the year) | -0.005 | -0.032 |  | 0.027 |  |
+| crises by lost jobs by kind of business | USA 2007-2009 | gdp (change, average of the year) | -0.039 | -0.025 |  | -0.015 |  |
+| crises by lost jobs by kind of business | USA 2007-2009 | jobs (change, average of the year) | -0.019 | -0.036 |  | 0.017 | fitted |
+| crises by lost jobs by kind of business | USA 2007-2009 | pay (change, average of the year) | -0.024 | -0.040 |  | 0.016 |  |
+| crises by lost jobs by kind of business | USA 2007-2009 | profits (change, average of the year) | -0.062 | -0.032 |  | -0.030 |  |
 | crises by missing demand | DEU 2008-2009 | gdp (change, average of the year) | -0.055 | -0.056 |  | 0.001 |  |
 | crises by missing demand | DEU 2008-2009 | jobs (change, average of the year) | -0.009 | -0.003 |  | -0.006 |  |
 | crises by missing demand | DEU 2008-2009 | pay (change, average of the year) | -0.012 | -0.014 |  | 0.002 |  |
@@ -157,7 +169,19 @@ Made by npm run bench on 2026-12-30, commit c6046724 ("Past crises by kind of bu
 | crises by lost jobs by kind of business | DEU 2008-2009 | gdp (change, average of the year) | -0.007 | -0.056 |  | 0.049 |  |
 | crises by lost jobs by kind of business | DEU 2008-2009 | jobs (change, average of the year) | -0.002 | -0.003 |  | 0.001 | fitted |
 | crises by lost jobs by kind of business | DEU 2008-2009 | pay (change, average of the year) | -0.002 | -0.014 |  | 0.012 |  |
-| crises by lost jobs by kind of business | DEU 2008-2009 | profits (change, average of the year) | -0.015 | -0.107 |  | 0.092 |  |
+| crises by lost jobs by kind of business | DEU 2008-2009 | profits (change, average of the year) | -0.015 | -0.107 |  | 0.093 |  |
+| crises by missing demand | BRA 2014-2016 | gdp (change, average of the year) | -0.018 | -0.067 |  | 0.049 |  |
+| crises by missing demand | BRA 2014-2016 | jobs (change, average of the year) | -0.004 | -0.023 |  | 0.019 |  |
+| crises by missing demand | BRA 2014-2016 | pay (change, average of the year) | -0.006 | -0.042 |  | 0.036 |  |
+| crises by missing demand | BRA 2014-2016 | profits (change, average of the year) | -0.033 | -0.084 |  | 0.052 |  |
+| crises by lost jobs | BRA 2014-2016 | gdp (change, average of the year) | -0.014 | -0.067 |  | 0.053 |  |
+| crises by lost jobs | BRA 2014-2016 | jobs (change, average of the year) | -0.013 | -0.023 |  | 0.010 | fitted |
+| crises by lost jobs | BRA 2014-2016 | pay (change, average of the year) | -0.019 | -0.042 |  | 0.023 |  |
+| crises by lost jobs | BRA 2014-2016 | profits (change, average of the year) | -0.007 | -0.084 |  | 0.078 |  |
+| crises by lost jobs by kind of business | BRA 2014-2016 | gdp (change, average of the year) | -0.024 | -0.067 |  | 0.043 |  |
+| crises by lost jobs by kind of business | BRA 2014-2016 | jobs (change, average of the year) | -0.013 | -0.023 |  | 0.010 | fitted |
+| crises by lost jobs by kind of business | BRA 2014-2016 | pay (change, average of the year) | -0.014 | -0.042 |  | 0.028 |  |
+| crises by lost jobs by kind of business | BRA 2014-2016 | profits (change, average of the year) | -0.038 | -0.084 |  | 0.046 |  |
 | prices | GRC 2008-2016 | prices at the end against the start | 0.082 | 0.059 |  | 0.023 |  |
 | prices | ESP 2008-2016 | prices at the end against the start | 0.136 | 0.079 |  | 0.057 |  |
 | prices | USA 2007-2012 | prices at the end against the start | 0.099 | 0.107 |  | -0.008 |  |

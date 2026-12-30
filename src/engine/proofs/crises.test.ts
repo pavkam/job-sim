@@ -24,8 +24,14 @@ let made: ReturnType<typeof crisisRuns> | undefined;
 const runs = () => (made ??= crisisRuns(kinds));
 
 describe('a crisis drawn by missing demand', () => {
-  it('is known for Greece, Spain and Germany', async () => {
-    expect((await runs()).map(({ country }) => country.iso3).sort()).toEqual(['DEU', 'ESP', 'GRC']);
+  it('is known for Greece, Spain, Germany, the USA and Brazil', async () => {
+    expect((await runs()).map(({ country }) => country.iso3).sort()).toEqual([
+      'BRA',
+      'DEU',
+      'ESP',
+      'GRC',
+      'USA',
+    ]);
   });
 
   // Identity, the same as H14 and H16 for drawn stories, with the given demand switched on.

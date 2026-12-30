@@ -1,6 +1,6 @@
 # One map of the engine
 
-Who decides what, who pays whom, how sure we are, and in which order the open work goes. Written on 30 December 2026 at commit 97e8d872, with 579 tests of the engine green and four rules marked as open faults (H5, H10, H17, S3). The labels lead to [the equations](equations.md), the numbers to [the open tasks](#the-order).
+Who decides what, who pays whom, how sure we are, and in which order the open work goes. Written on 30 December 2026 at commit 97e8d872, with 579 tests of the engine green and four rules marked as open faults (H5, H10, H17, S3). R5 has come since. The labels lead to [the equations](equations.md), the numbers to [the open tasks](#the-order).
 
 **The marks.** One for each row, the weakest that applies. A known fault in a rule that otherwise holds is named beside it. *Proven*: follows from theory or accounting, and its proof is green today. *Assumed*: the rule holds together, but a step or a number in it is a judgement of ours or one behaviour number from a study. *Wrong*: it breaks theory or accounting, or it is a line drawn through old data, which [our own rule](../decisions/theory-first.md) rules out. *Missing*: theory asks for it and the engine has nothing. A swing is how far GDP moves between the low and the high end of the number ([how measured](effects-by-kind.md)).
 
@@ -42,7 +42,7 @@ Who decides what, who pays whom, how sure we are, and in which order the open wo
 | borrow at the bank's new rate | a cut never reaches the state | the state to its lenders | missing | 879 |
 | pay for care and police | rises with those out of work (H17 fails, F16, F17) | nobody gets it | wrong | 1038 |
 | answer a loss | never saves, whatever it owes | | missing | 877 |
-| **Central bank**: set its rate | people out of work, goods that are short, prices (R1 to R4, V1) | | assumed | 861 |
+| **Central bank**: set its rate | people out of work, goods that are short, prices (R1 to R4, V1); it forgets idle people where machines have worn out ([how](money.md#what-it-leaves-out-for-now)) | | wrong | 1081, 861 |
 | its rate moves spending | a line on GDP, swing 4.7 | should be borrowers to lenders; nobody pays it | wrong | 1033 |
 | how long others expect a rate to last | as long again as it already has; only tests read it so far | | wrong | 879 and 973 |
 | **Abroad**: buy less from us | every dollar not bought is not sold (G1 to G8) | buyer to seller | proven | 1023 is unexplained |
@@ -68,12 +68,12 @@ Yes, where a slump took it. Let the state buy less, up to 6% of GDP after two ye
 | Lane | In this order | Works in |
 | --- | --- | --- |
 | Companies and banks | 873, 874, 995 | `finance.ts`, `output.ts`, `demand.ts` |
-| Money and the world | 1044 with 967, 926, 1023, 1035, 1039, 1040 | `capital.ts`, `labour.ts`, `worth.ts`, `world.ts` |
-| Loans, rate and homes | 1034, 879 with 973, 987, 1033, 1037 | `housing.ts`, `money.ts`, `tenants.ts`, `finance.ts` |
+| Money and the world | 1044 with 967, 863 with 864, 1081 and 1033, 926, 1023, 1035, 1039, 1040 | `capital.ts`, `labour.ts`, `worth.ts`, `world.ts` |
+| Loans, rate and homes | 1034, 879 with 973, 987, 1037 | `housing.ts`, `money.ts`, `tenants.ts`, `finance.ts` |
 | State | 1038, 877, 878 | `state.ts`, `stateDebt.ts` |
 | No rule of the engine | 909, 916, 921, 931, 949, 956, 996, 1026 | data, scripts, app |
 
-**What can really start side by side after step 2:** 873 with 874, 1044, 1038, the rule of 1034, and the last lane. 926, 1023, 1039 and 1040 wait for nobody either, if somebody is free. The rest is one chain: 1044, then 879 with 973, then 987 and 877, then 1033 and 1037. And 878 waits for 926. 967 is a part of 1044, since a place to work and its machine are one decision, with one expected amount of sales. Each on its own makes GDP swing. Which home loans fail is decided in 1034 and then in 987. 874, 995 and 1034 all change `finance.ts`, so they land one after the other. 1033 takes out the line that holds the whole force of the rate, homes among it, so it lands with 987 or after it and never beside the line. After the lanes come 863 with 864, 861, 862, 1036, 534 and 543.
+**What can really start side by side after step 2:** 873 with 874, 1044 with 863 and 864 ([the design](workplaces.md)), 1038, the rule of 1034, and the last lane. 926, 1023, 1039 and 1040 wait for nobody either, if somebody is free. The rest is one chain: 1044, then 879 with 973, then 987 and 877, then 1037. And 878 waits for 926. 967 is a part of 1044, since a place to work and its machine are one decision, with one expected amount of sales. Each on its own makes GDP swing. Which home loans fail is decided in 1034 and then in 987. 874, 995 and 1034 all change `finance.ts`, so they land one after the other. 1044 with 967, 863 with 864, 1081 and 1033 are one set: each is tested alone and all together, and shown once. The bank can't be mended alone, since `rate_on_gdp` would then carry far too much: in Brazil GDP in "AI stops improving" would go from −4.3 to +4.4%. 1033 takes that line out, homes among it, so from then until 987 a cheaper loan doesn't make homes dearer. That is named as missing and not kept as a line. After the lanes come 861, 862, 1036, 534 and 543.
 
 **New from this map:** 1033 to 1040 and 1044. The rules of 1033 and 1034 are written first. How much 1038, 1039 and 1040 move isn't measured.
 

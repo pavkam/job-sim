@@ -43,7 +43,7 @@
   color: var(--ink);
   font-size: var(--text-s);
   font-weight: var(--weight-strong);
-  line-height: 16px;
+  line-height: 15px;
 }
 
 .rowLow b {

@@ -39,7 +39,8 @@ const openersOn = (part: Locator): Promise<Opener[]> =>
           node.setAttribute('data-opener', String(at));
           const said = node.getAttribute('aria-label') ?? '';
           const name = said.startsWith(label) ? said.slice(label.length) : '';
-          const own = name.replace(/,[^,]*$/, '');
+          // A comma with a space, so that a sum like $1,770,000 in a name is not cut.
+          const own = name.replace(/, [^,]*$/, '');
           const textOf = (box: Element) =>
             (box as HTMLElement).innerText
               .replace(/\s+/g, ' ')

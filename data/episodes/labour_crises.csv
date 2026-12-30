@@ -17,7 +17,6 @@ DEU,employment,,38191245,people,2008,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_N
 DEU,workforce,,41291403,people,2008,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 DEU,participation_rate,,0.59087,share,2008,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
 DEU,unemployment_rate,,0.07508,share,2008,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
-DEU,employment_by_sector,agri,0.016236,share,2008,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
 DEU,average_pay,,28871,lcu_per_year_nominal,2008,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BB:5863 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
 DEU,gdp,,3201311468690,usd_per_year,2008,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
 DEU,household_consumption,,0.549754,share_of_gdp,2008,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
@@ -31,7 +30,6 @@ DEU,employment,,38072841,people,2009,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_N
 DEU,workforce,,41329614,people,2009,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 DEU,participation_rate,,0.59211,share,2009,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
 DEU,unemployment_rate,,0.0788,share,2009,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
-DEU,employment_by_sector,agri,0.016421,share,2009,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
 DEU,average_pay,,29601,lcu_per_year_nominal,2009,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BB:5863 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
 DEU,gdp,,3023519974188,usd_per_year,2009,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
 DEU,household_consumption,,0.572238,share_of_gdp,2009,wb_wdi_2,NE.CON.PRVT.ZS,measured,,
@@ -88,7 +86,6 @@ BRA,employment,,92220029,people,2014,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_N
 BRA,workforce,,98900776,people,2014,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 BRA,participation_rate,,0.64039,share,2014,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
 BRA,unemployment_rate,,0.06755,share,2014,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
-BRA,employment_by_sector,agri,0.093065,share,2014,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
 BRA,informal_share,,0.40724,share,2014,ilostat_sdg_informal,SDG_0831_SEX_ECO_RT_A; ECO_AGGREGATE_TOTAL; survey BX:356,measured,,"Informal jobs as a share of all jobs. The survey changes within the span (BX:356 then BX:6355), so the jump between them is a break, not a change."
 BRA,average_pay,,18921,lcu_per_year_nominal,2014,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BX:6355 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
 BRA,gdp,,1868463501662,usd_per_year,2014,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
@@ -103,7 +100,6 @@ BRA,employment,,91999305,people,2015,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_N
 BRA,workforce,,100587463,people,2015,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 BRA,participation_rate,,0.64275,share,2015,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
 BRA,unemployment_rate,,0.08538,share,2015,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
-BRA,employment_by_sector,agri,0.093324,share,2015,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
 BRA,informal_share,,0.40436,share,2015,ilostat_sdg_informal,SDG_0831_SEX_ECO_RT_A; ECO_AGGREGATE_TOTAL; survey BX:356,measured,,"Informal jobs as a share of all jobs. The survey changes within the span (BX:356 then BX:6355), so the jump between them is a break, not a change."
 BRA,average_pay,,20527,lcu_per_year_nominal,2015,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BX:6355 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
 BRA,gdp,,1802212206815,usd_per_year,2015,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"
@@ -118,7 +114,6 @@ BRA,employment,,90087083,people,2016,ilostat_modelled_2026nov,EMP_2EMP_SEX_AGE_N
 BRA,workforce,,101885414,people,2016,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,
 BRA,participation_rate,,0.6429,share,2016,ilostat_modelled_2026nov,EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; AGE_YTHADULT_YGE15,modelled,,Workforce as a share of people aged 15 and over.
 BRA,unemployment_rate,,0.1158,share,2016,ilostat_modelled_2026nov,EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; AGE_YTHADULT_YGE15,modelled,m_unemployment_from_modelled,Calculated from the two ILO modelled series.
-BRA,employment_by_sector,agri,0.097979,share,2016,ilostat_modelled_2026nov,EMP_2EMP_SEX_ECO_NB_A; ECO_SECTOR_AGR over ECO_SECTOR_TOTAL,modelled,m_agri_share_crises,"Share of all workers who work in farming, forestry and fishing."
 BRA,informal_share,,0.36911,share,2016,ilostat_sdg_informal,SDG_0831_SEX_ECO_RT_A; ECO_AGGREGATE_TOTAL; survey BX:6355,measured,,"Informal jobs as a share of all jobs. The survey changes within the span (BX:356 then BX:6355), so the jump between them is a break, not a change."
 BRA,average_pay,,23097,lcu_per_year_nominal,2016,ilostat_earnings,EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BX:6355 (monthly average of employees times 12),measured,,"Nominal local currency, not adjusted for prices; one survey for the whole span."
 BRA,gdp,,1743173232417,usd_per_year,2016,wb_wdi_2,NY.GDP.MKTP.KD,measured,,"Constant 2015 US dollars, so that years can be compared without price rises"

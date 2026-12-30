@@ -515,6 +515,7 @@ DEU,sector_value_added,health,2008,range,,,,agrees,researcher-1,2026-12-30,At mo
 DEU,sector_value_added,social_care,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
 DEU,sector_value_added,arts_sport,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
 DEU,sector_value_added,personal_household,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,agri,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
 DEU,employment_by_sector,mining,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
 DEU,employment_by_sector,mfg_food,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
 DEU,employment_by_sector,mfg_light,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
@@ -542,6 +543,7 @@ DEU,employment_by_sector,health,2008,range,,,,agrees,researcher-1,2026-12-30,At 
 DEU,employment_by_sector,social_care,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
 DEU,employment_by_sector,arts_sport,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
 DEU,employment_by_sector,personal_household,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,agri,2009,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
 DEU,employment_by_sector,mining,2009,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
 DEU,employment_by_sector,mfg_food,2009,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
 DEU,employment_by_sector,mfg_light,2009,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year

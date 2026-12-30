@@ -39,14 +39,14 @@ Measured on 2026-12-30 for the United States over 15 years with 3% of jobs lost 
 | --- | --- | --- |
 | A run today | 86 ms | |
 | The second copy, noting nothing | 101 ms | |
-| The first click on month 120, once the code is loaded | 206 ms, the next four 115 to 156 ms | 30 MB for 311,000 steps |
+| The first click on month 120, once the code is loaded | 201 to 219 ms, the next four 101 to 157 ms | 30 MB for 304,000 steps |
 | Twelve months noted in a row | 365 ms | 148 MB |
 | The start noted too, with its 3 million steps | 0.5 s | 262 MB |
 | How far the clicked number moves with each step, in one pass backwards | 30 to 64 ms | |
 | The number objects of `model/kit` for 311,000 steps with one input | 0.2 to 0.4 s | 264 MB |
 | The same with 300 inputs, only 6,000 steps | 0.2 s | 127 MB |
 
-- All 7,783 values of a run are the same to the last bit in both copies, for the United States and India, and each noted step gives its number when worked out again.
+- With a month noted, every series of the run up to that month is the same to the last bit as today: the United States and India, months 3, 13, 60, 120 and 180, up to 92,853 values. Each noted step gives its number when worked out again. **Both checks are needed.** At first each step was right by itself and the month still differed by a few people: a noted number is an object, so as the key of a map it was never found again. Keys, comparisons and conditions have to read the plain value.
 - The second copy is 17% slower while it notes nothing (27% in India). So it doesn't replace the engine: ranges and the world keep today's. Its code is about 110 KB packed, fetched with the first click.
 - Number objects in the month loop are out: each keeps a list of all inputs it depends on, and in a run these are hundreds.
 - **The notes alone explain nothing.** Tax on pay in month 120 is 71,000 steps, and written out the tax of a single group fills 17,000 characters and more. Steps that mean something need a name in the engine's code, and a test that every shown number comes apart into few named steps. That is the real work, and it can go file by file.

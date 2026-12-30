@@ -23,7 +23,7 @@ import { useEntry } from './useClock';
 /** Narrower phones have no room for "With benefits" over a place. */
 const ROOM_FOR_WITH = 375;
 /** Below this height a row has one line of words. */
-const TWO_LINES = 31;
+const TWO_LINES = 30;
 /** From here on the bar of the pay has room under them. */
 const WITH_BAR = 33;
 
@@ -137,7 +137,9 @@ export function PhoneWords({ run, clock, cast: { layout, peoplePerFigure } }: Pr
             }
             onClick={() => (id === opened ? closeGroup() : openGroup(id))}
           >
-            <b title={GROUP_NAMES[id]}>{ROWS[id]}</b>
+            <b title={GROUP_NAMES[id]}>
+              {name.height >= TWO_LINES ? ROWS[id] : ROWS[id].split(',')[0]}
+            </b>
             <span>
               {formatPeople(run.people[g]![entry]!, 'short', { steady: true })}
               {name.height >= TWO_LINES && `, ${payWords(run, id, entry)}`}
