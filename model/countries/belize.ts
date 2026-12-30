@@ -360,7 +360,7 @@ export const belize = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(3_334_451_638, 2025),
+    gdp: by.economy.gdp.worldBank.of(3_334_451_638, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(6_280_151_222, 2025),
     growth: by.economy.growth.of(0.02917936378, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02, 2031, {
@@ -388,7 +388,7 @@ export const belize = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1672731951, 2025),
     exports: by.economy.exports.worldBank.of(0.5252735141, 2025),
     imports: by.economy.imports.worldBank.of(0.5191034192, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.46187, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.46187, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.9942, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0532, 2023),
     homes: estimatedBy(method.banksFill),
@@ -470,6 +470,7 @@ export const belize = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0, 2026),
   },
 
   farms: {

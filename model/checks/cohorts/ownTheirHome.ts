@@ -1,0 +1,90 @@
+import { check, type Check } from '../../kit/check';
+import * as from from '../../sources';
+
+export const ownTheirHome: readonly Check[] = [
+  check(
+    'range',
+    'agrees',
+    'researcher-2',
+    '2026-12-29',
+    'SCF 2022, family heads 25-64 of the same broad class (HOUSECL 1, my own code): {a}. CPS counts everyone at work in a household that owns its home, adult children living with owning parents included, so it is higher for young cohorts; the SCF figure is one value for the whole class',
+    from.scf2022,
+  ).with(['value', 'off', 'a'], {
+    USA: {
+      health: [0.729, -2.54, 0.729],
+      teachers: [0.729, -3.44, 0.729],
+      software: [0.729, 5.5, 0.729],
+      business_pro: [0.729, -1.49, 0.729],
+      knowledge_other: [0.729, 3.4, 0.729],
+      managers: [0.729, -6.06, 0.729],
+      cashiers: [0.537, -2.36, 0.537],
+      fast_food: [0.537, 6.13, 0.537],
+      hospitality: [0.537, -4.96, 0.537],
+      cleaners: [0.537, 5.92, 0.537],
+      care_workers: [0.537, -7.09, 0.537],
+      farm_sellers: [0.644, -3.45, 0.644],
+      factory: [0.644, -5.29, 0.644],
+      builders: [0.644, -0.62, 0.644],
+      drivers: [0.644, 3.54, 0.644],
+    },
+  }),
+  check(
+    'range',
+    'differs_explained',
+    'researcher-2',
+    '2026-12-29',
+    'SCF 2022, family heads 25-64 of the same broad class (HOUSECL 1, my own code): {a}. CPS counts everyone at work in a household that owns its home, adult children living with owning parents included, so it is higher for young cohorts; the SCF figure is one value for the whole class',
+    from.scf2022,
+  ).with(['value', 'off', 'a'], {
+    USA: {
+      shop_market: [0.537, -19, 0.537],
+      protect_armed: [0.537, -22.62, 0.537],
+      office_clerks: [0.537, -21.72, 0.537],
+      call_centre: [0.537, -14.35, 0.537],
+      farm_labour: [0.644, 14.18, 0.644],
+      labourers: [0.644, 14.18, 0.644],
+    },
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'researcher-2',
+    '2026-12-29',
+    'Worked out again with my own code as the job-weighted mean (weight: employed people, PWCMPWGT) of farm_labour and farm_sellers from data/build/cohorts_dws.json. Same records, so not an independent source',
+  ).with(['value', 'off'], { USA: { farm_workers: [0.598, 0] } }),
+  check(
+    'source_reread',
+    'agrees',
+    'researcher-2',
+    '2026-12-29',
+    'Worked out again with my own code as the job-weighted mean (weight: employed people, PWCMPWGT) of builders and drivers from data/build/cohorts_dws.json. Same records, so not an independent source',
+  ).with(['value', 'off'], { USA: { builders_drivers: [0.635, 0.06] } }),
+  check(
+    'source_reread',
+    'agrees',
+    'researcher-2',
+    '2026-12-29',
+    'Worked out again with my own code as the job-weighted mean (weight: employed people, PWCMPWGT) of cashiers and shop_market from data/build/cohorts_dws.json. Same records, so not an independent source',
+  ).with(['value', 'off'], { USA: { shops: [0.634, -0.02] } }),
+  check(
+    'source_reread',
+    'agrees',
+    'researcher-2',
+    '2026-12-29',
+    'Worked out again with my own code as the job-weighted mean (weight: employed people, PWCMPWGT) of health and teachers from data/build/cohorts_dws.json. Same records, so not an independent source',
+  ).with(['value', 'off'], { USA: { health_teaching: [0.751, 0.04] } }),
+  check(
+    'source_reread',
+    'agrees',
+    'researcher-2',
+    '2026-12-29',
+    'Worked out again with my own code as the job-weighted mean (weight: employed people, PWCMPWGT) of care_workers and protect_armed from data/build/cohorts_dws.json. Same records, so not an independent source',
+  ).with(['value', 'off'], { USA: { care_protect: [0.612, 0] } }),
+  check(
+    'source_reread',
+    'agrees',
+    'researcher-2',
+    '2026-12-29',
+    'Worked out again with my own code as the job-weighted mean (weight: employed people, PWCMPWGT) of office_clerks and call_centre from data/build/cohorts_dws.json. Same records, so not an independent source',
+  ).with(['value', 'off'], { USA: { clerks: [0.665, -0.04] } }),
+];

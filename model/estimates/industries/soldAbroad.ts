@@ -888,4 +888,15 @@ export const soldAbroad = {
       { at: 'Median of 11 countries: Africa, Lower-middle income' },
     ),
   ),
+  ERI: listCepiiBaci.of({ mining: 0.95 }, 2024, {
+    at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 28.7% of GDP; sales of mining: 10.2% of GDP',
+    note: 'Trade records show 2.81 times what mining sells here, so it stands at the most, 95%.',
+  }),
+  GNQ: listCepiiBaci.of({ mining: 0.95 }, 2024, {
+    at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 33.8% of GDP; sales of mining: 29.0% of GDP',
+    note: 'Trade records show 1.17 times what mining sells here, so it stands at the most, 95%.',
+  }),
+  SYR: listCepiiBaci.of({ mining: 0.03663 }, 2024, {
+    at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 0.5% of GDP; sales of mining: 14.3% of GDP',
+  }),
 } satisfies ByCountry;

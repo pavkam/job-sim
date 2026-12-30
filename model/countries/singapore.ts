@@ -494,7 +494,7 @@ export const singapore = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(603_869_517_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(603_869_517_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(998_284_821_400, 2025),
     growth: by.economy.growth.of(0.05025881995, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0252, 2031),
@@ -520,7 +520,7 @@ export const singapore = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1025179309, 2025),
     exports: by.economy.exports.worldBank.of(1.778514842, 2025),
     imports: by.economy.imports.worldBank.of(1.424545413, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.43218, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.43218, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.2716, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0587, 2023),
     homes: estimatedBy(method.banksFill),
@@ -591,6 +591,8 @@ export const singapore = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.17, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.13149, 2025),
   },
 
   farms: {

@@ -1,0 +1,76 @@
+import { placeOnMap } from '../kit/country';
+import { estimatedBy } from '../kit/estimate';
+import * as method from '../methods';
+import * as by from '../series';
+
+export const northernMarianaIslands = placeOnMap({
+  name: 'Northern Mariana Islands',
+  code: 'MNP',
+  region: 'Asia and the Pacific',
+  incomeLevel: 'High income',
+
+  // Who lives there
+
+  population: {
+    size: by.population.size.of(43_541, 2025),
+    ages: by.population.ages.of(
+      { '0_14': 0.2122506632, '15_64': 0.6798612786, '65_plus': 0.1078880582 },
+      2025,
+    ),
+    yearsOfLife: by.population.yearsOfLife.of(78.947, 2024),
+    deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
+    cameFrom: by.population.cameFrom.of(
+      {
+        PHL: 0.5105,
+        CHN: 0.1197,
+        KOR: 0.0663,
+        USA: 0.0576,
+        FSM: 0.0515,
+        PRI: 0.042,
+        GUM: 0.0335,
+        PLW: 0.026,
+        JPN: 0.0247,
+        BGD: 0.017,
+        NPL: 0.0057,
+        MHL: 0.002,
+      },
+      2024,
+    ),
+    netMigration: by.population.netMigration.of(-0.02823, 2024),
+  },
+
+  // Work and pay
+
+  work: {
+    bornAbroad: estimatedBy(method.migrantsFill),
+    withoutCitizenship: estimatedBy(method.migrantsFill),
+    bornAbroadByGroup: estimatedBy(method.migrantsFill),
+    withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
+    payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+  },
+
+  // Who loses a job, and who leaves work
+
+  jobLoss: {
+    assistanceReaches: estimatedBy(method.assistanceCoverage),
+  },
+
+  // What the country makes
+
+  economy: {
+    gdp: by.economy.gdp.worldBank.of(1_096_000_000, 2022),
+    growth: by.economy.growth.of(0.1664275466, 2022),
+    householdsBuy: by.economy.householdsBuy.worldBank.of(0.6624087591, 2022),
+    exports: by.economy.exports.worldBank.of(0.2226277372, 2022),
+    imports: by.economy.imports.worldBank.of(0.7089416058, 2022),
+    resourceRents: by.economy.resourceRents.of(0, 2019),
+    slumpsLast: estimatedBy(method.slumpMonths),
+  },
+
+  // Households and homes
+
+  households: {
+    electricity: by.households.electricity.of(1, 2024),
+  },
+});

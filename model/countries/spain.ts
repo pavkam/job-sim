@@ -488,7 +488,7 @@ export const spain = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(1_909_685_062_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(1_909_685_062_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(2_959_787_457_000, 2025),
     growth: by.economy.growth.of(0.02592018991, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.01702, 2031, {
@@ -516,7 +516,7 @@ export const spain = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1920187549, 2025),
     exports: by.economy.exports.worldBank.of(0.3647832086, 2025),
     imports: by.economy.imports.worldBank.of(0.3262615887, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.59684, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.59684, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(6.1617, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0376, 2023),
     homes: by.economy.homes.of(1.6187, 2024),
@@ -589,6 +589,7 @@ export const spain = countryModel({
     bankLoans: by.companies.bankLoans.of(0.2894, 2025, {
       at: 'ECB BSI.M.ES.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0346, 2025, {
       at: 'ECB MIR.M.ES.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
     }),
@@ -609,6 +610,9 @@ export const spain = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(2.0716, 2023),
+    borrowed: by.companies.borrowed.of(0.317, 2025),
+    profitTax: by.companies.profitTax.of(0.25, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.18171, 2025),
     debtService: by.companies.debtService.of(0.318, 2026),
     lossesEnd: measured(
       share({ no: 1 }),
@@ -676,6 +680,8 @@ export const spain = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.43705 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 70.8% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
+    loansWithMovingRate: estimatedBy(method.loansMovingRate),
+    loansSetAnew: estimatedBy(method.loansSetAnew),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.018, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.05, 2026),

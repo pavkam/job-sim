@@ -1237,4 +1237,224 @@ export const rentByIncome = {
       ' of spending',
     ),
   }),
+  ABW: list.of({ q1: 0.138, q2: 0.0785, q3: 0.0584, q4: 0.0371, q5: 0.0204 }, 2010, {
+    at: words(
+      'Filled: ',
+      {
+        q1: '41.5% tenants in this fifth, times 33.3%',
+        q2: '34.6% tenants in this fifth, times 22.7%',
+        q3: '28.7% tenants in this fifth, times 20.4%',
+        q4: '22.5% tenants in this fifth, times 16.5%',
+        q5: '17.0% tenants in this fifth, times 12.0%',
+      },
+      ' of spending',
+    ),
+  }),
+  AIA: list.of({ q1: 0.1272, q2: 0.0764, q3: 0.0738, q4: 0.0588, q5: 0.0404 }, 2011, {
+    at: words(
+      'Filled: ',
+      {
+        q1: '38.2% tenants in this fifth, times 33.3%',
+        q2: '33.7% tenants in this fifth, times 22.7%',
+        q3: '36.3% tenants in this fifth, times 20.4%',
+        q4: '35.6% tenants in this fifth, times 16.5%',
+        q5: '33.7% tenants in this fifth, times 12.0%',
+      },
+      ' of spending',
+    ),
+  }),
+  ALA: list.of({ q1: 0.1046, q2: 0.0629, q3: 0.0607, q4: 0.0484, q5: 0.0333 }, 2020, {
+    at: words(
+      'Filled: ',
+      {
+        q1: '31.4% tenants in this fifth, times 33.3%',
+        q2: '27.7% tenants in this fifth, times 22.7%',
+        q3: '29.8% tenants in this fifth, times 20.4%',
+        q4: '29.3% tenants in this fifth, times 16.5%',
+        q5: '27.8% tenants in this fifth, times 12.0%',
+      },
+      ' of spending',
+    ),
+  }),
+  ATG: list.of({ q1: 0.1588, q2: 0.0903, q3: 0.0672, q4: 0.0427, q5: 0.0234 }, 2001, {
+    at: words(
+      'Filled: ',
+      {
+        q1: '47.7% tenants in this fifth, times 33.3%',
+        q2: '39.8% tenants in this fifth, times 22.7%',
+        q3: '33.0% tenants in this fifth, times 20.4%',
+        q4: '25.8% tenants in this fifth, times 16.5%',
+        q5: '19.5% tenants in this fifth, times 12.0%',
+      },
+      ' of spending',
+    ),
+  }),
+  BMU: list.of({ q1: 0.2271, q2: 0.1292, q3: 0.0961, q4: 0.0611, q5: 0.0335 }, 2016, {
+    at: words(
+      'Filled: ',
+      {
+        q1: '68.3% tenants in this fifth, times 33.3%',
+        q2: '56.9% tenants in this fifth, times 22.7%',
+        q3: '47.2% tenants in this fifth, times 20.4%',
+        q4: '36.9% tenants in this fifth, times 16.5%',
+        q5: '28.0% tenants in this fifth, times 12.0%',
+      },
+      ' of spending',
+    ),
+  }),
+  COK: list.of({ q1: 0.0608, q2: 0.0365, q3: 0.0353, q4: 0.0281, q5: 0.0193 }, 2011, {
+    at: words(
+      'Filled: ',
+      {
+        q1: '18.3% tenants in this fifth, times 33.3%',
+        q2: '16.1% tenants in this fifth, times 22.7%',
+        q3: '17.3% tenants in this fifth, times 20.4%',
+        q4: '17.0% tenants in this fifth, times 16.5%',
+        q5: '16.1% tenants in this fifth, times 12.0%',
+      },
+      ' of spending',
+    ),
+  }),
+  CYM: list.of({ q1: 0.2515, q2: 0.1431, q3: 0.1064, q4: 0.0677, q5: 0.0371 }, 2021, {
+    at: words(
+      'Filled: ',
+      {
+        q1: '75.6% tenants in this fifth, times 33.3%',
+        q2: '63.0% tenants in this fifth, times 22.7%',
+        q3: '52.3% tenants in this fifth, times 20.4%',
+        q4: '40.9% tenants in this fifth, times 16.5%',
+        q5: '31.0% tenants in this fifth, times 12.0%',
+      },
+      ' of spending',
+    ),
+  }),
+  GGY: list.of({ q1: 0.1161, q2: 0.0661, q3: 0.0491, q4: 0.0312, q5: 0.0171 }, 2016, {
+    at: words(
+      'Filled: ',
+      {
+        q1: '34.9% tenants in this fifth, times 33.3%',
+        q2: '29.1% tenants in this fifth, times 22.7%',
+        q3: '24.1% tenants in this fifth, times 20.4%',
+        q4: '18.9% tenants in this fifth, times 16.5%',
+        q5: '14.3% tenants in this fifth, times 12.0%',
+      },
+      ' of spending',
+    ),
+  }),
+  KIR: list.of({ q1: 0.0301, q2: 0.0181, q3: 0.0175, q4: 0.0139, q5: 0.0096 }, 2015, {
+    at: words(
+      'Filled: ',
+      {
+        q1: '9.1% tenants in this fifth, times 33.3%',
+        q2: '8.0% tenants in this fifth, times 22.7%',
+        q3: '8.6% tenants in this fifth, times 20.4%',
+        q4: '8.4% tenants in this fifth, times 16.5%',
+        q5: '8.0% tenants in this fifth, times 12.0%',
+      },
+      ' of spending',
+    ),
+  }),
+  LIE: list.of({ q1: 0.2472, q2: 0.1407, q3: 0.1046, q4: 0.0665, q5: 0.0365 }, 2020, {
+    at: words(
+      'Filled: ',
+      {
+        q1: '74.3% tenants in this fifth, times 33.3%',
+        q2: '62.0% tenants in this fifth, times 22.7%',
+        q3: '51.4% tenants in this fifth, times 20.4%',
+        q4: '40.2% tenants in this fifth, times 16.5%',
+        q5: '30.4% tenants in this fifth, times 12.0%',
+      },
+      ' of spending',
+    ),
+  }),
+  MAF: list.of({ q1: 0.191, q2: 0.1409, q3: 0.1361, q4: 0.1085, q5: 0.0745 }, 2021, {
+    at: words(
+      'Filled: ',
+      {
+        q1: '70.5% tenants in this fifth, times 33.3%',
+        q2: '62.1% tenants in this fifth, times 22.7%',
+        q3: '66.9% tenants in this fifth, times 20.4%',
+        q4: '65.6% tenants in this fifth, times 16.5%',
+        q5: '62.2% tenants in this fifth, times 12.0%',
+      },
+      ' of spending',
+    ),
+    note: {
+      q1: 'Cut to all that this fifth spends on rent, with the rent that owners save.',
+      rest: '',
+    },
+  }),
+  MCO: list.of({ q1: 0.271, q2: 0.1751, q3: 0.1302, q4: 0.0828, q5: 0.0454 }, 2016, {
+    at: words(
+      'Filled: ',
+      {
+        q1: '92.5% tenants in this fifth, times 33.3%',
+        q2: '77.1% tenants in this fifth, times 22.7%',
+        q3: '63.9% tenants in this fifth, times 20.4%',
+        q4: '50.0% tenants in this fifth, times 16.5%',
+        q5: '37.9% tenants in this fifth, times 12.0%',
+      },
+      ' of spending',
+    ),
+    note: {
+      q1: 'Cut to all that this fifth spends on rent, with the rent that owners save.',
+      rest: '',
+    },
+  }),
+  NIU: list.of({ q1: 0.0578, q2: 0.0329, q3: 0.0245, q4: 0.0156, q5: 0.0085 }, 2017, {
+    at: words(
+      'Filled: ',
+      {
+        q1: '17.4% tenants in this fifth, times 33.3%',
+        q2: '14.5% tenants in this fifth, times 22.7%',
+        q3: '12.0% tenants in this fifth, times 20.4%',
+        q4: '9.4% tenants in this fifth, times 16.5%',
+        q5: '7.1% tenants in this fifth, times 12.0%',
+      },
+      ' of spending',
+    ),
+  }),
+  SPM: list.of({ q1: 0.0923, q2: 0.0526, q3: 0.0391, q4: 0.0248, q5: 0.0136 }, 2021, {
+    at: words(
+      'Filled: ',
+      {
+        q1: '27.8% tenants in this fifth, times 33.3%',
+        q2: '23.1% tenants in this fifth, times 22.7%',
+        q3: '19.2% tenants in this fifth, times 20.4%',
+        q4: '15.0% tenants in this fifth, times 16.5%',
+        q5: '11.4% tenants in this fifth, times 12.0%',
+      },
+      ' of spending',
+    ),
+  }),
+  SXM: list.of({ q1: 0.191, q2: 0.1306, q3: 0.1262, q4: 0.1006, q5: 0.0691 }, 2011, {
+    at: words(
+      'Filled: ',
+      {
+        q1: '65.3% tenants in this fifth, times 33.3%',
+        q2: '57.5% tenants in this fifth, times 22.7%',
+        q3: '62.0% tenants in this fifth, times 20.4%',
+        q4: '60.8% tenants in this fifth, times 16.5%',
+        q5: '57.7% tenants in this fifth, times 12.0%',
+      },
+      ' of spending',
+    ),
+    note: {
+      q1: 'Cut to all that this fifth spends on rent, with the rent that owners save.',
+      rest: '',
+    },
+  }),
+  SYC: list.of({ q1: 0.0932, q2: 0.053, q3: 0.0394, q4: 0.0251, q5: 0.0137 }, 2010, {
+    at: words(
+      'Filled: ',
+      {
+        q1: '28.0% tenants in this fifth, times 33.3%',
+        q2: '23.4% tenants in this fifth, times 22.7%',
+        q3: '19.4% tenants in this fifth, times 20.4%',
+        q4: '15.2% tenants in this fifth, times 16.5%',
+        q5: '11.5% tenants in this fifth, times 12.0%',
+      },
+      ' of spending',
+    ),
+  }),
 } satisfies ByCountry;

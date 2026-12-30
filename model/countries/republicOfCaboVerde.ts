@@ -436,7 +436,7 @@ export const republicOfCaboVerde = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(3_056_630_435, 2025),
+    gdp: by.economy.gdp.worldBank.of(3_056_630_435, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(6_415_078_425, 2025),
     growth: by.economy.growth.of(0.06296985183, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.05063, 2031, {
@@ -462,7 +462,7 @@ export const republicOfCaboVerde = countryModel({
     stateBuys: by.economy.stateBuys.unSnaMainAggregates.of(0.206945, 2024),
     exports: by.economy.exports.unSnaMainAggregates.of(0.418573, 2024),
     imports: by.economy.imports.unSnaMainAggregates.of(0.532375, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.41899, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.41899, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.413, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0364, 2023),
     homes: estimatedBy(method.banksFill),
@@ -538,6 +538,7 @@ export const republicOfCaboVerde = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.204, 2026),
   },
 
   farms: {

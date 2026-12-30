@@ -5,7 +5,7 @@ import type { Taxation } from '../taxation/normal';
 import { isEstimate, resultOf, type NotWorkedOut, type Said } from './estimate';
 import type { Outward } from './link';
 import type { Code } from './names';
-import { isKnown, withWords, type Sealed } from './number';
+import { isKnown, withWords, type Known, type Sealed } from './number';
 import type * as part from './sections';
 
 export interface Country {
@@ -61,32 +61,65 @@ export type CountrySaid<C extends Code> = {
       ? Country[S]
       : SaidIn<Country[S], S, C>;
 };
-export function countryModel<const C extends Code>(said: CountrySaid<C>): Country {
+/** Every fact in its words, and what a method gives in the place of its name. */
+function complete(said: {
+  readonly name: string;
+  readonly code: Code;
+}): Readonly<Record<string, unknown>> {
   const inWords = (known: Sealed): Sealed =>
     withWords(known, words =>
       words.replaceAll('{country}', said.name).replaceAll('{code}', said.code),
     );
-  const facts = Object.entries(said).map(([section, own]) => [
-    section,
-    typeof own !== 'object' || section === 'currency'
-      ? own
-      : Object.fromEntries(
-          Object.entries(own).map(([fact, one]: [string, unknown]) => [
-            fact,
-            isEstimate(one)
-              ? inWords(resultOf(ESTIMATES, [section, fact, said.code], one))
-              : isKnown(one)
-                ? inWords(one)
-                : one,
-          ]),
-        ),
-  ]);
-  return Object.fromEntries(facts) as Country;
+  return Object.fromEntries(
+    Object.entries(said).map(([section, own]: [string, unknown]) => [
+      section,
+      typeof own !== 'object' || own === null || section === 'currency'
+        ? own
+        : Object.fromEntries(
+            Object.entries(own).map(([fact, one]: [string, unknown]) => [
+              fact,
+              isEstimate(one)
+                ? inWords(resultOf(ESTIMATES, [section, fact, said.code], one))
+                : isKnown(one)
+                  ? inWords(one)
+                  : one,
+            ]),
+          ),
+    ]),
+  );
 }
+export const countryModel = <const C extends Code>(said: CountrySaid<C>): Country =>
+  complete(said) as unknown as Country;
 
-/** A territory that is only on the map, because nobody has counted who works there. What is unknown may be left out. */
-export type OnlyOnMap = Pick<Country, 'name' | 'code' | 'region' | 'incomeLevel'> & {
-  readonly [K in Exclude<keyof Country, 'name' | 'code' | 'region' | 'incomeLevel'>]?: Partial<
-    Country[K]
-  >;
+type Name = 'name' | 'code' | 'region' | 'incomeLevel';
+/** Any of the facts of a section may be missing, and a table may have only some of its names. */
+type Partly<P> = {
+  readonly [F in keyof P]?: P[F] extends Known<infer U, infer V> | undefined
+    ? Known<U, V extends number ? V : Partial<V>>
+    : P[F];
+};
+/** A place that is only on the map, because nobody has counted who works there. What is unknown is left out. */
+export type OnlyOnMap = Pick<Country, 'name' | 'code'> & {
+  /** The ILO sorts places by region and income. Some tiny ones it doesn't list. */
+  readonly region?: Country['region'];
+  readonly incomeLevel?: Country['incomeLevel'];
+  readonly currency?: Currency;
+} & {
+  readonly [S in Exclude<keyof Country, Name | 'currency'>]?: Partly<Country[S]>;
+};
+/** Such a place as its file says it. */
+export type PlaceSaid<C extends Code> = {
+  readonly [S in keyof OnlyOnMap]: S extends 'code'
+    ? C
+    : S extends 'currency'
+      ? OnlyOnMap[S]
+      : SaidIn<OnlyOnMap[S], S, C>;
+};
+export const placeOnMap = <const C extends Code>(said: PlaceSaid<C>): OnlyOnMap =>
+  complete(said) as unknown as OnlyOnMap;
+
+/** The world as a whole, for the page of the world. It has no money and no bank of its own. */
+export type World = Omit<OnlyOnMap, 'code' | 'currency'> & {
+  readonly code: 'WLD';
+  readonly currency?: undefined;
 };

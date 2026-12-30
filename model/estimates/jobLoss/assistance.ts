@@ -159,4 +159,13 @@ export const assistance = {
   ZAF: listOecdTaxbenNrr.of(0.07, 2019),
   ZMB: listOecdTaxbenNrr.of(0.07, 2021),
   ZWE: listIloSdg131.of(0, 2021, { at: 'ILO SDG_0131_SEX_SOC_RT, SOC_CONTIG_VULN 2.2% (2021)' }),
+  ATG: listIloSdg131.of(0, 2019, { at: 'ILO SDG_0131_SEX_SOC_RT, SOC_CONTIG_VULN 3.9% (2019)' }),
+  FSM: listIloSdg131.of(0, 2019, { at: 'ILO SDG_0131_SEX_SOC_RT, SOC_CONTIG_VULN 2.2% (2019)' }),
+  GNQ: listIloSdg131.of(0, 2021, { at: 'ILO SDG_0131_SEX_SOC_RT, SOC_CONTIG_VULN 0.6% (2021)' }),
+  MHL: listIloSdg131.of(0, 2020, { at: 'ILO SDG_0131_SEX_SOC_RT, SOC_CONTIG_VULN 1.7% (2020)' }),
+  SSD: listIloSdg131.of(0, 2023, { at: 'ILO SDG_0131_SEX_SOC_RT, SOC_CONTIG_VULN 0% (2023)' }),
+  TCA: listIloSdg131.of(0, 2020, { at: 'ILO SDG_0131_SEX_SOC_RT, SOC_CONTIG_VULN 1.8% (2020)' }),
+  TUV: listIloSdg131.of(0, 2019, { at: 'ILO SDG_0131_SEX_SOC_RT, SOC_CONTIG_VULN 4.5% (2019)' }),
+  VGB: listIloSdg131.of(0, 2022, { at: 'ILO SDG_0131_SEX_SOC_RT, SOC_CONTIG_VULN 0.7% (2022)' }),
+  VIR: listIloSdg131.of(0, 2022, { at: 'ILO SDG_0131_SEX_SOC_RT, SOC_CONTIG_VULN 4.7% (2022)' }),
 } satisfies ByCountry;

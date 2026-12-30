@@ -5,7 +5,17 @@ import * as method from '../../methods';
 import * as from from '../../sources';
 import type { ByCountry } from '../../kit/estimate';
 
-const list = guesses(
+const listMissoc = guesses(
+  'share',
+  from.missoc,
+  '"(from the 4th calendar month of short-time working)"',
+  {
+    error: noneKnown,
+    note: 'In the first three of six months the company pays all contributions on the pay that nobody gets, then the state does',
+    method: method.shortTime,
+  },
+);
+const listEcShortTime = guesses(
   'share',
   from.ecShortTime,
   '"in {country} the employer and the state pay pensions and sickness insurance contributions also for inactive periods of work"',
@@ -17,24 +27,11 @@ const list = guesses(
 );
 
 export const shortTimeContributions = {
-  AUT: estimated(
-    share(0.1025),
-    method.shortTime,
-    from.missoc.at(
-      '"(from the 4th calendar month of short-time working)"',
-      2026,
-      'In the first three of six months the company pays all contributions on the pay that nobody gets, then the state does',
-    ),
-  ),
-  CHE: estimated(
-    share(0.064),
-    method.shortTime,
-    from.missoc.at(
-      'Liechtenstein: "The employer is obliged to pay the full statutory and occupational social security contributions in accordance with the normal working hours."',
-      2026,
-      'Contributions on all of the pay, as in Liechtenstein, whose rules are close',
-    ),
-  ),
+  AUT: listMissoc.of(0.1025, 2026),
+  CHE: listMissoc.of(0.064, 2026, {
+    at: 'Liechtenstein: "The employer is obliged to pay the full statutory and occupational social security contributions in accordance with the normal working hours."',
+    note: 'Contributions on all of the pay, as in Liechtenstein, whose rules are close',
+  }),
   DEU: estimated(
     share(0.3176),
     method.shortTime,
@@ -44,8 +41,8 @@ export const shortTimeContributions = {
       'Contributions for health (14.6% and 2.9%), care (3.6%) and pensions (18.6%), all paid by the company, on 80% of the pay that is lost',
     ),
   ),
-  ESP: list.of(0.3057, 2026),
-  ITA: list.of(0.03468, 2026, {
+  ESP: listEcShortTime.of(0.3057, 2026),
+  ITA: listEcShortTime.of(0.03468, 2026, {
     at: '"8% of wage compensation paid to employees"',
     note: '8% of what people get. The rate is that of 2010',
   }),
@@ -76,7 +73,7 @@ export const shortTimeContributions = {
       'Contributions on the pay of the first 15 working days, spread over the whole time',
     ),
   ),
-  PRT: list.of(0.2375, 2026, {
+  PRT: listEcShortTime.of(0.2375, 2026, {
     at: '"social security contributions are the same as if employees were on full time"',
     note: 'Contributions on all of the pay, by the rules of 2010',
   }),
@@ -89,4 +86,8 @@ export const shortTimeContributions = {
       'Contributions on what people get for idle hours',
     ),
   ),
+  LIE: listMissoc.of(0.064, 2026, {
+    at: '"The employer is obliged to pay the full statutory and occupational social security contributions in accordance with the normal working hours."',
+    note: 'At the rate of Switzerland',
+  }),
 } satisfies ByCountry;

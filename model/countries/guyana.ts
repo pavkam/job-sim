@@ -428,7 +428,7 @@ export const guyana = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(26_764_944_840, 2025),
+    gdp: by.economy.gdp.worldBank.of(26_764_944_840, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(81_824_050_800, 2025),
     growth: by.economy.growth.of(0.1930950972, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02401, 2031, {
@@ -456,7 +456,7 @@ export const guyana = countryModel({
     stateBuys: by.economy.stateBuys.unSnaMainAggregates.of(0.119651, 2024),
     exports: by.economy.exports.unSnaMainAggregates.of(0.833018, 2024),
     imports: by.economy.imports.unSnaMainAggregates.of(0.526134, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.56113, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.56113, 2025),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0.3368, 2021),

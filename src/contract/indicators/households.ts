@@ -115,6 +115,22 @@ export const HOUSEHOLDS = [
     what: 'What households owe otherwise',
   },
   {
+    id: 'household_loans_moving_rate',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Part of all that households owe to banks whose rate moves with the central bank’s, or that runs for up to a year',
+  },
+  {
+    id: 'household_loans_set_anew',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Part of the loans of households with a rate that stays which gets a new rate within a year',
+  },
+  {
     id: 'savings_months',
     unit: 'months',
     by: '',

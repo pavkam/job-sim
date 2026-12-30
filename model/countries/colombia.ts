@@ -520,7 +520,7 @@ export const colombia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(457_095_462_900, 2025),
+    gdp: by.economy.gdp.worldBank.of(457_095_462_900, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(1_208_747_092_000, 2025),
     growth: by.economy.growth.of(0.02569890205, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0278, 2031, {
@@ -548,7 +548,7 @@ export const colombia = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1569129958, 2025),
     exports: by.economy.exports.worldBank.of(0.1501152391, 2025),
     imports: by.economy.imports.worldBank.of(0.2041621012, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.50537, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.50537, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.3525, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.038, 2023),
     homes: estimatedBy(method.banksFill),
@@ -590,6 +590,9 @@ export const colombia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: by.companies.borrowed.of(0.22, 2024),
+    profitTax: by.companies.profitTax.of(0.35, 2025),
+    newCapitalTax: by.companies.newCapitalTax.of(0.32592, 2025),
   },
 
   farms: {

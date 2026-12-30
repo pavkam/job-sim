@@ -532,7 +532,7 @@ export const kazakhstan = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(306_329_810_700, 2025),
+    gdp: by.economy.gdp.worldBank.of(306_329_810_700, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(923_242_483_500, 2025),
     growth: by.economy.growth.of(0.065, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03721, 2031, {
@@ -560,7 +560,7 @@ export const kazakhstan = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1033656493, 2025),
     exports: by.economy.exports.worldBank.of(0.2950516125, 2025),
     imports: by.economy.imports.worldBank.of(0.2626348459, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.41333, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.41333, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.3227, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0656, 2023),
     homes: estimatedBy(method.banksFill),
@@ -601,6 +601,7 @@ export const kazakhstan = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.2, 2026),
   },
 
   farms: {

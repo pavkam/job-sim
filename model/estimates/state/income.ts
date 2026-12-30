@@ -48,4 +48,11 @@ export const income = {
     at: 'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions estimated as 0% of taxes, the median of the countries in the same coverage that publish them, at most the revenue besides taxes, 11.59% of GDP; over IMF WoRLD revenue G1 2024 (12.94% of GDP): 89.6% of the state income; times the state income of the WEO, 14.32% of GDP (2025)',
     note: 'In the coverage the IMF uses for this country: the central government. The IMF publishes no social contributions for this country: they are estimated',
   }),
+  FSM: listImfWorld.of(0.19727, 2025, {
+    at: 'IMF WoRLD, sector S13, 2024: taxes G11 + social contributions estimated as 29% of taxes, the median of the countries in the same coverage that publish them, at most the revenue besides taxes, 21.27% of GDP; over IMF WoRLD revenue G1 2024 (64.67% of GDP): 32.9% of the state income; times the state income of the WEO, 59.99% of GDP (2025)',
+  }),
+  SMR: listImfWorld.of(0.0940998, 2025, {
+    at: 'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions estimated as 0% of taxes, the median of the countries in the same coverage that publish them, at most the revenue besides taxes, 17.62% of GDP; over IMF WoRLD revenue G1 2024 (40.48% of GDP): 43.5% of the state income; times the state income of the WEO, 21.62% of GDP (2025)',
+    note: 'In the coverage the IMF uses for this country: the central government. The IMF publishes no social contributions for this country: they are estimated',
+  }),
 } satisfies ByCountry;

@@ -404,7 +404,7 @@ export const fiji = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(6_175_050_853, 2025),
+    gdp: by.economy.gdp.worldBank.of(6_175_050_853, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(15_198_297_990, 2025),
     growth: by.economy.growth.of(0.02523605069, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03219, 2031, {
@@ -432,7 +432,7 @@ export const fiji = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1880871423, 2024),
     exports: by.economy.exports.worldBank.of(0.5413017428, 2024),
     imports: by.economy.imports.worldBank.of(0.6422978943, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.42636, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.42636, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.591, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0823, 2023),
     homes: estimatedBy(method.banksFill),
@@ -490,6 +490,7 @@ export const fiji = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.25, 2026),
   },
 
   farms: {

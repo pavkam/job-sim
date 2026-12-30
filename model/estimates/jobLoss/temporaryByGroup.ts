@@ -744,4 +744,28 @@ export const temporaryByGroup = {
     row(GROUPS)([0.0126, 0.1027, 0.112, 0.0947, 0.0553, 0.1124, 0.1078, 0.0328]),
     2025,
   ),
+  COK: listIlostatTemporary.of(
+    row(GROUPS)([0.1149, 0.1653, 0.2083, 0.1633, 0.074, 0.1043, 0.1085, 0.0399]),
+    2023,
+  ),
+  GNQ: listIlostatTemporary.of(
+    row(GROUPS)([0.0285, 0.1427, 0.192, 0.1094, 0.0725, 0.1187, 0.119, 0.0588]),
+    2023,
+  ),
+  GRD: listIlostatTemporary.of(
+    row(GROUPS)([0.1327, 0.1195, 0.1475, 0.1294, 0.0578, 0.0875, 0.0863, 0.0286]),
+    2023,
+  ),
+  KIR: listIlostatTemporary.of(
+    row(GROUPS)([0.1459, 0.1259, 0.2137, 0.2802, 0.1923, 0.2667, 0.2837, 0.096]),
+    2023,
+  ),
+  NRU: listIlostatTemporary.of(
+    row(GROUPS)([0.1077, 0.0689, 0.0865, 0.0676, 0.0268, 0.0375, 0.0398, 0.0151]),
+    2024,
+  ),
+  SYC: listIlostatTemporary.of(
+    row(GROUPS)([0.1748, 0.121, 0.1744, 0.1752, 0.0748, 0.1036, 0.1026, 0.033]),
+    2025,
+  ),
 } satisfies ByCountry;

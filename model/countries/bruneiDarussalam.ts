@@ -409,7 +409,7 @@ export const bruneiDarussalam = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(14_997_074_780, 2025),
+    gdp: by.economy.gdp.worldBank.of(14_997_074_780, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(43_237_474_800, 2025),
     growth: by.economy.growth.of(0.009839930946, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.04105, 2031, {
@@ -437,7 +437,7 @@ export const bruneiDarussalam = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2555672368, 2025),
     exports: by.economy.exports.worldBank.of(0.7173787924, 2025),
     imports: by.economy.imports.worldBank.of(0.5215895022, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.3321, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.3321, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(7.7051, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0434, 2023),
     homes: estimatedBy(method.banksFill),
@@ -526,6 +526,7 @@ export const bruneiDarussalam = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.185, 2026),
   },
 
   farms: {

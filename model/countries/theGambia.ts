@@ -390,7 +390,7 @@ export const theGambia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(2_801_736_135, 2025),
+    gdp: by.economy.gdp.worldBank.of(2_801_736_135, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(10_482_916_120, 2025),
     growth: by.economy.growth.of(0.05731733327, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.05, 2031, { note: note.trendGrowthReal5 }),
@@ -428,7 +428,7 @@ export const theGambia = countryModel({
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
       note: note.imports3,
     }),
-    goesToWorkers: by.economy.goesToWorkers.of(0.41636, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.41636, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.3142, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0685, 2023),
     homes: estimatedBy(method.banksFill),

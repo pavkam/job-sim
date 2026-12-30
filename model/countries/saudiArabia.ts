@@ -524,7 +524,7 @@ export const saudiArabia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(1_273_554_667_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(1_273_554_667_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(2_730_445_856_000, 2025),
     growth: by.economy.growth.of(0.04594604562, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03505, 2031, {
@@ -552,7 +552,7 @@ export const saudiArabia = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2069887328, 2025),
     exports: by.economy.exports.worldBank.of(0.2986678755, 2025),
     imports: by.economy.imports.worldBank.of(0.2812656648, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.30227, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.30227, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.3031, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.063, 2023),
     homes: estimatedBy(method.banksFill),
@@ -622,6 +622,8 @@ export const saudiArabia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.2, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.25899, 2025),
   },
 
   farms: {

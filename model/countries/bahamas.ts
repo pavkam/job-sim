@@ -413,7 +413,7 @@ export const bahamas = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(17_218_700_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(17_218_700_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(18_587_996_960, 2025),
     growth: by.economy.growth.of(0.03800695249, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.015, 2031, { note: note.trendGrowthReal }),
@@ -439,7 +439,7 @@ export const bahamas = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1303756962, 2025),
     exports: by.economy.exports.worldBank.of(0.3837571942, 2025),
     imports: by.economy.imports.worldBank.of(0.3845876866, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.34413, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.34413, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(6.6285, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0398, 2023),
     homes: estimatedBy(method.banksFill),
@@ -528,6 +528,8 @@ export const bahamas = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0, 2025),
   },
 
   farms: {

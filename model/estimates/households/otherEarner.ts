@@ -486,4 +486,43 @@ export const otherEarner = {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:2212, 2024',
   }),
   ZWE: shared4,
+  ATG: listIloHouseholdWork.of(0.6587, 2023, {
+    at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:16714, 2023',
+  }),
+  COK: listIloHouseholdWork.of(0.7699, 2016, {
+    at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BB:14048, 2016',
+  }),
+  FSM: listIloHouseholdWork.of(0.6073, 2014, {
+    at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BB:14055, 2014',
+  }),
+  GNQ: listIloHouseholdWork.of(0.5558, 2023, {
+    at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BB:16937, 2023',
+  }),
+  KIR: listIloHouseholdWork.of(0.5201, 2020, {
+    at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, AA:1326, 2020',
+  }),
+  MHL: listIloHouseholdWork.of(0.5511, 2021, {
+    at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, AA:1406, 2021',
+  }),
+  NIU: listIloHouseholdWork.of(0.7811, 2017, {
+    at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, AA:1497, 2017',
+  }),
+  NRU: listIloHouseholdWork.of(0.7197, 2021, {
+    at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, AA:1513, 2021',
+  }),
+  PLW: listIloHouseholdWork.of(0.6797, 2020, {
+    at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, AA:1541, 2020',
+  }),
+  SYC: listIloHouseholdWork.of(0.7349, 2020, {
+    at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:2524, 2020',
+  }),
+  TUV: listIloHouseholdWork.of(0.5654, 2022, {
+    at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, AA:1732, 2022',
+  }),
+  WLF: listIloHouseholdWork.of(0.6477, 2019, {
+    at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BB:16123, 2019',
+  }),
+  XKX: listIloHouseholdWork.of(0.4406, 2024, {
+    at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:700, 2024',
+  }),
 } satisfies ByCountry;

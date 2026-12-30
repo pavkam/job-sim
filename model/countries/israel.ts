@@ -552,7 +552,7 @@ export const israel = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(616_594_871_600, 2025),
+    gdp: by.economy.gdp.worldBank.of(616_594_871_600, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(610_260_246_800, 2025),
     growth: by.economy.growth.of(0.03485962273, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03552, 2031, {
@@ -580,7 +580,7 @@ export const israel = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2481314416, 2025),
     exports: by.economy.exports.worldBank.of(0.281679587, 2025),
     imports: by.economy.imports.worldBank.of(0.2553083189, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.49436, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.49436, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.6064, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.047, 2023),
     homes: estimatedBy(method.banksFill),
@@ -680,6 +680,9 @@ export const israel = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: by.companies.borrowed.of(0.287, 2025),
+    profitTax: by.companies.profitTax.of(0.23, 2025),
+    newCapitalTax: by.companies.newCapitalTax.of(0.16629, 2025),
   },
 
   farms: {

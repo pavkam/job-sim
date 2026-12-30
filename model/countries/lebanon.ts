@@ -425,7 +425,7 @@ export const lebanon = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(36_878_382_490, 2025),
+    gdp: by.economy.gdp.worldBank.of(36_878_382_490, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(70_103_592_870, 2025),
     growth: by.economy.growth.of(0.04224200028, 2025),
     inflation: by.economy.inflation.of(0.1459759587, 2025),
@@ -434,7 +434,7 @@ export const lebanon = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.126530448, 2025),
     exports: by.economy.exports.worldBank.of(0.2128396482, 2025),
     imports: by.economy.imports.worldBank.of(0.6503193243, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.43973, 2023, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.43973, 2023),
     capitalPerGdp: by.economy.capitalPerGdp.of(6.5194, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0338, 2023),
     homes: estimatedBy(method.banksFill),

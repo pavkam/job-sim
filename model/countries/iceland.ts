@@ -527,7 +527,7 @@ export const iceland = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(38_470_520_940, 2025),
+    gdp: by.economy.gdp.worldBank.of(38_470_520_940, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(32_643_698_840, 2025),
     growth: by.economy.growth.of(0.01085722128, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02417, 2031, {
@@ -555,7 +555,7 @@ export const iceland = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2598908746, 2025),
     exports: by.economy.exports.worldBank.of(0.4042303675, 2025),
     imports: by.economy.imports.worldBank.of(0.4255559599, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.63627, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.63627, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(6.1293, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0371, 2023),
     homes: estimatedBy(method.banksFill),
@@ -640,6 +640,12 @@ export const iceland = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.7478, 2023),
+    borrowed: by.companies.borrowed.of(0.55, 2025, {
+      at: 'DSD_NASEC20@DF_T720R_A, ISL, S11, liabilities F3, F4 and F5, 2025',
+      note: note.companyCapitalBorrowed2,
+    }),
+    profitTax: by.companies.profitTax.of(0.2, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.14931, 2025),
   },
 
   farms: {

@@ -65,11 +65,16 @@ export interface Missing {
  * The set of new rules that waits for its table of all countries: the path of the rate that everybody expects, owners who spend, new
  * places, the bank's rate through what is owed, a state that answers (docs/model/map.md). One switch for all, never shown in the app.
  * Only the files that put the parts together (parts/, atStart.ts) read it and choose. What theory leaves open has two ends here, and no
- * middle. Switch and old rules go once the set is live.
+ * middle. Each rule can be on alone, to see what it does by itself. What isn't named is today's rule. Switch and old rules go once the
+ * set is live.
  */
 export interface NewRules {
   /** What people expect of the bank's rate: to come back as the gap closes, or to stay as it is today. */
-  readonly rate: 'comes back' | 'stays';
+  readonly rate?: 'comes back' | 'stays';
+  /** Whom the bank counts as idle: all of them, and not only those for whom machines stand ready. */
+  readonly bankCounts?: 'all idle';
+  /** Who was on benefits before the shock and finds work no longer spends them (paidBefore.ts). */
+  readonly endedBenefits?: 'not spent';
 }
 
 /** For proofs and tests only, never for the app: moves something that nobody draws in a scenario. */

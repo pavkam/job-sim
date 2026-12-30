@@ -312,6 +312,8 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   wealth_effect_housing: 'How much less people spend when their homes lose value',
   wealth_effect_stocks: 'How much less people spend when their shares lose value',
   owners_patience: 'How much people value today over next year',
+  machines_replace_people: 'How easily machines replace people at new places to work',
+  spending_put_off: 'How readily people put off spending when saving pays more',
   rate_gap_lasts_months: 'How long a central bank stays away from the others',
   trade_price_years: 'How far buyers move to the cheaper country in the end',
   trade_price_first_year: 'How far buyers move to the cheaper country within a year',

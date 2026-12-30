@@ -451,7 +451,7 @@ export const algeria = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(287_031_226_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(287_031_226_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(881_645_077_500, 2025),
     growth: by.economy.growth.of(0.03815543719, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02979, 2031, {
@@ -479,7 +479,7 @@ export const algeria = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1828102229, 2025),
     exports: by.economy.exports.worldBank.of(0.1683477516, 2025),
     imports: by.economy.imports.worldBank.of(0.2214416886, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.30511, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.30511, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.3298, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0442, 2023),
     homes: estimatedBy(method.banksFill),

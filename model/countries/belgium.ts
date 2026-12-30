@@ -465,7 +465,7 @@ export const belgium = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(725_466_462_900, 2025),
+    gdp: by.economy.gdp.worldBank.of(725_466_462_900, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(891_759_752_900, 2025),
     growth: by.economy.growth.of(0.009831179671, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.01305, 2031, {
@@ -493,7 +493,7 @@ export const belgium = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2395322978, 2025),
     exports: by.economy.exports.worldBank.of(0.7545007105, 2025),
     imports: by.economy.imports.worldBank.of(0.7746771767, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.63345, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.63345, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.8629, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.045, 2023),
     homes: by.economy.homes.of(1.4072, 2024),
@@ -566,6 +566,7 @@ export const belgium = countryModel({
     bankLoans: by.companies.bankLoans.of(0.2992, 2025, {
       at: 'ECB BSI.M.BE.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0367, 2025, {
       at: 'ECB MIR.M.BE.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
     }),
@@ -586,6 +587,9 @@ export const belgium = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.7519, 2023),
+    borrowed: by.companies.borrowed.of(0.394, 2025),
+    profitTax: by.companies.profitTax.of(0.25, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.1905, 2025),
     debtService: by.companies.debtService.of(0.342, 2026),
   },
 
@@ -679,6 +683,8 @@ export const belgium = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.57346 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 88.1% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2026-Q2',
     }),
+    loansWithMovingRate: estimatedBy(method.loansMovingRate),
+    loansSetAnew: estimatedBy(method.loansSetAnew),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.006, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.07, 2026),

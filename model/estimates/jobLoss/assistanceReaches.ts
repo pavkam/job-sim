@@ -9,7 +9,7 @@ import type { ByCountry } from '../../kit/estimate';
 const listIloSdg131 = guesses(
   'share',
   from.iloSdg131,
-  'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 100% ({year}) x take-up 0.66 (DREES 2022, p. 24)',
+  'median ILO reach of 149 countries with a scheme x take-up 0.66',
   { error: noneKnown, note: note.assistanceCoverage3, method: method.assistanceCoverage },
 );
 const listOecdTaxbenNrr = guesses(
@@ -19,26 +19,28 @@ const listOecdTaxbenNrr = guesses(
   { error: noneKnown, note: note.assistanceCoverage2, method: method.assistanceCoverage },
 );
 
-const shared = listIloSdg131.of(0.66, 2022, {
-  at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 100% (2022) x take-up 0.66 (DREES 2022, p. 24)',
+const shared = listIloSdg131.of(0.66, 2021, {
+  at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 100% (2021) x take-up 0.66 (DREES 2022, p. 24)',
 });
-const shared2 = listIloSdg131.of(0.2059, 2023, {
-  at: 'median ILO reach of 149 countries with a scheme x take-up 0.66',
-  note: note.assistanceCoverage,
+const shared2 = listIloSdg131.of(0.66, 2022, {
+  at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 100% (2022) x take-up 0.66 (DREES 2022, p. 24)',
 });
 const shared3 = listIloSdg131.of(0.0508, 2022, {
   at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 7.7% (2022) x take-up 0.66 (DREES 2022, p. 24)',
 });
-const shared4 = listIloSdg131.of(0.0647, 2022, {
+const shared4 = listIloSdg131.of(0.66, 2023, {
+  at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 100% (2023) x take-up 0.66 (DREES 2022, p. 24)',
+});
+const shared5 = listIloSdg131.of(0.0647, 2022, {
   at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 9.8% (2022) x take-up 0.66 (DREES 2022, p. 24)',
 });
-const shared5 = listIloSdg131.of(0.0719, 2022, {
+const shared6 = listIloSdg131.of(0.0719, 2022, {
   at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 10.9% (2022) x take-up 0.66 (DREES 2022, p. 24)',
 });
-const shared6 = listIloSdg131.of(0.0739, 2021, {
+const shared7 = listIloSdg131.of(0.0739, 2021, {
   at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 11.2% (2021) x take-up 0.66 (DREES 2022, p. 24)',
 });
-const shared7 = listIloSdg131.of(0.5834, 2021, {
+const shared8 = listIloSdg131.of(0.5834, 2021, {
   at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 88.4% (2021) x take-up 0.66 (DREES 2022, p. 24)',
 });
 
@@ -63,14 +65,14 @@ export const assistanceReaches = {
   AUS: listIloSdg131.of(0.6178, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 93.6% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  AUT: listIloSdg131.of(0.66, 2021),
+  AUT: shared,
   AZE: listIloSdg131.of(0.07, 2023, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 10.6% (2023) x take-up 0.66 (DREES 2022, p. 24)',
   }),
   BDI: listIloSdg131.of(0.0792, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 12% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  BEL: shared,
+  BEL: shared2,
   BEN: listIloSdg131.of(0.0343, 2020, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 5.2% (2020) x take-up 0.66 (DREES 2022, p. 24)',
   }),
@@ -88,7 +90,7 @@ export const assistanceReaches = {
   BIH: listIloSdg131.of(0.097, 2021, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 14.7% (2021) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  BLR: shared2,
+  BLR: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
   BLZ: listOecdTaxbenNrr.of(0, 2021),
   BOL: listIloSdg131.of(0.2152, 2021, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 32.6% (2021) x take-up 0.66 (DREES 2022, p. 24)',
@@ -106,8 +108,8 @@ export const assistanceReaches = {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 6.7% (2021) x take-up 0.66 (DREES 2022, p. 24)',
   }),
   BWA: shared3,
-  CAN: listIloSdg131.of(0.66, 2021),
-  CHE: listIloSdg131.of(0.66, 2021),
+  CAN: shared,
+  CHE: shared,
   CHL: listOecdTaxbenNrr.of(0, 2021),
   CHN: listIloSdg131.of(0.2554, 2021, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 38.7% (2021) x take-up 0.66 (DREES 2022, p. 24)',
@@ -117,11 +119,11 @@ export const assistanceReaches = {
   }),
   CMR: shared3,
   COD: listOecdTaxbenNrr.of(0, 2022),
-  COG: shared2,
+  COG: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
   COL: listIloSdg131.of(0.2284, 2024, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 34.6% (2024) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  COM: shared2,
+  COM: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
   CPV: listIloSdg131.of(0.1333, 2020, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 20.2% (2020) x take-up 0.66 (DREES 2022, p. 24)',
   }),
@@ -147,7 +149,7 @@ export const assistanceReaches = {
     ),
   ),
   DJI: listOecdTaxbenNrr.of(0, 2019),
-  DNK: listIloSdg131.of(0.66, 2023),
+  DNK: shared4,
   DOM: listIloSdg131.of(0.33, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 50% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
@@ -163,7 +165,7 @@ export const assistanceReaches = {
   ESP: listIloSdg131.of(0.2567, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 38.9% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  EST: shared,
+  EST: shared2,
   ETH: listIloSdg131.of(0.0488, 2024, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 7.4% (2024) x take-up 0.66 (DREES 2022, p. 24)',
   }),
@@ -179,22 +181,24 @@ export const assistanceReaches = {
   FJI: listIloSdg131.of(0.262, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 39.7% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  FRA: listIloSdg131.of(0.66, 2021),
-  GAB: shared2,
-  GBR: listIloSdg131.of(0.66, 2023),
+  FRA: shared,
+  GAB: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
+  GBR: shared4,
   GEO: listIloSdg131.of(0.6072, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 92% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  GHA: shared4,
+  GHA: shared5,
   GIN: listOecdTaxbenNrr.of(0, 2021),
   GMB: listOecdTaxbenNrr.of(0, 2018),
-  GNB: shared2,
+  GNB: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
   GRC: listIloSdg131.of(0.2746, 2023, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 41.6% (2023) x take-up 0.66 (DREES 2022, p. 24)',
   }),
   GTM: listOecdTaxbenNrr.of(0, 2022),
-  GUM: shared2,
-  GUY: listIloSdg131.of(0.66, 2020),
+  GUM: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
+  GUY: listIloSdg131.of(0.66, 2020, {
+    at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 100% (2020) x take-up 0.66 (DREES 2022, p. 24)',
+  }),
   HKG: listIloSdg131.of(0.2356, 2023, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 35.7% (2023) x take-up 0.66 (DREES 2022, p. 24)',
   }),
@@ -214,18 +218,20 @@ export const assistanceReaches = {
   IND: listIloSdg131.of(0.2521, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 38.2% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  IRL: shared,
-  IRN: listIloSdg131.of(0.66, 2019),
+  IRL: shared2,
+  IRN: listIloSdg131.of(0.66, 2019, {
+    at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 100% (2019) x take-up 0.66 (DREES 2022, p. 24)',
+  }),
   IRQ: listIloSdg131.of(0.1907, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 28.9% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  ISL: shared2,
-  ISR: shared,
+  ISL: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
+  ISR: shared2,
   ITA: listOecdTaxbenNrr.of(0, 2022),
   JAM: listIloSdg131.of(0.0931, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 14.1% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  JOR: shared5,
+  JOR: shared6,
   JPN: listIloSdg131.of(0.4607, 2020, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 69.8% (2020) x take-up 0.66 (DREES 2022, p. 24)',
   }),
@@ -241,7 +247,7 @@ export const assistanceReaches = {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 49.3% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
   KWT: listOecdTaxbenNrr.of(0, 2022),
-  LAO: shared6,
+  LAO: shared7,
   LBN: listIloSdg131.of(0.1003, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 15.2% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
@@ -256,25 +262,25 @@ export const assistanceReaches = {
   LSO: listIloSdg131.of(0.0673, 2021, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 10.2% (2021) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  LTU: shared,
-  LUX: listIloSdg131.of(0.66, 2021),
-  LVA: shared,
-  MAC: shared5,
-  MAR: shared2,
+  LTU: shared2,
+  LUX: shared,
+  LVA: shared2,
+  MAC: shared6,
+  MAR: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
   MDA: listIloSdg131.of(0.0812, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 12.3% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
   MDG: listIloSdg131.of(0.0785, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 11.9% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  MDV: shared6,
+  MDV: shared7,
   MEX: listIloSdg131.of(0.4778, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 72.4% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
   MKD: listIloSdg131.of(0.0713, 2021, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 10.8% (2021) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  MLI: shared4,
+  MLI: shared5,
   MLT: listIloSdg131.of(0.3214, 2021, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 48.7% (2021) x take-up 0.66 (DREES 2022, p. 24)',
   }),
@@ -282,7 +288,7 @@ export const assistanceReaches = {
   MNE: listIloSdg131.of(0.2561, 2021, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 38.8% (2021) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  MNG: shared7,
+  MNG: shared8,
   MOZ: listIloSdg131.of(0.0607, 2021, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 9.2% (2021) x take-up 0.66 (DREES 2022, p. 24)',
   }),
@@ -309,14 +315,14 @@ export const assistanceReaches = {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 10.1% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
   NIC: listOecdTaxbenNrr.of(0, 2021),
-  NLD: shared,
+  NLD: shared2,
   NOR: listIloSdg131.of(0.6376, 2023, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 96.6% (2023) x take-up 0.66 (DREES 2022, p. 24)',
   }),
   NPL: listIloSdg131.of(0.1228, 2021, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 18.6% (2021) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  NZL: listIloSdg131.of(0.66, 2023),
+  NZL: shared4,
   OMN: listOecdTaxbenNrr.of(0, 2022),
   PAK: listIloSdg131.of(0.1129, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 17.1% (2022) x take-up 0.66 (DREES 2022, p. 24)',
@@ -335,14 +341,14 @@ export const assistanceReaches = {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 53.5% (2021) x take-up 0.66 (DREES 2022, p. 24)',
   }),
   PRI: listOecdTaxbenNrr.of(0, 2022),
-  PRT: shared,
+  PRT: shared2,
   PRY: listIloSdg131.of(0.1406, 2021, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 21.3% (2021) x take-up 0.66 (DREES 2022, p. 24)',
   }),
   PSE: listIloSdg131.of(0.0851, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 12.9% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  PYF: shared2,
+  PYF: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
   QAT: listOecdTaxbenNrr.of(0, 2022),
   ROU: listIloSdg131.of(0.3412, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 51.7% (2022) x take-up 0.66 (DREES 2022, p. 24)',
@@ -360,7 +366,7 @@ export const assistanceReaches = {
   SEN: listIloSdg131.of(0.1016, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 15.4% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  SGP: listIloSdg131.of(0.66, 2023),
+  SGP: shared4,
   SLB: listOecdTaxbenNrr.of(0, 2019),
   SLE: listOecdTaxbenNrr.of(0, 2019),
   SLV: listOecdTaxbenNrr.of(0, 2021),
@@ -377,12 +383,12 @@ export const assistanceReaches = {
   SVK: listIloSdg131.of(0.5095, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 77.2% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  SVN: shared7,
-  SWE: listIloSdg131.of(0.66, 2021),
+  SVN: shared8,
+  SWE: shared,
   SWZ: listIloSdg131.of(0.1162, 2020, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 17.6% (2020) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  TCD: shared2,
+  TCD: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
   TGO: listIloSdg131.of(0.231, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 35% (2022) x take-up 0.66 (DREES 2022, p. 24)',
   }),
@@ -427,7 +433,7 @@ export const assistanceReaches = {
   VCT: listIloSdg131.of(0.0561, 2019, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 8.5% (2019) x take-up 0.66 (DREES 2022, p. 24)',
   }),
-  VEN: shared2,
+  VEN: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
   VNM: listIloSdg131.of(0.1432, 2021, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 21.7% (2021) x take-up 0.66 (DREES 2022, p. 24)',
   }),
@@ -445,4 +451,64 @@ export const assistanceReaches = {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 26.9% (2021) x take-up 0.66 (DREES 2022, p. 24)',
   }),
   ZWE: listOecdTaxbenNrr.of(0, 2021),
+  ABW: listIloSdg131.of(0.2534, 2021, {
+    at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 38.4% (2021) x take-up 0.66 (DREES 2022, p. 24)',
+  }),
+  AND: listIloSdg131.of(0.1511, 2022, {
+    at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 22.9% (2022) x take-up 0.66 (DREES 2022, p. 24)',
+  }),
+  ASM: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
+  ATG: listOecdTaxbenNrr.of(0, 2019),
+  BMU: listIloSdg131.of(0.1742, 2021, {
+    at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 26.4% (2021) x take-up 0.66 (DREES 2022, p. 24)',
+  }),
+  CAF: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
+  CUW: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
+  CYM: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
+  DMA: listIloSdg131.of(0.13, 2020, {
+    at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 19.7% (2020) x take-up 0.66 (DREES 2022, p. 24)',
+  }),
+  ERI: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
+  FRO: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
+  FSM: listOecdTaxbenNrr.of(0, 2019),
+  GNQ: listOecdTaxbenNrr.of(0, 2021),
+  GRD: listIloSdg131.of(0.0865, 2022, {
+    at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 13.1% (2022) x take-up 0.66 (DREES 2022, p. 24)',
+  }),
+  GRL: shared4,
+  IMN: shared2,
+  KIR: listIloSdg131.of(0.0337, 2020, {
+    at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 5.1% (2020) x take-up 0.66 (DREES 2022, p. 24)',
+  }),
+  KNA: listIloSdg131.of(0.4026, 2020, {
+    at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 61% (2020) x take-up 0.66 (DREES 2022, p. 24)',
+  }),
+  LIE: listIloSdg131.of(0.1102, 2021, {
+    at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 16.7% (2021) x take-up 0.66 (DREES 2022, p. 24)',
+  }),
+  MAF: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
+  MCO: listIloSdg131.of(0.1452, 2022, {
+    at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 22% (2022) x take-up 0.66 (DREES 2022, p. 24)',
+  }),
+  MHL: listOecdTaxbenNrr.of(0, 2020),
+  MNP: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
+  NRU: listIloSdg131.of(0.2996, 2020, {
+    at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 45.4% (2020) x take-up 0.66 (DREES 2022, p. 24)',
+  }),
+  PLW: listIloSdg131.of(0.1175, 2020, {
+    at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 17.8% (2020) x take-up 0.66 (DREES 2022, p. 24)',
+  }),
+  PRK: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
+  SMR: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
+  SSD: listOecdTaxbenNrr.of(0, 2023),
+  SXM: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
+  SYC: listIloSdg131.of(0.1802, 2023, {
+    at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 27.3% (2023) x take-up 0.66 (DREES 2022, p. 24)',
+  }),
+  SYR: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
+  TCA: listOecdTaxbenNrr.of(0, 2020),
+  TUV: listOecdTaxbenNrr.of(0, 2019),
+  VGB: listOecdTaxbenNrr.of(0, 2022),
+  VIR: listOecdTaxbenNrr.of(0, 2022),
+  XKX: listIloSdg131.of(0.2059, 2023, { note: note.assistanceCoverage }),
 } satisfies ByCountry;

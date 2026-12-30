@@ -69,7 +69,7 @@ Next year, with the same gap, the answer is the same. With the old rule it would
 
 GDP moves by less than 0.2 points in all of them, since nobody spends less yet because the state pays less. That comes with [the rest of the rate](rate.md).
 
-**Together with the bank that counts all who are idle** (1081) the two ends nearly meet: 190 and 189 in the United States, 167 in Germany, 326 in Japan, 44 and 40 in Brazil, 104 and 88 in India. That bank wants to go so far down that its rate is expected to stay at the floor for years at either end. Brazil's fall is too good to be true: it still rests on `rate_on_gdp`, which goes with 1033.
+**Together with the bank that counts all who are idle** (1081), and no other new rule, the two ends nearly meet: 190 and 189 in the United States, 167 in Germany, 326 in Japan, 44 and 40 in Brazil, 104 and 88 in India. That bank wants to go so far down that its rate is expected to stay at the floor for years at either end. Brazil's fall is too good to be true: it still rests on `rate_on_gdp`, which goes with 1033.
 
 ## Where people are wrong
 

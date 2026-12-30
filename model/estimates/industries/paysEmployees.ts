@@ -564,6 +564,65 @@ const columns35 = [
   'arts_sport',
   'personal_household',
 ] as const;
+const columns36 = [
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'utilities',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'health',
+  'social_care',
+] as const;
+const columns37 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+] as const;
+const columns38 = [
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'health',
+  'social_care',
+] as const;
+const columns39 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'health',
+  'social_care',
+] as const;
 const listOurFill = guesses(
   'ratio',
   from.ourFill,
@@ -2588,4 +2647,157 @@ export const paysEmployees = {
   ),
   ZMB: africaLowerMiddleIncome,
   ZWE: africaLowerMiddleIncome,
+  BMU: listUndataPay.of(
+    row(columns36)([
+      0.475, 0.6197, 0.6197, 0.6197, 0.6197, 0.6197, 0.475, 0.6727, 0.6727, 0.523, 0.523, 0.7924,
+      0.7924, 0.3233, 0.3233, 0.7219, 0.7219, 0.8875, 0.8875,
+    ]),
+    2024,
+    {
+      at: words(
+        'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 ',
+        {
+          'mining utilities': 'B+C+D+E,',
+          'wholesale retail': 'G,',
+          'transport logistics': 'H,',
+          'hotels food_service': 'I,',
+          'banking insurance': 'K,',
+          'legal_account prof_other': 'M,',
+          'health social_care': 'Q,',
+          rest: 'C,',
+        },
+        ' 2024',
+      ),
+      note: words('Published only for a wider group: ', {
+        'mining utilities': 'B+C+D+E',
+        'wholesale retail': 'G',
+        'transport logistics': 'H',
+        'hotels food_service': 'I',
+        'banking insurance': 'K',
+        'legal_account prof_other': 'M',
+        'health social_care': 'Q',
+        rest: 'C',
+      }),
+    },
+  ),
+  CUW: listUndataPay.of(
+    row(columns36)([
+      0.5133, 0.5473, 0.5473, 0.5473, 0.5473, 0.5473, 0.5133, 0.8069, 0.8069, 1.003, 1.003, 0.5577,
+      0.5577, 0.701, 0.701, 0.8542, 0.8542, 0.9199, 0.9199,
+    ]),
+    2016,
+    {
+      at: words(
+        'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 ',
+        {
+          'mining utilities': 'B+C+D+E,',
+          'wholesale retail': 'G,',
+          'transport logistics': 'H,',
+          'hotels food_service': 'I,',
+          'banking insurance': 'K,',
+          'legal_account prof_other': 'M,',
+          'health social_care': 'Q,',
+          rest: 'C,',
+        },
+        ' 2016',
+      ),
+      note: words('Published only for a wider group: ', {
+        'mining utilities': 'B+C+D+E',
+        'wholesale retail': 'G',
+        'transport logistics': 'H',
+        'hotels food_service': 'I',
+        'banking insurance': 'K',
+        'legal_account prof_other': 'M',
+        'health social_care': 'Q',
+        rest: 'C',
+      }),
+    },
+  ),
+  CYM: listUndataPay.of(
+    row(columns2)([
+      0.5308, 0.5308, 0.5308, 0.5308, 0.5308, 0.4058, 0.4406, 0.4406, 0.6377, 0.6377, 0.5612,
+      0.5612, 0.2847, 0.2847, 0.6163, 0.6163, 0.6938, 0.6938,
+    ]),
+    2024,
+  ),
+  FRO: listUndataPay.of(
+    row(columns2)([
+      0.5742, 0.5742, 0.5742, 0.5742, 0.5742, 0.5371, 0.6103, 0.6103, 0.6626, 0.6626, 0.7529,
+      0.7529, 0.4766, 0.4766, 0.7681, 0.7681, 0.9562, 0.9562,
+    ]),
+    2024,
+  ),
+  GRL: joined(
+    listUndataPay.of(
+      row(columns37)([
+        0.6139, 0.6139, 0.6139, 0.6139, 0.6139, 0.5398, 0.5398, 0.6078, 0.6078, 0.6982, 0.6982,
+      ]),
+      2021,
+      {
+        at: words(
+          'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 ',
+          {
+            'wholesale retail': 'G,',
+            'transport logistics': 'H,',
+            'hotels food_service': 'I,',
+            rest: 'C,',
+          },
+          ' 2021',
+        ),
+        note: words('Published only for a wider group: ', {
+          'wholesale retail': 'G',
+          'transport logistics': 'H',
+          'hotels food_service': 'I',
+          rest: 'C',
+        }),
+      },
+    ),
+    listUndataPay.of(row(columns38)([0.4002, 0.4002, 0.6083, 0.6083, 0.9096, 0.9096]), 2019, {
+      at: words(
+        'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 ',
+        { 'legal_account prof_other': 'M,', 'health social_care': 'Q,', rest: 'K,' },
+        ' 2019',
+      ),
+      note: words('Published only for a wider group: ', {
+        'legal_account prof_other': 'M',
+        'health social_care': 'Q',
+        rest: 'K',
+      }),
+    }),
+  ),
+  SMR: joined(
+    listUndataPay.of(
+      row(columns39)([
+        0.5475, 0.5475, 0.5475, 0.5475, 0.5475, 0.4386, 0.4386, 0.607, 0.607, 0.682, 0.682, 0.2895,
+        0.2895, 0.4661, 0.4661,
+      ]),
+      2021,
+      {
+        at: words(
+          'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 ',
+          {
+            'wholesale retail': 'G,',
+            'transport logistics': 'H,',
+            'banking insurance': 'K,',
+            'legal_account prof_other': 'M,',
+            'health social_care': 'Q,',
+            rest: 'C,',
+          },
+          ' 2021',
+        ),
+        note: words('Published only for a wider group: ', {
+          'wholesale retail': 'G',
+          'transport logistics': 'H',
+          'banking insurance': 'K',
+          'legal_account prof_other': 'M',
+          'health social_care': 'Q',
+          rest: 'C',
+        }),
+      },
+    ),
+    listUndataPay.of({ hotels: 1.03, food_service: 1.03 }, 2020, {
+      at: 'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 I, 2020',
+      note: note.sectorPayShare5,
+    }),
+  ),
 } satisfies ByCountry;

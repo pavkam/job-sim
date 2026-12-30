@@ -436,7 +436,7 @@ export const latvia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(49_328_176_530, 2025),
+    gdp: by.economy.gdp.worldBank.of(49_328_176_530, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(86_494_416_510, 2025),
     growth: by.economy.growth.of(0.02442622048, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02004, 2031, {
@@ -464,7 +464,7 @@ export const latvia = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2138849434, 2025),
     exports: by.economy.exports.worldBank.of(0.606681487, 2025),
     imports: by.economy.imports.worldBank.of(0.6626202169, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.66504, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.66504, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(7.8772, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0317, 2023),
     homes: by.economy.homes.of(0.9283, 2023),
@@ -537,6 +537,9 @@ export const latvia = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.9958, 2023),
+    borrowed: by.companies.borrowed.of(0.284, 2025),
+    profitTax: by.companies.profitTax.of(0.2, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0, 2025),
   },
 
   farms: {
@@ -587,6 +590,7 @@ export const latvia = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.19364 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 64.8% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
+    loansWithMovingRate: estimatedBy(method.loansMovingRate),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.004, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

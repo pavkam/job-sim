@@ -449,7 +449,7 @@ export const portugal = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(348_643_001_600, 2025),
+    gdp: by.economy.gdp.worldBank.of(348_643_001_600, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(577_551_175_700, 2025),
     growth: by.economy.growth.of(0.01883970223, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0165, 2031, {
@@ -477,7 +477,7 @@ export const portugal = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1704377422, 2025),
     exports: by.economy.exports.worldBank.of(0.4339876367, 2025),
     imports: by.economy.imports.worldBank.of(0.4265816178, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.57587, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.57587, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(7.3572, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0336, 2023),
     homes: by.economy.homes.of(1.3643, 2024),
@@ -535,6 +535,9 @@ export const portugal = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.6002, 2023),
+    borrowed: by.companies.borrowed.of(0.332, 2025),
+    profitTax: by.companies.profitTax.of(0.295, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.15399, 2025),
     debtService: by.companies.debtService.of(0.353, 2026),
   },
 
@@ -600,6 +603,8 @@ export const portugal = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.53323 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 76.8% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-11',
     }),
+    loansWithMovingRate: estimatedBy(method.loansMovingRate),
+    loansSetAnew: estimatedBy(method.loansSetAnew),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.008, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.061, 2026),

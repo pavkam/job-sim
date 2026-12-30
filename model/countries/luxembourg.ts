@@ -242,9 +242,7 @@ export const luxembourg = countryModel({
     balance: by.state.balance.imfOutlook.of(-0.01961428, 2025),
     debt: by.state.debt.imfOutlook.of(0.26468614, 2025),
     debtHeldAbroad: by.state.debtHeldAbroad.eurostatGov10ddGgd.of(0.596516, 2025),
-    interestPaid: by.state.interestPaid.worldBank.of(0.010765, 2024, {
-      note: "Interest paid by the central government, 0.3% of GDP over all gross debt. The IMF's bill after interest received is below zero here: the state earns more interest than it pays. What regions and towns pay is not in it",
-    }),
+    interestPaid: by.state.interestPaid.worldBank.of(0.010765, 2024),
     yearsUntilRepaid: by.state.yearsUntilRepaid.of(7.3, 2026, {
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), Luxembourg',
       note: note.debtMaturity,
@@ -474,7 +472,7 @@ export const luxembourg = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(101_157_829_500, 2025),
+    gdp: by.economy.gdp.worldBank.of(101_157_829_500, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(107_539_709_800, 2025),
     growth: by.economy.growth.of(0.006378781882, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02015, 2031, {
@@ -502,7 +500,7 @@ export const luxembourg = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1984760003, 2025),
     exports: by.economy.exports.worldBank.of(1.905221357, 2025),
     imports: by.economy.imports.worldBank.of(1.593647435, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.5308, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.5308, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.9378, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0449, 2023),
     homes: by.economy.homes.of(0.7044, 2023),
@@ -598,6 +596,7 @@ export const luxembourg = countryModel({
     bankLoans: by.companies.bankLoans.of(0.708, 2025, {
       at: 'ECB BSI.M.LU.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0329, 2025, {
       at: 'ECB MIR.M.LU.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
     }),
@@ -616,6 +615,9 @@ export const luxembourg = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.7529, 2023),
+    borrowed: by.companies.borrowed.of(0.583, 2025),
+    profitTax: by.companies.profitTax.of(0.2387, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.19737, 2025),
   },
 
   farms: {
@@ -663,6 +665,7 @@ export const luxembourg = countryModel({
     otherDebt: by.households.otherDebt.of(0.13719, 2024, {
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.61867 of GDP, times one minus the share of home loans',
     }),
+    loansWithMovingRate: estimatedBy(method.loansMovingRate),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.016, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

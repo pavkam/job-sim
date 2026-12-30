@@ -469,7 +469,7 @@ export const nigeria = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(290_794_361_500, 2025),
+    gdp: by.economy.gdp.worldBank.of(290_794_361_500, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(2_264_022_356_000, 2025),
     growth: by.economy.growth.of(0.04013361807, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.04186, 2031, {
@@ -507,7 +507,7 @@ export const nigeria = countryModel({
     imports: by.economy.imports.unSnaMainAggregates.of(0.228996, 2024, {
       note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 99.4% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
     }),
-    goesToWorkers: by.economy.goesToWorkers.of(0.75126, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.75126, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(8.8157, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0282, 2023),
     homes: estimatedBy(method.banksFill),
@@ -602,6 +602,8 @@ export const nigeria = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.3, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.11802, 2025),
   },
 
   farms: {

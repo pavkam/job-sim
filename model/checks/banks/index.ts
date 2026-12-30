@@ -1,0 +1,9 @@
+export { badLoans } from './badLoans';
+export { capital } from './capital';
+export { capitalForRisk } from './capitalForRisk';
+export { countryOwesAbroadWithinAYear } from './countryOwesAbroadWithinAYear';
+export { countryOwesBanksAbroad } from './countryOwesBanksAbroad';
+export { credit } from './credit';
+export { loansInForeignMoney } from './loansInForeignMoney';
+export { officeLoans } from './officeLoans';
+export { officesEmpty } from './officesEmpty';

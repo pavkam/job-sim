@@ -922,6 +922,14 @@ const SAID: Readonly<Record<string, Said>> = {
     'When shares lose $1 of value, their owners spend # less each year.',
   ],
   owners_patience: [percent, 'People value next year # less than this one.'],
+  machines_replace_people: [
+    asPercent,
+    'When people get 1% dearer against machines, new places to work use # more machines for each person.',
+  ],
+  spending_put_off: [
+    asPercent,
+    'When saving pays one point more a year, people put off # of their spending to the next year.',
+  ],
   rate_gap_lasts_months: [
     months,
     'When a central bank moves away from the others, the new distance lasts about # in all.',

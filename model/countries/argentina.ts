@@ -461,7 +461,6 @@ export const argentina = countryModel({
     holdsBondsOf: joined(
       by.links.holdsBondsOf.imfHoldings.of({ USA: 15_130_000_000 }, 2025, {
         at: 'IMF PIP (formerly CPIS), ARG on USA, debt securities, all issuers, end of 2025',
-        note: 'Bonds of the state, banks and companies of USA held by residents of ARG as portfolio (stakes under 10%), end of 2025.',
       }),
       by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 258_600_000 }, 2025),
     ),
@@ -499,7 +498,7 @@ export const argentina = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(685_206_867_600, 2025),
+    gdp: by.economy.gdp.worldBank.of(685_206_867_600, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(1_495_500_449_000, 2025),
     growth: by.economy.growth.of(0.04483244628, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03329, 2031, {
@@ -527,7 +526,7 @@ export const argentina = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.153488541, 2025),
     exports: by.economy.exports.worldBank.of(0.1553165842, 2025),
     imports: by.economy.imports.worldBank.of(0.1481613226, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.50188, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.50188, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.0517, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0374, 2023),
     homes: estimatedBy(method.banksFill),
@@ -578,6 +577,8 @@ export const argentina = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.35, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.26688, 2025),
   },
 
   farms: {

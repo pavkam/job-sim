@@ -405,7 +405,7 @@ export const burkinaFaso = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(27_627_297_460, 2025),
+    gdp: by.economy.gdp.worldBank.of(27_627_297_460, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(73_948_093_050, 2025),
     growth: by.economy.growth.of(0.05294618393, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.04837, 2031, {
@@ -431,7 +431,7 @@ export const burkinaFaso = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1780563932, 2025),
     exports: by.economy.exports.worldBank.of(0.3498990012, 2025),
     imports: by.economy.imports.worldBank.of(0.3001305057, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.43474, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.43474, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.0516, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0609, 2023),
     homes: estimatedBy(method.banksFill),
@@ -506,6 +506,7 @@ export const burkinaFaso = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.275, 2026),
   },
 
   farms: {

@@ -485,7 +485,7 @@ export const moldova = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(20_351_796_280, 2025),
+    gdp: by.economy.gdp.worldBank.of(20_351_796_280, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(47_200_529_220, 2025),
     growth: by.economy.growth.of(0.02416497346, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0345, 2031, { note: note.trendGrowthReal4 }),
@@ -511,7 +511,7 @@ export const moldova = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1846131748, 2025),
     exports: by.economy.exports.worldBank.of(0.3175193205, 2025),
     imports: by.economy.imports.worldBank.of(0.6091424074, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.60038, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.60038, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.4199, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0618, 2023),
     homes: estimatedBy(method.banksFill),
@@ -620,6 +620,7 @@ export const moldova = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.12, 2026),
   },
 
   farms: {

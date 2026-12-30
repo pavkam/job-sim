@@ -439,7 +439,7 @@ export const ecuador = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(130_320_560_400, 2025),
+    gdp: by.economy.gdp.worldBank.of(130_320_560_400, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(306_477_458_300, 2025),
     growth: by.economy.growth.of(0.03725948573, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03, 2031, {
@@ -467,7 +467,7 @@ export const ecuador = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1281976846, 2025),
     exports: by.economy.exports.worldBank.of(0.3143858212, 2025),
     imports: by.economy.imports.worldBank.of(0.2791819908, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.57409, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.57409, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.6425, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0387, 2023),
     homes: estimatedBy(method.banksFill),
@@ -568,6 +568,7 @@ export const ecuador = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    newCapitalTax: by.companies.newCapitalTax.of(0.18597, 2025),
   },
 
   farms: {

@@ -1,0 +1,13 @@
+export { boughtWithCash } from './boughtWithCash';
+export { land } from './land';
+export { loanToPrice } from './loanToPrice';
+export { loanYears } from './loanYears';
+export { loansWithMovingRate } from './loansWithMovingRate';
+export { regularRises } from './regularRises';
+export { rentYield } from './rentYield';
+export { saleTakes } from './saleTakes';
+export { sold } from './sold';
+export { tax } from './tax';
+export { taxOfGdp } from './taxOfGdp';
+export { tenure } from './tenure';
+export { upkeep } from './upkeep';

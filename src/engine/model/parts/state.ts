@@ -48,7 +48,7 @@ export function beginStateBooks(
   });
   // Under the new rules lenders go by the path of the rate that everybody expects. Without them what the central bank does to its rate
   // doesn't reach what the state pays: with the old rule lenders would take each cut to last for ever (docs/model/expected-path.md).
-  const rate = probe?.newRules ? last : (): undefined => undefined;
+  const rate = probe?.newRules?.rate ? last : (): undefined => undefined;
   const bankMoved = (): number => rate()?.rateMoved ?? 0;
   const expectedMoved = (): number => rate()?.expectedMoved(debtYears) ?? 0;
   const state = beginState(e, {

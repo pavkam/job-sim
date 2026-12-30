@@ -403,7 +403,7 @@ export const tonga = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(683971011.8, 2025),
+    gdp: by.economy.gdp.worldBank.of(683971011.8, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(916239265.6, 2025),
     growth: by.economy.growth.of(0.04406040194, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.01549, 2031, { note: note.trendGrowthReal }),
@@ -429,7 +429,7 @@ export const tonga = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2295448453, 2025),
     exports: by.economy.exports.worldBank.of(0.1726019874, 2025),
     imports: by.economy.imports.worldBank.of(0.6359914666, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.43681, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.43681, 2025),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0.0004, 2021),

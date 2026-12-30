@@ -396,7 +396,7 @@ export const samoa = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(1_287_936_622, 2025),
+    gdp: by.economy.gdp.worldBank.of(1_287_936_622, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(2_043_703_350, 2025),
     growth: by.economy.growth.of(0.0420440659, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02454, 2031),
@@ -422,7 +422,7 @@ export const samoa = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1857962903, 2025),
     exports: by.economy.exports.worldBank.of(0.2761898734, 2025),
     imports: by.economy.imports.worldBank.of(0.4301064501, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.4211, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.4211, 2025),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0.0028, 2021),
@@ -478,6 +478,7 @@ export const samoa = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.27, 2026),
   },
 
   farms: {

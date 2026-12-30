@@ -437,7 +437,7 @@ export const malaysia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(472_730_756_800, 2025),
+    gdp: by.economy.gdp.worldBank.of(472_730_756_800, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(1_494_120_119_000, 2025),
     growth: by.economy.growth.of(0.05150546859, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.043, 2031, {
@@ -465,7 +465,7 @@ export const malaysia = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1230082444, 2025),
     exports: by.economy.exports.worldBank.of(0.7222256264, 2025),
     imports: by.economy.imports.worldBank.of(0.6675668771, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.40712, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.40712, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.0796, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0562, 2023),
     homes: estimatedBy(method.banksFill),
@@ -520,6 +520,8 @@ export const malaysia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.24, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.26526, 2025),
   },
 
   farms: {

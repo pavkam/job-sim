@@ -391,7 +391,6 @@ export const bolivia = countryModel({
     holdsBondsOf: joined(
       by.links.holdsBondsOf.imfHoldings.of({ USA: 1_339_000_000 }, 2025, {
         at: 'IMF PIP (formerly CPIS), BOL on USA, debt securities, all issuers, end of 2025',
-        note: 'Bonds of the state, banks and companies of USA held by residents of BOL as portfolio (stakes under 10%), end of 2025.',
       }),
       by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 56_400_000 }, 2025, {
         at: 'Sum of 4 smaller pairs of the same source',
@@ -424,7 +423,7 @@ export const bolivia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(64_768_947_530, 2025),
+    gdp: by.economy.gdp.worldBank.of(64_768_947_530, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(161_966_561_800, 2025),
     growth: by.economy.growth.of(-0.01582375673, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02709, 2031, {
@@ -452,7 +451,7 @@ export const bolivia = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1653368993, 2024),
     exports: by.economy.exports.worldBank.of(0.2143506243, 2024),
     imports: by.economy.imports.worldBank.of(0.2554280919, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.55381, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.55381, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.9809, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0666, 2023),
     homes: estimatedBy(method.banksFill),
@@ -553,6 +552,7 @@ export const bolivia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    newCapitalTax: by.companies.newCapitalTax.of(0.47889, 2025),
   },
 
   farms: {

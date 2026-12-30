@@ -416,7 +416,7 @@ export const timorLeste = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(2_000_599_600, 2025),
+    gdp: by.economy.gdp.worldBank.of(2_000_599_600, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(6_983_806_447, 2025),
     growth: by.economy.growth.of(0.0691593204, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.033, 2031, {
@@ -442,7 +442,7 @@ export const timorLeste = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.6080277633, 2025),
     exports: by.economy.exports.worldBank.of(0.10560359, 2025),
     imports: by.economy.imports.worldBank.of(0.7880823829, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.31095, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.31095, 2025, { note: note.labourShare }),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0.3473, 2021),

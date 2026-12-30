@@ -63,14 +63,19 @@ Today both run by the standard rules with their own facts. In Ghana that already
 
 ## Countries as code
 
-All 180 countries that can be simulated stand in `model/` as typed objects ([the decision](../decisions/world-as-code.md)), beside the tables in `data/`. Until the day of the switch the app and the engine read the tables. `WORLD=check npx vitest run --project logic model/model.test.ts` holds both to the same numbers, years, origins, places, notes and results, for every country. New facts go into `model/`. The tables stay as they are until they go.
+All 180 countries that can be simulated stand in `model/` as typed objects ([the decision](../decisions/world-as-code.md)), beside the tables in `data/`. Until the day of the switch the app and the engine read the tables. `WORLD=check npx vitest run --project logic model/model.test.ts` holds both to the same numbers, years, origins, places, notes and results, for every country. Until the switch a new fact goes into the tables, and the same commit writes `model/` anew from them (see the end of this page).
+
+56 more places are only on the map, because nobody counted who works there, so they can't be simulated: Monaco, Greenland, Heard Island. They stand in `model/places/`, with what was published of them and what we worked out from it. An estimate that only says what similar countries are like isn't known of the place, so it stays out.
 
 | Where | What |
 | --- | --- |
 | `model/countries/brazil.ts` | the whole country in one file, from top to bottom: who lives there, work and pay, the state, money, trade, companies, homes, crime |
+| `model/places/monaco.ts` | a place that is only on the map, in the same form. What nobody knows is left out |
+| `model/world.ts` | the world as a whole: sums and means of all countries, and what is only known of all together |
 | `model/series/` | what a publisher's list says of all its numbers: whose it is, where it stands, in which unit, how far off it may be. A country then says `by.work.unemployed.of(0.05832, 2025)` |
 | `model/tables/` | large tables of one publisher, one file each, with a line for each country |
 | `model/estimates/` | what our methods gave for each country. A country names the method, `estimatedBy(method.gapMedianPeers)`, and an editor shows the number over the name of the fact |
+| `model/checks/` | who looked at each number after it was entered, and what came out. A check that covers many numbers is said once, with its countries. `every(28)` means all 28 numbers of the table: when one is added later, it wasn't looked at, and the test stops |
 | `model/money/`, `model/taxation/` | currencies with their bank and taxes, each with its rule. A currency that several countries share or hold on to is an object of its own |
 | `model/sources.ts`, `model/methods.ts`, `model/notes.ts` | every source, method and shared note, once |
 | `model/kit/` | the types |
@@ -80,4 +85,4 @@ All 180 countries that can be simulated stand in `model/` as typed objects ([the
 
 Objects carry functions, and those can't travel to the worker of the app. So `model/pack.ts` makes the same flat facts of a country that the app loads today, and the engine makes the objects again from them.
 
-`node scripts/world/convert.mjs --anew all` wrote all of this from the tables. It overwrites what was changed by hand, so nobody runs it once a country has changed in `model/`. It goes with the tables.
+`node scripts/world/convert.mjs --anew all` writes all of this from the tables. For now nobody changes a country by hand, since the next run would write over it: change the table, run `npm run data` and the script, and check with the command above. The script goes with the tables.

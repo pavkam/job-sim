@@ -516,7 +516,7 @@ export const russianFederation = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(2_561_310_169_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(2_561_310_169_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(7_235_550_376_000, 2025),
     growth: by.economy.growth.of(0.01001176569, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.01, 2031, {
@@ -544,7 +544,7 @@ export const russianFederation = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1910076753, 2025),
     exports: by.economy.exports.worldBank.of(0.1820307743, 2025),
     imports: by.economy.imports.worldBank.of(0.1550697344, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.48307, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.48307, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(7.0507, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0367, 2023),
     homes: estimatedBy(method.banksFill),

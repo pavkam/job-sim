@@ -452,7 +452,7 @@ export const laoPDR = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(18_302_970_220, 2025),
+    gdp: by.economy.gdp.worldBank.of(18_302_970_220, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(81_973_631_960, 2025),
     growth: by.economy.growth.of(0.04828922565, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0304, 2031, {
@@ -480,7 +480,7 @@ export const laoPDR = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1397094291, 2016),
     exports: by.economy.exports.worldBank.of(0.3320942746, 2016),
     imports: by.economy.imports.worldBank.of(0.4188246346, 2016),
-    goesToWorkers: by.economy.goesToWorkers.of(0.48703, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.48703, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.1987, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0475, 2023),
     homes: estimatedBy(method.banksFill),

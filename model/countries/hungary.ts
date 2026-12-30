@@ -504,7 +504,7 @@ export const hungary = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(246_490_213_500, 2025),
+    gdp: by.economy.gdp.worldBank.of(246_490_213_500, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(474_167_443_600, 2025),
     growth: by.economy.growth.of(0.005095423097, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.025, 2031),
@@ -530,7 +530,7 @@ export const hungary = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2081686561, 2025),
     exports: by.economy.exports.worldBank.of(0.7263043211, 2025),
     imports: by.economy.imports.worldBank.of(0.681488718, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.51296, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.51296, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.9519, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0442, 2023),
     homes: by.economy.homes.of(1.1013, 2024),
@@ -621,6 +621,9 @@ export const hungary = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: by.companies.capital.eurostatNfaIndustry.of(3.2644, 2023),
+    borrowed: by.companies.borrowed.of(0.175, 2025),
+    profitTax: by.companies.profitTax.of(0.09, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.18984, 2025),
   },
 
   farms: {

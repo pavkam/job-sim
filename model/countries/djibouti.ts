@@ -380,7 +380,7 @@ export const djibouti = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(4_489_378_395, 2025),
+    gdp: by.economy.gdp.worldBank.of(4_489_378_395, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(9_853_290_668, 2025),
     growth: by.economy.growth.of(0.04851459255, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.055, 2031, {
@@ -408,7 +408,7 @@ export const djibouti = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1402670949, 2025),
     exports: by.economy.exports.worldBank.of(1.23557153, 2025),
     imports: by.economy.imports.worldBank.of(1.151787427, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.42731, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.42731, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.6013, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.049, 2023),
     homes: estimatedBy(method.banksFill),
@@ -453,6 +453,7 @@ export const djibouti = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.25, 2026),
   },
 
   farms: {

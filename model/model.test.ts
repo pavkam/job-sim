@@ -8,12 +8,15 @@ import { ownCurrency } from '../src/engine/model/currency';
 import { simulate } from '../src/engine/model/run';
 import { TAXONOMY } from '../src/engine/taxonomy';
 import * as world from './countries';
-import type { Country } from './kit/country';
+import type { Country, OnlyOnMap, World } from './kit/country';
 import type { Code } from './kit/names';
 import { factsOf, forEngine } from './pack';
+import * as places from './places';
 import { EFFECTS, simulation } from './simulation';
+import { wholeWorld } from './world';
 
 const COUNTRIES: readonly Country[] = Object.values(world);
+const PLACES: readonly OnlyOnMap[] = Object.values(places);
 const { brazil, ecuador, germany, india, saudiArabia, usa } = world;
 /** Milliseconds for what runs every country of the world. */
 const ALL_OF_THEM = 240_000;
@@ -37,40 +40,79 @@ const lost = (where: string, share: number): Scenario => {
   return { ...scenario, groups };
 };
 
+/** What a place says and what the tables say of it, by fact: number, year, quality, source, place in it, method and note. */
+function bothSides(all: readonly (Country | OnlyOnMap | World)[]) {
+  const titles = (folder: string, id: string) =>
+    new Map(read(folder).map(row => [row[id]!, row.title!]));
+  const sources = titles('sources', 'source_id');
+  const methods = titles('methods', 'method_id');
+  const rows = read('facts');
+  return all.map(one => ({
+    name: one.name,
+    told: Object.fromEntries(
+      [...factsOf(one)].map(([key, { value, year, quality, source, at, method, note }]) => [
+        key,
+        [value, year, quality, source.title, at, method?.title ?? '', note],
+      ]),
+    ),
+    tables: Object.fromEntries(
+      rows
+        .filter(row => row.iso3 === one.code)
+        .map(row => [
+          row.category === '' ? row.indicator! : `${row.indicator!}:${row.category!}`,
+          [
+            Number(row.value),
+            Number(row.year),
+            row.quality,
+            sources.get(row.source_id!),
+            row.locator,
+            methods.get(row.method_id!) ?? '',
+            row.note,
+          ],
+        ]),
+    ),
+  }));
+}
+
+describe('the places that are only on the map', () => {
+  it.runIf(COMPARE)(
+    'say all that was published of them, word for word, and leave out only estimates of ours',
+    () => {
+      for (const { name, told, tables } of bothSides(PLACES)) {
+        const leftOut = Object.entries(tables).filter(([key]) => !(key in told));
+        expect(new Set(leftOut.map(([, [, , quality]]) => quality)), name).not.toContain(
+          'measured',
+        );
+        expect(new Set(leftOut.map(([, [, , quality]]) => quality)), name).not.toContain(
+          'modelled',
+        );
+        const kept = Object.fromEntries(Object.entries(tables).filter(([key]) => key in told));
+        expect(told, name).toEqual(kept);
+      }
+    },
+    ALL_OF_THEM,
+  );
+
+  it('are not countries that can be simulated, and none is there twice', () => {
+    const codes = [...COUNTRIES, ...PLACES].map(({ code }) => code);
+    expect(new Set(codes).size).toBe(codes.length);
+    expect(PLACES.filter(({ work }) => work?.force !== undefined)).toEqual([]);
+  });
+});
+
+describe('the world as a whole', () => {
+  it.runIf(COMPARE)('says the same as the tables', () => {
+    const [{ told, tables }] = bothSides([wholeWorld]) as [ReturnType<typeof bothSides>[number]];
+    expect(told).toEqual(tables);
+  });
+});
+
 describe('the countries of model/', () => {
   it.runIf(COMPARE)(
     'say the same as the tables: every number, year, origin, place, method and note',
     () => {
-      const titles = (folder: string, id: string) =>
-        new Map(read(folder).map(row => [row[id]!, row.title!]));
-      const sources = titles('sources', 'source_id');
-      const methods = titles('methods', 'method_id');
-      const rows = read('facts');
-      for (const country of COUNTRIES) {
-        const facts = factsOf(country);
-        const told = Object.fromEntries(
-          [...facts].map(([key, { value, year, quality, source, at, method, note }]) => [
-            key,
-            [value, year, quality, source.title, at, method?.title ?? '', note],
-          ]),
-        );
-        const tables = Object.fromEntries(
-          rows
-            .filter(row => row.iso3 === country.code)
-            .map(row => [
-              row.category === '' ? row.indicator! : `${row.indicator!}:${row.category!}`,
-              [
-                Number(row.value),
-                Number(row.year),
-                row.quality,
-                sources.get(row.source_id!),
-                row.locator,
-                methods.get(row.method_id!) ?? '',
-                row.note,
-              ],
-            ]),
-        );
-        expect(told, country.name).toEqual(tables);
+      for (const { name, told, tables } of bothSides(COUNTRIES)) {
+        expect(told, name).toEqual(tables);
       }
     },
     ALL_OF_THEM,

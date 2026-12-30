@@ -448,7 +448,7 @@ export const georgia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(39_536_648_800, 2025),
+    gdp: by.economy.gdp.worldBank.of(39_536_648_800, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(116_821_449_000, 2025),
     growth: by.economy.growth.of(0.08439364561, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.05, 2031, { note: note.trendGrowthReal5 }),
@@ -474,7 +474,7 @@ export const georgia = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1255920273, 2025),
     exports: by.economy.exports.worldBank.of(0.4594833754, 2025),
     imports: by.economy.imports.worldBank.of(0.5131076076, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.51803, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.51803, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.661, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0445, 2023),
     homes: estimatedBy(method.banksFill),
@@ -513,6 +513,7 @@ export const georgia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.15, 2026),
   },
 
   farms: {

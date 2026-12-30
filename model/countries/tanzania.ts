@@ -401,7 +401,7 @@ export const tanzania = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(95_897_488_050, 2025),
+    gdp: by.economy.gdp.worldBank.of(95_897_488_050, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(318_366_742_200, 2025),
     growth: by.economy.growth.of(0.05943494908, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.05985, 2031, {
@@ -429,7 +429,7 @@ export const tanzania = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.0963515986, 2025),
     exports: by.economy.exports.worldBank.of(0.1841968606, 2025),
     imports: by.economy.imports.worldBank.of(0.1875001896, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.54186, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.54186, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.8302, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0391, 2023),
     homes: estimatedBy(method.banksFill),

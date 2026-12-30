@@ -8,7 +8,7 @@ import type { ByCountry } from '../../kit/estimate';
 const list = guesses(
   'ratio',
   from.imfMfsIrLoans,
-  'IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to {year}-M09',
+  'IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to {year}-M09',
   {
     error: noneKnown,
     note: "Against the central bank's rate, 137 pairs of months, correlation 0.95",
@@ -26,6 +26,7 @@ export const loansFollowTheRate = {
     note: "Against the central bank's rate, 142 pairs of months, correlation 0.27",
   }),
   ALB: list.of(0.393, 2025, {
+    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2025-M09',
     note: "Against the central bank's rate, 129 pairs of months, correlation 0.27",
   }),
   ARG: list.of(0.96, 2025, {
@@ -33,6 +34,7 @@ export const loansFollowTheRate = {
     note: "Against the central bank's rate, 126 pairs of months, correlation 0.96",
   }),
   ARM: list.of(0.165, 2026, {
+    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09',
     note: "Against the central bank's rate, 141 pairs of months, correlation 0.23",
   }),
   AUS: list.of(0.705, 2019, {
@@ -44,6 +46,7 @@ export const loansFollowTheRate = {
     note: "Against the central bank's rate, 142 pairs of months, correlation -0.26. Loans moved the other way (-0.10), so we take 0",
   }),
   BLR: list.of(0.582, 2026, {
+    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09',
     note: "Against the central bank's rate, 141 pairs of months, correlation 0.84",
   }),
   BOL: list.of(0.298, 2026, {
@@ -59,10 +62,10 @@ export const loansFollowTheRate = {
     note: 'Against its discount rate, 98 pairs of months, correlation 0.00',
   }),
   BWA: list.of(0.363, 2025, {
-    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2025-M09',
     note: 'Against its discount rate, 129 pairs of months, correlation 0.36',
   }),
   CHE: list.of(0.095, 2026, {
+    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09',
     note: "Against the central bank's rate, 141 pairs of months, correlation 0.70",
   }),
   CHL: list.of(1.753, 2018, {
@@ -81,6 +84,7 @@ export const loansFollowTheRate = {
     note: 'Against its discount rate, 96 pairs of months, correlation 0.18',
   }),
   CPV: list.of(0.206, 2026, {
+    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09',
     note: "Against the central bank's rate, 141 pairs of months, correlation 0.24",
   }),
   CRI: list.of(0.567, 2026, {
@@ -104,6 +108,7 @@ export const loansFollowTheRate = {
     note: "Against the central bank's rate, 138 pairs of months, correlation 0.60",
   }),
   GMB: list.of(0.41, 2026, {
+    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09',
     note: "Against the central bank's rate, 105 pairs of months, correlation 0.35",
   }),
   GTM: list.of(0.052, 2026, {
@@ -115,6 +120,7 @@ export const loansFollowTheRate = {
     note: "Against the central bank's rate, 137 pairs of months, correlation 0.76",
   }),
   HND: list.of(0.756, 2026, {
+    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09',
     note: "Against the central bank's rate, 141 pairs of months, correlation 0.63",
   }),
   HUN: list.of(1.102, 2025, {
@@ -137,9 +143,11 @@ export const loansFollowTheRate = {
     note: "Against the central bank's rate, 82 pairs of months, correlation 0.42",
   }),
   JOR: list.of(0.443, 2026, {
+    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09',
     note: "Against the central bank's rate, 141 pairs of months, correlation 0.86",
   }),
   KEN: list.of(0.643, 2025, {
+    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2025-M09',
     note: "Against the central bank's rate, 129 pairs of months, correlation 0.64",
   }),
   KGZ: list.of(0.307, 2024, {
@@ -150,11 +158,9 @@ export const loansFollowTheRate = {
     at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M05',
   }),
   KWT: list.of(0.521, 2026, {
-    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09',
     note: 'Against its discount rate, 141 pairs of months, correlation 0.92',
   }),
   LCA: list.of(0.122, 2026, {
-    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09',
     note: 'Against its discount rate, 141 pairs of months, correlation 0.55',
   }),
   LKA: list.of(0.515, 2020, {
@@ -186,6 +192,7 @@ export const loansFollowTheRate = {
     note: 'Against its discount rate, 77 pairs of months, correlation 0.98',
   }),
   MNG: list.of(0.154, 2026, {
+    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09',
     note: "Against the central bank's rate, 141 pairs of months, correlation 0.42",
   }),
   MUS: list.of(0.923, 2026, {
@@ -249,7 +256,6 @@ export const loansFollowTheRate = {
     note: "Against the central bank's rate, 98 pairs of months, correlation 0.05",
   }),
   SWZ: list.of(0.999, 2025, {
-    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2025-M09',
     note: 'Against its discount rate, 129 pairs of months, correlation 1.00',
   }),
   THA: list.of(0.618, 2026, {
@@ -261,6 +267,7 @@ export const loansFollowTheRate = {
     note: "Against the central bank's rate, 66 pairs of months, correlation 0.40",
   }),
   TTO: list.of(1.392, 2026, {
+    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09',
     note: "Against the central bank's rate, 141 pairs of months, correlation 0.62",
   }),
   TZA: list.of(0, 2021, {
@@ -276,11 +283,9 @@ export const loansFollowTheRate = {
     note: "Against the central bank's rate, 128 pairs of months, correlation 0.68",
   }),
   VCT: list.of(0.095, 2026, {
-    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09',
     note: 'Against its discount rate, 141 pairs of months, correlation 0.44',
   }),
   VUT: list.of(0.054, 2026, {
-    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M09',
     note: 'Against its discount rate, 141 pairs of months, correlation 0.09',
   }),
   ZAF: list.of(1, 2026, {
@@ -290,5 +295,23 @@ export const loansFollowTheRate = {
   ZMB: list.of(0.373, 2021, {
     at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2021-M06',
     note: 'Against its discount rate, 78 pairs of months, correlation 0.74',
+  }),
+  AIA: list.of(0.115, 2026, {
+    note: 'Against its discount rate, 141 pairs of months, correlation 0.07',
+  }),
+  ATG: list.of(0.184, 2026, {
+    note: 'Against its discount rate, 141 pairs of months, correlation 0.60',
+  }),
+  DMA: list.of(0.167, 2026, {
+    note: 'Against its discount rate, 141 pairs of months, correlation 0.53',
+  }),
+  GRD: list.of(0.159, 2026, {
+    note: 'Against its discount rate, 141 pairs of months, correlation 0.55',
+  }),
+  KNA: list.of(0.206, 2026, {
+    note: 'Against its discount rate, 141 pairs of months, correlation 0.71',
+  }),
+  MSR: list.of(0.071, 2026, {
+    note: 'Against its discount rate, 141 pairs of months, correlation 0.34',
   }),
 } satisfies ByCountry;

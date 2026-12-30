@@ -439,7 +439,7 @@ export const peru = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(334_854_659_200, 2025),
+    gdp: by.economy.gdp.worldBank.of(334_854_659_200, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(650_598_143_700, 2025),
     growth: by.economy.growth.of(0.03430563951, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03, 2031, { note: note.trendGrowthReal3 }),
@@ -465,7 +465,7 @@ export const peru = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1307390527, 2025),
     exports: by.economy.exports.worldBank.of(0.2996982707, 2025),
     imports: by.economy.imports.worldBank.of(0.218456559, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.43619, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.43619, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.7644, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.041, 2023),
     homes: estimatedBy(method.banksFill),
@@ -507,6 +507,8 @@ export const peru = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.295, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.38679, 2025),
   },
 
   farms: {

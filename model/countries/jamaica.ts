@@ -436,7 +436,7 @@ export const jamaica = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(22_704_903_220, 2025),
+    gdp: by.economy.gdp.worldBank.of(22_704_903_220, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(37_752_923_490, 2025),
     growth: by.economy.growth.of(0.002, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.016, 2031, {
@@ -474,7 +474,7 @@ export const jamaica = countryModel({
     imports: by.economy.imports.unSnaMainAggregates.of(0.430889, 2024, {
       note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 99.7% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
     }),
-    goesToWorkers: by.economy.goesToWorkers.of(0.53447, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.53447, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.8456, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0312, 2023),
     homes: estimatedBy(method.banksFill),
@@ -550,6 +550,8 @@ export const jamaica = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.25, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.26412, 2025),
   },
 
   farms: {

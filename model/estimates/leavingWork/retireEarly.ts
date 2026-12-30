@@ -10,7 +10,7 @@ const listCpsDws2026 = guesses(
   'share',
   from.cpsDws2026,
   'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:453, {year}',
-  { error: noneKnown, note: note.earlyExitRetireShare8, method: method.earlyExitAgeMix },
+  { error: noneKnown, note: note.earlyExitRetireShare5, method: method.earlyExitAgeMix },
 );
 const listOurFill = guesses('share', from.ourFill, 'Median of 66 countries: High income', {
   error: noneKnown,
@@ -51,6 +51,7 @@ export const retireEarly = {
   }),
   ARG: listCpsDws2026.of(0.0376, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:150, 2025',
+    note: note.earlyExitRetireShare8,
   }),
   ARM: listCpsDws2026.of(0.0763, 2023, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BB:173, 2023',
@@ -70,7 +71,6 @@ export const retireEarly = {
   }),
   BDI: listCpsDws2026.of(0.0358, 2020, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BB:7040, 2020',
-    note: note.earlyExitRetireShare5,
   }),
   BEL: listCpsDws2026.of(0.0333, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:2257, 2025',
@@ -82,7 +82,6 @@ export const retireEarly = {
   }),
   BFA: listCpsDws2026.of(0.0337, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:904, 2025',
-    note: note.earlyExitRetireShare5,
   }),
   BGD: listCpsDws2026.of(0.0312, 2024, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:673, 2024',
@@ -103,6 +102,7 @@ export const retireEarly = {
   }),
   BLR: listCpsDws2026.of(0.03, 2024, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:13362, 2024',
+    note: note.earlyExitRetireShare8,
   }),
   BLZ: listCpsDws2026.of(0.0374, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:934, 2025',
@@ -160,6 +160,7 @@ export const retireEarly = {
   COG: africaLowerMiddleIncome,
   COL: listCpsDws2026.of(0.0422, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:358, 2025',
+    note: note.earlyExitRetireShare8,
   }),
   COM: listCpsDws2026.of(0.0426, 2021, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:14125, 2021',
@@ -208,7 +209,6 @@ export const retireEarly = {
   }),
   EGY: listCpsDws2026.of(0.0256, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:582, 2025',
-    note: note.earlyExitRetireShare5,
   }),
   ESP: listCpsDws2026.of(0.0355, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:2244, 2025',
@@ -298,6 +298,7 @@ export const retireEarly = {
   }),
   IND: listCpsDws2026.of(0.0378, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:14121, 2025',
+    note: note.earlyExitRetireShare8,
   }),
   IRL: listCpsDws2026.of(0.0408, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:772, 2025',
@@ -340,10 +341,10 @@ export const retireEarly = {
   }),
   KEN: listCpsDws2026.of(0.0459, 2021, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BX:3465, 2021',
+    note: note.earlyExitRetireShare8,
   }),
   KGZ: listCpsDws2026.of(0.0275, 2023, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:496, 2023',
-    note: note.earlyExitRetireShare5,
   }),
   KHM: listCpsDws2026.of(0.0403, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:1321, 2025',
@@ -393,7 +394,6 @@ export const retireEarly = {
   }),
   MAC: listCpsDws2026.of(0.0263, 2016, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:241, 2016',
-    note: note.earlyExitRetireShare5,
   }),
   MAR: africaLowerMiddleIncome,
   MDA: listCpsDws2026.of(0.1089, 2025, {
@@ -442,7 +442,6 @@ export const retireEarly = {
   }),
   MRT: listCpsDws2026.of(0.0319, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:17292, 2025',
-    note: note.earlyExitRetireShare5,
   }),
   MUS: listCpsDws2026.of(0.0282, 2024, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:82, 2024',
@@ -459,11 +458,9 @@ export const retireEarly = {
   }),
   NCL: listCpsDws2026.of(0.025, 2024, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:15961, 2024',
-    note: note.earlyExitRetireShare5,
   }),
   NER: listCpsDws2026.of(0.0368, 2022, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BB:13367, 2022',
-    note: note.earlyExitRetireShare5,
   }),
   NGA: listCpsDws2026.of(0.032, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:8313, 2025',
@@ -501,6 +498,7 @@ export const retireEarly = {
   }),
   PHL: listCpsDws2026.of(0.0399, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:629, 2025',
+    note: note.earlyExitRetireShare8,
   }),
   PNG: listCpsDws2026.of(0.0292, 2022, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BX:16221, 2022',
@@ -508,9 +506,11 @@ export const retireEarly = {
   }),
   POL: listCpsDws2026.of(0.0324, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:432, 2025',
+    note: note.earlyExitRetireShare8,
   }),
   PRI: listCpsDws2026.of(0.0369, 2020, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey AA:1553, 2020',
+    note: note.earlyExitRetireShare8,
   }),
   PRT: listCpsDws2026.of(0.0473, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:2252, 2025',
@@ -535,14 +535,15 @@ export const retireEarly = {
   }),
   RUS: listCpsDws2026.of(0.0322, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:120, 2025',
+    note: note.earlyExitRetireShare8,
   }),
   RWA: listCpsDws2026.of(0.038, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:1590, 2025',
-    note: note.earlyExitRetireShare5,
   }),
   SAU: listOurFill.of(0.04145, 2025),
   SDN: listCpsDws2026.of(0.0468, 2022, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:1603, 2022',
+    note: note.earlyExitRetireShare8,
   }),
   SEN: listCpsDws2026.of(0.0256, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:13368, 2025',
@@ -577,7 +578,6 @@ export const retireEarly = {
   }),
   SUR: listCpsDws2026.of(0.0234, 2022, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BB:15691, 2022',
-    note: note.earlyExitRetireShare5,
   }),
   SVK: listCpsDws2026.of(0.0341, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:398, 2025',
@@ -593,7 +593,6 @@ export const retireEarly = {
   }),
   SWZ: listCpsDws2026.of(0.0309, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:1672, 2025',
-    note: note.earlyExitRetireShare5,
   }),
   TCD: listCpsDws2026.of(0.0416, 2022, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BB:15712, 2022',
@@ -620,6 +619,7 @@ export const retireEarly = {
   }),
   TON: listCpsDws2026.of(0.041, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BB:16119, 2025',
+    note: note.earlyExitRetireShare8,
   }),
   TTO: listCpsDws2026.of(0.0283, 2024, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:549, 2024',
@@ -660,7 +660,6 @@ export const retireEarly = {
   VCT: americasUpperMiddleIncome,
   VEN: listCpsDws2026.of(0.0305, 2020, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:382, 2020',
-    note: note.earlyExitRetireShare5,
   }),
   VNM: listCpsDws2026.of(0.047, 2024, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:1788, 2024',
@@ -685,5 +684,77 @@ export const retireEarly = {
   }),
   ZWE: listCpsDws2026.of(0.0473, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:1823, 2025',
+    note: note.earlyExitRetireShare8,
+  }),
+  ATG: listCpsDws2026.of(0.0353, 2023, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:16714, 2023',
+    note: note.earlyExitRetireShare9,
+  }),
+  COK: listCpsDws2026.of(0.0494, 2023, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:15665, 2023',
+    note: note.earlyExitRetireShare15,
+  }),
+  CUW: listCpsDws2026.of(0.0355, 2018, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:12900, 2018',
+    note: note.earlyExitRetireShare12,
+  }),
+  CYM: listCpsDws2026.of(0.0275, 2015, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:30, 2015',
+    note: note.earlyExitRetireShare4,
+  }),
+  FLK: listCpsDws2026.of(0.0477, 2016, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey AA:1140, 2016',
+    note: note.earlyExitRetireShare12,
+  }),
+  GNQ: listCpsDws2026.of(0.0617, 2023, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BB:16937, 2023',
+    note: note.earlyExitRetireShare14,
+  }),
+  GRD: listCpsDws2026.of(0.0516, 2023, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:1193, 2023',
+    note: note.earlyExitRetireShare12,
+  }),
+  IMN: listCpsDws2026.of(0.042, 2016, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey AA:1248, 2016',
+    note: note.earlyExitRetireShare12,
+  }),
+  KIR: listCpsDws2026.of(0.0257, 2023, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BB:15723, 2023',
+    note: note.earlyExitRetireShare3,
+  }),
+  MCO: listCpsDws2026.of(0.0511, 2016, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey AA:1389, 2016',
+    note: note.earlyExitRetireShare15,
+  }),
+  MHL: listCpsDws2026.of(0.0327, 2021, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey AA:1406, 2021',
+  }),
+  MSR: listCpsDws2026.of(0.0465, 2020, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:15746, 2020',
+    note: note.earlyExitRetireShare12,
+  }),
+  NIU: listCpsDws2026.of(0.0544, 2022, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey AA:1497, 2022',
+    note: note.earlyExitRetireShare13,
+  }),
+  NRU: listCpsDws2026.of(0.0247, 2024, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BB:14049, 2024',
+    note: note.earlyExitRetireShare,
+  }),
+  PLW: listCpsDws2026.of(0.0413, 2023, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BB:14046, 2023',
+    note: note.earlyExitRetireShare11,
+  }),
+  SYC: listCpsDws2026.of(0.0359, 2025, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:2524, 2025',
+    note: note.earlyExitRetireShare10,
+  }),
+  TUV: listCpsDws2026.of(0.0193, 2022, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey AA:1732, 2022',
+    note: note.earlyExitRetireShare,
+  }),
+  WLF: listCpsDws2026.of(0.0785, 2023, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey AA:12841, 2023',
+    note: '30% of workers are 55 or older. US pathways: where early pensions or long benefits for older people are open the share is higher (Tatsiramos 2010).',
   }),
 } satisfies ByCountry;

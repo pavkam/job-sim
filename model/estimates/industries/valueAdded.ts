@@ -4015,4 +4015,966 @@ export const valueAdded = {
       }),
     },
   ),
+  ABW: listUndataAccounts.of(
+    row(columns13)([
+      0.0029033, 0.0088999, 0.0079238, 0.012483, 0.013382, 0.0087842, 0.012401, 0.043635, 0.049967,
+      0.025537, 0.018937, 0.049095, 0.1425, 0.061529, 0.010523, 0.0038599, 0.013421, 0.032218,
+      0.0072653, 0.021418, 0.024013,
+    ]),
+    2023,
+    {
+      at: words(
+        'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
+        {
+          'wholesale retail': 'G',
+          'hotels food_service': 'I',
+          'transport logistics': 'H',
+          'banking insurance': 'K',
+          'legal_account prof_other': 'M',
+          'health social_care': 'Q',
+          'arts_sport personal_household': 'R+S+T',
+          rest: 'B+C+D+E',
+        },
+        ' over B.1*g, 2023',
+      ),
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 9.4%',
+          'hotels food_service': 'hotels and restaurants as 19.2%',
+          'transport logistics': 'transport and storage as 4.4%',
+          'banking insurance': 'finance and insurance as 7.2%',
+          'legal_account prof_other': 'professional services as 1.7%',
+          'health social_care': 'health and social work as 3.9%',
+          'arts_sport personal_household': 'other services as 4.5%',
+          rest: 'mining, manufacturing, electricity, gas, water and waste as 6.7%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  AIA: listUndataAccounts.of(
+    row(columns3)([
+      0.0025234, 0.0022467, 0.0035394, 0.0037943, 0.0024906, 0.028133, 0.032216, 0.038635, 0.028651,
+      0.053525, 0.15536, 0.044632, 0.0076333, 0.0054934, 0.0191, 0.020865, 0.0047052, 0.012681,
+      0.014217,
+    ]),
+    2023,
+    {
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 6.0%',
+          'hotels food_service': 'hotels and restaurants as 20.9%',
+          'transport logistics': 'transport and storage as 6.7%',
+          'banking insurance': 'finance and insurance as 5.2%',
+          'legal_account prof_other': 'professional services as 2.5%',
+          'health social_care': 'health and social work as 2.6%',
+          'arts_sport personal_household': 'other services as 2.7%',
+          rest: 'manufacturing as 1.5%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  AND: listUndataAccounts.of(
+    row(columns8)([
+      0.0019593, 0.006006, 0.0053473, 0.0084242, 0.0090307, 0.0059279, 0.0083684, 0.066863,
+      0.076566, 0.010831, 0.0080319, 0.016728, 0.048553, 0.10042, 0.017174, 0.010328, 0.035908,
+      0.036167, 0.045707, 0.038358, 0.034644, 0.0078123, 0.02539, 0.028466,
+    ]),
+    2024,
+    {
+      at: words(
+        'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
+        {
+          'wholesale retail': 'G',
+          'hotels food_service': 'I',
+          'transport logistics': 'H',
+          'banking insurance': 'K',
+          'legal_account prof_other admin_support': 'M+N',
+          'public_admin education health social_care': 'O+P+Q',
+          'arts_sport personal_household': 'R+S+T',
+          rest: 'B+C+D+E',
+        },
+        ' over B.1*g, 2024',
+      ),
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 14.3%',
+          'hotels food_service': 'hotels and restaurants as 6.5%',
+          'transport logistics': 'transport and storage as 1.9%',
+          'banking insurance': 'finance and insurance as 11.8%',
+          'legal_account prof_other admin_support':
+            'professional services, support services as 8.2%',
+          'public_admin education health social_care':
+            'the state and defence, education, health and social work as 12.7%',
+          'arts_sport personal_household': 'other services as 5.4%',
+          rest: 'mining, manufacturing, electricity, gas, water and waste as 4.5%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  ATG: listUndataAccounts.of(
+    row(columns3)([
+      0.0044097, 0.003926, 0.0061851, 0.0066304, 0.0043523, 0.068995, 0.079007, 0.051574, 0.038246,
+      0.03006, 0.08725, 0.080947, 0.013844, 0.0022764, 0.0079148, 0.036394, 0.0082071, 0.0075743,
+      0.0084918,
+    ]),
+    2024,
+    {
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 14.8%',
+          'hotels food_service': 'hotels and restaurants as 11.7%',
+          'transport logistics': 'transport and storage as 9.0%',
+          'banking insurance': 'finance and insurance as 9.5%',
+          'legal_account prof_other': 'professional services as 1.0%',
+          'health social_care': 'health and social work as 4.5%',
+          'arts_sport personal_household': 'other services as 1.6%',
+          rest: 'manufacturing as 2.6%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  BMU: listUndataAccounts.of(
+    row(columns13)([
+      0.00073326, 0.0022478, 0.0020012, 0.0031528, 0.0033798, 0.0022185, 0.0031319, 0.024238,
+      0.027755, 0.012886, 0.0095561, 0.0090444, 0.026252, 0.12973, 0.022187, 0.013, 0.045201,
+      0.040859, 0.009214, 0.0073775, 0.0082712,
+    ]),
+    2024,
+    {
+      at: words(
+        'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
+        {
+          'wholesale retail': 'G',
+          'hotels food_service': 'I',
+          'transport logistics': 'H',
+          'banking insurance': 'K',
+          'legal_account prof_other': 'M',
+          'health social_care': 'Q',
+          'arts_sport personal_household': 'R+S+T',
+          rest: 'B+C+D+E',
+        },
+        ' over B.1*g, 2024',
+      ),
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 5.2%',
+          'hotels food_service': 'hotels and restaurants as 3.5%',
+          'transport logistics': 'transport and storage as 2.2%',
+          'banking insurance': 'finance and insurance as 15.2%',
+          'legal_account prof_other': 'professional services as 5.8%',
+          'health social_care': 'health and social work as 5.0%',
+          'arts_sport personal_household': 'other services as 1.6%',
+          rest: 'mining, manufacturing, electricity, gas, water and waste as 1.7%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  CAF: listUnAmaBranches.of(
+    row(columns5)([
+      0.001439, 0.026693, 0.023765, 0.03744, 0.040136, 0.026346, 0.0061462, 0.068345, 0.078262,
+      0.0056235, 0.0041702, 0.0069748, 0.020244, 0.010145, 0.02071, 0.003542, 0.049365, 0.0048775,
+      0.016959, 0.017081, 0.030849, 0.025889, 0.023382, 0.0052728, 0.0061337, 0.0068768,
+    ]),
+    2024,
+    {
+      note: words('', {
+        'mining utilities':
+          'Mining and utilities together are 0.8% of GDP. What the ground earns is 0.3% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 2.6%. The branch is too small for both, so each was cut to 23%.',
+        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+          'The branch, manufacturing, is 15.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'wholesale retail hotels food_service':
+          'The branch, trade, hotels and restaurants, is 17.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'transport logistics info_comms':
+          'The branch, transport and communication, is 2.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        rest: 'The branch, all other services, is 21.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      }),
+    },
+  ),
+  COK: listUndataAccounts.of(
+    row(columns13)([
+      0.00043173, 0.0013234, 0.0011783, 0.0018563, 0.00199, 0.0013062, 0.001844, 0.079411, 0.090935,
+      0.044434, 0.032951, 0.048465, 0.14067, 0.035023, 0.0059899, 0.0076024, 0.026433, 0.027118,
+      0.0061153, 0.003801, 0.0042614,
+    ]),
+    2022,
+    {
+      at: words(
+        'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
+        {
+          'wholesale retail': 'G',
+          'hotels food_service': 'I',
+          'transport logistics': 'H',
+          'banking insurance': 'K',
+          'legal_account prof_other': 'M',
+          'health social_care': 'Q',
+          'arts_sport personal_household': 'R+S+T',
+          rest: 'B+C+D+E',
+        },
+        ' over B.1*g, 2022',
+      ),
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 17.0%',
+          'hotels food_service': 'hotels and restaurants as 18.9%',
+          'transport logistics': 'transport and storage as 7.7%',
+          'banking insurance': 'finance and insurance as 4.1%',
+          'legal_account prof_other': 'professional services as 3.4%',
+          'health social_care': 'health and social work as 3.3%',
+          'arts_sport personal_household': 'other services as 0.8%',
+          rest: 'mining, manufacturing, electricity, gas, water and waste as 1.0%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  CUW: listUndataAccounts.of(
+    row(columns13)([
+      0.0033691, 0.010328, 0.0091951, 0.014486, 0.015529, 0.010193, 0.01439, 0.027743, 0.031768,
+      0.029708, 0.02203, 0.02051, 0.059532, 0.16841, 0.028802, 0.004479, 0.015573, 0.026878,
+      0.0060612, 0.024119, 0.027041,
+    ]),
+    2024,
+    {
+      at: words(
+        'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
+        {
+          'wholesale retail': 'G',
+          'hotels food_service': 'I',
+          'transport logistics': 'H',
+          'banking insurance': 'K',
+          'legal_account prof_other': 'M',
+          'health social_care': 'Q',
+          'arts_sport personal_household': 'R+S+T',
+          rest: 'B+C+D+E',
+        },
+        ' over B.1*g, 2024',
+      ),
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 6.0%',
+          'hotels food_service': 'hotels and restaurants as 8.0%',
+          'transport logistics': 'transport and storage as 5.2%',
+          'banking insurance': 'finance and insurance as 19.7%',
+          'legal_account prof_other': 'professional services as 2.0%',
+          'health social_care': 'health and social work as 3.3%',
+          'arts_sport personal_household': 'other services as 5.1%',
+          rest: 'mining, manufacturing, electricity, gas, water and waste as 7.7%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  CYM: listUndataAccounts.of(
+    row(columns3)([
+      0.0014965, 0.0013324, 0.002099, 0.0022502, 0.0014771, 0.028117, 0.032197, 0.016981, 0.012593,
+      0.012919, 0.037499, 0.24277, 0.04152, 0.033574, 0.11674, 0.039673, 0.0089465, 0.01163,
+      0.013039,
+    ]),
+    2024,
+    {
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 6.0%',
+          'hotels food_service': 'hotels and restaurants as 5.0%',
+          'transport logistics': 'transport and storage as 3.0%',
+          'banking insurance': 'finance and insurance as 28.4%',
+          'legal_account prof_other': 'professional services as 15.0%',
+          'health social_care': 'health and social work as 4.9%',
+          'arts_sport personal_household': 'other services as 2.5%',
+          rest: 'manufacturing as 0.9%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  DMA: listUndataAccounts.of(
+    row(columns)([
+      0.0082638, 0.0073575, 0.011591, 0.012426, 0.0081564, 0.039681, 0.045439, 0.053508, 0.03968,
+      0.0062395, 0.01811, 0.054359, 0.0092969, 0.0062427, 0.021706, 0.021862, 0.023477, 0.0052941,
+      0.0036738, 0.0041188,
+    ]),
+    2025,
+    {
+      at: words(
+        'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
+        {
+          'wholesale retail': 'G',
+          'hotels food_service': 'I',
+          'transport logistics': 'H',
+          'banking insurance': 'K',
+          'legal_account prof_other admin_support': 'M+N',
+          'health social_care': 'Q',
+          'arts_sport personal_household': 'R+S+T',
+          rest: 'C',
+        },
+        ' over B.1*g, 2025',
+      ),
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 8.5%',
+          'hotels food_service': 'hotels and restaurants as 2.4%',
+          'transport logistics': 'transport and storage as 9.3%',
+          'banking insurance': 'finance and insurance as 6.4%',
+          'legal_account prof_other admin_support':
+            'professional services, support services as 5.0%',
+          'health social_care': 'health and social work as 2.9%',
+          'arts_sport personal_household': 'other services as 0.8%',
+          rest: 'manufacturing as 4.8%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  ERI: listUnAmaBranches.of(
+    row(columns5)([
+      0.072467, 0.010423, 0.0092803, 0.01462, 0.015673, 0.010288, 0.023128, 0.044797, 0.051298,
+      0.034663, 0.025705, 0.0045717, 0.013269, 0.062532, 0.02723, 0.0046572, 0.064908, 0.0064132,
+      0.022298, 0.022459, 0.040562, 0.03404, 0.030744, 0.0069329, 0.008065, 0.0090419,
+    ]),
+    2024,
+    {
+      note: words('', {
+        'mining utilities':
+          'Mining and utilities together are 9.6% of GDP. What the ground earns is 8.2% of GDP (World Bank, mean of 2009 to 2011); utilities of this size would usually add 2.6%. The branch is too small for both, so each was cut to 88%.',
+        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+          'The branch, manufacturing, is 6.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'wholesale retail hotels food_service':
+          'The branch, trade, hotels and restaurants, is 11.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'transport logistics info_comms':
+          'The branch, transport and communication, is 12.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        rest: 'The branch, all other services, is 27.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      }),
+    },
+  ),
+  FRO: listUndataAccounts.of(
+    row(columns3)([
+      0.01636, 0.014566, 0.022947, 0.0246, 0.016148, 0.03339, 0.038235, 0.042843, 0.031771,
+      0.003455, 0.010028, 0.02891, 0.0049445, 0.0055802, 0.019402, 0.082469, 0.018597, 0.0089665,
+      0.010053,
+    ]),
+    2024,
+    {
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 7.2%',
+          'hotels food_service': 'hotels and restaurants as 1.3%',
+          'transport logistics': 'transport and storage as 7.5%',
+          'banking insurance': 'finance and insurance as 3.4%',
+          'legal_account prof_other': 'professional services as 2.5%',
+          'health social_care': 'health and social work as 10.1%',
+          'arts_sport personal_household': 'other services as 1.9%',
+          rest: 'manufacturing as 9.5%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  FSM: listUnAmaBranches.of(
+    row(columns5)([
+      0.0040219, 0.00087102, 0.0007755, 0.0012217, 0.0013097, 0.0008597, 0.017178, 0.057773,
+      0.066156, 0.017196, 0.012752, 0.0058959, 0.017113, 0.031021, 0.045921, 0.0078539, 0.10946,
+      0.010815, 0.037604, 0.037875, 0.068404, 0.057405, 0.051847, 0.011692, 0.013601, 0.015248,
+    ]),
+    2024,
+    {
+      note: words('', {
+        'mining utilities':
+          'Mining and utilities together are 2.1% of GDP. What the ground earns is 0.0% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 2.6%. The branch is too small for both, so each was cut to 65%.',
+        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+          'The branch, manufacturing, is 0.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'wholesale retail hotels food_service':
+          'The branch, trade, hotels and restaurants, is 14.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'transport logistics info_comms':
+          'The branch, transport and communication, is 6.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        rest: 'The branch, all other services, is 46.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      }),
+    },
+  ),
+  GNQ: listUnAmaBranches.of(
+    row(columns5)([
+      0.20588, 0.032964, 0.029349, 0.046236, 0.049565, 0.032536, 0.026261, 0.030558, 0.034993,
+      0.025651, 0.019022, 0.0031186, 0.0090517, 0.046275, 0.030474, 0.0052119, 0.072639, 0.0071771,
+      0.024955, 0.025134, 0.045394, 0.038095, 0.034406, 0.0077587, 0.0090256, 0.010119,
+    ]),
+    2024,
+    {
+      note: words('', {
+        'mining utilities':
+          'Mining and utilities together are 23.2% of GDP. What the ground earns is 19.8% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 2.6%.',
+        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+          'The branch, manufacturing, is 19.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'wholesale retail hotels food_service':
+          'The branch, trade, hotels and restaurants, is 7.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'transport logistics info_comms':
+          'The branch, transport and communication, is 9.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        rest: 'The branch, all other services, is 31.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      }),
+    },
+  ),
+  GRD: listUnAmaBranches.of(
+    row(columns5)([
+      0.0060178, 0.0065732, 0.0058523, 0.0092197, 0.0098836, 0.0064877, 0.025703, 0.053552,
+      0.061323, 0.024786, 0.018381, 0.0054652, 0.015863, 0.044715, 0.042513, 0.007271, 0.10134,
+      0.010013, 0.034813, 0.035064, 0.063327, 0.053145, 0.047999, 0.010824, 0.012591, 0.014117,
+    ]),
+    2024,
+    {
+      note: words('', {
+        'mining utilities':
+          'Mining and utilities together are 3.2% of GDP. What the ground earns is 0.0% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 2.6%. The branch is too small for both, so each was cut to 98%.',
+        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+          'The branch, manufacturing, is 3.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'wholesale retail hotels food_service':
+          'The branch, trade, hotels and restaurants, is 13.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'transport logistics info_comms':
+          'The branch, transport and communication, is 8.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        rest: 'The branch, all other services, is 43.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      }),
+    },
+  ),
+  GRL: listUndataAccounts.of(
+    row(columns)([
+      0.0057431, 0.0051133, 0.0080554, 0.0086355, 0.0056685, 0.044054, 0.050446, 0.0433, 0.03211,
+      0.0046364, 0.013457, 0.010782, 0.001844, 0.0049159, 0.017092, 0.017215, 0.033386, 0.0075286,
+      0.0061105, 0.0068507,
+    ]),
+    2019,
+    {
+      at: words(
+        'UNdata, National Accounts Official Country Data, Table 2.4, series 100, ISIC rev. 4 ',
+        {
+          'wholesale retail': 'G',
+          'hotels food_service': 'I',
+          'transport logistics': 'H',
+          'banking insurance': 'K',
+          'legal_account prof_other admin_support': 'M+N',
+          'health social_care': 'Q',
+          'arts_sport personal_household': 'R+S+T',
+          rest: 'C',
+        },
+        ' over B.1*g, 2019',
+      ),
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 9.4%',
+          'hotels food_service': 'hotels and restaurants as 1.8%',
+          'transport logistics': 'transport and storage as 7.5%',
+          'banking insurance': 'finance and insurance as 1.3%',
+          'legal_account prof_other admin_support':
+            'professional services, support services as 3.9%',
+          'health social_care': 'health and social work as 4.1%',
+          'arts_sport personal_household': 'other services as 1.3%',
+          rest: 'manufacturing as 3.3%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  KIR: listUndataAccounts.of(
+    row(columns)([
+      0.0081565, 0.007262, 0.011441, 0.012264, 0.0080505, 0.063609, 0.072839, 0.026819, 0.019888,
+      0.0080264, 0.023297, 0.043856, 0.0075007, 0.0013122, 0.0045625, 0.0045954, 0.036112,
+      0.0081435, 0.012837, 0.014392,
+    ]),
+    2023,
+    {
+      at: words(
+        'UNdata, National Accounts Official Country Data, Table 2.4, series 300, ISIC rev. 4 ',
+        {
+          'wholesale retail': 'G',
+          'hotels food_service': 'I',
+          'transport logistics': 'H',
+          'banking insurance': 'K',
+          'legal_account prof_other admin_support': 'M+N',
+          'health social_care': 'Q',
+          'arts_sport personal_household': 'R+S+T',
+          rest: 'C',
+        },
+        ' over B.1*g, 2023',
+      ),
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 13.6%',
+          'hotels food_service': 'hotels and restaurants as 3.1%',
+          'transport logistics': 'transport and storage as 4.7%',
+          'banking insurance': 'finance and insurance as 5.1%',
+          'legal_account prof_other admin_support':
+            'professional services, support services as 1.0%',
+          'health social_care': 'health and social work as 4.4%',
+          'arts_sport personal_household': 'other services as 2.7%',
+          rest: 'manufacturing as 4.7%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  KNA: listUnAmaBranches.of(
+    row(columns5)([
+      0.002054, 0.0067394, 0.0060003, 0.0094528, 0.010133, 0.0066518, 0.0087728, 0.060444, 0.069216,
+      0.03044, 0.022573, 0.0061685, 0.017904, 0.054915, 0.039237, 0.0067108, 0.093529, 0.0092412,
+      0.032131, 0.032362, 0.058448, 0.04905, 0.044301, 0.00999, 0.011621, 0.013029,
+    ]),
+    2024,
+    {
+      note: words('', {
+        'mining utilities':
+          'Mining and utilities together are 1.1% of GDP. What the ground earns is 0.0% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 2.6%. The branch is too small for both, so each was cut to 33%.',
+        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+          'The branch, manufacturing, is 3.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'wholesale retail hotels food_service':
+          'The branch, trade, hotels and restaurants, is 15.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'transport logistics info_comms':
+          'The branch, transport and communication, is 10.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        rest: 'The branch, all other services, is 40.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      }),
+    },
+  ),
+  LIE: listUndataAccounts.of(
+    row(columns3)([
+      0.059086, 0.052606, 0.082875, 0.088842, 0.058318, 0.030969, 0.035463, 0.0079269, 0.0058783,
+      0.0021876, 0.0063495, 0.083353, 0.014256, 0.033147, 0.11525, 0.01984, 0.0044741, 0.0092722,
+      0.010395,
+    ]),
+    2023,
+    {
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 6.6%',
+          'hotels food_service': 'hotels and restaurants as 0.9%',
+          'transport logistics': 'transport and storage as 1.4%',
+          'banking insurance': 'finance and insurance as 9.8%',
+          'legal_account prof_other': 'professional services as 14.8%',
+          'health social_care': 'health and social work as 2.4%',
+          'arts_sport personal_household': 'other services as 2.0%',
+          rest: 'manufacturing as 34.2%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  MCO: listUnAmaBranches.of(
+    row(columns5)([
+      0, 0.0055661, 0.0049556, 0.0078071, 0.0083693, 0.0054937, 0, 0.086523, 0.099078, 0.017218,
+      0.012768, 0.0088299, 0.025629, 0.031061, 0.058017, 0.0099225, 0.13829, 0.013664, 0.047509,
+      0.047851, 0.086421, 0.072525, 0.065503, 0.014771, 0.017183, 0.019265,
+    ]),
+    2024,
+    {
+      note: words('', {
+        'mining utilities':
+          'Mining and utilities together are 0.0% of GDP. What the ground earns is 0.0% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 2.6%. The branch is too small for both, so each was cut to 0%.',
+        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+          'The branch, manufacturing, is 3.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'wholesale retail hotels food_service':
+          'The branch, trade, hotels and restaurants, is 22.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'transport logistics info_comms':
+          'The branch, transport and communication, is 6.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        rest: 'The branch, all other services, is 59.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      }),
+    },
+  ),
+  MHL: listUndataAccounts.of(
+    row(columns13)([
+      0.0031834, 0.0097584, 0.0086882, 0.013687, 0.014673, 0.0096316, 0.013597, 0.059963, 0.068665,
+      0.046019, 0.034126, 0.0044792, 0.013001, 0.048443, 0.0082852, 0.001105, 0.0038422, 0.039562,
+      0.0089213, 0.0055976, 0.0062757,
+    ]),
+    2025,
+    {
+      at: words(
+        'UNdata, National Accounts Official Country Data, Table 2.4, series 200, ISIC rev. 4 ',
+        {
+          'wholesale retail': 'G',
+          'hotels food_service': 'I',
+          'transport logistics': 'H',
+          'banking insurance': 'K',
+          'legal_account prof_other': 'M',
+          'health social_care': 'Q',
+          'arts_sport personal_household': 'R+S+T',
+          rest: 'B+C+D+E',
+        },
+        ' over B.1*g, 2025',
+      ),
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 12.9%',
+          'hotels food_service': 'hotels and restaurants as 1.7%',
+          'transport logistics': 'transport and storage as 8.0%',
+          'banking insurance': 'finance and insurance as 5.7%',
+          'legal_account prof_other': 'professional services as 0.5%',
+          'health social_care': 'health and social work as 4.8%',
+          'arts_sport personal_household': 'other services as 1.2%',
+          rest: 'mining, manufacturing, electricity, gas, water and waste as 7.3%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  MSR: listUndataAccounts.of(
+    row(columns3)([
+      0.0064762, 0.005766, 0.0090837, 0.0097378, 0.006392, 0.05286, 0.06053, 0.028982, 0.021492,
+      0.0053818, 0.015621, 0.040729, 0.0069659, 0.0013857, 0.0048181, 0.035095, 0.0079141,
+      0.0081957, 0.0091885,
+    ]),
+    2023,
+    {
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 11.3%',
+          'hotels food_service': 'hotels and restaurants as 2.1%',
+          'transport logistics': 'transport and storage as 5.0%',
+          'banking insurance': 'finance and insurance as 4.8%',
+          'legal_account prof_other': 'professional services as 0.6%',
+          'health social_care': 'health and social work as 4.3%',
+          'arts_sport personal_household': 'other services as 1.7%',
+          rest: 'manufacturing as 3.7%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  NRU: listUnAmaBranches.of(
+    row(columns5)([
+      0.0061484, 0.033538, 0.02986, 0.047041, 0.050428, 0.033102, 0.13159, 0.086981, 0.099602,
+      0.054027, 0.040065, 0.0088767, 0.025765, 0.097466, 0.018634, 0.003187, 0.044417, 0.0043887,
+      0.015259, 0.015369, 0.027757, 0.023294, 0.021039, 0.0047443, 0.005519, 0.0061875,
+    ]),
+    2024,
+    {
+      note: words('', {
+        'mining utilities':
+          'Mining and utilities together are 13.8% of GDP. What the ground earns is 0.0% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 2.6%.',
+        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+          'The branch, manufacturing, is 19.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'wholesale retail hotels food_service':
+          'The branch, trade, hotels and restaurants, is 22.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'transport logistics info_comms':
+          'The branch, transport and communication, is 19.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        rest: 'The branch, all other services, is 19.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      }),
+    },
+  ),
+  PLW: listUndataAccounts.of(
+    row(columns3)([
+      0.0020168, 0.0017956, 0.0028288, 0.0030325, 0.0019906, 0.064346, 0.073683, 0.034471, 0.025562,
+      0.018897, 0.054849, 0.026312, 0.0045002, 0.0038827, 0.0135, 0.029465, 0.0066446, 0.018841,
+      0.021124,
+    ]),
+    2025,
+    {
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 13.8%',
+          'hotels food_service': 'hotels and restaurants as 7.4%',
+          'transport logistics': 'transport and storage as 6.0%',
+          'banking insurance': 'finance and insurance as 3.1%',
+          'legal_account prof_other': 'professional services as 1.7%',
+          'health social_care': 'health and social work as 3.6%',
+          'arts_sport personal_household': 'other services as 4.0%',
+          rest: 'manufacturing as 1.2%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  PRK: listUnAmaBranches.of(
+    row(columns5)([
+      0.0061484, 0.03543, 0.031545, 0.049695, 0.053274, 0.03497, 0.16571, 0.00082364, 0.00094316,
+      0.0032763, 0.0024296, 0.000084055, 0.00024397, 0.0059106, 0.027894, 0.0047706, 0.066489,
+      0.0065694, 0.022842, 0.023006, 0.04155, 0.034869, 0.031493, 0.0071018, 0.0082614, 0.0092622,
+    ]),
+    2024,
+    {
+      note: words('', {
+        'mining utilities':
+          'Mining and utilities together are 17.2% of GDP. No figure for what the ground earns, so split by workers.',
+        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+          'The branch, manufacturing, is 20.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'wholesale retail hotels food_service':
+          'The branch, trade, hotels and restaurants, is 0.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'transport logistics info_comms':
+          'The branch, transport and communication, is 1.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        rest: 'The branch, all other services, is 28.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      }),
+    },
+  ),
+  SMR: listUndataAccounts.of(
+    row(columns13)([
+      0.014405, 0.044158, 0.039315, 0.061937, 0.066396, 0.043584, 0.061527, 0.063805, 0.073064,
+      0.011494, 0.0085239, 0.0044214, 0.012833, 0.031068, 0.0053136, 0.015722, 0.054665, 0.0083477,
+      0.0018825, 0.011007, 0.01234,
+    ]),
+    2024,
+    {
+      at: words(
+        'UNdata, National Accounts Official Country Data, Table 2.4, series 100, ISIC rev. 4 ',
+        {
+          'wholesale retail': 'G',
+          'hotels food_service': 'I',
+          'transport logistics': 'H',
+          'banking insurance': 'K',
+          'legal_account prof_other': 'M',
+          'health social_care': 'Q',
+          'arts_sport personal_household': 'R+S+T',
+          rest: 'B+C+D+E',
+        },
+        ' over B.1*g, 2024',
+      ),
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 13.7%',
+          'hotels food_service': 'hotels and restaurants as 1.7%',
+          'transport logistics': 'transport and storage as 2.0%',
+          'banking insurance': 'finance and insurance as 3.6%',
+          'legal_account prof_other': 'professional services as 7.0%',
+          'health social_care': 'health and social work as 1.0%',
+          'arts_sport personal_household': 'other services as 2.3%',
+          rest: 'mining, manufacturing, electricity, gas, water and waste as 33.1%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  SSD: listUnAmaBranches.of(
+    row(columns5)([
+      0.36932, 0.0069198, 0.0061609, 0.0097059, 0.010405, 0.0068299, 0.026261, 0.030995, 0.035492,
+      0.026181, 0.019415, 0.0031631, 0.009181, 0.04723, 0.027146, 0.0046428, 0.064707, 0.0063934,
+      0.022229, 0.022389, 0.040437, 0.033935, 0.030649, 0.0069115, 0.00804, 0.009014,
+    ]),
+    2024,
+    {
+      note: words('', {
+        'mining utilities':
+          'Mining and utilities together are 39.6% of GDP. What the ground earns is 16.7% of GDP (World Bank, mean of 2013 to 2015); utilities of this size would usually add 2.6%.',
+        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+          'The branch, manufacturing, is 4.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'wholesale retail hotels food_service':
+          'The branch, trade, hotels and restaurants, is 7.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'transport logistics info_comms':
+          'The branch, transport and communication, is 9.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        rest: 'The branch, all other services, is 27.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      }),
+    },
+  ),
+  SXM: listUnAmaBranches.of(
+    row(columns5)([
+      0.0054875, 0.002141, 0.0019062, 0.0030031, 0.0032193, 0.0021132, 0.023438, 0.092244, 0.10563,
+      0.036357, 0.026961, 0.0094138, 0.027324, 0.065589, 0.050959, 0.0087155, 0.12147, 0.012002,
+      0.041729, 0.04203, 0.075908, 0.063702, 0.057535, 0.012974, 0.015093, 0.016921,
+    ]),
+    2024,
+    {
+      note: words('', {
+        'mining utilities':
+          'Mining and utilities together are 2.9% of GDP. What the ground earns is 0.0% of GDP (World Bank, mean of 2016 to 2018); utilities of this size would usually add 2.6%. The branch is too small for both, so each was cut to 89%.',
+        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+          'The branch, manufacturing, is 1.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'wholesale retail hotels food_service':
+          'The branch, trade, hotels and restaurants, is 23.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'transport logistics info_comms':
+          'The branch, transport and communication, is 12.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        rest: 'The branch, all other services, is 51.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      }),
+    },
+  ),
+  SYC: listUndataAccounts.of(
+    row(columns13)([
+      0.0034992, 0.010727, 0.0095502, 0.015045, 0.016129, 0.010587, 0.014946, 0.023926, 0.027397,
+      0.032585, 0.024164, 0.030879, 0.089628, 0.046165, 0.0078956, 0.0037283, 0.012963, 0.036214,
+      0.0081663, 0.010371, 0.011628,
+    ]),
+    2025,
+    {
+      at: words(
+        'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
+        {
+          'wholesale retail': 'G',
+          'hotels food_service': 'I',
+          'transport logistics': 'H',
+          'banking insurance': 'K',
+          'legal_account prof_other': 'M',
+          'health social_care': 'Q',
+          'arts_sport personal_household': 'R+S+T',
+          rest: 'B+C+D+E',
+        },
+        ' over B.1*g, 2025',
+      ),
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 5.1%',
+          'hotels food_service': 'hotels and restaurants as 12.1%',
+          'transport logistics': 'transport and storage as 5.7%',
+          'banking insurance': 'finance and insurance as 5.4%',
+          'legal_account prof_other': 'professional services as 1.7%',
+          'health social_care': 'health and social work as 4.4%',
+          'arts_sport personal_household': 'other services as 2.2%',
+          rest: 'mining, manufacturing, electricity, gas, water and waste as 8.0%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  SYR: listUnAmaBranches.of(
+    row(columns5)([
+      0.10147, 0.004494, 0.0040011, 0.0063033, 0.0067572, 0.0044355, 0.026261, 0.06866, 0.078623,
+      0.013158, 0.0097574, 0.007007, 0.020338, 0.023737, 0.020775, 0.0035531, 0.04952, 0.0048929,
+      0.017012, 0.017135, 0.030946, 0.02597, 0.023456, 0.0052894, 0.006153, 0.0068984,
+    ]),
+    2024,
+    {
+      note: words('', {
+        'mining utilities':
+          'Mining and utilities together are 12.8% of GDP. What the ground earns is 4.5% of GDP (World Bank, mean of 2018 to 2020); utilities of this size would usually add 2.6%.',
+        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+          'The branch, manufacturing, is 2.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'wholesale retail hotels food_service':
+          'The branch, trade, hotels and restaurants, is 17.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'transport logistics info_comms':
+          'The branch, transport and communication, is 4.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        rest: 'The branch, all other services, is 21.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      }),
+    },
+  ),
+  TCA: listUnAmaBranches.of(
+    row(columns5)([
+      0.0061484, 0.0010332, 0.00091985, 0.0014491, 0.0015535, 0.0010197, 0.036938, 0.12122, 0.13881,
+      0.029175, 0.021636, 0.012371, 0.035907, 0.052633, 0.032668, 0.0055872, 0.07787, 0.007694,
+      0.026752, 0.026944, 0.048663, 0.040838, 0.036884, 0.0083175, 0.0096756, 0.010848,
+    ]),
+    2024,
+    {
+      note: words('', {
+        'mining utilities':
+          'Mining and utilities together are 4.3% of GDP. What the ground earns is 0.0% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 2.6%.',
+        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+          'The branch, manufacturing, is 0.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'wholesale retail hotels food_service':
+          'The branch, trade, hotels and restaurants, is 30.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'transport logistics info_comms':
+          'The branch, transport and communication, is 10.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        rest: 'The branch, all other services, is 33.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      }),
+    },
+  ),
+  TUV: listUndataAccounts.of(
+    row(columns)([
+      0.0017058, 0.0015187, 0.0023926, 0.0025648, 0.0016836, 0.057204, 0.065505, 0.018115, 0.013433,
+      0.0045205, 0.013121, 0.067395, 0.011527, 0.0025074, 0.0087182, 0.0087809, 0.05018, 0.011316,
+      0.018511, 0.020753,
+    ]),
+    2020,
+    {
+      at: words(
+        'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
+        {
+          'wholesale retail': 'G',
+          'hotels food_service': 'I',
+          'transport logistics': 'H',
+          'banking insurance': 'K',
+          'legal_account prof_other admin_support': 'M+N',
+          'health social_care': 'Q',
+          'arts_sport personal_household': 'R+S+T',
+          rest: 'C',
+        },
+        ' over B.1*g, 2020',
+      ),
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 12.3%',
+          'hotels food_service': 'hotels and restaurants as 1.8%',
+          'transport logistics': 'transport and storage as 3.2%',
+          'banking insurance': 'finance and insurance as 7.9%',
+          'legal_account prof_other admin_support':
+            'professional services, support services as 2.0%',
+          'health social_care': 'health and social work as 6.1%',
+          'arts_sport personal_household': 'other services as 3.9%',
+          rest: 'manufacturing as 1.0%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  VGB: listUndataAccounts.of(
+    row(columns3)([
+      0.0024696, 0.0021987, 0.0034639, 0.0037133, 0.0024375, 0.03839, 0.043961, 0.021273, 0.015775,
+      0.016878, 0.048989, 0.28194, 0.04822, 0.023439, 0.081495, 0.056025, 0.012634, 0.0063352,
+      0.0071026,
+    ]),
+    2025,
+    {
+      at: words(
+        'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
+        {
+          'wholesale retail': 'G',
+          'hotels food_service': 'I',
+          'transport logistics': 'H',
+          'banking insurance': 'K',
+          'legal_account prof_other': 'M',
+          'health social_care': 'Q',
+          'arts_sport personal_household': 'R+S+T',
+          rest: 'C',
+        },
+        ' over B.1*g, 2025',
+      ),
+      note: words(
+        'The country reports ',
+        {
+          'wholesale retail': 'trade as 8.2%',
+          'hotels food_service': 'hotels and restaurants as 6.6%',
+          'transport logistics': 'transport and storage as 3.7%',
+          'banking insurance': 'finance and insurance as 33.0%',
+          'legal_account prof_other': 'professional services as 10.5%',
+          'health social_care': 'health and social work as 6.9%',
+          'arts_sport personal_household': 'other services as 1.3%',
+          rest: 'manufacturing as 1.4%',
+        },
+        ' of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      ),
+    },
+  ),
+  XKX: listUnAmaBranches.of(
+    row(columns5)([
+      0.0061484, 0.022604, 0.020125, 0.031705, 0.033988, 0.02231, 0.047814, 0.064691, 0.074078,
+      0.018353, 0.01361, 0.0066019, 0.019162, 0.033109, 0.022354, 0.0038232, 0.053285, 0.0052648,
+      0.018305, 0.018437, 0.033299, 0.027944, 0.025239, 0.0056914, 0.0066207, 0.0074228,
+    ]),
+    2024,
+    {
+      note: words('', {
+        'mining utilities':
+          'Mining and utilities together are 5.4% of GDP. What the ground earns is 0.6% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 2.6%.',
+        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+          'The branch, manufacturing, is 13.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'wholesale retail hotels food_service':
+          'The branch, trade, hotels and restaurants, is 16.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'transport logistics info_comms':
+          'The branch, transport and communication, is 6.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        rest: 'The branch, all other services, is 22.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+      }),
+    },
+  ),
 } satisfies ByCountry;

@@ -314,14 +314,14 @@ export const cuba = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(107_352_000_000, 2020),
+    gdp: by.economy.gdp.worldBank.of(107_352_000_000, 2020),
     growth: by.economy.growth.of(-0.01061732732, 2024),
     householdsBuy: by.economy.householdsBuy.worldBank.of(0.9088489571, 2024),
     investment: by.economy.investment.worldBank.of(0.1275635223, 2024),
     stateBuys: by.economy.stateBuys.worldBank.of(0.2482369014, 2024),
     exports: by.economy.exports.worldBank.of(0.424701633, 2024),
     imports: by.economy.imports.worldBank.of(0.8239307556, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.41306, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.41306, 2025),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0.0057, 2020),

@@ -513,7 +513,7 @@ export const greece = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(280_635_521_300, 2025),
+    gdp: by.economy.gdp.worldBank.of(280_635_521_300, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(471_373_929_500, 2025),
     growth: by.economy.growth.of(0.02073068825, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.01624, 2031, {
@@ -541,7 +541,7 @@ export const greece = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1823587788, 2025),
     exports: by.economy.exports.worldBank.of(0.394617693, 2025),
     imports: by.economy.imports.worldBank.of(0.4398985358, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.51299, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.51299, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(7.4925, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0317, 2023),
     homes: by.economy.homes.of(1.1974, 2023),
@@ -599,6 +599,9 @@ export const greece = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.2109, 2023),
+    borrowed: by.companies.borrowed.of(0.363, 2025),
+    profitTax: by.companies.profitTax.of(0.22, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.2007, 2025),
   },
 
   farms: {
@@ -649,6 +652,8 @@ export const greece = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.38833 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 55.7% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
+    loansWithMovingRate: estimatedBy(method.loansMovingRate),
+    loansSetAnew: estimatedBy(method.loansSetAnew),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.074, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

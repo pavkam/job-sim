@@ -591,7 +591,7 @@ export const romania = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(431_700_170_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(431_700_170_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(974_870_211_400, 2025),
     growth: by.economy.growth.of(0.00756665999, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02867, 2031, {
@@ -619,7 +619,7 @@ export const romania = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.174691051, 2025),
     exports: by.economy.exports.worldBank.of(0.3520124564, 2025),
     imports: by.economy.imports.worldBank.of(0.4025521133, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.44549, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.44549, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.5412, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0577, 2023),
     homes: by.economy.homes.of(0.4157, 2023),
@@ -712,6 +712,9 @@ export const romania = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(2.8618, 2023),
+    borrowed: by.companies.borrowed.of(0.35, 2025),
+    profitTax: by.companies.profitTax.of(0.16, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.06444, 2025),
     lossesEnd: measured(
       share({ yes: 1 }),
       from.companyLossesRou.at('"în următorii 5 ani consecutivi"', 2024, 'For losses since 2024'),

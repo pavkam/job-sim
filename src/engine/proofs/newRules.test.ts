@@ -4,9 +4,9 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { emptyScenario, factOf, METRICS, yearCount, type Run, type Scenario } from '../../contract';
-import { lendingOf, type BoughtAtStart } from '../accounts';
+import { leftForOwners, lendingOf, wherePayGoes, type BoughtAtStart } from '../accounts';
 import { holds } from '../model/centralBank';
 import { definitionOf } from '../model/define';
 import { beginRun } from '../model/run';
@@ -79,16 +79,18 @@ describe.each(NEW_RULES)('the new rules, the rate $rate', newRules => {
   });
 
   // Theory: what the bank sees and what people expect of it reach the country through its rate alone. A bank that never moves gives the
-  // same run. In this country alone, so that its trade moves its money too.
+  // same run. In this country alone, so that its trade moves its money too. Only the two rules about the bank are on.
   it('a bank that never moves gives the run of today, to the last bit', async () => {
     const effects = await library.effects();
+    const { rate, bankCounts } = newRules;
+    const bankAlone = { ...(rate && { rate }), ...(bankCounts && { bankCounts }) };
     for (const where of ['USA', 'BRA', 'IND', 'POL']) {
       const country = await library.country(where);
       const own = definitionOf(country);
       const currency = { ...own.money.currency, bank: holds(0) };
       const definition = { ...own, money: { ...own.money, currency } };
       const scenario = aiStory(where);
-      const [now, then] = [{ alone: true, newRules }, { alone: true }].map(probe => {
+      const [now, then] = [{ alone: true, newRules: bankAlone }, { alone: true }].map(probe => {
         const run = beginRun(country, scenario, effects, TAXONOMY, undefined, probe, definition);
         for (let month = 1; month <= yearCount(scenario) * 12; month++) {
           run.step(month);
@@ -99,6 +101,64 @@ describe.each(NEW_RULES)('the new rules, the rate $rate', newRules => {
         expect(now!.metrics[id].values, `${where} ${id}`).toEqual(then!.metrics[id].values);
       }
     }
+  });
+
+  describe('a dollar that moves from pay to profits', () => {
+    /** By country and month: what owners here have more after tax, what people have less, and what each of them does with a dollar of it. */
+    const at = new Map<string, { gains: number; owners: number; workers: number }[]>();
+    beforeAll(async () => {
+      for (const where of ['USA', 'DEU', 'JPN', 'BRA', 'IND', 'FRA', 'ZAF', 'POL']) {
+        const run = await runOf(aiStory(where), undefined, newRules);
+        const abroad = factOf(await library.country(where), 'profit_owned_abroad')!.value;
+        const change = (id: 'labourIncome' | 'taxOnPay' | 'welfareCost', m: number): number =>
+          run.metrics[id].values[m]! - run.metrics[id].baseline;
+        const cut = (m: number): number =>
+          run.metrics.consumption.causes
+            .filter(({ id }) => id === 'jobless' || id === 'pay')
+            .reduce((sum, { values }) => sum + values[m]!, 0);
+        at.set(
+          where,
+          Array.from({ length: run.months }, (_, k) => {
+            const gains = (1 - abroad) * leftForOwners(run, k + 1);
+            const loses =
+              change('labourIncome', k + 1) -
+              change('taxOnPay', k + 1) +
+              change('welfareCost', k + 1);
+            return {
+              gains: gains / run.metrics.gdp.baseline,
+              owners: wherePayGoes(run, k + 1, abroad).ownersSpend / gains,
+              workers: cut(k + 1) / loses,
+            };
+          }),
+        );
+      }
+    });
+
+    it('is there to be looked at: owners gain more than 1% of GDP, for ten years and more', () => {
+      for (const [where, months] of at) {
+        expect(Math.min(...months.slice(120).map(({ gains }) => gains)), where).toBeGreaterThan(
+          0.01,
+        );
+      }
+    });
+
+    // Theory: of a dollar that lasts, owners spend all if they are like everybody else, and about 0.35 if they are as the richest 1% in
+    // the United States (docs/model/workplaces.md, rule 2). A little less than that here, since the last of it has only just come.
+    // Finding F10: today it is less than a tenth.
+    it.fails('H20 of a profit that has lasted, owners spend at least a third', () => {
+      const least = Math.min(...[...at.values()].map(months => months.at(-1)!.owners));
+      expect(least).toBeGreaterThan(0.33);
+    });
+
+    // Theory: at no end do owners spend more of a dollar than those who lost it did, and never sooner. Learning at two paces would.
+    it('H21 never raises spending, in any month', () => {
+      for (const [where, months] of at) {
+        const first = months.findIndex(
+          ({ gains, owners, workers }) => gains > 0.001 && owners > workers,
+        );
+        expect(first, where).toBe(-1);
+      }
+    });
   });
 
   // Theory: a state borrows again at the rate of the day, so a cut that lasts some years reaches it as its loans come due.

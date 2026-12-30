@@ -472,7 +472,7 @@ export const canada = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(2_321_181_507_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(2_321_181_507_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(2_781_609_915_000, 2025),
     growth: by.economy.growth.of(0.01853400226, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.01698, 2031, {
@@ -498,7 +498,7 @@ export const canada = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2190991345, 2025),
     exports: by.economy.exports.worldBank.of(0.3131530107, 2025),
     imports: by.economy.imports.worldBank.of(0.3220262679, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.58697, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.58697, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.8719, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0342, 2023),
     homes: estimatedBy(method.banksFill),
@@ -546,6 +546,12 @@ export const canada = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: by.companies.capital.oecdFixedAssets.of(1.1385, 2023),
+    borrowed: by.companies.borrowed.of(0.327, 2025, {
+      at: 'DSD_NASEC20@DF_T720R_A, CAN, S11, liabilities F3, F4 and F5, 2025',
+      note: note.companyCapitalBorrowed2,
+    }),
+    profitTax: by.companies.profitTax.of(0.26, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.1614, 2025),
     debtService: by.companies.debtService.of(0.561, 2026),
   },
 

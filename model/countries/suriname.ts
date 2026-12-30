@@ -432,7 +432,7 @@ export const suriname = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(4_745_177_947, 2025),
+    gdp: by.economy.gdp.worldBank.of(4_745_177_947, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(14_711_547_500, 2025),
     growth: by.economy.growth.of(0.04009757755, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03155, 2031, {
@@ -460,7 +460,7 @@ export const suriname = countryModel({
     stateBuys: by.economy.stateBuys.unSnaMainAggregates.of(0.137872, 2024),
     exports: by.economy.exports.unSnaMainAggregates.of(0.627367, 2024),
     imports: by.economy.imports.unSnaMainAggregates.of(0.577484, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.49918, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.49918, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.5727, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0818, 2023),
     homes: estimatedBy(method.banksFill),

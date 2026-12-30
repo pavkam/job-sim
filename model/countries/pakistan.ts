@@ -480,7 +480,7 @@ export const pakistan = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(408_629_049_500, 2025),
+    gdp: by.economy.gdp.worldBank.of(408_629_049_500, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(1_678_688_210_000, 2025),
     growth: by.economy.growth.of(0.03743604076, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.045, 2031, {
@@ -508,7 +508,7 @@ export const pakistan = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.09364856746, 2025),
     exports: by.economy.exports.worldBank.of(0.09979262471, 2025),
     imports: by.economy.imports.worldBank.of(0.1723583488, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.49828, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.49828, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(1.5295, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0784, 2023),
     homes: estimatedBy(method.banksFill),
@@ -583,6 +583,7 @@ export const pakistan = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.29, 2026),
   },
 
   farms: {

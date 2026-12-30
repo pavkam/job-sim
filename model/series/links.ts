@@ -77,7 +77,7 @@ export const holdsBondsOf = {
     'IMF PIP (formerly CPIS), {code} on {cell}, debt securities, all issuers, end of {year}',
     {
       error: noneKnown,
-      note: 'Bonds of the state, banks and companies of {cell} held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
+      note: 'Bonds of the state, banks and companies of USA held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
     },
   ),
   imfHoldingsPairsFloor: measures(

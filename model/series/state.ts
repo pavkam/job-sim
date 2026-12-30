@@ -41,6 +41,12 @@ export const budgetRule = {
     'Results of the surveillance: "plafond communautaire de 70% du PIB"',
     { error: noneKnown, note: note.budgetRuleState6, method: method.budgetRules },
   ),
+  eccb2026: measures(
+    'share',
+    from.eccb2026,
+    'Public sector debt, figure 6: "60.0 per cent regional debt target"',
+    { error: noneKnown, note: note.budgetRuleState6, method: method.budgetRules },
+  ),
 };
 export const onUnemployment = {
   oecdSocx: measures(
@@ -157,7 +163,7 @@ export const interestPaid = {
     'Calculated from World Bank GC.XPN.INTP.CN (interest payments of the central government, national currency), divided by gross debt: IMF WEO GGXWDG_NGDP times NGDP (GDP in national currency), all {year}',
     {
       error: noneKnown,
-      note: "Interest paid by the central government, 3.8% of GDP over all gross debt. Taken because it is higher than the IMF's bill after interest received (2.55% in {year}), which hides what debt costs where the state earns interest itself. What regions and towns pay is not in it",
+      note: "Interest paid by the central government, 0.3% of GDP over all gross debt. The IMF's bill after interest received is below zero here: the state earns more interest than it pays. What regions and towns pay is not in it",
       method: method.interestRate,
     },
   ),
@@ -337,6 +343,12 @@ export const ruleLimits = {
       },
       method: method.budgetRules,
     },
+  ),
+  eccb2026: measures(
+    'of GDP',
+    from.eccb2026,
+    'Public sector debt, figure 6: "60.0 per cent regional debt target"',
+    { error: noneKnown, note: note.budgetRuleLimit8, method: method.budgetRules },
   ),
 };
 export const ruleYears = measures(

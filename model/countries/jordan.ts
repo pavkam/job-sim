@@ -500,7 +500,7 @@ export const jordan = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(61_610_052_540, 2025),
+    gdp: by.economy.gdp.worldBank.of(61_610_052_540, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(145_525_016_900, 2025),
     growth: by.economy.growth.of(0.02826608398, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03042, 2031, { note: note.trendGrowthReal3 }),
@@ -536,7 +536,7 @@ export const jordan = countryModel({
     imports: by.economy.imports.unSnaMainAggregates.of(0.556413, 2024, {
       note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 93.1% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
     }),
-    goesToWorkers: by.economy.goesToWorkers.of(0.459, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.459, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(6.5502, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0251, 2023),
     homes: estimatedBy(method.banksFill),
@@ -599,6 +599,7 @@ export const jordan = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.2, 2026),
   },
 
   farms: {

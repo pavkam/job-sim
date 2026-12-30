@@ -3,6 +3,7 @@ import { byMoneys, type ByMoney } from './claims';
 import { againstGdp } from './debt';
 import type { Book } from './book';
 import type { PeopleNow, Wanted, Work } from './month';
+import { paidBefore } from './paidBefore';
 import { sumOf } from './numbers';
 import type { Rules } from './rules';
 import type { Start } from './start';
@@ -165,9 +166,12 @@ export function beginState(e: Rules, setup: StateSetup): State {
         (sum, count, g) => sum + count * now.leftForGood.disabilityPay[g]!,
         0,
       ),
-      before:
-        (now.before.benefits - setup.start.onBenefits) * setup.benefitPayBefore +
-        (now.before.support - setup.support0) * setup.supportPay,
+      before: paidBefore(now.before, {
+        onBenefits: setup.start.onBenefits,
+        benefitPay: setup.benefitPayBefore,
+        onSupport: setup.support0,
+        supportPay: setup.supportPay,
+      }),
     });
     book.add('healthCost', month, { ill: sumOf(now.away.ill) * setup.healthPerIll });
     book.add('policingCost', month, {

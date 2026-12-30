@@ -491,7 +491,7 @@ export const ghana = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(114_209_908_300, 2025),
+    gdp: by.economy.gdp.worldBank.of(114_209_908_300, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(301_913_189_100, 2025),
     growth: by.economy.growth.of(0.05954417158, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.04977, 2031, { note: note.trendGrowthReal5 }),
@@ -517,7 +517,7 @@ export const ghana = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.04340400776, 2025),
     exports: by.economy.exports.worldBank.of(0.356871552, 2025),
     imports: by.economy.imports.worldBank.of(0.278178989, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.42497, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.42497, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.7917, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.042, 2023),
     homes: estimatedBy(method.banksFill),

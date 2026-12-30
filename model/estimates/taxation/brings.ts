@@ -62,4 +62,10 @@ export const brings = {
   ZWE: listImfWorld.of({ social: 0.00020523 }, 2025, {
     at: 'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions estimated as 0% of taxes, the median of the countries in the same coverage that publish them, at most the revenue besides taxes, 11.59% of GDP; this kind is 0.2% of the taxes, applied to tax_revenue',
   }),
+  FSM: listImfWorld.of({ social: 0.0446166 }, 2025, {
+    at: 'IMF WoRLD, sector S13, 2024: taxes G11 + social contributions estimated as 29% of taxes, the median of the countries in the same coverage that publish them, at most the revenue besides taxes, 21.27% of GDP; this kind is 22.6% of the taxes, applied to tax_revenue',
+  }),
+  SMR: listImfWorld.of({ social: 0.000150524 }, 2025, {
+    at: 'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions estimated as 0% of taxes, the median of the countries in the same coverage that publish them, at most the revenue besides taxes, 17.62% of GDP; this kind is 0.2% of the taxes, applied to tax_revenue',
+  }),
 } satisfies ByCountry;

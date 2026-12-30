@@ -1,10 +1,9 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, measured, ofGdp, share, words } from '../kit/number';
+import { joined, words } from '../kit/number';
 import * as method from '../methods';
 import * as note from '../notes';
 import * as by from '../series';
-import * as from from '../sources';
 import * as table from '../tables';
 import { normalTaxation } from '../taxation/normal';
 import { worldSupply } from '../work/supply';
@@ -191,24 +190,8 @@ export const saintVincentAndTheGrenadines = countryModel({
     }),
     stateOwesTo: estimatedBy(method.debtHoldersBooks),
     invests: estimatedBy(method.fillMedian),
-    budgetRule: measured(
-      share({ number: 1 }),
-      from.eccb2026.at(
-        'Public sector debt, figure 6: "60.0 per cent regional debt target"',
-        2026,
-        note.budgetRuleState6,
-      ),
-      method.budgetRules,
-    ),
-    ruleLimits: measured(
-      ofGdp({ union: { debt: 0.6 } }),
-      from.eccb2026.at(
-        'Public sector debt, figure 6: "60.0 per cent regional debt target"',
-        2026,
-        note.budgetRuleLimit8,
-      ),
-      method.budgetRules,
-    ),
+    budgetRule: by.state.budgetRule.eccb2026.of({ number: 1 }, 2026),
+    ruleLimits: by.state.ruleLimits.eccb2026.of({ union: { debt: 0.6 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
@@ -368,7 +351,7 @@ export const saintVincentAndTheGrenadines = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(1_195_514_815, 2025),
+    gdp: by.economy.gdp.worldBank.of(1_195_514_815, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(2_261_713_861, 2025),
     growth: by.economy.growth.of(0.01212107642, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.027, 2031, {
@@ -404,7 +387,7 @@ export const saintVincentAndTheGrenadines = countryModel({
     imports: by.economy.imports.unSnaMainAggregates.of(0.595196, 2024, {
       note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 101.5% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
     }),
-    goesToWorkers: by.economy.goesToWorkers.of(0.46793, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.46793, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(8.3116, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0259, 2023),
     homes: estimatedBy(method.banksFill),
@@ -459,6 +442,7 @@ export const saintVincentAndTheGrenadines = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.28, 2026),
   },
 
   farms: {

@@ -560,4 +560,43 @@ export const officeLoans = {
   ZWE: listWorldBank.of(0.0103, 2023, {
     at: 'World Bank WDI FD.AST.PRVT.GD.ZS (6.5% of GDP) times 0.158',
   }),
+  ABW: listWorldBank.of(0.0919, 2023, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS (58.0% of GDP) times 0.158',
+  }),
+  ATG: listWorldBank.of(0.0616, 2025, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS (38.9% of GDP) times 0.158',
+  }),
+  CAF: listWorldBank.of(0.0131, 2022, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS (8.3% of GDP) times 0.158',
+  }),
+  DMA: listWorldBank.of(0.0592, 2025, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS (37.4% of GDP) times 0.158',
+  }),
+  ERI: listWorldBank.of(0.0301, 2014, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS (19.0% of GDP) times 0.158',
+  }),
+  FSM: listWorldBank.of(0.0371, 2021, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS (23.4% of GDP) times 0.158',
+  }),
+  GNQ: listWorldBank.of(0.0091, 2023, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS (5.8% of GDP) times 0.158',
+  }),
+  GRD: listWorldBank.of(0.0886, 2025, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS (56.0% of GDP) times 0.158',
+  }),
+  KNA: listWorldBank.of(0.1039, 2025, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS (65.6% of GDP) times 0.158',
+  }),
+  LIE: listEbaRiskDashboard.of(0.3645, 2026, {
+    at: 'EBA Risk Dashboard Q3 2026, T21_6 (commercial real estate loans, 3 bn EUR, Sep-26) / Eurostat nama_10_gdp B1GQ CP_MEUR (8231 m EUR)',
+  }),
+  SSD: listWorldBank.of(0.0051, 2025, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS (3.2% of GDP) times 0.158',
+  }),
+  SYC: listWorldBank.of(0.0546, 2025, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS (34.5% of GDP) times 0.158',
+  }),
+  XKX: listWorldBank.of(0.0947, 2025, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS (59.8% of GDP) times 0.158',
+  }),
 } satisfies ByCountry;

@@ -408,7 +408,7 @@ export const malawi = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(14_139_877_620, 2025),
+    gdp: by.economy.gdp.worldBank.of(14_139_877_620, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(42_432_965_830, 2025),
     growth: by.economy.growth.of(0.02461519861, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03, 2031, {
@@ -436,7 +436,7 @@ export const malawi = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1560708667, 2025),
     exports: by.economy.exports.worldBank.of(0.1104361567, 2025),
     imports: by.economy.imports.worldBank.of(0.3188433275, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.37071, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.37071, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(0.8723, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0736, 2023),
     homes: estimatedBy(method.banksFill),

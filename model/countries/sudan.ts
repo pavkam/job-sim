@@ -349,7 +349,7 @@ export const sudan = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(60_162_634_570, 2025),
+    gdp: by.economy.gdp.worldBank.of(60_162_634_570, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(113_257_494_700, 2025),
     growth: by.economy.growth.of(0.03064279342, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.08, 2031, {
@@ -377,7 +377,7 @@ export const sudan = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1790023968, 2025),
     exports: by.economy.exports.worldBank.of(0.01103042027, 2025),
     imports: by.economy.imports.worldBank.of(0.01278888257, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.36307, 2022, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.36307, 2022),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.1638, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0401, 2023),
     homes: estimatedBy(method.banksFill),

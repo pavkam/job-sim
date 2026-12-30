@@ -3,7 +3,6 @@ import { estimatedBy, withRest } from '../kit/estimate';
 import { joined, words } from '../kit/number';
 import * as method from '../methods';
 import { stillCurrency } from '../money/currency';
-import * as note from '../notes';
 import * as by from '../series';
 import * as table from '../tables';
 import { normalTaxation } from '../taxation/normal';
@@ -237,7 +236,7 @@ export const palestine = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(17_167_100_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(17_167_100_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(27_066_426_400, 2025),
     growth: by.economy.growth.of(0.04344440723, 2025),
     inflation: by.economy.inflation.of(0.09808401181, 2025),
@@ -246,7 +245,7 @@ export const palestine = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1704947254, 2025),
     exports: by.economy.exports.worldBank.of(0.2122781367, 2025),
     imports: by.economy.imports.worldBank.of(0.5353262927, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.42667, 2022, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.42667, 2022),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.6671, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0315, 2023),
     homes: estimatedBy(method.banksFill),

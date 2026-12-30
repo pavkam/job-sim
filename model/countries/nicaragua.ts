@@ -490,7 +490,7 @@ export const nicaragua = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(22_237_175_860, 2025),
+    gdp: by.economy.gdp.worldBank.of(22_237_175_860, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(65_056_993_590, 2025),
     growth: by.economy.growth.of(0.04923907126, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0353, 2031, { note: note.trendGrowthReal4 }),
@@ -516,7 +516,7 @@ export const nicaragua = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1136402426, 2025),
     exports: by.economy.exports.worldBank.of(0.4159347561, 2025),
     imports: by.economy.imports.worldBank.of(0.5485627212, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.47154, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.47154, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.9279, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0418, 2023),
     homes: estimatedBy(method.banksFill),
@@ -561,6 +561,7 @@ export const nicaragua = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    newCapitalTax: by.companies.newCapitalTax.of(0.12894, 2025),
   },
 
   farms: {

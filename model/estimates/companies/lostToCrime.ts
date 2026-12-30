@@ -329,4 +329,10 @@ export const lostToCrime = {
   ZAF: shared9,
   ZMB: listBkaPks2024T07.of(0.000058, 2024),
   ZWE: listBkaPks2024T07.of(0.000058, 2024),
+  LIE: listBkaPks2024T07BusinessCrimeScaled.of(0.000068, 2024, {
+    at: 'Germany 0.000119 of GDP times theft rate 1017 / 1786 per 100,000 (kept between 0.2 and 3 times)',
+  }),
+  XKX: listBkaPks2024T07BusinessCrimeScaled.of(0.000031, 2024, {
+    at: 'Germany 0.000119 of GDP times theft rate 462 / 1786 per 100,000 (kept between 0.2 and 3 times)',
+  }),
 } satisfies ByCountry;

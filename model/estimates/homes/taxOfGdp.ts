@@ -79,4 +79,6 @@ export const taxOfGdp = {
   TTO: list.of(0.0002852, 2024),
   TUR: list.of(0.0004387, 2025),
   URY: list.of(0.004915, 2024),
+  GRD: list.of(0.001491, 2024),
+  MHL: list.of(0.0004299, 2024),
 } satisfies ByCountry;

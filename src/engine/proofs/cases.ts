@@ -79,8 +79,12 @@ export function openProofs(load: Load) {
   };
 }
 
-/** Both ends of what theory leaves open in the new rules. */
-export const NEW_RULES: readonly NewRules[] = [{ rate: 'comes back' }, { rate: 'stays' }];
+const EVERY_NEW_RULE: NewRules = { bankCounts: 'all idle', endedBenefits: 'not spent' };
+/** All new rules together, at both ends of what theory leaves open in them. */
+export const NEW_RULES: readonly NewRules[] = [
+  { ...EVERY_NEW_RULE, rate: 'comes back' },
+  { ...EVERY_NEW_RULE, rate: 'stays' },
+];
 
 export interface CrisisRun {
   readonly crisis: Crisis;

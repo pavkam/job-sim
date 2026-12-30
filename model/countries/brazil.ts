@@ -548,6 +548,9 @@ export const brazil = countryModel({
       by.links.holdsBondsOf.imfHoldings.of(
         { ESP: 10_010_000_000, KOR: 6_001_000_000, MEX: 5_301_000_000, USA: 3_559_000_000 },
         2025,
+        {
+          note: 'Bonds of the state, banks and companies of {cell} held by residents of BRA as portfolio (stakes under 10%), end of 2025.',
+        },
       ),
       by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 5_661_000_000 }, 2025, {
         at: 'Sum of 67 smaller pairs of the same source',
@@ -594,7 +597,7 @@ export const brazil = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(2_279_920_092_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(2_279_920_092_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(4_986_894_751_000, 2025),
     growth: by.economy.growth.of(0.0228574649, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02503, 2031),
@@ -620,7 +623,7 @@ export const brazil = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1913413624, 2025),
     exports: by.economy.exports.worldBank.of(0.178207229, 2025),
     imports: by.economy.imports.worldBank.of(0.1747075937, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.595, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.595, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.373, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0488, 2023),
     homes: estimatedBy(method.banksFill),
@@ -677,6 +680,12 @@ export const brazil = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: by.companies.borrowed.of(0.265, 2025, {
+      at: 'DSD_NASEC20@DF_T720R_Q, BRA, S11, liabilities F3, F4 and F5, 2025-Q4',
+      note: note.companyCapitalBorrowed2,
+    }),
+    profitTax: by.companies.profitTax.of(0.34, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.36639, 2025),
     lossesEnd: measured(
       share({ no: 1 }),
       from.companyLossesBra.at(

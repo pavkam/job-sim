@@ -450,7 +450,9 @@ export const egypt = countryModel({
   links: {
     sellsTo: table.links.sellsTo.EGY,
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of({ SAU: 381_900_000, USA: 1_841_000_000 }, 2025),
+      by.links.holdsBondsOf.imfHoldings.of({ SAU: 381_900_000, USA: 1_841_000_000 }, 2025, {
+        note: 'Bonds of the state, banks and companies of {cell} held by residents of EGY as portfolio (stakes under 10%), end of 2025.',
+      }),
       by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 1_830_000_000 }, 2025, {
         at: 'Sum of 32 smaller pairs of the same source',
         note: 'All partners each below 0.1% of the GDP of EGY, 32 of them, added up.',
@@ -487,7 +489,7 @@ export const egypt = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(365_254_631_400, 2025),
+    gdp: by.economy.gdp.worldBank.of(365_254_631_400, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(2_391_468_108_000, 2025),
     growth: by.economy.growth.of(0.04392010686, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.04844, 2031, {
@@ -515,7 +517,7 @@ export const egypt = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.05445462666, 2025),
     exports: by.economy.exports.worldBank.of(0.198216826, 2025),
     imports: by.economy.imports.worldBank.of(0.296429241, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.38242, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.38242, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(1.605, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0496, 2023),
     homes: estimatedBy(method.banksFill),
@@ -560,6 +562,8 @@ export const egypt = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.225, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.1338, 2025),
   },
 
   farms: {

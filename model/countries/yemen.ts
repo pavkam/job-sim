@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { dollarsAYear, joined, measured, words } from '../kit/number';
+import { joined, words } from '../kit/number';
 import * as method from '../methods';
 import { stillCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -360,14 +360,9 @@ export const yemen = countryModel({
   // What the country makes
 
   economy: {
-    gdp: measured(
-      dollarsAYear(8_069_016_000),
-      from.imfOutlook.at(
-        'WEO NGDPD: gross domestic product, current prices, US dollars',
-        2024,
-        "The World Bank's figures stop in 2018 at 21.6 billion dollars (the IMF has 11.5 billion for that year). This is the IMF's newest year that is not a projection",
-      ),
-    ),
+    gdp: by.economy.gdp.imfOutlook.of(8_069_016_000, 2024, {
+      note: "The World Bank's figures stop in 2018 at 21.6 billion dollars (the IMF has 11.5 billion for that year). This is the IMF's newest year that is not a projection",
+    }),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(92_755_605_480, 2013),
     growth: by.economy.growth.of(0.00752447593, 2018),
     usualGrowth: by.economy.usualGrowth.of(0.02, 2031, {
@@ -393,7 +388,7 @@ export const yemen = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.08991140807, 2018),
     exports: by.economy.exports.worldBank.of(0.08756102383, 2018),
     imports: by.economy.imports.worldBank.of(0.4732172034, 2018),
-    goesToWorkers: by.economy.goesToWorkers.of(0.32383, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.32383, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(16.2981, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0272, 2023),
     homes: estimatedBy(method.banksFill),

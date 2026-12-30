@@ -536,7 +536,7 @@ export const poland = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(1_041_178_199_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(1_041_178_199_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(1_987_954_664_000, 2025),
     growth: by.economy.growth.of(0.03827617238, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02476, 2031),
@@ -562,7 +562,7 @@ export const poland = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2132309035, 2025),
     exports: by.economy.exports.worldBank.of(0.4999657761, 2025),
     imports: by.economy.imports.worldBank.of(0.4726660969, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.49592, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.49592, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.5415, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0526, 2023),
     homes: by.economy.homes.of(0.3184, 2023),
@@ -659,6 +659,9 @@ export const poland = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.0001, 2023),
+    borrowed: by.companies.borrowed.of(0.35, 2025),
+    profitTax: by.companies.profitTax.of(0.19, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(-0.09465, 2025),
     lossesEnd: measured(
       share({ yes: 1 }),
       from.companyLossesPol.at(

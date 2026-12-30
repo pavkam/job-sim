@@ -743,4 +743,106 @@ export const countryOwesAbroadIn = {
       { rest: '2025', own: '2025. This is its own money' },
     ),
   }),
+  ABW: list.of({ own: 0.7793, USD: 0.1585, EUR: 0.04299, other: 0.01914 }, 2023, {
+    note: words(
+      'Shares and stakes 68%: its own money, in which they are priced; bonds and loans 32%: own money filled, the rest as in the middle of similar ',
+      { own: 'countries. This is its own money', rest: 'countries' },
+    ),
+  }),
+  AND: list.of({ USD: 0.0768, EUR: 0.8951, other: 0.02813 }, 2025, {
+    note: words(
+      'Shares and stakes 33%: its own money, in which they are priced; bonds and loans 67%: the middle of similar ',
+      { EUR: 'countries. This is its own money', rest: 'countries' },
+    ),
+  }),
+  ATG: list.of({ own: 0.7382, USD: 0.1881, EUR: 0.05101, other: 0.02271 }, 2025, {
+    note: words(
+      'Shares and stakes 62%: its own money, in which they are priced; bonds and loans 38%: own money filled, the rest as in the middle of similar ',
+      { own: 'countries. This is its own money', rest: 'countries' },
+    ),
+  }),
+  BMU: list.of({ USD: 0.8076, EUR: 0.1331, other: 0.05926 }, 2025, {
+    note: words(
+      'Shares and stakes 32%: its own money, in which they are priced; bonds and loans 68%: the middle of similar ',
+      { USD: 'countries. This is its own money', rest: 'countries' },
+    ),
+  }),
+  CUW: list.of({ own: 0.4153, USD: 0.4201, EUR: 0.1139, other: 0.05071 }, 2024, {
+    note: words(
+      'Shares and stakes 16%: its own money, in which they are priced; bonds and loans 84%: own money filled, the rest as in the middle of similar ',
+      { own: 'countries. This is its own money', rest: 'countries' },
+    ),
+  }),
+  CYM: list.of({ USD: 0.7884, EUR: 0.1464, other: 0.06518 }, 2024, {
+    note: words(
+      'Shares and stakes 25%: its own money, in which they are priced; bonds and loans 75%: the middle of similar ',
+      { USD: 'countries. This is its own money', rest: 'countries' },
+    ),
+  }),
+  DMA: list.of({ own: 0.5056, USD: 0.4451, EUR: 0.0006382, other: 0.04862 }, 2025, {
+    note: words(
+      "Shares and stakes 48%: its own money, in which they are priced; bonds and loans 52%: own money filled, the rest as in the money of the state's debt abroad, ",
+      { rest: '2025', own: '2025. This is its own money' },
+    ),
+  }),
+  GRD: list.of({ own: 0.6418, USD: 0.2472, EUR: 0.007431, other: 0.1035 }, 2025, {
+    note: words(
+      "Shares and stakes 62%: its own money, in which they are priced; bonds and loans 38%: own money filled, the rest as in the money of the state's debt abroad, ",
+      { rest: '2025', own: '2025. This is its own money' },
+    ),
+  }),
+  KIR: list.of({ USD: 0.5037, EUR: 0.03755, other: 0.4587 }, 2025, {
+    note: words(
+      'Shares and stakes 34%: its own money, in which they are priced; bonds and loans 66%: own money filled, the rest as in the middle of similar ',
+      { other: 'countries. This is its own money', rest: 'countries' },
+    ),
+  }),
+  KNA: list.of({ own: 0.766, USD: 0.1681, EUR: 0.0456, other: 0.0203 }, 2025, {
+    note: words(
+      'Shares and stakes 66%: its own money, in which they are priced; bonds and loans 34%: own money filled, the rest as in the middle of similar ',
+      { own: 'countries. This is its own money', rest: 'countries' },
+    ),
+  }),
+  MHL: list.of({ USD: 0.8754, EUR: 0.05079, other: 0.07386 }, 2024, {
+    note: words(
+      'Shares and stakes 12%: its own money, in which they are priced; bonds and loans 88%: the middle of similar ',
+      { USD: 'countries. This is its own money', rest: 'countries' },
+    ),
+  }),
+  NRU: list.of({ USD: 0.4495, EUR: 0.1219, other: 0.4286 }, 2024, {
+    note: words(
+      'Shares and stakes 10%: its own money, in which they are priced; bonds and loans 90%: own money filled, the rest as in the middle of similar ',
+      { other: 'countries. This is its own money', rest: 'countries' },
+    ),
+  }),
+  PLW: list.of({ USD: 0.9513, EUR: 0.03367, other: 0.01499 }, 2025, {
+    note: words(
+      'Shares and stakes 83%: its own money, in which they are priced; bonds and loans 17%: the middle of similar ',
+      { USD: 'countries. This is its own money', rest: 'countries' },
+    ),
+  }),
+  SMR: list.of({ USD: 0.06973, EUR: 0.9047, other: 0.02554 }, 2024, {
+    note: words(
+      'Shares and stakes 39%: its own money, in which they are priced; bonds and loans 61%: the middle of similar ',
+      { EUR: 'countries. This is its own money', rest: 'countries' },
+    ),
+  }),
+  SXM: list.of({ own: 0.01984, USD: 0.7541, EUR: 0.05621, other: 0.1698 }, 2024, {
+    note: words(
+      'Shares and stakes 1%: its own money, in which they are priced; bonds and loans 99%: own money filled, the rest as in the middle of similar ',
+      { own: 'countries. This is its own money', rest: 'countries' },
+    ),
+  }),
+  SYC: list.of({ own: 0.4396, USD: 0.4026, EUR: 0.1092, other: 0.0486 }, 2025, {
+    note: words(
+      'Shares and stakes 20%: its own money, in which they are priced; bonds and loans 80%: own money filled, the rest as in the middle of similar ',
+      { own: 'countries. This is its own money', rest: 'countries' },
+    ),
+  }),
+  TUV: list.of({ USD: 0.8189, EUR: 0.05496, other: 0.1261 }, 2023, {
+    note: words('Bonds and loans 100%: own money filled, the rest as in the middle of similar ', {
+      other: 'countries. This is its own money',
+      rest: 'countries',
+    }),
+  }),
 } satisfies ByCountry;

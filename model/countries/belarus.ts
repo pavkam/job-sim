@@ -433,7 +433,7 @@ export const belarus = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(93_397_215_860, 2025),
+    gdp: by.economy.gdp.worldBank.of(93_397_215_860, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(315_429_062_500, 2025),
     growth: by.economy.growth.of(0.013, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.00774, 2031, {
@@ -461,7 +461,7 @@ export const belarus = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.18899615, 2025),
     exports: by.economy.exports.worldBank.of(0.5508057843, 2025),
     imports: by.economy.imports.worldBank.of(0.5702704739, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.54564, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.54564, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.4354, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0435, 2023),
     homes: estimatedBy(method.banksFill),

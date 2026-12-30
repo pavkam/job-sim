@@ -1,0 +1,2 @@
+method_id,title,explanation,formula,inputs
+m_capital_borrowed,Which part of companies is paid for with loans,"What companies outside finance owe in loans and bonds, over that and what their shares are worth. Shares count at the value of the day, also those that aren’t traded, so the part falls when share prices rise. Bills that companies haven’t paid each other yet aren’t in it.",(loans + bonds) / (loans + bonds + shares),company_capital_borrowed

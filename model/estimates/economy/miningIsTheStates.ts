@@ -385,4 +385,7 @@ export const miningIsTheStates = {
     at: 'Summary data, government revenues from oil, gas and mining over GDP / mining over GDP: 2022 7.4%/12.9%, 2021 7.4%/17.5%, 2020 6.7%/15.3%, 2019 4.7%/14.2%, 2018 5.2%/14.9%',
   }),
   ZWE: listOurFill.of(0.225, 2024),
+  SYC: listEitiSummary.of(0.214, 2015, {
+    at: 'Summary data, government revenues from oil, gas and mining over GDP / mining over GDP: 2015 0.1%/0.5%',
+  }),
 } satisfies ByCountry;

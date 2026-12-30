@@ -3,8 +3,10 @@
  * Functions can't travel to the worker of the app, so the build ships these facts, and the engine makes the same objects from them.
  */
 import { detailOf, type Country as EngineCountry, type Fact } from '../src/contract';
-import { SECTIONS, type Section } from './bridge';
-import type { Country } from './kit/country';
+import { CHECKED, SECTIONS, type Section } from './bridge';
+import * as checks from './checks';
+import { checksIn, WHOLE, type Check, type Look } from './kit/check';
+import type { Country, OnlyOnMap, World } from './kit/country';
 import type { Outward } from './kit/link';
 import {
   withWords,
@@ -51,7 +53,7 @@ function* cellsOf(value: unknown, names: readonly string[] = []): Generator<[str
   }
 }
 
-export function factsOf(country: Country): ReadonlyMap<string, Packed> {
+export function factsOf(country: Country | OnlyOnMap | World): ReadonlyMap<string, Packed> {
   const facts = new Map<string, Packed>();
   const add = (indicator: string, known: Sealed): void => {
     if (known.parts.length === 0) {
@@ -90,17 +92,25 @@ export function factsOf(country: Country): ReadonlyMap<string, Packed> {
     for (const [name, known] of Object.entries(own)) {
       const indicator = names[name];
       // The app has the world's table once and lends it, so it isn't shipped with every country that uses it.
-      if (known !== undefined && indicator !== undefined && known !== worldSupply) {
+      const lent = known === worldSupply && country.code !== 'WLD';
+      if (known !== undefined && indicator !== undefined && !lent) {
         add(indicator, known);
       }
     }
   }
-  add('tax_by_type', country.taxation.brings);
-  for (const [indicator, known] of Object.entries(country.currency.facts(country.code))) {
-    add(
-      indicator,
-      withWords(known, words => words.replaceAll('{country}', country.name)),
-    );
+  if (country.taxation?.brings !== undefined) {
+    add('tax_by_type', country.taxation.brings);
+  }
+  if (country.code === 'WLD') {
+    add('automation_exposure', exposure.programs);
+    add('robot_exposure', exposure.robots);
+  } else if (country.currency !== undefined) {
+    for (const [indicator, known] of Object.entries(country.currency.facts(country.code))) {
+      add(
+        indicator,
+        withWords(known, words => words.replaceAll('{country}', country.name)),
+      );
+    }
   }
   const outward = country.links;
   for (const name of Object.keys(LINKS) as (keyof Outward)[]) {
@@ -110,6 +120,37 @@ export function factsOf(country: Country): ReadonlyMap<string, Packed> {
     }
   }
   return facts;
+}
+
+/** Who looked at each number of a place, and what came out, by the names of factsOf. A check of a whole table counts for each of its numbers. */
+export function checksOf(
+  country: Country | OnlyOnMap | World,
+): ReadonlyMap<string, readonly Look[]> {
+  const cells = new Map<string, string[]>();
+  for (const key of factsOf(country).keys()) {
+    const [indicator = '', category] = key.split(':');
+    const own = cells.get(indicator) ?? [];
+    own.push(category === undefined ? WHOLE : category.replaceAll('|', '.'));
+    cells.set(indicator, own);
+  }
+  const looks = new Map<string, readonly Look[]>();
+  const all: Readonly<Record<string, Readonly<Record<string, readonly Check[]>>>> = checks;
+  for (const [section, facts] of Object.entries(CHECKED)) {
+    for (const [fact, indicator] of Object.entries(facts)) {
+      const own = cells.get(indicator);
+      const said = all[section]?.[fact];
+      if (own === undefined || said === undefined) {
+        continue;
+      }
+      const found = checksIn(said, country.code, own);
+      const whole = found.get(WHOLE) ?? [];
+      for (const cell of own) {
+        const key = cell === WHOLE ? indicator : `${indicator}:${cell.replaceAll('.', '|')}`;
+        looks.set(key, cell === WHOLE ? whole : [...(found.get(cell) ?? []), ...whole]);
+      }
+    }
+  }
+  return looks;
 }
 
 /** What comes from the survey that asks for income or for spending. */

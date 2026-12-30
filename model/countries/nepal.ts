@@ -408,7 +408,7 @@ export const nepal = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(45_489_810_280, 2025),
+    gdp: by.economy.gdp.worldBank.of(45_489_810_280, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(182_896_587_100, 2025),
     growth: by.economy.growth.of(0.0443073195, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.05031, 2031, {
@@ -436,7 +436,7 @@ export const nepal = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.08384972286, 2025),
     exports: by.economy.exports.worldBank.of(0.08827633599, 2025),
     imports: by.economy.imports.worldBank.of(0.3372441124, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.48943, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.48943, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.5845, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0428, 2023),
     homes: estimatedBy(method.banksFill),

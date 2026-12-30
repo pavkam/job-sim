@@ -1,0 +1,37 @@
+import { placeOnMap } from '../kit/country';
+import { estimatedBy } from '../kit/estimate';
+import * as method from '../methods';
+import * as note from '../notes';
+import * as by from '../series';
+
+export const westernSahara = placeOnMap({
+  name: 'Western Sahara',
+  code: 'ESH',
+  region: 'Africa',
+  incomeLevel: 'Lower-middle income',
+
+  // Who lives there
+
+  population: {
+    cameFrom: by.population.cameFrom.of(
+      { SEN: 0.3374, GNB: 0.1939, GIN: 0.1841, MRT: 0.1043, MLI: 0.0718, FRA: 0.0515, DZA: 0.0147 },
+      2024,
+    ),
+  },
+
+  // Work and pay
+
+  work: {
+    payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+  },
+
+  // Trade, and what is owned abroad
+
+  abroad: {
+    agreements: by.abroad.agreements.wtoRta.of({ rta_1086: 2019 }, 2026, {
+      at: 'Export of all agreements, sheet 1, RTA ID 1086, columns Current signatories, Type and Entry into Force',
+      note: note.inTradeAgreement8,
+    }),
+  },
+});

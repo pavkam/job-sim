@@ -148,6 +148,12 @@ export const budgetRuleState6 =
 export const budgetRuleYears =
   'Four years and three more, for a country that commits to reforms and investment';
 export const budgetRuleYears2 = 'Years to bring debt onto a path down';
+export const newCapitalTax =
+  'Worked out for a real return of 3% after tax, with some of the money borrowed. For other returns it is an approximation. Limits on taking off interest are not in it';
+export const profitTaxRate = 'The state with its regions and towns. Small businesses can pay less';
+export const companyCapitalBorrowed = 'Shares at the value of the day';
+export const companyCapitalBorrowed2 =
+  'Shares at the value of the day. With what companies owe and own among themselves';
 export const unemploymentSpending =
   'Estimated, not measured: nobody is known to get unemployment benefits here';
 export const unemploymentSpending2 =

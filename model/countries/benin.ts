@@ -401,7 +401,7 @@ export const benin = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(29_088_701_140, 2025),
+    gdp: by.economy.gdp.worldBank.of(29_088_701_140, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(84_234_647_630, 2025),
     growth: by.economy.growth.of(0.08072392431, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.06721, 2031, {
@@ -427,7 +427,7 @@ export const benin = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1067301209, 2025),
     exports: by.economy.exports.worldBank.of(0.2201908721, 2025),
     imports: by.economy.imports.worldBank.of(0.2895312383, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.39954, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.39954, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.0669, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0504, 2023),
     homes: estimatedBy(method.banksFill),
@@ -498,6 +498,8 @@ export const benin = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.3, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.24276, 2025),
   },
 
   farms: {

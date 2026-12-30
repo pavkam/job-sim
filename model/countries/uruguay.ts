@@ -463,7 +463,7 @@ export const uruguay = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(85_346_772_170, 2025),
+    gdp: by.economy.gdp.worldBank.of(85_346_772_170, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(129_683_935_300, 2025),
     growth: by.economy.growth.of(0.01784711171, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.022, 2031, {
@@ -501,7 +501,7 @@ export const uruguay = countryModel({
     imports: by.economy.imports.unSnaMainAggregates.of(0.237042, 2024, {
       note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 100.6% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
     }),
-    goesToWorkers: by.economy.goesToWorkers.of(0.56263, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.56263, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.2174, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0364, 2023),
     homes: estimatedBy(method.banksFill),
@@ -556,6 +556,8 @@ export const uruguay = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.25, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.26607, 2025),
   },
 
   farms: {

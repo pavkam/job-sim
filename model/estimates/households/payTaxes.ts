@@ -1317,4 +1317,109 @@ export const payTaxes = {
     ]),
     2025,
   ),
+  CAF: list.of(
+    row(TENTHS)([
+      0.0080388, 0.012847, 0.017795, 0.021565, 0.039986, 0.048322, 0.080203, 0.10123, 0.21899,
+      0.45103,
+    ]),
+    2025,
+  ),
+  FSM: list.of(
+    row(TENTHS)([
+      0.0071924, 0.014116, 0.01988, 0.024404, 0.044984, 0.05339, 0.086633, 0.10825, 0.22714,
+      0.41401,
+    ]),
+    2025,
+    {
+      at: 'Income share of this tenth times the median of (income tax share / income share) over 16 measured countries, Lower-middle income or Upper-middle income or High income',
+    },
+  ),
+  GNQ: list.of(
+    row(TENTHS)([
+      0.01011, 0.014797, 0.020063, 0.02441, 0.044916, 0.053576, 0.087075, 0.10762, 0.22848, 0.40896,
+    ]),
+    2025,
+    {
+      at: 'Income share of this tenth times the median of (income tax share / income share) over 16 measured countries, Lower-middle income or Upper-middle income or High income',
+    },
+  ),
+  GRD: list.of(
+    row(TENTHS)([
+      0.0079396, 0.01245, 0.017859, 0.021117, 0.038434, 0.045772, 0.075799, 0.10011, 0.22581,
+      0.45471,
+    ]),
+    2025,
+    {
+      at: 'Income share of this tenth times the median of (income tax share / income share) over 16 measured countries, Lower-middle income or Upper-middle income or High income',
+    },
+  ),
+  KIR: list.of(
+    row(TENTHS)([
+      0.018815, 0.024858, 0.031403, 0.035333, 0.060423, 0.067432, 0.10118, 0.1152, 0.22066, 0.32469,
+    ]),
+    2025,
+  ),
+  MHL: list.of(
+    row(TENTHS)([
+      0.011243, 0.017339, 0.022982, 0.026955, 0.048612, 0.055679, 0.089079, 0.10793, 0.22619,
+      0.39399,
+    ]),
+    2025,
+    {
+      at: 'Income share of this tenth times the median of (income tax share / income share) over 16 measured countries, Lower-middle income or Upper-middle income or High income',
+    },
+  ),
+  NRU: list.of(
+    row(TENTHS)([
+      0.014175, 0.019052, 0.025239, 0.029776, 0.053259, 0.061314, 0.093308, 0.10963, 0.22381,
+      0.37044,
+    ]),
+    2025,
+    {
+      at: 'Income share of this tenth times the median of (income tax share / income share) over 15 measured countries, High income',
+    },
+  ),
+  SSD: list.of(
+    row(TENTHS)([
+      0.0066921, 0.011627, 0.017146, 0.021502, 0.039796, 0.048653, 0.080497, 0.10387, 0.22309,
+      0.44713,
+    ]),
+    2025,
+  ),
+  SYC: list.of(
+    row(TENTHS)([
+      0.011002, 0.018897, 0.025157, 0.030614, 0.057145, 0.066657, 0.09956, 0.11536, 0.22412,
+      0.35149,
+    ]),
+    2025,
+    {
+      at: 'Income share of this tenth times the median of (income tax share / income share) over 15 measured countries, High income',
+    },
+  ),
+  SYR: list.of(
+    row(TENTHS)([
+      0.016387, 0.023112, 0.029946, 0.034584, 0.059651, 0.067392, 0.10298, 0.12421, 0.2196, 0.32214,
+    ]),
+    2025,
+  ),
+  TUV: list.of(
+    row(TENTHS)([
+      0.010339, 0.015122, 0.020231, 0.024685, 0.044667, 0.051554, 0.084279, 0.10117, 0.2179,
+      0.43006,
+    ]),
+    2025,
+    {
+      at: 'Income share of this tenth times the median of (income tax share / income share) over 16 measured countries, Lower-middle income or Upper-middle income or High income',
+    },
+  ),
+  XKX: list.of(
+    row(TENTHS)([
+      0.0041937, 0.013287, 0.020301, 0.026475, 0.049305, 0.060749, 0.099692, 0.12348, 0.24538,
+      0.35713,
+    ]),
+    2025,
+    {
+      at: 'Income share of this tenth times the median of (income tax share / income share) over 16 measured countries, Lower-middle income or Upper-middle income or High income',
+    },
+  ),
 } satisfies ByCountry;

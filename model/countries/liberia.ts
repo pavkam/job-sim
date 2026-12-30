@@ -383,7 +383,7 @@ export const liberia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(5_216_000_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(5_216_000_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(11_357_500_170, 2025),
     growth: by.economy.growth.of(0.0504835605, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.05399, 2031, {
@@ -421,7 +421,7 @@ export const liberia = countryModel({
     imports: by.economy.imports.unSnaMainAggregates.of(0.366105, 2024, {
       note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 107.6% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
     }),
-    goesToWorkers: by.economy.goesToWorkers.of(0.35706, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.35706, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.2693, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0526, 2023),
     homes: estimatedBy(method.banksFill),
@@ -479,6 +479,8 @@ export const liberia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.25, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.75528, 2025),
   },
 
   farms: {

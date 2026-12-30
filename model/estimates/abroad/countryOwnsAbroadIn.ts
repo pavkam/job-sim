@@ -837,4 +837,94 @@ export const countryOwnsAbroadIn = {
       { own: 'mix. This is its own money', rest: 'mix' },
     ),
   }),
+  ABW: list.of({ own: 0, USD: 0.3859, EUR: 0.3947, other: 0.2194 }, 2023, {
+    note: words(
+      "Whole companies 20%: the money of the countries they are in, as those report it, 2025; shares 15%: the money of the countries they are in, 2025; bonds 15%: the middle of similar countries; loans and deposits 13%: the middle of similar countries; reserves 37%: the world's mix, with 20% gold as ",
+      { own: 'other. This is its own money', rest: 'other' },
+    ),
+  }),
+  AND: list.of({ USD: 0.3782, EUR: 0.4392, other: 0.1825 }, 2025, {
+    note: words(
+      "Whole companies 10%: the money of the countries they are in, as those report it, 2025; shares 31%: the middle of similar countries; bonds 33%: the middle of similar countries; loans and deposits 24%: the middle of similar countries; reserves 2%: the world's ",
+      { EUR: 'mix. This is its own money', rest: 'mix' },
+    ),
+  }),
+  ATG: list.of({ own: 0, USD: 0.4425, EUR: 0.3802, other: 0.1773 }, 2025, {
+    note: words(
+      "Whole companies 1%: the money of the countries they are in, as those report it, 2025; shares 6%: the middle of similar countries; bonds 25%: the middle of similar countries; loans and deposits 48%: the middle of similar countries; reserves 21%: the world's ",
+      { own: 'mix. This is its own money', rest: 'mix' },
+    ),
+  }),
+  BMU: list.of({ USD: 0.4145, EUR: 0.4137, other: 0.1719 }, 2025, {
+    note: words(
+      "Whole companies 1%: the money of the countries they are in, as those report it, 2025; shares 19%: the money of the countries they are in, 2025; bonds 55%: the middle of similar countries; loans and deposits 24%: the middle of similar countries; reserves 1%: the world's ",
+      { USD: 'mix. This is its own money', rest: 'mix' },
+    ),
+  }),
+  CUW: list.of({ own: 0, USD: 0.4171, EUR: 0.4084, other: 0.1745 }, 2024, {
+    note: words(
+      "Whole companies 11%: the money of the countries they are in, as those report it, 2025; shares 15%: the middle of similar countries; bonds 31%: the middle of similar countries; loans and deposits 15%: the middle of similar countries; reserves 28%: the world's ",
+      { own: 'mix. This is its own money', rest: 'mix' },
+    ),
+  }),
+  CYM: list.of({ USD: 0.5847, EUR: 0.2609, other: 0.1543 }, 2024, {
+    note: words(
+      'Whole companies 7%: the money of the countries they are in, as those report it, 2025; shares 2%: the IMF by currency, 2025; bonds 34%: the IMF by currency, 2025; loans and deposits 56%: the middle of similar ',
+      { USD: 'countries. This is its own money', rest: 'countries' },
+    ),
+  }),
+  DMA: list.of({ own: 0, USD: 0.7459, EUR: 0.1052, other: 0.1489 }, 2025, {
+    note: words(
+      "Shares 6%: the middle of similar countries; bonds 11%: the middle of similar countries; loans and deposits 65%: the middle of similar countries; reserves 18%: the world's ",
+      { own: 'mix. This is its own money', rest: 'mix' },
+    ),
+  }),
+  GRD: list.of({ own: 0, USD: 0.7373, EUR: 0.1103, other: 0.1524 }, 2025, {
+    note: words(
+      "Shares 11%: the middle of similar countries; bonds 38%: the middle of similar countries; loans and deposits 29%: the middle of similar countries; reserves 22%: the world's ",
+      { own: 'mix. This is its own money', rest: 'mix' },
+    ),
+  }),
+  KIR: list.of({ USD: 0.5637, EUR: 0.2208, other: 0.2155 }, 2024, {
+    note: words(
+      "Shares 9%: the middle of similar countries; loans and deposits 3%: the middle of similar countries; reserves 88%: the world's ",
+      { other: 'mix. This is its own money', rest: 'mix' },
+    ),
+  }),
+  KNA: list.of({ own: 0, USD: 0.4376, EUR: 0.375, other: 0.1874 }, 2025, {
+    note: words(
+      "Whole companies 2%: the money of the countries they are in, as those report it, 2025; shares 6%: the middle of similar countries; bonds 33%: the middle of similar countries; loans and deposits 37%: the middle of similar countries; reserves 21%: the world's ",
+      { own: 'mix. This is its own money', rest: 'mix' },
+    ),
+  }),
+  NRU: list.of({ USD: 0.3961, EUR: 0.4481, other: 0.1558 }, 2024, {
+    note: words(
+      "Whole companies 9%: the money of the countries they are in, as those report it, 2025; shares 53%: the middle of similar countries; loans and deposits 25%: the middle of similar countries; reserves 13%: the world's ",
+      { other: 'mix. This is its own money', rest: 'mix' },
+    ),
+  }),
+  SMR: list.of({ USD: 0.3892, EUR: 0.4561, other: 0.1548 }, 2024, {
+    note: words(
+      "Whole companies 14%: the money of the countries they are in, as those report it, 2025; shares 21%: the middle of similar countries; bonds 35%: the middle of similar countries; loans and deposits 18%: the middle of similar countries; reserves 11%: the world's ",
+      { EUR: 'mix. This is its own money', rest: 'mix' },
+    ),
+  }),
+  SXM: list.of({ own: 0, USD: 0.5542, EUR: 0.2567, other: 0.1891 }, 2024, {
+    note: words(
+      "Whole companies 2%: the money of the countries they are in, as those report it, 2025; shares 14%: the middle of similar countries; bonds 12%: the middle of similar countries; loans and deposits 16%: the middle of similar countries; reserves 56%: the world's ",
+      { own: 'mix. This is its own money', rest: 'mix' },
+    ),
+  }),
+  SYC: list.of({ own: 0, USD: 0.3717, EUR: 0.3435, other: 0.2847 }, 2025, {
+    note: words(
+      "Whole companies 15%: the money of the countries they are in, as those report it, 2025; shares 11%: the middle of similar countries; bonds 1%: the middle of similar countries; loans and deposits 62%: the middle of similar countries; reserves 12%: the world's ",
+      { own: 'mix. This is its own money', rest: 'mix' },
+    ),
+  }),
+  TUV: list.of({ USD: 0.7259, EUR: 0.117, other: 0.1571 }, 2023, {
+    note: words("Shares 72%: the middle of similar countries; reserves 28%: the world's ", {
+      other: 'mix. This is its own money',
+      rest: 'mix',
+    }),
+  }),
 } satisfies ByCountry;

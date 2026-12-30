@@ -276,4 +276,7 @@ export const mortgages = {
   }),
   ZMB: listOurFill.of(0.014617, 2025),
   ZWE: listOurFill.of(0.014617, 2025),
+  CAF: listImfGdd.of(0.006777, 2022, {
+    at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.022031 of GDP, times the share of home loans',
+  }),
 } satisfies ByCountry;

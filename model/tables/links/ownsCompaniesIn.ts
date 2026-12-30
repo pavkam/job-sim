@@ -9,7 +9,7 @@ import type { ByCountry } from '../../kit/estimate';
 const listImfDip = measures(
   'dollars',
   from.imfDip,
-  'IMF DIP, {code}, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, {year}',
+  'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart {code}, {year}',
   { error: noneKnown, note: '{code} does not report, so this is what {cell} reports.' },
 );
 const listImfDipCompaniesOther = measures(
@@ -52,6 +52,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, USA, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BEL BHS BMU CHE CYM HKG IRL LUX NLD SGP':
             'Many companies there only pass the money on to other countries.',
@@ -108,7 +109,6 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
-        at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart ARE, 2025',
         note: words('ARE does not report, so this is what ', {
           AUS: 'AUS reports.',
           AUT: 'AUT reports.',
@@ -156,9 +156,7 @@ export const ownsCompaniesIn = {
       at: 'IMF DIP, IRL, reported, INWD_D_NETLA_FALL_ALL, counterpart ARE, 2024',
       note: 'ARE does not report, so this is what IRL reports. Many companies there only pass the money on to other countries.',
     }),
-    listImfDip.of({ SAU: 38_940_000_000, SWE: 764_300_000 }, 2023, {
-      at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart ARE, 2023',
-    }),
+    listImfDip.of({ SAU: 38_940_000_000, SWE: 764_300_000 }, 2023),
     listImfDipCompaniesOther.of({ other: 9_098_000_000 }, 2025, {
       at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart ARE, sum of 53 small pairs',
     }),
@@ -184,6 +182,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, AUS, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BEL HKG LUX NLD SGP': 'Many companies there only pass the money on to other countries.',
           rest: '',
@@ -246,6 +245,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, AUT, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BEL CHE CYP HKG LUX NLD SGP':
             'Many companies there only pass the money on to other countries.',
@@ -290,6 +290,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, AZE, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'CHE HKG NLD SGP': 'Many companies there only pass the money on to other countries.',
           rest: '',
@@ -343,6 +344,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, BEL, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words(
           'Many ',
           {
@@ -379,6 +381,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, BGR, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'MLT NLD': 'Many companies there only pass the money on to other countries.',
           rest: '',
@@ -411,7 +414,6 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
-        at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart BHR, 2025',
         note: words('BHR does not report, so this is what ', {
           AZE: 'AZE reports.',
           BEL: 'BEL reports. Many companies there only pass the money on to other countries.',
@@ -437,7 +439,6 @@ export const ownsCompaniesIn = {
       note: 'BHR does not report, so this is what GBR reports.',
     }),
     listImfDip.of({ SAU: 9_851_000_000, SGP: 1_501_000_000 }, 2023, {
-      at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart BHR, 2023',
       note: words('BHR does not report, so this is what ', {
         SAU: 'SAU reports.',
         SGP: 'SGP reports. Many companies there only pass the money on to other countries.',
@@ -490,7 +491,6 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
-        at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart BHS, 2025',
         note: words(
           'BHS does not report, so this is what ',
           {
@@ -536,7 +536,6 @@ export const ownsCompaniesIn = {
       },
     ),
     listImfDip.of({ LUX: 42_300_000_000, SAU: 19_850_000, TZA: 67_580_000 }, 2023, {
-      at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart BHS, 2023',
       note: words(
         'BHS does not report, so this is what ',
         {
@@ -581,7 +580,6 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
-        at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart BLZ, 2025',
         note: words('BLZ does not report, so this is what ', {
           AZE: 'AZE reports.',
           BGR: 'BGR reports.',
@@ -610,9 +608,7 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ BHR: 4_590_000, ROU: 6_562_000, SAU: 4_360_000 }, 2023, {
-      at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart BLZ, 2023',
-    }),
+    listImfDip.of({ BHR: 4_590_000, ROU: 6_562_000, SAU: 4_360_000 }, 2023),
     listImfDip.of({ CAN: 4_175_000 }, 2024, {
       at: 'IMF DIP, CAN, reported, INWD_D_NETLA_FALL_ALL, counterpart BLZ, 2024',
       note: 'BLZ does not report, so this is what CAN reports.',
@@ -643,6 +639,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, BRA, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'ARG CHL ESP GBR PRT URY USA': '',
           AUT: 'Below zero: the companies there lent more to their owners than the stake is worth.',
@@ -685,7 +682,6 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
-        at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart BRB, 2025',
         note: words(
           'BRB does not report, so this is what ',
           {
@@ -720,7 +716,6 @@ export const ownsCompaniesIn = {
       },
     ),
     listImfDip.of({ BRA: 294_800_000, GBR: -579600000, IRL: 24_920_000, NOR: 10_750_000 }, 2024, {
-      at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart BRB, 2024',
       note: words(
         'BRB does not report, so this is what ',
         {
@@ -733,7 +728,6 @@ export const ownsCompaniesIn = {
       ),
     }),
     listImfDip.of({ LUX: 21_130_000_000, SAU: 29_850_000, TZA: 934_700_000 }, 2023, {
-      at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart BRB, 2023',
       note: words(
         'BRB does not report, so this is what ',
         {
@@ -769,6 +763,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, BWA, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'LUX MUS': 'Many companies there only pass the money on to other countries.',
           rest: '',
@@ -828,6 +823,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, CAN, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BHS BMU BRB CHE CYM CYP HKG IRL JEY LUX MUS NLD PAN SGP VGB':
             'Many companies there only pass the money on to other countries.',
@@ -901,6 +897,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, CHE, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words(
           'Many ',
           {
@@ -940,6 +937,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, CHL, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BHS CYM LUX PAN VGB': 'Many companies there only pass the money on to other countries.',
           rest: '',
@@ -968,6 +966,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, CHN, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'CYM HKG LUX NLD SGP VGB':
             'Many companies there only pass the money on to other countries.',
@@ -1030,6 +1029,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, CYP, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words(
           '',
           {
@@ -1078,6 +1078,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, CZE, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BEL CHE CYP LUX NLD VGB':
             'Many companies there only pass the money on to other countries.',
@@ -1133,6 +1134,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, DEU, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BEL CHE HKG IRL LUX MLT NLD SGP':
             'Many companies there only pass the money on to other countries.',
@@ -1205,6 +1207,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, DNK, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BEL CHE HKG IRL LUX PAN SGP VGB':
             'Many companies there only pass the money on to other countries.',
@@ -1261,6 +1264,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, ESP, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BEL CHE HKG IRL LUX MLT NLD PAN':
             'Many companies there only pass the money on to other countries.',
@@ -1308,6 +1312,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, EST, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'CHE CYP MLT NLD': 'Many companies there only pass the money on to other countries.',
           LUX: 'Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
@@ -1356,6 +1361,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, FIN, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BEL CHE IRL LUX NLD SGP':
             'Many companies there only pass the money on to other countries.',
@@ -1417,6 +1423,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, FRA, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BEL BMU CHE HKG IRL LUX MUS NLD SGP':
             'Many companies there only pass the money on to other countries.',
@@ -1474,6 +1481,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, GBR, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BEL BMU CHE CYM GGY HKG IMN IRL JEY LUX NLD SGP':
             'Many companies there only pass the money on to other countries.',
@@ -1505,6 +1513,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, GRC, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BEL BMU CYP IRL LUX NLD':
             'Many companies there only pass the money on to other countries.',
@@ -1542,6 +1551,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, HKG, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words(
           'Many ',
           {
@@ -1579,6 +1589,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, HRV, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'CHE CYM MLT NLD': 'Many companies there only pass the money on to other countries.',
           rest: '',
@@ -1634,6 +1645,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, HUN, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'CHE CYM CYP IRL LUX MLT NLD SGP':
             'Many companies there only pass the money on to other countries.',
@@ -1681,6 +1693,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, IRL, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words(
           '',
           {
@@ -1717,6 +1730,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, ISR, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'GGY JEY NLD': 'Many companies there only pass the money on to other countries.',
           rest: '',
@@ -1774,6 +1788,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, ITA, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BEL CHE HKG IRL LUX NLD':
             'Many companies there only pass the money on to other countries.',
@@ -1821,6 +1836,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, JPN, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BEL CHE CYM HKG LUX NLD SGP':
             'Many companies there only pass the money on to other countries.',
@@ -1851,6 +1867,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, KAZ, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           BMU: 'Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
           'CYP LUX NLD SGP': 'Many companies there only pass the money on to other countries.',
@@ -1908,6 +1925,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, KOR, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BEL CYM GGY HKG IRL JEY LUX NLD PAN SGP':
             'Many companies there only pass the money on to other countries.',
@@ -1947,6 +1965,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, KWT, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'CYM NLD SGP': 'Many companies there only pass the money on to other countries.',
           rest: '',
@@ -1982,7 +2001,6 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
-        at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart LBR, 2025',
         note: words('LBR does not report, so this is what ', {
           BGR: 'BGR reports.',
           CAN: 'CAN reports.',
@@ -2010,9 +2028,7 @@ export const ownsCompaniesIn = {
       at: 'IMF DIP, CYP, reported, INWD_D_NETLA_FALL_ALL, counterpart LBR, 2023',
       note: 'LBR does not report, so this is what CYP reports. Many companies there only pass the money on to other countries.',
     }),
-    listImfDip.of({ GBR: 302_300_000, NOR: 6_344_000 }, 2024, {
-      at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart LBR, 2024',
-    }),
+    listImfDip.of({ GBR: 302_300_000, NOR: 6_344_000 }, 2024),
     listImfDipCompaniesOther.of({ other: 17_290_000 }, 2025, {
       at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart LBR, sum of 55 small pairs',
       note: 'All pairs come to 16.5 billion dollars, and the total of direct investment abroad in the record by kind to 0.6 billion dollars (2025), a difference of 15.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
@@ -2039,7 +2055,6 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
-        at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart LCA, 2025',
         note: words('LCA does not report, so this is what ', {
           AZE: 'AZE reports.',
           DOM: 'DOM reports.',
@@ -2087,6 +2102,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, LTU, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'CYP IRL NLD': 'Many companies there only pass the money on to other countries.',
           LUX: 'Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
@@ -2155,6 +2171,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, LUX, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words(
           '',
           {
@@ -2196,6 +2213,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, LVA, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'CYP LUX NLD SGP': 'Many companies there only pass the money on to other countries.',
           rest: '',
@@ -2230,6 +2248,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, MAR, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BEL CHE LUX MUS NLD': 'Many companies there only pass the money on to other countries.',
           rest: '',
@@ -2276,6 +2295,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, MLT, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words(
           'Many ',
           {
@@ -2312,7 +2332,6 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
-        at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart MNE, 2025',
         note: words('MNE does not report, so this is what ', {
           ALB: 'ALB reports.',
           AUT: 'AUT reports. Below zero: the companies there lent more to their owners than the stake is worth.',
@@ -2447,6 +2466,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, MUS, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words(
           '',
           {
@@ -2490,6 +2510,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, MYS, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'CYM HKG NLD SGP VGB': 'Many companies there only pass the money on to other countries.',
           MUS: 'Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
@@ -2521,6 +2542,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, NGA, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BMU NLD VGB': 'Many companies there only pass the money on to other countries.',
           TZA: 'Below zero: the companies there lent more to their owners than the stake is worth.',
@@ -2629,6 +2651,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, NLD, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words(
           '',
           {
@@ -2681,6 +2704,7 @@ export const ownsCompaniesIn = {
       },
       2024,
       {
+        at: 'IMF DIP, NOR, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2024',
         note: words('', {
           'AGO AZE':
             'Below zero: the companies there lent more to their owners than the stake is worth.',
@@ -2735,7 +2759,6 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
-        at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart PAN, 2025',
         note: words(
           'PAN does not report, so this is what ',
           {
@@ -2780,7 +2803,6 @@ export const ownsCompaniesIn = {
       },
     ),
     listImfDip.of({ LUX: 2_681_000_000, SAU: 805_500_000 }, 2023, {
-      at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart PAN, 2023',
       note: words(
         'PAN does not report, so this is what ',
         {
@@ -2821,6 +2843,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, POL, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'CYP LUX MLT NLD': 'Many companies there only pass the money on to other countries.',
           rest: '',
@@ -2867,6 +2890,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, PRT, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BEL IRL LUX MLT NLD VGB':
             'Many companies there only pass the money on to other countries.',
@@ -2904,7 +2928,6 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
-        at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart QAT, 2025',
         note: words('QAT does not report, so this is what ', {
           ARG: 'ARG reports.',
           AUS: 'AUS reports.',
@@ -2930,7 +2953,6 @@ export const ownsCompaniesIn = {
       },
     ),
     listImfDip.of({ LUX: 11_390_000_000, SAU: 2_846_000_000 }, 2023, {
-      at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart QAT, 2023',
       note: words('QAT does not report, so this is what ', {
         LUX: 'LUX reports. Many companies there only pass the money on to other countries.',
         SAU: 'SAU reports.',
@@ -2958,7 +2980,6 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
-        at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart RUS, 2025',
         note: words('RUS does not report, so this is what ', {
           AUT: 'AUT reports.',
           AZE: 'AZE reports.',
@@ -3036,7 +3057,6 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
-        at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart SGP, 2025',
         note: words(
           'SGP does not report, so this is what ',
           {
@@ -3126,6 +3146,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, SRB, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'CHE CYP LUX': 'Many companies there only pass the money on to other countries.',
           rest: '',
@@ -3158,6 +3179,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, SVN, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: { CHE: 'Many companies there only pass the money on to other countries.', rest: '' },
       },
     ),
@@ -3220,6 +3242,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, SWE, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'BEL CHE CYP HKG IRL LUX MLT NLD SGP':
             'Many companies there only pass the money on to other countries.',
@@ -3247,7 +3270,6 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
-        at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart TGO, 2025',
         note: words('TGO does not report, so this is what ', {
           CIV: 'CIV reports.',
           FRA: 'FRA reports.',
@@ -3262,9 +3284,7 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ GNB: 30_580_000, TZA: 12_300_000 }, 2023, {
-      at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart TGO, 2023',
-    }),
+    listImfDip.of({ GNB: 30_580_000, TZA: 12_300_000 }, 2023),
     listImfDipCompaniesOther.of({ other: 385_400 }, 2025, {
       at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart TGO, sum of 62 small pairs',
     }),
@@ -3305,6 +3325,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, THA, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           'CHE CYM HKG LUX MUS NLD SGP VGB':
             'Many companies there only pass the money on to other countries.',
@@ -3340,7 +3361,6 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
-        at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart TWN, 2025',
         note: words('TWN does not report, so this is what ', {
           AUS: 'AUS reports.',
           CAN: 'CAN reports.',
@@ -3384,7 +3404,6 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
-        at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart URY, 2025',
         note: words('URY does not report, so this is what ', {
           ARG: 'ARG reports.',
           BRA: 'BRA reports.',
@@ -3401,7 +3420,6 @@ export const ownsCompaniesIn = {
       },
     ),
     listImfDip.of({ LUX: 1_173_000_000, SAU: 484_600_000, SGP: 158_900_000 }, 2023, {
-      at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart URY, 2023',
       note: words('URY does not report, so this is what ', {
         LUX: 'LUX reports. Many companies there only pass the money on to other countries.',
         SAU: 'SAU reports.',
@@ -3439,7 +3457,6 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
-        at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart VCT, 2025',
         note: words('VCT does not report, so this is what ', {
           AZE: 'AZE reports.',
           BGR: 'BGR reports.',
@@ -3484,7 +3501,6 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
-        at: 'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart WSM, 2025',
         note: words('WSM does not report, so this is what ', {
           BGD: 'BGD reports.',
           CHN: 'CHN reports.',
@@ -3556,6 +3572,7 @@ export const ownsCompaniesIn = {
       },
       2025,
       {
+        at: 'IMF DIP, ZAF, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: words('', {
           AUT: 'Below zero: the companies there lent more to their owners than the stake is worth.',
           'CHE CYM GGY IMN IRL JEY LUX MUS NLD SGP VGB':
@@ -3566,6 +3583,1395 @@ export const ownsCompaniesIn = {
     ),
     listImfDipCompaniesOther.of({ other: 4_115_000_000 }, 2025, {
       note: 'All pairs come to 179.5 billion dollars, and the total of direct investment abroad in the record by kind to 193.7 billion dollars (2025), a difference of -14.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+  ),
+  AIA: joined(
+    listImfDip.of(
+      {
+        AZE: 88_150_000,
+        BRA: 21_820_000,
+        CHN: 421_900_000,
+        GBR: 14_800_000,
+        IDN: 3_593_000,
+        LTU: 14_390_000,
+        NLD: 5_875_000,
+        SGP: 391_000_000,
+        THA: 5_255_000,
+        TUR: 396_000_000,
+        USA: 96_000_000,
+      },
+      2025,
+      {
+        note: words('AIA does not report, so this is what ', {
+          AZE: 'AZE reports.',
+          BRA: 'BRA reports.',
+          CHN: 'CHN reports.',
+          GBR: 'GBR reports.',
+          IDN: 'IDN reports.',
+          LTU: 'LTU reports.',
+          NLD: 'NLD reports. Many companies there only pass the money on to other countries.',
+          SGP: 'SGP reports. Many companies there only pass the money on to other countries.',
+          THA: 'THA reports.',
+          TUR: 'TUR reports.',
+          USA: 'USA reports.',
+        }),
+      },
+    ),
+    listImfDip.of({ LUX: 563_200_000 }, 2023, {
+      at: 'IMF DIP, LUX, reported, INWD_D_NETLA_FALL_ALL, counterpart AIA, 2023',
+      note: 'AIA does not report, so this is what LUX reports. Many companies there only pass the money on to other countries.',
+    }),
+    listImfDipCompaniesOther.of({ other: 3_283_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart AIA, sum of 58 small pairs',
+    }),
+  ),
+  AND: joined(
+    listImfDip.of(
+      {
+        AZE: 15_390_000,
+        BEL: 47_000_000,
+        BGR: 11_350_000,
+        BRA: 12_730_000,
+        CZE: 8_751_000,
+        ESP: 1_661_000_000,
+        GBR: -6728000,
+        ITA: 21_620_000,
+        LVA: 7_050_000,
+        MAR: 12_860_000,
+        MEX: 382_100_000,
+        NLD: 41_130_000,
+        POL: 11_660_000,
+        PRT: 22_290_000,
+        THA: 5_157_000,
+        TUR: 699_000_000,
+      },
+      2025,
+      {
+        note: words('AND does not report, so this is what ', {
+          AZE: 'AZE reports.',
+          BEL: 'BEL reports. Many companies there only pass the money on to other countries.',
+          BGR: 'BGR reports.',
+          BRA: 'BRA reports.',
+          CZE: 'CZE reports.',
+          ESP: 'ESP reports.',
+          GBR: 'GBR reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+          ITA: 'ITA reports.',
+          LVA: 'LVA reports.',
+          MAR: 'MAR reports.',
+          MEX: 'MEX reports.',
+          NLD: 'NLD reports. Many companies there only pass the money on to other countries.',
+          POL: 'POL reports.',
+          PRT: 'PRT reports.',
+          THA: 'THA reports.',
+          TUR: 'TUR reports.',
+        }),
+      },
+    ),
+    listImfDip.of({ FRA: 465_600_000, NOR: 14_800_000 }, 2024),
+    listImfDip.of({ LUX: 293_500_000 }, 2023, {
+      at: 'IMF DIP, LUX, reported, INWD_D_NETLA_FALL_ALL, counterpart AND, 2023',
+      note: 'AND does not report, so this is what LUX reports. Many companies there only pass the money on to other countries.',
+    }),
+    listImfDipCompaniesOther.of({ other: 14_360_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart AND, sum of 57 small pairs',
+      note: 'All pairs come to 3.7 billion dollars, and the total of direct investment abroad in the record by kind to 2.7 billion dollars (2025), a difference of 1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+  ),
+  BMU: joined(
+    listImfDip.of(
+      {
+        ARG: 1_802_000_000,
+        AUS: 35_040_000_000,
+        AUT: 115_000_000,
+        BGD: 104_600_000,
+        BHR: 85_320_000,
+        BOL: 467_600_000,
+        BRA: 707_300_000,
+        CAN: 18_920_000_000,
+        CHL: 3_795_000_000,
+        CHN: 19_330_000_000,
+        CRI: 10_850_000,
+        CYP: 3_710_000_000,
+        DEU: 4_244_000_000,
+        DNK: 107_800_000,
+        DOM: 32_000_000,
+        ESP: 390_100_000,
+        FRA: 1_334_000_000,
+        GBR: 72_350_000_000,
+        GRC: 277_500_000,
+        GTM: 16_200_000,
+        HKG: 84_810_000_000,
+        HND: 801_300_000,
+        HUN: 5_692_000_000,
+        IDN: 2_896_000_000,
+        IND: 407_600_000,
+        IRL: 101_100_000_000,
+        ITA: 458_400_000,
+        KAZ: 305_000_000,
+        KOR: 1_938_000_000,
+        LUX: 45_930_000_000,
+        MAC: 2_813_000_000,
+        MEX: 250_700_000,
+        MLT: 9_731_000_000,
+        MNG: 32_130_000,
+        MUS: 8_309_000_000,
+        MYS: 2_595_000_000,
+        NGA: 10_890_000_000,
+        NLD: 53_930_000_000,
+        NPL: 35_330_000,
+        PAK: 86_550_000,
+        PHL: 162_500_000,
+        POL: 19_440_000,
+        PRY: 43_910_000,
+        ROU: 91_000_000,
+        SGP: 146_200_000_000,
+        THA: 197_900_000,
+        UGA: 531_900_000,
+        URY: 306_800_000,
+        USA: 57_610_000_000,
+        ZAF: 856_200_000,
+      },
+      2025,
+      {
+        note: words(
+          'BMU does not report, so this is what ',
+          {
+            ARG: 'ARG reports.',
+            AUS: 'AUS reports.',
+            AUT: 'AUT reports.',
+            BGD: 'BGD reports.',
+            BHR: 'BHR reports.',
+            BOL: 'BOL reports.',
+            BRA: 'BRA reports.',
+            CAN: 'CAN reports.',
+            CHL: 'CHL reports.',
+            CHN: 'CHN reports.',
+            CRI: 'CRI reports.',
+            CYP: 'CYP reports. Many companies there only pass the money on to other countries.',
+            DEU: 'DEU reports.',
+            DNK: 'DNK reports.',
+            DOM: 'DOM reports.',
+            ESP: 'ESP reports.',
+            FRA: 'FRA reports.',
+            GBR: 'GBR reports.',
+            GRC: 'GRC reports.',
+            GTM: 'GTM reports.',
+            HKG: 'HKG reports. Many companies there only pass the money on to other countries.',
+            HND: 'HND reports.',
+            HUN: 'HUN reports.',
+            IDN: 'IDN reports.',
+            IND: 'IND reports.',
+            IRL: 'IRL reports. Many companies there only pass the money on to other countries.',
+            ITA: 'ITA reports.',
+            KAZ: 'KAZ reports.',
+            KOR: 'KOR reports.',
+            LUX: 'LUX reports. Many companies there only pass the money on to other countries.',
+            MAC: 'MAC reports.',
+            MEX: 'MEX reports.',
+            MLT: 'MLT reports. Many companies there only pass the money on to other countries.',
+            MNG: 'MNG reports.',
+            MUS: 'MUS reports. Many companies there only pass the money on to other countries.',
+            MYS: 'MYS reports.',
+            NGA: 'NGA reports.',
+            NLD: 'NLD reports. Many companies there only pass the money on to other countries.',
+            NPL: 'NPL reports.',
+            PAK: 'PAK reports.',
+            PHL: 'PHL reports.',
+            POL: 'POL reports.',
+            PRY: 'PRY reports.',
+            ROU: 'ROU reports.',
+            SGP: 'SGP reports. Many companies there only pass the money on to other countries.',
+            THA: 'THA reports.',
+            UGA: 'UGA reports.',
+            URY: 'URY reports.',
+            USA: 'USA reports.',
+            ZAF: 'ZAF reports.',
+          },
+          ' Many of the owners there are companies that belong to people elsewhere.',
+        ),
+      },
+    ),
+    listImfDip.of(
+      {
+        BFA: 335_100_000,
+        KWT: 729_500_000,
+        LSO: -76000000,
+        NOR: 1_718_000_000,
+        SLV: 124_900_000,
+        SWE: -251800000,
+      },
+      2024,
+      {
+        note: words(
+          'BMU does not report, so this is what ',
+          {
+            BFA: 'BFA reports.',
+            KWT: 'KWT reports.',
+            LSO: 'LSO reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+            NOR: 'NOR reports.',
+            SLV: 'SLV reports.',
+            SWE: 'SWE reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+          },
+          ' Many of the owners there are companies that belong to people elsewhere.',
+        ),
+      },
+    ),
+    listImfDip.of({ CIV: -10140000, SAU: 3_106_000_000, TZA: 305_400_000 }, 2023, {
+      note: words(
+        'BMU does not report, so this is what ',
+        {
+          CIV: 'CIV reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+          SAU: 'SAU reports.',
+          TZA: 'TZA reports.',
+        },
+        ' Many of the owners there are companies that belong to people elsewhere.',
+      ),
+    }),
+    listImfDipCompaniesOther.of({ other: 20_520_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart BMU, sum of 31 small pairs',
+      note: 'All pairs come to 707.9 billion dollars, and the total of direct investment abroad in the record by kind to 0.2 billion dollars (2025), a difference of 707.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+  ),
+  CUW: joined(
+    listImfDip.of({ ABW: 1_275_000_000 }, 2024, {
+      at: 'IMF DIP, ABW, reported, INWD_D_NETLA_FALL_ALL, counterpart CUW, 2024',
+      note: 'CUW does not report, so this is what ABW reports. Many of the owners there are companies that belong to people elsewhere.',
+    }),
+    listImfDip.of(
+      {
+        BRA: 242_300_000,
+        CRI: 62_370_000,
+        DEU: 3_228_000_000,
+        DOM: 4_500_000,
+        ESP: 2_913_000_000,
+        EST: 5_430_000,
+        FIN: -5875000,
+        FRA: 9_482_000,
+        GBR: 189_700_000,
+        GEO: 447_500_000,
+        GTM: 23_560_000,
+        HRV: 34_130_000,
+        HUN: -16660000,
+        ITA: 11_810_000,
+        KAZ: 18_740_000,
+        LTU: -92230000,
+        MEX: 56_130_000,
+        MLT: 3_698_000_000,
+        MUS: 237_000_000,
+        NLD: 20_580_000_000,
+        PRT: 153_100_000,
+        PRY: 50_730_000,
+        SGP: 1_285_000_000,
+        SLV: 39_530_000,
+        SVK: 19_360_000,
+        TUR: 262_000_000,
+        USA: 1_290_000_000,
+        VEN: 168_000_000,
+      },
+      2025,
+      {
+        note: words(
+          'CUW does not report, so this is what ',
+          {
+            BRA: 'BRA reports.',
+            CRI: 'CRI reports.',
+            DEU: 'DEU reports.',
+            DOM: 'DOM reports.',
+            ESP: 'ESP reports.',
+            EST: 'EST reports.',
+            FIN: 'FIN reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+            FRA: 'FRA reports.',
+            GBR: 'GBR reports.',
+            GEO: 'GEO reports.',
+            GTM: 'GTM reports.',
+            HRV: 'HRV reports.',
+            HUN: 'HUN reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+            ITA: 'ITA reports.',
+            KAZ: 'KAZ reports.',
+            LTU: 'LTU reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+            MEX: 'MEX reports.',
+            MLT: 'MLT reports. Many companies there only pass the money on to other countries.',
+            MUS: 'MUS reports. Many companies there only pass the money on to other countries.',
+            NLD: 'NLD reports. Many companies there only pass the money on to other countries.',
+            PRT: 'PRT reports.',
+            PRY: 'PRY reports.',
+            SGP: 'SGP reports. Many companies there only pass the money on to other countries.',
+            SLV: 'SLV reports.',
+            SVK: 'SVK reports.',
+            TUR: 'TUR reports.',
+            USA: 'USA reports.',
+            VEN: 'VEN reports.',
+          },
+          ' Many of the owners there are companies that belong to people elsewhere.',
+        ),
+      },
+    ),
+    listImfDip.of({ LUX: 531_500_000, MAC: 55_090_000 }, 2023, {
+      note: words(
+        'CUW does not report, so this is what ',
+        {
+          LUX: 'LUX reports. Many companies there only pass the money on to other countries.',
+          MAC: 'MAC reports.',
+        },
+        ' Many of the owners there are companies that belong to people elsewhere.',
+      ),
+    }),
+    listImfDipCompaniesOther.of({ other: 5_131_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart CUW, sum of 43 small pairs',
+    }),
+  ),
+  CYM: joined(
+    listImfDip.of(
+      {
+        ABW: 152_400_000,
+        BFA: 111_700_000,
+        IRL: 65_590_000_000,
+        MAR: 66_350_000,
+        NOR: 1_004_000_000,
+        SWE: 652_200_000,
+      },
+      2024,
+      {
+        note: words(
+          'CYM does not report, so this is what ',
+          {
+            ABW: 'ABW reports.',
+            BFA: 'BFA reports.',
+            IRL: 'IRL reports. Many companies there only pass the money on to other countries.',
+            MAR: 'MAR reports.',
+            NOR: 'NOR reports.',
+            SWE: 'SWE reports.',
+          },
+          ' Many of the owners there are companies that belong to people elsewhere.',
+        ),
+      },
+    ),
+    listImfDip.of(
+      {
+        ARG: 801_000_000,
+        AUS: 2_794_000_000,
+        AUT: 108_500_000,
+        AZE: 66_620_000,
+        BGD: 20_060_000,
+        BHR: 1_635_000_000,
+        BIH: 16_390_000,
+        BOL: 50_030_000,
+        BRA: 14_880_000_000,
+        CAN: 8_902_000_000,
+        CHL: 245_000_000,
+        CHN: 105_000_000_000,
+        CIV: 443_300_000,
+        CRI: 57_520_000,
+        CYP: 9_201_000_000,
+        CZE: 153_100_000,
+        DEU: 3_028_000_000,
+        DNK: 414_200_000,
+        DOM: 500_200_000,
+        ESP: 480_600_000,
+        EST: 30_840_000,
+        FIN: 1_070_000_000,
+        FRA: 1_037_000_000,
+        GBR: 160_900_000_000,
+        GEO: 52_320_000,
+        GHA: -113000000,
+        GTM: 29_290_000,
+        HKG: 209_000_000_000,
+        HND: 138_200_000,
+        HRV: 44_370_000,
+        HUN: 13_630_000_000,
+        IDN: 4_027_000_000,
+        IND: 3_442_000_000,
+        ISL: 131_800_000,
+        ISR: 21_130_000_000,
+        ITA: 516_300_000,
+        JPN: 12_680_000_000,
+        KAZ: 437_600_000,
+        KHM: 154_100_000,
+        KOR: 24_560_000_000,
+        KWT: 22_350_000,
+        LKA: 11_310_000,
+        LUX: 200_700_000_000,
+        MAC: 6_346_000_000,
+        MEX: 882_100_000,
+        MKD: 14_310_000,
+        MLT: 15_580_000_000,
+        MNG: 227_800_000,
+        MUS: 29_870_000_000,
+        MYS: 6_291_000_000,
+        NGA: 7_246_000_000,
+        NLD: 60_170_000_000,
+        PAK: 1_034_000_000,
+        PHL: 610_400_000,
+        POL: 54_700_000,
+        PRY: 912_800_000,
+        SGP: 267_200_000_000,
+        SLV: 125_000_000,
+        SRB: 29_610_000,
+        THA: 6_145_000_000,
+        TTO: 254_900_000,
+        TUR: 323_000_000,
+        URY: 121_800_000,
+        USA: 85_310_000_000,
+        VEN: -87000000,
+        ZMB: 410_400_000,
+      },
+      2025,
+      {
+        note: words(
+          'CYM does not report, so this is what ',
+          {
+            ARG: 'ARG reports.',
+            AUS: 'AUS reports.',
+            AUT: 'AUT reports.',
+            AZE: 'AZE reports.',
+            BGD: 'BGD reports.',
+            BHR: 'BHR reports.',
+            BIH: 'BIH reports.',
+            BOL: 'BOL reports.',
+            BRA: 'BRA reports.',
+            CAN: 'CAN reports.',
+            CHL: 'CHL reports.',
+            CHN: 'CHN reports.',
+            CIV: 'CIV reports.',
+            CRI: 'CRI reports.',
+            CYP: 'CYP reports. Many companies there only pass the money on to other countries.',
+            CZE: 'CZE reports.',
+            DEU: 'DEU reports.',
+            DNK: 'DNK reports.',
+            DOM: 'DOM reports.',
+            ESP: 'ESP reports.',
+            EST: 'EST reports.',
+            FIN: 'FIN reports.',
+            FRA: 'FRA reports.',
+            GBR: 'GBR reports.',
+            GEO: 'GEO reports.',
+            GHA: 'GHA reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+            GTM: 'GTM reports.',
+            HKG: 'HKG reports. Many companies there only pass the money on to other countries.',
+            HND: 'HND reports.',
+            HRV: 'HRV reports.',
+            HUN: 'HUN reports.',
+            IDN: 'IDN reports.',
+            IND: 'IND reports.',
+            ISL: 'ISL reports.',
+            ISR: 'ISR reports.',
+            ITA: 'ITA reports.',
+            JPN: 'JPN reports.',
+            KAZ: 'KAZ reports.',
+            KHM: 'KHM reports.',
+            KOR: 'KOR reports.',
+            KWT: 'KWT reports.',
+            LKA: 'LKA reports.',
+            LUX: 'LUX reports. Many companies there only pass the money on to other countries.',
+            MAC: 'MAC reports.',
+            MEX: 'MEX reports.',
+            MKD: 'MKD reports.',
+            MLT: 'MLT reports. Many companies there only pass the money on to other countries.',
+            MNG: 'MNG reports.',
+            MUS: 'MUS reports. Many companies there only pass the money on to other countries.',
+            MYS: 'MYS reports.',
+            NGA: 'NGA reports.',
+            NLD: 'NLD reports. Many companies there only pass the money on to other countries.',
+            PAK: 'PAK reports.',
+            PHL: 'PHL reports.',
+            POL: 'POL reports.',
+            PRY: 'PRY reports.',
+            SGP: 'SGP reports. Many companies there only pass the money on to other countries.',
+            SLV: 'SLV reports.',
+            SRB: 'SRB reports.',
+            THA: 'THA reports.',
+            TTO: 'TTO reports.',
+            TUR: 'TUR reports.',
+            URY: 'URY reports.',
+            USA: 'USA reports.',
+            VEN: 'VEN reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+            ZMB: 'ZMB reports.',
+          },
+          ' Many of the owners there are companies that belong to people elsewhere.',
+        ),
+      },
+    ),
+    listImfDip.of({ SAU: 3_163_000_000, TZA: 23_650_000 }, 2023, {
+      note: 'CYM does not report, so this is what {cell} reports. Many of the owners there are companies that belong to people elsewhere.',
+    }),
+    listImfDipCompaniesOther.of({ other: 14_290_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart CYM, sum of 24 small pairs',
+    }),
+  ),
+  DMA: joined(
+    listImfDip.of(
+      {
+        BGR: 3_161_000,
+        BLR: 920_900,
+        CHN: 5_635_000,
+        CYP: 18_240_000,
+        CZE: -775500,
+        DOM: 27_400_000,
+        ESP: 3_525_000,
+        EST: 5_519_000,
+        GBR: 228_700_000,
+        ITA: 968_200,
+        KOR: 2_852_000,
+        LVA: 1_175_000,
+        MEX: 19_120_000,
+        NLD: 1_175_000,
+        SGP: 50_230_000,
+        THA: 755_200,
+        TJK: 1_729_000,
+      },
+      2025,
+      {
+        note: words('DMA does not report, so this is what ', {
+          BGR: 'BGR reports.',
+          BLR: 'BLR reports.',
+          CHN: 'CHN reports.',
+          CYP: 'CYP reports. Many companies there only pass the money on to other countries.',
+          CZE: 'CZE reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+          DOM: 'DOM reports.',
+          ESP: 'ESP reports.',
+          EST: 'EST reports.',
+          GBR: 'GBR reports.',
+          ITA: 'ITA reports.',
+          KOR: 'KOR reports.',
+          LVA: 'LVA reports.',
+          MEX: 'MEX reports.',
+          NLD: 'NLD reports. Many companies there only pass the money on to other countries.',
+          SGP: 'SGP reports. Many companies there only pass the money on to other countries.',
+          THA: 'THA reports.',
+          TJK: 'TJK reports.',
+        }),
+      },
+    ),
+    listImfDip.of({ SAU: 20_760_000 }, 2023, {
+      at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart DMA, 2023',
+      note: 'DMA does not report, so this is what SAU reports.',
+    }),
+    listImfDipCompaniesOther.of({ other: 2_027_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart DMA, sum of 54 small pairs',
+      note: 'All pairs come to 0.4 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2025), a difference of 0.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+  ),
+  GGY: joined(
+    listImfDip.of(
+      {
+        AUS: 332_600_000,
+        BHR: 310_200_000,
+        BWA: 154_100_000,
+        CHN: 257_500_000,
+        CYP: 29_920_000_000,
+        DEU: 632_200_000,
+        EST: 289_200_000,
+        GBR: 21_400_000_000,
+        IRL: -229600000,
+        ISR: 1_692_000_000,
+        MUS: 1_926_000_000,
+        NLD: 4_935_000_000,
+        PRT: 162_200_000,
+        SGP: 1_181_000_000,
+        ZAF: 113_600_000,
+      },
+      2025,
+      {
+        note: words(
+          'GGY does not report, so this is what ',
+          {
+            AUS: 'AUS reports.',
+            BHR: 'BHR reports.',
+            BWA: 'BWA reports.',
+            CHN: 'CHN reports.',
+            CYP: 'CYP reports. Many companies there only pass the money on to other countries.',
+            DEU: 'DEU reports.',
+            EST: 'EST reports.',
+            GBR: 'GBR reports.',
+            IRL: 'IRL reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
+            ISR: 'ISR reports.',
+            MUS: 'MUS reports. Many companies there only pass the money on to other countries.',
+            NLD: 'NLD reports. Many companies there only pass the money on to other countries.',
+            PRT: 'PRT reports.',
+            SGP: 'SGP reports. Many companies there only pass the money on to other countries.',
+            ZAF: 'ZAF reports.',
+          },
+          ' Many of the owners there are companies that belong to people elsewhere.',
+        ),
+      },
+    ),
+    listImfDip.of({ FRA: 408_900_000, NOR: 1_181_000_000 }, 2024, {
+      note: 'GGY does not report, so this is what {cell} reports. Many of the owners there are companies that belong to people elsewhere.',
+    }),
+    listImfDip.of({ LUX: 43_310_000_000, TZA: 194_100_000 }, 2023, {
+      note: words(
+        'GGY does not report, so this is what ',
+        {
+          LUX: 'LUX reports. Many companies there only pass the money on to other countries.',
+          TZA: 'TZA reports.',
+        },
+        ' Many of the owners there are companies that belong to people elsewhere.',
+      ),
+    }),
+    listImfDipCompaniesOther.of({ other: 602_200_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GGY, sum of 62 small pairs',
+    }),
+  ),
+  IMN: joined(
+    listImfDip.of(
+      {
+        BGR: 44_630_000,
+        BHR: 14_430_000,
+        CAN: 15_320_000,
+        CHN: 8_251_000,
+        EST: -15200000,
+        FRA: 105_000_000,
+        GBR: 14_430_000_000,
+        GHA: 1_708_000_000,
+        HUN: 7_141_000_000,
+        IND: 119_400_000,
+        ITA: 23_090_000,
+        KAZ: 26_960_000,
+        LKA: 8_744_000,
+        MLT: 4_860_000_000,
+        MUS: 734_300_000,
+        NGA: 1_826_000_000,
+        NLD: 1_129_000_000,
+        NPL: 89_990_000,
+        PRT: 122_100_000,
+        PRY: 45_370_000,
+        SGP: 8_737_000_000,
+        SVN: 17_290_000,
+        THA: 26_440_000,
+        TUR: 328_000_000,
+        UKR: 39_190_000,
+        ZAF: 55_030_000,
+        ZMB: 8_149_000,
+      },
+      2025,
+      {
+        note: words(
+          'IMN does not report, so this is what ',
+          {
+            BGR: 'BGR reports.',
+            BHR: 'BHR reports.',
+            CAN: 'CAN reports.',
+            CHN: 'CHN reports.',
+            EST: 'EST reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+            FRA: 'FRA reports.',
+            GBR: 'GBR reports.',
+            GHA: 'GHA reports.',
+            HUN: 'HUN reports.',
+            IND: 'IND reports.',
+            ITA: 'ITA reports.',
+            KAZ: 'KAZ reports.',
+            LKA: 'LKA reports.',
+            MLT: 'MLT reports. Many companies there only pass the money on to other countries.',
+            MUS: 'MUS reports. Many companies there only pass the money on to other countries.',
+            NGA: 'NGA reports.',
+            NLD: 'NLD reports. Many companies there only pass the money on to other countries.',
+            NPL: 'NPL reports.',
+            PRT: 'PRT reports.',
+            PRY: 'PRY reports.',
+            SGP: 'SGP reports. Many companies there only pass the money on to other countries.',
+            SVN: 'SVN reports.',
+            THA: 'THA reports.',
+            TUR: 'TUR reports.',
+            UKR: 'UKR reports.',
+            ZAF: 'ZAF reports.',
+            ZMB: 'ZMB reports.',
+          },
+          ' Many of the owners there are companies that belong to people elsewhere.',
+        ),
+      },
+    ),
+    listImfDip.of(
+      {
+        BRA: 247_900_000,
+        DEU: 147_000_000,
+        IRL: 302_400_000,
+        LUX: 5_798_000_000,
+        SAU: 188_200_000,
+      },
+      2023,
+      {
+        note: words(
+          'IMN does not report, so this is what ',
+          {
+            BRA: 'BRA reports.',
+            DEU: 'DEU reports.',
+            IRL: 'IRL reports. Many companies there only pass the money on to other countries.',
+            LUX: 'LUX reports. Many companies there only pass the money on to other countries.',
+            SAU: 'SAU reports.',
+          },
+          ' Many of the owners there are companies that belong to people elsewhere.',
+        ),
+      },
+    ),
+    listImfDip.of({ CYP: 1_368_000_000, NOR: 96_830_000 }, 2024, {
+      note: words(
+        'IMN does not report, so this is what ',
+        {
+          CYP: 'CYP reports. Many companies there only pass the money on to other countries.',
+          NOR: 'NOR reports.',
+        },
+        ' Many of the owners there are companies that belong to people elsewhere.',
+      ),
+    }),
+    listImfDipCompaniesOther.of({ other: 16_060_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart IMN, sum of 46 small pairs',
+    }),
+  ),
+  JEY: joined(
+    listImfDip.of(
+      {
+        AUS: 7_399_000_000,
+        BHR: 566_600_000,
+        BRA: 7_136_000_000,
+        CYP: 11_920_000_000,
+        DEU: 13_040_000_000,
+        ESP: 571_100_000,
+        EST: 1_236_000_000,
+        FRA: 905_900_000,
+        GBR: 121_000_000_000,
+        HUN: 546_400_000,
+        IRL: 442_800_000,
+        LUX: 91_740_000_000,
+        MLT: 15_720_000_000,
+        MUS: 13_290_000_000,
+        NLD: 24_160_000_000,
+        PAK: 1_293_000_000,
+        PRT: 694_500_000,
+        SGP: 39_770_000_000,
+        SWE: 3_350_000_000,
+        TUR: 536_000_000,
+      },
+      2025,
+      {
+        note: words(
+          'JEY does not report, so this is what ',
+          {
+            AUS: 'AUS reports.',
+            BHR: 'BHR reports.',
+            BRA: 'BRA reports.',
+            CYP: 'CYP reports. Many companies there only pass the money on to other countries.',
+            DEU: 'DEU reports.',
+            ESP: 'ESP reports.',
+            EST: 'EST reports.',
+            FRA: 'FRA reports.',
+            GBR: 'GBR reports.',
+            HUN: 'HUN reports.',
+            IRL: 'IRL reports. Many companies there only pass the money on to other countries.',
+            LUX: 'LUX reports. Many companies there only pass the money on to other countries.',
+            MLT: 'MLT reports. Many companies there only pass the money on to other countries.',
+            MUS: 'MUS reports. Many companies there only pass the money on to other countries.',
+            NLD: 'NLD reports. Many companies there only pass the money on to other countries.',
+            PAK: 'PAK reports.',
+            PRT: 'PRT reports.',
+            SGP: 'SGP reports. Many companies there only pass the money on to other countries.',
+            SWE: 'SWE reports.',
+            TUR: 'TUR reports.',
+          },
+          ' Many of the owners there are companies that belong to people elsewhere.',
+        ),
+      },
+    ),
+    listImfDip.of({ NOR: 1_660_000_000 }, 2024, {
+      at: 'IMF DIP, NOR, reported, INWD_D_NETLA_FALL_ALL, counterpart JEY, 2024',
+      note: 'JEY does not report, so this is what NOR reports. Many of the owners there are companies that belong to people elsewhere.',
+    }),
+    listImfDip.of({ SAU: 533_200_000 }, 2023, {
+      at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart JEY, 2023',
+      note: 'JEY does not report, so this is what SAU reports. Many of the owners there are companies that belong to people elsewhere.',
+    }),
+    listImfDipCompaniesOther.of({ other: 1_417_000_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart JEY, sum of 60 small pairs',
+    }),
+  ),
+  KNA: joined(
+    listImfDip.of(
+      {
+        AZE: 52_840_000,
+        BGR: 1_575_000,
+        BHR: 2_223_000,
+        CHN: 55_920_000,
+        CYP: 41_760_000,
+        DOM: 17_300_000,
+        EST: 2_227_000,
+        GBR: 30_950_000,
+        GEO: 87_400_000,
+        IND: 5_565_000,
+        KAZ: 1_488_000,
+        MEX: 6_242_000,
+        MKD: 3_020_000,
+        MUS: 65_000_000,
+        NLD: -2350000,
+        NPL: 104_400_000,
+        POL: 28_600_000,
+        PRT: 20_130_000,
+        SGP: 141_500_000,
+        SVN: 1_453_000,
+        THA: 4_104_000,
+        UKR: 26_060_000,
+        USA: -31000000,
+      },
+      2025,
+      {
+        note: words('KNA does not report, so this is what ', {
+          AZE: 'AZE reports.',
+          BGR: 'BGR reports.',
+          BHR: 'BHR reports.',
+          CHN: 'CHN reports.',
+          CYP: 'CYP reports. Many companies there only pass the money on to other countries.',
+          DOM: 'DOM reports.',
+          EST: 'EST reports.',
+          GBR: 'GBR reports.',
+          GEO: 'GEO reports.',
+          IND: 'IND reports.',
+          KAZ: 'KAZ reports.',
+          MEX: 'MEX reports.',
+          MKD: 'MKD reports.',
+          MUS: 'MUS reports. Many companies there only pass the money on to other countries.',
+          NLD: 'NLD reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
+          NPL: 'NPL reports.',
+          POL: 'POL reports.',
+          PRT: 'PRT reports.',
+          SGP: 'SGP reports. Many companies there only pass the money on to other countries.',
+          SVN: 'SVN reports.',
+          THA: 'THA reports.',
+          UKR: 'UKR reports.',
+          USA: 'USA reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+        }),
+      },
+    ),
+    listImfDip.of({ BRA: 6_750_000 }, 2024, {
+      at: 'IMF DIP, BRA, reported, INWD_D_NETLA_FALL_ALL, counterpart KNA, 2024',
+      note: 'KNA does not report, so this is what BRA reports.',
+    }),
+    listImfDip.of({ LUX: -7735000, SAU: 14_160_000 }, 2023, {
+      note: words('KNA does not report, so this is what ', {
+        LUX: 'LUX reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
+        SAU: 'SAU reports.',
+      }),
+    }),
+    listImfDipCompaniesOther.of({ other: 4_492_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart KNA, sum of 46 small pairs',
+      note: 'All pairs come to 0.7 billion dollars, and the total of direct investment abroad in the record by kind to 0.1 billion dollars (2025), a difference of 0.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+  ),
+  LIE: joined(
+    listImfDip.of(
+      {
+        AUT: 3_070_000_000,
+        AZE: 32_460_000,
+        BEL: 276_100_000,
+        BGR: 383_300_000,
+        CAN: 162_700_000,
+        CHN: 99_420_000,
+        CYP: 22_560_000_000,
+        CZE: 3_294_000_000,
+        DEU: 7_424_000_000,
+        DNK: 1_954_000_000,
+        ESP: 363_100_000,
+        EST: 19_260_000,
+        FRA: 441_500_000,
+        GBR: 6_862_000_000,
+        GEO: 30_530_000,
+        GRC: 215_600_000,
+        HRV: 169_900_000,
+        HUN: 605_700_000,
+        IND: 313_200_000,
+        ISL: 13_240_000,
+        ISR: 5_065_000_000,
+        ITA: 427_400_000,
+        KAZ: 40_870_000,
+        KOR: 34_960_000,
+        LTU: 428_000_000,
+        LVA: 22_330_000,
+        MDA: 29_520_000,
+        MEX: 91_350_000,
+        MKD: 52_460_000,
+        MLT: 5_445_000_000,
+        MUS: 118_000_000,
+        NLD: 6_542_000_000,
+        PHL: 11_300_000,
+        POL: 657_800_000,
+        PRT: 267_000_000,
+        SGP: 38_540_000_000,
+        SRB: 233_000_000,
+        SVK: 927_200_000,
+        SVN: 82_510_000,
+        SWE: 1_203_000_000,
+        THA: 207_600_000,
+        TUR: 111_000_000,
+        UKR: 81_970_000,
+        USA: 1_310_000_000,
+        ZAF: 23_840_000,
+      },
+      2025,
+      {
+        note: words('LIE does not report, so this is what ', {
+          AUT: 'AUT reports.',
+          AZE: 'AZE reports.',
+          BEL: 'BEL reports. Many companies there only pass the money on to other countries.',
+          BGR: 'BGR reports.',
+          CAN: 'CAN reports.',
+          CHN: 'CHN reports.',
+          CYP: 'CYP reports. Many companies there only pass the money on to other countries.',
+          CZE: 'CZE reports.',
+          DEU: 'DEU reports.',
+          DNK: 'DNK reports.',
+          ESP: 'ESP reports.',
+          EST: 'EST reports.',
+          FRA: 'FRA reports.',
+          GBR: 'GBR reports.',
+          GEO: 'GEO reports.',
+          GRC: 'GRC reports.',
+          HRV: 'HRV reports.',
+          HUN: 'HUN reports.',
+          IND: 'IND reports.',
+          ISL: 'ISL reports.',
+          ISR: 'ISR reports.',
+          ITA: 'ITA reports.',
+          KAZ: 'KAZ reports.',
+          KOR: 'KOR reports.',
+          LTU: 'LTU reports.',
+          LVA: 'LVA reports.',
+          MDA: 'MDA reports.',
+          MEX: 'MEX reports.',
+          MKD: 'MKD reports.',
+          MLT: 'MLT reports. Many companies there only pass the money on to other countries.',
+          MUS: 'MUS reports. Many companies there only pass the money on to other countries.',
+          NLD: 'NLD reports. Many companies there only pass the money on to other countries.',
+          PHL: 'PHL reports.',
+          POL: 'POL reports.',
+          PRT: 'PRT reports.',
+          SGP: 'SGP reports. Many companies there only pass the money on to other countries.',
+          SRB: 'SRB reports.',
+          SVK: 'SVK reports.',
+          SVN: 'SVN reports.',
+          SWE: 'SWE reports.',
+          THA: 'THA reports.',
+          TUR: 'TUR reports.',
+          UKR: 'UKR reports.',
+          USA: 'USA reports.',
+          ZAF: 'ZAF reports.',
+        }),
+      },
+    ),
+    listImfDip.of({ LUX: 10_840_000_000, ROU: 179_700_000, SAU: 80_590_000 }, 2023, {
+      note: words('LIE does not report, so this is what ', {
+        LUX: 'LUX reports. Many companies there only pass the money on to other countries.',
+        ROU: 'ROU reports.',
+        SAU: 'SAU reports.',
+      }),
+    }),
+    listImfDip.of({ NOR: 83_880_000 }, 2024, {
+      at: 'IMF DIP, NOR, reported, INWD_D_NETLA_FALL_ALL, counterpart LIE, 2024',
+      note: 'LIE does not report, so this is what NOR reports.',
+    }),
+    listImfDipCompaniesOther.of({ other: 35_610_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart LIE, sum of 34 small pairs',
+    }),
+  ),
+  MCO: joined(
+    listImfDip.of(
+      {
+        AUT: 46_300_000,
+        AZE: 43_490_000,
+        CAN: 67_850_000,
+        CYP: 2_274_000_000,
+        DNK: 245_900_000,
+        HRV: 26_300_000,
+        IND: 20_770_000,
+        ITA: 457_600_000,
+        KAZ: 44_340_000,
+        MAR: 41_720_000,
+        MOZ: 4_940_000_000,
+        MUS: 542_800_000,
+        SRB: 17_140_000,
+        THA: 27_630_000,
+        UKR: 58_780_000,
+        ZAF: 35_830_000,
+      },
+      2025,
+      {
+        note: words('MCO does not report, so this is what ', {
+          AUT: 'AUT reports.',
+          AZE: 'AZE reports.',
+          CAN: 'CAN reports.',
+          CYP: 'CYP reports. Many companies there only pass the money on to other countries.',
+          DNK: 'DNK reports.',
+          HRV: 'HRV reports.',
+          IND: 'IND reports.',
+          ITA: 'ITA reports.',
+          KAZ: 'KAZ reports.',
+          MAR: 'MAR reports.',
+          MOZ: 'MOZ reports.',
+          MUS: 'MUS reports. Many companies there only pass the money on to other countries.',
+          SRB: 'SRB reports.',
+          THA: 'THA reports.',
+          UKR: 'UKR reports.',
+          ZAF: 'ZAF reports.',
+        }),
+      },
+    ),
+    listImfDipCompaniesOther.of({ other: 51_120_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MCO, sum of 51 small pairs',
+    }),
+  ),
+  MHL: joined(
+    listImfDip.of(
+      {
+        ALB: 3_016_000,
+        AZE: 133_500_000,
+        BGD: -14570000,
+        BGR: 105_600_000,
+        BHR: 171_000_000,
+        BRA: -26280000,
+        CHN: 519_000_000,
+        CYP: 4_566_000_000,
+        CZE: 3_804_000,
+        DNK: -2361000,
+        ESP: 5_875_000,
+        EST: 6_336_000,
+        GBR: 219_300_000,
+        GEO: 415_500_000,
+        GRC: 11_600_000,
+        HUN: 843_200_000,
+        IDN: 360_000_000,
+        IND: 30_350_000,
+        IRL: -1098000,
+        KHM: 2_134_000,
+        KOR: 1_498_000,
+        MAC: -2096000,
+        MEX: 538_000,
+        MUS: 100_000_000,
+        NGA: 1_815_000,
+        NLD: -47000000,
+        POL: 4_442_000,
+        PRY: -6772000,
+        SGP: 6_421_000_000,
+        SRB: 22_830_000,
+        THA: 2_643_000,
+        TUR: 4_000_000,
+        UKR: 71_920_000,
+        USA: -103000000,
+      },
+      2025,
+      {
+        note: words('MHL does not report, so this is what ', {
+          ALB: 'ALB reports.',
+          AZE: 'AZE reports.',
+          BGD: 'BGD reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+          BGR: 'BGR reports.',
+          BHR: 'BHR reports.',
+          BRA: 'BRA reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+          CHN: 'CHN reports.',
+          CYP: 'CYP reports. Many companies there only pass the money on to other countries.',
+          CZE: 'CZE reports.',
+          DNK: 'DNK reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+          ESP: 'ESP reports.',
+          EST: 'EST reports.',
+          GBR: 'GBR reports.',
+          GEO: 'GEO reports.',
+          GRC: 'GRC reports.',
+          HUN: 'HUN reports.',
+          IDN: 'IDN reports.',
+          IND: 'IND reports.',
+          IRL: 'IRL reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
+          KHM: 'KHM reports.',
+          KOR: 'KOR reports.',
+          MAC: 'MAC reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+          MEX: 'MEX reports.',
+          MUS: 'MUS reports. Many companies there only pass the money on to other countries.',
+          NGA: 'NGA reports.',
+          NLD: 'NLD reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
+          POL: 'POL reports.',
+          PRY: 'PRY reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+          SGP: 'SGP reports. Many companies there only pass the money on to other countries.',
+          SRB: 'SRB reports.',
+          THA: 'THA reports.',
+          TUR: 'TUR reports.',
+          UKR: 'UKR reports.',
+          USA: 'USA reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+        }),
+      },
+    ),
+    listImfDip.of({ NOR: 325_500_000 }, 2024, {
+      at: 'IMF DIP, NOR, reported, INWD_D_NETLA_FALL_ALL, counterpart MHL, 2024',
+      note: 'MHL does not report, so this is what NOR reports.',
+    }),
+    listImfDip.of({ SAU: 10_390_000 }, 2023, {
+      at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart MHL, 2023',
+      note: 'MHL does not report, so this is what SAU reports.',
+    }),
+    listImfDipCompaniesOther.of({ other: 361_600 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MHL, sum of 35 small pairs',
+    }),
+  ),
+  SYC: joined(
+    listImfDip.of(
+      {
+        ALB: 3_463_000,
+        AUT: 4_230_000,
+        BEL: 8_225_000,
+        BGD: 33_260_000,
+        BGR: 136_200_000,
+        BHR: 3_397_000,
+        BRA: 2_598_000,
+        BWA: 10_540_000,
+        CHN: 4_379_000_000,
+        CIV: 6_030_000,
+        CYP: -277300000,
+        CZE: 37_240_000,
+        ESP: 10_580_000,
+        EST: 3_561_000,
+        GBR: 292_000_000,
+        GEO: 22_700_000,
+        HUN: 125_400_000,
+        IDN: 1_866_000_000,
+        IND: 57_580_000,
+        KAZ: 9_335_000,
+        KHM: 45_090_000,
+        KOR: 109_900_000,
+        LKA: 139_900_000,
+        LTU: 7_473_000,
+        LVA: 16_450_000,
+        MNE: 3_917_000,
+        MUS: 275_000_000,
+        NLD: 164_500_000,
+        POL: 17_210_000,
+        PRT: 8_284_000,
+        RWA: 6_772_000,
+        SGP: 661_100_000,
+        SRB: 4_424_000,
+        SVK: 39_200_000,
+        THA: 82_600_000,
+        UGA: 5_592_000,
+        UKR: 50_690_000,
+        USA: -6000000,
+        ZAF: 44_200_000,
+        ZMB: 83_680_000,
+      },
+      2025,
+      {
+        note: words('SYC does not report, so this is what ', {
+          ALB: 'ALB reports.',
+          AUT: 'AUT reports.',
+          BEL: 'BEL reports. Many companies there only pass the money on to other countries.',
+          BGD: 'BGD reports.',
+          BGR: 'BGR reports.',
+          BHR: 'BHR reports.',
+          BRA: 'BRA reports.',
+          BWA: 'BWA reports.',
+          CHN: 'CHN reports.',
+          CIV: 'CIV reports.',
+          CYP: 'CYP reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
+          CZE: 'CZE reports.',
+          ESP: 'ESP reports.',
+          EST: 'EST reports.',
+          GBR: 'GBR reports.',
+          GEO: 'GEO reports.',
+          HUN: 'HUN reports.',
+          IDN: 'IDN reports.',
+          IND: 'IND reports.',
+          KAZ: 'KAZ reports.',
+          KHM: 'KHM reports.',
+          KOR: 'KOR reports.',
+          LKA: 'LKA reports.',
+          LTU: 'LTU reports.',
+          LVA: 'LVA reports.',
+          MNE: 'MNE reports.',
+          MUS: 'MUS reports. Many companies there only pass the money on to other countries.',
+          NLD: 'NLD reports. Many companies there only pass the money on to other countries.',
+          POL: 'POL reports.',
+          PRT: 'PRT reports.',
+          RWA: 'RWA reports.',
+          SGP: 'SGP reports. Many companies there only pass the money on to other countries.',
+          SRB: 'SRB reports.',
+          SVK: 'SVK reports.',
+          THA: 'THA reports.',
+          UGA: 'UGA reports.',
+          UKR: 'UKR reports.',
+          USA: 'USA reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+          ZAF: 'ZAF reports.',
+          ZMB: 'ZMB reports.',
+        }),
+      },
+    ),
+    listImfDip.of({ CAN: -4175000 }, 2024, {
+      at: 'IMF DIP, CAN, reported, INWD_D_NETLA_FALL_ALL, counterpart SYC, 2024',
+      note: 'SYC does not report, so this is what CAN reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+    }),
+    listImfDip.of({ FRA: 17_250_000, LUX: 24_530_000, SAU: 21_620_000 }, 2023, {
+      note: words('SYC does not report, so this is what ', {
+        FRA: 'FRA reports.',
+        LUX: 'LUX reports. Many companies there only pass the money on to other countries.',
+        SAU: 'SAU reports.',
+      }),
+    }),
+    listImfDipCompaniesOther.of({ other: 7_411_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SYC, sum of 38 small pairs',
+      note: 'All pairs come to 8.6 billion dollars, and the total of direct investment abroad in the record by kind to 1.7 billion dollars (2025), a difference of 6.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+  ),
+  TCA: joined(
+    listImfDip.of(
+      {
+        BGR: 19_330_000,
+        BHR: 3_804_000,
+        BRA: 5_232_000,
+        CHN: 55_040_000,
+        DOM: 6_700_000,
+        GBR: 6_728_000,
+        GTM: 6_063_000,
+        ITA: 84_920_000,
+        MUS: 77_020_000,
+        NLD: -2350000,
+        POL: 10_270_000,
+        THA: 2_950_000,
+      },
+      2025,
+      {
+        note: words('TCA does not report, so this is what ', {
+          BGR: 'BGR reports.',
+          BHR: 'BHR reports.',
+          BRA: 'BRA reports.',
+          CHN: 'CHN reports.',
+          DOM: 'DOM reports.',
+          GBR: 'GBR reports.',
+          GTM: 'GTM reports.',
+          ITA: 'ITA reports.',
+          MUS: 'MUS reports. Many companies there only pass the money on to other countries.',
+          NLD: 'NLD reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
+          POL: 'POL reports.',
+          THA: 'THA reports.',
+        }),
+      },
+    ),
+    listImfDip.of({ FRA: -6263000 }, 2024, {
+      at: 'IMF DIP, FRA, reported, INWD_D_NETLA_FALL_ALL, counterpart TCA, 2024',
+      note: 'TCA does not report, so this is what FRA reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+    }),
+    listImfDip.of({ SAU: 2_058_000 }, 2023, {
+      at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart TCA, 2023',
+      note: 'TCA does not report, so this is what SAU reports.',
+    }),
+    listImfDipCompaniesOther.of({ other: 1_136_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart TCA, sum of 57 small pairs',
+    }),
+  ),
+  VGB: joined(
+    listImfDip.of(
+      {
+        AUS: 20_490_000_000,
+        BRA: 9_262_000_000,
+        CAN: 6_315_000_000,
+        CHN: 427_600_000_000,
+        CYP: 21_910_000_000,
+        DEU: 3_399_000_000,
+        GBR: 29_410_000_000,
+        HKG: 729_100_000_000,
+        IDN: 4_541_000_000,
+        KAZ: 1_941_000_000,
+        KOR: 1_842_000_000,
+        LUX: 117_700_000_000,
+        MAC: 9_544_000_000,
+        MUS: 7_172_000_000,
+        MYS: 8_388_000_000,
+        NGA: 9_079_000_000,
+        NLD: 5_492_000_000,
+        SGP: 183_400_000_000,
+        THA: 2_920_000_000,
+        ZMB: 2_173_000_000,
+      },
+      2025,
+      {
+        note: words(
+          'VGB does not report, so this is what ',
+          {
+            AUS: 'AUS reports.',
+            BRA: 'BRA reports.',
+            CAN: 'CAN reports.',
+            CHN: 'CHN reports.',
+            CYP: 'CYP reports. Many companies there only pass the money on to other countries.',
+            DEU: 'DEU reports.',
+            GBR: 'GBR reports.',
+            HKG: 'HKG reports. Many companies there only pass the money on to other countries.',
+            IDN: 'IDN reports.',
+            KAZ: 'KAZ reports.',
+            KOR: 'KOR reports.',
+            LUX: 'LUX reports. Many companies there only pass the money on to other countries.',
+            MAC: 'MAC reports.',
+            MUS: 'MUS reports. Many companies there only pass the money on to other countries.',
+            MYS: 'MYS reports.',
+            NGA: 'NGA reports.',
+            NLD: 'NLD reports. Many companies there only pass the money on to other countries.',
+            SGP: 'SGP reports. Many companies there only pass the money on to other countries.',
+            THA: 'THA reports.',
+            ZMB: 'ZMB reports.',
+          },
+          ' Many of the owners there are companies that belong to people elsewhere.',
+        ),
+      },
+    ),
+    listImfDipCompaniesOther.of({ other: 20_110_000_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart VGB, sum of 81 small pairs',
+    }),
+  ),
+  VIR: joined(
+    listImfDip.of({ ABW: 7_401_000 }, 2024, {
+      at: 'IMF DIP, ABW, reported, INWD_D_NETLA_FALL_ALL, counterpart VIR, 2024',
+      note: 'VIR does not report, so this is what ABW reports.',
+    }),
+    listImfDip.of(
+      {
+        BHR: -7393000,
+        BOL: 69_930_000,
+        CHN: 492_100_000,
+        CRI: 33_430_000,
+        CYP: 5_880_000,
+        DOM: 31_300_000,
+        HRV: 7_219_000,
+        IDN: 57_270_000,
+        IND: 89_500_000,
+        KHM: 4_695_000,
+        LBN: 81_920_000,
+        LUX: -7236000,
+        MEX: 197_400_000,
+        MNG: 147_800_000,
+        MUS: 98_920_000,
+        NLD: 70_500_000,
+        PAN: 78_520_000,
+        SGP: 14_640_000,
+        THA: 165_800_000,
+        VEN: 25_000_000,
+      },
+      2025,
+      {
+        note: words('VIR does not report, so this is what ', {
+          BHR: 'BHR reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+          BOL: 'BOL reports.',
+          CHN: 'CHN reports.',
+          CRI: 'CRI reports.',
+          CYP: 'CYP reports. Many companies there only pass the money on to other countries.',
+          DOM: 'DOM reports.',
+          HRV: 'HRV reports.',
+          IDN: 'IDN reports.',
+          IND: 'IND reports.',
+          KHM: 'KHM reports.',
+          LBN: 'LBN reports.',
+          LUX: 'LUX reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
+          MEX: 'MEX reports.',
+          MNG: 'MNG reports.',
+          MUS: 'MUS reports. Many companies there only pass the money on to other countries.',
+          NLD: 'NLD reports. Many companies there only pass the money on to other countries.',
+          PAN: 'PAN reports. Many companies there only pass the money on to other countries.',
+          SGP: 'SGP reports. Many companies there only pass the money on to other countries.',
+          THA: 'THA reports.',
+          VEN: 'VEN reports.',
+        }),
+      },
+    ),
+    listImfDip.of({ SAU: 64_610_000, TZA: 182_800_000 }, 2023),
+    listImfDipCompaniesOther.of({ other: 13_260_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart VIR, sum of 52 small pairs',
     }),
   ),
 } satisfies ByCountry;

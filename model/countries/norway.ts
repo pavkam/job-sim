@@ -520,7 +520,7 @@ export const norway = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(530_755_719_400, 2025),
+    gdp: by.economy.gdp.worldBank.of(530_755_719_400, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(583_775_486_700, 2025),
     growth: by.economy.growth.of(0.0108528185, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.01139, 2031, {
@@ -548,7 +548,7 @@ export const norway = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2256878293, 2025),
     exports: by.economy.exports.worldBank.of(0.4537295601, 2025),
     imports: by.economy.imports.worldBank.of(0.3367987592, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.45928, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.45928, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.1895, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0413, 2023),
     homes: by.economy.homes.of(0.9194, 2022),
@@ -629,6 +629,9 @@ export const norway = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.5137, 2022),
+    borrowed: by.companies.borrowed.of(0.418, 2025),
+    profitTax: by.companies.profitTax.of(0.22, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.23208, 2025),
     debtService: by.companies.debtService.of(0.364, 2026),
   },
 

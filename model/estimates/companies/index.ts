@@ -1,4 +1,5 @@
 export { bankLoans } from './bankLoans';
+export { bankLoansWithMovingRate } from './bankLoansWithMovingRate';
 export { capital } from './capital';
 export { cash } from './cash';
 export { debt } from './debt';

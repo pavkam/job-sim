@@ -360,7 +360,7 @@ export const barbados = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(8_016_550_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(8_016_550_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(7_321_499_510, 2025),
     growth: by.economy.growth.of(0.02746267847, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02, 2031, {
@@ -398,7 +398,7 @@ export const barbados = countryModel({
     imports: by.economy.imports.unSnaMainAggregates.of(0.411048, 2024, {
       note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 100.2% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
     }),
-    goesToWorkers: by.economy.goesToWorkers.of(0.55581, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.55581, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(8.4013, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0336, 2023),
     homes: estimatedBy(method.banksFill),
@@ -472,6 +472,7 @@ export const barbados = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.09, 2026),
   },
 
   farms: {

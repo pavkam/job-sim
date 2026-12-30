@@ -458,7 +458,7 @@ export const vanuatu = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(1_343_602_743, 2025),
+    gdp: by.economy.gdp.worldBank.of(1_343_602_743, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(1_525_663_579, 2025),
     growth: by.economy.growth.of(0.03661319834, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02525, 2031),
@@ -484,7 +484,7 @@ export const vanuatu = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2143776144, 2024),
     exports: by.economy.exports.worldBank.of(0.2534864325, 2024),
     imports: by.economy.imports.worldBank.of(0.4803486109, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.60842, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.60842, 2025, { note: note.labourShare }),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0.0057, 2021),

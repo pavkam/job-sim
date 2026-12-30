@@ -1,0 +1,227 @@
+import { placeOnMap } from '../kit/country';
+import { estimatedBy, withRest } from '../kit/estimate';
+import { joined, words } from '../kit/number';
+import * as method from '../methods';
+import * as by from '../series';
+
+export const cookIslands = placeOnMap({
+  name: 'Cook Islands',
+  code: 'COK',
+  region: 'Asia and the Pacific',
+  incomeLevel: 'Upper-middle income',
+
+  // Who lives there
+
+  population: {
+    beliefs: by.population.beliefs.of(
+      { christian: 0.799, unaffiliated: 0.156, other: 0.045 },
+      2021,
+      {
+        at: 'The World Factbook, edition of January 2026, australia-oceania/cw, People and Society: Religions',
+        note: "The Factbook lists: Protestant 55% (Cook Islands Christian Church 43.1%, Seventh Day Adventist 8.3%, Assemblies of God 3.6%), Roman Catholic 16.7%, Church of Jesus Christ 3.9%, Jehovah's Witness 2.2%, Apostolic Church 2.1%, other 4.5%, none/unspecified 15.6% (2021 est.). We add up the groups it names into seven.",
+      },
+    ),
+    cameFrom: by.population.cameFrom.of(
+      {
+        NZL: 0.5505,
+        FJI: 0.115,
+        AUS: 0.093,
+        PYF: 0.028,
+        GBR: 0.0215,
+        USA: 0.0071,
+        NLD: 0.0038,
+        PNG: 0.0038,
+        NIU: 0.0036,
+        WSM: 0.002,
+      },
+      2024,
+    ),
+  },
+
+  // Work and pay
+
+  work: {
+    informalOutsideFarms: by.work.informalOutsideFarms.of(0.39336, 2023, {
+      at: 'SDG_0831_SEX_ECO_RT_A; sex=SEX_T; classif1=ECO_SECTOR_NAG; survey BA:15665',
+    }),
+    bornAbroad: by.work.bornAbroad.of(0.3301, 2023, {
+      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CBR_NB_A, 2023, survey BA:15665, OCU_ISCO08_TOTAL, CBR_BIR_FOREIGN / CBR_BIR_TOTAL',
+    }),
+    withoutCitizenship: by.work.withoutCitizenship.of(0.2076, 2023, {
+      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, 2023, survey BA:15665, OCU_ISCO08_TOTAL, CCT_CIT_NONCIT / CCT_CIT_TOTAL',
+    }),
+    bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
+    withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
+    ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    lowestPay: estimatedBy(method.minimumToMiddle),
+    payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+  },
+
+  // Who loses a job, and who leaves work
+
+  jobLoss: {
+    temporary: by.jobLoss.temporary.ilostatTemporary.of(0.1574, 2023, {
+      at: 'EES_XTMP_SEX_RT_A, survey BA:15665, 2023',
+    }),
+    temporaryByGroup: estimatedBy(method.temporaryFill),
+  },
+
+  leavingWork: {
+    pensionReaches: by.leavingWork.pensionReaches.of(0.672, 2022),
+    disabilityReaches: by.leavingWork.disabilityReaches.of(0.486, 2022),
+    retireEarly: estimatedBy(method.earlyExitAgeMix),
+    retireEarlyYears: estimatedBy(method.earlyExitYears),
+    leaveIll: estimatedBy(method.earlyExitAgeMix),
+    leaveIllYears: estimatedBy(method.earlyExitYears),
+  },
+
+  // Trade, and what is owned abroad
+
+  abroad: {
+    agreements: by.abroad.agreements.wtoRta.of({ rta_582: 2003, rta_683: 2020 }, 2026, {
+      at: words(
+        'Export of all agreements, sheet 1, RTA ID ',
+        { rta_582: '582,', rta_683: '683,' },
+        ' columns Current signatories, Type and Entry into Force',
+      ),
+      note: words(
+        'Pacific ',
+        {
+          rta_582: 'Island Countries Trade Agreement (PICTA):',
+          rta_683: 'Agreement on Closer Economic Relations Plus (PACER Plus):',
+        },
+        ' free trade in goods.',
+      ),
+    }),
+  },
+
+  links: {
+    ownsCompaniesIn: joined(
+      by.links.ownsCompaniesIn.imfDip.of({ HKG: 20_510_000_000 }, 2024, {
+        at: 'IMF DIP, HKG, reported, INWD_D_NETLA_FALL_ALL, counterpart COK, 2024',
+        note: 'COK does not report, so this is what HKG reports. Many companies there only pass the money on to other countries.',
+      }),
+      by.links.ownsCompaniesIn.imfDip.of({ SGP: 2_315_000_000 }, 2025, {
+        at: 'IMF DIP, SGP, reported, INWD_D_NETLA_FALL_ALL, counterpart COK, 2025',
+        note: 'COK does not report, so this is what SGP reports. Many companies there only pass the money on to other countries.',
+      }),
+      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 9_528_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart COK, sum of 67 small pairs',
+      }),
+    ),
+  },
+
+  // What the country makes
+
+  industries: {
+    valueAdded: withRest(
+      by.industries.valueAdded.undataAccounts.of(
+        {
+          agri: 0.032956,
+          construction: 0.030014,
+          info_comms: 0.037487,
+          real_estate: 0.09138,
+          admin_support: 0.023607,
+          public_admin: 0.088378,
+          education: 0.028988,
+        },
+        2022,
+        {
+          at: words(
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
+            {
+              agri: 'A',
+              construction: 'F',
+              info_comms: 'J',
+              real_estate: 'L',
+              admin_support: 'N',
+              public_admin: 'O',
+              education: 'P',
+            },
+            ' over B.1*g, 2022',
+          ),
+        },
+      ),
+      estimatedBy(method.sectorAccounts),
+    ),
+  },
+
+  companies: {
+    profitTax: by.companies.profitTax.of(0.2, 2026),
+  },
+
+  farms: {
+    workers: by.farms.workers.of({ employees: 0.1091, alone: 0.2052, helping: 0.6858 }, 2016, {
+      at: 'EMP_TEMP_SEX_STE_ECO_NB, BB:14048, ECO_AGGREGATE_AGR, 2016',
+      note: 'Employers are not told apart and stand among those on their own. 1% had no clear status and are spread like the rest. The newer survey of 2023 has too many people without a clear status, or is of another kind',
+    }),
+  },
+
+  // Households and homes
+
+  households: {
+    rent: estimatedBy(method.actualRentTotal),
+    rentByIncome: estimatedBy(method.actualRentFilled),
+    homes: estimatedBy(method.tenantsFilled),
+    livesAs: by.households.livesAs.of(
+      {
+        alone: 0.07808,
+        couple: 0.1615,
+        couple_children: 0.2899,
+        parent_alone: 0.02931,
+        wider: 0.4412,
+      },
+      2016,
+      {
+        at: words(
+          'GED_TWAP_HHT_NB, BB:14048, ',
+          {
+            alone: 'HHT_AGGREGATE_O,',
+            couple: 'HHT_AGGREGATE_C,',
+            couple_children: 'HHT_AGGREGATE_K,',
+            parent_alone: 'HHT_AGGREGATE_L,',
+            wider: 'HHT_AGGREGATE_E,',
+          },
+          ' 2016',
+        ),
+      },
+    ),
+    atWorkByHousehold: by.households.atWorkByHousehold.of(
+      {
+        women: {
+          alone: 0.9613,
+          couple: 0.9217,
+          couple_children: 0.8037,
+          parent_alone: 0.9148,
+          wider: 0.8001,
+        },
+        men: { alone: 1, couple: 0.8622, couple_children: 0.9678, parent_alone: 1, wider: 0.937 },
+      },
+      2016,
+      {
+        at: words(
+          'GED_PEPR_SEX_HHT_CHL_RT, BB:14048, ',
+          {
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
+            'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+          },
+          ' 2016',
+        ),
+      },
+    ),
+    otherEarner: estimatedBy(method.otherEarner),
+  },
+
+  homes: {
+    tenure: by.homes.tenure.undataCensusHomes.of({ rent_market: 0.1697 }, 2011),
+  },
+});

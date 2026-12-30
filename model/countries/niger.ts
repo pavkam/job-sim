@@ -401,7 +401,7 @@ export const niger = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(21_229_612_230, 2025),
+    gdp: by.economy.gdp.worldBank.of(21_229_612_230, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(60_718_736_110, 2025),
     growth: by.economy.growth.of(0.06892756483, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.06, 2031, {
@@ -427,7 +427,7 @@ export const niger = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1131245651, 2025),
     exports: by.economy.exports.worldBank.of(0.1341431471, 2025),
     imports: by.economy.imports.worldBank.of(0.1645888706, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.27758, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.27758, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.9372, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0471, 2023),
     homes: estimatedBy(method.banksFill),

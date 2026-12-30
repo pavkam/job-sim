@@ -1,0 +1,163 @@
+import { placeOnMap } from '../kit/country';
+import { estimatedBy } from '../kit/estimate';
+import { joined, words } from '../kit/number';
+import * as method from '../methods';
+import * as by from '../series';
+
+export const niue = placeOnMap({
+  name: 'Niue',
+  code: 'NIU',
+  region: 'Asia and the Pacific',
+  incomeLevel: 'High income',
+
+  // Who lives there
+
+  population: {
+    beliefs: by.population.beliefs.of(
+      { christian: 0.125, unaffiliated: 0.037, other: 0.837 },
+      2017,
+      {
+        at: 'The World Factbook, edition of January 2026, australia-oceania/ne, People and Society: Religions',
+        note: "The Factbook lists: Ekalesia Niue 61.7%, Latter Day Saints 8.7%, Roman Catholic 8.4%, other 8.2%, not stated 5.1%, none 3.7%, Jehovah's Witnesses 2.7%, Seventh Day Adventist 1.4% (2017 est.). We add up the groups it names into seven.",
+      },
+    ),
+    cameFrom: by.population.cameFrom.of(
+      { NZL: 0.5816, TON: 0.0799, WSM: 0.0748, FJI: 0.0663, TUV: 0.0595, AUS: 0.0238, USA: 0.0153 },
+      2024,
+    ),
+  },
+
+  // Work and pay
+
+  work: {
+    bornAbroad: by.work.bornAbroad.of(0.4083, 2022, {
+      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CBR_NB_A, 2022, survey AA:1497, OCU_ISCO08_TOTAL, CBR_BIR_FOREIGN / CBR_BIR_TOTAL',
+    }),
+    bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
+    ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+  },
+
+  // Who loses a job, and who leaves work
+
+  leavingWork: {
+    pensionReaches: by.leavingWork.pensionReaches.of(1, 2018),
+    disabilityReaches: by.leavingWork.disabilityReaches.of(0.216, 2018),
+    retireEarly: estimatedBy(method.earlyExitAgeMix),
+    retireEarlyYears: estimatedBy(method.earlyExitYears),
+    leaveIll: estimatedBy(method.earlyExitAgeMix),
+    leaveIllYears: estimatedBy(method.earlyExitYears),
+  },
+
+  // Trade, and what is owned abroad
+
+  abroad: {
+    agreements: by.abroad.agreements.wtoRta.of({ rta_582: 2003, rta_683: 2020 }, 2026, {
+      at: words(
+        'Export of all agreements, sheet 1, RTA ID ',
+        { rta_582: '582,', rta_683: '683,' },
+        ' columns Current signatories, Type and Entry into Force',
+      ),
+      note: words(
+        'Pacific ',
+        {
+          rta_582: 'Island Countries Trade Agreement (PICTA):',
+          rta_683: 'Agreement on Closer Economic Relations Plus (PACER Plus):',
+        },
+        ' free trade in goods.',
+      ),
+    }),
+  },
+
+  links: {
+    ownsCompaniesIn: joined(
+      by.links.ownsCompaniesIn.imfDip.of({ CHN: 21_090_000, GRC: 74_350, MDA: 102_000 }, 2025),
+      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 0 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart NIU, sum of 64 small pairs',
+      }),
+    ),
+  },
+
+  // What the country makes
+
+  farms: {
+    workers: by.farms.workers.of({ employees: 0.557, alone: 0.1646, helping: 0.2785 }, 2022, {
+      at: 'EMP_TEMP_SEX_STE_ECO_NB, AA:1497, ECO_AGGREGATE_AGR, 2022',
+      note: 'Employers are not told apart and stand among those on their own. 1% had no clear status and are spread like the rest',
+    }),
+  },
+
+  // Households and homes
+
+  households: {
+    rent: estimatedBy(method.actualRentTotal),
+    rentByIncome: estimatedBy(method.actualRentFilled),
+    homes: estimatedBy(method.tenantsFilled),
+    livesAs: by.households.livesAs.of(
+      {
+        alone: 0.05937,
+        couple: 0.1039,
+        couple_children: 0.3618,
+        parent_alone: 0.02597,
+        wider: 0.449,
+      },
+      2017,
+      {
+        at: words(
+          'GED_TWAP_HHT_NB, AA:1497, ',
+          {
+            alone: 'HHT_AGGREGATE_O,',
+            couple: 'HHT_AGGREGATE_C,',
+            couple_children: 'HHT_AGGREGATE_K,',
+            parent_alone: 'HHT_AGGREGATE_L,',
+            wider: 'HHT_AGGREGATE_E,',
+          },
+          ' 2017',
+        ),
+      },
+    ),
+    atWorkByHousehold: by.households.atWorkByHousehold.of(
+      {
+        women: {
+          alone: 1,
+          couple: 0.8929,
+          couple_children: 0.7647,
+          parent_alone: 1,
+          wider: 0.8473,
+        },
+        men: {
+          alone: 0.9091,
+          couple: 0.8929,
+          couple_children: 0.957,
+          parent_alone: 1,
+          wider: 0.8829,
+        },
+      },
+      2017,
+      {
+        at: words(
+          'GED_PEPR_SEX_HHT_CHL_RT, AA:1497, ',
+          {
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
+            'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+          },
+          ' 2017',
+        ),
+      },
+    ),
+    otherEarner: estimatedBy(method.otherEarner),
+  },
+
+  homes: {
+    tenure: by.homes.tenure.undataCensusHomes.of({ rent_market: 0.1208 }, 2017),
+  },
+});

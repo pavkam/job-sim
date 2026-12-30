@@ -81,12 +81,12 @@ export interface LoanPrice {
 }
 
 /** By how much a new loan gets dearer when the money for it costs a point more: those who pay carry those who don't. */
-const perPoint = ({ failing, lost }: Pick<LoanPrice, 'failing' | 'lost'>): number =>
+export const perPointOfFunding = ({ failing, lost }: Pick<LoanPrice, 'failing' | 'lost'>): number =>
   1 / (1 - failing * lost);
 
 /** The rate of a new loan at which the bank earns its costs after what fails. */
 export const newLoanRate = (price: LoanPrice): number =>
-  (price.funding + price.costs + price.failing * price.lost) * perPoint(price);
+  (price.funding + price.costs + price.failing * price.lost) * perPointOfFunding(price);
 
 export function beginRunningLoans(
   kinds: readonly LoanKind[],
@@ -95,7 +95,7 @@ export function beginRunningLoans(
   /** Loans with a rate that was set for some time: how many there are, and how far their mean rate has moved. */
   const books = kinds.map(kind => ({
     kind,
-    dearer: perPoint(kind),
+    dearer: perPointOfFunding(kind),
     isSet: kind.owed0 * (1 - kind.follows),
     moved: 0,
   }));

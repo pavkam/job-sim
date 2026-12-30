@@ -464,7 +464,7 @@ export const mongolia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(25_369_107_330, 2025),
+    gdp: by.economy.gdp.worldBank.of(25_369_107_330, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(74_226_766_700, 2025),
     growth: by.economy.growth.of(0.06843914159, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.05016, 2031, {
@@ -492,7 +492,7 @@ export const mongolia = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1461898936, 2025),
     exports: by.economy.exports.worldBank.of(0.6806908758, 2025),
     imports: by.economy.imports.worldBank.of(0.6263835323, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.32883, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.32883, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.7092, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0493, 2023),
     homes: estimatedBy(method.banksFill),
@@ -587,6 +587,7 @@ export const mongolia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.25, 2026),
   },
 
   farms: {

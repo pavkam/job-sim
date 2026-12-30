@@ -259,4 +259,31 @@ export const debt = {
   ZWE: listWbPrivateCredit.of(0.0302, 2023, {
     at: 'World Bank FS.AST.PRVT.GD.ZS 2023 (6.5% of GDP) times 0.47, the median ratio of company debt (IMF GDD) to it in 15 countries of lower-middle income',
   }),
+  ABW: listWbPrivateCredit.of(0.6505, 2023, {
+    at: 'World Bank FS.AST.PRVT.GD.ZS 2023 (58% of GDP) times 1.12, the median ratio of company debt (IMF GDD) to it in 44 countries of high income',
+  }),
+  ATG: listWbPrivateCredit.of(0.4359, 2025, {
+    at: 'World Bank FS.AST.PRVT.GD.ZS 2025 (38.9% of GDP) times 1.12, the median ratio of company debt (IMF GDD) to it in 44 countries of high income',
+  }),
+  DMA: listWbPrivateCredit.of(0.2753, 2025, {
+    at: 'World Bank FS.AST.PRVT.GD.ZS 2025 (37.4% of GDP) times 0.74, the median ratio of company debt (IMF GDD) to it in 22 countries of upper-middle income',
+  }),
+  FSM: listWbPrivateCredit.of(0.1726, 2021, {
+    at: 'World Bank FS.AST.PRVT.GD.ZS 2021 (23.4% of GDP) times 0.74, the median ratio of company debt (IMF GDD) to it in 22 countries of upper-middle income',
+  }),
+  GNQ: listWbPrivateCredit.of(0.0428, 2023, {
+    at: 'World Bank FS.AST.PRVT.GD.ZS 2023 (5.8% of GDP) times 0.74, the median ratio of company debt (IMF GDD) to it in 22 countries of upper-middle income',
+  }),
+  GRD: listWbPrivateCredit.of(0.4123, 2025, {
+    at: 'World Bank FS.AST.PRVT.GD.ZS 2025 (56% of GDP) times 0.74, the median ratio of company debt (IMF GDD) to it in 22 countries of upper-middle income',
+  }),
+  KNA: listWbPrivateCredit.of(0.735, 2025, {
+    at: 'World Bank FS.AST.PRVT.GD.ZS 2025 (65.6% of GDP) times 1.12, the median ratio of company debt (IMF GDD) to it in 44 countries of high income',
+  }),
+  SYC: listWbPrivateCredit.of(0.2748, 2016, {
+    at: 'World Bank FS.AST.PRVT.GD.ZS 2016 (24.5% of GDP) times 1.12, the median ratio of company debt (IMF GDD) to it in 44 countries of high income',
+  }),
+  XKX: listWbPrivateCredit.of(0.4826, 2025, {
+    at: 'World Bank FS.AST.PRVT.GD.ZS 2025 (65.5% of GDP) times 0.74, the median ratio of company debt (IMF GDD) to it in 22 countries of upper-middle income',
+  }),
 } satisfies ByCountry;

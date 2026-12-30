@@ -23,6 +23,9 @@ const listEurostatPermits = guesses(
   },
 );
 
+const lowIncome = listOurFill.of(0.0005, 2025, {
+  at: 'UN migrant stock 0.2% of the population (SM.POP.TOTL.ZS 2024) x 0.24, the median ratio of workers to population in 15 countries (Low income); groups in the pattern of 15 countries: Low income',
+});
 const upperMiddleIncome = listOurFill.of(0.0039, 2025, {
   at: 'UN migrant stock 0.7% of the population (SM.POP.TOTL.ZS 2024) x 0.56, the median ratio of workers to population in 28 countries (Upper-middle income); groups in the pattern of 29 countries: Upper-middle income',
 });
@@ -34,9 +37,7 @@ const africaLowerMiddleIncome = listOurFill.of(0.0028, 2025, {
 });
 
 export const withoutCitizenship = {
-  AFG: listOurFill.of(0.0005, 2025, {
-    at: 'UN migrant stock 0.2% of the population (SM.POP.TOTL.ZS 2024) x 0.24, the median ratio of workers to population in 15 countries (Low income); groups in the pattern of 15 countries: Low income',
-  }),
+  AFG: lowIncome,
   ARG: listOurFill.of(0.0239, 2025, {
     at: 'UN migrant stock 4.3% of the population (SM.POP.TOTL.ZS 2024) x 0.56, the median ratio of workers to population in 28 countries (Upper-middle income); groups in the pattern of 29 countries: Upper-middle income',
   }),
@@ -246,5 +247,81 @@ export const withoutCitizenship = {
   }),
   ZAF: listOurFill.of(0.0228, 2025, {
     at: 'UN migrant stock 4.1% of the population (SM.POP.TOTL.ZS 2024) x 0.56, the median ratio of workers to population in 28 countries (Upper-middle income); groups in the pattern of 5 countries: Africa, Upper-middle income',
+  }),
+  ABW: listOurFill.of(0.4898, 2025, {
+    at: 'UN migrant stock 68.0% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+  }),
+  AND: listOurFill.of(0.4257, 2025, {
+    at: 'UN migrant stock 59.1% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 24 countries: Europe and Central Asia, High income',
+  }),
+  ASM: listOurFill.of(0.3645, 2025, {
+    at: 'UN migrant stock 50.6% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 5 countries: Asia and the Pacific, High income',
+  }),
+  ATG: listOurFill.of(0.2341, 2025, {
+    at: 'UN migrant stock 32.5% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+  }),
+  BMU: listOurFill.of(0.2247, 2025, {
+    at: 'UN migrant stock 31.2% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+  }),
+  CAF: listOurFill.of(0.0043, 2025, {
+    at: 'UN migrant stock 1.8% of the population (SM.POP.TOTL.ZS 2024) x 0.24, the median ratio of workers to population in 15 countries (Low income); groups in the pattern of 15 countries: Africa, Low income',
+  }),
+  CUW: listOurFill.of(0.3104, 2025, {
+    at: 'UN migrant stock 43.1% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+  }),
+  CYM: listOurFill.of(0.309, 2025, {
+    at: 'UN migrant stock 42.9% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+  }),
+  DMA: listOurFill.of(0.0705, 2025, {
+    at: 'UN migrant stock 12.7% of the population (SM.POP.TOTL.ZS 2024) x 0.56, the median ratio of workers to population in 28 countries (Upper-middle income); groups in the pattern of 29 countries: Upper-middle income',
+  }),
+  ERI: listOurFill.of(0.0009, 2025, {
+    at: 'UN migrant stock 0.4% of the population (SM.POP.TOTL.ZS 2024) x 0.24, the median ratio of workers to population in 15 countries (Low income); groups in the pattern of 15 countries: Africa, Low income',
+  }),
+  FRO: listOurFill.of(0.1052, 2025, {
+    at: 'UN migrant stock 14.6% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 24 countries: Europe and Central Asia, High income',
+  }),
+  FSM: listOurFill.of(0.0144, 2025, {
+    at: 'UN migrant stock 2.6% of the population (SM.POP.TOTL.ZS 2024) x 0.56, the median ratio of workers to population in 28 countries (Upper-middle income); groups in the pattern of 11 countries: Asia and the Pacific, Upper-middle income',
+  }),
+  GRD: listOurFill.of(0.035, 2025, {
+    at: 'UN migrant stock 6.3% of the population (SM.POP.TOTL.ZS 2024) x 0.56, the median ratio of workers to population in 28 countries (Upper-middle income); groups in the pattern of 29 countries: Upper-middle income',
+  }),
+  GRL: listOurFill.of(0.0749, 2025, {
+    at: 'UN migrant stock 10.4% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+  }),
+  IMN: listOurFill.of(0.3738, 2025, {
+    at: 'UN migrant stock 51.9% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 24 countries: Europe and Central Asia, High income',
+  }),
+  KNA: listOurFill.of(0.1224, 2025, {
+    at: 'UN migrant stock 17.0% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+  }),
+  MCO: listOurFill.of(0.5056, 2025, {
+    at: 'UN migrant stock 70.2% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 24 countries: Europe and Central Asia, High income',
+  }),
+  MNP: listOurFill.of(0.358, 2025, {
+    at: 'UN migrant stock 49.7% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 5 countries: Asia and the Pacific, High income',
+  }),
+  PRK: lowIncome,
+  SMR: listOurFill.of(0.1253, 2025, {
+    at: 'UN migrant stock 17.4% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 24 countries: Europe and Central Asia, High income',
+  }),
+  SSD: listOurFill.of(0.0182, 2025, {
+    at: 'UN migrant stock 7.7% of the population (SM.POP.TOTL.ZS 2024) x 0.24, the median ratio of workers to population in 15 countries (Low income); groups in the pattern of 15 countries: Africa, Low income',
+  }),
+  SXM: listOurFill.of(0.4132, 2025, {
+    at: 'UN migrant stock 69.5% of the population (SM.POP.TOTL.ZS 2024) x 0.59, the median ratio of workers to population in 106 countries (all incomes); groups in the pattern of 107 countries: all countries with a table',
+  }),
+  SYR: listOurFill.of(0.0085, 2025, {
+    at: 'UN migrant stock 3.6% of the population (SM.POP.TOTL.ZS 2024) x 0.24, the median ratio of workers to population in 15 countries (Low income); groups in the pattern of 15 countries: Low income',
+  }),
+  TCA: listOurFill.of(0.4401, 2025, {
+    at: 'UN migrant stock 61.1% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+  }),
+  VGB: listOurFill.of(0.4473, 2025, {
+    at: 'UN migrant stock 62.1% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+  }),
+  VIR: listOurFill.of(0.4819, 2025, {
+    at: 'UN migrant stock 66.9% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
   }),
 } satisfies ByCountry;

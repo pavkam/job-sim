@@ -392,7 +392,7 @@ export const iran = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(443_227_989_300, 2025),
+    gdp: by.economy.gdp.worldBank.of(443_227_989_300, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(1_856_256_847_000, 2025),
     growth: by.economy.growth.of(-0.009824726881, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02047, 2031, {
@@ -420,7 +420,7 @@ export const iran = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1220581976, 2025),
     exports: by.economy.exports.worldBank.of(0.2453038801, 2025),
     imports: by.economy.imports.worldBank.of(0.2813336926, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.34953, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.34953, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(6.2692, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0365, 2023),
     homes: estimatedBy(method.banksFill),

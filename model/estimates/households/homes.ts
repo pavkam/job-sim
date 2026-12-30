@@ -1467,4 +1467,276 @@ export const homes = {
       ),
     },
   ),
+  ABW: list.of(
+    {
+      q1: { rent_market: 0.4148 },
+      q2: { rent_market: 0.3459 },
+      q3: { rent_market: 0.2869 },
+      q4: { rent_market: 0.2245 },
+      q5: { rent_market: 0.1699 },
+    },
+    2010,
+    {
+      at: words(
+        'Filled: 28.8% of all households, from the census of 2010, times ',
+        { q1: '1.44', q2: '1.20', q3: '0.99', q4: '0.78', q5: '0.59' },
+        ' in this fifth',
+      ),
+    },
+  ),
+  AIA: list.of(
+    {
+      q1: { rent_market: 0.3823 },
+      q2: { rent_market: 0.3366 },
+      q3: { rent_market: 0.3626 },
+      q4: { rent_market: 0.3558 },
+      q5: { rent_market: 0.3375 },
+    },
+    2011,
+    {
+      at: words(
+        'Filled: 35.5% of all households, from the census of 2011, times ',
+        { q1: '1.08', 'q2 q5': '0.95', q3: '1.02', q4: '1.00' },
+        ' in this fifth',
+      ),
+    },
+  ),
+  ALA: list.of(
+    {
+      q1: { rent_market: 0.3145 },
+      q2: { rent_market: 0.2769 },
+      q3: { rent_market: 0.2983 },
+      q4: { rent_market: 0.2927 },
+      q5: { rent_market: 0.2776 },
+    },
+    2020,
+    {
+      at: words(
+        'Filled: 29.2% of all households, from the census of 2020, times ',
+        { q1: '1.08', 'q2 q5': '0.95', q3: '1.02', q4: '1.00' },
+        ' in this fifth',
+      ),
+    },
+  ),
+  ATG: list.of(
+    {
+      q1: { rent_market: 0.4772 },
+      q2: { rent_market: 0.3979 },
+      q3: { rent_market: 0.33 },
+      q4: { rent_market: 0.2583 },
+      q5: { rent_market: 0.1955 },
+    },
+    2001,
+    {
+      at: words(
+        'Filled: 33.2% of all households, from the census of 2001, times ',
+        { q1: '1.44', q2: '1.20', q3: '0.99', q4: '0.78', q5: '0.59' },
+        ' in this fifth',
+      ),
+    },
+  ),
+  BMU: list.of(
+    {
+      q1: { rent_market: 0.6825 },
+      q2: { rent_market: 0.5691 },
+      q3: { rent_market: 0.472 },
+      q4: { rent_market: 0.3695 },
+      q5: { rent_market: 0.2796 },
+    },
+    2016,
+    {
+      at: words(
+        'Filled: 47.5% of all households, from the census of 2016, times ',
+        { q1: '1.44', q2: '1.20', q3: '0.99', q4: '0.78', q5: '0.59' },
+        ' in this fifth',
+      ),
+    },
+  ),
+  COK: list.of(
+    {
+      q1: { rent_market: 0.1828 },
+      q2: { rent_market: 0.1609 },
+      q3: { rent_market: 0.1734 },
+      q4: { rent_market: 0.1701 },
+      q5: { rent_market: 0.1614 },
+    },
+    2011,
+    {
+      at: words(
+        'Filled: 17.0% of all households, from the census of 2011, times ',
+        { q1: '1.08', 'q2 q5': '0.95', q3: '1.02', q4: '1.00' },
+        ' in this fifth',
+      ),
+    },
+  ),
+  CYM: list.of(
+    {
+      q1: { rent_market: 0.7559 },
+      q2: { rent_market: 0.6303 },
+      q3: { rent_market: 0.5228 },
+      q4: { rent_market: 0.4092 },
+      q5: { rent_market: 0.3097 },
+    },
+    2021,
+    {
+      at: words(
+        'Filled: 52.6% of all households, from the census of 2021, times ',
+        { q1: '1.44', q2: '1.20', q3: '0.99', q4: '0.78', q5: '0.59' },
+        ' in this fifth',
+      ),
+    },
+  ),
+  GGY: list.of(
+    {
+      q1: { rent_market: 0.349 },
+      q2: { rent_market: 0.291 },
+      q3: { rent_market: 0.2413 },
+      q4: { rent_market: 0.1889 },
+      q5: { rent_market: 0.143 },
+    },
+    2016,
+    {
+      at: words(
+        'Filled: 24.3% of all households, from the census of 2016, times ',
+        { q1: '1.44', q2: '1.20', q3: '0.99', q4: '0.78', q5: '0.59' },
+        ' in this fifth',
+      ),
+    },
+  ),
+  KIR: list.of(
+    {
+      q1: { rent_market: 0.0905 },
+      q2: { rent_market: 0.0797 },
+      q3: { rent_market: 0.0859 },
+      q4: { rent_market: 0.0842 },
+      q5: { rent_market: 0.0799 },
+    },
+    2015,
+    {
+      at: words(
+        'Filled: 8.4% of all households, from the census of 2015, times ',
+        { q1: '1.08', 'q2 q5': '0.95', q3: '1.02', q4: '1.00' },
+        ' in this fifth',
+      ),
+    },
+  ),
+  LIE: list.of(
+    {
+      q1: { rent_market: 0.743 },
+      q2: { rent_market: 0.6196 },
+      q3: { rent_market: 0.5139 },
+      q4: { rent_market: 0.4022 },
+      q5: { rent_market: 0.3044 },
+    },
+    2020,
+    {
+      at: words(
+        'Filled: 51.7% of all households, from the census of 2020, times ',
+        { q1: '1.44', q2: '1.20', q3: '0.99', q4: '0.78', q5: '0.59' },
+        ' in this fifth',
+      ),
+    },
+  ),
+  MAF: list.of(
+    {
+      q1: { rent_market: 0.7049 },
+      q2: { rent_market: 0.6206 },
+      q3: { rent_market: 0.6686 },
+      q4: { rent_market: 0.656 },
+      q5: { rent_market: 0.6222 },
+    },
+    2021,
+    {
+      at: words(
+        'Filled: 65.4% of all households, from the census of 2021, times ',
+        { q1: '1.08', 'q2 q5': '0.95', q3: '1.02', q4: '1.00' },
+        ' in this fifth',
+      ),
+    },
+  ),
+  MCO: list.of(
+    {
+      q1: { rent_market: 0.9246 },
+      q2: { rent_market: 0.771 },
+      q3: { rent_market: 0.6395 },
+      q4: { rent_market: 0.5005 },
+      q5: { rent_market: 0.3788 },
+    },
+    2016,
+    {
+      at: words(
+        'Filled: 64.3% of all households, from the census of 2016, times ',
+        { q1: '1.44', q2: '1.20', q3: '0.99', q4: '0.78', q5: '0.59' },
+        ' in this fifth',
+      ),
+    },
+  ),
+  NIU: list.of(
+    {
+      q1: { rent_market: 0.1738 },
+      q2: { rent_market: 0.1449 },
+      q3: { rent_market: 0.1202 },
+      q4: { rent_market: 0.0941 },
+      q5: { rent_market: 0.0712 },
+    },
+    2017,
+    {
+      at: words(
+        'Filled: 12.1% of all households, from the census of 2017, times ',
+        { q1: '1.44', q2: '1.20', q3: '0.99', q4: '0.78', q5: '0.59' },
+        ' in this fifth',
+      ),
+    },
+  ),
+  SPM: list.of(
+    {
+      q1: { rent_market: 0.2776 },
+      q2: { rent_market: 0.2315 },
+      q3: { rent_market: 0.192 },
+      q4: { rent_market: 0.1503 },
+      q5: { rent_market: 0.1137 },
+    },
+    2021,
+    {
+      at: words(
+        'Filled: 19.3% of all households, from the census of 2021, times ',
+        { q1: '1.44', q2: '1.20', q3: '0.99', q4: '0.78', q5: '0.59' },
+        ' in this fifth',
+      ),
+    },
+  ),
+  SXM: list.of(
+    {
+      q1: { rent_market: 0.6534 },
+      q2: { rent_market: 0.5752 },
+      q3: { rent_market: 0.6198 },
+      q4: { rent_market: 0.6081 },
+      q5: { rent_market: 0.5767 },
+    },
+    2011,
+    {
+      at: words(
+        'Filled: 60.7% of all households, from the census of 2011, times ',
+        { q1: '1.08', 'q2 q5': '0.95', q3: '1.02', q4: '1.00' },
+        ' in this fifth',
+      ),
+    },
+  ),
+  SYC: list.of(
+    {
+      q1: { rent_market: 0.2801 },
+      q2: { rent_market: 0.2336 },
+      q3: { rent_market: 0.1937 },
+      q4: { rent_market: 0.1516 },
+      q5: { rent_market: 0.1147 },
+    },
+    2010,
+    {
+      at: words(
+        'Filled: 19.5% of all households, from the census of 2010, times ',
+        { q1: '1.44', q2: '1.20', q3: '0.99', q4: '0.78', q5: '0.59' },
+        ' in this fifth',
+      ),
+    },
+  ),
 } satisfies ByCountry;

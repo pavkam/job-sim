@@ -419,7 +419,7 @@ export const croatia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(106_247_911_300, 2025),
+    gdp: by.economy.gdp.worldBank.of(106_247_911_300, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(199_710_061_100, 2025),
     growth: by.economy.growth.of(0.03538486713, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.024, 2031, {
@@ -447,7 +447,7 @@ export const croatia = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2399299001, 2025),
     exports: by.economy.exports.worldBank.of(0.4795404656, 2025),
     imports: by.economy.imports.worldBank.of(0.5348298821, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.6291, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.6291, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.2075, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0486, 2023),
     homes: by.economy.homes.of(1.0731, 2023),
@@ -523,6 +523,9 @@ export const croatia = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(3.1099, 2023),
+    borrowed: by.companies.borrowed.of(0.281, 2025),
+    profitTax: by.companies.profitTax.of(0.18, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.06933, 2025),
   },
 
   farms: {

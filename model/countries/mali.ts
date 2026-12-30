@@ -412,7 +412,7 @@ export const mali = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(30_134_169_940, 2025),
+    gdp: by.economy.gdp.worldBank.of(30_134_169_940, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(88_263_967_570, 2025),
     growth: by.economy.growth.of(0.05603975868, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0525, 2031, {
@@ -436,7 +436,7 @@ export const mali = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1314859443, 2025),
     exports: by.economy.exports.worldBank.of(0.2505601011, 2025),
     imports: by.economy.imports.worldBank.of(0.2619244934, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.37705, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.37705, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(1.6145, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0482, 2023),
     homes: estimatedBy(method.banksFill),

@@ -468,7 +468,7 @@ export const kenya = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(135_941_278_900, 2025),
+    gdp: by.economy.gdp.worldBank.of(135_941_278_900, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(403_644_276_600, 2025),
     growth: by.economy.growth.of(0.04632610938, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0497, 2031, { note: note.trendGrowthReal5 }),
@@ -494,7 +494,7 @@ export const kenya = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1121152957, 2025),
     exports: by.economy.exports.worldBank.of(0.1576406778, 2025),
     imports: by.economy.imports.worldBank.of(0.2175697681, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.33276, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.33276, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.2892, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0513, 2023),
     homes: estimatedBy(method.banksFill),
@@ -556,6 +556,8 @@ export const kenya = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.3, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.15954, 2025),
   },
 
   farms: {

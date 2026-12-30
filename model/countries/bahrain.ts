@@ -442,7 +442,7 @@ export const bahrain = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(48_965_725_530, 2025),
+    gdp: by.economy.gdp.worldBank.of(48_965_725_530, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(113_620_836_200, 2025),
     growth: by.economy.growth.of(0.03481375737, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02949, 2031, {
@@ -470,7 +470,7 @@ export const bahrain = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1408379997, 2024),
     exports: by.economy.exports.worldBank.of(0.8748743151, 2024),
     imports: by.economy.imports.worldBank.of(0.6999343792, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.27479, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.27479, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.7019, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0335, 2023),
     homes: estimatedBy(method.banksFill),
@@ -565,6 +565,7 @@ export const bahrain = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0, 2026),
   },
 
   farms: {

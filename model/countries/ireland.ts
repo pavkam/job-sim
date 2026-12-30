@@ -451,7 +451,7 @@ export const ireland = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(680_748_080_800, 2025),
+    gdp: by.economy.gdp.worldBank.of(680_748_080_800, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(802_301_425_900, 2025),
     growth: by.economy.growth.of(0.07970457841, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02292, 2031, {
@@ -479,7 +479,7 @@ export const ireland = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.121583738, 2025),
     exports: by.economy.exports.worldBank.of(1.468614881, 2025),
     imports: by.economy.imports.worldBank.of(1.093451952, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.29228, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.29228, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.4198, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0747, 2023),
     homes: by.economy.homes.of(0.8424, 2024),
@@ -590,6 +590,9 @@ export const ireland = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.6858, 2023),
+    borrowed: by.companies.borrowed.of(0.226, 2025),
+    profitTax: by.companies.profitTax.of(0.125, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.13206, 2025),
   },
 
   farms: {
@@ -682,6 +685,8 @@ export const ireland = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.29626 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 83.3% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-11',
     }),
+    loansWithMovingRate: estimatedBy(method.loansMovingRate),
+    loansSetAnew: estimatedBy(method.loansSetAnew),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.014, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: by.households.rent.oecdRentsPaid.of(0.0514, 2025),

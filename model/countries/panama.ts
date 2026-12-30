@@ -419,7 +419,7 @@ export const panama = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(90_698_788_150, 2025),
+    gdp: by.economy.gdp.worldBank.of(90_698_788_150, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(200_733_949_900, 2025),
     growth: by.economy.growth.of(0.04366260044, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.046, 2031, {
@@ -445,7 +445,7 @@ export const panama = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1219998298, 2025),
     exports: by.economy.exports.worldBank.of(0.4431520968, 2025),
     imports: by.economy.imports.worldBank.of(0.3921754868, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.35592, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.35592, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.306, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0337, 2023),
     homes: estimatedBy(method.banksFill),
@@ -521,6 +521,8 @@ export const panama = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.25, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.18468, 2025),
   },
 
   farms: {

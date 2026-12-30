@@ -481,7 +481,7 @@ export const botswana = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(19_926_211_680, 2025),
+    gdp: by.economy.gdp.worldBank.of(19_926_211_680, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(53_030_571_770, 2025),
     growth: by.economy.growth.of(-0.007338983133, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03945, 2031, {
@@ -509,7 +509,7 @@ export const botswana = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.3149813435, 2025),
     exports: by.economy.exports.worldBank.of(0.3179051088, 2025),
     imports: by.economy.imports.worldBank.of(0.3716671155, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.40045, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.40045, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.4264, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0406, 2023),
     homes: estimatedBy(method.banksFill),
@@ -588,6 +588,8 @@ export const botswana = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.22, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(1.07892, 2025),
   },
 
   farms: {

@@ -440,7 +440,7 @@ export const estonia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(47_317_799_800, 2025),
+    gdp: by.economy.gdp.worldBank.of(47_317_799_800, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(71_635_319_170, 2025),
     growth: by.economy.growth.of(0.01282437402, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0166, 2031, {
@@ -468,7 +468,7 @@ export const estonia = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2134966953, 2025),
     exports: by.economy.exports.worldBank.of(0.7820374906, 2025),
     imports: by.economy.imports.worldBank.of(0.7712432379, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.58755, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.58755, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.6779, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0441, 2023),
     homes: by.economy.homes.of(0.9795, 2023),
@@ -565,6 +565,9 @@ export const estonia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: by.companies.capital.eurostatNfaIndustry.of(2.1478, 2023),
+    borrowed: by.companies.borrowed.of(0.278, 2025),
+    profitTax: by.companies.profitTax.of(0.22, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0, 2025),
   },
 
   farms: {
@@ -614,6 +617,7 @@ export const estonia = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.38399 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 79.7% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
+    loansWithMovingRate: estimatedBy(method.loansMovingRate),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.007, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

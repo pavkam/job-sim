@@ -464,7 +464,7 @@ export const denmark = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(470_948_359_700, 2025),
+    gdp: by.economy.gdp.worldBank.of(470_948_359_700, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(509_176_771_600, 2025),
     growth: by.economy.growth.of(0.03454421316, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0154, 2031, { note: note.trendGrowthReal }),
@@ -490,7 +490,7 @@ export const denmark = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2299180693, 2025),
     exports: by.economy.exports.worldBank.of(0.6920497944, 2025),
     imports: by.economy.imports.worldBank.of(0.5837124011, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.56172, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.56172, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.0196, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0453, 2023),
     homes: by.economy.homes.of(1.5489, 2024),
@@ -580,6 +580,9 @@ export const denmark = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.8178, 2023),
+    borrowed: by.companies.borrowed.of(0.33, 2025),
+    profitTax: by.companies.profitTax.of(0.22, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.24408, 2025),
     debtService: by.companies.debtService.of(0.416, 2026),
   },
 

@@ -473,7 +473,7 @@ export const chile = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(357_371_159_600, 2025),
+    gdp: by.economy.gdp.worldBank.of(357_371_159_600, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(750_190_401_700, 2025),
     growth: by.economy.growth.of(0.02459254748, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02309, 2031, {
@@ -501,7 +501,7 @@ export const chile = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1505598764, 2025),
     exports: by.economy.exports.worldBank.of(0.3456356093, 2025),
     imports: by.economy.imports.worldBank.of(0.3042081611, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.51833, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.51833, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.8859, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0429, 2023),
     homes: estimatedBy(method.banksFill),
@@ -545,6 +545,12 @@ export const chile = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: by.companies.borrowed.of(0.415, 2025, {
+      at: 'DSD_NASEC20@DF_T720R_A, CHL, S11, liabilities F3, F4 and F5, 2025',
+      note: note.companyCapitalBorrowed2,
+    }),
+    profitTax: by.companies.profitTax.of(0.27, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.04509, 2025),
   },
 
   farms: {

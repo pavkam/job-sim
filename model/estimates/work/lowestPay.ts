@@ -244,4 +244,23 @@ export const lowestPay = {
   WSM: list.of(0.554, 2022, {
     at: 'EAR_INEE_NOC_NB_A (FX:16105) 624 / EAR_EMTM_SEX_NB_A (BA:1794) 1125.8, 2022, local money',
   }),
+  ATG: list.of(0.624, 2023, {
+    at: 'EAR_INEE_NOC_NB_A (FX:16106) 1558.8 / EAR_EMTM_SEX_NB_A (BA:16714) 2500, 2023, local money',
+  }),
+  COK: list.of(0.905, 2023, {
+    at: 'EAR_INEE_NOC_NB_A (FX:16090) 1870 / EAR_EMTM_SEX_NB_A (BA:15665) 2066.933, 2023, local money',
+  }),
+  GNQ: list.of(0.69, 2023, {
+    at: 'EAR_INEE_NOC_NB_A (FX:3322) 117304 / EAR_EMTM_SEX_NB_A (BB:16937) 170000, 2023, local money',
+  }),
+  KIR: list.of(0.629, 2023, {
+    at: 'EAR_INEE_NOC_NB_A (FX:16104) 270.4 / EAR_EMTM_SEX_NB_A (BB:15723) 430, 2023, local money',
+  }),
+  MHL: list.of(1.04, 2019, {
+    at: 'EAR_INEE_NOC_NB_A (FX:16091) 624 / EAR_EMTM_SEX_NB_A (BB:14101) 600, 2019, local money',
+    note: note.minimumWageToMiddlePay2,
+  }),
+  PLW: list.of(0.876, 2023, {
+    at: 'EAR_INEE_NOC_NB_A (FX:16110) 728 / EAR_EMTM_SEX_NB_A (BB:14046) 831.092, 2023, local money',
+  }),
 } satisfies ByCountry;

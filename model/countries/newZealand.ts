@@ -436,7 +436,7 @@ export const newZealand = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(264_057_413_700, 2025),
+    gdp: by.economy.gdp.worldBank.of(264_057_413_700, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(305_373_476_600, 2025),
     growth: by.economy.growth.of(0.004628718307, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02407, 2031, {
@@ -462,7 +462,7 @@ export const newZealand = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2105842981, 2024),
     exports: by.economy.exports.worldBank.of(0.2470525882, 2024),
     imports: by.economy.imports.worldBank.of(0.2595550762, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.54068, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.54068, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.0955, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0392, 2023),
     homes: estimatedBy(method.banksFill),
@@ -504,6 +504,12 @@ export const newZealand = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: by.companies.borrowed.of(0.257, 2024, {
+      at: 'DSD_NASEC20@DF_T720R_A, NZL, S11, liabilities F3, F4 and F5, 2024',
+      note: note.companyCapitalBorrowed2,
+    }),
+    profitTax: by.companies.profitTax.of(0.28, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.28326, 2025),
   },
 
   farms: {

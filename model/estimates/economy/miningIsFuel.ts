@@ -143,4 +143,21 @@ export const miningIsFuel = {
     at: 'NY.GDP.PETR, NGAS, COAL and MINR.RT.ZS, mean of 2016 to 2018',
   }),
   ZWE: listWbWdiRents.of(0.09, 2021),
+  ABW: listWbWdiRents.of(1, 2012, {
+    at: 'NY.GDP.PETR, NGAS, COAL and MINR.RT.ZS, mean of 2010 to 2012',
+  }),
+  CAF: listWbWdiRents.of(0, 2021),
+  ERI: listWbWdiRents.of(0, 2011, {
+    at: 'NY.GDP.PETR, NGAS, COAL and MINR.RT.ZS, mean of 2009 to 2011',
+  }),
+  GNQ: listWbWdiRents.of(1, 2021),
+  GRL: listWbWdiRents.of(0, 2013, {
+    at: 'NY.GDP.PETR, NGAS, COAL and MINR.RT.ZS, mean of 2011 to 2013',
+  }),
+  SSD: listWbWdiRents.of(0.999, 2015, {
+    at: 'NY.GDP.PETR, NGAS, COAL and MINR.RT.ZS, mean of 2013 to 2015',
+  }),
+  SYR: shared2,
+  VIR: shared2,
+  XKX: listWbWdiRents.of(0.489, 2021),
 } satisfies ByCountry;

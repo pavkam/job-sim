@@ -436,7 +436,7 @@ export const kuwait = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(157_209_026_900, 2025),
+    gdp: by.economy.gdp.worldBank.of(157_209_026_900, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(274_732_320_200, 2025),
     growth: by.economy.growth.of(0.02731825804, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02262, 2031, {
@@ -464,7 +464,7 @@ export const kuwait = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2579297931, 2024),
     exports: by.economy.exports.worldBank.of(0.5575597683, 2024),
     imports: by.economy.imports.worldBank.of(0.3823493944, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.37739, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.37739, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.4724, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0608, 2023),
     homes: estimatedBy(method.banksFill),
@@ -509,6 +509,7 @@ export const kuwait = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.15, 2026),
   },
 
   farms: {

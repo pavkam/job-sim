@@ -528,7 +528,7 @@ export const turkey = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(1_602_859_555_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(1_602_859_555_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(3_902_862_482_000, 2025),
     growth: by.economy.growth.of(0.03737499516, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0402, 2031, {
@@ -556,7 +556,7 @@ export const turkey = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1386109469, 2025),
     exports: by.economy.exports.worldBank.of(0.2474796411, 2025),
     imports: by.economy.imports.worldBank.of(0.2500043328, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.41126, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.41126, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.3748, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0571, 2023),
     homes: estimatedBy(method.banksFill),
@@ -605,6 +605,9 @@ export const turkey = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: estimatedBy(method.capitalFill),
+    borrowed: by.companies.borrowed.of(0.588, 2025),
+    profitTax: by.companies.profitTax.of(0.25, 2025),
+    newCapitalTax: by.companies.newCapitalTax.of(0.09564, 2025),
     lossesEnd: measured(
       share({ yes: 1 }),
       from.companyLossesTur.at(

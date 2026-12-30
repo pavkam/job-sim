@@ -469,7 +469,7 @@ export const guatemala = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(123_306_008_800, 2025),
+    gdp: by.economy.gdp.worldBank.of(123_306_008_800, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(284_001_281_300, 2025),
     growth: by.economy.growth.of(0.04280032079, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0388, 2031, {
@@ -497,7 +497,7 @@ export const guatemala = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1145665585, 2025),
     exports: by.economy.exports.worldBank.of(0.1555917189, 2025),
     imports: by.economy.imports.worldBank.of(0.3096843747, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.4385, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.4385, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.9389, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0391, 2023),
     homes: estimatedBy(method.banksFill),
@@ -572,6 +572,8 @@ export const guatemala = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.25, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.18888, 2025),
   },
 
   farms: {

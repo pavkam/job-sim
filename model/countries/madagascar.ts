@@ -444,7 +444,7 @@ export const madagascar = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(19_478_810_490, 2025),
+    gdp: by.economy.gdp.worldBank.of(19_478_810_490, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(63_925_661_020, 2025),
     growth: by.economy.growth.of(0.03002572517, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.04833, 2031, {
@@ -472,7 +472,7 @@ export const madagascar = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1461197, 2025),
     exports: by.economy.exports.worldBank.of(0.2133326, 2025),
     imports: by.economy.imports.worldBank.of(0.3290811, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.37835, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.37835, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.9952, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0379, 2023),
     homes: estimatedBy(method.banksFill),

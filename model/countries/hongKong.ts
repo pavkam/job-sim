@@ -414,7 +414,7 @@ export const hongKong = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(427_062_659_200, 2025),
+    gdp: by.economy.gdp.worldBank.of(427_062_659_200, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(603_837_671_900, 2025),
     growth: by.economy.growth.of(0.03607314047, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02194, 2031, {
@@ -442,7 +442,7 @@ export const hongKong = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1257620855, 2025),
     exports: by.economy.exports.worldBank.of(1.999251016, 2025),
     imports: by.economy.imports.worldBank.of(1.970137331, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.53363, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.53363, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.7718, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0337, 2023),
     homes: estimatedBy(method.banksFill),
@@ -514,6 +514,8 @@ export const hongKong = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.165, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.0201, 2025),
   },
 
   // Households and homes

@@ -493,7 +493,7 @@ export const republicOfKorea = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(1_881_747_724_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(1_881_747_724_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(3_278_915_611_000, 2025),
     growth: by.economy.growth.of(0.0113903989, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.01904, 2031, {
@@ -521,7 +521,7 @@ export const republicOfKorea = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.175286105, 2025),
     exports: by.economy.exports.worldBank.of(0.4598782041, 2025),
     imports: by.economy.imports.worldBank.of(0.405210151, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.58681, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.58681, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.1079, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0532, 2023),
     homes: estimatedBy(method.banksFill),
@@ -628,6 +628,12 @@ export const republicOfKorea = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: by.companies.capital.oecdFixedAssets.of(2.8331, 2023),
+    borrowed: by.companies.borrowed.of(0.387, 2025, {
+      at: 'DSD_NASEC20@DF_T720R_A, KOR, S11, liabilities F3, F4 and F5, 2025',
+      note: note.companyCapitalBorrowed2,
+    }),
+    profitTax: by.companies.profitTax.of(0.275, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.21996, 2025),
     debtService: by.companies.debtService.of(0.343, 2026),
     lossesEnd: measured(
       share({ yes: 1 }),

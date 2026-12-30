@@ -25,11 +25,15 @@ export interface Place {
 
 export interface Source {
   readonly [registered]: true;
+  /** What the app calls it in its files and links. */
+  readonly id: string;
   readonly title: string;
   readonly publisher: string;
   readonly url: string;
   /** The day it was read. */
   readonly read: string;
+  /** What the publisher allows, from its own page. */
+  readonly licence: string;
   readonly at: (place: Text, year: number, note?: Text) => Place;
 }
 /** Puts a source into the register, which is model/sources.ts. */
@@ -62,8 +66,25 @@ const published = (from: Place): Place => {
 };
 
 export interface Method {
+  /** What the app calls it in its files and links. */
+  readonly id: string;
   readonly title: string;
+  /** Shown in the app. A blank line begins a new paragraph. */
   readonly explanation: string;
+  /** In plain signs, as a screen reader reads it. */
+  readonly formula: string;
+  /** What goes into it: facts, effects, or words for something else. */
+  readonly inputs: readonly string[];
+  /** Left out where the formula is only words. */
+  readonly maths?: Maths;
+}
+/** The formula as in a textbook, in TeX. */
+export interface Maths {
+  readonly tex: string;
+  /** What each sign means: `s_g: pay share`. */
+  readonly where: readonly string[];
+  /** A second line with the numbers of the country in, and where each comes from: `u=unemployment_rate`. */
+  readonly numbers?: { readonly tex: string; readonly from: readonly string[] };
 }
 
 export interface Quantity<U extends Unit, V = number> {

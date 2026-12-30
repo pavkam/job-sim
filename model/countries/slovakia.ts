@@ -480,7 +480,7 @@ export const slovakia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(154_530_066_500, 2025),
+    gdp: by.economy.gdp.worldBank.of(154_530_066_500, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(266_948_107_300, 2025),
     growth: by.economy.growth.of(0.008074186901, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0219, 2031, {
@@ -508,7 +508,7 @@ export const slovakia = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2140541426, 2025),
     exports: by.economy.exports.worldBank.of(0.8509462941, 2025),
     imports: by.economy.imports.worldBank.of(0.8524786699, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.53788, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.53788, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.9376, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0487, 2023),
     homes: by.economy.homes.of(1.2682, 2024),
@@ -564,6 +564,9 @@ export const slovakia = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(2.1922, 2023),
+    borrowed: by.companies.borrowed.of(0.454, 2025),
+    profitTax: by.companies.profitTax.of(0.24, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.14868, 2025),
   },
 
   farms: {

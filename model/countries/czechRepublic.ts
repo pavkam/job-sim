@@ -506,7 +506,7 @@ export const czechRepublic = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(391_026_962_800, 2025),
+    gdp: by.economy.gdp.worldBank.of(391_026_962_800, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(658_517_722_300, 2025),
     growth: by.economy.growth.of(0.02580466733, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.01897, 2031, {
@@ -534,7 +534,7 @@ export const czechRepublic = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.20016404, 2025),
     exports: by.economy.exports.worldBank.of(0.6694509593, 2025),
     imports: by.economy.imports.worldBank.of(0.6109434144, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.53988, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.53988, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.8941, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0527, 2023),
     homes: by.economy.homes.of(1.5726, 2024),
@@ -591,6 +591,9 @@ export const czechRepublic = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.928, 2023),
+    borrowed: by.companies.borrowed.of(0.304, 2025),
+    profitTax: by.companies.profitTax.of(0.21, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.20727, 2025),
   },
 
   farms: {

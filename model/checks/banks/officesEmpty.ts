@@ -1,0 +1,58 @@
+import { check, type Check } from '../../kit/check';
+import * as from from '../../sources';
+
+export const officesEmpty: readonly Check[] = [
+  check(
+    'source_reread',
+    'agrees',
+    'developer-2',
+    '2026-12-29',
+    'The article read again: national rate 22.5% in the third quarter of 2025, quoting JLL. A second-hand quote; JLL itself was not read',
+    from.allworkJll2025,
+  ).with(['value', 'off'], { USA: [0.225, 0] }),
+  check(
+    'recalculated',
+    'agrees',
+    'developer-2',
+    '2026-12-29',
+    'Worked out again from the words of the method by someone who did not enter it',
+  ).with(['value', 'off'], { WLD: [0.127307, 0], TWN: [0.093, 0] }),
+  check(
+    'range',
+    'agrees',
+    'reviewer-1',
+    '2026-12-30',
+    'inside the range of the study, 3.9% to 8.6%; no second source',
+  ).of({
+    'AFG AGO ALB ARE ARG ARM AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CUB CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PNG POL PRI PRT PRY PSE PYF QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SVK SVN SWE SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TUR TZA UGA UKR URY UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE':
+      'whole',
+  }),
+  check(
+    'second_source',
+    'differs_explained',
+    'researcher-3',
+    '2026-12-29',
+    "Moody's national figure for Q2 2025, a quarter earlier and with its own count of buildings",
+    from.credailyMoodys2025,
+  )
+    .own()
+    .with(['value', 'off'], { USA: [0.206, 9.2] }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-3',
+    '2026-12-30',
+    'from 4 peers, between 0.0625 and 0.0625',
+  )
+    .own()
+    .of({ TWN: 'whole' }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-3',
+    '2026-12-30',
+    'between the lowest (0.0625) and highest (0.225) country; no published world figure read',
+  )
+    .own()
+    .of({ WLD: 'whole' }),
+];

@@ -1,10 +1,9 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, measured, ofGdp, share, words } from '../kit/number';
+import { joined, words } from '../kit/number';
 import * as method from '../methods';
 import * as note from '../notes';
 import * as by from '../series';
-import * as from from '../sources';
 import * as table from '../tables';
 import { normalTaxation } from '../taxation/normal';
 import { worldSupply } from '../work/supply';
@@ -230,24 +229,8 @@ export const saintLucia = countryModel({
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of({ own: 0.4236, other: 0.5764 }, 2026),
-    budgetRule: measured(
-      share({ number: 1 }),
-      from.eccb2026.at(
-        'Public sector debt, figure 6: "60.0 per cent regional debt target"',
-        2026,
-        note.budgetRuleState6,
-      ),
-      method.budgetRules,
-    ),
-    ruleLimits: measured(
-      ofGdp({ union: { debt: 0.6 } }),
-      from.eccb2026.at(
-        'Public sector debt, figure 6: "60.0 per cent regional debt target"',
-        2026,
-        note.budgetRuleLimit8,
-      ),
-      method.budgetRules,
-    ),
+    budgetRule: by.state.budgetRule.eccb2026.of({ number: 1 }, 2026),
+    ruleLimits: by.state.ruleLimits.eccb2026.of({ union: { debt: 0.6 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
@@ -406,7 +389,7 @@ export const saintLucia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(2_656_448_148, 2025),
+    gdp: by.economy.gdp.worldBank.of(2_656_448_148, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(5_165_565_726, 2025),
     growth: by.economy.growth.of(-0.005745617397, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.01508, 2031, { note: note.trendGrowthReal }),
@@ -432,7 +415,7 @@ export const saintLucia = countryModel({
     stateBuys: by.economy.stateBuys.unSnaMainAggregates.of(0.104484, 2024),
     exports: by.economy.exports.unSnaMainAggregates.of(0.620271, 2024),
     imports: by.economy.imports.unSnaMainAggregates.of(0.557121, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.47412, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.47412, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.8203, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.037, 2023),
     homes: estimatedBy(method.banksFill),
@@ -490,6 +473,7 @@ export const saintLucia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.3, 2026),
   },
 
   farms: {

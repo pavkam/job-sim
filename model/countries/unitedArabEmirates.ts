@@ -387,7 +387,7 @@ export const unitedArabEmirates = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(614_398_363_900, 2025),
+    gdp: by.economy.gdp.worldBank.of(614_398_363_900, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(975_507_873_100, 2025),
     growth: by.economy.growth.of(0.06234299979, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03679, 2031, {
@@ -425,7 +425,7 @@ export const unitedArabEmirates = countryModel({
     imports: by.economy.imports.unSnaMainAggregates.of(0.927797, 2024, {
       note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 96.1% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
     }),
-    goesToWorkers: by.economy.goesToWorkers.of(0.36838, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.36838, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(7.5139, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0362, 2023),
     homes: estimatedBy(method.banksFill),
@@ -527,6 +527,7 @@ export const unitedArabEmirates = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.09, 2026),
   },
 
   farms: {

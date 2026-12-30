@@ -478,7 +478,7 @@ export const japan = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(4_435_163_000_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(4_435_163_000_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(6_837_216_297_000, 2025),
     growth: by.economy.growth.of(0.01193112884, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.00588, 2031, {
@@ -506,7 +506,7 @@ export const japan = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2014439648, 2024),
     exports: by.economy.exports.worldBank.of(0.2197990937, 2024),
     imports: by.economy.imports.worldBank.of(0.2287302949, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.54409, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.54409, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.4319, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0416, 2023),
     homes: estimatedBy(method.banksFill),
@@ -603,6 +603,12 @@ export const japan = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: by.companies.capital.oecdFixedAssets.of(2.9267, 2023),
+    borrowed: by.companies.borrowed.of(0.294, 2025, {
+      at: 'DSD_NASEC20@DF_T720R_A, JPN, S11, liabilities F3, F4 and F5, 2025',
+      note: note.companyCapitalBorrowed2,
+    }),
+    profitTax: by.companies.profitTax.of(0.2974, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.29259, 2025),
     debtService: by.companies.debtService.of(0.325, 2026),
     lossesEnd: measured(
       share({ yes: 1 }),

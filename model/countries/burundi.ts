@@ -382,7 +382,7 @@ export const burundi = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(3_652_227_649, 2025),
+    gdp: by.economy.gdp.worldBank.of(3_652_227_649, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(17_963_110_080, 2025),
     growth: by.economy.growth.of(0.04261033256, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0447, 2031, {
@@ -420,7 +420,7 @@ export const burundi = countryModel({
     imports: by.economy.imports.unSnaMainAggregates.of(0.290375, 2024, {
       note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 99.3% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
     }),
-    goesToWorkers: by.economy.goesToWorkers.of(0.38405, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.38405, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.229, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0408, 2023),
     homes: estimatedBy(method.banksFill),

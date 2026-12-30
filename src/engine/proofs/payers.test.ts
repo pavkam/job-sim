@@ -24,7 +24,8 @@ import { readEffects } from '../model/effects';
 import { simulate } from '../model/run';
 import { prepare } from '../model/start';
 import { TAXONOMY } from '../taxonomy';
-import { apart, byGroup, openProofs } from './cases';
+import type { NewRules } from '../model/simulation';
+import { apart, byGroup, NEW_RULES, openProofs } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { library } = openProofs(path =>
@@ -67,6 +68,7 @@ function withFacts(country: Country, changes: NonNullable<Changes['facts']>): Co
 async function runWith(
   scenario: Scenario,
   { effects = {}, facts = {} }: Changes = {},
+  newRules?: NewRules,
 ): Promise<Run> {
   return simulate(
     withFacts(await library.country(scenario.where), facts),
@@ -75,6 +77,9 @@ async function runWith(
       effect.id in effects ? { ...effect, default: effects[effect.id]! } : effect,
     ),
     TAXONOMY,
+    undefined,
+    undefined,
+    newRules && { newRules },
   );
 }
 
@@ -247,6 +252,40 @@ describe('incomes with a payer', () => {
       }
     }
   });
+
+  // Theory: who is on benefits and finds work no longer gets them. The state saves what they lose, and with c spent of every dollar
+  // spending is lower by c times that (H19). As many jobs come as go here. Half as many on benefits at the start changes nothing
+  // but this payment in the first month, since who loses a job has a right of their own (benefit_right_after_job_loss).
+  const endsWithWork = async (newRules?: NewRules): Promise<void> => {
+    const c = 0.5;
+    const swap = (where: string): Scenario => {
+      const one = steady(where);
+      return {
+        ...one,
+        groups: byGroup(id => ({ ...one.groups[id], created: one.groups[id].lost })),
+      };
+    };
+    for (const where of ['DEU', 'FRA', 'ESP', 'USA', 'JPN']) {
+      const effects = { mpc_by_band: c };
+      const all = await runWith(swap(where), { effects }, newRules);
+      const half = await runWith(
+        swap(where),
+        { effects, facts: { benefit_coverage: value => value / 2 } },
+        newRules,
+      );
+      const kept = moved(all, half, 'welfareCost', 1);
+      if (!(kept > 1e6)) {
+        throw new Error(`Nobody on benefits found work in ${where}, so this shows nothing`);
+      }
+      expect(partMoved(all, half, 'consumption', 'pay', 1) / kept, where).toBeCloseTo(c, 5);
+    }
+  };
+  // Finding F23. An error thrown above would pass here too, so the same payment is looked at under the new rules, where it must hold.
+  it.fails('H19 who finds work no longer spends the benefit that ended', () => endsWithWork());
+  it.each(NEW_RULES)(
+    'H19 who finds work no longer spends the benefit that ended, new rules, the rate $rate',
+    newRules => endsWithWork(newRules),
+  );
 
   // One pay for all and one way out of work, so that everybody who gets anything gets the same and stands in one node.
   const none = (): number => 0;

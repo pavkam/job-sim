@@ -425,7 +425,7 @@ export const solomonIslands = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(1_749_572_443, 2025),
+    gdp: by.economy.gdp.worldBank.of(1_749_572_443, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(2_337_820_693, 2025),
     growth: by.economy.growth.of(0.03617150881, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02954, 2031, {
@@ -453,7 +453,7 @@ export const solomonIslands = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2618807891, 2024),
     exports: by.economy.exports.worldBank.of(0.4056850627, 2024),
     imports: by.economy.imports.worldBank.of(0.7078446588, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.46935, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.46935, 2025),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0.184, 2021),

@@ -425,7 +425,9 @@ export const mexico = countryModel({
       by.links.holdsStateBondsOf.imfHoldingsPairsFloor.of({ other: 132_800_000 }, 2025),
     ),
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of({ BRA: 4_740_000_000, USA: 18_820_000_000 }, 2025),
+      by.links.holdsBondsOf.imfHoldings.of({ BRA: 4_740_000_000, USA: 18_820_000_000 }, 2025, {
+        note: 'Bonds of the state, banks and companies of {cell} held by residents of MEX as portfolio (stakes under 10%), end of 2025.',
+      }),
       by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 2_804_000_000 }, 2025, {
         at: 'Sum of 224 smaller pairs of the same source',
         note: 'All partners each below 0.1% of the GDP of MEX, 224 of them, added up.',
@@ -494,7 +496,7 @@ export const mexico = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(1_835_039_399_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(1_835_039_399_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(3_417_731_880_000, 2025),
     growth: by.economy.growth.of(0.004970277029, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02092, 2031, {
@@ -522,7 +524,7 @@ export const mexico = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1181439101, 2025),
     exports: by.economy.exports.worldBank.of(0.3960465427, 2025),
     imports: by.economy.imports.worldBank.of(0.4107429008, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.37985, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.37985, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.0078, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0383, 2023),
     homes: estimatedBy(method.banksFill),
@@ -600,6 +602,9 @@ export const mexico = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: by.companies.borrowed.of(0.307, 2025),
+    profitTax: by.companies.profitTax.of(0.3, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.20292, 2025),
   },
 
   farms: {

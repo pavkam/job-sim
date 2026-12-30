@@ -263,14 +263,14 @@ export const frenchPolynesia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(6_888_999_319, 2025),
+    gdp: by.economy.gdp.worldBank.of(6_888_999_319, 2025),
     growth: by.economy.growth.of(0.012, 2025),
     householdsBuy: by.economy.householdsBuy.worldBank.of(0.7135609489, 2025),
     investment: by.economy.investment.worldBank.of(0.07154805978, 2025),
     stateBuys: by.economy.stateBuys.worldBank.of(0.3231866173, 2025),
     exports: by.economy.exports.worldBank.of(0.1730426436, 2025),
     imports: by.economy.imports.worldBank.of(0.4354860825, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.5148, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.5148, 2025),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0, 2021),

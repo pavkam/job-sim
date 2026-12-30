@@ -479,7 +479,7 @@ export const netherlands = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(1_322_734_531_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(1_322_734_531_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(1_567_524_897_000, 2025),
     growth: by.economy.growth.of(0.01564732815, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.01205, 2031, {
@@ -505,7 +505,7 @@ export const netherlands = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2596415962, 2025),
     exports: by.economy.exports.worldBank.of(0.8160790515, 2025),
     imports: by.economy.imports.worldBank.of(0.711259129, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.60499, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.60499, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.5214, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0437, 2023),
     homes: by.economy.homes.of(1.2934, 2024),
@@ -578,6 +578,7 @@ export const netherlands = countryModel({
     bankLoans: by.companies.bankLoans.of(0.3585, 2025, {
       at: 'ECB BSI.M.NL.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0318, 2025, {
       at: 'ECB MIR.M.NL.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
     }),
@@ -600,6 +601,9 @@ export const netherlands = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.5563, 2023),
+    borrowed: by.companies.borrowed.of(0.307, 2025),
+    profitTax: by.companies.profitTax.of(0.258, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.22833, 2025),
     debtService: by.companies.debtService.of(0.498, 2026),
     lossesEnd: measured(
       share({ no: 1 }),
@@ -706,6 +710,8 @@ export const netherlands = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.93604 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 84.5% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q3',
     }),
+    loansWithMovingRate: estimatedBy(method.loansMovingRate),
+    loansSetAnew: estimatedBy(method.loansSetAnew),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.009, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.131, 2026),

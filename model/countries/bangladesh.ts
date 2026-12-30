@@ -440,7 +440,7 @@ export const bangladesh = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(456_319_229_300, 2025),
+    gdp: by.economy.gdp.worldBank.of(456_319_229_300, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(1_783_873_538_000, 2025),
     growth: by.economy.growth.of(0.03489906718, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02949, 2031, {
@@ -468,7 +468,7 @@ export const bangladesh = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.05801658077, 2025),
     exports: by.economy.exports.worldBank.of(0.1111610857, 2025),
     imports: by.economy.imports.worldBank.of(0.1683447547, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.49029, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.49029, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.0153, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0397, 2023),
     homes: estimatedBy(method.banksFill),

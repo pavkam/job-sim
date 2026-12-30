@@ -444,4 +444,37 @@ export const bankLoans = {
   ZWE: listWbBankCredit.of(0.0279, 2023, {
     at: 'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, 6.5% of GDP in 2023, times 0.4303, the median part that companies owe in 29 countries',
   }),
+  ABW: listWbBankCredit.of(0.2498, 2023, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, 58.0% of GDP in 2023, times 0.4303, the median part that companies owe in 29 countries',
+  }),
+  ATG: listWbBankCredit.of(0.1674, 2025, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, 38.9% of GDP in 2025, times 0.4303, the median part that companies owe in 29 countries',
+  }),
+  CAF: listWbBankCredit.of(0.0355, 2022, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, 8.3% of GDP in 2022, times 0.4303, the median part that companies owe in 29 countries',
+  }),
+  DMA: listWbBankCredit.of(0.1607, 2025, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, 37.4% of GDP in 2025, times 0.4303, the median part that companies owe in 29 countries',
+  }),
+  FSM: listWbBankCredit.of(0.1008, 2021, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, 23.4% of GDP in 2021, times 0.4303, the median part that companies owe in 29 countries',
+  }),
+  GNQ: listWbBankCredit.of(0.0248, 2023, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, 5.8% of GDP in 2023, times 0.4303, the median part that companies owe in 29 countries',
+  }),
+  GRD: listWbBankCredit.of(0.2408, 2025, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, 56.0% of GDP in 2025, times 0.4303, the median part that companies owe in 29 countries',
+  }),
+  KNA: listWbBankCredit.of(0.2822, 2025, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, 65.6% of GDP in 2025, times 0.4303, the median part that companies owe in 29 countries',
+  }),
+  SSD: listWbBankCredit.of(0.0137, 2025, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, 3.2% of GDP in 2025, times 0.4303, the median part that companies owe in 29 countries',
+  }),
+  SYC: listWbBankCredit.of(0.1483, 2025, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, 34.5% of GDP in 2025, times 0.4303, the median part that companies owe in 29 countries',
+  }),
+  XKX: listWbBankCredit.of(0.2574, 2025, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, 59.8% of GDP in 2025, times 0.4303, the median part that companies owe in 29 countries',
+  }),
 } satisfies ByCountry;

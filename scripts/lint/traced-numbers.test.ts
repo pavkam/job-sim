@@ -26,6 +26,8 @@ tester.run('bare-numbers', bareNumbers, {
     "import { guesses } from '../../kit/series'; const list = guesses('share', worldBank, 'A.CODE', more); const a = list.of(row(TENTHS)([0.4, 0.6]), 2025);",
     "import { models } from '../../kit/series'; const list = models('share', worldBank, 'A.CODE'); export const births = { BRA: list.of(0.012, 2024) };",
     'const first = all[0]; const next = k + 1;',
+    "import { check } from '../../kit/check'; const a = [check('range', 'agrees', who, day, 'Fits').with(['value', 'off'], { BRA: { d1: [0.31, -2.4] }, IND: [0.2, null] })];",
+    "import { check, every } from '../../kit/check'; const a = check('range', 'agrees', who, day, 'Fits').own().of({ 'BRA IND': every(10) });",
   ],
   invalid: [
     says('const poor = 0.78;', 'bare'),
@@ -53,6 +55,22 @@ tester.run('bare-numbers', bareNumbers, {
       'bare',
       'bare',
     ),
+    // A check knows who looked and when. Only its lines and the count of what it covers may be plain numbers.
+    says("const a = check('range').with(['value'], { BRA: [0.5] });", 'bare'),
+    says(
+      "import { check } from './mine'; const a = check('range').with(['value'], { BRA: [0.5] });",
+      'bare',
+    ),
+    says(
+      "import { check } from '../../kit/check'; const a = other.with(['value'], { BRA: [0.5] });",
+      'bare',
+    ),
+    says(
+      "import { check } from '../../kit/check'; const a = check('range').with(['value'], { BRA: [0.5 + 0.2] });",
+      'bare',
+      'bare',
+    ),
+    says("import { every } from '../../kit/check'; const a = every(28);", 'bare'),
     says('const a = share(0.5);', 'unmade'),
     says("const a = table('share', NAMES)({ agri: [0.5] });", 'unmade'),
     says('const a = known.multiply(share(0.5));', 'unmade'),

@@ -475,7 +475,7 @@ export const mauritius = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(17_616_574_590, 2025),
+    gdp: by.economy.gdp.worldBank.of(17_616_574_590, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(45_071_763_060, 2025),
     growth: by.economy.growth.of(0.03510419392, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03299, 2031, {
@@ -503,7 +503,7 @@ export const mauritius = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1397429869, 2025),
     exports: by.economy.exports.worldBank.of(0.6491424876, 2025),
     imports: by.economy.imports.worldBank.of(0.6948016127, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.41723, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.41723, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.6292, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0397, 2023),
     homes: estimatedBy(method.banksFill),
@@ -597,6 +597,8 @@ export const mauritius = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.15, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(-0.54906, 2025),
   },
 
   farms: {

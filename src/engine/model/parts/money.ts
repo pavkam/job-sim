@@ -110,13 +110,13 @@ export function beginPrices(
     ...(tenants && {
       savedOnRent: () => tenants.now().saved / (budgets?.spending ?? start.consumption),
     }),
-    ...(probe?.newRules && {
+    ...(probe?.newRules?.rate && {
       expects: {
         rate: probe.newRules.rate === 'stays' ? staysForGood : comesBack,
         gapFades: fact('slump_months'),
       },
-      unmade: () => made.unmade(),
     }),
+    ...(probe?.newRules?.bankCounts && { unmade: () => made.unmade() }),
     ...(probe?.pricesTimes !== undefined && { pricesTimes: probe.pricesTimes }),
   });
   const pull = beginPull(e, {

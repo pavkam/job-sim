@@ -475,7 +475,7 @@ export const uzbekistan = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(169_071_621_500, 2025),
+    gdp: by.economy.gdp.worldBank.of(169_071_621_500, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(578_383_271_000, 2025),
     growth: by.economy.growth.of(0.07831776181, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.05711, 2031, {
@@ -503,7 +503,7 @@ export const uzbekistan = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1393657644, 2025),
     exports: by.economy.exports.worldBank.of(0.1916424842, 2025),
     imports: by.economy.imports.worldBank.of(0.3108803449, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.44384, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.44384, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(6.2794, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0554, 2023),
     homes: estimatedBy(method.banksFill),
@@ -613,6 +613,7 @@ export const uzbekistan = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.15, 2026),
   },
 
   farms: {

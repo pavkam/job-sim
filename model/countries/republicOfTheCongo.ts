@@ -327,7 +327,7 @@ export const republicOfTheCongo = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(16_306_633_780, 2025),
+    gdp: by.economy.gdp.worldBank.of(16_306_633_780, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(47_002_081_000, 2025),
     growth: by.economy.growth.of(0.03082927281, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03975, 2031, {
@@ -353,7 +353,7 @@ export const republicOfTheCongo = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1487815832, 2025),
     exports: by.economy.exports.worldBank.of(0.480226133, 2025),
     imports: by.economy.imports.worldBank.of(0.4364640393, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.44064, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.44064, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(7.9148, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0371, 2023),
     homes: estimatedBy(method.banksFill),
@@ -393,6 +393,7 @@ export const republicOfTheCongo = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.28, 2026),
   },
 
   farms: {

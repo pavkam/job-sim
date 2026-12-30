@@ -232,7 +232,7 @@ export const guam = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(6_910_000_000, 2022),
+    gdp: by.economy.gdp.worldBank.of(6_910_000_000, 2022),
     growth: by.economy.growth.of(0.05099864262, 2022),
     householdsBuy: by.economy.householdsBuy.worldBank.of(0.5991316932, 2022),
     investment: measured(
@@ -253,7 +253,7 @@ export const guam = countryModel({
     ),
     exports: by.economy.exports.worldBank.of(0.07887120116, 2022),
     imports: by.economy.imports.worldBank.of(0.6397973951, 2022),
-    goesToWorkers: by.economy.goesToWorkers.of(0.51664, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.51664, 2025),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0, 2021),

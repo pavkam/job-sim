@@ -104,10 +104,7 @@ describe('what types don’t see', () => {
   it('takes no number of ours for a published one, no day and no year that is none', () => {
     expect(() => measured(share(0.5), sources.teamModel.at('A rule', 2025))).toThrow(/is ours/);
     expect(() => worldBank.at('A.CODE', 20.25)).toThrow(/is no year/);
-    const { title, publisher, url } = worldBank;
-    expect(() => source({ title, publisher, url, read: '2026-02-30' })).toThrow(
-      /the day it was read/,
-    );
+    expect(() => source({ ...worldBank, read: '2026-02-30' })).toThrow(/the day it was read/);
   });
 
   it('names every row and column of the large tables as the world does', () => {
@@ -131,8 +128,9 @@ describe('what types don’t see', () => {
     }
   });
 
-  // Seconds depend on what else the computer does, so the budget counts work. All 180 countries take about 13 seconds.
-  it('checks within its budget: 6 million types put together and 1.5 GB', () => {
+  // Seconds depend on what else the computer does, so the budget counts work. Everything takes about 20 seconds. The memory grows with
+  // the numbers themselves (the checks added 0.4 GB), the types put together grow when a type of the kit becomes too clever.
+  it('checks within its budget: 6 million types put together and 2 GB', () => {
     const said = execFileSync(
       'npx',
       [
@@ -148,7 +146,7 @@ describe('what types don’t see', () => {
     );
     const of = (name: string): number =>
       Number(new RegExp(`${name}:\\s+([\\d.]+)`).exec(said)?.[1] ?? Number.NaN);
-    expect(of('Memory used')).toBeLessThan(1_500_000);
+    expect(of('Memory used')).toBeLessThan(2_000_000);
     expect(of('Instantiations')).toBeLessThan(6_000_000);
   });
 });

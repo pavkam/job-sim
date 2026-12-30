@@ -1,0 +1,191 @@
+import { placeOnMap } from '../kit/country';
+import { estimatedBy, withRest } from '../kit/estimate';
+import { joined, words } from '../kit/number';
+import * as method from '../methods';
+import { peggedCurrency } from '../money/currency';
+import * as note from '../notes';
+import * as by from '../series';
+import * as from from '../sources';
+import * as table from '../tables';
+import { dollar } from '../money/dollar';
+
+export const sintMaarten = placeOnMap({
+  name: 'Sint Maarten',
+  code: 'SXM',
+
+  // Who lives there
+
+  population: {
+    size: by.population.size.of(43_923, 2025),
+    ages: by.population.ages.of(
+      { '0_14': 0.14805455, '15_64': 0.7071465975, '65_plus': 0.1447988525 },
+      2025,
+    ),
+    yearsOfLife: by.population.yearsOfLife.of(76.528, 2024),
+    deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
+    beliefs: by.population.beliefs.of(
+      { christian: 0.822, muslim: 0.011, unaffiliated: 0.079, hindu: 0.052, other: 0.037 },
+      2011,
+      {
+        at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/nn, People and Society: Religions',
+        note: "The Factbook lists: Protestant 41.9% (Pentecostal 14.7%, Methodist 10.0%, Seventh Day Adventist 6.6%, Baptist 4.7%, Anglican 3.1%, other Protestant 2.8%), Roman Catholic 33.1%, Hindu 5.2%, Christian 4.1%, Jehovah's Witness 1.7%, Evangelical 1.4%, Muslim/Jewish 1.1%, other 1.3% (includes Buddhist, Sikh, Rastafarian), none 7.9%, no response 2.4% (2011 est.). We add up the groups it names into seven.",
+      },
+    ),
+    cameFrom: table.population.cameFrom.SXM,
+    netMigration: by.population.netMigration.of(0.0133, 2024),
+  },
+
+  // Work and pay
+
+  work: {
+    bornAbroad: estimatedBy(method.migrantsFill),
+    withoutCitizenship: estimatedBy(method.migrantsFill),
+    bornAbroadByGroup: estimatedBy(method.migrantsFill),
+    withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
+    payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+  },
+
+  // Who loses a job, and who leaves work
+
+  jobLoss: {
+    assistanceReaches: estimatedBy(method.assistanceCoverage),
+  },
+
+  // Money and banks
+
+  currency: peggedCurrency({
+    name: 'Caribbean guilder',
+    to: dollar,
+    bank: { rate: by.currency.rate.policyRatesPolicyRateAnchor.of(0.03875, 2026) },
+    seen: from.imfAr2026.at(
+      'Appendix II.9, pp. 19-23: Curaçao and Saint Maarten, row "Conventional peg", column "Exchange rate anchor, US dollar"',
+      2026,
+      note.monetaryRegime,
+    ),
+  }),
+
+  money: {
+    arrangement: by.money.arrangement.of({ peg: 1 }, 2026, {
+      at: 'Appendix II.9, pp. 19-23: Curaçao and Saint Maarten, row "Conventional peg", column "Exchange rate anchor, US dollar"',
+    }),
+  },
+
+  banks: {
+    badLoans: by.banks.badLoans.of(0.1120291223, 2022),
+    countryOwesBanksAbroad: by.banks.countryOwesBanksAbroad.of(66_550_000, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), all reporting countries (5A), counterparty SX',
+    }),
+  },
+
+  // Trade, and what is owned abroad
+
+  abroad: {
+    visitorsSpend: by.abroad.visitorsSpend.of(0.589126, 2025),
+    travellersSpend: by.abroad.travellersSpend.of(0.0384675, 2025),
+    sentHome: by.abroad.sentHome.of(0.0284742, 2023),
+    sentAway: by.abroad.sentAway.of(0.0618298, 2023),
+    exportsBilledIn: by.abroad.exportsBilledIn.of(
+      { USD: 0.924, EUR: 0.073, own: 0, other: 0.003 },
+      2023,
+    ),
+    importsBilledIn: by.abroad.importsBilledIn.of(
+      { USD: 0.822, EUR: 0.075, own: 0.101, other: 0.002 },
+      2023,
+    ),
+    earns: by.abroad.earns.of(
+      {
+        all: 0.006756,
+        direct: 0.001243,
+        shares: 0,
+        bonds: 0.00157,
+        loans: 0.0004001,
+        reserves: 0.003543,
+      },
+      2025,
+    ),
+    pays: by.abroad.pays.of(
+      { all: 0.02521, direct: 0.01145, shares: 0, bonds: 0.0126, loans: 0.00116 },
+      2025,
+    ),
+    countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
+    countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
+  },
+
+  links: {
+    sellsTo: table.links.sellsTo.SXM,
+    ownsCompaniesIn: joined(
+      by.links.ownsCompaniesIn.imfDip.of({ ABW: 27_360_000 }, 2024, {
+        at: 'IMF DIP, ABW, reported, INWD_D_NETLA_FALL_ALL, counterpart SXM, 2024',
+        note: 'SXM does not report, so this is what ABW reports.',
+      }),
+      by.links.ownsCompaniesIn.imfDip.of({ DOM: 2_200_000, MUS: -58000000 }, 2025, {
+        note: words('SXM does not report, so this is what ', {
+          DOM: 'DOM reports.',
+          MUS: 'MUS reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
+        }),
+      }),
+      by.links.ownsCompaniesIn.imfDip.of({ NLD: 153_600_000 }, 2023, {
+        at: 'IMF DIP, NLD, reported, INWD_D_NETLA_FALL_ALL, counterpart SXM, 2023',
+        note: 'SXM does not report, so this is what NLD reports. Many companies there only pass the money on to other countries.',
+      }),
+      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: -17840 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SXM, sum of 63 small pairs',
+      }),
+    ),
+  },
+
+  // What the country makes
+
+  economy: {
+    gdp: by.economy.gdp.worldBank.of(1_894_919_827, 2025),
+    gdpAtHomePrices: by.economy.gdpAtHomePrices.of(2_483_631_943, 2025),
+    growth: by.economy.growth.of(0.035, 2025),
+    inflation: by.economy.inflation.of(0.0219201011, 2017),
+    householdsBuy: by.economy.householdsBuy.unSnaMainAggregates.of(0.704784, 2024, {
+      note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 102.2% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
+    }),
+    investment: by.economy.investment.unSnaMainAggregates.of(0.315825, 2024, {
+      note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 102.2% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
+    }),
+    stateBuys: by.economy.stateBuys.unSnaMainAggregates.of(0.189482, 2024, {
+      note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 102.2% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
+    }),
+    exports: by.economy.exports.unSnaMainAggregates.of(0.700398, 2024, {
+      note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 102.2% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
+    }),
+    imports: by.economy.imports.unSnaMainAggregates.of(0.888845, 2024, {
+      note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 102.2% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
+    }),
+    resourceRents: by.economy.resourceRents.of(0, 2018),
+  },
+
+  industries: {
+    valueAdded: withRest(
+      by.industries.valueAdded.unAmaBranches.of({ agri: 0, construction: 0.023562 }, 2024),
+      estimatedBy(method.sectorUn),
+    ),
+  },
+
+  companies: {
+    profitsFromAbroad: by.companies.profitsFromAbroad.of(0.0036, 2023),
+  },
+
+  // Households and homes
+
+  households: {
+    mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
+    rent: estimatedBy(method.actualRentTotal),
+    rentByIncome: estimatedBy(method.actualRentFilled),
+    homes: estimatedBy(method.tenantsFilled),
+    povertyLine: estimatedBy(method.povertyLineGdp),
+    belowPovertyLine: by.households.belowPovertyLine.of(0.2225, 2025, {
+      note: note.belowPovertyLine10,
+    }),
+    electricity: by.households.electricity.of(1, 2024),
+  },
+
+  homes: {
+    tenure: by.homes.tenure.undataCensusHomes.of({ rent_market: 0.6066 }, 2011),
+  },
+});

@@ -331,7 +331,7 @@ export const afghanistan = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(17_778_508_880, 2024),
+    gdp: by.economy.gdp.worldBank.of(17_778_508_880, 2024),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(95_368_282_080, 2024),
     growth: by.economy.growth.of(0.018731928, 2024),
     inflation: by.economy.inflation.of(-0.06601185641, 2024),
@@ -340,7 +340,7 @@ export const afghanistan = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2362619581, 2024),
     exports: by.economy.exports.worldBank.of(0.1570275185, 2024),
     imports: by.economy.imports.worldBank.of(0.6806027324, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.40771, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.40771, 2025),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0.0043, 2021),

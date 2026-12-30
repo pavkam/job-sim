@@ -410,7 +410,7 @@ export const democraticRepublicOfTheCongo = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(92_833_570_210, 2025),
+    gdp: by.economy.gdp.worldBank.of(92_833_570_210, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(216_518_929_100, 2025),
     growth: by.economy.growth.of(0.05710718928, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.05467, 2031, {
@@ -438,7 +438,7 @@ export const democraticRepublicOfTheCongo = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1706336301, 2025),
     exports: by.economy.exports.worldBank.of(0.403639407, 2025),
     imports: by.economy.imports.worldBank.of(0.4472272035, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.37744, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.37744, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.9052, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0366, 2023),
     homes: estimatedBy(method.banksFill),
@@ -483,6 +483,8 @@ export const democraticRepublicOfTheCongo = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.3, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.19773, 2025),
   },
 
   farms: {

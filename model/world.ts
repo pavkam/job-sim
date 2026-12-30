@@ -1,0 +1,1535 @@
+/** The world as a whole: sums and means of all countries, and what is only known of all together. */
+import type { World } from './kit/country';
+import { GROUPS, INCOME_KINDS, INDUSTRIES, SPENDINGS, TAXES, TENTHS } from './kit/names';
+import {
+  dollarsAYear,
+  estimated,
+  index,
+  joined,
+  measured,
+  modelled,
+  months,
+  ofGdp,
+  people,
+  per100k,
+  ratio,
+  share,
+  words,
+  years,
+} from './kit/number';
+import { grid, row } from './kit/table';
+import * as method from './methods';
+import * as note from './notes';
+import * as from from './sources';
+import { worldSupply } from './work/supply';
+
+const columns = [
+  'farm_market',
+  'forest_fish',
+  'subsistence',
+  'farm_labour',
+  'metal_mach',
+  'craft_print',
+  'food_garment',
+  'plant_ops',
+  'assemblers',
+  'build_trades',
+  'elec_trades',
+  'drivers',
+  'labourers',
+  'refuse_other',
+  'sales',
+  'personal_serv',
+  'fast_food',
+  'cleaners',
+  'health_pro',
+  'health_assoc',
+  'teachers',
+  'care_personal',
+  'protect',
+  'clerks_gen',
+  'clerks_cust',
+  'clerks_num',
+  'clerks_other',
+  'sci_eng',
+  'ict_pro',
+  'bus_pro',
+  'legal_culture',
+  'tech_sci',
+  'bus_assoc',
+  'ict_tech',
+  'mgr_top',
+  'mgr_admin',
+  'mgr_prod',
+  'mgr_hosp',
+] as const;
+const columns2 = [
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'utilities',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+
+export const wholeWorld: World = {
+  name: 'World',
+  code: 'WLD',
+
+  // Who lives there
+
+  population: {
+    size: measured(people(8_216_360_214), from.worldBank.at('SP.POP.TOTL', 2025)),
+    ages: measured(
+      share({ '0_14': 0.244080578, '15_64': 0.6518796644, '65_plus': 0.1040397583 }),
+      from.worldBank.at(
+        {
+          '0_14': 'SP.POP.0014.TO.ZS',
+          '15_64': 'SP.POP.1564.TO.ZS',
+          '65_plus': 'SP.POP.65UP.TO.ZS',
+        },
+        2025,
+      ),
+    ),
+    yearsOfLife: modelled(
+      years(73.483),
+      from.wbWdiLifeExpectancy.at(
+        'World Bank WDI indicator SP.DYN.LE00.IN',
+        2024,
+        note.lifeExpectancy,
+      ),
+    ),
+    deathsOfWorkingAge: estimated(
+      per100k(346.3),
+      method.workingAgeDeathsFromAdultMortality,
+      from.wbWdiAdultMortality.at(
+        'World Bank WDI SP.DYN.AMRT.MA and SP.DYN.AMRT.FE (probability of dying between 15 and 60, per 1,000)',
+        2024,
+        note.workingAgeDeathRate,
+      ),
+    ),
+    suicides: modelled(
+      per100k(9.13),
+      from.wbWdiSuicide.at('World Bank WDI indicator SH.STA.SUIC.P5', 2021, note.suicideRate4),
+    ),
+  },
+
+  // Work and pay
+
+  work: {
+    force: modelled(
+      people(3_794_408_158),
+      from.iloModel.at(
+        'EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; classif1=AGE_YTHADULT_YGE15',
+        2025,
+        note.workforce,
+      ),
+    ),
+    employed: modelled(
+      people(3_606_520_455),
+      from.iloModel.at(
+        'EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; classif1=AGE_YTHADULT_YGE15',
+        2025,
+        note.employment,
+      ),
+    ),
+    unemployed: modelled(
+      share(0.049517),
+      from.iloModel.at(
+        'EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15',
+        2025,
+        note.unemploymentRate,
+      ),
+      method.unemploymentFromModelled,
+    ),
+    outForAYear: estimated(
+      share(0.263714),
+      method.worldWeightedMean,
+      from.workSurveys.at(
+        'mean of 180 countries weighted by employment (153 of them published, the rest our estimates)',
+        2025,
+        'The world as the weighted average of the countries in this project',
+      ),
+    ),
+    findWorkInAMonth: estimated(
+      share(0.123958),
+      method.worldWeightedMean,
+      from.teamLabourGroups.at(
+        'mean of 180 countries weighted by employment (35 of them published, the rest our estimates)',
+        2026,
+        'The world as the weighted average of the countries in this project',
+      ),
+    ),
+    takePart: modelled(
+      share(0.61002),
+      from.iloModel.at(
+        'EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; classif1=AGE_YTHADULT_YGE15',
+        2025,
+        note.participationRate,
+      ),
+    ),
+    forTheState: estimated(
+      share(0.123344),
+      method.worldWeightedMean,
+      from.workSurveys.at(
+        'mean of 180 countries weighted by employment (129 of them published, the rest our estimates)',
+        2025,
+        'The world as the weighted average of the countries in this project',
+      ),
+    ),
+    informal: estimated(
+      share(0.600545),
+      method.worldWeightedMean,
+      from.workSurveys.at(
+        'mean of 180 countries weighted by employment (135 of them published, the rest our estimates)',
+        2025,
+        'The world as the weighted average of the countries in this project',
+      ),
+    ),
+    averagePay: estimated(
+      dollarsAYear(13396.3),
+      method.worldWeightedMean,
+      from.ilostatEarnings.at(
+        'mean of 180 countries weighted by employment (96 of them published, the rest our estimates)',
+        2025,
+        'The world as the weighted average of the countries in this project',
+      ),
+    ),
+    readyForAi: estimated(
+      index(0.574),
+      method.aiPreparednessWorld,
+      from.imfAipi.at(
+        'from 181 countries weighted by workforce (World Bank SL.TLF.TOTL.IN, 2024)',
+        2023,
+        'Not a measured index: the world starts at 0.35 of the US start with the default slope 5.29.',
+      ),
+    ),
+    groups: estimated(
+      share(
+        row(GROUPS)([
+          0.254828, 0.089573, 0.188212, 0.195562, 0.08739, 0.047701, 0.101747, 0.034988,
+        ]),
+      ),
+      method.worldSum,
+      from.iloModel.at(
+        'sum over all 180 countries of employment_by_group x employment',
+        2025,
+        'Employment-weighted total of the country rows. Countries without ILO modelled estimates are left out.',
+      ),
+    ),
+    payOfGroups: estimated(
+      ratio(
+        row(GROUPS)([0.725533, 0.991864, 0.880235, 0.828639, 1.48044, 1.19501, 1.6275, 2.48344]),
+      ),
+      method.worldWeightedMean,
+      from.ilostatEarnings.at(
+        'mean of 180 countries weighted by employment (0 of them published, the rest our estimates)',
+        2025,
+        'The world as the weighted average of the countries in this project',
+      ),
+    ),
+  },
+
+  jobs: {
+    workers: joined(
+      estimated(
+        share(
+          row(columns)([
+            0.152865, 0.006714, 0.04874, 0.046508, 0.024265, 0.009325, 0.034521, 0.01797, 0.003492,
+            0.040796, 0.011456, 0.058178, 0.060598, 0.017184, 0.122095, 0.039668, 0.00691, 0.026889,
+            0.014131, 0.012442, 0.035241, 0.010347, 0.015229, 0.019253, 0.01127, 0.0112, 0.005978,
+            0.014809, 0.007717, 0.017724, 0.02153, 0.012304, 0.024598, 0.003064, 0.006793, 0.00836,
+            0.010468, 0.009367,
+          ]),
+        ),
+        method.worldSum,
+        from.iloModel.at(
+          'sum over all 180 countries of employment_by_occupation x employment',
+          2025,
+          'Employment-weighted total of the country rows.',
+        ),
+      ),
+      measured(
+        share({ doctors: 0.004123 }),
+        from.worldBank.at(
+          'SH.MED.PHYS.ZS Physicians per 1,000 people (World Bank WDI, from WHO and OECD), 2022, x SP.POP.TOTL',
+          2022,
+          note.employmentByOccupation2,
+        ),
+        method.detailPublishedCount,
+      ),
+      measured(
+        share({ primary_teach: 0.012615 }),
+        from.worldBank.at(
+          'SE.PRM.TCHR 2024 + SE.PRE.TCHR 2019 Teachers in primary and pre-primary education (number, World Bank WDI from UNESCO)',
+          2024,
+          'The newest count of each, from two different years: 33,918,816 primary teachers in 2024 and 11,578,915 pre-primary teachers in 2019, divided by all workers. The year of this record is the newer one. Teaching assistants and private-school teachers are counted differently between countries.',
+        ),
+        method.detailPublishedCount,
+      ),
+      estimated(
+        share({ nurses: 0.007328 }),
+        method.detailPublishedNurses,
+        from.worldBank.at(
+          'SH.MED.NUMW.P3 Nurses and midwives per 1,000 people (World Bank WDI, from WHO and OECD), 2022, x SP.POP.TOTL, x 0.84 (US ratio of ISCO 222 professionals to WHO personnel)',
+          2022,
+          note.employmentByOccupation13,
+        ),
+      ),
+    ),
+  },
+
+  // Who loses a job, and who leaves work
+
+  jobLoss: {
+    benefit: estimated(
+      share(0.445232),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 86% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    benefitMonths: estimated(
+      months(11.987),
+      method.worldWeightedMean,
+      from.ourFill.at(
+        'mean of 180 countries weighted by employment (50 of them published, the rest our estimates)',
+        2026,
+        'The world as the weighted average of the countries in this project',
+      ),
+    ),
+    benefitReaches: estimated(
+      share(0.345835),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 99% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    notice: estimated(
+      months({ y1: 1, y5: 1, y10: 1 }),
+      method.fillMedian,
+      from.wbEmployingWorkers.at(
+        'Median of 187 countries: all with a figure',
+        2019,
+        note.noticeMonths,
+      ),
+    ),
+    severance: estimated(
+      months({ y1: 0.495, y5: 2, y10: 3.846 }),
+      method.fillMedian,
+      from.wbEmployingWorkers.at(
+        'Median of 187 countries: all with a figure',
+        2019,
+        note.severanceMonths,
+      ),
+    ),
+    temporary: estimated(
+      share(0.1901),
+      method.fillMedian,
+      from.ilostatContracts.at(
+        'Median of 145 countries: all with a figure',
+        2025,
+        note.temporaryShare,
+      ),
+    ),
+    temporaryLasts: estimated(
+      months(6.49),
+      method.fillMedian,
+      from.eurostatContractLength.at(
+        'Median of 33 countries: all with a figure',
+        2025,
+        note.temporaryMonths,
+      ),
+    ),
+    shortTimeMonths: estimated(
+      months(0),
+      method.lawNotRead,
+      from.ourFill.at(
+        'All places together',
+        2026,
+        'Most workers of the world live where we know of no such law',
+      ),
+    ),
+  },
+
+  leavingWork: {
+    pension: estimated(
+      share(0.544966),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 87% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    pensionReaches: estimated(
+      share(0.898726),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 240 countries covering 100% of world GDP, filled countries counted; 100% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    disabilityReaches: estimated(
+      share(0.733037),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 240 countries covering 100% of world GDP, filled countries counted; 99% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    retireEarly: estimated(
+      share(0.04474),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 239 countries covering 100% of world GDP, filled countries counted; 81% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    retireEarlyYears: estimated(
+      years(1.92),
+      method.worldWorkforce,
+      from.cpsDws2026.at(
+        'Mean of 182 countries weighted by people at work (EMP_TEMP_SEX_AGE_NB_A)',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    leaveIll: estimated(
+      share(0.019857),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 239 countries covering 100% of world GDP, filled countries counted; 81% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    leaveIllYears: estimated(
+      years(17.31),
+      method.worldWorkforce,
+      from.cpsDws2026.at(
+        'Mean of 182 countries weighted by people at work (EMP_TEMP_SEX_AGE_NB_A)',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+  },
+
+  // The state
+
+  state: {
+    income: estimated(
+      ofGdp(0.262791),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 100% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    spends: estimated(
+      ofGdp(0.3709),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 100% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    onWelfare: estimated(
+      ofGdp(0.107691),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 84% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    onUnemployment: estimated(
+      ofGdp(0.00386543),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 68% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    onHealth: measured(ofGdp(0.06136353747), from.worldBank.at('SH.XPD.GHED.GD.ZS', 2023)),
+    onPolice: estimated(
+      ofGdp(0.00979302),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 40% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    onPrisons: estimated(
+      ofGdp(0.00166403),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 39% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    balance: estimated(
+      ofGdp(-0.0499156),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 100% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    debt: estimated(
+      ofGdp(0.937192),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 100% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    interestPaid: estimated(
+      share(0.030559),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 98% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    yearsUntilRepaid: estimated(
+      years(7.12),
+      method.worldWeighted,
+      from.imfFm2026apr.at(
+        'Mean of 73 countries in Tables A23 and A24 weighted by GDP, covering 95% of world GDP',
+        2026,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    trusted: estimated(
+      share(0.37784),
+      method.worldWeightedMean,
+      from.oecdTrustSurvey.at(
+        'mean of 218 countries weighted by population (32 of them published, the rest our estimates)',
+        2023,
+        'The world as the weighted average of the countries in this project',
+      ),
+    ),
+    stateOwesTo: estimated(
+      share({ abroad: 0.2542, central_bank: 0.1413, banks: 0.1996, funds: 0.2547, others: 0.1501 }),
+      method.debtHoldersWorld,
+      from.ourFill.at(
+        'Mean of 184 countries, weighted by public_debt x gdp; they owe 100% of what all states owe',
+        2025,
+        words(
+          '',
+          { abroad: 'Owed to owners outside the country whose state owes it. 73%', rest: '73%' },
+          ' of this debt is owed by countries that publish who holds it.',
+        ),
+      ),
+    ),
+    invests: estimated(
+      ofGdp(0.04514),
+      method.fillMedian,
+      from.oecdGovernmentAccounts.at(
+        'Median of 109 countries: all countries',
+        2024,
+        note.stateInvestmentShareGdp3,
+      ),
+    ),
+  },
+
+  taxation: {
+    brings: estimated(
+      ofGdp(
+        row(TAXES)([0.00702329, 0.0660223, 0.0662689, 0.0306201, 0.0709838, 0.0184182, 0.00345443]),
+      ),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 100% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+  },
+
+  // Money and banks
+
+  money: {
+    reservesIn: joined(
+      measured(
+        share({ USD: 0.56332, EUR: 0.206032, JPY: 0.0550308, GBP: 0.0466803, CNY: 0.0205988 }),
+        from.imfCofer.at(
+          'COFER G001 AFXRA CI_{cell} SHRO_PT 2026-Q3, divided by 100',
+          2026,
+          "Share of allocated reserves at the end of 2026-Q3; unallocated reserves are 0% since the IMF assigned all reserves to a currency in 2025Q3, and 10.89% of the total is the IMF's own imputation",
+        ),
+      ),
+      measured(
+        share({ other: 0.108339 }),
+        from.imfCofer.at(
+          'COFER G001 AFXRA SHRO_PT 2026-Q3, sum of CI_AUD CI_CAD CI_CHF CI_OTHC, divided by 100',
+          2026,
+          "Share of allocated reserves at the end of 2026-Q3; unallocated reserves are 0% since the IMF assigned all reserves to a currency in 2025Q3, and 10.89% of the total is the IMF's own imputation",
+        ),
+        method.reserveOther,
+      ),
+    ),
+  },
+
+  banks: {
+    capital: estimated(
+      share(0.0909),
+      method.banksFill,
+      from.wbBankCapital.at(
+        'median of the 150 measured countries of  in wb_bank_capital',
+        2025,
+        note.bankCapitalToAssets2,
+      ),
+    ),
+    capitalForRisk: estimated(
+      share(0.1856),
+      method.banksFill,
+      from.wbGfddCapital.at(
+        'median of the 137 measured countries of  in wb_gfdd_capital',
+        2025,
+        note.bankCapitalToRiskAssets2,
+      ),
+    ),
+    badLoans: estimated(
+      share(0.019891),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 97% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    officeLoans: estimated(
+      ofGdp(0.13338),
+      method.worldWeightedMean,
+      from.worldBank.at(
+        'mean of 215 countries weighted by gdp (0 of them published, the rest our estimates)',
+        2026,
+        'The world as the weighted average of the countries in this project',
+      ),
+    ),
+    officesEmpty: estimated(
+      share(0.104729),
+      method.worldWeightedMean,
+      from.shillingVacancy1992.at(
+        'mean of 215 countries weighted by gdp (1 of them published, the rest our estimates)',
+        2025,
+        'The world as the weighted average of the countries in this project',
+      ),
+    ),
+  },
+
+  // Trade, and what is owned abroad
+
+  abroad: {
+    inWhatHouseholdsBuy: estimated(
+      share(0.3466),
+      method.fillMedian,
+      from.ourFill.at(
+        'Median of 49 countries: all countries with a FIGARO table',
+        2024,
+        note.consumptionImportShare,
+      ),
+    ),
+    sentHome: measured(
+      ofGdp(0.00838),
+      from.worldBank.at('WDI BX.TRF.PWKR.DT.GD.ZS 2025, divided by 100', 2025),
+    ),
+    sentAway: measured(
+      ofGdp(0.00564521),
+      from.worldBank.at('WDI BM.TRF.PWKR.CD.DT 2025 divided by WDI NY.GDP.MKTP.CD 2025', 2025),
+      method.remittancesOutShare,
+    ),
+    exportsBilledIn: estimated(
+      share({ USD: 0.9128, EUR: 0.03433, own: 0.01557, other: 0.03731 }),
+      method.billedFill,
+      from.invoicing2025.at('median of 75 countries: all countries', 2023, note.exportsBilledIn4),
+    ),
+    importsBilledIn: estimated(
+      share({ USD: 0.8161, EUR: 0.08794, own: 0.02448, other: 0.0715 }),
+      method.billedFill,
+      from.invoicing2025.at('median of 73 countries: all countries', 2023, note.importsBilledIn4),
+    ),
+    soldAtWorldPrice: measured(
+      share({ fuel: 0.0851, metals: 0.031, food: 0.0683 }),
+      from.wbWorldPriceGoods.at(
+        words(
+          'World Bank ',
+          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2023, 2024, 2025',
+        ),
+        2025,
+      ),
+      method.worldPriceShare,
+    ),
+    boughtAtWorldPrice: measured(
+      share({ fuel: 0.1014, metals: 0.0374, food: 0.0708 }),
+      from.wbWorldPriceGoods.at(
+        words(
+          'World Bank ',
+          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2023, 2024, 2025',
+        ),
+        2025,
+      ),
+      method.worldPriceShare,
+    ),
+  },
+
+  // What the country makes
+
+  economy: {
+    gdp: measured(dollarsAYear(118_618_878_700_000), from.worldBank.at('NY.GDP.MKTP.CD', 2025)),
+    gdpAtHomePrices: measured(
+      dollarsAYear(211_714_173_700_000),
+      from.worldBank.at('NY.GDP.MKTP.PP.CD', 2025),
+    ),
+    growth: measured(share(0.02949301818), from.worldBank.at('NY.GDP.MKTP.KD.ZG', 2025)),
+    inflation: measured(share(0.03172530343), from.worldBank.at('FP.CPI.TOTL.ZG', 2025)),
+    householdsBuy: estimated(
+      ofGdp(0.567259),
+      method.worldOfAccounts,
+      from.unSnaMainAggregates.at(
+        'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: Household consumption expenditure (including Non-profit institutions serving households) / Gross Domestic Product (GDP), 2024',
+        2024,
+        'The world is the sum of the countries that the UN lists. All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 99.5% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
+      ),
+    ),
+    investment: estimated(
+      ofGdp(0.254168),
+      method.worldOfAccounts,
+      from.unSnaMainAggregates.at(
+        'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: Gross fixed capital formation (including Acquisitions less disposals of valuables) / Gross Domestic Product (GDP), 2024',
+        2024,
+        'The world is the sum of the countries that the UN lists. All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 99.5% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
+      ),
+    ),
+    stateBuys: estimated(
+      ofGdp(0.165959),
+      method.worldOfAccounts,
+      from.unSnaMainAggregates.at(
+        'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: General government final consumption expenditure / Gross Domestic Product (GDP), 2024',
+        2024,
+        'The world is the sum of the countries that the UN lists. All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 99.5% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
+      ),
+    ),
+    exports: estimated(
+      ofGdp(0.287375),
+      method.worldOfAccounts,
+      from.unSnaMainAggregates.at(
+        'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: Exports of goods and services / Gross Domestic Product (GDP), 2024',
+        2024,
+        'The world is the sum of the countries that the UN lists. All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 99.5% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
+      ),
+    ),
+    imports: estimated(
+      ofGdp(0.279421),
+      method.worldOfAccounts,
+      from.unSnaMainAggregates.at(
+        'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: Imports of goods and services / Gross Domestic Product (GDP), 2024',
+        2024,
+        'The world is the sum of the countries that the UN lists. All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 99.5% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
+      ),
+    ),
+    goesToWorkers: estimated(
+      ofGdp(0.537245),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 99% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    homes: estimated(
+      ofGdp(1.2237),
+      method.banksFill,
+      from.eurostatNfaDwellings.at(
+        'median of the 28 measured countries in this file',
+        2025,
+        note.dwellingsStock,
+      ),
+    ),
+    wearOfHomes: estimated(
+      share(0.0256),
+      method.banksFill,
+      from.eurostatNfaDwellings.at(
+        'median of the 28 measured countries in this file',
+        2025,
+        note.dwellingsWear,
+      ),
+    ),
+    slumpsLast: estimated(
+      months(36),
+      method.fillMedian,
+      from.wbGrowthHistory.at('Median of 203 countries: all with a figure', 2025, note.slumpMonths),
+    ),
+    miningIsFuel: modelled(
+      share(0.752),
+      from.oecdTiva2026Mining.at('VALU, B05_06 and B07_08, partner W, 2024', 2024),
+      method.miningFuelShare,
+    ),
+  },
+
+  industries: {
+    valueAdded: joined(
+      estimated(
+        ofGdp({ agri: 0.040872, construction: 0.055319 }),
+        method.worldOfAccounts,
+        from.unAmaBranches.at(
+          words(
+            'UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 ',
+            { agri: 'A-B,', construction: 'F,' },
+            ' over GDP, 2024',
+          ),
+          2024,
+          'The world is the sum of the countries that the UN lists.',
+        ),
+      ),
+      estimated(
+        ofGdp(
+          row(columns2)([
+            0.02642, 0.025633, 0.022821, 0.035953, 0.038542, 0.025299, 0.026261, 0.054251, 0.062124,
+            0.026402, 0.019579, 0.0055366, 0.01607, 0.04763, 0.041777, 0.007145, 0.099581,
+            0.0098392, 0.03421, 0.034456, 0.06223, 0.052224, 0.047167, 0.010636, 0.012374, 0.013872,
+          ]),
+        ),
+        method.sectorUn,
+        from.unAmaBranches.at(
+          words(
+            'UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 ',
+            {
+              'mining utilities': 'C-E less D,',
+              'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh': 'D,',
+              'wholesale retail hotels food_service': 'G-H,',
+              'transport logistics info_comms': 'I,',
+              rest: 'J-P,',
+            },
+            ' over GDP, 2024',
+          ),
+          2024,
+          words('The world is the sum of the countries that the UN lists. ', {
+            'mining utilities':
+              'Mining and utilities together are 5.3% of GDP. What the ground earns is 2.1% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 2.6%.',
+            'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+              'The branch, manufacturing, is 15.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+            'wholesale retail hotels food_service':
+              'The branch, trade, hotels and restaurants, is 13.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+            'transport logistics info_comms':
+              'The branch, transport and communication, is 9.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+            rest: 'The branch, all other services, is 42.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          }),
+        ),
+      ),
+    ),
+    paysEmployees: estimated(
+      ratio(
+        row(INDUSTRIES)([
+          0.1637, 0.1682, 0.3966, 0.4015, 0.344, 0.4582, 0.4486, 0.3104, 0.5502, 0.4716, 0.4528,
+          0.4251, 0.5671, 0.4968, 0.5755, 0.4883, 0.4492, 0.3912, 0.05277, 0.5563, 0.6443, 0.5932,
+          0.7591, 0.8338, 0.7582, 0.8698, 0.5421, 0.6406,
+        ]),
+      ),
+      method.kindPayWorld,
+      from.oursKindSum.at('All 214 countries together', 2026),
+    ),
+    workForThemselves: estimated(
+      share(
+        row(INDUSTRIES)([
+          0.8675, 0.2104, 0.3939, 0.4162, 0.1956, 0.2587, 0.1011, 0.1035, 0.3604, 0.3606, 0.5811,
+          0.4853, 0.1378, 0.1165, 0.4526, 0.1211, 0.07273, 0.06758, 0.3314, 0.273, 0.2592, 0.1639,
+          0.008942, 0.05378, 0.08816, 0.05611, 0.2611, 0.3879,
+        ]),
+      ),
+      method.kindPayWorld,
+      from.oursKindSum.at('All 214 countries together', 2026),
+    ),
+    workers: estimated(
+      share(
+        row(INDUSTRIES)([
+          0.255517, 0.0061242, 0.021037, 0.0463496, 0.0205721, 0.0238474, 0.0201359, 0.00960637,
+          0.0861392, 0.0208153, 0.122278, 0.0385047, 0.0137621, 0.00554627, 0.0359188, 0.0150105,
+          0.0137062, 0.00233982, 0.00599464, 0.00689192, 0.0145514, 0.0242904, 0.044585, 0.0503813,
+          0.031304, 0.0115284, 0.00873062, 0.0445323,
+        ]),
+      ),
+      method.worldWeightedMean,
+      from.workSurveys.at(
+        words(
+          'mean of 180 countries weighted by employment ',
+          {
+            'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh transport logistics wholesale retail hotels food_service':
+              '(0',
+            'construction info_comms real_estate admin_support': '(2',
+            rest: '(1',
+          },
+          ' of them published, the rest our estimates)',
+        ),
+        2026,
+        'The world as the weighted average of the countries in this project',
+      ),
+    ),
+    buysFrom: worldSupply,
+    soldToHouseholds: estimated(
+      share(
+        row(INDUSTRIES)([
+          0.1905, 0.0061618, 0.43624, 0.12, 0.063648, 0.0121, 0.063296, 0.2684, 0.0054678, 0.19958,
+          0.66177, 0.17979, 0.043061, 0.72449, 0.80185, 0.156, 0.25293, 0.57483, 0.70448, 0.026069,
+          0.02317, 0.099426, 0.013574, 0.1694, 0.20053, 0.24996, 0.48571, 0.50043,
+        ]),
+      ),
+      method.fillMedian,
+      from.ourFill.at(
+        words(
+          'Median of ',
+          {
+            'mining mfg_light mfg_process mfg_elec_veh utilities retail transport logistics real_estate personal_household':
+              '46 countries: all 46',
+            rest: '47 countries: all 47',
+          },
+          ' countries with an input-output table',
+        ),
+        2020,
+        note.sectorHouseholdShare,
+      ),
+    ),
+    soldAbroad: estimated(
+      share(
+        row(INDUSTRIES)([
+          0.13644, 0.26841, 0.24778, 0.31445, 0.34219, 0.39454, 0.38733, 0.013896, 0.0019147,
+          0.18262, 0.18262, 0.28617, 0.19119, 0.1396, 0.1396, 0.17702, 0.082368, 0.082368, 0.015217,
+          0.19829, 0.19829, 0.19829, 0.0027519, 0.018244, 0.0056659, 0.0056659, 0.091648, 0.020706,
+        ]),
+      ),
+      method.fillMedian,
+      from.ourFill.at(
+        words('Median of ', { mining: '82', rest: '83' }, ' countries: all countries'),
+        2022,
+        note.sectorExportShare,
+      ),
+    ),
+    buildsFor: estimated(
+      share({ homes_new: 0.233, homes_renovation: 0.173, business: 0.417, state: 0.178 }),
+      method.constructionShareFill,
+      from.eurostatNamaA64P5.at(
+        'Median of the 35 measured countries of all income levels, scaled so that the four add up to 1 (they added up to 0.928)',
+        2023,
+        note.constructionShareByBuyer2,
+      ),
+    ),
+    capital: estimated(
+      ratio(
+        row(INDUSTRIES)([
+          3.6387, 3.9722, 1.9083, 1.9083, 1.9083, 1.9083, 1.9083, 5.9051, 0.9526, 0.9961, 0.9961,
+          3.8993, 3.8993, 1.3136, 1.3136, 1.5089, 0.8191, 0.8191, 1.2931, 0.9402, 0.9402, 1.2988,
+          5.9259, 1.5478, 1.0873, 1.0873, 2.6843, 1.0132,
+        ]),
+      ),
+      method.capitalFill,
+      from.eurostatNfaIndustry.at(
+        words('Median of ', {
+          agri: '35 measured countries in Europe and the OECD for this kind (3.6387)',
+          mining: '34 measured countries in Europe and the OECD for this kind (3.9722)',
+          utilities: '30 measured countries in Europe and the OECD for this kind (5.9051)',
+          construction: '35 measured countries in Europe and the OECD for this kind (0.9526)',
+          'wholesale retail': '34 measured countries in Europe and the OECD for this kind (0.9961)',
+          'transport logistics':
+            '35 measured countries in Europe and the OECD for this kind (3.8993)',
+          'hotels food_service':
+            '34 measured countries in Europe and the OECD for this kind (1.3136)',
+          info_comms: '35 measured countries in Europe and the OECD for this kind (1.5089)',
+          'banking insurance':
+            '35 measured countries in Europe and the OECD for this kind (0.8191)',
+          real_estate: '35 measured countries in Europe and the OECD for this kind (1.2931)',
+          'legal_account prof_other':
+            '34 measured countries in Europe and the OECD for this kind (0.9402)',
+          admin_support: '33 measured countries in Europe and the OECD for this kind (1.2988)',
+          public_admin: '35 measured countries in Europe and the OECD for this kind (5.9259)',
+          education: '35 measured countries in Europe and the OECD for this kind (1.5478)',
+          'health social_care':
+            '35 measured countries in Europe and the OECD for this kind (1.0873)',
+          arts_sport: '34 measured countries in Europe and the OECD for this kind (2.6843)',
+          personal_household: '24 measured countries in Europe and the OECD for this kind (1.0132)',
+          rest: '35 measured countries in Europe and the OECD for this kind (1.9083)',
+        }),
+        2023,
+        note.capitalPerValueAdded,
+      ),
+    ),
+    payForWhatMachinesCanDo: estimated(
+      share(
+        row(INDUSTRIES)([
+          0.0611, 0.0933, 0.0753, 0.1091, 0.0631, 0.1129, 0.0878, 0.0589, 0.119, 0.1259, 0.1729,
+          0.1239, 0.1314, 0.1618, 0.1577, 0.1103, 0.1237, 0.0686, 0.0266, 0.1408, 0.1282, 0.1842,
+          0.265, 0.2969, 0.2173, 0.328, 0.138, 0.2442,
+        ]),
+      ),
+      method.automatableCost,
+      from.eurostatNaioEu27.at(
+        words(
+          'naio_10_cp1700, EU27_2020, 2022, stk_flow TOTAL: D1 / P1 of CPA ',
+          {
+            agri: 'A01+A02+A03;',
+            mining: 'B;',
+            mfg_food: 'C10-12;',
+            mfg_light: 'C13-15+C16+C17+C18+C31_32;',
+            mfg_process: 'C19+C20+C21+C22+C23;',
+            mfg_metal: 'C24+C25+C28+C33;',
+            mfg_elec_veh: 'C26+C27+C29+C30;',
+            utilities: 'D+E36+E37-39;',
+            construction: 'F;',
+            wholesale: 'G46;',
+            retail: 'G45+G47;',
+            transport: 'H49+H50+H51;',
+            logistics: 'H52+H53;',
+            info_comms: 'J58+J59_60+J61+J62_63;',
+            banking: 'K64+K66;',
+            insurance: 'K65;',
+            real_estate: 'L68A+L68B;',
+            legal_account: 'M69_70;',
+            prof_other: 'M71+M72+M73+M74_75;',
+            admin_support: 'N77+N78+N79+N80-82;',
+            public_admin: 'O;',
+            education: 'P;',
+            health: 'Q86;',
+            social_care: 'Q87_88;',
+            arts_sport: 'R90-92+R93;',
+            personal_household: 'S94+S95+S96+T;',
+            rest: 'I;',
+          },
+          ' times exposure of its workers (EMP_TEMP_SEX_OCU_EC2_NB_A, newest survey since 2019 of 8 EU countries: AUT CYP CZE FRA GRC ITA PRT SVK)',
+        ),
+        2022,
+        words(
+          '',
+          {
+            agri: 'Pay is 10% of what it sells; its workers are 19% exposed to AI and 50% to robots, 60%',
+            mining:
+              'Pay is 15% of what it sells; its workers are 27% exposed to AI and 49% to robots, 63%',
+            mfg_food:
+              'Pay is 12% of what it sells; its workers are 25% exposed to AI and 51% to robots, 64%',
+            mfg_light:
+              'Pay is 17% of what it sells; its workers are 25% exposed to AI and 51% to robots, 63%',
+            mfg_process:
+              'Pay is 11% of what it sells; its workers are 29% exposed to AI and 42% to robots, 59%',
+            mfg_metal:
+              'Pay is 19% of what it sells; its workers are 27% exposed to AI and 46% to robots, 61%',
+            mfg_elec_veh:
+              'Pay is 15% of what it sells; its workers are 29% exposed to AI and 41% to robots, 58%',
+            utilities:
+              'Pay is 10% of what it sells; its workers are 31% exposed to AI and 38% to robots, 57%',
+            construction:
+              'Pay is 19% of what it sells; its workers are 23% exposed to AI and 51% to robots, 62%',
+            wholesale:
+              'Pay is 23% of what it sells; its workers are 35% exposed to AI and 29% to robots, 54%',
+            retail:
+              'Pay is 30% of what it sells; its workers are 30% exposed to AI and 39% to robots, 57%',
+            transport:
+              'Pay is 19% of what it sells; its workers are 27% exposed to AI and 54% to robots, 67%',
+            logistics:
+              'Pay is 21% of what it sells; its workers are 37% exposed to AI and 38% to robots, 61%',
+            hotels:
+              'The EU27 table does not split CPA I: its ratios are used. Pay is 28% of what it sells; its workers are 32% exposed to AI and 39% to robots, 58%',
+            food_service:
+              'The EU27 table does not split CPA I: its ratios are used. Pay is 28% of what it sells; its workers are 29% exposed to AI and 39% to robots, 57%',
+            info_comms:
+              'Pay is 24% of what it sells; its workers are 38% exposed to AI and 12% to robots, 46%',
+            banking:
+              'Pay is 25% of what it sells; its workers are 40% exposed to AI and 16% to robots, 50%',
+            insurance:
+              'Pay is 13% of what it sells; its workers are 42% exposed to AI and 17% to robots, 52%',
+            real_estate:
+              'Pay is 5% of what it sells; its workers are 37% exposed to AI and 23% to robots, 52%',
+            legal_account:
+              'The EU27 table does not split CPA M69_70: its ratios are used. Pay is 29% of what it sells; its workers are 41% exposed to AI and 13% to robots, 49%',
+            prof_other:
+              'Head offices (M70) are not published apart in the EU27 table and are left out. Pay is 28% of what it sells; its workers are 38% exposed to AI and 14% to robots, 46%',
+            admin_support:
+              'Pay is 31% of what it sells; its workers are 29% exposed to AI and 44% to robots, 60%',
+            public_admin:
+              'Pay is 49% of what it sells; its workers are 37% exposed to AI and 27% to robots, 54%',
+            education:
+              'Pay is 64% of what it sells; its workers are 36% exposed to AI and 16% to robots, 46%',
+            health:
+              'Pay is 44% of what it sells; its workers are 37% exposed to AI and 20% to robots, 49%',
+            social_care:
+              'Pay is 60% of what it sells; its workers are 31% exposed to AI and 35% to robots, 55%',
+            arts_sport:
+              'Pay is 27% of what it sells; its workers are 37% exposed to AI and 21% to robots, 50%',
+            personal_household:
+              'Pay is 41% of what it sells; its workers are 27% exposed to AI and 45% to robots, 60%',
+          },
+          ' to one or the other. Employees only: the self-employed are not in D1.',
+        ),
+      ),
+    ),
+    payForWhatIsScarce: estimated(
+      share(
+        row(INDUSTRIES)([
+          0.589, 0.5554, 0.2465, 0.0792, 0.2411, 0.0635, 0.0237, 0.3685, 0.0483, 0.0554, 0.0907,
+          0.1142, 0.0483, 0.0984, 0.0984, 0.0302, 0.029, 0.0254, 0.6821, 0.0426, 0.0418, 0.0422,
+          0.0361, 0.0268, 0.0308, 0.0444, 0.0553, 0.0519,
+        ]),
+      ),
+      method.scarceCost,
+      from.eurostatNaioEu27.at(
+        words(
+          'naio_10_cp1700, EU27_2020, 2022, stk_flow TOTAL: rows A01 A02 A03 B C19 D E36 L68A L68B into CPA ',
+          {
+            agri: 'A01+A02+A03, plus its own B2A3G,',
+            mining: 'B, plus its own B2A3G,',
+            mfg_food: 'C10-12,',
+            mfg_light: 'C13-15+C16+C17+C18+C31_32,',
+            mfg_process: 'C19+C20+C21+C22+C23,',
+            mfg_metal: 'C24+C25+C28+C33,',
+            mfg_elec_veh: 'C26+C27+C29+C30,',
+            utilities: 'D+E36+E37-39,',
+            construction: 'F,',
+            wholesale: 'G46,',
+            retail: 'G45+G47,',
+            transport: 'H49+H50+H51,',
+            logistics: 'H52+H53,',
+            info_comms: 'J58+J59_60+J61+J62_63,',
+            banking: 'K64+K66,',
+            insurance: 'K65,',
+            real_estate: 'L68A+L68B, plus its own B2A3G,',
+            legal_account: 'M69_70,',
+            prof_other: 'M71+M72+M73+M74_75,',
+            admin_support: 'N77+N78+N79+N80-82,',
+            public_admin: 'O,',
+            education: 'P,',
+            health: 'Q86,',
+            social_care: 'Q87_88,',
+            arts_sport: 'R90-92+R93,',
+            personal_household: 'S94+S95+S96+T,',
+            rest: 'I,',
+          },
+          ' over P1',
+        ),
+        2022,
+        words('Natural and place-bound inputs ', {
+          agri: '19% of what it sells, own surplus (rent of land or deposits) 40%.',
+          mining: '15% of what it sells, own surplus (rent of land or deposits) 40%.',
+          mfg_food: '25% of what it sells.',
+          mfg_light: '8% of what it sells.',
+          mfg_process: '24% of what it sells.',
+          'mfg_metal wholesale arts_sport': '6% of what it sells.',
+          mfg_elec_veh: '2% of what it sells.',
+          utilities: '37% of what it sells.',
+          'construction logistics personal_household': '5% of what it sells.',
+          retail: '9% of what it sells.',
+          transport: '11% of what it sells.',
+          'hotels food_service': '10% of what it sells.',
+          real_estate: '4% of what it sells, own surplus (rent of land or deposits) 64%.',
+          'legal_account prof_other admin_support public_admin social_care': '4% of what it sells.',
+          rest: '3% of what it sells.',
+        }),
+      ),
+    ),
+  },
+
+  companies: {
+    debt: estimated(
+      ofGdp(0.534),
+      method.companyDebtFill,
+      from.imfGddCompanies.at(
+        'median of the 86 countries in the IMF Global Debt Database (F3T4_S11_POGDP_PT, latest year)',
+        2024,
+        note.companyDebt2,
+      ),
+    ),
+    bankLoans: estimated(
+      ofGdp(0.3923),
+      method.bankLoansCompaniesCredit,
+      from.wbBankCredit.at(
+        'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, 91.2% of GDP in 2024, times 0.4303, the median part that companies owe in 29 countries',
+        2024,
+        note.bankLoansCompanies2,
+      ),
+    ),
+    loanRate: estimated(
+      share(0.0803),
+      method.banksFill,
+      from.wbLendingRate.at(
+        'median of the 155 measured countries in this file',
+        2025,
+        note.lendingRateCompanies,
+      ),
+    ),
+    cash: estimated(
+      ofGdp(0.2333),
+      method.banksFill,
+      from.eurostatFinAccounts.at(
+        'median of the 43 measured countries in this file',
+        2025,
+        note.companyCash2,
+      ),
+    ),
+    profitsOwnedAbroad: estimated(
+      share(0.0574),
+      method.profitOwnedAbroadFill,
+      from.imfPayments.at(
+        'median of the 151 countries with a measured share',
+        2023,
+        note.profitOwnedAbroad2,
+      ),
+    ),
+    profitsFromAbroad: estimated(
+      ofGdp(0.0422),
+      method.profitReceivedAbroadFill,
+      from.imfPayments.at(
+        'equity income received by the 160 measured countries over their GDP',
+        2023,
+        'For the world as a whole, what is received from abroad equals what is paid abroad, so this is also the share of world GDP that leaves its country as profit.',
+      ),
+    ),
+    marketValue: measured(
+      ofGdp(1.48419),
+      from.worldBank.at(
+        'WDI CM.MKT.LCAP.GD.ZS (World Federation of Exchanges), 2025, divided by 100',
+        2025,
+      ),
+    ),
+    lostToCrime: estimated(
+      ofGdp(0.0000636382),
+      method.worldWeightedMean,
+      from.bkaPks2024T07.at(
+        'mean of 215 countries weighted by gdp (0 of them published, the rest our estimates)',
+        2024,
+        'The world as the weighted average of the countries in this project',
+      ),
+    ),
+    theftInsured: estimated(
+      ofGdp(0.000106858),
+      method.worldWeightedMean,
+      from.bkaPks2024T07.at(
+        'mean of 215 countries weighted by gdp (0 of them published, the rest our estimates)',
+        2024,
+        'The world as the weighted average of the countries in this project',
+      ),
+    ),
+    capital: estimated(
+      ratio(1.8178),
+      method.capitalFill,
+      from.eurostatNfaIndustry.at(
+        'Median of 35 measured countries in Europe and the OECD (1.8178)',
+        2023,
+        note.businessCapitalToGdp,
+      ),
+    ),
+  },
+
+  // Households and homes
+
+  households: {
+    income: estimated(
+      share(
+        row(TENTHS)([
+          0.0315458, 0.0453526, 0.0552229, 0.0646126, 0.07457, 0.0859092, 0.0998025, 0.118888,
+          0.150351, 0.27376,
+        ]),
+      ),
+      method.worldWorkforce,
+      from.ourFill.at(
+        'Mean weighted by people at work of 236 countries covering 100% of the world workforce, filled countries counted; 97% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    inequality: estimated(
+      share(0.362235),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 96% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    wealth: estimated(
+      share(
+        row(TENTHS)([
+          0.0045883, 0.0070761, 0.010913, 0.017704, 0.028881, 0.046403, 0.071596, 0.12123, 0.1959,
+          0.49571,
+        ]),
+      ),
+      method.fillMedian,
+      from.ourFill.at(
+        'Median share of this tenth over 27 measured countries: all countries',
+        2025,
+        note.wealthShareByBand,
+      ),
+    ),
+    spend: estimated(
+      share(
+        row(TENTHS)([
+          0.0434183, 0.0666842, 0.0649493, 0.0757071, 0.0848769, 0.0962647, 0.102782, 0.121059,
+          0.128556, 0.215703,
+        ]),
+      ),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 42% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    save: estimated(
+      share(
+        row(TENTHS)([
+          -0.466006, -0.466006, -0.0744623, -0.0744623, 0.0101887, 0.0101887, 0.119691, 0.119691,
+          0.327348, 0.327348,
+        ]),
+      ),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 15% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    payTaxes: estimated(
+      share(
+        row(TENTHS)([
+          0.012598, 0.018111, 0.023797, 0.027843, 0.049684, 0.057239, 0.089952, 0.10715, 0.21754,
+          0.39609,
+        ]),
+      ),
+      method.taxProgressivity,
+      from.ourFill.at(
+        'Income share of this tenth times the median of (income tax share / income share) over 16 measured countries, all countries',
+        2025,
+        note.taxShareByBand2,
+      ),
+    ),
+    savingsLast: estimated(
+      months(1.86875),
+      method.worldWeightedMean,
+      from.wbFindex.at(
+        'mean of 218 countries weighted by population (0 of them published, the rest our estimates)',
+        2024,
+        'The world as the weighted average of the countries in this project',
+      ),
+    ),
+    mortgages: estimated(
+      ofGdp(0.343325),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 94% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    otherDebt: estimated(
+      ofGdp(0.223335),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 94% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+    mortgagesUnpaid: estimated(
+      share(0.0268779),
+      method.worldWeightedMean,
+      from.worldBank.at(
+        'mean of 218 countries weighted by population (30 of them published, the rest our estimates)',
+        2026,
+        'The world as the weighted average of the countries in this project',
+      ),
+    ),
+    eatOutCheaply: estimated(
+      share(row(TENTHS)([0.5, 0.5, 0.499, 0.499, 0.469, 0.469, 0.444, 0.444, 0.401, 0.401])),
+      method.eatingOutCheapFill,
+      from.blsCeSeries.at(
+        words('Mean of the United States ', {
+          'd3 d4':
+            '(0.555, BLS CE) and the United Kingdom (0.442, ONS Family Spending, source ons_family_spending) for fifth 2',
+          'd5 d6':
+            '(0.56, BLS CE) and the United Kingdom (0.378, ONS Family Spending, source ons_family_spending) for fifth 3',
+          'd7 d8':
+            '(0.522, BLS CE) and the United Kingdom (0.367, ONS Family Spending, source ons_family_spending) for fifth 4',
+          'd9 d10':
+            '(0.476, BLS CE) and the United Kingdom (0.325, ONS Family Spending, source ons_family_spending) for fifth 5',
+          rest: '(0.574, BLS CE) and the United Kingdom (0.425, ONS Family Spending, source ons_family_spending) for fifth 1',
+        }),
+        2023,
+        note.eatingOutCheapShareByBand,
+      ),
+    ),
+    rent: estimated(
+      share(0.0361136),
+      method.worldWeighted,
+      from.ourFill.at(
+        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 100% has a published figure',
+        2025,
+        'Calculated by us, not published for the world',
+      ),
+    ),
+  },
+
+  baskets: {
+    spending: estimated(
+      share(
+        grid(SPENDINGS)({
+          d1: [0.001, 0.22, 0.017, 0.015, 0.255, 0.083, 0.008, 0.118, 0.045, 0.205, 0.034],
+          d2: [0.001, 0.22, 0.017, 0.015, 0.255, 0.083, 0.008, 0.118, 0.045, 0.205, 0.034],
+          d3: [0.002, 0.195, 0.019, 0.011, 0.247, 0.072, 0.011, 0.119, 0.07, 0.22, 0.033],
+          d4: [0.002, 0.195, 0.019, 0.011, 0.247, 0.072, 0.011, 0.119, 0.07, 0.22, 0.033],
+          d5: [0.001, 0.18, 0.023, 0.013, 0.224, 0.062, 0.011, 0.126, 0.079, 0.242, 0.037],
+          d6: [0.001, 0.18, 0.023, 0.013, 0.224, 0.062, 0.011, 0.126, 0.079, 0.242, 0.037],
+          d7: [0.002, 0.169, 0.028, 0.015, 0.209, 0.057, 0.011, 0.126, 0.095, 0.246, 0.042],
+          d8: [0.002, 0.169, 0.028, 0.015, 0.209, 0.057, 0.011, 0.126, 0.095, 0.246, 0.042],
+          d9: [0.003, 0.152, 0.038, 0.017, 0.185, 0.045, 0.013, 0.124, 0.123, 0.247, 0.053],
+          d10: [0.003, 0.152, 0.038, 0.017, 0.185, 0.045, 0.013, 0.124, 0.123, 0.247, 0.053],
+        }),
+      ),
+      method.spendingShareFill,
+      from.eurostatHbs.at(
+        words('Median of the 34 measured countries of all income levels for fifth ', {
+          'd1 d2': '1, scaled so that the kinds add up to 1 (they added up to 0.954)',
+          'd3 d4': '2, scaled so that the kinds add up to 1 (they added up to 0.978)',
+          'd5 d6': '3, scaled so that the kinds add up to 1 (they added up to 0.966)',
+          'd7 d8': '4, scaled so that the kinds add up to 1 (they added up to 0.978)',
+          'd9 d10': '5, scaled so that the kinds add up to 1 (they added up to 0.983)',
+        }),
+        2020,
+        note.spendingShareByBand3,
+      ),
+    ),
+    byIndustry: estimated(
+      ratio(
+        grid(INDUSTRIES)({
+          d1: [
+            1.182, 1, 1.183, 0.7275, 0.9143, 0.7253, 0.5064, 1.391, 0.6393, 0.9275, 0.9275, 0.814,
+            1, 0.4364, 0.7046, 1.025, 0.9992, 0.6473, 1.231, 0.9934, 1, 0.4677, 1, 0.3717, 0.7988,
+            0.5785, 0.8854, 0.9474,
+          ],
+          d2: [
+            1.159, 1, 1.161, 0.7275, 0.9143, 0.7253, 0.5064, 1.391, 0.6393, 0.9206, 0.9206, 0.814,
+            1, 0.4015, 0.7015, 1.025, 0.9992, 0.6473, 1.243, 0.9934, 1, 0.4677, 1, 0.3717, 0.7988,
+            0.5785, 0.8854, 0.9474,
+          ],
+          d3: [
+            1.088, 1, 1.083, 0.841, 0.9943, 0.9912, 0.6733, 1.202, 0.8747, 0.9509, 0.9509, 0.8415,
+            1, 0.5051, 0.7895, 1.042, 1, 0.9052, 1.18, 0.8604, 1, 0.5646, 1, 0.4033, 0.9611, 0.7783,
+            0.9162, 0.9238,
+          ],
+          d4: [
+            1.091, 1, 1.083, 0.841, 0.9943, 0.9912, 0.664, 1.202, 0.8747, 0.9509, 0.9509, 0.8415, 1,
+            0.5122, 0.7895, 1.042, 1, 0.9052, 1.18, 0.8604, 1, 0.5646, 1, 0.4136, 0.9912, 0.7669,
+            0.9162, 0.9253,
+          ],
+          d5: [
+            1.056, 1, 1.051, 0.9296, 1.026, 0.9989, 0.8827, 1.062, 0.9943, 0.9998, 0.9997, 0.8985,
+            1, 0.7686, 0.919, 1.06, 1, 0.9984, 1.033, 0.9987, 1, 0.9074, 1, 0.7101, 0.998, 0.818,
+            0.9187, 0.9933,
+          ],
+          d6: [
+            1.054, 1, 1.05, 0.9417, 1.026, 0.9995, 0.8827, 1.06, 0.9943, 0.9998, 0.9998, 0.8985, 1,
+            0.7686, 0.9219, 1.06, 1, 0.9984, 1.03, 0.9983, 1, 0.8742, 1, 0.7274, 0.9964, 0.8257,
+            0.9187, 0.9933,
+          ],
+          d7: [
+            0.9938, 1, 0.9976, 1.051, 1.012, 1.003, 1.055, 0.9589, 1.002, 1.024, 1.024, 0.9508, 1,
+            0.9797, 1.01, 1.024, 1, 1.054, 0.9426, 0.9998, 1, 1.002, 1, 1.003, 1, 1.002, 1, 0.9902,
+          ],
+          d8: [
+            0.9938, 1, 0.9976, 1.056, 1.012, 1.003, 1.058, 0.9569, 1.002, 1.024, 1.024, 0.9508, 1,
+            0.9797, 1.017, 1.023, 1, 1.053, 0.9414, 1, 1, 1.002, 1, 1.003, 1, 1.002, 1, 0.9902,
+          ],
+          d9: [
+            0.8845, 1, 0.8866, 1.163, 1.016, 1.004, 1.279, 0.8116, 1.099, 1.032, 1.032, 1.145, 1,
+            1.484, 1.203, 0.9238, 1, 1.072, 0.8668, 1.006, 1, 1.264, 1, 1.477, 1.007, 1.009, 1.111,
+            1.055,
+          ],
+          d10: [
+            0.8805, 1, 0.8835, 1.163, 1.016, 1.004, 1.279, 0.8056, 1.123, 1.029, 1.029, 1.145, 1,
+            1.499, 1.203, 0.9238, 1, 1.072, 0.8668, 1.004, 1, 1.264, 1, 1.494, 1.007, 1.009, 1.111,
+            1.064,
+          ],
+        }),
+      ),
+      method.spendingRatioFill,
+      from.eurostatHbs.at(
+        'median of the 34 measured countries (Eurostat hbs_str_t223; the United States from BLS CE 2023 Table 1110, source bls_ce_2023)',
+        2020,
+        note.spendingRatioByBand,
+      ),
+    ),
+    incomeFrom: estimated(
+      share(
+        grid(INCOME_KINDS)({
+          d1: [0.34056, 0.066092, 0.16242, 0.43093],
+          d2: [0.34056, 0.066092, 0.16242, 0.43093],
+          d3: [0.46299, 0.073512, 0.1463, 0.3172],
+          d4: [0.46299, 0.073512, 0.1463, 0.3172],
+          d5: [0.57024, 0.079714, 0.12652, 0.22353],
+          d6: [0.57024, 0.079714, 0.12652, 0.22353],
+          d7: [0.64447, 0.081022, 0.12899, 0.14552],
+          d8: [0.64447, 0.081022, 0.12899, 0.14552],
+          d9: [0.59198, 0.12149, 0.19363, 0.092903],
+          d10: [0.59198, 0.12149, 0.19363, 0.092903],
+        }),
+      ),
+      method.fillMedian,
+      from.ourFill.at(
+        'Median over 16 measured countries: all countries',
+        2025,
+        note.incomeSourceByBand,
+      ),
+    ),
+  },
+
+  // Crime
+
+  crime: {
+    murders: measured(
+      per100k(5.2),
+      from.wbWdiHomicide.at('World Bank WDI indicator VC.IHR.PSRC.P5', 2023, note.homicideRate3),
+    ),
+    thefts: estimated(
+      per100k(692.739),
+      method.worldWeightedMean,
+      from.eurostatCrimOffCat.at(
+        'mean of 218 countries weighted by population (33 of them published, the rest our estimates)',
+        2024,
+        'The world as the weighted average of the countries in this project',
+      ),
+    ),
+  },
+};

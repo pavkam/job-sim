@@ -356,7 +356,7 @@ export const libya = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(44_553_798_500, 2025),
+    gdp: by.economy.gdp.worldBank.of(44_553_798_500, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(128_634_660_700, 2025),
     growth: by.economy.growth.of(0.1587156494, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02303, 2031, {
@@ -396,7 +396,7 @@ export const libya = countryModel({
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
       note: note.imports3,
     }),
-    goesToWorkers: by.economy.goesToWorkers.of(0.4428, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.4428, 2025),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0.6103, 2021),

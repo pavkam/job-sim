@@ -2,6 +2,8 @@ export { eatOutCheaply } from './eatOutCheaply';
 export { homes } from './homes';
 export { income } from './income';
 export { inequality } from './inequality';
+export { loansSetAnew } from './loansSetAnew';
+export { loansWithMovingRate } from './loansWithMovingRate';
 export { mortgages } from './mortgages';
 export { mortgagesUnpaid } from './mortgagesUnpaid';
 export { otherDebt } from './otherDebt';

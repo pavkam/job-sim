@@ -435,7 +435,7 @@ export const senegal = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(42_486_288_400, 2025),
+    gdp: by.economy.gdp.worldBank.of(42_486_288_400, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(117_081_848_900, 2025),
     growth: by.economy.growth.of(0.06471146418, 2025),
     inflation: by.economy.inflation.of(0.01459007198, 2025),
@@ -444,7 +444,7 @@ export const senegal = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.169780259, 2025),
     exports: by.economy.exports.worldBank.of(0.3070222653, 2025),
     imports: by.economy.imports.worldBank.of(0.3351081437, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.42488, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.42488, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.9689, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0598, 2023),
     homes: estimatedBy(method.banksFill),
@@ -486,6 +486,8 @@ export const senegal = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.3, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.29916, 2025),
   },
 
   farms: {

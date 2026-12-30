@@ -403,7 +403,7 @@ export const sierraLeone = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(7_464_157_904, 2025),
+    gdp: by.economy.gdp.worldBank.of(7_464_157_904, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(32_782_240_320, 2025),
     growth: by.economy.growth.of(0.04608650776, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.04594, 2031, {
@@ -431,7 +431,7 @@ export const sierraLeone = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.05947036292, 2025),
     exports: by.economy.exports.worldBank.of(0.2089106456, 2025),
     imports: by.economy.imports.worldBank.of(0.2820501013, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.36842, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.36842, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(1.4575, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0591, 2023),
     homes: estimatedBy(method.banksFill),
@@ -504,6 +504,7 @@ export const sierraLeone = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.25, 2026),
   },
 
   farms: {

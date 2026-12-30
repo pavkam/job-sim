@@ -484,7 +484,7 @@ export const tunisia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(57_278_949_480, 2025),
+    gdp: by.economy.gdp.worldBank.of(57_278_949_480, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(188_111_845_800, 2025),
     growth: by.economy.growth.of(0.02493110107, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.01493, 2031, {
@@ -512,7 +512,7 @@ export const tunisia = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.183022114, 2025),
     exports: by.economy.exports.worldBank.of(0.4749452494, 2025),
     imports: by.economy.imports.worldBank.of(0.5512103383, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.49161, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.49161, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.3227, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0431, 2023),
     homes: estimatedBy(method.banksFill),
@@ -581,6 +581,8 @@ export const tunisia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.2, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.09903, 2025),
   },
 
   farms: {

@@ -483,7 +483,7 @@ export const sweden = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(676_540_484_600, 2025),
+    gdp: by.economy.gdp.worldBank.of(676_540_484_600, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(777_225_295_700, 2025),
     growth: by.economy.growth.of(0.01396834051, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.01795, 2031, {
@@ -511,7 +511,7 @@ export const sweden = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.261191688, 2025),
     exports: by.economy.exports.worldBank.of(0.527095222, 2025),
     imports: by.economy.imports.worldBank.of(0.501740716, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.53686, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.53686, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.895, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0461, 2023),
     homes: by.economy.homes.of(1.1827, 2024),
@@ -584,6 +584,9 @@ export const sweden = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(2.1933, 2023),
+    borrowed: by.companies.borrowed.of(0.264, 2025),
+    profitTax: by.companies.profitTax.of(0.206, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.17121, 2025),
     debtService: by.companies.debtService.of(0.417, 2026),
     lossesEnd: measured(
       share({ no: 1 }),

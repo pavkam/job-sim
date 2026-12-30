@@ -467,7 +467,7 @@ export const france = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(3_379_842_730_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(3_379_842_730_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(4_414_073_859_000, 2025),
     growth: by.economy.growth.of(0.00804517939, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.01109, 2031, {
@@ -495,7 +495,7 @@ export const france = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2405937649, 2025),
     exports: by.economy.exports.worldBank.of(0.3374635359, 2025),
     imports: by.economy.imports.worldBank.of(0.3422838069, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.59996, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.59996, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.9898, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0379, 2023),
     homes: by.economy.homes.of(2.0276, 2024),
@@ -531,6 +531,7 @@ export const france = countryModel({
     bankLoans: by.companies.bankLoans.of(0.4839, 2025, {
       at: 'ECB BSI.M.FR.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0359, 2025, {
       at: 'ECB MIR.M.FR.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
     }),
@@ -551,6 +552,9 @@ export const france = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.4276, 2023),
+    borrowed: by.companies.borrowed.of(0.348, 2025),
+    profitTax: by.companies.profitTax.of(0.3613, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.1497, 2025),
     debtService: by.companies.debtService.of(0.594, 2026),
     lossesEnd: measured(
       share({ no: 1 }),
@@ -660,6 +664,8 @@ export const france = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.60515 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 71.5% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
+    loansWithMovingRate: estimatedBy(method.loansMovingRate),
+    loansSetAnew: estimatedBy(method.loansSetAnew),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.018, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.06, 2026),

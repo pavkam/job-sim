@@ -1261,4 +1261,249 @@ export const withoutCitizenshipByGroup = {
       at: 'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, 2025, survey BA:1823, ISCO-08 major groups weighted by EMP_TEMP_SEX_OC2_NB_A 2025',
     },
   ),
+  ABW: listOurFill.of(
+    row(GROUPS)([0.4793, 0.5163, 0.5248, 0.5198, 0.4712, 0.447, 0.4548, 0.4548]),
+    2025,
+    {
+      at: 'UN migrant stock 68.0% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+    },
+  ),
+  AND: listOurFill.of(
+    row(GROUPS)([0.4199, 0.4784, 0.5348, 0.5011, 0.3741, 0.3162, 0.3105, 0.3008]),
+    2025,
+    {
+      at: 'UN migrant stock 59.1% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 24 countries: Europe and Central Asia, High income',
+    },
+  ),
+  ASM: listOurFill.of(
+    row(GROUPS)([0.3609, 0.4167, 0.4369, 0.3788, 0.3294, 0.2938, 0.3044, 0.3488]),
+    2025,
+    {
+      at: 'UN migrant stock 50.6% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 5 countries: Asia and the Pacific, High income',
+    },
+  ),
+  ATG: listOurFill.of(
+    row(GROUPS)([0.2261, 0.2531, 0.2595, 0.2557, 0.2204, 0.2041, 0.2093, 0.2093]),
+    2025,
+    {
+      at: 'UN migrant stock 32.5% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+    },
+  ),
+  BMU: listOurFill.of(
+    row(GROUPS)([0.2169, 0.2431, 0.2494, 0.2457, 0.2114, 0.1957, 0.2007, 0.2007]),
+    2025,
+    {
+      at: 'UN migrant stock 31.2% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+    },
+  ),
+  CAF: listOurFill.of(
+    row(GROUPS)([0.0019, 0.0055, 0.004, 0.0057, 0.005, 0.0033, 0.0049, 0.0043]),
+    2025,
+    {
+      at: 'UN migrant stock 1.8% of the population (SM.POP.TOTL.ZS 2024) x 0.24, the median ratio of workers to population in 15 countries (Low income); groups in the pattern of 15 countries: Africa, Low income',
+    },
+  ),
+  COK: listIlostatNoncitizen.of(
+    row(GROUPS)([0.2456, 0.1409, 0.2221, 0.2721, 0.2341, 0.1914, 0.1837, 0.1934]),
+    2023,
+    {
+      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, 2023, survey BA:15665, ISCO-08 major groups weighted by EMP_TEMP_SEX_OC2_NB_A 2023',
+    },
+  ),
+  CUW: listOurFill.of(
+    row(GROUPS)([0.301, 0.3331, 0.3407, 0.3362, 0.2942, 0.2744, 0.2808, 0.2808]),
+    2025,
+    {
+      at: 'UN migrant stock 43.1% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+    },
+  ),
+  CYM: listOurFill.of(
+    row(GROUPS)([0.2996, 0.3316, 0.3392, 0.3347, 0.2928, 0.2731, 0.2794, 0.2794]),
+    2025,
+    {
+      at: 'UN migrant stock 42.9% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+    },
+  ),
+  DMA: listOurFill.of(
+    row(GROUPS)([0.0536, 0.0779, 0.0786, 0.0873, 0.0722, 0.0542, 0.0625, 0.0726]),
+    2025,
+    {
+      at: 'UN migrant stock 12.7% of the population (SM.POP.TOTL.ZS 2024) x 0.56, the median ratio of workers to population in 28 countries (Upper-middle income); groups in the pattern of 29 countries: Upper-middle income',
+    },
+  ),
+  ERI: listOurFill.of(
+    row(GROUPS)([0.0004, 0.0012, 0.0009, 0.0013, 0.0011, 0.0007, 0.0011, 0.001]),
+    2025,
+    {
+      at: 'UN migrant stock 0.4% of the population (SM.POP.TOTL.ZS 2024) x 0.24, the median ratio of workers to population in 15 countries (Low income); groups in the pattern of 15 countries: Africa, Low income',
+    },
+  ),
+  FRO: listOurFill.of(
+    row(GROUPS)([0.0997, 0.1231, 0.1496, 0.1332, 0.0838, 0.0661, 0.0644, 0.0618]),
+    2025,
+    {
+      at: 'UN migrant stock 14.6% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 24 countries: Europe and Central Asia, High income',
+    },
+  ),
+  FSM: listOurFill.of(
+    row(GROUPS)([0.0099, 0.0119, 0.0167, 0.0154, 0.0198, 0.0093, 0.0154, 0.0154]),
+    2025,
+    {
+      at: 'UN migrant stock 2.6% of the population (SM.POP.TOTL.ZS 2024) x 0.56, the median ratio of workers to population in 28 countries (Upper-middle income); groups in the pattern of 11 countries: Asia and the Pacific, Upper-middle income',
+    },
+  ),
+  GNQ: listIlostatNoncitizen.of(
+    row(GROUPS)([0.0221, 0.2465, 0.1466, 0.1612, 0.0861, 0.1033, 0.0421, 0.0754]),
+    2023,
+    {
+      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, 2023, survey BB:16937, ISCO-08 major groups weighted by EMP_TEMP_SEX_OC2_NB_A 2023',
+    },
+  ),
+  GRD: listOurFill.of(
+    row(GROUPS)([0.0255, 0.0376, 0.038, 0.0424, 0.0347, 0.0258, 0.0299, 0.035]),
+    2025,
+    {
+      at: 'UN migrant stock 6.3% of the population (SM.POP.TOTL.ZS 2024) x 0.56, the median ratio of workers to population in 28 countries (Upper-middle income); groups in the pattern of 29 countries: Upper-middle income',
+    },
+  ),
+  GRL: listOurFill.of(
+    row(GROUPS)([0.0717, 0.0822, 0.0848, 0.0833, 0.0695, 0.0635, 0.0654, 0.0654]),
+    2025,
+    {
+      at: 'UN migrant stock 10.4% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+    },
+  ),
+  IMN: listOurFill.of(
+    row(GROUPS)([0.3669, 0.4235, 0.4793, 0.4458, 0.3236, 0.2702, 0.265, 0.2562]),
+    2025,
+    {
+      at: 'UN migrant stock 51.9% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 24 countries: Europe and Central Asia, High income',
+    },
+  ),
+  KIR: listIlostatNoncitizen.of(
+    row(GROUPS)([0.0015, 0.0026, 0.002, 0.0015, 0.0033, 0.002, 0.0042, 0.0046]),
+    2020,
+    {
+      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, 2020, survey AA:1326, ISCO-08 major groups weighted by EMP_TEMP_SEX_OC2_NB_A 2023',
+    },
+  ),
+  KNA: listOurFill.of(
+    row(GROUPS)([0.1175, 0.1338, 0.1378, 0.1354, 0.1142, 0.1047, 0.1077, 0.1077]),
+    2025,
+    {
+      at: 'UN migrant stock 17.0% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+    },
+  ),
+  LIE: listIlostatNoncitizen.of(
+    row(GROUPS)([0.3944, 0.3491, 0.4447, 0.4161, 0.3565, 0.3491, 0.3571, 0.3571]),
+    2020,
+    {
+      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, 2020, survey AA:1354, by skill level (OCU_SKILL_*), ISCO-08 major groups weighted by the employment by two-digit code of all countries pooled',
+    },
+  ),
+  MCO: listOurFill.of(
+    row(GROUPS)([0.5021, 0.5609, 0.6156, 0.5832, 0.4543, 0.3917, 0.3854, 0.3747]),
+    2025,
+    {
+      at: 'UN migrant stock 70.2% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 24 countries: Europe and Central Asia, High income',
+    },
+  ),
+  MHL: listIlostatNoncitizen.of(
+    row(GROUPS)([0.0148, 0.0635, 0.0521, 0.0545, 0.1251, 0.0405, 0.1449, 0.1264]),
+    2021,
+    {
+      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, 2021, survey AA:1406, ISCO-08 major groups weighted by EMP_TEMP_SEX_OC2_NB_A 2021',
+    },
+  ),
+  MNP: listOurFill.of(
+    row(GROUPS)([0.3544, 0.4098, 0.43, 0.3721, 0.3231, 0.288, 0.2984, 0.3424]),
+    2025,
+    {
+      at: 'UN migrant stock 49.7% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 5 countries: Asia and the Pacific, High income',
+    },
+  ),
+  NRU: listIlostatNoncitizen.of(
+    row(GROUPS)([0.0465, 0.0773, 0.0834, 0.0667, 0.0633, 0.0465, 0.0926, 0.0644]),
+    2021,
+    {
+      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, 2021, survey AA:1513, ISCO-08 major groups weighted by EMP_TEMP_SEX_OC2_NB_A 2024',
+    },
+  ),
+  PLW: listIlostatNoncitizen.of(
+    row(GROUPS)([0.402, 0.7382, 0.6455, 0.5205, 0.4007, 0.2859, 0.2787, 0.2775]),
+    2020,
+    {
+      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, 2020, survey AA:1541, ISCO-08 major groups weighted by EMP_TEMP_SEX_OC2_NB_A 2020',
+    },
+  ),
+  PRK: listOurFill.of(
+    row(GROUPS)([0.0002, 0.0006, 0.0004, 0.0006, 0.0006, 0.0004, 0.0005, 0.0005]),
+    2025,
+    {
+      at: 'UN migrant stock 0.2% of the population (SM.POP.TOTL.ZS 2024) x 0.24, the median ratio of workers to population in 15 countries (Low income); groups in the pattern of 15 countries: Low income',
+    },
+  ),
+  SMR: listOurFill.of(
+    row(GROUPS)([0.1192, 0.1464, 0.1769, 0.1581, 0.1005, 0.0796, 0.0776, 0.0744]),
+    2025,
+    {
+      at: 'UN migrant stock 17.4% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 24 countries: Europe and Central Asia, High income',
+    },
+  ),
+  SSD: listOurFill.of(
+    row(GROUPS)([0.008, 0.0235, 0.0171, 0.0243, 0.0216, 0.0143, 0.021, 0.0183]),
+    2025,
+    {
+      at: 'UN migrant stock 7.7% of the population (SM.POP.TOTL.ZS 2024) x 0.24, the median ratio of workers to population in 15 countries (Low income); groups in the pattern of 15 countries: Africa, Low income',
+    },
+  ),
+  SXM: listOurFill.of(
+    row(GROUPS)([0.3792, 0.4418, 0.4547, 0.4616, 0.3967, 0.359, 0.378, 0.3861]),
+    2025,
+    {
+      at: 'UN migrant stock 69.5% of the population (SM.POP.TOTL.ZS 2024) x 0.59, the median ratio of workers to population in 106 countries (all incomes); groups in the pattern of 107 countries: all countries with a table',
+    },
+  ),
+  SYC: listIlostatNoncitizen.of(
+    row(GROUPS)([0.0998, 0.1552, 0.0859, 0.0651, 0.1045, 0.0327, 0.1081, 0.1419]),
+    2025,
+    {
+      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, 2025, survey BA:2524, ISCO-08 major groups weighted by EMP_TEMP_SEX_OC2_NB_A 2025',
+    },
+  ),
+  SYR: listOurFill.of(
+    row(GROUPS)([0.0037, 0.011, 0.008, 0.0114, 0.0101, 0.0067, 0.0098, 0.0086]),
+    2025,
+    {
+      at: 'UN migrant stock 3.6% of the population (SM.POP.TOTL.ZS 2024) x 0.24, the median ratio of workers to population in 15 countries (Low income); groups in the pattern of 15 countries: Low income',
+    },
+  ),
+  TCA: listOurFill.of(
+    row(GROUPS)([0.4296, 0.4663, 0.4747, 0.4697, 0.4216, 0.3981, 0.4057, 0.4057]),
+    2025,
+    {
+      at: 'UN migrant stock 61.1% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+    },
+  ),
+  TUV: listIlostatNoncitizen.of(
+    row(GROUPS)([0.0077, 0.0055, 0.0089, 0.0069, 0.0167, 0.0055, 0.0196, 0.0147]),
+    2017,
+    {
+      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, 2017, survey AA:1732, ISCO-08 major groups weighted by EMP_TEMP_SEX_OC2_NB_A 2022',
+    },
+  ),
+  VGB: listOurFill.of(
+    row(GROUPS)([0.4368, 0.4735, 0.482, 0.477, 0.4288, 0.4051, 0.4128, 0.4128]),
+    2025,
+    {
+      at: 'UN migrant stock 62.1% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+    },
+  ),
+  VIR: listOurFill.of(
+    row(GROUPS)([0.4714, 0.5084, 0.5169, 0.5119, 0.4632, 0.4392, 0.4469, 0.4469]),
+    2025,
+    {
+      at: 'UN migrant stock 66.9% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+    },
+  ),
 } satisfies ByCountry;

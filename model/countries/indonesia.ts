@@ -484,7 +484,7 @@ export const indonesia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(1_445_642_584_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(1_445_642_584_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(5_045_777_635_000, 2025),
     growth: by.economy.growth.of(0.05108089044, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0524, 2031, {
@@ -512,7 +512,7 @@ export const indonesia = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.07532387641, 2025),
     exports: by.economy.exports.worldBank.of(0.228465483, 2025),
     imports: by.economy.imports.worldBank.of(0.2054465875, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.58202, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.58202, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(6.7209, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0383, 2023),
     homes: estimatedBy(method.banksFill),
@@ -591,6 +591,9 @@ export const indonesia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    borrowed: by.companies.borrowed.of(0.318, 2023),
+    profitTax: by.companies.profitTax.of(0.22, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.2442, 2025),
   },
 
   farms: {

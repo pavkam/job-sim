@@ -456,6 +456,9 @@ export const southAfrica = countryModel({
           USA: 5_523_000_000,
         },
         2025,
+        {
+          note: 'Bonds of the state, banks and companies of {cell} held by residents of ZAF as portfolio (stakes under 10%), end of 2025.',
+        },
       ),
       by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 5_585_000_000 }, 2025, {
         at: 'Sum of 82 smaller pairs of the same source',
@@ -470,7 +473,7 @@ export const southAfrica = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(449_658_292_700, 2025),
+    gdp: by.economy.gdp.worldBank.of(449_658_292_700, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(1_070_892_365_000, 2025),
     growth: by.economy.growth.of(0.009460950161, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.01793, 2031, {
@@ -498,7 +501,7 @@ export const southAfrica = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.176288661, 2025),
     exports: by.economy.exports.worldBank.of(0.2985375162, 2025),
     imports: by.economy.imports.worldBank.of(0.2774677405, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.52636, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.52636, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.7782, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0513, 2023),
     homes: estimatedBy(method.banksFill),
@@ -549,6 +552,8 @@ export const southAfrica = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.27, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.1308, 2025),
     lossesEnd: estimatedBy(method.lossLawSilent),
     lossesCount: measured(
       share(0.8),

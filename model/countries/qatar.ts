@@ -383,7 +383,7 @@ export const qatar = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(215_559_590_900, 2025),
+    gdp: by.economy.gdp.worldBank.of(215_559_590_900, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(383_262_480_800, 2025),
     growth: by.economy.growth.of(0.0186780939, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0524, 2031, {
@@ -411,7 +411,7 @@ export const qatar = countryModel({
     stateBuys: by.economy.stateBuys.unSnaMainAggregates.of(0.175006, 2024),
     exports: by.economy.exports.unSnaMainAggregates.of(0.57134, 2024),
     imports: by.economy.imports.unSnaMainAggregates.of(0.317992, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.27757, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.27757, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.6714, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0628, 2023),
     homes: estimatedBy(method.banksFill),
@@ -552,6 +552,8 @@ export const qatar = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.1, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.04461, 2025),
   },
 
   // Households and homes

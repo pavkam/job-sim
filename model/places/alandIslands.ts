@@ -1,0 +1,21 @@
+import { placeOnMap } from '../kit/country';
+import { estimatedBy } from '../kit/estimate';
+import * as method from '../methods';
+import * as by from '../series';
+
+export const alandIslands = placeOnMap({
+  name: 'Åland Islands',
+  code: 'ALA',
+
+  // Households and homes
+
+  households: {
+    rent: estimatedBy(method.actualRentTotal),
+    rentByIncome: estimatedBy(method.actualRentFilled),
+    homes: estimatedBy(method.tenantsFilled),
+  },
+
+  homes: {
+    tenure: by.homes.tenure.undataCensusHomes.of({ rent_market: 0.292 }, 2020),
+  },
+});

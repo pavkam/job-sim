@@ -463,7 +463,6 @@ export const india = countryModel({
     holdsBondsOf: joined(
       by.links.holdsBondsOf.imfHoldings.of({ USA: 9_317_000_000 }, 2025, {
         at: 'IMF PIP (formerly CPIS), IND on USA, debt securities, all issuers, end of 2025',
-        note: 'Bonds of the state, banks and companies of USA held by residents of IND as portfolio (stakes under 10%), end of 2025.',
       }),
       by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 2_196_000_000 }, 2025),
     ),
@@ -506,7 +505,7 @@ export const india = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(3_908_963_179_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(3_908_963_179_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(17_310_574_710_000, 2025),
     growth: by.economy.growth.of(0.07818824372, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.06821, 2031, {
@@ -534,7 +533,7 @@ export const india = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1088269145, 2025),
     exports: by.economy.exports.worldBank.of(0.2220619157, 2025),
     imports: by.economy.imports.worldBank.of(0.24460937, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.61825, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.61825, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.8305, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0566, 2023),
     homes: estimatedBy(method.banksFill),
@@ -618,6 +617,8 @@ export const india = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.2517, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.23238, 2025),
   },
 
   farms: {

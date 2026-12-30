@@ -407,4 +407,43 @@ export const ageWithoutCitizenship = {
   ZWE: listIlostatAgeCitizenship.of(47.33, 2025, {
     note: 'Mean age of the workers without citizenship. All workers: 39.6',
   }),
+  ATG: listIlostatAgeCitizenship.of(40.14, 2023, {
+    note: 'Mean age of the workers without citizenship. All workers: 41.7',
+  }),
+  COK: listIlostatAgeCitizenship.of(40.08, 2023, {
+    note: 'Mean age of the workers without citizenship. All workers: 42.9',
+  }),
+  CUW: listIlostatAge.of(44.11, 2018),
+  CYM: listIlostatAge.of(42.02, 2015),
+  FLK: listIlostatAge.of(43.58, 2016),
+  GNQ: listIlostatAgeCitizenship.of(39.91, 2023, {
+    note: 'Mean age of the workers without citizenship. All workers: 44.5',
+  }),
+  GRD: listIlostatAge.of(42.45, 2023),
+  IMN: listIlostatAge.of(43.63, 2016),
+  KIR: listIlostatAgeCitizenship.of(40.52, 2020, {
+    at: 'ILOSTAT EMP_TEMP_SEX_AGE_CCT_NB_A, 2020, CCT_CIT_NONCIT by AGE_AGGREGATE; within each band the mean of all workers from EMP_TEMP_SEX_AGE_NB_A, 2023',
+    note: 'Mean age of the workers without citizenship. All workers: 38.3',
+  }),
+  MCO: listIlostatAge.of(45.48, 2016),
+  MHL: listIlostatAgeCitizenship.of(42.97, 2021, {
+    note: 'Mean age of the workers without citizenship. All workers: 40.7',
+  }),
+  MSR: listIlostatAge.of(43.3, 2020),
+  NIU: listIlostatAgeCitizenship.of(38.37, 2022, {
+    note: 'Mean age of the workers without citizenship. All workers: 42.6',
+  }),
+  NRU: listIlostatAgeCitizenship.of(39.84, 2021, {
+    at: 'ILOSTAT EMP_TEMP_SEX_AGE_CCT_NB_A, 2021, CCT_CIT_NONCIT by AGE_AGGREGATE; within each band the mean of all workers from EMP_TEMP_SEX_AGE_NB_A, 2024',
+    note: 'Mean age of the workers without citizenship. All workers: 35.5',
+  }),
+  PLW: listIlostatAgeCitizenship.of(42.77, 2020, {
+    at: 'ILOSTAT EMP_TEMP_SEX_AGE_CCT_NB_A, 2020, CCT_CIT_NONCIT by AGE_AGGREGATE; within each band the mean of all workers from EMP_TEMP_SEX_AGE_NB_A, 2023',
+    note: 'Mean age of the workers without citizenship. All workers: 43.8',
+  }),
+  SYC: listIlostatAgeCitizenship.of(41.3, 2025, {
+    note: 'Mean age of the workers without citizenship. All workers: 42.8',
+  }),
+  TUV: listIlostatAge.of(37.49, 2022),
+  WLF: listIlostatAge.of(46.11, 2023),
 } satisfies ByCountry;

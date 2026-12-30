@@ -389,7 +389,7 @@ export const ethiopia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(126_358_758_700, 2025),
+    gdp: by.economy.gdp.worldBank.of(126_358_758_700, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(490_635_723_500, 2025),
     growth: by.economy.growth.of(0.09771518221, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.07993, 2031, {
@@ -417,7 +417,7 @@ export const ethiopia = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.05839403425, 2025),
     exports: by.economy.exports.worldBank.of(0.1328375458, 2025),
     imports: by.economy.imports.worldBank.of(0.2017602807, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.38525, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.38525, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.2174, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0414, 2023),
     homes: estimatedBy(method.banksFill),

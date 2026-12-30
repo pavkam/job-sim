@@ -360,7 +360,7 @@ export const maldives = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(7_742_275_185, 2025),
+    gdp: by.economy.gdp.worldBank.of(7_742_275_185, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(15_168_294_000, 2025),
     growth: by.economy.growth.of(0.0631673234, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.04, 2031, {
@@ -386,7 +386,7 @@ export const maldives = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1433283954, 2025),
     exports: by.economy.exports.worldBank.of(0.8064543255, 2025),
     imports: by.economy.imports.worldBank.of(0.683749549, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.42682, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.42682, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(7.1069, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.046, 2023),
     homes: estimatedBy(method.banksFill),
@@ -457,6 +457,7 @@ export const maldives = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.15, 2026),
   },
 
   farms: {

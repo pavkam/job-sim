@@ -458,7 +458,7 @@ export const bulgaria = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(131_374_927_500, 2025),
+    gdp: by.economy.gdp.worldBank.of(131_374_927_500, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(287_274_309_900, 2025),
     growth: by.economy.growth.of(0.03016524427, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02467, 2031, {
@@ -486,7 +486,7 @@ export const bulgaria = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2102212325, 2025),
     exports: by.economy.exports.worldBank.of(0.5084756641, 2025),
     imports: by.economy.imports.worldBank.of(0.5187677992, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.50717, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.50717, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.7839, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0558, 2023),
     homes: by.economy.homes.of(1.6457, 2023),
@@ -557,6 +557,9 @@ export const bulgaria = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.7978, 2022),
+    borrowed: by.companies.borrowed.of(0.373, 2025),
+    profitTax: by.companies.profitTax.of(0.1, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.04437, 2025),
   },
 
   farms: {

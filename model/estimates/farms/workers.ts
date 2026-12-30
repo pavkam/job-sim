@@ -46,4 +46,16 @@ export const workers = {
     at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:15965, ECO_AGGREGATE_AGR, 2020',
     note: '5% had no clear status and are spread like the rest',
   }),
+  ATG: list.of({ employees: 0.3241, employers: 0.1991, alone: 0.4768 }, 2018, {
+    at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:16714, ECO_AGGREGATE_AGR, 2018',
+    note: '9% had no clear status and are spread like the rest',
+  }),
+  MSR: list.of({ employees: 0.3077, alone: 0.6923 }, 2020, {
+    at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:15746, ECO_AGGREGATE_AGR, 2020',
+    note: 'Employers are not told apart and stand among those on their own. 22% had no clear status and are spread like the rest',
+  }),
+  NRU: list.of({ employees: 0.5429, alone: 0.4571 }, 2021, {
+    at: 'EMP_TEMP_SEX_STE_ECO_NB, AA:1513, ECO_AGGREGATE_AGR, 2021',
+    note: 'Employers are not told apart and stand among those on their own. 5% had no clear status and are spread like the rest',
+  }),
 } satisfies ByCountry;

@@ -480,7 +480,7 @@ export const namibia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(15_080_340_650, 2025),
+    gdp: by.economy.gdp.worldBank.of(15_080_340_650, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(37_069_626_680, 2025),
     growth: by.economy.growth.of(0.01730181539, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03036, 2031, {
@@ -508,7 +508,7 @@ export const namibia = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2228058332, 2025),
     exports: by.economy.exports.worldBank.of(0.4467675986, 2025),
     imports: by.economy.imports.worldBank.of(0.6390374132, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.47101, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.47101, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.1889, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0551, 2023),
     homes: estimatedBy(method.banksFill),
@@ -605,6 +605,8 @@ export const namibia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.32, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.56385, 2025),
   },
 
   farms: {

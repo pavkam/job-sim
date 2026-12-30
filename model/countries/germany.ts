@@ -559,7 +559,7 @@ export const germany = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(5_118_495_917_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(5_118_495_917_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(6_380_026_001_000, 2025),
     growth: by.economy.growth.of(0.002289421517, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.00655, 2031, {
@@ -587,7 +587,7 @@ export const germany = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2235915765, 2025),
     exports: by.economy.exports.worldBank.of(0.4009049144, 2025),
     imports: by.economy.imports.worldBank.of(0.3787575805, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.63107, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.63107, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.1183, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0364, 2023),
     homes: by.economy.homes.of(1.9206, 2024),
@@ -660,6 +660,7 @@ export const germany = countryModel({
     bankLoans: by.companies.bankLoans.of(0.303, 2025, {
       at: 'ECB BSI.M.DE.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0385, 2025, {
       at: 'ECB MIR.M.DE.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
     }),
@@ -683,6 +684,9 @@ export const germany = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeFromPolice),
     theftInsured: estimatedBy(method.insuredTheftFromPolice),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.712, 2023),
+    borrowed: by.companies.borrowed.of(0.309, 2025),
+    profitTax: by.companies.profitTax.of(0.30133, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.11127, 2025),
     debtService: by.companies.debtService.of(0.331, 2026),
     lossesEnd: estimatedBy(method.lossLawSilent),
     lossesCount: measured(
@@ -766,6 +770,8 @@ export const germany = countryModel({
     otherDebt: by.households.otherDebt.of(0.11071, 2024, {
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.49929 of GDP, times one minus the share of home loans',
     }),
+    loansWithMovingRate: estimatedBy(method.loansMovingRate),
+    loansSetAnew: estimatedBy(method.loansSetAnew),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.011, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.053, 2026),

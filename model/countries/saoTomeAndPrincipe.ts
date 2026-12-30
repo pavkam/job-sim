@@ -389,7 +389,7 @@ export const saoTomeAndPrincipe = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(971563700.6, 2025),
+    gdp: by.economy.gdp.worldBank.of(971563700.6, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(1_534_857_246, 2025),
     growth: by.economy.growth.of(0.01028474531, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02751, 2031, {
@@ -417,7 +417,7 @@ export const saoTomeAndPrincipe = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1029522857, 2025),
     exports: by.economy.exports.worldBank.of(0.1326365483, 2025),
     imports: by.economy.imports.worldBank.of(0.3330497607, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.43733, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.43733, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.7887, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0619, 2023),
     homes: estimatedBy(method.banksFill),

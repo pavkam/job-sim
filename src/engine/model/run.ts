@@ -176,7 +176,7 @@ export function beginRun(
       ),
   });
   const homes = beginHomes(setting, labour, () => prices.last()?.pricesAgainstLoans ?? 0);
-  const companies = beginCompanies(setting, labour, prices);
+  const companies = beginCompanies(setting, labour, prices, households);
   const books = beginStateBooks(setting, labour, households, prices);
   const now = peopleNow(labour, households, books);
   const stages: Stages = {

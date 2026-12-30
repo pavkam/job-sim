@@ -452,7 +452,7 @@ export const slovenia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(80_421_666_010, 2025),
+    gdp: by.economy.gdp.worldBank.of(80_421_666_010, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(127_475_655_000, 2025),
     growth: by.economy.growth.of(0.01544722007, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.021, 2031, {
@@ -480,7 +480,7 @@ export const slovenia = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2151852059, 2025),
     exports: by.economy.exports.worldBank.of(0.7795973364, 2025),
     imports: by.economy.imports.worldBank.of(0.7251645123, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.61927, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.61927, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(6.4911, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0455, 2023),
     homes: by.economy.homes.of(0.9132, 2024),
@@ -554,6 +554,9 @@ export const slovenia = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(2.0823, 2023),
+    borrowed: by.companies.borrowed.of(0.286, 2025),
+    profitTax: by.companies.profitTax.of(0.22, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.12204, 2025),
   },
 
   farms: {
@@ -646,6 +649,8 @@ export const slovenia = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.24307 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 63.0% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
+    loansWithMovingRate: estimatedBy(method.loansMovingRate),
+    loansSetAnew: estimatedBy(method.loansSetAnew),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.009, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

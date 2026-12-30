@@ -317,7 +317,7 @@ export const turkmenistan = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(49_828_621_360, 2025),
+    gdp: by.economy.gdp.worldBank.of(49_828_621_360, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(172_197_765_400, 2025),
     growth: by.economy.growth.of(0.06300000037, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02575, 2031, {
@@ -354,7 +354,7 @@ export const turkmenistan = countryModel({
     imports: by.economy.imports.unSnaMainAggregates.of(0.441199, 2024, {
       note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 99.7% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
     }),
-    goesToWorkers: by.economy.goesToWorkers.of(0.46234, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.46234, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.462, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0486, 2023),
     homes: estimatedBy(method.banksFill),

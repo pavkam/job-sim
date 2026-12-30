@@ -263,7 +263,7 @@ export const newCaledonia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(8_643_129_545, 2025),
+    gdp: by.economy.gdp.worldBank.of(8_643_129_545, 2025),
     growth: by.economy.growth.of(0.007, 2025),
     inflation: by.economy.inflation.of(0.005783174355, 2016),
     householdsBuy: by.economy.householdsBuy.unSnaMainAggregates.of(0.651251, 2024),
@@ -271,7 +271,7 @@ export const newCaledonia = countryModel({
     stateBuys: by.economy.stateBuys.unSnaMainAggregates.of(0.243829, 2024),
     exports: by.economy.exports.unSnaMainAggregates.of(0.199117, 2024),
     imports: by.economy.imports.unSnaMainAggregates.of(0.388986, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.52942, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.52942, 2025),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0.1679, 2021),

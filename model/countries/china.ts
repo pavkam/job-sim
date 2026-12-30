@@ -467,7 +467,7 @@ export const china = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(19_498_039_390_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(19_498_039_390_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(41_259_823_530_000, 2025),
     growth: by.economy.growth.of(0.04959948862, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03348, 2031, {
@@ -495,7 +495,7 @@ export const china = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1687698198, 2025),
     exports: by.economy.exports.worldBank.of(0.2107119836, 2025),
     imports: by.economy.imports.worldBank.of(0.1688518951, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.51228, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.51228, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.5107, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0493, 2023),
     homes: estimatedBy(method.banksFill),
@@ -541,6 +541,8 @@ export const china = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.25, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.15684, 2025),
     lossesEnd: measured(
       share({ yes: 1 }),
       from.companyLossesChn.at(

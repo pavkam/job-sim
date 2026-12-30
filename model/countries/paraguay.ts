@@ -439,7 +439,7 @@ export const paraguay = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(49_278_227_550, 2025),
+    gdp: by.economy.gdp.worldBank.of(49_278_227_550, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(141_533_902_600, 2025),
     growth: by.economy.growth.of(0.06642625112, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.038, 2031, {
@@ -467,7 +467,7 @@ export const paraguay = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1086051673, 2025),
     exports: by.economy.exports.worldBank.of(0.3717801272, 2025),
     imports: by.economy.imports.worldBank.of(0.3930005761, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.45237, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.45237, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.5934, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0332, 2023),
     homes: estimatedBy(method.banksFill),
@@ -538,6 +538,8 @@ export const paraguay = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.1, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.06999, 2025),
   },
 
   farms: {

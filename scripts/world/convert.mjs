@@ -8,6 +8,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import prettier from 'prettier';
 import { createServer } from 'vite';
+import { writeChecks } from './checks.mjs';
 
 const asked = process.argv.slice(2);
 const anew = asked.includes('--anew');
@@ -18,7 +19,8 @@ const server = await createServer({
 });
 const { parseCsv } = await server.ssrLoadModule('/src/engine/csv.ts');
 const { INDICATORS } = await server.ssrLoadModule('/src/contract/indicators.ts');
-const { SECTIONS } = await server.ssrLoadModule('/model/bridge.ts');
+const { SECTIONS, CHECKED } = await server.ssrLoadModule('/model/bridge.ts');
+const { isOwnCheck } = await server.ssrLoadModule('/scripts/build-data/entered.ts');
 await server.close();
 const ind = Object.fromEntries(INDICATORS.map(one => [one.id, one]));
 const read = folder =>
@@ -39,7 +41,12 @@ const methods = byId(read('methods'), 'method_id');
 const config = { ...(await prettier.resolveConfig('model/x.ts')), parser: 'typescript' };
 const save = async (path, text) => {
   mkdirSync(path.slice(0, path.lastIndexOf('/')), { recursive: true });
-  writeFileSync(path, await prettier.format(text, config));
+  // Prettier may break a long line another way once it has broken it, so until nothing changes.
+  let [before, now] = [text, await prettier.format(text, config)];
+  while (now !== before) {
+    [before, now] = [now, await prettier.format(now, config)];
+  }
+  writeFileSync(path, now);
 };
 const q = text => JSON.stringify(text);
 const key = name => (/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(name) ? name : q(name));
@@ -185,6 +192,24 @@ export type AnyName = ${Object.entries(AXIS)
 export type By<K extends string, V = number> = Readonly<Record<K, V>>;
 `,
 );
+const formulas = byId(read('formulas'), 'method_id');
+const textList = (text, by) =>
+  `[${(text ?? '')
+    .split(by)
+    .map(one => one.trim())
+    .filter(Boolean)
+    .map(q)
+    .join(', ')}]`;
+/** TeX is full of backslashes, so it stands as it is. */
+const texCode = tex => (/`|\$\{/.test(tex) || tex.endsWith('\\') ? q(tex) : `String.raw\`${tex}\``);
+const mathsCode = id => {
+  const maths = formulas[id];
+  if (maths === undefined) {
+    return undefined;
+  }
+  const { formula_tex: tex, where, numbers_tex: numbers, values } = maths;
+  return `{ tex: ${texCode(tex)}, where: ${textList(where, '|')}${numbers ? `, numbers: { tex: ${texCode(numbers)}, from: ${textList(values, '|')} }` : ''} }`;
+};
 await save(
   'model/sources.ts',
   `/** Every source, once. */
@@ -193,7 +218,7 @@ import { source } from './kit/number';
 ${Object.entries(sources)
   .map(
     ([id, one]) =>
-      `export const ${sourceName[id]} = source({ title: ${q(one.title)}, publisher: ${q(one.publisher)}, url: ${q(one.url)}, read: ${q(one.accessed)} });`,
+      `export const ${sourceName[id]} = source({ id: ${q(id)}, title: ${q(one.title)}, publisher: ${q(one.publisher)}, url: ${q(one.url)}, read: ${q(one.accessed)}, licence: ${q(one.licence)} });`,
   )
   .join('\n')}
 `,
@@ -206,7 +231,7 @@ import type { Method } from './kit/number';
 ${Object.entries(methods)
   .map(
     ([id, one]) =>
-      `export const ${methodName[id]}: Method = { title: ${q(one.title)}, explanation: ${q(one.explanation)} };`,
+      `export const ${methodName[id]}: Method = { id: ${q(id)}, title: ${q(one.title)}, explanation: ${q(one.explanation)}, formula: ${q(one.formula)}, inputs: ${textList(one.inputs, /[|;]/)}, ${mathsCode(id) ? `maths: ${mathsCode(id)}` : ''} };`,
   )
   .join('\n')}
 `,
@@ -397,7 +422,7 @@ const imports = (whole, up) => {
       ? `import * as ${name} from '${up}${path}';`
       : '';
   return [
-    from(['countryModel'], 'kit/country'),
+    from(['countryModel', 'placeOnMap'], 'kit/country'),
     from(['estimatedBy', 'withRest'], 'kit/estimate'),
     from(Object.values(AXIS).map(constOf), 'kit/names'),
     from(
@@ -513,6 +538,78 @@ for (const row of rows) {
 const countries = [...axes.country].filter(
   iso => own[iso]?.employment_by_occupation && own[iso]?.gdp && own[iso]?.employment_by_group,
 );
+/**
+ * Places on the map that can't be simulated. Of these the graph has what was counted there, and what we worked out from such a count.
+ * A number that only says what other countries are like isn't known of the place, so it stays out and the app says that nobody counted it.
+ */
+const onMap = Object.keys(places).filter(iso => iso !== 'WLD' && !countries.includes(iso));
+/** Methods that take the number of other countries, or one number for all. */
+const BORROWED = new Set([
+  'm_spending_ratio_fill',
+  'm_fill_median',
+  'm_spending_share_fill',
+  'm_capital_fill',
+  'm_eating_out_cheap_fill',
+  'm_banks_fill',
+  'gap_median_peers',
+  'm_construction_share_fill',
+  'm_profit_owned_abroad_fill',
+  'm_tenants_moved_filled',
+  'm_rent_rule_filled',
+  'm_fill_cluster_median',
+  'm_mining_state_share_fill',
+  'm_mining_export_share_fill',
+  'm_law_not_read',
+  'm_ai_preparedness_fill',
+  'm_profit_received_abroad_fill',
+  'm_machine_import_fill',
+  'office_vacancy_natural',
+  'assistance_poorest_peers',
+  'm_other_earner_filled',
+  'm_pension_age_fill',
+]);
+/** Methods that begin with a count of the place where there is one. Else the words of the record say that they don't. */
+const BORROWED_WHERE = {
+  m_migrants_fill: /^Median of/,
+  m_company_debt_fill: /^median of/i,
+  m_unemployment_spending: /^Median of/,
+  m_tenants_filled: /the middle of (all|the)/,
+  m_mining_fuel_share_rents: /^No oil/,
+};
+/** Methods that change another fact of the same place, which has to be known itself. */
+const WORKED_OUT_FROM = {
+  m_tax_progressivity: 'income_share_by_band',
+  m_actual_rent_filled: 'home_tenure_by_income',
+  m_actual_rent_total: 'actual_rent_share_by_income',
+  m_unemployment_spending: 'benefit_coverage',
+};
+const isBorrowed = row => {
+  if (row.quality !== 'estimated') {
+    return false;
+  }
+  const from = WORKED_OUT_FROM[row.method_id];
+  const first = from && own[row.iso3][from];
+  return (
+    BORROWED.has(row.method_id) ||
+    BORROWED_WHERE[row.method_id]?.test(row.locator) ||
+    (from !== undefined && (first === undefined || first.every(isBorrowed)))
+  );
+};
+const dropped = {};
+for (const iso of onMap) {
+  own[iso] = Object.fromEntries(
+    Object.entries(own[iso] ?? {}).map(([id, all]) => {
+      for (const row of all.filter(isBorrowed)) {
+        dropped[row.method_id] = (dropped[row.method_id] ?? 0) + 1;
+      }
+      return [id, all.filter(row => !isBorrowed(row))];
+    }),
+  );
+}
+for (const iso of onMap) {
+  own[iso] = Object.fromEntries(Object.entries(own[iso]).filter(([, all]) => all.length > 0));
+}
+const written = [...countries, ...onMap];
 /** What each country is called in the code: brazil, saudiArabia, coteDIvoire. */
 const fileOf = iso =>
   iso === 'USA'
@@ -524,12 +621,12 @@ const fileOf = iso =>
           .replace(/^[A-Z]+/, start => start.toLowerCase()),
       );
 const parts = Object.fromEntries(
-  countries.map(iso => [
+  written.map(iso => [
     iso,
     Object.fromEntries(Object.entries(own[iso]).map(([id, cells]) => [id, partsOf(cells, iso)])),
   ]),
 );
-const homeless = [...new Set(countries.flatMap(iso => Object.keys(own[iso])))].filter(
+const homeless = [...new Set(written.flatMap(iso => Object.keys(own[iso])))].filter(
   id =>
     !placeOfFact[id] && !['monetary_regime', 'union_gdp_weight', 'anchor_currency'].includes(id),
 );
@@ -674,7 +771,7 @@ ${body.join('\n')}
 const inCountry = {};
 const estimates = {};
 const tables = {};
-for (const iso of countries) {
+for (const iso of written) {
   for (const [id, found] of Object.entries(parts[iso])) {
     if (!placeOfFact[id]) {
       continue;
@@ -782,7 +879,7 @@ if (forgotten.length > 0) {
 /** The money of each country, by its ISO 4217 code. A union stands in model/money/. */
 const MONEY = Object.fromEntries(
   (
-    'GUM USD PRI USD PSE ILS AFG AFN AGO AOA ALB ALL ARE AED ARG ARS ARM AMD ABW AWG AUS AUD AZE AZN BDI BIF BGD BDT BHR BHD BHS BSD BIH BAM BLR BYN BLZ BZD ' +
+    'CUW XCG SXM XCG SYC SCR GUM USD PRI USD PSE ILS AFG AFN AGO AOA ALB ALL ARE AED ARG ARS ARM AMD ABW AWG AUS AUD AZE AZN BDI BIF BGD BDT BHR BHD BHS BSD BIH BAM BLR BYN BLZ BZD ' +
     'BOL BOB BRA BRL BRB BBD BRN BND BTN BTN BWA BWP CAN CAD CHE CHF CHL CLP CHN CNY COD CDF COL COP COM KMF CPV CVE CRI CRC CUB CUP ' +
     'CZE CZK DJI DJF DNK DKK DOM DOP DZA DZD EGY EGP ERI ERN ETH ETB FJI FJD GBR GBP GEO GEL GHA GHS GIN GNF GMB GMD GTM GTQ GUY GYD ' +
     'HKG HKD HND HNL HTI HTG HUN HUF IDN IDR IND INR IRN IRR IRQ IQD ISL ISK ISR ILS JAM JMD JOR JOD JPN JPY KAZ KZT KEN KES KGZ KGS ' +
@@ -880,9 +977,10 @@ const moneyOf = (iso, used) => {
   return `${maker}({ ${name}, ${kind === 'peg' ? `to: ${to ?? "'a basket'"}, ` : ''}bank: { ${bank} }, seen: ${seen}${judged ? `, judgedBy: method.${regime.method}` : ''}${price ? `, price: ${placeCode(price)}` : ''} })`;
 };
 
-for (const iso of asked.includes('all') ? countries : asked.filter(one => one !== '--anew')) {
+for (const iso of asked.includes('all') ? written : asked.filter(one => one !== '--anew')) {
   const file = fileOf(iso);
-  const path = `model/countries/${file}.ts`;
+  const runs = countries.includes(iso);
+  const path = `model/${runs ? 'countries' : 'places'}/${file}.ts`;
   if (existsSync(path) && !anew) {
     continue;
   }
@@ -906,15 +1004,18 @@ for (const iso of asked.includes('all') ? countries : asked.filter(one => one !=
   };
   const sectionText = section => {
     if (section === 'currency') {
+      if (!runs && !parts[iso].monetary_regime) {
+        return '';
+      }
       return `currency: ${moneyOf(iso, money)},`;
     }
     const lines = Object.entries(ALL_SECTIONS[section])
       .filter(([, id]) => parts[iso][id])
       .map(([fact, id]) => `${fact}: ${factText(id)},`);
-    if (section === 'taxation') {
+    if (section === 'taxation' && runs) {
       return `taxation: normalTaxation.adjusted({ ${lines.join('\n')} }),`;
     }
-    if (section === 'industries' && !parts[iso].sector_inputs) {
+    if (runs && section === 'industries' && !parts[iso].sector_inputs) {
       lines.push(
         '/** Nobody publishes what its industries buy from each other, so it has the table of the world. */\nbuysFrom: worldSupply,',
       );
@@ -936,8 +1037,8 @@ for (const iso of asked.includes('all') ? countries : asked.filter(one => one !=
   })
     .filter(Boolean)
     .join('\n\n');
-  const text = `export const ${file} = countryModel({
-name: ${q(name)}, code: '${iso}', region: ${q(region)}, incomeLevel: ${q(incomeLevel)},
+  const text = `export const ${file} = ${runs ? 'countryModel' : 'placeOnMap'}({
+name: ${q(name)}, code: '${iso}',${region && ` region: ${q(region)},`}${incomeLevel && ` incomeLevel: ${q(incomeLevel)},`}
 
 ${body}
 });`;
@@ -947,14 +1048,27 @@ ${body}
   );
 }
 
-await save(
-  'model/countries/index.ts',
-  `/** Every country that can be simulated. */\n${countries
-    .map(fileOf)
-    .filter(name => existsSync(`model/countries/${name}.ts`))
-    .sort()
-    .map(name => `export { ${name} } from './${name}';`)
-    .join('\n')}\n`,
+for (const [folder, what, all] of [
+  ['countries', 'Every country that can be simulated.', countries],
+  [
+    'places',
+    'Places that are only on the map: nobody counted who works there. Each has what was counted, and no more.',
+    onMap,
+  ],
+]) {
+  await save(
+    `model/${folder}/index.ts`,
+    `/** ${what} */\n${all
+      .map(fileOf)
+      .filter(name => existsSync(`model/${folder}/${name}.ts`))
+      .sort()
+      .map(name => `export { ${name} } from './${name}';`)
+      .join('\n')}\n`,
+  );
+}
+console.log(
+  `${onMap.length} places are only on the map. Estimates that only say what other countries are like stay out of them:`,
+  dropped,
 );
 
 // What is the same in every country, and the notes that many of them share.
@@ -979,9 +1093,68 @@ await save(
   'model/work/supply.ts',
   `/** What each kind of business buys from the others, for countries that have no table of their own. */\n${imports(supply, '../').replace(/import \{ worldSupply.*\n?/, '')}\n\n${supply}\n`,
 );
+// The world as a whole. Each number names its source itself, since no publisher's list has the world.
+const heldByWorld = {};
+const worldColumns = columnsIn(heldByWorld);
+const worldFact = id =>
+  together(
+    partsOf(
+      world.filter(({ indicator }) => indicator === id),
+      'WLD',
+    ).map(part => say(part, {}, inFile, worldColumns)),
+  );
+const known = new Set(world.map(({ indicator }) => indicator));
+const worldBody = READ.map(([heading, sections]) => {
+  const said = sections
+    .map(section => {
+      const lines = Object.entries(ALL_SECTIONS[section])
+        .filter(([, id]) => known.has(id))
+        .map(([fact, id]) => `${fact}: ${id === 'sector_inputs' ? 'worldSupply' : worldFact(id)},`);
+      return lines.length > 0 ? `${section}: {\n${lines.join('\n')}\n},` : '';
+    })
+    .filter(Boolean);
+  return said.length > 0 ? `// ${heading}\n\n${said.join('\n\n')}` : '';
+})
+  .filter(Boolean)
+  .join('\n\n');
+const worldHomeless = [...known].filter(
+  id => !placeOfFact[id] && !['automation_exposure', 'robot_exposure'].includes(id),
+);
+if (worldHomeless.length > 0) {
+  throw new Error(
+    `The world has facts without a place in model/bridge.ts: ${worldHomeless.join(', ')}`,
+  );
+}
+const worldText = `${Object.entries(heldByWorld)
+  .map(([all, name]) => `const ${name} = ${all};`)
+  .join('\n')}
+
+export const wholeWorld: World = {
+name: ${q(places.WLD.name)}, code: 'WLD',
+
+${worldBody}
+};`;
+await save(
+  'model/world.ts',
+  `/** The world as a whole: sums and means of all countries, and what is only known of all together. */\nimport type { World } from './kit/country';\n${imports(worldText, './')}\n\n${worldText}\n`,
+);
 await save(
   'model/notes.ts',
   `/** What holds for a fact in many countries. */\n${Object.entries(common)
     .map(([at, name]) => `export const ${name} = ${q(at.slice(at.indexOf('~') + 1))};`)
     .join('\n')}\n`,
 );
+
+const inModel = new Set(
+  written.flatMap(iso =>
+    Object.values(own[iso]).flatMap(all =>
+      all.map(row => [iso, row.indicator, row.category].join('~')),
+    ),
+  ),
+);
+const unplaced = await writeChecks({
+  ...{ parseCsv, isOwnCheck, CHECKED, sourceName, save, q, key },
+  written: (iso, indicator, category) =>
+    iso === 'WLD' || inModel.has([iso, indicator, category].join('~')),
+});
+console.log(`${unplaced} checks are of numbers that stay out of model/`);

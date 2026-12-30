@@ -1,0 +1,93 @@
+import { check, every, type Check } from '../../kit/check';
+import * as from from '../../sources';
+
+export const loansInForeignMoney: readonly Check[] = [
+  check(
+    'range',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'Its lending abroad is {a} times its loans in foreign money, below our limit of 2',
+  )
+    .own()
+    .with(['a'], {
+      ALB: { companies: [0.6] },
+      ARM: { companies: [0.7] },
+      BGD: { companies: [1.5] },
+      BIH: { companies: [1.3] },
+      BRA: { companies: [0.4] },
+      CHL: { companies: ['1.0'] },
+      CRI: { companies: [1.1] },
+      GEO: { companies: [0.5] },
+      GTM: { companies: [1.6] },
+      HND: { companies: [0.4] },
+      IND: { companies: [1.5] },
+      ISL: { companies: [1.3] },
+      JOR: { companies: [0.7] },
+      KEN: { companies: ['1.0'] },
+      KHM: { companies: [0.3] },
+      KOR: { companies: [0.8] },
+      MAR: { companies: [1.1] },
+      MDA: { companies: [1.3] },
+      MEX: { companies: [1.2] },
+      MKD: { companies: [0.7] },
+      NIC: { companies: [0.6] },
+      PAK: { companies: [1.4] },
+      PER: { companies: [1.3] },
+      PHL: { companies: [1.5] },
+      PRY: { companies: [0.5] },
+      RWA: { companies: [0.9] },
+      TUR: { companies: [0.8] },
+      TZA: { companies: ['1.0'] },
+      UGA: { companies: [1.6] },
+      URY: { companies: [1.1] },
+      ZMB: { companies: [1.9] },
+    }),
+  check(
+    'second_source',
+    'differs_explained',
+    'researcher-2',
+    '2026-12-30',
+    "The IMF's share counts all loans of the banks, also those to people and to borrowers abroad",
+    from.imfFsiLoans,
+  )
+    .own()
+    .with(['value', 'off', 'year'], {
+      AUT: { companies: [0.09282, -84.7, 2025] },
+      DEU: { companies: [0.1313, -93.5, 2025] },
+      DNK: { companies: [0.183, -65.1, 2025] },
+      FRA: { companies: [0.1059, -85.9, 2025] },
+      GBR: { companies: [0.664, -83.5, 2025] },
+      GRC: { companies: [0.09156, -92.3, 2025] },
+      ITA: { companies: [0.07883, -90.8, 2025] },
+      POL: { companies: [0.2074, 43.4, 2025] },
+      ROU: { companies: [0.2892, 90.7, 2022] },
+    }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'We found no second source by borrower',
+  )
+    .own()
+    .of({
+      'AUT DEU DNK FIN FRA GBR GRC ITA MLT POL PRT ROU SVK': 'households',
+      'BEL BGR CYP CZE ESP EST HRV HUN IRL LTU LUX LVA NLD SVN SWE': every(2),
+    }),
+  check(
+    'second_source',
+    'agrees',
+    'researcher-2',
+    '2026-12-30',
+    "The IMF's share counts all loans of the banks, also those to people and to borrowers abroad",
+    from.imfFsiLoans,
+  )
+    .own()
+    .with(['value', 'off', 'year'], {
+      FIN: { companies: [0, Infinity, 2023] },
+      MLT: { companies: [0.01176, -13.5, 2025] },
+      PRT: { companies: [0.01302, -78.5, 2025] },
+      SVK: { companies: [0.02116, -78.8, 2025] },
+    }),
+];

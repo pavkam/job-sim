@@ -486,7 +486,7 @@ export const finland = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(318_410_038_400, 2025),
+    gdp: by.economy.gdp.worldBank.of(318_410_038_400, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(373_620_880_500, 2025),
     growth: by.economy.growth.of(0.008428410333, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0119, 2031, {
@@ -514,7 +514,7 @@ export const finland = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2584258099, 2025),
     exports: by.economy.exports.worldBank.of(0.4284857497, 2025),
     imports: by.economy.imports.worldBank.of(0.4134387099, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.54077, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.54077, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(6.3041, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.036, 2023),
     homes: by.economy.homes.of(1.6687, 2024),
@@ -606,6 +606,9 @@ export const finland = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.9524, 2023),
+    borrowed: by.companies.borrowed.of(0.353, 2025),
+    profitTax: by.companies.profitTax.of(0.2, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.23316, 2025),
     debtService: by.companies.debtService.of(0.416, 2026),
   },
 
@@ -657,6 +660,7 @@ export const finland = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.63305 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 74.1% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-11',
     }),
+    loansWithMovingRate: estimatedBy(method.loansMovingRate),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.009, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.075, 2026),

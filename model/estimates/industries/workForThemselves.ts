@@ -422,6 +422,16 @@ const columns38 = [
   'prof_other',
   'social_care',
 ] as const;
+const columns39 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'transport',
+  'insurance',
+  'prof_other',
+] as const;
 const listIlostatStatusKind = guesses(
   'share',
   from.ilostatStatusKind,
@@ -2206,4 +2216,144 @@ export const workForThemselves = {
     at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 H, 2025',
     note: note.sectorSelfEmployedShare3,
   }),
+  GNQ: listIlostatStatusKind.of(
+    row(columns12)([0.487, 0.487, 0.487, 0.487, 0.487, 0.3266, 0, 0, 0.4206, 0.08108]),
+    2023,
+    {
+      at: words(
+        'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+        {
+          logistics: 'H,',
+          'banking insurance': 'K,',
+          prof_other: 'M,',
+          social_care: 'Q,',
+          rest: 'C,',
+        },
+        ' 2023',
+      ),
+      note: words('Published only for a wider group: ', {
+        logistics: 'H',
+        'banking insurance': 'K',
+        prof_other: 'M',
+        social_care: 'Q',
+        rest: 'C',
+      }),
+    },
+  ),
+  GRD: listIlostatStatusKind.of(
+    row(columns6)([0.3637, 0.3637, 0.3637, 0.3637, 0.3637, 0, 0.1656]),
+    2023,
+    {
+      at: words(
+        'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+        { banking: 'K,', prof_other: 'M,', rest: 'C,' },
+        ' 2023',
+      ),
+      note: words('Published only for a wider group: ', {
+        banking: 'K',
+        prof_other: 'M',
+        rest: 'C',
+      }),
+    },
+  ),
+  KIR: listIlostatStatusKind.of(
+    {
+      mfg_light: 0.8975,
+      mfg_process: 0.8975,
+      mfg_metal: 0.8975,
+      mfg_elec_veh: 0.8975,
+      prof_other: 0.3797,
+    },
+    2023,
+    {
+      at: words(
+        'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+        { prof_other: 'M,', rest: 'C,' },
+        ' 2023',
+      ),
+      note: words('Published only for a wider group: ', { prof_other: 'M', rest: 'C' }),
+    },
+  ),
+  MHL: listIlostatStatusKind.of(
+    row(columns9)([0.1805, 0.1805, 0.1805, 0.1805, 0.1805, 0.03824]),
+    2021,
+    {
+      at: words(
+        'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+        { prof_other: 'M,', rest: 'C,' },
+        ' 2021',
+      ),
+      note: words('Published only for a wider group: ', { prof_other: 'M', rest: 'C' }),
+    },
+  ),
+  NRU: joined(
+    listIlostatStatusKind.of(row(columns9)([0, 0, 0, 0, 0, 0]), 2021, {
+      at: words(
+        'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+        { prof_other: 'M,', rest: 'C,' },
+        ' 2021',
+      ),
+      note: words('Published only for a wider group: ', { prof_other: 'M', rest: 'C' }),
+    }),
+    listIlostatStatusKind.of(
+      { retail: 0.2165, transport: 0, logistics: 0, insurance: 0, social_care: 0 },
+      2024,
+      {
+        at: words(
+          'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+          { retail: 'G,', insurance: 'K,', social_care: 'Q,', rest: 'H,' },
+          ' 2024',
+        ),
+        note: words('Published only for a wider group: ', {
+          retail: 'G',
+          insurance: 'K',
+          social_care: 'Q',
+          rest: 'H',
+        }),
+      },
+    ),
+  ),
+  PLW: listIlostatStatusKind.of(row(columns9)([0.1419, 0.1419, 0.1419, 0.1419, 0.1419, 0]), 2023, {
+    at: words(
+      'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+      { prof_other: 'M,', rest: 'C,' },
+      ' 2023',
+    ),
+    note: words('Published only for a wider group: ', { prof_other: 'M', rest: 'C' }),
+  }),
+  SYC: listIlostatStatusKind.of(
+    {
+      mfg_light: 0.2379,
+      mfg_process: 0.2379,
+      mfg_metal: 0.2379,
+      mfg_elec_veh: 0.2379,
+      prof_other: 0.2792,
+    },
+    2025,
+    {
+      at: words(
+        'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+        { prof_other: 'M,', rest: 'C,' },
+        ' 2025',
+      ),
+      note: words('Published only for a wider group: ', { prof_other: 'M', rest: 'C' }),
+    },
+  ),
+  TUV: listIlostatStatusKind.of(
+    row(columns39)([0.2259, 0.2259, 0.2259, 0.2259, 0.2259, 0.0885, 0, 0.07368]),
+    2022,
+    {
+      at: words(
+        'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+        { transport: 'H,', insurance: 'K,', prof_other: 'M,', rest: 'C,' },
+        ' 2022',
+      ),
+      note: words('Published only for a wider group: ', {
+        transport: 'H',
+        insurance: 'K',
+        prof_other: 'M',
+        rest: 'C',
+      }),
+    },
+  ),
 } satisfies ByCountry;

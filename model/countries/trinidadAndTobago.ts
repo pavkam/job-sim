@@ -459,7 +459,7 @@ export const trinidadAndTobago = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(25_925_646_610, 2025),
+    gdp: by.economy.gdp.worldBank.of(25_925_646_610, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(51_065_111_840, 2025),
     growth: by.economy.growth.of(-0.004905956442, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.01954, 2031, {
@@ -487,7 +487,7 @@ export const trinidadAndTobago = countryModel({
     stateBuys: by.economy.stateBuys.unSnaMainAggregates.of(0.149579, 2024),
     exports: by.economy.exports.unSnaMainAggregates.of(0.43998, 2024),
     imports: by.economy.imports.unSnaMainAggregates.of(0.400084, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.45202, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.45202, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.6212, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0336, 2023),
     homes: estimatedBy(method.banksFill),
@@ -578,6 +578,7 @@ export const trinidadAndTobago = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.3, 2026),
   },
 
   farms: {

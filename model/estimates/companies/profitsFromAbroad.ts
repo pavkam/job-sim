@@ -85,4 +85,6 @@ export const profitsFromAbroad = {
     at: 'IMF BOP, credit (CD_T): IN1 (primary income), 2021, 2022, 2023, over GDP, times 0.129, the median equity part of primary income received in Upper-middle income countries',
   }),
   YEM: lowIncome,
+  FRO: listImfPaymentsProfitReceivedAbroadIncome.of(0.0321, 2023),
+  PLW: listImfPaymentsProfitReceivedAbroadIncome.of(0.045, 2023),
 } satisfies ByCountry;

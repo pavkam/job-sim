@@ -1,6 +1,6 @@
 # How the bank's rate reaches people
 
-**A design** (task 1033, one set with [new workplaces and owners](workplaces.md) and the mended bank, 1081). Part 1 is code with its [proofs](equations.md#loans-that-are-running), not tied into a run yet. The rest isn't built. Data on Brazil's loans: [Banco Central do Brasil](https://opendata.bcb.gov.br), read on 30 December 2026.
+**A design** (task 1033, one set with [new workplaces and owners](workplaces.md) and the mended bank, 1081). Three parts are code with their proofs, not tied into a run yet: [1, loans that are running](equations.md#loans-that-are-running), [3, what capital costs](equations.md#what-capital-costs), and [4, what owners spend](equations.md#what-owners-spend-when-the-rate-moves). The rest isn't built. Data on Brazil's loans: [Banco Central do Brasil](https://opendata.bcb.gov.br), read on 30 December 2026.
 
 ## What is wrong today
 
@@ -20,14 +20,14 @@ So when $f$ falls by a point, a new loan gets cheaper by a little more than a po
 
 **2. The state's debt.** The path of the state's interest is [879's](expected-path.md). This rule says who gets less: banks, funds, owners abroad and the central bank, each by what they hold (`public_debt_held_by`). Today the engine leaves that out, because `rate_on_gdp` was measured with it.
 
-**3. New places and machines.** The rate moves the cost of capital $u$ in rule 1 of [new workplaces](workplaces.md), and nothing else moves investment. What counts is the real rate that is expected over the life of the machine, about 20 years, by [the path that everybody expects](expected-path.md) (973). A cut that is expected to last three years moves that mean by about a seventh of the cut. For the borrowed part it is the cost of new loans. The level at the start is what buyers of companies ask for, $1/P$ (`equity_price_per_profit`), and wear. It is not `lending_rate_companies`: that differs from country to country in what it measures, and for Turkey it would make capital cost less than nothing.
+**3. New places and machines.** The rate moves the cost of capital $u$ in rule 1 of [new workplaces](workplaces.md), and nothing else moves investment. What counts is the real rate that is expected over the life of the machine, one over the wear of the capital of companies (which fact that is stays open: `depreciation_rate` counts homes too), by [the path that everybody expects](expected-path.md) (973). A cut that is expected to last three years moves that mean by about a seventh of the cut. For the borrowed part it is the cost of new loans. The level at the start is what buyers of companies ask for, $1/P$ (`equity_price_per_profit`), and wear. It is not `lending_rate_companies`: that differs from country to country in what it measures, and for Turkey it would make capital cost less than nothing.
 
 **4. What people own, and what they put off.** Who isn't short of money answers in two ways at once: which part of their wealth they spend, and what the wealth is worth. Both hang on one number, $\varepsilon$, how readily people move spending to a later year: 0.35, from 0.1 to 0.8 ([what was read](../research/owners_and_machines.md)). For each year in which the real rate is expected to be a point lower,
 
 - who owns something that pays for good (companies, homes, land) spends $\varepsilon$% more, since it is worth more,
 - who only has money at the bank spends $(1-\varepsilon)$% **less**, since it earns less and isn't worth more.
 
-A loan or a bond with some years to run lies between. The two go in together or not at all: one alone has the wrong sign for half of the people. Who is short of money goes by what is left each month: 1 and 2, and their pay.
+A loan or a bond with some years to run lies between. The two go in together or not at all: one alone has the wrong sign for half of the people. Who is short of money goes by what is left each month: 1 and 2, and their pay. For who isn't, 4 is the whole answer to the rate: what 1 and 2 take from savers, lenders and owners of banks must not lower their spending a second time.
 
 **5. Not here.** What the country's money is worth has its own rule already and isn't added again. Homes follow with 987, until then a cheaper loan doesn't make them dearer. Loans in foreign money are 995.
 

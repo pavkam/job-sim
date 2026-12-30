@@ -191,4 +191,8 @@ export const capitalPerWorker = {
   ZAF: list.of(27_490, 2023),
   ZMB: list.of(617.1, 2023),
   ZWE: list.of(1683, 2023),
+  CAF: list.of(379.8, 2023),
+  ERI: list.of(375.5, 2023),
+  GNQ: list.of(1075, 2023),
+  SYR: list.of(5205, 2023),
 } satisfies ByCountry;

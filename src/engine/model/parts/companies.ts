@@ -7,7 +7,9 @@ import { machineCostOf } from '../machines';
 import type { MoneyNow, PeopleNow, Wanted, Work } from '../month';
 import { clamp } from '../numbers';
 import { beginOutput } from '../output';
+import { paidBefore } from '../paidBefore';
 import { tierSalesOf, tiersOf } from '../tiers';
+import type { Households } from './households';
 import type { Prices } from './money';
 import type { Setting } from './setting';
 
@@ -15,6 +17,7 @@ export function beginCompanies(
   setting: Setting,
   labour: Labour,
   { pull, dealings }: Pick<Prices, 'pull' | 'dealings'>,
+  { benefitPayBefore }: Pick<Households, 'benefitPayBefore'>,
 ) {
   const {
     country,
@@ -40,6 +43,7 @@ export function beginCompanies(
     book,
   } = setting;
   const { shock, lostToSales, filled, filledPay, sales, jobSales, statePay } = labour;
+  const { supportPay, support0 } = labour;
 
   const sectorSales = Array.from({ length: sectors.count }, () =>
     new Float64Array(months + 1).fill(1),
@@ -105,6 +109,15 @@ export function beginCompanies(
     capitalToGdp: fact('business_capital_to_gdp'),
     stateInvests: fact('state_investment_share_gdp'),
     stateItself: taxonomy.sectors.findIndex(({ id }) => id === 'public_admin'),
+    ...(probe?.newRules?.endedBenefits && {
+      paidBefore: ({ before }: PeopleNow) =>
+        paidBefore(before, {
+          onBenefits: start.onBenefits,
+          benefitPay: benefitPayBefore,
+          onSupport: support0,
+          supportPay,
+        }),
+    }),
   });
 
   return {

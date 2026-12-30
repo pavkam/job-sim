@@ -28,12 +28,18 @@ function reading(recordOf: (key: FactKey) => FactRecord | undefined, used: FactR
       throw new Missing(key);
     }
     used.push(record);
-    const at = ({ title, publisher, url, accessed: read }: SourceRecord, place: string) =>
-      source({ title, publisher, url, read }).at(place, record.year);
+    const at = ({ accessed: read, ...own }: SourceRecord, place: string) =>
+      source({ ...own, read }).at(place, record.year);
     const from = at(record.source, record.locator);
     const is = { unit, value: record.value };
     if (record.quality === 'estimated') {
-      const method = record.method ?? { title: 'Our estimate', explanation: record.note };
+      const method = record.method ?? {
+        id: '',
+        title: 'Our estimate',
+        explanation: record.note,
+        formula: '',
+        inputs: [],
+      };
       return estimated(is, method, from);
     }
     const known = (record.quality === 'measured' ? measured : modelled)(is, from);

@@ -379,7 +379,7 @@ export const comoros = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(1_795_766_564, 2025),
+    gdp: by.economy.gdp.worldBank.of(1_795_766_564, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(3_740_225_182, 2025),
     growth: by.economy.growth.of(0.03700000009, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03602, 2031, {
@@ -407,7 +407,7 @@ export const comoros = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.07625275954, 2025),
     exports: by.economy.exports.worldBank.of(0.09386135676, 2025),
     imports: by.economy.imports.worldBank.of(0.2829667167, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.42333, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.42333, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.0068, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0298, 2023),
     homes: estimatedBy(method.banksFill),

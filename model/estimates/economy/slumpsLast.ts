@@ -534,4 +534,82 @@ export const slumpsLast = {
   ZWE: listWbGrowthHistory.of(62, 2025, {
     at: 'NY.GDP.MKTP.KD.ZG, 1961 to 2025: 6 slumps, 31 years in all below the best year before',
   }),
+  ABW: listWbGrowthHistory.of(39, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1987 to 2025: 4 slumps, 13 years in all below the best year before',
+  }),
+  AND: listWbGrowthHistory.of(72, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1971 to 2025: 3 slumps, 18 years in all below the best year before',
+  }),
+  ASM: listWbGrowthHistory.of(216, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 2003 to 2022: 1 slump, 18 years in all below the best year before, the last one not over',
+  }),
+  ATG: listWbGrowthHistory.of(60, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1978 to 2025: 4 slumps, 20 years in all below the best year before',
+  }),
+  BMU: listWbGrowthHistory.of(81, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1961 to 2025: 4 slumps, 27 years in all below the best year before, the last one not over',
+  }),
+  CAF: listWbGrowthHistory.of(39.6, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1961 to 2025: 10 slumps, 33 years in all below the best year before, the last one not over',
+  }),
+  CUW: listWbGrowthHistory.of(76, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 2001 to 2025: 3 slumps, 19 years in all below the best year before, the last one not over',
+  }),
+  DMA: listWbGrowthHistory.of(45.6, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1978 to 2025: 5 slumps, 19 years in all below the best year before',
+  }),
+  FSM: listWbGrowthHistory.of(40.5, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1971 to 2025: 8 slumps, 27 years in all below the best year before',
+  }),
+  GNQ: listWbGrowthHistory.of(57, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1981 to 2025: 4 slumps, 19 years in all below the best year before, the last one not over',
+  }),
+  GRD: listWbGrowthHistory.of(25.7, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1978 to 2025: 7 slumps, 15 years in all below the best year before',
+  }),
+  GRL: listWbGrowthHistory.of(36, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1971 to 2023: 6 slumps, 18 years in all below the best year before',
+  }),
+  IMN: listWbGrowthHistory.of(30, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1985 to 2023: 2 slumps, 5 years in all below the best year before, the last one not over',
+  }),
+  KIR: listWbGrowthHistory.of(160, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1971 to 2025: 3 slumps, 40 years in all below the best year before',
+  }),
+  KNA: listWbGrowthHistory.of(33.6, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1978 to 2025: 5 slumps, 14 years in all below the best year before, the last one not over',
+  }),
+  LIE: listWbGrowthHistory.of(28, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1971 to 2009: 3 slumps, 7 years in all below the best year before, the last one not over',
+  }),
+  MCO: listWbGrowthHistory.of(19.2, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1971 to 2025: 5 slumps, 8 years in all below the best year before',
+  }),
+  MHL: listWbGrowthHistory.of(69.6, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1971 to 2025: 5 slumps, 29 years in all below the best year before, the last one not over',
+  }),
+  MNP: listWbGrowthHistory.of(228, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 2003 to 2022: 1 slump, 19 years in all below the best year before, the last one not over',
+  }),
+  NRU: listWbGrowthHistory.of(600, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1971 to 2025: 1 slump, 50 years in all below the best year before, the last one not over',
+  }),
+  PLW: listWbGrowthHistory.of(53.1, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1971 to 2025: 7 slumps, 31 years in all below the best year before, the last one not over',
+  }),
+  SMR: listWbGrowthHistory.of(192, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1998 to 2023: 1 slump, 16 years in all below the best year before, the last one not over',
+  }),
+  SYC: listWbGrowthHistory.of(31.5, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1961 to 2025: 8 slumps, 21 years in all below the best year before',
+  }),
+  SYR: listWbGrowthHistory.of(31.2, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1961 to 2022: 10 slumps, 26 years in all below the best year before, the last one not over',
+  }),
+  TUV: listWbGrowthHistory.of(51, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 1971 to 2025: 8 slumps, 34 years in all below the best year before, the last one not over',
+  }),
+  VIR: listWbGrowthHistory.of(90, 2025, {
+    at: 'NY.GDP.MKTP.KD.ZG, 2003 to 2022: 2 slumps, 15 years in all below the best year before, the last one not over',
+  }),
 } satisfies ByCountry;

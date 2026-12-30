@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { dollarsAYear, joined, measured, ofGdp, people, share, words } from '../kit/number';
+import { joined, measured, ofGdp, people, share, words } from '../kit/number';
 import * as method from '../methods';
 import { floatingCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -317,14 +317,9 @@ export const taiwan = countryModel({
   // What the country makes
 
   economy: {
-    gdp: measured(
-      dollarsAYear(801_495_464_000),
-      from.imfOutlook.at(
-        'WEO NGDPD: gross domestic product, current prices, US dollars. Taiwan Province of China in IMF tables',
-        2024,
-        'Taiwan is not covered by the World Bank',
-      ),
-    ),
+    gdp: by.economy.gdp.imfOutlook.of(801_495_464_000, 2024, {
+      at: 'WEO NGDPD: gross domestic product, current prices, US dollars. Taiwan Province of China in IMF tables',
+    }),
     usualGrowth: by.economy.usualGrowth.of(0.02612, 2031, {
       note: 'Middle of the last three years of the forecast: 2.6, 2.7, 1.9%',
     }),

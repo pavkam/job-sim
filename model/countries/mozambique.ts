@@ -446,7 +446,7 @@ export const mozambique = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(23_538_139_600, 2025),
+    gdp: by.economy.gdp.worldBank.of(23_538_139_600, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(60_713_113_450, 2025),
     growth: by.economy.growth.of(-0.001686849898, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.09812, 2031, {
@@ -484,7 +484,7 @@ export const mozambique = countryModel({
     imports: by.economy.imports.unSnaMainAggregates.of(0.461056, 2024, {
       note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 110.2% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
     }),
-    goesToWorkers: by.economy.goesToWorkers.of(0.61837, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.61837, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.0946, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.05, 2023),
     homes: estimatedBy(method.banksFill),

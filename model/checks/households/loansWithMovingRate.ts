@@ -1,0 +1,30 @@
+import { check, type Check } from '../../kit/check';
+
+export const loansWithMovingRate: readonly Check[] = [
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-30',
+    'It can’t be more than all that ends or gets a new rate within 12 months, {a}%. No other publisher has it for loans that are running',
+  ).with(['a'], {
+    AUT: ['41.0'],
+    BEL: [9.1],
+    CYP: [76.9],
+    DEU: [10.8],
+    EST: [94.2],
+    ESP: [49.5],
+    FIN: [94.5],
+    FRA: ['5.0'],
+    GRC: [69.1],
+    IRL: [44.9],
+    ITA: [34.1],
+    LTU: [83.4],
+    LUX: [44.7],
+    LVA: [86.2],
+    MLT: [82.1],
+    NLD: [11.9],
+    PRT: [65.6],
+    SVN: ['20.0'],
+  }),
+];

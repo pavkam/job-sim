@@ -205,7 +205,7 @@ export const puertoRico = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(129_368_484_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(129_368_484_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(166_234_225_400, 2025),
     growth: by.economy.growth.of(0.003176700462, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.008, 2031, {
@@ -241,7 +241,7 @@ export const puertoRico = countryModel({
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
       note: note.imports3,
     }),
-    goesToWorkers: by.economy.goesToWorkers.of(0.58997, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.58997, 2025),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0, 2021),

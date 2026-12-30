@@ -1,0 +1,12 @@
+export { ages } from './ages';
+export { beliefs } from './beliefs';
+export { births } from './births';
+export { boysLostInFirstYear } from './boysLostInFirstYear';
+export { boysPerGirl } from './boysPerGirl';
+export { cameFrom } from './cameFrom';
+export { deathsOfWorkingAge } from './deathsOfWorkingAge';
+export { girlsLostInFirstYear } from './girlsLostInFirstYear';
+export { netMigration } from './netMigration';
+export { size } from './size';
+export { suicides } from './suicides';
+export { yearsOfLife } from './yearsOfLife';

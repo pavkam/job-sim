@@ -412,7 +412,7 @@ export const cameroon = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(59_240_956_790, 2025),
+    gdp: by.economy.gdp.worldBank.of(59_240_956_790, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(173_381_049_300, 2025),
     growth: by.economy.growth.of(0.03464768107, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.043, 2031, {
@@ -440,7 +440,7 @@ export const cameroon = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1112200499, 2025),
     exports: by.economy.exports.worldBank.of(0.1510500667, 2025),
     imports: by.economy.imports.worldBank.of(0.1876283576, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.44374, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.44374, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.3287, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0451, 2023),
     homes: estimatedBy(method.banksFill),
@@ -577,6 +577,8 @@ export const cameroon = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.33, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(1.84596, 2025),
   },
 
   farms: {

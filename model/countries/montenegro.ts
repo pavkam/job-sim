@@ -415,7 +415,7 @@ export const montenegro = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(9_343_898_474, 2025),
+    gdp: by.economy.gdp.worldBank.of(9_343_898_474, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(22_338_477_190, 2025),
     growth: by.economy.growth.of(0.03328592781, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03, 2031, { note: note.trendGrowthReal3 }),
@@ -441,7 +441,7 @@ export const montenegro = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1715309216, 2025),
     exports: by.economy.exports.worldBank.of(0.3959771679, 2025),
     imports: by.economy.imports.worldBank.of(0.6561508, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.51373, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.51373, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.5004, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0423, 2023),
     homes: estimatedBy(method.banksFill),
@@ -574,6 +574,7 @@ export const montenegro = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.15, 2026),
   },
 
   farms: {

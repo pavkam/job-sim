@@ -313,7 +313,7 @@ export const somalia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(13_234_000_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(13_234_000_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(32_616_122_970, 2025),
     growth: by.economy.growth.of(0.03081332856, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.038, 2031, {
@@ -340,7 +340,7 @@ export const somalia = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.08780414085, 2025),
     exports: by.economy.exports.worldBank.of(0.2031887562, 2025),
     imports: by.economy.imports.worldBank.of(0.7468641378, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.37553, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.37553, 2025),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0.1124, 2021),

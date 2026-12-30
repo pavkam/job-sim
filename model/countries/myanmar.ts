@@ -415,7 +415,7 @@ export const myanmar = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(84_501_873_570, 2025),
+    gdp: by.economy.gdp.worldBank.of(84_501_873_570, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(329_736_585_900, 2025),
     growth: by.economy.growth.of(-0.02011844758, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.00851, 2031, {
@@ -451,7 +451,7 @@ export const myanmar = countryModel({
     imports: by.economy.imports.unSnaMainAggregates.of(0.263052, 2024, {
       note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 100.4% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
     }),
-    goesToWorkers: by.economy.goesToWorkers.of(0.48667, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.48667, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.1908, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.063, 2023),
     homes: estimatedBy(method.banksFill),

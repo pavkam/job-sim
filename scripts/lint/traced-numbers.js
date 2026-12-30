@@ -102,6 +102,49 @@ const isGivenToList = (node, scope) => {
   }
   return false;
 };
+const KIT_CHECK = /^(\.\.\/)+kit\/check$/;
+/** Whether this is `check(…)` of kit/check, also as `check(…).own()`. It names who looked, when, and the second source. */
+const isCheck = (node, scope) => {
+  let call = node;
+  if (call.type === 'CallExpression' && isMethod(call, 'own')) {
+    call = call.callee.object;
+  }
+  return (
+    call.type === 'CallExpression' &&
+    call.callee.type === 'Identifier' &&
+    call.callee.name === 'check' &&
+    isFrom('check', scope, KIT_CHECK)
+  );
+};
+/** The numbers of a check, given as they are: in the lines of `with`, or how many numbers `every` covers. */
+const isGivenToCheck = (node, scope) => {
+  let inner = node;
+  let outer = node.parent;
+  let method = 'with';
+  let position = 1;
+  if (
+    outer.type === 'CallExpression' &&
+    outer.callee.type === 'Identifier' &&
+    outer.callee.name === 'every' &&
+    outer.arguments[0] === node &&
+    isFrom('every', scope, KIT_CHECK)
+  ) {
+    [inner, outer] = [outer, outer.parent];
+    [method, position] = ['of', 0];
+  }
+  while (
+    ['ObjectExpression', 'Property', 'ArrayExpression'].includes(outer.type) ||
+    (outer.type === 'UnaryExpression' && outer.operator === '-')
+  ) {
+    [inner, outer] = [outer, outer.parent];
+  }
+  return (
+    outer.type === 'CallExpression' &&
+    isMethod(outer, method) &&
+    outer.arguments.indexOf(inner) === position &&
+    isCheck(outer.callee.object, scope)
+  );
+};
 /** The calls around a node, from the inside out, each with the argument that the node stands in. */
 function* callsAround(node) {
   for (let [inner, outer] = [node, node.parent]; outer; [inner, outer] = [outer, outer.parent]) {
@@ -127,7 +170,8 @@ const bareNumbers = {
       if (typeof node.value !== 'number' || node.value === 0 || node.value === 1) {
         return;
       }
-      if (isGivenToList(node, context.sourceCode.getScope(node))) {
+      const scope = context.sourceCode.getScope(node);
+      if (isGivenToList(node, scope) || isGivenToCheck(node, scope)) {
         return;
       }
       for (const [call, position] of callsAround(node)) {

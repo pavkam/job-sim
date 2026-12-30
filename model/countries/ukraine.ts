@@ -387,6 +387,9 @@ export const ukraine = countryModel({
       by.links.holdsBondsOf.imfHoldings.of(
         { AUT: 262_700_000, DEU: 836_300_000, FRA: 441_700_000, USA: 2_841_000_000 },
         2025,
+        {
+          note: 'Bonds of the state, banks and companies of {cell} held by residents of UKR as portfolio (stakes under 10%), end of 2025.',
+        },
       ),
       by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 586_600_000 }, 2025, {
         at: 'Sum of 16 smaller pairs of the same source',
@@ -429,7 +432,7 @@ export const ukraine = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(214_233_312_800, 2025),
+    gdp: by.economy.gdp.worldBank.of(214_233_312_800, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(690_445_995_600, 2025),
     growth: by.economy.growth.of(0.01821523769, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.037, 2031, {
@@ -457,7 +460,7 @@ export const ukraine = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.3894172493, 2025),
     exports: by.economy.exports.worldBank.of(0.2533353323, 2025),
     imports: by.economy.imports.worldBank.of(0.5184674076, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.50208, 2021, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.50208, 2021),
     capitalPerGdp: by.economy.capitalPerGdp.of(18.8536, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0257, 2023),
     homes: estimatedBy(method.banksFill),
@@ -516,6 +519,8 @@ export const ukraine = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.18, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.11235, 2025),
   },
 
   farms: {

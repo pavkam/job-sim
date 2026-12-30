@@ -372,7 +372,7 @@ export const haiti = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(32_077_278_490, 2025),
+    gdp: by.economy.gdp.worldBank.of(32_077_278_490, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(37_310_409_450, 2025),
     growth: by.economy.growth.of(-0.02712910758, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.012, 2031, {
@@ -400,7 +400,7 @@ export const haiti = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.05525946242, 2025),
     exports: by.economy.exports.worldBank.of(0.0155997335, 2025),
     imports: by.economy.imports.worldBank.of(0.1432550599, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.52182, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.52182, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(13.3057, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0121, 2023),
     homes: estimatedBy(method.banksFill),
@@ -453,6 +453,7 @@ export const haiti = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.3, 2026),
   },
 
   farms: {

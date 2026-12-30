@@ -441,7 +441,7 @@ export const angola = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(121_273_965_500, 2025),
+    gdp: by.economy.gdp.worldBank.of(121_273_965_500, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(400_212_936_200, 2025),
     growth: by.economy.growth.of(0.03133535425, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03259, 2031, {
@@ -469,7 +469,7 @@ export const angola = countryModel({
     stateBuys: by.economy.stateBuys.unSnaMainAggregates.of(0.106815, 2024),
     exports: by.economy.exports.unSnaMainAggregates.of(0.314835, 2024),
     imports: by.economy.imports.unSnaMainAggregates.of(0.193587, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.43971, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.43971, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.1236, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0436, 2023),
     homes: estimatedBy(method.banksFill),
@@ -538,6 +538,8 @@ export const angola = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.25, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.21618, 2025),
   },
 
   farms: {

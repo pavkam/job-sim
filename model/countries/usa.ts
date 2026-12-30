@@ -284,7 +284,9 @@ export const usa = countryModel({
     balance: by.state.balance.imfOutlook.of(-0.0705768, 2025),
     debt: by.state.debt.imfOutlook.of(1.2437673, 2025),
     debtHeldAbroad: by.state.debtHeldAbroad.wbQpsd.of(0.227145, 2026),
-    interestPaid: by.state.interestPaid.worldBank.of(0.030699, 2025),
+    interestPaid: by.state.interestPaid.worldBank.of(0.030699, 2025, {
+      note: "Interest paid by the central government, 3.8% of GDP over all gross debt. Taken because it is higher than the IMF's bill after interest received (2.55% in 2025), which hides what debt costs where the state earns interest itself. What regions and towns pay is not in it",
+    }),
     yearsUntilRepaid: by.state.yearsUntilRepaid.of(5.8, 2026, {
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), United States',
       note: note.debtMaturity,
@@ -529,7 +531,7 @@ export const usa = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(30_769_700_000_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(30_769_700_000_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(30_769_700_000_000, 2025),
     growth: by.economy.growth.of(0.02161381956, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.01755, 2031, {
@@ -557,7 +559,7 @@ export const usa = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1362495129, 2024),
     exports: by.economy.exports.worldBank.of(0.1097469648, 2024),
     imports: by.economy.imports.worldBank.of(0.1404132082, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.55807, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.55807, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.2359, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0479, 2023),
     homes: estimatedBy(method.banksFill),
@@ -618,6 +620,12 @@ export const usa = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: by.companies.capital.oecdFixedAssets.of(1.988, 2023),
+    borrowed: by.companies.borrowed.of(0.19, 2025, {
+      at: 'DSD_NASEC20@DF_T720R_A, USA, S11, liabilities F3, F4 and F5, 2025',
+      note: note.companyCapitalBorrowed2,
+    }),
+    profitTax: by.companies.profitTax.of(0.25528, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.03663, 2025),
     debtService: by.companies.debtService.of(0.386, 2026),
     lossesEnd: measured(
       share({ no: 1 }),

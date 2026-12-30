@@ -454,7 +454,7 @@ export const cambodia = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(51_267_065_840, 2025),
+    gdp: by.economy.gdp.worldBank.of(51_267_065_840, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(152_469_894_000, 2025),
     growth: by.economy.growth.of(0.05349320846, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.05283, 2031, {
@@ -482,7 +482,7 @@ export const cambodia = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.05652447025, 2025),
     exports: by.economy.exports.worldBank.of(0.6864652137, 2025),
     imports: by.economy.imports.worldBank.of(0.6744322731, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.46225, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.46225, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.6133, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0424, 2023),
     homes: estimatedBy(method.banksFill),

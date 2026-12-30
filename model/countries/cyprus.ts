@@ -417,7 +417,7 @@ export const cyprus = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(43_294_241_720, 2025),
+    gdp: by.economy.gdp.worldBank.of(43_294_241_720, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(66_910_065_500, 2025),
     growth: by.economy.growth.of(0.04785584269, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03016, 2031, { note: note.trendGrowthReal3 }),
@@ -443,7 +443,7 @@ export const cyprus = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.174027498, 2025),
     exports: by.economy.exports.worldBank.of(0.9934556661, 2025),
     imports: by.economy.imports.worldBank.of(0.9225657631, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.4885, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.4885, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(6.7605, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0355, 2023),
     homes: by.economy.homes.of(1.25, 2024),
@@ -484,6 +484,7 @@ export const cyprus = countryModel({
     bankLoans: by.companies.bankLoans.of(0.284, 2025, {
       at: 'ECB BSI.M.CY.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0416, 2025, {
       at: 'ECB MIR.M.CY.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
     }),
@@ -504,6 +505,7 @@ export const cyprus = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(1.2403, 2023),
+    newCapitalTax: by.companies.newCapitalTax.of(0.05916, 2025),
   },
 
   farms: {
@@ -551,6 +553,8 @@ export const cyprus = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.59606 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 81.6% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-11',
     }),
+    loansWithMovingRate: estimatedBy(method.loansMovingRate),
+    loansSetAnew: estimatedBy(method.loansSetAnew),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.015, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

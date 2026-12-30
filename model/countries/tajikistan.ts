@@ -407,7 +407,7 @@ export const tajikistan = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(17_660_626_560, 2025),
+    gdp: by.economy.gdp.worldBank.of(17_660_626_560, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(63_894_915_020, 2025),
     growth: by.economy.growth.of(0.08400000534, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.055, 2031, {
@@ -435,7 +435,7 @@ export const tajikistan = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1129904952, 2024),
     exports: by.economy.exports.worldBank.of(0.1121264778, 2024),
     imports: by.economy.imports.worldBank.of(0.4787728385, 2024),
-    goesToWorkers: by.economy.goesToWorkers.of(0.18995, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.18995, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(14.5239, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.025, 2023),
     homes: estimatedBy(method.banksFill),

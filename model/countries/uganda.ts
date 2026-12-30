@@ -450,7 +450,7 @@ export const uganda = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(61_985_829_290, 2025),
+    gdp: by.economy.gdp.worldBank.of(61_985_829_290, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(179_214_990_800, 2025),
     growth: by.economy.growth.of(0.06331811577, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.06028, 2031, {
@@ -478,7 +478,7 @@ export const uganda = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1166737282, 2025),
     exports: by.economy.exports.worldBank.of(0.2143959809, 2025),
     imports: by.economy.imports.worldBank.of(0.2875941952, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.37571, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.37571, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.9268, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0386, 2023),
     homes: estimatedBy(method.banksFill),

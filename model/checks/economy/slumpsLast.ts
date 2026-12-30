@@ -1,0 +1,25 @@
+import { check, type Check } from '../../kit/check';
+
+export const slumpsLast: readonly Check[] = [
+  check(
+    'range',
+    'agrees',
+    'researcher-1',
+    '2026-12-30',
+    '12 months or more. Our own count, no second source',
+  )
+    .own()
+    .of({
+      'ABW AFG AGO ALB AND ARE ARG ARM ASM ATG AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BMU BOL BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CUB CUW CYP CZE DEU DMA DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA FSM GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRD GRL GTM GUM GUY HKG HND HRV HTI HUN IDN IMN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KIR KNA KOR KWT LAO LBN LBR LBY LCA LIE LKA LSO LTU LUX LVA MAC MAR MCO MDA MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MNP MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NRU NZL OMN PAK PAN PER PHL PLW PNG POL PRI PRT PRY PSE PYF QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SMR SOM SRB STP SUR SVK SVN SWE SWZ SYC SYR TCD TGO THA TJK TKM TLS TON TTO TUN TUR TUV TZA UGA UKR URY USA UZB VCT VEN VIR VUT WSM YEM ZAF ZMB ZWE':
+        'whole',
+    }),
+  check(
+    'range',
+    'agrees',
+    'researcher-1',
+    '2026-12-30',
+    '12 months or more; estimated, so no second source',
+  )
+    .own()
+    .of({ 'DJI TWN VNM WLD': 'whole' }),
+];

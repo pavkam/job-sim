@@ -507,7 +507,7 @@ export const honduras = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(39_601_409_100, 2025),
+    gdp: by.economy.gdp.worldBank.of(39_601_409_100, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(86_628_050_080, 2025),
     growth: by.economy.growth.of(0.03751431028, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.038, 2031, {
@@ -535,7 +535,7 @@ export const honduras = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1522128897, 2025),
     exports: by.economy.exports.worldBank.of(0.3499174177, 2025),
     imports: by.economy.imports.worldBank.of(0.5651559577, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.57363, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.57363, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.389, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0484, 2023),
     homes: estimatedBy(method.banksFill),
@@ -580,6 +580,8 @@ export const honduras = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.25, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.26607, 2025),
   },
 
   farms: {

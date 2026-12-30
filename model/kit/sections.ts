@@ -238,6 +238,10 @@ export interface Households {
   readonly mortgages: Known<'of GDP'>;
   /** What households owe otherwise. */
   readonly otherDebt: Known<'of GDP'>;
+  /** Part of all that households owe to banks whose rate moves with the central bank’s, or that runs for up to a year. */
+  readonly loansWithMovingRate?: Known<'share'>;
+  /** Part of the loans of households with a rate that stays which gets a new rate within a year. */
+  readonly loansSetAnew?: Known<'share'>;
   /** Share of mortgages in serious arrears. */
   readonly mortgagesUnpaid: Known<'share'>;
   /** Share of this band’s spending on eating out that goes to cheap places: fast food, take-away, snacks and canteens. */
@@ -407,6 +411,8 @@ export interface Companies {
   readonly debt?: Known<'of GDP'>;
   /** What companies outside finance owe to banks, as a share of GDP. */
   readonly bankLoans: Known<'of GDP'>;
+  /** Part of all that companies owe to banks whose rate moves with the central bank’s, or that runs for up to a year. */
+  readonly bankLoansWithMovingRate?: Known<'share'>;
   /** What companies pay a year on new bank loans. */
   readonly loanRate: Known<'share'>;
   /** Cash and deposits of companies outside finance, as a share of GDP. */
@@ -427,6 +433,12 @@ export interface Companies {
   readonly theftInsured: Known<'of GDP'>;
   /** All fixed capital but homes, as years of GDP. */
   readonly capital?: Known<'ratio'>;
+  /** Part of companies outside finance that is paid for with loans and bonds, the rest with shares. */
+  readonly borrowed?: Known<'share'>;
+  /** The tax on company profits in the law, of the state, regions and towns together. */
+  readonly profitTax?: Known<'share'>;
+  /** How much more a new investment must earn before tax because of tax, as a share of what it earns after tax. */
+  readonly newCapitalTax?: Known<'ratio'>;
   /** Share of company income paid each year in interest and principal on debt. */
   readonly debtService?: Known<'share'>;
   /** Whether a company loses the right to set an old loss against later profit after some years, 1 for the answer. For the tax on profits, not read yet. */
@@ -549,6 +561,10 @@ export interface Industries {
   readonly householdsBuy?: Known<'share', Partial<By<Industry>>>;
   /** Share of what households buy from this kind of business that is made abroad. */
   readonly householdsBuyAbroad?: Known<'share', Partial<By<Industry>>>;
+  /** Part of what it sells that pays for work AI or robots could do. Worked out for the world as a whole only. */
+  readonly payForWhatMachinesCanDo?: Known<'share', By<Industry>>;
+  /** Part of what it sells that pays for land, energy and materials. Worked out for the world as a whole only. */
+  readonly payForWhatIsScarce?: Known<'share', By<Industry>>;
 }
 
 export interface Jobs {
@@ -678,4 +694,6 @@ export interface Money {
   readonly heldDownIn?: Known<'calendar year', Partial<By<Edge>>>;
   /** How much foreign money it bought in that time, for each year. */
   readonly heldDownBought?: Known<'of GDP'>;
+  /** In which currencies all central banks together keep their reserves. Only the world has it. */
+  readonly reservesIn?: Known<'share', Partial<By<CurrencyCode>>>;
 }

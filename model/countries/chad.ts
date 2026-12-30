@@ -309,7 +309,7 @@ export const chad = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(21_465_515_790, 2025),
+    gdp: by.economy.gdp.worldBank.of(21_465_515_790, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(60_695_565_610, 2025),
     growth: by.economy.growth.of(0.05909531578, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.05316, 2031, {
@@ -337,7 +337,7 @@ export const chad = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.09734669346, 2025),
     exports: by.economy.exports.worldBank.of(0.2577714499, 2025),
     imports: by.economy.imports.worldBank.of(0.1750977373, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.39106, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.39106, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.2223, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.076, 2023),
     homes: estimatedBy(method.banksFill),

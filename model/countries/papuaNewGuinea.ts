@@ -393,7 +393,7 @@ export const papuaNewGuinea = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(33_105_616_140, 2025),
+    gdp: by.economy.gdp.worldBank.of(33_105_616_140, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(56_431_939_920, 2025),
     growth: by.economy.growth.of(0.06213934002, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.031, 2031, {
@@ -431,7 +431,7 @@ export const papuaNewGuinea = countryModel({
     imports: by.economy.imports.unSnaMainAggregates.of(0.367239, 2024, {
       note: 'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 99.6% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.',
     }),
-    goesToWorkers: by.economy.goesToWorkers.of(0.32566, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.32566, 2025),
     homes: estimatedBy(method.banksFill),
     wearOfHomes: estimatedBy(method.banksFill),
     resourceRents: by.economy.resourceRents.of(0.2739, 2021),
@@ -487,6 +487,8 @@ export const papuaNewGuinea = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.3, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.44163, 2025),
   },
 
   farms: {

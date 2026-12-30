@@ -836,4 +836,12 @@ export const stateOwesTo = {
       },
     },
   ),
+  GNQ: listImfMfs.of(
+    { abroad: 0.2111, central_bank: 0.2858, banks: 0.09454, funds: 0, others: 0.4085 },
+    2023,
+  ),
+  GRD: listImfMfs.of(
+    { abroad: 0.8077, central_bank: 0.001165, banks: 0.02776, funds: 0, others: 0.1634 },
+    2025,
+  ),
 } satisfies ByCountry;

@@ -20,8 +20,10 @@ A company adds a place when what it expects to sell needs it **and** the place e
 - **People and capital for it**, at the least cost, with $S^e$ those sales, $\kappa L$ the work that machines do, $w$ pay, $u$ the cost of capital (interest after inflation, wear, tax), all against the start, and $\alpha$ the pay share:
 
 $$
-N = S^e\,(1 - \kappa L)\,(w/u)^{-(1-\alpha)\sigma}, \qquad K = S^e\,(w/u)^{\alpha\sigma}, \qquad \text{it pays if}\quad p \ge \alpha w + (1-\alpha)\,u
+c = \big(\alpha\,w^{1-\sigma} + (1-\alpha)\,u^{1-\sigma}\big)^{\frac{1}{1-\sigma}}, \qquad N = S^e\,(1 - \kappa L)\,(c/w)^{\sigma}, \qquad K = S^e\,(c/u)^{\sigma}, \qquad \text{it pays if}\quad p \ge c
 $$
+
+Here $c$ is what the best mix costs. Near the start $N$ moves as $(w/u)^{-(1-\alpha)\sigma}$ and $K$ as $(w/u)^{\alpha\sigma}$. An earlier version used those two powers everywhere, and asked whether a place pays at the cost of the old mix, which is always too dear.
 
 - $\sigma$, how easily machines replace people, is the one number that theory leaves open: **0.5, from 0.3 to 0.9** ([what was read](../research/owners_and_machines.md)). In places that already stand it is about 0, so it acts only through new ones. $(1-\alpha)\sigma$ comes out at 0.11 to 0.41, inside the 0.07 to 0.45 that studies find for `labour_demand_elasticity`. That tests $\sigma$ and doesn't set it. Two studies are above 1 (1.25 between countries, 1.11 for factories in India), so a run with 1.2 is a test.
 - **Work that machines do cheaper** gets no new place for a person. The machine has one price, `automation_cost_share_ai`. Somebody builds it and is paid (1040 where that is abroad). Today no investment stands for it.
@@ -40,6 +42,8 @@ $$
 - **When the return falls**, two things move together, and never one without the other: which part of their wealth people spend, and what that wealth is worth. How readily they move spending to a later year is $\varepsilon$: 0.35, from 0.1 to 0.8. For each year in which the return is expected to be a point lower, the owner of a steady profit spends $\varepsilon$% more, and who only has money at the bank spends $(1-\varepsilon)$% less. Today `rate_on_gdp` holds all of it, so it comes with [the rule for the rate](rate.md) (1033) and [the path that everybody expects](expected-path.md) (973), or it would count twice.
 - **Workers alike, and at the same pace.** Workers and owners learn over the same time that a change lasts, the learned part of rule 1. At the end where owners spend a whole lasting dollar, workers do too. At the other, by the same studies, somebody in the middle spends 64 cents of it and the richest 1% 35, so a dollar that moves from pay to profits lowers spending. What may pass goes by `mpc_by_band` for workers. With two paces, a dollar that moves from pay to profits would raise spending until workers' savings are gone.
 - **What lasts** in somebody's own income is learned as in rule 1, never read from today's income alone. The rate goes by [another clock](expected-path.md#the-rule-one-way-back-and-everybody-reads-it).
+
+**Proofs written before the rule** ([H19 to H21](equations.md#who-pays-what-households-get)): owners spend at least a third of a profit that has lasted (red today, 8 cents), a dollar that moves to them never raises spending in any month, and who finds work no longer spends the benefit that ended. The last one is a fault of its own, up to 1 point of GDP in France, and is mended behind the switch.
 
 **Two ends, and the app shows the band between them.** One middle line would hide that we don't know.
 

@@ -476,7 +476,7 @@ export const coteDIvoire = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(99_773_555_670, 2025),
+    gdp: by.economy.gdp.worldBank.of(99_773_555_670, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(268_526_112_100, 2025),
     growth: by.economy.growth.of(0.065, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.068, 2031, {
@@ -502,7 +502,7 @@ export const coteDIvoire = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.08709047412, 2025),
     exports: by.economy.exports.worldBank.of(0.2978539571, 2025),
     imports: by.economy.imports.worldBank.of(0.2477251123, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.30955, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.30955, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.4837, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0571, 2023),
     homes: estimatedBy(method.banksFill),
@@ -550,6 +550,7 @@ export const coteDIvoire = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.25, 2026),
   },
 
   farms: {

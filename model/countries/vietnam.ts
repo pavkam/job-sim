@@ -388,7 +388,7 @@ export const vietnam = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(514_697_215_200, 2025),
+    gdp: by.economy.gdp.worldBank.of(514_697_215_200, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(1_837_764_101_000, 2025),
     growth: by.economy.growth.of(0.0801882999, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.057, 2031, {
@@ -416,7 +416,7 @@ export const vietnam = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.09376249296, 2025),
     exports: by.economy.exports.worldBank.of(0.9824440786, 2025),
     imports: by.economy.imports.worldBank.of(0.9209240095, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.4732, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.4732, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.4899, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0522, 2023),
     homes: estimatedBy(method.banksFill),
@@ -489,6 +489,8 @@ export const vietnam = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.2, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.09459, 2025),
   },
 
   farms: {

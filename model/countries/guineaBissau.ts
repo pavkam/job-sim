@@ -402,7 +402,7 @@ export const guineaBissau = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(2_525_431_818, 2025),
+    gdp: by.economy.gdp.worldBank.of(2_525_431_818, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(7_383_278_995, 2025),
     growth: by.economy.growth.of(0.05738925868, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0421, 2031, {
@@ -430,7 +430,7 @@ export const guineaBissau = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1550213023, 2025),
     exports: by.economy.exports.worldBank.of(0.1388034895, 2025),
     imports: by.economy.imports.worldBank.of(0.2703941816, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.37283, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.37283, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(1.4547, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0297, 2023),
     homes: estimatedBy(method.banksFill),

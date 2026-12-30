@@ -130,6 +130,8 @@ export const SECTIONS = {
     ownTheirHome: 'home_ownership_rate',
     mortgages: 'mortgage_debt',
     otherDebt: 'consumer_debt',
+    loansWithMovingRate: 'household_loans_moving_rate',
+    loansSetAnew: 'household_loans_set_anew',
     mortgagesUnpaid: 'mortgage_default_rate',
     eatOutCheaply: 'eating_out_cheap_share_by_band',
     debtService: 'household_debt_service_ratio',
@@ -216,6 +218,7 @@ export const SECTIONS = {
   companies: {
     debt: 'company_debt',
     bankLoans: 'bank_loans_companies',
+    bankLoansWithMovingRate: 'company_loans_moving_rate',
     loanRate: 'lending_rate_companies',
     cash: 'company_cash',
     profitsOwnedAbroad: 'profit_owned_abroad',
@@ -226,6 +229,9 @@ export const SECTIONS = {
     lostToCrime: 'business_crime_cost',
     theftInsured: 'insured_theft_losses',
     capital: 'business_capital_to_gdp',
+    borrowed: 'company_capital_borrowed',
+    profitTax: 'profit_tax_rate',
+    newCapitalTax: 'new_capital_tax',
     debtService: 'company_debt_service_ratio',
     lossesEnd: 'company_loss_ends',
     lossesCount: 'company_loss_share',
@@ -289,6 +295,8 @@ export const SECTIONS = {
     capital: 'capital_per_value_added',
     householdsBuy: 'household_buys_share',
     householdsBuyAbroad: 'household_import_share',
+    payForWhatMachinesCanDo: 'sector_automatable_cost_share',
+    payForWhatIsScarce: 'sector_scarce_cost_share',
   },
   jobs: {
     workers: 'employment_by_occupation',
@@ -355,5 +363,29 @@ export const SECTIONS = {
     heldDown: 'money_held_down',
     heldDownIn: 'money_held_down_years',
     heldDownBought: 'money_held_down_bought',
+    reservesIn: 'reserve_currency_share',
   },
 } as const satisfies Bridge<Section>;
+
+/** Where the checks of every fact stand in model/checks/: those of a section, and of what isn't in one. */
+export const CHECKED: Readonly<Record<string, Readonly<Record<string, IndicatorId>>>> = {
+  ...SECTIONS,
+  links: {
+    sellsTo: 'exports_to',
+    holdsStateBondsOf: 'holds_state_bonds_in',
+    holdsBondsOf: 'holds_bonds_in',
+    holdsSharesOf: 'holds_shares_in',
+    ownsCompaniesIn: 'owns_companies_in',
+    banksLendTo: 'bank_loans_to',
+    paysCustomsTo: 'customs_rate_paid',
+  },
+  taxation: { brings: 'tax_by_type' },
+  currency: {
+    kind: 'monetary_regime',
+    weightInUnion: 'union_gdp_weight',
+    heldOnTo: 'anchor_currency',
+    rate: 'policy_rate',
+    target: 'inflation_target',
+  },
+  machines: { programs: 'automation_exposure', robots: 'robot_exposure' },
+};

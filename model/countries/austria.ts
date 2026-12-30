@@ -416,7 +416,7 @@ export const austria = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(585_552_839_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(585_552_839_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(714_401_440_900, 2025),
     growth: by.economy.growth.of(0.006670555171, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.00805, 2031, {
@@ -444,7 +444,7 @@ export const austria = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.2163576685, 2025),
     exports: by.economy.exports.worldBank.of(0.5487187875, 2025),
     imports: by.economy.imports.worldBank.of(0.5248557068, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.62058, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.62058, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.6297, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0448, 2023),
     homes: by.economy.homes.of(1.7412, 2024),
@@ -478,6 +478,7 @@ export const austria = countryModel({
   companies: {
     debt: by.companies.debt.of(0.89, 2024),
     bankLoans: by.companies.bankLoans.of(0.4682, 2025),
+    bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0367, 2025),
     cash: by.companies.cash.eurostatFinAccounts.of(0.2193, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1173, 2023, {
@@ -494,6 +495,9 @@ export const austria = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: by.companies.capital.eurostatNfaIndustry.of(2.1481, 2023),
+    borrowed: by.companies.borrowed.of(0.423, 2025),
+    profitTax: by.companies.profitTax.of(0.23, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.20775, 2025),
   },
 
   farms: {
@@ -545,6 +549,8 @@ export const austria = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.44013 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 72.9% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2026-Q2',
     }),
+    loansWithMovingRate: estimatedBy(method.loansMovingRate),
+    loansSetAnew: estimatedBy(method.loansSetAnew),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.011, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(

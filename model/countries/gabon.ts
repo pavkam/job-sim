@@ -354,7 +354,7 @@ export const gabon = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(23_752_244_220, 2025),
+    gdp: by.economy.gdp.worldBank.of(23_752_244_220, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(58_042_052_830, 2025),
     growth: by.economy.growth.of(0.03232343378, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.029, 2031, {
@@ -382,7 +382,7 @@ export const gabon = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.100828782, 2025),
     exports: by.economy.exports.worldBank.of(0.4356998716, 2025),
     imports: by.economy.imports.worldBank.of(0.3048054503, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.28871, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.28871, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.2304, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0547, 2023),
     homes: estimatedBy(method.banksFill),
@@ -425,6 +425,7 @@ export const gabon = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.3, 2026),
   },
 
   farms: {

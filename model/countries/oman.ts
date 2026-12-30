@@ -484,7 +484,7 @@ export const oman = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(109_726_984_300, 2025),
+    gdp: by.economy.gdp.worldBank.of(109_726_984_300, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(232_140_229_500, 2025),
     growth: by.economy.growth.of(0.02315677085, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.02894, 2031, {
@@ -512,7 +512,7 @@ export const oman = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1935659084, 2025),
     exports: by.economy.exports.worldBank.of(0.6037545746, 2025),
     imports: by.economy.imports.worldBank.of(0.4848938615, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.3086, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.3086, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(6.7193, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0343, 2023),
     homes: estimatedBy(method.banksFill),
@@ -588,6 +588,7 @@ export const oman = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.15, 2026),
   },
 
   farms: {

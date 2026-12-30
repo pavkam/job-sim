@@ -452,7 +452,7 @@ export const morocco = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(183_972_813_700, 2025),
+    gdp: by.economy.gdp.worldBank.of(183_972_813_700, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(437_752_924_400, 2025),
     growth: by.economy.growth.of(0.04858819908, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.04141, 2031, {
@@ -478,7 +478,7 @@ export const morocco = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1828786287, 2025),
     exports: by.economy.exports.worldBank.of(0.4194195911, 2025),
     imports: by.economy.imports.worldBank.of(0.5082830437, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.40955, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.40955, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.1011, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0513, 2023),
     homes: estimatedBy(method.banksFill),
@@ -520,6 +520,7 @@ export const morocco = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.35, 2026),
   },
 
   farms: {

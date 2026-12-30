@@ -1,0 +1,43 @@
+import { placeOnMap } from '../kit/country';
+import { joined, words } from '../kit/number';
+import * as by from '../series';
+
+export const vatican = placeOnMap({
+  name: 'Vatican',
+  code: 'VAT',
+
+  // Trade, and what is owned abroad
+
+  links: {
+    ownsCompaniesIn: joined(
+      by.links.ownsCompaniesIn.imfDip.of(
+        {
+          BEL: 1_175_000,
+          DOM: 100_000,
+          GRC: 124_500,
+          ITA: 488_800,
+          LTU: 235_000,
+          MNE: 98_470,
+          SRB: 23_410,
+          THA: 303_100,
+        },
+        2025,
+        {
+          note: words('VAT does not report, so this is what ', {
+            BEL: 'BEL reports. Many companies there only pass the money on to other countries.',
+            DOM: 'DOM reports.',
+            GRC: 'GRC reports.',
+            ITA: 'ITA reports.',
+            LTU: 'LTU reports.',
+            MNE: 'MNE reports.',
+            SRB: 'SRB reports.',
+            THA: 'THA reports.',
+          }),
+        },
+      ),
+      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 0 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart VAT, sum of 62 small pairs',
+      }),
+    ),
+  },
+});

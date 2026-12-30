@@ -1,6 +1,6 @@
 /** Whose numbers the countries give here, where they stand, and what holds for all of them. */
 import { noneKnown } from '../kit/number';
-import { measures } from '../kit/series';
+import { measures, models } from '../kit/series';
 import * as method from '../methods';
 import * as note from '../notes';
 import * as from from '../sources';
@@ -22,6 +22,24 @@ export const profitsFromAbroad = measures(
   from.imfPayments,
   'IMF BOP, credit (CD_T): D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, {year}, over World Bank NY.GDP.MKTP.CD of the same years',
   { error: noneKnown, method: method.profitReceivedAbroad },
+);
+export const newCapitalTax = models(
+  'ratio',
+  from.oecdEffectiveTax,
+  'DSD_ETR@DF_ETR_BASELINE, {code}, EMTR, FIXED, COMPOSITE, {year}',
+  { error: noneKnown, note: note.newCapitalTax },
+);
+export const profitTax = measures(
+  'share',
+  from.oecdProfitTaxLaw,
+  'DSD_TAX_CIT@DF_CIT, {code}, CIT_C, ST, {year}',
+  { error: noneKnown, note: note.profitTaxRate },
+);
+export const borrowed = measures(
+  'share',
+  from.oecdCompanySheets,
+  'DSD_NASEC20@DF_T710R_A, {code}, S11, liabilities F3, F4 and F5, {year}',
+  { error: noneKnown, note: note.companyCapitalBorrowed, method: method.capitalBorrowed },
 );
 export const debtService = measures('share', from.bisDsr, 'WS_DSR; borrowers N; {year}-Q2', {
   error: noneKnown,

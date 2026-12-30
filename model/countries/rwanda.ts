@@ -430,7 +430,7 @@ export const rwanda = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(16_372_132_990, 2025),
+    gdp: by.economy.gdp.worldBank.of(16_372_132_990, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(60_673_096_980, 2025),
     growth: by.economy.growth.of(0.09375798342, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.07009, 2031, {
@@ -458,7 +458,7 @@ export const rwanda = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1505683286, 2025),
     exports: by.economy.exports.worldBank.of(0.2155473145, 2025),
     imports: by.economy.imports.worldBank.of(0.351186183, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.39766, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.39766, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.0286, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0485, 2023),
     homes: estimatedBy(method.banksFill),

@@ -41,6 +41,11 @@ export interface DemandSetup {
   readonly stateItself: number;
   /** What the state invests a year, buildings and machines, as a share of GDP. */
   readonly stateInvests: number;
+  /**
+   * What people who were out of work before the shock get from the state now, against the start, dollars a year. Who finds work has the
+   * pay and no longer the benefit. Without it they spend as if they had both.
+   */
+  readonly paidBefore?: (now: PeopleNow) => number;
 }
 
 export interface Demand {
@@ -96,7 +101,10 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     // People who found work in another group earn what that group pays.
     const moved = Math.max(0, stillAtWork - atUsualPay);
     const extraWork = Math.max(0, atUsualPay - stillAtWork);
-    const byPay = -(payGap + (moved - extraWork) * (sumOf(setup.start.mpc) / GROUPS));
+    const perPay = sumOf(setup.start.mpc) / GROUPS;
+    const fromPay = -(payGap + (moved - extraWork) * perPay);
+    const byBenefitsBefore = setup.paidBefore && setup.paidBefore(now) * perPay;
+    const byPay = byBenefitsBefore === undefined ? fromPay : fromPay + byBenefitsBefore;
     // Of a dollar more profit, households get a part as dividends and spend a part of that. What belongs to owners abroad isn't
     // spent here, and what comes from companies abroad is.
     const perDollar = e.dividends * e.dividendsSpent * e.perOwnedHere;
@@ -140,8 +148,9 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byWorry +
       byPrices +
       byDebts;
+    const movedPay = -(moved - extraWork) * perPay;
     byBuyer[EVERYONE] =
-      -(moved - extraWork) * (sumOf(setup.start.mpc) / GROUPS) +
+      (byBenefitsBefore === undefined ? movedPay : movedPay + byBenefitsBefore) +
       byTheft +
       byHomes +
       now.rent.tenantsSpend +

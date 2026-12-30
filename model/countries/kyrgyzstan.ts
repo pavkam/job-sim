@@ -499,7 +499,7 @@ export const kyrgyzstan = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(22_623_752_100, 2025),
+    gdp: by.economy.gdp.worldBank.of(22_623_752_100, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(67_699_484_560, 2025),
     growth: by.economy.growth.of(0.1109602033, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.05481, 2031, {
@@ -527,7 +527,7 @@ export const kyrgyzstan = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1221274512, 2025),
     exports: by.economy.exports.worldBank.of(0.268114573, 2025),
     imports: by.economy.imports.worldBank.of(0.6559599034, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.32396, 2025, { note: note.labourShare3 }),
+    goesToWorkers: by.economy.goesToWorkers.of(0.32396, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.3566, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0373, 2023),
     homes: estimatedBy(method.banksFill),

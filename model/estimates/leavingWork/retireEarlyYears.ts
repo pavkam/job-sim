@@ -640,4 +640,70 @@ export const retireEarlyYears = {
   ZWE: listCpsDws2026.of(1.54, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:1823, 2025; pension age 64.4',
   }),
+  ATG: listCpsDws2026.of(3.09, 2023, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:16714, 2023; pension age 64.8',
+    note: note.earlyExitRetireYears4,
+  }),
+  COK: listCpsDws2026.of(2.31, 2023, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:15665, 2023; pension age 64.4',
+  }),
+  CUW: listCpsDws2026.of(3.8, 2018, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:12900, 2018; pension age 64.8',
+    note: note.earlyExitRetireYears4,
+  }),
+  CYM: listCpsDws2026.of(3.38, 2015, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:30, 2015; pension age 64.8',
+    note: note.earlyExitRetireYears4,
+  }),
+  FLK: listCpsDws2026.of(2.21, 2016, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey AA:1140, 2016; pension age 64.4',
+  }),
+  GNQ: listCpsDws2026.of(0.54, 2023, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BB:16937, 2023; pension age 59.8',
+    note: note.earlyExitRetireYears2,
+  }),
+  GRD: listCpsDws2026.of(0.63, 2023, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:1193, 2023; pension age 59.8',
+    note: note.earlyExitRetireYears2,
+  }),
+  IMN: listCpsDws2026.of(3, 2016, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey AA:1248, 2016; pension age 64.8',
+    note: note.earlyExitRetireYears4,
+  }),
+  KIR: listCpsDws2026.of(2.8, 2023, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BB:15723, 2023; pension age 64.4',
+  }),
+  MCO: listCpsDws2026.of(2.55, 2016, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey AA:1389, 2016; pension age 64.8',
+    note: note.earlyExitRetireYears4,
+  }),
+  MHL: listCpsDws2026.of(1.07, 2021, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey AA:1406, 2021; pension age 59.8',
+    note: note.earlyExitRetireYears2,
+  }),
+  MSR: listCpsDws2026.of(2.23, 2020, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:15746, 2020; pension age 64.4',
+  }),
+  NIU: listCpsDws2026.of(1.79, 2022, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey AA:1497, 2022; pension age 64.4',
+  }),
+  NRU: listCpsDws2026.of(2.66, 2024, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BB:14049, 2024; pension age 64.8',
+    note: note.earlyExitRetireYears4,
+  }),
+  PLW: listCpsDws2026.of(2.94, 2023, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BB:14046, 2023; pension age 64.8',
+    note: note.earlyExitRetireYears4,
+  }),
+  SYC: listCpsDws2026.of(3.43, 2025, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:2524, 2025; pension age 64.8',
+    note: note.earlyExitRetireYears4,
+  }),
+  TUV: listCpsDws2026.of(1.54, 2022, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey AA:1732, 2022; pension age 59.8',
+    note: note.earlyExitRetireYears2,
+  }),
+  WLF: listCpsDws2026.of(1.36, 2023, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey AA:12841, 2023; pension age 64.4',
+  }),
 } satisfies ByCountry;

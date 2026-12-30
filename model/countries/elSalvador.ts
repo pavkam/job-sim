@@ -442,7 +442,7 @@ export const elSalvador = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(36_708_110_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(36_708_110_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(89_761_087_470, 2025),
     growth: by.economy.growth.of(0.03905941766, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.033, 2031, {
@@ -470,7 +470,7 @@ export const elSalvador = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1641288533, 2025),
     exports: by.economy.exports.worldBank.of(0.3204656955, 2025),
     imports: by.economy.imports.worldBank.of(0.5611149689, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.50748, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.50748, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(5.0212, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0415, 2023),
     homes: estimatedBy(method.banksFill),
@@ -545,6 +545,7 @@ export const elSalvador = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    newCapitalTax: by.companies.newCapitalTax.of(0.1893, 2025),
   },
 
   farms: {

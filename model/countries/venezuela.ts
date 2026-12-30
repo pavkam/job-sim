@@ -337,7 +337,6 @@ export const venezuela = countryModel({
     holdsBondsOf: joined(
       by.links.holdsBondsOf.imfHoldings.of({ USA: 4_709_000_000 }, 2025, {
         at: 'IMF PIP (formerly CPIS), VEN on USA, debt securities, all issuers, end of 2025',
-        note: 'Bonds of the state, banks and companies of USA held by residents of VEN as portfolio (stakes under 10%), end of 2025.',
       }),
       by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 4_000_000 }, 2025, {
         at: 'Sum of 4 smaller pairs of the same source',
@@ -388,7 +387,7 @@ export const venezuela = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(99_661_244_160, 2025),
+    gdp: by.economy.gdp.worldBank.of(99_661_244_160, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(621_138_359_500, 2011),
     growth: by.economy.growth.of(0.01570680628, 2025),
     inflation: by.economy.inflation.of(2.520401949, 2025),

@@ -419,7 +419,7 @@ export const lesotho = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(2_518_975_653, 2025),
+    gdp: by.economy.gdp.worldBank.of(2_518_975_653, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(7_664_191_838, 2025),
     growth: by.economy.growth.of(0.03873866628, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.01496, 2031, {
@@ -447,7 +447,7 @@ export const lesotho = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.3722038948, 2025),
     exports: by.economy.exports.worldBank.of(0.506052086, 2025),
     imports: by.economy.imports.worldBank.of(1.067150363, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.54583, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.54583, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.9424, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0435, 2023),
     homes: estimatedBy(method.banksFill),

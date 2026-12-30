@@ -378,7 +378,7 @@ export const mauritania = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(12_358_009_680, 2025),
+    gdp: by.economy.gdp.worldBank.of(12_358_009_680, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(40_467_294_400, 2025),
     growth: by.economy.growth.of(0.03564499346, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.03096, 2031, {
@@ -404,7 +404,7 @@ export const mauritania = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.1478667559, 2025),
     exports: by.economy.exports.worldBank.of(0.3892431737, 2025),
     imports: by.economy.imports.worldBank.of(0.5886241468, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.35646, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.35646, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.7715, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0471, 2023),
     homes: estimatedBy(method.banksFill),
@@ -465,6 +465,7 @@ export const mauritania = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
+    profitTax: by.companies.profitTax.of(0.25, 2026),
   },
 
   farms: {

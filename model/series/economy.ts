@@ -14,9 +14,15 @@ export const exports = {
     { error: noneKnown, note: note.exports },
   ),
 };
-export const gdp = measures('dollars a year', from.worldBank, 'NY.GDP.MKTP.CD', {
-  error: noneKnown,
-});
+export const gdp = {
+  worldBank: measures('dollars a year', from.worldBank, 'NY.GDP.MKTP.CD', { error: noneKnown }),
+  imfOutlook: measures(
+    'dollars a year',
+    from.imfOutlook,
+    'WEO NGDPD: gross domestic product, current prices, US dollars',
+    { error: noneKnown, note: '{country} is not covered by the World Bank' },
+  ),
+};
 export const growth = measures('share', from.worldBank, 'NY.GDP.MKTP.KD.ZG', { error: noneKnown });
 export const gdpAtHomePrices = measures('dollars a year', from.worldBank, 'NY.GDP.MKTP.PP.CD', {
   error: noneKnown,
@@ -66,7 +72,7 @@ export const goesToWorkers = models(
   'of GDP',
   from.iloLisModelled,
   'ILOSTAT LAP_2GDP_NOC_RT_A, labour income share as a percent of GDP, ILO modelled estimates',
-  { error: noneKnown, note: note.labourShare },
+  { error: noneKnown, note: note.labourShare3 },
 );
 export const inflationExpected = models(
   'share',

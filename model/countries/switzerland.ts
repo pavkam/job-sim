@@ -531,7 +531,7 @@ export const switzerland = countryModel({
   // What the country makes
 
   economy: {
-    gdp: by.economy.gdp.of(1_043_529_899_000, 2025),
+    gdp: by.economy.gdp.worldBank.of(1_043_529_899_000, 2025),
     gdpAtHomePrices: by.economy.gdpAtHomePrices.of(932_096_048_800, 2025),
     growth: by.economy.growth.of(0.0130007791, 2025),
     usualGrowth: by.economy.usualGrowth.of(0.0123, 2031, {
@@ -559,7 +559,7 @@ export const switzerland = countryModel({
     stateBuys: by.economy.stateBuys.worldBank.of(0.120424583, 2025),
     exports: by.economy.exports.worldBank.of(0.7805274347, 2025),
     imports: by.economy.imports.worldBank.of(0.6910930785, 2025),
-    goesToWorkers: by.economy.goesToWorkers.of(0.71172, 2025),
+    goesToWorkers: by.economy.goesToWorkers.of(0.71172, 2025, { note: note.labourShare }),
     capitalPerGdp: by.economy.capitalPerGdp.of(4.6731, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0532, 2023),
     homes: estimatedBy(method.banksFill),
@@ -621,6 +621,12 @@ export const switzerland = countryModel({
     lostToCrime: estimatedBy(method.businessCrimeScaled),
     theftInsured: estimatedBy(method.insuredTheftScaled),
     capital: estimatedBy(method.capitalFill),
+    borrowed: by.companies.borrowed.of(0.339, 2025, {
+      at: 'DSD_NASEC20@DF_T720R_A, CHE, S11, liabilities F3, F4 and F5, 2025',
+      note: note.companyCapitalBorrowed2,
+    }),
+    profitTax: by.companies.profitTax.of(0.19472, 2026),
+    newCapitalTax: by.companies.newCapitalTax.of(0.14568, 2025),
   },
 
   farms: {
