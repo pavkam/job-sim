@@ -4,7 +4,7 @@ import { withArticle } from '../app/names';
 import { useCountries } from '../app/simulator';
 import type { Run } from '../contract';
 import { useShockFrom, useWorldRun } from '../world/context';
-import { noLimitWords, outsideAt, reasonsAt, studiesAt } from './beyond';
+import { isLateLoss, noLimitWords, outsideAt, reasonsAt, studiesAt } from './beyond';
 import type { StageClock } from './clock';
 import styles from './notice.module.css';
 import { useEntry } from './useClock';
@@ -17,7 +17,7 @@ interface Props {
 
 /**
  * At the top of Watch: what the figures are not. From the month on in which the run leaves what the model was built on, it warns
- * instead, in the same line. A click says why.
+ * instead, in the same line, and so it does late in a run while jobs are still missing. A click says why.
  */
 export function NotAForecast({ run, clock, className = '' }: Props) {
   const entry = useEntry(clock);
@@ -30,12 +30,13 @@ export function NotAForecast({ run, clock, className = '' }: Props) {
   const studies = studiesAt(run, entry);
   const isShockBeyond = shock !== null && (outside?.countries.includes(shock) ?? false);
   const isBeyond = reasons.length > 0 || isShockBeyond;
+  const isLate = isLateLoss(run, entry);
   return (
-    <div className={`${styles.notice} ${className}`} data-beyond={isBeyond}>
+    <div className={`${styles.notice} ${className}`} data-beyond={isBeyond || isLate}>
       <span aria-live="polite">
         <button type="button" popoverTarget={whyId}>
           <svg viewBox="0 0 16 16" aria-hidden="true">
-            {isBeyond ? (
+            {isBeyond || isLate ? (
               <path d="M8 1.6 15 14.2H1zM8 6.2v4M8 12v.2" />
             ) : (
               <>
@@ -44,10 +45,20 @@ export function NotAForecast({ run, clock, className = '' }: Props) {
               </>
             )}
           </svg>
-          {isBeyond ? 'Too extreme for this model' : 'Simulation, not a forecast'}
+          {isBeyond
+            ? 'Too extreme for this model'
+            : isLate
+              ? 'The loss is probably too large'
+              : 'Simulation, not a forecast'}
         </button>
       </span>
       <div id={whyId} popover="auto" className={styles.why}>
+        {isLate && (
+          <p>
+            <b>Many years on, the loss is probably too large.</b> Where people are free to work,
+            companies build new workplaces in time. Our model doesn’t build any yet.
+          </p>
+        )}
         {isBeyond ? (
           <>
             {reasons.length > 0 && (

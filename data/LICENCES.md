@@ -2,6 +2,8 @@
 
 The [MIT licence](../LICENSE) of this repository covers our code and our own texts. **It doesn't cover the numbers in `data/`.** They belong to their publishers and stay under their terms. Every record names its source in `source_id`, and `data/sources/` has the title, publisher, address, day of reading and licence of each one. The app shows the same behind every (i).
 
+**One table stays under a licence of its own.** `data/facts/economy_invoicing.csv`, which money trade is billed in, is from the Global Currencies Database and is under [CC BY-NC-SA 4.0](https://globalcurrenciesdatabase.com/terms-of-licence/), not under the MIT licence: name the authors, no commercial use, and pass on what you make of it under the same licence.
+
 Rows with the quality `estimated` are our own work, made from the records that their method names. Use them as you like, and say that they are estimates.
 
 Looked up on 2026-12-29 and 2026-12-30. This is a guide, not legal advice. If you publish or sell something made from these numbers, read the publisher's terms yourself.
@@ -14,9 +16,8 @@ Looked up on 2026-12-29 and 2026-12-30. This is a guide, not legal advice. If yo
 | CIA, The World Factbook (religion) | Public domain, as a work of the US government | The CIA ended the Factbook on 4 February 2026. We read its last edition, of January 2026, from a weekly copy |
 | BIS (interest rates of central banks) | [Free to use](https://data.bis.org/help/legal) with the BIS named, also in something that is sold if it doesn't cost more for it | Nothing may look as if the BIS stood behind it |
 | US Census Bureau, Bureau of Labor Statistics, Federal Reserve | Public domain | |
-| WHO (second values in `data/checks`, and the ranges of infant deaths in `data/errors`) | WHO terms for datasets: use for public health purposes, shown unchanged, with the source named. Its data on infant deaths: CC BY-NC-SA 3.0 IGO | **Not for commercial use.** We write the ranges as shares: deaths per 1,000 births, divided by 1,000 |
 | UN Comtrade, through WITS | The [terms of WITS](https://wits.worldbank.org/WITS/wits/registration/PrintTermsAndCondition.htm) say Comtrade data are for internal use only and may not be passed on without written permission, and [Comtrade's licence](https://comtradeplus.un.org/LicenseAgreement) says the same. Comtrade is said to let free apps use small amounts; we take the stricter reading | We took out the 152 second values that came from it. Nothing of it is here |
-| Singapore Department of Statistics, SingStat (jobs by kind of business) | No licence is named on its site or in its Table Builder | We keep shares, not its table |
+| Singapore Department of Statistics, SingStat (jobs by kind of business) | Its terms of use put its data sets under the [Singapore Open Data Licence](https://data.gov.sg/open-data-licence) 1.0: any use, with the source named | |
 | Ministry of Manpower, Singapore (one count: foreign domestic workers) | Its terms of use: no reuse for commercial purposes without its written permission | **Not for commercial use** |
 | Global Currencies Database (which money trade is billed in: `data/facts/economy_invoicing.csv`) | [CC BY-NC-SA 4.0](https://globalcurrenciesdatabase.com/terms-of-licence/): name the authors, pass on under the same licence | **Not for commercial use** |
 | Norges Bank Investment Management, Bank of Botswana (size of the state's funds) | Their sites allow copies for non-commercial use, with the source named | **Not for commercial use.** We quote single figures |
@@ -36,10 +37,13 @@ Looked up on 2026-12-29 and 2026-12-30. This is a guide, not legal advice. If yo
 | United Kingdom Debt Management Office (who holds its government bonds) | No terms were found on its site. The figures are those of the Office for National Statistics | We quote single figures |
 | Ministry of Finance of Russia (size of the fund) | CC BY 4.0 | We quote one figure |
 | US Treasury, US Department of Health and Human Services | Public domain, as works of the US government | |
-| World Inequality Database (second values in `data/checks`) | Cite as: World Inequality Database, https://wid.world | No licence is stated |
 | UNdata, the United Nations Statistics Division (national accounts) | "[may be copied freely, duplicated and further distributed](https://data.un.org/Host.aspx?Content=UNdataUse) provided that UN data is cited as the reference" | We read the UN's national accounts there, not at unstats.un.org, whose [site terms](https://www.un.org/en/about-us/terms-of-use) allow no resale, redistribution or derived works |
-| UN Population Division, ECB, EBA, national offices and central banks | Free with the source named, as noted for each source | |
+| UN Population Division (World Population Prospects 2024) | CC BY 3.0 IGO, as its files say | |
+| Extractive Industries Transparency Initiative | "Unless otherwise noted, you may republish our content for free", with [the source named](https://eiti.org/open-data) | |
+| European Commission (MISSOC and other tables of its own) | CC BY 4.0 unless otherwise indicated, by its [legal notice](https://commission.europa.eu/legal-notice_en) | |
+| ECB, EBA, national offices and central banks | Free with the source named, as noted for each source | |
 | UN Office on Drugs and Crime | Its site terms allow no resale, redistribution or derived works, so we took its figures out | Nothing of it is here |
+| World Health Organization, World Inequality Database, Ilzetzki with Reinhart and Rogoff, Bénétrix with Lane and Shambaugh, Asian Development Bank, Eastern Caribbean Central Bank (balance of payments), Tax Foundation, Heriot-Watt University (monetary frameworks), Bank of England (handbook 29), Council of Europe | Their terms allow this use only for other purposes or not at all, name no licence, or could not be read | We took their tables out on 30 December 2026. Nothing of them is here |
 | Studies, reports and news | We cite single figures and say where they stand | The texts belong to their publishers and aren't here |
 
 Do you own data that is used here in a way you don't agree with? Please [open an issue](https://github.com/pavkam/job-sim/issues), and we will take it out.

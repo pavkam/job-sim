@@ -8,8 +8,7 @@
 // The table is laid out in columns that pdftotext can't keep apart, so the cells below are typed from it. Each run checks
 // that every name stands in the table and that every row and column adds up to the count the table prints.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { readXlsx } from './lib/office.mjs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const PDF = 'data/raw/money/imf_ar/appendices-2026.pdf';
 const TXT = 'data/raw/money/imf_ar/appendices-2026.txt';
@@ -179,77 +178,6 @@ const SINCE = {
   },
 };
 
-// The second source: Ilzetzki, Reinhart and Rogoff, de facto exchange rate arrangements, fine classification, monthly to
-// 2025M12 (Beta version of October 2026, https://www.ilzetzki.com/irr-data). It says how a currency moves, not what the central
-// bank aims at. Its site answers only to a browser's User-Agent.
-const IRR = 'data/raw/money/irr/era.xlsx';
-const IRR_URL =
-  'https://www.ilzetzki.com/_files/ugd/b3763a_3ca6759e41694e34a7c8d2be1f03f6d2.xlsx?dn=ERA_Classification_Monthly_1940-2025.xlsx';
-if (!existsSync(IRR)) {
-  mkdirSync('data/raw/money/irr', { recursive: true });
-  const BROWSER = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
-  execFileSync('curl', ['-s', '-f', '-L', '-m', '600', '-A', BROWSER, '-o', IRR, IRR_URL]);
-}
-// Its names that neither the World Bank nor the ILO use. The Netherlands Antilles stand for Curaçao and Sint Maarten.
-const IRR_NAMES = {
-  'Azerbaijan Rep. of': 'AZE', 'The Bahamas': 'BHS', 'Bahrain Kingdom of': 'BHR', 'Bosnia & Herzegovina': 'BIH',
-  'Central African Rep.': 'CAF', 'China, PR': 'CHN', 'Congo Dem. Rep. of': 'COD', 'Congo Rep. of': 'COG',
-  'Cote D"Ivoire': 'CIV', 'Czech Rep.': 'CZE', Korea: 'KOR', 'Kyrgyz Rep.': 'KGZ', 'Lao Dem. Rep.': 'LAO',
-  Liechtesntein: 'LIE', 'Macedonia FYR': 'MKD', Micronesia: 'FSM', 'Netherlands Antilles': 'CUW;SXM', PNG: 'PNG',
-  Russia: 'RUS', 'Sao Tome & Principe': 'STP', 'Serbia, Rep. of': 'SRB', 'St Vincent & Grenadines': 'VCT',
-  Swaziland: 'SWZ', 'Syrian Arab Rep.': 'SYR', 'Trinidad Tobago': 'TTO', UAE: 'ARE', 'Yemen Rep. of': 'YEM',
-};
-const IRR_CODES = {
-  1: 'no separate legal tender or currency union', 2: 'pre-announced peg or currency board', 3: 'pre-announced band of +/-2% or less',
-  4: 'de facto peg', 5: 'pre-announced crawling peg, or de facto moving band of +/-1% or less', 6: 'pre-announced crawling band of +/-2% or less, or de facto band of +/-2% or less',
-  7: 'de facto crawling peg', 8: 'de facto crawling band of +/-2% or less', 9: 'pre-announced crawling band of +/-2% or more',
-  10: 'de facto crawling band of +/-5% or less', 11: 'moving band of +/-2% or less', 12: 'de facto moving band of +/-5%, or managed floating',
-  13: 'freely floating', 14: 'freely falling', 15: 'dual market with no data on the parallel market',
-};
-const irr = new Map();
-{
-  const sheet = readXlsx(IRR, 'xl/worksheets/sheet3.xml');
-  const head = sheet.findIndex((r) => r[1]?.trim() === 'Country');
-  const month = sheet.filter((r) => /^\d{4}M\d+$/.test(r[1]?.trim() ?? '')).at(-1);
-  if (head < 0 || month?.[1].trim() !== '2025M12') {
-    throw new Error('IRR: the Fine sheet is not as expected');
-  }
-  for (let c = 2; c < sheet[head].length; c++) {
-    const name = (sheet[head][c].trim() + ' ' + (sheet[head + 1][c] ?? '').trim()).trim();
-    for (const iso3 of (IRR_NAMES[name] ?? byName.get(norm(name)) ?? '').split(';').filter(Boolean)) {
-      irr.set(iso3, month[c].trim());
-    }
-  }
-}
-/** Whether the IMF's table marks this member with its note 5 or 6: a de facto anchor to the US dollar or the euro. */
-const anchoredInFact = (name) => {
-  const last = name.split(/[\s-]+/).at(-1);
-  const m = flat.match(new RegExp(last.replace(/[.]/g, '\\.') + '((?:\\d+,? ?)+)'));
-  return m !== null && m[1].split(/[, ]+/).some((n) => n === '5' || n === '6');
-};
-/** The check against IRR: [result, note]. */
-function againstIrr(kind, name, code) {
-  const what = `IRR, 2025M12: ${code} (${IRR_CODES[code] ?? 'no code'})`;
-  const n = Number(code);
-  if (!(n >= 1)) {
-    return ['no_second_source', `IRR has no code for 2025M12 (${code})`];
-  }
-  if (kind === 'none') {
-    return ['no_second_source', `${what}. IRR says only how a currency moves, which can't test a policy without an anchor`];
-  }
-  if (n >= 14) {
-    return ['differs_explained', `${what}. IRR reads the parallel market, the IMF the official rate`];
-  }
-  const fits = { dollarised: n === 1, union: n === 1, peg: n <= 8, basket: n >= 2 && n <= 12, target: n >= 9 }[kind];
-  if (fits) {
-    return ['agrees', what];
-  }
-  if (kind === 'target' && anchoredInFact(name)) {
-    return ['differs_explained', `${what}. The IMF's own note says it keeps a de facto anchor while it targets inflation`];
-  }
-  return ['differs_open', what];
-}
-
 const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s));
 const facts = [];
 const checks = [];
@@ -279,13 +207,7 @@ for (const [cell, names] of CELLS) {
       if (since === undefined) {
         facts.push([iso3, 'monetary_regime', category, '1', 'share', '2026', 'imf_ar_2026', locator, 'measured', 'm_monetary_regime', 'Preliminary, by the table\'s note 1'].map(q).join(','));
         checks.push([iso3, 'monetary_regime', '', 'total', '', '', '', 'agrees', 'model-architect-2', today, 'Every row and column of the table adds up to its printed count'].map(q).join(','));
-        const code = irr.get(iso3);
-        if (code === undefined) {
-          checks.push([iso3, 'monetary_regime', '', 'second_source', '', '', '', 'no_second_source', 'model-architect-2', today, 'Not in IRR'].map(q).join(','));
-        } else {
-          const [result, note] = againstIrr(category.split('|')[0], name, code);
-          checks.push([iso3, 'monetary_regime', '', 'second_source', 'irr_era_2026', code, '', result, 'model-architect-2', today, note].map(q).join(','));
-        }
+        checks.push([iso3, 'monetary_regime', '', 'second_source', '', '', '', 'no_second_source', 'model-architect-2', today, 'We found no other table of this that we may use'].map(q).join(','));
       } else {
         facts.push([iso3, 'monetary_regime', since.category, '1', 'share', since.year, since.source, since.locator, 'measured', 'm_monetary_regime', `The IMF's table of April 2026 still has ${category}`].map(q).join(','));
         checks.push([iso3, 'monetary_regime', '', 'second_source', 'imf_ar_2026', category, '', 'differs_explained', 'model-architect-2', today, `The IMF's preliminary table of 30 April 2026 (${locator}) still has the currency board of before 1 January 2026`].map(q).join(','));
@@ -327,10 +249,5 @@ for (const f of facts) {
   const v = f.split(',')[2].split('|')[0];
   count[v] = (count[v] ?? 0) + 1;
 }
-const results = {};
-for (const c of checks.filter((c) => c.includes(',second_source,'))) {
-  const r = c.split(',')[7];
-  results[r] = (results[r] ?? 0) + 1;
-}
-console.log('monetary_regime', facts.filter((f) => f.includes(',monetary_regime,')).length, 'places', JSON.stringify(count), 'against IRR', JSON.stringify(results));
+console.log('monetary_regime', facts.filter((f) => f.includes(',monetary_regime,')).length, 'places', JSON.stringify(count));
 console.log(checks.filter((c) => c.includes('differs_open')).map((c) => c.split(',')[0] + ' ' + c.split(',')[5]).join(', '));

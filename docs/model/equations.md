@@ -528,7 +528,13 @@ $$
 h = \eta\,\kappa^2\,(X^0 + \kappa M^0) - \big(M^0 - (1 - \kappa) X^0\big).
 $$
 
-(for goods with a price of their own; X10 adds the others). Only the part made here gets cheaper abroad, only that part of a sale stays here, and parts bought to be sold on cost the country nothing. $L = 0$ where $h \le 0$ (Marshall and Lerner) and where no price could close the gap of the start. Theory.
+(for goods with a price of their own; X10 adds the others). Only the part made here gets cheaper abroad, only that part of a sale stays here, and parts bought to be sold on cost the country nothing. $L = 0$ where $h \le 0$ (Marshall and Lerner). A price can go only so far, by $r = 1/(\eta \kappa)$, so closing the gap of the start, $g^0 = M^0 - X^0$, takes a room of $n = |g^0| / r$. With $S$ what trade is missing for good,
+
+$$
+L = \frac{S}{\max(h, n)} \cdot \min\!\Big(1, \frac{h}{n}\Big).
+$$
+
+Where $h \ge n$ that is $S / h$, the price that brings $S$ back. Where $h$ is smaller, a price could close only the part $h/n$ of the gap. The country lives on what is sent or lent to it for the rest, so trade counts by that part. That it counts by its part is theory. That what is missing is held against $n$ there, and not against $h$, is our choice: it lets $L$ go to 0 with $h$ instead of jumping. Until 2026-12-30 it was all or nothing, and countries close to the line, such as Egypt and Jamaica, could cross it by a small change of one figure.
 
 **X8. What a country gains by its money, its companies get**: with $w_m = v_m\,q_m$ how much more the money buys abroad, $M'$ and $X'$ what is bought and sold there in prices of the start, $b$ the part of the bills in the own money, $\kappa$ the part of what is sold that is made here and $\tilde v$ the worth at which the other bills were last set,
 

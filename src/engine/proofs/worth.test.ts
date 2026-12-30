@@ -241,11 +241,26 @@ describe('what moneys are worth', () => {
   });
 
   // Theory (Marshall and Lerner): a cheaper money helps trade only if buyers move enough to pay for the dearer imports. Where they
-  // don't, or where no price could close the gap of the start, trade says nothing about what the money is worth (X7).
-  it('X7 where a cheaper money wouldn’t help trade, trade doesn’t move it', () => {
+  // don't, trade says nothing about what the money is worth. Where a price could close only a part of the gap of the start, the rest
+  // is paid by what is sent or lent, and trade counts by that part (X7).
+  it('X7 trade moves a money by the part of the gap of the start that a price could close, and never jumps', () => {
     const one = { ...toldBy(drawn(3)), surplus: -0.3, gap: 0.1 };
     expect(worthOf([{ ...one, room: 1 }]).trade).toBeCloseTo(-0.3, 12);
     expect(worthOf([{ ...one, room: -0.2 }]).trade).toBe(0);
-    expect(worthOf([{ ...one, room: 1, gap: 1.2 }]).trade).toBe(0);
+    // Half of the gap: trade counts by a half, and against twice the room.
+    expect(worthOf([{ ...one, room: 1, gap: 2 }]).trade).toBeCloseTo(-0.3 / 4, 12);
+    for (const { surplus, gap, reach } of CASES.flatMap(({ told }) => told)) {
+      const needs = Math.abs(gap) / reach;
+      const at = (room: number): number => worthOf([{ ...one, surplus, gap, reach, room }]).trade;
+      const steps = Array.from({ length: 401 }, (_, k) => at(needs * (k / 100 - 1)));
+      steps.forEach((trade, k) => {
+        // Never the other way, and never more than what the whole gap calls for.
+        expect(trade * surplus).toBeGreaterThanOrEqual(0);
+        expect(Math.abs(trade)).toBeLessThanOrEqual((Math.abs(surplus) / needs) * (1 + 1e-12));
+        // A hundredth of the room needed more or less moves it by about as much, wherever the country stands.
+        const before = steps[k - 1] ?? trade;
+        expect(Math.abs(trade - before)).toBeLessThanOrEqual((0.0101 * Math.abs(surplus)) / needs);
+      });
+    }
   });
 });

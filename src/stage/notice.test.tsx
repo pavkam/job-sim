@@ -8,7 +8,7 @@ import { STORIES } from '../curves/stories';
 import { exampleHost } from '../engine/example';
 import { MISSING_LIMITS } from '../engine/model/limits';
 import { Chance } from '../design/values';
-import { NO_LIMIT_YET, NOT_LIKELY, outsideAt, reasonsAt, studiesAt } from './beyond';
+import { isLateLoss, NO_LIMIT_YET, NOT_LIKELY, outsideAt, reasonsAt, studiesAt } from './beyond';
 import { StageClock } from './clock';
 import { NotAForecast } from './NotAForecast';
 import { dateWords } from './words';
@@ -49,10 +49,35 @@ test('the same line warns from the month on in which the run leaves what the mod
     );
     return Promise.resolve();
   });
+  // Before the tenth year, so that nothing but the limit changes the line.
   act(() => clock.seek(99));
   expect(screen.getByRole('button', { name: 'Simulation, not a forecast' })).toBeDefined();
   act(() => clock.seek(100));
   expect(screen.getByRole('button', { name: 'Too extreme for this model' })).toBeDefined();
+});
+
+test('from the tenth year on the line says that the loss is probably too large, while jobs are missing', async () => {
+  const run: Run = { ...calm, beyondAll: [] };
+  expect(run.months).toBeGreaterThan(108);
+  const clock = new StageClock(run.months, { calm: true, playing: false });
+  await act(() => {
+    render(
+      <SimulatorContext value={simulator}>
+        <MemoryRouter>
+          <NotAForecast run={run} clock={clock} />
+        </MemoryRouter>
+      </SimulatorContext>,
+    );
+    return Promise.resolve();
+  });
+  act(() => clock.seek(107));
+  expect(screen.getByRole('button', { name: 'Simulation, not a forecast' })).toBeDefined();
+  act(() => clock.seek(108));
+  expect(screen.getByRole('button', { name: 'The loss is probably too large' })).toBeDefined();
+  expect(screen.getByText('Many years on, the loss is probably too large.')).toBeDefined();
+  const { employed } = run.metrics;
+  const back = { ...employed, values: employed.values.map(() => employed.baseline) };
+  expect(isLateLoss({ ...run, metrics: { ...run.metrics, employed: back } }, 108)).toBe(false);
 });
 
 test('every figure outside is named from its own month on, with what it was in the real crisis', () => {

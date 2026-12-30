@@ -69,16 +69,17 @@ export function worthOf(told: readonly WorthTold[], followsInterest = true): Wor
   const room = told.reduce((sum, one) => sum + one.room, 0);
   const surplus = told.reduce((sum, one) => sum + one.surplus, 0);
   const gap = told.reduce((sum, one) => sum + one.gap, 0);
-  const reach = mean(told, one => one.reach);
-  // Where no price could close even the gap of today, the country lives on what is sent or lent to it, and trade doesn't decide what
-  // its money is worth.
-  const decides = room > 0 && Math.abs(gap) <= room * reach;
+  // The room that it would take to close the gap of today as far as a price can go at all.
+  const needs = Math.abs(gap) / mean(told, one => one.reach);
+  // Where a price could close only a part of that gap, the country lives on what is sent or lent to it for the rest. Trade counts by
+  // that part, and less as it nears nothing: a small change of a trade figure never makes it jump.
+  const trade = room > 0 ? (surplus * room) / Math.max(room, needs) ** 2 : 0;
   return {
     ...(followsInterest && {
       interest: mean(told, one => one.interest),
       debts: 0 - mean(told, one => one.asked),
     }),
-    trade: decides ? surplus / room : 0,
+    trade,
     prices: 0 - mean(told, one => one.prices),
   };
 }

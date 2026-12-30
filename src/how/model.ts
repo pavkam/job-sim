@@ -405,7 +405,7 @@ export const LIMITS: readonly { readonly simple: string; readonly lost: string }
   },
   {
     simple: 'Who gets how much comes from household surveys, after taxes and benefits.',
-    lost: 'A part of what the richest get. With tax data, the highest tenth has clearly more in almost every country.',
+    lost: 'A part of what the richest get. Surveys miss the richest, so the highest tenth probably has more than we show.',
   },
   {
     simple: 'New jobs fill only as fast as people there usually find work.',

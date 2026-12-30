@@ -79,53 +79,19 @@ async function wbLatest(code: string, keep: Set<string>): Promise<Map<string, { 
   return out;
 }
 
-// ---------- WHO GHO ----------
-interface GhoObs { SpatialDim: string; SpatialDimType: string; TimeDim: number; Dim1: string | null; Dim2: string | null; NumericValue: number | null }
-async function ghoBySexBoth(code: string): Promise<Map<string, Map<number, number>>> {
-  const url = 'https://ghoapi.azureedge.net/api/' + code + "?$filter=Dim1%20eq%20'SEX_BTSX'";
-  const j = (await getJson(url, 'who_' + code)) as { value: GhoObs[] };
-  const out = new Map<string, Map<number, number>>();
-  for (const o of j.value) {
-    // Rows with another Dim2 are age groups; keep the all-ages row only.
-    if (o.NumericValue === null || (o.Dim2 !== null && o.Dim2 !== 'AGEGROUP_YEARSALL')) {continue;}
-    const key = o.SpatialDimType === 'GLOBAL' ? 'WLD' : o.SpatialDim;
-    if (o.SpatialDimType !== 'COUNTRY' && o.SpatialDimType !== 'GLOBAL') {continue;}
-    const m = out.get(key) ?? new Map<number, number>();
-    m.set(o.TimeDim, o.NumericValue);
-    out.set(key, m);
-  }
-  return out;
-}
-
 const facts: Fact[] = [];
 const checks: Row[] = [];
+
+/** Records that no other table we may use can be compared with. */
+function alone(indicator: string, data: Map<string, { value: number; year: string }>): void {
+  for (const iso3 of data.keys()) {
+    checks.push({ iso3, indicator, category: '', check: 'second_source', second_source_id: '', second_value: '', difference_pct: '', result: 'no_second_source', checked_by: CHECKER, checked_on: today, note: 'No other table of this that we may use' });
+  }
+}
 
 function addWb(indicator: string, unit: string, data: Map<string, { value: number; year: string }>, source_id: string, code: string, quality: Fact['quality'], note: string): void {
   for (const [iso3, o] of data) {
     facts.push({ iso3, indicator, category: '', value: round(o.value, 3), unit, year: o.year, source_id, locator: 'World Bank WDI indicator ' + code, quality, method_id: '', note });
-  }
-}
-
-function compare(indicator: string, data: Map<string, { value: number; year: string }>, second: Map<string, Map<number, number>>, second_source_id: string, check: 'second_source' | 'source_reread', tolerancePct: number, explain: string): void {
-  for (const [iso3, o] of data) {
-    const years = second.get(iso3);
-    const y = Number(o.year);
-    // Same year if the second source has it, else its nearest year within three years.
-    let y2: number | undefined;
-    for (const cand of years?.keys() ?? []) {if (Math.abs(cand - y) <= 3 && (y2 === undefined || Math.abs(cand - y) < Math.abs(y2 - y) || (Math.abs(cand - y) === Math.abs(y2 - y) && cand > y2))) {y2 = cand;}}
-    const v2 = y2 === undefined ? undefined : years?.get(y2);
-    if (v2 === undefined || y2 === undefined) {
-      const latest = years ? Math.max(...years.keys()) : undefined;
-      checks.push({ iso3, indicator, category: '', check, second_source_id, second_value: '', difference_pct: '', result: 'no_second_source', checked_by: CHECKER, checked_on: today, note: latest === undefined ? 'second source has no value for this country' : 'second source has no value within three years of ' + o.year + ', its latest year is ' + String(latest) });
-      continue;
-    }
-    const diff = o.value === 0 ? (v2 === 0 ? 0 : 100) : ((v2 - o.value) / o.value) * 100;
-    const agrees = Math.abs(diff) <= tolerancePct || Math.abs(v2 - o.value) < 0.15;
-    const yearNote = y2 === y ? '' : ' Second source year ' + String(y2) + ', first ' + o.year + '.';
-    const large = Math.abs(diff) > 50;
-    const result = agrees ? 'agrees' : large ? 'differs_open' : 'differs_explained';
-    const note = agrees ? 'within ' + String(tolerancePct) + '% (or 0.15 absolute).' + yearNote : large ? 'Gap over 50%, not resolved. ' + explain + yearNote : explain + yearNote;
-    checks.push({ iso3, indicator, category: '', check, second_source_id, second_value: round(v2, 3), difference_pct: round(diff, 1), result, checked_by: CHECKER, checked_on: today, note });
   }
 }
 
@@ -602,15 +568,11 @@ async function main(): Promise<void> {
   addWb('homicide_rate', 'per_100k', hom, 'wb_wdi_homicide', 'VC.IHR.PSRC.P5', 'measured', 'UNODC data as published by the World Bank; recorded intentional homicides');
   addWb('life_expectancy', 'years', le, 'wb_wdi_life_expectancy', 'SP.DYN.LE00.IN', 'modelled', 'UN World Population Prospects estimate, as published by the World Bank');
 
-  const whoHom = await ghoBySexBoth('VIOLENCE_HOMICIDERATE');
-  const whoSui = await ghoBySexBoth('SDGSUICIDE');
-  const whoLe = await ghoBySexBoth('WHOSIS_000001');
-  compare('homicide_rate', hom, whoHom, 'who_gho_homicide', 'second_source', 10, 'WHO Global Health Estimates model homicides from death registration and other data; UNODC counts police and justice records, which undercount where recording is weak. Both are kept; the app shows the UNODC figure.');
-  // Suicide: the World Bank copy of the WHO estimate (CC BY 4.0). WHO's own data terms allow use only for public health purposes,
-  // so its newer release is only compared with, never shown.
+  // Suicide: the World Bank copy of the WHO estimate (CC BY 4.0).
   addWb('suicide_rate', 'per_100k', sui, 'wb_wdi_suicide', 'SH.STA.SUIC.P5', 'modelled', 'WHO Global Health Estimate as published by the World Bank, crude rate (not age-standardised)');
-  compare('suicide_rate', sui, whoSui, 'who_gho_suicide', 'source_reread', 5, 'The World Bank copies an earlier WHO release; WHO revises past years with each release.');
-  compare('life_expectancy', le, whoLe, 'who_gho_life_expectancy', 'second_source', 2, 'UN WPP and WHO Global Health Estimates use different mortality models; differences of a few percent are normal.');
+  alone('homicide_rate', hom);
+  alone('suicide_rate', sui);
+  alone('life_expectancy', le);
 
   let us: Awaited<ReturnType<typeof usJobFinding>>;
   try {
@@ -708,9 +670,6 @@ async function main(): Promise<void> {
     S('wb_wdi_homicide', 'Intentional homicides (per 100,000 people), VC.IHR.PSRC.P5', 'World Bank, World Development Indicators (from UNODC)', 'https://data.worldbank.org/indicator/VC.IHR.PSRC.P5', 'CC BY 4.0'),
     S('wb_wdi_suicide', 'Suicide mortality rate (per 100,000 population), SH.STA.SUIC.P5', 'World Bank, World Development Indicators (from WHO)', 'https://data.worldbank.org/indicator/SH.STA.SUIC.P5', 'CC BY 4.0'),
     S('wb_wdi_life_expectancy', 'Life expectancy at birth, total (years), SP.DYN.LE00.IN', 'World Bank, World Development Indicators (from UN WPP)', 'https://data.worldbank.org/indicator/SP.DYN.LE00.IN', 'CC BY 4.0'),
-    S('who_gho_homicide', 'Estimates of rates of homicides per 100 000 population, VIOLENCE_HOMICIDERATE', 'World Health Organization, Global Health Observatory', 'https://ghoapi.azureedge.net/api/VIOLENCE_HOMICIDERATE', 'WHO terms for datasets: use for public health purposes, shown unchanged, source named'),
-    S('who_gho_suicide', 'Crude suicide rates (per 100 000 population), SDGSUICIDE', 'World Health Organization, Global Health Observatory', 'https://ghoapi.azureedge.net/api/SDGSUICIDE', 'WHO terms for datasets: use for public health purposes, shown unchanged, source named'),
-    S('who_gho_life_expectancy', 'Life expectancy at birth (years), WHOSIS_000001', 'World Health Organization, Global Health Observatory', 'https://ghoapi.azureedge.net/api/WHOSIS_000001', 'WHO terms for datasets: use for public health purposes, shown unchanged, source named'),
     S('bls_cps_flows', 'Labor force flows unemployed to employed (LNS17100000) and unemployment level (LNS13000000)', 'U.S. Bureau of Labor Statistics, Current Population Survey', 'https://www.bls.gov/cps/cps_flows.htm', 'Public domain (US government)'),
     S('eurostat_crim_off_cat', 'Recorded offences by offence category - police data (crim_off_cat)', 'Eurostat', 'https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table', 'CC BY 4.0'),
     S('wb_wdi_adult_mortality', 'Mortality rate, adult, male and female (per 1,000 adults), SP.DYN.AMRT.MA and SP.DYN.AMRT.FE', 'World Bank, World Development Indicators (from UN WPP)', 'https://data.worldbank.org/indicator/SP.DYN.AMRT.MA', 'CC BY 4.0'),

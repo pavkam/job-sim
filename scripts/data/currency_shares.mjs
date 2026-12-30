@@ -116,46 +116,6 @@ for (const [iso, sides] of Object.entries(byCurrency)) {
   }
 }
 
-// ---- the older table for 117 countries, 2012 (Benetrix, Lane and Shambaugh)
-const dir = RAW + 'bls/';
-if (!existsSync(dir + 'xl/worksheets/sheet2.xml')) {
-  mkdirSync(dir, { recursive: true });
-  execFileSync('unzip', ['-o', '-q', fetchTo('https://agustinbenetrix.org/wp-content/uploads/2020/05/blsjie2015data.zip', 'bls2015.zip'), '-d', dir]);
-  execFileSync('unzip', ['-o', '-q', dir + 'BLSJIE2015data.xls', '-d', dir]);
-}
-const strings = [...readFileSync(dir + 'xl/sharedStrings.xml', 'utf8').matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'));
-const sheet = [...readFileSync(dir + 'xl/worksheets/sheet2.xml', 'utf8').matchAll(/<row [^>]*>([\s\S]*?)<\/row>/g)].map((m) =>
-  Object.fromEntries([...m[1].matchAll(/<c r="([A-Z]+)\d+"([^>]*)>(?:(?!<\/c>)[\s\S])*?<v>([^<]*)<\/v>/g)].map((c) => [c[1], c[2].includes('t="s"') ? strings[Number(c[3])] : c[3]])),
-);
-const columns = Object.fromEntries(Object.entries(sheet[0]).map(([col, name]) => [name, col]));
-const simple = (s) => s.toLowerCase().replace(/,.*$/, '').replace(/[^a-z ]/g, '').trim();
-const ALIAS = { 'hong kong sar of china': 'HKG', korea: 'KOR', congo: 'COG', 'cote divoire': 'CIV', 'kyrgyz republic': 'KGZ', china: 'CHN', 'czech republic': 'CZE', 'slovak republic': 'SVK', macedonia: 'MKD', turkey: 'TUR', vietnam: 'VNM', moldova: 'MDA', venezuela: 'VEN', iran: 'IRN', 'syrian arab republic': 'SYR', russia: 'RUS', tanzania: 'TZA', bolivia: 'BOL', 'united states': 'USA', 'united kingdom': 'GBR' };
-const byName = Object.fromEntries(Object.values(country).map((c) => [simple(c.name), c.iso3]));
-const old = {};
-const strange = [];
-for (const row of sheet.slice(1)) {
-  const cell = (n) => row[columns[n]];
-  if (cell('year') !== '2012') {
-    continue;
-  }
-  const iso = ALIAS[simple(cell('country'))] ?? byName[simple(cell('country'))];
-  if (!iso) {
-    strange.push(cell('country'));
-    continue;
-  }
-  const mix = (side) => {
-    const n = (c) => Number(cell('w_' + side + '_DEBT_' + c));
-    const home = money[iso] === 'USD' || money[iso] === 'EUR' ? money[iso] : 'own';
-    const m = { own: home === 'own' ? n('DC') : 0, USD: n('USD'), EUR: n('EUR'), other: 0 };
-    m.other = Math.max(0, 1 - m.own - m.USD - m.EUR);
-    return norm(m);
-  };
-  old[iso] = { A: mix('A'), L: mix('L') };
-}
-if (Object.keys(old).length < 110) {
-  throw new Error('Countries of the 2012 table not recognised: ' + strange.join(', '));
-}
-
 // ---- currencies of the state's debt abroad, already a fact of ours
 const state = {};
 for (const r of readTable('data/facts/economy_foreign_debt_currency.csv')) {
@@ -256,18 +216,19 @@ const ownFill = Object.fromEntries(LEVELS.map((l) => [l, measuredOwn[l]?.length 
 ownFill['Low income'] ??= ownFill['Lower-middle income'];
 const debtAssets = {};
 for (const iso of Object.keys(stock)) {
-  const mix = iipcc(iso, 'A_P')?.mix ?? old[iso]?.A;
+  const mix = iipcc(iso, 'A_P')?.mix;
   if (mix && country[iso] && money[iso] === 'own') {
     (debtAssets[country[iso].income_level] ??= []).push(mix);
   }
 }
-const assetFill = Object.fromEntries(LEVELS.map((l) => [l, norm(Object.fromEntries(KEYS.map((k) => [k, k === 'own' ? 0 : median((debtAssets[l] ?? debtAssets['Lower-middle income']).map((m) => m[k]))])))]));
+const anyAssets = Object.values(debtAssets).flat();
+const assetFill = Object.fromEntries(LEVELS.map((l) => [l, norm(Object.fromEntries(KEYS.map((k) => [k, k === 'own' ? 0 : median((debtAssets[l] ?? debtAssets['Lower-middle income'] ?? anyAssets).map((m) => m[k]))])))]));
 const ownMoney = (iso) => ({ ...empty(), [money[iso] === 'USD' || money[iso] === 'EUR' ? money[iso] : money[iso] === 'own' ? 'own' : 'other']: 1 });
 
 // The middle mix of debt in the money of others, for countries with no source: by level of income, and apart for the euro.
 const foreignMixes = {};
 for (const iso of Object.keys(stock)) {
-  const mix = iipcc(iso, 'L_P')?.mix ?? (state[iso] ? norm({ ...state[iso] }) : undefined) ?? old[iso]?.L;
+  const mix = iipcc(iso, 'L_P')?.mix ?? (state[iso] ? norm({ ...state[iso] }) : undefined);
   if (mix && country[iso]) {
     const group = money[iso] === 'EUR' ? 'EUR' : country[iso].income_level;
     (foreignMixes[group] ??= []).push(money[iso] === 'EUR' ? mix : (norm({ ...mix, own: 0 }) ?? { ...empty(), other: 1 }));
@@ -282,15 +243,15 @@ const owedDebt = (iso) => {
   }
   const home = money[iso];
   const share = ownShare[iso];
-  const foreign = state[iso] ?? old[iso]?.L ?? foreignFill[home === 'EUR' ? 'EUR' : country[iso].income_level] ?? foreignFill['Lower-middle income'];
-  const foreignWord = state[iso] ? "the money of the state's debt abroad, " + state[iso].year : old[iso]?.L ? 'the table of 2012' : 'the middle of similar countries';
+  const foreign = state[iso] ?? foreignFill[home === 'EUR' ? 'EUR' : country[iso].income_level] ?? foreignFill['Lower-middle income'];
+  const foreignWord = state[iso] ? "the money of the state's debt abroad, " + state[iso].year : 'the middle of similar countries';
   const mix = empty();
   if (home === 'USD' || home === 'EUR') {
     if (state[iso] && !share) {
-      return { mix: norm({ own: 0, USD: foreign.USD, EUR: foreign.EUR, other: foreign.other }), year: state[iso].year, source: 'wb_ids_currency_state', word: foreignWord, sure: false };
+      return { mix: norm({ own: 0, USD: foreign.USD, EUR: foreign.EUR, other: foreign.other }), word: foreignWord, sure: false };
     }
     if (!share) {
-      return { mix: foreign, year: '2012', source: 'bls_2015', word: foreignWord, sure: false };
+      return { mix: foreign, word: foreignWord, sure: false };
     }
     const rest = norm({ ...foreign, own: 0, [home]: 0 }) ?? { ...empty(), other: 1 };
     add(mix, rest, 1 - share.value);
@@ -300,14 +261,13 @@ const owedDebt = (iso) => {
     add(mix, norm({ ...foreign, own: 0 }) ?? { ...empty(), other: 1 }, 1 - own);
     mix[home === 'own' ? 'own' : 'other'] += own;
   }
-  return { mix, year: share?.time.slice(0, 4) ?? state[iso]?.year ?? '2012', source: state[iso] ? 'wb_ids_currency_state' : 'bls_2015', word: (share ? 'own money from the ' + (share.imf ? 'IMF, ' : 'World Bank, ') + share.time : 'own money filled') + ', the rest as in ' + foreignWord, sure: false };
+  return { mix, word: (share ? 'own money from the ' + (share.imf ? 'IMF, ' : 'World Bank, ') + share.time : 'own money filled') + ', the rest as in ' + foreignWord, sure: false };
 };
 
 const facts = [];
 const checks = [];
 const world = { owed: empty(), owned: empty() };
 const skipped = [];
-const usesOld = {};
 const WORDS = { equity: 'Shares and stakes', shares: 'shares', bonds: 'bonds', loans: 'loans and deposits', direct: 'whole companies', reserves: 'reserves', debt: 'bonds and loans' };
 const put = (iso, side, year, parts) => {
   const total = parts.reduce((a, p) => a + p.amount, 0);
@@ -316,7 +276,6 @@ const put = (iso, side, year, parts) => {
   }
   const mix = empty();
   parts.forEach((p) => add(mix, p.mix, p.amount / total));
-  usesOld[iso + side] = parts.some((p) => p.amount / total >= 0.005 && p.word.includes('the table of 2012'));
   const sum = KEYS.reduce((a, k) => a + (k === 'own' && money[iso] !== 'own' ? 0 : mix[k]), 0);
   if (Math.abs(sum - 1) > 0.001) {
     throw new Error(iso + ' ' + side + ' adds up to ' + sum);
@@ -362,7 +321,7 @@ for (const iso of Object.keys(stock).sort()) {
     const d = split(v);
     const level = country[iso].income_level;
     const cc = iipcc(iso, 'A_P');
-    const loans = cc ? { ...cc, sure: true } : old[iso]?.A ? { mix: old[iso].A, word: 'the table of 2012', sure: false } : { mix: assetFill[level] ?? assetFill['Lower-middle income'], word: 'the middle of similar countries', sure: false };
+    const loans = cc ? { ...cc, sure: true } : { mix: assetFill[level] ?? assetFill['Lower-middle income'], word: 'the middle of similar countries', sure: false };
     const bonds = portfolio(iso, 'F3');
     const sharesNamed = portfolio(iso, 'F51');
     const shares = sharesNamed ?? byPlace(places[iso]?.F51, iso, 'imf_pip_currency', 'the money of the countries they are in');
@@ -384,24 +343,11 @@ for (const iso of Object.keys(stock).sort()) {
   }
 }
 const shareOf = Object.fromEntries(facts.map((f) => [f[0] + f[1] + f[2], f[3]]));
-const oldRow = Object.fromEntries(sheet.slice(1).filter((r) => r[columns.year] === '2012').map((r) => [ALIAS[simple(r[columns.country])] ?? byName[simple(r[columns.country])], r]));
 for (const f of facts) {
   const [iso, indicator, k] = f;
-  const side = indicator === 'foreign_owed_in_currency' ? 'L' : 'A';
   const sum = KEYS.reduce((a, c) => a + (shareOf[iso + indicator + c] ?? 0), 0);
   checks.push([iso, indicator, k, 'total', '', '', '', Math.abs(sum - 1) < 0.002 ? 'agrees' : 'differs_open', WHO, READ, 'The shares of this country add up to ' + sum.toFixed(3), '', '']);
-  const row = oldRow[iso];
-  const code = { own: 'DC', USD: 'USD', EUR: 'EUR' }[k];
-  if (!row || !code || usesOld[iso + (side === 'L' ? 'owed' : 'owned')]) {
-    checks.push([iso, indicator, k, 'second_source', '', '', '', 'no_second_source', WHO, READ, row && code ? 'The table of 2012 for 117 countries is part of the number itself, so it can not check it' : 'We found no other table with this', '', '']);
-    continue;
-  }
-  const at2012 = (c) => Number(row[columns[c]]);
-  const second = at2012('w_' + side + '_' + code);
-  const near = Math.abs(f[3] - second) <= 0.1;
-  // The authors take debt of most poorer countries in their own money as 0. Where ours is not, that alone can explain the gap.
-  const zero = side === 'L' && money[iso] === 'own' && at2012('w_L_DEBT_DC') === 0 && (ownShare[iso]?.value ?? 0) > 0.05;
-  checks.push([iso, indicator, k, 'second_source', 'bls_2015', round(second), second ? round((100 * (f[3] - second)) / second, 3) : '', near ? 'agrees' : zero ? 'differs_explained' : 'differs_open', WHO, READ, near ? 'The whole of it in 2012, partly estimated by the authors' : zero ? 'The table is for 2012 and takes debt in own money as 0. Today ' + Math.round(100 * ownShare[iso].value) + '% of the debt abroad is in own money' : 'The table is for 2012. We do not know how much of the gap is real change', '2012', '']);
+  checks.push([iso, indicator, k, 'second_source', '', '', '', 'no_second_source', WHO, READ, 'We found no other table with this that may be passed on', '', '']);
 }
 
 const csv = (rows) => rows.map((r) => r.map((x) => quote(String(x))).join(',')).join('\n') + '\n';
@@ -417,13 +363,12 @@ writeFileSync(
     ['imf_dip_stakes', 'Direct Investment Positions by Counterpart Economy, stakes abroad', 'International Monetary Fund', IMF + 'DIP/', READ, 'IMF data terms: free to use with attribution'],
     ['imf_cofer_mix', 'Currency Composition of Official Foreign Exchange Reserves', 'International Monetary Fund', IMF + 'COFER/', READ, 'IMF data terms: free to use with attribution'],
     ['wb_qeds_currency', 'Quarterly External Debt Statistics SDDS: debt in domestic and in foreign currency', 'World Bank', 'https://databank.worldbank.org/source/quarterly-external-debt-statistics-sdds', READ, 'CC BY 4.0'],
-    ['bls_2015', 'International Currency Exposures, Valuation Effects and the Global Financial Crisis: data for 117 countries', 'Benetrix, Lane and Shambaugh', 'https://agustinbenetrix.org/data/', READ, 'quoted with the source named; published for research on the page of an author'],
   ]),
 );
 const FORMULA = ['c_k = \\dfrac{\\sum_j A_j \\, a_{jk}}{\\sum_j A_j}', 'c_k: share in currency k [foreign_owed_in_currency] | A_j: amount of kind j in dollars | a_jk: share of kind j that is in currency k'];
 const methods = [
   ['m_currency_shares', 'Which money it is owed and owned in', "What a country owes or owns abroad comes in kinds: whole companies, shares, bonds, loans and deposits, reserves. The IMF has the amount of each. We give each kind its currencies and add them up.\n\nShares and companies that foreigners own count as the country's own money, since they are priced in it. When that money falls, the foreign owner loses and not the country. For bonds and loans we take the IMF's table by currency.", 'sum of (amount of each kind x its share in the currency) / sum of the amounts'],
-  ['m_currency_shares_filled', 'Which money it is owed and owned in, filled where nobody tells', "The same sum over the kinds. Where a country doesn't tell the IMF its currencies, we take the next best source, and the note of each record names it.\n\nWhat it owes\n\nThe World Bank has for 45 countries how much of the debt abroad is in the country's own money. For the rest we take the middle of countries with similar income. The part in foreign money is split as the debt abroad of the state is, else as in a table of 117 countries for 2012.\n\nWhat it owns\n\nShares and bonds go by the IMF's table by currency, or by the money of the country where they are. Companies go by the money of the country where they are. Loans and deposits go by the table for 2012, or by the middle of countries with similar income. Reserves get the world's mix, because most central banks keep theirs secret. Gold counts as other.", 'sum of (amount of each kind x its share in the currency) / sum of the amounts'],
+  ['m_currency_shares_filled', 'Which money it is owed and owned in, filled where nobody tells', "The same sum over the kinds. Where a country doesn't tell the IMF its currencies, we take the next best source, and the note of each record names it.\n\nWhat it owes\n\nThe World Bank has for 45 countries how much of the debt abroad is in the country's own money. For the rest we take the middle of countries with similar income. The part in foreign money is split as the debt abroad of the state is, else as in the middle of countries with similar income.\n\nWhat it owns\n\nShares and bonds go by the IMF's table by currency, or by the money of the country where they are. Companies go by the money of the country where they are. Loans and deposits go by the middle of countries with similar income, or of all countries that tell where none of that income does. Reserves get the world's mix, because most central banks keep theirs secret. Gold counts as other.", 'sum of (amount of each kind x its share in the currency) / sum of the amounts'],
 ];
 writeFileSync('data/methods/currency_shares.csv', csv([['method_id', 'title', 'explanation', 'formula', 'inputs'], ...methods.map((m) => [...m, 'foreign_debt_in_currency|state_foreign_debt_in_currency'])]));
 const FORMULAS = 'data/formulas/methods.csv';
@@ -437,4 +382,4 @@ const count = {};
 for (const f of facts) {
   count[f[1] + ' ' + f[2] + ' ' + f[8]] = (count[f[1] + ' ' + f[2] + ' ' + f[8]] ?? 0) + 1;
 }
-console.log(JSON.stringify({ count, strange, skipped: skipped.length + ': ' + skipped.slice(0, 40).join(', '), ownFill, assetFill, foreignFill, own: Object.keys(ownShare).length, iipcc: [Object.keys(stock).filter((i) => iipcc(i, 'L_P')).join(' '), Object.keys(stock).filter((i) => iipcc(i, 'A_P')).join(' ')], quarter, reserveMix: reserveMix('BRA'), worldTrillions: Object.fromEntries(Object.entries(world).map(([s, m]) => [s, Object.fromEntries(KEYS.map((k) => [k, tn(m[k])]))])), check: checks.reduce((a, c) => ((a[c[7]] = (a[c[7]] ?? 0) + 1), a), {}) }, null, 1));
+console.log(JSON.stringify({ count, skipped: skipped.length + ': ' + skipped.slice(0, 40).join(', '), ownFill, assetFill, foreignFill, own: Object.keys(ownShare).length, iipcc: [Object.keys(stock).filter((i) => iipcc(i, 'L_P')).join(' '), Object.keys(stock).filter((i) => iipcc(i, 'A_P')).join(' ')], quarter, reserveMix: reserveMix('BRA'), worldTrillions: Object.fromEntries(Object.entries(world).map(([s, m]) => [s, Object.fromEntries(KEYS.map((k) => [k, tn(m[k])]))])), check: checks.reduce((a, c) => ((a[c[7]] = (a[c[7]] ?? 0) + 1), a), {}) }, null, 1));

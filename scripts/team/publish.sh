@@ -28,7 +28,8 @@ GIT_INDEX_FILE=$(git rev-parse --absolute-git-dir)/publish.index
 export GIT_INDEX_FILE
 trap 'rm -f "$GIT_INDEX_FILE"' EXIT
 git read-tree "$state"
-git rm -q --cached --ignore-unmatch docs/REQUEST.md
+# Only in the index of our own above. By force, as an older state than the one checked out here may hold another text.
+git rm -q --force --cached --ignore-unmatch docs/REQUEST.md
 tree=$(git write-tree)
 commit=$(git commit-tree "$tree" ${before:+-p "$before"} -m "$message")
 if [ -n "${DRY_RUN:-}" ]; then echo "$commit"; exit 0; fi

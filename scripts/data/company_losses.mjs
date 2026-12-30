@@ -2,7 +2,7 @@
 // Run: node scripts/data/company_losses.mjs (RESUME=1 reuses the downloads in data/raw/company_losses)
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { quote, readTable } from './lib/csv.mjs';
+import { quote } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
 
 const READ = '2026-12-30';
@@ -41,13 +41,9 @@ const LAWS = {
   ZAF: { years: 0, share: 0.8, year: 2024, end: 'Any unutilised portion of the assessed loss may be carried forward to a subsequent year of assessment', silentEnd: true, cap: 'the higher of R1 million and 80% of the amount of taxable income', title: 'Binding general ruling 73 on assessed losses', publisher: 'South African Revenue Service', url: 'https://www.sars.gov.za/legal-intr-r-bgr-73-meaning-of-taxable-income-for-purposes-of-setting-off-the-balance-of-an-assessed-loss-by-a-company', note: 'The first million rand of profit in full' },
   PHL: { years: 3, share: 1, year: 2021, end: 'shall be carried over as a deduction from gross income for the next three (3) consecutive taxable years', silentShare: true, title: 'Tax reform act of 1997, section 34(D)(3)', publisher: 'The Lawphil Project', url: 'https://lawphil.net/statutes/repacts/ra1997/ra_8424_1997.html', note: 'The reform of 2021 writes section 34 anew and leaves the part on losses as it was', alsoIn: [['PHLreform', 'https://lawphil.net/statutes/repacts/ra2021/ra_11534_2021.html', '(D) Losses. - x x x']] },
 };
-// The second source writes years times share as one number, and 25 to 100 for a share without an end.
-const TABLE = 'https://raw.githubusercontent.com/TaxFoundation/international-tax-competitiveness-index/master/source_data/index_data_2026.csv';
-const second = new Map(readTable(fetchTo(TABLE, 'second.csv')).map((r) => [r.ISO_3, Number(r.loss_carryforward)]));
 const facts = [];
 const checks = [];
 const sources = [];
-const differ = [];
 for (const [iso, { years, share, year, end, cap, silentEnd, silentShare, title, publisher, url, note, alsoIn = [] }] of Object.entries(LAWS)) {
   const text = textOf(fetchTo(url, iso));
   [end, cap].filter(Boolean).forEach((w) => quoteFrom(text, iso, w));
@@ -60,29 +56,14 @@ for (const [iso, { years, share, year, end, cap, silentEnd, silentShare, title, 
   }
   add('company_loss_share', '', share, 'share', cap ?? end, silentShare);
   sources.push([id, title, publisher, url, READ, 'quoted for figures']);
-  const code = second.get(iso);
   for (const f of facts.filter((x) => x[0] === iso)) {
-    if (code === undefined) {
-      checks.push([iso, f[1], f[2], 'source_reread', '', '', '', 'no_second_source', WHO, READ, 'Read in the source itself. The table that we check against has only members of the OECD', '', '']);
-      continue;
-    }
-    const ours = years > 0 ? years * share : 100 * share;
-    const fits = Math.abs(code - ours) < 0.01;
-    if (!fits) {
-      differ.push(iso + ' ' + ours + '/' + code);
-    }
-    const why = { ESP: 'It takes the share for companies with sales of 60 million euros or more, 25%', POL: 'Its 2.5 is five years times the half that the law puts on the loss, not on the profit' }[iso];
-    if (!fits && !why) {
-      throw new Error(iso + ': ours ' + ours + ', second source ' + code);
-    }
-    checks.push([iso, f[1], f[2], 'second_source', 'company_losses_table', code, '', fits ? 'agrees' : 'differs_explained', WHO, READ, 'The table writes ' + (years > 0 ? 'years times share' : 'the share in percent, for losses without an end') + '. ' + (fits ? 'Ours gives the same' : why), 2026, ours]);
+    checks.push([iso, f[1], f[2], 'source_reread', '', '', '', 'no_second_source', WHO, READ, 'Read in the source itself. We found no other table of this that we may use', '', '']);
   }
 }
-sources.push(['company_losses_table', 'International Tax Competitiveness Index 2026, source data', 'Tax Foundation', TABLE, READ, 'quoted for figures']);
 const method = ['m_loss_law_silent', 'What the law leaves unsaid', 'The law names a number of years but no share of the profit, or it carries a loss on to later years without naming a last one. We read that as no limit. It is our reading of the text, not a sentence in it.', '', ''];
 const csv = (list) => list.map((r) => r.map((x) => quote(String(x))).join(',')).join('\n') + '\n';
 writeFileSync('data/facts/economy_company_losses.csv', csv([['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source_id', 'locator', 'quality', 'method_id', 'note'], ...facts]));
 writeFileSync('data/checks/economy_company_losses.csv', csv([['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note', 'second_year', 'compared_value'], ...checks]));
 writeFileSync('data/methods/company_losses.csv', csv([['method_id', 'title', 'explanation', 'formula', 'inputs'], method]));
 writeFileSync('data/sources/company_losses.csv', csv([['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'], ...sources]));
-console.log(Object.keys(LAWS).length, 'countries,', facts.length, 'records. Differ:', differ.join(', '));
+console.log(Object.keys(LAWS).length, 'countries,', facts.length, 'records');

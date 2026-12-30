@@ -1,38 +1,38 @@
 iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note,second_year,compared_value
-USA,company_loss_ends,no,second_source,company_losses_table,80,,agrees,researcher-2,2026-12-30,"The table writes the share in percent, for losses without an end. Ours gives the same",2026,80
-USA,company_loss_share,,second_source,company_losses_table,80,,agrees,researcher-2,2026-12-30,"The table writes the share in percent, for losses without an end. Ours gives the same",2026,80
-DEU,company_loss_ends,no,second_source,company_losses_table,70,,agrees,researcher-2,2026-12-30,"The table writes the share in percent, for losses without an end. Ours gives the same",2026,70
-DEU,company_loss_share,,second_source,company_losses_table,70,,agrees,researcher-2,2026-12-30,"The table writes the share in percent, for losses without an end. Ours gives the same",2026,70
-GBR,company_loss_ends,no,second_source,company_losses_table,50,,agrees,researcher-2,2026-12-30,"The table writes the share in percent, for losses without an end. Ours gives the same",2026,50
-GBR,company_loss_share,,second_source,company_losses_table,50,,agrees,researcher-2,2026-12-30,"The table writes the share in percent, for losses without an end. Ours gives the same",2026,50
-FRA,company_loss_ends,no,second_source,company_losses_table,50,,agrees,researcher-2,2026-12-30,"The table writes the share in percent, for losses without an end. Ours gives the same",2026,50
-FRA,company_loss_share,,second_source,company_losses_table,50,,agrees,researcher-2,2026-12-30,"The table writes the share in percent, for losses without an end. Ours gives the same",2026,50
-ITA,company_loss_ends,no,second_source,company_losses_table,80,,agrees,researcher-2,2026-12-30,"The table writes the share in percent, for losses without an end. Ours gives the same",2026,80
-ITA,company_loss_share,,second_source,company_losses_table,80,,agrees,researcher-2,2026-12-30,"The table writes the share in percent, for losses without an end. Ours gives the same",2026,80
-ESP,company_loss_ends,no,second_source,company_losses_table,25,,differs_explained,researcher-2,2026-12-30,"The table writes the share in percent, for losses without an end. It takes the share for companies with sales of 60 million euros or more, 25%",2026,70
-ESP,company_loss_share,,second_source,company_losses_table,25,,differs_explained,researcher-2,2026-12-30,"The table writes the share in percent, for losses without an end. It takes the share for companies with sales of 60 million euros or more, 25%",2026,70
-NLD,company_loss_ends,no,second_source,company_losses_table,50,,agrees,researcher-2,2026-12-30,"The table writes the share in percent, for losses without an end. Ours gives the same",2026,50
-NLD,company_loss_share,,second_source,company_losses_table,50,,agrees,researcher-2,2026-12-30,"The table writes the share in percent, for losses without an end. Ours gives the same",2026,50
-POL,company_loss_ends,yes,second_source,company_losses_table,2.5,,differs_explained,researcher-2,2026-12-30,"The table writes years times share. Its 2.5 is five years times the half that the law puts on the loss, not on the profit",2026,5
-POL,company_loss_years,,second_source,company_losses_table,2.5,,differs_explained,researcher-2,2026-12-30,"The table writes years times share. Its 2.5 is five years times the half that the law puts on the loss, not on the profit",2026,5
-POL,company_loss_share,,second_source,company_losses_table,2.5,,differs_explained,researcher-2,2026-12-30,"The table writes years times share. Its 2.5 is five years times the half that the law puts on the loss, not on the profit",2026,5
+USA,company_loss_ends,no,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+USA,company_loss_share,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+DEU,company_loss_ends,no,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+DEU,company_loss_share,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+GBR,company_loss_ends,no,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+GBR,company_loss_share,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+FRA,company_loss_ends,no,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+FRA,company_loss_share,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+ITA,company_loss_ends,no,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+ITA,company_loss_share,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+ESP,company_loss_ends,no,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+ESP,company_loss_share,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+NLD,company_loss_ends,no,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+NLD,company_loss_share,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+POL,company_loss_ends,yes,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+POL,company_loss_years,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+POL,company_loss_share,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
 ROU,company_loss_ends,yes,source_reread,,,,no_second_source,researcher-2,2026-12-30,Read in the source itself. The table that we check against has only members of the OECD,,
 ROU,company_loss_years,,source_reread,,,,no_second_source,researcher-2,2026-12-30,Read in the source itself. The table that we check against has only members of the OECD,,
 ROU,company_loss_share,,source_reread,,,,no_second_source,researcher-2,2026-12-30,Read in the source itself. The table that we check against has only members of the OECD,,
-SWE,company_loss_ends,no,second_source,company_losses_table,100,,agrees,researcher-2,2026-12-30,"The table writes the share in percent, for losses without an end. Ours gives the same",2026,100
-SWE,company_loss_share,,second_source,company_losses_table,100,,agrees,researcher-2,2026-12-30,"The table writes the share in percent, for losses without an end. Ours gives the same",2026,100
-TUR,company_loss_ends,yes,second_source,company_losses_table,5,,agrees,researcher-2,2026-12-30,The table writes years times share. Ours gives the same,2026,5
-TUR,company_loss_years,,second_source,company_losses_table,5,,agrees,researcher-2,2026-12-30,The table writes years times share. Ours gives the same,2026,5
-TUR,company_loss_share,,second_source,company_losses_table,5,,agrees,researcher-2,2026-12-30,The table writes years times share. Ours gives the same,2026,5
+SWE,company_loss_ends,no,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+SWE,company_loss_share,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+TUR,company_loss_ends,yes,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+TUR,company_loss_years,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+TUR,company_loss_share,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
 CHN,company_loss_ends,yes,source_reread,,,,no_second_source,researcher-2,2026-12-30,Read in the source itself. The table that we check against has only members of the OECD,,
 CHN,company_loss_years,,source_reread,,,,no_second_source,researcher-2,2026-12-30,Read in the source itself. The table that we check against has only members of the OECD,,
 CHN,company_loss_share,,source_reread,,,,no_second_source,researcher-2,2026-12-30,Read in the source itself. The table that we check against has only members of the OECD,,
-JPN,company_loss_ends,yes,second_source,company_losses_table,5,,agrees,researcher-2,2026-12-30,The table writes years times share. Ours gives the same,2026,5
-JPN,company_loss_years,,second_source,company_losses_table,5,,agrees,researcher-2,2026-12-30,The table writes years times share. Ours gives the same,2026,5
-JPN,company_loss_share,,second_source,company_losses_table,5,,agrees,researcher-2,2026-12-30,The table writes years times share. Ours gives the same,2026,5
-KOR,company_loss_ends,yes,second_source,company_losses_table,12,,agrees,researcher-2,2026-12-30,The table writes years times share. Ours gives the same,2026,12
-KOR,company_loss_years,,second_source,company_losses_table,12,,agrees,researcher-2,2026-12-30,The table writes years times share. Ours gives the same,2026,12
-KOR,company_loss_share,,second_source,company_losses_table,12,,agrees,researcher-2,2026-12-30,The table writes years times share. Ours gives the same,2026,12
+JPN,company_loss_ends,yes,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+JPN,company_loss_years,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+JPN,company_loss_share,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+KOR,company_loss_ends,yes,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+KOR,company_loss_years,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
+KOR,company_loss_share,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other.",,
 BRA,company_loss_ends,no,source_reread,,,,no_second_source,researcher-2,2026-12-30,Read in the source itself. The table that we check against has only members of the OECD,,
 BRA,company_loss_share,,source_reread,,,,no_second_source,researcher-2,2026-12-30,Read in the source itself. The table that we check against has only members of the OECD,,
 ZAF,company_loss_ends,no,source_reread,,,,no_second_source,researcher-2,2026-12-30,Read in the source itself. The table that we check against has only members of the OECD,,

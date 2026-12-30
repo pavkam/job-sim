@@ -1,433 +1,433 @@
 iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
-ABW,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+ABW,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ABW,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-AFG,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,model-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+AFG,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 AFG,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-AGO,monetary_regime,,second_source,irr_era_2026,15,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR says only how a currency moves, which can't test a policy without an anchor"
+AGO,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 AGO,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-ALB,monetary_regime,,second_source,irr_era_2026,4,,differs_explained,model-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+ALB,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ALB,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 AND,monetary_regime,,second_source,,,,no_second_source,model-architect-2,2026-12-29,Not in IRR
 AND,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-ARE,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+ARE,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ARE,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-ARG,monetary_regime,,second_source,irr_era_2026,12,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating). IRR says only how a currency moves, which can't test a policy without an anchor"
+ARG,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ARG,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-ARM,monetary_regime,,second_source,irr_era_2026,5,,differs_explained,model-architect-2,2026-12-29,"IRR, 2025M12: 5 (pre-announced crawling peg, or de facto moving band of +/-1% or less). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+ARM,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ARM,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-ATG,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+ATG,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ATG,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 ATG,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of ECCU add up to 1
-AUS,monetary_regime,,second_source,irr_era_2026,13,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 13 (freely floating)"
+AUS,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 AUS,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-AUT,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+AUT,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 AUT,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 AUT,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-AZE,monetary_regime,,second_source,irr_era_2026,4,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg). IRR says only how a currency moves, which can't test a policy without an anchor"
+AZE,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 AZE,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-BDI,monetary_regime,,second_source,irr_era_2026,15,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR says only how a currency moves, which can't test a policy without an anchor"
+BDI,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 BDI,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-BEL,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+BEL,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 BEL,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 BEL,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-BEN,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+BEN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 BEN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 BEN,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of WAEMU add up to 1
-BFA,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+BFA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 BFA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 BFA,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of WAEMU add up to 1
-BGD,monetary_regime,,second_source,irr_era_2026,7,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 7 (de facto crawling peg). IRR says only how a currency moves, which can't test a policy without an anchor"
+BGD,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 BGD,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 BGR,monetary_regime,,second_source,imf_ar_2026,peg|EUR|EMU,,differs_explained,model-architect-2,2026-12-29,"The IMF's preliminary table of 30 April 2026 (Appendix II.9, pp. 19-23: Bulgaria, row ""Currency board"", column ""Exchange rate anchor, euro"", EMU) still has the currency board of before 1 January 2026"
 BGR,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-BHR,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+BHR,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 BHR,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-BHS,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+BHS,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 BHS,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-BIH,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+BIH,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 BIH,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-BLR,monetary_regime,,second_source,irr_era_2026,11,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+BLR,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 BLR,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-BLZ,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+BLZ,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 BLZ,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-BOL,monetary_regime,,second_source,irr_era_2026,15,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR says only how a currency moves, which can't test a policy without an anchor"
+BOL,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 BOL,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-BRA,monetary_regime,,second_source,irr_era_2026,12,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+BRA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 BRA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-BRB,monetary_regime,,second_source,irr_era_2026,4,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg)"
+BRB,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 BRB,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-BRN,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+BRN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 BRN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-BTN,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+BTN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 BTN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-BWA,monetary_regime,,second_source,irr_era_2026,5,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 5 (pre-announced crawling peg, or de facto moving band of +/-1% or less)"
+BWA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 BWA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-CAF,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+CAF,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 CAF,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 CAF,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of CEMAC add up to 1
-CAN,monetary_regime,,second_source,irr_era_2026,11,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+CAN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 CAN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-CHE,monetary_regime,,second_source,irr_era_2026,11,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+CHE,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 CHE,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-CHL,monetary_regime,,second_source,irr_era_2026,12,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+CHL,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 CHL,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-CHN,monetary_regime,,second_source,irr_era_2026,3,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 3 (pre-announced band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+CHN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 CHN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-CIV,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+CIV,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 CIV,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 CIV,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of WAEMU add up to 1
-CMR,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+CMR,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 CMR,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 CMR,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of CEMAC add up to 1
-COD,monetary_regime,,second_source,irr_era_2026,8,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 8 (de facto crawling band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+COD,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 COD,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-COG,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+COG,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 COG,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 COG,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of CEMAC add up to 1
-COL,monetary_regime,,second_source,irr_era_2026,12,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+COL,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 COL,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-COM,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+COM,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 COM,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-CPV,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+CPV,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 CPV,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-CRI,monetary_regime,,second_source,irr_era_2026,11,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+CRI,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 CRI,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-CUW,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+CUW,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 CUW,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-CYP,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+CYP,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 CYP,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 CYP,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-CZE,monetary_regime,,second_source,irr_era_2026,11,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+CZE,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 CZE,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-DEU,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+DEU,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 DEU,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 DEU,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-DJI,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+DJI,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 DJI,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-DMA,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+DMA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 DMA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 DMA,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of ECCU add up to 1
-DNK,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+DNK,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 DNK,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-DOM,monetary_regime,,second_source,irr_era_2026,8,,differs_explained,model-architect-2,2026-12-29,"IRR, 2025M12: 8 (de facto crawling band of +/-2% or less). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+DOM,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 DOM,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-DZA,monetary_regime,,second_source,irr_era_2026,11,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+DZA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 DZA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-ECU,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+ECU,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ECU,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-EGY,monetary_regime,,second_source,irr_era_2026,8,,differs_open,model-architect-2,2026-12-29,"IRR, 2025M12: 8 (de facto crawling band of +/-2% or less)"
+EGY,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 EGY,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-ERI,monetary_regime,,second_source,irr_era_2026,15,,differs_explained,model-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR reads the parallel market, the IMF the official rate"
+ERI,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ERI,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-ESP,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+ESP,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ESP,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 ESP,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-EST,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+EST,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 EST,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 EST,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-ETH,monetary_regime,,second_source,irr_era_2026,15,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR says only how a currency moves, which can't test a policy without an anchor"
+ETH,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ETH,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-FIN,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+FIN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 FIN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 FIN,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-FJI,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+FJI,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 FJI,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-FRA,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+FRA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 FRA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 FRA,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-FSM,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+FSM,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 FSM,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-GAB,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+GAB,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 GAB,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 GAB,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of CEMAC add up to 1
-GBR,monetary_regime,,second_source,irr_era_2026,11,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+GBR,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 GBR,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-GEO,monetary_regime,,second_source,irr_era_2026,12,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+GEO,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 GEO,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-GHA,monetary_regime,,second_source,irr_era_2026,12,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+GHA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 GHA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-GIN,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,model-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+GIN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 GIN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-GMB,monetary_regime,,second_source,irr_era_2026,7,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 7 (de facto crawling peg). IRR says only how a currency moves, which can't test a policy without an anchor"
+GMB,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 GMB,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-GNB,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+GNB,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 GNB,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 GNB,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of WAEMU add up to 1
-GNQ,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+GNQ,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 GNQ,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 GNQ,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of CEMAC add up to 1
-GRC,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+GRC,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 GRC,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 GRC,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-GRD,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+GRD,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 GRD,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 GRD,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of ECCU add up to 1
-GTM,monetary_regime,,second_source,irr_era_2026,4,,differs_explained,model-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+GTM,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 GTM,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-GUY,monetary_regime,,second_source,irr_era_2026,4,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg)"
+GUY,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 GUY,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-HKG,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+HKG,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 HKG,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-HND,monetary_regime,,second_source,irr_era_2026,7,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 7 (de facto crawling peg)"
+HND,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 HND,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-HRV,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+HRV,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 HRV,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 HRV,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-HTI,monetary_regime,,second_source,irr_era_2026,4,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg). IRR says only how a currency moves, which can't test a policy without an anchor"
+HTI,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 HTI,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-HUN,monetary_regime,,second_source,irr_era_2026,12,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+HUN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 HUN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-IDN,monetary_regime,,second_source,irr_era_2026,11,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+IDN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 IDN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-IND,monetary_regime,,second_source,irr_era_2026,11,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+IND,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 IND,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-IRL,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+IRL,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 IRL,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 IRL,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-IRN,monetary_regime,,second_source,irr_era_2026,14,,differs_explained,model-architect-2,2026-12-29,"IRR, 2025M12: 14 (freely falling). IRR reads the parallel market, the IMF the official rate"
+IRN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 IRN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-IRQ,monetary_regime,,second_source,irr_era_2026,11,,differs_open,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+IRQ,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 IRQ,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-ISL,monetary_regime,,second_source,irr_era_2026,11,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+ISL,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ISL,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-ISR,monetary_regime,,second_source,irr_era_2026,12,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+ISR,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ISR,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-ITA,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+ITA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ITA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 ITA,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-JAM,monetary_regime,,second_source,irr_era_2026,5,,differs_explained,model-architect-2,2026-12-29,"IRR, 2025M12: 5 (pre-announced crawling peg, or de facto moving band of +/-1% or less). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+JAM,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 JAM,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-JOR,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+JOR,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 JOR,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-JPN,monetary_regime,,second_source,irr_era_2026,12,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+JPN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 JPN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-KAZ,monetary_regime,,second_source,irr_era_2026,12,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+KAZ,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 KAZ,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-KEN,monetary_regime,,second_source,irr_era_2026,7,,differs_explained,model-architect-2,2026-12-29,"IRR, 2025M12: 7 (de facto crawling peg). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+KEN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 KEN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-KGZ,monetary_regime,,second_source,irr_era_2026,8,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 8 (de facto crawling band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+KGZ,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 KGZ,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-KHM,monetary_regime,,second_source,irr_era_2026,4,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg)"
+KHM,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 KHM,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-KIR,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+KIR,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 KIR,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-KNA,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+KNA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 KNA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 KNA,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of ECCU add up to 1
-KOR,monetary_regime,,second_source,irr_era_2026,11,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+KOR,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 KOR,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-KWT,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+KWT,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 KWT,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-LAO,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,model-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+LAO,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 LAO,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-LBN,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,model-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+LBN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 LBN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-LBR,monetary_regime,,second_source,irr_era_2026,12,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating). IRR says only how a currency moves, which can't test a policy without an anchor"
+LBR,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 LBR,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-LBY,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+LBY,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 LBY,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-LCA,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+LCA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 LCA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 LCA,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of ECCU add up to 1
-LIE,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+LIE,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 LIE,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-LKA,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,model-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+LKA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 LKA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-LSO,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+LSO,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 LSO,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-LTU,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+LTU,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 LTU,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 LTU,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-LUX,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+LUX,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 LUX,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 LUX,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-LVA,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+LVA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 LVA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 LVA,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-MAC,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+MAC,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 MAC,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-MAR,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+MAR,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 MAR,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-MDA,monetary_regime,,second_source,irr_era_2026,11,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+MDA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 MDA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-MDG,monetary_regime,,second_source,irr_era_2026,8,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 8 (de facto crawling band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+MDG,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 MDG,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-MDV,monetary_regime,,second_source,irr_era_2026,15,,differs_explained,model-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR reads the parallel market, the IMF the official rate"
+MDV,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 MDV,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-MEX,monetary_regime,,second_source,irr_era_2026,13,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 13 (freely floating)"
+MEX,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 MEX,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-MHL,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+MHL,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 MHL,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-MKD,monetary_regime,,second_source,irr_era_2026,4,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg)"
+MKD,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 MKD,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-MLI,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+MLI,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 MLI,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 MLI,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of WAEMU add up to 1
-MLT,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+MLT,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 MLT,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 MLT,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-MMR,monetary_regime,,second_source,irr_era_2026,15,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR says only how a currency moves, which can't test a policy without an anchor"
+MMR,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 MMR,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-MNE,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+MNE,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 MNE,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-MNG,monetary_regime,,second_source,irr_era_2026,5,,differs_explained,model-architect-2,2026-12-29,"IRR, 2025M12: 5 (pre-announced crawling peg, or de facto moving band of +/-1% or less). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+MNG,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 MNG,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-MOZ,monetary_regime,,second_source,irr_era_2026,4,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg). IRR says only how a currency moves, which can't test a policy without an anchor"
+MOZ,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 MOZ,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-MRT,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,model-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+MRT,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 MRT,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-MUS,monetary_regime,,second_source,irr_era_2026,8,,differs_open,model-architect-2,2026-12-29,"IRR, 2025M12: 8 (de facto crawling band of +/-2% or less)"
+MUS,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 MUS,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-MWI,monetary_regime,,second_source,irr_era_2026,15,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR says only how a currency moves, which can't test a policy without an anchor"
+MWI,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 MWI,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-MYS,monetary_regime,,second_source,irr_era_2026,11,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+MYS,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 MYS,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-NAM,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+NAM,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 NAM,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-NER,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+NER,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 NER,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 NER,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of WAEMU add up to 1
-NGA,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,model-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+NGA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 NGA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-NIC,monetary_regime,,second_source,irr_era_2026,4,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg)"
+NIC,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 NIC,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-NLD,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+NLD,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 NLD,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 NLD,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-NOR,monetary_regime,,second_source,irr_era_2026,13,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 13 (freely floating)"
+NOR,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 NOR,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-NPL,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+NPL,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 NPL,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 NRU,monetary_regime,,second_source,,,,no_second_source,model-architect-2,2026-12-29,Not in IRR
 NRU,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-NZL,monetary_regime,,second_source,irr_era_2026,11,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+NZL,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 NZL,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-OMN,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+OMN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 OMN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-PAK,monetary_regime,,second_source,irr_era_2026,4,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg). IRR says only how a currency moves, which can't test a policy without an anchor"
+PAK,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 PAK,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-PAN,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+PAN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 PAN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-PER,monetary_regime,,second_source,irr_era_2026,12,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+PER,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 PER,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-PHL,monetary_regime,,second_source,irr_era_2026,8,,differs_open,model-architect-2,2026-12-29,"IRR, 2025M12: 8 (de facto crawling band of +/-2% or less)"
+PHL,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 PHL,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-PLW,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+PLW,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 PLW,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-PNG,monetary_regime,,second_source,irr_era_2026,7,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 7 (de facto crawling peg). IRR says only how a currency moves, which can't test a policy without an anchor"
+PNG,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 PNG,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-POL,monetary_regime,,second_source,irr_era_2026,11,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+POL,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 POL,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-PRT,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+PRT,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 PRT,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 PRT,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-PRY,monetary_regime,,second_source,irr_era_2026,8,,differs_open,model-architect-2,2026-12-29,"IRR, 2025M12: 8 (de facto crawling band of +/-2% or less)"
+PRY,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 PRY,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-QAT,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+QAT,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 QAT,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-ROU,monetary_regime,,second_source,irr_era_2026,4,,differs_explained,model-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+ROU,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ROU,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-RUS,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,model-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+RUS,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 RUS,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-RWA,monetary_regime,,second_source,irr_era_2026,7,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 7 (de facto crawling peg). IRR says only how a currency moves, which can't test a policy without an anchor"
+RWA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 RWA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-SAU,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+SAU,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 SAU,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-SDN,monetary_regime,,second_source,irr_era_2026,15,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR says only how a currency moves, which can't test a policy without an anchor"
+SDN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 SDN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-SEN,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+SEN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 SEN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 SEN,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of WAEMU add up to 1
-SGP,monetary_regime,,second_source,irr_era_2026,4,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg)"
+SGP,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 SGP,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-SLB,monetary_regime,,second_source,irr_era_2026,5,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 5 (pre-announced crawling peg, or de facto moving band of +/-1% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+SLB,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 SLB,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-SLE,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,model-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+SLE,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 SLE,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-SLV,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+SLV,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 SLV,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-SMR,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+SMR,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 SMR,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-SOM,monetary_regime,,second_source,irr_era_2026,n.a.,,no_second_source,model-architect-2,2026-12-29,IRR has no code for 2025M12 (n.a.)
+SOM,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 SOM,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-SRB,monetary_regime,,second_source,irr_era_2026,4,,differs_explained,model-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+SRB,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 SRB,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 SSD,monetary_regime,,second_source,,,,no_second_source,model-architect-2,2026-12-29,Not in IRR
 SSD,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-STP,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+STP,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 STP,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-SUR,monetary_regime,,second_source,irr_era_2026,12,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating). IRR says only how a currency moves, which can't test a policy without an anchor"
+SUR,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 SUR,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-SVK,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+SVK,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 SVK,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 SVK,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-SVN,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+SVN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 SVN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 SVN,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of EMU add up to 1
-SWE,monetary_regime,,second_source,irr_era_2026,11,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+SWE,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 SWE,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-SWZ,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+SWZ,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 SWZ,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-SXM,monetary_regime,,second_source,irr_era_2026,2,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 2 (pre-announced peg or currency board)"
+SXM,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 SXM,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-SYC,monetary_regime,,second_source,irr_era_2026,11,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+SYC,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 SYC,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-SYR,monetary_regime,,second_source,irr_era_2026,12,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+SYR,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 SYR,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-TCD,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+TCD,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 TCD,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 TCD,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of CEMAC add up to 1
-TGO,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+TGO,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 TGO,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 TGO,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of WAEMU add up to 1
-THA,monetary_regime,,second_source,irr_era_2026,12,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+THA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 THA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-TJK,monetary_regime,,second_source,irr_era_2026,11,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+TJK,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 TJK,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-TKM,monetary_regime,,second_source,irr_era_2026,15,,differs_explained,model-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR reads the parallel market, the IMF the official rate"
+TKM,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 TKM,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 TLS,monetary_regime,,second_source,,,,no_second_source,model-architect-2,2026-12-29,Not in IRR
 TLS,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-TON,monetary_regime,,second_source,irr_era_2026,5,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 5 (pre-announced crawling peg, or de facto moving band of +/-1% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+TON,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 TON,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-TTO,monetary_regime,,second_source,irr_era_2026,4,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg)"
+TTO,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 TTO,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-TUN,monetary_regime,,second_source,irr_era_2026,5,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 5 (pre-announced crawling peg, or de facto moving band of +/-1% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+TUN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 TUN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-TUR,monetary_regime,,second_source,irr_era_2026,12,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+TUR,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 TUR,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 TUV,monetary_regime,,second_source,,,,no_second_source,model-architect-2,2026-12-29,Not in IRR
 TUV,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-TZA,monetary_regime,,second_source,irr_era_2026,8,,differs_open,model-architect-2,2026-12-29,"IRR, 2025M12: 8 (de facto crawling band of +/-2% or less)"
+TZA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 TZA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-UGA,monetary_regime,,second_source,irr_era_2026,11,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+UGA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 UGA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-UKR,monetary_regime,,second_source,irr_era_2026,12,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+UKR,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 UKR,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-URY,monetary_regime,,second_source,irr_era_2026,11,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less)"
+URY,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 URY,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-USA,monetary_regime,,second_source,irr_era_2026,13,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 13 (freely floating)"
+USA,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 USA,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-UZB,monetary_regime,,second_source,irr_era_2026,7,,differs_explained,model-architect-2,2026-12-29,"IRR, 2025M12: 7 (de facto crawling peg). The IMF's own note says it keeps a de facto anchor while it targets inflation"
+UZB,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 UZB,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-VCT,monetary_regime,,second_source,irr_era_2026,1,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 1 (no separate legal tender or currency union)"
+VCT,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 VCT,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 VCT,union_gdp_weight,,total,,,,agrees,model-architect-2,2026-12-29,The weights of the members of ECCU add up to 1
-VEN,monetary_regime,,second_source,irr_era_2026,15,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 15 (dual market with no data on the parallel market). IRR says only how a currency moves, which can't test a policy without an anchor"
+VEN,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 VEN,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-VNM,monetary_regime,,second_source,irr_era_2026,7,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 7 (de facto crawling peg)"
+VNM,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 VNM,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-VUT,monetary_regime,,second_source,irr_era_2026,11,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 11 (moving band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+VUT,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 VUT,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-WSM,monetary_regime,,second_source,irr_era_2026,6,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 6 (pre-announced crawling band of +/-2% or less, or de facto band of +/-2% or less). IRR says only how a currency moves, which can't test a policy without an anchor"
+WSM,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 WSM,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
 XKX,monetary_regime,,second_source,,,,no_second_source,model-architect-2,2026-12-29,Not in IRR
 XKX,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-YEM,monetary_regime,,second_source,irr_era_2026,4,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 4 (de facto peg). IRR says only how a currency moves, which can't test a policy without an anchor"
+YEM,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 YEM,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-ZAF,monetary_regime,,second_source,irr_era_2026,13,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 13 (freely floating)"
+ZAF,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ZAF,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-ZMB,monetary_regime,,second_source,irr_era_2026,12,,agrees,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating)"
+ZMB,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ZMB,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count
-ZWE,monetary_regime,,second_source,irr_era_2026,12,,no_second_source,model-architect-2,2026-12-29,"IRR, 2025M12: 12 (de facto moving band of +/-5%, or managed floating). IRR says only how a currency moves, which can't test a policy without an anchor"
+ZWE,monetary_regime,,second_source,,,,no_second_source,review,2026-12-30,"The table that we compared with is out, since its terms do not allow us to use it. We found no other."
 ZWE,monetary_regime,,total,,,,agrees,model-architect-2,2026-12-29,Every row and column of the table adds up to its printed count

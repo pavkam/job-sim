@@ -45,6 +45,7 @@ Each step happens every month, in the order on [The month](model/month.md), and 
 | Your question | Read |
 | --- | --- |
 | Which effects matter most, and why does a big shock do more than a big small one? | [Effects, our own rules and big shocks](model/effects.md) |
+| Who decides what, how sure is each rule, and what is worked on next? | [One map of the engine](model/map.md) |
 | Which numbers come from theory and the country, and which are still fitted to old studies? | [Where each number comes from](model/effects-by-kind.md) |
 | How sure are the results, and what is the band around a line? | [Less sure: the range](model/ranges.md) |
 | Does the model behave like real crises? | [Compared with real crises](model/crises.md) |

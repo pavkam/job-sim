@@ -78,7 +78,6 @@ const zafRate = (own) => (29.2 + (30.8 * 0.4 * ZAF_CEILING) / (0.4 * ZAF_CEILING
 // laid off by the employer.
 // ourLength: the source doesn't name the length for these years, we worked it out. shared: one document for several countries.
 // own: the law's own share, no cap or floor changes it at average pay. Else the rate is ours, worked out with average pay.
-const COE = { shared: 'coe', title: 'MISSCEO 2022, comparative table on unemployment', publisher: 'Council of Europe', url: 'https://rm.coe.int/missceo-2022-unemployment-en/1680af75b7' };
 const uzbCap = 3813000;
 const dzaPay = (Number(readTable('data/facts/labour.csv').find((r) => r.iso3 === 'DZA' && r.indicator === 'average_pay').value) / 12) * JSON.parse(readFileSync(fetchTo('https://api.worldbank.org/v2/country/DZA/indicator/PA.NUS.FCRF?format=json&date=2023:2025', 'dza_rate.json'), 'utf8'))[1].find((r) => r.date === '2025').value;
 const dzaBase = (dzaPay + minimum('DZA', 2024)) / 2 / dzaPay;
@@ -181,36 +180,6 @@ const LAWS = {
     title: 'The unemployed under martial law, what the law changes', publisher: 'Ukrainian Parliament Commissioner for Human Rights', url: 'https://www.ombudsman.gov.ua/news_details/status-bezrobitnogo-v-umovah-voyennogo-chasu-noveli-zakonodavstva',
     words: 'від 18 до 24 років - 70 відсотків', also: ['тривалість виплати допомоги по безробіттю не може перевищувати 90 календарних днів', 'максимальний розмір допомоги по безробіттю не може перевищувати розміру мінімальної заробітної плати'],
     note: 'The rule under martial law. The minimum wage is the most that is paid and decides at average pay. Before the war it was a year. The same at five years',
-  },
-  SRB: {
-    ...COE, year: 2022, own: false, steps: flat(((1053 * 365) / 12 / 54650) * 0.5, 9),
-    words: 'fixed amount of 1,053 RSD (in January 2022)', also: ['Maximum – 54,650 RSD', 'Maximum – 35,358 RSD (50% of the', '9 months, if insured from 15 to 25 years'],
-    note: 'Someone with average pay gets 1,053 dinars a day before deductions. The table says that the most, 54,650 a month, is half of the average wage after deductions. Up to five years: 3 months',
-  },
-  MDA: {
-    ...COE, year: 2022, own: true, steps: flat(0.5, 9),
-    words: 'Due to employer decision– 50% of the average monthly insured income', also: ['15 or more years of affiliation: 9 months'],
-    note: 'Never more than the average wage. Up to ten years: 5 months',
-  },
-  BIH: {
-    ...COE, year: 2022, own: true, steps: flat(0.4, 12),
-    words: 'currently amount to 40% of the average net salary paid in the Federation of BiH', also: ['12 months for 15-25 years'],
-    note: 'The Federation, the larger of the two parts of the country. The same sum for everybody. Republika Srpska: 50% of own pay for 12 months. Up to five years: 3 months',
-  },
-  MKD: {
-    ...COE, year: 2022, own: true, ourLength: true, steps: flat(0.5, 10),
-    words: '50% of reference earnings for workers who have the right to benefit for up to 12 months', also: ['6 months duration for those with 10 to 12.5 years of employment insurance', '12 months payment for those with more than 25 years'],
-    note: 'The length is ours: the table names 6 months for 10 to 12.5 years and 12 months from 25 years on, which is one more month for each 2.5 years. Never more than 80% of the average wage after deductions',
-  },
-  ALB: {
-    ...COE, year: 2019, own: false, steps: flat(11000 / pay('ALB', 2019), 12),
-    words: 'Flat-rate benefit equal to 11000 ALL (84 EUR) per month', also: ['For 12 months, where up to the time of entitlement'],
-    note: 'One sum for everybody, set against average pay of the same year. The same at five years',
-  },
-  AZE: {
-    ...COE, year: 2022, own: true, steps: [[1, 1], [3, 0.8], [5, 0.7], [7, 0]],
-    words: 'For the first 2 calendar months: 100 percent of the average monthly salary of the insured person, For the 3rd-4th calendar months: 80 percent, For 5-6 calendar months: - 70 percent',
-    note: 'First claim. The same at five years',
   },
   DZA: {
     year: 2026, own: false, steps: [[1, dzaBase], [10, 0.8 * dzaBase], [19, 0.6 * dzaBase], [28, 0.5 * dzaBase], [37, 0]],

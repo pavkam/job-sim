@@ -87,6 +87,18 @@ export function studiesAt(
   return { effects: new Set(outside.map(({ effect }) => effect)).size, since: `${month} ${year}` };
 }
 
+/** The tenth year begins. */
+const LATE = 9 * 12;
+/** Below half a percent a loss is no more than noise. */
+const LEAST = 0.005;
+
+/**
+ * Whether jobs are still missing so late in the run that the loss is probably too large: the model doesn't know the workplaces that
+ * companies build in time because people are free to work there.
+ */
+export const isLateLoss = ({ metrics: { employed } }: Run, entry: number): boolean =>
+  entry >= LATE && (employed.values[entry] ?? employed.baseline) < employed.baseline * (1 - LEAST);
+
 interface Outside {
   /** The countries of a world run that are outside in this month, in the order of the run. */
   readonly countries: readonly string[];

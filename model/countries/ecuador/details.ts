@@ -32,12 +32,6 @@ export const population = {
       2024,
       note.infantMortalityGirls,
     ),
-  ).within(
-    { low: 0.008193, high: 0.010798, covers: 0.9 },
-    from.whoGhoImr.at(
-      "MDG_0000000001, SEX_FMLE, 2024: Low and High, over 1,000. UN IGME's bounds, which hold 90% by its report of 2020 (un_igme_2020)",
-      2024,
-    ),
   ),
   boysLostInFirstYear: modelled(
     share(0.0124),
@@ -45,12 +39,6 @@ export const population = {
       'World Bank API, SP.DYN.IMRT.MA.IN, 2024',
       2024,
       note.infantMortalityBoys,
-    ),
-  ).within(
-    { low: 0.010833, high: 0.014117, covers: 0.9 },
-    from.whoGhoImr.at(
-      "MDG_0000000001, SEX_MLE, 2024: Low and High, over 1,000. UN IGME's bounds, which hold 90% by its report of 2020 (un_igme_2020)",
-      2024,
     ),
   ),
   deathsOfWorkingAge: estimated(

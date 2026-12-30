@@ -77,10 +77,9 @@ test('the reasons are what the runs with facts of the other country say, and nea
       expect(Math.sign(amount), 'only what makes it worse there').toBe(Math.sign(gap));
     }
     const sum = contrast.parts.reduce((all, { amounts }) => all + amounts[metric][month]!, 0);
-    // One thing at a time leaves out what they do together. Beyond half of the gap the app says nothing. It was 7% until fuel, ores and
-    // food had one price, and is 37% since. A part of that is a switch: India with American spending buys so much more abroad that trade
-    // no longer decides what its money is worth, which is all or nothing (X7). Without the switch they would miss by 27% the other way.
-    expect(Math.abs(sum - gap)).toBeLessThan(Math.abs(gap) / 2);
+    // One thing at a time leaves out what three or more do together. Beyond half of the gap the app says nothing. 13% here since trade
+    // counts by its part (X7). It was 37% while it counted in full or not at all, because two of these runs crossed that line.
+    expect(Math.abs(sum - gap)).toBeLessThan(Math.abs(gap) / 4);
   }
 });
 

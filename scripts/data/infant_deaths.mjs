@@ -3,7 +3,7 @@
 //     revised 2009, published in REStat 2011): 1.7 million births in Demographic and Health Surveys of 59 countries. Quotes and
 //     table values are checked in their text. Girls and boys apart, because the study finds and tests the difference.
 // (2) For each of the 59 countries, today's infant mortality of girls and of boys, the birth rate and the sex ratio at birth
-//     (World Bank API, newest year since 2018), checked against WHO's Global Health Observatory (UN IGME estimates).
+//     (World Bank API, newest year since 2018), with no second table that we may use.
 // Usage: node scripts/data/infant_deaths.mjs. RESUME=1 reuses data/raw/mortality.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -97,13 +97,6 @@ const SERIES = [
   ['birth_rate', 'SP.DYN.CBRT.IN', 1000, 'share', 'Children born alive in a year, per person', ''],
   ['sex_ratio_at_birth', 'SP.POP.BRTH.MF', 1, 'ratio', 'Boys born for each girl born', ''],
 ];
-const gho = {};
-for (const sex of ['SEX_FMLE', 'SEX_MLE']) {
-  const j = JSON.parse(readFileSync(fetchTo("https://ghoapi.azureedge.net/api/MDG_0000000001?$filter=Dim1%20eq%20%27" + sex + "%27", 'gho_imr_' + sex + '.json'), 'utf8'));
-  for (const r of j.value) {
-    ((gho[sex] ??= {})[r.SpatialDim] ??= {})[r.TimeDim] = r.NumericValue;
-  }
-}
 const facts = [];
 const checks = [];
 for (const [ind, code, scale, unit, note, sex] of SERIES) {
@@ -116,14 +109,7 @@ for (const [ind, code, scale, unit, note, sex] of SERIES) {
     const v = g.value / scale;
     facts.push([iso, ind, '', r6(v), unit, g.year, 'wb_wdi_infant', 'World Bank API, ' + code + ', ' + g.year, ind === 'birth_rate' || ind === 'sex_ratio_at_birth' ? 'modelled' : 'modelled', '', note + (ind.startsWith('infant') ? '. UN estimates (IGME) that the World Bank republishes' : '. UN population estimates that the World Bank republishes')]);
     if (sex) {
-      const s = gho[sex]?.[iso]?.[g.year];
-      if (s === undefined) {
-        checks.push([iso, ind, '', 'second_source', 'who_gho_imr', '', '', 'no_second_source', WHO, READ, 'WHO has no value for this year', '']);
-      } else {
-        const diff = ((s / 1000 - v) / v) * 100;
-        checks.push([iso, ind, '', 'second_source', 'who_gho_imr', r6(s / 1000), diff.toFixed(1), Math.abs(diff) <= 5 ? 'agrees' : 'differs_explained', WHO, READ,
-          'WHO Global Health Observatory, MDG_0000000001, ' + (sex === 'SEX_FMLE' ? 'girls' : 'boys') + '. ' + (Math.abs(diff) <= 5 ? 'Within 5%.' : 'More than 5% apart: both come from UN IGME, in different rounds of its estimates.'), '']);
-      }
+      checks.push([iso, ind, '', 'second_source', '', '', '', 'no_second_source', WHO, READ, 'No other table of this that we may use', '']);
     } else {
       const ok = ind === 'birth_rate' ? v > 0.005 && v < 0.06 : v > 1 && v < 1.2;
       checks.push([iso, ind, '', 'range', '', '', '', ok ? 'agrees' : 'differs_open', WHO, READ, ind === 'birth_rate' ? 'Between 5 and 60 births per 1,000 people a year. No second source read' : 'Between 1 and 1.2 boys for each girl. No second source read', '']);
@@ -140,7 +126,6 @@ const SOURCES = [
   ['bfs_2009', 'Aggregate income shocks and infant mortality in the developing world. S. Baird, J. Friedman and N. Schady, IIEP Working Paper 2010-7 (2009); Review of Economics and Statistics 93(3), 2011', 'Institute for International Economic Policy, George Washington University', 'http://www.gwu.edu/~iiep/assets/docs/papers/Baird_IIEPWP2010-7.pdf', 'quoted for findings; the authors keep all rights'],
   ['bfs_2007', 'Aggregate income shocks and infant mortality in the developing world. S. Baird, J. Friedman and N. Schady, Policy Research Working Paper 4346 (2007)', 'World Bank', 'https://openknowledge.worldbank.org/entities/publication/05e6e315-7b1b-5fb2-86ff-7872e45637ec', 'CC BY 3.0 IGO'],
   ['wb_wdi_infant', 'World Development Indicators: infant mortality by sex, birth rate and sex ratio at birth', 'World Bank', 'https://data.worldbank.org/indicator/SP.DYN.IMRT.IN', 'CC BY 4.0'],
-  ['who_gho_imr', 'Global Health Observatory: infant mortality rate by sex', 'World Health Organization', 'https://www.who.int/data/gho', 'CC BY-NC-SA 3.0 IGO'],
 ];
 const csv = (h, list) => h + '\n' + list.map((r) => r.map(quote).join(',')).join('\n') + '\n';
 writeFileSync('data/effects/infant_deaths.csv', csv('effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note', effects));
