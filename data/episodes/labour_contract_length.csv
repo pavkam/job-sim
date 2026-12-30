@@ -1,0 +1,4 @@
+iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note
+GRC,temporary_months,,6.41,months,2008,eurostat_contract_length,"lfsa_etgadc, EL, 2008, 15 to 64 years, both sexes; 100% of them said how long",measured,m_contract_length,"Months that a job with an end date lasts, from its first day to its last"
+ESP,temporary_months,,4.04,months,2007,eurostat_contract_length,"lfsa_etgadc, ES, 2007, 15 to 64 years, both sexes; 53% of them said how long",measured,m_contract_length,"Months that a job with an end date lasts, from its first day to its last"
+DEU,temporary_months,,11.1,months,2008,eurostat_contract_length,"lfsa_etgadc, DE, 2008, 15 to 64 years, both sexes; 98% of them said how long",measured,m_contract_length,"Months that a job with an end date lasts, from its first day to its last"

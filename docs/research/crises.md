@@ -62,6 +62,27 @@ Sources:
 4. **Nigeria: oil income.** The state's income fell from 7.8% to 3.6% of GDP (2014-16) and spending from 9.5% to 6.9%: about −16% and −13% in real terms. The developing rule, fed GDP −1.6%, predicts only about −0.8%. If the commodity-exporter trait is right, the state's income should carry the cut, and prices (15.7% in 2016) should rise far more than pass-through alone gives.
 5. **Saudi Arabia: oil and foreign workers.** Income fell from 35.2% to 20.1% of GDP and real spending about −12% in 2016. Jobs fell only in 2017-18. The model has no migrants who leave, so it should **overstate** unemployment among residents. Unemployment stayed between 5.6% and 6.0%.
 
+## A second way to draw a past crisis
+
+The app gives the model the jobs that were really lost, and sales follow. Then profits can't fall first, though in 2009 German profits fell by a tenth and hardly anybody lost a job. In a second form no lost jobs are given, only the demand that went missing by the accounts of Eurostat: exports, what the state uses and invests, and homes built. The country starts with its kinds of business of the last year before. This form is for tests, the app doesn't show it (`followDemand` in `src/engine/compare.ts`, numbers from `scripts/data/labour_crisis_demand.mjs`). Both forms stay in the test bench. Average of the last year against the first, pay and profits over the prices of GDP:
+
+| | | GDP | Jobs | Pay | Profits |
+| --- | --- | --- | --- | --- | --- |
+| Greece 2008 to 2013 | real | -27.0% | -23.6% | -24.8% | -29.0% |
+| | lost jobs given | -20.3% | -21.7% | -28.5% | -10.2% |
+| | missing demand given | -15.2% | -6.7% | -11.0% | -20.6% |
+| Spain 2007 to 2013 | real | -7.7% | -16.4% | -10.4% | -3.9% |
+| | lost jobs given | -14.7% | -15.5% | -21.2% | -4.1% |
+| | missing demand given | -5.1% | -2.2% | -3.9% | -7.1% |
+| Germany 2008 to 2009 | real | -5.6% | -0.3% | -1.4% | -10.7% |
+| | lost jobs given | -0.2% | -0.2% | -0.2% | -0.1% |
+| | missing demand given | -5.5% | -0.9% | -1.2% | -12.9% |
+
+- **What it gets right:** profits fall before pay as soon as customers are missing, and Germany comes out close.
+- **What it gets wrong is jobs.** Far too few are lost in Greece and Spain, a little too many in Germany. In the model jobs follow sales at the same speed everywhere.
+- **What isn't given:** changed taxes and credit that dried up. So the slump in Greece comes out too small. All euro countries sold less at once and their central bank cut its rate for all of them; in these runs it answers to one country's part only.
+- **Read with care:** homes built are partly a result of the slump and not only its cause. Profits include what people earn who work for themselves. Jobs are those of the labour survey: by the national accounts, where pay and profits come from, Greece lost only 11.6%.
+
 ## Checked, and what could not be found
 
 - **Checks:** a range check on every record. Second sources:

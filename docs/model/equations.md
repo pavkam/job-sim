@@ -519,7 +519,7 @@ $$
 h = \eta\,\kappa^2\,(X^0 + \kappa M^0) - \big(M^0 - (1 - \kappa) X^0\big).
 $$
 
-Only the part made here gets cheaper abroad, only that part of a sale stays here, and parts bought to be sold on cost the country nothing. $L = 0$ where $h \le 0$ (Marshall and Lerner) and where no price could close the gap of the start. Theory.
+(for goods with a price of their own; X10 adds the others). Only the part made here gets cheaper abroad, only that part of a sale stays here, and parts bought to be sold on cost the country nothing. $L = 0$ where $h \le 0$ (Marshall and Lerner) and where no price could close the gap of the start. Theory.
 
 **X8. What a country gains by its money, its companies get**: with $w_m = v_m\,q_m$ how much more the money buys abroad, $M'$ and $X'$ what is bought and sold there in prices of the start, $b$ the part of the bills in the own money, $\kappa$ the part of what is sold that is made here and $\tilde v$ the worth at which the other bills were last set,
 
@@ -530,6 +530,20 @@ $$
 The same $G$ is in profits and in the account with all others, so nothing is won here that isn't paid there. A part reaches buyers through prices (`cost_price_pass_through`), and pay buys more by that much. Accounting: the gain from trade when prices abroad and at home part. Parts bought to be sold on are paid in other money on both sides, so nothing of them is left.
 
 **X9. Only the part made at home moves with the money**: with $o_s$ how far a seller's own costs have moved in other money, $\kappa_s$ the part it makes and $\sigma_{sk}$ the share of its imports from $k$, its price is $p_s = \kappa_s\,o_s + (1 - \kappa_s) \sum_k \sigma_{sk}\,p_k$, for all sellers at once. Where all costs move alike all prices do, and nobody buys elsewhere. Who only sells on what others made loses no customer by its own money. Accounting; that companies pass on what parts cost is theory (a price is cost and margin). Also tested in [trade.test.ts](../../src/engine/trade.test.ts).
+
+**X10. What has one price in the world keeps its buyers and brings less when the money rises**: with $\omega^X$ and $\omega^M$ the parts of exports and imports that are fuel, ores and metals or food (`world_price_share_exports`, `world_price_share_imports`), no price moves a buyer of them, and $G_m$ of X8 becomes
+
+$$
+G_m = \big(M'_m - (1 - \kappa) X'_m - \kappa\,\omega^X X'_m\big)\big(1 - 1/w_m\big) + \kappa\,(1 - \omega^X)\,X'_m\,(1 - b)\,\big(\tilde v_m / v_m - 1\big),
+$$
+
+$$
+h = \eta\,\kappa^2\,\big((1 - \omega^X) X^0 + \kappa\,(1 - \omega^M) M^0\big) + \kappa\,\omega^X X^0 - \big(M^0 - (1 - \kappa) X^0\big).
+$$
+
+Theory: one price for one good, and a seller too small to set it. The proof moves a money by a little for 1,200 months and finds $h$ in what buyers, imports and world prices do together, in 40 drawn countries.
+
+**X11. What a country buys abroad costs by its money and its own prices, whoever decides on the money**: $w_{c,m} = v_{c,m}\,q_{c,m} / \bar q_m$, with $\bar q$ the average of all. Where the country has a money for itself, $q_c$ is in $v_c$ already and cancels. Who holds on to the dollar gets a $v$ that holds the prices of the United States, not its own, so $q_c / q_{US}$ has to come on top. Identity.
 
 ## Debts and society
 

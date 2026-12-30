@@ -74,6 +74,37 @@ it('moves by prices as many dollars to one seller as away from the others, and n
   }
 });
 
+it('takes no buyer from a dear country that sells what has one price in the world, and its other goods lose as before', () => {
+  const selling = (share: number) =>
+    countries.map((country, k) => ({
+      country:
+        k === 3
+          ? exampleCountry('ETH', {
+              ...money,
+              'exports_to:DEU': 0.01,
+              'exports_to:USA': 0.28,
+              'world_price_share_exports:fuel': share,
+            })
+          : country,
+      exports: 0.3e12,
+      imports: 0.3e12,
+    }));
+  const dear: Away[] = countries.map((_, k) => ({
+    price: k === 3 ? 0.1 : 0,
+    money: 0,
+    unbilled: 0,
+  }));
+  const lost = [0, 0.5, 1].map(share => linkPrices(selling(share))(dear));
+  expect(lost[0]!.exports[3]).toBeLessThan(-0.02);
+  expect(lost[1]!.exports[3]).toBeGreaterThan(0.6 * lost[0]!.exports[3]!);
+  expect(lost[1]!.exports[3]).toBeLessThan(0.4 * lost[0]!.exports[3]!);
+  expect(lost[2]!.exports[3]).toBeCloseTo(0, 12);
+  for (const { exports, replaced } of lost) {
+    const sum = [...exports, ...replaced].reduce((all, share) => all + share * 0.3e12, 0);
+    expect(Math.abs(sum)).toBeLessThan(1);
+  }
+});
+
 it('passes the price of parts on: who only puts parts together gets dearer with those who make them', () => {
   // Portugal buys abroad nearly all that it sells, most of it in Germany and the USA.
   const traders = countries.map((country, k) => ({

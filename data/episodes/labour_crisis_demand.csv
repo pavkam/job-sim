@@ -1,0 +1,240 @@
+iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note
+GRC,crisis_exports,,-0.039344,share_of_gdp,2009,eurostat_crisis_accounts,"nama_10_gdp, EL, P6, 2009 against 2008",measured,m_crisis_demand,What is sold abroad
+GRC,crisis_state_buys,,0.0053115,share_of_gdp,2009,eurostat_crisis_accounts,"nama_10_gdp, EL, P3_S13, and gov_10a_main, S13, P51G, 2009 against 2008",measured,m_crisis_demand,What the state uses and invests. Its investment in the prices of all investment
+GRC,crisis_homes_built,,-0.01612,share_of_gdp,2009,eurostat_crisis_accounts,"nama_10_an6, EL, N111G, 2009 against 2008",measured,m_crisis_demand,Homes built new and repaired
+GRC,crisis_pay,,-0.0012942,share,2009,eurostat_crisis_accounts,"nama_10_gdp, EL, D1 over the prices of B1GQ, 2009 against 2008",measured,m_crisis_income,Pay of employees with what employers pay for them
+GRC,crisis_profits,,-0.048069,share,2009,eurostat_crisis_accounts,"nama_10_gdp, EL, B2A3G over the prices of B1GQ, 2009 against 2008",measured,m_crisis_income,"Profits, with what people earn who work for themselves"
+GRC,crisis_exports,,-0.030716,share_of_gdp,2010,eurostat_crisis_accounts,"nama_10_gdp, EL, P6, 2010 against 2008",measured,m_crisis_demand,What is sold abroad
+GRC,crisis_state_buys,,-0.02612,share_of_gdp,2010,eurostat_crisis_accounts,"nama_10_gdp, EL, P3_S13, and gov_10a_main, S13, P51G, 2010 against 2008",measured,m_crisis_demand,What the state uses and invests. Its investment in the prices of all investment
+GRC,crisis_homes_built,,-0.032753,share_of_gdp,2010,eurostat_crisis_accounts,"nama_10_an6, EL, N111G, 2010 against 2008",measured,m_crisis_demand,Homes built new and repaired
+GRC,crisis_pay,,-0.042382,share,2010,eurostat_crisis_accounts,"nama_10_gdp, EL, D1 over the prices of B1GQ, 2010 against 2008",measured,m_crisis_income,Pay of employees with what employers pay for them
+GRC,crisis_profits,,-0.12765,share,2010,eurostat_crisis_accounts,"nama_10_gdp, EL, B2A3G over the prices of B1GQ, 2010 against 2008",measured,m_crisis_income,"Profits, with what people earn who work for themselves"
+GRC,crisis_exports,,-0.029627,share_of_gdp,2011,eurostat_crisis_accounts,"nama_10_gdp, EL, P6, 2011 against 2008",measured,m_crisis_demand,What is sold abroad
+GRC,crisis_state_buys,,-0.054592,share_of_gdp,2011,eurostat_crisis_accounts,"nama_10_gdp, EL, P3_S13, and gov_10a_main, S13, P51G, 2011 against 2008",measured,m_crisis_demand,What the state uses and invests. Its investment in the prices of all investment
+GRC,crisis_homes_built,,-0.039958,share_of_gdp,2011,eurostat_crisis_accounts,"nama_10_an6, EL, N111G, 2011 against 2008",measured,m_crisis_demand,Homes built new and repaired
+GRC,crisis_pay,,-0.12364,share,2011,eurostat_crisis_accounts,"nama_10_gdp, EL, D1 over the prices of B1GQ, 2011 against 2008",measured,m_crisis_income,Pay of employees with what employers pay for them
+GRC,crisis_profits,,-0.22867,share,2011,eurostat_crisis_accounts,"nama_10_gdp, EL, B2A3G over the prices of B1GQ, 2011 against 2008",measured,m_crisis_income,"Profits, with what people earn who work for themselves"
+GRC,crisis_exports,,-0.025585,share_of_gdp,2012,eurostat_crisis_accounts,"nama_10_gdp, EL, P6, 2012 against 2008",measured,m_crisis_demand,What is sold abroad
+GRC,crisis_state_buys,,-0.064947,share_of_gdp,2012,eurostat_crisis_accounts,"nama_10_gdp, EL, P3_S13, and gov_10a_main, S13, P51G, 2012 against 2008",measured,m_crisis_demand,What the state uses and invests. Its investment in the prices of all investment
+GRC,crisis_homes_built,,-0.055991,share_of_gdp,2012,eurostat_crisis_accounts,"nama_10_an6, EL, N111G, 2012 against 2008",measured,m_crisis_demand,Homes built new and repaired
+GRC,crisis_pay,,-0.19702,share,2012,eurostat_crisis_accounts,"nama_10_gdp, EL, D1 over the prices of B1GQ, 2012 against 2008",measured,m_crisis_income,Pay of employees with what employers pay for them
+GRC,crisis_profits,,-0.29539,share,2012,eurostat_crisis_accounts,"nama_10_gdp, EL, B2A3G over the prices of B1GQ, 2012 against 2008",measured,m_crisis_income,"Profits, with what people earn who work for themselves"
+GRC,crisis_exports,,-0.022034,share_of_gdp,2013,eurostat_crisis_accounts,"nama_10_gdp, EL, P6, 2013 against 2008",measured,m_crisis_demand,What is sold abroad
+GRC,crisis_state_buys,,-0.070389,share_of_gdp,2013,eurostat_crisis_accounts,"nama_10_gdp, EL, P3_S13, and gov_10a_main, S13, P51G, 2013 against 2008",measured,m_crisis_demand,What the state uses and invests. Its investment in the prices of all investment
+GRC,crisis_homes_built,,-0.064157,share_of_gdp,2013,eurostat_crisis_accounts,"nama_10_an6, EL, N111G, 2013 against 2008",measured,m_crisis_demand,Homes built new and repaired
+GRC,crisis_pay,,-0.24813,share,2013,eurostat_crisis_accounts,"nama_10_gdp, EL, D1 over the prices of B1GQ, 2013 against 2008",measured,m_crisis_income,Pay of employees with what employers pay for them
+GRC,crisis_profits,,-0.28978,share,2013,eurostat_crisis_accounts,"nama_10_gdp, EL, B2A3G over the prices of B1GQ, 2013 against 2008",measured,m_crisis_income,"Profits, with what people earn who work for themselves"
+GRC,sector_value_added,agri,0.02895,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE A, 2008",measured,,
+GRC,sector_value_added,mining,0.0037359,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE B, 2008",measured,,
+GRC,sector_value_added,mfg_food,0.023358,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE C10-C12, 2008",measured,,
+GRC,sector_value_added,mfg_light,0.016193,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE C13-C15 + C16-C18 + C31_C32, 2008",measured,,
+GRC,sector_value_added,mfg_process,0.025174,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE C19 + C20 + C21 + C22_C23, 2008",measured,,
+GRC,sector_value_added,mfg_metal,0.018549,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE C24_C25 + C28 + C33, 2008",measured,,
+GRC,sector_value_added,mfg_elec_veh,0.0056024,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE C26 + C27 + C29_C30, 2008",measured,,
+GRC,sector_value_added,utilities,0.022911,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE D + E, 2008",measured,,
+GRC,sector_value_added,construction,0.051188,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE F, 2008",measured,,
+GRC,sector_value_added,wholesale,0.05704,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE G46, 2008",measured,,
+GRC,sector_value_added,retail,0.057415,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE G45 + G47, 2008",measured,,
+GRC,sector_value_added,transport,0.063133,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE H49 + H50 + H51, 2008",measured,,
+GRC,sector_value_added,logistics,0.0084231,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE H52 + H53, 2008",measured,,
+GRC,sector_value_added,hotels,0.013277,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE I, 2008",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+GRC,sector_value_added,food_service,0.034257,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE I, 2008",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+GRC,sector_value_added,info_comms,0.025525,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE J, 2008",measured,,
+GRC,sector_value_added,banking,0.034458,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE K64 + K66, 2008",measured,,
+GRC,sector_value_added,insurance,0.0031663,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE K65, 2008",measured,,
+GRC,sector_value_added,real_estate,0.1316,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE L, 2008",measured,,
+GRC,sector_value_added,legal_account,0.0073621,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE M, 2008",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+GRC,sector_value_added,prof_other,0.033401,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE M, 2008",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+GRC,sector_value_added,admin_support,0.018959,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE N, 2008",measured,,
+GRC,sector_value_added,public_admin,0.080241,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE O, 2008",measured,,
+GRC,sector_value_added,education,0.047418,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE P, 2008",measured,,
+GRC,sector_value_added,health,0.036969,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE Q86, 2008",measured,,
+GRC,sector_value_added,social_care,0.0039843,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE Q87_Q88, 2008",measured,,
+GRC,sector_value_added,arts_sport,0.012629,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE R, 2008",measured,,
+GRC,sector_value_added,personal_household,0.017078,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, EL, NACE S + T, 2008",measured,,
+GRC,employment_by_sector,agri,0.1105,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE A, 2008",measured,,
+GRC,employment_by_sector,mining,0.0023833,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE B, 2008",measured,,
+GRC,employment_by_sector,mfg_food,0.023607,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE C10-C12, 2008",measured,,
+GRC,employment_by_sector,mfg_light,0.030963,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE C13-C15 + C16-C18 + C31_C32, 2008",measured,,
+GRC,employment_by_sector,mfg_process,0.016396,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE C19 + C20 + C21 + C22_C23, 2008",measured,,
+GRC,employment_by_sector,mfg_metal,0.019272,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE C24_C25 + C28 + C33, 2008",measured,,
+GRC,employment_by_sector,mfg_elec_veh,0.0057735,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE C26 + C27 + C29_C30, 2008",measured,,
+GRC,employment_by_sector,utilities,0.011239,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE D + E, 2008",measured,,
+GRC,employment_by_sector,construction,0.069549,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE F, 2008",measured,,
+GRC,employment_by_sector,wholesale,0.071829,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE G46, 2008",measured,,
+GRC,employment_by_sector,retail,0.12963,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE G45 + G47, 2008",measured,,
+GRC,employment_by_sector,transport,0.035257,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE H49 + H50 + H51, 2008",measured,,
+GRC,employment_by_sector,logistics,0.012389,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE H52 + H53, 2008",measured,,
+GRC,employment_by_sector,hotels,0.021332,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE I, 2008",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+GRC,employment_by_sector,food_service,0.055038,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE I, 2008",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+GRC,employment_by_sector,info_comms,0.020608,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE J, 2008",measured,,
+GRC,employment_by_sector,banking,0.021224,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE K64 + K66, 2008",measured,,
+GRC,employment_by_sector,insurance,0.0018081,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE K65, 2008",measured,,
+GRC,employment_by_sector,real_estate,0.0021984,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE L, 2008",measured,,
+GRC,employment_by_sector,legal_account,0.021316,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE M, 2008",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+GRC,employment_by_sector,prof_other,0.033789,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE M, 2008",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+GRC,employment_by_sector,admin_support,0.02221,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE N, 2008",measured,,
+GRC,employment_by_sector,public_admin,0.08802,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE O, 2008",measured,,
+GRC,employment_by_sector,education,0.071932,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE P, 2008",measured,,
+GRC,employment_by_sector,health,0.042017,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE Q86, 2008",measured,,
+GRC,employment_by_sector,social_care,0.0063898,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE Q87_Q88, 2008",measured,,
+GRC,employment_by_sector,arts_sport,0.013643,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE R, 2008",measured,,
+GRC,employment_by_sector,personal_household,0.039695,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, EL, NACE S + T, 2008",measured,,
+GRC,construction_share_by_buyer,homes_new,0.33782,share,2008,eurostat_crisis_accounts,"nama_10_a64_p5, EL, N111G and N112G, all kinds and O, P, Q, 2008",estimated,m_crisis_kinds,"All homes are published, split into new and repaired as today"
+GRC,construction_share_by_buyer,homes_renovation,0.25054,share,2008,eurostat_crisis_accounts,"nama_10_a64_p5, EL, N111G and N112G, all kinds and O, P, Q, 2008",estimated,m_crisis_kinds,"All homes are published, split into new and repaired as today"
+GRC,construction_share_by_buyer,business,0.25187,share,2008,eurostat_crisis_accounts,"nama_10_a64_p5, EL, N111G and N112G, all kinds and O, P, Q, 2008",measured,,
+GRC,construction_share_by_buyer,state,0.15977,share,2008,eurostat_crisis_accounts,"nama_10_a64_p5, EL, N111G and N112G, all kinds and O, P, Q, 2008",measured,,
+ESP,crisis_exports,,-0.0023119,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_gdp, ES, P6, 2008 against 2007",measured,m_crisis_demand,What is sold abroad
+ESP,crisis_state_buys,,0.009687,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_gdp, ES, P3_S13, and gov_10a_main, S13, P51G, 2008 against 2007",measured,m_crisis_demand,What the state uses and invests. Its investment in the prices of all investment
+ESP,crisis_homes_built,,-0.0096949,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_an6, ES, N111G, 2008 against 2007",measured,m_crisis_demand,Homes built new and repaired
+ESP,crisis_pay,,0.045314,share,2008,eurostat_crisis_accounts,"nama_10_gdp, ES, D1 over the prices of B1GQ, 2008 against 2007",measured,m_crisis_income,Pay of employees with what employers pay for them
+ESP,crisis_profits,,0.013082,share,2008,eurostat_crisis_accounts,"nama_10_gdp, ES, B2A3G over the prices of B1GQ, 2008 against 2007",measured,m_crisis_income,"Profits, with what people earn who work for themselves"
+ESP,crisis_exports,,-0.030047,share_of_gdp,2009,eurostat_crisis_accounts,"nama_10_gdp, ES, P6, 2009 against 2007",measured,m_crisis_demand,What is sold abroad
+ESP,crisis_state_buys,,0.021745,share_of_gdp,2009,eurostat_crisis_accounts,"nama_10_gdp, ES, P3_S13, and gov_10a_main, S13, P51G, 2009 against 2007",measured,m_crisis_demand,What the state uses and invests. Its investment in the prices of all investment
+ESP,crisis_homes_built,,-0.030661,share_of_gdp,2009,eurostat_crisis_accounts,"nama_10_an6, ES, N111G, 2009 against 2007",measured,m_crisis_demand,Homes built new and repaired
+ESP,crisis_pay,,0.01694,share,2009,eurostat_crisis_accounts,"nama_10_gdp, ES, D1 over the prices of B1GQ, 2009 against 2007",measured,m_crisis_income,Pay of employees with what employers pay for them
+ESP,crisis_profits,,-0.0039116,share,2009,eurostat_crisis_accounts,"nama_10_gdp, ES, B2A3G over the prices of B1GQ, 2009 against 2007",measured,m_crisis_income,"Profits, with what people earn who work for themselves"
+ESP,crisis_exports,,-0.0094696,share_of_gdp,2010,eurostat_crisis_accounts,"nama_10_gdp, ES, P6, 2010 against 2007",measured,m_crisis_demand,What is sold abroad
+ESP,crisis_state_buys,,0.018921,share_of_gdp,2010,eurostat_crisis_accounts,"nama_10_gdp, ES, P3_S13, and gov_10a_main, S13, P51G, 2010 against 2007",measured,m_crisis_demand,What the state uses and invests. Its investment in the prices of all investment
+ESP,crisis_homes_built,,-0.041559,share_of_gdp,2010,eurostat_crisis_accounts,"nama_10_an6, ES, N111G, 2010 against 2007",measured,m_crisis_demand,Homes built new and repaired
+ESP,crisis_pay,,0.0085579,share,2010,eurostat_crisis_accounts,"nama_10_gdp, ES, D1 over the prices of B1GQ, 2010 against 2007",measured,m_crisis_income,Pay of employees with what employers pay for them
+ESP,crisis_profits,,-0.035367,share,2010,eurostat_crisis_accounts,"nama_10_gdp, ES, B2A3G over the prices of B1GQ, 2010 against 2007",measured,m_crisis_income,"Profits, with what people earn who work for themselves"
+ESP,crisis_exports,,0.011026,share_of_gdp,2011,eurostat_crisis_accounts,"nama_10_gdp, ES, P6, 2011 against 2007",measured,m_crisis_demand,What is sold abroad
+ESP,crisis_state_buys,,0.010069,share_of_gdp,2011,eurostat_crisis_accounts,"nama_10_gdp, ES, P3_S13, and gov_10a_main, S13, P51G, 2011 against 2007",measured,m_crisis_demand,What the state uses and invests. Its investment in the prices of all investment
+ESP,crisis_homes_built,,-0.050509,share_of_gdp,2011,eurostat_crisis_accounts,"nama_10_an6, ES, N111G, 2011 against 2007",measured,m_crisis_demand,Homes built new and repaired
+ESP,crisis_pay,,-0.014941,share,2011,eurostat_crisis_accounts,"nama_10_gdp, ES, D1 over the prices of B1GQ, 2011 against 2007",measured,m_crisis_income,Pay of employees with what employers pay for them
+ESP,crisis_profits,,-0.017582,share,2011,eurostat_crisis_accounts,"nama_10_gdp, ES, B2A3G over the prices of B1GQ, 2011 against 2007",measured,m_crisis_income,"Profits, with what people earn who work for themselves"
+ESP,crisis_exports,,0.01358,share_of_gdp,2012,eurostat_crisis_accounts,"nama_10_gdp, ES, P6, 2012 against 2007",measured,m_crisis_demand,What is sold abroad
+ESP,crisis_state_buys,,-0.0036849,share_of_gdp,2012,eurostat_crisis_accounts,"nama_10_gdp, ES, P3_S13, and gov_10a_main, S13, P51G, 2012 against 2007",measured,m_crisis_demand,What the state uses and invests. Its investment in the prices of all investment
+ESP,crisis_homes_built,,-0.054002,share_of_gdp,2012,eurostat_crisis_accounts,"nama_10_an6, ES, N111G, 2012 against 2007",measured,m_crisis_demand,Homes built new and repaired
+ESP,crisis_pay,,-0.073778,share,2012,eurostat_crisis_accounts,"nama_10_gdp, ES, D1 over the prices of B1GQ, 2012 against 2007",measured,m_crisis_income,Pay of employees with what employers pay for them
+ESP,crisis_profits,,-0.028325,share,2012,eurostat_crisis_accounts,"nama_10_gdp, ES, B2A3G over the prices of B1GQ, 2012 against 2007",measured,m_crisis_income,"Profits, with what people earn who work for themselves"
+ESP,crisis_exports,,0.025282,share_of_gdp,2013,eurostat_crisis_accounts,"nama_10_gdp, ES, P6, 2013 against 2007",measured,m_crisis_demand,What is sold abroad
+ESP,crisis_state_buys,,-0.014922,share_of_gdp,2013,eurostat_crisis_accounts,"nama_10_gdp, ES, P3_S13, and gov_10a_main, S13, P51G, 2013 against 2007",measured,m_crisis_demand,What the state uses and invests. Its investment in the prices of all investment
+ESP,crisis_homes_built,,-0.058667,share_of_gdp,2013,eurostat_crisis_accounts,"nama_10_an6, ES, N111G, 2013 against 2007",measured,m_crisis_demand,Homes built new and repaired
+ESP,crisis_pay,,-0.10411,share,2013,eurostat_crisis_accounts,"nama_10_gdp, ES, D1 over the prices of B1GQ, 2013 against 2007",measured,m_crisis_income,Pay of employees with what employers pay for them
+ESP,crisis_profits,,-0.039342,share,2013,eurostat_crisis_accounts,"nama_10_gdp, ES, B2A3G over the prices of B1GQ, 2013 against 2007",measured,m_crisis_income,"Profits, with what people earn who work for themselves"
+ESP,sector_value_added,agri,0.024947,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE A, 2007",measured,,
+ESP,sector_value_added,mining,0.0031451,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE B, 2007",measured,,
+ESP,sector_value_added,mfg_food,0.021019,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE C10-C12, 2007",measured,,
+ESP,sector_value_added,mfg_light,0.024126,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE C13-C15 + C16-C18 + C31_C32, 2007",measured,,
+ESP,sector_value_added,mfg_process,0.03019,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE C19 + C20 + C21 + C22_C23, 2007",measured,,
+ESP,sector_value_added,mfg_metal,0.028853,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE C24_C25 + C28 + C33, 2007",measured,,
+ESP,sector_value_added,mfg_elec_veh,0.021879,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE C26 + C27 + C29_C30, 2007",measured,,
+ESP,sector_value_added,utilities,0.025375,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE D + E, 2007",measured,,
+ESP,sector_value_added,construction,0.10808,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE F, 2007",measured,,
+ESP,sector_value_added,wholesale,0.045893,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE G46, 2007",measured,,
+ESP,sector_value_added,retail,0.059992,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE G45 + G47, 2007",measured,,
+ESP,sector_value_added,transport,0.022937,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE H49 + H50 + H51, 2007",measured,,
+ESP,sector_value_added,logistics,0.01453,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE H52 + H53, 2007",measured,,
+ESP,sector_value_added,hotels,0.014302,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE I, 2007",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+ESP,sector_value_added,food_service,0.040906,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE I, 2007",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+ESP,sector_value_added,info_comms,0.037019,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE J, 2007",measured,,
+ESP,sector_value_added,banking,0.038608,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE K64 + K66, 2007",measured,,
+ESP,sector_value_added,insurance,0.0058745,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE K65, 2007",measured,,
+ESP,sector_value_added,real_estate,0.08571,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE L, 2007",measured,,
+ESP,sector_value_added,legal_account,0.0050022,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE M, 2007",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+ESP,sector_value_added,prof_other,0.030823,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE M, 2007",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+ESP,sector_value_added,admin_support,0.030644,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE N, 2007",measured,,
+ESP,sector_value_added,public_admin,0.051347,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE O, 2007",measured,,
+ESP,sector_value_added,education,0.04437,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE P, 2007",measured,,
+ESP,sector_value_added,health,0.039797,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE Q86, 2007",measured,,
+ESP,sector_value_added,social_care,0.0098159,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE Q87_Q88, 2007",measured,,
+ESP,sector_value_added,arts_sport,0.015251,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE R, 2007",measured,,
+ESP,sector_value_added,personal_household,0.020683,share_of_gdp,2007,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, ES, NACE S + T, 2007",measured,,
+ESP,employment_by_sector,agri,0.041739,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE A, 2007",measured,,
+ESP,employment_by_sector,mining,0.0021318,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE B, 2007",measured,,
+ESP,employment_by_sector,mfg_food,0.020787,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE C10-C12, 2007",measured,,
+ESP,employment_by_sector,mfg_light,0.03285,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE C13-C15 + C16-C18 + C31_C32, 2007",measured,,
+ESP,employment_by_sector,mfg_process,0.022769,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE C19 + C20 + C21 + C22_C23, 2007",measured,,
+ESP,employment_by_sector,mfg_metal,0.033648,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE C24_C25 + C28 + C33, 2007",measured,,
+ESP,employment_by_sector,mfg_elec_veh,0.018083,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE C26 + C27 + C29_C30, 2007",measured,,
+ESP,employment_by_sector,utilities,0.0087197,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE D + E, 2007",measured,,
+ESP,employment_by_sector,construction,0.13058,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE F, 2007",measured,,
+ESP,employment_by_sector,wholesale,0.056276,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE G46, 2007",measured,,
+ESP,employment_by_sector,retail,0.1174,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE G45 + G47, 2007",measured,,
+ESP,employment_by_sector,transport,0.029991,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE H49 + H50 + H51, 2007",measured,,
+ESP,employment_by_sector,logistics,0.01481,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE H52 + H53, 2007",measured,,
+ESP,employment_by_sector,hotels,0.017143,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE I, 2007",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+ESP,employment_by_sector,food_service,0.049031,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE I, 2007",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+ESP,employment_by_sector,info_comms,0.020646,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE J, 2007",measured,,
+ESP,employment_by_sector,banking,0.016223,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE K64 + K66, 2007",measured,,
+ESP,employment_by_sector,insurance,0.0027986,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE K65, 2007",measured,,
+ESP,employment_by_sector,real_estate,0.0096776,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE L, 2007",measured,,
+ESP,employment_by_sector,legal_account,0.013421,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE M, 2007",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+ESP,employment_by_sector,prof_other,0.032018,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE M, 2007",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+ESP,employment_by_sector,admin_support,0.054393,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE N, 2007",measured,,
+ESP,employment_by_sector,public_admin,0.063273,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE O, 2007",measured,,
+ESP,employment_by_sector,education,0.056192,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE P, 2007",measured,,
+ESP,employment_by_sector,health,0.040696,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE Q86, 2007",measured,,
+ESP,employment_by_sector,social_care,0.015777,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE Q87_Q88, 2007",measured,,
+ESP,employment_by_sector,arts_sport,0.016453,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE R, 2007",measured,,
+ESP,employment_by_sector,personal_household,0.06247,share,2007,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, ES, NACE S + T, 2007",measured,,
+ESP,construction_share_by_buyer,homes_new,0.32335,share,2007,eurostat_crisis_accounts,"nama_10_a64_p5, ES, N111G and N112G, all kinds and O, P, Q, 2007",estimated,m_crisis_kinds,"All homes are published, split into new and repaired as today"
+ESP,construction_share_by_buyer,homes_renovation,0.23994,share,2007,eurostat_crisis_accounts,"nama_10_a64_p5, ES, N111G and N112G, all kinds and O, P, Q, 2007",estimated,m_crisis_kinds,"All homes are published, split into new and repaired as today"
+ESP,construction_share_by_buyer,business,0.29653,share,2007,eurostat_crisis_accounts,"nama_10_a64_p5, ES, N111G and N112G, all kinds and O, P, Q, 2007",measured,,
+ESP,construction_share_by_buyer,state,0.14019,share,2007,eurostat_crisis_accounts,"nama_10_a64_p5, ES, N111G and N112G, all kinds and O, P, Q, 2007",measured,,
+DEU,crisis_exports,,-0.059357,share_of_gdp,2009,eurostat_crisis_accounts,"nama_10_gdp, DE, P6, 2009 against 2008",measured,m_crisis_demand,What is sold abroad
+DEU,crisis_state_buys,,0.007029,share_of_gdp,2009,eurostat_crisis_accounts,"nama_10_gdp, DE, P3_S13, and gov_10a_main, S13, P51G, 2009 against 2008",measured,m_crisis_demand,What the state uses and invests. Its investment in the prices of all investment
+DEU,crisis_homes_built,,-0.0016064,share_of_gdp,2009,eurostat_crisis_accounts,"nama_10_an6, DE, N111G, 2009 against 2008",measured,m_crisis_demand,Homes built new and repaired
+DEU,crisis_pay,,-0.013994,share,2009,eurostat_crisis_accounts,"nama_10_gdp, DE, D1 over the prices of B1GQ, 2009 against 2008",measured,m_crisis_income,Pay of employees with what employers pay for them
+DEU,crisis_profits,,-0.1075,share,2009,eurostat_crisis_accounts,"nama_10_gdp, DE, B2A3G over the prices of B1GQ, 2009 against 2008",measured,m_crisis_income,"Profits, with what people earn who work for themselves"
+DEU,sector_value_added,agri,0.0083703,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE A, 2008",measured,,
+DEU,sector_value_added,mining,0.0024408,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE B, 2008",measured,,
+DEU,sector_value_added,mfg_food,0.013954,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE C10-C12, 2008",measured,,
+DEU,sector_value_added,mfg_light,0.020063,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE C13-C15 + C16-C18 + C31_C32, 2008",measured,,
+DEU,sector_value_added,mfg_process,0.039192,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE C19 + C20 + C21 + C22_C23, 2008",measured,,
+DEU,sector_value_added,mfg_metal,0.065827,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE C24_C25 + C28 + C33, 2008",measured,,
+DEU,sector_value_added,mfg_elec_veh,0.058549,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE C26 + C27 + C29_C30, 2008",measured,,
+DEU,sector_value_added,utilities,0.026324,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE D + E, 2008",measured,,
+DEU,sector_value_added,construction,0.034083,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE F, 2008",measured,,
+DEU,sector_value_added,wholesale,0.04588,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE G46, 2008",measured,,
+DEU,sector_value_added,retail,0.047443,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE G45 + G47, 2008",measured,,
+DEU,sector_value_added,transport,0.02169,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE H49 + H50 + H51, 2008",measured,,
+DEU,sector_value_added,logistics,0.021094,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE H52 + H53, 2008",measured,,
+DEU,sector_value_added,hotels,0.0029906,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE I, 2008",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+DEU,sector_value_added,food_service,0.010273,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE I, 2008",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+DEU,sector_value_added,info_comms,0.041931,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE J, 2008",measured,,
+DEU,sector_value_added,banking,0.029843,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE K64 + K66, 2008",measured,,
+DEU,sector_value_added,insurance,0.0080748,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE K65, 2008",measured,,
+DEU,sector_value_added,real_estate,0.10336,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE L, 2008",measured,,
+DEU,sector_value_added,legal_account,0.0086561,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE M, 2008",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+DEU,sector_value_added,prof_other,0.052661,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE M, 2008",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+DEU,sector_value_added,admin_support,0.040091,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE N, 2008",measured,,
+DEU,sector_value_added,public_admin,0.05324,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE O, 2008",measured,,
+DEU,sector_value_added,education,0.039278,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE P, 2008",measured,,
+DEU,sector_value_added,health,0.042917,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE Q86, 2008",measured,,
+DEU,sector_value_added,social_care,0.01966,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE Q87_Q88, 2008",measured,,
+DEU,sector_value_added,arts_sport,0.010451,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE R, 2008",measured,,
+DEU,sector_value_added,personal_household,0.026462,share_of_gdp,2008,eurostat_crisis_accounts,"nama_10_a64, B1G over GDP, DE, NACE S + T, 2008",measured,,
+DEU,employment_by_sector,mining,0.0018604,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE B, 2008",measured,,
+DEU,employment_by_sector,mfg_food,0.022398,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE C10-C12, 2008",measured,,
+DEU,employment_by_sector,mfg_light,0.026878,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE C13-C15 + C16-C18 + C31_C32, 2008",measured,,
+DEU,employment_by_sector,mfg_process,0.0282,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE C19 + C20 + C21 + C22_C23, 2008",measured,,
+DEU,employment_by_sector,mfg_metal,0.06088,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE C24_C25 + C28 + C33, 2008",measured,,
+DEU,employment_by_sector,mfg_elec_veh,0.044185,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE C26 + C27 + C29_C30, 2008",measured,,
+DEU,employment_by_sector,utilities,0.011995,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE D + E, 2008",measured,,
+DEU,employment_by_sector,construction,0.05618,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE F, 2008",measured,,
+DEU,employment_by_sector,wholesale,0.046339,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE G46, 2008",measured,,
+DEU,employment_by_sector,retail,0.09706,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE G45 + G47, 2008",measured,,
+DEU,employment_by_sector,transport,0.022496,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE H49 + H50 + H51, 2008",measured,,
+DEU,employment_by_sector,logistics,0.026438,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE H52 + H53, 2008",measured,,
+DEU,employment_by_sector,hotels,0.008743,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE I, 2008",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+DEU,employment_by_sector,food_service,0.030032,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE I, 2008",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+DEU,employment_by_sector,info_comms,0.029473,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE J, 2008",measured,,
+DEU,employment_by_sector,banking,0.025067,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE K64 + K66, 2008",measured,,
+DEU,employment_by_sector,insurance,0.0048714,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE K65, 2008",measured,,
+DEU,employment_by_sector,real_estate,0.011677,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE L, 2008",measured,,
+DEU,employment_by_sector,legal_account,0.016619,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE M, 2008",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+DEU,employment_by_sector,prof_other,0.04147,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE M, 2008",estimated,m_crisis_kinds,"Published only together with another kind, split as today"
+DEU,employment_by_sector,admin_support,0.065017,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE N, 2008",measured,,
+DEU,employment_by_sector,public_admin,0.066951,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE O, 2008",measured,,
+DEU,employment_by_sector,education,0.053781,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE P, 2008",measured,,
+DEU,employment_by_sector,health,0.065506,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE Q86, 2008",measured,,
+DEU,employment_by_sector,social_care,0.047539,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE Q87_Q88, 2008",measured,,
+DEU,employment_by_sector,arts_sport,0.014859,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE R, 2008",measured,,
+DEU,employment_by_sector,personal_household,0.057355,share,2008,eurostat_crisis_accounts,"nama_10_a64_e, EMP_DC over all kinds, DE, NACE S + T, 2008",measured,,
+DEU,construction_share_by_buyer,homes_new,0.31987,share,2008,eurostat_crisis_accounts,"nama_10_a64_p5, DE, N111G and N112G, all kinds and O, P, Q, 2008",estimated,m_crisis_kinds,"All homes are published, split into new and repaired as today"
+DEU,construction_share_by_buyer,homes_renovation,0.23694,share,2008,eurostat_crisis_accounts,"nama_10_a64_p5, DE, N111G and N112G, all kinds and O, P, Q, 2008",estimated,m_crisis_kinds,"All homes are published, split into new and repaired as today"
+DEU,construction_share_by_buyer,business,0.27532,share,2008,eurostat_crisis_accounts,"nama_10_a64_p5, DE, N111G and N112G, all kinds and O, P, Q, 2008",measured,,
+DEU,construction_share_by_buyer,state,0.16786,share,2008,eurostat_crisis_accounts,"nama_10_a64_p5, DE, N111G and N112G, all kinds and O, P, Q, 2008",measured,,

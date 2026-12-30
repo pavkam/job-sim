@@ -17,11 +17,12 @@ import {
   type MetricId,
   type Run,
 } from '../../contract';
+import type { PackedKind } from '../files';
 import { TAXONOMY } from '../taxonomy';
 import { openProofs, apart, told, type Case } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
-const { library, places, drawCases, runOf } = openProofs(path =>
+const { library, places, drawCases, crisisRuns, runOf } = openProofs(path =>
   Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown),
 );
 
@@ -46,11 +47,25 @@ beforeAll(async () => {
       country: await library.country(one.scenario.where),
     })),
   );
+  // The same rules hold where a past crisis is drawn by the demand that went missing. No jobs are drawn there.
+  const kinds = JSON.parse(
+    readFileSync(join(ROOT, 'public/data/crisis-kinds.json'), 'utf8'),
+  ) as PackedKind[];
+  const crises = await crisisRuns(kinds);
+  expect(crises.length).toBeGreaterThan(0);
+  cases = [
+    ...cases,
+    ...crises.map(({ crisis: { iso3, from, to }, country, run }) => ({
+      one: { seed: 0, scenario: emptyScenario(iso3, from + 1, to) },
+      run,
+      country,
+    })),
+  ];
 });
 
 /** Runs a check on every case. The first case that fails is printed with its seed and scenario. */
 function inEveryCase(check: (proved: Proved) => string | undefined): void {
-  expect(cases).toHaveLength(CASES);
+  expect(cases.length).toBeGreaterThan(CASES);
   const failed = cases
     .map(proved => ({ proved, why: check(proved) }))
     .filter(({ why }) => why !== undefined);

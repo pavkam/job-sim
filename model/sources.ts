@@ -4516,6 +4516,13 @@ export const eurostatVaIndustry = source({
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a64/default/table',
   read: '2026-12-30',
 });
+export const eurostatCrisisAccounts = source({
+  title:
+    'National accounts of the years of past crises: GDP and its parts, homes built, the state, and kinds of business',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table',
+  read: '2026-12-30',
+});
 export const undataPay = source({
   title:
     'National Accounts Official Country Data, Table 2.6: output, value added and pay by industries at current prices',

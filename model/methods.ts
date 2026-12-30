@@ -1040,6 +1040,20 @@ export const capitalFill: Method = {
   explanation:
     'The median of the measured countries in Europe and the OECD, for each kind of business. It is not scaled by the Penn World Table: across the measured countries its capital per GDP, which holds homes and is in prices of 2021, does not follow the capital of businesses at replacement cost (the measured ratio of the two runs from 0.16 to 0.81).',
 };
+export const crisisDemand: Method = {
+  title: 'What was no longer bought in a crisis',
+  explanation:
+    'How much more or less of something was bought in a year than in the last year before the crisis, without price rises. We give it as a part of the GDP of that last year, so that all buyers can be compared.',
+};
+export const crisisIncome: Method = {
+  title: 'What pay and profits did in a crisis',
+  explanation: 'The sum of a year over the prices of GDP, against the last year before the crisis.',
+};
+export const crisisKinds: Method = {
+  title: 'Kinds of business of an earlier year that are published together',
+  explanation:
+    'Two pairs of our kinds of business share one number in the accounts: hotels with restaurants, and law and accounting firms with other firms that give advice. So do new and repaired homes. We split the number of that year in the proportion of today.',
+};
 export const kindPayGroup: Method = {
   title: 'Kinds of business that are published only together',
   explanation:

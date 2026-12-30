@@ -1,0 +1,11 @@
+iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note
+DEU,short_time_months,,6,months,2008,ec_short_time,"""6 months at most in non-recession periods""",measured,,
+DEU,short_time_pay,,0.6,share,2008,ec_short_time,"""60% of foregone net wages for employees without children""",measured,,
+DEU,short_time_company_share,,0.3176,share,2008,ec_short_time,"""Employers pay SSC for pensions and health insurance on 80%of forgone earnings""",estimated,m_short_time,"The same share of the pay as today, with the rates of 2026"
+DEU,short_time_months,,18,months,2009,ec_short_time,"""18 months (until December 210)""",measured,,Made longer in the crisis
+DEU,short_time_pay,,0.6,share,2009,ec_short_time,"""60-67% of reference net wage""",measured,,
+DEU,short_time_company_share,,0.1588,share,2009,ec_short_time,"""SSC reimbursed to employers by PES at 50% in the first 6 months of STW""",estimated,m_short_time,"Half of the contributions, with the rates of 2026. From the seventh month the state paid all of them, so this is at most"
+ESP,short_time_months,,24,months,2008,ec_short_time,"""Maximum 2 years""",measured,,
+ESP,short_time_pay,,0.52,share,2008,ec_short_time,"""Eligibility to UB in proportion to reduction in working time.""",estimated,m_short_time,As the unemployment benefit of today
+ESP,short_time_company_share,,0.3057,share,2008,ec_short_time,"""in Spain the employer and the state pay pensions and sickness insurance contributions also for inactive periods of work""",estimated,m_short_time,"All contributions of the company, so this is at most"
+GRC,short_time_months,,0,months,2009,ec_short_time,"""schemes exist, nor have been temporarily introduced in response to the crisis, in Cyprus, Estonia, Greece, Malta and Sweden""",measured,,"The law of 2026 lets a company pay half for three months. Whether it did so then, this source doesn’t say"

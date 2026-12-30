@@ -75,8 +75,13 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     'debt_maturity',
     'public_debt_held_by',
   ],
-  // With the money that they are billed in.
-  exports: ['exports', 'exports_billed_in'],
+  // With the money that they are billed in, and how much of what is sold and bought has one price in the whole world.
+  exports: [
+    'exports',
+    'exports_billed_in',
+    'world_price_share_exports',
+    'world_price_share_imports',
+  ],
   investment: [
     'investment',
     'machine_import_share',

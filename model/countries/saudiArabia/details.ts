@@ -1030,6 +1030,32 @@ export const abroad = {
     ),
     method.billedOther,
   ),
+  soldAtWorldPrice: measured(
+    share({ fuel: 0.6661, metals: 0.0129, food: 0.016 }),
+    from.wbWorldPriceGoods.at(
+      {
+        fuel: 'World Bank TX.VAL.FUEL.ZS.UN x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2023, 2024, 2025',
+        metals:
+          'World Bank TX.VAL.MMTL.ZS.UN x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2023, 2024, 2025',
+        food: 'World Bank TX.VAL.FOOD.ZS.UN x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2023, 2024, 2025',
+      },
+      2025,
+    ),
+    method.worldPriceShare,
+  ),
+  boughtAtWorldPrice: measured(
+    share({ fuel: 0.0402, metals: 0.021, food: 0.089 }),
+    from.wbWorldPriceGoods.at(
+      {
+        fuel: 'World Bank TM.VAL.FUEL.ZS.UN x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2023, 2024, 2025',
+        metals:
+          'World Bank TM.VAL.MMTL.ZS.UN x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2023, 2024, 2025',
+        food: 'World Bank TM.VAL.FOOD.ZS.UN x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2023, 2024, 2025',
+      },
+      2025,
+    ),
+    method.worldPriceShare,
+  ),
   owns: measured(
     ofGdp({
       all: 1.263,

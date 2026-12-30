@@ -43,8 +43,8 @@ export interface OutputSetup {
   readonly cheaperHiring: boolean;
   /** The state's answer is training: what it pays out, it buys from schools. */
   readonly buysTraining: boolean;
-  /** For experiments only: the state buys this share of GDP at the start a year less, from month 1. */
-  readonly stateCut: number;
+  /** For experiments only: the state buys this share of GDP at the start a year less in a month. */
+  readonly stateCut: (month: number) => number;
 }
 
 export interface Output {
@@ -130,7 +130,8 @@ export function beginOutput(setup: OutputSetup): Output {
     );
     let demandGdp = 0;
     // Per dollar a year of what the state buys at the start, in the mix of what it buys.
-    const stateMove = setup.sectors.stateBuys > 0 ? -setup.stateCut / setup.sectors.stateBuys : 0;
+    const stateCut = setup.stateCut(month);
+    const stateMove = setup.sectors.stateBuys > 0 ? -stateCut / setup.sectors.stateBuys : 0;
     const training = setup.buysTraining ? now.paidOut : 0;
     let capacityLost = 0;
     let capacityAdded = 0;
@@ -273,7 +274,7 @@ export function beginOutput(setup: OutputSetup): Output {
     state.gap = gap;
     state.savedPay = saved - machines;
     state.machines = machines;
-    const forState = setup.start.state - setup.stateCut * setup.gdp0 + training;
+    const forState = setup.start.state - stateCut * setup.gdp0 + training;
     const buyers = Math.max(
       1,
       forHomes + forInvestment + forState + setup.start.exports * (1 - lostAbroad),
@@ -317,7 +318,7 @@ export function beginOutput(setup: OutputSetup): Output {
       consumption: book.change('consumption', month),
       investment: book.change('investment', month),
       abroad: -setup.start.exports * lostAbroad,
-      state: -setup.stateCut * setup.gdp0,
+      state: -stateCut * setup.gdp0,
       missing: -notDelivered * (forState + setup.start.exports * (1 - lostAbroad)),
     };
     // What the state makes with the people it hired.

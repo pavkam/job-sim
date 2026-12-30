@@ -1,6 +1,6 @@
 /** Who sells to whom, so that what one country no longer buys is missing in the sales of the others. */
 import { factOf, type Country } from '../contract';
-import { billedIn, throughCosts, type Away } from './model/pull';
+import { billedIn, oneWorldPrice, throughCosts, type Away } from './model/pull';
 
 export interface Trader {
   readonly country: Country;
@@ -150,7 +150,12 @@ function withParts(
  * moves add up to nothing: every dollar that one seller gains is lost by another.
  */
 export function linkPrices(traders: readonly Trader[]): (away: readonly Away[]) => Moves {
-  const { sold, bought } = whoBuys(traders);
+  const { sold: all, bought } = whoBuys(traders);
+  // Fuel, ores and food cost the same whoever sells them, so nobody moves to a cheaper seller, and no costs of a seller are in them.
+  const sold = all.map((row, seller) => {
+    const priced = 1 - oneWorldPrice(traders[seller]!.country, 'world_price_share_exports');
+    return row.map(value => value * priced);
+  });
   const inBills = billing(traders);
   const gdp = traders.map(({ country }) => Math.max(0, factOf(country, 'gdp')?.value ?? 0));
   const scale = traders.map(({ imports }, buyer) =>

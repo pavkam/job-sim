@@ -211,6 +211,8 @@ export const SECTIONS = {
     artisanalGold: 'artisanal_gold_share',
     exportsBilledIn: 'exports_billed_in',
     importsBilledIn: 'imports_billed_in',
+    soldAtWorldPrice: 'world_price_share_exports',
+    boughtAtWorldPrice: 'world_price_share_imports',
     owns: 'foreign_assets_share_gdp',
     owes: 'foreign_liabilities_share_gdp',
     earns: 'investment_income_received_share_gdp',

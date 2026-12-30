@@ -823,7 +823,8 @@ export const CAUSES = {
       from: 'interestCost',
     },
   ],
-  otherStateSpending: [],
+  // Only in past crises that are drawn by the demand that went missing. No scenario reaches it.
+  otherStateSpending: [{ id: 'bought', up: 'The state buys more', down: 'The state buys less' }],
   policyCost: [
     {
       id: 'policy',

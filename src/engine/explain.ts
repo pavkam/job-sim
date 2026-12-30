@@ -195,6 +195,8 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
     'government_consumption',
     'exports',
     'exports_billed_in',
+    'world_price_share_exports',
+    'world_price_share_imports',
     'employment_by_sector',
     ...TRADE,
     ...WORTH,

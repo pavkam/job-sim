@@ -3,13 +3,14 @@
 # Browser tests go to the computer for test runs where one is set, all else to the hub, which has more memory. To set one, once for
 # each clone:
 #   git config team.runner HOST && git config team.runnerRepo /path/to/its/clone && git config team.runnerPath /path/to/its/node/bin
+# If others work there too and share a queue for heavy commands, ours wait in it: git config team.runnerQueue /path/to/its/command
 # Usage: scripts/team/on-hub.sh npx vitest run --project logic src/engine
 set -eu
 case "$*" in *playwright*) host=$(git config team.runner || true) ;; *) host= ;; esac
 if [ -n "$host" ]; then
   repo=$(git config team.runnerRepo)
   # One at a time there. A command from afar reads no shell profile, so the way to its Node is said here.
-  settings="HEAVY_SLOTS=1 PATH=$(git config team.runnerPath):/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+  settings="HEAVY_SLOTS=1 PATH=$(git config team.runnerPath):/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin $(git config team.runnerQueue || true)"
 else
   # On the hub itself nothing needs to travel.
   host=$(git config team.hub) || exec scripts/team/heavy.sh "$@"

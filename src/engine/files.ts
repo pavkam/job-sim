@@ -5,6 +5,7 @@ import type {
   Country,
   EffectRecord,
   Fact,
+  IndicatorId,
   Iso3,
   MethodRecord,
   EquationRecord,
@@ -59,6 +60,16 @@ export interface PackedRecord {
 export interface PackedEpisode extends PackedRecord {
   readonly iso3: string;
   readonly indicator: string;
+  readonly year: number;
+  readonly value: number;
+  readonly quality: Quality;
+}
+
+/** crisis-kinds.json: the kinds of business of the last year before a crisis. Only tests read it, the app never does. */
+export interface PackedKind {
+  readonly iso3: string;
+  readonly indicator: IndicatorId;
+  readonly category: string;
   readonly year: number;
   readonly value: number;
   readonly quality: Quality;

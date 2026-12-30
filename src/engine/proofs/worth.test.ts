@@ -5,6 +5,7 @@ import type { Rules } from '../model/rules';
 import { byMoneys, heavier, weighs, type ByMoney } from '../model/claims';
 import { followingCurrency, ownCurrency, sharedCurrency, type Currency } from '../model/currency';
 import {
+  beginAccount,
   gainByMoney,
   settled,
   sumOfWorth,
@@ -166,6 +167,61 @@ describe('what moneys are worth', () => {
     expect(gainByMoney({ ...still, buysAbroad: 0.5, onBills: 1 })).toBeCloseTo(-30 + 20, 12);
     // What is bought only to be sold on is paid in other money on both sides, so whoever trades in nothing else gains nothing.
     expect(gainByMoney({ ...still, bought: 20, kept: 0, buysAbroad: 1.25 })).toBeCloseTo(0, 12);
+  });
+
+  // Accounting: oil costs the same whoever sells it. A dearer money takes no buyer from it and makes it bring less at home, so what a
+  // cheaper money brings in, in the end, is that and what its other goods win (X10).
+  it('X10 what has one price in the world keeps its buyers and brings less when the money rises', () => {
+    const draw = drawn(10);
+    for (let k = 0; k < 40; k++) {
+      const [kept, exports, imports] = [0.3 + 0.7 * draw(), 10 + 40 * draw(), 10 + 40 * draw()];
+      const onePrice = { exports: draw(), imports: draw() };
+      const rules = { tradeSoon: 0.9, tradeInTheEnd: 2, tradeMonths: 34 } as Rules;
+      const pull = beginPull(rules, { kept, billedAtHome: 1, onePrice });
+      const cheaper = 1e-6;
+      for (let m = 1; m <= 1200; m++) {
+        pull.step({ homePrice: 1, value: Math.exp(-cheaper) });
+      }
+      // All that a slightly cheaper money moves in the end: buyers, dearer imports, and what oil brings.
+      const gain = gainByMoney({
+        bought: imports,
+        sold: exports,
+        kept,
+        buysAbroad: Math.exp(-cheaper),
+        onBills: pull.onBills(),
+        onePrice: onePrice.exports,
+      });
+      const buyers = kept * (pull.exports(1200) * exports + pull.replaced(1200) * imports);
+      const { room } = beginAccount({
+        ...{ gdp: 100, exports, imports, kept, onePrice, moves: 2 },
+        ...{ earnsLessGrowth: 0, paysLessGrowth: 0 },
+        owns: { own: 0, dollar: 0, euro: 0, other: 0 },
+        owes: { own: 0, dollar: 0, euro: 0, other: 0 },
+      });
+      expect((buyers + gain) / cheaper).toBeCloseTo(room, 3);
+    }
+    const oil = { bought: 0, sold: 20, kept: 1, onBills: 0, onePrice: 1 };
+    expect(gainByMoney({ ...oil, buysAbroad: 1.25 })).toBeCloseTo(-20 * 0.2, 12);
+    expect(gainByMoney({ ...oil, onePrice: 0, buysAbroad: 1.25 })).toBe(0);
+  });
+
+  // Accounting: who holds on to a money buys abroad with it, whatever its own prices do. With a money for itself the fall of its prices
+  // is in its worth already and cancels (X11).
+  it('X11 what a country buys abroad costs by its money and its own prices, whoever decides on the money', () => {
+    for (const { seed, told } of CASES) {
+      const worth = linkMoneys(MONEYS, TRADE)(told);
+      worth.forEach((one, k) => {
+        const buys = sumOfWorth({ ...one, prices: 0 }) + one.pricesApart!;
+        const byHand = sumOfWorth(one) + told[k]!.prices;
+        // All of them see the same prices abroad, so what is left is one number for all.
+        expect(buys - byHand, `seed ${seed}, ${k}`).toBeCloseTo(
+          sumOfWorth({ ...worth[0]!, prices: 0 }) - sumOfWorth(worth[0]!) - told[0]!.prices,
+          12,
+        );
+      });
+      expect(worth[0]!.pricesApart).toBeCloseTo(0, 12);
+      expect(worth[5]!.pricesApart).toBeCloseTo(0, 12);
+    }
   });
 
   // Accounting: the price of what a country sells is what its own work costs and what the parts cost that it buys abroad. Its money

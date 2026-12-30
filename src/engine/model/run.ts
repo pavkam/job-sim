@@ -35,7 +35,7 @@ import { clamp, sumOf } from './numbers';
 import { jobsPerSalesOf, readRules } from './rules';
 import { runMonth, type MoneyNow, type PeopleNow, type Stages, type Wanted } from './month';
 import { beginDemand } from './demand';
-import { beginPull, billedAtHome, type Away, type TradeMoved } from './pull';
+import { beginPull, billedAtHome, oneWorldPrice, type Away, type TradeMoved } from './pull';
 import { beginFinance } from './finance';
 import { beginHousing } from './housing';
 import { beginLabour } from './labour';
@@ -126,12 +126,26 @@ function finishAlone(simulation: Simulation): Run {
   return earn === undefined ? run : { ...run, earn };
 }
 
-/** For proofs only: moves something that the model must not see, so that a proof can show it doesn't. */
+/** Index 0 is the start. */
+export interface Missing {
+  readonly exports: ArrayLike<number>;
+  readonly state: ArrayLike<number>;
+  /** Homes built new and repaired. */
+  readonly homes: ArrayLike<number>;
+}
+
+/** For proofs and tests only, never for the app: moves something that nobody draws in a scenario. */
 export interface Probe {
   /** Every price this much of what it is, from the start. Nothing in prices of the start may change by it. */
   readonly pricesTimes?: number;
   /** The state buys this share of GDP at the start a year less, from month 1, for experiments with a cut of demand alone. */
   readonly stateCut?: number;
+  /**
+   * What others buy more or less of than at the start, by month, as a share of GDP at the start: below 0 is less. For real crises, where
+   * it is known from the accounts. What is given here is not worked out by the model: what is sold abroad doesn't answer to prices, and
+   * homes don't answer to what people earn or to what banks lend. What the state buys comes on top of stateCut.
+   */
+  readonly missing?: Missing;
   /**
    * Whether what happens here happens in this country alone, as in a crisis of the past. A drawn story happens everywhere: machines are
    * for sale to all. By default a cut of what the state buys is alone and a story is not.
@@ -523,7 +537,9 @@ export function beginRun(
     unemployment0: base.unemploymentRate,
     months,
   });
-  const alone = probe?.alone ?? probe?.stateCut !== undefined;
+  const missing = probe?.missing;
+  const stateCut = (month: number): number => (probe?.stateCut ?? 0) - (missing?.state[month] ?? 0);
+  const alone = probe?.alone ?? (probe?.stateCut !== undefined || missing !== undefined);
   // Where FIGARO has no table, the share of all goods used that is made abroad stands in, as for machines.
   const madeAbroad = clamp(factOf(country, 'consumption_import_share')?.value ?? 1 - kept, 0, 1);
   const budgets = budgetsOf(country, start, taxonomy, madeAbroad, tenants?.pay);
@@ -538,8 +554,16 @@ export function beginRun(
   const moneyCode = ownCode(definition.money.currency);
   /** This month's: why the money is worth what it is, and what debts in each money weigh. */
   let worthNow = NOTHING_MOVED;
-  /** How much more it buys abroad. What prices did here and elsewhere is in its worth too, and cancels against them. */
-  const buysAbroad = (): number => Math.exp(sumOfWorth({ ...worthNow, prices: 0 }));
+  /**
+   * How much more of what is made abroad a dollar of what is made here buys. What prices did where the money is decided is in its worth
+   * too and cancels against them. Who holds on to the money of others keeps what its own prices did apart from theirs.
+   */
+  const buysAbroad = (): number =>
+    Math.exp(sumOfWorth({ ...worthNow, prices: 0 }) + (worthNow.pricesApart ?? 0));
+  const onePrice = {
+    exports: oneWorldPrice(country, 'world_price_share_exports'),
+    imports: oneWorldPrice(country, 'world_price_share_imports'),
+  };
   /** What companies gain this month because of it, dollars a year. */
   let gained = 0;
   let weighNow = weighs({ own: 1, dollar: 1, euro: 1, homePrice: 1 });
@@ -647,7 +671,7 @@ export function beginRun(
     statePay,
     cheaperHiring: scenario.policy === 'cheaperHiring',
     buysTraining: scenario.policy === 'training',
-    stateCut: probe?.stateCut ?? 0,
+    stateCut,
   });
   const theft = beginTheft({
     perWithout: e.theft,
@@ -660,6 +684,7 @@ export function beginRun(
       : Math.exp(others.worthTold().prices + (whenParted?.prices ?? 0));
   const pull = beginPull(e, {
     kept,
+    onePrice,
     billedAtHome: billedAtHome(country, moneyCode),
     moved: abroad?.moved,
     // The world run compares the prices of all countries itself. In a run of one, others go through the same until their banks can do
@@ -673,6 +698,7 @@ export function beginRun(
     spentByPoorest: effects.ofBand('mpc_by_band', BAND_IDS[0]),
     ownedAbroad,
     abroad,
+    missing,
     pull,
     sectorSales,
     capitalPerValueAdded: taxonomy.sectors.map(({ id }) => fact('capital_per_value_added', id)),
@@ -716,7 +742,7 @@ export function beginRun(
     bankMoved,
     expectedMoved,
     rateOnDebt: fact('interest_rate_debt'),
-    stateCut: probe?.stateCut ?? 0,
+    stateCut,
     statePay,
     savedCost,
   });
@@ -728,6 +754,7 @@ export function beginRun(
     exports: start.exports,
     imports: Math.max(0, start.imports),
     kept,
+    onePrice,
     moves: e.tradeInTheEnd,
     earnsLessGrowth: yieldLessGrowth(country, 'foreign_assets_share_gdp', ownedIn) ?? 0,
     // Where nobody publishes what foreigners get, what the state pays on its debt stands for it.
@@ -802,7 +829,10 @@ export function beginRun(
       ? (-currency.told().unsold * gdp0 * (1 - kept)) / kept / start.imports
       : 0;
   const trade = (month: number, { lostAbroad }: Wanted): void => {
-    const exportsLost = abroad?.exportsLost[month] ?? 0;
+    const exportsLost =
+      missing && start.exports > 0
+        ? (-missing.exports[month]! * gdp0) / start.exports
+        : (abroad?.exportsLost[month] ?? 0);
     const { byDemand, inAll } = state.importsLost();
     const parts = start.imports > 0 ? (start.exports * (1 - kept)) / start.imports : 0;
     account.step({
@@ -905,6 +935,7 @@ export function beginRun(
         kept,
         buysAbroad: buysAbroad(),
         onBills: pull.onBills(),
+        onePrice: onePrice.exports,
       });
       production.step(month, wanted, now, book, gained);
     },

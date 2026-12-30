@@ -8,11 +8,11 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario } from '../../contract';
-import type { CrisisComparison } from '../../contract';
+import type { CrisisComparison, MetricId } from '../../contract';
 import { realBySeconds } from '../../how/compared';
-import { compareCrisis, CRISES } from '../compare';
+import { compareCrisis, CRISES, followJobs } from '../compare';
 import { beginRun, simulate, type Probe } from '../model/run';
-import type { PackedEffect } from '../files';
+import type { PackedEffect, PackedKind } from '../files';
 import { comparePrices, PRICE_SLUMPS } from '../priceCrises';
 import { DRAWS, worldDrawsOf } from '../range';
 import { TAXONOMY } from '../taxonomy';
@@ -32,7 +32,7 @@ import {
 
 const ROOT = join(import.meta.dirname, '../../..');
 const OUT = join(ROOT, 'docs/model/bench');
-const { library } = openProofs(path =>
+const { library, crisisRuns } = openProofs(path =>
   Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown),
 );
 
@@ -82,6 +82,48 @@ async function crises(): Promise<Row[]> {
         figure: `${figure.id} (${figure.kind}, output kept)`,
         engine: figure.modelOutputKept,
       });
+    }
+  }
+  return rows;
+}
+
+/** The same crises in both forms: by the demand that went missing, and by the lost jobs. Average of the last year against the last one before. */
+async function bothForms(): Promise<Row[]> {
+  const kinds = JSON.parse(
+    readFileSync(join(ROOT, 'public/data/crisis-kinds.json'), 'utf8'),
+  ) as PackedKind[];
+  const effects = await library.effects();
+  const rows: Row[] = [];
+  for (const { crisis, history, country, run } of await crisisRuns(kinds)) {
+    const { iso3, from, to } = crisis;
+    const lost = followJobs(country, crisis, history, effects, 0);
+    for (const [form, { metrics, months }] of [
+      ['missing demand', run],
+      ['lost jobs', lost],
+    ] as const) {
+      const last = (id: MetricId): number => {
+        const { values, baseline } = metrics[id];
+        const year = values.slice(months - 11, months + 1);
+        return year.reduce((sum, value) => sum + value, 0) / year.length / baseline - 1;
+      };
+      const grown = (id: 'gdp' | 'employment'): number =>
+        history.get(id, to) / history.get(id, from) - 1;
+      const figures: readonly [string, number, number][] = [
+        ['gdp', last('gdp'), grown('gdp')],
+        ['jobs', last('employed'), grown('employment')],
+        ['pay', last('labourIncome'), history.get('crisis_pay', to)],
+        ['profits', last('profits'), history.get('crisis_profits', to)],
+      ];
+      for (const [figure, engine, real] of figures) {
+        rows.push({
+          bench: `crises by ${form}`,
+          case: `${iso3} ${from}-${to}`,
+          figure: `${figure} (change, average of the year)`,
+          engine,
+          real,
+          ...(form === 'lost jobs' && figure === 'jobs' ? { fitted: true } : {}),
+        });
+      }
     }
   }
   return rows;
@@ -281,6 +323,7 @@ describe.runIf(process.env.BENCH === '1')('the test bench', () => {
   it('runs the engine against reality and studies, and keeps a history', async () => {
     const rows = [
       ...(await crises()),
+      ...(await bothForms()),
       ...(await prices()),
       ...(await lasting('budget cut for good, 1% of GDP', () => ({ probe: { stateCut: 0.01 } }))),
       ...(await lasting('exports lost for good, 1% of GDP', (_, months, share) => ({

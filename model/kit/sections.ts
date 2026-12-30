@@ -384,6 +384,10 @@ export interface Abroad {
   readonly exportsBilledIn?: Known<'share', Partial<By<CurrencyCode>>>;
   /** Share of the goods bought abroad that is billed in this currency. */
   readonly importsBilledIn?: Known<'share', Partial<By<CurrencyCode>>>;
+  /** Share of all that is sold abroad, services too, that has one price in the whole world. */
+  readonly soldAtWorldPrice?: Known<'share', Partial<By<Good>>>;
+  /** Share of all that is bought abroad, services too, that has one price in the whole world. */
+  readonly boughtAtWorldPrice?: Known<'share', Partial<By<Good>>>;
   /** What the country owns abroad at the end of the year, by kind. */
   readonly owns?: Known<'of GDP', Partial<By<Claim>>>;
   /** What the rest of the world owns in the country at the end of the year, by kind. */

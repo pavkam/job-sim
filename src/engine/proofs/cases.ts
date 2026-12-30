@@ -19,8 +19,9 @@ import {
   type Run,
   type Scenario,
 } from '../../contract';
+import { countryIn, CRISES, followDemand, History, withKindsOf, type Crisis } from '../compare';
 import { openLibrary, type Load } from '../data/library';
-import type { PackedEffect } from '../files';
+import type { PackedEffect, PackedKind } from '../files';
 import { simulate } from '../model/run';
 import { random } from '../random';
 import { TAXONOMY } from '../taxonomy';
@@ -37,6 +38,25 @@ export function openProofs(load: Load) {
   return {
     library,
     places,
+    /** The past crises that are drawn by the demand that went missing (compare.ts), for the kinds of business of that time. */
+    crisisRuns: async (kinds: readonly PackedKind[]): Promise<readonly CrisisRun[]> => {
+      const [all, episodes, file] = await Promise.all([
+        library.effects(),
+        library.episodes(),
+        library.sources(),
+      ]);
+      const known = CRISES.filter(({ iso3 }) =>
+        kinds.some(kind => kind.iso3 === iso3 && kind.indicator === 'sector_value_added'),
+      );
+      return Promise.all(
+        known.map(async crisis => {
+          const history = new History(crisis.iso3, episodes, file);
+          const then = countryIn(await library.country(crisis.iso3), crisis.from, history).country;
+          const country = withKindsOf(then, crisis.from, kinds);
+          return { crisis, history, country, run: followDemand(country, crisis, history, all) };
+        }),
+      );
+    },
     /** Draws `count` cases from consecutive seeds. */
     drawCases: async (count: number, first = 1): Promise<readonly Case[]> => {
       const among = await places();
@@ -53,6 +73,13 @@ export function openProofs(load: Load) {
       );
     },
   };
+}
+
+export interface CrisisRun {
+  readonly crisis: Crisis;
+  readonly history: History;
+  readonly country: Country;
+  readonly run: Run;
 }
 
 export interface Case {

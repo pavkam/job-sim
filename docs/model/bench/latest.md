@@ -1,6 +1,6 @@
 # The test bench
 
-Made by npm run bench on 2026-12-30, commit 9dae0e06 ("The countries as code know the path of prices, and the contrast test says what is left over"). The engine against what was measured, or against the range of studies. Nothing here passes or fails: a number moves with each change, and history.csv keeps every run. "fitted": one of our numbers was chosen with this in view, so that it fits proves little.
+Made by npm run bench on 2026-12-30, commit 8f4ff81c ("Fuel, ores and food have one price in the world, and who is tied to a money buys abroad at its own prices"). The engine against what was measured, or against the range of studies. Nothing here passes or fails: a number moves with each change, and history.csv keeps every run. "fitted": one of our numbers was chosen with this in view, so that it fits proves little.
 
 | Bench | Case | Figure | Engine | Real | Studies | Distance | |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -9,35 +9,35 @@ Made by npm run bench on 2026-12-30, commit 9dae0e06 ("The countries as code kno
 | crises | GRC 2008-2013 | longUnemployment (level) | 0.670 | 0.689 |  | -0.019 |  |
 | crises | GRC 2008-2013 | longUnemployment (level, output kept) | 0.670 | 0.689 |  | -0.019 |  |
 | crises | GRC 2008-2013 | gdp (change) | -0.219 | -0.270 |  | 0.051 |  |
-| crises | GRC 2008-2013 | gdp (change, output kept) | -0.096 | -0.270 |  | 0.174 |  |
-| crises | GRC 2008-2013 | consumption (change) | -0.134 | -0.151 |  | 0.017 |  |
+| crises | GRC 2008-2013 | gdp (change, output kept) | -0.102 | -0.270 |  | 0.168 |  |
+| crises | GRC 2008-2013 | consumption (change) | -0.133 | -0.151 |  | 0.018 |  |
 | crises | GRC 2008-2013 | consumption (change, output kept) | -0.066 | -0.151 |  | 0.085 |  |
-| crises | GRC 2008-2013 | investment (change) | -0.080 | -0.149 |  | 0.068 |  |
-| crises | GRC 2008-2013 | investment (change, output kept) | -0.037 | -0.149 |  | 0.111 |  |
+| crises | GRC 2008-2013 | investment (change) | -0.080 | -0.149 |  | 0.069 |  |
+| crises | GRC 2008-2013 | investment (change, output kept) | -0.038 | -0.149 |  | 0.110 |  |
 | crises | GRC 2008-2013 | tax (change) | -0.082 | -0.055 |  | -0.027 |  |
 | crises | GRC 2008-2013 | tax (change, output kept) | -0.060 | -0.055 |  | -0.005 |  |
 | crises | GRC 2008-2013 | publicDebt (change) | 0.245 | 0.209 |  | 0.036 |  |
-| crises | GRC 2008-2013 | publicDebt (change, output kept) | 0.247 | 0.209 |  | 0.038 |  |
+| crises | GRC 2008-2013 | publicDebt (change, output kept) | 0.248 | 0.209 |  | 0.040 |  |
 | crises | GRC 2008-2013 | gini (change) | 0.019 | 0.025 |  | -0.007 | fitted |
-| crises | GRC 2008-2013 | gini (change, output kept) | 0.027 | 0.025 |  | 0.001 | fitted |
+| crises | GRC 2008-2013 | gini (change, output kept) | 0.026 | 0.025 |  | 0.001 | fitted |
 | crises | GRC 2008-2013 | badLoans (change) | 0.065 | 0.253 |  | -0.188 |  |
 | crises | GRC 2008-2013 | badLoans (change, output kept) | 0.067 | 0.253 |  | -0.187 |  |
 | crises | ESP 2007-2013 | unemployment (level) | 0.218 | 0.261 |  | -0.042 |  |
 | crises | ESP 2007-2013 | unemployment (level, output kept) | 0.218 | 0.261 |  | -0.042 |  |
 | crises | ESP 2007-2013 | longUnemployment (level) | 0.474 | 0.484 |  | -0.010 |  |
-| crises | ESP 2007-2013 | longUnemployment (level, output kept) | 0.472 | 0.484 |  | -0.012 |  |
-| crises | ESP 2007-2013 | gdp (change) | -0.155 | -0.077 |  | -0.078 |  |
-| crises | ESP 2007-2013 | gdp (change, output kept) | -0.051 | -0.077 |  | 0.025 |  |
-| crises | ESP 2007-2013 | consumption (change) | -0.073 | -0.032 |  | -0.041 |  |
+| crises | ESP 2007-2013 | longUnemployment (level, output kept) | 0.473 | 0.484 |  | -0.011 |  |
+| crises | ESP 2007-2013 | gdp (change) | -0.154 | -0.077 |  | -0.078 |  |
+| crises | ESP 2007-2013 | gdp (change, output kept) | -0.056 | -0.077 |  | 0.020 |  |
+| crises | ESP 2007-2013 | consumption (change) | -0.072 | -0.032 |  | -0.040 |  |
 | crises | ESP 2007-2013 | consumption (change, output kept) | -0.030 | -0.032 |  | 0.002 |  |
-| crises | ESP 2007-2013 | investment (change) | -0.091 | -0.136 |  | 0.046 |  |
-| crises | ESP 2007-2013 | investment (change, output kept) | -0.035 | -0.136 |  | 0.101 |  |
-| crises | ESP 2007-2013 | tax (change) | -0.070 | -0.059 |  | -0.011 |  |
-| crises | ESP 2007-2013 | tax (change, output kept) | -0.051 | -0.059 |  | 0.009 |  |
-| crises | ESP 2007-2013 | publicDebt (change) | 0.312 | 0.566 |  | -0.254 |  |
-| crises | ESP 2007-2013 | publicDebt (change, output kept) | 0.277 | 0.566 |  | -0.289 |  |
+| crises | ESP 2007-2013 | investment (change) | -0.090 | -0.136 |  | 0.046 |  |
+| crises | ESP 2007-2013 | investment (change, output kept) | -0.037 | -0.136 |  | 0.099 |  |
+| crises | ESP 2007-2013 | tax (change) | -0.069 | -0.059 |  | -0.010 |  |
+| crises | ESP 2007-2013 | tax (change, output kept) | -0.051 | -0.059 |  | 0.008 |  |
+| crises | ESP 2007-2013 | publicDebt (change) | 0.311 | 0.566 |  | -0.255 |  |
+| crises | ESP 2007-2013 | publicDebt (change, output kept) | 0.278 | 0.566 |  | -0.288 |  |
 | crises | ESP 2007-2013 | gini (change) | 0.009 | 0.020 |  | -0.011 | fitted |
-| crises | ESP 2007-2013 | gini (change, output kept) | 0.017 | 0.020 |  | -0.004 | fitted |
+| crises | ESP 2007-2013 | gini (change, output kept) | 0.016 | 0.020 |  | -0.004 | fitted |
 | crises | ESP 2007-2013 | badLoans (change) | 0.035 |  |  |  |  |
 | crises | ESP 2007-2013 | badLoans (change, output kept) | 0.036 |  |  |  |  |
 | crises | USA 2007-2009 | unemployment (level) | 0.076 | 0.093 |  | -0.017 |  |
@@ -81,10 +81,10 @@ Made by npm run bench on 2026-12-30, commit 9dae0e06 ("The countries as code kno
 | crises | BRA 2014-2016 | consumption (change) | -0.017 | -0.030 |  | 0.013 |  |
 | crises | BRA 2014-2016 | consumption (change, output kept) | -0.013 | -0.030 |  | 0.018 |  |
 | crises | BRA 2014-2016 | investment (change) | -0.008 |  |  |  |  |
-| crises | BRA 2014-2016 | investment (change, output kept) | -0.004 |  |  |  |  |
+| crises | BRA 2014-2016 | investment (change, output kept) | -0.005 |  |  |  |  |
 | crises | BRA 2014-2016 | tax (change) | -0.008 | -0.016 |  | 0.008 |  |
 | crises | BRA 2014-2016 | tax (change, output kept) | -0.006 | -0.016 |  | 0.010 |  |
-| crises | BRA 2014-2016 | publicDebt (change) | 0.007 | 0.106 |  | -0.100 |  |
+| crises | BRA 2014-2016 | publicDebt (change) | 0.006 | 0.106 |  | -0.100 |  |
 | crises | BRA 2014-2016 | publicDebt (change, output kept) | 0.007 | 0.106 |  | -0.099 |  |
 | crises | BRA 2014-2016 | gini (change) | 0.002 |  |  |  |  |
 | crises | BRA 2014-2016 | gini (change, output kept) | 0.002 |  |  |  |  |
@@ -126,62 +126,62 @@ Made by npm run bench on 2026-12-30, commit 9dae0e06 ("The countries as code kno
 | prices | ESP 2008-2016 | prices at the end against the start | 0.136 | 0.079 |  | 0.057 |  |
 | prices | USA 2007-2012 | prices at the end against the start | 0.099 | 0.107 |  | -0.008 |  |
 | prices | JPN 1997-2012 | prices at the end against the start | 0.072 | -0.033 |  | 0.105 |  |
-| budget cut for good, 1% of GDP | USA | GDP % after 2 years | -0.993 |  | -1.8 to -0.4 | inside |  |
-| budget cut for good, 1% of GDP | USA | GDP % after 5 years | -0.567 |  | -2.1 to -0.6 | 0.033 |  |
-| budget cut for good, 1% of GDP | USA | GDP % after 10 years | -0.549 |  | -3.7 to 0 | inside |  |
-| budget cut for good, 1% of GDP | USA | unemployment, points after 10 years | 0.075 |  | 0 to 0.1 | inside |  |
-| budget cut for good, 1% of GDP | DEU | GDP % after 2 years | -1.142 |  | -1.8 to -0.4 | inside |  |
-| budget cut for good, 1% of GDP | DEU | GDP % after 5 years | -0.678 |  | -2.1 to -0.6 | inside |  |
-| budget cut for good, 1% of GDP | DEU | GDP % after 10 years | -0.633 |  | -3.7 to 0 | inside |  |
-| budget cut for good, 1% of GDP | DEU | unemployment, points after 10 years | 0.213 |  | 0 to 0.1 | 0.113 |  |
-| budget cut for good, 1% of GDP | ESP | GDP % after 2 years | -1.141 |  | -1.8 to -0.4 | inside |  |
-| budget cut for good, 1% of GDP | ESP | GDP % after 5 years | -0.728 |  | -2.1 to -0.6 | inside |  |
-| budget cut for good, 1% of GDP | ESP | GDP % after 10 years | -0.663 |  | -3.7 to 0 | inside |  |
-| budget cut for good, 1% of GDP | ESP | unemployment, points after 10 years | 0.258 |  | 0 to 0.1 | 0.158 |  |
-| budget cut for good, 1% of GDP | IND | GDP % after 2 years | -1.122 |  | -1.8 to -0.4 | inside |  |
-| budget cut for good, 1% of GDP | IND | GDP % after 5 years | -0.746 |  | -2.1 to -0.6 | inside |  |
-| budget cut for good, 1% of GDP | IND | GDP % after 10 years | -0.810 |  | -3.7 to 0 | inside |  |
-| budget cut for good, 1% of GDP | IND | unemployment, points after 10 years | 0.020 |  | 0 to 0.1 | inside |  |
-| budget cut for good, 1% of GDP | BRA | GDP % after 2 years | -0.999 |  | -1.8 to -0.4 | inside |  |
-| budget cut for good, 1% of GDP | BRA | GDP % after 5 years | -0.623 |  | -2.1 to -0.6 | inside |  |
-| budget cut for good, 1% of GDP | BRA | GDP % after 10 years | -0.610 |  | -3.7 to 0 | inside |  |
-| budget cut for good, 1% of GDP | BRA | unemployment, points after 10 years | 0.072 |  | 0 to 0.1 | inside |  |
-| budget cut for good, 1% of GDP | GRC | GDP % after 2 years | -0.826 |  | -1.8 to -0.4 | inside |  |
-| budget cut for good, 1% of GDP | GRC | GDP % after 5 years | -0.680 |  | -2.1 to -0.6 | inside |  |
-| budget cut for good, 1% of GDP | GRC | GDP % after 10 years | -0.604 |  | -3.7 to 0 | inside |  |
-| budget cut for good, 1% of GDP | GRC | unemployment, points after 10 years | 0.225 |  | 0 to 0.1 | 0.125 |  |
-| budget cut for good, 1% of GDP | DNK | GDP % after 2 years | -0.857 |  | -1.8 to -0.4 | inside |  |
-| budget cut for good, 1% of GDP | DNK | GDP % after 5 years | -0.612 |  | -2.1 to -0.6 | inside |  |
-| budget cut for good, 1% of GDP | DNK | GDP % after 10 years | -0.548 |  | -3.7 to 0 | inside |  |
-| budget cut for good, 1% of GDP | DNK | unemployment, points after 10 years | 0.251 |  | 0 to 0.1 | 0.151 |  |
-| exports lost for good, 1% of GDP | USA | GDP % after 2 years | -1.264 |  | -1.8 to -0.4 | inside |  |
-| exports lost for good, 1% of GDP | USA | GDP % after 5 years | -0.254 |  | -2.1 to -0.6 | 0.346 |  |
-| exports lost for good, 1% of GDP | USA | GDP % after 10 years | -0.416 |  | -3.7 to 0 | inside |  |
-| exports lost for good, 1% of GDP | USA | unemployment, points after 10 years | 0.095 |  | 0 to 0.1 | inside |  |
-| exports lost for good, 1% of GDP | DEU | GDP % after 2 years | -1.021 |  | -1.8 to -0.4 | inside |  |
-| exports lost for good, 1% of GDP | DEU | GDP % after 5 years | -0.447 |  | -2.1 to -0.6 | 0.153 |  |
-| exports lost for good, 1% of GDP | DEU | GDP % after 10 years | -0.468 |  | -3.7 to 0 | inside |  |
-| exports lost for good, 1% of GDP | DEU | unemployment, points after 10 years | 0.119 |  | 0 to 0.1 | 0.019 |  |
-| exports lost for good, 1% of GDP | ESP | GDP % after 2 years | -1.205 |  | -1.8 to -0.4 | inside |  |
-| exports lost for good, 1% of GDP | ESP | GDP % after 5 years | -0.443 |  | -2.1 to -0.6 | 0.157 |  |
-| exports lost for good, 1% of GDP | ESP | GDP % after 10 years | -0.485 |  | -3.7 to 0 | inside |  |
-| exports lost for good, 1% of GDP | ESP | unemployment, points after 10 years | 0.161 |  | 0 to 0.1 | 0.061 |  |
-| exports lost for good, 1% of GDP | IND | GDP % after 2 years | -1.454 |  | -1.8 to -0.4 | inside |  |
-| exports lost for good, 1% of GDP | IND | GDP % after 5 years | -0.115 |  | -2.1 to -0.6 | 0.485 |  |
-| exports lost for good, 1% of GDP | IND | GDP % after 10 years | -0.294 |  | -3.7 to 0 | inside |  |
-| exports lost for good, 1% of GDP | IND | unemployment, points after 10 years | 0.018 |  | 0 to 0.1 | inside |  |
-| exports lost for good, 1% of GDP | BRA | GDP % after 2 years | -1.354 |  | -1.8 to -0.4 | inside |  |
-| exports lost for good, 1% of GDP | BRA | GDP % after 5 years | -0.065 |  | -2.1 to -0.6 | 0.535 |  |
-| exports lost for good, 1% of GDP | BRA | GDP % after 10 years | -0.152 |  | -3.7 to 0 | inside |  |
-| exports lost for good, 1% of GDP | BRA | unemployment, points after 10 years | 0.021 |  | 0 to 0.1 | inside |  |
-| exports lost for good, 1% of GDP | GRC | GDP % after 2 years | -0.802 |  | -1.8 to -0.4 | inside |  |
-| exports lost for good, 1% of GDP | GRC | GDP % after 5 years | -0.479 |  | -2.1 to -0.6 | 0.121 |  |
-| exports lost for good, 1% of GDP | GRC | GDP % after 10 years | -0.440 |  | -3.7 to 0 | inside |  |
-| exports lost for good, 1% of GDP | GRC | unemployment, points after 10 years | 0.147 |  | 0 to 0.1 | 0.047 |  |
-| exports lost for good, 1% of GDP | DNK | GDP % after 2 years | -0.903 |  | -1.8 to -0.4 | inside |  |
-| exports lost for good, 1% of GDP | DNK | GDP % after 5 years | -0.557 |  | -2.1 to -0.6 | 0.043 |  |
-| exports lost for good, 1% of GDP | DNK | GDP % after 10 years | -0.451 |  | -3.7 to 0 | inside |  |
-| exports lost for good, 1% of GDP | DNK | unemployment, points after 10 years | 0.128 |  | 0 to 0.1 | 0.028 |  |
+| budget cut for good, 1% of GDP | USA | GDP % after 2 years | -1.029 |  | -1.8 to -0.4 | inside |  |
+| budget cut for good, 1% of GDP | USA | GDP % after 5 years | -0.571 |  | -2.1 to -0.6 | 0.029 |  |
+| budget cut for good, 1% of GDP | USA | GDP % after 10 years | -0.553 |  | -3.7 to 0 | inside |  |
+| budget cut for good, 1% of GDP | USA | unemployment, points after 10 years | 0.081 |  | 0 to 0.1 | inside |  |
+| budget cut for good, 1% of GDP | DEU | GDP % after 2 years | -1.159 |  | -1.8 to -0.4 | inside |  |
+| budget cut for good, 1% of GDP | DEU | GDP % after 5 years | -0.703 |  | -2.1 to -0.6 | inside |  |
+| budget cut for good, 1% of GDP | DEU | GDP % after 10 years | -0.649 |  | -3.7 to 0 | inside |  |
+| budget cut for good, 1% of GDP | DEU | unemployment, points after 10 years | 0.223 |  | 0 to 0.1 | 0.123 |  |
+| budget cut for good, 1% of GDP | ESP | GDP % after 2 years | -1.166 |  | -1.8 to -0.4 | inside |  |
+| budget cut for good, 1% of GDP | ESP | GDP % after 5 years | -0.776 |  | -2.1 to -0.6 | inside |  |
+| budget cut for good, 1% of GDP | ESP | GDP % after 10 years | -0.690 |  | -3.7 to 0 | inside |  |
+| budget cut for good, 1% of GDP | ESP | unemployment, points after 10 years | 0.276 |  | 0 to 0.1 | 0.176 |  |
+| budget cut for good, 1% of GDP | IND | GDP % after 2 years | -1.161 |  | -1.8 to -0.4 | inside |  |
+| budget cut for good, 1% of GDP | IND | GDP % after 5 years | -0.798 |  | -2.1 to -0.6 | inside |  |
+| budget cut for good, 1% of GDP | IND | GDP % after 10 years | -0.868 |  | -3.7 to 0 | inside |  |
+| budget cut for good, 1% of GDP | IND | unemployment, points after 10 years | 0.021 |  | 0 to 0.1 | inside |  |
+| budget cut for good, 1% of GDP | BRA | GDP % after 2 years | -1.074 |  | -1.8 to -0.4 | inside |  |
+| budget cut for good, 1% of GDP | BRA | GDP % after 5 years | -0.658 |  | -2.1 to -0.6 | inside |  |
+| budget cut for good, 1% of GDP | BRA | GDP % after 10 years | -0.631 |  | -3.7 to 0 | inside |  |
+| budget cut for good, 1% of GDP | BRA | unemployment, points after 10 years | 0.076 |  | 0 to 0.1 | inside |  |
+| budget cut for good, 1% of GDP | GRC | GDP % after 2 years | -0.849 |  | -1.8 to -0.4 | inside |  |
+| budget cut for good, 1% of GDP | GRC | GDP % after 5 years | -0.731 |  | -2.1 to -0.6 | inside |  |
+| budget cut for good, 1% of GDP | GRC | GDP % after 10 years | -0.652 |  | -3.7 to 0 | inside |  |
+| budget cut for good, 1% of GDP | GRC | unemployment, points after 10 years | 0.251 |  | 0 to 0.1 | 0.151 |  |
+| budget cut for good, 1% of GDP | DNK | GDP % after 2 years | -0.869 |  | -1.8 to -0.4 | inside |  |
+| budget cut for good, 1% of GDP | DNK | GDP % after 5 years | -0.626 |  | -2.1 to -0.6 | inside |  |
+| budget cut for good, 1% of GDP | DNK | GDP % after 10 years | -0.556 |  | -3.7 to 0 | inside |  |
+| budget cut for good, 1% of GDP | DNK | unemployment, points after 10 years | 0.259 |  | 0 to 0.1 | 0.159 |  |
+| exports lost for good, 1% of GDP | USA | GDP % after 2 years | -1.322 |  | -1.8 to -0.4 | inside |  |
+| exports lost for good, 1% of GDP | USA | GDP % after 5 years | -0.342 |  | -2.1 to -0.6 | 0.258 |  |
+| exports lost for good, 1% of GDP | USA | GDP % after 10 years | -0.482 |  | -3.7 to 0 | inside |  |
+| exports lost for good, 1% of GDP | USA | unemployment, points after 10 years | 0.109 |  | 0 to 0.1 | 0.009 |  |
+| exports lost for good, 1% of GDP | DEU | GDP % after 2 years | -1.036 |  | -1.8 to -0.4 | inside |  |
+| exports lost for good, 1% of GDP | DEU | GDP % after 5 years | -0.480 |  | -2.1 to -0.6 | 0.120 |  |
+| exports lost for good, 1% of GDP | DEU | GDP % after 10 years | -0.494 |  | -3.7 to 0 | inside |  |
+| exports lost for good, 1% of GDP | DEU | unemployment, points after 10 years | 0.126 |  | 0 to 0.1 | 0.026 |  |
+| exports lost for good, 1% of GDP | ESP | GDP % after 2 years | -1.232 |  | -1.8 to -0.4 | inside |  |
+| exports lost for good, 1% of GDP | ESP | GDP % after 5 years | -0.495 |  | -2.1 to -0.6 | 0.105 |  |
+| exports lost for good, 1% of GDP | ESP | GDP % after 10 years | -0.529 |  | -3.7 to 0 | inside |  |
+| exports lost for good, 1% of GDP | ESP | unemployment, points after 10 years | 0.177 |  | 0 to 0.1 | 0.077 |  |
+| exports lost for good, 1% of GDP | IND | GDP % after 2 years | -1.554 |  | -1.8 to -0.4 | inside |  |
+| exports lost for good, 1% of GDP | IND | GDP % after 5 years | -0.302 |  | -2.1 to -0.6 | 0.298 |  |
+| exports lost for good, 1% of GDP | IND | GDP % after 10 years | -0.484 |  | -3.7 to 0 | inside |  |
+| exports lost for good, 1% of GDP | IND | unemployment, points after 10 years | 0.039 |  | 0 to 0.1 | inside |  |
+| exports lost for good, 1% of GDP | BRA | GDP % after 2 years | -1.484 |  | -1.8 to -0.4 | inside |  |
+| exports lost for good, 1% of GDP | BRA | GDP % after 5 years | -0.309 |  | -2.1 to -0.6 | 0.291 |  |
+| exports lost for good, 1% of GDP | BRA | GDP % after 10 years | -0.430 |  | -3.7 to 0 | inside |  |
+| exports lost for good, 1% of GDP | BRA | unemployment, points after 10 years | 0.072 |  | 0 to 0.1 | inside |  |
+| exports lost for good, 1% of GDP | GRC | GDP % after 2 years | -0.827 |  | -1.8 to -0.4 | inside |  |
+| exports lost for good, 1% of GDP | GRC | GDP % after 5 years | -0.529 |  | -2.1 to -0.6 | 0.071 |  |
+| exports lost for good, 1% of GDP | GRC | GDP % after 10 years | -0.489 |  | -3.7 to 0 | inside |  |
+| exports lost for good, 1% of GDP | GRC | unemployment, points after 10 years | 0.164 |  | 0 to 0.1 | 0.064 |  |
+| exports lost for good, 1% of GDP | DNK | GDP % after 2 years | -0.914 |  | -1.8 to -0.4 | inside |  |
+| exports lost for good, 1% of GDP | DNK | GDP % after 5 years | -0.588 |  | -2.1 to -0.6 | 0.012 |  |
+| exports lost for good, 1% of GDP | DNK | GDP % after 10 years | -0.480 |  | -3.7 to 0 | inside |  |
+| exports lost for good, 1% of GDP | DNK | unemployment, points after 10 years | 0.136 |  | 0 to 0.1 | 0.036 |  |
 
 - Ireland 2007-12: no records yet: research has the run, not yet an episode with provenance.
 - the central bank raises its rate by a point: no records yet: published estimates to be opened.

@@ -1,6 +1,6 @@
 /** What households, companies and other countries want to buy, compared with the start, by reason. */
 import type { Pull } from './pull';
-import type { Abroad } from './run';
+import type { Abroad, Missing } from './run';
 import type { Book } from './book';
 import { beginCapital } from './capital';
 import {
@@ -28,6 +28,8 @@ export interface DemandSetup {
   /** Part of the profits that belongs to owners abroad. */
   readonly ownedAbroad: number;
   readonly abroad: Abroad | undefined;
+  /** For real crises: what is given and not worked out here. */
+  readonly missing?: Missing | undefined;
   /** What prices do to trade. */
   readonly pull: Pull;
   /** What each kind of business makes by month against the start, read only: capital follows it. */
@@ -177,9 +179,13 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const pushIncome = e.homesNew * homes.push + e.homesWait * (homes.push - homes.average);
     const pushNew = pushIncome + pushByBanks;
     const perPushNew = pushNew === 0 ? 0 : (homesNew0 * Math.expm1(pushNew)) / pushNew;
-    const byHomesNew = pushIncome * perPushNew;
-    const byBanksHomes = pushByBanks * perPushNew;
-    const byHomesRepair = homesRepair0 * Math.expm1(e.homesRepair * homes.push);
+    // Given for both together, so both move alike, and never by more than all of them.
+    const { missing } = setup;
+    const homes0 = homesNew0 + homesRepair0;
+    const given = missing && homes0 > 0 ? Math.max(-1, (missing.homes[month]! * gdp) / homes0) : 0;
+    const byHomesNew = missing ? homesNew0 * given : pushIncome * perPushNew;
+    const byBanksHomes = missing ? 0 : pushByBanks * perPushNew;
+    const byHomesRepair = homesRepair0 * (missing ? given : Math.expm1(e.homesRepair * homes.push));
     const byBanks = pushByBanks * perPush + byBanksHomes;
     const businesses = bySales + byTax + pushByBanks * perPush + money.investmentPush;
     const businessMove = allInvested > 0 ? businesses / allInvested : 0;
@@ -194,7 +200,9 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     // Never more than all: what other countries no longer buy, less what they buy because goods from here got cheaper.
     const lostAbroad = Math.min(
       1,
-      (setup.abroad?.exportsLost[month] ?? 0) - setup.pull.exports(month),
+      missing && setup.start.exports > 0
+        ? (-missing.exports[month]! * gdp) / setup.start.exports
+        : (setup.abroad?.exportsLost[month] ?? 0) - setup.pull.exports(month),
     );
     const replaced = Math.min(1, setup.pull.replaced(month)) * Math.max(0, setup.start.imports);
 

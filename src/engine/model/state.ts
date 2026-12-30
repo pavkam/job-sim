@@ -13,8 +13,8 @@ import type { TaxesAtWork } from './taxation';
 const GROUPS = 8;
 
 export interface StateSetup {
-  /** For experiments only: what the state no longer buys, a share of GDP at the start a year. */
-  readonly stateCut?: number;
+  /** For experiments only: what the state no longer buys in a month, a share of GDP at the start a year. */
+  readonly stateCut?: (month: number) => number;
   readonly start: Start;
   readonly taxes: TaxesAtWork;
   /** Part of what is bought that is made at home. */
@@ -193,6 +193,9 @@ export function beginState(e: Rules, setup: StateSetup): State {
         sumOf(now.hiredByState) * setup.statePay +
         sumOf(now.onHours.map((count, g) => count * setup.savedCost(g))),
     });
+    book.add('otherStateSpending', month, {
+      bought: -(setup.stateCut?.(month) ?? 0) * setup.gdp0,
+    });
     book.add('budgetBalance', month, {
       tax: book.change('taxRevenue', month),
       centralBank: fromCentralBank,
@@ -201,7 +204,7 @@ export function beginState(e: Rules, setup: StateSetup): State {
       policing: -book.change('policingCost', month),
       interest: -book.change('interestCost', month),
       policy: -book.change('policyCost', month),
-      spending: (setup.stateCut ?? 0) * setup.gdp0,
+      spending: -book.change('otherStateSpending', month),
     });
     // The debt is owed in money: when prices fall, what was owed last month weighs more in prices of the start.
     const prices = setup.priceLevel?.() ?? 1;

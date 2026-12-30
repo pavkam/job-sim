@@ -116,12 +116,14 @@ export function linkMoneys(currencies: readonly Currency[], trade: readonly numb
       bought = among > 0 ? -sold / among : 0;
     }
     return apart.map((one, k) => {
+      // Its own prices against those of all who decide on its money, or against all where its money goes with the average.
+      const pricesApart = told[k]!.prices + (own[k]?.prices ?? all.prices);
       if (one === undefined) {
-        return NOTHING_MOVED;
+        return { ...NOTHING_MOVED, pricesApart };
       }
       const now = settled(last[k]!, { ...one, held: held[k]! + bought }, askedLess[k]!);
       last[k] = sumOfWorth(now);
-      return now;
+      return { ...now, pricesApart };
     });
   };
 }

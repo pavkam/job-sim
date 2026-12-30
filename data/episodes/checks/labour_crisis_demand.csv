@@ -1,0 +1,240 @@
+iso3,indicator,category,year,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
+GRC,crisis_exports,,2009,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+GRC,crisis_state_buys,,2009,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+GRC,crisis_homes_built,,2009,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+GRC,crisis_pay,,2009,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+GRC,crisis_profits,,2009,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+GRC,crisis_exports,,2010,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+GRC,crisis_state_buys,,2010,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+GRC,crisis_homes_built,,2010,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+GRC,crisis_pay,,2010,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+GRC,crisis_profits,,2010,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+GRC,crisis_exports,,2011,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+GRC,crisis_state_buys,,2011,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+GRC,crisis_homes_built,,2011,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+GRC,crisis_pay,,2011,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+GRC,crisis_profits,,2011,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+GRC,crisis_exports,,2012,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+GRC,crisis_state_buys,,2012,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+GRC,crisis_homes_built,,2012,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+GRC,crisis_pay,,2012,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+GRC,crisis_profits,,2012,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+GRC,crisis_exports,,2013,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+GRC,crisis_state_buys,,2013,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+GRC,crisis_homes_built,,2013,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+GRC,crisis_pay,,2013,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+GRC,crisis_profits,,2013,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+GRC,sector_value_added,agri,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,mining,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,mfg_food,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,mfg_light,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,mfg_process,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,mfg_metal,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,mfg_elec_veh,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,utilities,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,construction,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,wholesale,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,retail,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,transport,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,logistics,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,hotels,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,food_service,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,info_comms,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,banking,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,insurance,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,real_estate,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,legal_account,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,prof_other,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,admin_support,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,public_admin,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,education,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,health,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,social_care,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,arts_sport,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,sector_value_added,personal_household,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,agri,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,mining,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,mfg_food,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,mfg_light,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,mfg_process,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,mfg_metal,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,mfg_elec_veh,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,utilities,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,construction,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,wholesale,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,retail,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,transport,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,logistics,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,hotels,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,food_service,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,info_comms,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,banking,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,insurance,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,real_estate,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,legal_account,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,prof_other,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,admin_support,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,public_admin,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,education,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,health,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,social_care,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,arts_sport,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,employment_by_sector,personal_household,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+GRC,construction_share_by_buyer,homes_new,2008,range,,,,agrees,researcher-1,2026-12-30,Between none and all; no second source for this year
+GRC,construction_share_by_buyer,homes_renovation,2008,range,,,,agrees,researcher-1,2026-12-30,Between none and all; no second source for this year
+GRC,construction_share_by_buyer,business,2008,range,,,,agrees,researcher-1,2026-12-30,Between none and all; no second source for this year
+GRC,construction_share_by_buyer,state,2008,range,,,,agrees,researcher-1,2026-12-30,Between none and all; no second source for this year
+ESP,crisis_exports,,2008,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+ESP,crisis_state_buys,,2008,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+ESP,crisis_homes_built,,2008,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+ESP,crisis_pay,,2008,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+ESP,crisis_profits,,2008,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+ESP,crisis_exports,,2009,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+ESP,crisis_state_buys,,2009,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+ESP,crisis_homes_built,,2009,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+ESP,crisis_pay,,2009,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+ESP,crisis_profits,,2009,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+ESP,crisis_exports,,2010,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+ESP,crisis_state_buys,,2010,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+ESP,crisis_homes_built,,2010,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+ESP,crisis_pay,,2010,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+ESP,crisis_profits,,2010,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+ESP,crisis_exports,,2011,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+ESP,crisis_state_buys,,2011,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+ESP,crisis_homes_built,,2011,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+ESP,crisis_pay,,2011,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+ESP,crisis_profits,,2011,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+ESP,crisis_exports,,2012,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+ESP,crisis_state_buys,,2012,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+ESP,crisis_homes_built,,2012,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+ESP,crisis_pay,,2012,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+ESP,crisis_profits,,2012,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+ESP,crisis_exports,,2013,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+ESP,crisis_state_buys,,2013,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+ESP,crisis_homes_built,,2013,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+ESP,crisis_pay,,2013,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+ESP,crisis_profits,,2013,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+ESP,sector_value_added,agri,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,mining,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,mfg_food,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,mfg_light,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,mfg_process,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,mfg_metal,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,mfg_elec_veh,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,utilities,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,construction,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,wholesale,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,retail,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,transport,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,logistics,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,hotels,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,food_service,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,info_comms,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,banking,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,insurance,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,real_estate,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,legal_account,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,prof_other,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,admin_support,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,public_admin,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,education,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,health,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,social_care,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,arts_sport,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,sector_value_added,personal_household,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,agri,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,mining,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,mfg_food,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,mfg_light,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,mfg_process,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,mfg_metal,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,mfg_elec_veh,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,utilities,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,construction,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,wholesale,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,retail,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,transport,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,logistics,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,hotels,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,food_service,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,info_comms,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,banking,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,insurance,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,real_estate,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,legal_account,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,prof_other,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,admin_support,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,public_admin,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,education,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,health,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,social_care,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,arts_sport,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,employment_by_sector,personal_household,2007,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+ESP,construction_share_by_buyer,homes_new,2007,range,,,,agrees,researcher-1,2026-12-30,Between none and all; no second source for this year
+ESP,construction_share_by_buyer,homes_renovation,2007,range,,,,agrees,researcher-1,2026-12-30,Between none and all; no second source for this year
+ESP,construction_share_by_buyer,business,2007,range,,,,agrees,researcher-1,2026-12-30,Between none and all; no second source for this year
+ESP,construction_share_by_buyer,state,2007,range,,,,agrees,researcher-1,2026-12-30,Between none and all; no second source for this year
+DEU,crisis_exports,,2009,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+DEU,crisis_state_buys,,2009,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+DEU,crisis_homes_built,,2009,range,,,,agrees,researcher-1,2026-12-30,Less than a quarter of GDP; no second source for this year
+DEU,crisis_pay,,2009,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+DEU,crisis_profits,,2009,range,,,,agrees,researcher-1,2026-12-30,At most half; no second source for this year
+DEU,sector_value_added,agri,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,mining,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,mfg_food,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,mfg_light,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,mfg_process,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,mfg_metal,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,mfg_elec_veh,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,utilities,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,construction,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,wholesale,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,retail,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,transport,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,logistics,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,hotels,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,food_service,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,info_comms,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,banking,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,insurance,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,real_estate,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,legal_account,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,prof_other,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,admin_support,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,public_admin,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,education,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,health,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,social_care,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,arts_sport,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,sector_value_added,personal_household,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,mining,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,mfg_food,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,mfg_light,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,mfg_process,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,mfg_metal,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,mfg_elec_veh,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,utilities,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,construction,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,wholesale,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,retail,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,transport,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,logistics,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,hotels,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,food_service,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,info_comms,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,banking,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,insurance,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,real_estate,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,legal_account,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,prof_other,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,admin_support,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,public_admin,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,education,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,health,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,social_care,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,arts_sport,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,employment_by_sector,personal_household,2008,range,,,,agrees,researcher-1,2026-12-30,At most 40%; no second source for this year
+DEU,construction_share_by_buyer,homes_new,2008,range,,,,agrees,researcher-1,2026-12-30,Between none and all; no second source for this year
+DEU,construction_share_by_buyer,homes_renovation,2008,range,,,,agrees,researcher-1,2026-12-30,Between none and all; no second source for this year
+DEU,construction_share_by_buyer,business,2008,range,,,,agrees,researcher-1,2026-12-30,Between none and all; no second source for this year
+DEU,construction_share_by_buyer,state,2008,range,,,,agrees,researcher-1,2026-12-30,Between none and all; no second source for this year

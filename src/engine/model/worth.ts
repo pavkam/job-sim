@@ -48,6 +48,11 @@ export interface WorthNow {
   readonly debts?: number;
   readonly trade: number;
   readonly prices: number;
+  /**
+   * How much dearer what is made here got than what is made by all who decide on this money, as a log. No part of the worth. 0 where
+   * the country has a money for itself.
+   */
+  readonly pricesApart?: number;
 }
 export const NOTHING_MOVED: WorthNow = { trade: 0, prices: 0 };
 
@@ -108,6 +113,8 @@ export interface AccountSetup {
   readonly kept: number;
   /** How far buyers move in the end per 1% that prices move apart. */
   readonly moves: number;
+  /** Parts of the exports and of the imports that have one price in the whole world. Nobody moves to a cheaper seller of them. */
+  readonly onePrice: { readonly exports: number; readonly imports: number };
   /** What a year brings on what it owns abroad and costs on what it owes there, less the growth of the economy that carries it. */
   readonly earnsLessGrowth: number;
   readonly paysLessGrowth: number;
@@ -150,9 +157,12 @@ export function gainByMoney(now: {
   readonly buysAbroad: number;
   /** What bills in other moneys bring more than at the start, as a share of all that is sold abroad. */
   readonly onBills: number;
+  /** Of what is sold abroad, the part that has one price in the whole world. It brings less for good when the money is worth more. */
+  readonly onePrice?: number;
 }): number {
   const forItself = now.bought - (1 - now.kept) * now.sold;
-  return forItself * (1 - 1 / now.buysAbroad) + now.sold * now.onBills;
+  const atWorldPrice = now.kept * now.sold * (now.onePrice ?? 0);
+  return (forItself - atWorldPrice) * (1 - 1 / now.buysAbroad) + now.sold * now.onBills;
 }
 
 export interface Account {
@@ -176,9 +186,14 @@ export function beginAccount(setup: AccountSetup): Account {
     Math.max(0, setup.paysLessGrowth) * (at.owesMore + Math.max(0, -at.saved));
   return {
     // Only the part made here gets cheaper for others, and of each dollar more that is sold, the parts from abroad are bought there. What
-    // is still bought abroad for the country itself costs more.
+    // is still bought abroad for the country itself costs more. What has one price in the world finds no more buyers and brings more
+    // of the country's own money.
     room:
-      setup.moves * setup.kept ** 2 * (setup.exports + setup.kept * setup.imports) -
+      setup.moves *
+        setup.kept ** 2 *
+        ((1 - setup.onePrice.exports) * setup.exports +
+          setup.kept * (1 - setup.onePrice.imports) * setup.imports) +
+      setup.kept * setup.onePrice.exports * setup.exports -
       (setup.imports - (1 - setup.kept) * setup.exports),
     step({
       exportsLost,

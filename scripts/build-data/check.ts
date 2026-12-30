@@ -20,6 +20,8 @@ const RESULTS = ['agrees', 'differs_explained', 'differs_open', 'no_second_sourc
 const CHECKS = ['second_source', 'total', 'range', 'source_reread', 'recalculated'];
 /** Shares that may be below 0 or above 1. */
 const FREE_SHARES = [
+  'crisis_pay',
+  'crisis_profits',
   'government_balance',
   'gdp_growth',
   'trend_growth_real',

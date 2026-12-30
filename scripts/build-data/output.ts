@@ -11,6 +11,7 @@ import type {
   PackedCheck,
   PackedCountry,
   PackedEpisode,
+  PackedKind,
   PackedFact,
   PackedRecord,
 } from '../../src/engine/files.ts';
@@ -263,6 +264,24 @@ export function writeApp(data: Data, coverage: Coverage, folder: string, root: s
         note: text(cells, 'note'),
         checks: (episodeChecks.get(episodeId(row)) ?? []).map(check => packCheck(check, row)),
       })) satisfies PackedEpisode[],
+  );
+  const kindsThen = new Set([
+    'sector_value_added',
+    'employment_by_sector',
+    'construction_share_by_buyer',
+  ]);
+  save(
+    'crisis-kinds.json',
+    data.tables.episodes
+      .filter(({ cells }) => kindsThen.has(text(cells, 'indicator')))
+      .map(({ cells }) => ({
+        iso3: text(cells, 'iso3'),
+        indicator: text(cells, 'indicator') as PackedKind['indicator'],
+        category: text(cells, 'category'),
+        year: Number(text(cells, 'year')),
+        value: Number(text(cells, 'value')),
+        quality: text(cells, 'quality') as PackedKind['quality'],
+      })) satisfies PackedKind[],
   );
   save(
     'effects.json',

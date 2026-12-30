@@ -36,7 +36,21 @@ export function billedAtHome(country: Country, money: string | undefined): numbe
   return own + (money === 'USD' ? dollar : 0) + (money === 'EUR' ? euro : 0);
 }
 
+/** What costs the same whoever sells it: fuel, ores and metals, and food. */
+const ONE_PRICE = ['fuel', 'metals', 'food'] as const;
+
+/** Of what it sells or buys abroad, the part that has one price in the whole world. */
+export function oneWorldPrice(
+  country: Country,
+  indicator: 'world_price_share_exports' | 'world_price_share_imports',
+): number {
+  const all = ONE_PRICE.reduce((sum, id) => sum + (factOf(country, indicator, id)?.value ?? 0), 0);
+  return Math.min(1, Math.max(0, all));
+}
+
 export interface PullSetup {
+  /** Parts of the exports and of the imports that have one price in the whole world, so that nobody moves to a cheaper seller. */
+  readonly onePrice?: { readonly exports: number; readonly imports: number };
   /** Part of all that is bought here that is made here. */
   readonly kept: number;
   /** Share of the exports that is billed in the country's own money. */
@@ -105,7 +119,10 @@ function followers(e: Rules): { step(dearer: number): number } {
   };
 }
 
-export function beginPull(e: Rules, { kept, billedAtHome, priceAbroad, moved }: PullSetup): Pull {
+export function beginPull(
+  e: Rules,
+  { kept, billedAtHome, priceAbroad, moved, onePrice = { exports: 0, imports: 0 } }: PullSetup,
+): Pull {
   const [ofPrice, ofMoney, ofUnbilled] = [followers(e), followers(e), followers(e)];
   const at = { price: 0, money: 0, unbilled: 0, billed: 0, worth: 0 };
   return {
@@ -120,13 +137,17 @@ export function beginPull(e: Rules, { kept, billedAtHome, priceAbroad, moved }: 
       at.unbilled = ofUnbilled.step(worth - at.billed);
     },
     away: () => ({ price: at.price, money: at.money, unbilled: at.unbilled }),
-    onBills: () => kept * (1 - billedAtHome) * Math.expm1(at.billed - at.worth),
+    onBills: () =>
+      kept * (1 - onePrice.exports) * (1 - billedAtHome) * Math.expm1(at.billed - at.worth),
     // One country alone is a small part of what its customers abroad buy, so nearly all of its fall in prices counts for them. What
     // its money is worth gets into bills in another money only when they are set anew.
     exports: month =>
       moved?.exports[month] ??
-      -throughCosts(at.price + at.money - (1 - billedAtHome) * at.unbilled, 0, kept),
+      -(1 - onePrice.exports) *
+        throughCosts(at.price + at.money - (1 - billedAtHome) * at.unbilled, 0, kept),
     // At home its own goods are most of what is bought, so the average falls with them and less is left to move.
-    replaced: month => moved?.replaced[month] ?? -throughCosts(at.price + at.money, 0, kept) * kept,
+    replaced: month =>
+      moved?.replaced[month] ??
+      -(1 - onePrice.imports) * throughCosts(at.price + at.money, 0, kept) * kept,
   };
 }

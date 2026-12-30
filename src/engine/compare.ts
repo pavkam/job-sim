@@ -1,6 +1,7 @@
 /** Runs the model through real crises and sets what it says beside what happened. */
 import {
   emptyScenario,
+  factKey,
   GROUP_IDS,
   INDICATORS,
   nodeIndex,
@@ -16,8 +17,8 @@ import {
 } from '../contract';
 import { checksOf } from './checks';
 import type { Crisis } from './crises';
-import type { LibraryFile, PackedEffect, PackedEpisode } from './files';
-import { simulate } from './model/run';
+import type { LibraryFile, PackedEffect, PackedEpisode, PackedKind } from './files';
+import { simulate, type Missing } from './model/run';
 import { TAXONOMY } from './taxonomy';
 
 export { CRISES, type Crisis } from './crises';
@@ -156,6 +157,60 @@ export function followJobs(
     net.push(findZero(tooMany, -0.15, 0.3));
   }
   return runWith(net);
+}
+
+/** The country with the kinds of business of that year, as far as there are records: what each adds, who works in it, who has it build. */
+export function withKindsOf(country: Country, year: number, kinds: readonly PackedKind[]): Country {
+  const facts: Record<string, Fact> = { ...country.facts };
+  for (const one of kinds) {
+    if (one.iso3 === country.iso3 && one.year === year) {
+      facts[factKey(one.indicator, one.category)] = {
+        value: one.value,
+        year,
+        quality: one.quality,
+      };
+    }
+  }
+  return { ...country, facts };
+}
+
+/** What others bought more or less of in a crisis, by month: every month of a year has the number of that year. */
+export function missingIn({ from, to }: Pick<Crisis, 'from' | 'to'>, history: History): Missing {
+  const path = (id: IndicatorId): Float64Array =>
+    Float64Array.from({ length: 12 * (to - from) + 1 }, (_, month) =>
+      month === 0 ? 0 : history.get(id, from + Math.ceil(month / 12)),
+    );
+  return {
+    exports: path('crisis_exports'),
+    state: path('crisis_state_buys'),
+    homes: path('crisis_homes_built'),
+  };
+}
+
+/**
+ * The second form of a past crisis: no lost jobs are given, only the demand that went missing by the accounts of that time. Jobs, pay,
+ * profits and GDP are all the model's own. For tests: the app shows the first form (followJobs).
+ *
+ * The country runs alone, as in the first form. What others no longer bought from it is in the exports that are given, so their slump
+ * would count twice in a world that has it too. What this leaves out: the bank of a union sees only the part of one member (centralBank.ts),
+ * though in 2009 all of the euro's members sold less at once and their bank cut its rate for all. A country with money of its own meets
+ * banks abroad that stand still, so its money falls further than it would where all of them cut.
+ */
+export function followDemand(
+  country: Country,
+  crisis: Pick<Crisis, 'iso3' | 'from' | 'to'>,
+  history: History,
+  effects: readonly PackedEffect[],
+): Run {
+  return simulate(
+    country,
+    emptyScenario(crisis.iso3, crisis.from + 1, crisis.to),
+    effects,
+    TAXONOMY,
+    undefined,
+    undefined,
+    { alone: true, missing: missingIn(crisis, history) },
+  );
 }
 
 /** Where a falling function crosses zero: straight lines between two ends, halving the weight of an end that stays. */
